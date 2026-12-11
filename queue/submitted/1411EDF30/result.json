@@ -1,0 +1,18 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411EDF30",
+ "target": "sub_00000001411EDF30",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001411EDF30"
+ ],
+ "restored": [],
+ "imports": {},
+ "source_sha256": "169b87b35a944b1206132e327e2c2698a378a22abff779f561a44f96b2651ecf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 15:39:23",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": []
+}
