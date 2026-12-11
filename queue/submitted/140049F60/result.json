@@ -1,0 +1,17 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140049F60",
+ "target": "sub_0000000140049F60",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140049F60"
+ ],
+ "restored": [],
+ "source_sha256": "1831bcba6fc8c4795e4fbfcc82280189e6c34d00ecaf7bd4827aacbeb4161479",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 14:38:01",
+ "contributor": "claude",
+ "attempts": 2,
+ "history": []
+}
