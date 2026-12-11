@@ -14,18 +14,18 @@
   "image": "D2R.exe build 95032 (retail, patch 3.4)"
  },
  "stats": {
-  "total_functions": 50845,
-  "code_bytes": 22105052,
+  "total_functions": 57209,
+  "code_bytes": 22297628,
   "stray_continuations": 170,
   "functions_with_source_file": 18,
   "source_files": 13,
   "states": {
-   "middleware": 2495,
+   "middleware": 2735,
    "missing": 442,
    "named_unfiled": 88,
    "protected": 257,
    "stub": 11,
-   "unattributed": 47552
+   "unattributed": 53676
   }
  },
  "toolchain": {

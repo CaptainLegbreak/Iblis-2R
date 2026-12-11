@@ -1,7 +1,7 @@
 # Iblis 2R
 
 Reconstruction of the C++ source code of Diablo II Resurrected build 95032 (patch 3.4, Reign of the Warlock), the
-retail `D2R.exe`, byte for byte: 50,845 functions and 22.1 MB of code. It is the sequel to
+retail `D2R.exe`, byte for byte: 57,209 functions and 22.3 MB of code. It is the sequel to
 [Iblis-Codex](https://github.com/CaptainLegbreak/Iblis-Codex), which rebuilt Diablo II 1.14d byte for byte; most of
 D2R's game code is that same code, recompiled for x64.
 
@@ -76,7 +76,7 @@ are zeros in the copy the project works from (`build/missing.json`):
 | Size of image | 0x0279C000 (39.6 MB) |
 | SHA-256 | `88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c` |
 | PE timestamp | 0x6AD81202 |
-| Functions | 105,976 unwind entries → 49,324 root functions (56,652 chained continuations), plus 1,521 leaf functions with no unwind entry |
+| Functions | 105,976 unwind entries → 49,324 root functions (56,652 chained continuations), plus 7,885 leaf functions with no unwind entry (call targets, address-taken, or in a code pointer table) |
 | Compiler | MSVC 19.28.29914 (VS2019 16.9), **LTCG**: 3,238 C++ objects compiled with /GL |
 
 ## What makes this build different

@@ -432,10 +432,10 @@
  },
  "libraries": {
   "bsNetwork": 1,
-  "Granny": 236,
-  "FMOD": 548,
-  "bgs-sdk": 399,
-  "Botan": 337,
-  "NVIDIA NGX": 21
+  "Granny": 253,
+  "FMOD": 716,
+  "bgs-sdk": 439,
+  "Botan": 351,
+  "NVIDIA NGX": 22
  }
 }

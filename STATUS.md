@@ -6,7 +6,7 @@ are in the [README](README.md) and the [interactive grid](https://raw.githack.co
 
 | | |
 |---|---|
-| Functions | 50,845 (49,324 with unwind entries, 1,521 leaf functions) |
+| Functions | 57,209 (49,324 with unwind entries, 7,885 leaf functions: call targets, address-taken, or in a code pointer table) |
 | Code bytes | 22,105,052 |
 | Targets | 47,659 game functions |
 | Library code (not a target) | 2,495: Microsoft runtime 965 by identity; FMOD, bgs-sdk, Botan, Granny, NVIDIA NGX, bsNetwork by source path |

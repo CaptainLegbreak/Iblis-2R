@@ -27,7 +27,11 @@ What it finds:
                symbols (build/library_functions.json), then Iblis-Codex's names for paired functions
                (build/codex_pairs.json, with Codex's tier); everything else is sub_<VA>.
   leaves       a function that never touches the stack has no .pdata entry: direct call targets inside no other
-               function are added, their length decoded up to the last ret or jmp.
+               function are added, their length decoded up to the last ret or jmp. So are functions only reached
+               through a pointer, when they are 16-byte aligned and in no other function: a rip-relative lea of a
+               .text address (`lea rcx, dtor; jmp atexit` registers a destructor) and the code pointers in .rdata
+               (vtables, callback tables). The decoded image keeps those pointers at the base it ran at
+               (runtime_base(): the load config's security cookie pointer against the cookie the /GS code reads).
   libraries    paths under contrib\\ and package_cache\\ (FMOD, Granny, bgs-sdk, bsNetwork, Botan) and NVIDIA's NGX
                mark third-party code the same way: state `middleware`, never claimed. The Microsoft runtime is found
                by identity instead (tools/library_identity.py, which needs the compiler).
@@ -78,6 +82,7 @@ def scan(img, fns):
     starts = {s for s, _, _ in fns}
     rd = next(s for s in img.secs if s[0] == '.rdata')
     prot, strs, targets = {}, collections.defaultdict(list), set()
+    tx = next(x for x in img.secs if x[0] == '.text')
     for s, n, _ in fns:
         code = img.read(s, n)
         why = []
@@ -106,6 +111,8 @@ def scan(img, fns):
                         break
                 elif m == 'lea' and ins.operands[1].type == x86.X86_OP_MEM and ins.operands[1].mem.base == x86.X86_REG_RIP:
                     t = a + ins.size + ins.operands[1].mem.disp
+                    if tx[1] <= t < tx[1] + tx[2] and t % 16 == 0:
+                        ADDRESS_TAKEN.add(t)     # a function reached through a pointer (atexit, callbacks)
                     if rd[1] <= t < rd[1] + rd[2]:
                         st = img.cstr(t, 300)
                         if len(st) >= 4 and all(32 <= ord(c) < 127 for c in st):
@@ -116,6 +123,43 @@ def scan(img, fns):
         if why:
             prot[s] = '; '.join(why)
     return prot, strs, targets
+
+
+ADDRESS_TAKEN = set()
+
+
+def runtime_base(img):
+    """The base the decoded image ran at, which its absolute pointers still hold: the load config's SecurityCookie
+    pointer minus the RVA of the cookie the /GS prologues read (mov rax, [rip+X]; xor rax, rsp). None if unknown."""
+    lc_rva = img.dirs[10][0]
+    if not lc_rva:
+        return None
+    cookie = struct.unpack('<Q', img.read(lc_rva + 0x58, 8))[0]
+    tx = next(x for x in img.secs if x[0] == '.text')
+    code = img.read(tx[1], tx[2])
+    c = collections.Counter()
+    for m in re.finditer(rb'\x48\x8b\x05(....)\x48\x33\xc4', code, re.S):
+        c[tx[1] + m.start() + 7 + struct.unpack('<i', m.group(1))[0]] += 1
+    if not c:
+        return None
+    base = cookie - c.most_common(1)[0][0]
+    return base if base % 0x10000 == 0 else None
+
+
+def code_pointers(img):
+    """16-byte-aligned .text addresses stored as 8-byte pointers in .rdata (vtables, callback tables), at the image
+    base or at the base the image ran at."""
+    tx = next(x for x in img.secs if x[0] == '.text')
+    rd = next(x for x in img.secs if x[0] == '.rdata')
+    bases = {BASE} | ({runtime_base(img)} - {None})
+    data = img.read(rd[1], rd[2] - rd[2] % 8)
+    out = set()
+    for (v,) in struct.iter_unpack('<Q', data):
+        for b in bases:
+            t = v - b
+            if tx[1] <= t < tx[1] + tx[2] and t % 16 == 0:
+                out.add(t)
+    return out
 
 
 def leaves(img, fns, targets):
@@ -179,8 +223,17 @@ def main():
     print('functions: %d root entries, %d bytes; %d stray continuations' % (len(fns), sum(n for _, n, _ in fns), len(frags)))
     prot, strs, targets = scan(img, fns)
     print('protected (Arxan): %d functions, %d bytes' % (len(prot), sum(n for s, n, _ in fns if s in prot)))
+    rb = runtime_base(img)
+    ptrs = code_pointers(img)
+    print('runtime base of the decoded image: %s; code pointers in .rdata: %d; address-taken by lea: %d'
+          % ('0x%X' % rb if rb else 'unknown', len(ptrs), len(ADDRESS_TAKEN)))
     lv = leaves(img, fns, targets)
-    print('leaf functions (no .pdata, found as call targets): %d, %d bytes' % (len(lv), sum(n for _, n in lv)))
+    # functions reached only through a pointer come second: a direct call target keeps its place, and the next known
+    # start bounds each decode
+    lv += leaves(img, fns + [(t, n, 0) for t, n in lv], (ptrs | ADDRESS_TAKEN) - targets)
+    lv.sort()
+    print('leaf functions (no .pdata; call targets, address-taken or in a code pointer table): %d, %d bytes'
+          % (len(lv), sum(n for _, n in lv)))
     fns = sorted(fns + [(t, n, 0) for t, n in lv])
     tx = next(x for x in img.secs if x[0] == '.text')
     zero = {p for p in range(tx[1] & ~0xFFF, tx[1] + tx[2], 0x1000) if img.read(p, 0x1000) == bytes(0x1000)}
