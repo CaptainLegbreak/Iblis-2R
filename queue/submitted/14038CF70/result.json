@@ -1,0 +1,18 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014038CF70",
+ "target": "sub_000000014038CF70",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014038CF70"
+ ],
+ "restored": [],
+ "source_sha256": "e0a49be88711ce96ecc52e76fea478d8983c57bdf24fd7c3d01c75166d456608",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 14:23:03",
+ "contributor": "Codex",
+ "chat": "2r-ij91",
+ "attempts": 1,
+ "history": []
+}
