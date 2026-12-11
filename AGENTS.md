@@ -88,6 +88,15 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   all zeros in the image (`missing`, `build/missing.json`). The queue never hands those
   out. If a brief shows a long run of `add byte ptr [rax], al`, the function touches a zeroed page the survey missed:
   release it with `--untried "zeroed page"` and tell the owner in your notes file.
+- **Unwind handlers.** The brief names each function's handler. `__GSHandlerCheck` is just the stack cookie
+  (/GS): an ordinary target, handled automatically (about 9,400 functions). `__CxxFrameHandler3/4` and
+  `__GSHandlerCheck_EH/EH4` are C++ exception handling, which the flags do not enable: release those with that reason.
+- **Imports have no names in this image.** Its import table is D2RLoader's, and every slot holds a runtime stub, so
+  the brief shows `unnamed import slot` until someone names it. Name the function from what the call does (arguments,
+  use of the result, the Codex body), declare it `extern "C" __declspec(dllimport)` with no marker, and match:
+  `match.py` accepts the name for an unnamed slot and says so; when your function verifies, the name is written to
+  `build/imports.json` for everyone, and that slot then matches only that name. Pick names carefully: a wrong one
+  stays until the owner corrects it. Example: 0x14002ECB0 (`InitializeCriticalSection` + `atexit`).
 - No source file is known for most functions: the retail build keeps almost no paths. Names come from Iblis-Codex
   pairs (`names.csv` source/evidence) and from what you prove.
 

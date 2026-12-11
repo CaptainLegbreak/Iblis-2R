@@ -82,11 +82,25 @@ for va in todo:
 
 
 def apply():
+    ij = os.path.join(ROOT, 'build', 'imports.json')
+    imports = json.load(open(ij)) if os.path.exists(ij) else None
     for va, r in results.items():
         d = os.path.join(sub, short(va))
         if not os.path.isdir(d):
             continue
         prev = json.load(open(os.path.join(d, 'result.json')))
+        if r['status'] == 'EQUAL' and imports is not None and r.get('imports'):
+            # names for unnamed import slots: accepted unless another submission of this run named them otherwise
+            named = imports['named']
+            clash = [(n, v) for n, v in r['imports'].items()
+                     if (named.get(v, n) != n) or any(k != v and x == n for k, x in named.items())]
+            if clash:
+                r = dict(r, status='IMPORT_CLASH', problems=['import names clash with ones accepted earlier in this run: ' +
+                                                             ', '.join('%s=%s (slot is %s)' % (n, v, named.get(v, '?'))
+                                                                       for n, v in clash)])
+            else:
+                for n, v in r['imports'].items():
+                    named[v] = n
         if r['status'] == 'EQUAL':
             prev.update(status='MATCHED', functions_verified=r['functions_verified'], verifier=s['name'],
                         restored=[{k: v for k, v in x.items() if k != 'ours'} for x in r.get('restored', [])],
@@ -110,11 +124,16 @@ def apply():
             shutil.copy(os.path.join(d, 'candidate.cpp'), os.path.join(ad, 'best.cpp'))
             shutil.rmtree(d)
             continue
+        if r.get('imports'):
+            prev['imports'] = r['imports']
         json.dump(prev, open(os.path.join(d, 'result.json'), 'w'), indent=1)
         if os.path.isdir(dst):
             shutil.rmtree(dst)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.move(d, dst)
+    if imports is not None:
+        imports['named'] = dict(sorted(imports['named'].items()))
+        json.dump(imports, open(ij, 'w'), indent=1)
     regenerate_grid()
     if ok_any():
         # the tree the next candidates are checked against: members, then names and prototypes
@@ -131,6 +150,7 @@ def ok_any():
 
 ok = sum(r['status'] == 'EQUAL' for r in results.values())
 commit_and_push(['queue', 'docs', 'README.md', 'build/verified_state.json', 'build/registry.json', 'build/members.json',
+                 'build/imports.json',
                  'Source/Include/D2R/Structs.h'],
                 'verify: %d matched, %d rejected' % (ok, len(results) - ok), apply)
 print('%d matched, %d rejected' % (ok, len(results) - ok))

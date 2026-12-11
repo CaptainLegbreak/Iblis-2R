@@ -89,6 +89,14 @@ class Image:
             self._imports = {}
             rva, size = self.dirs[1]
             o = 0
+            ij = os.path.join(ROOT, 'build', 'imports.json')
+            if os.path.exists(ij):
+                # this image's own import directory is not the game's (build/imports.json says why): its slots and
+                # the names learned for them stand in for it. '?' means a slot nobody has named yet.
+                j = json.load(open(ij))
+                for va in j['slots']:
+                    self._imports[int(va, 16) - BASE] = '?!' + j['named'].get(va, '?')
+                rva = 0
             while rva and True:
                 ilt, _, _, name_rva, iat = struct.unpack_from('<IIIII', self.read(rva + o, 20))
                 if not name_rva:

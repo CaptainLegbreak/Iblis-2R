@@ -45,6 +45,7 @@ class Comparer:
             self.tls_start = start                  # SECREL fields are offsets into the TLS template
             self.known.setdefault('_tls_index', index)
         self.done = {}         # (symbol idx, address) -> True
+        self.import_bindings = {}   # import name -> slot VA, for slots build/imports.json does not name yet
         self.notes = []        # human-readable lines for the report
         self.problems = []
         self.restored = []     # D2RLoader-patched ranges our bytes fill in
@@ -148,6 +149,18 @@ class Comparer:
         if name.startswith('__imp_'):
             want = name[6:]
             got = self.img.imports().get(S - BASE)
+            if got == '?!?':
+                # an import slot nobody has named: the bytes cannot say which function it is, so the name is this
+                # source's claim, recorded and written to build/imports.json when the function verifies
+                taken = [k for k, v in self.img.imports().items() if v.split('!')[1] == want]
+                if taken:
+                    raise Mismatch('%s: import %s is already the slot at %#x, but the original calls the slot at %#x'
+                                   % (where, want, taken[0] + BASE, S))
+                prev = self.import_bindings.get(want)
+                if prev is not None and prev != S:
+                    raise Mismatch('%s: import %s is used for two slots here, %#x and %#x' % (where, want, prev, S))
+                self.import_bindings[want] = S
+                return
             if not got or got.split('!')[1] != want:
                 raise Mismatch('%s: import %s, but the original uses %s' % (where, want, got or hex(S)))
             return
@@ -333,11 +346,15 @@ def run(va, src, img, log=True):
                 ['  ' + b for b in bad] + problems
     verified = sorted({va_key(S) for i, S in c.done if obj.symbols[i]['type'] == 0x20}) if status == 'EQUAL' else []
     restored = list({r['va']: r for r in c.restored}.values()) if status in ('EQUAL', 'TOO_PATCHED') else []
+    if status == 'EQUAL' and c.import_bindings:
+        c.notes.append('  names %d import slot(s) nobody had named: %s (build/imports.json gets them when this verifies)'
+                       % (len(c.import_bindings), ', '.join('%s=%s' % (k, va_key(v)) for k, v in sorted(c.import_bindings.items()))))
     if restored:
         c.notes.append('  restored %d D2RLoader-patched range(s): %s' % (len(restored), ', '.join(
             '%s %s (%d B)' % (r['va'], r['kind'], r['length']) for r in restored)))
     res = dict(status=status, va=va, target=target, problems=problems, compared=c.notes, functions_verified=verified,
                restored=restored,
+               imports={k: va_key(v) for k, v in sorted(c.import_bindings.items())} if status == 'EQUAL' else {},
                source_sha256=sha256(src), cl=CFG['toolchain']['cl_version_used'], std=unit_standard(src) or 'c++14', time=time.strftime('%Y-%m-%d %H:%M:%S'))
     if log:
         p = os.path.join(WORK, short(va), 'attempts.json')

@@ -247,6 +247,10 @@ def main():
             sec = img.section(tgt - BASE)
             imp = img.imports().get(tgt - BASE)
             if imp:
+                if imp == '?!?':
+                    imp = 'unnamed import slot'
+                elif imp.startswith('?!'):
+                    imp = imp[2:]
                 note = 'import ' + imp
                 imports[tgt] = imp
             elif ins.mnemonic in ('call', 'jmp') and not (va <= tgt < va + size):
@@ -317,6 +321,11 @@ def main():
         out += ['- %016X  %s' % (t, n) for t, n in sorted(callees.items())]
         out += ['- %016X  %s (%s)' % (t, n, s) for t, (n, s) in sorted(globals_.items())]
         out += ['- %016X  %s' % (t, n) for t, n in sorted(imports.items())] + ['']
+        if any(n == 'unnamed import slot' for n in imports.values()):
+            out += ['An unnamed import slot: no file says which Windows or runtime function it is (build/imports.json). '
+                    'Work it out from what the call does (its arguments, what is done with the result, the Iblis-Codex '
+                    'body) and call it by name, declared as an import (`__declspec(dllimport)`); when your function '
+                    'verifies, that name is recorded for the slot for everyone.', '']
     hist_p = os.path.join(ROOT, 'queue', 'attempted', short(va), 'history.json')
     if os.path.exists(hist_p):
         h = json.load(open(hist_p))

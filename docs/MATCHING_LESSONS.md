@@ -22,6 +22,11 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   exit(-1); }` (`Source/Include/D2Assert.h`): 1.14d's assert with an error category added and the line dropped (0).
   `FOG_GetReturnAddress` (0x1407C0760) is a real function, `mov rax,[rsp]; ret`, called first; `exit` (0x1415765C8) is
   the C runtime's, noreturn, so an `int3` follows the call. No `#line`, no lambda. 0x14027EBF0.
+- **Pointers at the runtime base.** The image's absolute pointers (.rdata vtables and tables, the TLS directory) hold
+  `0x7FF76C4C0000 + RVA` (the base it was loaded at), not `0x140000000 + RVA`; `match.py` translates them
+  (`image.runtime_base` in build/config.json). Code is RIP-relative and unaffected.
+- **Thread-safe statics.** `_Init_thread_header/footer` at 0x14156E2CC/0x14156E26C; `_Init_thread_epoch` is TLS
+  offset 0x18 (known_symbols). The stack cookie is `__security_cookie` 0x14198B178.
 - **Leaf functions** (no `.pdata`) are in `build/functions.json` as found from call sites (1,521): their length is
   decoded, not recorded, so a leaf that ends in a jump table or padding may be measured short. Tell the owner.
 
