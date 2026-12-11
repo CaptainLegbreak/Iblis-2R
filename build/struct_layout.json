@@ -1,0 +1,19 @@
+{
+ "note": "D2R x64 struct member offsets seen in scratch-EQUAL drafts of converted Codex bodies; each member names the draft that showed it. A hint for drafts, not a verified header.",
+ "offsets": {
+  "D2DynamicPathStrc": {
+   "pRoom": 32
+  },
+  "D2UnitStrc": {
+   "dwUnitType": 0,
+   "pDynamicPath": 56,
+   "pStaticPath": 56
+  }
+ },
+ "seen_in": {
+  "D2DynamicPathStrc.pRoom": "0x000000014027EBF0",
+  "D2UnitStrc.dwUnitType": "0x000000014027EBF0",
+  "D2UnitStrc.pDynamicPath": "0x000000014027EBF0",
+  "D2UnitStrc.pStaticPath": "0x000000014027EBF0"
+ }
+}

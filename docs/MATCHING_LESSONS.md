@@ -1,0 +1,1123 @@
+# Matching lessons
+
+What contributors have learned about reproducing the image's bytes, newest first within each section, with the VAs
+that showed it. Add yours through your submission's or release's NOTES.md.
+
+## Build 95032 (this repo)
+
+- **Toolchain.** Same compiler as Iblis-Resurrected's 93847: the Rich header names cl 19.28.29914 (VS2019 16.9);
+  cl 19.28.29924 (the 16.9 toolset Microsoft still ships) reproduces it. Flags `/O2 /Gy /GS`, compiled per unit with
+  `/c` (no /GL), and still byte-equal. 0x14027EBF0.
+- **LTCG.** 3,238 of the image's C++ objects are LTCG objects (Rich prodid 265, Utc1900_LTCG_CPP): Blizzard compiled
+  with /GL and linked with /LTCG, so the code was generated at link time with the whole program in view. What that
+  changes for a candidate:
+  - **Cross-file inlining.** A small callee from another file is inlined. Where Codex calls a function and the
+    original has no call, define that callee `inline` in the unit with its real body and say so in a comment.
+    `UNITS_GetRoom` 0x14027EBF0: `PATH_GetRoom` (Path.cpp) inlined into Units.cpp, EQUAL with an `inline` definition.
+    `tools/codex_convert.py` brings such bodies along from any Codex file.
+  - Expect, and record here when seen: constants propagated from another file's globals, callees known not to return
+    or not to throw, functions specialised for one caller. A release reason that names one of these helps the next
+    agent more than "scheduling".
+- **Retail asserts.** `D2_ASSERT(expr)` is `if (!(expr)) { FOG_DisplayHalt(6, "", FOG_GetReturnAddress(), 0);
+  exit(-1); }` (`Source/Include/D2Assert.h`): 1.14d's assert with an error category added and the line dropped (0).
+  `FOG_GetReturnAddress` (0x1407C0760) is a real function, `mov rax,[rsp]; ret`, called first; `exit` (0x1415765C8) is
+  the C runtime's, noreturn, so an `int3` follows the call. No `#line`, no lambda. 0x14027EBF0.
+- **Leaf functions** (no `.pdata`) are in `build/functions.json` as found from call sites (1,521): their length is
+  decoded, not recorded, so a leaf that ends in a jump table or padding may be measured short. Tell the owner.
+
+## Inherited from Iblis-Resurrected (build 93847)
+
+Everything below was learned on Iblis-Resurrected's D2RLoader image of build 93847: the same compiler and mostly the
+same code, but a different build (no LTCG, full asserts with file and line), so **its VAs do not apply here** and its
+D2RLoader and assert-lambda notes are moot. The compiler lessons (stack cookies, jump tables, switch slots, C++17 for
+game code, operators, EnTT) still hold.
+
+
+## Toolchain and flags
+
+- The image is MSVC 19.28.29914 (VS2019 16.9) x64, linker 14.28, **no LTCG** (Rich header: ~3,000 plain C++
+  objects, none built with /GL). Each source file compiles on its own, so function-by-function matching works.
+  The retail 3.4 `D2R.exe` is a different build with LTCG.
+- cl 19.28.29924 (the 16.9 toolset Microsoft still ships) has reproduced every function tried.
+- Flags: `/O2 /Gy /GS`. /GS is on: about 13,700 functions carry the stack cookie prologue
+  (`mov rax,[__security_cookie]; xor rax,rsp`). `__security_cookie` is pre-marked in `build/config.json`.
+
+## The Microsoft runtime
+
+- 995 functions of the statically linked C/C++ runtime (`libucrt`, `libcpmt`, `libvcruntime`, `libcmt`,
+  `libconcrt` of the v14.28 toolset) were found by identity (`tools/library_identity.py`,
+  `build/library_functions.json`). They are library code, grey on the grid, never claimed. A call to one of them
+  (`memset`, `__security_check_cookie`, `std::` helpers) needs no marker: match.py resolves it by symbol name, and
+  the brief says "runtime ... (no marker needed)".
+- The identification is conservative (unique matches between runtime neighbours only), so some runtime functions
+  are still in the queue. If a brief looks like library code (no game structs, CRT-style names in the hints), say so
+  in a park reason and move on.
+
+## Constructs the matcher handles (each verified on a real function)
+
+- **Stack cookie (/GS)**, about 13,700 functions: write the function normally (a local struct or buffer with an
+  array is what triggers it). `__security_cookie`, `__security_check_cookie` and the unwind handler
+  `__GSHandlerCheck` are pre-marked in `build/config.json`. 0x14012D1F0 (a 17-byte packet copied to the stack).
+- **Imports**: declare the API yourself, e.g. `extern "C" __declspec(dllimport) short __stdcall GetKeyState(int);`
+  (no marker); match.py checks the import by name. 0x14120A100.
+- **Jump tables**: write the `switch`; the table after the code and its targets are compared automatically. MSVC
+  builds the table even when every case does the same thing, if the source lists them as separate cases.
+  0x1403741C0 (six item qualities, all `return 1`).
+- **Globals addressed through `__ImageBase`** (`[rax + rcx + 0x2A8D010]` with rcx = image base): declare the array
+  with its marker as usual. A loop writing it gets a compiler-made bounds check calling `__report_rangecheckfailure`
+  (pre-marked). 0x14016BB80.
+- **Float and double constants** are the compiler's own `__real@` literals: write the number (`1.0f`), no marker.
+  The brief shows the value. 0x1401E6750.
+- **Split unwind data**: MSVC often describes one function with a root unwind entry plus chained continuations
+  (`UNW_FLAG_CHAININFO`), e.g. when it saves a register only on one path. match.py follows the chain: the length is
+  the whole span and every entry must sit at the same offset as the original's. 0x14051EEA0 (three entries; first
+  parked by Esk because the matcher stopped at the root entry, which was a tool bug, fixed).
+- **C++ exception handling** is not used by game code; the ~500 functions with a C++ handler are third-party
+  libraries and a few Storm functions. The brief says so; park them.
+- **Bit tests**: `(GetKeyState(k) & 0x8000) != 0` gives `shr eax,15; and eax,1` with no extension of the 16-bit
+  result; `>> 15` forms add a `movzx`. 0x14120A100.
+- **Frame too large in a long loader (DATATBLS_*)**: when the original reuses the same stack slots for every table's
+  rows vector, result and callback, give the inline expansions two shared POD vectors and one shared callback declared
+  at the top of the function (no constructors; clear them with a forceinline helper), and call out-of-line loaders
+  through an explicit hidden result pointer. Per-table locals or by-value returns each got their own slot (0x60 too
+  big). 0x14030D600 (parked on scheduling only).
+- **Stack slots of switch-case temporaries**: MSVC gives temporaries (and case-scoped locals) of different cases one
+  shared slot, and then tail-merges the cases. When the original gives every case's argument its own slot (and its own
+  call), declare one named local per case at the top of the enclosing block, fill it in its case, and pass it.
+  0x141530100 (ladder row, parked on SIB order only). In the same function a 16-byte view passed by pointer is
+  built in place only when it is a constructor-made temporary bound to a `const&` helper parameter; a by-value
+  helper parameter adds a movaps copy.
+- **Noreturn callees**: declare them `[[noreturn]] void f(...);   // 0x...`. With `__declspec(noreturn)` in front,
+  match.py does not see the trailing marker. The std length/position errors (`std::_Xlength_error` 0x1412ACD8C,
+  `std::_Xout_of_range` 0x1412ACDB0) match as `void f() { X("vector too long"); }` (0x1401D5020, 0x14125B130).
+- **A leaf's listed size can stop at its first ret**: `test rcx,rcx; jne +8; xor eax,eax; ret` is the head of one
+  function whose body follows (0x1402EFD00). Disassemble past the listed size before writing it.
+- **`call X; nop; add rsp,0x28; ret` with no argument set up** (0x14114FF40, parked): every C++ shape compiles to a
+  tail `jmp` under the fixed flags, so these are likely compiler-generated thunks; park them.
+- **Dear ImGui small functions**: copy imgui's own source (MIT) and give `ImVec2`/`ImRect` their real constexpr
+  constructors (`ImRect(x1,y1,x2,y2) : Min(x1,y1), Max(x2,y2)`); member-wise assignment instead changes the float
+  register allocation. ImGuiWindow::MenuBarRect 0x140CD7220, CalcTypematicRepeatAmount 0x140CE6880.
+- **Dynamic initializers** of a global from one call (`g = f();`) match as a plain function storing the global
+  (0x14003E5A0); say in a comment that it stands for the compiler's `??__E` symbol.
+- **An out-parameter local in rcx's home slot** (`lea rcx,[rsp+0x30]; call; mov rax,[rsp+0x30]`) means the function has
+  no parameters (QueryPerformanceCounter 0x140A575F0, GetSystemTimeAsFileTime 0x141A60030); with one parameter the
+  local lands in rdx's home (+0x38), two parameters put it at +0x40 (0x141079AA0).
+  A parameter that is dead by the time the local is needed gives up its home too: `p->pSource->Get(&v)` puts `v`
+  in rcx's home with one parameter (0x1410EA810).
+  When the parameter is only dereferenced into the call's first argument (`SetFilePointerEx(*phFile, 0, &n, 1)`), load
+  it into a named local first; written inline the out-local stays in rdx's home (0x14122B8E0).
+  With all four register parameters (even unused) there is no free home slot and the local goes into the frame
+  (`sub rsp,0x38; lea rcx,[rsp+0x20]`): the debug-break checks 0x1410C9B80 and 0x14141CD20 take four unused
+  parameters. A bigger local record does not do it: an address-taken struct draws a /GS cookie.
+- **`mov word ptr [rax+O], 0` with an immediate** is two adjacent byte stores merged (`p->bA = false; p->bB = false;`):
+  a 16-bit field set to 0 compiles to `xor ecx,ecx; mov [rax+O],cx` instead (0x1400A4400). For `cond ? g : 0` done
+  with `cmove`, load the global into a local after the call and zero it in an `if` (0x1400B0520).
+- **Compiler-made functions with no source line** (a scalar deleting destructor `test dl,1; je; mov edx,N; call
+  operator delete; mov rax,rbx`, an atexit destructor that deletes a global lock) are written as plain functions
+  with the same body and a comment saying what they stand for, like the dynamic initializers (0x14007B220,
+  0x141C7D180).
+- **A by-value result read back through rax** (`lea rdx,[rsp+0x20]; call; mov rcx,[rax+8]; add rcx,[rax]`) is an
+  explicit out-pointer call whose return value is used (`T t; T* p = Get(&t); return p->a + p->b;`); a real
+  by-value return reads the local instead (0x14126DA90).
+- **A large address-taken local with no /GS cookie** is a class with a user-provided constructor (even an empty
+  inline one) and no array members: a plain struct or array there draws the cookie (0x140B81020).
+- **A code address passed as an argument that is `mov rax,[rcx]; jmp [rax+N]`** is a vcall thunk: pass a pointer
+  to the virtual member (`&Iface::VirtualK`, slot K = N/8); match.py follows the compiler's `??_9` thunk to that
+  address (0x141A09260).
+- **A 16-byte copy stored with `movups` to the frame and passed by address** is a named local copy of a class
+  with a user constructor (`T t = p->tValue; F(&t, ...)`): a plain struct draws a /GS cookie and a by-value
+  argument stores with `movaps` (0x1407CA6A0, 0x140EAE9E0).
+- **A 32-bit value compared as 64 bits** (`mov edx,eax; mov eax,[rbx+8]; cmp rdx,rax`): a cast in the compare folds back to `cmp eax,[mem]`; a named `unsigned long long` local for the 32-bit result keeps the widening (0x141B515F0).
+- **Register choice for a byte result is not a source lever we found**: `setne dl; add dl,0x77` versus our `al` resisted ternary, bool and char locals and an inline setter (0x141706940, parked). Likewise `__stosd` with an `int` value gives `mov eax,edx`, not the original's `movsxd rax,edx` (0x14163BDF0, parked).
+- **A zeroed 16-byte local as `xor eax,eax` + two qword stores** (not `xorps` + `movdqu`): make the second member an integer, not a pointer (`void* pFirst; unsigned long long nSecond;` with a ctor zeroing both). Two pointers, or `= {}`, are merged into one SSE store (0x140C32CC0 and its siblings).
+- **`X(f(), 0)` as a tail call whose original sets the constant first** (`xor edx,edx; mov rcx,rax`): name the call result in a local first (0x140677310).
+- **A pointer walk over a global table that ends with `jl`** (signed) is an `int` index loop the compiler strength-reduced; a pointer loop gives `jb` (0x14011DFF0). `cmp ecx,[rax]` (3B) rather than `cmp [rax],ecx` (39) wants the parameter on the left of `==`.
+- **A by-value local initialised from a 16-byte aligned constant** (`movaps xmm0,[rip+K]; movups [rsp+0x20],xmm0`) is a literal built in place (`ImVec4 c(1.0f, 0.0f, 0.0f, 1.0f)` with an inline ctor); copying from an extern constant gives `movups` (0x140037D20).
+- **Thread-locals**: a zero-initialised `__declspec(thread)` definition with `_tls_index` marked compiles to the original's shape, but match.py rejects SECREL relocations (0x14123D4B0, parked); an extern thread_local adds a TLS init guard.
+- **A global flag read with `mov eax,[g]; test eax,eax`** instead of `cmp dword [g],0` is a volatile/atomic read; plain `int` folds to `cmp` (0x1409FC2B0, `volatile` standing in for a likely `std::atomic<int>`).
+- **Two zero stores sharing `xor eax,eax` are not always in source order**: two pointers came out reversed (`p->a = 0; p->b8 = 0;` gave `[rbx+8]` first, 0x1412120B0), a pointer and an int kept source order (0x141124060). Try both orders.
+- **`if (!X(p)) return false; return Y(p);`** with a bool Y gives the bare early `ret` (al is already 0) and Y as a tail jump; a void body with the call inside the `if` lays the tail call out first (0x140AB3800).
+- **Argument register order after a call** (`lea rdx,[tbl]; mov rcx,rax; movzx edx,[rbx+rdx]`): name both the call result and the table byte as locals, in that order, then call; any inline form hoists the table address or loads into rcx (0x1400DCB30).
+- **`xor edx,edx; test; sete dl`** before a call means the callee's parameter is `int`, not `bool`: a `bool` parameter drops the `xor` (0x140119E90).
+- **A bit-test membership check** (`cmp eax,0xb; ja; mov ecx,0xb20; bt ecx,eax`) comes from `n == 5 || n == 8 || n == 9 || n == 11`; a `switch` with those cases gives a chain of `sub`/`je` (0x1408A7000).
+- **`mov rax,rcx; mov edx,K; add rcx,K-B; test rax,rax; cmove rcx,rdx`** is a downcast from a base at offset B to the derived object, then the address of the derived member at K: `&static_cast<Derived*>(pBase)->tMember` with the base second in the derived's base list (0x1415C3B00, B=0x38, K=0x1E0). An explicit `p ? p + (K-B) : (char*)K` branches.
+- **An address-taken value and still a tail call afterwards** (`mov [rsp+0x38],eax; lea rdx,[rsp+0x38]; call; ...; jmp next`): it is a temporary passed to a `const T&` parameter, built with a converting ctor (`Key(p->n14)`), so its lifetime ends before the last call. A named local keeps the frame alive and the last call becomes `call` + `ret`; `(int)p->n` binds the member directly (0x140AFB460).
+- **`{ &gTable, 1 }` built on the stack and passed by address** is a one-element span or initializer list: a pointer and an `int` count (0x140B7D450).
+- **A tail call through a register** (`mov rdx,[rax]; mov r8,[rdx+0x18]; mov rdx,rbx; jmp r8`) rather than `jmp [r8+0x18]`: load the slot into a named function-pointer local through an explicit vtable struct, then call it (0x141B08DE0). A plain virtual call, or the explicit struct called inline, gives the memory-indirect jump.
+- **A 16-byte literal local stored with `movaps`** (aligned) rather than `movups` is a 16-byte aligned type: `struct alignas(16) Color { Color(float, float, float, float); ... }` (0x1407F3890).
+- **An int-to-float bit cast with `movd xmm0,eax`** (no store and reload) is `_mm_cvtss_f32(_mm_castsi128_ps(_mm_cvtsi32_si128(n)))`; a union or `*(float*)&n` goes through the stack. With no system headers, declare `__m128`/`__m128i` as `union __declspec(intrin_type) __declspec(align(16))` and the three intrinsics `extern "C"` (0x140ACBBD0).
+- **A byte read from a home slot nothing stored to** (`movzx eax, byte ptr [rsp+0x40]` = rcx's home, then passed on the stack) is an empty tag object passed by value: `Callee(..., Tag())` with `struct Tag {};`. The compiler copies the uninitialised byte (0x141BC2570).
+- **A dead `mov eax,1` that also feeds a store** (`mov eax,1; mov word [g],ax`, the zero for other stores in rcx) means the function returns 1: `g16 = 1; ...; return 1;` (0x1404049A0).
+- **An assert closure byte stored from a register known to be zero** (`test rcx,rcx; jne ok; mov [rsp+0x30],cl`) is `bool b = pUnit != nullptr;` inside the null branch, not `false` (0x14034E390).
+- **A function that adds 0.5 and truncates** (`addsd xmm0,[__real@3fe0...]; cvttsd2si rax`) is
+  `(long long)(f() + 0.5)`; the constant needs no marker (0x14163A160).
+- **A value kept in r10/r11 across a call** (`mov r10,rcx; call X; mov rax,r10`): the compiler knew X leaves that
+  register alone, which a standalone unit cannot reproduce; park (0x140BF9DB0 family, 0x141064600).
+- **Store merging**: two adjacent zero ints become one 8-byte store from a zeroed register only in the order the
+  original wrote them (0x140382E30: n0, n8, nC, n4).
+- **Argument move order after a getter call** (`call Get; mov edx,ebx; mov rcx,rax; jmp Set`, edx before rcx):
+  keep the getter's result in a named local, `T* p = Get(); Set(p, n);`. Passing `Set(Get(), n)` directly
+  emits rcx first. 0x1413800A0, the settings setters 0x1400DC730 family, 0x14079B870.
+- Try ideas with `match.py <VA> --scratch`: the same compile and comparison, not logged as an attempt.
+
+## Asserts
+
+- Two asserts in one function work the same way: one `#line` before each. 0x1403741C0 (Items.cpp 455 and 462).
+
+- `D2_ASSERT(expr)` in `Source/Include/D2Assert.h` reproduces D2R's assert exactly: on failure it calls a per-site
+  lambda declared with `(...)`, which passes a static record `{file, line, "", "Assertion Failed"}` to the shared
+  reporter at 0x140075FF0 and returns whether to break. Recognise it in disassembly as
+  `mov byte [rsp+..], cl; lea rcx,[rsp+..]; call <lambda>; test al,al; je; int3`.
+- The record's file and line are the original `__FILE__` and `__LINE__`: the brief decodes them. Reproduce them with
+  `#line <line> "<file>"` right before the `D2_ASSERT`. Matched: 0x14048FF00 (SUnit.cpp 2520), 0x14034B440
+  (Units.cpp 2179).
+- The lambda and the record get their own addresses; `match.py` compares them automatically, and a verified match
+  turns the lambda green too.
+
+## Starting from Iblis-Codex
+
+- Iblis-Codex's sources are verified against 1.14d's bytes, so they carry the statement order, temporaries and
+  loop shapes the compiler was given; D2MOO's carry the meaning. Prefer Codex's body when the brief shows one.
+- Converting a body: Codex writes `D2_ASSERT(expr, line)` with the 1.14d line; here it is
+  `#line <D2R line> "<file>"` (from the brief's Asserts) then `D2_ASSERT(expr)`. D2R usually has more asserts than
+  1.14d: add the ones the brief lists. Drop `__stdcall`/`__fastcall`/`__thiscall`. Re-derive every struct offset
+  from the disassembly; Codex's headers are x86. Replace each Codex callee marker with the D2R address (the brief
+  lists the callees already paired).
+- `tools/codex_convert.py <VA>` does that conversion mechanically. It turns asserts into `#line` + `D2_ASSERT`,
+  adds the parameter null checks D2R added (read from the disassembly), and declares callees and globals with their
+  D2R addresses. It brings along same-file helpers D2R inlined, copies Codex's structs made x64 (pointers widen, the
+  memory pool is gone), and moves struct members to the offsets the disassembly shows. A draft that is not EQUAL
+  usually fails on something specific (a renamed callee, an argument D2R added such as the data-table flag), and
+  that is where to look.
+- What D2R changed in the classic code, as the converter now applies it:
+  - **No memory pools.** Pool parameters and the arguments passed to them are gone (`SKILLS_AllocSkillList(pGame->
+    pMemoryPool)` has no argument).
+  - **Two data-table sets.** D2R keeps a client set and a server set. Record getters take the set first:
+    `ITEMS_GetItemStatCostTxtRecord(nDataFlag, nStatId)` at 0x1402D9730 passes it on to the data-table getter
+    0x140300A90. The set comes from the unit, through 0x14034A0E0 (it reads unit +0x1BD), or from the game,
+    `D2GameStrc` +0x106. D2R reads the unit's set into a local first:
+    `const unsigned char nDataFlag = ...;`. Passing the call straight in as an argument swaps two instructions
+    (0x1402F48C0 and 0x1402F5020 matched only with the local).
+  - **Accessors.** Some unit members are read through functions, e.g. `UNITS_GetStatListEx(pUnit)` at 0x14034B870
+    where 1.14d read `pUnit->pStatListEx`.
+  - **Asserts on guards.** Where 1.14d had `if (!p) return 0;`, D2R often has `D2_ASSERT(p);` right before it. The
+    compiler folds the two into the shape the brief shows.
+- D2R removed the memory-pool pointer from most structs: with it gone, Codex's `D2UnitStrc` lands `pDynamicPath` at
+  +0x38, which is D2R's offset.
+- The pairing (`build/codex_pairs.json`, made by `tools/codex_pairs.py`) is automatic: string pairs are reliable;
+  call-graph pairs are usually right but check the callees before trusting one. Function order inside a file is
+  not kept between 1.14d and D2R, so neighbours are no evidence.
+
+## Starting from D2MOO
+
+- D2MOO's 1.14d-era source often matches D2R as is, once the struct offsets are made x64 (pointers are 8 bytes) and
+  the asserts get their `#line`. `UNITS_GetRoom` (0x14034B440) matched on the first compile from D2MOO's body.
+- `__stdcall` and `__fastcall` are ignored on x64; leave them out.
+
+## Functions D2RLoader changed
+
+- The image carries D2RLoader's changes (`build/loader_patches.json`, rebuilt by `tools/loader_patches.py`). Most
+  are D2RCore's "wide stats" (97 of the 103 entry hooks are `Wide*` functions), its string table
+  (`ResolveNamespacedStringKey` takes 1,217 redirected calls) and its Excel loader. Inline patches often widen a
+  byte field to a word (`cmp byte [..]` became `cmp word [..]` in a code cave).
+- `STATLIST_SetStatIfListIsValid` (0x1402F7C00): D2RLoader overwrote the first 10 bytes with a jump to
+  `SetWideListStat`. D2MOO's body with D2R's extra 16-bit argument compiled to `test rcx,rcx; je; movzx eax, word
+  [rsp+28h]`, exactly 10 bytes, and the remaining 11 matched; the `je` lands on the function's `ret` only if every
+  byte before it has the right length. Restored and verified.
+- In-place width patches (`prefix_nop`, suspected, 487 sites): D2RLoader overwrote a 16-bit operand-size prefix
+  `66` with `90`, widening a store or compare to 32 bits. 0x14051EDE0: Esk's source gave `66 89 5C 24 20`
+  (`mov word [rsp+20h], bx`), the image has `90 89 5C 24 20`; everything else equal. Found by shape (a lone nop
+  before a 32-bit operation, not at a loop-head alignment), so match.py accepts only exactly `66` there.
+- Leaf functions (no unwind entry) have estimated lengths in `build/functions.json`; the match decides. `match.py`
+  checks that the original has padding or another function right after your last byte.
+
+## What the parks so far have in common
+
+Fourteen parks, all from SkillWar.cpp (the Warlock), as of 2026-11-27. They fall into four groups:
+
+- **Register allocation and statement order** (most of them: 0x14051E310, 0x14051FDA0, 0x140521750, 0x1405227B0,
+  0x140522E70 and others). The function's size matches or is within a few bytes, and a few bytes differ in which
+  register holds what, or which of two loads comes first. Levers that have worked elsewhere: the order of
+  independent statements, a temporary that dies before a call rather than after, `int` versus `unsigned` on the
+  value that differs, and early return versus `if/else`.
+- **Callables and type erasure** (0x14051EF90, 0x140522530 and the pet-registration ones). D2R's Warlock code passes
+  lambdas through a small type-erased callable. The capture order, whether the empty state is elided and where the
+  callable lives on the stack all change the bytes. Write the capture list in the order the stack slots fill.
+- **Stack slots swapped** (two argument records in opposite slots): declaration order of the locals decides it.
+- **"Matcher stops at the first unwind range"**: outdated. `match.py` follows chained unwind entries now.
+  0x14051E380 (297 vs 292 bytes) and 0x14051E830 (458 vs 464) show their real differences today.
+
+## D2R-only code (the new content), first batch
+
+What came up while matching the loot filter, pets, the advanced stash, Terror Zones and the client-side Warlock
+(2026-11-28):
+
+- **`D2_VERIFY(expr, ret)`** (in D2Assert.h) is D2R's assert-and-return. Its record says "Verification Failed", and
+  the function returns `ret` when the check fails (0x1401BF7C0).
+- **blz's message assert** (`package_cache\blz\...\array.h`) uses a capturing lambda. The lambda passes the values
+  by reference to a reporter, 0x140075BF0, that takes the record and the values. Put the `#line` on the record's own
+  line inside the lambda, or `__LINE__` comes out a few lines late (0x1405D2480, 0x1405D2440).
+- **A result returned by value and thrown away** (a signal's `Emit`, a set's `Insert`) shows as `lea rdx, [rsp+N]`
+  before the call. Give the result type pointer members, not a `char` array: an array gets a /GS cookie the original
+  doesn't have.
+- **/GS:** a local struct made only of `int`s whose address is taken gets a cookie too (0x1404FEB00, 0x1402B4F40).
+  With a pointer member it doesn't. A lambda closure doesn't either, but then the compiler may reorder the stores.
+- **A parameter passed on by reference** is stored to its home slot (`mov [rsp+0x10], edx`) and that slot's address
+  is passed. Declaring the callee with `const int&` gives exactly that.
+- **No system headers** in the build. For `va_list`, declare `typedef char* va_list;` and the compiler's
+  `__va_start` yourself (0x1403591E0).
+- **A struct handed to a call and then a tail call:** a named local blocks the tail call while it is alive. Scope it
+  in braces, or pass a temporary by `const&` (0x1402B6750).
+- **The logger** 0x14123B050 is variadic: `(channel, level, file, line, format, ...)`.
+- **Briefs used to cut instructions at 36 characters,** which turned `0xffffffff` into `0xffffff`. Fixed; if a
+  constant looks one byte short in an old brief, regenerate the brief.
+- **Register-only misses** (three parks): the same code with two callee-saved registers swapped. Declaration order,
+  early returns and member functions didn't move them. Treat these as open questions, not as solved.
+- Two inlined helpers that end in the same log call share one tail, and MSVC puts it in the block laid out last.
+  When the original keeps it in the first block, calling the helpers does not reproduce it. Write both bodies out in
+  the caller, with the shared argument read into a local first (0x1401BEFE0).
+- Two copies from the same string, under a compare (the source may lie inside the buffer), are a `memmove` and a
+  `memcpy`. Both resolve to 0x1412D3660, but `memmove` needs a marker. Put the `if (nLength)` inside each branch:
+  with it outside, MSVC hoists the destination add into one `lea`. An inlined `strlen` behind `if (*sz) ... else 0`
+  is the `or rbx,-1` loop with a `jmp` over `xor ebx,ebx` (0x1401E8B50).
+- A data-table getter declared with an `int` argument makes the caller zero-extend a byte it already holds. Declare
+  0x140300A90 as taking `unsigned char` (0x1405013F0).
+- Fog's NarrowCast, written as `template <typename T> inline T NarrowCast(unsigned long long)`, matches every
+  pet-type count check so far (0x1404FF0E0, 0x1405013F0). match.py notes its out-of-line copy as not compared.
+  With two parameters, `template <T, U> T NarrowCast(U)` checking `(U)r == v && (r < T()) == (v < U())`: a signed
+  source keeps the sign compare, an unsigned one (`mov ecx,ebx; cmp rcx,rbx` alone) needs the running id declared
+  `unsigned long long` (0x14040CD10 signed, 0x14040C840 unsigned).
+- A bc vector push with the aliasing check (the value may be in the buffer) matched once the vector's address was
+  taken into a local before the call that makes the value (0x14059C890).
+- A message assert (`D2_ASSERT_MSG`, reporter 0x140078E50) shows as a second `lea rdx` in the lambda. If our
+  lambda is shorter than the original, look for that (0x1402CE910).
+- The loot filter's int hash sets hash with MurmurHash3's fmix64. For an unsigned key, the first xor-shift folds
+  away. Register choice around these sets is still open (parks 0x1401C09F0, 0x1401C0920).
+- When the original sets up a call's stack arguments separately in each branch and then jumps to a shared call,
+  the source made the call in each branch (two `return f(...)`). MSVC merged only the tail (0x1402B5F40).
+- An inline-buffer string on the stack (bc's 0x100-byte small buffer) without a /GS cookie: write the buffer as
+  `void* aBuffer[0x20]`. A char or integer array gets a cookie. Scope the string in braces so the function's last
+  call can be a tail call (0x14026DA60).
+- A function that seems to take no arguments, but whose assert closure byte sits in rdx's home slot: give it an
+  unused first parameter. Its home slot moves the closure (0x14026DA60).
+- Argument evaluation order: to get `mov r8d, 1; mov edx, ebx; mov ecx, eax` before a tail call, compute both
+  values into named locals first (0x14026DA60). To call 0x1403C4860 before the skill calc it is added to, split
+  `a + b` into two statements (0x1402B6300).
+- A "Verification Failed" record whose failure path goes on with a null value instead of returning: the verify sits
+  in a small inline helper, as `D2_VERIFY(p, nullptr)`, and the helper's null is what the caller sees (0x1402CF680).
+- A closure that captures a pointer by reference shows as one more dereference (`mov rax,[rcx+0x10]; mov r14,[rax]`).
+  Declare that member one pointer level deeper. The order the captures are read in decides their registers
+  (0x1405D2170).
+- PlayerPets' per-type loops (`for (type = 1; type < NarrowCast<int>(count); ++type)`) match as soon as each data
+  set read sits where the original reads it: once into a local, or fresh on every pass (0x1404FF3B0, 0x1404FF2D0,
+  0x1404FF000, 0x1404FF990).
+- Tie-break comparators whose `setb` is shared: nest the equal cases (`if (a == b) { if (c == d) return k1 < k2;
+  return c < d; } return a < b;`) rather than chaining `!=` tests (0x14151E5F0).
+- A message assert whose lambda captures by reference and passes a value to the reporter 0x14013F820: a `[&](...)`
+  lambda calling `D2_ReportAssertMessageArgs(&site, msg, value)`, with `#msg` in the record (0x1413B01A0). Its
+  capture's constructor shows in match.py as an uncompared body.
+- An inlined callee's `bool` result variable (`bool bResult = false; ... bResult = true; return bResult;`) shows as a
+  byte register set to 1 on success. It also brings back a dead store the destructor makes (0x1401C0E00).
+- When the original's argument copy sits 8 bytes lower than ours, the source built it as a named local struct
+  passed by pointer. A temporary passed by value is aligned to 16 (0x1401C0E00).
+- When a load and a store are in the wrong order around a flag test, writing the store into both branches can put
+  them back in the original's order (0x1405D2710).
+- A call to a shared header lambda (blz's vector.h:421 reserve check at 0x1402FD9F0) can't be declared as an
+  outside function: the compiler then can't see that the lambda keeps no pointer to the count, and re-reads the count
+  from memory. Write the lambda in source (`[&n, this](...)`, in the capture order the closure fills).
+  match.py compares it at the shared address, and the count stays in a register (0x14059A210).
+- blz's max is `b >= a ? b : a`. The other spellings swap the cmp or the operands of the bit-field store's xor
+  (0x14059A210).
+- A switch's case blocks are laid out in source order, not value order. Order the cases as the original's blocks
+  run, and the jump table follows (0x1405D5AE0).
+- A function that computes a value, then calls two setters with `value == 0`: the value came from an inline helper
+  with early returns, and its shared `return 1` sits at the helper's end (0x14013B0C0).
+- To free several arrays in a row, each behind a call to 0x140A20BB0: the helper takes the array by `const&` and reads
+  it once, after the call. By value, the read moves before the call; read twice, it repeats after the next call
+  (0x1404FEEC0).
+- `movsx eax, word; sub eax, K; je; cmp eax, 1; jne` is a two-case `switch` on a short. A field loaded into a
+  register and then compared (`mov eax, [rax+0xC]; cmp eax, 1`) is a one-case switch (0x14013AF70, 0x1413B1100).
+- blz vector push_back out of line (0x1405D2E00): the reserve is inlined (`__forceinline` on the 0x14059A210
+  source), the destination is taken before the in-place test, and the file's own copy of the vector.h:421 lambda
+  sits at its own address.
+- A "Verification Failed" whose failure path goes on to other work, without returning: the verify sits in an
+  inline `bool` helper (`D2_VERIFY(cond, false); return true;`), and the caller branches on its result (0x140500FB0).
+- When an inline accessor's flag test shows as `and eax, [mask]; je` instead of `test`, the accessor returns the
+  masked int, not a bool (0x140500FB0).
+- A call's result passed as the last argument is loaded last; when the original loads it after the other arguments
+  (`mov rdx, ...` before `mov r8, rax`), put the result in a named local first (0x14030E480).
+- Storm's x64 SStrPrintf: assert both pointers, `va_start`, call InternalVPrintf, `va_end` (the `mov [rsp+..], 0`),
+  then assert the size_t result is `<= 0x7FFFFFFF` before returning it as int (0x14123E050).
+- D2R's waypoint helpers assert an out-of-range field and then return early: `if (wField >= 112) { D2_ASSERT(wField
+  < 112); return ...; }` (0x1403D6930, 0x1403D6890).
+- D2R's quest active filters take the NPC id as a short (`cmp dx, ax`); Codex's int gives `cmp edx, imm` (0x1405D8E60).
+- A medium-confidence Codex pairing can be the wrong function: 0x140349890 paired with UNITS_GetClientCoords by assert line but is D2MOO's UNITS_GetCollisionMask. Check the body's shape before adapting.
+- D2R's CRT is the UCRT: `_vsnprintf` and `vsprintf` are inline wrappers that call `__local_stdio_printf_options`
+  (0x140083930) and `__stdio_common_vsprintf` (0x1412DE650) with options `| 1`, returning `r < 0 ? -1 : r`. Write
+  the wrapper as `__forceinline`; plain `inline` leaves one call out of line (0x14123D8F0).
+- An intrinsic `strlen` (declared `extern "C"`, no header) gives the `rax = -1; inc; cmp byte` loop (0x1409E8060).
+- Two branches that both clear the same field: write the clear once after the if/else. Two copies make the compiler share a zero register; the original stores the known-null pointer in one branch and an immediate in the other (0x14038F1A0).
+- An index clamp `[0, count - 1]` matches with the upper bound computed first: `nMax = count - 1; n = i > 0 ? i : 0;
+  n = n < nMax ? n : nMax;` (or a `Clamp` helper in that order). Computing the bound second costs `cdqe` for
+  `movsxd` (0x140373000).
+- Several medium-confidence Codex pairings in Items.cpp, Dungeon.cpp and Units.cpp name the wrong function: 0x1402EF8B0
+  is D2MOO's DUNGEON_FindActSpawnLocationEx, with a message assert ("Unable to find spawn location for act start").
+- A 16-byte all-int struct local (a rect) draws a /GS cookie; the original had none. Returned by value from a member
+  (`this` in rcx, the hidden return in rdx) and given a constructor, it gets no cookie, and the two int out-params
+  land in the unused home slots as the original has them (0x140901300).
+- A global the original loads once into a saved register for two calls: read it into a local at that point
+  (0x140901300).
+- An early return that the original keeps apart (its own `xor al; jmp`), with a callee-saved register saved only after
+  it (shrink-wrapped into a home slot), means the rest of the body is an inline helper: `if (!check) return false;
+  return Helper(...);`. Written flat, every `return false` merges and the register is pushed in the prologue
+  (0x1403470B0). Locals read from a struct load in declaration order.
+- A by-reference argument the original builds in the caller's own home slot (rcx home, `[rsp+0x30]` after
+  `push; sub 0x20`) is a temporary: pass `T()` to a `const T&` parameter, with a constructor that sets only the
+  fields the original stores. A named local lands in a different home slot (0x1405DA1C0, an empty optional flag).
+- D2R's stat arrays are vectors. Erasing one element is an inline helper that takes the element pointer, recomputes
+  its index, memcpy's the tail down (`(end - next) * sizeof` gives the `and ~7`), drops the count, and returns the
+  position. Without the unused return value the registers come out permuted, with a callee-saved register pushed but
+  never used (0x1402F3030). A vector insert that opens a gap returns a 24-byte result by hidden pointer
+  (0x1402F9BB0).
+- A loop over a fixed-size list array that the original walks with a pointer and a 32-bit counter
+  (`add rsi, 8; inc ebp; cmp ebp, 0x80`): write `for (int i = 0; i < 128; ++ppList, ++i)`, pointer first. An index
+  `ppList[i]` widens the counter to 64 bits (0x140490DE0, SUNIT_IterateUnitsOfType, which D2R also runs for missiles
+  at list 4).
+- A blz::vector indexed after a NarrowCast range check: bind `auto& v = pTables->vec;` before `v[n]` so the vector
+  pointer gets its own saved register (0x14032C4A0).
+- An allocation through FOG_GetAllocator's vtable compiles as the original's (mov rcx,[rax]; mov r9,[rcx+8]; mov rcx,rax; call r9) with the function loaded into a local first: `auto pfAlloc = pAllocator->pVTable->pfAlloc; pfAlloc(pAllocator, n, 16)` (0x1405D2E00, 0x1405D2260).
+- **Locals in source order decide argument setup.** At 0x140217B90 the class id and the data set were each read
+  into a named local (`const int nClassId = ...; const unsigned char nDataSet = ...;`) before the getter call;
+  only that form put `mov edx, ebx` ahead of `movzx ecx, al`.
+- **A tail call after a call that takes locals' addresses:** put the locals in their own `{ }` scope that ends before
+  the tail call (0x1401B50F0); while they are in scope MSVC will not turn the last call into a `jmp`.
+- **Argument order through a named local:** at 0x1401AE780 `pOwner` read into a local first put `r8` (the target)
+  ahead of `rdx` (the owner).
+- **Clamps written with std::min/std::max:** `Min(3, Max(1, v))` (Max as `(a < b) ? b : a`, Min as `(b < a) ? b : a`)
+  gave `ecx=1; cmp; cmovg; eax=3; cmp; cmovl` at 0x140571700; the other argument orders swap registers or add a byte.
+- **A push_back that returns the new element:** when the original computes `lea rax, [data + size*4]` and stores the
+  value through it after the grow, the function returns `T&` (rax is the element), as at 0x14051D630.
+- **A short field compared before conversion:** `test ax, ax; jle` on a `movsx` from a short means the source tested
+  the short itself (`const short n = rec->w[i]; if (n > 0)`), 0x14045DF50.
+- **An inlined copy of a verified function:** to reproduce an inlined call of a function verified elsewhere (here
+  STATLIST_UnitGetStatValue inside STATLIST_SetUnitStat, 0x1402F7D10), copy its source as a `static __forceinline`
+  helper with another name; defining the real one in the unit would duplicate its definition in the tree.
+- **Position reads with the switch on the unit type:** at 0x1402AF700 the Y read (written first) took
+  `switch (static_cast<int>(pTarget->dwUnitType))` and the X read `switch (pTarget->dwUnitType)` with `int nX = 0`;
+  the cast decides which register holds the type. A path read into a local before PATH_FacePoint put the argument
+  moves in the original order.
+- **Two calls into one stat-list allocation:** `STATLIST_AllocStatList(nFlags, dwTimeout, nUnitType, nUnitGUID)`
+  (no memory pool); the unit type read into a local first gives the original `mov r9d, ebx; mov r8d, eax`
+  (0x140213000, 0x14055EC60).
+- **Locals spilled as a block (three ints stored together before a range test):** an immediately invoked lambda
+  with an explicit capture list, in the order the original stores them (`[pUnit, nY, nX, nRange]() -> bool {...}()`),
+  reproduced the copies at 0x140521EC0 (Death Mark); `[=]` captured them in another order.
+- **`test eax, eax; je; cmp eax, 1; jne` for "player or monster":** `type == 0 || type == 1` compiles to an
+  unsigned `ja`; a `switch` with `case 0: case 1: return true;` in a `__forceinline` helper keeps the two
+  compares (0x140521EC0).
+- **A target that is cleared when it fails the checks, and a null target that skips the clear:**
+  `if (pTarget && (!ok1 || !ok2)) pTarget = nullptr;` then `if (pTarget) {...} else id = -1;` (0x140521EC0).
+- **`if (call(...)) result = 1;` repeated in both arms of an if/else:** when each branch of the original tests its
+  own call's result (one `cmovne`, one `je`), write the test in each branch, not once after (0x140216D20, parked on
+  register allocation).
+- **The ApplyRatio helper with a constant divisor:** at 0x1402B49F0 the first branch is `divisor > value >> 4`
+  (64-bit multiply first); the verified 0x14051EAD0 form (`<=` first) inverts the jump.
+- **CmnAccess record accessors (lines 154, 169, 990) are real D2_ASSERTs:** write
+  `D2_ASSERT(n >= 0 && n < pTables->tVec.size()); if (...) return nullptr; return &pTables->tVec[n];` with a
+  `BlzVector<Row>::operator[]` whose index check is the `[&n, this]` lambda of line 459 (0x1402B49F0, parked on
+  register allocation). MonStats -> MonStats2 is one inline accessor: the MonStats row is not null-tested.
+- **A dead `mov r8, rax` after a call:** the value is the third argument of a later call that needs no `mov r8`
+  because the register still holds it; at 0x140501830 the closing call was `sub_140501AC0(pGame, pPlayer, pEntry)`,
+  not two arguments (check the callee's prologue for an r8 read).
+- **`n = a + b; if (n < 0) n = 0` as `lea; test; cmovs`:** write `Max(a + b, 0)` with `Max(a, b) = (b > a) ? b : a`;
+  the same helper as `Max(pGroup->nMax, pEntry->nMax)` gave `mov eax, [group]; cmp ecx, eax; cmovg` (0x140501BC0).
+- **CmnAccess position accessors as inline functions:** in an argument list `dist(GetX(a), GetY(a), GetX(b), GetY(b))`
+  (evaluated right to left) the Y accessor switches on `static_cast<int>(type)`, the X accessor on the plain type, to
+  match the scratch registers (0x140501920).
+- **Heap build / sift loops (bc sort):** the child-equals-bottom block indexes through the child
+  (`first[hole] = first[child - 1]; hole = child - 1`), the push loop tests `hole > top` and steps the parent from the
+  parent (`idx = (idx - 1) / 2`), and the sift's child variable is reused for the push (0x1405D2040).
+- **D2UI input actions compared by hash:** an InputMessage carries its action as a second D2UiMessage at +0x88;
+  the original compares `nHash` against compile-time FNV-1a constants. A `D2UiMessage("...")` temporary is not
+  folded here; a `constexpr` hash of the action name is (0x1401E71C0: 'RightMouseButtonDown',
+  'LeftMouseButtonDown'). Unknown 64-bit constants next to a message: hash every string of the image.
+- **A scope guard whose destructor calls a verified function:** give the guard struct an inline destructor that
+  calls the marked function (`~AiPetCallbackContext() { sub_1405D2170_ApplyTarget(this); }`); the guard then runs
+  on every return, before the earlier locals' destructors (0x1405D2F70).
+- **Arguments read into locals before a call that computes another argument:** when the original loads struct
+  fields into callee-saved registers before a call in the argument list (0x1404FFF00, the 0x81 packet), read them
+  into named locals before the statement; written in the argument list, MSVC stores them straight to the stack.
+- **A char array in a local struct turns on /GS:** pad a stack struct without `unsigned char pad[n]` at its end
+  (alignment pads it), or the function gains a security cookie (0x1405D5680).
+
+### D2UI widget casts (hireables panel, 0x1401E78B0)
+- The D2UI "cast to widget type" pattern (static type getter such as 0x140859070 / 0x14086D960 / 0x1402AC560, then
+  walk virtual +0x58's node and its +0x10 parent chain) matches as a template inline with the body nested under
+  `if (pWidget) { ... }` and a single `return nullptr;` at the end. The early-return form (`if (!pWidget) return
+  nullptr;`) and a result-variable form change register allocation across the whole function (37-136 diff lines).
+- `if (!pPet) return false;` deep in the function matched only with the cast form above; the epilogue sharing
+  followed from it.
+- A frame-pointer prologue (`lea rbp, [rsp-0x68]`, cookie addressed from rbp) in a /GS function is a compiler
+  heuristic we have not reproduced yet (0x1401E8750 parked on it).
+
+### blz unordered_map operator[] inlined (0x14059C5E0)
+- The key is taken by value (a `const short&` parameter makes MSVC re-read it after the rehash call).
+- The murmur3 finalizer matches only when written inline in operator[] on one variable
+  (`nHash = (nHash ^ (nHash >> 33)) * C1; ... nHash = nHash ^ (nHash >> 33);`); the same steps in a
+  __forceinline helper schedule the second constant differently.
+- The node allocation reads the allocator's vtable slot into a local function pointer before the call.
+
+### /GS and local structs without arrays (0x14059A7F0)
+- A local struct passed by address turns on /GS even with only scalar members (all 64-bit and 32-bit ints); giving
+  it a pointer member (D2MonsterModeEvent's +0x10 pOwner) turns it off again. Match the original: when it has no
+  cookie, model the struct with its pointer fields as pointers.
+- The CmnAccess position accessors' D2_ASSERT(pUnit) folds away in the original when the unit was null-checked
+  earlier, but MSVC keeps it in our compile when the unit is a phi of two sources (`ai->pTarget` or a search);
+  `if (!t) t = Search(); if (!t) { ...; return; }` is the form that lays out like the original.
+
+### Small fixes from the Terror Zones / Heralds batch
+- A lone `// 0x<VA>` on the file's first line is read as the marker of the next definition (a typedef gets
+  "not defined in the object"): put text after the address on the header line.
+- `mov word ptr [mem], imm16` comes from two adjacent byte stores (`p.nId = 0x15; p.nSub = 1;`), not a 16-bit field
+  (that goes through eax). A `T t = {}` followed by a store to its first field shrinks the memset past it.
+- Clamp ternaries pick the cmov form: `r = r <= f ? f : r` gives `cmp r, f; cmovle r, f`; `f > r ? f : r` gives
+  `cmp f, r; cmovg`.
+- Declaration order of locals decides which value the allocator spills (0x1405CBA10: the order that matched
+  the frame was right level, left level, right rank, left rank).
+- A 12-byte result returned through rcx whose assert closure the original puts in r8's home (rbx/rsi saved at
+  `[rsp+8]`/`[rsp+0x10]`): written as a by-value return, the hidden pointer's home takes the closure and the saves
+  move one slot up. Take the result as an explicit first pointer parameter and return it (0x140090C70).
+- Coordinates read once before calls (`movzx esi, word [rcx+2]` kept across them): unsigned short locals, not int.
+  Int locals permute the registers and drop a zero-extension (0x140342670).
+- Placement new without a null check: declare it exactly as vcruntime does, `[[nodiscard]] inline void* __cdecl
+  operator new(size_t, void* _Where) noexcept { (void)_Size; return _Where; }` with `typedef unsigned long long
+  size_t`. A plain inline or non-noexcept declaration keeps a `test rdi, rdi` (park 0x1413AE800).
+- Zero-initialised locals whose stores the original splits at member boundaries (`mov dword [+0x1C]`, then an aligned
+  `movups [+0x20]`): MSVC merges NSDMI stores of neighbouring members of the same width. Two shorts at +0x1C before
+  an `int[6] = {}` at +0x20 kept them apart; an int there merged into one unaligned `movups` (0x14048FF40). A flat
+  struct of integers and an array keeps the /GS cookie; floats or long longs in it lose it.
+- The engine allocator's alloc entry (vtable +8 of 0x1412063C0's object) is called as `mov rcx,[rax]; mov r9,[rcx+8];
+  mov rcx,rax; call r9`: read the function pointer into a local first (`auto pfnAlloc = pAllocator->pVtbl->pAlloc;`).
+  A virtual call or a direct `pVtbl->pAlloc(...)` gives `call [r9+8]` (0x1413AE440, 0x1413B3300).
+- blz::vector growth: SOLVED as 0x14059A210 writes it: `Size nNewCapacity = n; if (nNewCapacity > nCapacity) { nGrowth =
+  nCapacity + nCapacity / 2; nNewCapacity = BlzMax(nNewCapacity, nGrowth); ... }` with `BlzMax(a, b) { return b >= a ? b : a; }`
+  by const reference. That fixes the capacity store's xor order too (0x1413AE440, 0x1413B3300 matched). Older notes:
+  write the new capacity as its own local, `nGrowth >= n ? nGrowth : n`. The other spellings of
+  that max (`nGrowth < n ? n : nGrowth`, `D2_Max(nGrowth, n)`, assigning back to n) keep n in its home slot (it is
+  captured by the size assert's lambda) and move the saves. push_back that returns the new element's reference gives
+  the `lea` of the slot before the value load. The capacity is a 63-bit bitfield with the not-owned flag on top; its
+  store still xors the other way round (2 bytes, parks 0x1413AE440, 0x1413B3300).
+- A u16 returned through an `int` function re-extends it (`movzx eax, cx`) where the original returns straight from
+  the load (`movzx eax, word ...; test ax, ax; jne`): make the return type `unsigned short` (0x140447070).
+- Two consecutive calls to the same data getter that the original makes with the data set zero-extended twice
+  (`movzx ebx, al` ... `movzx ecx, bl`): an `unsigned char` local plus the established `// iblis: differs` on
+  DATATBLS_GetMissilesTxtRecord's prototype, as 0x1401AE780 has it (0x1401BBEA0).
+- D2R's formula evaluators (0x1403B4A90 missiles, 0x1403B5160 skills) hand the expression VM (0x140A234B0) a context
+  object with a vtable: declare the class with its virtuals and define them in the unit with their own markers,
+  and the vtable is compared at its address like any other data (a one-entry vtable may sit right before another).
+  The context's members are stored in the order the source assigns them, so assign them in the original's store
+  order. The callback reads the context's fields into locals before the call; reading them in the argument list
+  reorders the loads.
+- Dear ImGui is linked (0x140CE7F00 is ImGui::End, GImGui at 0x1434F0E50, a version with a CurrentWindowStack of
+  window pointers). ImRect's constexpr constructor from ImVec4 gives the original's scalar ClipRect copy; plain
+  assignments in ImVec2's constructor make a temporary.
+- Argument order around a data getter: `movzx ecx, [data set]; mov r8d, N; mov edx, eax` (the class id last)
+  comes from putting UNITS_GetUnitClassId's result in a named local first (0x1405CD060). The same function's
+  `nMax ? nMax : 30` is `if (!nMax) nMax = 30;` (cmove), and `n >= 100 ? n - 100 : 0` must be `n < 100 ? 0 : n - 100`.
+- The client X/Y getters of CmnAccess.h (assert 1706, static path for types 2/4/5, else the dynamic path) as two
+  inline helpers each with the assert: the second assert folds away and the registers match (0x1401A9690).
+- A blz small vector (inline buffer, capacity `0x8000000000000000 | N`) of 32-byte nodes on the stack is 16-aligned:
+  `struct alignas(16)` gets the frame size and the cookie slot right (0x1413AFBE0).
+- A switch whose cases each test the same stack argument loads it per case: copy it into a local inside each case.
+  One copy before the switch keeps it in a register throughout (park 0x14035F010).
+- 0x140075FF0 is D2_ReportDetailedAssert (a jump to the reporter with an argument list holding gszEmptyAssertText).
+- `cmp cx, ax` with the constant in cx (a 16-bit class id test): a short local, compared as `0x92 == nClassId`
+  (0x14016BAE0, 0x14016BAA0).
+- D2UI widgets: the fitToParent asserts are D2_ASSERT_MSG with the message text; a rectangle returned by value
+  without a /GS cookie is a struct of two points with constructors, built as `D2UIRectStrc(0, 0, w, h)` (0x1408562A0).
+- A predicate copied as 8 then 16 bytes (instead of 16 then 8) has a user copy constructor; a std::sort-style entry
+  divides by the element size: check the magic and shift (0x14151D3F0).
+- blz::list: the end node is a two-pointer base node at the list's start, the size right after (+0x10); erase
+  asserts `p != &m_end` at list.h 987 (0x1401933D0).
+- blz::func_poly: the implementation pointer is tagged (bit 0: on the heap); its Impl() assert is func_poly.h 197;
+  freeing it reads the allocator's free entry into a local before Impl() is recomputed (0x141508940).
+- A property id passed as `struct { short nIndex; unsigned short nLayer; }` by value gives the original's
+  `shr eax,16; test ax,ax` and the 32-bit index test; an int parameter cast to short tests 16 bits (0x14036A630).
+- AI tactics wrappers around 0x1404A8A10: its seventh argument is an `unsigned char` flags byte (`n ? n : (unsigned
+  char)1` keeps the cmov), the eighth an unsigned short step count, the fifth and sixth a target point.
+- A function pointer called as `mov rax,[rcx]; ... call rax` comes from an inline operator() that reads it into a
+  local first (bc::sort's checked compare, 0x14151BEA0).
+- Overloaded tail calls through an argument list: put a call's result in a named local before the call that
+  takes it, when the original keeps it in rax while loading stack arguments into r10 (0x14041F770).
+- A function that ends `jmp memcpy` (0x1412D3660) returns void: returning memcpy's result makes MSVC keep the
+  destination in a callee-saved register and return it itself. Declare `memcpy` with `#pragma intrinsic(memcpy)`.
+  A pool-owned pointer swapped in before the old one is freed is a reset helper (`Reset(Alloc(...))`), so the old
+  value is read after the allocation (0x14084BBC0).
+- A candidate's first line must be `// 0x<VA>  <description>`: with nothing after the address, the marker parser
+  takes the next declaration as the target (REJECTED "memcpy is not defined").
+- A load the original makes after an unrelated store to the same object: take the member's address into a local
+  first (`D2ImageWidgetStrc* pImage = &pButton->tImage; pImage->SetFrame(...)`, 0x14086EEC0).
+- A blz::string built from a view and returned by value: the inline-buffer terminator is written through `pData[0]`,
+  not `aBuffer[0]`; take the view by reference (its loads stay after the stores) and hoist the loop end into a local
+  (0x1401BE900).
+- A detailed verify (`BC_VERIFY: ...`, "Verification Failed") is the D2DetailedAssertSite lambda with that title;
+  the empty rectangle after it is `D2UIRectStrc(0, 0, 0, 0)` with the point constructors (0x1408CE5E0).
+- A placement new declared `noexcept` adds a null test; declare it without (0x1400E56C0, parked).
+- PlrMsgCheats handlers are `int (game, player, const char* args)` returning 1. Patterns that matched as written:
+  `g = atoi(args)`, `g = atoi(args) != 0` (setne to memory), `if (args[0] == '1') f(1), return 1; if '0' f(0)...`,
+  a call result passed on after another call needs a named local (`pRoom = UNITS_GetRoom(...)`, `pClient = ...`)
+  to get the original's argument order (0x140411200, 0x140410910).
+- A short string literal copied into a local char array becomes a 4-byte immediate store (`"e4\n"` is 0xA3465,
+  0x140410820).
+- CmnAccess.h's monster-data accessor (asserts 290/297, or 312/319): `D2_ASSERT(pUnit && type == 1); if (pUnit &&
+  type == 1) { D2_ASSERT(pUnit->pMonsterData); return pUnit->pMonsterData; } return nullptr;`, and a field read
+  after it re-reads `pUnit->pMonsterData` (0x140417910).
+- A blz::list passed by value is destroyed by the callee: its inline destructor calling the list's clear
+  (0x140142230) becomes the tail call; copy the 8-byte element by value to get the single qword load (0x140417D00).
+- A blz::vector of owning pointers relocated (move each, destroy the old range, free unless inline): the range loops
+  as inline helpers taking (first, last), and `pData = nullptr` inside the free branch (0x140A1F800).
+- A branchy `x = 1; if (...) x = 0` byte store the compiler turns into cmov/sete could not be reproduced
+  (park 0x1404103B0); neither could ten nops with no D2RLoader patch listed (park 0x140410840).
+- A verification with a message (`BC_VERIFY: ...`, "Verification Failed", reporter 0x14013F820) uses the detailed
+  five-field site with the quoted message as the expression; the captured argument reaches the reporter as an
+  address (`mov r8, [rcx]` in the lambda): pass `&value` (0x140144520).
+- A value computed by a call between two inline bounds-checked array accesses needs its own local, or the second
+  index check moves before the call (0x140149DE0).
+- A loop over a blz::array whose bounds assert survives (`cmp rax, 8` kept): the counter is `unsigned int`, cast to
+  int for the index (`tSlots[(int)nSlot]`), so the compiler cannot prove it in range (0x14014A0E0).
+- A local initialised before an assert is set before it: move `int nMode = 15;` above the D2_ASSERT
+  (0x1404A7810).
+- rapidjson 1.1 accessors match as the library writes them (GenericValue::GetDouble with RAPIDJSON_ASSERT as
+  D2_ASSERT at document.h 1746/1751, GetFloat a cast) on a minimal Data/Flag/Number union (0x140149EA0).
+- A cheat's switch on a letter (jump table) keeps the case order of the code: write the cases in the order the
+  blocks appear, and the client in a named local before the call (0x14040F1C0).
+- A copy of a 16-byte id made right before a call that takes it by pointer is a separate `const` local
+  (`movdqa` to a second slot) (0x140412D80).
+- An out-parameter struct with a char array gets the /GS cookie the original has; a by-value return into a temporary
+  does not (0x1401C1E50 parked on one register choice).
+- rapidjson's HasMember: the iterator from FindMember in a named local before comparing with MemberEnd(), and the
+  const string reference's length (an intrinsic strlen) taken when it is stored, after the pointer (0x140A0DF30).
+- An "excluded types" loop skips unset (<= 0) entries while the "included types" loop stops at the first one;
+  `int j = 0;` declared before a pointer walk keeps the counter's xor ahead of the lea (0x1404189B0).
+- CmnAccess position accessors when Y is read first: Y's switch takes `static_cast<int>` and carries the
+  assert (line 1738 in TargetingController), X's assert folds away (0x140190D40).
+- A slot passed as `int` where a verified declaration says `unsigned char`: `lea r8d, [r9 + 1]` means a 32-bit
+  argument; keep int with an `iblis: differs` note (0x14018D5B0).
+- Two returned Vec2s by value: the original may reuse one home slot for both; copying the direction by value
+  (`const D2Vec2Strc tVector = *pDirection;`) gets the rotation's register order (park 0x14018AA80).
+- A member function returning a struct by value takes the hidden pointer in rdx (this in rcx); a free function in
+  rcx: check which register the original zero-initialises (0x14018BAD0).
+- CmnAccess's Skills.txt getter inlined (asserts at CmnAccess.h 1012 and vector.h 459): the 0x140097790 body works
+  as an inline helper when the record is taken through a vector reference (`const D2SkillsVector& skills =
+  dataTable->skills; return &skills[nSkill];`), which puts the lea before the index spill (0x14018B600, 0x14018B7A0).
+- A zeroed packet with a constructor `: nLength(0), nType(0), aData()` gives the original's word + byte stores and a
+  memset of the array only; an aggregate `{}` memsets the whole struct (0x14087EED0).
+- A byte array in a stack struct (even padding) adds a /GS cookie: pad with typed fields (0x1404A7BC0).
+- Read the code after an early `jne` before building the if: in 0x140412FA0 only the allocation sat inside it.
+- D2R's profiler scope (begin event 0xD with `rdtsc` and a static site record, end event 0xF when the context frame
+  is unchanged; context 0x1412A5A20, buffer 0x1412A5D30, flush 0x140078490) is an RAII struct with an inline
+  constructor and destructor. The context's enabled flag (+0x118) and frame (+0x120) must be `volatile`: the original
+  loads them (`movzx edx` / `mov rcx`) instead of folding them into a `cmp`. Write the constructor as `if (enabled)
+  { bActive = true; ... } else bActive = false;`, compare `ctx->nFrame == nFrame`, and declare `__rdtsc` with
+  `#pragma intrinsic` (no system headers). The site record `{ __FUNCSIG__, __FUNCTION__, file, line }` can be a
+  static with literals; match.py compares it (0x14018DB60).
+- A clamp whose upper bound (`min - 1 + size`) is computed before the `cmp value, min` branch takes its arguments by
+  const reference (`const unsigned& Clamp(const unsigned& v, const unsigned& lo, const unsigned& hi)`, written as
+  `v < lo ? lo : (v > hi ? hi : v)`); by value, MSVC sinks the bound into the else branch (0x14040D170).
+- A coordinate passed to a callee that may move it, and otherwise used straight from the globals: read it into int
+  locals, build the struct from them, and after the call reassign the locals from the struct (y first, as the
+  original reloads it). A struct read alone is reloaded from the stack on both paths (0x14040D170).
+- Cheat handlers that print one of two messages through a shared call: `if (!tok) { Print(usage); return 0; }`,
+  then `if (id != -1) { ...; return 1; }` and the error print last gives the original's layout and cross-jump
+  (0x140409990). Storm's SStrCopy (SStr.inl line 101) is an inline template on the buffer size: assert the source,
+  `strlen`, cap at N - 1, `memcpy`, terminate.
+- A switch on a letter (upper and lower case pairs) with a byte index table: the case blocks' order is the source
+  order, and a case that only keeps the default value can come last with no store (0x14040F430).
+- A bc hash map erase that returns the stepped iterator through a stack copy (movups/movsd into the hidden return):
+  return `End()` from a member function on the not-found path; a braced local there lets MSVC build both results in
+  place (park 0x1401C1AC0).
+- bc::function's default constructor (tagged pointer 1, then 0x20 bytes of inline storage zeroed as two `movdqu`
+  from two zeroed xmm registers) is an `int aStorage[8]` cleared by a `for` loop; `aStorage()`, memset, a char or
+  qword loop and a value-initialised storage struct give `movups` from one register. Its move constructor is
+  `nTaggedPointer(1) { MoveFrom(o); }` (0x14013FBB0, no self test), its move assignment tests `&o != this`; the
+  destructor destroys the implementation (vtable slot 0, argument 0) and frees heap storage with the allocator's
+  free read into a local first (0x14014AD80).
+- A packet whose id sits at +2 needs `#pragma pack(1)`; zero its tail with a member struct value-initialised in the
+  constructor (`: nHeader(0x27), tPayload() {}`) (0x1404A6B90).
+- A function whose only check is an assert-and-return laid out at the end (`test; je` to the assert, then the
+  epilogue) is `if (x) { body } else { D2_ASSERT(x); }` (0x1404A6B90).
+- A hand-rolled decimal parse (length and 10^length first, then digit by digit dividing the scale) that returns 0
+  on a bad digit, inside a handler whose result is a variable set to 1 at the end: keep `int bResult = 0` and an
+  `if (szArgs) { ... }` body so the zero register is shared (0x140410500).
+- **Two verifications that share one tail** (`test al, al / je exit / int3 / exit`, with the callee-saved registers
+  saved before the first check): store each verification lambda's result in one `bool bBreak` and test it once at the
+  end (`if (bBreak) __debugbreak();`); with the usual macro each failure keeps its own tail. The achievement
+  table's checks are message verifications ("Achievement table hasn't been registered. Cannot <Name>.", detailed
+  site with "BC_VERIFY: s_IsRegistered", reporter 0x140078E50), and an inlined SetProgress-style helper brings its
+  own (line 121) (0x1400A0BD0; register swap left in park 0x1400A1040).
+- A `!p ? 0 : f(p)` ternary lays out the call first (`test; jne call; xor; jmp`); `p ? f(p) : 0` puts the zero
+  first (0x140409810).
+- Inline seed rolls: D2MOO's `SEED_RollLimitedRandomNumber(pSeed, int nMax)` (`nMax > 0`, power-of-two mask else
+  `%`) keeps the limit in ecx; an unsigned version moves it to another register (park 0x1404A7650).
+- A cheat that needs a skill name and a level, each required: nest `if (name) { if (level) { ... success return 1;
+  error print; return 0; } } usage print; return 0;` to get the original's two separate print calls laid out at the
+  end (0x140409690).
+- A coordinate built in the player's home slot and passed by value (8 bytes, `mov r8, [rsp+..]`) with CmnAccess X/Y
+  computed in source order: both accessors switch on `static_cast<int>(type)` there; the client getter's result in a
+  named local gives the original's argument order (0x14040F2A0).
+- A helper inlined twice that sends a chat packet: when the original has one packet on the stack, declare the packet
+  (and the text buffer, here 0x80 bytes) once in the caller and pass it to the inline helper by reference (0x14040C050).
+- The controller manager's slot array (+0x1950, `lea rbp, [rcx+0x1950]` before the index call) and its skill
+  vector are taken by reference before indexing; a value read before a call that feeds the call after it needs a
+  named local (`nCalc = record->dwCalc84`, then the data set in its own local) (0x1401493A0).
+- A forced-inline per-field helper (`if (name[0]) { sprintf; if (!exists) log; }`) needs `__forceinline` to be
+  inlined four times; plain `inline` is called (0x140419130).
+- bc::function's heap tag read as `test byte ptr [mem], 1` with branches (not a cmov): put a 1-bit `bHeap` bit-field
+  in a union with the tagged pointer and test it; the destructor (force it inline) destroys the implementation,
+  frees heap storage and sets the tagged pointer back to 1. A vector reserve of such entries copies them
+  (`Function(const Function&) : nTaggedPointer(1) { CopyFrom(o); }`, 0x140140F40) and destroys the old range through
+  static (first, last) range helpers (0x14014D0A0).
+- Chronicle cheats' packet 0x87: the header and the next byte are two byte fields (an immediate word store), and the
+  fields are assigned after the unit id call in the original's store order (parks 0x140414D70, 0x140414BB0).
+- Two CmnAccess getters in a row (skills.txt record, then its skilldesc row): write each check as an early `continue`
+  rather than nested ifs; nested ifs gave a second index slot and a `jmp`/`xor eax,eax` merge (0x140418AA0).
+- A chat helper defined in the same unit with its own marker (0x140418EC0) is inlined by the compiler at its first
+  two call sites and called at the later ones, as the original does (0x140418460): define it, don't hand-inline it.
+- Owner-state text: `if (m == 3 || m == 5 || m == 6) copy(a) else copy(b)` gives `lea eax,[rdi-3]; test eax,~3;
+  cmp edi,4`; a switch gives a sub/je chain (park 0x14040ACB0, which is still off by registers).
+- STATLIST_SetUnitStat (0x1402F7D10) takes its layer as `unsigned short`: declared `int`, the caller sets up r9 and
+  the value in another order (0x1404653A0).
+- An item-format dispatch whose two branches call the same function folds into one call; write both branches anyway,
+  it is what gives the original's register order (0x14058A5A0, its twin 0x14058A5D0).
+- Codex quest callbacks: D2R keeps the quest's extra data inline at +0x20 of the quest object
+  (`&pQuestData->tQuestDataEx`), and some D2R item/missile/object release paths clear `pInventory` before freeing it
+  (`p = pUnit->pInventory; pUnit->pInventory = nullptr; if (p) free(p)`) (0x1405490F0, 0x14043DEC0, 0x1401C33A0).
+- A helper whose result is the first argument of a many-argument call: a named local for it gives the original's
+  argument setup order (0x140518620).
+- QUESTS_SpawnMonster (0x1405182E0): the original reads the position into locals (y, then x) before UNITS_GetRoom
+  and keeps the unit's room in its own local, then reloads the position for the spawn call after the room lookup.
+- Codex's `&pAiControl->pMapAi` on a possibly-null AI control returns the field offset (`xor eax,eax; mov eax,0x78`)
+  on the null path; keep the address-of on the getter's result (0x1404A5AF0, with 0x140417910's accessors).
+- A pointer the original asserts and then walks (`pGame->hParty`, a quest control) is a named local first: assert the
+  local, walk from it (0x140506ED0, 0x140514FD0, 0x1405181C0).
+- Open family, home-slot order: functions whose only residue is which caller home slot holds a saved register and
+  which hold the out-value locals of a call (parks 0x140102E20 and 0x1401A79F0). Declaration order, scope and types
+  have not moved it.
+- D2R's COLLISION_GetRoomBySubTileCoordinates (0x14038DFB0) and other room walkers take the adjacent-room count as
+  `int*` and loop with `i < (unsigned int)nNumRooms`.
+- A record passed to a call (D2MonsterModeEvent, a mode change) must hold no char arrays, or /GS adds a cookie: use
+  pointer and int padding fields (0x1405425E0).
+- `cond ? 0x10 : 0` vs `!cond ? 0 : 0x10` picks cmove vs cmovne; try both when only the cmov differs (0x1404926B0).
+- An item-drop / quest status chosen from a game flag: compute it into a local before the stores
+  (`const int n = type == 3 ? 8 : 9; flag = 1; status = n;`) to get the original's compare-before-store (0x1405A37C0).
+- A value read once through a pointer and passed after an intervening call (a seed, a path): a named local at the
+  original's read point fixes the load order (0x140442680's seed, 0x1405425E0's path).
+- STATLIST_SetUnitStat's layer: `unsigned short` in most callers, `int` in 0x1405839A0 (it moves r9's zeroing after
+  the clamp); try both.
+- A store to the quest's inline extra data through a local pointer, followed by a read of another field: read the
+  second field through `pQuestData->tQuestDataEx.` (not the local) when the original keeps the store first
+  (0x1405DF140); a local pointer for a store before a call fixes the opposite case (0x14054B750).
+- A class id feeding a data getter whose other argument is reloaded from a structure: name the class id first
+  (`const int nClassId = UNITS_GetUnitClassId(...)`) (0x1405A0550, 0x140194540).
+- A zeroed record built field by field (0x14012A7C0's event record) still comes out as movups stores; the original
+  stored each field. Open.
+- A client walk that reads the next client first compiles to the original's rotated loop only when written rotated:
+  `pNext = GetNext(pClient); while (true) { ...; pClient = pNext; if (!pClient) break; pNext = GetNext(pClient); }`;
+  an adjacent-room scan inside it is a pointer range with the end in a local and the room read before the compare
+  (0x140535C60).
+- A -1 GUID passed right after a zero skill id: declared `int`, the compiler derives it (`lea r8d,[rdx-1]`); the
+  original loads it (`mov r8d,-1`), which an `unsigned int` GUID parameter reproduces (0x1405CD650).
+- A D2Common function that calls UNITS_GetUnitType or UNITS_GetAnimData from Units.cpp gets them inlined: define
+  them in the unit with their own markers (0x14034B9D0, 0x140349480) rather than declaring them (0x140349CA0, park).
+- A packed packet zeroed by `= {}` and then given its header and id reproduces the original's qword/dword zero
+  stores of the payload (0x1405D9710).
+- D2Common's BC_ASSERT records carry a fifth field ("BC_ASSERT: hUnit"); the plain D2_ASSERT record still matches.
+- Argument set-up order before a call whose first argument comes from a call in the argument list (original moves
+  r9/r8/edx first and `mov rcx, rax` last; ours the other way round): read that first argument into a named local
+  first (`pRoom = UNITS_GetRoom(pUnit); COLLISION_...(pRoom, ...)`) (0x14022E7C0, 0x14057E870). Coordinates whose
+  address was passed to an earlier call and that the original loads before the inner call: copy them to plain
+  locals before it (0x14057E870).
+- Codex's `pSkill ? pSkill->nParam1 : CLIENTS_GetUnitXInline(pUnit)` ternaries (with the CmnAccess.h accessors as
+  `static __forceinline` helpers carrying the assert) reload the unit type for the second switch as the original
+  does; an if/else with both switches in one block keeps it in a register (0x14022E7C0).
+- A zeroed stack record with `char` padding arrays gets a /GS cookie; pad with ints, shorts and pointers instead
+  (0x140194620).
+- `nIndex != -1 && nIndex < 6` on an unsigned index folds to one `cmp 5; ja`; the original keeps both compares
+  with an `int` index and `(unsigned int)nIndex < 6` (0x1405DF2C0).
+- D2R's QUESTS_GetFreePosition (0x140517F90) takes the game first and an `int` collision mask (dword store)
+  (0x140548A40, 0x14059E5A0). D2R's object operate functions open with `UNITS_GetUnitMode(...) > 2` (unsigned,
+  `ja`), as the verified prototype returns it (0x1405DC570, 0x14059EEC0).
+- A data-set byte and a record id for a DATATBLS getter that takes the data set as `unsigned char`: name the id,
+  then the data set (`nId = ...; nDataSet = UNITS_GetDataSet(...)`), so edx is set before `movzx ecx, al`
+  (0x1403D4220, 0x1401B57F0 with `// iblis: differs` on GetMissilesTxtRecord).
+- Open: a call through 0x140649610's sender (vtable +0x28) where the original loads the function into r9 before
+  building the {begin, end} range (`mov rcx,[rax]; mov r9,[rcx+0x28]; ...; call r9`); every source form tried
+  folds it to `call [r9+0x28]` (park 0x1404817F0).
+- A call whose two arguments come from two calls on the same unit, the original making them in source order
+  (`mov edx, ebx; mov ecx, eax` after the second): name both results in that order first
+  (`nType = UNITS_GetUnitType(p); nId = UNITS_GetUnitId(p, ...); f(nId, nType)`) (0x1401C7DE0).
+- `p ? p->x : 0` lays out the load first; the original's `test; jne load; xor; jmp` is `!p ? 0 : p->x`
+  (0x140559C80, parked on registers).
+- A data set zero-extended into ecx while the game pointer sits in r8 (not rcx) before a DATATBLS getter: declare
+  the getter's data set as `unsigned int` with `// iblis: differs` (0x1405A3450).
+- A struct of 32-bit fields addressed by a call (an out parameter) can bring a /GS cookie the original lacks;
+  pointer members instead of `long long` ones avoid it (park 0x140098DF0).
+- A quest filter (or any field) the original loads into a callee-saved register before the player-data call that
+  computes the flags: read it into a local first (`nQuestFilter = pQuestData->nQuestFilter;` before
+  `UNITS_GetPlayerData`) (0x1405EF980).
+- Inventory body-location reads in D2R go through an inline accessor with the signature assert (Inventory.cpp line
+  2095); where the caller has already checked the signature the original calls INVENTORY_GetGrid directly for the
+  first slot, not the accessor (0x140387690, 0x140385BE0).
+- SOLVED: a constant argument the original loads with `mov` in argument order (`mov edx,1; mov r8d,0x92; xor r9d,r9d`)
+  where ours derives it from a zero register (`lea edx,[r9+1]`). The callee's parameters are `short`.
+  At 0x1405E3280, SUNITINACTIVE_DeleteSingleListNode is `(game, short, short, int)`; at 0x140587B50 the 4th parameter
+  of 0x1405396D0 is `short`. A 16-bit parameter keeps the compiler from reusing a 32-bit zero for it.
+- Same-file callees in D2Common get inlined: SKILLS_GetSkillById (0x14033DCD0) inside Skills.cpp; define it with its
+  marker in the unit (0x14033E1E0). A record field the original reads twice (`cmp word [rbx],0` then `movsx edx,
+  word [rbx]`) is not a local in the source (0x14033E1E0).
+- `p->dwAltCode2 ? p->dwAltCode2 : p->dwCode` with the alt read into a local first gives the original's
+  `mov eax,[rax+0x90]; test; jne; mov eax,[rcx+0x80]` (0x1401958C0).
+- D2Client's Engine.h inventory accessor (shapeshift flag 8, state mask 0x26, owner fallback) is an inline helper
+  with one UNITS_GetInventory call per return, each with its own `#line` (360/372/379) (0x1401958C0).
+- Clearing a table entry with `= {}` allocates a temporary (bigger frame); the original's qword + dword stores
+  come from assigning the three fields (0x14013A220).
+- Open: D2R's unit inventory accessor behind a weak reference (Units.cpp 768; unit +0x98/+0xA0, use count +8, weak
+  count +0xC) — hand-written interlocked helpers get the shape but not the frame (park 0x14034BA80).
+
+- **STATLIST_GetStatValue argument widths decide the order of the argument moves** (0x140218FA0, PLRSKILLS_ApplyStateMonster).
+  The original sets r9 (`xor r9d, r9d`) and r8 (the stat) before it emits `movzx ecx, al` for the data set.
+  With an `unsigned int` data set or an `int` layer, the zero-extension came first.
+  Declaring `(unsigned char nDataSet, D2StatListStrc*, int nStat, unsigned short nLayer)` matched without a differs line.
+- **Inventory free with a blz::vector of grids** (0x140388090). The free helper is `sub_A20BB0(); T* p = ref; if (p) sub_A20C80()->Free(p);`: it takes the pointer by `const&` and copies it to a local after the first call.
+  The object itself goes through a delete helper: `sub_A20BB0(); auto a = sub_A20C80(); if (p) { p->~T(); a->Free(p); }`.
+  The vector's inline destructor, `if (nCapacity >= 0) { T* p = pData; FOG_GetAllocator()->Free(p); pData = nullptr; }`, runs between the two calls.
+- **A 14-entry global struct table searched in a loop got the original's `__ImageBase` addressing** with a plain `extern const T table[14]` and a marker (0x1403CB890).
+  Compare as `x == table[i].field` to get `cmp ecx, [rax]`.
+- **A zeroed packet from the allocator** (0x14047ED60): `p = pfAlloc(pAllocator, n, 1); memset(p, 0, n);`.
+  Use the allocation result, not memset's return value; using the return value adds a register copy.
+- **Name a call result used as an argument when a constant argument of the same call must be set after it** (0x14054ABB0, `pRoom = UNITS_GetRoom(...)` before the spawn call).
+  Written inline, the compiler hoists the short constant into a saved register.
+- **Quest callbacks read the game before the player data call** (0x1405EF510).
+  Write `PLAYER_GetQuestFlags(pGame, pPlayer)` as a `static __forceinline` helper taking the game first, not the inline expression.
+- **A flag or a zero the original merges on, which ours threads away** (parks 0x140546FE0 and 0x140518D00). These are still open.
+  At 0x140550C20 an `unsigned short` layer made the compiler share a zero register with `n = 0`; an `int` layer (with a differs line) removed that.
+- **SOLVED: a byte flag in a saved register that the optimizer does not thread is a scope guard** (0x1405EA260, 0x140546FE0, object operate functions).
+  The pattern is `mov bpl, 1` early, `xor bpl, bpl` on the success path, and `test bpl, bpl` before the refusal sound at a shared exit.
+  - Write a struct with the operate args pointer and a `bool`, whose `__forceinline` destructor runs `if (bActive) SUNIT_AttachSound(pOp->hPlayer, 20, pOp->hPlayer)`.
+  - Construct it `{ pOp, true }`, clear `bActive` once the checks pass, and return normally.
+  - Keep `pOp` in the guard, not the player, so the player is re-read at the end.
+  - A plain `bool` local is always threaded away, and the sound call is duplicated.
+  - Results the original sets per path (`ebx = 0` / `1`) need an `else { nResult = 0; }`, not an initialiser; an initialiser hoists a zero register.
+  - The park of 0x1403D86A0 ("kind 2 is not threaded") may be the same thing.
+- **A file's own globals as `static`** (0x1400F8C40, PalShift.cpp). A static has no marker; match.py follows it to the original's address.
+  Because no other unit can see a static, the compiler knows an `int` store through the entries cannot change the pointer, and reads it once before the loop (an `extern` was re-read on every iteration).
+  Making all of the file's globals static also fixed the loop's register choice.
+- **A level-to-act lookup written as `(game, level)`** (0x1405EBDD0): `static __forceinline unsigned char X(D2GameStrc* pGame, int nLevel) { return DRLG_GetActNoFromLevelId(pGame->nDataSet, nLevel); }`.
+  This loads the game pointer into rcx before `mov edx, eax`.
+  It did not help at 0x140518D00, where the game is read from a stack struct.
+- **Same-file accessors with their markers (Units.cpp `UNITS_GetDataSet` line 88, `UNITS_GetStatListEx` line 830) inline into their callers** (0x140349020).
+  The callee's `(u8, list, stat, int value, int layer)` order puts the 5th-argument store last; a swapped value/layer pair stores it first.
+- **D2R's "verify then return" range check**: `D2_ASSERT(a && b); if (!a || !b) return;` evaluates the condition twice, including a NarrowCount in it (0x140349020, assert 4495).
+- **blz::vector of acts at game+0x190** (0x140488180, 0x140501DF0): the `get(size_t n)` accessor with the vector.h:459 lambda `[&n, this]`, indexed by the u8 act.
+- **A struct returned by value that is bigger than the fields used** (0x1409E82F0): the clock helper 0x14122D8A0 returns a 0x28-byte D2RCalendarTimeStrc.
+  The caller copies only its first 16 bytes. A 16-byte return type gave the wrong frame size; the full 0x28 struct, with `.tTime` taken from the result, matched.
+- **"Verification Failed" in a loop, without a return** (0x1405807B0, line 744): write the lambda on one line after `#line N`, so its `__LINE__` is N:
+  `if ([](...) -> bool { static D2AssertSite site = { __FILE__, __LINE__, "", "Verification Failed" }; return D2_ReportAssert(&site); }()) __debugbreak();`.
+  A multi-line lambda shifts the line by 2.
+- **A conditional setter whose two outcomes the original tail-merges into one call** (`jg zero; mov r8d, edi; jmp; zero: xor r8d, r8d`) (0x140424D90).
+  Write the call in both branches (`if (bad) Set(.., 0, ..); else Set(.., v, ..);`); a ternary or a reassignment folds the zero into the value register.
+- **Division by a negative constant** shows as a magic `0xAE147AE1` with `sar 5`: that is `/ -100` (0x14042DCA0).
+- **Unsigned comparison of a rolled percent**: `cmp r8d, eax; jae` against a signed short field means `(unsigned)Roll(..) <= 20` or `% 100 < (unsigned)pct` (0x14058E890, 0x140103030).
+- **Declaration order decides whether a constant is moved or derived from a zero register** (0x1401BCED0).
+  The original's `mov ebp, 1` before `mov esi, r15d` came from declaring `int bContinue = 1;` before `int nPierce = 0;`.
+  The reverse order gave `lea ebp, [r15+1]`.
+- **A loop flag set in the else branch** (`lea eax,[rsi+1]; cmp; cmovge eax,esi; cmovge ebp,r15d; test ebp; jne`) is `do { if (n >= 4) break; if (roll < x) ++n; else bContinue = 0; } while (bContinue);` (0x1401BCED0).
+- **Branch-local sums of a shared value** (0x140434B20): compute `const int nExpire = nFrame + 100;` at the start of the branch, before the GUID and type calls.
+  Adding into the shared local (`nFrame += 100` after the calls) keeps it alive in a saved register.
+- **CmnAccess.h's set-items getter (line 1852)** is the skills getter's shape (0x1402D98D0): table at +0x13A8, 0x1CC-byte records.
+  Read the site's details string from the image when the lambda is not yet in the tree.
+- **A client list walked with the next pointer read first, the loop entered at the GetNext call** (`mov rbx, rbp; test rbp; je; mov rcx, rbp; jmp top`) (0x140545800).
+  Write: `if (!pClient) return; for (D2ClientStrc* pNext = GetNext(pClient);; pNext = GetNext(pClient)) { ...; pClient = pNext; if (!pClient) break; }`.
+  `while`, `do` and break-first forms gave the wrong register (rbx) at the call.
+- **`a < b ? a : b` into the callee argument** (0x14057B6E0): the original's `cmp ebx, r10d; cmovl r10d, ebx` is the ternary passed straight to the call.
+  `if (a >= b) a = b;` keeps the select in a's register.
+- **Hand-declared SSE intrinsics** work: the toolchain has no headers, but the `__m128i` union with `__declspec(intrin_type) __declspec(align(16))`, `extern "C"` declarations and `#pragma intrinsic` compile to the instructions (park 0x14044F2E0).
+- **CmnAccess getters seen this batch**: skills at lines 1012 and 1039, set items at line 1852 (table at +0x13A8, records 0x1CC bytes), monster data at lines 352/359.
+  Write each as the same-file accessor with its marker and its `BC_ASSERT` range check; it inlines into the caller (0x14054A2D0 and neighbours).
+- **sub_000000014034F430 takes the owner GUID unsigned**; a signed one changes the compare (needs a differs line).
+- **A pointer parameter passed by `const&` to a container call** (0x14009F0C0, the client unit set at manager+0x128): copy it into a local first (`D2UnitStrc* pKey = pUnit;`) and pass the local.
+  Passed directly, the parameter itself becomes address-taken: a frame pointer appears and every later use reloads it. A `static_cast` temporary is folded back into the parameter.
+- **Two call results as the arguments of a third call, in the original's move order** (0x1400FEBC0, 0x14054A2D0): name both results as locals in the order the original calls them.
+  Written inline (`f(GetInv(..), GetId(..))`), MSVC calls in the right order but moves rcx before edx.
+- **An out-parameter read before the call that computes the other argument** (`movzx ebx, word [rsp+..]` before `call GetPlayerData`, park 0x1405E57E0): copy it into a `const` local first; it escaped, so MSVC otherwise rereads it after the call.
+  Scoping the out-parameter (an inline helper, or braces) lets it share a stack slot with an earlier packet.
+- **Packet 0x5D**: `D2GSPacketSrv5D p = {}; p.nHeader = 0x5D; p.nQuestId = q; p.nFlags = f;` gives the original's dword + word zero stores; assigning `nUnused = 0` too merges the stores differently.
+- **BC_ASSERT sites name the helper's parameter** (0x14038EFE0, UnitRoom.cpp 252/255/261/312/315/324): an assert record's details can read `BC_ASSERT: ptUnit` right after one reading `BC_ASSERT: hUnit`.
+  Write `D2_BC_ASSERT(hUnit, "BC_ASSERT: hUnit"); D2UnitStrc* ptUnit = hUnit; D2_BC_ASSERT(ptUnit, "BC_ASSERT: ptUnit");`; the second assert folds into the first's null branch.
+  The update-queue removal (312-324) is the same shape in a `__forceinline` helper. Its 0x2000 flag sits at unit +0x124, which UNITROOM_RefreshUnit also uses; the verified tree has `dwFlags` at +0x128, so give +0x124 its own name.
+- **A 0..3 loop over byte flags and ints that the original strength-reduces to a down-counter** (`mov ebp, 3 ... sub rbp, 1; jne`, 0x140550A60): an `unsigned int` index matched; `int` kept the index.
+  The opposite also happens (park 0x1405ECA50: the original keeps an unsigned index the compiler could have rewritten).
+- **CmnAccess X/Y as call arguments** (0x1405784D0, line 1738): the original evaluates the collision pattern, then Y, then X.
+  Write them as locals in that order (`nPattern`, `nY`, `nX`), with `switch (static_cast<int>(pUnit->dwUnitType))` in the Y accessor only.
+- **CLIENTS_GetPlayerFromClient inlined** (0x140486970): `if (flags(+0x4E0) & 1) return pPlayer(+0x278); if (!pPlayer) return nullptr; p = SUNIT_GetServerUnit(game +0x2B0, type +0x26C, id +0x270); if (!p) pPlayer = nullptr; return p;`.
+- **D2R's quest helpers that take `(game, quest extra data)`** (0x1405ECA50, 0x140550A60): the second parameter is the quest's extra data itself, no longer reached through the quest data.
+- **Units.cpp's cached size accessors** (0x14034B580 size X, lines 1723/1735; 0x14034B620 size Y, lines 1792/1804): define both with their markers in the caller's file.
+  They inline, and match.py compares them too (0x140348B00). For a call with six inline arguments, name them as locals in the original's evaluation order: mask, size Y, size X, Y, X, then the room in the call.
+- **STATLIST_SetUnitStat's layer** is `unsigned short` where the original zeroes r9 before the compare that feeds the value (`xor r9d, r9d; cmp; cmovl`, 0x140560D90), and `int` where it zeroes r9 first (0x1405784D0).
+  Both prototypes are in the tree. A seed roll compared signed (`jge`) is `static_cast<int>(roll % 100)` straight off the inline roll; the limited-roll helper reorders the stores.
+- **A message verify** (0x14012E2C0): the site carries `"\"<message>\""` as its expression, the title "Verification Failed" and the details "BC_VERIFY: 0".
+  It reports through D2_ReportAssertMessage (0x140078E50); keep its `D2AssertSite*` prototype and `reinterpret_cast` the 5-field site.
+  A packet copied into a zeroed local after a length check is `memset(&t, 0, sizeof t); if (n >= 8 && n <= sizeof t) { memcpy(&t, p, n); ... }`.
+- **Names the verified tree knows beyond names.csv**: `build/registry.json` → `functions` gives the established name and prototype (for example SUNIT_TeleportUnit for 0x140491CA0, which names.csv still lists as sub_).
+  Check it before declaring a callee.
+- **A caller that uses rcx/rdx/r8 after a call as if the callee kept them** (0x14013B1E0 stores its own arguments
+  after calling the pet lookup 0x14013B270): define the callee in the same file as a `static __declspec(noinline)`
+  function with its marker. MSVC then knows which registers that static function touches and keeps the arguments
+  live across the call; a non-static definition, or only a declaration, makes it save them first. The callee's body
+  is compared at its own address too.
+- **An inline accessor's call arguments in the original's move order** (0x14033A010, the passive-state helper):
+  `const unsigned char nDataSet = UNITS_GetDataSet(p); GetSkillsTxtRecord(nDataSet, id)` gives `mov edx, ebp`
+  before `movzx ecx, al`; passing the call straight in reverses them.
+- **D2R's skill-tab property** (0x1403D1180): the tab is checked against `8 * 3` (eight classes, three tabs) with a
+  BC_ASSERT, then packed as a `unsigned short` `nTab % 3 + 8 * (nTab / 3)`; write it from `ptProperty->nLayer` each
+  time, not from a local, and keep the rolled value in its own `nMin` local.
+- **blz containers' zeroing** (0x14030B900): a blz::vector local that starts empty is three separate 8-byte stores
+  of a zero register. A constructor that assigns `pData`, `nSize` and `nCapacity` one by one gives those stores;
+  `= {}` gives an xmm store. A blz::vector or string frees its buffer only when the capacity's top bit is clear.
+  The destructor tests `nCapacity & 0x8000000000000000`. A move-assign that frees first tests `nCapacity >= 0`
+  and loads the pointer before calling FOG_GetAllocator.
+- **A txt loader with a row callback** (0x14030B900): blz::function storage starts as the tag 1, and
+  0x1402FE2F0(&storage, 0x10, 8, true) hands out the functor's 16 bytes. Write the captured pointer to `[1]` and
+  then the vtable (a marked global) to `[0]`. The callback is passed by address because a by-value object is
+  destroyed by the callee. With no /EH flag, no unwind states are made.
+- **A function-local static map from an initializer list** (0x1408BBE80, byte-equal): define a minimal
+  `std::initializer_list` in the unit (no STL headers). Set the map's members in the constructor body:
+  `fMaxLoadFactor`, then `nBucketCount`, `pLast`, `pFirst`. That keeps the zero stores of a zero register apart.
+  The thread-safe guard reads `_Init_thread_epoch` through a SECREL relocation, and match.py cannot compare
+  SECREL yet: park such a function with its source until the owner adds it.
+- **A global's dynamic initializer** (0x14006FD90, submitted in a marked non-original form): match.py cannot mark a
+  `??__E` function. Write it as a function that placement-news the marked global and passes a marked static
+  destructor thunk to `atexit`. The thunk is `??__F`, with the map's tree erase inlined one level. A pair built
+  from a braced value through `Entry(const Key&, const Value&)` gives the original's 0x28-byte temporary and its
+  16+16+8 copies. Define the recursive `Erase` member in the class with its own marker; it compares at its address.
+- **A switch's case that calls one function in both branches with one different argument** (0x1401060D0): an
+  if/else becomes a cmove. Write `if (c) { f(..., 4, ...); break; } f(..., 0, ...); break;` to keep two calls.
+  Three identical {mode, target, skill} checks on consecutive 8-byte records matched as a 3-iteration loop over an
+  array of the records. Written out, the checks used a different register for the record pointer.
+- **A D2UI event of two messages** (0x1402D3320): build the event `{ D2UiMessage target, action; holder; bool = true }`
+  with default member initializers, and assign the two by-value parameters in the constructor body. That keeps
+  the original's zeroing of both names before the copies. The action message is a named local passed as
+  `D2UiMessage(tSelect)` to a `const&` parameter. That explicit copy gives the original's unaligned (movups) spill;
+  a by-value parameter gives movaps. Put the event in its own `{ }` block so that its holder's release runs
+  before the code after it.
+- **COMPOSIT weapon-class code** (0x1403B6F30, parked on layout): the code-to-id lookup over the 13-entry table
+  is an inline function, and its out-of-line copy is 0x1403B7440. MSVC inlines it at some sites and calls it at
+  others, as the original does. Splitting Codex's `nMode == 0 || nMode == 0x11 || !pItem || ...` into the mode
+  `if` and then the item `if` made every register match.
+- **A pool's virtual slot called through a pointer read first** (0x14084BC50): when the original loads the
+  vtable, then the slot into r9, then sets `rcx = pool` and calls r9, read the slot into a function pointer before
+  the call. A plain virtual call gives `call [r9 + 8]`. Computing `strlen(sz) + 1` once into a local, used for
+  both the allocation and the memcpy, moved the later release call's vtable register from r9 to r8.
+- **The mod list's 35-59 B "Warlock demons" entries at 0x1405D24C0-0x1405D2940 are D2_ASSERT lambdas**: claim.py
+  refuses them. They match with their parent functions.
+- **Item stat display value** (0x1402DB700, parked): an STATLIST layer of `unsigned short` 0 makes MSVC keep a
+  zero register (`movzx r8d, r14w`) once the function has other zero constants. The original's `xor r8d, r8d`
+  needs an int layer (a prototype dispute) or a function with no other zeros.
+- **Quick Cast skill hotkeys** (0x140119F70-0x14011B140, 31 functions, all from one template): each hotkey has a
+  pressed handler and a released handler. Slots 9 and up add the 0x14008D3B0 check. Write the controller manager
+  into a local before `sub_14014A970(pManager, nSkill)`: passed straight in, the argument moves come out swapped.
+  A first `// 0x...` comment line that is not directly above the definition makes match.py read the next
+  declared name as the target ("X is not defined in the object").
+- **Server function tables pair D2R with Codex by index** (2026-12-03): the skill start/do tables (0x14238E790,
+  0x14238ED08), the missile do/hit tables (0x142390F70, 0x142391068), the skill event table (0x14238E5E0) and the
+  object operate table (0x1423A5368) keep 1.14d's order, so entry N is Codex's `..._NN_...` function. That is 305
+  new pairs in build/codex_pairs.json (method "function table index"), and briefs and codex_convert.py now see them.
+  The tables run past Codex's last index: the extra entries are D2R's new skills and missiles.
+- **D2R's damage record** (0x14057E9A0): `D2DamageStrc tDamage{};` with queue/matched/1405202B0's layout (a
+  16-entry growable damage list and a callback storage, both destroyed on exit) reproduces the zeroing and the two
+  destructors exactly.
+- **A by-value blz string argument** (0x140266820, 0x140266270): the callee (0x140092400, `void(BlzString)`)
+  destroys it. Building it in place in an inline function that returns it by value makes MSVC copy it (309 B).
+  Build it as a local and pass its address, with `// iblis: differs`.
+- **/GS from a blz::function's storage** (0x1403193B0): a txt loader with a two-field table has no cookie, but a
+  storage union with `unsigned char aInlineData[0x28]` (or any array of more than two non-pointer elements) gives
+  one. Declare the storage as `void* aInlineData[5]`. The ten-field experience loader (0x14030B900) has a cookie
+  from its field table, so it never showed. Put the compile/move part (row vector, callback, temporary) in its own
+  `{ }` block: the original reuses the row vector's slot for the string view of the loop after it. The per-row
+  `strlen` behind `if (*sz)` is the intrinsic (`extern "C" Size strlen(const char*)`), not a hand loop: a loop gives
+  `[rax+rbx]` where the original has `[rbx+rax]`.
+- **`f(a) == f(b)` calls the right operand first** (0x14058EAD0): to get the original's call order and its
+  `cmp eax, edi`, write the operands the other way round.
+- **A `-1` argument set as `mov r8d, 0xFFFFFFFF`** where ours derives it with `lea r8d, [rbx - 1]` from a known
+  register: declare that parameter `unsigned int` (0x140438670, SKILLS_GetSkillById's owner GUID). In the same
+  function, an indirect call through a table read its function pointer and its last argument before the call that
+  gives its first argument: write both into locals, then the game into a local, then call.
+- **A skills function D2R inlined from another srvdo/missile function** (0x140459C20 inlines srvdo 20 into 21,
+  0x140586D20 the impregnate check, 0x14038EC90 UNITROOM's CanAdd and RefreshUnit): write the callee as a
+  `static __forceinline` in the unit. Its asserts on a pointer already dereferenced vanish, as in the original.
+  UnitRoom.cpp:60 is a message assert (`D2_ASSERT_MSG(pUnit != i, "Unit being added to a room it is already in")`).
+- **Missile params built in a struct** (0x140457E20): `params.nLoops = 2 * (params.nSkillLevel - 1)`, reading the
+  level back from the struct, is what gives the original's `rbp` frame; a level local doesn't. Arguments of a
+  formula call evaluated in the original's order (level, class id, calc, owner) as locals keep the calc load where
+  the original has it.
+- **The CmnAccess X accessor's scratch register** (0x140325200): `switch (static_cast<int>(pUnit->dwUnitType))`
+  gives `mov ecx, r8d; sub ecx, 2`; switching on the unsigned type gives `mov eax, ...`. Try both when only that
+  register differs. `abs()` (declared `extern "C" int __cdecl abs(int)`) gives the `cdq; xor; sub` form; an `if (x < 0)
+  x = -x` gives `test; cmovns`.
+- **An operate function that never reads its second argument may have only one parameter** (0x1405906E0, stair 50
+  with stair 47 inlined): the original put a local in rdx's home slot, which a declared `int nOperate` keeps ours from
+  doing. Dropping the parameter matched.
+- **Out-parameters read before a call that gives another argument** (0x1405AE410): when the original loads two
+  address-taken locals (`&nX`, `&nY` filled by a call) before `UNITS_GetRoom` and then calls
+  `COLLISION_GetRoomBySubTileCoordinates(room, x, y)`, copy them into locals first (in the original's load order,
+  here y then x) and put the room in its own local too; written inline, the loads come after the room call.
+- **A leaf callee whose registers the caller relies on** (0x14048E820, parked): the original keeps a value in r8d
+  across a call to the leaf 0x1404925B0 (which never writes r8). Defining the leaf in the unit gets it inlined, and
+  `__declspec(noinline)` drops the knowledge, so this one is out of reach for now.
+- **StateListParams stores follow the source's assignment order** (0x140586E60): the original wrote `nFlags = 0` and
+  `pCallback = nullptr` first, then caster, target, skill, level, duration, expire and state. Match the store order
+  of the original's zeroes, not the struct order.
+- **A `char` result passed on as an `int`** (0x140150FE0): when the original zero-extends right after the call and
+  passes the register as is, write the local as `const int n = (unsigned char)f();` and declare the parameter
+  `int`. With an `unsigned char` local the `movzx` moves to the call.
+- **/GS range check on a computed index into a local char array** (0x14058F2A0): `szText[n < 20 ? n : 0] = 0`
+  gets a `cmp; jae __report_rangecheckfailure` the original lacks. Index through a pointer to the buffer
+  (`char* p = szText; p[...] = 0;`) and the check goes away.
+- **A blz small vector's destructor in a damage record** tests the capacity's top bit
+  (`test cap, 0x8000000000000000`) in some functions (0x140447E40) and `cap >= 0` in others (0x1405202B0):
+  write `!((unsigned long long)nCapacity & 0x8000000000000000ull)` for the first.
+- **/GS stack order follows which locals hold char arrays**: a struct padded with `char _unk[]` is a GS buffer and is
+  placed next to the cookie, above the plain locals; declaration order does not move it. When two structs trade
+  places with the original (0x1405AEFB0: the AI command record sat above the target-search record), pad the one that
+  belongs low with `int`/`long long` members instead of `char` arrays.
+- **Two adjacent pointer zeroings become one `movdqa`** only when they are written consecutively in the source
+  (`a.p1 = nullptr; a.p2 = nullptr;`); interleaving another field's store between them gives two `mov qword` stores.
+- **A two-valued pick of adjacent constants** (`x == 1 ? 90 : 91`) compiles to `setne; add`. A switch into a local
+  gives the branch form, but it can pin the constant in a callee-saved register (0x1405B3530, parked).
+- **Every vector assert closure in its own stack slot**: in the D2R unit allocator (0x1404905A0, parked), each
+  inlined assert gets a distinct byte slot (`[rbp-0x58]`, `-0x59`, `-0x57`...) in a frame of `lea rbp,[rsp-0x27]`.
+  Ours shares one slot in rcx's home with `mov rbp,rsp`. The same unit destroys its by-value blz::function out of
+  line (`call 0x140180050`) at one return and inline at the others. Neither is reproduced yet.
+- **A blz::function's heap bit tested as a byte** (`test byte ptr [rsi],1; je; mov rcx,[rsi]; and rcx,-2`): read
+  the tag through `*reinterpret_cast<const unsigned char*>(this) & 1`. A qword test gives `mov rcx,[rsi]; test cl,1`.
+  The call operator that checks and then calls goes through `getObject()` twice.
+- **A CmnAccess accessor that returns another table's record** (line 169: monstats, then monstats2 via
+  `monsterStats[n].nMonStats2Id`) leaves no null test on the monstats element. Only the monstats2 pointer is tested.
+- **Declare global arrays with their size** (0x140118D50): `extern T g[16];` gives the original's
+  `lea rax, __ImageBase; lea rdx, [rax + rva]` indexing. `extern T g[];` makes MSVC hoist both table bases
+  into callee-saved registers, which shifts every allocation after them.
+- **A byte flag read into a local, then tested in a select** (`cmove ecx, ebx` with the global loaded first):
+  declare the local `unsigned char`, not `bool`. With `bool` the select inverts (`cmovne ebx, [g]`).
+- **D2R settings accessors** (0x1400E1C60, 0x1400E02B0, 0x1400E1850, 0x1400E1B90: Quick Cast, Auto Gold, Tooltip
+  Hotkey Appender, Persistent Ignore): a function-local static whose constructor (0x1400DBB50) takes the name and a
+  blz::function built by hand (tag 1, 0x1400DC1F0(&cb, 8, 8, true), vtable to `[0]`). They are byte-equal, but
+  parked on SECREL like 0x1408BBE80. Declare `extern "C" unsigned long _tls_index; // 0x00000001435B44C8`.
+- **Open family: one stack slot per assert closure** (0x1404905A0, 0x140101020, both parked). In some D2R functions
+  every inlined CmnAccess assert closure has its own slot: some in the home area, the rest packed bytewise
+  (`rsp+0x40..0x43`), and some get no init byte. Ours always packs them into one slot, whether the getters are
+  forceinline, inline or non-static, the assert is a statement or an expression, or the lambda is named.
+  0x1404A5800 shows the packed form, so something in the source decides it.
+- **A dead index store left by an inlined `[&]` bounds assert** (0x14014B720, parked): the original keeps
+  `mov [rsp+0x50], rsi` for the 64-bit loop index in the block that indexes the blz::array, with the check folded
+  away. Ours drops the store.
+- **D2UI InputMessage handlers** (0x1408E1920, EQUAL first try): the verified 0x1401E73E0 message type, a
+  `switch` on the action hash at +0x88 (6 cases share one handler), and the key at `*(+0x110)`. For a
+  `bConsumed` set in the cases and tested after the switch, MSVC tail-merges the `test al; je; call`.
+- **Big txt loaders straight from the disassembly** (0x14031B6F0 runes, EQUAL on the first compile): simulate the
+  field-table stores (track `lea reg, string`, immediates, `xor r15d,r15d` = 0, `lea reg,[pDataTables+X]` linkers)
+  into `{name, type, length, offset, link}` rows of 0x20 bytes. A qword store over type and length is
+  `type | length << 32`. Paste the rows into the verified loader shape (0x1403193B0: callback functor by hand,
+  move into the data-table vector, string-table loop). The states loader (0x1403074D0, parked) gets everything
+  from the same simulation but leaves a 0x10 frame difference.
+- **Width patches D2RLoader shifted** (0x1403E5E60, parked as TOOL): where a 16-bit item id was widened,
+  `66 41 89 47 06` became `41 89 47 06 90` (the nop after the store) and `0F B7 44 24 68` became
+  `8B 44 24 68 90`. loader_patches.json lists only some of these sites, and match.py accepts our 16-bit form only
+  at listed sites, so such a function cannot go EQUAL until the list is completed.
+- **Txt loaders in bulk** (EQUAL on the first compile with no hand edits: LvlMaze 0x140330930, Books 0x1403145F0,
+  QualityItems 0x140315300, ItemRatio 0x140315B50, Shrines 0x140391E60, DifficultyLevels 0x14030BE50): fill the
+  0x1403193B0 shape from the brief. That means the simulated field rows; compile name, record size (`[rsp+0x28]`)
+  and functor vtable from the block after 0x1402FE2F0; the MoveFrom callee (it differs per record type); and the
+  target vector (`add/lea rdi|rsi, X`). Link functions come from `lea reg,[rip+d]` (target = address + 7 + d);
+  linkers are `&pDataTables->field`.
+  - **Getter placement:** put `DATATBLS_GetDataTables` before the table when the original calls 0x140300A90 first,
+    after it when it calls later. With no call and an array.h line-155 assert, use the inline
+    `g_0000000142A9A580[nDataSet]` access (0x14030B900).
+  - **A second flavour does not match the 0x1403193B0 shape** (MonType 0x14039BD70 and States 0x1403074D0,
+    parked). It stores `&callback` to `[rsp+0x48]` before the allocate, puts rows at 0x68 and the result at 0x48,
+    and keeps `result.pData = 0` after the last free. Both have post-processing after the move. The source form
+    behind it is still unknown. MonSeq (0x14039D740) is a third case. All three index the compiled vector afterwards
+    through `[&n, this]` bounds asserts. MonUMod (0x1403A0DA0, EQUAL: linker alloc + truncate-to-256 call) and
+    Runes do not, and both match the 0x1403193B0 shape. A char-array callback storage does not move the slots.
+- **Small Codex-paired srvst/srvdo/missile/operate functions go fast by hand** (24 EQUAL this round). Notes:
+  - **Converter output needs checking:**
+    - Codex's pairing is often wrong on tiny functions; read the disassembly first.
+    - Map callees by address, not by Codex name: the converter put MISSILE_GetLevel on 0x140566640, which is the
+      warcry apply. Of the two getters, 0x1403BB470 is evaluated first and is the 5th argument.
+  - **What D2R changed:**
+    - Many flag twiddles became setter calls (0x14034DB10, 0x14034E5A0, 0x14034EE20 with 0/1).
+    - Codex's `return a != 0` / `return !b` tails are written as `if (!x) return 0; return 1;`.
+  - **Operate functions:**
+    - The idle check is `if (UNITS_GetUnitMode(pOp->hObject) != 0) return 0;`, and they end with
+      `D2_ASSERT(UNITS_GetUnitMode(...) != 0)` at the brief's line. 0x1405908B0 asserts on hPlayer.
+    - With a coord local in rdx's home slot, drop `nOperate` (0x14058F560).
+    - Read `UNITS_GetRoom` into a local when the original loads pGame after the other arguments.
+  - **Field stores from an out-parameter call** (0x140587E20): try the permutations of the store order.
+- **Open: register permutations on tiny functions** (Diablo seals 0x1405E4920/4980/49E0, SwarmMove 0x14057D610,
+  parked): the same instructions with the callee-saved registers assigned differently (and an unused rbx save in the
+  seals).
+
+### Skill/missile/object table functions, a dozen more (res-vtvr)
+
+- Codex-paired table entries (SrvSt/SrvDo/SrvHit, OperateFunction) of 180–215 bytes go fast: copy a matched sibling's
+  structs and prototypes, then check the D2R disassembly for dropped calls (level lookup, targetable flag,
+  collision release are often gone in the operate functions) and for a new trailing argument (the cast id from
+  `GetUnitCastId` is common in missile/skill helpers). 0x14057DBA0 and 0x140587CE0 are the same body and differ
+  only in the calc column (+0x194 vs +0x190).
+- Argument registers set in the order r9, r8, rdx after inline position getters (0x140460810): put the room
+  (`UNITS_GetRoom`) in a local after the Y and X locals instead of calling it inside the argument list.
+- A byte store of 0 to the used skill's +0x24 (0x140577F00) means the member is a byte there: declare it
+  `unsigned char` (the checker accepted the verified name with the narrower type).
+- The 1.14d MonBlizzCenter null-record bug (`!pRecord && pRecord->...`) survives in D2R (0x1404586D0): write it
+  as Codex does; the compiler emits a read of absolute address 0x3A.
+- A missiles-count range check that inlines the NarrowCast and sits one register off (rbx/rdi swapped, 19 bytes,
+  0x1405874A0): wrap the narrow in a `static __forceinline int GetMissilesTxtCount(unsigned char)` (the body of
+  0x1401B89A0) and call that. The extra inline level alone fixed the allocation; the same getter gave
+  0x140554460's assert-then-check pair (SkillSor.cpp 477) on the first try.
+- A well (0x14058FD00) that compiles `nType <= nMax && !(nType % (nMax / 2))` into "== 0 → mode 2, == max/2 →
+  mode 1": write the two compares directly; D2R also returns `nCharges != 0` instead of Codex's 0.
+- Inline seed roll stored low-then-high in the image (`mov [rax],r15d` … `mov [rax+4],r10d`) with the high temp
+  in r10 (0x14056E070, 0x14056E240): write the stores high first, `pSeed->nHighSeed = lSeed >> 32;` then
+  `pSeed->nLowSeed = (unsigned int)lSeed;`. The reverse source order puts the high temp in r8 (3 bytes).
+- Argument setup order off by one `mov` (`mov edx,eax` before `xor r8d,r8d`, 0x1404529F0; `mov rcx,rax` before
+  the X/Y moves, 0x14057DC60): move the call result into a named local before the call that uses it.
+- A missile function that keeps several Missiles.txt params live across three getter calls (0x14045C720,
+  0x1404532A0) spills pGame (and pUnit) to their home slots in the original; we keep pGame in a register.
+  Parked; no source change found yet.
+- A local struct with an `int` array (`nCmdParam[5]` in an AI command, 0x140585F10) makes the compiler add a /GS
+  cookie the original does not have: spell the members out as separate ints.
+- Calc reads scheduled before the owner call (`mov ebx,[r13+0x190]` then `call SUNIT_GetOwner`, 0x140458960):
+  read the calc into a local, then the owner into a local, then call the formula evaluator.
+- The 1.14d "range-check the state/missile id" pairs became assert-then-check in D2R; the states count narrowed
+  through an inlined getter over `nStates` (+0x298) matches like the missiles one (0x14056F610, 0x140555300).
+- A range-for over a byte array whose end pointer is set up before the store into the same array (`lea rdx,[rsi+0x31]`
+  ahead of `mov byte [rax+rsi+0x2c],1`, 0x1405E4A40): declare `const unsigned char* pEnd = arr + N;` before the store
+  and loop `for (p = arr; p != pEnd; ++p)`. A switch over five consecutive class ids that each set `arr[i] = 1`
+  compiled to `add eax,-392; cmp eax,4; ja` with an `unsigned int` class id and `if (id < 392 || id > 396)`.
+- 0x140433D20 takes the verified `StateListParams` (pCaster, pTarget, nSkillId, nSkillLevel, nDuration, nExpireFrame,
+  nFlags, nState, pCallback); Codex's D2CurseStrc fields map onto it by offset.
+- Clamp chains `min(max(x, 1), 100)` that the original compiles as branches into one register (0x140452B10): use the
+  Codex macros `D2_MAX(a,b) ((a)>(b)?(a):(b))` / `D2_MIN` nested, not if/else clamps.
+- A final `min(hp + heal, max)` computed into the max's register (`cmp ebx,edi; cmovl edi,ebx`, 0x140460BC0): pass
+  `nHitpoints < nMax ? nHitpoints : nMax` as the argument, and return the collide-kill flag as
+  `if (!flag) return 0; return 1;`.
+- Arguments evaluated last-to-first into locals before a wide call (cast id, level, skill, then owner, 0x1404608E0)
+  match when every value the original computes before the call is a named local in that order.
+- A default-then-maybe-call id (`mov eax,-1; test rbx; je` then `call GetUnitId`, 0x1405678B0): `int n = -1;
+  if (p) n = UNITS_GetUnitId(...);`, not a ternary.
+- Shrink-wrapped saves differing (our rbx saved late, the original pushes it, 0x14045CE90): turn a guarded block
+  `if (in range) { ... }` into an early `return` for the failing range, so every exit shares one epilogue.
+- A record field re-read at each use (`cmp word [rbp+0xa2],0` then `movsx ebx,word [rbp+0xa2]`, 0x14045E810): test the
+  field directly in each condition and pass it to the callee, without a `short` local.
+- A seventh argument the original passes as a byte from a byte register (`mov byte [rsp+0x30],r15b`, 0x140577420):
+  `bool` makes the compiler emit `test`/`setne`; declare it `unsigned char`.
+- The `--codex --max-size 400` pool is exhausted as of 2026-12-04 (res-vtvr).

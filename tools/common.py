@@ -1,0 +1,577 @@
+"""Shared helpers for the Iblis-2R tools. Python 3.9+; brief.py also needs capstone (pip install capstone).
+
+Your settings live in ~/.iblis-2r.json (written by setup.py):
+  {"image": ".../d2r95032.pe", "cl": ".../cl.exe", "runner": "native" | "wine", "name": "yourname"}
+"""
+import hashlib, json, os, random, re, shutil, string, struct, subprocess, sys, time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CFG = json.load(open(os.path.join(ROOT, 'build', 'config.json')))
+BASE = 0x140000000
+Q = os.path.join(ROOT, 'queue')
+WORK = os.path.join(ROOT, 'work')
+SETTINGS = os.path.expanduser('~/.iblis-2r.json')
+
+
+def die(msg, code=2):
+    sys.stdout.flush()
+    print('error: ' + msg, file=sys.stderr)
+    release_lock()
+    sys.exit(code)
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def settings():
+    if not os.path.exists(SETTINGS):
+        die('missing ~/.iblis-2r.json: run tools/setup.py first (see CONTRIBUTING.md)')
+    s = json.load(open(SETTINGS))
+    for k in ('image', 'cl', 'name'):
+        if k not in s:
+            die('~/.iblis-2r.json needs %r: run tools/setup.py again' % k)
+    return s
+
+
+def va_key(va):
+    """Normalise '0x14048FF00', '14048ff00' or an int to the canonical '0x000000014048FF00'."""
+    v = va if isinstance(va, int) else int(str(va), 16)
+    if v < BASE:
+        v += BASE   # an RVA was given
+    return '0x%016X' % v
+
+
+def short(va):
+    return va_key(va)[-9:]   # '14048FF00': folder names under work/ and queue/
+
+
+# ---------------------------------------------------------------- the image
+
+class Image:
+    def __init__(self, path):
+        self.d = open(path, 'rb').read()
+        pe = struct.unpack_from('<I', self.d, 0x3c)[0]
+        n = struct.unpack_from('<H', self.d, pe + 6)[0]
+        opt = pe + 24
+        so = opt + struct.unpack_from('<H', self.d, pe + 20)[0]
+        self.secs = []
+        for i in range(n):
+            name, vs, va, rs, rp = struct.unpack_from('<8sIIII', self.d, so + 40 * i)
+            self.secs.append((name.rstrip(b'\0').decode(), va, vs, rp, rs))
+        self.dirs = [struct.unpack_from('<II', self.d, opt + 112 + 8 * i) for i in range(16)]
+        self._imports = None
+        self._pdata = None
+
+    def section(self, rva):
+        for name, va, vs, rp, rs in self.secs:
+            if va <= rva < va + max(vs, rs):
+                return name
+
+    def read(self, rva, n):
+        for name, va, vs, rp, rs in self.secs:
+            if va <= rva < va + max(vs, rs):
+                o = rva - va
+                b = self.d[rp + o: rp + min(o + n, rs)] if o < rs else b''
+                return b + b'\0' * (n - len(b))
+        raise ValueError('address %#x is outside the image' % (BASE + rva))
+
+    def cstr(self, rva, limit=300):
+        return self.read(rva, limit).split(b'\0')[0].decode('latin1')
+
+    def imports(self):
+        """IAT slot rva -> 'dll!name'."""
+        if self._imports is None:
+            self._imports = {}
+            rva, size = self.dirs[1]
+            o = 0
+            while rva and True:
+                ilt, _, _, name_rva, iat = struct.unpack_from('<IIIII', self.read(rva + o, 20))
+                if not name_rva:
+                    break
+                dll = self.cstr(name_rva).lower()
+                thunk = ilt or iat
+                i = 0
+                while True:
+                    e = struct.unpack('<Q', self.read(thunk + 8 * i, 8))[0]
+                    if not e:
+                        break
+                    nm = ('#%d' % (e & 0xFFFF)) if e >> 63 else self.cstr((e & 0x7FFFFFFF) + 2)
+                    self._imports[iat + 8 * i] = dll + '!' + nm
+                    i += 1
+                o += 20
+        return self._imports
+
+    def unwind(self, rva):
+        """The .pdata entry (begin, end, unwind rva) whose begin is rva, or None (leaf function)."""
+        if self._pdata is None:
+            self._pdata = {}
+            prva, psize = self.dirs[3]
+            for o in range(0, psize, 12):
+                b, e, u = struct.unpack_from('<III', self.read(prva + o, 12))
+                if b:
+                    self._pdata.setdefault(b, (b, e, u))
+            self._pstarts = sorted(self._pdata)
+        return self._pdata.get(rva)
+
+    def chain_parent(self, u):
+        """For an unwind info with UNW_FLAG_CHAININFO, the begin rva of the entry it continues, else None."""
+        hdr = self.read(u, 4)
+        if not (hdr[0] >> 3) & 4:
+            return None
+        n = hdr[2]
+        return struct.unpack('<I', self.read(u + 4 + ((n + 1) & ~1) * 2, 4))[0]
+
+    def unwind_chain(self, rva):
+        """The root entry at rva followed by every later entry chained (directly or through another) to it:
+        MSVC splits one function's unwind data this way, so together they span the whole function."""
+        root = self.unwind(rva)
+        if not root:
+            return []
+        out, members = [root], {rva}
+        i = self._pstarts.index(rva) + 1
+        while i < len(self._pstarts):
+            e = self._pdata[self._pstarts[i]]
+            if self.chain_parent(e[2]) not in members:
+                break
+            out.append(e)
+            members.add(e[0])
+            i += 1
+        return out
+
+
+# ---------------------------------------------------------------- COFF objects
+
+REL = {0x1: 'ADDR64', 0x2: 'ADDR32', 0x3: 'ADDR32NB', 0x4: 'REL32', 0x5: 'REL32_1', 0x6: 'REL32_2',
+       0x7: 'REL32_3', 0x8: 'REL32_4', 0x9: 'REL32_5', 0xA: 'SECTION', 0xB: 'SECREL'}
+REL_SIZE = {'ADDR64': 8, 'SECTION': 2}
+
+
+class Obj:
+    def __init__(self, path):
+        d = self.d = bytes(path) if isinstance(path, (bytes, bytearray)) else open(path, 'rb').read()
+        machine, nsec = struct.unpack_from('<HH', d, 0)
+        if machine == 0 and nsec == 0xFFFF:
+            # /bigobj header: sig1, sig2, version, machine, time, clsid[16], sizeofdata, flags, metasize, metaoff, nsec, symptr, nsym
+            nsec, symptr, nsym = struct.unpack_from('<III', d, 44)
+            hdr, symsz, optsz = 56, 20, 0
+        else:
+            _, _, _, symptr, nsym, optsz, _ = struct.unpack_from('<HHIIIHH', d, 0)
+            hdr, symsz = 20, 18
+        self.symsz = symsz
+        self.strtab = symptr + nsym * symsz
+        self.sections = []
+        for i in range(nsec):
+            o = hdr + optsz + 40 * i
+            name, vs, va, rs, rp, relp, _, nrel, _, ch = struct.unpack_from('<8sIIIIIIHHI', d, o)
+            relocs = [struct.unpack_from('<IIH', d, relp + 10 * r) for r in range(nrel)]
+            self.sections.append(dict(name=self._name(name), data=d[rp:rp + rs] if rp else b'\0' * rs, ch=ch,
+                                      relocs=[(off, sym, REL.get(t, hex(t))) for off, sym, t in relocs]))
+        self.symbols = {}
+        i = 0
+        while i < nsym:
+            o = symptr + symsz * i
+            if symsz == 18:
+                name, value, sec, typ, cls, naux = struct.unpack_from('<8sIhHBB', d, o)
+            else:
+                name, value, sec, typ, cls, naux = struct.unpack_from('<8sIiHBB', d, o)
+            self.symbols[i] = dict(idx=i, name=self._name(name), value=value, sec=sec, type=typ, cls=cls)
+            i += 1 + naux
+
+    def _name(self, raw):
+        if raw[:4] == b'\0\0\0\0':
+            off = struct.unpack_from('<I', raw, 4)[0]
+            return self.d[self.strtab + off:self.d.index(b'\0', self.strtab + off)].decode('latin1')
+        if raw.startswith(b'/') and raw[1:].rstrip(b'\0').isdigit():
+            off = int(raw[1:].rstrip(b'\0'))
+            return self.d[self.strtab + off:self.d.index(b'\0', self.strtab + off)].decode('latin1')
+        return raw.rstrip(b'\0').decode('latin1')
+
+    def defined(self, sym):
+        return sym['sec'] > 0
+
+    def extent(self, sym):
+        """(section, start, end) of a defined symbol: up to the next symbol in its section, or the section end."""
+        sec = self.sections[sym['sec'] - 1]
+        later = [s['value'] for s in self.symbols.values()
+                 if s['sec'] == sym['sec'] and s['value'] > sym['value'] and s['cls'] in (2, 3, 6)]
+        return sec, sym['value'], min(later) if later else len(sec['data'])
+
+    def functions(self):
+        return [s for s in self.symbols.values() if s['type'] == 0x20 and s['sec'] > 0
+                and self.sections[s['sec'] - 1]['name'].startswith('.text')]
+
+
+# MSVC's codes for special member names: '??2@YA...' is operator new, '??4CFoo@@...' is CFoo::operator=
+OPERATOR_CODES = {
+    '2': 'new', '3': 'delete', '4': '=', '5': '>>', '6': '<<', '7': '!', '8': '==', '9': '!=', 'A': '[]',
+    'C': '->', 'D': '*', 'E': '++', 'F': '--', 'G': '-', 'H': '+', 'I': '&', 'J': '->*', 'K': '/', 'L': '%',
+    'M': '<', 'N': '<=', 'O': '>', 'P': '>=', 'Q': ',', 'R': '()', 'S': '~', 'T': '^', 'U': '|', 'V': '&&',
+    'W': '||', 'X': '*=', 'Y': '+=', 'Z': '-=', '_0': '/=', '_1': '%=', '_2': '>>=', '_3': '<<=', '_4': '&=',
+    '_5': '|=', '_6': '^=', '_U': 'new[]', '_V': 'delete[]',
+}
+
+
+def undecorate_base(name):
+    """'?SUNIT_GetGameFromUnit@@YA...' -> 'SUNIT_GetGameFromUnit'; '?Get@CFoo@@QEAA...' -> 'CFoo::Get'; C names as is.
+    Special members: '??2@...' -> 'operator new', '??4CFoo@@...' -> 'CFoo::operator=', '??0CFoo@@' -> 'CFoo::CFoo',
+    '??1CFoo@@' -> 'CFoo::~CFoo', '??$NarrowCast@H@@...' -> 'NarrowCast'. Anything else starting '??' as is."""
+    if not name.startswith('?'):
+        return name
+    if name.startswith('??$'):
+        return name[3:].split('@')[0]
+    if name.startswith('??'):
+        rest = name[2:]
+        code = rest[:2] if rest.startswith('_') else rest[:1]
+        after = rest[len(code):]
+        scope = '' if after.startswith('@') else after.split('@@')[0]   # '??2@YA...': a global operator
+        parts = [x for x in scope.split('@') if x] if scope else []
+        if code in ('0', '1') and parts:
+            member = parts[0] if code == '0' else '~' + parts[0]
+        elif code in OPERATOR_CODES:
+            member = 'operator' + (' ' if OPERATOR_CODES[code][0].isalpha() else '') + OPERATOR_CODES[code]
+        else:
+            return name
+        return '::'.join(list(reversed(parts)) + [member])
+    parts = name[1:].split('@@')[0].split('@')
+    return '::'.join(reversed(parts))
+
+
+# ---------------------------------------------------------------- markers in a candidate source
+
+MARK_DEF = re.compile(r'^\s*//\s*(0x[0-9A-Fa-f]+)\s*$')
+MARK_TRAIL = re.compile(r'//\s*(0x[0-9A-Fa-f]{6,16})\s*$')
+IDENT = re.compile(r'([A-Za-z_~][\w:~<>]*)\s*(?:\(|\[|;|=|$)')
+
+
+OPERATOR_DECL = re.compile(r'((?:[A-Za-z_][\w]*::)*)operator\s*(new\s*\[\s*\]|delete\s*\[\s*\]|new|delete|'
+                           r'\(\s*\)|\[\s*\]|->\*|->|<<=|>>=|<=|>=|==|!=|&&|\|\||\+\+|--|<<|>>|[-+*/%^&|~!=<>,]=?)\s*\(')
+
+
+def _ident(decl):
+    """The declared name in a declaration or definition line (the identifier just before '(' or the last one).
+    Operators come back as written in undecorate_base: 'operator new', 'operator delete[]', 'CFoo::operator='."""
+    decl = decl.split('//')[0]
+    m = OPERATOR_DECL.search(decl)
+    if m:
+        op = re.sub(r'\s+', '', m.group(2))
+        return m.group(1) + 'operator' + (' ' if op[0].isalpha() else '') + op
+    m = re.search(r'([A-Za-z_~][\w:~]*)\s*\(', decl)
+    if m:
+        return m.group(1)
+    ids = re.findall(r'([A-Za-z_][\w:]*)\s*(?:\[[^\]]*\])?\s*(?:=.*)?;', decl)
+    return ids[-1] if ids else None
+
+
+INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"')
+
+
+def markers(src_path, _seen=None):
+    """(definitions, references): name -> address, following #include "..." into Source/Include and the file's folder.
+    A '// 0xVA' line alone marks the next definition; a trailing '// 0xVA' marks a declaration of a callee/global."""
+    _seen = _seen if _seen is not None else set()
+    _seen.add(os.path.abspath(src_path))
+    lines = open(src_path, errors='replace').read().splitlines()
+    defs, refs = {}, {}
+    for line in lines:
+        m = INCLUDE.match(line)
+        if not m:
+            continue
+        for d in (os.path.dirname(os.path.abspath(src_path)), os.path.join(ROOT, 'Source', 'Include')):
+            h = os.path.join(d, m.group(1))
+            if os.path.exists(h) and os.path.abspath(h) not in _seen:
+                hd, hr = markers(h, _seen)
+                refs.update(hr)
+                refs.update(hd)   # a definition in a header is a reference from this file's point of view
+                break
+    for i, line in enumerate(lines):
+        m = MARK_DEF.match(line)
+        if m:
+            for nxt in lines[i + 1:i + 6]:
+                if nxt.strip() and not nxt.strip().startswith('//') and not nxt.strip().startswith('#'):
+                    name = _ident(nxt)
+                    if name:
+                        defs[name] = int(m.group(1), 16)
+                    break
+            continue
+        m = MARK_TRAIL.search(line)
+        if m and line.split('//')[0].strip():
+            name = _ident(line)
+            if name:
+                refs[name] = int(m.group(1), 16)
+    return defs, refs
+
+
+# ---------------------------------------------------------------- compiling
+
+def flags():
+    return list(CFG['toolchain']['flags'])
+
+
+STD_LINE = re.compile(r'^// iblis: std:(\S+)[ \t]*$', re.M)
+
+
+def unit_standard(src):
+    """The language standard a unit declares with a line  // iblis: std:c++17  (default: the project flags', C++14).
+    Blizzard set /std per project, so a unit takes one standard; only those in toolchain.standards are accepted."""
+    m = STD_LINE.findall(open(src, encoding='utf-8', errors='replace').read())
+    if not m:
+        return None
+    allowed = CFG['toolchain'].get('standards', [])
+    if len(set(m)) > 1 or m[0] not in allowed:
+        die('%s: "// iblis: std:%s" is not one of the accepted standards (%s)' % (src, '/'.join(sorted(set(m))), ', '.join(allowed) or 'none'))
+    return m[0]
+
+
+def compile_unit(src, out_obj, extra=()):
+    """Compile one candidate with the project flags (plus /std:<x> if the unit declares one). Returns (ok, compiler output)."""
+    std = unit_standard(src)
+    if std:
+        extra = list(extra) + ['/std:' + std]
+    s = settings()
+    wine = s.get('runner') == 'wine'
+    # under wine, cl reads '/home/...' as a switch: pass absolute paths through wine's Z: drive
+    p = (lambda x: 'Z:' + os.path.abspath(x).replace('/', '\\')) if wine else os.path.abspath
+    inc = os.path.join(ROOT, 'Source', 'Include')
+    srcdir = os.path.dirname(os.path.abspath(src))
+    args = flags() + list(extra) + ['/I' + p(inc), '/Fo' + p(out_obj), p(src)]
+    if wine:
+        env = {'HOME': os.path.expanduser('~'), 'PATH': '/usr/bin:/bin', 'WINEDEBUG': '-all',
+               'WINEPREFIX': s.get('wineprefix', os.path.expanduser('~/.wine'))}
+        cmd = [s.get('wine', 'wine'), s['cl']] + args
+    else:
+        env = dict(os.environ)
+        cmd = [s['cl']] + args
+    if s.get('include'):
+        env['INCLUDE'] = ';'.join(s['include'])
+    r = subprocess.run(cmd, cwd=srcdir, env=env, capture_output=True, text=True, errors='replace')
+    out = (r.stdout + r.stderr).strip()
+    return r.returncode == 0 and os.path.exists(out_obj), out
+
+
+# ---------------------------------------------------------------- the repo lock and git
+
+def lock_path():
+    r = subprocess.run(['git', '-C', ROOT, 'rev-parse', '--git-common-dir'], capture_output=True, text=True)
+    d = r.stdout.strip() or '.git'
+    return os.path.join(d if os.path.isabs(d) else os.path.join(ROOT, d), 'iblis.lock')
+
+
+_HELD = []
+
+
+def acquire_lock(wait=120):
+    p = lock_path()
+    t0 = time.time()
+    while True:
+        try:
+            os.mkdir(p)
+            open(os.path.join(p, 'owner'), 'w').write('%d %s\n' % (os.getpid(), time.ctime()))
+            _HELD.append(p)
+            return
+        except FileExistsError:
+            if time.time() - t0 > wait:
+                die('the repo lock %s is held (another command is running); wait and retry, '
+                    'and only delete it if no tool is running' % p)
+            time.sleep(1)
+
+
+def release_lock():
+    while _HELD:
+        shutil.rmtree(_HELD.pop(), ignore_errors=True)
+
+
+def git(*args, check=True):
+    r = subprocess.run(['git', '-C', ROOT] + list(args), capture_output=True, text=True)
+    if check and r.returncode:
+        die('git %s failed:\n%s' % (' '.join(args), (r.stdout + r.stderr).strip()))
+    return r
+
+
+GENERATED = ['docs/index.html', 'docs/grid.svg']   # rewritten whole by grid.py
+
+
+def _strip_key(text):
+    return re.sub(r'<!-- key:start -->.*?<!-- key:end -->', '', text, flags=re.S)
+
+
+def discard_generated():
+    """Drop local changes to files grid.py regenerates, so a pull never conflicts on them (apply() rewrites them).
+    README.md counts only when the change is inside its generated key table; hand edits elsewhere stop the tool."""
+    changed = git('diff', '--name-only', 'HEAD', check=False).stdout.split()
+    drop = [f for f in GENERATED if f in changed]
+    if 'README.md' in changed:
+        head = git('show', 'HEAD:README.md', check=False).stdout
+        if _strip_key(head) != _strip_key(open(os.path.join(ROOT, 'README.md')).read()):
+            die('README.md has uncommitted edits outside the generated key table: commit or stash them first')
+        drop.append('README.md')
+    if drop:
+        git('checkout', '-q', 'HEAD', '--', *drop)
+
+
+def commit_and_push(paths, message, apply, tries=5):
+    """Serialise one queue change: pull, apply(), commit the given paths, push; on a rejected push, redo from the pull.
+    apply() re-reads the queue and must be idempotent (it may run more than once)."""
+    acquire_lock()
+    try:
+        for attempt in range(tries):
+            discard_generated()
+            git('pull', '--rebase', '--autostash', '-q', 'origin', 'main', check=False)
+            result = apply()
+            git('add', '-A', '--', *paths)
+            if not git('diff', '--cached', '--quiet', check=False).returncode:
+                return result   # nothing to commit
+            git('commit', '-q', '-m', message)
+            if not git('push', '-q', 'origin', 'HEAD:main', check=False).returncode:
+                return result
+            # someone pushed first: replay this commit on top of theirs and push again, rather than redoing apply()
+            # (a verification's apply takes the better part of an hour, and the remote moves faster than that)
+            for _ in range(3):
+                if not _replay_on_remote():
+                    break
+                if not git('push', '-q', 'origin', 'HEAD:main', check=False).returncode:
+                    return result
+            # undo the commit and everything apply() wrote, so the next pull is clean: apply() runs again on top of
+            # what the other contributor pushed (left in place, our files would block the pull of theirs, e.g. when
+            # two chats claim the same functions at the same moment)
+            git('reset', '-q', '--soft', 'HEAD~1')
+            git('restore', '--staged', '.', check=False)
+            git('checkout', '-q', 'HEAD', '--', *paths, check=False)
+            git('clean', '-fdq', '--', *paths, check=False)
+            time.sleep(1 + attempt + random.random() * 2)
+        # leave nothing behind: another command's commit would otherwise take this one's half-done changes
+        # (claim files of a claim that never pushed, queue moves of a submit)
+        git('checkout', '-q', 'HEAD', '--', *paths, check=False)
+        git('clean', '-fdq', '--', *paths, check=False)
+        die('could not push after %d tries; nothing was changed, run the command again' % tries)
+    finally:
+        release_lock()
+
+
+def _replay_on_remote():
+    """Rebase the commit just made onto origin/main. Conflicts in the generated files (grid, README key) take the
+    remote's copy: the next command regenerates them. Any other conflict aborts: the caller redoes apply()."""
+    if not git('pull', '--rebase', '-q', 'origin', 'main', check=False).returncode:
+        return True
+    for _ in range(10):
+        if not os.path.isdir(os.path.join(ROOT, '.git', 'rebase-merge')) and \
+                not os.path.isdir(os.path.join(ROOT, '.git', 'rebase-apply')):
+            return True
+        bad = git('diff', '--name-only', '--diff-filter=U', check=False).stdout.split()
+        if not bad or set(bad) - set(GENERATED + ['README.md']):
+            git('rebase', '--abort', check=False)
+            return False
+        git('checkout', '-q', '--ours', '--', *bad, check=False)    # during a rebase, ours is the remote
+        git('add', '--', *bad, check=False)
+        r = subprocess.run(['git', '-C', ROOT, '-c', 'core.editor=true', 'rebase', '--continue'],
+                           capture_output=True, text=True)
+        if r.returncode and 'rebase-merge' not in r.stderr and not bad:
+            break
+    git('rebase', '--abort', check=False)
+    return False
+
+
+# ---------------------------------------------------------------- the queue
+
+def functions():
+    """va -> {'va','size','state','name'} from build/functions.json."""
+    out = {}
+    for e in json.load(open(os.path.join(ROOT, 'build', 'functions.json')))['functions']:
+        va, size, state = e[0], e[1], e[2]
+        out[va] = dict(va=va, size=size, state=state, name=e[3] if len(e) > 3 and e[3] != 'leaf' else None)
+    return out
+
+
+def queue_state():
+    """va -> (state, info) for every VA in the queue folders.
+
+    claimed    queue/claimed/<VA>.json: a chat holds it now (info: the claim, plus 'history' if others tried it)
+    attempted  queue/attempted/<VA>/history.json: tried and released, open again (info: dict(history=[...]))
+    submitted  queue/submitted/<VA>/result.json: EQUAL on a contributor's machine, awaiting verification
+    matched    queue/matched/<VA>/result.json: the verifier recompiled it and got EQUAL
+    """
+    st = {}
+    d = os.path.join(Q, 'attempted')
+    for f in (os.listdir(d) if os.path.isdir(d) else []):
+        hp = os.path.join(d, f, 'history.json')
+        if os.path.exists(hp):
+            st[va_key(f)] = ('attempted', dict(va=va_key(f), history=json.load(open(hp))))
+    d = os.path.join(Q, 'claimed')
+    for f in (os.listdir(d) if os.path.isdir(d) else []):
+        if f.endswith('.json'):
+            info = json.load(open(os.path.join(d, f)))
+            prev = st.get(info['va'])
+            if prev:
+                info['history'] = prev[1]['history']
+            st[info['va']] = ('claimed', info)
+    for state in ('submitted', 'matched'):
+        d = os.path.join(Q, state)
+        for f in (os.listdir(d) if os.path.isdir(d) else []):
+            p = os.path.join(d, f)
+            if not os.path.isdir(p):
+                continue
+            rp = os.path.join(p, 'result.json')
+            info = json.load(open(rp)) if os.path.exists(rp) else {}
+            k = va_key(f)
+            if state == 'matched' and k in st and st[k][0] in ('claimed', 'submitted'):
+                # a rework (claim.py --rework): the verified source stays matched until a better one verifies
+                st[k][1]['rework'] = info
+                continue
+            st[k] = (state, info)
+    return st
+
+
+def new_chat_id():
+    return '2r-' + ''.join(random.choice(string.ascii_lowercase + string.digits) for _ in range(4))
+
+
+def attempts(va):
+    p = os.path.join(WORK, short(va), 'attempts.json')
+    return json.load(open(p)) if os.path.exists(p) else []
+
+
+def regenerate_grid():
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'grid.py')], capture_output=True, text=True)
+    if r.returncode:
+        die('grid.py failed, nothing committed:\n' + (r.stdout + r.stderr)[-1500:])
+
+
+# ---------------------------------------------------------------- D2RLoader's patches (build/loader_patches.json)
+
+_PATCHES = None
+
+
+def loader_patches():
+    """Sorted list of (start va, end va, record) for every byte range D2RLoader changed."""
+    global _PATCHES
+    if _PATCHES is None:
+        p = os.path.join(ROOT, 'build', 'loader_patches.json')
+        recs = json.load(open(p))['patches'] if os.path.exists(p) else []
+        _PATCHES = sorted((int(r['va'], 16), int(r['va'], 16) + r['length'], r) for r in recs)
+    return _PATCHES
+
+
+def patches_in(lo, hi):
+    """Patch records overlapping [lo, hi)."""
+    import bisect
+    ps = loader_patches()
+    i = bisect.bisect_left([p[0] for p in ps], lo - 32)
+    out = []
+    while i < len(ps) and ps[i][0] < hi:
+        if ps[i][1] > lo:
+            out.append(ps[i])
+        i += 1
+    return out
+
+
+def show_notes(name):
+    """Print docs/notes/<name>.md if the owner left this contributor notes."""
+    p = os.path.join(ROOT, 'docs', 'notes', name + '.md')
+    if os.path.exists(p):
+        print('\n--- notes for %s (docs/notes/%s.md) ---' % (name, name))
+        print(open(p).read().strip())
+        print('---\n')

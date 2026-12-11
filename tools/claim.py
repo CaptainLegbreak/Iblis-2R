@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Claim a batch of functions to attempt. Each claim is a commit under queue/claimed/; the push is the lock.
+
+  claim.py                              start a chat: prints its id and claims a batch (at most 7)
+  claim.py --chat 2r-3f2a               the next batch for that chat (only when it holds nothing)
+  claim.py --chat 2r-3f2a --count 3     a smaller batch
+  claim.py --chat 2r-3f2a --codex       only functions Iblis-Codex has a 1.14d body for (fastest to match)
+  claim.py --chat 2r-3f2a --fresh       only functions nobody has attempted yet
+  claim.py --chat 2r-3f2a --tried       only functions other agents attempted and released (start from their best)
+  claim.py --chat 2r-3f2a --file Units.cpp / --module D2Client / --named / --max-size 200 / --min-size 64
+  claim.py --chat 2r-3f2a --va 0x14027EBF0         one specific function
+  claim.py --chat 2r-3f2a --rework 0x14027EBF0     a verified function, to rewrite its source closer to the original
+  claim.py --mine [--chat 2r-3f2a]      what you hold
+
+Hand-out order: fewest attempts first, then Iblis-Codex pairs, then the smallest. A chat never gets back a function
+it already attempted, and holds one batch at a time: finish every function (tools/submit.py, or tools/release.py
+after attempting it) before claiming more. A claim older than claim_hours (build/config.json) is released for its
+chat automatically and the function is open again.
+
+The chat id can also come from the environment: IBLIS_CHAT=2r-3f2a.
+"""
+import argparse, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import *
+from workqueue import *
+
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+ap.add_argument('--chat', default=os.environ.get('IBLIS_CHAT'))
+ap.add_argument('--count', type=int, default=CLAIM_SIZE)
+ap.add_argument('--va')
+ap.add_argument('--file')
+ap.add_argument('--module')
+ap.add_argument('--name')
+ap.add_argument('--named', action='store_true', help='only functions that already have a name')
+ap.add_argument('--max-size', type=int)
+ap.add_argument('--min-size', type=int)
+ap.add_argument('--codex', action='store_true', help='only functions with an Iblis-Codex counterpart (fastest to match)')
+ap.add_argument('--fresh', action='store_true', help='only functions nobody has attempted')
+ap.add_argument('--tried', action='store_true', help='only functions other agents attempted and released')
+ap.add_argument('--rework', metavar='VA', help='claim a verified function to rewrite its source closer to the original '
+                'form; the verified source stays until the new one verifies')
+ap.add_argument('--mine', action='store_true')
+a = ap.parse_args()
+who = settings()['name']
+show_notes(who)
+
+if a.mine:
+    held = my_claims(a.chat, who)
+    for c in held:
+        t = this_attempt(c['va'])
+        st = 'not started' if not t['compiles'] else '%d compiles, best %s' % (t['compiles'], t['distance'])
+        print('  %s  %5d B  %-8s %-40s %s' % (c['va'], c['size'], c['chat'], c['name'][:40], st))
+    print('%d claim(s)' % len(held))
+    sys.exit(0)
+
+count = max(1, min(a.count, CLAIM_SIZE))
+chat = a.chat or new_chat_id()
+if not a.chat:
+    print('new chat id: %s  (pass --chat %s to every later tool in this chat, or set IBLIS_CHAT)' % (chat, chat))
+held = my_claims(chat, who)
+if held:
+    print('%s still holds %d function(s): submit or release each one first (claim.py --chat %s --mine).'
+          % (chat, len(held), chat))
+    for c in held:
+        print('  %s  %5d B  %s' % (c['va'], c['size'], c['name']))
+    sys.exit(1)
+
+
+def apply():
+    # stale claims of any chat go back to the pool first, with the expiry recorded
+    for state, info in list(queue_state().values()):
+        if state == 'claimed' and expired(info):
+            release(info['va'], 'claim expired after %g hours' % CLAIM_HOURS, expired_claim=True)
+    if a.rework:
+        va = va_key(a.rework)
+        st = queue_state().get(va)
+        if not st or st[0] != 'matched':
+            die('%s is not verified: --rework is for improving a verified source (claim open functions with --va)' % va)
+        cands = [(functions()[va]['size'], va, {}, 0)]
+    elif a.va:
+        va = va_key(a.va)
+        fn = functions().get(va)
+        if not fn:
+            die('%s is not a function start in build/functions.json' % va)
+        if fn['state'] in NOT_TARGETS:
+            die('%s is %s: not a target' % (va, fn['state']))
+        cands = [c for c in open_functions({}) if c[1] == va]
+        if not cands:
+            die('%s is not open (%s)' % (va, queue_state().get(va, ('?',))[0]))
+    else:
+        cands = open_functions(dict(module=a.module, file=a.file, name=a.name, named=a.named, max_size=a.max_size,
+                                    min_size=a.min_size, codex=a.codex, fresh=a.fresh, tried=a.tried), chat)[:count]
+    batch = '%s-%s' % (chat, time.strftime('%Y%m%d%H%M%S'))
+    via = 'rework' if a.rework else 'va' if a.va else 'filter'
+    for size, va, row, n in cands:
+        write_claim(va, chat, who, row, size, batch, via)
+    return cands
+
+
+got = commit_and_push(['queue'], 'claim (%s, %s)' % (chat, who), apply) or []
+for size, va, row, n in got:
+    print('  %s  %5d B  %-40s %s%s' % (va, size, row.get('name', ''), row.get('file', ''),
+                                      '  (attempted %d time(s) before: brief.py starts from the best)' % n if n else ''))
+print('claimed %d; next: python tools/brief.py <VA> for each' % len(got))
+if got:
+    print('when every one is submitted or released: python tools/grind.py --chat %s  (it claims the next batch)' % chat)

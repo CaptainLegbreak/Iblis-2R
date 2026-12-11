@@ -1,0 +1,717 @@
+{
+ "codex_commit": "f04dfc6",
+ "pairs": [
+  {
+   "va": "0x000000014005D110",
+   "codex": "0x0041FBA0",
+   "codex_name": "AppendTimestamp",
+   "codex_file": "Source/Storm/SOURCE/SLOG.CPP",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140065200",
+   "codex": "0x0044B6B0",
+   "codex_name": "WINMAIN_ProcessCommandLine",
+   "codex_file": "Source/D2Client/CORE/WINMAIN.CPP",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x000000014007DD20",
+   "codex": "0x00472890",
+   "codex_name": "GFX_InitLevelWeather",
+   "codex_file": "Source/D2Client/Unknown_00472210.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001400C64D0",
+   "codex": "0x00476EA0",
+   "codex_name": "PALSHIFT_AllocPalShiftEntries",
+   "codex_file": "Source/D2Client/GAME/PalShift.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x000000014010E580",
+   "codex": "0x00505A80",
+   "codex_name": "D2COMP_DrawCompositeHover",
+   "codex_file": "Source/D2Win/Src/D2Comp.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x000000014023DC40",
+   "codex": "0x00612750",
+   "codex_name": "DATATBLS_LoadSomeTxts",
+   "codex_file": "Source/D2Common/DATATBLS/DataTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140240E90",
+   "codex": "0x00613D30",
+   "codex_name": "DATATBLS_LoadExperienceTxt",
+   "codex_file": "Source/D2Common/DATATBLS/DataTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140241600",
+   "codex": "0x00613F80",
+   "codex_name": "DATATBLS_LoadSkills_SkillDescTxt",
+   "codex_file": "Source/D2Common/DATATBLS/DataTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140246960",
+   "codex": "0x00617D90",
+   "codex_name": "DATATBLS_LoadDifficultyLevelsTxt",
+   "codex_file": "Source/D2Common/DATATBLS/DataTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140247340",
+   "codex": "0x00618100",
+   "codex_name": "DATATBLS_LoadStatesTxt",
+   "codex_file": "Source/D2Common/DATATBLS/DataTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140248990",
+   "codex": "0x00618D90",
+   "codex_name": "DATATBLS_LoadPetTypeTxt",
+   "codex_file": "Source/D2Common/DATATBLS/DataTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402595B0",
+   "codex": "0x006315D0",
+   "codex_name": "DATATBLS_LoadItemsTxt",
+   "codex_file": "Source/D2Common/DATATBLS/ItemTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x000000014025CAE0",
+   "codex": "0x00633F40",
+   "codex_name": "DATATBLS_LoadRareSuffix_PrefixTxt",
+   "codex_file": "Source/D2Common/DATATBLS/ItemTbls.cpp",
+   "method": "string set",
+   "confidence": "high"
+  },
+  {
+   "va": "0x000000014025DF80",
+   "codex": "0x00634DC0",
+   "codex_name": "DATATBLS_LoadSets_SetItemsTxt",
+   "codex_file": "Source/D2Common/DATATBLS/ItemTbls_00634DC0.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140260560",
+   "codex": "0x00636770",
+   "codex_name": "DATATBLS_LoadQualityItemsTxt",
+   "codex_file": "Source/D2Common/DATATBLS/ItemTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402609E0",
+   "codex": "0x00636B70",
+   "codex_name": "DATATBLS_LoadGemsTxt",
+   "codex_file": "Source/D2Common/DATATBLS/ItemTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140261450",
+   "codex": "0x00637320",
+   "codex_name": "DATATBLS_LoadBooksTxt",
+   "codex_file": "Source/D2Common/DATATBLS/ItemTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140261760",
+   "codex": "0x00637500",
+   "codex_name": "DATATBLS_LoadLowQualityItemsTxt",
+   "codex_file": "Source/D2Common/DATATBLS/ItemTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402619B0",
+   "codex": "0x00637620",
+   "codex_name": "DATATBLS_LoadItemRatioTxt",
+   "codex_file": "Source/D2Common/DATATBLS/ItemTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140261FE0",
+   "codex": "0x00637A00",
+   "codex_name": "DATATBLS_LoadItemStatCostTxt",
+   "codex_file": "Source/D2Common/DATATBLS/ItemTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140262DD0",
+   "codex": "0x00638630",
+   "codex_name": "DATATBLS_LoadPropertiesTxt",
+   "codex_file": "Source/D2Common/DATATBLS/ItemTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140264120",
+   "codex": "0x00638AE0",
+   "codex_name": "DATATBLS_LoadGambleTxt",
+   "codex_file": "Source/D2Common/DATATBLS/ItemTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140264B40",
+   "codex": "0x00638D80",
+   "codex_name": "DATATBLS_LoadItemTypesTxt",
+   "codex_file": "Source/D2Common/DATATBLS/ItemTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140265540",
+   "codex": "0x006394A0",
+   "codex_name": "DATATBLS_LoadRunesTxt",
+   "codex_file": "Source/D2Common/DATATBLS/ItemTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x000000014027EBF0",
+   "codex": "0x00620BB0",
+   "codex_name": "UNITS_GetRoom",
+   "codex_file": "Source/D2Common/UNITS/Units.cpp",
+   "method": "callee order",
+   "confidence": "medium"
+  },
+  {
+   "va": "0x000000014029A5E0",
+   "codex": "0x0063F690",
+   "codex_name": "DATATBLS_LoadObjectsTxt",
+   "codex_file": "Source/D2Common/DATATBLS/ObjectsTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x000000014029C650",
+   "codex": "0x00641320",
+   "codex_name": "DATATBLS_LoadShrinesTxt",
+   "codex_file": "Source/D2Common/DRLG/Drlg.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x000000014029FBD0",
+   "codex": "0x0061DE00",
+   "codex_name": "DATATBLS_LoadLevelDefsBin",
+   "codex_file": "Source/D2Common/DATATBLS/LvlTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402A07E0",
+   "codex": "0x0061E520",
+   "codex_name": "DATATBLS_LoadLevelTypesTxt",
+   "codex_file": "Source/D2Common/DATATBLS/LvlTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402A1B50",
+   "codex": "0x0061F380",
+   "codex_name": "DATATBLS_LoadLvlMazeTxt",
+   "codex_file": "Source/D2Common/DATATBLS/LvlTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402A31A0",
+   "codex": "0x0061FCF0",
+   "codex_name": "DATATBLS_LoadAutomapTxt",
+   "codex_file": "Source/D2Common/DATATBLS/LvlTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402B3170",
+   "codex": "0x006547D0",
+   "codex_name": "DATATBLS_CompileTreasureClassExTxt",
+   "codex_file": "Source/D2Common/DATATBLS/MonsterTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402B3AC0",
+   "codex": "0x0065A2C0",
+   "codex_name": "DATATBLS_InitChestTreasureClasses",
+   "codex_file": "Source/D2Common/DATATBLS/MonsterTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402B3DB0",
+   "codex": "0x00655030",
+   "codex_name": "DATATBLS_LoadMonUModTxt",
+   "codex_file": "Source/D2Common/DATATBLS/MonsterTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402B4310",
+   "codex": "0x006552E0",
+   "codex_name": "DATATBLS_LoadSuperUniquesTxt",
+   "codex_file": "Source/D2Common/DATATBLS/MonsterTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402B8730",
+   "codex": "0x00658520",
+   "codex_name": "DATATBLS_LoadMonTypeTxt",
+   "codex_file": "Source/D2Common/DATATBLS/MonsterTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402BA840",
+   "codex": "0x00659C60",
+   "codex_name": "DATATBLS_LoadMonSeqTxt",
+   "codex_file": "Source/D2Common/DATATBLS/MonsterTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402BACB0",
+   "codex": "0x00659E60",
+   "codex_name": "DATATBLS_LoadMonEquipTxt",
+   "codex_file": "Source/D2Common/DATATBLS/MonsterTbls.cpp",
+   "method": "string set",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402CBFD0",
+   "codex": "0x00481950",
+   "codex_name": "SOUNDHDR_LoadSoundTables",
+   "codex_file": "Source/D2Client/Sound/SoundHdr.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402E0C30",
+   "codex": "0x00660290",
+   "codex_name": "DATATBLS_LoadBeltsTxt",
+   "codex_file": "Source/D2Common/DATATBLS/BeltTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402E2000",
+   "codex": "0x0065B660",
+   "codex_name": "DATATBLS_LoadInventoryTxt",
+   "codex_file": "Source/D2Common/DATATBLS/InvTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402E50C0",
+   "codex": "0x00664150",
+   "codex_name": "DATATBLS_LoadOverlayTxt",
+   "codex_file": "Source/D2Common/DATATBLS/OverlayTbls.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402EE1D0",
+   "codex": "0x00669130",
+   "codex_name": "DATATBLS_LoadCubeMainTxt",
+   "codex_file": "Source/D2Common/DATATBLS/HoradricCube.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001402FBA60",
+   "codex": "0x0066F240",
+   "codex_name": "DRLGROOMTILE_LoadDT1FilesForRoom",
+   "codex_file": "Source/D2Common/DRLG/RoomTile.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140315AE0",
+   "codex": "0x00533C70",
+   "codex_name": "PLRSAVE_ReadLegacyMerc",
+   "codex_file": "Source/D2Game/PLAYER/PlrSave.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140331380",
+   "codex": "0x00539760",
+   "codex_name": "ClientAddPlayerToGame",
+   "codex_file": "Source/D2Game/GAME/Clients.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x000000014034FE60",
+   "codex": "0x00579D60",
+   "codex_name": "NPC_HandleDialogMessage",
+   "codex_file": "Source/D2Game/UNIT/SUNITNPC.CPP",
+   "method": "shared callees",
+   "confidence": "medium"
+  },
+  {
+   "va": "0x00000001403669E0",
+   "codex": "0x00543F10",
+   "codex_name": "QUESTS_CreateTimer",
+   "codex_file": "Source/D2Game/Quests/QUESTS.CPP",
+   "method": "callee order",
+   "confidence": "medium"
+  },
+  {
+   "va": "0x0000000140367AF0",
+   "codex": "0x00544350",
+   "codex_name": "QUESTS_StateDebug",
+   "codex_file": "Source/D2Game/Quests/QUESTS.CPP",
+   "method": "callee order",
+   "confidence": "medium"
+  },
+  {
+   "va": "0x0000000140378CE0",
+   "codex": "0x005537D0",
+   "codex_name": "SUNIT_IterateUnitsOfType",
+   "codex_file": "Source/D2Game/UNIT/SUnit.cpp",
+   "method": "callee order",
+   "confidence": "medium"
+  },
+  {
+   "va": "0x00000001404099D0",
+   "codex": "0x00599020",
+   "codex_name": "ACT2Q1_Callback08_MonsterKilled",
+   "codex_file": "Source/D2Game/Quests/a2q1.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x000000014040FE30",
+   "codex": "0x0059C150",
+   "codex_name": "ACT2Q5_Callback08_MonsterKilled",
+   "codex_file": "Source/D2Game/Quests/a2q5.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001404111C0",
+   "codex": "0x0059D050",
+   "codex_name": "ACT2Q6_Callback08_MonsterKilled",
+   "codex_file": "Source/D2Game/Quests/a2q6.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140422AF0",
+   "codex": "0x00591790",
+   "codex_name": "ACT1Q3_SetRewardGranted",
+   "codex_file": "Source/D2Game/Quests/a1q3.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140423C80",
+   "codex": "0x00592250",
+   "codex_name": "ACT1Q4_Callback11_ScrollMessage",
+   "codex_file": "Source/D2Game/Quests/a1q4.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001404255B0",
+   "codex": "0x00592E20",
+   "codex_name": "ACT1Q4_Callback04_ItemPickedUp",
+   "codex_file": "Source/D2Game/Quests/a1q4.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140425650",
+   "codex": "0x00592E90",
+   "codex_name": "ACT1Q4_SetMonolithOrder",
+   "codex_file": "Source/D2Game/Quests/a1q4.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x000000014042A7A0",
+   "codex": "0x00596010",
+   "codex_name": "ACT1Q6_Callback03_ChangedLevel",
+   "codex_file": "Source/D2Game/Quests/a1q6.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140437E90",
+   "codex": "0x005B7970",
+   "codex_name": "ACT3Q1_Callback04_ItemPickedUp",
+   "codex_file": "Source/D2Game/Quests/a3q1.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x000000014043B600",
+   "codex": "0x005B9520",
+   "codex_name": "ACT3Q3_Callback04_ItemPickedUp",
+   "codex_file": "Source/D2Game/Quests/a3q3.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x000000014043CE10",
+   "codex": "0x005BA6A0",
+   "codex_name": "ACT3Q4_Callback04_ItemPickedUp",
+   "codex_file": "Source/D2Game/Quests/a3q4.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001406CFED0",
+   "codex": "0x004FB1E0",
+   "codex_name": "PALETTE_LoadPaletteFiles",
+   "codex_file": "Source/D2Win/Src/D2WinPalette.cpp",
+   "method": "callee order",
+   "confidence": "medium"
+  },
+  {
+   "va": "0x00000001406D05C0",
+   "codex": "0x004FB480",
+   "codex_name": "PALETTE_LoadActPalette",
+   "codex_file": "Source/D2Win/Src/D2WinTextBox.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001406D0650",
+   "codex": "0x004FB500",
+   "codex_name": "PALETTE_LoadPalettes",
+   "codex_file": "Source/D2Win/Src/D2WinTextBox.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001406D6D50",
+   "codex": "0x005013A0",
+   "codex_name": "FONT_BuildFontPath",
+   "codex_file": "Source/D2Win/Src/D2WinFont.cpp",
+   "method": "string set",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001406D6E30",
+   "codex": "0x00501490",
+   "codex_name": "FONT_BuildFontTablePath",
+   "codex_file": "Source/D2Win/Src/D2WinFont.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001406D9480",
+   "codex": "0x00504570",
+   "codex_name": "D2COMP_LoadItems",
+   "codex_file": "Source/D2Win/Src/D2Comp.cpp",
+   "method": "string set",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001406D9B90",
+   "codex": "0x00506000",
+   "codex_name": "D2COMP_InitCompItems",
+   "codex_file": "Source/D2Win/Src/D2Comp.cpp",
+   "method": "string set",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001407BCA20",
+   "codex": "0x004076B0",
+   "codex_name": "ERRORMANAGER_LogSystemInfo",
+   "codex_file": "Source/Fog/Src/ErrorManager.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001407BF260",
+   "codex": "0x004082E0",
+   "codex_name": "ERRORMANAGER_CrashHandler",
+   "codex_file": "Source/Fog/Src/ErrorManager.cpp",
+   "method": "shared callees",
+   "confidence": "medium"
+  },
+  {
+   "va": "0x00000001407C0590",
+   "codex": "0x00408900",
+   "codex_name": "ERRORMANAGER_RaiseErrorReport",
+   "codex_file": "Source/Fog/Src/ErrorManager.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001407D0A20",
+   "codex": "0x00410340",
+   "codex_name": "LOGMANAGER_WriteLogV",
+   "codex_file": "Source/Fog/Src/LogManager.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001407D0DD0",
+   "codex": "0x0040EBD0",
+   "codex_name": "LOGMANAGER_OpenDatedLogFile",
+   "codex_file": "Source/Fog/Src/LogManager.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001407D1A70",
+   "codex": "0x0040F3D0",
+   "codex_name": "LOGMANAGER_SweepLogFile",
+   "codex_file": "Source/Fog/Src/LogManager.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140B1D9B0",
+   "codex": "0x0041B0B0",
+   "codex_name": "ReadAdditionalAttributes",
+   "codex_file": "Source/Storm/SOURCE/SFILE.CPP",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140B1F290",
+   "codex": "0x004172F0",
+   "codex_name": "SFileAuthenticateArchive",
+   "codex_file": "Source/Storm/SOURCE/SFILE.CPP",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140B20130",
+   "codex": "0x0041A110",
+   "codex_name": "SFileDestroy",
+   "codex_file": "Source/Storm/SOURCE/SFILE.CPP",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140BD3C20",
+   "codex": "0x0041D010",
+   "codex_name": "SErrReportNamedResourceLeak",
+   "codex_file": "Source/Storm/SOURCE/SERR.CPP",
+   "method": "string set",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140BD8320",
+   "codex": "0x00429BB0",
+   "codex_name": "inflate",
+   "codex_file": "Source/Storm/zlib/inflate.c",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140BDCB70",
+   "codex": "0x0042DCA0",
+   "codex_name": "inflate_fast",
+   "codex_file": "Source/Storm/zlib/inffast.c",
+   "method": "string set",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140BE9600",
+   "codex": "0x004027C0",
+   "codex_name": "LOGMANAGER_DbgHelpThreadProc",
+   "codex_file": "Source/Fog/Unknown_004025F0.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140BE9650",
+   "codex": "0x00401B00",
+   "codex_name": "ERRORMANAGER_LoadDbgHelp",
+   "codex_file": "Source/Fog/Unknown_00401010.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140BEA7B0",
+   "codex": "0x00402C60",
+   "codex_name": "ERRORMANAGER_FormatModule",
+   "codex_file": "Source/Fog/Unknown_00402C60.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140BEABE0",
+   "codex": "0x00403100",
+   "codex_name": "ERRORMANAGER_PrintFrames",
+   "codex_file": "Source/Fog/Unknown_00401DF0.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140BEB010",
+   "codex": "0x004032F0",
+   "codex_name": "ERRORMANAGER_DumpRegisters",
+   "codex_file": "Source/Fog/Unknown_00402820.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140BED550",
+   "codex": "0x00404C60",
+   "codex_name": "ERRORMANAGER_EnumModulesPsapi",
+   "codex_file": "Source/Fog/Unknown_00404330.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140C9B6F0",
+   "codex": "0x005FE610",
+   "codex_name": "D2CMPSpriteBuildPath",
+   "codex_file": "Source/D2CMP/SRC/SpriteCache.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140CA2920",
+   "codex": "0x0060BDB0",
+   "codex_name": "CodecEncodeSprite",
+   "codex_file": "Source/D2CMP/SRC/Codec.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140CA2B00",
+   "codex": "0x0060BFF0",
+   "codex_name": "CodecDecodeDccData",
+   "codex_file": "Source/D2CMP/SRC/Codec.cpp",
+   "method": "string",
+   "confidence": "high"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Submit a matched function for verification.
+
+  submit.py 0x14027EBF0          your last match.py result must be EQUAL for the current source
+
+Not EQUAL after your attempt? Release it instead (tools/release.py): another agent picks it up from your best.
+"""
+import argparse, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import *
+from workqueue import *
+
+ap = argparse.ArgumentParser()
+ap.add_argument('va')
+a = ap.parse_args()
+va = va_key(a.va)
+wd = os.path.join(WORK, short(va))
+cand = os.path.join(wd, 'candidate.cpp')
+if not os.path.exists(cand):
+    die('no %s' % os.path.relpath(cand, ROOT))
+last_p = os.path.join(wd, 'last_compare.json')
+last = json.load(open(last_p)) if os.path.exists(last_p) else {}
+if last.get('status') != 'EQUAL':
+    die('the last match.py result for %s is %s; submit only an EQUAL result (or release it: tools/release.py)'
+        % (va, last.get('status', 'missing')))
+held = queue_state().get(va, (None, {}))
+if held[0] == 'claimed' and held[1].get('contributor') != settings()['name']:
+    die('%s is claimed by %s (chat %s): only the holder submits it' % (va, held[1].get('contributor'), held[1].get('chat')))
+if held[0] in ('submitted', 'matched'):
+    die('%s is already %s' % (va, held[0]))
+if last.get('source_sha256') != sha256(cand):
+    die('candidate.cpp changed since the EQUAL run: run tools/match.py %s again' % va)
+
+
+def apply():
+    file_submission(va, result=last)
+    regenerate_grid()
+
+
+commit_and_push(['queue', 'docs', 'README.md'], 'submit %s %s' % (va, last.get('target', '')), apply)
+print('submitted %s (%s); a verifier will recompile it' % (va, ', '.join(last.get('functions_verified', []))))

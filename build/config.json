@@ -1,0 +1,61 @@
+{
+ "image": {
+  "version": "Diablo II Resurrected build 95032 (patch 3.4, Reign of the Warlock), retail D2R.exe",
+  "file": "d2r95032.pe",
+  "sha256": "88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c",
+  "architecture": "x86-64",
+  "image_base": "0x0000000140000000",
+  "size_of_image": "0x0279C000",
+  "pe_timestamp": "0x6AD81202"
+ },
+ "reference": {
+  "d2moo": "https://github.com/ThePhrozenKeep/D2MOO",
+  "iblis_codex": "https://github.com/CaptainLegbreak/Iblis-Codex",
+  "image": "D2R.exe build 95032 (retail, patch 3.4)"
+ },
+ "stats": {
+  "total_functions": 50845,
+  "code_bytes": 22105052,
+  "stray_continuations": 170,
+  "functions_with_source_file": 18,
+  "source_files": 13,
+  "states": {
+   "middleware": 2499,
+   "named_unfiled": 92,
+   "protected": 428,
+   "stub": 12,
+   "unattributed": 47814
+  }
+ },
+ "toolchain": {
+  "name": "MSVC 2019 16.9 x64 (toolset v14.28)",
+  "cl_version_in_image": "19.28.29914",
+  "cl_version_used": "19.28.29924",
+  "accepted_cl_versions": [
+   "19.28.29914",
+   "19.28.29924"
+  ],
+  "note": "The image's Rich header names cl 19.28.29914 (VS2019 16.9); 3,238 of its C++ objects are LTCG objects (compiled with /GL, code generated at link time). 19.28.29924 is the 16.9 toolset Microsoft still ships.",
+  "standards": [
+   "c++17"
+  ],
+  "standards_note": "A unit may declare  // iblis: std:c++17  on a line of its own: Blizzard set /std per project. Game code (D2Game, D2Client, D2Common) and EnTT reproduce only under C++17 (natural virtual calls, EnTT 3.x as published); engine and platform code at 0x1410xxxxx-0x141Bxxxxx keeps C++14's call shape. Tested 2026-12-06 over 5,554 verified sources.",
+  "flags": [
+   "/nologo",
+   "/c",
+   "/TP",
+   "/O2",
+   "/Gy",
+   "/GS",
+   "/Zl"
+  ],
+  "ltcg": true
+ },
+ "known_symbols": {},
+ "verifiers": [
+  "legbreak",
+  "claude"
+ ],
+ "verifiers_note": "Only these contributors run tools/verify.py. Everyone else claims, matches and submits; a submission turns green only when a verifier recompiles it.",
+ "claim_size": 7
+}

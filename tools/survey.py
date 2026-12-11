@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+"""Owner side: survey the image and write the repo's function tables. Re-run when the survey rules change; it never
+touches queue/ (claims, attempts and matches survive a re-survey).
+
+  survey.py                 write build/functions.json, build/units.json, build/protected.json, names.csv and the
+                            stub tree under Source/ (files no verified function has filled in yet)
+  survey.py --no-stubs      tables only
+
+What it finds:
+  functions    every root .pdata entry with the chained entries after it (MSVC splits one function's unwind data
+               into a root and continuations); its length runs from the root's start to the last continuation's end.
+               The 170-odd continuations that sit elsewhere are listed in functions.json "fragments".
+  protected    Arxan's anti-tamper code woven into a function after compiling: junk bytes behind opaque predicates
+               (`xchg cl,cl; jno ...`) or bytes on a reachable path that decode to no instruction. No compiler makes
+               those bytes, so these are not targets (state `protected`); build/protected.json says why for each.
+  files        the retail build keeps few of Blizzard's source paths (its asserts are compiled out), but every one it
+               keeps names a file: `Source\\D2Client\\src\\UI\\trade.cpp` is Source/D2Client/UI/trade.cpp. A function
+               that loads a path is in that file; a run of functions between two of the same file, with nothing else
+               attributed between them, is that file too (the linker keeps an object's functions together).
+  names        build/curated_names.csv (set by hand), then what names.csv already has, then the Microsoft runtime's
+               symbols (build/library_functions.json), then Iblis-Codex's names for paired functions
+               (build/codex_pairs.json, with Codex's tier); everything else is sub_<VA>.
+  leaves       a function that never touches the stack has no .pdata entry: direct call targets inside no other
+               function are added, their length decoded up to the last ret or jmp.
+  libraries    paths under contrib\\ and package_cache\\ (FMOD, Granny, bgs-sdk, bsNetwork, Botan) and NVIDIA's NGX
+               mark third-party code the same way: state `middleware`, never claimed. The Microsoft runtime is found
+               by identity instead (tools/library_identity.py, which needs the compiler).
+
+The tables hold addresses, lengths, names and paths only: no game bytes.
+"""
+import argparse, bisect, collections, csv, json, os, re, struct, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import *
+import capstone
+from capstone import x86
+
+JUNK = re.compile(rb'\x86[\xc0\xc9\xd2\xdb\xe4\xed\xf6\xff][\x70-\x7f]')     # xchg r8,r8 (same register) then a jcc
+PATH = re.compile(r'(?:^|[\\/])(?:Source|src)[\\/](\w+)[\\/]src[\\/](.+\.(?:cpp|c))$', re.I)
+LIBS = [  # (marker in the path, library name)
+    (r'contrib[\\/]fmod', 'FMOD'), (r'contrib[\\/]granny', 'Granny'), (r'package_cache[\\/]bgs-sdk', 'bgs-sdk'),
+    (r'package_cache[\\/]bsNetwork', 'bsNetwork'), (r'package_cache[\\/]botan', 'Botan'), (r'libdev/NGX', 'NVIDIA NGX'),
+    (r'package_cache[\\/]protobuf', 'protobuf'), (r'contrib[\\/]popcorn', 'PopcornFX'), (r'package_cache[\\/](\w[\w.-]*)', None),
+    (r'contrib[\\/](\w[\w.-]*)', None),
+]
+FILL_GAP = 48       # at most this many functions between two of the same file to fill the run between them
+
+
+def roots(img):
+    img.unwind(0)
+    P, S = img._pdata, img._pstarts
+    out, covered = [], set()
+    for s in S:
+        if img.chain_parent(P[s][2]) is not None:
+            continue
+        ch = img.unwind_chain(s)
+        covered.update(e[0] for e in ch)
+        out.append((s, ch[-1][1] - s, len(ch)))
+    frags = []
+    for s in S:
+        if s not in covered:
+            r = s
+            while img.chain_parent(P[r][2]) is not None:
+                r = img.chain_parent(P[r][2])
+            frags.append((s, P[s][1] - s, r))
+    return out, frags
+
+
+def scan(img, fns):
+    """Per function: protected? (reason), and the .rdata strings it loads with a rip-relative lea."""
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    md.detail = True
+    starts = {s for s, _, _ in fns}
+    rd = next(s for s in img.secs if s[0] == '.rdata')
+    prot, strs, targets = {}, collections.defaultdict(list), set()
+    for s, n, _ in fns:
+        code = img.read(s, n)
+        why = []
+        k = len(JUNK.findall(code))
+        if k:
+            why.append('%d opaque-predicate junk site(s)' % k)
+        seen, work, invalid = set(), [s], 0
+        while work and len(seen) < 40000:
+            a = work.pop()
+            while s <= a < s + n and a not in seen:
+                seen.add(a)
+                ins = next(md.disasm(code[a - s:a - s + 16], BASE + a, 1), None)
+                if ins is None:
+                    invalid += 1
+                    break
+                m = ins.mnemonic
+                if m in ('ret', 'int3', 'ud2'):
+                    break
+                if m == 'call' and ins.operands and ins.operands[0].type == x86.X86_OP_IMM:
+                    targets.add(ins.operands[0].imm - BASE)
+                if m.startswith('j') or m.startswith('loop'):
+                    op = ins.operands[0] if ins.operands else None
+                    if op is not None and op.type == x86.X86_OP_IMM and s <= op.imm - BASE < s + n:
+                        work.append(op.imm - BASE)
+                    if m == 'jmp':
+                        break
+                elif m == 'lea' and ins.operands[1].type == x86.X86_OP_MEM and ins.operands[1].mem.base == x86.X86_REG_RIP:
+                    t = a + ins.size + ins.operands[1].mem.disp
+                    if rd[1] <= t < rd[1] + rd[2]:
+                        st = img.cstr(t, 300)
+                        if len(st) >= 4 and all(32 <= ord(c) < 127 for c in st):
+                            strs[s].append(st)
+                a += ins.size
+        if invalid:
+            why.append('%d reachable byte run(s) that decode to no instruction' % invalid)
+        if why:
+            prot[s] = '; '.join(why)
+    return prot, strs, targets
+
+
+def leaves(img, fns, targets):
+    """Functions with no .pdata entry (a leaf that never touches the stack needs none): direct call targets that fall
+    in no root function. Length: decoded from the start to the ret or jmp after which no branch of its own leads on."""
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    md.detail = True
+    starts = sorted(s for s, _, _ in fns)
+    ends = {s: s + n for s, n, _ in fns}
+    tx = next(x for x in img.secs if x[0] == '.text')
+    out = []
+    for t in sorted(targets):
+        if not tx[1] <= t < tx[1] + tx[2]:
+            continue
+        i = bisect.bisect_right(starts, t) - 1
+        if i >= 0 and t < ends[starts[i]]:
+            continue
+        limit = starts[i + 1] if i + 1 < len(starts) else tx[1] + tx[2]
+        code = img.read(t, min(limit - t, 4096))
+        far, end = t, None
+        for ins in md.disasm(code, t):
+            a = ins.address
+            if ins.mnemonic.startswith('j') and ins.operands and ins.operands[0].type == x86.X86_OP_IMM:
+                if t <= ins.operands[0].imm < t + len(code):
+                    far = max(far, ins.operands[0].imm)
+            if ins.mnemonic in ('ret', 'jmp') and a + ins.size > far:
+                end = a + ins.size
+                break
+            if ins.mnemonic in ('int3', 'ud2'):
+                break
+        if end and (out == [] or out[-1][0] + out[-1][1] <= t):
+            out.append((t, end - t))
+    return out
+
+
+def library_of(path):
+    for pat, name in LIBS:
+        m = re.search(pat, path, re.I)
+        if m:
+            return name or m.group(1)
+    return None
+
+
+def source_of(path):
+    """'D:\\...\\Source\\D2Client\\src\\UI\\trade.cpp' -> ('D2Client', 'D2Client\\src\\UI\\trade.cpp', 'Source/D2Client/UI/trade.cpp')."""
+    m = PATH.search(path)
+    if not m:
+        return None
+    mod, rest = m.group(1), m.group(2).replace('/', '\\')
+    return mod, '%s\\src\\%s' % (mod, rest), 'Source/%s/%s' % (mod, rest.replace('\\', '/'))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--no-stubs', action='store_true')
+    a = ap.parse_args()
+    img = Image(settings()['image'])
+    if sha256(settings()['image']) != CFG['image']['sha256']:
+        die('the image in your settings is not the one build/config.json names')
+    fns, frags = roots(img)
+    print('functions: %d root entries, %d bytes; %d stray continuations' % (len(fns), sum(n for _, n, _ in fns), len(frags)))
+    prot, strs, targets = scan(img, fns)
+    print('protected (Arxan): %d functions, %d bytes' % (len(prot), sum(n for s, n, _ in fns if s in prot)))
+    lv = leaves(img, fns, targets)
+    print('leaf functions (no .pdata, found as call targets): %d, %d bytes' % (len(lv), sum(n for _, n in lv)))
+    fns = sorted(fns + [(t, n, 0) for t, n in lv])
+
+    # direct evidence: a function loads a source path
+    lib, src = {}, {}
+    for s, ss in strs.items():
+        for st in ss:
+            if not re.search(r'\.(cpp|c)$', st, re.I):
+                continue
+            L = library_of(st)
+            if L:
+                lib[s] = L
+                continue
+            so = source_of(st)
+            if so:
+                src[s] = so
+    order = [s for s, _, _ in fns]
+    idx = {s: i for i, s in enumerate(order)}
+
+    def fill(tag):
+        """Runs between two functions with the same tag and nothing else tagged between them take that tag."""
+        out = dict(tag)
+        marked = sorted(idx[s] for s in tag)
+        for i, j in zip(marked, marked[1:]):
+            if 1 < j - i <= FILL_GAP and tag[order[i]] == tag[order[j]]:
+                between = order[i + 1:j]
+                if not any(b in lib or b in src for b in between):
+                    for b in between:
+                        out.setdefault(b, tag[order[i]])
+        return out
+
+    libf, srcf = fill(lib), fill(src)
+    for s in list(srcf):
+        if s in libf:
+            del srcf[s]
+    print('library code by path: %d direct, %d with the runs between' % (len(lib), len(libf)))
+    print('game files by path: %d functions direct, %d with the runs between, %d files'
+          % (len(src), len(srcf), len({v[2] for v in srcf.values()})))
+
+    # names: keep what names.csv already has for a VA (curated or verified), else a placeholder
+    old = {}
+    # build/curated_names.csv: names the owner set by hand, with their evidence; they win over everything
+    curated = {}
+    if os.path.exists(os.path.join(ROOT, 'build', 'curated_names.csv')):
+        curated = {r['address']: r for r in csv.DictReader(open(os.path.join(ROOT, 'build', 'curated_names.csv')))}
+    if os.path.exists(os.path.join(ROOT, 'names.csv')):
+        for r in csv.DictReader(open(os.path.join(ROOT, 'names.csv'))):
+            if r['source'] != 'placeholder' or r.get('note'):
+                old[r['address']] = r
+    # the Microsoft runtime found by identity (tools/library_identity.py): library code under the runtime's names
+    runtime = {}
+    lp = os.path.join(ROOT, 'build', 'library_functions.json')
+    if os.path.exists(lp):
+        for r in json.load(open(lp))['functions']:
+            runtime[r['va']] = r
+    # Iblis-Codex's names for the paired functions (tools/codex_pairs.py), with Codex's tier
+    codex = {}
+    cp = os.path.join(ROOT, 'build', 'codex_pairs.json')
+    cx = os.path.expanduser(os.environ.get('IBLIS_CODEX', '~/refs/Iblis-Codex'))
+    if os.path.exists(cp) and os.path.exists(os.path.join(cx, 'names.csv')):
+        tier = {int(r['address'], 16): r['source'] for r in csv.DictReader(open(os.path.join(cx, 'names.csv')))}
+        for q in json.load(open(cp))['pairs']:
+            codex[q['va']] = dict(name=q['codex_name'].split('@')[0].lstrip('?'), source=tier.get(int(q['codex'], 16), 'inferred'),
+                                  evidence='codex-' + q['method'].replace(' ', '-'),
+                                  note='Iblis-Codex %s %s' % (q['codex'], q['codex_file']))
+    rows, table, units = [], [], collections.defaultdict(list)
+    for s, n, nchain in fns:
+        va = va_key(s + BASE)
+        o = curated.get(va) or old.get(va, {})
+        if va in runtime and not o:
+            o = dict(name=undecorate_base(runtime[va]['symbol']), source='library', evidence='runtime-identity',
+                     module='MSVC runtime', note='%s %s' % (runtime[va]['lib'], runtime[va]['obj']))
+        elif va in codex and (not o or o.get('evidence', '').startswith('codex-')):
+            o = codex[va]
+        name = o.get('name') or 'sub_' + va[2:]
+        source = o.get('source', 'placeholder')
+        if s in prot:
+            state = 'protected'
+        elif s in libf or va in runtime or o.get('source') == 'library':
+            state = 'middleware'
+        elif s in srcf:
+            state = 'named' if source != 'placeholder' else 'stub'
+        else:
+            state = 'named_unfiled' if source != 'placeholder' else 'unattributed'
+        module = srcf[s][0] if s in srcf else (libf[s] if s in libf else o.get('module', ''))
+        file = srcf[s][2] if s in srcf else o.get('file', '')
+        note = o.get('note', '')
+        if s in prot and not note:
+            note = 'Arxan: ' + prot[s]
+        table.append([va, n, state] + ([name] if source != 'placeholder' else ['leaf'] if not nchain else []))
+        rows.append(dict(address=va, name=name, source=source, evidence=o.get('evidence', ''), module=module,
+                         file=file, note=note))
+        if s in srcf:
+            units[srcf[s][2]].append(dict(va=va, length=n, name=name, blizzard_path=srcf[s][1], module=srcf[s][0]))
+
+    json.dump(dict(image=CFG['image']['sha256'], note='[va, length, state(, name)] for every root function; '
+                   'fragments: [va, length, root va] continuations that are not contiguous with their root',
+                   functions=table, fragments=[[va_key(s + BASE), n, va_key(r + BASE)] for s, n, r in frags]),
+              open(os.path.join(ROOT, 'build', 'functions.json'), 'w'), separators=(',', ':'))
+    with open(os.path.join(ROOT, 'names.csv'), 'w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=['address', 'name', 'source', 'evidence', 'module', 'file', 'note'])
+        w.writeheader()
+        w.writerows(rows)
+    json.dump(dict(units=[dict(file=f, module=fs[0]['module'], blizzard_path=fs[0]['blizzard_path'],
+                               functions=[{k: x[k] for k in ('va', 'length', 'name')} for x in fs])
+                          for f, fs in sorted(units.items())]),
+              open(os.path.join(ROOT, 'build', 'units.json'), 'w'), indent=1)
+    json.dump(dict(note='Functions Arxan instrumented: not compiler output, '
+                        'never claimed. The reason is what survey.py saw.',
+                   functions={va_key(s + BASE): r for s, r in sorted(prot.items())},
+                   libraries=dict(collections.Counter(libf.values()))),
+              open(os.path.join(ROOT, 'build', 'protected.json'), 'w'), indent=1)
+    states = collections.Counter(t[2] for t in table)
+    CFG['stats'] = dict(total_functions=len(table), code_bytes=sum(t[1] for t in table), stray_continuations=len(frags),
+                        functions_with_source_file=len(srcf), source_files=len(units), states=dict(sorted(states.items())))
+    json.dump(CFG, open(os.path.join(ROOT, 'build', 'config.json'), 'w'), indent=1)
+    print('states:', dict(states))
+    if not a.no_stubs:
+        write_stubs(units)
+
+
+def write_stubs(units):
+    n = 0
+    for f, fs in units.items():
+        p = os.path.join(ROOT, f)
+        if os.path.exists(p) and '// STATUS: stub' not in open(p, errors='replace').read():
+            continue        # a reconstructed file: source_tree.py owns it now
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        out = ['// %s' % fs[0]['blizzard_path'],
+               '// D2R build 95032 - %d functions, %s bytes' % (len(fs), format(sum(x['length'] for x in fs), ',')),
+               '//', '// STATUS: stub - addresses and sizes only, no reconstruction yet', '']
+        for x in fs:
+            out += ['// %s' % x['va'], '// %s - %d bytes' % (x['name'], x['length']), 'void %s()' % x['name'],
+                    '{', '    // TODO', '}', '']
+        open(p, 'w').write('\n'.join(out))
+        n += 1
+    print('stubs: %d files' % n)
+
+
+if __name__ == '__main__':
+    main()

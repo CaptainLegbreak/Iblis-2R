@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Verifier side: recompile every submission on this machine and accept or reject it.
+
+  verify.py              every VA in queue/submitted/
+  verify.py 0x14034B440  one of them
+
+Accepted: moved to queue/matched/<VA>/, with the functions it verified (the target and any lambda or helper the
+compiler made for it). Rejected: back to the pool through queue/attempted/<VA>/, with the verifier's first problem as
+the reason and the submitted source as the next agent's starting point.
+The grid is regenerated and everything is committed in one push.
+
+Shared files guard: the files every contributor's results depend on (tools/, Source/Include/, build/config.json,
+build/toolchain.sha256, build/library_functions.json) are hashed into
+build/verified_state.json at each verification. If any changed since, verify.py lists them with the commits and
+authors that changed them and stops; review the changes, then run again with --accept-shared-changes.
+"""
+import subprocess, argparse, json, os, shutil, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import *
+from workqueue import *
+import match
+
+ap = argparse.ArgumentParser()
+ap.add_argument('va', nargs='?')
+ap.add_argument('--accept-shared-changes', action='store_true', help='you reviewed the listed changes to shared files')
+a = ap.parse_args()
+
+_cfg = json.load(open(os.path.join(ROOT, 'build', 'config.json')))
+_who = settings().get('name', '')
+if _who not in _cfg.get('verifiers', []):
+    die('verify.py is the owner\'s step: %r is not in build/config.json "verifiers". Contributors submit with '
+        'tools/submit.py; the owner verifies.' % _who)
+
+GUARDED = ['tools', 'Source/Include', 'build/config.json', 'build/toolchain.sha256', 'build/library_functions.json']
+STATE = os.path.join(ROOT, 'build', 'verified_state.json')
+
+
+def guarded_hashes():
+    out = {}
+    for g in GUARDED:
+        p = os.path.join(ROOT, g)
+        files = [p] if os.path.isfile(p) else [os.path.join(r, f) for r, _, fs in os.walk(p) for f in fs
+                                                if '__pycache__' not in r and not f.endswith('.pyc')]
+        for f in sorted(files):
+            out[os.path.relpath(f, ROOT).replace(os.sep, '/')] = sha256(f)
+    return out
+
+
+now = guarded_hashes()
+before = json.load(open(STATE))['files'] if os.path.exists(STATE) else None
+if before is not None:
+    changed = sorted(set(now) ^ set(before) | {f for f in now if f in before and now[f] != before[f]})
+    if changed and not a.accept_shared_changes:
+        print('Shared files changed since the last verification:')
+        for f in changed:
+            log = git('log', '--format=  %h %an <%ae> %ad %s', '--date=short', '-n', '5', '--', f, check=False).stdout.rstrip()
+            print(' ' + f + ('  (deleted)' if f not in now else '  (new)' if f not in before else ''))
+            print(log or '   (not committed yet)')
+        die('review these changes (git show <commit>), then run verify.py again with --accept-shared-changes')
+s = settings()
+img = Image(s['image'])
+sub = os.path.join(Q, 'submitted')
+todo = [va_key(a.va)] if a.va else sorted(va_key(f) for f in (os.listdir(sub) if os.path.isdir(sub) else []) if os.path.isdir(os.path.join(sub, f)))
+if not todo:
+    if before is None or a.accept_shared_changes:
+        json.dump(dict(verifier=s['name'], time=time.strftime('%Y-%m-%d %H:%M:%S'), files=now), open(STATE, 'w'), indent=1)
+        commit_and_push(['build/verified_state.json'], 'verify: record the shared files', lambda: None)
+        print('shared files recorded in build/verified_state.json')
+    print('nothing submitted')
+    sys.exit(0)
+
+results = {}
+for va in todo:
+    d = os.path.join(sub, short(va))
+    tmp = os.path.join(WORK, '_verify', short(va))
+    shutil.rmtree(tmp, ignore_errors=True)
+    os.makedirs(tmp)
+    shutil.copy(os.path.join(d, 'candidate.cpp'), tmp)
+    r = match.run(va, os.path.join(tmp, 'candidate.cpp'), img, log=False)
+    results[va] = r
+    print('%s %s %s' % (va, r['status'], (r['problems'] or [''])[0][:120]))
+
+
+def apply():
+    for va, r in results.items():
+        d = os.path.join(sub, short(va))
+        if not os.path.isdir(d):
+            continue
+        prev = json.load(open(os.path.join(d, 'result.json')))
+        if r['status'] == 'EQUAL':
+            prev.update(status='MATCHED', functions_verified=r['functions_verified'], verifier=s['name'],
+                        restored=[{k: v for k, v in x.items() if k != 'ours'} for x in r.get('restored', [])],
+                        verified=time.strftime('%Y-%m-%d %H:%M:%S'), cl=r['cl'])
+            dst = os.path.join(Q, 'matched', short(va))
+        elif os.path.isdir(os.path.join(Q, 'matched', short(va))):
+            # a rejected rework: the verified source stays; the submission is dropped (its reason is printed above)
+            shutil.rmtree(d)
+            continue
+        else:
+            # rejected: back to the pool as an attempt, with the verifier's reason, for the next agent
+            ad = os.path.join(Q, 'attempted', short(va))
+            os.makedirs(ad, exist_ok=True)
+            hp = os.path.join(ad, 'history.json')
+            hist = (json.load(open(hp)) if os.path.exists(hp) else prev.get('history', []))
+            hist.append(dict(chat=prev.get('chat'), contributor=prev.get('contributor'), claimed='',
+                             released=time.strftime('%Y-%m-%d %H:%M:%S'), compiles=prev.get('attempts', 0),
+                             distance=None, last_problem=(r['problems'] or [r['status']])[0][:300],
+                             reason='verifier (%s) could not reproduce the submission' % s['name']))
+            json.dump(hist, open(hp, 'w'), indent=1)
+            shutil.copy(os.path.join(d, 'candidate.cpp'), os.path.join(ad, 'best.cpp'))
+            shutil.rmtree(d)
+            continue
+        json.dump(prev, open(os.path.join(d, 'result.json'), 'w'), indent=1)
+        if os.path.isdir(dst):
+            shutil.rmtree(dst)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.move(d, dst)
+    regenerate_grid()
+    if ok_any():
+        # the tree the next candidates are checked against: members, then names and prototypes
+        subprocess.call([sys.executable, '-I', os.path.join(ROOT, 'tools', 'headers.py')])
+        import consistency
+        consistency.build()
+    json.dump(dict(verifier=s['name'], time=time.strftime('%Y-%m-%d %H:%M:%S'), files=guarded_hashes()),
+              open(STATE, 'w'), indent=1)
+
+
+def ok_any():
+    return any(r['status'] == 'EQUAL' for r in results.values())
+
+
+ok = sum(r['status'] == 'EQUAL' for r in results.values())
+commit_and_push(['queue', 'docs', 'README.md', 'build/verified_state.json', 'build/registry.json', 'build/members.json',
+                 'Source/Include/D2R/Structs.h'],
+                'verify: %d matched, %d rejected' % (ok, len(results) - ok), apply)
+print('%d matched, %d rejected' % (ok, len(results) - ok))

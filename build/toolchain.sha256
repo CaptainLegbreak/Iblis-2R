@@ -1,0 +1,7 @@
+# MSVC v14.28 (VS2019 16.9) x64 toolset, cl 19.28.29924: VC/Tools/MSVC/14.28.29910/bin/HostX64/x64/
+# The files that decide code generation, plus link.exe for the relink. Checked by tools/setup.py.
+68d6b7816230434454e856bbecff60a5f00ea7553e39d440283afbad94933822  cl.exe
+106cc915f1f760c7d778c92a20ce822d3af69fef2bac9f945374a272ca88fa87  c1.dll
+49e2712235b9c1303ef815f5fd0b34cd4983845fef9f7333d8e1019310cbb3fe  c1xx.dll
+c583de2634b9514472a97bb4288f17aa8d3afb31c95bd84ac617d745f63d52b9  c2.dll
+ee3a2837cba1fab64563eaf6a029d62500248a4b1a78111ad840a63ee58c7439  link.exe

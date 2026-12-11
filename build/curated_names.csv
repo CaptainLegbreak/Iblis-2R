@@ -1,0 +1,4 @@
+address,name,source,evidence,module,file,note
+0x00000001407C0760,FOG_GetReturnAddress,inferred,verified,Fog,,retail D2_ASSERT helper (Source/Include/D2Assert.h); Codex 0x00408090
+0x00000001407C0350,FOG_DisplayHalt,d2moo,verified,Fog,,retail D2_ASSERT reporter (Source/Include/D2Assert.h); Codex 0x00408A60 had no category argument
+0x00000001415765C8,exit,library,verified,MSVC runtime,,C runtime exit (called by the retail D2_ASSERT)

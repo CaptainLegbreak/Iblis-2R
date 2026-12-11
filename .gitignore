@@ -1,0 +1,14 @@
+gen/
+out/
+*.obj
+*.o
+*.exe
+*.pe
+__pycache__/
+local.json
+*.sqlite
+work/
+*.pdb
+*.ilk
+.iblis.lock
+build/.member_probes.json

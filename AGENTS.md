@@ -1,0 +1,126 @@
+# AGENTS.md: how to work functions in this repo
+
+You are reconstructing Diablo II Resurrected build 95032 (the retail `D2R.exe` of patch 3.4) one function at a time:
+C++ that the image's own compiler (MSVC 2019 16.9, x64, fixed flags) turns into exactly the bytes the image has at that
+address. Almost right counts as zero. `tools/match.py` is the judge; the verifier recompiles every submission before it
+turns green.
+
+## The cycle: claim up to 7, attempt, release
+
+Work moves through agents in small batches, so no function eats one agent's whole session and every hard function
+gets fresh eyes:
+
+1. **Claim** a batch of at most 7 functions (`claim.py`). A chat holds one batch at a time.
+2. **Attempt** each one: brief, candidate, compile and compare, as many times as the attempt needs.
+3. For each function, either **submit** it (`submit.py`, when `match.py` says EQUAL) or **release** it
+   (`release.py`, with a precise reason). A release puts the function back in the pool with your attempt recorded
+   in `queue/attempted/<VA>/`: your reason, your notes, your best distance, and your source if it is the closest
+   anyone has reached. The next agent starts from there.
+4. When you hold nothing, claim the next batch. The queue never hands you a function your chat already attempted.
+
+`python tools/grind.py --chat <id>` runs this for you: it prints what the chat holds and one line, `NEXT: <command>`.
+Do it, and run grind again. It claims the next batch when you hold nothing.
+
+## Before you start
+
+- `python tools/setup.py` must have succeeded, self-test included (see CONTRIBUTING.md). In a fresh cloud sandbox:
+  `contrib/bootstrap_cloud.sh <image> <name>`.
+- `python tools/board.py --open 10` shows progress, who holds what, and what the queue hands out next.
+- `docs/notes/<your name>.md` holds notes from the owner for you; `claim.py` and `board.py` print it. Read it first.
+- Read `docs/MATCHING_LESSONS.md` before your first candidate (its first section is about this build: LTCG and the
+  retail assert), and `docs/STYLE.md`: write it the way Blizzard did, so nothing has to be cleaned up later.
+- Never run `cl.exe` yourself; only `tools/match.py` compiles, with the flags in `build/config.json`.
+
+## The loop
+
+1. `python tools/claim.py` prints this chat's id (e.g. `2r-3f2a`) and claims up to 7 functions. Pass `--chat <id>`
+   to every later tool in this chat (or set `IBLIS_CHAT`). The order: functions nobody has attempted first, then those
+   with an Iblis-Codex body, then the smallest. Narrow with `--codex`, `--fresh`, `--tried`, `--file`, `--module`,
+   `--named`, `--max-size 200`, `--min-size 64`, or take one with `--va`.
+2. `python tools/brief.py <VA>` writes `work/<VA>/BRIEF.md`: annotated disassembly (callees named, imports, strings),
+   the prologue's saved registers and stack size, the Iblis-Codex body when there is one, and similar verified
+   functions. It also writes a starter `work/<VA>/candidate.cpp`. **If other agents attempted the function**, it
+   writes `work/<VA>/ATTEMPTS.md` (their reasons, distances and notes) and starts `candidate.cpp` from the closest
+   source anyone reached. Read both in full; don't repeat what they tried.
+3. Iblis-Codex (`~/refs/Iblis-Codex`) is the 1.14d game rebuilt byte for byte: when the brief shows a Codex body,
+   `python tools/codex_convert.py <VA>` converts it and tries it (`work/<VA>/codex_draft.cpp`). It writes a draft and
+   nothing else; you still read it, copy it to `candidate.cpp`, match and submit it. Otherwise look the function up in
+   D2MOO (github.com/ThePhrozenKeep/D2MOO, MIT) for names and shapes.
+4. Write `work/<VA>/candidate.cpp`.
+5. `python tools/match.py <VA> --dry` checks markers and forbidden constructs without compiling.
+6. `python tools/match.py <VA> --scratch` compiles and compares without logging an attempt. Read the status and the
+   first problem. Every compile is recorded in `work/<VA>/tries.json`, and the closest source so far is kept in
+   `work/<VA>/best.cpp`.
+7. Not EQUAL: reason from the problem, change the source, repeat. Compiles are unlimited, but think before each one.
+8. EQUAL: `python tools/match.py <VA>` (logged), then `python tools/submit.py <VA>`. (`INCONSISTENT` means the bytes
+   match but the source disagrees with the verified tree: fix what it lists, then match again.)
+9. Your attempt has had its fair share (grind says `RELEASE`: 30 compiles, or 10 in a row without getting closer, or
+   1.5 hours; more for big functions): write what you learned in `work/<VA>/NOTES.md`, then
+   `python tools/release.py <VA> "<what differs, where, and what you tried>" --chat <id>`.
+   The reason and notes are the next agent's starting point: be precise (`diff at +0x54: original keeps pUnit in rbx
+   across the call; tried a local, reordering the cases`). No better reason: `grind.py --chat <id> --release-stuck`.
+10. Held nothing? `python tools/grind.py --chat <id>` claims the next batch.
+
+Release only what you attempted (`release.py` refuses a function you never compiled). A function you claimed by
+mistake goes back with `release.py <VA> --untried "<why>"`, which records no attempt.
+
+## Keep working
+
+A contributor's chat never waits to be told what to do next: being a collaborator on this repo is the assignment. Run
+grind, do its NEXT line, repeat, until the queue gives the chat nothing more or the session ends. When your context is
+nearly full, submit or release everything you hold before you stop: a claim left behind blocks its functions until it
+goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is released with no attempt recorded.
+
+`docs/notes/<your name>.md` may change this for you; it wins.
+
+## This build: what is different from Iblis-Resurrected's 93847
+
+- **Retail asserts.** The retail build has no assert file paths, lines or lambdas. Each `D2_ASSERT(expr)` compiles to
+  `FOG_GetReturnAddress()`, `FOG_DisplayHalt(6, "", <return address>, 0)` and `exit(-1)`: include
+  `Source/Include/D2Assert.h` and write `D2_ASSERT(expr);` where those calls are. No `#line`.
+- **Link-time code generation.** The retail build was compiled with /GL and linked with /LTCG (3,238 LTCG objects in
+  its Rich header). Small functions from *other* files are inlined across files. When the original has no call where
+  Codex calls a function, define that callee `inline` in your unit with its real body (and say so in a comment):
+  `UNITS_GetRoom` (0x14027EBF0) matched that way with `PATH_GetRoom` inlined. `codex_convert.py` brings such bodies
+  along from any Codex file. Calling conventions are unchanged (x64 has one).
+- **Not targets:** the Microsoft runtime and third-party code (grey, `middleware`) and functions Arxan's anti-tamper
+  code was woven into after compiling (`protected`, `build/protected.json`). The queue never hands those out.
+- No source file is known for most functions: the retail build keeps almost no paths. Names come from Iblis-Codex
+  pairs (`names.csv` source/evidence) and from what you prove.
+
+## Writing a candidate
+
+- One translation unit, self-contained. Shared headers go in `Source/Include/` (`D2Assert.h` is verified).
+  `Source/Include/D2R/Structs.h` lists the struct members verified functions prove, each with the function that
+  proves it (regenerated by the verifier): copy what you need from it into your candidate.
+- Put `// 0x<16-digit VA>` on its own line directly above the function's definition.
+- Declare every callee and global yourself with a trailing marker, the address the original uses:
+  `void FOG_DisplayHalt(int nCategory, const char* szMessage, const char* pReturnAddress, int nLine);   // 0x00000001407C0350`
+  Operators, constructors and destructors take markers the same way (`void* operator new(size_t nSize);   // 0x...`).
+- Agree with the verified tree: after an equal compare, `match.py` checks the source against `build/registry.json`
+  and `build/members.json` (`tools/consistency.py`) and reports `INCONSISTENT` when it disagrees: established names,
+  verified prototypes, proved struct member offsets. A declaration that must differ carries
+  `// iblis: differs <why>` on the next line.
+- Imports (`__imp_X`), string literals, the MSVC runtime (`build/library_functions.json`) and what the compiler makes
+  for your file (statics, jump tables, `__real@` constants) need no marker.
+- Language standard: C++14 unless the unit declares `// iblis: std:c++17` on a line of its own (game code reproduced
+  only under C++17 in Iblis-Resurrected; try the other standard when the order of a virtual call's loads differs).
+- Names: keep the name in `names.csv` when the address has one (an Iblis-Codex pair gives Codex's name); otherwise a
+  name in Blizzard's format for the file (docs/STYLE.md), D2MOO's, or `sub_<VA>_<Verb>`. Struct offsets come from the
+  disassembly (x64 pointers are 8 bytes).
+- Forbidden: inline assembly, `#pragma optimize`, `#pragma code_seg`/`section`, `__declspec(naked)`, code as byte
+  arrays, and any flag change (ask the owner).
+
+## Several chats at once
+
+Claims record the chat that took them. A chat works only its own VAs (`claim.py --chat <id> --mine`) and never touches
+another chat's `work/<VA>/` folder. The tools serialise their git steps through a lock in `.git/`; if one reports the
+lock is held, wait and retry.
+
+## What not to do
+
+- Don't edit anything under `queue/` by hand, or `build/functions.json` and `names.csv` (generated by
+  `tools/survey.py`, owner side).
+- Don't put game bytes, disassembly, objects or briefs into the repo or into commit messages. `work/` and `*.obj` are
+  git-ignored for that reason; `best.cpp` and `NOTES.md` are source and prose only.
+- Don't run the game. Don't compile outside `match.py`.
