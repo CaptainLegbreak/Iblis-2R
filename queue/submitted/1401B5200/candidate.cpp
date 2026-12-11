@@ -1,0 +1,10 @@
+// Written by port/gen2.py from the disassembly.
+
+void sub_00000001401B51B0(void* pThis);   // 0x00000001401B51B0
+
+// 0x00000001401B5200
+void* sub_00000001401B5200(void* pThis)
+{
+    sub_00000001401B51B0(pThis);
+    return pThis;
+}
