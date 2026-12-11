@@ -22,7 +22,7 @@ from common import *
 
 CLAIM_SIZE = int(CFG.get('claim_size', 7))
 CLAIM_HOURS = float(CFG.get('claim_hours', 8))
-NOT_TARGETS = ('middleware', 'protected', 'reconstructed')
+NOT_TARGETS = ('middleware', 'protected', 'missing', 'reconstructed')
 
 
 def claim_file(va):

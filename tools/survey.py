@@ -2,7 +2,8 @@
 """Owner side: survey the image and write the repo's function tables. Re-run when the survey rules change; it never
 touches queue/ (claims, attempts and matches survive a re-survey).
 
-  survey.py                 write build/functions.json, build/units.json, build/protected.json, names.csv and the
+  survey.py                 write build/functions.json, build/units.json, build/protected.json, build/missing.json,
+                            names.csv and the
                             stub tree under Source/ (files no verified function has filled in yet)
   survey.py --no-stubs      tables only
 
@@ -13,6 +14,11 @@ What it finds:
   protected    Arxan's anti-tamper code woven into a function after compiling: junk bytes behind opaque predicates
                (`xchg cl,cl; jno ...`) or bytes on a reachable path that decode to no instruction. No compiler makes
                those bytes, so these are not targets (state `protected`); build/protected.json says why for each.
+               Zero-filled pages are their own state, missing (below).
+  missing      some 4 KB code pages of the image are all zeros: the image has no code there. Every function that
+               touches one (all of it, or part) has bytes nobody can compare against: state `missing`, never claimed,
+               listed with its pages in build/missing.json. An image with those pages filled in brings them back on
+               the next survey.
   files        the retail build keeps few of Blizzard's source paths (its asserts are compiled out), but every one it
                keeps names a file: `Source\\D2Client\\src\\UI\\trade.cpp` is Source/D2Client/UI/trade.cpp. A function
                that loads a path is in that file; a run of functions between two of the same file, with nothing else
@@ -176,6 +182,23 @@ def main():
     lv = leaves(img, fns, targets)
     print('leaf functions (no .pdata, found as call targets): %d, %d bytes' % (len(lv), sum(n for _, n in lv)))
     fns = sorted(fns + [(t, n, 0) for t, n in lv])
+    tx = next(x for x in img.secs if x[0] == '.text')
+    zero = {p for p in range(tx[1] & ~0xFFF, tx[1] + tx[2], 0x1000) if img.read(p, 0x1000) == bytes(0x1000)}
+    missing, partial = {}, {}
+    for s_, n_, _ in fns:
+        pg = {p for p in range(s_ & ~0xFFF, s_ + n_, 0x1000)} & zero
+        if pg:
+            missing[s_] = sorted(pg)
+            continue
+        # part of a page: a run of 64 or more zero bytes inside the function's code (tables after the code hold at most
+        # a few dozen; compiled code never has such a run)
+        runs = [(m.start(), len(m.group())) for m in re.finditer(rb'\x00{64,}', img.read(s_, n_))]
+        if runs:
+            missing[s_] = sorted({(s_ + o) & ~0xFFF for o, _ in runs})
+            partial[s_] = runs
+    print('missing (zero-filled pages): %d pages, %d functions touch them (%d entirely inside)'
+          % (len(zero), len(missing), sum(1 for s_, n_, _ in fns if s_ in missing and
+                                           all(p in zero for p in range(s_ & ~0xFFF, s_ + n_, 0x1000)))))
 
     # direct evidence: a function loads a source path
     lib, src = {}, {}
@@ -250,7 +273,9 @@ def main():
             o = codex[va]
         name = o.get('name') or 'sub_' + va[2:]
         source = o.get('source', 'placeholder')
-        if s in prot:
+        if s in missing:
+            state = 'missing'
+        elif s in prot:
             state = 'protected'
         elif s in libf or va in runtime or o.get('source') == 'library':
             state = 'middleware'
@@ -261,7 +286,11 @@ def main():
         module = srcf[s][0] if s in srcf else (libf[s] if s in libf else o.get('module', ''))
         file = srcf[s][2] if s in srcf else o.get('file', '')
         note = o.get('note', '')
-        if s in prot and not note:
+        if s in partial:
+            note = 'missing: %d byte(s) of zeros inside the code' % sum(n_ for _, n_ in partial[s])
+        elif s in missing:
+            note = 'missing: %d zero-filled page(s) in the image' % len(missing[s])
+        elif s in prot and not note:
             note = 'Arxan: ' + prot[s]
         table.append([va, n, state] + ([name] if source != 'placeholder' else ['leaf'] if not nchain else []))
         rows.append(dict(address=va, name=name, source=source, evidence=o.get('evidence', ''), module=module,
@@ -281,11 +310,20 @@ def main():
                                functions=[{k: x[k] for k in ('va', 'length', 'name')} for x in fs])
                           for f, fs in sorted(units.items())]),
               open(os.path.join(ROOT, 'build', 'units.json'), 'w'), indent=1)
-    json.dump(dict(note='Functions Arxan instrumented: not compiler output, '
-                        'never claimed. The reason is what survey.py saw.',
+    json.dump(dict(note='Functions Arxan instrumented: not compiler output, never claimed. The reason is what '
+                        'survey.py saw.',
                    functions={va_key(s + BASE): r for s, r in sorted(prot.items())},
                    libraries=dict(collections.Counter(libf.values()))),
               open(os.path.join(ROOT, 'build', 'protected.json'), 'w'), indent=1)
+    json.dump(dict(note='Code pages that are all zeros in the image, and every function that touches one. Not targets '
+                        'until an image with those pages filled in is surveyed (tools/survey.py).',
+                   pages=[va_key(p + BASE) for p in sorted(zero)],
+                   functions={va_key(s_ + BASE): dict(length=dict((x, y) for x, y, _ in fns)[s_],
+                                                     zero_runs=[[va_key(s_ + o + BASE), n_] for o, n_ in partial.get(s_, [])],
+                                                     pages=[va_key(p + BASE) for p in pg],
+                                                     whole=all(p in zero for p in range(s_ & ~0xFFF, s_ + dict((x, y) for x, y, _ in fns)[s_], 0x1000)))
+                              for s_, pg in sorted(missing.items())}),
+              open(os.path.join(ROOT, 'build', 'missing.json'), 'w'), indent=1)
     states = collections.Counter(t[2] for t in table)
     CFG['stats'] = dict(total_functions=len(table), code_bytes=sum(t[1] for t in table), stray_continuations=len(frags),
                         functions_with_source_file=len(srcf), source_files=len(units), states=dict(sorted(states.items())))

@@ -17,7 +17,7 @@ if os.path.exists(SETTINGS):
 
 funcs = functions()
 st = queue_state()
-targets = {va: f for va, f in funcs.items() if f['state'] not in ('middleware', 'protected')}
+targets = {va: f for va, f in funcs.items() if f['state'] not in ('middleware', 'protected', 'missing')}
 total_bytes = sum(f['size'] for f in targets.values())
 verified = set()
 for state, info in st.values():
@@ -29,8 +29,9 @@ vbytes = sum(funcs[v]['size'] for v in verified)
 by_state = collections.Counter(s for s, _ in st.values())
 print('Iblis 2R: %d of %d game functions verified (%.3f %% of %s bytes)'
       % (len(verified), len(targets), vbytes / max(total_bytes, 1) * 100, format(total_bytes, ',')))
-lib = collections.Counter(f['state'] for f in funcs.values() if f['state'] in ('middleware', 'protected'))
-print('  not targets: %d library functions, %d Arxan-protected' % (lib['middleware'], lib['protected']))
+lib = collections.Counter(f['state'] for f in funcs.values() if f['state'] in ('middleware', 'protected', 'missing'))
+print('  not targets: %d library functions, %d Arxan-protected, %d missing (zero-filled pages)'
+      % (lib['middleware'], lib['protected'], lib['missing']))
 stale = sum(1 for s, i in st.values() if s == 'claimed' and expired(i))
 print('queue: %d claimed (%d stale, released at the next claim), %d attempted and open again, %d submitted, %d matched'
       % (by_state['claimed'], stale, by_state['attempted'], by_state['submitted'], by_state['matched']))

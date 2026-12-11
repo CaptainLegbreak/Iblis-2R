@@ -20,11 +20,12 @@ cell to see the function, search by address, name or file, filter by module, hid
 | ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 0 | 0.0 % |
 | ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 0 | 0.0 % |
 | ![#58a6ff](docs/key/58a6ff.svg) | Named | Source file known and function named | 0 | 0.0 % |
-| ![#39c5cf](docs/key/39c5cf.svg) | Named, no file | Function named (Iblis-Codex pair or curated), source file not identified yet | 91 | 0.8 % |
-| ![#a371f7](docs/key/a371f7.svg) | Located | Source file known, placeholder name | 12 | 0.2 % |
-| ![#f85149](docs/key/f85149.svg) | Unknown | No source file or name yet | 47,814 | 89.6 % |
-| ![#6e7681](docs/key/6e7681.svg) | Library | Library code, not a target: the Microsoft C/C++ runtime and third-party code (FMOD, Granny, bgs-sdk, Botan, NVIDIA NGX, bsNetwork) | 2,499 | 5.8 % |
-| ![#30363d](docs/key/30363d.svg) | Arxan | Anti-tamper code woven in after compiling: not a target | 428 | 3.6 % |
+| ![#39c5cf](docs/key/39c5cf.svg) | Named, no file | Function named (Iblis-Codex pair or curated), source file not identified yet | 87 | 0.7 % |
+| ![#a371f7](docs/key/a371f7.svg) | Located | Source file known, placeholder name | 11 | 0.2 % |
+| ![#f85149](docs/key/f85149.svg) | Unknown | No source file or name yet | 47,552 | 88.1 % |
+| ![#6e7681](docs/key/6e7681.svg) | Library | Library code, not a target: the Microsoft C/C++ runtime and third-party code (FMOD, Granny, bgs-sdk, Botan, NVIDIA NGX, bsNetwork) | 2,495 | 5.6 % |
+| ![#000000](docs/key/000000.svg) | Missing | On a code page that is all zeros in the image: not a target | 442 | 3.4 % |
+| ![#30363d](docs/key/30363d.svg) | Arxan | Anti-tamper code woven in after compiling: not a target | 257 | 2.0 % |
 <!-- key:end -->
 
 ## How the work moves: claim up to 7, attempt, release
@@ -55,6 +56,7 @@ reproduce goes back to the pool as an attempt, with the verifier's reason.
 | `build/config.json` | Image identity, the compiler, flags, claim size, current statistics |
 | `build/functions.json` | Every function's address, length and state |
 | `build/protected.json` | Functions Arxan's anti-tamper code was woven into (not targets), with the reason |
+| `build/missing.json` | The 105 zero-filled code pages, 10 shorter zero runs inside code, and the 442 functions they cut |
 | `build/library_functions.json` | The 965 Microsoft runtime functions found by identity |
 | `build/codex_pairs.json` | Functions paired with an Iblis-Codex (1.14d) body |
 | `names.csv` | Every function's address, name, name tier, evidence, module, file and note |
@@ -63,7 +65,8 @@ reproduce goes back to the pool as an attempt, with the verifier's reason.
 
 ## Image
 
-The image is **not included** in this repository. It is the retail `D2R.exe` of build 95032:
+The image is **not included** in this repository. It is the retail `D2R.exe` of build 95032; 105 of its code pages
+are zeros in the copy the project works from (`build/missing.json`):
 
 | | |
 |---|---|
@@ -84,10 +87,14 @@ The image is **not included** in this repository. It is the retail `D2R.exe` of 
 - **Link-time code generation.** Small functions are inlined across source files. A candidate reproduces that by
   defining the inlined callee `inline` in its own unit; per-function matching with the plain compiler still works
   (`UNITS_GetRoom` at 0x14027EBF0 was the first match, with `PATH_GetRoom` inlined from Path.cpp).
-- **Arxan.** 428 functions carry anti-tamper code inserted after compiling (junk bytes behind opaque predicates, or
-  bytes that decode to nothing). No compiler output can match them; they are grey on the grid and never handed out.
+- **Missing code.** 105 of the image's 4 KB code pages are all zeros.
+  442 functions lose bytes to one (319 wholly gone), counting 10 shorter zero runs inside code, so their bytes are unknown. They are black on the grid, listed with
+  their pages in `build/missing.json`, and never handed out. An image with a page filled in, surveyed again with
+  `tools/survey.py`, brings its functions back into the queue.
+- **Arxan.** 260 functions carry anti-tamper code inserted after compiling (junk bytes behind opaque predicates, or
+  bytes that decode to nothing). No compiler output can match them; they are dark grey on the grid and never handed out.
 - **Library code**: FMOD, Granny, bgs-sdk, Botan, NVIDIA NGX and bsNetwork (found by their source paths) and the
-  Microsoft runtime (found by identity): 2,499 functions, never handed out.
+  Microsoft runtime (found by identity): 2,495 functions, never handed out.
 
 ## Names
 

@@ -48,7 +48,7 @@ address,name,source,evidence,module,file,note
 0x0000000140020DA6,sub_0000000140020DA6,placeholder,,,,
 0x0000000140020E5B,sub_0000000140020E5B,placeholder,,,,
 0x0000000140020EE8,sub_0000000140020EE8,placeholder,,,,
-0x0000000140023261,sub_0000000140023261,placeholder,,,,
+0x0000000140023261,sub_0000000140023261,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001400241DC,sub_00000001400241DC,placeholder,,,,
 0x00000001400244F0,sub_00000001400244F0,placeholder,,,,
 0x0000000140024591,sub_0000000140024591,placeholder,,,,
@@ -63,7 +63,7 @@ address,name,source,evidence,module,file,note
 0x0000000140024C65,sub_0000000140024C65,placeholder,,,,
 0x0000000140024D2A,sub_0000000140024D2A,placeholder,,,,
 0x00000001400257E0,sub_00000001400257E0,placeholder,,,,
-0x0000000140027670,sub_0000000140027670,placeholder,,,,
+0x0000000140027670,sub_0000000140027670,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x000000014002CAA0,sub_000000014002CAA0,placeholder,,,,
 0x000000014002CAE0,sub_000000014002CAE0,placeholder,,,,
 0x000000014002CB60,sub_000000014002CB60,placeholder,,,,
@@ -1923,7 +1923,7 @@ address,name,source,evidence,module,file,note
 0x000000014005F420,sub_000000014005F420,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
 0x000000014005F640,sub_000000014005F640,placeholder,,,,Arxan: 8 opaque-predicate junk site(s); 15 reachable byte run(s) that decode to no instruction
 0x00000001400605D0,sub_00000001400605D0,placeholder,,,,Arxan: 9 opaque-predicate junk site(s); 9 reachable byte run(s) that decode to no instruction
-0x0000000140061130,sub_0000000140061130,placeholder,,,,Arxan: 17 opaque-predicate junk site(s); 20 reachable byte run(s) that decode to no instruction
+0x0000000140061130,sub_0000000140061130,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140063C40,sub_0000000140063C40,placeholder,,,,Arxan: 1 opaque-predicate junk site(s); 2 reachable byte run(s) that decode to no instruction
 0x0000000140063DF0,sub_0000000140063DF0,placeholder,,,,
 0x0000000140063E50,sub_0000000140063E50,placeholder,,,,
@@ -2206,7 +2206,7 @@ address,name,source,evidence,module,file,note
 0x00000001400835E0,sub_00000001400835E0,placeholder,,,,
 0x0000000140083790,sub_0000000140083790,placeholder,,,,
 0x00000001400837D0,sub_00000001400837D0,placeholder,,,,
-0x0000000140083820,sub_0000000140083820,placeholder,,D2Client,Source/D2Client/Game/Game.cpp,
+0x0000000140083820,sub_0000000140083820,placeholder,,D2Client,Source/D2Client/Game/Game.cpp,missing: 1 zero-filled page(s) in the image
 0x0000000140085870,sub_0000000140085870,placeholder,,,,
 0x0000000140085920,sub_0000000140085920,placeholder,,,,
 0x00000001400859D0,sub_00000001400859D0,placeholder,,,,
@@ -3573,7 +3573,7 @@ address,name,source,evidence,module,file,note
 0x00000001401389E0,sub_00000001401389E0,placeholder,,,,Arxan: 6 opaque-predicate junk site(s)
 0x000000014013AD90,sub_000000014013AD90,placeholder,,,,Arxan: 2 opaque-predicate junk site(s); 3 reachable byte run(s) that decode to no instruction
 0x000000014013B620,sub_000000014013B620,placeholder,,,,
-0x000000014013B6F0,sub_000000014013B6F0,placeholder,,,,Arxan: 7 opaque-predicate junk site(s); 2 reachable byte run(s) that decode to no instruction
+0x000000014013B6F0,sub_000000014013B6F0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x000000014013D6E0,sub_000000014013D6E0,placeholder,,,,
 0x000000014013D770,sub_000000014013D770,placeholder,,,,
 0x000000014013DAA0,sub_000000014013DAA0,placeholder,,,,
@@ -4025,9 +4025,9 @@ address,name,source,evidence,module,file,note
 0x0000000140178E10,sub_0000000140178E10,placeholder,,,,
 0x0000000140179040,sub_0000000140179040,placeholder,,,,
 0x0000000140179E00,sub_0000000140179E00,placeholder,,,,Arxan: 2 reachable byte run(s) that decode to no instruction
-0x000000014017A520,sub_000000014017A520,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014017B120,sub_000000014017B120,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014017B1B0,sub_000000014017B1B0,placeholder,,,,Arxan: 14 opaque-predicate junk site(s); 1 reachable byte run(s) that decode to no instruction
+0x000000014017A520,sub_000000014017A520,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014017B120,sub_000000014017B120,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014017B1B0,sub_000000014017B1B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x000000014017DCF0,sub_000000014017DCF0,placeholder,,,,
 0x000000014017DDC0,sub_000000014017DDC0,placeholder,,,,
 0x000000014017DE20,sub_000000014017DE20,placeholder,,,,
@@ -4045,7 +4045,7 @@ address,name,source,evidence,module,file,note
 0x0000000140180360,sub_0000000140180360,placeholder,,,,Arxan: 1 opaque-predicate junk site(s); 1 reachable byte run(s) that decode to no instruction
 0x0000000140180650,sub_0000000140180650,placeholder,,,,
 0x0000000140180680,sub_0000000140180680,placeholder,,,,
-0x0000000140180C00,sub_0000000140180C00,placeholder,,D2Client,Source/D2Client/UI/npcmenu.cpp,Arxan: 2 opaque-predicate junk site(s); 1 reachable byte run(s) that decode to no instruction
+0x0000000140180C00,sub_0000000140180C00,placeholder,,D2Client,Source/D2Client/UI/npcmenu.cpp,missing: 1 zero-filled page(s) in the image
 0x0000000140182C50,sub_0000000140182C50,placeholder,,,,
 0x0000000140182E50,sub_0000000140182E50,placeholder,,,,
 0x0000000140182EF0,sub_0000000140182EF0,placeholder,,,,
@@ -4123,8 +4123,8 @@ address,name,source,evidence,module,file,note
 0x000000014018BC10,sub_000000014018BC10,placeholder,,,,
 0x000000014018BE10,sub_000000014018BE10,placeholder,,,,
 0x000000014018BF60,sub_000000014018BF60,placeholder,,,,
-0x000000014018BFC0,sub_000000014018BFC0,placeholder,,D2Client,Source/D2Client/UI/Widgets/LoadScreenPanel.cpp,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014018C030,sub_000000014018C030,placeholder,,,,
+0x000000014018BFC0,sub_000000014018BFC0,placeholder,,D2Client,Source/D2Client/UI/Widgets/LoadScreenPanel.cpp,missing: 1 zero-filled page(s) in the image
+0x000000014018C030,sub_000000014018C030,placeholder,,,,missing: 2 zero-filled page(s) in the image
 0x000000014018E080,sub_000000014018E080,placeholder,,,,Arxan: 2 opaque-predicate junk site(s); 1 reachable byte run(s) that decode to no instruction
 0x0000000140190090,sub_0000000140190090,placeholder,,,,Arxan: 1 opaque-predicate junk site(s)
 0x0000000140190110,sub_0000000140190110,placeholder,,,,
@@ -4142,14 +4142,14 @@ address,name,source,evidence,module,file,note
 0x0000000140190F10,sub_0000000140190F10,placeholder,,,,
 0x00000001401910A0,sub_00000001401910A0,placeholder,,,,
 0x0000000140191110,sub_0000000140191110,placeholder,,,,
-0x0000000140191780,sub_0000000140191780,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001401926F0,sub_00000001401926F0,placeholder,,,,
-0x00000001401927A0,sub_00000001401927A0,placeholder,,,,
-0x0000000140192810,sub_0000000140192810,placeholder,,,,
-0x0000000140192B30,sub_0000000140192B30,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140192D10,sub_0000000140192D10,placeholder,,,,
-0x0000000140192DD0,sub_0000000140192DD0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140192E60,sub_0000000140192E60,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x0000000140191780,sub_0000000140191780,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001401926F0,sub_00000001401926F0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001401927A0,sub_00000001401927A0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140192810,sub_0000000140192810,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140192B30,sub_0000000140192B30,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140192D10,sub_0000000140192D10,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140192DD0,sub_0000000140192DD0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140192E60,sub_0000000140192E60,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001401930A0,sub_00000001401930A0,placeholder,,,,
 0x0000000140193140,sub_0000000140193140,placeholder,,,,
 0x0000000140193230,sub_0000000140193230,placeholder,,,,
@@ -4187,7 +4187,7 @@ address,name,source,evidence,module,file,note
 0x00000001401986C0,sub_00000001401986C0,placeholder,,,,Arxan: 3 opaque-predicate junk site(s); 3 reachable byte run(s) that decode to no instruction
 0x0000000140198E50,sub_0000000140198E50,placeholder,,,,
 0x0000000140198FA0,sub_0000000140198FA0,placeholder,,,,
-0x0000000140199020,sub_0000000140199020,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,Arxan: 2 opaque-predicate junk site(s); 1 reachable byte run(s) that decode to no instruction
+0x0000000140199020,sub_0000000140199020,placeholder,,D2Client,Source/D2Client/UI/trade.cpp,missing: 1 zero-filled page(s) in the image
 0x000000014019B070,sub_000000014019B070,placeholder,,,,
 0x000000014019B180,sub_000000014019B180,placeholder,,,,
 0x000000014019B2F0,sub_000000014019B2F0,placeholder,,,,
@@ -5027,15 +5027,15 @@ address,name,source,evidence,module,file,note
 0x0000000140204D50,sub_0000000140204D50,placeholder,,,,
 0x0000000140204FC0,sub_0000000140204FC0,placeholder,,,,
 0x0000000140205770,sub_0000000140205770,placeholder,,,,
-0x0000000140205E40,sub_0000000140205E40,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140206270,sub_0000000140206270,placeholder,,,,
-0x0000000140206470,sub_0000000140206470,placeholder,,,,
-0x00000001402064A0,sub_00000001402064A0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140206500,sub_0000000140206500,placeholder,,,,
-0x0000000140206780,sub_0000000140206780,placeholder,,,,
-0x00000001402069A0,sub_00000001402069A0,placeholder,,,,
-0x0000000140206B50,sub_0000000140206B50,placeholder,,,,
-0x0000000140206D30,sub_0000000140206D30,placeholder,,,,
+0x0000000140205E40,sub_0000000140205E40,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140206270,sub_0000000140206270,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140206470,sub_0000000140206470,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001402064A0,sub_00000001402064A0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140206500,sub_0000000140206500,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140206780,sub_0000000140206780,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001402069A0,sub_00000001402069A0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140206B50,sub_0000000140206B50,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140206D30,sub_0000000140206D30,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001402070D0,sub_00000001402070D0,placeholder,,,,
 0x00000001402071F0,sub_00000001402071F0,placeholder,,,,
 0x0000000140207290,sub_0000000140207290,placeholder,,,,
@@ -7096,8 +7096,8 @@ address,name,source,evidence,module,file,note
 0x0000000140329B00,sub_0000000140329B00,placeholder,,,,
 0x0000000140329C40,sub_0000000140329C40,placeholder,,,,
 0x0000000140329D90,sub_0000000140329D90,placeholder,,,,
-0x0000000140329EE0,sub_0000000140329EE0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014032ADE0,sub_000000014032ADE0,placeholder,,,,
+0x0000000140329EE0,sub_0000000140329EE0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014032ADE0,sub_000000014032ADE0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x000000014032B680,sub_000000014032B680,placeholder,,,,
 0x000000014032B810,sub_000000014032B810,placeholder,,,,
 0x000000014032B9C0,sub_000000014032B9C0,placeholder,,,,
@@ -7435,11 +7435,11 @@ address,name,source,evidence,module,file,note
 0x000000014035F7B0,sub_000000014035F7B0,placeholder,,,,
 0x000000014035FA10,sub_000000014035FA10,placeholder,,,,
 0x000000014035FAB0,sub_000000014035FAB0,placeholder,,,,
-0x000000014035FEE0,sub_000000014035FEE0,placeholder,,,,
-0x0000000140360190,sub_0000000140360190,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140360340,sub_0000000140360340,placeholder,,,,
-0x0000000140360420,sub_0000000140360420,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140360920,sub_0000000140360920,placeholder,,,,
+0x000000014035FEE0,sub_000000014035FEE0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140360190,sub_0000000140360190,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140360340,sub_0000000140360340,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140360420,sub_0000000140360420,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140360920,sub_0000000140360920,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140361370,sub_0000000140361370,placeholder,,,,
 0x0000000140361520,sub_0000000140361520,placeholder,,,,
 0x00000001403619E0,sub_00000001403619E0,placeholder,,,,
@@ -7591,29 +7591,29 @@ address,name,source,evidence,module,file,note
 0x0000000140375420,sub_0000000140375420,placeholder,,,,
 0x0000000140375670,sub_0000000140375670,placeholder,,,,
 0x00000001403757F0,sub_00000001403757F0,placeholder,,,,
-0x0000000140375C40,sub_0000000140375C40,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140376200,sub_0000000140376200,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140376600,sub_0000000140376600,placeholder,,,,
-0x00000001403767C0,sub_00000001403767C0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140376960,sub_0000000140376960,placeholder,,,,
-0x0000000140376DC0,sub_0000000140376DC0,placeholder,,,,
+0x0000000140375C40,sub_0000000140375C40,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140376200,sub_0000000140376200,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140376600,sub_0000000140376600,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403767C0,sub_00000001403767C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140376960,sub_0000000140376960,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140376DC0,sub_0000000140376DC0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140377260,sub_0000000140377260,placeholder,,,,
 0x00000001403772D0,sub_00000001403772D0,placeholder,,,,
 0x0000000140377340,sub_0000000140377340,placeholder,,,,
 0x00000001403773B0,sub_00000001403773B0,placeholder,,,,
 0x00000001403777D0,sub_00000001403777D0,placeholder,,,,
 0x0000000140377CF0,sub_0000000140377CF0,placeholder,,,,
-0x0000000140377FF0,sub_0000000140377FF0,placeholder,,,,
-0x00000001403780F0,sub_00000001403780F0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403782C0,sub_00000001403782C0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403783B0,sub_00000001403783B0,placeholder,,,,
-0x0000000140378760,sub_0000000140378760,placeholder,,,,
-0x0000000140378850,sub_0000000140378850,placeholder,,,,
-0x0000000140378920,sub_0000000140378920,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403789C0,sub_00000001403789C0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140378B50,sub_0000000140378B50,placeholder,,,,
-0x0000000140378CE0,SUNIT_IterateUnitsOfType,d2moo,codex-callee-order,,,Iblis-Codex 0x005537D0 Source/D2Game/UNIT/SUnit.cpp
-0x0000000140378EF0,sub_0000000140378EF0,placeholder,,,,
+0x0000000140377FF0,sub_0000000140377FF0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403780F0,sub_00000001403780F0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403782C0,sub_00000001403782C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403783B0,sub_00000001403783B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140378760,sub_0000000140378760,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140378850,sub_0000000140378850,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140378920,sub_0000000140378920,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403789C0,sub_00000001403789C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140378B50,sub_0000000140378B50,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140378CE0,SUNIT_IterateUnitsOfType,d2moo,codex-callee-order,,,missing: 1 zero-filled page(s) in the image
+0x0000000140378EF0,sub_0000000140378EF0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001403790D0,sub_00000001403790D0,placeholder,,,,
 0x0000000140379150,sub_0000000140379150,placeholder,,,,
 0x0000000140379390,sub_0000000140379390,placeholder,,,,
@@ -7692,15 +7692,15 @@ address,name,source,evidence,module,file,note
 0x00000001403847E0,sub_00000001403847E0,placeholder,,,,
 0x0000000140384AF0,sub_0000000140384AF0,placeholder,,,,
 0x0000000140384B80,sub_0000000140384B80,placeholder,,,,
-0x0000000140384F70,sub_0000000140384F70,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140385130,sub_0000000140385130,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140385450,sub_0000000140385450,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403854F0,sub_00000001403854F0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140385660,sub_0000000140385660,placeholder,,,,
-0x0000000140385A00,sub_0000000140385A00,placeholder,,,,
-0x0000000140385BD0,sub_0000000140385BD0,placeholder,,,,
-0x0000000140385DA0,sub_0000000140385DA0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140385F60,sub_0000000140385F60,placeholder,,,,
+0x0000000140384F70,sub_0000000140384F70,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140385130,sub_0000000140385130,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140385450,sub_0000000140385450,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403854F0,sub_00000001403854F0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140385660,sub_0000000140385660,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140385A00,sub_0000000140385A00,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140385BD0,sub_0000000140385BD0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140385DA0,sub_0000000140385DA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140385F60,sub_0000000140385F60,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140386030,sub_0000000140386030,placeholder,,,,
 0x0000000140386100,sub_0000000140386100,placeholder,,,,
 0x0000000140386210,sub_0000000140386210,placeholder,,,,
@@ -7959,11 +7959,11 @@ address,name,source,evidence,module,file,note
 0x00000001403A9040,sub_00000001403A9040,placeholder,,,,
 0x00000001403A93B0,sub_00000001403A93B0,placeholder,,,,
 0x00000001403A94D0,sub_00000001403A94D0,placeholder,,,,
-0x00000001403A9EA0,sub_00000001403A9EA0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x00000001403A9EA0,sub_00000001403A9EA0,placeholder,,,,missing: 840 byte(s) of zeros inside the code
 0x00000001403AA350,sub_00000001403AA350,placeholder,,,,
 0x00000001403AAB10,sub_00000001403AAB10,placeholder,,,,
 0x00000001403AAC60,sub_00000001403AAC60,placeholder,,,,
-0x00000001403AAEE0,sub_00000001403AAEE0,placeholder,,,,
+0x00000001403AAEE0,sub_00000001403AAEE0,placeholder,,,,missing: 271 byte(s) of zeros inside the code
 0x00000001403AB0F0,sub_00000001403AB0F0,placeholder,,,,
 0x00000001403AB170,sub_00000001403AB170,placeholder,,,,
 0x00000001403AB370,sub_00000001403AB370,placeholder,,,,
@@ -7984,20 +7984,20 @@ address,name,source,evidence,module,file,note
 0x00000001403AD930,sub_00000001403AD930,placeholder,,,,
 0x00000001403ADA40,sub_00000001403ADA40,placeholder,,,,
 0x00000001403ADCF0,sub_00000001403ADCF0,placeholder,,,,
-0x00000001403ADDB0,sub_00000001403ADDB0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403AE1C0,sub_00000001403AE1C0,placeholder,,,,
-0x00000001403AE2C0,sub_00000001403AE2C0,placeholder,,,,
-0x00000001403AE3C0,sub_00000001403AE3C0,placeholder,,,,
-0x00000001403AE650,sub_00000001403AE650,placeholder,,,,
-0x00000001403AE7F0,sub_00000001403AE7F0,placeholder,,,,
-0x00000001403AE8A0,sub_00000001403AE8A0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403AEA20,sub_00000001403AEA20,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403AEB70,sub_00000001403AEB70,placeholder,,,,
-0x00000001403AEC80,sub_00000001403AEC80,placeholder,,,,
-0x00000001403AECE0,sub_00000001403AECE0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403AEDB0,sub_00000001403AEDB0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403AEE60,sub_00000001403AEE60,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403AEF40,sub_00000001403AEF40,placeholder,,,,
+0x00000001403ADDB0,sub_00000001403ADDB0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403AE1C0,sub_00000001403AE1C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403AE2C0,sub_00000001403AE2C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403AE3C0,sub_00000001403AE3C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403AE650,sub_00000001403AE650,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403AE7F0,sub_00000001403AE7F0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403AE8A0,sub_00000001403AE8A0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403AEA20,sub_00000001403AEA20,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403AEB70,sub_00000001403AEB70,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403AEC80,sub_00000001403AEC80,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403AECE0,sub_00000001403AECE0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403AEDB0,sub_00000001403AEDB0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403AEE60,sub_00000001403AEE60,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403AEF40,sub_00000001403AEF40,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001403AF410,sub_00000001403AF410,placeholder,,,,
 0x00000001403AF480,sub_00000001403AF480,placeholder,,,,
 0x00000001403AF750,sub_00000001403AF750,placeholder,,,,
@@ -8086,14 +8086,14 @@ address,name,source,evidence,module,file,note
 0x00000001403BAD30,sub_00000001403BAD30,placeholder,,,,
 0x00000001403BAE30,sub_00000001403BAE30,placeholder,,,,
 0x00000001403BAF10,sub_00000001403BAF10,placeholder,,,,
-0x00000001403BAFB0,sub_00000001403BAFB0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403BB070,sub_00000001403BB070,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403BB6B0,sub_00000001403BB6B0,placeholder,,,,
-0x00000001403BB730,sub_00000001403BB730,placeholder,,,,
-0x00000001403BB820,sub_00000001403BB820,placeholder,,,,
-0x00000001403BB960,sub_00000001403BB960,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403BBB50,sub_00000001403BBB50,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403BBD40,sub_00000001403BBD40,placeholder,,,,
+0x00000001403BAFB0,sub_00000001403BAFB0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403BB070,sub_00000001403BB070,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403BB6B0,sub_00000001403BB6B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403BB730,sub_00000001403BB730,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403BB820,sub_00000001403BB820,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403BB960,sub_00000001403BB960,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403BBB50,sub_00000001403BBB50,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403BBD40,sub_00000001403BBD40,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001403BC4F0,sub_00000001403BC4F0,placeholder,,,,
 0x00000001403BC910,sub_00000001403BC910,placeholder,,,,
 0x00000001403BC9E0,sub_00000001403BC9E0,placeholder,,,,
@@ -8106,12 +8106,12 @@ address,name,source,evidence,module,file,note
 0x00000001403BE520,sub_00000001403BE520,placeholder,,,,
 0x00000001403BE620,sub_00000001403BE620,placeholder,,,,
 0x00000001403BE890,sub_00000001403BE890,placeholder,,,,
-0x00000001403BEB30,sub_00000001403BEB30,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403C0750,sub_00000001403C0750,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403C0920,sub_00000001403C0920,placeholder,,,,
-0x00000001403C0DE0,sub_00000001403C0DE0,placeholder,,,,
-0x00000001403C15E0,sub_00000001403C15E0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403C1FE0,sub_00000001403C1FE0,placeholder,,,,
+0x00000001403BEB30,sub_00000001403BEB30,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403C0750,sub_00000001403C0750,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403C0920,sub_00000001403C0920,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403C0DE0,sub_00000001403C0DE0,placeholder,,,,missing: 2 zero-filled page(s) in the image
+0x00000001403C15E0,sub_00000001403C15E0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403C1FE0,sub_00000001403C1FE0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001403C2AE0,sub_00000001403C2AE0,placeholder,,,,
 0x00000001403C2D10,sub_00000001403C2D10,placeholder,,,,
 0x00000001403C3040,sub_00000001403C3040,placeholder,,,,
@@ -8293,11 +8293,11 @@ address,name,source,evidence,module,file,note
 0x00000001403DB810,sub_00000001403DB810,placeholder,,,,
 0x00000001403DB9A0,sub_00000001403DB9A0,placeholder,,,,
 0x00000001403DB9C0,sub_00000001403DB9C0,placeholder,,,,
-0x00000001403DBBA0,sub_00000001403DBBA0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403DC570,sub_00000001403DC570,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403DCA10,sub_00000001403DCA10,placeholder,,,,
-0x00000001403DCD50,sub_00000001403DCD50,placeholder,,,,
-0x00000001403DCF30,sub_00000001403DCF30,placeholder,,,,
+0x00000001403DBBA0,sub_00000001403DBBA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403DC570,sub_00000001403DC570,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403DCA10,sub_00000001403DCA10,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403DCD50,sub_00000001403DCD50,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403DCF30,sub_00000001403DCF30,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001403DD040,sub_00000001403DD040,placeholder,,,,
 0x00000001403DD160,sub_00000001403DD160,placeholder,,,,
 0x00000001403DD420,sub_00000001403DD420,placeholder,,,,
@@ -8429,14 +8429,14 @@ address,name,source,evidence,module,file,note
 0x00000001403EB9C0,sub_00000001403EB9C0,placeholder,,,,
 0x00000001403EBCE0,sub_00000001403EBCE0,placeholder,,,,
 0x00000001403EBE00,sub_00000001403EBE00,placeholder,,,,
-0x00000001403EBF20,sub_00000001403EBF20,placeholder,,,,
-0x00000001403EC100,sub_00000001403EC100,placeholder,,,,
-0x00000001403EC460,sub_00000001403EC460,placeholder,,,,
-0x00000001403EC520,sub_00000001403EC520,placeholder,,,,
-0x00000001403EC610,sub_00000001403EC610,placeholder,,,,
-0x00000001403EC970,sub_00000001403EC970,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403ECB10,sub_00000001403ECB10,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001403ECCA0,sub_00000001403ECCA0,placeholder,,,,
+0x00000001403EBF20,sub_00000001403EBF20,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403EC100,sub_00000001403EC100,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403EC460,sub_00000001403EC460,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403EC520,sub_00000001403EC520,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403EC610,sub_00000001403EC610,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403EC970,sub_00000001403EC970,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403ECB10,sub_00000001403ECB10,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001403ECCA0,sub_00000001403ECCA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001403EDA50,sub_00000001403EDA50,placeholder,,,,
 0x00000001403EDD50,sub_00000001403EDD50,placeholder,,,,
 0x00000001403EE000,sub_00000001403EE000,placeholder,,,,
@@ -9214,7 +9214,7 @@ address,name,source,evidence,module,file,note
 0x0000000140440B20,sub_0000000140440B20,placeholder,,,,
 0x0000000140440C00,sub_0000000140440C00,placeholder,,,,
 0x0000000140440CB0,sub_0000000140440CB0,placeholder,,,,
-0x0000000140440E00,sub_0000000140440E00,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x0000000140440E00,sub_0000000140440E00,placeholder,,,,missing: 74 byte(s) of zeros inside the code
 0x0000000140441080,sub_0000000140441080,placeholder,,,,
 0x0000000140441110,sub_0000000140441110,placeholder,,,,
 0x0000000140441150,sub_0000000140441150,placeholder,,,,
@@ -9225,7 +9225,7 @@ address,name,source,evidence,module,file,note
 0x00000001404418E0,sub_00000001404418E0,placeholder,,,,
 0x0000000140441AB0,sub_0000000140441AB0,placeholder,,,,
 0x0000000140441CD0,sub_0000000140441CD0,placeholder,,,,
-0x0000000140441E50,sub_0000000140441E50,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x0000000140441E50,sub_0000000140441E50,placeholder,,,,missing: 432 byte(s) of zeros inside the code
 0x0000000140442320,sub_0000000140442320,placeholder,,,,
 0x00000001404424B0,sub_00000001404424B0,placeholder,,,,
 0x0000000140442900,sub_0000000140442900,placeholder,,,,
@@ -9549,15 +9549,15 @@ address,name,source,evidence,module,file,note
 0x00000001404761D0,sub_00000001404761D0,placeholder,,,,
 0x00000001404762F0,sub_00000001404762F0,placeholder,,,,
 0x0000000140476600,sub_0000000140476600,placeholder,,,,
-0x0000000140476AA0,sub_0000000140476AA0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140477180,sub_0000000140477180,placeholder,,,,
-0x0000000140477310,sub_0000000140477310,placeholder,,,,
-0x00000001404773E0,sub_00000001404773E0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140477630,sub_0000000140477630,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140477920,sub_0000000140477920,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140477AE0,sub_0000000140477AE0,placeholder,,,,
-0x0000000140477CA0,sub_0000000140477CA0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140477FE0,sub_0000000140477FE0,placeholder,,,,
+0x0000000140476AA0,sub_0000000140476AA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140477180,sub_0000000140477180,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140477310,sub_0000000140477310,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001404773E0,sub_00000001404773E0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140477630,sub_0000000140477630,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140477920,sub_0000000140477920,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140477AE0,sub_0000000140477AE0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140477CA0,sub_0000000140477CA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140477FE0,sub_0000000140477FE0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140478050,sub_0000000140478050,placeholder,,,,
 0x00000001404782B0,sub_00000001404782B0,placeholder,,,,
 0x00000001404784D0,sub_00000001404784D0,placeholder,,,,
@@ -9650,7 +9650,7 @@ address,name,source,evidence,module,file,note
 0x000000014048B040,sub_000000014048B040,placeholder,,,,
 0x000000014048B2F0,sub_000000014048B2F0,placeholder,,,,
 0x000000014048B400,sub_000000014048B400,placeholder,,,,
-0x000000014048B5E0,sub_000000014048B5E0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x000000014048B5E0,sub_000000014048B5E0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x000000014048D000,sub_000000014048D000,placeholder,,,,
 0x000000014048D350,sub_000000014048D350,placeholder,,,,
 0x000000014048D9A0,sub_000000014048D9A0,placeholder,,,,
@@ -10282,10 +10282,10 @@ address,name,source,evidence,module,file,note
 0x00000001404F1430,sub_00000001404F1430,placeholder,,,,
 0x00000001404F14E0,sub_00000001404F14E0,placeholder,,,,
 0x00000001404F1590,sub_00000001404F1590,placeholder,,,,
-0x00000001404F1640,sub_00000001404F1640,placeholder,,,,Arxan: 9 opaque-predicate junk site(s); 4 reachable byte run(s) that decode to no instruction
+0x00000001404F1640,sub_00000001404F1640,placeholder,,,,missing: 11 zero-filled page(s) in the image
 0x00000001404FD8E0,sub_00000001404FD8E0,placeholder,,,,
 0x00000001404FD9A0,sub_00000001404FD9A0,placeholder,,,,
-0x00000001404FDAB0,sub_00000001404FDAB0,placeholder,,,,Arxan: 96 opaque-predicate junk site(s); 12 reachable byte run(s) that decode to no instruction
+0x00000001404FDAB0,sub_00000001404FDAB0,placeholder,,,,missing: 14 zero-filled page(s) in the image
 0x0000000140517F90,sub_0000000140517F90,placeholder,,,,
 0x0000000140518110,sub_0000000140518110,placeholder,,,,
 0x0000000140518220,sub_0000000140518220,placeholder,,,,
@@ -14169,17 +14169,17 @@ address,name,source,evidence,module,file,note
 0x000000014066FAD0,sub_000000014066FAD0,placeholder,,,,
 0x000000014066FC50,sub_000000014066FC50,placeholder,,,,
 0x000000014066FCB0,sub_000000014066FCB0,placeholder,,,,
-0x000000014066FD20,sub_000000014066FD20,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001406702C0,sub_00000001406702C0,placeholder,,,,
-0x00000001406707C0,sub_00000001406707C0,placeholder,,,,
-0x00000001406708C0,sub_00000001406708C0,placeholder,,,,
-0x0000000140670AA0,sub_0000000140670AA0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140670B30,sub_0000000140670B30,placeholder,,,,
-0x0000000140670C10,sub_0000000140670C10,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140670C80,sub_0000000140670C80,placeholder,,,,
-0x0000000140670D80,sub_0000000140670D80,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140670EA0,sub_0000000140670EA0,placeholder,,,,
-0x0000000140670F90,sub_0000000140670F90,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x000000014066FD20,sub_000000014066FD20,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001406702C0,sub_00000001406702C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001406707C0,sub_00000001406707C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001406708C0,sub_00000001406708C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140670AA0,sub_0000000140670AA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140670B30,sub_0000000140670B30,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140670C10,sub_0000000140670C10,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140670C80,sub_0000000140670C80,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140670D80,sub_0000000140670D80,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140670EA0,sub_0000000140670EA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140670F90,sub_0000000140670F90,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001406710E0,sub_00000001406710E0,placeholder,,,,
 0x0000000140671260,sub_0000000140671260,placeholder,,,,
 0x0000000140671320,sub_0000000140671320,placeholder,,,,
@@ -16955,10 +16955,10 @@ address,name,source,evidence,module,file,note
 0x0000000140791AB0,sub_0000000140791AB0,placeholder,,,,
 0x0000000140791B70,sub_0000000140791B70,placeholder,,,,
 0x0000000140791D30,sub_0000000140791D30,placeholder,,,,
-0x0000000140791DE0,sub_0000000140791DE0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140792CC0,sub_0000000140792CC0,placeholder,,,,
-0x0000000140792D80,sub_0000000140792D80,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140793440,sub_0000000140793440,placeholder,,,,
+0x0000000140791DE0,sub_0000000140791DE0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140792CC0,sub_0000000140792CC0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140792D80,sub_0000000140792D80,placeholder,,,,missing: 2 zero-filled page(s) in the image
+0x0000000140793440,sub_0000000140793440,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140794050,sub_0000000140794050,placeholder,,,,
 0x0000000140794860,sub_0000000140794860,placeholder,,,,
 0x0000000140794C90,sub_0000000140794C90,placeholder,,,,
@@ -21983,15 +21983,15 @@ address,name,source,evidence,module,file,note
 0x00000001409EF530,sub_00000001409EF530,placeholder,,,,
 0x00000001409EF6D0,sub_00000001409EF6D0,placeholder,,,,
 0x00000001409EF9C0,sub_00000001409EF9C0,placeholder,,,,
-0x00000001409EFED0,sub_00000001409EFED0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001409F0220,sub_00000001409F0220,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001409F0640,sub_00000001409F0640,placeholder,,,,
-0x00000001409F0850,sub_00000001409F0850,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001409F08F0,sub_00000001409F08F0,placeholder,,,,
-0x00000001409F0970,sub_00000001409F0970,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001409F09B0,sub_00000001409F09B0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001409F0BC0,sub_00000001409F0BC0,placeholder,,,,
-0x00000001409F0E10,sub_00000001409F0E10,placeholder,,,,
+0x00000001409EFED0,sub_00000001409EFED0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001409F0220,sub_00000001409F0220,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001409F0640,sub_00000001409F0640,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001409F0850,sub_00000001409F0850,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001409F08F0,sub_00000001409F08F0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001409F0970,sub_00000001409F0970,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001409F09B0,sub_00000001409F09B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001409F0BC0,sub_00000001409F0BC0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001409F0E10,sub_00000001409F0E10,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001409F12B0,sub_00000001409F12B0,placeholder,,,,
 0x00000001409F13D0,sub_00000001409F13D0,placeholder,,,,
 0x00000001409F1460,sub_00000001409F1460,placeholder,,,,
@@ -22705,11 +22705,11 @@ address,name,source,evidence,module,file,note
 0x0000000140A40690,sub_0000000140A40690,placeholder,,,,
 0x0000000140A40900,sub_0000000140A40900,placeholder,,,,
 0x0000000140A40C60,sub_0000000140A40C60,placeholder,,,,
-0x0000000140A40D20,sub_0000000140A40D20,placeholder,,,,
-0x0000000140A41170,sub_0000000140A41170,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140A41330,sub_0000000140A41330,placeholder,,,,
-0x0000000140A41700,sub_0000000140A41700,placeholder,,,,
-0x0000000140A41D10,sub_0000000140A41D10,placeholder,,,,
+0x0000000140A40D20,sub_0000000140A40D20,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140A41170,sub_0000000140A41170,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140A41330,sub_0000000140A41330,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140A41700,sub_0000000140A41700,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140A41D10,sub_0000000140A41D10,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140A42090,sub_0000000140A42090,placeholder,,,,
 0x0000000140A422A0,sub_0000000140A422A0,placeholder,,,,
 0x0000000140A425B0,sub_0000000140A425B0,placeholder,,,,
@@ -22723,8 +22723,8 @@ address,name,source,evidence,module,file,note
 0x0000000140A42C20,sub_0000000140A42C20,placeholder,,,,
 0x0000000140A42CA0,sub_0000000140A42CA0,placeholder,,,,
 0x0000000140A42D60,sub_0000000140A42D60,placeholder,,,,
-0x0000000140A42DA0,sub_0000000140A42DA0,placeholder,,,,
-0x0000000140A42E90,sub_0000000140A42E90,placeholder,,,,
+0x0000000140A42DA0,sub_0000000140A42DA0,placeholder,,,,missing: 195 byte(s) of zeros inside the code
+0x0000000140A42E90,sub_0000000140A42E90,placeholder,,,,missing: 270 byte(s) of zeros inside the code
 0x0000000140A43120,sub_0000000140A43120,placeholder,,,,
 0x0000000140A43160,sub_0000000140A43160,placeholder,,,,
 0x0000000140A43260,sub_0000000140A43260,placeholder,,,,
@@ -22886,14 +22886,14 @@ address,name,source,evidence,module,file,note
 0x0000000140A4DF70,sub_0000000140A4DF70,placeholder,,,,
 0x0000000140A4E070,sub_0000000140A4E070,placeholder,,,,
 0x0000000140A4E0D0,sub_0000000140A4E0D0,placeholder,,,,
-0x0000000140A4E160,sub_0000000140A4E160,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140A509E0,sub_0000000140A509E0,placeholder,,,,
-0x0000000140A50A90,sub_0000000140A50A90,placeholder,,,,
-0x0000000140A50B50,sub_0000000140A50B50,placeholder,,,,
-0x0000000140A50BE0,sub_0000000140A50BE0,placeholder,,,,
-0x0000000140A50C70,sub_0000000140A50C70,placeholder,,,,
-0x0000000140A535C0,sub_0000000140A535C0,placeholder,,,,
-0x0000000140A53650,sub_0000000140A53650,placeholder,,,,
+0x0000000140A4E160,sub_0000000140A4E160,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140A509E0,sub_0000000140A509E0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140A50A90,sub_0000000140A50A90,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140A50B50,sub_0000000140A50B50,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140A50BE0,sub_0000000140A50BE0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140A50C70,sub_0000000140A50C70,placeholder,,,,missing: 2 zero-filled page(s) in the image
+0x0000000140A535C0,sub_0000000140A535C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140A53650,sub_0000000140A53650,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140A562F0,sub_0000000140A562F0,placeholder,,,,
 0x0000000140A564A0,sub_0000000140A564A0,placeholder,,,,
 0x0000000140A565B0,sub_0000000140A565B0,placeholder,,,,
@@ -22917,7 +22917,7 @@ address,name,source,evidence,module,file,note
 0x0000000140A57B50,sub_0000000140A57B50,placeholder,,,,
 0x0000000140A57C30,sub_0000000140A57C30,placeholder,,,,
 0x0000000140A57D10,sub_0000000140A57D10,placeholder,,,,
-0x0000000140A57DD0,sub_0000000140A57DD0,placeholder,,,,
+0x0000000140A57DD0,sub_0000000140A57DD0,placeholder,,,,missing: 480 byte(s) of zeros inside the code
 0x0000000140A58040,sub_0000000140A58040,placeholder,,,,
 0x0000000140A582B0,sub_0000000140A582B0,placeholder,,,,
 0x0000000140A58520,sub_0000000140A58520,placeholder,,,,
@@ -24009,14 +24009,14 @@ address,name,source,evidence,module,file,note
 0x0000000140AD8A80,sub_0000000140AD8A80,placeholder,,,,
 0x0000000140AD8B40,sub_0000000140AD8B40,placeholder,,,,
 0x0000000140AD8BF0,sub_0000000140AD8BF0,placeholder,,,,
-0x0000000140AD8D70,sub_0000000140AD8D70,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140AD9270,sub_0000000140AD9270,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140AD9500,sub_0000000140AD9500,placeholder,,,,
-0x0000000140AD9670,sub_0000000140AD9670,placeholder,,,,
-0x0000000140AD9880,sub_0000000140AD9880,placeholder,,,,
-0x0000000140AD9C50,sub_0000000140AD9C50,placeholder,,,,
-0x0000000140AD9DA0,sub_0000000140AD9DA0,placeholder,,,,
-0x0000000140AD9EB0,sub_0000000140AD9EB0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x0000000140AD8D70,sub_0000000140AD8D70,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140AD9270,sub_0000000140AD9270,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140AD9500,sub_0000000140AD9500,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140AD9670,sub_0000000140AD9670,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140AD9880,sub_0000000140AD9880,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140AD9C50,sub_0000000140AD9C50,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140AD9DA0,sub_0000000140AD9DA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140AD9EB0,sub_0000000140AD9EB0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140ADA030,sub_0000000140ADA030,placeholder,,,,
 0x0000000140ADA440,sub_0000000140ADA440,placeholder,,,,
 0x0000000140ADA9A0,sub_0000000140ADA9A0,placeholder,,,,
@@ -25811,11 +25811,11 @@ address,name,source,evidence,module,file,note
 0x0000000140BA43F0,sub_0000000140BA43F0,placeholder,,,,
 0x0000000140BA48F0,sub_0000000140BA48F0,placeholder,,,,
 0x0000000140BA4B50,sub_0000000140BA4B50,placeholder,,,,
-0x0000000140BA4D30,sub_0000000140BA4D30,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140BA5710,sub_0000000140BA5710,placeholder,,,,
-0x0000000140BA5750,sub_0000000140BA5750,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140BA57E0,sub_0000000140BA57E0,placeholder,,,,
-0x0000000140BA5990,sub_0000000140BA5990,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x0000000140BA4D30,sub_0000000140BA4D30,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140BA5710,sub_0000000140BA5710,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140BA5750,sub_0000000140BA5750,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140BA57E0,sub_0000000140BA57E0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140BA5990,sub_0000000140BA5990,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140BA6160,sub_0000000140BA6160,placeholder,,,,
 0x0000000140BA62E0,sub_0000000140BA62E0,placeholder,,,,
 0x0000000140BA6430,sub_0000000140BA6430,placeholder,,,,
@@ -26311,11 +26311,11 @@ address,name,source,evidence,module,file,note
 0x0000000140BEBA90,sub_0000000140BEBA90,placeholder,,,,
 0x0000000140BEBAC0,sub_0000000140BEBAC0,placeholder,,,,
 0x0000000140BEBAF0,sub_0000000140BEBAF0,placeholder,,,,
-0x0000000140BEBB20,sub_0000000140BEBB20,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140BEC7C0,sub_0000000140BEC7C0,placeholder,,,,
-0x0000000140BECC70,sub_0000000140BECC70,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140BECC90,sub_0000000140BECC90,placeholder,,,,
-0x0000000140BECCC0,sub_0000000140BECCC0,placeholder,,,,
+0x0000000140BEBB20,sub_0000000140BEBB20,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140BEC7C0,sub_0000000140BEC7C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140BECC70,sub_0000000140BECC70,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140BECC90,sub_0000000140BECC90,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140BECCC0,sub_0000000140BECCC0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140BED0A0,sub_0000000140BED0A0,placeholder,,,,
 0x0000000140BED150,sub_0000000140BED150,placeholder,,,,
 0x0000000140BED370,sub_0000000140BED370,placeholder,,,,
@@ -26334,10 +26334,10 @@ address,name,source,evidence,module,file,note
 0x0000000140BEF670,sub_0000000140BEF670,placeholder,,,,
 0x0000000140BEFAF0,sub_0000000140BEFAF0,placeholder,,,,
 0x0000000140BEFC90,sub_0000000140BEFC90,placeholder,,,,
-0x0000000140BEFED0,sub_0000000140BEFED0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140BF0330,sub_0000000140BF0330,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140BF05B0,sub_0000000140BF05B0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140BF0BF0,sub_0000000140BF0BF0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x0000000140BEFED0,sub_0000000140BEFED0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140BF0330,sub_0000000140BF0330,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140BF05B0,sub_0000000140BF05B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140BF0BF0,sub_0000000140BF0BF0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140BF1210,sub_0000000140BF1210,placeholder,,,,
 0x0000000140BF1A40,sub_0000000140BF1A40,placeholder,,,,
 0x0000000140BF1B90,sub_0000000140BF1B90,placeholder,,,,
@@ -26363,7 +26363,7 @@ address,name,source,evidence,module,file,note
 0x0000000140BF5B30,sub_0000000140BF5B30,placeholder,,,,
 0x0000000140BF5C90,sub_0000000140BF5C90,placeholder,,,,
 0x0000000140BF5E50,sub_0000000140BF5E50,placeholder,,,,
-0x0000000140BF5F40,sub_0000000140BF5F40,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x0000000140BF5F40,sub_0000000140BF5F40,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140BF7020,sub_0000000140BF7020,placeholder,,,,
 0x0000000140BF73B0,sub_0000000140BF73B0,placeholder,,,,
 0x0000000140BF81D0,sub_0000000140BF81D0,placeholder,,,,
@@ -27220,12 +27220,12 @@ address,name,source,evidence,module,file,note
 0x0000000140C5E2E0,sub_0000000140C5E2E0,placeholder,,,,
 0x0000000140C5E4C0,sub_0000000140C5E4C0,placeholder,,,,
 0x0000000140C5E9D0,sub_0000000140C5E9D0,placeholder,,,,
-0x0000000140C5EB40,sub_0000000140C5EB40,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140C5F290,sub_0000000140C5F290,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140C5F490,sub_0000000140C5F490,placeholder,,,,
-0x0000000140C5F660,sub_0000000140C5F660,placeholder,,,,
-0x0000000140C5F870,sub_0000000140C5F870,placeholder,,,,
-0x0000000140C5FB20,sub_0000000140C5FB20,placeholder,,,,
+0x0000000140C5EB40,sub_0000000140C5EB40,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140C5F290,sub_0000000140C5F290,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140C5F490,sub_0000000140C5F490,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140C5F660,sub_0000000140C5F660,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140C5F870,sub_0000000140C5F870,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140C5FB20,sub_0000000140C5FB20,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140C60020,sub_0000000140C60020,placeholder,,,,
 0x0000000140C60090,sub_0000000140C60090,placeholder,,,,
 0x0000000140C60330,sub_0000000140C60330,placeholder,,,,
@@ -28427,7 +28427,7 @@ address,name,source,evidence,module,file,note
 0x0000000140CD2790,sub_0000000140CD2790,placeholder,,,,
 0x0000000140CD2B70,sub_0000000140CD2B70,placeholder,,,,
 0x0000000140CD2C40,sub_0000000140CD2C40,placeholder,,D2Client,Source/D2Client/UI/Widgets/PausePanel.cpp,
-0x0000000140CD2CB0,sub_0000000140CD2CB0,placeholder,,,,
+0x0000000140CD2CB0,sub_0000000140CD2CB0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140CD4D00,sub_0000000140CD4D00,placeholder,,,,
 0x0000000140CD4D20,sub_0000000140CD4D20,placeholder,,,,
 0x0000000140CD4D90,sub_0000000140CD4D90,placeholder,,,,
@@ -29268,13 +29268,13 @@ address,name,source,evidence,module,file,note
 0x0000000140D3BCD0,sub_0000000140D3BCD0,placeholder,,,,
 0x0000000140D3BD40,sub_0000000140D3BD40,placeholder,,,,
 0x0000000140D3BE70,sub_0000000140D3BE70,placeholder,,,,
-0x0000000140D3BF90,sub_0000000140D3BF90,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140D3C270,sub_0000000140D3C270,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140D3C350,sub_0000000140D3C350,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140D3C400,sub_0000000140D3C400,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140D3C5D0,sub_0000000140D3C5D0,placeholder,,,,
-0x0000000140D3C6B0,sub_0000000140D3C6B0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140D3CBF0,sub_0000000140D3CBF0,placeholder,,,,
+0x0000000140D3BF90,sub_0000000140D3BF90,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140D3C270,sub_0000000140D3C270,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140D3C350,sub_0000000140D3C350,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140D3C400,sub_0000000140D3C400,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140D3C5D0,sub_0000000140D3C5D0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140D3C6B0,sub_0000000140D3C6B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140D3CBF0,sub_0000000140D3CBF0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140D3D290,sub_0000000140D3D290,placeholder,,,,
 0x0000000140D3D710,sub_0000000140D3D710,placeholder,,,,
 0x0000000140D3D990,sub_0000000140D3D990,placeholder,,,,
@@ -29318,10 +29318,10 @@ address,name,source,evidence,module,file,note
 0x0000000140D43A00,sub_0000000140D43A00,placeholder,,,,
 0x0000000140D43CD0,sub_0000000140D43CD0,placeholder,,,,
 0x0000000140D43D70,sub_0000000140D43D70,placeholder,,,,
-0x0000000140D43F00,sub_0000000140D43F00,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140D447C0,sub_0000000140D447C0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140D44A00,sub_0000000140D44A00,placeholder,,,,
-0x0000000140D44ED0,sub_0000000140D44ED0,placeholder,,,,
+0x0000000140D43F00,sub_0000000140D43F00,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140D447C0,sub_0000000140D447C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140D44A00,sub_0000000140D44A00,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140D44ED0,sub_0000000140D44ED0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140D45BB0,sub_0000000140D45BB0,placeholder,,,,
 0x0000000140D46090,sub_0000000140D46090,placeholder,,,,
 0x0000000140D462A0,sub_0000000140D462A0,placeholder,,,,
@@ -30494,18 +30494,18 @@ address,name,source,evidence,module,file,note
 0x0000000140DDC740,sub_0000000140DDC740,placeholder,,FMOD,,
 0x0000000140DDC950,sub_0000000140DDC950,placeholder,,FMOD,,
 0x0000000140DDCBF0,sub_0000000140DDCBF0,placeholder,,FMOD,,
-0x0000000140DDCCF0,sub_0000000140DDCCF0,placeholder,,FMOD,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140DDD160,sub_0000000140DDD160,placeholder,,FMOD,,
-0x0000000140DDD5B0,sub_0000000140DDD5B0,placeholder,,FMOD,,
-0x0000000140DDD650,sub_0000000140DDD650,placeholder,,FMOD,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140DDD7F0,sub_0000000140DDD7F0,placeholder,,FMOD,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140DDD910,sub_0000000140DDD910,placeholder,,FMOD,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140DDD980,sub_0000000140DDD980,placeholder,,FMOD,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140DDDAF0,sub_0000000140DDDAF0,placeholder,,FMOD,,
-0x0000000140DDDCA0,sub_0000000140DDDCA0,placeholder,,FMOD,,
-0x0000000140DDDDB0,sub_0000000140DDDDB0,placeholder,,FMOD,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140DDDE20,sub_0000000140DDDE20,placeholder,,FMOD,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140DDDF40,sub_0000000140DDDF40,placeholder,,FMOD,,
+0x0000000140DDCCF0,sub_0000000140DDCCF0,placeholder,,FMOD,,missing: 1 zero-filled page(s) in the image
+0x0000000140DDD160,sub_0000000140DDD160,placeholder,,FMOD,,missing: 1 zero-filled page(s) in the image
+0x0000000140DDD5B0,sub_0000000140DDD5B0,placeholder,,FMOD,,missing: 1 zero-filled page(s) in the image
+0x0000000140DDD650,sub_0000000140DDD650,placeholder,,FMOD,,missing: 1 zero-filled page(s) in the image
+0x0000000140DDD7F0,sub_0000000140DDD7F0,placeholder,,FMOD,,missing: 1 zero-filled page(s) in the image
+0x0000000140DDD910,sub_0000000140DDD910,placeholder,,FMOD,,missing: 1 zero-filled page(s) in the image
+0x0000000140DDD980,sub_0000000140DDD980,placeholder,,FMOD,,missing: 1 zero-filled page(s) in the image
+0x0000000140DDDAF0,sub_0000000140DDDAF0,placeholder,,FMOD,,missing: 1 zero-filled page(s) in the image
+0x0000000140DDDCA0,sub_0000000140DDDCA0,placeholder,,FMOD,,missing: 1 zero-filled page(s) in the image
+0x0000000140DDDDB0,sub_0000000140DDDDB0,placeholder,,FMOD,,missing: 1 zero-filled page(s) in the image
+0x0000000140DDDE20,sub_0000000140DDDE20,placeholder,,FMOD,,missing: 1 zero-filled page(s) in the image
+0x0000000140DDDF40,sub_0000000140DDDF40,placeholder,,FMOD,,missing: 1 zero-filled page(s) in the image
 0x0000000140DDE540,sub_0000000140DDE540,placeholder,,FMOD,,
 0x0000000140DDE560,sub_0000000140DDE560,placeholder,,FMOD,,
 0x0000000140DDEE70,sub_0000000140DDEE70,placeholder,,FMOD,,
@@ -31410,7 +31410,7 @@ address,name,source,evidence,module,file,note
 0x0000000140E736F0,sub_0000000140E736F0,placeholder,,,,
 0x0000000140E73C00,sub_0000000140E73C00,placeholder,,,,
 0x0000000140E748F0,sub_0000000140E748F0,placeholder,,,,
-0x0000000140E76C10,sub_0000000140E76C10,placeholder,,,,
+0x0000000140E76C10,sub_0000000140E76C10,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140E7D9B0,sub_0000000140E7D9B0,placeholder,,,,
 0x0000000140E7DCB0,sub_0000000140E7DCB0,placeholder,,,,
 0x0000000140E7DD00,sub_0000000140E7DD00,placeholder,,,,
@@ -31446,10 +31446,10 @@ address,name,source,evidence,module,file,note
 0x0000000140E84E30,sub_0000000140E84E30,placeholder,,,,
 0x0000000140E85100,sub_0000000140E85100,placeholder,,,,
 0x0000000140E855E0,sub_0000000140E855E0,placeholder,,,,
-0x0000000140E85AC0,sub_0000000140E85AC0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000140E861D0,sub_0000000140E861D0,placeholder,,,,
-0x0000000140E866C0,sub_0000000140E866C0,placeholder,,,,
-0x0000000140E86870,sub_0000000140E86870,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x0000000140E85AC0,sub_0000000140E85AC0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140E861D0,sub_0000000140E861D0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140E866C0,sub_0000000140E866C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140E86870,sub_0000000140E86870,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140E87640,sub_0000000140E87640,placeholder,,,,
 0x0000000140E87CD0,sub_0000000140E87CD0,placeholder,,,,
 0x0000000140E882E0,sub_0000000140E882E0,placeholder,,,,
@@ -34251,19 +34251,19 @@ address,name,source,evidence,module,file,note
 0x0000000141024310,sub_0000000141024310,placeholder,,,,
 0x0000000141024380,sub_0000000141024380,placeholder,,,,
 0x00000001410247D0,sub_00000001410247D0,placeholder,,,,
-0x0000000141024BD0,sub_0000000141024BD0,placeholder,,,,
-0x0000000141025110,sub_0000000141025110,placeholder,,,,
-0x0000000141025660,sub_0000000141025660,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141025BA0,sub_0000000141025BA0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x0000000141024BD0,sub_0000000141024BD0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141025110,sub_0000000141025110,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141025660,sub_0000000141025660,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141025BA0,sub_0000000141025BA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001410260E0,sub_00000001410260E0,placeholder,,,,
 0x0000000141026770,sub_0000000141026770,placeholder,,,,
-0x0000000141026CB0,sub_0000000141026CB0,placeholder,,,,
+0x0000000141026CB0,sub_0000000141026CB0,placeholder,,,,missing: 420 byte(s) of zeros inside the code
 0x00000001410271F0,sub_00000001410271F0,placeholder,,,,
 0x0000000141027730,sub_0000000141027730,placeholder,,,,
 0x00000001410278F0,sub_00000001410278F0,placeholder,,,,
 0x0000000141027AB0,sub_0000000141027AB0,placeholder,,,,
 0x0000000141027C70,sub_0000000141027C70,placeholder,,,,
-0x0000000141027E30,sub_0000000141027E30,placeholder,,,,
+0x0000000141027E30,sub_0000000141027E30,placeholder,,,,missing: 210 byte(s) of zeros inside the code
 0x0000000141028050,sub_0000000141028050,placeholder,,,,
 0x0000000141028210,sub_0000000141028210,placeholder,,,,
 0x00000001410283D0,sub_00000001410283D0,placeholder,,,,
@@ -34934,8 +34934,8 @@ address,name,source,evidence,module,file,note
 0x000000014109A270,sub_000000014109A270,placeholder,,,,
 0x000000014109A480,sub_000000014109A480,placeholder,,,,
 0x000000014109C820,sub_000000014109C820,placeholder,,,,
-0x000000014109F160,sub_000000014109F160,placeholder,,,,
-0x00000001410A2180,sub_00000001410A2180,placeholder,,,,
+0x000000014109F160,sub_000000014109F160,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001410A2180,sub_00000001410A2180,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001410A5770,sub_00000001410A5770,placeholder,,,,
 0x00000001410A6390,sub_00000001410A6390,placeholder,,,,
 0x00000001410A7100,sub_00000001410A7100,placeholder,,,,
@@ -34948,8 +34948,8 @@ address,name,source,evidence,module,file,note
 0x00000001410B40D0,sub_00000001410B40D0,placeholder,,,,
 0x00000001410B74E0,sub_00000001410B74E0,placeholder,,,,
 0x00000001410B8E40,sub_00000001410B8E40,placeholder,,,,
-0x00000001410BA920,sub_00000001410BA920,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001410BB480,sub_00000001410BB480,placeholder,,,,
+0x00000001410BA920,sub_00000001410BA920,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001410BB480,sub_00000001410BB480,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001410BC130,sub_00000001410BC130,placeholder,,,,
 0x00000001410BC580,sub_00000001410BC580,placeholder,,,,
 0x00000001410BCBF0,sub_00000001410BCBF0,placeholder,,,,
@@ -35092,7 +35092,7 @@ address,name,source,evidence,module,file,note
 0x00000001410CFC00,sub_00000001410CFC00,placeholder,,,,
 0x00000001410D0100,sub_00000001410D0100,placeholder,,,,
 0x00000001410D0680,sub_00000001410D0680,placeholder,,,,
-0x00000001410D0B70,sub_00000001410D0B70,placeholder,,,,
+0x00000001410D0B70,sub_00000001410D0B70,placeholder,,,,missing: 440 byte(s) of zeros inside the code
 0x00000001410D10E0,sub_00000001410D10E0,placeholder,,,,
 0x00000001410D15D0,sub_00000001410D15D0,placeholder,,,,
 0x00000001410D1B40,sub_00000001410D1B40,placeholder,,,,
@@ -36842,20 +36842,20 @@ address,name,source,evidence,module,file,note
 0x000000014117EBA0,sub_000000014117EBA0,placeholder,,,,
 0x000000014117EC10,sub_000000014117EC10,placeholder,,,,
 0x000000014117EC90,sub_000000014117EC90,placeholder,,,,
-0x000000014117ED10,sub_000000014117ED10,placeholder,,,,
-0x000000014117F040,sub_000000014117F040,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014117F170,sub_000000014117F170,placeholder,,,,
-0x000000014117F250,sub_000000014117F250,placeholder,,,,
-0x000000014117F320,sub_000000014117F320,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014117F460,sub_000000014117F460,placeholder,,,,
-0x000000014117F490,sub_000000014117F490,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014117F5B0,sub_000000014117F5B0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014117F650,sub_000000014117F650,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014117F6F0,sub_000000014117F6F0,placeholder,,,,
-0x000000014117FB40,sub_000000014117FB40,placeholder,,,,
-0x000000014117FD00,sub_000000014117FD00,placeholder,,,,
-0x000000014117FE40,sub_000000014117FE40,placeholder,,,,
-0x000000014117FFA0,sub_000000014117FFA0,placeholder,,,,
+0x000000014117ED10,sub_000000014117ED10,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014117F040,sub_000000014117F040,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014117F170,sub_000000014117F170,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014117F250,sub_000000014117F250,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014117F320,sub_000000014117F320,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014117F460,sub_000000014117F460,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014117F490,sub_000000014117F490,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014117F5B0,sub_000000014117F5B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014117F650,sub_000000014117F650,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014117F6F0,sub_000000014117F6F0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014117FB40,sub_000000014117FB40,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014117FD00,sub_000000014117FD00,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014117FE40,sub_000000014117FE40,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014117FFA0,sub_000000014117FFA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001411800E0,sub_00000001411800E0,placeholder,,,,
 0x0000000141180110,sub_0000000141180110,placeholder,,,,
 0x0000000141180230,sub_0000000141180230,placeholder,,,,
@@ -36870,24 +36870,24 @@ address,name,source,evidence,module,file,note
 0x00000001411809A0,sub_00000001411809A0,placeholder,,,,
 0x0000000141180A40,sub_0000000141180A40,placeholder,,,,
 0x0000000141180AF0,sub_0000000141180AF0,placeholder,,,,
-0x0000000141180FA0,sub_0000000141180FA0,placeholder,,,,
-0x00000001411811C0,sub_00000001411811C0,placeholder,,,,
-0x0000000141181340,sub_0000000141181340,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001411814D0,sub_00000001411814D0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141181610,sub_0000000141181610,placeholder,,,,
-0x0000000141181670,sub_0000000141181670,placeholder,,,,
-0x00000001411816A0,sub_00000001411816A0,placeholder,,,,
-0x0000000141181710,sub_0000000141181710,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141181780,sub_0000000141181780,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001411817F0,sub_00000001411817F0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141181A40,sub_0000000141181A40,placeholder,,,,
-0x0000000141181B40,sub_0000000141181B40,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141181BF0,sub_0000000141181BF0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141181C70,sub_0000000141181C70,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141181DB0,sub_0000000141181DB0,placeholder,,,,
-0x0000000141181DE0,sub_0000000141181DE0,placeholder,,,,
-0x0000000141181E50,sub_0000000141181E50,placeholder,,,,
-0x0000000141181EC0,sub_0000000141181EC0,placeholder,,,,
+0x0000000141180FA0,sub_0000000141180FA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001411811C0,sub_00000001411811C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141181340,sub_0000000141181340,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001411814D0,sub_00000001411814D0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141181610,sub_0000000141181610,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141181670,sub_0000000141181670,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001411816A0,sub_00000001411816A0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141181710,sub_0000000141181710,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141181780,sub_0000000141181780,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001411817F0,sub_00000001411817F0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141181A40,sub_0000000141181A40,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141181B40,sub_0000000141181B40,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141181BF0,sub_0000000141181BF0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141181C70,sub_0000000141181C70,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141181DB0,sub_0000000141181DB0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141181DE0,sub_0000000141181DE0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141181E50,sub_0000000141181E50,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141181EC0,sub_0000000141181EC0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000141182060,sub_0000000141182060,placeholder,,,,
 0x0000000141182140,sub_0000000141182140,placeholder,,,,
 0x00000001411821E0,sub_00000001411821E0,placeholder,,,,
@@ -36904,23 +36904,23 @@ address,name,source,evidence,module,file,note
 0x0000000141182D10,sub_0000000141182D10,placeholder,,,,
 0x0000000141182D40,sub_0000000141182D40,placeholder,,,,
 0x0000000141182E30,sub_0000000141182E30,placeholder,,,,
-0x0000000141182EB0,sub_0000000141182EB0,placeholder,,,,
-0x0000000141183010,sub_0000000141183010,placeholder,,,,
-0x0000000141183060,sub_0000000141183060,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001411831A0,sub_00000001411831A0,placeholder,,,,
-0x00000001411831D0,sub_00000001411831D0,placeholder,,,,
-0x0000000141183270,sub_0000000141183270,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001411832F0,sub_00000001411832F0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001411833B0,sub_00000001411833B0,placeholder,,,,
-0x00000001411837A0,sub_00000001411837A0,placeholder,,,,
-0x0000000141183A20,sub_0000000141183A20,placeholder,,,,
-0x0000000141183B70,sub_0000000141183B70,placeholder,,,,
-0x0000000141183CD0,sub_0000000141183CD0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141183E10,sub_0000000141183E10,placeholder,,,,
-0x0000000141183E50,sub_0000000141183E50,placeholder,,,,
-0x0000000141183E80,sub_0000000141183E80,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141183F10,sub_0000000141183F10,placeholder,,,,
-0x0000000141183F80,sub_0000000141183F80,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x0000000141182EB0,sub_0000000141182EB0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141183010,sub_0000000141183010,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141183060,sub_0000000141183060,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001411831A0,sub_00000001411831A0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001411831D0,sub_00000001411831D0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141183270,sub_0000000141183270,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001411832F0,sub_00000001411832F0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001411833B0,sub_00000001411833B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001411837A0,sub_00000001411837A0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141183A20,sub_0000000141183A20,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141183B70,sub_0000000141183B70,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141183CD0,sub_0000000141183CD0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141183E10,sub_0000000141183E10,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141183E50,sub_0000000141183E50,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141183E80,sub_0000000141183E80,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141183F10,sub_0000000141183F10,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141183F80,sub_0000000141183F80,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000141184000,sub_0000000141184000,placeholder,,,,
 0x00000001411840D0,sub_00000001411840D0,placeholder,,,,
 0x00000001411841A0,sub_00000001411841A0,placeholder,,,,
@@ -37039,13 +37039,13 @@ address,name,source,evidence,module,file,note
 0x000000014118B3B0,sub_000000014118B3B0,placeholder,,,,
 0x000000014118B680,sub_000000014118B680,placeholder,,,,
 0x000000014118B740,sub_000000014118B740,placeholder,,,,
-0x000000014118B910,sub_000000014118B910,placeholder,,,,
-0x000000014118C490,sub_000000014118C490,placeholder,,,,
-0x000000014118C770,sub_000000014118C770,placeholder,,,,
-0x000000014118CA30,sub_000000014118CA30,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014118CE60,sub_000000014118CE60,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014118CFA0,sub_000000014118CFA0,placeholder,,,,
-0x000000014118CFD0,sub_000000014118CFD0,placeholder,,,,
+0x000000014118B910,sub_000000014118B910,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014118C490,sub_000000014118C490,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014118C770,sub_000000014118C770,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014118CA30,sub_000000014118CA30,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014118CE60,sub_000000014118CE60,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014118CFA0,sub_000000014118CFA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014118CFD0,sub_000000014118CFD0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x000000014118D040,sub_000000014118D040,placeholder,,,,
 0x000000014118D0B0,sub_000000014118D0B0,placeholder,,,,
 0x000000014118D210,sub_000000014118D210,placeholder,,,,
@@ -40495,20 +40495,20 @@ address,name,source,evidence,module,file,note
 0x000000014127ED70,sub_000000014127ED70,placeholder,,,,
 0x000000014127EE00,sub_000000014127EE00,placeholder,,,,
 0x000000014127EE70,sub_000000014127EE70,placeholder,,,,
-0x000000014127EFC0,sub_000000014127EFC0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014127F440,sub_000000014127F440,placeholder,,,,
-0x000000014127F610,sub_000000014127F610,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014127F740,sub_000000014127F740,placeholder,,,,
-0x000000014127F890,sub_000000014127F890,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014127F9D0,sub_000000014127F9D0,placeholder,,,,
-0x000000014127FA00,sub_000000014127FA00,placeholder,,,,
-0x000000014127FA70,sub_000000014127FA70,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014127FAE0,sub_000000014127FAE0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014127FC20,sub_000000014127FC20,placeholder,,,,
-0x000000014127FC50,sub_000000014127FC50,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014127FD10,sub_000000014127FD10,placeholder,,,,
-0x000000014127FD90,sub_000000014127FD90,placeholder,,,,
-0x000000014127FF20,sub_000000014127FF20,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x000000014127EFC0,sub_000000014127EFC0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014127F440,sub_000000014127F440,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014127F610,sub_000000014127F610,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014127F740,sub_000000014127F740,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014127F890,sub_000000014127F890,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014127F9D0,sub_000000014127F9D0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014127FA00,sub_000000014127FA00,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014127FA70,sub_000000014127FA70,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014127FAE0,sub_000000014127FAE0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014127FC20,sub_000000014127FC20,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014127FC50,sub_000000014127FC50,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014127FD10,sub_000000014127FD10,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014127FD90,sub_000000014127FD90,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014127FF20,sub_000000014127FF20,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001412803D0,sub_00000001412803D0,placeholder,,,,
 0x00000001412805D0,sub_00000001412805D0,placeholder,,,,
 0x0000000141280800,sub_0000000141280800,placeholder,,,,
@@ -41419,7 +41419,7 @@ address,name,source,evidence,module,file,note
 0x00000001412D55D0,sub_00000001412D55D0,placeholder,,,,
 0x00000001412D58A0,sub_00000001412D58A0,placeholder,,,,
 0x00000001412D6900,sub_00000001412D6900,placeholder,,,,
-0x00000001412D6C30,sub_00000001412D6C30,placeholder,,,,
+0x00000001412D6C30,sub_00000001412D6C30,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001412E4630,sub_00000001412E4630,placeholder,,,,
 0x00000001412E55A0,sub_00000001412E55A0,placeholder,,,,
 0x00000001412E5DA0,sub_00000001412E5DA0,placeholder,,,,
@@ -41521,11 +41521,11 @@ address,name,source,evidence,module,file,note
 0x00000001412F6F00,sub_00000001412F6F00,placeholder,,,,
 0x00000001412F7200,sub_00000001412F7200,placeholder,,,,
 0x00000001412F9680,sub_00000001412F9680,placeholder,,,,
-0x00000001412FAAB0,sub_00000001412FAAB0,placeholder,,,,
-0x00000001412FC270,sub_00000001412FC270,placeholder,,,,
-0x00000001412FC480,sub_00000001412FC480,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001412FC670,sub_00000001412FC670,placeholder,,,,
-0x00000001412FCE20,sub_00000001412FCE20,placeholder,,,,
+0x00000001412FAAB0,sub_00000001412FAAB0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001412FC270,sub_00000001412FC270,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001412FC480,sub_00000001412FC480,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001412FC670,sub_00000001412FC670,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001412FCE20,sub_00000001412FCE20,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001412FD9D0,sub_00000001412FD9D0,placeholder,,,,
 0x00000001412FDCF0,sub_00000001412FDCF0,placeholder,,,,
 0x00000001412FDDE0,sub_00000001412FDDE0,placeholder,,,,
@@ -41534,8 +41534,8 @@ address,name,source,evidence,module,file,note
 0x00000001412FF930,sub_00000001412FF930,placeholder,,,,
 0x00000001412FFB30,sub_00000001412FFB30,placeholder,,,,
 0x00000001413010C0,sub_00000001413010C0,placeholder,,,,
-0x0000000141301D90,sub_0000000141301D90,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141302090,sub_0000000141302090,placeholder,,,,
+0x0000000141301D90,sub_0000000141301D90,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141302090,sub_0000000141302090,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001413037F0,sub_00000001413037F0,placeholder,,,,
 0x0000000141303B80,sub_0000000141303B80,placeholder,,,,
 0x0000000141303D90,sub_0000000141303D90,placeholder,,,,
@@ -41543,11 +41543,11 @@ address,name,source,evidence,module,file,note
 0x0000000141305180,sub_0000000141305180,placeholder,,,,
 0x0000000141305380,sub_0000000141305380,placeholder,,,,
 0x0000000141305550,sub_0000000141305550,placeholder,,,,
-0x00000001413058D0,sub_00000001413058D0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141307200,sub_0000000141307200,placeholder,,,,
-0x0000000141307510,sub_0000000141307510,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141307970,sub_0000000141307970,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141307B60,sub_0000000141307B60,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x00000001413058D0,sub_00000001413058D0,placeholder,,,,missing: 2 zero-filled page(s) in the image
+0x0000000141307200,sub_0000000141307200,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141307510,sub_0000000141307510,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141307970,sub_0000000141307970,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141307B60,sub_0000000141307B60,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000141308060,sub_0000000141308060,placeholder,,,,
 0x00000001413088C0,sub_00000001413088C0,placeholder,,,,
 0x000000014130AB70,sub_000000014130AB70,placeholder,,,,
@@ -44636,18 +44636,18 @@ address,name,source,evidence,module,file,note
 0x000000014141CB60,sub_000000014141CB60,placeholder,,,,
 0x000000014141CDC0,sub_000000014141CDC0,placeholder,,,,
 0x000000014141CE80,sub_000000014141CE80,placeholder,,,,
-0x000000014141CF60,sub_000000014141CF60,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014141D0A0,sub_000000014141D0A0,placeholder,,,,
-0x000000014141D340,sub_000000014141D340,placeholder,,,,
-0x000000014141D370,sub_000000014141D370,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014141D410,sub_000000014141D410,placeholder,,,,
-0x000000014141D480,sub_000000014141D480,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014141D510,sub_000000014141D510,placeholder,,,,
-0x000000014141D9F0,sub_000000014141D9F0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014141DB00,sub_000000014141DB00,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014141DC00,sub_000000014141DC00,placeholder,,,,
-0x000000014141DD60,sub_000000014141DD60,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014141DEA0,sub_000000014141DEA0,placeholder,,,,
+0x000000014141CF60,sub_000000014141CF60,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014141D0A0,sub_000000014141D0A0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014141D340,sub_000000014141D340,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014141D370,sub_000000014141D370,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014141D410,sub_000000014141D410,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014141D480,sub_000000014141D480,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014141D510,sub_000000014141D510,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014141D9F0,sub_000000014141D9F0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014141DB00,sub_000000014141DB00,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014141DC00,sub_000000014141DC00,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014141DD60,sub_000000014141DD60,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014141DEA0,sub_000000014141DEA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x000000014141E080,sub_000000014141E080,placeholder,,,,
 0x000000014141E0B0,sub_000000014141E0B0,placeholder,,,,
 0x000000014141E120,sub_000000014141E120,placeholder,,,,
@@ -45825,8 +45825,8 @@ address,name,source,evidence,module,file,note
 0x00000001414A1BB0,sub_00000001414A1BB0,placeholder,,Botan,,
 0x00000001414A24C0,sub_00000001414A24C0,placeholder,,Botan,,
 0x00000001414A5490,sub_00000001414A5490,placeholder,,Botan,,
-0x00000001414A7A50,sub_00000001414A7A50,placeholder,,Botan,,
-0x00000001414ADE70,sub_00000001414ADE70,placeholder,,Botan,,
+0x00000001414A7A50,sub_00000001414A7A50,placeholder,,Botan,,missing: 1 zero-filled page(s) in the image
+0x00000001414ADE70,sub_00000001414ADE70,placeholder,,Botan,,missing: 1 zero-filled page(s) in the image
 0x00000001414B3510,sub_00000001414B3510,placeholder,,Botan,,
 0x00000001414B35A0,sub_00000001414B35A0,placeholder,,Botan,,
 0x00000001414B36E0,sub_00000001414B36E0,placeholder,,Botan,,
@@ -45882,7 +45882,7 @@ address,name,source,evidence,module,file,note
 0x00000001414B7CF0,sub_00000001414B7CF0,placeholder,,,,
 0x00000001414B8490,sub_00000001414B8490,placeholder,,,,
 0x00000001414B90E0,sub_00000001414B90E0,placeholder,,,,
-0x00000001414BBCE0,sub_00000001414BBCE0,placeholder,,,,
+0x00000001414BBCE0,sub_00000001414BBCE0,placeholder,,,,missing: 2 zero-filled page(s) in the image
 0x00000001414C1DC0,sub_00000001414C1DC0,placeholder,,,,
 0x00000001414CED30,sub_00000001414CED30,placeholder,,,,
 0x00000001414CEFD0,sub_00000001414CEFD0,placeholder,,,,
@@ -46529,13 +46529,13 @@ address,name,source,evidence,module,file,note
 0x000000014151FC90,sub_000000014151FC90,placeholder,,,,
 0x000000014151FCE0,sub_000000014151FCE0,placeholder,,,,
 0x000000014151FF70,sub_000000014151FF70,placeholder,,,,
-0x000000014151FFF0,sub_000000014151FFF0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141520090,sub_0000000141520090,placeholder,,,,
-0x00000001415202E0,sub_00000001415202E0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141520420,sub_0000000141520420,placeholder,,,,
-0x0000000141520B60,sub_0000000141520B60,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141520CA0,sub_0000000141520CA0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141520F20,sub_0000000141520F20,placeholder,,,,
+0x000000014151FFF0,sub_000000014151FFF0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141520090,sub_0000000141520090,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415202E0,sub_00000001415202E0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141520420,sub_0000000141520420,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141520B60,sub_0000000141520B60,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141520CA0,sub_0000000141520CA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141520F20,sub_0000000141520F20,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001415213C0,sub_00000001415213C0,placeholder,,,,
 0x00000001415213F0,sub_00000001415213F0,placeholder,,,,
 0x0000000141521430,sub_0000000141521430,placeholder,,,,
@@ -46600,8 +46600,8 @@ address,name,source,evidence,module,file,note
 0x0000000141528CA0,sub_0000000141528CA0,placeholder,,,,
 0x0000000141528D20,sub_0000000141528D20,placeholder,,,,
 0x0000000141528F00,sub_0000000141528F00,placeholder,,,,
-0x0000000141529110,sub_0000000141529110,placeholder,,,,
-0x0000000141529C80,sub_0000000141529C80,placeholder,,,,
+0x0000000141529110,sub_0000000141529110,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141529C80,sub_0000000141529C80,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x000000014152A070,sub_000000014152A070,placeholder,,,,
 0x000000014152A4C0,sub_000000014152A4C0,placeholder,,,,
 0x000000014152AA40,sub_000000014152AA40,placeholder,,,,
@@ -46634,7 +46634,7 @@ address,name,source,evidence,module,file,note
 0x000000014152D750,sub_000000014152D750,placeholder,,,,
 0x000000014152D950,sub_000000014152D950,placeholder,,,,
 0x000000014152D980,sub_000000014152D980,placeholder,,,,
-0x000000014152DBA0,sub_000000014152DBA0,placeholder,,,,
+0x000000014152DBA0,sub_000000014152DBA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000141530080,sub_0000000141530080,placeholder,,,,
 0x0000000141530390,sub_0000000141530390,placeholder,,,,
 0x00000001415303C0,sub_00000001415303C0,placeholder,,,,
@@ -46661,13 +46661,13 @@ address,name,source,evidence,module,file,note
 0x0000000141532AE0,sub_0000000141532AE0,placeholder,,,,
 0x0000000141532C90,sub_0000000141532C90,placeholder,,,,
 0x0000000141532DC0,sub_0000000141532DC0,placeholder,,,,
-0x0000000141532E60,sub_0000000141532E60,placeholder,,,,
-0x0000000141533010,sub_0000000141533010,placeholder,,,,
-0x00000001415330C0,sub_00000001415330C0,placeholder,,,,
-0x00000001415332A0,sub_00000001415332A0,placeholder,,,,
-0x0000000141533830,sub_0000000141533830,placeholder,,,,
-0x0000000141533BC0,sub_0000000141533BC0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141533E10,sub_0000000141533E10,placeholder,,,,
+0x0000000141532E60,sub_0000000141532E60,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141533010,sub_0000000141533010,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415330C0,sub_00000001415330C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415332A0,sub_00000001415332A0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141533830,sub_0000000141533830,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141533BC0,sub_0000000141533BC0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141533E10,sub_0000000141533E10,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001415342F0,sub_00000001415342F0,placeholder,,,,
 0x0000000141534600,sub_0000000141534600,placeholder,,,,
 0x0000000141534A50,sub_0000000141534A50,placeholder,,,,
@@ -46849,10 +46849,10 @@ address,name,source,evidence,module,file,note
 0x0000000141540AC0,sub_0000000141540AC0,placeholder,,,,
 0x0000000141540D00,sub_0000000141540D00,placeholder,,,,
 0x0000000141540D10,sub_0000000141540D10,placeholder,,,,
-0x0000000141540F80,sub_0000000141540F80,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415411B0,sub_00000001415411B0,placeholder,,,,
-0x0000000141541310,sub_0000000141541310,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x0000000141541490,sub_0000000141541490,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x0000000141540F80,sub_0000000141540F80,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415411B0,sub_00000001415411B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141541310,sub_0000000141541310,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000141541490,sub_0000000141541490,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001415422B0,sub_00000001415422B0,placeholder,,,,
 0x0000000141542560,sub_0000000141542560,placeholder,,,,
 0x00000001415428D0,sub_00000001415428D0,placeholder,,,,
@@ -47104,8 +47104,8 @@ address,name,source,evidence,module,file,note
 0x000000014155322C,sub_000000014155322C,placeholder,,,,
 0x000000014155331C,sub_000000014155331C,placeholder,,,,
 0x000000014155340C,std::G::GU?$char_traits::GV?$istreambuf_iterator::?$num_get::_Getffld,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415544BC,sub_00000001415544BC,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x000000014155556C,sub_000000014155556C,placeholder,,,,
+0x00000001415544BC,sub_00000001415544BC,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x000000014155556C,sub_000000014155556C,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001415566F8,std::G::GU?$char_traits::GV?$istreambuf_iterator::?$num_get::_Getffldx,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x0000000141557884,sub_0000000141557884,placeholder,,,,
 0x0000000141557BA0,sub_0000000141557BA0,placeholder,,,,
@@ -47113,7 +47113,7 @@ address,name,source,evidence,module,file,note
 0x00000001415586DC,sub_00000001415586DC,placeholder,,,,
 0x0000000141558EFC,std::G::GU?$char_traits::GV?$istreambuf_iterator::?$time_get::_Getint,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x0000000141559338,std::G::GU?$char_traits::GV?$istreambuf_iterator::?$money_get::_Getmfld,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x000000014155A9B0,sub_000000014155A9B0,placeholder,,,,
+0x000000014155A9B0,sub_000000014155A9B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x000000014155C028,std::_W::?$_Mpunct::_Getvals,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014155C0B0,std::G::GU?$char_traits::?$istreambuf_iterator::_Inc,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014155C118,sub_000000014155C118,placeholder,,,,
@@ -49193,56 +49193,56 @@ address,name,source,evidence,module,file,note
 0x00000001415BBEC0,sub_00000001415BBEC0,placeholder,,,,
 0x00000001415BBF30,sub_00000001415BBF30,placeholder,,,,
 0x00000001415BBF80,sub_00000001415BBF80,placeholder,,,,
-0x00000001415BBFD0,sub_00000001415BBFD0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415BC020,sub_00000001415BC020,placeholder,,,,
-0x00000001415BC070,sub_00000001415BC070,placeholder,,,,
-0x00000001415BC0C0,sub_00000001415BC0C0,placeholder,,,,
-0x00000001415BC110,sub_00000001415BC110,placeholder,,,,
-0x00000001415BC160,sub_00000001415BC160,placeholder,,,,
-0x00000001415BC1C0,sub_00000001415BC1C0,placeholder,,,,
-0x00000001415BC210,sub_00000001415BC210,placeholder,,,,
-0x00000001415BC260,sub_00000001415BC260,placeholder,,,,
-0x00000001415BC2B0,sub_00000001415BC2B0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415BC2F0,sub_00000001415BC2F0,placeholder,,,,
-0x00000001415BC330,sub_00000001415BC330,placeholder,,,,
-0x00000001415BC380,sub_00000001415BC380,placeholder,,,,
-0x00000001415BC410,sub_00000001415BC410,placeholder,,,,
-0x00000001415BC460,sub_00000001415BC460,placeholder,,,,
-0x00000001415BC4B0,sub_00000001415BC4B0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415BC550,sub_00000001415BC550,placeholder,,,,
-0x00000001415BC5A0,sub_00000001415BC5A0,placeholder,,,,
-0x00000001415BC5F0,sub_00000001415BC5F0,placeholder,,,,
-0x00000001415BC660,sub_00000001415BC660,placeholder,,,,
-0x00000001415BC6B0,sub_00000001415BC6B0,placeholder,,,,
-0x00000001415BC710,sub_00000001415BC710,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415BC750,sub_00000001415BC750,placeholder,,,,
-0x00000001415BC7A0,sub_00000001415BC7A0,placeholder,,,,
-0x00000001415BC800,sub_00000001415BC800,placeholder,,,,
-0x00000001415BC870,sub_00000001415BC870,placeholder,,,,
-0x00000001415BC8C0,sub_00000001415BC8C0,placeholder,,,,
-0x00000001415BC910,sub_00000001415BC910,placeholder,,,,
-0x00000001415BC960,sub_00000001415BC960,placeholder,,,,
-0x00000001415BC9B0,sub_00000001415BC9B0,placeholder,,,,
-0x00000001415BCA00,sub_00000001415BCA00,placeholder,,,,
-0x00000001415BCA50,sub_00000001415BCA50,placeholder,,,,
-0x00000001415BCAA0,sub_00000001415BCAA0,placeholder,,,,
-0x00000001415BCAF0,sub_00000001415BCAF0,placeholder,,,,
-0x00000001415BCB40,sub_00000001415BCB40,placeholder,,,,
-0x00000001415BCB90,sub_00000001415BCB90,placeholder,,,,
-0x00000001415BCBE0,sub_00000001415BCBE0,placeholder,,,,
-0x00000001415BCC30,sub_00000001415BCC30,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415BCC80,sub_00000001415BCC80,placeholder,,,,
-0x00000001415BCCD0,sub_00000001415BCCD0,placeholder,,,,
-0x00000001415BCD20,sub_00000001415BCD20,placeholder,,,,
-0x00000001415BCD70,sub_00000001415BCD70,placeholder,,,,
-0x00000001415BCDC0,sub_00000001415BCDC0,placeholder,,,,
-0x00000001415BCE10,sub_00000001415BCE10,placeholder,,,,
-0x00000001415BCE60,sub_00000001415BCE60,placeholder,,,,
-0x00000001415BCEB0,sub_00000001415BCEB0,placeholder,,,,
-0x00000001415BCF00,sub_00000001415BCF00,placeholder,,,,
-0x00000001415BCF50,sub_00000001415BCF50,placeholder,,,,
-0x00000001415BCFA0,sub_00000001415BCFA0,placeholder,,,,
-0x00000001415BCFF0,sub_00000001415BCFF0,placeholder,,,,
+0x00000001415BBFD0,sub_00000001415BBFD0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC020,sub_00000001415BC020,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC070,sub_00000001415BC070,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC0C0,sub_00000001415BC0C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC110,sub_00000001415BC110,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC160,sub_00000001415BC160,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC1C0,sub_00000001415BC1C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC210,sub_00000001415BC210,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC260,sub_00000001415BC260,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC2B0,sub_00000001415BC2B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC2F0,sub_00000001415BC2F0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC330,sub_00000001415BC330,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC380,sub_00000001415BC380,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC410,sub_00000001415BC410,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC460,sub_00000001415BC460,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC4B0,sub_00000001415BC4B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC550,sub_00000001415BC550,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC5A0,sub_00000001415BC5A0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC5F0,sub_00000001415BC5F0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC660,sub_00000001415BC660,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC6B0,sub_00000001415BC6B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC710,sub_00000001415BC710,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC750,sub_00000001415BC750,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC7A0,sub_00000001415BC7A0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC800,sub_00000001415BC800,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC870,sub_00000001415BC870,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC8C0,sub_00000001415BC8C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC910,sub_00000001415BC910,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC960,sub_00000001415BC960,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BC9B0,sub_00000001415BC9B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCA00,sub_00000001415BCA00,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCA50,sub_00000001415BCA50,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCAA0,sub_00000001415BCAA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCAF0,sub_00000001415BCAF0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCB40,sub_00000001415BCB40,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCB90,sub_00000001415BCB90,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCBE0,sub_00000001415BCBE0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCC30,sub_00000001415BCC30,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCC80,sub_00000001415BCC80,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCCD0,sub_00000001415BCCD0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCD20,sub_00000001415BCD20,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCD70,sub_00000001415BCD70,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCDC0,sub_00000001415BCDC0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCE10,sub_00000001415BCE10,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCE60,sub_00000001415BCE60,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCEB0,sub_00000001415BCEB0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCF00,sub_00000001415BCF00,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCF50,sub_00000001415BCF50,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCFA0,sub_00000001415BCFA0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415BCFF0,sub_00000001415BCFF0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x00000001415BD040,sub_00000001415BD040,placeholder,,,,
 0x00000001415BD090,sub_00000001415BD090,placeholder,,,,
 0x00000001415BD0E0,sub_00000001415BD0E0,placeholder,,,,
@@ -50802,45 +50802,45 @@ address,name,source,evidence,module,file,note
 0x00000001415DAEB0,sub_00000001415DAEB0,placeholder,,,,
 0x00000001415DAF00,sub_00000001415DAF00,placeholder,,,,
 0x00000001415DAF50,sub_00000001415DAF50,placeholder,,,,
-0x00000001415DAFD0,sub_00000001415DAFD0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415DB030,sub_00000001415DB030,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415DB090,sub_00000001415DB090,placeholder,,,,
-0x00000001415DB0F0,sub_00000001415DB0F0,placeholder,,,,
-0x00000001415DB140,sub_00000001415DB140,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415DB180,sub_00000001415DB180,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415DB1D0,sub_00000001415DB1D0,placeholder,,,,
-0x00000001415DB220,sub_00000001415DB220,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415DB270,sub_00000001415DB270,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415DB2C0,sub_00000001415DB2C0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415DB330,sub_00000001415DB330,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415DB390,sub_00000001415DB390,placeholder,,,,
-0x00000001415DB3C0,sub_00000001415DB3C0,placeholder,,,,
-0x00000001415DB410,sub_00000001415DB410,placeholder,,,,
-0x00000001415DB450,sub_00000001415DB450,placeholder,,,,
-0x00000001415DB490,sub_00000001415DB490,placeholder,,,,
-0x00000001415DB4D0,sub_00000001415DB4D0,placeholder,,,,
-0x00000001415DB510,sub_00000001415DB510,placeholder,,,,
-0x00000001415DB550,sub_00000001415DB550,placeholder,,,,
-0x00000001415DB590,sub_00000001415DB590,placeholder,,,,
-0x00000001415DB5E0,sub_00000001415DB5E0,placeholder,,,,
-0x00000001415DB630,sub_00000001415DB630,placeholder,,,,
-0x00000001415DB680,sub_00000001415DB680,placeholder,,,,
-0x00000001415DB6D0,sub_00000001415DB6D0,placeholder,,,,
-0x00000001415DB720,sub_00000001415DB720,placeholder,,,,
-0x00000001415DB770,sub_00000001415DB770,placeholder,,,,
-0x00000001415DB7C0,sub_00000001415DB7C0,placeholder,,,,
-0x00000001415DB810,sub_00000001415DB810,placeholder,,,,
-0x00000001415DB860,sub_00000001415DB860,placeholder,,,,
-0x00000001415DB8B0,sub_00000001415DB8B0,placeholder,,,,
-0x00000001415DB940,sub_00000001415DB940,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415DB9A0,sub_00000001415DB9A0,placeholder,,,,
-0x00000001415DBA00,sub_00000001415DBA00,placeholder,,,,
-0x00000001415DBA60,sub_00000001415DBA60,placeholder,,,,
-0x00000001415DBAC0,sub_00000001415DBAC0,placeholder,,,,
-0x00000001415DBB20,sub_00000001415DBB20,placeholder,,,,
-0x00000001415DBB80,sub_00000001415DBB80,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415DBBC0,sub_00000001415DBBC0,placeholder,,,,
-0x00000001415DBC58,sub_00000001415DBC58,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
-0x00000001415DBCB4,sub_00000001415DBCB4,placeholder,,,,
-0x00000001415DBCF4,sub_00000001415DBCF4,placeholder,,,,
-0x00000001415DBD64,sub_00000001415DBD64,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
+0x00000001415DAFD0,sub_00000001415DAFD0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB030,sub_00000001415DB030,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB090,sub_00000001415DB090,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB0F0,sub_00000001415DB0F0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB140,sub_00000001415DB140,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB180,sub_00000001415DB180,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB1D0,sub_00000001415DB1D0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB220,sub_00000001415DB220,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB270,sub_00000001415DB270,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB2C0,sub_00000001415DB2C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB330,sub_00000001415DB330,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB390,sub_00000001415DB390,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB3C0,sub_00000001415DB3C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB410,sub_00000001415DB410,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB450,sub_00000001415DB450,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB490,sub_00000001415DB490,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB4D0,sub_00000001415DB4D0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB510,sub_00000001415DB510,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB550,sub_00000001415DB550,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB590,sub_00000001415DB590,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB5E0,sub_00000001415DB5E0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB630,sub_00000001415DB630,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB680,sub_00000001415DB680,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB6D0,sub_00000001415DB6D0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB720,sub_00000001415DB720,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB770,sub_00000001415DB770,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB7C0,sub_00000001415DB7C0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB810,sub_00000001415DB810,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB860,sub_00000001415DB860,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB8B0,sub_00000001415DB8B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB940,sub_00000001415DB940,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DB9A0,sub_00000001415DB9A0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DBA00,sub_00000001415DBA00,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DBA60,sub_00000001415DBA60,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DBAC0,sub_00000001415DBAC0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DBB20,sub_00000001415DBB20,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DBB80,sub_00000001415DBB80,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DBBC0,sub_00000001415DBBC0,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DBC58,sub_00000001415DBC58,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DBCB4,sub_00000001415DBCB4,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DBCF4,sub_00000001415DBCF4,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415DBD64,sub_00000001415DBD64,placeholder,,,,missing: 1 zero-filled page(s) in the image

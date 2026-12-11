@@ -83,8 +83,11 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   Codex calls a function, define that callee `inline` in your unit with its real body (and say so in a comment):
   `UNITS_GetRoom` (0x14027EBF0) matched that way with `PATH_GetRoom` inlined. `codex_convert.py` brings such bodies
   along from any Codex file. Calling conventions are unchanged (x64 has one).
-- **Not targets:** the Microsoft runtime and third-party code (grey, `middleware`) and functions Arxan's anti-tamper
-  code was woven into after compiling (`protected`, `build/protected.json`). The queue never hands those out.
+- **Not targets:** the Microsoft runtime and third-party code (grey, `middleware`), functions Arxan's anti-tamper code
+  was woven into after compiling (`protected`, `build/protected.json`), and functions on the 105 code pages that are
+  all zeros in the image (`missing`, `build/missing.json`). The queue never hands those
+  out. If a brief shows a long run of `add byte ptr [rax], al`, the function touches a zeroed page the survey missed:
+  release it with `--untried "zeroed page"` and tell the owner in your notes file.
 - No source file is known for most functions: the retail build keeps almost no paths. Names come from Iblis-Codex
   pairs (`names.csv` source/evidence) and from what you prove.
 

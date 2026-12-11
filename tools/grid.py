@@ -41,7 +41,7 @@ for e in json.load(open(os.path.join(REPO, 'build', 'functions.json')))['functio
     va, size, state = e[0], e[1], e[2]
     r = names.get(va, {})
     link = r.get('file', '')
-    if va in overlay and state not in ('middleware', 'protected'):
+    if va in overlay and state not in ('middleware', 'protected', 'missing'):
         state, link = overlay[va][0], overlay[va][1] or link
     DATA.append([va, size, state, r.get('name', 'sub_' + va[2:]), r.get('source', 'placeholder'), r.get('module', ''), link]
                 + ([r['note'][:120]] if r.get('note') else []))
@@ -58,6 +58,7 @@ STATES = [
     ['unattributed', 'Unknown', 'no source file or name yet', '#f85149'],
     ['middleware', 'Library', 'library code, not a target: the Microsoft C/C++ runtime and third-party code (FMOD, Granny, '
                               "bgs-sdk, Botan, NVIDIA NGX, bsNetwork)", '#6e7681'],
+    ['missing', 'Missing', 'on a code page that is all zeros in the image: not a target', '#000000'],
     ['protected', 'Arxan', 'anti-tamper code woven in after compiling: not a target', '#30363d'],
 ]
 COLOUR = {s[0]: s[3] for s in STATES}
@@ -183,7 +184,7 @@ cv.addEventListener("mousemove",e=>{const i=at(e);if(i<0){tip.style.display="non
   tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=Math.min(e.clientY+12,innerHeight-tip.offsetHeight-8)+"px";show(d)});
 cv.addEventListener("mouseleave",()=>tip.style.display="none");
 cv.addEventListener("click",e=>{const i=at(e);if(i<0)return;const d=DATA[i];show(d);
-  if(d[6]&&d[2]!=="middleware"&&d[2]!=="protected"&&!("ontouchstart" in window))window.open(REPO+d[6],"_blank")});
+  if(d[6]&&d[2]!=="middleware"&&d[2]!=="protected"&&d[2]!=="missing"&&!("ontouchstart" in window))window.open(REPO+d[6],"_blank")});
 document.getElementById("q").addEventListener("input",filt);mEl.addEventListener("change",filt);
 document.getElementById("th").onclick=()=>{const r=document.documentElement;r.setAttribute("data-theme",r.getAttribute("data-theme")==="light"?"dark":"light");draw()};
 addEventListener("resize",layout);layout();

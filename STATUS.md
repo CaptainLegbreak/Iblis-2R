@@ -8,10 +8,11 @@ are in the [README](README.md) and the [interactive grid](https://raw.githack.co
 |---|---|
 | Functions | 50,845 (49,324 with unwind entries, 1,521 leaf functions) |
 | Code bytes | 22,105,052 |
-| Targets | 47,918 game functions (20.0 MB) |
-| Library code (not a target) | 2,499: Microsoft runtime 965 by identity; FMOD 548, bgs-sdk 399, Botan 337, Granny 236, NVIDIA NGX 21, bsNetwork 1 by source path |
-| Arxan-protected (not a target) | 428 functions, 0.8 MB |
-| Paired with an Iblis-Codex body | 89 (`build/codex_pairs.json`) |
+| Targets | 47,659 game functions |
+| Library code (not a target) | 2,495: Microsoft runtime 965 by identity; FMOD, bgs-sdk, Botan, Granny, NVIDIA NGX, bsNetwork by source path |
+| Missing (not a target) | 105 zero-filled code pages plus 10 shorter zero runs inside code; 442 functions lose bytes, 319 wholly gone (`build/missing.json`) |
+| Arxan-protected (not a target) | 260 functions |
+| Paired with an Iblis-Codex body | 89 (`build/codex_pairs.json`), 4 of them in missing pages |
 | Source file known | 18 functions in 13 files (the retail build keeps almost no paths) |
 | Verified | see the README key |
 
@@ -21,6 +22,9 @@ are in the [README](README.md) and the [interactive grid](https://raw.githack.co
 assert (`Source/Include/D2Assert.h`) and the way to reproduce LTCG's cross-file inlining. It is the setup self-test.
 
 ## Open questions for the owner
+
+- The 105 missing pages: every page filled in later puts its functions back in the queue on the next
+  `tools/survey.py` run; `build/missing.json` lists them page by page.
 
 - Most functions have no name and no file. The richest source of names is pairing with Iblis-Codex; with the retail
   build's asserts gone, pairing has only strings and the call graph (89 pairs so far). Every verified function adds
