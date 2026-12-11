@@ -78,11 +78,18 @@ def unwind_codes(img, rva):
     if flags & 3:
         h = BASE + struct.unpack('<I', img.read(u + 4 + ((n + 1) & ~1) * 2, 4))[0]
         known = {int(v, 16): k for k, v in CFG.get('known_symbols', {}).items()}
-        if known.get(h) == '__GSHandlerCheck':
+        name = known.get(h, '')
+        if name == '__GSHandlerCheck':
             out.append('handler __GSHandlerCheck: the stack cookie (/GS), handled automatically')
+        elif name in ('__CxxFrameHandler3', '__CxxFrameHandler4', '__GSHandlerCheck_EH', '__GSHandlerCheck_EH4'):
+            out.append('handler %s: C++ exception handling (try/catch, or a local with a destructor that must run '
+                       'during unwinding). The project flags do not enable /EH; release this function with that reason' % name)
+        elif name == '__GSHandlerCheck_SEH':
+            out.append('handler __GSHandlerCheck_SEH: structured exception handling (__try/__except) with the stack '
+                       'cookie; write the __try block, the flags allow it')
         else:
-            out.append('handler %#x: C++ exception handling. The project flags do not enable it (game code does not '
-                       'use it); release this function with that reason' % h)
+            out.append('handler %#x (%s): not one the project knows yet; say which in your notes, and release the function '
+                       'if you cannot match it' % (h, name or 'no name in build/config.json known_symbols'))
     return out
 
 

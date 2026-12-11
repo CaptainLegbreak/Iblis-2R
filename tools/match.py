@@ -41,7 +41,7 @@ class Comparer:
         self.tls_start = None
         tls_rva = self.img.dirs[9][0]
         if tls_rva:
-            start, end, index = struct.unpack('<QQQ', self.img.read(tls_rva, 24))
+            start, end, index = (unrebase(x) for x in struct.unpack('<QQQ', self.img.read(tls_rva, 24)))
             self.tls_start = start                  # SECREL fields are offsets into the TLS template
             self.known.setdefault('_tls_index', index)
         self.done = {}         # (symbol idx, address) -> True
@@ -73,7 +73,7 @@ class Comparer:
             a = struct.unpack('<i', ours)[0]
             return at + 4 + x + disp - a, a
         if kind == 'ADDR64':
-            v = struct.unpack('<Q', self.img.read(at - BASE, 8))[0]
+            v = unrebase(struct.unpack('<Q', self.img.read(at - BASE, 8))[0])
             return v - struct.unpack('<q', ours)[0], struct.unpack('<q', ours)[0]
         if kind == 'ADDR32NB':
             v = struct.unpack('<I', self.img.read(at - BASE, 4))[0]

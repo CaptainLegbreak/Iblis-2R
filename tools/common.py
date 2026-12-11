@@ -486,6 +486,18 @@ def functions():
     return out
 
 
+RUNTIME_BASE = int(CFG['image'].get('runtime_base', '0'), 16) or None
+SIZE_OF_IMAGE = int(CFG['image'].get('size_of_image', '0'), 16)
+
+
+def unrebase(v):
+    """An absolute pointer read from the image, in the image's own terms: the image holds its pointers at the base it
+    was loaded at (build/config.json image.runtime_base), not at 0x140000000."""
+    if RUNTIME_BASE and RUNTIME_BASE <= v < RUNTIME_BASE + SIZE_OF_IMAGE:
+        return v - RUNTIME_BASE + BASE
+    return v
+
+
 def queue_state():
     """va -> (state, info) for every VA in the queue folders.
 
