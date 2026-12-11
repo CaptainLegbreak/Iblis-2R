@@ -1,0 +1,38 @@
+{
+"D2DynamicPathStrc": {
+"pRoom": [
+32,
+8,
+"D2ActiveRoomStrc* pRoom;",
+"0x000000014027EBF0"
+]
+},
+"D2StaticPathStrc": {
+"pRoom": [
+0,
+8,
+"D2ActiveRoomStrc* pRoom;",
+"0x000000014027EBF0"
+]
+},
+"D2UnitStrc": {
+"dwUnitType": [
+0,
+4,
+"int dwUnitType;",
+"0x000000014027EBF0"
+],
+"pDynamicPath": [
+56,
+8,
+"D2DynamicPathStrc* pDynamicPath;",
+"0x000000014027EBF0"
+],
+"pStaticPath": [
+56,
+8,
+"D2StaticPathStrc* pStaticPath;",
+"0x000000014027EBF0"
+]
+}
+}

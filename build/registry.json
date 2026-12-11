@@ -1,0 +1,12 @@
+{
+"data": {},
+"functions": {
+"0x000000014027EBF0": {
+"name": "UNITS_GetRoom",
+"proto": "D2ActiveRoomStrc*(D2UnitStrc*)",
+"source": "definition in 0x000000014027EBF0",
+"text": "D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);"
+}
+},
+"note": "Established names and prototypes, from the verified units (tools/consistency.py --build). A verified definition is authoritative; otherwise the verified callers' majority."
+}
