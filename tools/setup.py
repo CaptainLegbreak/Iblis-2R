@@ -8,8 +8,8 @@
 What it does:
   1. checks Python and git, installs capstone if missing;
   2. checks your image: the D2R build 95032 image (d2r95032.pe), SHA-256 in build/config.json (not distributed here);
-  3. finds the MSVC v14.28 (VS2019 16.9) x64 compiler: --cl, an existing Visual Studio install (Windows), or
-     ~/msvc1428 (wine); on Linux/macOS it can download it (--fetch-compiler, needs wine64 and msitools);
+  3. finds the MSVC v14.28 (VS2019 16.9) x64 compiler: --cl, an existing Visual Studio install (Windows), or a
+     copy of the toolset folder at ~/msvc1428 (any OS; run under wine off Windows); on Linux/macOS it can download it (--fetch-compiler, needs wine64 and msitools);
      every code-generating file is checked against build/toolchain.sha256;
   4. clones D2MOO (MIT, the naming reference) to ~/refs/D2MOO and Iblis-Codex to ~/refs/Iblis-Codex;
   5. writes ~/.iblis-2r.json;
@@ -130,9 +130,9 @@ def candidates():
             if pf:
                 roots += glob.glob(os.path.join(pf, 'Microsoft Visual Studio', '*', '*'))
         pats = [os.path.join(r, 'VC', 'Tools', 'MSVC', '14.28.*', 'bin', 'HostX64', 'x64', 'cl.exe') for r in roots]
-    else:
-        for r in ('~/msvc1428', os.path.join(CACHE, 'msvc1428'), '/opt/msvc1428', '/opt/msvc'):
-            pats.append(os.path.join(os.path.expanduser(r), 'VC', 'Tools', 'MSVC', '14.28.*', 'bin', 'HostX64', 'x64', 'cl.exe'))
+    # a plain copy of the toolset folder (what msvc-wine extracts: Microsoft's own Windows binaries) works on every OS
+    for r in ('~/msvc1428', os.path.join(CACHE, 'msvc1428')) + (() if WINDOWS else ('/opt/msvc1428', '/opt/msvc')):
+        pats.append(os.path.join(os.path.expanduser(r), 'VC', 'Tools', 'MSVC', '14.28.*', 'bin', 'HostX64', 'x64', 'cl.exe'))
     for p in pats:
         for f in sorted(glob.glob(p)):
             yield f
@@ -140,8 +140,10 @@ def candidates():
 
 def fetch_compiler():
     if WINDOWS:
-        fail('on Windows, install the compiler with the Visual Studio Installer: Modify > Individual components > '
-             '"MSVC v142 - VS 2019 C++ x64/x86 build tools (v14.28-16.9)", then run setup again')
+        fail('no v14.28 toolset found. Visual Studio 2022 offers v142 only as 14.29, which does not reproduce the image. '
+             'Either install Visual Studio Build Tools 2019 and add "MSVC v142 - VS 2019 C++ x64/x86 build tools '
+             '(v14.28-16.9)" under Individual components, or put a copy of the 14.28 toolset folder at %%USERPROFILE%%\\msvc1428 '
+             '(VC\\Tools\\MSVC\\14.28.*), or pass --cl <path to its cl.exe>; then run setup again')
     if not a.accept_msvc_license:
         fail('--fetch-compiler downloads Microsoft\'s Visual Studio Build Tools, which are under Microsoft\'s licence '
              '(https://visualstudio.microsoft.com/license-terms/). Read it, then add --accept-msvc-license')

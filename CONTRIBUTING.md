@@ -12,8 +12,10 @@ recompiles every submission on their own machine; accepted ones turn green on th
    Blizzard's code and is not distributed here; ask the project owner. Keep it outside the repository.
 3. **The compiler**: the MSVC v14.28 (Visual Studio 2019 16.9) x64 toolset. Setup checks its files against
    `build/toolchain.sha256`.
-   - **Windows:** Visual Studio Installer (2019, 2022 or the free Build Tools) → **Modify → Individual components** →
-     **MSVC v142 - VS 2019 C++ x64/x86 build tools (v14.28-16.9)**. Setup finds it.
+   - **Windows:** Visual Studio **2019** (or the free Build Tools 2019) → **Modify → Individual components** →
+     **MSVC v142 - VS 2019 C++ x64/x86 build tools (v14.28-16.9)**. Visual Studio 2022 cannot do it: it offers v142
+     only as 14.29. Or put a copy of the 14.28 toolset folder at `%USERPROFILE%\msvc1428` (`VC\Tools\MSVC\14.28.*`,
+     as msvc-wine extracts it); setup finds either.
    - **Linux / macOS:** wine (64-bit) and msitools (`sudo apt install wine64 msitools`). Setup downloads the
      compiler for you with `--fetch-compiler --accept-msvc-license` (about 1 GB, cached). That flag accepts
      Microsoft's Build Tools licence on your behalf: read it first.
