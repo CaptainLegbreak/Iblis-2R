@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014040FE30",
+ "target": "ACT2Q5_Callback08_MonsterKilled",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014040FE30"
+ ],
+ "restored": [],
+ "imports": {},
+ "source_sha256": "6b9fe368726458eb08ef37ab0bdf482d7b92728b464ae94db6b1ed79b0de3f92",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 14:54:02",
+ "contributor": "Codex",
+ "chat": "2r-ij91",
+ "attempts": 1,
+ "history": []
+}
