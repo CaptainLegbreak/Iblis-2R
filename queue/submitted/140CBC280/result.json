@@ -1,0 +1,17 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CBC280",
+ "target": "sub_0000000140CBC280",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CBC280"
+ ],
+ "restored": [],
+ "source_sha256": "8b602d018437cc4ee4482bd8ef1a936ed5b68841ee163283e3f42371eac4f895",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 14:22:49",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": []
+}
