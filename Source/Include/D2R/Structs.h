@@ -82,6 +82,7 @@
 //   Quest::unitId at 0x11C (0x000000014038BBD0) and 0x24 (0x1404405E0)
 //   Quest::mode at 0x80 (0x000000014038F810) and 0x2C (0x1404405E0)
 
+struct Callable;
 struct Context;
 struct Count;
 struct D2ActiveRoomStrc;
@@ -158,11 +159,14 @@ struct D2StaticPathStrc;
 struct D2ThreadNameInfoStrc;
 struct D2TileLibraryHashStrc;
 struct D2UnitStrc;
+struct DefaultAllocator;
 struct Event;
 struct Game;
+struct InitNode;
 struct Level;
 struct MODULEENTRY32W;
 struct MODULEINFO;
+struct Object;
 struct ObjectOperation;
 struct ObjectPlacement;
 struct PlayerList;
@@ -176,8 +180,12 @@ struct QuestList;
 struct QuestObjects;
 struct Room;
 struct RoomData;
+struct SimdPair;
+struct SimdPairConstants;
 struct Unit;
 struct UnitEvent;
+struct VectorU32;
+struct __m128;
 
 typedef unsigned long DWORD;
 typedef bool (*QUESTUPDATE)(D2GameStrc* pGame, D2QuestDataStrc* pQuestData);
@@ -185,6 +193,12 @@ typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
 typedef unsigned __int64 uint64_t;
 typedef unsigned char uint8_t;
+
+struct Callable
+{
+    void** pVtbl;                                    // +0x00  0x000000014006C730
+    void* pCapture;                                  // +0x08  0x000000014006C730
+};
 
 struct Context
 {
@@ -697,6 +711,11 @@ struct D2UnitStrc
     uint32_t dwFlagEx;                               // +0x124  0x000000014043B600
 };
 
+struct DefaultAllocator
+{
+    const void* pVtbl;                               // +0x00  0x000000014005D740
+};
+
 struct Event
 {
     Game* game;                                      // +0x00  0x000000014038B700
@@ -730,6 +749,12 @@ struct Game
     QuestList* quests;                               // +0x21D8  0x000000014038B1D0
 };
 
+struct InitNode
+{
+    char _unk0x00[0x8];
+    InitNode* pNext;                                 // +0x08  0x000000014003C300
+};
+
 struct Level
 {
     char _unk0x00[0x1F8];
@@ -748,6 +773,11 @@ struct MODULEENTRY32W
 struct MODULEINFO
 {
     void* lpBaseOfDll;                               // +0x00  0x0000000140BED550
+};
+
+struct Object
+{
+    const void* pVtbl;                               // +0x00  0x000000014005D740
 };
 
 struct ObjectOperation
@@ -929,6 +959,23 @@ struct RoomData
     Level* level;                                    // +0x90  0x0000000140310270
 };
 
+struct __m128
+{
+    char _unk0x00[0x10];                           // size only, from 0x0000000140056C60
+};
+
+struct SimdPair
+{
+    __m128 vLow;                                     // +0x00  0x0000000140056CD0
+    __m128 vHigh;                                    // +0x10  0x0000000140056CD0
+};
+
+struct SimdPairConstants
+{
+    SimdPair tFirst;                                 // +0x00  0x0000000140056CD0
+    SimdPair tSecond;                                // +0x20  0x0000000140056CD0
+};
+
 struct Unit
 {
     int type;                                        // +0x00  0x00000001403533B0
@@ -943,4 +990,9 @@ struct UnitEvent
 {
     char _unk0x00[0x8];
     D2UnitStrc* unit;                                // +0x08  0x0000000140370090
+};
+
+struct VectorU32
+{
+    __m128 v;                                        // +0x00  0x0000000140056C60
 };

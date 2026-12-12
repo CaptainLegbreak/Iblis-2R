@@ -1,4 +1,18 @@
 {
+"Callable": {
+"pCapture": [
+8,
+8,
+"void* pCapture;",
+"0x000000014006C730"
+],
+"pVtbl": [
+0,
+8,
+"void** pVtbl;",
+"0x000000014006C730"
+]
+},
 "Context": {
 "game": [
 0,
@@ -873,6 +887,14 @@
 "0x000000014027EBF0"
 ]
 },
+"DefaultAllocator": {
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x000000014005D740"
+]
+},
 "Event": {
 "game": [
 0,
@@ -961,6 +983,14 @@
 "0x000000014038B1D0"
 ]
 },
+"InitNode": {
+"pNext": [
+8,
+8,
+"InitNode* pNext;",
+"0x000000014003C300"
+]
+},
 "Level": {
 "id": [
 504,
@@ -995,6 +1025,14 @@
 8,
 "void* lpBaseOfDll;",
 "0x0000000140BED550"
+]
+},
+"Object": {
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x000000014005D740"
 ]
 },
 "ObjectOperation": {
@@ -1611,6 +1649,34 @@
 "0x0000000140310270"
 ]
 },
+"SimdPair": {
+"vHigh": [
+16,
+16,
+"__m128 vHigh;",
+"0x0000000140056CD0"
+],
+"vLow": [
+0,
+16,
+"__m128 vLow;",
+"0x0000000140056CD0"
+]
+},
+"SimdPairConstants": {
+"tFirst": [
+0,
+32,
+"SimdPair tFirst;",
+"0x0000000140056CD0"
+],
+"tSecond": [
+32,
+32,
+"SimdPair tSecond;",
+"0x0000000140056CD0"
+]
+},
 "Unit": {
 "classId": [
 4,
@@ -1649,6 +1715,14 @@
 8,
 "D2UnitStrc* unit;",
 "0x0000000140370090"
+]
+},
+"VectorU32": {
+"v": [
+0,
+16,
+"__m128 v;",
+"0x0000000140056C60"
 ]
 }
 }
