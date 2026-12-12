@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:21:07",
+  "released": "2026-12-12 23:23:36",
+  "reason": "test-dtor family: same source as verified 0x1415B39A0 gives 72 B with an unreachable rbx restore after the tail call; original is 67 B without it. Tried early return, single if, signed >= 0 (63 B), bool local, allocator local. Same open problem as cmp-dtor.",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "sub_00000001415D7AD0: ours is 72 bytes, the original is 67",
+  "best": true
+ }
+]
