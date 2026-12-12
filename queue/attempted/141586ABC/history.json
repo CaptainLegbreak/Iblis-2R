@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:31:40",
+  "released": "2026-12-12 23:32:00",
+  "reason": "Not a target: runtime (OS error to errno lookup)",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000141586ABC: ours ends after 3 bytes, but the original continues (next byte 8d)"
+ }
+]
