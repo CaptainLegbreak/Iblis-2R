@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414FBAD0",
+ "target": "sub_00000001414FBAD0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001414FBAD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {
+  "AcquireSRWLockExclusive": "0x00000001415DCA10",
+  "ReleaseSRWLockExclusive": "0x00000001415DCA18"
+ },
+ "source_sha256": "75c4e86f7d91afe076920518bd79e171b3a1250d1d1395736966ef5ddc7dea34",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:34:24",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:54:18",
+   "released": "2026-12-12 22:57:24",
+   "reason": "needs names for unnamed import slots 0x1415DCA10/0x1415DCA18 (SRW lock pair, exclusive vs shared unconfirmed)",
+   "compiles": 1,
+   "distance": 1057,
+   "last_problem": "sub_00000001414FBAD0: ours is 3 bytes, the original is 60",
+   "best": true
+  }
+ ]
+}
