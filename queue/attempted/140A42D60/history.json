@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:47:09",
+  "released": "2026-12-12 22:50:06",
+  "reason": "LTCG: rcx assumed preserved across sub_A47F50 (no reload before sub_A185A0); per-unit we save it, 72 vs 59 B",
+  "compiles": 2,
+  "distance": 1013,
+  "last_problem": "sub_0000000140A42D60: ours is 72 bytes, the original is 59",
+  "best": true
+ }
+]
