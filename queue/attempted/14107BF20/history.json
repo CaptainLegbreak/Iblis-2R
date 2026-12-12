@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:38:00",
+  "released": "2026-12-12 23:40:45",
+  "reason": "the element count load is hoisted above the stride test in every form tried (branch order, shift vs multiply); the original reloads it in each branch",
+  "compiles": 7,
+  "distance": null,
+  "last_problem": "sub_000000014107BF20+0x45: memset is marked 0x141571240 but the original uses 0x10dd48353"
+ }
+]
