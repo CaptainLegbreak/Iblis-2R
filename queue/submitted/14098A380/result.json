@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014098A380",
+ "target": "sub_000000014098A380",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014098A380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "edef272f9272ebc2b6032e15ce21e070ede3e95d4218fb8d6c309280a34ecf9b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:30:56",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 2,
+ "history": []
+}
