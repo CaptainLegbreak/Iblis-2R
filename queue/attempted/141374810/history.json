@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:24:58",
+  "released": "2026-12-12 23:28:44",
+  "reason": "rbx/rdi swapped for handler and this; see notes",
+  "compiles": 6,
+  "distance": 7,
+  "last_problem": "Owner_0000000141374810::SetValue: 7 byte(s) differ, first at +0x11: ours 79 08 48 8b f2 48 8b d9 / original 59 08 48 8b f2 48 8b f9",
+  "best": true
+ }
+]
