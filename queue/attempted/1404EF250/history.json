@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:10:08",
+  "released": "2026-12-12 22:14:22",
+  "reason": "state==1||state==3 kept as two compares in the original; every source form folds them into one lea/test",
+  "compiles": 9,
+  "distance": 47,
+  "last_problem": "sub_00000001404EF250: ours ends after 40 bytes, but the original continues (next byte 01)",
+  "best": true
+ }
+]
