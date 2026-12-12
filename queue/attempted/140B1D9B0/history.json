@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "ReadAdditionalAttributes: ours is 538 bytes, the original is 544",
   "best": true
+ },
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:26:10",
+  "released": "2026-12-12 06:33:35",
+  "reason": "register allocation only (see 2r-cl1's notes); re-checked: original keeps pBlockTable in r14, pData in rbp, bDigest in r12, counting the MD5 loop with sub r11,rbx; no new shape found in a quick pass",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "ReadAdditionalAttributes: ours is 538 bytes, the original is 544"
  }
 ]
