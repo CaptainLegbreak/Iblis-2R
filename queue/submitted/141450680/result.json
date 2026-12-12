@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141450680",
+ "target": "Named_141450680::GetName",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_00000001407C3580::String_00000001407C3580"
+ ],
+ "functions_verified": [
+  "0x0000000141450680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "6ebe0c6722733a1578951946f0c7862e14db48543095dc0bb82b025d17b03710",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:58:46",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": []
+}
