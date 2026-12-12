@@ -1145,3 +1145,15 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
 - Vtable-slot forwarders without a REX prefix on the jump (`mov rax,[rcx]; jmp [rax+N]` = `ff 60 NN`, 0x140519EA4):
   an ordinary function compiles to `48 ff 60 NN`. These look like compiler vcall thunks (`&Class::Method` of a virtual
   method), not hand-written functions; left open.
+
+### LTCG drops unused arguments at call sites (claude, 2026-12-11)
+- **Asserts.** 7,717 of the image's 7,723 calls to `FOG_DisplayHalt` (0x1407C0350) set only `ecx`, `r8` and `r9`.
+  There is no `lea rdx, ""`: LTCG saw that the reporter never reads its message parameter and dropped the setup.
+  `Source/Include/D2Assert.h` reproduces only the other 6 sites, `UNITS_GetRoom` among them. 3,424 open functions
+  (2.6 MB) contain an assert. No source form found reproduces the missing setup without LTCG: an uninitialized local,
+  an empty struct, a float, or an `__m128` with `__vectorcall` all add a load or a move. Example: QUESTS_CreateTimer
+  0x1403669E0 matches except for that one `lea` (released with its best source).
+- **Other callees too.** SErrReportNamedResourceLeak (0x140BD3C20) calls SRegLoadValue (0x140BD4180) with only `rdx`
+  and `r9` set: the key name and the default were dropped. Its error-mode branch is gone too, folded away by
+  propagating a constant.
+- Until the pipeline can reproduce LTCG, functions with such calls cannot be EQUAL. Release them with this reason.
