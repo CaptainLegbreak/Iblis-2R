@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:38:17",
+  "released": "2026-12-12 23:42:32",
+  "reason": "exception ctor from message: scheduling at +0x18 (original stores vtable before lea rdx,[rbx+8]; ours computes lea first). Same as 0x141547158. Tried free function, base+derived ctors, body assignment, const vtables, noexcept, real virtual classes.",
+  "compiles": 3,
+  "distance": 15,
+  "last_problem": "Error_141547194::Error_141547194: 15 byte(s) differ, first at +0x18: ours 48 8d 53 08 48 89 44 24 / original 0f 57 c0 48 89 44 24 20",
+  "best": true
+ }
+]
