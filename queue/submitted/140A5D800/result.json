@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A5D800",
+ "target": "BundleCmdList_0000000140A5D800::GeneratePatch",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A5D800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "d594ee633b1a77bc0e7fba1b45c8d8dba43e6e37433fa0ce5a4fe69fa4272773",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:48:05",
+ "contributor": "claude",
+ "chat": "2r-y25v",
+ "attempts": 1,
+ "history": []
+}
