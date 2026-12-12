@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AECF50",
+ "target": "sub_0000000140AECF50",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140AECF50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {
+  "LeaveCriticalSection": "0x00000001415DC818"
+ },
+ "source_sha256": "2d345c795d0a3be10b4993e1df26e9c963f5ac15b231e5d86804ec09c8b1f9ad",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:32:48",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": []
+}

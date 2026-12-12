@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B0ECE0",
+ "target": "Stream_0000000140B0ECE0::Seek",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B0ECE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "4b55f2dd798d644642bbcd224b7b74acbf27b2cdfb2fece3ffbee656489597bc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:33:09",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": []
+}
