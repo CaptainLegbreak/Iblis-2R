@@ -9,5 +9,16 @@
   "distance": 1006,
   "last_problem": "ACT1Q6_Callback03_ChangedLevel: ours is 417 bytes, the original is 411",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-12 05:08:25",
+  "released": "2026-12-12 05:11:58",
+  "reason": "2nd inlined GetQuestState: ours inc rdx, original lea rax,[rdx+1] keeping the base; 4 more local/order shapes tried; see NOTES.md",
+  "compiles": 5,
+  "distance": 1004,
+  "last_problem": "ACT1Q6_Callback03_ChangedLevel: ours is 415 bytes, the original is 411",
+  "best": true
  }
 ]

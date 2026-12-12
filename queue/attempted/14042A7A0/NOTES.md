@@ -9,3 +9,7 @@ lea rax,[table]; test [rax+rdx*4],cl`. The bit index is 64-bit (shl ecx,4 then m
 are Fog's 32-entry uint32 table at 0x14165ABB0 (defined in the unit so state 0 folds to `test byte,1`).
 Tried: operand swap, (int) mask index, int index cast to 64, BITMANIP_GetBit helper (both orders), uint8 mask,
 locals for byte/mask, pointer-first, C++17, `!x` instead of `!= 1`.
+
+## 2r-6yyw (claude), 2026-12-12 05:11:58
+
+2r-6yyw: same register choice in the 2nd inlined GetQuestState (ours `inc rdx`, original `lea rax,[rdx+1]` keeping the base). Also tried: the mask read into a named uint32 local first, mask index as an int local plus the byte as a local, a pointer to the byte, `nBit = nQuest*16; nBit += nState;` with the table operand first (those last two are 2 bytes shorter, further off). Likely LTCG register allocation.
