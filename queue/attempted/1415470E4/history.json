@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:46:43",
+  "released": "2026-12-12 06:50:37",
+  "reason": "runtime std::bad_alloc default constructor (what = \"bad allocation\"); the original clears +0x10 with 'and qword ptr [rcx+0x10],0' (size-optimized prebuilt runtime), which /O2 does not emit",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "D2BadAlloc1415470E4Strc::D2BadAlloc1415470E4Strc: ours ends after 29 bytes, but the original continues (next byte c3)"
+ }
+]
