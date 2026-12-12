@@ -332,6 +332,9 @@ def main():
             state = 'protected'
         elif s in libf or va in runtime or o.get('source') == 'library':
             state = 'middleware'
+        elif n == 6 and img.read(s, 2) == b'\xff\x25':
+            state = 'middleware'        # a linker import thunk (jmp [__imp_X]): made by link.exe, not compiled
+            o = dict(o, note=o.get('note') or 'linker import thunk (jmp through an import slot)')
         elif s in srcf:
             state = 'named' if source != 'placeholder' else 'stub'
         else:

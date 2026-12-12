@@ -52495,20 +52495,20 @@ address,name,source,evidence,module,file,note
 0x0000000141538170,sub_0000000141538170,placeholder,,,,
 0x0000000141538178,sub_0000000141538178,placeholder,,,,
 0x0000000141538192,sub_0000000141538192,placeholder,,,,
-0x00000001415381A0,sub_00000001415381A0,placeholder,,,,
-0x00000001415381A6,sub_00000001415381A6,placeholder,,,,
-0x00000001415381AC,sub_00000001415381AC,placeholder,,,,
-0x00000001415381B2,sub_00000001415381B2,placeholder,,,,
-0x00000001415381B8,sub_00000001415381B8,placeholder,,,,
-0x00000001415381BE,sub_00000001415381BE,placeholder,,,,
-0x00000001415381C4,sub_00000001415381C4,placeholder,,,,
-0x00000001415381CA,sub_00000001415381CA,placeholder,,,,
-0x00000001415381D0,sub_00000001415381D0,placeholder,,,,
-0x00000001415381D6,sub_00000001415381D6,placeholder,,,,
-0x00000001415381DC,sub_00000001415381DC,placeholder,,,,
-0x00000001415381E2,sub_00000001415381E2,placeholder,,,,
-0x00000001415381E8,sub_00000001415381E8,placeholder,,,,
-0x00000001415381EE,sub_00000001415381EE,placeholder,,,,
+0x00000001415381A0,sub_00000001415381A0,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415381A6,sub_00000001415381A6,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415381AC,sub_00000001415381AC,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415381B2,sub_00000001415381B2,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415381B8,sub_00000001415381B8,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415381BE,sub_00000001415381BE,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415381C4,sub_00000001415381C4,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415381CA,sub_00000001415381CA,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415381D0,sub_00000001415381D0,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415381D6,sub_00000001415381D6,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415381DC,sub_00000001415381DC,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415381E2,sub_00000001415381E2,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415381E8,sub_00000001415381E8,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415381EE,sub_00000001415381EE,placeholder,,,,linker import thunk (jmp through an import slot)
 0x0000000141538200,sub_0000000141538200,placeholder,,,,
 0x0000000141538310,sub_0000000141538310,placeholder,,,,
 0x0000000141538370,sub_0000000141538370,placeholder,,,,
@@ -53126,7 +53126,7 @@ address,name,source,evidence,module,file,note
 0x000000014156F31C,sub_000000014156F31C,placeholder,,,,
 0x000000014156F360,sub_000000014156F360,placeholder,,,,
 0x000000014156F408,sub_000000014156F408,placeholder,,,,
-0x000000014156F43C,sub_000000014156F43C,placeholder,,,,
+0x000000014156F43C,sub_000000014156F43C,placeholder,,,,linker import thunk (jmp through an import slot)
 0x000000014156F444,sub_000000014156F444,placeholder,,,,
 0x000000014156F44C,sub_000000014156F44C,placeholder,,,,
 0x000000014156F468,sub_000000014156F468,placeholder,,,,
@@ -54049,20 +54049,20 @@ address,name,source,evidence,module,file,note
 0x00000001415A5550,_log_special_common,library,runtime-identity,MSVC runtime,,libucrt.lib log_special.obj
 0x00000001415A55E8,sub_00000001415A55E8,placeholder,,,,
 0x00000001415A5608,_logf_special_common,library,runtime-identity,MSVC runtime,,libucrt.lib log_special.obj
-0x00000001415A56A4,sub_00000001415A56A4,placeholder,,,,
-0x00000001415A56AA,sub_00000001415A56AA,placeholder,,,,
-0x00000001415A56B0,sub_00000001415A56B0,placeholder,,,,
-0x00000001415A56B6,sub_00000001415A56B6,placeholder,,,,
-0x00000001415A56BC,sub_00000001415A56BC,placeholder,,,,
-0x00000001415A56C2,sub_00000001415A56C2,placeholder,,,,
-0x00000001415A56C8,sub_00000001415A56C8,placeholder,,,,
-0x00000001415A56CE,sub_00000001415A56CE,placeholder,,,,
-0x00000001415A56D4,sub_00000001415A56D4,placeholder,,,,
-0x00000001415A56DA,sub_00000001415A56DA,placeholder,,,,
-0x00000001415A56E0,sub_00000001415A56E0,placeholder,,,,
-0x00000001415A56E6,sub_00000001415A56E6,placeholder,,,,
-0x00000001415A56EC,sub_00000001415A56EC,placeholder,,,,
-0x00000001415A56F2,sub_00000001415A56F2,placeholder,,,,
+0x00000001415A56A4,sub_00000001415A56A4,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A56AA,sub_00000001415A56AA,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A56B0,sub_00000001415A56B0,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A56B6,sub_00000001415A56B6,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A56BC,sub_00000001415A56BC,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A56C2,sub_00000001415A56C2,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A56C8,sub_00000001415A56C8,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A56CE,sub_00000001415A56CE,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A56D4,sub_00000001415A56D4,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A56DA,sub_00000001415A56DA,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A56E0,sub_00000001415A56E0,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A56E6,sub_00000001415A56E6,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A56EC,sub_00000001415A56EC,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A56F2,sub_00000001415A56F2,placeholder,,,,linker import thunk (jmp through an import slot)
 0x00000001415A56F8,std::ios_base::_Ios_base_dtor,library,runtime-identity,MSVC runtime,,libcpmt.lib ios.obj
 0x00000001415A5770,std::ios_base::_Tidy,library,runtime-identity,MSVC runtime,,libcpmt.lib ios.obj
 0x00000001415A57F0,_Xfiopen,library,runtime-identity,MSVC runtime,,libcpmt.lib fiopen.obj
@@ -54085,16 +54085,16 @@ address,name,source,evidence,module,file,note
 0x00000001415A5D74,_Cnd_wait,library,runtime-identity,MSVC runtime,,libcpmt.lib cond.obj
 0x00000001415A5DC8,sub_00000001415A5DC8,placeholder,,,,
 0x00000001415A5DE4,log2,library,runtime-identity,MSVC runtime,,libucrt.lib log2.obj
-0x00000001415A610B,sub_00000001415A610B,placeholder,,,,
-0x00000001415A6111,sub_00000001415A6111,placeholder,,,,
-0x00000001415A6117,sub_00000001415A6117,placeholder,,,,
-0x00000001415A611D,sub_00000001415A611D,placeholder,,,,
-0x00000001415A6123,sub_00000001415A6123,placeholder,,,,
-0x00000001415A6129,sub_00000001415A6129,placeholder,,,,
-0x00000001415A612F,sub_00000001415A612F,placeholder,,,,
-0x00000001415A6135,sub_00000001415A6135,placeholder,,,,
-0x00000001415A613B,sub_00000001415A613B,placeholder,,,,
-0x00000001415A6141,sub_00000001415A6141,placeholder,,,,
+0x00000001415A610B,sub_00000001415A610B,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A6111,sub_00000001415A6111,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A6117,sub_00000001415A6117,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A611D,sub_00000001415A611D,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A6123,sub_00000001415A6123,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A6129,sub_00000001415A6129,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A612F,sub_00000001415A612F,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A6135,sub_00000001415A6135,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A613B,sub_00000001415A613B,placeholder,,,,linker import thunk (jmp through an import slot)
+0x00000001415A6141,sub_00000001415A6141,placeholder,,,,linker import thunk (jmp through an import slot)
 0x00000001415A6150,acos,library,runtime-identity,MSVC runtime,,libucrt.lib acos.obj
 0x00000001415A63F4,acosf,library,runtime-identity,MSVC runtime,,libucrt.lib acosf.obj
 0x00000001415A6620,asinf,library,runtime-identity,MSVC runtime,,libucrt.lib asinf.obj
@@ -54123,7 +54123,7 @@ address,name,source,evidence,module,file,note
 0x00000001415AA794,_exp_special,library,runtime-identity,MSVC runtime,,libucrt.lib exp_special.obj
 0x00000001415AA82C,_expf_special,library,runtime-identity,MSVC runtime,,libucrt.lib exp_special.obj
 0x00000001415AA8F0,sub_00000001415AA8F0,placeholder,,,,
-0x00000001415AA910,sub_00000001415AA910,placeholder,,,,
+0x00000001415AA910,sub_00000001415AA910,placeholder,,,,linker import thunk (jmp through an import slot)
 0x00000001415AA930,__longjmp_internal,library,runtime-identity,MSVC runtime,,libvcruntime.lib longjmp.obj
 0x00000001415AAA30,__intrinsic_setjmpex,library,runtime-identity,MSVC runtime,,libvcruntime.lib setjmpex.obj
 0x00000001415AAAD0,sub_00000001415AAAD0,placeholder,,,,
