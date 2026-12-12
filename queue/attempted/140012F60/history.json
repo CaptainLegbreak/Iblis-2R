@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:36:24",
+  "released": "2026-12-12 22:43:11",
+  "reason": "SSE2 4x4 DC fill: logic matches but original zeroes with pxor and updates rcx between stores; MSVC uses xorps and hoists the lea (57 vs 58); likely another compiler",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "sub_0000000140012F60: ours ends after 57 bytes, but the original continues (next byte c3)"
+ }
+]
