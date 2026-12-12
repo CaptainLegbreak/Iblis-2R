@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 17:54:35",
+  "released": "2026-12-11 18:01:02",
+  "reason": "register allocation only: original pBlockTable r14 / pData rbp / bDigest r12 (MD5 loop counts with sub r11,rbx); ours rbp / r15 / r14, prologue 6 bytes shorter; flow identical; tried 5 shapes, see NOTES.md",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "ReadAdditionalAttributes: ours is 538 bytes, the original is 544",
+  "best": true
+ }
+]
