@@ -163,6 +163,14 @@ game code, operators, EnTT) still hold.
 - **Argument move order after a getter call** (`call Get; mov edx,ebx; mov rcx,rax; jmp Set`, edx before rcx):
   keep the getter's result in a named local, `T* p = Get(); Set(p, n);`. Passing `Set(Get(), n)` directly
   emits rcx first. 0x1413800A0, the settings setters 0x1400DC730 family, 0x14079B870.
+- **A struct copy whose source is loaded completely before the destination pointer** (`movups xmm1,[rax-0x28]; movups
+  xmm2,[rax-0x18]; movsd xmm0,[rax-8]` and only then `mov rax,[rcx+0x38]`): copy into a named local first,
+  `Entry t = pEnd[-1]; pBegin[i] = t;`. The direct assignment interleaves loads and stores (0x140577090).
+- **A float's bits read with `movd eax,xmm0`** for each compare (no store to the home slot): use
+  `_mm_cvtsi128_si32(_mm_castps_si128(_mm_set_ss(f)))` in a small inline helper, declared as in the int-to-float lesson.
+  A final `ja` to a shared `xor al,al` (not `setbe`) wants `if (bits > limit) return false; return true;` (0x1407E8030).
+- **An unsigned index** (`mov eax,[rcx+off]` before `lea r8,[rax+rax*2]`) is an `unsigned int` member; `int` gives
+  `movsxd` (0x1408C0E00, parked on register choice).
 - Try ideas with `match.py <VA> --scratch`: the same compile and comparison, not logged as an attempt.
 
 ## Asserts
