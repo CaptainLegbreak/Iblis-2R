@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 18:06:35",
+  "released": "2026-12-11 18:13:47",
+  "reason": "close: only pTbl (D2BinFieldStrc) init differs: original stores each zero qword separately (r15), ours merges adjacent zero pairs into movdqa xmm stores (21 B shorter); vector ctor, functor {vtbl g_141728268,&vec,pad[2]} and frame now match; see NOTES.md",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "DATATBLS_LoadLowQualityItemsTxt: ours is 568 bytes, the original is 582",
+  "best": true
+ }
+]
