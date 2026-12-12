@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:17:57",
+  "released": "2026-12-12 22:20:17",
+  "reason": "Not a target: Microsoft UCRT wcscmp in the runtime range, built with the runtime's own flags (register choice differs)",
+  "compiles": 4,
+  "distance": 48,
+  "last_problem": "sub_00000001415A3F10: ours ends after 58 bytes, but the original continues (next byte 5c)",
+  "best": true
+ }
+]
