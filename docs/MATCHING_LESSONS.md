@@ -219,6 +219,17 @@ game code, operators, EnTT) still hold.
 - A store that must stay before the next load (zeroing a moved-from member): give the member struct a user-defined
   move `operator=`, and its owner a user `operator=`, rather than assigning fields (0x14134B6E0).
 - Four `movups` loads before four stores: the source copied through a local temporary (0x140FA7060).
+- `__C_specific_handler` in the brief is structured exception handling (`__try`/`__except`), which the flags compile:
+  the scope table names the filter funclet (often far away in .text). Read the filter to recover the `__except`
+  expression; locals it touches stay in memory in the parent frame, and a comma expression such as
+  `pInfo = (_EXCEPTION_POINTERS*)_exception_info(), Filter(pInfo, ...)` gives the extra stack slot. match.py
+  compares the filter too (0x140B6F380: a retry loop with `++nAttempts` in the filter and `Sleep(500)` in the body).
+- A pointer loop that ends with `jl` (signed) was written as an index loop (`for (int i = 0; i < 4; ++i)` over
+  `&g_Array[i]`); a pointer loop gives `jb` (0x14153F350).
+- An unsigned bit test that reloads the flags and shifts (`mov eax,[x]; shr eax,2; test al,1`) instead of
+  `test byte [x],4`: `static_cast<bool>((nFlags >> 2) & 1)` (0x14140DE10).
+- A switch that maps 0..3 to themselves with an explicit `test ecx,ecx; je` before the subtractions has a real
+  `case 0:` (0x140C01DA0).
 - Try ideas with `match.py <VA> --scratch`: the same compile and comparison, not logged as an attempt.
 
 ## Asserts
