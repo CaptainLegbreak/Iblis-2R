@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BB4140",
+ "target": "sub_0000000140BB4140",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BB4140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {
+  "CryptAcquireContextW": "0x00000001415DC118",
+  "CryptCreateHash": "0x00000001415DC108"
+ },
+ "source_sha256": "3e3727f6e889fd5ed96b09109417bc2e6411b82fd553014082c63f2b1cdc51fc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:52:21",
+ "contributor": "claude",
+ "chat": "2r-y25v",
+ "attempts": 1,
+ "history": []
+}
