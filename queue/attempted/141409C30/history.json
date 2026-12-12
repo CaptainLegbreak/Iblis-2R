@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:45:50",
+  "released": "2026-12-12 23:48:58",
+  "reason": "original keeps the size and this in volatile r8/r9/edx across both size calls (cross-module register knowledge)",
+  "compiles": 1,
+  "distance": 1070,
+  "last_problem": "sub_0000000141409C30: ours is 3 bytes, the original is 73",
+  "best": true
+ }
+]
