@@ -1,10 +1,10 @@
-struct Settings_1406786B0
+struct UI
 {
     char pad0[0xB9];
     bool bEnabled;   // 0xB9
 };
 
-extern Settings_1406786B0* g_0000000141EF6910;   // 0x0000000141EF6910
+extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
 extern float g_0000000141EDE590;                 // 0x0000000141EDE590
 
 struct List_1406786B0
