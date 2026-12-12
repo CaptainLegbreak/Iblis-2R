@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-12 05:14:48",
+  "released": "2026-12-12 05:16:07",
+  "reason": "delegate call pfn=[rcx+8], obj=[rcx+0x18], xmm2=[r8], jmp rax: all forms load xmm2 first; volatile pfn fixes pfn order only; see NOTES",
+  "compiles": 5,
+  "distance": 9,
+  "last_problem": "sub_0000000140929640: 9 byte(s) differ, first at +0x4: ours f3 41 0f 10 10 48 8b 49 / original 48 8b 49 18 f3 41 0f 10",
+  "best": true
+ }
+]
