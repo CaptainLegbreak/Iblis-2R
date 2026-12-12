@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:01:00",
+  "released": "2026-12-12 22:05:32",
+  "reason": "store order at +0x20: original zeroes nId (+0x2C0) before 'and dword [+0x2B8],~1'; ours always emits the and first. Tried both source orders, 1-bit bitfield, int/unsigned types, ternary. Maybe an LTCG-inlined helper or a flags class.",
+  "compiles": 9,
+  "distance": 12,
+  "last_problem": "sub_0000000141118410: 12 byte(s) differ, first at +0x20: ours 83 a1 b8 02 00 00 fe c7 / original c7 81 c0 02 00 00 00 00",
+  "best": true
+ }
+]
