@@ -2,6 +2,7 @@
 // compiler's vector constructor iterator, inlined, constructs each of the 3 four-byte elements with
 // sub_0000000140646620.
 void sub_0000000140646620(void* pObject);   // 0x0000000140646620
+// iblis: differs the vector constructor iterator takes the constructor's address, which C++ cannot name, so it is declared as a free function of its this pointer
 extern int g_0000000141EBBC60[3];   // 0x0000000141EBBC60
 
 // non-original: the compiler's `vector constructor iterator' (??_H), written out so it inlines here as in ??__E
