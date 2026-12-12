@@ -1206,6 +1206,9 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
   siblings): `if ((int)g.nState == 3 && g.pMemory) sub_140BB4BD0()->Free(g.pMemory); new (&g) Record();` with an
   inline placement `operator new` and one extern for the whole record. Assigning `= {}`, field by field or through a
   reset method leaves a stack copy or an immediate store.
+- At-exit cleanups that call sub_140BC7C80 on a global (`mov [g+0x94],0; call; if (g+0x78) g->pAllocator->Free;
+  g+0x78 = 0; g+0x84 = 0`) are 0x140BC7BB0's body written against the extern object: reuse its
+  `sub_0000000140BC7BB0_Object` type unchanged (0x1415B5890 and siblings).
 - Global string-buffer destructors {ptr, size, cap with the top bit = not owned}, flag tested with
   `movabs rax, 0x8000000000000000; test [cap], rax` (0x1415AEB00): match only with the early return and the pointer
   read before the allocator call:
