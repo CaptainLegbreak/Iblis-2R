@@ -179,6 +179,13 @@ game code, operators, EnTT) still hold.
   (0x140A0D8B0).
 - **`cmp r9w,cx` with the constant in the first register** (`66 44 3b c9`): put the constant on the left,
   `0x54C == nVendorId`, for every compare written that way (0x14153FB90).
+- **A cookie the original lacks** on a function with a 16-byte struct local: /GS protects a local struct that holds
+  no pointers. Give the struct a pointer member where the disassembly allows it (0x1401EEFF0: `{ void*; int; int; }`
+  returned by value, then read `.nValue` from the local).
+- **A 16-byte by-value argument copied as two qword moves** (not `movups`/`movaps`) has a user copy constructor
+  that copies member by member (0x140B22570).
+- **An array global's dynamic initializer** with a 4-byte element and a ctor: line 919 applies (0x140057680, 16
+  elements). Hand loops never give `rdi` the pointer and `rbx` the count.
 - Try ideas with `match.py <VA> --scratch`: the same compile and comparison, not logged as an attempt.
 
 ## Asserts
