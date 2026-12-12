@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:21:17",
+  "released": "2026-12-12 23:21:43",
+  "reason": "Third-party video codec code (4x4 DC predictor: psadbw over top+left, +4 >>3, broadcast with pshuflw/packuswb), clang-style SIMD like 0x140012F20. Plain C compiles to a scalar loop; MSVC 19.28 has no path to this vector form. Not a target.",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000140012ED0: ours ends after 101 bytes, but the original continues (next byte 66)"
+ }
+]
