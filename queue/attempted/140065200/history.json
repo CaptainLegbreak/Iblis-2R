@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 18:06:35",
+  "released": "2026-12-11 18:14:41",
+  "reason": "D2R rewrite around a list of type-erased callables (tagged inline-storage pointer, vtbl g_141717C18, sub_140069B10 append, sub_14005F1C0 cleanup); needs the engine callable template; see NOTES.md",
+  "compiles": 1,
+  "distance": 1657,
+  "last_problem": "WINMAIN_ProcessCommandLine: ours is 3 bytes, the original is 660",
+  "best": true
+ }
+]
