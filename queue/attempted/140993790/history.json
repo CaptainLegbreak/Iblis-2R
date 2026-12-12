@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-gg31",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:39:47",
+  "released": "2026-12-12 23:43:16",
+  "reason": "8 bytes off: store vs compare order in entry append",
+  "compiles": 15,
+  "distance": 8,
+  "last_problem": "sub_0000000140993790: 8 byte(s) differ, first at +0x2c: ours 41 80 7b 11 02 4d 89 13 / original 4d 89 13 41 80 7b 11 02",
+  "best": true
+ }
+]
