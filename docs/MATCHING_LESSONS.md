@@ -171,6 +171,14 @@ game code, operators, EnTT) still hold.
   A final `ja` to a shared `xor al,al` (not `setbe`) wants `if (bits > limit) return false; return true;` (0x1407E8030).
 - **An unsigned index** (`mov eax,[rcx+off]` before `lea r8,[rax+rax*2]`) is an `unsigned int` member; `int` gives
   `movsxd` (0x1408C0E00, parked on register choice).
+- **A mask picked per mode with the loads repeated in each branch** (`test; je` to its own `and; shr; ret`, the other
+  branch `cmp eax,2; cmovne`): a `switch` with `case 0`, `case 2` and `default` setting a local; if/else and ternaries
+  hoist the loads (0x140AE21F0).
+- **`mov eax,K; lea ecx,[rdx+K]; cmovge eax,ecx`** (default in eax, the computed value moved in on the condition):
+  write the ternary with the constant first, `v < -32 ? 32 : v + 32`; the `>=` form puts the constant in the cmov
+  (0x140A0D8B0).
+- **`cmp r9w,cx` with the constant in the first register** (`66 44 3b c9`): put the constant on the left,
+  `0x54C == nVendorId`, for every compare written that way (0x14153FB90).
 - Try ideas with `match.py <VA> --scratch`: the same compile and comparison, not logged as an attempt.
 
 ## Asserts
