@@ -916,6 +916,7 @@ What came up while matching the loot filter, pets, the advanced stash, Terror Zo
   `fMaxLoadFactor`, then `nBucketCount`, `pLast`, `pFirst`. That keeps the zero stores of a zero register apart.
   The thread-safe guard reads `_Init_thread_epoch` through a SECREL relocation, and match.py cannot compare
   SECREL yet: park such a function with its source until the owner adds it.
+- **An array global's dynamic initializer** (`lea rdi,[g]; mov ebx,N; mov rcx,rdi; call ctor; add rdi,4; sub rbx,1; jne`, 0x1400574C0 and its six siblings) is array placement new: `new (g) T[N];` with the element class's marked constructor and an inline `operator new[](unsigned long long, void*)`. Hand-written index, pointer or countdown loops swap rbx and rdi.
 - **A global's dynamic initializer** (0x14006FD90, submitted in a marked non-original form): match.py cannot mark a
   `??__E` function. Write it as a function that placement-news the marked global and passes a marked static
   destructor thunk to `atexit`. The thunk is `??__F`, with the map's tree erase inlined one level. A pair built
