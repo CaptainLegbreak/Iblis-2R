@@ -689,3 +689,9 @@
 0x00000001415D7870 cmp-dtor
 0x00000001415D78B0 cmp-dtor
 0x00000001415D78F0 cmp-dtor
+#
+# icu: third-party ICU (International Components for Unicode) code the survey did not mark as middleware. Not a game
+# target; the owner should mark these middleware.
+0x0000000140ACEAB0 icu
+0x0000000140AE8660 icu
+0x0000000140AF0CE0 icu
