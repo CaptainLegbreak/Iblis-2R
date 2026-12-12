@@ -9,5 +9,16 @@
   "distance": 1014,
   "last_problem": "ACT1Q4_SetMonolithOrder: ours is 421 bytes, the original is 407",
   "best": true
+ },
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:26:10",
+  "released": "2026-12-12 06:29:25",
+  "reason": "36 B differ, all register allocation: original keeps pQuestDataEx in rsi and the stone class in edi, ours swaps them. Zeroing nStoneCount before the nStoneOrder loop (now in best) fixed the [rcx+8] load order. Tried scope/order/type of stone, nRand, szMessage, C++17, modulo forms, 64-bit counter. Likely LTCG allocation.",
+  "compiles": 17,
+  "distance": 1010,
+  "last_problem": "ACT1Q4_SetMonolithOrder: ours is 421 bytes, the original is 407",
+  "best": true
  }
 ]

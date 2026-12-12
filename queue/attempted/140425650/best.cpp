@@ -76,10 +76,9 @@ void ACT1Q4_SetMonolithOrder(D2Act1Quest4Strc* pQuestDataEx)
 
     int nCounter = 0;
     const int nMax = 5;
-    D2SeedStrc* pSeed = QUESTS_GetGlobalSeed(pQuestDataEx->pGame);
     while (nCounter < 5)
     {
-        const int nRand = SEED_RollRandomNumber(pSeed) % nMax;
+        const int nRand = SEED_RollRandomNumber(QUESTS_GetGlobalSeed(pQuestDataEx->pGame)) % nMax;
         if (!pQuestDataEx->nStoneOrder[nRand])
         {
             const int nStone = nStones[nCounter];
