@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-y25v",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:32:24",
+  "released": "2026-12-12 23:34:42",
+  "reason": "LTCG dropped the 5th (stack) argument of 0x1407E7F60; ltcg.py only strips register args; see NOTES.md",
+  "compiles": 2,
+  "distance": 1,
+  "last_problem": "sub_0000000140FD5D20: ours is 79 bytes, the original is 70",
+  "best": true
+ }
+]
