@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:20:58",
+  "released": "2026-12-12 23:22:31",
+  "reason": "Looks like runtime library code: the original keeps the flags in eax and reuses a 1 constant for test cl,al, which 19.28 /O2 doesn't produce from the plain if chain (ours returns early per branch).",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_000000014159F0B4: ours ends after 53 bytes, but the original continues (next byte b6)"
+ }
+]
