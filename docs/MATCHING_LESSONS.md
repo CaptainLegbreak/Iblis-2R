@@ -1176,6 +1176,10 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
   form tried (plain or member early return, guarded block, inline member, destructor, inline `Deallocate(p)` helper,
   C++14 and C++17) gives either the call before the load (45 B) or the right order plus an unreachable
   `mov rbx,[rsp+20h]` before the shared `add rsp,28h; ret` (63 B, the original is 58 B).
+  The dead restore comes from the void function's two exits sharing one epilogue: a `void*` function whose early
+  return is `return nullptr;` has no dead block (60 B, with an added `xor eax,eax`), and a real global object whose
+  inline destructor becomes the compiler's `??__F` gives the same 63 B. It may only come out of link-time code
+  generation (/GL), which the tools do not use (0x1415B10E0).
 - Vtable-slot forwarders without a REX prefix on the jump (`mov rax,[rcx]; jmp [rax+N]` = `ff 60 NN`, 0x140519EA4):
   an ordinary function compiles to `48 ff 60 NN`. These look like compiler vcall thunks (`&Class::Method` of a virtual
   method), not hand-written functions; left open.
