@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 17:43:50",
+  "released": "2026-12-11 17:46:17",
+  "reason": "all but the 2nd inlined QUESTRECORD_GetQuestState (eFilter,1) at +0x12B: original lea rax,[rdx+1]/rcx=and 7, ours inc rdx/rdx=and 7 (1 byte shorter); tried 10 helper shapes, c++17; see NOTES.md",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "ACT1Q6_Callback03_ChangedLevel: ours is 417 bytes, the original is 411",
+  "best": true
+ }
+]
