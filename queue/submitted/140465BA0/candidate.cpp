@@ -8,7 +8,8 @@ struct Unit_140465BA0
 };
 
 void* sub_00000001403772D0(void* pGame, int nX, int nY);         // 0x00000001403772D0
-void sub_000000014028DB20(Unit_140465BA0* pUnit, void* pRoom);   // 0x000000014028DB20
+// iblis: differs the room found is returned in rax and tested here
+void sub_000000014028DB20(void* pUnit, void* pRoom);   // 0x000000014028DB20
 
 // 0x0000000140465BA0
 int sub_0000000140465BA0(void* pGame, Unit_140465BA0* pUnit)
