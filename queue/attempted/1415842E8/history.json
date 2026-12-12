@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lym7",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:20:48",
+  "released": "2026-12-12 23:25:43",
+  "reason": "runtime-library char matcher; register allocation differs",
+  "compiles": 7,
+  "distance": null,
+  "last_problem": "sub_00000001415842E8+0x7: __ImageBase resolves to 0x18756eab0"
+ }
+]
