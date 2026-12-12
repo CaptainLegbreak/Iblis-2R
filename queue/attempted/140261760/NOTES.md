@@ -15,3 +15,10 @@ qword (`mov [rbp-0x19], r15` ... `mov [rbp-0x11], r15`, scattered); ours merges 
 `movdqa xmm0` stores (21 bytes shorter after LTCG removal). Tried: aggregate init, a D2BinFieldStrc constructor,
 reordering declarations, the functor as a temporary. Next idea: fill pTbl some other way (a helper/ctor that is not
 inlined as constant stores, or entries assigned one statement at a time with other work between).
+
+## 2r-uct3 (claude), 2026-12-12 21:56:59
+
+Frame now matches (sub rsp,0xF0): give D2VectorStrc a member-wise constructor (pData(nullptr), nSize(0), nCapacity(0) -> scalar r15 stores, as the original) and make the callback functor 0x20 bytes (pVtbl, pVector, two unused pointers), filled member by member. Candidate in best.cpp form is work/candidate (this attempt).
+Still different:
+1. The D2BinFieldStrc zeros: the original stores every zero qword of pTbl from r15 separately; ours merges entry0 offset+link and entry1 offset+link into movdqa stores. Tried: aggregate init, an init-list constructor, a constructor assigning in its body, field-by-field assignment of pTbl[2] after declaring it. All fold to the same SSE stores.
+2. Slots: the original has tRecords at rbp-0x59, tMoved at -0x41, pTbl at -0x29, functor at +0x17; ours puts the move destination (tMoved) at -0x59, tRecords -0x41, pTbl -0x19, functor +0x27, whatever the declaration order (4 orders tried).
