@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A16860",
+ "target": "Owner_140A16860::Get",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Result_140A16860::Result_140A16860"
+ ],
+ "functions_verified": [
+  "0x0000000140A16860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "d2097075a1b335d7d8b42ac7a5ed26507de73b771bf1a43e53ea4d8c67b20154",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:24:51",
+ "contributor": "claude",
+ "chat": "2r-hhbb",
+ "attempts": 1,
+ "history": []
+}
