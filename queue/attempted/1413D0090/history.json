@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-y25v",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:27:49",
+  "released": "2026-12-12 23:32:18",
+  "reason": "loop counter/offset registers swapped and +0x30 zeroed with a fresh xor eax in the original; see NOTES.md",
+  "compiles": 7,
+  "distance": 35,
+  "last_problem": "sub_00000001413D0090: ours ends after 68 bytes, but the original continues (next byte c3)",
+  "best": true
+ }
+]
