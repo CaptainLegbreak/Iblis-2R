@@ -9,5 +9,15 @@
   "distance": 1406,
   "last_problem": "SFileDestroy: ours is 3 bytes, the original is 409",
   "best": true
+ },
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:26:10",
+  "released": "2026-12-12 06:29:42",
+  "reason": "__CxxFrameHandler4 unwind handler: C++ exception handling, which the fixed flags (no /EH) cannot produce",
+  "compiles": 1,
+  "distance": 1406,
+  "last_problem": "SFileDestroy: ours is 3 bytes, the original is 409"
  }
 ]
