@@ -4,16 +4,279 @@
 // offset. Gaps are unknown bytes, not unused ones. Copy what a candidate needs: candidates stay
 // self-contained, so nothing includes this file yet.
 
-struct D2ActiveRoomStrc;
-struct D2DynamicPathStrc;
-struct D2StaticPathStrc;
-struct D2UnitStrc;
+// Name conflicts: two verified functions call different offsets by the same member name, so one of
+// the names is wrong. The first one seen is kept below; rename the other candidate's member.
+//   Quest::pending at 0x30 (0x0000000140386520) and 0xA4 (0x1403875A0)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0xCC (0x140389110)
+//   Quest::completionPending at 0x3E (0x0000000140386520) and 0x121 (0x140389110)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0xA6 (0x14038C310)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0xA5 (0x14038CBA0)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0xA6 (0x14038CF70)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0x21 (0x14038D350)
+//   Quest::ready at 0xA7 (0x000000014038C310) and 0x30 (0x14038F010)
+//   Quest::enabled at 0xA4 (0x000000014038BAA0) and 0x6A (0x14038F290)
+//   Quest::data at 0x32 (0x000000014038F010) and 0x78 (0x14038F6E0)
+//   Quest::unitId at 0x11C (0x000000014038BBD0) and 0x7C (0x14038F810)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0xC0 (0x14038FCA0)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0xB8 (0x140390EC0)
+//   Quest::mode at 0x80 (0x000000014038F810) and 0xBC (0x1403912C0)
+//   Quest::mode at 0x80 (0x000000014038F810) and 0xC4 (0x1403913D0)
+//   Quest::count at 0x74 (0x000000014038F6E0) and 0x34 (0x14040A580)
+//   Quest::timerActive at 0x32 (0x0000000140409840) and 0x21 (0x14040C550)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0x23 (0x14040C550)
+//   Quest::timerActive at 0x32 (0x0000000140409840) and 0x26 (0x14040CD30)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0x24 (0x14040D730)
+//   Quest::unitId at 0x11C (0x000000014038BBD0) and 0x5C (0x14040EE20)
+//   Quest::mode at 0x80 (0x000000014038F810) and 0x64 (0x14040EE20)
+//   Quest::timerActive at 0x32 (0x0000000140409840) and 0x30 (0x14040FC00)
+//   Quest::started at 0x22 (0x000000014040C550) and 0x31 (0x14040FC00)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0x31 (0x14040FE30)
+//   Quest::timerActive at 0x32 (0x0000000140409840) and 0x20 (0x140410FC0)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0x20 (0x1404128C0)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0xA6 (0x140420640)
+//   Quest::timerActive at 0x32 (0x0000000140409840) and 0xA7 (0x140420E20)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0x23 (0x1404216C0)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0x22 (0x140422580)
+//   Quest::ready at 0xA7 (0x000000014038C310) and 0x21 (0x140422EF0)
+//   Quest::remaining at 0x2C (0x000000014038F010) and 0xBC (0x140422EF0)
+//   Quest::found at 0x102 (0x000000014038B1D0) and 0xC0 (0x140423430)
+//   Quest::ready at 0xA7 (0x000000014038C310) and 0x67 (0x140424EF0)
+//   Quest::completed at 0xA8 (0x000000014038C310) and 0x6F (0x140424EF0)
+//   Quest::completed at 0xA8 (0x000000014038C310) and 0x6F (0x140425610)
+//   Quest::data at 0x32 (0x000000014038F010) and 0xA0 (0x140425BE0)
+//   Quest::useSaved at 0xD1 (0x000000014038BAA0) and 0xBD (0x140428420)
+//   Quest::position at 0xE4 (0x000000014038BAA0) and 0xC4 (0x140428420)
+//   Quest::position at 0xE4 (0x000000014038BAA0) and 0xC4 (0x140428490)
+//   Quest::timerActive at 0x32 (0x0000000140409840) and 0x13C (0x1404295A0)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0x1B5 (0x14042A140)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0x31 (0x140432670)
+//   QuestData::context at 0x40 (0x0000000140412890) and 0x18 (0x140432890)
+//   QuestData::eligible at 0x48 (0x0000000140412890) and 0x20 (0x140432890)
+//   Quest::itemCount at 0xA4 (0x0000000140424EF0) and 0x30 (0x140435C20)
+//   Quest::ready at 0xA7 (0x000000014038C310) and 0x22 (0x1404381E0)
+//   Quest::completed at 0xA8 (0x000000014038C310) and 0x25 (0x1404381E0)
+//   Quest::remaining at 0x2C (0x000000014038F010) and 0x28 (0x1404381E0)
+//   Quest::found at 0x102 (0x000000014038B1D0) and 0x24 (0x1404385F0)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0x21 (0x140439370)
+//   Quest::count at 0x74 (0x000000014038F6E0) and 0x2C (0x14043A0D0)
+//   Quest::count at 0x74 (0x000000014038F6E0) and 0x2C (0x14043A180)
+//   Quest::count at 0x74 (0x000000014038F6E0) and 0x2C (0x14043A230)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0x21 (0x14043AA30)
+//   Quest::enabled at 0xA4 (0x000000014038BAA0) and 0x26 (0x14043AA30)
+//   Quest::ready at 0xA7 (0x000000014038C310) and 0x20 (0x14043B8A0)
+//   Quest::itemCount at 0xA4 (0x0000000140424EF0) and 0x3C (0x14043B8A0)
+//   Quest::done at 0x31 (0x000000014038F010) and 0x40 (0x14043B8A0)
+//   Quest::unitId at 0x11C (0x000000014038BBD0) and 0x48 (0x14043C1F0)
+//   Quest::mode at 0x80 (0x000000014038F810) and 0x4C (0x14043C1F0)
+//   Quest::remaining at 0x2C (0x000000014038F010) and 0x30 (0x14043D3A0)
+//   Quest::ready at 0xA7 (0x000000014038C310) and 0x34 (0x14043D3A0)
+//   Quest::completed at 0xA8 (0x000000014038C310) and 0x35 (0x14043D3A0)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0x24 (0x14043DD50)
+//   Quest::enabled at 0xA4 (0x000000014038BAA0) and 0x2C (0x14043F070)
+//   Quest::pending at 0x30 (0x0000000140386520) and 0x23 (0x14043FA80)
+//   Quest::timerActive at 0x32 (0x0000000140409840) and 0x20 (0x14043FF40)
+//   Quest::data at 0x32 (0x000000014038F010) and 0x12 (0x1404405E0)
+//   Quest::initialized at 0x78 (0x000000014038F810) and 0x21 (0x1404405E0)
+//   Quest::unitId at 0x11C (0x000000014038BBD0) and 0x24 (0x1404405E0)
+//   Quest::mode at 0x80 (0x000000014038F810) and 0x2C (0x1404405E0)
 
+struct Context;
+struct Count;
+struct D2ActiveRoomStrc;
+struct D2BitBufferStrc;
+struct D2DataTablesSlotStrc;
+struct D2DataTablesStrc;
+struct D2DrlgLevelStrc;
+struct D2DrlgRoomStrc;
+struct D2DynamicPathStrc;
+struct D2FileTimeStrc;
+struct D2GameStrc;
+struct D2ItemsTxt;
+struct D2LargeTimeStrc;
+struct D2LogDateStrc;
+struct D2LogFindDataStrc;
+struct D2LogManagerStrc;
+struct D2LvlTypesTxt;
+struct D2QuestArgStrc;
+struct D2QuestDataStrc;
+struct D2QuestInfoStrc;
+struct D2QuestTimerStrc;
+struct D2StaticPathStrc;
+struct D2TileLibraryHashStrc;
+struct D2UnitStrc;
+struct Event;
+struct Game;
+struct Level;
+struct Position;
+struct Quest;
+struct QuestArgs;
+struct QuestControl;
+struct QuestData;
+struct QuestEvent;
+struct QuestList;
+struct Room;
+struct RoomData;
+struct Unit;
+struct UnitEvent;
+
+typedef bool (*QUESTUPDATE)(D2GameStrc* pGame, D2QuestDataStrc* pQuestData);
+typedef unsigned short uint16_t;
+typedef unsigned int uint32_t;
+typedef unsigned __int64 uint64_t;
+typedef unsigned char uint8_t;
+
+struct Context
+{
+    Game* game;                                      // +0x00  0x00000001404344A0
+    Unit* unit;                                      // +0x08  0x00000001404344A0
+};
+
+struct Count
+{
+    int levelId;                                     // +0x00  0x0000000140310270
+    int units;                                       // +0x04  0x0000000140310270
+};
+
+struct D2ActiveRoomStrc
+{
+    char _unk0x00[0x18];
+    RoomData* data;                                  // +0x18  0x0000000140310270
+};
+
+struct D2BitBufferStrc
+{
+    uint8_t* pBuffer;                                // +0x00  0x000000014043B600
+};
+
+struct D2DataTablesSlotStrc
+{
+    D2DataTablesStrc* pDataTables;                   // +0x00  0x00000001402FBA60
+};
+
+struct D2DataTablesStrc
+{
+    char _unk0x00[0x18B0];
+    D2LvlTypesTxt* pLvlTypesTxt;                     // +0x18B0  0x00000001402FBA60
+};
+
+struct D2DrlgLevelStrc
+{
+    char _unk0x00[0x1E0];
+    int nLevelType;                                  // +0x1E0  0x00000001402FBA60
+};
+
+struct D2DrlgRoomStrc
+{
+    char _unk0x00[0x50];
+    uint32_t dwFlags;                                // +0x50  0x00000001402FBA60
+    char _unk0x54[0x2C];
+    uint32_t dwDT1Mask;                              // +0x80  0x00000001402FBA60
+    char _unk0x84[0xC];
+    D2DrlgLevelStrc* pLevel;                         // +0x90  0x00000001402FBA60
+    char _unk0x98[0x18];
+    D2TileLibraryHashStrc* pTiles;                   // +0xB0  0x00000001402FBA60
+};
 
 struct D2DynamicPathStrc
 {
     char _unk0x00[0x20];
     D2ActiveRoomStrc* pRoom;                         // +0x20  0x000000014027EBF0
+};
+
+struct D2FileTimeStrc
+{
+    uint32_t dwLowDateTime;                          // +0x00  0x00000001407D1A70
+    uint32_t dwHighDateTime;                         // +0x04  0x00000001407D1A70
+};
+
+struct D2GameStrc
+{
+    char _unk0x00[0x106];
+    uint8_t nItemsTxtVersion;                        // +0x106  0x000000014043B600
+    char _unk0x107[0x20D1];
+    union
+    {
+        D2QuestInfoStrc* pQuestControl;              // +0x21D8  0x00000001403669E0
+        QuestList* quests;                           // +0x21D8  0x000000014038F010
+    };
+};
+
+struct D2ItemsTxt
+{
+    char _unk0x00[0x80];
+    uint32_t dwCode;                                 // +0x80  0x000000014043B600
+};
+
+struct D2LargeTimeStrc
+{
+    union
+    {
+        uint32_t dwLow;                              // +0x00  0x00000001407D1A70
+        uint64_t qwValue;                            // +0x00  0x00000001407D1A70
+    };
+    // overlapping member at 0x4: uint32_t dwHigh; (from 0x00000001407D1A70)
+};
+
+struct D2LogDateStrc
+{
+    char _unk0x00[0x10];
+    int nDay;                                        // +0x10  0x00000001407D1A70
+    int nMonth;                                      // +0x14  0x00000001407D1A70
+    int nYear;                                       // +0x18  0x00000001407D1A70
+};
+
+struct D2LogFindDataStrc
+{
+    char _unk0x00[0xC];
+    char szFileName[1];                              // +0x0C  0x00000001407D1A70
+};
+
+struct D2LogManagerStrc
+{
+    char _unk0x00[0x8];
+    const char* szDirectory;                         // +0x08  0x00000001407D1A70
+};
+
+struct D2QuestArgStrc
+{
+    D2GameStrc* pGame;                               // +0x00  0x000000014043B600
+    char _unk0x08[0x8];
+    D2UnitStrc* pTarget;                             // +0x10  0x000000014043B600
+    D2UnitStrc* pPlayer;                             // +0x18  0x000000014043B600
+};
+
+struct D2QuestDataStrc
+{
+    char _unk0x00[0x8];
+    D2GameStrc* pGame;                               // +0x08  0x00000001403669E0
+    char _unk0x10[0x1];
+    uint8_t bNotIntro;                               // +0x11  0x000000014043B600
+    char _unk0x12[0x1];
+    uint8_t nState;                                  // +0x13  0x000000014043B600
+    char _unk0x14[0x8];
+    uint8_t nStatusFlags;                            // +0x1C  0x000000014043B600
+};
+
+struct D2QuestInfoStrc
+{
+    char _unk0x00[0x8];
+    int bExecuting;                                  // +0x08  0x00000001403669E0
+    char _unk0x0C[0xC];
+    D2QuestTimerStrc* pTimer;                        // +0x18  0x00000001403669E0
+    unsigned int dwTick;                             // +0x20  0x00000001403669E0
+};
+
+struct D2QuestTimerStrc
+{
+    QUESTUPDATE pfUpdate;                            // +0x00  0x00000001403669E0
+    D2QuestDataStrc* pQuest;                         // +0x08  0x00000001403669E0
+    union
+    {
+        unsigned int dwTicks;                        // +0x10  0x00000001403669E0
+        unsigned long long qwTicks;                  // +0x10  0x00000001403669E0
+    };
+    // overlapping member at 0x14: unsigned int dwTimeout; (from 0x00000001403669E0)
+    D2QuestTimerStrc* pNext;                         // +0x18  0x00000001403669E0
 };
 
 struct D2StaticPathStrc
@@ -24,10 +287,206 @@ struct D2StaticPathStrc
 struct D2UnitStrc
 {
     int dwUnitType;                                  // +0x00  0x000000014027EBF0
-    char _unk0x04[0x34];
+    uint32_t dwClassId;                              // +0x04  0x000000014043B600
+    int id;                                          // +0x08  0x0000000140310270
+    int mode;                                        // +0x0C  0x0000000140310270
+    char _unk0x10[0x28];
     union
     {
         D2DynamicPathStrc* pDynamicPath;             // +0x38  0x000000014027EBF0
         D2StaticPathStrc* pStaticPath;               // +0x38  0x000000014027EBF0
     };
+    char _unk0x40[0x72];
+    uint16_t nSoundId;                               // +0xB2  0x000000014043B600
+    char _unk0xB4[0x4];
+    D2UnitStrc* pSoundSync;                          // +0xB8  0x000000014043B600
+    char _unk0xC0[0x64];
+    uint32_t dwFlagEx;                               // +0x124  0x000000014043B600
+};
+
+struct Event
+{
+    Game* game;                                      // +0x00  0x000000014038BBD0
+    Unit* unit;                                      // +0x08  0x000000014038BBD0
+    union
+    {
+        Unit* item;                                  // +0x10  0x0000000140424EF0
+        Room* room;                                  // +0x10  0x00000001404405E0
+        Unit* target;                                // +0x10  0x0000000140386520
+    };
+    Unit* player;                                    // +0x18  0x000000014038FCA0
+    char _unk0x20[0x8];
+    union
+    {
+        int oldLevel;                                // +0x28  0x000000014038CF70
+        int x;                                       // +0x28  0x000000014043C1F0
+    };
+    int y;                                           // +0x2C  0x000000014043C1F0
+    int newLevel;                                    // +0x30  0x000000014038CF70
+};
+
+struct Game
+{
+    char _unk0x00[0xC];
+    int mode;                                        // +0x0C  0x0000000140439E50
+    char _unk0x10[0xF4];
+    unsigned char difficulty;                        // +0x104  0x000000014038B1D0
+    char _unk0x105[0x20D3];
+    QuestList* quests;                               // +0x21D8  0x000000014038B1D0
+};
+
+struct Level
+{
+    char _unk0x00[0x1F8];
+    int id;                                          // +0x1F8  0x0000000140310270
+};
+
+struct Position
+{
+    int x;                                           // +0x00  0x00000001404344A0
+    int y;                                           // +0x04  0x00000001404344A0
+};
+
+struct Quest
+{
+    int id;                                          // +0x00  0x000000014038B1D0
+    char _unk0x04[0x4];
+    Game* game;                                      // +0x08  0x0000000140367AF0
+    char _unk0x10[0x1];
+    unsigned char active;                            // +0x11  0x0000000140389110
+    char _unk0x12[0x1];
+    union
+    {
+        unsigned char lastState;                     // +0x13  0x0000000140386520
+        unsigned char status;                        // +0x13  0x0000000140437E90
+    };
+    union
+    {
+        unsigned char stage;                         // +0x14  0x000000014038CF70
+        unsigned char state;                         // +0x14  0x0000000140367AF0
+    };
+    char _unk0x15[0x7];
+    unsigned char flags;                             // +0x1C  0x0000000140386520
+    char _unk0x1D[0x3];
+    union
+    {
+        unsigned char blocked;                       // +0x20  0x000000014038F810
+        bool monsterKilled;                          // +0x20  0x000000014040FE30
+    };
+    char _unk0x21[0x1];
+    bool started;                                    // +0x22  0x000000014040C550
+    unsigned char deferred;                          // +0x23  0x0000000140422580
+    char _unk0x24[0x3];
+    unsigned char waiting;                           // +0x27  0x000000014043AA30
+    D2ActiveRoomStrc* room;                          // +0x28  0x000000014040FE30
+    // overlapping member at 0x2C: int remaining; (from 0x000000014038F010)
+    union
+    {
+        unsigned char pending;                       // +0x30  0x0000000140386520
+        bool timerStarted;                           // +0x30  0x000000014040FE30
+        int x;                                       // +0x30  0x000000014043C1F0
+    };
+    // overlapping member at 0x31: bool done; (from 0x000000014038F010)
+    // overlapping member at 0x32: unsigned char data[734]; (from 0x000000014038F010)
+    int y;                                           // +0x34  0x000000014043C1F0
+    char _unk0x38[0x4];
+    int playerIds[32];                               // +0x3C  0x0000000140437E90
+    // overlapping member at 0x3E: unsigned char completionPending; (from 0x0000000140386520)
+    // overlapping member at 0x50: Position locations[3]; (from 0x00000001404344A0)
+    // overlapping member at 0x74: int count; (from 0x000000014038F6E0)
+    // overlapping member at 0x78: bool initialized; (from 0x000000014038F810)
+    // overlapping member at 0x80: int mode; (from 0x000000014038F810)
+    // overlapping member at 0x88: bool saved; (from 0x0000000140428490)
+    // overlapping member at 0x98: D2UnitStrc* unit; (from 0x0000000140425BE0)
+    // overlapping member at 0xA4: int enabled; (from 0x000000014038BAA0)
+    // overlapping member at 0xA7: unsigned char entering; (from 0x000000014038CF70)
+    // overlapping member at 0xA8: unsigned char completed; (from 0x000000014038C310)
+    // overlapping member at 0xB8: int phase; (from 0x0000000140422EF0)
+    unsigned short playerCount;                      // +0xBC  0x0000000140437E90
+    char _unk0xBE[0xA];
+    int progress;                                    // +0xC8  0x00000001403875A0
+    char _unk0xCC[0x5];
+    bool useSaved;                                   // +0xD1  0x000000014038BAA0
+    char _unk0xD2[0x12];
+    union
+    {
+        Position position;                           // +0xE4  0x000000014038BAA0
+        unsigned char record[28];                    // +0xE4  0x000000014038BB20
+    };
+    unsigned char updated;                           // +0x100  0x000000014038BB20
+    char _unk0x101[0x1];
+    bool found;                                      // +0x102  0x000000014038B1D0
+    char _unk0x103[0x19];
+    int unitId;                                      // +0x11C  0x000000014038BBD0
+    char _unk0x120[0x160];
+    void* handler;                                   // +0x280  0x00000001403875A0
+    char _unk0x288[0x88];
+    Quest* next;                                     // +0x310  0x000000014038B1D0
+};
+
+struct QuestArgs
+{
+    int id;                                          // +0x00  0x0000000140418070
+    char _unk0x04[0x7];
+    unsigned char first;                             // +0x0B  0x0000000140418070
+    unsigned char second;                            // +0x0C  0x0000000140418070
+};
+
+struct QuestControl
+{
+    Quest* first;                                    // +0x00  0x000000014038BB20
+    char _unk0x08[0x24];
+    unsigned char questId;                           // +0x2C  0x000000014040FE30
+};
+
+struct QuestData
+{
+    char _unk0x00[0x40];
+    void* context;                                   // +0x40  0x0000000140412890
+    bool eligible;                                   // +0x48  0x0000000140412890
+};
+
+struct QuestEvent
+{
+    Game* game;                                      // +0x00  0x00000001403912C0
+    Unit* unit;                                      // +0x08  0x00000001403912C0
+    D2UnitStrc* target;                              // +0x10  0x000000014040FE30
+    Unit* player;                                    // +0x18  0x0000000140437E90
+    char _unk0x20[0x8];
+    int oldLevel;                                    // +0x28  0x000000014040FF20
+    char _unk0x2C[0x4];
+    int newLevel;                                    // +0x30  0x000000014040FF20
+};
+
+struct QuestList
+{
+    Quest* first;                                    // +0x00  0x000000014038B1D0
+};
+
+struct Room
+{
+    char _unk0x00[0x18];
+    RoomData* data;                                  // +0x18  0x00000001404405E0
+};
+
+struct RoomData
+{
+    char _unk0x00[0x50];
+    unsigned int flags;                              // +0x50  0x00000001403FD330
+    char _unk0x54[0x3C];
+    Level* level;                                    // +0x90  0x0000000140310270
+};
+
+struct Unit
+{
+    int type;                                        // +0x00  0x00000001403533B0
+    int classId;                                     // +0x04  0x0000000140386520
+    int id;                                          // +0x08  0x000000014038BBD0
+    int mode;                                        // +0x0C  0x00000001403533B0
+};
+
+struct UnitEvent
+{
+    char _unk0x00[0x8];
+    D2UnitStrc* unit;                                // +0x08  0x0000000140370090
 };
