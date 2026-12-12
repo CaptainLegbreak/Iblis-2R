@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:23:20",
+  "released": "2026-12-12 23:25:03",
+  "reason": "The original keeps the path in rbx and loads the kinds pointer before the point stores (needs one more register than ours). Tried a point pointer, locals loaded up front, bool and byte flag; ours stays 56-59 bytes vs 68.",
+  "compiles": 4,
+  "distance": 1009,
+  "last_problem": "sub_00000001409F3920: ours is 56 bytes, the original is 68",
+  "best": true
+ }
+]
