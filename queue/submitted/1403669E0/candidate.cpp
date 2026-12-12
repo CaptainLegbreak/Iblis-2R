@@ -74,7 +74,7 @@ void QUESTS_CreateTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfnCallback, int nT
     pQuestTimer->pNext = pPrevious;
     pQuestTimer->pQuest = pQuest;
     pQuestTimer->pfUpdate = pfnCallback;
-    pQuestTimer->dwTimeout = nTicks;
     pQuestTimer->dwTicks = nTicks + pQuestControl->dwTick;
+    pQuestTimer->dwTimeout = nTicks;
     pQuestControl->pTimer = pQuestTimer;
 }
