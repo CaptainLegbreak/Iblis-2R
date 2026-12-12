@@ -190,6 +190,12 @@ game code, operators, EnTT) still hold.
   function that the derived class's second base declares: MSVC passes that base's address as `this`. Write the
   derived class with both bases (the first one 0x20 bytes with its vptr) and define the override (0x140A4D6E0 and
   five siblings).
+- **`obj->vf1(0); call; tail jmp obj->vf2()` with the object in rbx and `this` in rdi** is an RAII guard: a small
+  struct whose constructor calls the first virtual and whose destructor calls the second, around the call. A local
+  pointer with explicit calls swaps rbx and rdi (0x141386EF0, 0x141333A70).
+- **`mov eax,[rcx+X]; shr eax,N; test al,1`** is an inline `bool HasFlag(int n) const { return (nFlags >> n) & 1; }`
+  on a plain `unsigned int`; a bitfield or a literal mask gives `test byte ptr [rcx+X],mask` (0x1412A38D0,
+  0x141278670).
 - Try ideas with `match.py <VA> --scratch`: the same compile and comparison, not logged as an attempt.
 
 ## Asserts
