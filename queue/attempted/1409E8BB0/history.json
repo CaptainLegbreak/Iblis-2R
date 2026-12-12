@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:00:14",
+  "released": "2026-12-12 22:09:09",
+  "reason": "Store of +0x30 keeps a 0xFFFFFF mask on byte 6 before the shift by 7; closest is a 31-bit field plus a 1-bit field (adds btr). See NOTES.",
+  "compiles": 31,
+  "distance": 47,
+  "last_problem": "sub_00000001409E8BB0: ours ends after 48 bytes, but the original continues (next byte 00)",
+  "best": true
+ }
+]
