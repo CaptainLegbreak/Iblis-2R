@@ -1185,7 +1185,7 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
 - Open: the sibling family that tests the flag with `cmp qword [cap], 0; jl` (684 functions, e.g. 0x1415AD430). Every
   form tried (plain or member early return, guarded block, inline member, destructor, inline `Deallocate(p)` helper,
   C++14 and C++17) gives either the call before the load (45 B) or the right order plus an unreachable
-  `mov rbx,[rsp+20h]` before the shared `add rsp,28h; ret` (63 B, the original is 58 B).
+  `mov rbx,[rsp+20h]` before the shared `add rsp,28h; ret` (63 B, the original is 58 B). claim.py skips them (tools/skip_list.txt).
   The dead restore comes from the void function's two exits sharing one epilogue: a `void*` function whose early
   return is `return nullptr;` has no dead block (60 B, with an added `xor eax,eax`), and a real global object whose
   inline destructor becomes the compiler's `??__F` gives the same 63 B. It may only come out of link-time code

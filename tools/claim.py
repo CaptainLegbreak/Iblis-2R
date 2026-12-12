@@ -40,6 +40,7 @@ ap.add_argument('--tried', action='store_true', help='only functions other agent
 ap.add_argument('--rework', metavar='VA', help='claim a verified function to rewrite its source closer to the original '
                 'form; the verified source stays until the new one verifies')
 ap.add_argument('--list', metavar='FILE', help='only VAs listed in FILE, one per line (a fixed work list)')
+ap.add_argument('--no-skip', action='store_true', help='also hand out functions listed in tools/skip_list.txt')
 ap.add_argument('--mine', action='store_true')
 a = ap.parse_args()
 who = settings()['name']
@@ -94,6 +95,10 @@ def apply():
         if a.list:
             want = {va_key(l.split()[0]) for l in open(a.list) if l.strip() and not l.startswith('#')}
             cands = [c for c in cands if c[1] in want]
+        skip_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skip_list.txt')
+        if not a.no_skip and os.path.exists(skip_path):
+            skip = {va_key(l.split()[0]) for l in open(skip_path) if l.strip() and not l.startswith('#')}
+            cands = [c for c in cands if c[1] not in skip]
         cands = cands[:count]
     batch = '%s-%s' % (chat, time.strftime('%Y%m%d%H%M%S'))
     via = 'rework' if a.rework else 'va' if a.va else 'filter'
