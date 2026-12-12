@@ -16,7 +16,7 @@ cell to see the function, search by address, name or file, filter by module, hid
 | Colour | State | Meaning | Functions | Share of code |
 |---|---|---|---:|---:|
 | ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 4,871 | 0.6 % |
-| ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 1,467 | 0.3 % |
+| ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 1,468 | 0.3 % |
 | ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 4 | 0.0 % |
 | ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 102 | 0.4 % |
 | ![#58a6ff](docs/key/58a6ff.svg) | Named | Source file known and function named | 0 | 0.0 % |
