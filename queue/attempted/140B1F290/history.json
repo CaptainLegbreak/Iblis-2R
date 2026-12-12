@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 18:46:51",
+  "released": "2026-12-11 18:48:04",
+  "reason": "C++ exception handling (__CxxFrameHandler4 unwind handler); flags do not enable EH",
+  "compiles": 1,
+  "distance": 2879,
+  "last_problem": "SFileAuthenticateArchive: ours is 3 bytes, the original is 1882",
+  "best": true
+ }
+]
