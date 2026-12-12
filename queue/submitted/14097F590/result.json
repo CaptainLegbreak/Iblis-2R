@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014097F590",
+ "target": "sub_000000014097F590",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014097F590"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "e112615fc6a13f2dfeedc3b99dfe77fe7aa9952d0ccb9809e6234cfe11857722",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:25:37",
+ "contributor": "claude",
+ "chat": "2r-y25v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:45:16",
+   "released": "2026-12-12 06:48:44",
+   "reason": "constructs a polymorphic copy (base then derived vtable store); needs the classes with their 6 virtuals defined in the unit; vtable slot list in NOTES",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Unk14097F590::Get: ours ends after 20 bytes, but the original continues (next byte ff)"
+  }
+ ]
+}
