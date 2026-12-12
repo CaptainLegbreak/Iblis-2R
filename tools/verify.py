@@ -23,6 +23,8 @@ import match
 ap = argparse.ArgumentParser()
 ap.add_argument('va', nargs='?')
 ap.add_argument('--accept-shared-changes', action='store_true', help='you reviewed the listed changes to shared files')
+ap.add_argument('--limit', type=int, help='verify at most this many submissions this run (oldest VA first), then commit')
+ap.add_argument('--jobs', type=int, default=1, help='compile this many submissions at once')
 a = ap.parse_args()
 
 _cfg = json.load(open(os.path.join(ROOT, 'build', 'config.json')))
@@ -69,17 +71,36 @@ if not todo:
     print('nothing submitted')
     sys.exit(0)
 
-results = {}
-for va in todo:
+if a.limit:
+    todo = todo[:a.limit]
+
+
+def check(va):
     d = os.path.join(sub, short(va))
     tmp = os.path.join(WORK, '_verify', short(va))
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
     shutil.copy(os.path.join(d, 'candidate.cpp'), tmp)
-    r = match.run(va, os.path.join(tmp, 'candidate.cpp'), img, log=False)
-    results[va] = r
-    print('%s %s %s' % (va, r['status'], (r['problems'] or [''])[0][:120]))
+    try:
+        r = match.run(va, os.path.join(tmp, 'candidate.cpp'), img, log=False)
+    except Exception as e:          # a tool error is a rejection with the reason, not a crash of the whole run
+        r = dict(status='ERROR', problems=['verifier error: %s' % e])
+    shutil.rmtree(tmp, ignore_errors=True)
+    return va, r
 
+
+results = {}
+if a.jobs > 1:
+    import multiprocessing
+    with multiprocessing.get_context('fork').Pool(a.jobs) as pool:
+        for va, r in pool.imap_unordered(check, todo):
+            results[va] = r
+            print('%s %s %s' % (va, r['status'], (r['problems'] or [''])[0][:120]), flush=True)
+else:
+    for va in todo:
+        va, r = check(va)
+        results[va] = r
+        print('%s %s %s' % (va, r['status'], (r['problems'] or [''])[0][:120]), flush=True)
 
 def apply():
     ij = os.path.join(ROOT, 'build', 'imports.json')
@@ -134,7 +155,8 @@ def apply():
     if imports is not None:
         imports['named'] = dict(sorted(imports['named'].items()))
         json.dump(imports, open(ij, 'w'), indent=1)
-    regenerate_grid()
+    # the grid (docs/, README) is not regenerated here: every submit and release regenerates it, and rewriting it here
+    # clashes with contributors' pushes on a busy queue
     if ok_any():
         # the tree the next candidates are checked against: members, then names and prototypes
         subprocess.call([sys.executable, '-I', os.path.join(ROOT, 'tools', 'headers.py')])
@@ -149,7 +171,7 @@ def ok_any():
 
 
 ok = sum(r['status'] == 'EQUAL' for r in results.values())
-commit_and_push(['queue', 'docs', 'README.md', 'build/verified_state.json', 'build/registry.json', 'build/members.json',
+commit_and_push(['queue', 'docs/CONSISTENCY.md', 'build/verified_state.json', 'build/registry.json', 'build/members.json',
                  'build/imports.json',
                  'Source/Include/D2R/Structs.h'],
                 'verify: %d matched, %d rejected' % (ok, len(results) - ok), apply)

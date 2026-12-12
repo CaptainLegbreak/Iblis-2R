@@ -421,7 +421,7 @@ def discard_generated():
         git('checkout', '-q', 'HEAD', '--', *drop)
 
 
-def commit_and_push(paths, message, apply, tries=5):
+def commit_and_push(paths, message, apply, tries=12):
     """Serialise one queue change: pull, apply(), commit the given paths, push; on a rejected push, redo from the pull.
     apply() re-reads the queue and must be idempotent (it may run more than once)."""
     acquire_lock()
