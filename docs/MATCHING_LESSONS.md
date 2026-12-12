@@ -1201,6 +1201,11 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
 - Static-object initializers: `F(&g_obj, g_data, n); atexit(dtor);` where `F` is often a string assign; also
   `F(&g_obj); atexit(dtor);` and `g = &x; atexit(dtor);`. 0x14156E12C is `atexit`: declare it under that name.
 - Destructor stubs registered with `atexit` are plain `atexit(sub_X)` with the destructor declared as `void sub_X();`.
+- Global 24-byte records {ptr, ptr, state} reset at exit (`cmp dword [g+0x10],3; cmp qword [g],0; call
+  sub_140BB4BD0; ...->Free(g.p); xorps; xor eax,eax; movups [g]; mov [g+0x10],rax`, 0x1415BA5C0 and its run of
+  siblings): `if ((int)g.nState == 3 && g.pMemory) sub_140BB4BD0()->Free(g.pMemory); new (&g) Record();` with an
+  inline placement `operator new` and one extern for the whole record. Assigning `= {}`, field by field or through a
+  reset method leaves a stack copy or an immediate store.
 - Global string-buffer destructors {ptr, size, cap with the top bit = not owned}, flag tested with
   `movabs rax, 0x8000000000000000; test [cap], rax` (0x1415AEB00): match only with the early return and the pointer
   read before the allocator call:
