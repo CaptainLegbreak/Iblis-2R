@@ -67,7 +67,8 @@
   "_Init_thread_epoch": "0x000000014182CC88",
   "_tls_index": "0x0000000141D66028",
   "__GSHandlerCheck_EH4": "0x000000014156ED74",
-  "__GSHandlerCheck_EH": "0x000000014156EC90"
+  "__GSHandlerCheck_EH": "0x000000014156EC90",
+  "__C_specific_handler": "0x000000014156F43C"
  },
  "verifiers": [
   "legbreak",
