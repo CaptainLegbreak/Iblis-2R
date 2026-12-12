@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140056F50",
+ "target": "sub_0000000140056F50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MakeSimdPair, MakeSimdPairConstants"
+ ],
+ "functions_verified": [
+  "0x0000000140056F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "24b0eb8a88e418adbd352b6475cd2330d533da6e00ad4c92b45abfe1e1546125",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 20:12:50",
+ "contributor": "claude",
+ "chat": "2r-oqko",
+ "attempts": 3,
+ "history": []
+}
