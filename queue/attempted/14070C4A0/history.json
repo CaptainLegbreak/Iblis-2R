@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:29:54",
+  "released": "2026-12-12 23:35:19",
+  "reason": "min/max register choice: original movaps xmm1,xmm2; minss xmm1,xmm0; maxss xmm2,xmm0, ours uses xmm0/xmm1 the other way round (5 bytes). Tried ternaries in both orders, temps, max first, load order, std-style reference helpers.",
+  "compiles": 10,
+  "distance": 5,
+  "last_problem": "sub_000000014070C4A0: 5 byte(s) differ, first at +0x21: ours 88 04 01 00 00 0f 28 c2 / original 80 04 01 00 00 0f 28 ca",
+  "best": true
+ }
+]
