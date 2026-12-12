@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:30:53",
+  "released": "2026-12-12 23:35:24",
+  "reason": "original keeps the font pointer in volatile r10 across the call (cross-module register knowledge); a plain compile must save it in a non-volatile register",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "sub_0000000140ACE840: ours is 75 bytes, the original is 70",
+  "best": true
+ }
+]
