@@ -206,6 +206,12 @@ game code, operators, EnTT) still hold.
 - `lea rbx,[rcx-20h]` used for both a call and member loads is a member object finding its owner by address
   (reinterpret_cast of `this` minus the member offset); an override through a second base or a CRTP `static_cast`
   keeps rcx or adds a null check (0x140A2BD10).
+- Calls through a function object with inline or heap storage (`test byte [rcx],1` on the holder, then `call [rax+8]`
+  with pointers to stack copies of the arguments): write the holder's `operator()` inline with by-value parameters
+  that it forwards as rvalue references, so the copies land in the home slots in the original's order; a reference
+  parameter is passed as the plain address (0x141337F50, 0x1413AC750).
+- A parameter's home slot reused as an int local whose address is passed, with the whole 64-bit register spilled
+  first: the parameter is an 8-byte struct passed by value and the function writes a member of it (0x141328730).
 - Try ideas with `match.py <VA> --scratch`: the same compile and comparison, not logged as an attempt.
 
 ## Asserts
