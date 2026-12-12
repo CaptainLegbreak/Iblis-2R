@@ -1,0 +1,14 @@
+typedef char* va_list_140C50C20;
+extern "C" void __cdecl __va_start(va_list_140C50C20*, ...);
+#pragma intrinsic(__va_start)
+
+void sub_0000000140BC1690(void* p, const char* szFormat, va_list_140C50C20 args); // 0x0000000140BC1690
+
+// 0x0000000140C50C20
+void sub_0000000140C50C20(void* p, const char* szFormat, ...)
+{
+    va_list_140C50C20 args;
+    __va_start(&args, szFormat);
+    sub_0000000140BC1690(p, szFormat, args);
+    args = nullptr;   // non-original: stands in for va_end
+}
