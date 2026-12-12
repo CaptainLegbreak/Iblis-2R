@@ -9,5 +9,15 @@
   "distance": 1011,
   "last_problem": "DATATBLS_InitChestTreasureClasses: ours is 579 bytes, the original is 568",
   "best": true
+ },
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:49:32",
+  "released": "2026-12-12 22:52:48",
+  "reason": "act loop still rotated and one vector IV instead of two; countdown difficulty loop + break-form act loop gets 567 vs 568 (best.cpp); 64-bit counter and index forms were worse",
+  "compiles": 8,
+  "distance": 1011,
+  "last_problem": "DATATBLS_InitChestTreasureClasses: ours is 581 bytes, the original is 568"
  }
 ]

@@ -10,3 +10,13 @@ ours, but: the original pushes rsi (nVersion lives in rsi, then rsi is the reloa
 ours pushes rbx; the original's act loop is not rotated (test at the top, `jmp` back) and the difficulty loop counts
 down from 3 in a stack slot, ours rotates both and walks the suffix pointer. Tried: break-form act loop, an inline
 act-count getter, indexing the vector per difficulty, both combined.
+
+## 2r-hhbb (claude), 2026-12-12 22:52:48
+
+Closest now (best.cpp): a countdown difficulty loop `for (int nCount = 3; nCount != 0; --nCount, ++pVector, ++ppSuffix)`
+plus a break-form act loop: 567 vs 568 after LTCG removal. The countdown now lives in a stack slot as in the
+original, but as a dword (`dec ebx` / store) where the original does `sub qword [rsp+0x40], 1`; a 64-bit counter with
+a second vector pointer (c6) and index-based vectors with a separate store pointer (c5) both grew to 602-604 B.
+Still different: the act loop is rotated (guard `jle` + `jl` back) where the original tests at the top and jumps
+back; the original keeps two copies of the vector pointer (rdi spilled to [rsp+0x38] for the resize call, r14 for the
+stores) and nVersion in rsi (push rsi), pDataTables in [rsp+0x48]. szName sits at rsp+0x50 in the original (0x40 ours).
