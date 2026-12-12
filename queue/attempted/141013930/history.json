@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:45:50",
+  "released": "2026-12-12 23:48:23",
+  "reason": "the empty 16-byte argument is zeroed with two early rax stores in the original; every init form tried merges them into one late xmm store",
+  "compiles": 11,
+  "distance": 1003,
+  "last_problem": "sub_0000000141013930: ours is 70 bytes, the original is 73",
+  "best": true
+ }
+]
