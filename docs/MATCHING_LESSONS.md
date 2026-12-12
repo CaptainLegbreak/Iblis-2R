@@ -196,6 +196,9 @@ game code, operators, EnTT) still hold.
 - **`mov eax,[rcx+X]; shr eax,N; test al,1`** is an inline `bool HasFlag(int n) const { return (nFlags >> n) & 1; }`
   on a plain `unsigned int`; a bitfield or a literal mask gives `test byte ptr [rcx+X],mask` (0x1412A38D0,
   0x141278670).
+- A tagged word tested in memory and then loaded (`test byte [rcx],1; je ...; mov rcx,[rcx]; and rcx,-2`): a plain
+  `(w & 1) ? (T*)(w & ~1) : self` loads once and tests the register. Put a 1-bit `unsigned char` bitfield in a union
+  with the word and test that (0x1407C07B0).
 - Try ideas with `match.py <VA> --scratch`: the same compile and comparison, not logged as an attempt.
 
 ## Asserts
