@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BEA420",
+ "target": "sub_0000000140BEA420",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vfprintf_140BEA420"
+ ],
+ "functions_verified": [
+  "0x0000000140BEA420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "83fa8c6803bda37bdc7fea91396585bf7d2a7fb856e0d4b294c2f4fc61069294",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:28:40",
+ "contributor": "claude",
+ "chat": "2r-lym7",
+ "attempts": 1,
+ "history": []
+}
