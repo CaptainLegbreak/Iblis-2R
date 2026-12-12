@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:21:17",
+  "released": "2026-12-12 23:27:46",
+  "reason": "Same open shape as the cmp-dtor family (docs/MATCHING_LESSONS.md), in a 67-byte variant: a global string's free path tests bit 63 of the capacity word (g_1426215B0), then tail-calls allocator()->Free(g_1426215A0) through vtable slot 0x20. Forms tried: if-not-set block (72 bytes, keeps an unreachable rbx restore), early return (72), signed >=0 test (63, the test becomes js). Probably belongs on tools/skip_list.txt with the others.",
+  "compiles": 5,
+  "distance": 1004,
+  "last_problem": "sub_00000001415D7E10: ours is 72 bytes, the original is 67",
+  "best": true
+ }
+]
