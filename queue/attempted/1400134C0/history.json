@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:14:08",
+  "released": "2026-12-12 22:17:32",
+  "reason": "scheduling: original computes 3*pitch into r8 first and advances rcx in place (lea rcx,[rcx+rdx*4]) between the two 4-row groups; ours precomputes rcx+4*pitch in rax. SSE2 loadl/storel intrinsics are right",
+  "compiles": 10,
+  "distance": null,
+  "last_problem": "sub_00000001400134C0: ours ends after 54 bytes, but the original continues (next byte 66)"
+ }
+]
