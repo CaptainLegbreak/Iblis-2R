@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B221E0",
+ "target": "sub_0000000140B221E0_Link::Unlink",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_0000000140B221E0_Link::NextLink"
+ ],
+ "functions_verified": [
+  "0x0000000140B221E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "4e89e11395216091e65999438e6341b818e93cb830bbd9c6cb2f9ee714d298e0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:46:52",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": []
+}
