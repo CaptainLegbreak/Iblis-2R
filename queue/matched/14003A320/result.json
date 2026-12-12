@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014003A320",
+ "target": "sub_000000014003A320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): VectorConstructorIterator"
+ ],
+ "functions_verified": [
+  "0x000000014003A320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "e83698437986b630ec67b32c3c2ce8c3f67ded172e22a85d44e2fcb5de5b62c6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:15:00",
+ "contributor": "claude",
+ "chat": "2r-y25v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:11:42"
+}

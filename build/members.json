@@ -999,6 +999,66 @@
 "0x0000000140310270"
 ]
 },
+"Locked14003F8E0": {
+"aCriticalSection": [
+0,
+40,
+"char aCriticalSection[0x28];",
+"0x000000014003F8E0"
+],
+"nFirst": [
+40,
+4,
+"int nFirst;",
+"0x000000014003F8E0"
+],
+"nSecond": [
+44,
+4,
+"int nSecond;",
+"0x000000014003F8E0"
+]
+},
+"Locked14003F910": {
+"aCriticalSection": [
+0,
+40,
+"char aCriticalSection[0x28];",
+"0x000000014003F910"
+],
+"nFirst": [
+40,
+4,
+"int nFirst;",
+"0x000000014003F910"
+],
+"nSecond": [
+44,
+4,
+"int nSecond;",
+"0x000000014003F910"
+]
+},
+"LockedSharedPointer": {
+"aCriticalSection": [
+0,
+40,
+"char aCriticalSection[0x28];",
+"0x000000014003B4E0"
+],
+"bFlag": [
+48,
+1,
+"bool bFlag;",
+"0x000000014003B4E0"
+],
+"pShared": [
+40,
+8,
+"void* pShared;",
+"0x000000014003B4E0"
+]
+},
 "MODULEENTRY32W": {
 "dwSize": [
 0,
@@ -1654,13 +1714,13 @@
 16,
 16,
 "__m128 vHigh;",
-"0x0000000140056CD0"
+"0x0000000140056C90"
 ],
 "vLow": [
 0,
 16,
 "__m128 vLow;",
-"0x0000000140056CD0"
+"0x0000000140056C90"
 ]
 },
 "SimdPairConstants": {
@@ -1668,13 +1728,13 @@
 0,
 32,
 "SimdPair tFirst;",
-"0x0000000140056CD0"
+"0x0000000140056C90"
 ],
 "tSecond": [
 32,
 32,
 "SimdPair tSecond;",
-"0x0000000140056CD0"
+"0x0000000140056C90"
 ]
 },
 "Unit": {
@@ -1723,6 +1783,60 @@
 16,
 "__m128 v;",
 "0x0000000140056C60"
+]
+},
+"sub_0000000140043530_Pool": {
+"pFirst": [
+0,
+8,
+"char* pFirst;",
+"0x0000000140043530"
+]
+},
+"sub_0000000140043580_Pool": {
+"pFirst": [
+0,
+8,
+"char* pFirst;",
+"0x0000000140043580"
+]
+},
+"sub_00000001400435D0_Pool": {
+"pFirst": [
+0,
+8,
+"char* pFirst;",
+"0x00000001400435D0"
+]
+},
+"sub_0000000140043620_Pool": {
+"pFirst": [
+0,
+8,
+"char* pFirst;",
+"0x0000000140043620"
+]
+},
+"sub_0000000140043670_Pool": {
+"pFirst": [
+0,
+8,
+"char* pFirst;",
+"0x0000000140043670"
+]
+},
+"sub_00000001400569B0_Span": {
+"nCount": [
+8,
+4,
+"int nCount;",
+"0x00000001400569B0"
+],
+"pData": [
+0,
+8,
+"const void* pData;",
+"0x00000001400569B0"
 ]
 }
 }

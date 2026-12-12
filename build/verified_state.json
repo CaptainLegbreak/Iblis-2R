@@ -1,10 +1,10 @@
 {
  "verifier": "claude",
- "time": "2026-12-12 07:24:51",
+ "time": "2026-12-12 23:21:49",
  "files": {
   "tools/board.py": "9aff559a7993be7dc6b0b845c40892b1bc28727caa64e846bccb0d3685b457b9",
   "tools/brief.py": "408dcb3f0286917ce62da93234ea88fe1071e95ec16ea3d0b150c5d05285f0f3",
-  "tools/claim.py": "2d4f08c01c2adee034767a3ba0ed7a847a926108c99e206575abacccfe711e9f",
+  "tools/claim.py": "a4e99d4bb7d478c39ec79e67cd708df80b342a25c9adc82d1c1882da2693fb91",
   "tools/codex_convert.py": "57ba74d11829fa28122d64ff9d09cb5575693e1b5414d0633d904b124afdc9b0",
   "tools/codex_pairs.py": "3445fdeee56d63e845d08b2c67e5aa9b16974bb26b535f3798420bc817dd9035",
   "tools/common.py": "7de7d7f070d4a7611e6a8fab0dc7f2fc9cba8a778589a2fcf460059d0cf755ba",
@@ -18,13 +18,14 @@
   "tools/release.py": "6f8232515ae7a09e80c916256ba86e15946de58057f26c1436c4248551bea83c",
   "tools/relink.py": "451dace5487c7939d6d9f43d9b044f27f2cdc5e5111b0764b304d39eb75d04af",
   "tools/setup.py": "e8735d4690849449133c64917eb705fa16ac88403ee02169b69f41cbcc880422",
+  "tools/skip_list.txt": "bfee4140eead8197d1ec9f014300f68b0e40e908aafb4aa61447705251a937e3",
   "tools/source_tree.py": "f9cdea4f4004493b08127b4867764eaaf06cdd2be0a3ed27721ad290faf40b30",
   "tools/submit.py": "3466a266e55b2f5b8564e03d462d8ca92ba07c8105a262ff0ac1b6e05487c5fa",
   "tools/survey.py": "5b2acb96cdc251e804448a5bb777544e7b6548d54ff5abaacf86f08ae1f739fa",
   "tools/verify.py": "930442117ce72011cf4e077e95ceb81da7c4562593782a0ed927f5dceb2a1cc8",
   "tools/workqueue.py": "7bd3c376072ceb499e354a777ca084f02929a47e599e41f5cc650c4bd5aec481",
   "Source/Include/D2Assert.h": "e66dc82ba78135fc2751e51fc229594b09fae0adc083744ba203894447d57712",
-  "Source/Include/D2R/Structs.h": "b173e49d77fe2136afadd869067a720d3eb78b02ecc2d9002a72d5fcff892fdb",
+  "Source/Include/D2R/Structs.h": "0cbbe478dada3b7367c6679bd5368210b0ef75d41c4643a5924c6f352aabfc06",
   "build/config.json": "2b7c47181914d12a06438f2dd4913712ee633a96615a3ad5ea499e16c35a38dd",
   "build/toolchain.sha256": "36ea89f7185017cee44aafbb844327cef98630972034218bd2381b94892f9a19",
   "build/library_functions.json": "9cbdc54ed11df8a156385162ebc4587e389a2ea30fbb8c90e71505b94319f073"

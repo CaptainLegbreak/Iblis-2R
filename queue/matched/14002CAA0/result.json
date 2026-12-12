@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014002CAA0",
+ "target": "sub_000000014002CAA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, operator new[]"
+ ],
+ "functions_verified": [
+  "0x000000014002CAA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "7d0999a2b65b1fa0211c2999bbe16ea74c8df7d61382ea5fcf3e28a1674660f4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:04:04",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:11:42"
+}

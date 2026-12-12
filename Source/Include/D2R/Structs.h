@@ -164,6 +164,9 @@ struct Event;
 struct Game;
 struct InitNode;
 struct Level;
+struct Locked14003F8E0;
+struct Locked14003F910;
+struct LockedSharedPointer;
 struct MODULEENTRY32W;
 struct MODULEINFO;
 struct Object;
@@ -186,6 +189,12 @@ struct Unit;
 struct UnitEvent;
 struct VectorU32;
 struct __m128;
+struct sub_0000000140043530_Pool;
+struct sub_0000000140043580_Pool;
+struct sub_00000001400435D0_Pool;
+struct sub_0000000140043620_Pool;
+struct sub_0000000140043670_Pool;
+struct sub_00000001400569B0_Span;
 
 typedef unsigned long DWORD;
 typedef bool (*QUESTUPDATE)(D2GameStrc* pGame, D2QuestDataStrc* pQuestData);
@@ -761,6 +770,27 @@ struct Level
     int id;                                          // +0x1F8  0x0000000140310270
 };
 
+struct Locked14003F8E0
+{
+    char aCriticalSection[0x28];                     // +0x00  0x000000014003F8E0
+    int nFirst;                                      // +0x28  0x000000014003F8E0
+    int nSecond;                                     // +0x2C  0x000000014003F8E0
+};
+
+struct Locked14003F910
+{
+    char aCriticalSection[0x28];                     // +0x00  0x000000014003F910
+    int nFirst;                                      // +0x28  0x000000014003F910
+    int nSecond;                                     // +0x2C  0x000000014003F910
+};
+
+struct LockedSharedPointer
+{
+    char aCriticalSection[0x28];                     // +0x00  0x000000014003B4E0
+    void* pShared;                                   // +0x28  0x000000014003B4E0
+    bool bFlag;                                      // +0x30  0x000000014003B4E0
+};
+
 struct MODULEENTRY32W
 {
     DWORD dwSize;                                    // +0x00  0x0000000140BED550
@@ -966,14 +996,14 @@ struct __m128
 
 struct SimdPair
 {
-    __m128 vLow;                                     // +0x00  0x0000000140056CD0
-    __m128 vHigh;                                    // +0x10  0x0000000140056CD0
+    __m128 vLow;                                     // +0x00  0x0000000140056C90
+    __m128 vHigh;                                    // +0x10  0x0000000140056C90
 };
 
 struct SimdPairConstants
 {
-    SimdPair tFirst;                                 // +0x00  0x0000000140056CD0
-    SimdPair tSecond;                                // +0x20  0x0000000140056CD0
+    SimdPair tFirst;                                 // +0x00  0x0000000140056C90
+    SimdPair tSecond;                                // +0x20  0x0000000140056C90
 };
 
 struct Unit
@@ -995,4 +1025,35 @@ struct UnitEvent
 struct VectorU32
 {
     __m128 v;                                        // +0x00  0x0000000140056C60
+};
+
+struct sub_0000000140043530_Pool
+{
+    char* pFirst;                                    // +0x00  0x0000000140043530
+};
+
+struct sub_0000000140043580_Pool
+{
+    char* pFirst;                                    // +0x00  0x0000000140043580
+};
+
+struct sub_00000001400435D0_Pool
+{
+    char* pFirst;                                    // +0x00  0x00000001400435D0
+};
+
+struct sub_0000000140043620_Pool
+{
+    char* pFirst;                                    // +0x00  0x0000000140043620
+};
+
+struct sub_0000000140043670_Pool
+{
+    char* pFirst;                                    // +0x00  0x0000000140043670
+};
+
+struct sub_00000001400569B0_Span
+{
+    const void* pData;                               // +0x00  0x00000001400569B0
+    int nCount;                                      // +0x08  0x00000001400569B0
 };

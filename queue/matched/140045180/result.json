@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140045180",
+ "target": "sub_0000000140045180",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140045180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {
+  "InitializeSRWLock": "0x00000001415DC548"
+ },
+ "source_sha256": "70102725c1821c4ec51e626aab9b69dc4e50a80afa9baeca3e7802e01b1ecff6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 06:58:07",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:11:42"
+}
