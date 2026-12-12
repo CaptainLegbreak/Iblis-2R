@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 18:53:41",
+  "released": "2026-12-11 18:55:29",
+  "reason": "3952 B, 134 calls mostly to unnamed D2R callees; not reached this round",
+  "compiles": 1,
+  "distance": 4949,
+  "last_problem": "NPC_HandleDialogMessage: ours is 3 bytes, the original is 3952",
+  "best": true
+ }
+]
