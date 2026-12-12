@@ -212,6 +212,13 @@ game code, operators, EnTT) still hold.
   parameter is passed as the plain address (0x141337F50, 0x1413AC750).
 - A parameter's home slot reused as an int local whose address is passed, with the whole 64-bit register spilled
   first: the parameter is an 8-byte struct passed by value and the function writes a member of it (0x141328730).
+- A throw written out as `_CxxThrowException` loses the /GS cookie when the function itself is `[[noreturn]]`; leave
+  the function unmarked (the call is already `__declspec(noreturn)`) and the cookie comes back (0x141452850).
+- Zero stores followed by a re-read of the same flags, each store using a fresh `xor eax,eax`: the source zeroed
+  members with `memset` (declare it and `#pragma intrinsic(memset)`) rather than assignments (0x1413E5BD0).
+- A store that must stay before the next load (zeroing a moved-from member): give the member struct a user-defined
+  move `operator=`, and its owner a user `operator=`, rather than assigning fields (0x14134B6E0).
+- Four `movups` loads before four stores: the source copied through a local temporary (0x140FA7060).
 - Try ideas with `match.py <VA> --scratch`: the same compile and comparison, not logged as an attempt.
 
 ## Asserts
