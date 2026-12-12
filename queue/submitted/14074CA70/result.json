@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014074CA70",
+ "target": "Strc_14074CA70::Get",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014074CA70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "672ab066fe06eca274a92cb0626c656ea3c7c766409e0ecdd49a30d59c9a84c7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:53:20",
+ "contributor": "claude",
+ "chat": "2r-lym7",
+ "attempts": 1,
+ "history": []
+}
