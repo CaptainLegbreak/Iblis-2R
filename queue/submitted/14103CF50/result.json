@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014103CF50",
+ "target": "sub_000000014103CF50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ratio_14103CF50::Ratio_14103CF50"
+ ],
+ "functions_verified": [
+  "0x000000014103CF50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "17b376c79ae4af0446c83d1c6404a1e1ccf988d290c616911ac8dc57bf906aad",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:29:04",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": []
+}
