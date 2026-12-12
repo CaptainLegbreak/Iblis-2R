@@ -1,0 +1,1 @@
+Dynamic initializer `g = sqrt(200)` compiled as `movss xmm0,[c]; movaps xmm1,xmm0; sqrtss xmm1,xmm0` with no errno path: `sqrtf` gives the ucomiss/call fallback; `_mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(200.0f)))` with __m128 declared intrin_type matches (likely DirectXMath or an inline SSE helper).
