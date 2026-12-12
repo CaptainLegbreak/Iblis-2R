@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:56:05",
+  "released": "2026-12-12 06:58:23",
+  "reason": "strided 4-byte fill uses movd (SSE integer domain); int/float/struct forms give mov or movss; see NOTES",
+  "compiles": 8,
+  "distance": null,
+  "last_problem": "sub_00000001400130D0: ours ends after 32 bytes, but the original continues (next byte c3)"
+ }
+]
