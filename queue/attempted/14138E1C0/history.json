@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:02:09",
+  "released": "2026-12-12 22:04:09",
+  "reason": "frame: original saves an unused rbx in its home slot and keeps this+0x10 in rdi (50 bytes); an empty destructor of three members with dtor 0x14131F210 gives push rbx (41 bytes); tried members direct and in an inner struct; likely LTCG leftover",
+  "compiles": 2,
+  "distance": 1009,
+  "last_problem": "Owner_14138E1C0::~Owner_14138E1C0: ours is 41 bytes, the original is 50",
+  "best": true
+ }
+]
