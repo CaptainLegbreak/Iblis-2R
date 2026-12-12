@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:45:50",
+  "released": "2026-12-12 23:49:08",
+  "reason": "CRT float classify helper in the size-built CRT range",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000141598D20: ours ends after 3 bytes, but the original continues (next byte 02)"
+ }
+]
