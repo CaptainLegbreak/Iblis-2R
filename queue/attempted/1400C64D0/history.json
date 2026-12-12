@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "PALSHIFT_AllocPalShiftEntries: ours is 441 bytes, the original is 434",
   "best": true
+ },
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:26:10",
+  "released": "2026-12-12 06:32:58",
+  "reason": "only the table lea is scheduled before the register saves (into rax; original after movzx edi,cl into rcx). Also tried g+n, n[g], byte-offset cast, u64 index local, accessor returning pDataTables. Likely LTCG scheduling",
+  "compiles": 7,
+  "distance": 1007,
+  "last_problem": "PALSHIFT_AllocPalShiftEntries: ours is 441 bytes, the original is 434"
  }
 ]
