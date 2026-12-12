@@ -238,13 +238,23 @@ def declarations(src_path):
 
 # ---------------------------------------------------------------- the registry
 
+_NAMES = {}
+
+
 def names_csv():
-    out = {}
+    """names.csv by address; read once per change of the file (report() checks every verified unit with it)."""
     p = os.path.join(ROOT, 'names.csv')
-    if os.path.exists(p):
+    try:
+        st = os.stat(p)
+    except OSError:
+        return {}
+    key = (st.st_mtime_ns, st.st_size)
+    if _NAMES.get('key') != key:
+        out = {}
         for r in csv.DictReader(open(p)):
             out[va_key(r['address'])] = r
-    return out
+        _NAMES.update(key=key, rows=out)
+    return _NAMES['rows']
 
 
 def build():
@@ -302,6 +312,21 @@ def members():
 
 # ---------------------------------------------------------------- checking
 
+_OWNERS = [None, None]
+
+
+def _owners(reg):
+    """Addresses by established name (a free function by its name, a member by Class::Name), kept for the same
+    registry object: report() checks every verified unit against one registry."""
+    if _OWNERS[0] is not reg:
+        owners = collections.defaultdict(set)
+        for table in ('functions', 'data'):
+            for va, e in reg.get(table, {}).items():
+                owners[e['name']].add(va)
+        _OWNERS[:] = [reg, owners]
+    return _OWNERS[1]
+
+
 def check(src_path, target_va=None, reg=None, probed=None):
     """Problems (strings) that keep a candidate from joining the verified tree. probed: headers.probe() output."""
     reg = reg or registry()
@@ -309,10 +334,7 @@ def check(src_path, target_va=None, reg=None, probed=None):
     problems = []
     rel = os.path.basename(src_path)
     defined_here = {x['va'] for x in declarations(src_path) if x['kind'] == 'def'}
-    owners = collections.defaultdict(set)      # a free function by its name, a member by Class::Name
-    for table in ('functions', 'data'):
-        for va, e in reg.get(table, {}).items():
-            owners[e['name']].add(va)
+    owners = _owners(reg)
     for x in declarations(src_path):
         va, name = x['va'], x['name']
         table = reg['data'] if x['kind'] == 'data' else reg['functions']
