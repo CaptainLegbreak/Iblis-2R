@@ -195,6 +195,24 @@
    "sites": 30,
    "manual": true,
    "evidence": "all 30 call sites set rcx, rdx, r8, r9 and the 7th argument ([rsp+30h]) but never the 5th or 6th ([rsp+20h], [rsp+28h]): LTCG propagated their constants (1.14d passes 0 and -1) into the callee"
+  },
+  "0x0000000140BED370": {
+   "name": "ERRORMANAGER_VisitModule",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "none of its 3 call sites (0x140BED528, 0x140BED68B, 0x140BED718) sets rcx, which still holds a previous call's value"
+  },
+  "0x0000000140BED4C0": {
+   "name": "ERRORMANAGER_EnumModulesLdr",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "its only call site (0x140BED6D9) sets rdx alone; the callee overwrites rcx before reading it"
   }
  }
 }

@@ -131,6 +131,25 @@ def written_in_block(insns, k, p):
 
 # ---------------------------------------------------------------- the matcher's side
 
+# the multi-byte nops MSVC pads with, by length
+_NOPS = {1: '90', 2: '6690', 3: '0f1f00', 4: '0f1f4000', 5: '0f1f440000', 6: '660f1f440000', 7: '0f1f8000000000',
+         8: '0f1f840000000000', 9: '660f1f840000000000', 10: '66660f1f840000000000', 11: '6666660f1f840000000000'}
+
+
+def NOPS_FOR(n):
+    """`n` bytes of padding: the longest nops first."""
+    b = b''
+    while n:
+        k = min(n, 11)
+        b += bytes.fromhex(_NOPS[k])
+        n -= k
+    return b
+
+
+def _is_nop(ins):
+    return ins.mnemonic == 'nop' or (ins.mnemonic == 'xchg' and ins.op_str in ('ax, ax', 'eax, eax'))
+
+
 def strip(obj, fsym, marker_for, drops):
     """A copy of `obj` with our setup of each dropped argument removed from the function `fsym`. `marker_for(sym)` gives
     a callee symbol's address; `drops` is table(). Returns (new obj, [removal records]) or (None, [])."""
@@ -170,21 +189,58 @@ def strip(obj, fsym, marker_for, drops):
                                  removed='%s %s' % (insns[j].mnemonic, insns[j].op_str), bytes=bytes(insns[j].bytes).hex()))
     if not cut:
         return None, []
-    gone = sorted((insns[j].address, insns[j].address + insns[j].size) for j in cut)
-    los = [g[0] for g in gone]
+    gone = set(insns[j].address for j in cut)
+    # alignment padding: a run of nops that ends at a 16-byte-aligned branch target (a loop head) is the compiler's
+    # padding; removing bytes before it moves the target, so the run is re-made to keep it aligned, as the compiler
+    # would have
+    pad = {}
+    for k, ins in enumerate(insns):
+        if ins.address in targets and ins.address % 16 == 0:
+            j = k
+            while j > 0 and _is_nop(insns[j - 1]):
+                j -= 1
+            if j < k:
+                pad[insns[j].address] = [insns[i].address for i in range(j, k)]
+    padded = set(a for run in pad.values() for a in run)
+
+    # lay out again: the new offset of every instruction start
+    pos, at = {}, fsym['value']
+    out = bytearray(data[:fsym['value']])
+    layout = []
+    for ins in insns:
+        pos[ins.address] = at
+        if ins.address in gone:
+            continue
+        if ins.address in pad:
+            n = -at % 16
+            layout.append((None, NOPS_FOR(n)))
+            at += n
+            for a in pad[ins.address]:
+                pos[a] = pos[ins.address]
+            continue
+        if ins.address in padded:
+            continue
+        layout.append((ins, None))
+        at += ins.size
+    pos[end] = at
 
     def new(off):
-        """New offset of old offset `off` (an offset inside a removed range maps to where the range was)."""
-        i = bisect.bisect_right(los, off)
-        shift = 0
-        for lo, hi in gone[:i]:
-            shift += min(hi, off) - lo if off < hi else hi - lo
-        return off - shift
+        """New offset of old offset `off` (an offset inside a removed instruction maps to where it was)."""
+        if off >= end:
+            return off - end + pos[end]
+        if off < fsym['value']:
+            return off
+        i = bisect.bisect_right(starts, off) - 1
+        a = starts[i]
+        if a in gone or a in padded:
+            return pos[a]
+        return pos[a] + (off - a)
+    starts = [ins.address for ins in insns]
 
     # rebuild the bytes, fixing every relative branch inside the section that is not relocated
-    out = bytearray(data[:fsym['value']])
-    for ins in insns:
-        if any(lo <= ins.address < hi for lo, hi in gone):
+    for ins, nops in layout:
+        if ins is None:
+            out += nops
             continue
         b = bytearray(ins.bytes)
         relocated = any(o in rel_at for o in range(ins.address, ins.address + ins.size))
@@ -207,7 +263,7 @@ def strip(obj, fsym, marker_for, drops):
     s2 = o2.sections[sec_i]
     s2['data'] = bytes(out)
     s2['relocs'] = [(new(off) if fsym['value'] <= off < end else off - (end - new(end)) if off >= end else off, idx, kind)
-                    for off, idx, kind in sec['relocs'] if not any(lo <= off < hi for lo, hi in gone)]
+                    for off, idx, kind in sec['relocs'] if not (fsym['value'] <= off < end and starts[bisect.bisect_right(starts, off) - 1] in gone)]
     for s in o2.symbols.values():
         if s['sec'] == fsym['sec'] and s['value'] >= fsym['value']:
             s['value'] = new(s['value'])
