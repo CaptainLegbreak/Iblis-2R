@@ -1,10 +1,9 @@
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned __int64 nSize);
+#pragma intrinsic(memset)
 struct sub_000000014099E940_Value
 {
     int nType;
-    union { unsigned char nByte; int nValue4; };
-    int nValue8;
-    short nValueC;
-    sub_000000014099E940_Value() { nType = 0; nValue4 = 0; nValue8 = 0; nValueC = 0; }
+    unsigned char aData[10];
 };
 class sub_000000014099E940_Owner { public: sub_000000014099E940_Value GetValue(); };
 
@@ -12,7 +11,8 @@ class sub_000000014099E940_Owner { public: sub_000000014099E940_Value GetValue()
 sub_000000014099E940_Value sub_000000014099E940_Owner::GetValue()
 {
     sub_000000014099E940_Value value;
+    memset(value.aData, 0, sizeof(value.aData));
     value.nType = 1;
-    value.nByte = (*(unsigned char**)((char*)this + 0x38))[0x6C];
+    value.aData[0] = (*(unsigned char**)((char*)this + 0x38))[0x6C];
     return value;
 }
