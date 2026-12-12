@@ -9,5 +9,15 @@
   "distance": 1033,
   "last_problem": "ACT2Q1_Callback08_MonsterKilled: ours is 502 bytes, the original is 469",
   "best": true
+ },
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:26:10",
+  "released": "2026-12-12 06:32:09",
+  "reason": "only +0x74..+0x9E (inlined bit set): original loads pBuffer early, nBit in rdx, add rcx,rax then table lea; indexing form gets the early load but table lea first; pointer form gets the lea late but folds the pBuffer load into add rcx,[rdx]. Tried extern table, ptr/ref/RMW/local forms; see NOTES",
+  "compiles": 20,
+  "distance": 1033,
+  "last_problem": "ACT2Q1_Callback08_MonsterKilled: ours is 502 bytes, the original is 469"
  }
 ]
