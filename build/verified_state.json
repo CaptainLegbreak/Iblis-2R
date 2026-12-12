@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-11 19:47:47",
+ "time": "2026-12-12 06:45:15",
  "files": {
   "tools/board.py": "9aff559a7993be7dc6b0b845c40892b1bc28727caa64e846bccb0d3685b457b9",
   "tools/brief.py": "408dcb3f0286917ce62da93234ea88fe1071e95ec16ea3d0b150c5d05285f0f3",
@@ -20,12 +20,12 @@
   "tools/setup.py": "e8735d4690849449133c64917eb705fa16ac88403ee02169b69f41cbcc880422",
   "tools/source_tree.py": "f9cdea4f4004493b08127b4867764eaaf06cdd2be0a3ed27721ad290faf40b30",
   "tools/submit.py": "3466a266e55b2f5b8564e03d462d8ca92ba07c8105a262ff0ac1b6e05487c5fa",
-  "tools/survey.py": "d2534967f3f18f621b5fe8803e6fe27a9dfecd5ab4247d00c39082e6d0c08b7e",
+  "tools/survey.py": "5b2acb96cdc251e804448a5bb777544e7b6548d54ff5abaacf86f08ae1f739fa",
   "tools/verify.py": "930442117ce72011cf4e077e95ceb81da7c4562593782a0ed927f5dceb2a1cc8",
   "tools/workqueue.py": "7bd3c376072ceb499e354a777ca084f02929a47e599e41f5cc650c4bd5aec481",
   "Source/Include/D2Assert.h": "e66dc82ba78135fc2751e51fc229594b09fae0adc083744ba203894447d57712",
   "Source/Include/D2R/Structs.h": "df746633e85f2c91f7b33c2c6b6a1b8af127160301c2b3858644d9d326d6db16",
-  "build/config.json": "a1bc27df49f4ea2f9174a7b0aa8b02a6d4b7e38046e08f6b153c5f7ccac72d1c",
+  "build/config.json": "2b7c47181914d12a06438f2dd4913712ee633a96615a3ad5ea499e16c35a38dd",
   "build/toolchain.sha256": "36ea89f7185017cee44aafbb844327cef98630972034218bd2381b94892f9a19",
   "build/library_functions.json": "9cbdc54ed11df8a156385162ebc4587e389a2ea30fbb8c90e71505b94319f073"
  }
