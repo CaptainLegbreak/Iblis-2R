@@ -1,0 +1,18 @@
+extern unsigned int g_00000001419D4CC8;   // 0x00000001419D4CC8
+extern bool g_0000000141EC1686;   // 0x0000000141EC1686
+struct Pair_141ECE430 { int nA; int nB; };
+extern Pair_141ECE430 g_0000000141ECE430;   // 0x0000000141ECE430
+void sub_00000001400B1C20();   // 0x00000001400B1C20
+
+// 0x00000001400B35D0
+void sub_00000001400B35D0(int nState)
+{
+    g_0000000141EC1686 = nState == 1;
+    if (nState != static_cast<int>((g_00000001419D4CC8 + 0x873D87A3) ^ 0xA6EFB2E7))
+    {
+        g_00000001419D4CC8 = nState != 0 ? 0x1FB22B43 : 0x1FB22B44;
+        sub_00000001400B1C20();
+        g_0000000141ECE430.nA = 0;
+        g_0000000141ECE430.nB = 0;
+    }
+}
