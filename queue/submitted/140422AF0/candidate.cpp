@@ -5,7 +5,7 @@ typedef int int32_t;
 typedef unsigned int uint32_t;
 #include "D2Assert.h"
 
-struct D2GameStrc;
+struct Game;
 struct D2UnitStrc;
 
 struct D2BitBufferStrc
@@ -15,11 +15,11 @@ struct D2BitBufferStrc
 
 struct D2QuestDataStrc
 {
-    int32_t nQuest;                         // 0x00
+    int32_t id;                             // 0x00
     char unk0x04[0x12 - 0x04];
     uint8_t bActive;                        // 0x12
     char unk0x13[0x310 - 0x13];
-    D2QuestDataStrc* pNext;                 // 0x310
+    D2QuestDataStrc* next;                  // 0x310
 };
 
 struct D2QuestControlStrc
@@ -27,10 +27,10 @@ struct D2QuestControlStrc
     D2QuestDataStrc* pFirst;                // 0x00
 };
 
-struct D2GameStrc
+struct Game
 {
     char unk0x00[0x21D8];
-    D2QuestControlStrc* pQuestControl;      // 0x21D8
+    D2QuestControlStrc* quests;      // 0x21D8
 };
 
 struct D2QuestEventStrc
@@ -39,10 +39,11 @@ struct D2QuestEventStrc
     uint8_t unk0x01;                        // 0x01
 };
 
-D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014030DF30
-void sub_0000000140366FF0(D2GameStrc* pGame, D2UnitStrc* pUnit, uint32_t dwCode, D2QuestEventStrc* pEvent);   // 0x0000000140366FF0
-void sub_000000014033F500(D2GameStrc* pGame, const char* szMessage, int nArg2, int nArg3);   // 0x000000014033F500
-extern int32_t g_0000000141D70684;   // 0x0000000141D70684
+D2BitBufferStrc* sub_000000014030DF30(Game* pGame, D2UnitStrc* pUnit);   // 0x000000014030DF30
+// iblis: differs the verified tree names the game struct both Game and D2GameStrc; this unit uses Game (LogQuest's prototype)
+void sub_0000000140366FF0(Game* pGame, D2UnitStrc* pUnit, uint32_t dwCode, D2QuestEventStrc* pEvent);   // 0x0000000140366FF0
+void LogQuest(Game* pGame, const char* szMessage, int nArg2, int nArg3);   // 0x000000014033F500
+extern int32_t questDebug;   // 0x0000000141D70684
 
 inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -62,20 +63,20 @@ inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, i
     return (pQuestFlags->pBuffer[nBit >> 3] & (1 << (nBit & 7))) != 0;
 }
 
-inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
+inline D2QuestDataStrc* QUESTS_GetQuestData(Game* pGame, int nQuest)
 {
-    if (!pGame->pQuestControl)
+    if (!pGame->quests)
         return nullptr;
-    for (D2QuestDataStrc* pQuestData = pGame->pQuestControl->pFirst; pQuestData; pQuestData = pQuestData->pNext)
+    for (D2QuestDataStrc* pQuestData = pGame->quests->pFirst; pQuestData; pQuestData = pQuestData->next)
     {
-        if (pQuestData->nQuest == nQuest)
+        if (pQuestData->id == nQuest)
             return pQuestData;
     }
     return nullptr;
 }
 
 // 0x0000000140422AF0
-void ACT1Q3_SetRewardGranted(D2GameStrc* pGame, D2UnitStrc* pUnit)
+void ACT1Q3_SetRewardGranted(Game* pGame, D2UnitStrc* pUnit)
 {
     D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pGame, pUnit);
 
@@ -93,9 +94,16 @@ void ACT1Q3_SetRewardGranted(D2GameStrc* pGame, D2UnitStrc* pUnit)
         D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pGame, 3);
         D2_ASSERT(pQuestData);
 
-        pQuestData->bActive = 0;
-
-        if (g_0000000141D70684)
-            sub_000000014033F500(pGame, "deactivated tools of trade", 0x1A, 4);
+        // The store sits between the questDebug compare and its branch in the original: written in both arms, the
+        // compiler hoists it there (one store before the if puts it ahead of the compare).
+        if (questDebug)
+        {
+            pQuestData->bActive = 0;
+            LogQuest(pGame, "deactivated tools of trade", 0x1A, 4);
+        }
+        else
+        {
+            pQuestData->bActive = 0;
+        }
     }
 }
