@@ -75,9 +75,31 @@ def _writes(ins, regs):
     return any(x in regs for x in w)
 
 
+def _stack_store(ins, p):
+    """True if `ins` is `mov [rsp+0x20+8*(p-4)], reg/imm`: the plain store of stack argument p (p >= 4)."""
+    if ins.mnemonic != 'mov' or len(ins.operands) != 2 or ins.operands[0].type != x86.X86_OP_MEM:
+        return False
+    m = ins.operands[0].mem
+    return m.base == x86.X86_REG_RSP and m.index == 0 and m.disp == 0x20 + 8 * (p - 4) and \
+        ins.operands[1].type in (x86.X86_OP_REG, x86.X86_OP_IMM)
+
+
 def setups_before(insns, k, p, starts):
-    """Index of the instruction that only sets argument register p for the call at insns[k], or None. Walks back
-    within the basic block: stops at a label (a branch target), a branch or another call."""
+    """Index of the instruction that only sets argument p for the call at insns[k], or None: for p < 4 a write of
+    its register, for p >= 4 a store of the stack argument at [rsp+0x20+8*(p-4)]. Walks back within the basic block:
+    stops at a label (a branch target), a branch or another call."""
+    if p >= 4:
+        j = k - 1
+        while j >= 0 and k - j <= 24:
+            ins = insns[j]
+            if ins.group(capstone.CS_GRP_JUMP) or ins.group(capstone.CS_GRP_CALL) or ins.group(capstone.CS_GRP_RET):
+                return None
+            if _stack_store(ins, p):
+                return j
+            if ins.address in starts:
+                return None
+            j -= 1
+        return None
     regs = ARG_REGS[p]
     j = k - 1
     while j >= 0 and k - j <= 16:
@@ -277,7 +299,7 @@ def scan(write=False, min_sites=20, max_set=0.02):
         json.dump(dict(note='Callees whose parameters LTCG proved unused: their call sites never set these argument '
                             'registers (0-based: 0 = rcx, 1 = rdx, 2 = r8, 3 = r9). Written by tools/ltcg.py --scan '
                             '--write; match.py removes our setup of exactly these. Evidence: sites = call sites '
-                            'decoded, set_counts = sites that set each register before the call.',
+                            'decoded, set_counts = sites that set each register before the call. 4 and up are stack arguments ([rsp+0x20+8*(n-4)]).',
                        callees=out), open(TABLE, 'w'), indent=1)
         print('wrote %s' % os.path.relpath(TABLE, ROOT))
 

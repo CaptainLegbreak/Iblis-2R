@@ -1,5 +1,5 @@
 {
- "note": "Callees whose parameters LTCG proved unused: their call sites never set these argument registers (0-based: 0 = rcx, 1 = rdx, 2 = r8, 3 = r9). Written by tools/ltcg.py --scan --write; match.py removes our setup of exactly these. Evidence: sites = call sites decoded, set_counts = sites that set each register before the call.",
+ "note": "Callees whose parameters LTCG proved unused: their call sites never set these argument registers (0-based: 0 = rcx, 1 = rdx, 2 = r8, 3 = r9, 4 and up = stack arguments at [rsp+0x20+8*(n-4)]). Written by tools/ltcg.py --scan --write; match.py removes our setup of exactly these. Evidence: sites = call sites decoded, set_counts = sites that set each register before the call.",
  "callees": {
   "0x00000001407C0350": {
    "name": "FOG_DisplayHalt",
@@ -185,6 +185,16 @@
    ],
    "manual": true,
    "evidence": "both call sites (0x140BD1CC6, 0x140BD3C66) set only rdx and r9: the key name and flags, constants at every call (1.14d passes \"Internal\" and 0), were propagated into the callee"
+  },
+  "0x000000014032CE10": {
+   "name": "D2GAME_DropItemAtUnit",
+   "dropped": [
+    4,
+    5
+   ],
+   "sites": 30,
+   "manual": true,
+   "evidence": "all 30 call sites set rcx, rdx, r8, r9 and the 7th argument ([rsp+30h]) but never the 5th or 6th ([rsp+20h], [rsp+28h]): LTCG propagated their constants (1.14d passes 0 and -1) into the callee"
   }
  }
 }
