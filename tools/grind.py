@@ -86,14 +86,18 @@ def main():
     ap.add_argument('--chat', required=True)
     ap.add_argument('--release-stuck', action='store_true')
     ap.add_argument('--no-claim', action='store_true', help='do not claim the next batch when nothing is held')
+    ap.add_argument('--codex', action='store_true', help='claim only Iblis-Codex-paired functions (1.14d game code)')
+    ap.add_argument('--list', metavar='FILE', help='claim only VAs listed in FILE (one per line)')
+    ap.add_argument('--module', help='claim only functions of this module (names.csv)')
     a = ap.parse_args()
+    filt = (['--codex'] if a.codex else []) + (['--list', a.list] if a.list else []) + (['--module', a.module] if a.module else [])
     who = settings()['name']
     tools = os.path.dirname(os.path.abspath(__file__))
 
     held = my_claims(a.chat, who)
     if not held and not a.no_claim:
         print('nothing held: claiming the next batch')
-        subprocess.call([sys.executable, '-I', os.path.join(tools, 'claim.py'), '--chat', a.chat])
+        subprocess.call([sys.executable, '-I', os.path.join(tools, 'claim.py'), '--chat', a.chat] + filt)
         held = my_claims(a.chat, who)
         if not held:
             print('NEXT: the queue gave nothing this chat has not already tried: end the session (the work is done '
@@ -109,7 +113,7 @@ def main():
                 r = auto_reason(va)
                 print('releasing %s: %s' % (va, r))
                 subprocess.call([sys.executable, '-I', os.path.join(tools, 'release.py'), va, r, '--chat', a.chat])
-        sys.argv = [sys.argv[0], '--chat', a.chat] + (['--no-claim'] if a.no_claim else [])
+        sys.argv = [sys.argv[0], '--chat', a.chat] + (['--no-claim'] if a.no_claim else []) + filt
         return main()
 
     print('held by %s (batch %s):' % (a.chat, held[0].get('batch', '?')))

@@ -39,6 +39,7 @@ ap.add_argument('--fresh', action='store_true', help='only functions nobody has 
 ap.add_argument('--tried', action='store_true', help='only functions other agents attempted and released')
 ap.add_argument('--rework', metavar='VA', help='claim a verified function to rewrite its source closer to the original '
                 'form; the verified source stays until the new one verifies')
+ap.add_argument('--list', metavar='FILE', help='only VAs listed in FILE, one per line (a fixed work list)')
 ap.add_argument('--mine', action='store_true')
 a = ap.parse_args()
 who = settings()['name']
@@ -89,7 +90,11 @@ def apply():
             die('%s is not open (%s)' % (va, queue_state().get(va, ('?',))[0]))
     else:
         cands = open_functions(dict(module=a.module, file=a.file, name=a.name, named=a.named, max_size=a.max_size,
-                                    min_size=a.min_size, codex=a.codex, fresh=a.fresh, tried=a.tried), chat)[:count]
+                                    min_size=a.min_size, codex=a.codex, fresh=a.fresh, tried=a.tried), chat)
+        if a.list:
+            want = {va_key(l.split()[0]) for l in open(a.list) if l.strip() and not l.startswith('#')}
+            cands = [c for c in cands if c[1] in want]
+        cands = cands[:count]
     batch = '%s-%s' % (chat, time.strftime('%Y%m%d%H%M%S'))
     via = 'rework' if a.rework else 'va' if a.va else 'filter'
     for size, va, row, n in cands:
