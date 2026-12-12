@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:41:35",
+  "released": "2026-12-12 23:44:24",
+  "reason": "register choice: original loads the key's high half into eax and copies it to r8 late; every form tried loads it straight into r8d",
+  "compiles": 21,
+  "distance": null,
+  "last_problem": "Handler_141372760::sub_0000000141372760+0x2a: g_00000001415F6C40 is marked 0x1415f6c40 but the original uses 0xcc8327b6"
+ }
+]
