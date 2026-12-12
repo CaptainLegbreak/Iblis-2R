@@ -1,0 +1,11 @@
+
+## 2r-cl1 (claude), 2026-12-11 17:53:54
+
+LOGMANAGER_OpenDatedLogFile: 2 bytes off. Everything matches (best source) except at +0x9C: the original subtracts
+the daylight hour with `sub r8d,3Ch`, ours emits `add r8d,0FFFFFFC4h` (same length; the opcode's reg field and the
+immediate differ). Findings: the time-zone bias is cached in gnTimeZoneBias (0x141D33450, -1 = unset) by an inlined
+helper (GetTimeZoneInformation, slot named by this source) and passed as the 3rd argument to 0x140BC83C0, which
+returns a 0x28-byte date struct BY VALUE (hidden buffer in rcx), so the copy into *pTime is load-load-load/store x3.
+SStrCopy is inlined as `n = len < size-1 ? len : size-1`. LTCG propagated the constant mode "a" and size 0x104.
+Tried for the sub: `-=`, `= x - 60`, unsigned, long, int64, a const local, `+= -60`, `0 - x`, `* -1`, a bool flag,
+switch, ternaries (bigger), negate-first (reorders), C++17.
