@@ -1,0 +1,19 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014004F770",
+ "target": "sub_000000014004F770",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014004F770"
+ ],
+ "restored": [],
+ "source_sha256": "68f5d0b0ce7e1ea7b72c2298154df24b4cdfc1c062e4e025e9f308d4e4073900",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 14:57:14",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-11 18:24:10"
+}
