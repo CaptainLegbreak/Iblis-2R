@@ -11,6 +11,9 @@ match.py removes our setup of exactly those arguments and compares again, and re
                              its calls; print the callees where a parameter is (nearly) never set
   ltcg.py --scan --write     also write them to build/ltcg_dropped_args.json (owner side; review the list first)
 
+Entries with "manual": true were added by hand from a review of every call site (a constant LTCG propagated into a
+callee with too few sites for the scan); --write keeps them. Each carries its evidence.
+
 Only an instruction whose sole effect is to set that register is removed (lea/mov/xor into it), found by walking back
 from the call inside its basic block, and only when nothing between it and the call reads the register. The removal
 is tried only after a plain compare has failed, so a non-LTCG call site that does set the argument (FOG_DisplayHalt
@@ -266,6 +269,11 @@ def scan(write=False, min_sites=20, max_set=0.02):
                                                                   [p + 1 for p in v['dropped']]))
     print('%d callees with a dropped argument' % len(out))
     if write:
+        # hand-reviewed entries (constants LTCG propagated into a callee with few call sites) are kept
+        if os.path.exists(TABLE):
+            for k, v in json.load(open(TABLE))['callees'].items():
+                if v.get('manual'):
+                    out[k] = v
         json.dump(dict(note='Callees whose parameters LTCG proved unused: their call sites never set these argument '
                             'registers (0-based: 0 = rcx, 1 = rdx, 2 = r8, 3 = r9). Written by tools/ltcg.py --scan '
                             '--write; match.py removes our setup of exactly these. Evidence: sites = call sites '

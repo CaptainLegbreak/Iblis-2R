@@ -169,6 +169,22 @@
     25,
     23
    ]
+  },
+  "0x0000000140BD4180": {
+   "name": "SRegLoadValue",
+   "dropped": [
+    0,
+    2
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    2,
+    0,
+    2
+   ],
+   "manual": true,
+   "evidence": "both call sites (0x140BD1CC6, 0x140BD3C66) set only rdx and r9: the key name and flags, constants at every call (1.14d passes \"Internal\" and 0), were propagated into the callee"
   }
  }
 }
