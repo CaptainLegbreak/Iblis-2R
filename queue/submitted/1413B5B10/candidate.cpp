@@ -1,0 +1,16 @@
+struct IProvider
+{
+    virtual void Slot0();
+    virtual void Get(void* pOut);
+};
+void sub_00000001413C1180();   // 0x00000001413C1180
+extern IProvider* g_0000000141E10668;   // 0x0000000141E10668
+
+// 0x00000001413B5B10
+void* sub_00000001413B5B10(void* pThis, void* pOut)
+{
+    if (!g_0000000141E10668)
+        sub_00000001413C1180();
+    g_0000000141E10668->Get(pOut);
+    return pOut;
+}
