@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 18:17:23",
+  "released": "2026-12-11 18:20:10",
+  "reason": "1173 B; Codex shape right but heavy cross-file inlining; codex_convert draft does not compile yet (undeclared ITEMMODE_RecalcEquipped...); see NOTES.md",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140315AE0\\candidate.cpp(702): error C3861: 'ITEMMODE_RecalcEquippedItemStates': identifier not found"
+ }
+]
