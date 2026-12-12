@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:42:58",
+  "released": "2026-12-12 23:47:27",
+  "reason": "71 vs 73 bytes: original tests the flag as mov eax,[rax+4]; and eax,8; je (ours test byte [rax+4],8 with every form tried: &8, !=0, ==8, >>3&1, masked-int accessor, volatile, C++17) and saves rsi in r8's home slot (+0x18) where ours uses rdx's (+0x10). See notes.",
+  "compiles": 13,
+  "distance": 1001,
+  "last_problem": "sub_0000000140310830: ours is 71 bytes, the original is 73",
+  "best": true
+ }
+]
