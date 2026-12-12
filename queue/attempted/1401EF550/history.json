@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:05:02",
+  "released": "2026-12-12 22:10:16",
+  "reason": "ours equals the original plus one dead 'mov rbx,[rsp+20h]' block before the skip path's epilogue (56 vs 51 bytes); shrink-wrapped rbx and tail jmp match; tried early return, local before/after test, inline helper, free function, C++17",
+  "compiles": 3,
+  "distance": 1005,
+  "last_problem": "Buffer_1401EF550::~Buffer_1401EF550: ours is 56 bytes, the original is 51",
+  "best": true
+ }
+]
