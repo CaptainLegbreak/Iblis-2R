@@ -240,6 +240,12 @@
 "uint8_t bNotIntro;",
 "0x000000014043B600"
 ],
+"id": [
+0,
+4,
+"int id;",
+"0x0000000140411FC0"
+],
 "nState": [
 19,
 1,
@@ -252,11 +258,47 @@
 "uint8_t nStatusFlags;",
 "0x000000014043B600"
 ],
+"next": [
+784,
+8,
+"D2QuestDataStrc* next;",
+"0x0000000140411FC0"
+],
+"objectGuid40": [
+64,
+4,
+"int objectGuid40;",
+"0x0000000140411FC0"
+],
+"objectLoaded": [
+36,
+1,
+"bool objectLoaded;",
+"0x0000000140411FC0"
+],
+"opened": [
+43,
+1,
+"bool opened;",
+"0x0000000140411FC0"
+],
 "pGame": [
 8,
 8,
 "D2GameStrc* pGame;",
 "0x00000001403669E0"
+],
+"pending": [
+44,
+1,
+"bool pending;",
+"0x0000000140411FC0"
+],
+"timerStarted": [
+35,
+1,
+"bool timerStarted;",
+"0x0000000140411FC0"
 ]
 },
 "D2QuestInfoStrc": {
@@ -315,6 +357,174 @@
 8,
 "unsigned long long qwTicks;",
 "0x00000001403669E0"
+]
+},
+"D2Record14005F300Strc": {
+"pField": [
+8,
+8,
+"void* pField;",
+"0x000000014005F300"
+]
+},
+"D2Record140161990Strc": {
+"bFlag": [
+80,
+1,
+"bool bFlag;",
+"0x0000000140161990"
+]
+},
+"D2Record1403C3FE0Strc": {
+"nField": [
+24,
+8,
+"void* nField;",
+"0x00000001403C3FE0"
+]
+},
+"D2Record140620000Strc": {
+"nField": [
+96,
+8,
+"void* nField;",
+"0x0000000140620000"
+]
+},
+"D2Record1407BC900Strc": {
+"nField": [
+16,
+8,
+"void* nField;",
+"0x00000001407BC900"
+]
+},
+"D2Record1407C2240Strc": {
+"nRefCount": [
+8,
+4,
+"long volatile nRefCount;",
+"0x00000001407C2240"
+]
+},
+"D2Record1409B56D0Strc": {
+"nField": [
+56,
+8,
+"void* nField;",
+"0x00000001409B56D0"
+]
+},
+"D2Record140A1D3A0Strc": {
+"nField": [
+8,
+8,
+"void* nField;",
+"0x0000000140A1D3A0"
+]
+},
+"D2Record140A1D3B0Strc": {
+"nField": [
+4,
+4,
+"int nField;",
+"0x0000000140A1D3B0"
+]
+},
+"D2Record140A1D890Strc": {
+"nField": [
+52,
+4,
+"int nField;",
+"0x0000000140A1D890"
+]
+},
+"D2Record140A2ABF0Strc": {
+"nField": [
+72,
+8,
+"void* nField;",
+"0x0000000140A2ABF0"
+]
+},
+"D2Record140A2B510Strc": {
+"nField": [
+8,
+8,
+"void* nField;",
+"0x0000000140A2B510"
+]
+},
+"D2Record140A2D520Strc": {
+"nField": [
+48,
+1,
+"unsigned char nField;",
+"0x0000000140A2D520"
+]
+},
+"D2Record140A431C0Strc": {
+"nField": [
+92,
+4,
+"int nField;",
+"0x0000000140A431C0"
+]
+},
+"D2Record140A4B450Strc": {
+"nField": [
+68,
+1,
+"unsigned char nField;",
+"0x0000000140A4B450"
+]
+},
+"D2Record140AB0570Strc": {
+"nField": [
+24,
+4,
+"int nField;",
+"0x0000000140AB0570"
+]
+},
+"D2Record140AE0FD0Strc": {
+"nField": [
+112,
+4,
+"int nField;",
+"0x0000000140AE0FD0"
+]
+},
+"D2Record140B17760Strc": {
+"nField": [
+8,
+1,
+"char nField;",
+"0x0000000140B17760"
+]
+},
+"D2Record140B23030Strc": {
+"nField": [
+32,
+4,
+"int nField;",
+"0x0000000140B23030"
+]
+},
+"D2Record140C54A50Strc": {
+"nField": [
+32,
+1,
+"unsigned char nField;",
+"0x0000000140C54A50"
+]
+},
+"D2Record140C7DEC0Strc": {
+"nField": [
+104,
+1,
+"unsigned char nField;",
+"0x0000000140C7DEC0"
 ]
 },
 "D2SpritePixelsStrc": {
@@ -444,7 +654,7 @@
 0,
 8,
 "Game* game;",
-"0x000000014038BBD0"
+"0x000000014038B700"
 ],
 "item": [
 16,
@@ -486,7 +696,7 @@
 8,
 8,
 "Unit* unit;",
-"0x000000014038BBD0"
+"0x000000014038B700"
 ],
 "x": [
 40,
@@ -507,6 +717,12 @@
 1,
 "unsigned char difficulty;",
 "0x000000014038B1D0"
+],
+"frame": [
+368,
+4,
+"unsigned int frame;",
+"0x000000014038B700"
 ],
 "mode": [
 12,
@@ -555,6 +771,26 @@
 8,
 "void* lpBaseOfDll;",
 "0x0000000140BED550"
+]
+},
+"ObjectOperation": {
+"game": [
+0,
+8,
+"Game* game;",
+"0x0000000140391320"
+],
+"player": [
+16,
+8,
+"D2UnitStrc* player;",
+"0x0000000140391320"
+],
+"unit": [
+8,
+8,
+"D2UnitStrc* unit;",
+"0x0000000140391320"
 ]
 },
 "Position": {
@@ -710,6 +946,42 @@
 "Quest* next;",
 "0x000000014038B1D0"
 ],
+"objectGuid": [
+40,
+4,
+"int objectGuid;",
+"0x0000000140440530"
+],
+"objectGuid118": [
+280,
+4,
+"int objectGuid118;",
+"0x000000014038B700"
+],
+"objectId70": [
+112,
+4,
+"int objectId70;",
+"0x000000014038F230"
+],
+"objectMode": [
+48,
+4,
+"int objectMode;",
+"0x0000000140440530"
+],
+"objectMode6C": [
+108,
+4,
+"int objectMode6C;",
+"0x000000014038F230"
+],
+"objectScheduled": [
+196,
+1,
+"bool objectScheduled;",
+"0x000000014038B700"
+],
 "pending": [
 48,
 1,
@@ -842,6 +1114,12 @@
 "unsigned char waiting;",
 "0x000000014043AA30"
 ],
+"warpEnabled": [
+166,
+1,
+"bool warpEnabled;",
+"0x0000000140391320"
+],
 "x": [
 48,
 4,
@@ -955,6 +1233,12 @@
 8,
 "RoomData* data;",
 "0x00000001404405E0"
+],
+"level": [
+144,
+8,
+"Level* level;",
+"0x0000000140391320"
 ]
 },
 "RoomData": {
@@ -978,11 +1262,17 @@
 "int classId;",
 "0x0000000140386520"
 ],
+"game": [
+216,
+8,
+"Game* game;",
+"0x00000001403D5AC0"
+],
 "id": [
 8,
 4,
 "int id;",
-"0x000000014038BBD0"
+"0x000000014038B700"
 ],
 "mode": [
 12,

@@ -102,6 +102,27 @@ struct D2QuestArgStrc;
 struct D2QuestDataStrc;
 struct D2QuestInfoStrc;
 struct D2QuestTimerStrc;
+struct D2Record14005F300Strc;
+struct D2Record140161990Strc;
+struct D2Record1403C3FE0Strc;
+struct D2Record140620000Strc;
+struct D2Record1407BC900Strc;
+struct D2Record1407C2240Strc;
+struct D2Record1409B56D0Strc;
+struct D2Record140A1D3A0Strc;
+struct D2Record140A1D3B0Strc;
+struct D2Record140A1D890Strc;
+struct D2Record140A2ABF0Strc;
+struct D2Record140A2B510Strc;
+struct D2Record140A2D520Strc;
+struct D2Record140A431C0Strc;
+struct D2Record140A4B450Strc;
+struct D2Record140AB0570Strc;
+struct D2Record140AE0FD0Strc;
+struct D2Record140B17760Strc;
+struct D2Record140B23030Strc;
+struct D2Record140C54A50Strc;
+struct D2Record140C7DEC0Strc;
 struct D2SpritePixelsStrc;
 struct D2StaticPathStrc;
 struct D2ThreadNameInfoStrc;
@@ -112,6 +133,7 @@ struct Game;
 struct Level;
 struct MODULEENTRY32W;
 struct MODULEINFO;
+struct ObjectOperation;
 struct Position;
 struct Quest;
 struct QuestArgs;
@@ -260,7 +282,8 @@ struct D2QuestArgStrc
 
 struct D2QuestDataStrc
 {
-    char _unk0x00[0x8];
+    int id;                                          // +0x00  0x0000000140411FC0
+    char _unk0x04[0x4];
     D2GameStrc* pGame;                               // +0x08  0x00000001403669E0
     char _unk0x10[0x1];
     uint8_t bNotIntro;                               // +0x11  0x000000014043B600
@@ -268,6 +291,16 @@ struct D2QuestDataStrc
     uint8_t nState;                                  // +0x13  0x000000014043B600
     char _unk0x14[0x8];
     uint8_t nStatusFlags;                            // +0x1C  0x000000014043B600
+    char _unk0x1D[0x6];
+    bool timerStarted;                               // +0x23  0x0000000140411FC0
+    bool objectLoaded;                               // +0x24  0x0000000140411FC0
+    char _unk0x25[0x6];
+    bool opened;                                     // +0x2B  0x0000000140411FC0
+    bool pending;                                    // +0x2C  0x0000000140411FC0
+    char _unk0x2D[0x13];
+    int objectGuid40;                                // +0x40  0x0000000140411FC0
+    char _unk0x44[0x2CC];
+    D2QuestDataStrc* next;                           // +0x310  0x0000000140411FC0
 };
 
 struct D2QuestInfoStrc
@@ -290,6 +323,132 @@ struct D2QuestTimerStrc
     };
     // overlapping member at 0x14: unsigned int dwTimeout; (from 0x00000001403669E0)
     D2QuestTimerStrc* pNext;                         // +0x18  0x00000001403669E0
+};
+
+struct D2Record14005F300Strc
+{
+    char _unk0x00[0x8];
+    void* pField;                                    // +0x08  0x000000014005F300
+};
+
+struct D2Record140161990Strc
+{
+    char _unk0x00[0x50];
+    bool bFlag;                                      // +0x50  0x0000000140161990
+};
+
+struct D2Record1403C3FE0Strc
+{
+    char _unk0x00[0x18];
+    void* nField;                                    // +0x18  0x00000001403C3FE0
+};
+
+struct D2Record140620000Strc
+{
+    char _unk0x00[0x60];
+    void* nField;                                    // +0x60  0x0000000140620000
+};
+
+struct D2Record1407BC900Strc
+{
+    char _unk0x00[0x10];
+    void* nField;                                    // +0x10  0x00000001407BC900
+};
+
+struct D2Record1407C2240Strc
+{
+    char _unk0x00[0x8];
+    long volatile nRefCount;                         // +0x08  0x00000001407C2240
+};
+
+struct D2Record1409B56D0Strc
+{
+    char _unk0x00[0x38];
+    void* nField;                                    // +0x38  0x00000001409B56D0
+};
+
+struct D2Record140A1D3A0Strc
+{
+    char _unk0x00[0x8];
+    void* nField;                                    // +0x08  0x0000000140A1D3A0
+};
+
+struct D2Record140A1D3B0Strc
+{
+    char _unk0x00[0x4];
+    int nField;                                      // +0x04  0x0000000140A1D3B0
+};
+
+struct D2Record140A1D890Strc
+{
+    char _unk0x00[0x34];
+    int nField;                                      // +0x34  0x0000000140A1D890
+};
+
+struct D2Record140A2ABF0Strc
+{
+    char _unk0x00[0x48];
+    void* nField;                                    // +0x48  0x0000000140A2ABF0
+};
+
+struct D2Record140A2B510Strc
+{
+    char _unk0x00[0x8];
+    void* nField;                                    // +0x08  0x0000000140A2B510
+};
+
+struct D2Record140A2D520Strc
+{
+    char _unk0x00[0x30];
+    unsigned char nField;                            // +0x30  0x0000000140A2D520
+};
+
+struct D2Record140A431C0Strc
+{
+    char _unk0x00[0x5C];
+    int nField;                                      // +0x5C  0x0000000140A431C0
+};
+
+struct D2Record140A4B450Strc
+{
+    char _unk0x00[0x44];
+    unsigned char nField;                            // +0x44  0x0000000140A4B450
+};
+
+struct D2Record140AB0570Strc
+{
+    char _unk0x00[0x18];
+    int nField;                                      // +0x18  0x0000000140AB0570
+};
+
+struct D2Record140AE0FD0Strc
+{
+    char _unk0x00[0x70];
+    int nField;                                      // +0x70  0x0000000140AE0FD0
+};
+
+struct D2Record140B17760Strc
+{
+    char _unk0x00[0x8];
+    char nField;                                     // +0x08  0x0000000140B17760
+};
+
+struct D2Record140B23030Strc
+{
+    char _unk0x00[0x20];
+    int nField;                                      // +0x20  0x0000000140B23030
+};
+
+struct D2Record140C54A50Strc
+{
+    char _unk0x00[0x20];
+    unsigned char nField;                            // +0x20  0x0000000140C54A50
+};
+
+struct D2Record140C7DEC0Strc
+{
+    char _unk0x00[0x68];
+    unsigned char nField;                            // +0x68  0x0000000140C7DEC0
 };
 
 struct D2SpritePixelsStrc
@@ -339,8 +498,8 @@ struct D2UnitStrc
 
 struct Event
 {
-    Game* game;                                      // +0x00  0x000000014038BBD0
-    Unit* unit;                                      // +0x08  0x000000014038BBD0
+    Game* game;                                      // +0x00  0x000000014038B700
+    Unit* unit;                                      // +0x08  0x000000014038B700
     union
     {
         Unit* item;                                  // +0x10  0x0000000140424EF0
@@ -364,7 +523,9 @@ struct Game
     int mode;                                        // +0x0C  0x0000000140439E50
     char _unk0x10[0xF4];
     unsigned char difficulty;                        // +0x104  0x000000014038B1D0
-    char _unk0x105[0x20D3];
+    char _unk0x105[0x6B];
+    unsigned int frame;                              // +0x170  0x000000014038B700
+    char _unk0x174[0x2064];
     QuestList* quests;                               // +0x21D8  0x000000014038B1D0
 };
 
@@ -386,6 +547,13 @@ struct MODULEENTRY32W
 struct MODULEINFO
 {
     void* lpBaseOfDll;                               // +0x00  0x0000000140BED550
+};
+
+struct ObjectOperation
+{
+    Game* game;                                      // +0x00  0x0000000140391320
+    D2UnitStrc* unit;                                // +0x08  0x0000000140391320
+    D2UnitStrc* player;                              // +0x10  0x0000000140391320
 };
 
 struct Position
@@ -425,10 +593,15 @@ struct Quest
     unsigned char deferred;                          // +0x23  0x0000000140422580
     char _unk0x24[0x3];
     unsigned char waiting;                           // +0x27  0x000000014043AA30
-    D2ActiveRoomStrc* room;                          // +0x28  0x000000014040FE30
+    union
+    {
+        int objectGuid;                              // +0x28  0x0000000140440530
+        D2ActiveRoomStrc* room;                      // +0x28  0x000000014040FE30
+    };
     // overlapping member at 0x2C: int remaining; (from 0x000000014038F010)
     union
     {
+        int objectMode;                              // +0x30  0x0000000140440530
         unsigned char pending;                       // +0x30  0x0000000140386520
         bool timerStarted;                           // +0x30  0x000000014040FE30
         int x;                                       // +0x30  0x000000014043C1F0
@@ -440,17 +613,22 @@ struct Quest
     int playerIds[32];                               // +0x3C  0x0000000140437E90
     // overlapping member at 0x3E: unsigned char completionPending; (from 0x0000000140386520)
     // overlapping member at 0x50: Position locations[3]; (from 0x00000001404344A0)
+    // overlapping member at 0x6C: int objectMode6C; (from 0x000000014038F230)
+    // overlapping member at 0x70: int objectId70; (from 0x000000014038F230)
     // overlapping member at 0x74: int count; (from 0x000000014038F6E0)
     // overlapping member at 0x78: bool initialized; (from 0x000000014038F810)
     // overlapping member at 0x80: int mode; (from 0x000000014038F810)
     // overlapping member at 0x88: bool saved; (from 0x0000000140428490)
     // overlapping member at 0x98: D2UnitStrc* unit; (from 0x0000000140425BE0)
     // overlapping member at 0xA4: int enabled; (from 0x000000014038BAA0)
+    // overlapping member at 0xA6: bool warpEnabled; (from 0x0000000140391320)
     // overlapping member at 0xA7: unsigned char entering; (from 0x000000014038CF70)
     // overlapping member at 0xA8: unsigned char completed; (from 0x000000014038C310)
     // overlapping member at 0xB8: int phase; (from 0x0000000140422EF0)
     unsigned short playerCount;                      // +0xBC  0x0000000140437E90
-    char _unk0xBE[0xA];
+    char _unk0xBE[0x6];
+    bool objectScheduled;                            // +0xC4  0x000000014038B700
+    char _unk0xC5[0x3];
     int progress;                                    // +0xC8  0x00000001403875A0
     char _unk0xCC[0x5];
     bool useSaved;                                   // +0xD1  0x000000014038BAA0
@@ -463,7 +641,8 @@ struct Quest
     unsigned char updated;                           // +0x100  0x000000014038BB20
     char _unk0x101[0x1];
     bool found;                                      // +0x102  0x000000014038B1D0
-    char _unk0x103[0x19];
+    char _unk0x103[0x15];
+    int objectGuid118;                               // +0x118  0x000000014038B700
     int unitId;                                      // +0x11C  0x000000014038BBD0
     char _unk0x120[0x160];
     void* handler;                                   // +0x280  0x00000001403875A0
@@ -514,6 +693,8 @@ struct Room
 {
     char _unk0x00[0x18];
     RoomData* data;                                  // +0x18  0x00000001404405E0
+    char _unk0x20[0x70];
+    Level* level;                                    // +0x90  0x0000000140391320
 };
 
 struct RoomData
@@ -528,8 +709,10 @@ struct Unit
 {
     int type;                                        // +0x00  0x00000001403533B0
     int classId;                                     // +0x04  0x0000000140386520
-    int id;                                          // +0x08  0x000000014038BBD0
+    int id;                                          // +0x08  0x000000014038B700
     int mode;                                        // +0x0C  0x00000001403533B0
+    char _unk0x10[0xC8];
+    Game* game;                                      // +0xD8  0x00000001403D5AC0
 };
 
 struct UnitEvent
