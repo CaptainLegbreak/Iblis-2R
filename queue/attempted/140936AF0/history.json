@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:23:20",
+  "released": "2026-12-12 23:25:09",
+  "reason": "Equal-count compare of 12-byte entries: the original puts the return-false block right after the count check and loads the right list's entries into r11. Tried early return and if-block forms; 31 bytes still differ.",
+  "compiles": 3,
+  "distance": 31,
+  "last_problem": "Compare_140936AF0::Equal: 31 byte(s) differ, first at +0x8: ours 75 3a 33 c0 45 85 d2 74 / original 74 03 32 c0 c3 33 c0 45",
+  "best": true
+ }
+]
