@@ -43,6 +43,20 @@
 "0x000000014043B600"
 ]
 },
+"D2CelStrc": {
+"nLength": [
+28,
+4,
+"unsigned int nLength;",
+"0x0000000140CA2920"
+],
+"pData": [
+32,
+1,
+"uint8_t pData[1];",
+"0x0000000140CA2920"
+]
+},
 "D2DataTablesSlotStrc": {
 "pDataTables": [
 0,
@@ -303,12 +317,70 @@
 "0x00000001403669E0"
 ]
 },
+"D2SpritePixelsStrc": {
+"bTopDown": [
+52,
+4,
+"int bTopDown;",
+"0x0000000140CA2920"
+],
+"nHeight": [
+8,
+4,
+"int nHeight;",
+"0x0000000140CA2920"
+],
+"nPitch": [
+48,
+4,
+"int nPitch;",
+"0x0000000140CA2920"
+],
+"nWidth": [
+4,
+4,
+"int nWidth;",
+"0x0000000140CA2920"
+],
+"pPixels": [
+40,
+8,
+"uint8_t* pPixels;",
+"0x0000000140CA2920"
+]
+},
 "D2StaticPathStrc": {
 "pRoom": [
 0,
 8,
 "D2ActiveRoomStrc* pRoom;",
 "0x000000014027EBF0"
+]
+},
+"D2ThreadNameInfoStrc": {
+"dwFlags": [
+20,
+4,
+"unsigned long dwFlags;",
+"0x0000000140BE9600"
+],
+"dwThreadID": [
+16,
+4,
+"unsigned long dwThreadID;",
+"0x0000000140BE9600"
+],
+"dwType": [
+0,
+4,
+"unsigned long dwType;",
+"0x0000000140BE9600"
+],
+"szName": [
+8,
+8,
+"const char* szName;",
+"0x0000000140BE9600"
 ]
 },
 "D2UnitStrc": {
@@ -455,6 +527,34 @@
 4,
 "int id;",
 "0x0000000140310270"
+]
+},
+"MODULEENTRY32W": {
+"dwSize": [
+0,
+4,
+"DWORD dwSize;",
+"0x0000000140BED550"
+],
+"modBaseAddr": [
+24,
+8,
+"uint8_t* modBaseAddr;",
+"0x0000000140BED550"
+],
+"szModule": [
+48,
+512,
+"wchar_t szModule[256];",
+"0x0000000140BED550"
+]
+},
+"MODULEINFO": {
+"lpBaseOfDll": [
+0,
+8,
+"void* lpBaseOfDll;",
+"0x0000000140BED550"
 ]
 },
 "Position": {

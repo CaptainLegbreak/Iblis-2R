@@ -84,6 +84,7 @@ struct Context;
 struct Count;
 struct D2ActiveRoomStrc;
 struct D2BitBufferStrc;
+struct D2CelStrc;
 struct D2DataTablesSlotStrc;
 struct D2DataTablesStrc;
 struct D2DrlgLevelStrc;
@@ -101,12 +102,16 @@ struct D2QuestArgStrc;
 struct D2QuestDataStrc;
 struct D2QuestInfoStrc;
 struct D2QuestTimerStrc;
+struct D2SpritePixelsStrc;
 struct D2StaticPathStrc;
+struct D2ThreadNameInfoStrc;
 struct D2TileLibraryHashStrc;
 struct D2UnitStrc;
 struct Event;
 struct Game;
 struct Level;
+struct MODULEENTRY32W;
+struct MODULEINFO;
 struct Position;
 struct Quest;
 struct QuestArgs;
@@ -119,6 +124,7 @@ struct RoomData;
 struct Unit;
 struct UnitEvent;
 
+typedef unsigned long DWORD;
 typedef bool (*QUESTUPDATE)(D2GameStrc* pGame, D2QuestDataStrc* pQuestData);
 typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
@@ -146,6 +152,13 @@ struct D2ActiveRoomStrc
 struct D2BitBufferStrc
 {
     uint8_t* pBuffer;                                // +0x00  0x000000014043B600
+};
+
+struct D2CelStrc
+{
+    char _unk0x00[0x1C];
+    unsigned int nLength;                            // +0x1C  0x0000000140CA2920
+    uint8_t pData[1];                                // +0x20  0x0000000140CA2920
 };
 
 struct D2DataTablesSlotStrc
@@ -279,9 +292,29 @@ struct D2QuestTimerStrc
     D2QuestTimerStrc* pNext;                         // +0x18  0x00000001403669E0
 };
 
+struct D2SpritePixelsStrc
+{
+    char _unk0x00[0x4];
+    int nWidth;                                      // +0x04  0x0000000140CA2920
+    int nHeight;                                     // +0x08  0x0000000140CA2920
+    char _unk0x0C[0x1C];
+    uint8_t* pPixels;                                // +0x28  0x0000000140CA2920
+    int nPitch;                                      // +0x30  0x0000000140CA2920
+    int bTopDown;                                    // +0x34  0x0000000140CA2920
+};
+
 struct D2StaticPathStrc
 {
     D2ActiveRoomStrc* pRoom;                         // +0x00  0x000000014027EBF0
+};
+
+struct D2ThreadNameInfoStrc
+{
+    unsigned long dwType;                            // +0x00  0x0000000140BE9600
+    char _unk0x04[0x4];
+    const char* szName;                              // +0x08  0x0000000140BE9600
+    unsigned long dwThreadID;                        // +0x10  0x0000000140BE9600
+    unsigned long dwFlags;                           // +0x14  0x0000000140BE9600
 };
 
 struct D2UnitStrc
@@ -339,6 +372,20 @@ struct Level
 {
     char _unk0x00[0x1F8];
     int id;                                          // +0x1F8  0x0000000140310270
+};
+
+struct MODULEENTRY32W
+{
+    DWORD dwSize;                                    // +0x00  0x0000000140BED550
+    char _unk0x04[0x14];
+    uint8_t* modBaseAddr;                            // +0x18  0x0000000140BED550
+    char _unk0x20[0x10];
+    wchar_t szModule[256];                           // +0x30  0x0000000140BED550
+};
+
+struct MODULEINFO
+{
+    void* lpBaseOfDll;                               // +0x00  0x0000000140BED550
 };
 
 struct Position
