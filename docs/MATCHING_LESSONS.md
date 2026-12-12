@@ -1190,6 +1190,10 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
   return is `return nullptr;` has no dead block (60 B, with an added `xor eax,eax`), and a real global object whose
   inline destructor becomes the compiler's `??__F` gives the same 63 B. It may only come out of link-time code
   generation (/GL), which the tools do not use (0x1415B10E0).
+- **A virtual call on a global object** (`mov rax,[g]; lea rcx,[g]; jmp [rax+N]`): declare the object by value and call
+  through its address, `(&g_obj)->Free(p)`; `g_obj.Free(p)` is devirtualized and a reference global loads a pointer (0x1415B6610).
+- **A 20-byte key record built on the stack and passed by address with no /GS cookie**: give it an empty inline
+  constructor; the field stores follow source order, so write them in the order the disassembly stores them (0x140FE0580).
 - Vtable-slot forwarders without a REX prefix on the jump (`mov rax,[rcx]; jmp [rax+N]` = `ff 60 NN`, 0x140519EA4):
   an ordinary function compiles to `48 ff 60 NN`. These look like compiler vcall thunks (`&Class::Method` of a virtual
   method), not hand-written functions; left open.
