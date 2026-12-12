@@ -1,0 +1,18 @@
+// 0x00000001402CBFD0  (starter written by tools/brief.py)
+
+// Declare every callee and global with a trailing marker; fix the signatures.
+void sub_0000000140069240();   // 0x0000000140069240
+void sub_00000001402492B0();   // 0x00000001402492B0
+void sub_00000001402BDA20();   // 0x00000001402BDA20
+void sub_00000001407D0100();   // 0x00000001407D0100
+void sub_00000001407D2ED0();   // 0x00000001407D2ED0
+void sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+extern int g_000000014172A3A0;   // 0x000000014172A3A0
+extern int g_000000014198B178;   // 0x000000014198B178
+extern int g_0000000141D0B100;   // 0x0000000141D0B100
+extern int g_0000000141E14C70;   // 0x0000000141E14C70
+
+// 0x00000001402CBFD0
+void SOUNDHDR_LoadSoundTables()
+{
+}
