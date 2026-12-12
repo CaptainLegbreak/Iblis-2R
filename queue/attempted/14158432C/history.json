@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:20:58",
+  "released": "2026-12-12 23:22:40",
+  "reason": "Runtime library parse helper (matches the next 5 chars against two case tables). Ours schedules registers differently and uses movzx; the original uses byte registers and a different loop shape, likely another compiler build.",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_000000014158432C+0x18: g_00000001415EA840 is marked 0x1415ea840 but the original uses 0x17a470a74"
+ }
+]
