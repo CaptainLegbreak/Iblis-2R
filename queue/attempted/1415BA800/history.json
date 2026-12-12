@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-12 07:25:41",
+  "released": "2026-12-12 07:26:59",
+  "reason": "atexit destructor of the critical section that 0x14003F8E0 sets up; ends with DeleteCriticalSection (slot 0x1415DCA58, see the candidate's comment). Same instructions as the original except registers in the list-freeing loop: the original keeps the node in rcx and loads ->pNext into rax (mov rcx,rax at the loop test); every while/for/do form tried keeps the node in rax and loads ->pNext into rcx",
+  "compiles": 9,
+  "distance": null,
+  "last_problem": "sub_00000001415BA800+0x3f: sub_0000000140823C20 is marked 0x140823c20 but the original uses 0x146e6f142"
+ }
+]
