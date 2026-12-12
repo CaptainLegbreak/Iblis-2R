@@ -1,0 +1,4 @@
+
+## 2r-pty9 (claude), 2026-12-12 21:47:18
+
+Both are one virtual call on the object in the global 0x141EBC5B8 (vtable slot 5, +0x28): Slot5(hash, kind, nValue, pFirst, pSecond), with the wrapper's (int, void*, void*) passed through. Ours is 50 bytes, the original 46: the original moves the parameters out first (r8 to [rsp+28h], ecx to r9d) and only then loads the global straight into rcx (mov rcx,[g]; ...; mov rax,[rcx]; call [rax+28h]). MSVC hoists the global load to the top into rax, then mov rcx,rax and mov r10,[rax] (4 bytes more). Tried: plain virtual call, C++17, a local for the object, a reference, an inline getter, an explicit C-style vtable struct, a volatile global, argument locals, varargs method, unsigned value, a forwarding template helper. None moved the load. Possibly LTCG scheduling (the caller of an inlined singleton accessor) that a standalone unit cannot reproduce.
