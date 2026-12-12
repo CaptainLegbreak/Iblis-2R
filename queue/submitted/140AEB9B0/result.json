@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AEB9B0",
+ "target": "sub_0000000140AEB9B0_Writer::WriteSeparated",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_0000000140AEB9B0_AppendChar"
+ ],
+ "functions_verified": [
+  "0x0000000140AEB9B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "89450b0a476788054e766f1c771134e58b0472e6b1afaaa93eabebeafd6d8b43",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:59:27",
+ "contributor": "claude",
+ "chat": "2r-gg31",
+ "attempts": 3,
+ "history": []
+}
