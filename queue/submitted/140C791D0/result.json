@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C791D0",
+ "target": "sub_0000000140C791D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Delegate_140C791D0::Get"
+ ],
+ "functions_verified": [
+  "0x0000000140C791D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "da946de1e335a6e40ae95e89f346cef8d29e9729c1d5a5ecd82d83e083c88df7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:41:47",
+ "contributor": "claude",
+ "chat": "2r-lym7",
+ "attempts": 1,
+ "history": []
+}
