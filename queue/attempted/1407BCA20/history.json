@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 18:14:51",
+  "released": "2026-12-11 18:16:58",
+  "reason": "D2R rewrite: logs a separator, strftime(\"%Y-%m-%d %H:%M:%S\") of the current time, OS name, then CPU vendor via cpuid (Intel/AMD/Unknown) through sub_1407D0360; needs __cpuid declared without intrin.h",
+  "compiles": 1,
+  "distance": 2004,
+  "last_problem": "ERRORMANAGER_LogSystemInfo: ours is 3 bytes, the original is 1007",
+  "best": true
+ }
+]
