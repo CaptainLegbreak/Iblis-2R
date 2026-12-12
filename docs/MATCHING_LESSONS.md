@@ -199,6 +199,13 @@ game code, operators, EnTT) still hold.
 - A tagged word tested in memory and then loaded (`test byte [rcx],1; je ...; mov rcx,[rcx]; and rcx,-2`): a plain
   `(w & 1) ? (T*)(w & ~1) : self` loads once and tests the register. Put a 1-bit `unsigned char` bitfield in a union
   with the word and test that (0x1407C07B0).
+- A frame of 0x30 around a 4-argument tail call means the callee takes a fifth argument the caller passes through
+  from its own fifth parameter: declare it on both, and the jump reuses the slot (0x140807610).
+  A member array of objects with destructors, destroyed by count with `sub rbx,size` in a loop, is the class's
+  empty destructor: mark the element's destructor inside its class (0x14085FB10).
+- `lea rbx,[rcx-20h]` used for both a call and member loads is a member object finding its owner by address
+  (reinterpret_cast of `this` minus the member offset); an override through a second base or a CRTP `static_cast`
+  keeps rcx or adds a null check (0x140A2BD10).
 - Try ideas with `match.py <VA> --scratch`: the same compile and comparison, not logged as an attempt.
 
 ## Asserts
