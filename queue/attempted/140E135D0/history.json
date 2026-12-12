@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:10:59",
+  "released": "2026-12-12 23:14:16",
+  "reason": "memcpy is a call in the original, a tail jump in ours (see NOTES)",
+  "compiles": 1,
+  "distance": 1008,
+  "last_problem": "sub_0000000140E135D0: ours is 57 bytes, the original is 65",
+  "best": true
+ }
+]
