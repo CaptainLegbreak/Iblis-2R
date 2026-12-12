@@ -8,5 +8,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-ij91",
+  "contributor": "Codex",
+  "claimed": "",
+  "released": "2026-12-12 23:52:40",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
  }
 ]

@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140950440",
+ "target": "FunctionImpl_140950440::MoveTo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, SmallFunctionImplBase::SmallFunctionImplBase, Callable_140950440::Callable_140950440, FunctionImpl_140950440::FunctionImpl_140950440"
+ ],
+ "functions_verified": [
+  "0x0000000140950440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "30b58a801b440ae97d4b26f20b8fe839847cd53314fba400c73eeb2d941f3b32",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 07:19:48",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:52:40"
+}

@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407FFFC0",
+ "target": "D2UnkOwner1407FFFC0::sub_00000001407FFFC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2UnkSharedPtr1407FFFC0::D2UnkSharedPtr1407FFFC0"
+ ],
+ "functions_verified": [
+  "0x00000001407FFFC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "8d10196d5d2b9b9c6f706100c396b4a37ceb94e1011f0184a9d0339a9144c559",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 20:07:28",
+ "contributor": "claude",
+ "chat": "2r-5hwn",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:52:40"
+}

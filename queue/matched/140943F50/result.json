@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140943F50",
+ "target": "sub_0000000140943F50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MinFloat"
+ ],
+ "functions_verified": [
+  "0x0000000140943F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "e6951f644e85546ad6e0f78489638d5c27dde5be08e1cad43fb6c956272b09fd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 21:59:37",
+ "contributor": "claude",
+ "chat": "2r-lym7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:52:40"
+}

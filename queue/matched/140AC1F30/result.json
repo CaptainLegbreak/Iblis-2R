@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AC1F30",
+ "target": "sub_0000000140AC1F30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_0000000140AC1F30_String::GetLength, sub_0000000140AC1F30_String::GetArray"
+ ],
+ "functions_verified": [
+  "0x0000000140AC1F30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "1c0cab7914cbdb8583763463641e62e13f956cfd24362cca32659bbe5fec914a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:01:56",
+ "contributor": "claude",
+ "chat": "2r-gg31",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:52:40"
+}

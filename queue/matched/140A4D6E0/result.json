@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A4D6E0",
+ "target": "Recorder_140A4D6E0::Handle",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A4D6E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "da08a2d2fead0d5e2c690037317a6f338a534a0c7413f5c8afe10a07caa381a3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:15:35",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:52:40"
+}

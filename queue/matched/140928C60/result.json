@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140928C60",
+ "target": "sub_0000000140928C60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Clamp_140928C60"
+ ],
+ "functions_verified": [
+  "0x0000000140928C60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "689d31dad13f4c6f7e62a49317fe7cd32bfab71987ac080bcc59170f81373f23",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:14:14",
+ "contributor": "claude",
+ "chat": "2r-lym7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:52:40"
+}

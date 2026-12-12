@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140ADFAB0",
+ "target": "Holder_140ADFAB0::Release",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140ADFAB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "a057c174a8edcc18890fcca303389c0330819663706b099307bcfd4e7891c7ff",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 21:59:35",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:52:40"
+}

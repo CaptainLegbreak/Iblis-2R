@@ -1,0 +1,22 @@
+[
+ {
+  "chat": "2r-ij91",
+  "contributor": "Codex",
+  "claimed": "2026-12-12 15:37:27",
+  "released": "2026-12-12 23:37:36",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ },
+ {
+  "chat": null,
+  "contributor": "Codex",
+  "claimed": "",
+  "released": "2026-12-12 23:52:40",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

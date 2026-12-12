@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014086E530",
+ "target": "Obj_14086E530::GetRange",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Range_14086E530::Range_14086E530"
+ ],
+ "functions_verified": [
+  "0x000000014086E530"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "6eca40b47ed11b888854fa85a042b92d96929d630520d2c2e840d07e268e5b71",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 07:15:16",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:52:40"
+}

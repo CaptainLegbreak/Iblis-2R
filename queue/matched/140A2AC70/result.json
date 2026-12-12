@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A2AC70",
+ "target": "Unk140A2AC70::GetDesc",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A2AC70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "0db7b76f3531c02f1c6b14b59320fab0e899b562f9311d2d738aaa69e276351d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 07:12:35",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:52:40"
+}
