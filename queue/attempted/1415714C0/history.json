@@ -9,5 +9,15 @@
   "distance": 1013,
   "last_problem": "sub_00000001415714C0: ours is 3 bytes, the original is 16",
   "best": true
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:37:18",
+  "released": "2026-12-12 06:38:47",
+  "reason": "runtime memcpy assembly helper (rep string instruction, hand-written prologue); not game code",
+  "compiles": 1,
+  "distance": 1013,
+  "last_problem": "sub_00000001415714C0: ours is 3 bytes, the original is 16"
  }
 ]
