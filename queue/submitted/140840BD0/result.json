@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140840BD0",
+ "target": "sub_0000000140840BD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ToLower_140840BD0"
+ ],
+ "functions_verified": [
+  "0x0000000140840BD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "2d6a7225ec1682b0d05f011efad76bf47a1bd16cfe4ac578487171c50c6ff21e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:42:01",
+ "contributor": "claude",
+ "chat": "2r-hhbb",
+ "attempts": 2,
+ "history": []
+}
