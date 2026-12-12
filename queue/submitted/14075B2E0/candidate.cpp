@@ -1,0 +1,21 @@
+// Deletes owned global objects through their virtual destructors, in order (an atexit teardown).
+struct Deletable_000000014075B2E0
+{
+    virtual ~Deletable_000000014075B2E0();
+};
+
+extern Deletable_000000014075B2E0* g_0000000141DDCEC8;   // 0x0000000141DDCEC8
+extern Deletable_000000014075B2E0* g_0000000141EF8648;   // 0x0000000141EF8648
+// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_000000014075B2E0* g_0000000141DDCED0;   // 0x0000000141DDCED0
+extern Deletable_000000014075B2E0* g_0000000141EF8668;   // 0x0000000141EF8668
+// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+
+// 0x000000014075B2E0
+void sub_000000014075B2E0()
+{
+    delete g_0000000141DDCEC8;
+    delete g_0000000141EF8648;
+    delete g_0000000141DDCED0;
+    delete g_0000000141EF8668;
+}
