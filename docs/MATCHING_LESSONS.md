@@ -1126,3 +1126,22 @@ What came up while matching the loot filter, pets, the advanced stash, Terror Zo
 - A seventh argument the original passes as a byte from a byte register (`mov byte [rsp+0x30],r15b`, 0x140577420):
   `bool` makes the compiler emit `test`/`setne`; declare it `unsigned char`.
 - The `--codex --max-size 400` pool is exhausted as of 2026-12-04 (res-vtvr).
+
+### Small-function families in 95032, matched by template (claude, 2026-12-11)
+About 6,000 of the functions under 96 bytes fall into a few shapes, each one C statement or two. Written from the
+disassembly (none from Iblis-Resurrected), each compared by `match.py`:
+- Static-object initializers: `F(&g_obj, g_data, n); atexit(dtor);` where `F` is often a string assign; also
+  `F(&g_obj); atexit(dtor);` and `g = &x; atexit(dtor);`. 0x14156E12C is `atexit`: declare it under that name.
+- Destructor stubs registered with `atexit` are plain `atexit(sub_X)` with the destructor declared as `void sub_X();`.
+- Global string-buffer destructors {ptr, size, cap with the top bit = not owned}, flag tested with
+  `movabs rax, 0x8000000000000000; test [cap], rax` (0x1415AEB00): match only with the early return and the pointer
+  read before the allocator call:
+  `if (g_cap & 0x8000000000000000ull) return; void* p = g_ptr; GetAllocator()->Free(p);` (Free is vtable slot 4).
+  Written as a guarded block, the allocator call comes first.
+- Open: the sibling family that tests the flag with `cmp qword [cap], 0; jl` (684 functions, e.g. 0x1415AD430). Every
+  form tried (plain or member early return, guarded block, inline member, destructor, inline `Deallocate(p)` helper,
+  C++14 and C++17) gives either the call before the load (45 B) or the right order plus an unreachable
+  `mov rbx,[rsp+20h]` before the shared `add rsp,28h; ret` (63 B, the original is 58 B).
+- Vtable-slot forwarders without a REX prefix on the jump (`mov rax,[rcx]; jmp [rax+N]` = `ff 60 NN`, 0x140519EA4):
+  an ordinary function compiles to `48 ff 60 NN`. These look like compiler vcall thunks (`&Class::Method` of a virtual
+  method), not hand-written functions; left open.
