@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""LTCG's dropped arguments: evidence from the image, and the matcher's tolerance for them.
+
+The retail build was linked with /LTCG. Where a callee never reads one of its parameters, link-time code generation
+removes the setup of that argument at every call site: 7,717 of the 7,723 calls to FOG_DisplayHalt set ecx, r8 and r9
+but never rdx (the message the reporter ignores). A unit compiled on its own still sets it, so its bytes cannot be
+equal. build/ltcg_dropped_args.json lists the callees and parameters proven dropped, with the evidence;
+match.py removes our setup of exactly those arguments and compares again, and records each removal in the result.
+
+  ltcg.py --scan             count, for every direct call target, how often each argument register is set before
+                             its calls; print the callees where a parameter is (nearly) never set
+  ltcg.py --scan --write     also write them to build/ltcg_dropped_args.json (owner side; review the list first)
+
+Only an instruction whose sole effect is to set that register is removed (lea/mov/xor into it), found by walking back
+from the call inside its basic block, and only when nothing between it and the call reads the register. The removal
+is tried only after a plain compare has failed, so a non-LTCG call site that does set the argument (FOG_DisplayHalt
+has 6) still matches as it is.
+"""
+import argparse, bisect, collections, copy, json, os, re, struct, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import *
+import capstone
+from capstone import x86
+
+TABLE = os.path.join(ROOT, 'build', 'ltcg_dropped_args.json')
+ARG_REGS = [
+    {x86.X86_REG_RCX, x86.X86_REG_ECX, x86.X86_REG_CX, x86.X86_REG_CL},
+    {x86.X86_REG_RDX, x86.X86_REG_EDX, x86.X86_REG_DX, x86.X86_REG_DL},
+    {x86.X86_REG_R8, x86.X86_REG_R8D, x86.X86_REG_R8W, x86.X86_REG_R8B},
+    {x86.X86_REG_R9, x86.X86_REG_R9D, x86.X86_REG_R9W, x86.X86_REG_R9B},
+]
+SETUP = ('lea', 'mov', 'xor', 'movzx', 'movsx', 'movsxd', 'or')
+
+
+def _md():
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    md.detail = True
+    return md
+
+
+def table():
+    if not os.path.exists(TABLE):
+        return {}
+    return {int(k, 16): v for k, v in json.load(open(TABLE))['callees'].items()}
+
+
+def _writes_only(ins, regs):
+    """True if `ins` is a plain setup of one of `regs` (its only effect)."""
+    if ins.mnemonic not in SETUP or not ins.operands or ins.operands[0].type != x86.X86_OP_REG:
+        return False
+    if ins.operands[0].reg not in regs:
+        return False
+    if ins.mnemonic in ('xor', 'or'):
+        # xor edx, edx: a zeroing idiom only
+        return len(ins.operands) == 2 and ins.operands[1].type == x86.X86_OP_REG and ins.operands[1].reg == ins.operands[0].reg
+    return True
+
+
+def _reads(ins, regs):
+    try:
+        r, _ = ins.regs_access()
+    except capstone.CsError:
+        return True
+    return any(x in regs for x in r)
+
+
+def _writes(ins, regs):
+    try:
+        _, w = ins.regs_access()
+    except capstone.CsError:
+        return True
+    return any(x in regs for x in w)
+
+
+def setups_before(insns, k, p, starts):
+    """Index of the instruction that only sets argument register p for the call at insns[k], or None. Walks back
+    within the basic block: stops at a label (a branch target), a branch or another call."""
+    regs = ARG_REGS[p]
+    j = k - 1
+    while j >= 0 and k - j <= 16:
+        ins = insns[j]
+        if ins.group(capstone.CS_GRP_JUMP) or ins.group(capstone.CS_GRP_CALL) or ins.group(capstone.CS_GRP_RET):
+            return None
+        if _writes(ins, regs):
+            return j if _writes_only(ins, regs) else None
+        if _reads(ins, regs):
+            return None
+        if ins.address in starts:   # a branch lands here: the register may come from another path
+            return None
+        j -= 1
+    return None
+
+
+def written_in_block(insns, k, p):
+    """True if anything writes argument register p between the previous call/branch and the call at insns[k]."""
+    j = k - 1
+    while j >= 0 and k - j <= 24:
+        ins = insns[j]
+        if ins.group(capstone.CS_GRP_JUMP) or ins.group(capstone.CS_GRP_CALL) or ins.group(capstone.CS_GRP_RET):
+            return False
+        if _writes(ins, ARG_REGS[p]):
+            return True
+        j -= 1
+    return False
+
+
+# ---------------------------------------------------------------- the matcher's side
+
+def strip(obj, fsym, marker_for, drops):
+    """A copy of `obj` with our setup of each dropped argument removed from the function `fsym`. `marker_for(sym)` gives
+    a callee symbol's address; `drops` is table(). Returns (new obj, [removal records]) or (None, [])."""
+    sec_i = fsym['sec'] - 1
+    sec = obj.sections[sec_i]
+    data = sec['data']
+    rel_at = {off: idx for off, idx, kind in sec['relocs'] if kind.startswith('REL32')}
+    md = _md()
+    # the whole section (with /Gy it is this function, its jump tables and nothing else that is code)
+    later = [s['value'] for s in obj.symbols.values() if s['sec'] == fsym['sec'] and s['type'] == 0x20 and s['value'] > fsym['value']]
+    end = min(later) if later else len(data)
+    insns = list(md.disasm(data[fsym['value']:end], fsym['value']))
+    if not insns or insns[-1].address + insns[-1].size != end:
+        return None, []
+    targets = set()
+    for ins in insns:
+        if ins.group(capstone.CS_GRP_JUMP) and ins.operands and ins.operands[0].type == x86.X86_OP_IMM \
+                and (ins.address + ins.size - (ins.imm_offset and 0)) not in rel_at:
+            if not any(o in rel_at for o in range(ins.address, ins.address + ins.size)):
+                targets.add(ins.operands[0].imm)
+    cut, recs = [], []
+    for k, ins in enumerate(insns):
+        if ins.mnemonic != 'call' or ins.size != 5:
+            continue
+        idx = rel_at.get(ins.address + 1)
+        if idx is None:
+            continue
+        callee = marker_for(obj.symbols[idx])
+        if callee not in drops:
+            continue
+        for p in drops[callee]['dropped']:
+            j = setups_before(insns, k, p, targets)
+            if j is not None and j not in cut:
+                cut.append(j)
+                recs.append(dict(at='+%#x' % (insns[j].address - fsym['value']), callee=va_key(callee),
+                                 name=drops[callee].get('name', ''), argument=p + 1,
+                                 removed='%s %s' % (insns[j].mnemonic, insns[j].op_str), bytes=bytes(insns[j].bytes).hex()))
+    if not cut:
+        return None, []
+    gone = sorted((insns[j].address, insns[j].address + insns[j].size) for j in cut)
+    los = [g[0] for g in gone]
+
+    def new(off):
+        """New offset of old offset `off` (an offset inside a removed range maps to where the range was)."""
+        i = bisect.bisect_right(los, off)
+        shift = 0
+        for lo, hi in gone[:i]:
+            shift += min(hi, off) - lo if off < hi else hi - lo
+        return off - shift
+
+    # rebuild the bytes, fixing every relative branch inside the section that is not relocated
+    out = bytearray(data[:fsym['value']])
+    for ins in insns:
+        if any(lo <= ins.address < hi for lo, hi in gone):
+            continue
+        b = bytearray(ins.bytes)
+        relocated = any(o in rel_at for o in range(ins.address, ins.address + ins.size))
+        if not relocated and (ins.group(capstone.CS_GRP_JUMP) or ins.group(capstone.CS_GRP_CALL)) and ins.operands \
+                and ins.operands[0].type == x86.X86_OP_IMM:
+            t = ins.operands[0].imm
+            nd = new(t) - (new(ins.address) + ins.size)
+            n = ins.imm_size if ins.imm_size else (1 if ins.size == 2 else 4)
+            if n == 1:
+                if not -128 <= nd < 128:
+                    return None, []
+                b[-1] = nd & 0xFF
+            else:
+                b[-4:] = struct.pack('<i', nd)
+        out += b
+    out += data[end:]
+    o2 = copy.copy(obj)
+    o2.sections = [dict(s) for s in obj.sections]
+    o2.symbols = {i: dict(s) for i, s in obj.symbols.items()}
+    s2 = o2.sections[sec_i]
+    s2['data'] = bytes(out)
+    s2['relocs'] = [(new(off) if fsym['value'] <= off < end else off - (end - new(end)) if off >= end else off, idx, kind)
+                    for off, idx, kind in sec['relocs'] if not any(lo <= off < hi for lo, hi in gone)]
+    for s in o2.symbols.values():
+        if s['sec'] == fsym['sec'] and s['value'] >= fsym['value']:
+            s['value'] = new(s['value'])
+    # references from other sections into this one (the .pdata end, scope tables): the addend sits in the field
+    for si, sx in enumerate(o2.sections):
+        if si == sec_i:
+            continue
+        d = bytearray(sx['data'])
+        changed = False
+        for off, idx, kind in sx['relocs']:
+            t = obj.symbols[idx]
+            if t['sec'] != fsym['sec'] or kind not in ('ADDR32NB', 'ADDR64', 'REL32'):
+                continue
+            n = 8 if kind == 'ADDR64' else 4
+            a = struct.unpack_from('<q' if n == 8 else '<i', d, off)[0]
+            na = new(t['value'] + a) - new(t['value'])
+            if na != a:
+                struct.pack_into('<q' if n == 8 else '<i', d, off, na)
+                changed = True
+        if changed:
+            sx['data'] = bytes(d)
+    return o2, recs
+
+
+# ---------------------------------------------------------------- the evidence
+
+def scan(write=False, min_sites=20, max_set=0.02):
+    img = Image(settings()['image'])
+    tx = next(x for x in img.secs if x[0] == '.text')
+    code = img.read(tx[1], tx[2])
+    md = _md()
+    fns = sorted((int(v, 16) - BASE, e['size']) for v, e in functions().items())
+    sites = collections.defaultdict(list)
+    for m in re.finditer(rb'\xe8(....)', code, re.S):
+        a = tx[1] + m.start()
+        t = a + 5 + struct.unpack('<i', m.group(1))[0]
+        if tx[1] <= t < tx[1] + tx[2]:
+            sites[t].append(a)
+    starts = [s for s, _ in fns]
+    out = {}
+    names = functions()
+    for t, calls in sites.items():
+        if len(calls) < min_sites:
+            continue
+        setc = [0, 0, 0, 0]
+        n = 0
+        for a in calls:
+            i = bisect.bisect_right(starts, a) - 1
+            if i < 0 or a >= fns[i][0] + fns[i][1]:
+                continue
+            lo = max(fns[i][0], a - 64)
+            insns = []
+            # decode forward from the function start would be exact; from a-64 can start mid-instruction, so decode
+            # from the function start when it is close, else accept the window
+            st = fns[i][0] if a - fns[i][0] <= 512 else lo
+            for ins in md.disasm(img.read(st, a + 5 - st), BASE + st):
+                insns.append(ins)
+            if not insns or insns[-1].address != BASE + a or insns[-1].mnemonic != 'call':
+                continue
+            n += 1
+            for p in range(4):
+                if written_in_block(insns, len(insns) - 1, p):
+                    setc[p] += 1
+        if n < min_sites:
+            continue
+        dropped = [p for p in range(4) if setc[p] <= max_set * n]
+        # a parameter is only "dropped" if a later one is set at (nearly) every site: otherwise the callee may simply
+        # take fewer arguments, or its callers pass their own arguments through
+        last_set = max([p for p in range(4) if setc[p] >= 0.9 * n] or [-1])
+        dropped = [p for p in dropped if p < last_set]
+        # conservative: never rcx (often `this`, carried in from an earlier block), and every other parameter up to the
+        # last one set must be set at (nearly) every site, so the gap is a hole in a full argument list
+        dropped = [p for p in dropped if p > 0]
+        if any(not (setc[q] >= 0.9 * n) for q in range(last_set + 1) if q not in dropped):
+            dropped = []
+        if dropped:
+            out[va_key(BASE + t)] = dict(name=(names.get(va_key(BASE + t)) or {}).get('name') or '', dropped=dropped,
+                                         sites=n, set_counts=setc)
+    for k, v in sorted(out.items(), key=lambda kv: -kv[1]['sites']):
+        print('%s %-40s sites %5d  set per arg %s  dropped %s' % (k, v['name'][:40], v['sites'], v['set_counts'],
+                                                                  [p + 1 for p in v['dropped']]))
+    print('%d callees with a dropped argument' % len(out))
+    if write:
+        json.dump(dict(note='Callees whose parameters LTCG proved unused: their call sites never set these argument '
+                            'registers (0-based: 0 = rcx, 1 = rdx, 2 = r8, 3 = r9). Written by tools/ltcg.py --scan '
+                            '--write; match.py removes our setup of exactly these. Evidence: sites = call sites '
+                            'decoded, set_counts = sites that set each register before the call.',
+                       callees=out), open(TABLE, 'w'), indent=1)
+        print('wrote %s' % os.path.relpath(TABLE, ROOT))
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--scan', action='store_true')
+    ap.add_argument('--write', action='store_true')
+    ap.add_argument('--min-sites', type=int, default=20)
+    a = ap.parse_args()
+    if a.scan:
+        scan(a.write, a.min_sites)
+    else:
+        ap.print_help()

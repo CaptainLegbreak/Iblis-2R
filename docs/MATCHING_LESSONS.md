@@ -1156,4 +1156,12 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
 - **Other callees too.** SErrReportNamedResourceLeak (0x140BD3C20) calls SRegLoadValue (0x140BD4180) with only `rdx`
   and `r9` set: the key name and the default were dropped. Its error-mode branch is gone too, folded away by
   propagating a constant.
-- Until the pipeline can reproduce LTCG, functions with such calls cannot be EQUAL. Release them with this reason.
+- **The matcher tolerates this now** (owner's call, 2026-12-11): `build/ltcg_dropped_args.json` lists the callees
+  and parameters LTCG proved dropped, with the evidence (`tools/ltcg.py --scan`: a parameter whose register is set
+  at <= 2% of a callee's call sites while every other parameter is set at >= 90%; never rcx; 13 callees so far,
+  FOG_DisplayHalt's message first). When a plain compare fails, `match.py` removes our setup of exactly those
+  arguments (a lone lea/mov/xor into the register, in the call's basic block, nothing reading it in between) and
+  compares again; the result says `LTCG: removed ...` and records it under `ltcg`. Keep writing the full
+  `D2_ASSERT(expr)`: the 6 sites that do set rdx match as they are. QUESTS_CreateTimer 0x1403669E0 is the first.
+- Not covered yet: arguments dropped at a callee with fewer than 20 call sites, constants propagated into a callee
+  (SErrReportNamedResourceLeak's SRegLoadValue), and specialised clones. A true /GL + /LTCG build mode is next.

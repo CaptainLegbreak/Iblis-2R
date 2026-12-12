@@ -1,0 +1,174 @@
+{
+ "note": "Callees whose parameters LTCG proved unused: their call sites never set these argument registers (0-based: 0 = rcx, 1 = rdx, 2 = r8, 3 = r9). Written by tools/ltcg.py --scan --write; match.py removes our setup of exactly these. Evidence: sites = call sites decoded, set_counts = sites that set each register before the call.",
+ "callees": {
+  "0x00000001407C0350": {
+   "name": "FOG_DisplayHalt",
+   "dropped": [
+    1
+   ],
+   "sites": 5178,
+   "set_counts": [
+    5178,
+    6,
+    5178,
+    5166
+   ]
+  },
+  "0x00000001400E28D0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 51,
+   "set_counts": [
+    48,
+    0,
+    49,
+    0
+   ]
+  },
+  "0x00000001407C2350": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 42,
+   "set_counts": [
+    42,
+    0,
+    42,
+    41
+   ]
+  },
+  "0x0000000140183680": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 50,
+   "set_counts": [
+    50,
+    0,
+    50,
+    0
+   ]
+  },
+  "0x000000014035D530": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 22,
+   "set_counts": [
+    21,
+    22,
+    0,
+    22
+   ]
+  },
+  "0x000000014035E2F0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 28,
+   "set_counts": [
+    28,
+    0,
+    28,
+    28
+   ]
+  },
+  "0x0000000140A6C870": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 433,
+   "set_counts": [
+    433,
+    5,
+    422,
+    0
+   ]
+  },
+  "0x0000000140A7C520": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 26,
+   "set_counts": [
+    26,
+    0,
+    26,
+    0
+   ]
+  },
+  "0x00000001409C1430": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 55,
+   "set_counts": [
+    53,
+    0,
+    55,
+    55
+   ]
+  },
+  "0x0000000140AE6800": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 20,
+   "set_counts": [
+    20,
+    20,
+    0,
+    19
+   ]
+  },
+  "0x0000000140F6BC30": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 30,
+   "set_counts": [
+    30,
+    30,
+    0,
+    29
+   ]
+  },
+  "0x000000014114D8B0": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 53,
+   "set_counts": [
+    53,
+    53,
+    0,
+    53
+   ]
+  },
+  "0x0000000141442930": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 25,
+   "set_counts": [
+    24,
+    0,
+    25,
+    23
+   ]
+  }
+ }
+}

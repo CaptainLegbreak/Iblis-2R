@@ -77,7 +77,9 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
 
 - **Retail asserts.** The retail build has no assert file paths, lines or lambdas. Each `D2_ASSERT(expr)` compiles to
   `FOG_GetReturnAddress()`, `FOG_DisplayHalt(6, "", <return address>, 0)` and `exit(-1)`: include
-  `Source/Include/D2Assert.h` and write `D2_ASSERT(expr);` where those calls are. No `#line`.
+  `Source/Include/D2Assert.h` and write `D2_ASSERT(expr);` where those calls are. No `#line`. Most sites have no
+  `lea rdx, ""` (LTCG dropped the unused message argument): `match.py` removes that setup itself and says so
+  (`LTCG: removed ...`, `build/ltcg_dropped_args.json`); keep the full macro.
 - **Link-time code generation.** The retail build was compiled with /GL and linked with /LTCG (3,238 LTCG objects in
   its Rich header). Small functions from *other* files are inlined across files. When the original has no call where
   Codex calls a function, define that callee `inline` in your unit with its real body (and say so in a comment):

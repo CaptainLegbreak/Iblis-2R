@@ -306,10 +306,29 @@ def run(va, src, img, log=True):
     if not tsym:
         return dict(status='REJECTED', problems=['%s is not defined in the object (inlined away? make it non-static)' % target])
     status, problems = 'EQUAL', []
+    ltcg_removed = []
     try:
         c.reference(tsym[0], int(va, 16), 0, 'target')
     except Mismatch as e:
         status, problems = 'DIFF', [str(e)]
+        # LTCG dropped the setup of arguments its callees never read (build/ltcg_dropped_args.json, tools/ltcg.py):
+        # remove exactly those setups from our code and compare again
+        import ltcg
+        drops = ltcg.table()
+        if drops:
+            o2, recs = ltcg.strip(obj, tsym[0], c.marker_for, drops)
+            if o2 is not None:
+                c2 = Comparer(img, o2, defs, refs)
+                try:
+                    c2.reference(o2.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
+                    obj, c, ltcg_removed = o2, c2, recs
+                    funcs = obj.functions()
+                    tsym = [obj.symbols[tsym[0]['idx']]]
+                    status, problems = 'EQUAL', []
+                    c.notes.append('  LTCG: removed %d dropped-argument setup(s): %s' % (len(recs), ', '.join(
+                        '%s %s (arg %d of %s)' % (r['at'], r['removed'], r['argument'], r['name'] or r['callee']) for r in recs)))
+                except Mismatch as e2:
+                    problems.append('with %d LTCG dropped-argument setup(s) removed: %s' % (len(recs), e2))
     # other marked definitions in the file are compared at their own addresses
     for k, v in defs.items():
         if va_key(v) == va:
@@ -353,7 +372,7 @@ def run(va, src, img, log=True):
         c.notes.append('  restored %d D2RLoader-patched range(s): %s' % (len(restored), ', '.join(
             '%s %s (%d B)' % (r['va'], r['kind'], r['length']) for r in restored)))
     res = dict(status=status, va=va, target=target, problems=problems, compared=c.notes, functions_verified=verified,
-               restored=restored,
+               restored=restored, ltcg=ltcg_removed if status == 'EQUAL' else [],
                imports={k: va_key(v) for k, v in sorted(c.import_bindings.items())} if status == 'EQUAL' else {},
                source_sha256=sha256(src), cl=CFG['toolchain']['cl_version_used'], std=unit_standard(src) or 'c++14', time=time.strftime('%Y-%m-%d %H:%M:%S'))
     if log:
