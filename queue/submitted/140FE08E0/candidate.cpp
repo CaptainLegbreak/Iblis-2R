@@ -1,0 +1,28 @@
+// Forwards to 0x140FDEA10 with a descriptor built from the source's three fields and a fixed width of 33.
+struct Source_0000000140FE08E0
+{
+    void* pData;
+    int nFirst;
+    int nSecond;
+};
+
+struct Descriptor_0000000140FE08E0
+{
+    void* pData;
+    int nFirst;
+    int nSecond;
+    int nWidth;
+};
+
+int sub_0000000140FDEA10(void* pTarget, void* pExtra, const Descriptor_0000000140FE08E0* pDescriptor, void* pArg3, void* pArg4);   // 0x0000000140FDEA10
+
+// 0x0000000140FE08E0
+int sub_0000000140FE08E0(const Source_0000000140FE08E0* pSource, void* pTarget, void* pArg3, void* pArg4, void* pExtra)
+{
+    Descriptor_0000000140FE08E0 tDescriptor;
+    tDescriptor.pData = pSource->pData;
+    tDescriptor.nFirst = pSource->nFirst;
+    tDescriptor.nWidth = 33;
+    tDescriptor.nSecond = pSource->nSecond;
+    return sub_0000000140FDEA10(pTarget, pExtra, &tDescriptor, pArg3, pArg4);
+}
