@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:30:55",
+  "released": "2026-12-12 22:35:59",
+  "reason": "third-party video codec DC predictor (looks clang-built: pxor, store schedule); within 1 byte with SSE2 intrinsics; should be middleware",
+  "compiles": 7,
+  "distance": null,
+  "last_problem": "sub_0000000140012F20: ours ends after 57 bytes, but the original continues (next byte c3)"
+ }
+]
