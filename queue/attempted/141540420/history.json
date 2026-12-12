@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:38:00",
+  "released": "2026-12-12 23:38:27",
+  "reason": "C++ EH handler (__CxxFrameHandler3); project flags have no /EH",
+  "compiles": 1,
+  "distance": 1068,
+  "last_problem": "sub_0000000141540420: ours is 3 bytes, the original is 71",
+  "best": true
+ }
+]
