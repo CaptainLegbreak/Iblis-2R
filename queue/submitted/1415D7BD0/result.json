@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415D7BD0",
+ "target": "sub_00000001415D7BD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): VectorDestructorIterator"
+ ],
+ "functions_verified": [
+  "0x00000001415D7BD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "d03fc2f334e52c00750a51da44c52e28e4aaf110c9bd4fa8f90d5d012e84b0ed",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:25:12",
+ "contributor": "claude",
+ "chat": "2r-y25v",
+ "attempts": 1,
+ "history": []
+}
