@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-y25v",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:32:24",
+  "released": "2026-12-12 23:37:46",
+  "reason": "guard form misses the tail jmp to End() once the entry's address is passed; plain form swaps rbx/rdi; see NOTES.md",
+  "compiles": 13,
+  "distance": 14,
+  "last_problem": "Owner_000000014138B0A0::Add: 14 byte(s) differ, first at +0x38: ours ff 50 10 48 8b 5c 24 30 / original 48 8b 5c 24 30 48 83 c4",
+  "best": true
+ }
+]
