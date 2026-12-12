@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "FONT_BuildFontTablePath: ours is 649 bytes, the original is 642",
   "best": true
+ },
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:44:07",
+  "released": "2026-12-12 22:48:05",
+  "reason": "The stored best.cpp is 644 B (637 after LTCG removal), not the 642-byte version the earlier note describes; fetching the allocator first with nAllocSize = nSize, if (!nAllocSize) nAllocSize = 1 makes it 646/639, further off. The register-swap version needs to be rebuilt from that note before more tries.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "FONT_BuildFontTablePath: ours is 644 bytes, the original is 642"
  }
 ]
