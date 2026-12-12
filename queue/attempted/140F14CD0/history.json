@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:32:04",
+  "released": "2026-12-12 23:35:02",
+  "reason": "rcx/rdx kept live across calls to a known leaf (LTCG)",
+  "compiles": 1,
+  "distance": 1018,
+  "last_problem": "sub_0000000140F14CD0: ours is 88 bytes, the original is 70",
+  "best": true
+ }
+]
