@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:27:57",
+  "released": "2026-12-12 23:31:44",
+  "reason": "Stream/text reset, body and layout settled (flags dword at +0x30, pending +0x38/+0x48, owned text +0x40 compared with g_141DEAF58, then buffer +8 and length +0x10 cleared). Closest (best.cpp, 62 vs 69 bytes): a union with a low byte for the 0xF test. The original stores +0x38 from its own zeroed rax, then re-reads the flags dword and does shr 3 / test al,1 before the +0x48 store, as if the +0x38 store may alias the flags. Tried: plain & 0xF, bitfield or-test, volatile flags (reloads both), unsigned int* and void** for +0x38.",
+  "compiles": 10,
+  "distance": null,
+  "last_problem": "sub_0000000141513EC0: ours ends after 62 bytes, but the original continues (next byte 88)"
+ }
+]
