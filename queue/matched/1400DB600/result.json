@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400DB600",
+ "target": "Unk1400DB600::Unk1400DB600",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400DB600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "03482af66e5effa36a84b69d1a872622cb34f05433fabb04f62f6e63c195c5cd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 07:10:21",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57"
+}

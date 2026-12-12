@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014006C9F0",
+ "target": "Outer_14006C9F0::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_14006C9F0::Handle_14006C9F0, Move"
+ ],
+ "functions_verified": [
+  "0x000000014006C9F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "2626c485fcd5e821de5ded109bedbb029d9deacc2f7a4d8f3a291d88cd8524b6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 21:31:11",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57"
+}

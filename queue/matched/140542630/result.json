@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140542630",
+ "target": "HashedString_0000000140542630::HashedString_0000000140542630",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140542630"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "8d4d9b98dbc3af16223e12596c7b14d3df0cbc3202273155324da5511f5cffc3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 21:57:33",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57"
+}

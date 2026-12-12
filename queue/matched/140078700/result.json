@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140078700",
+ "target": "D2UnkRecord140078700::D2UnkRecord140078700",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140078700"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "95983238fc263d456f7a629f556834dc6bca40f5297c37b41d18c8e6cca8667a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 20:12:35",
+ "contributor": "claude",
+ "chat": "2r-5hwn",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57"
+}

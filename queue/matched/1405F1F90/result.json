@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405F1F90",
+ "target": "Text_1405F1F90::Text_1405F1F90",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405F1F90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "6690729dfe7d54c10b2c4713661205353b5a06c5eec00e8e4a50370589f647ee",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:20:56",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57"
+}

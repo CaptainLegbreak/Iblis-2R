@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400DD500",
+ "target": "Type_1400DD500::sub_00000001400DD500",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400DD500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "1b3d54901f469896a242a46b68339747dd6a3f976453ba837f0e5b73d8bd72d9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 06:21:46",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407C1F80",
+ "target": "Exception_1407C1F80::sub_00000001407C1F80",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407C1F80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "4d33ead535e0550dc59196eff769b34e26d7d8fce778c6f4b49a0604536cca59",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 06:07:22",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140577090",
+ "target": "Array_140577090::RemoveSwap",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140577090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "3ce9790d4c671ed95ac8dde56e5c2dd5c81b98d944d7ba0d8055f479d850f362",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 21:41:52",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57"
+}

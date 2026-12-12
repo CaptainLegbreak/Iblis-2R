@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403266C0",
+ "target": "StreamBuffer_00000001403266C0::Bump",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403266C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "3d5e50d73e5d30914cbb684fc768af10ef8bc2bdcc45c8883cda5e1e4df514cb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 21:57:26",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57"
+}

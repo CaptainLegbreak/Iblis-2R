@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140538EB0",
+ "target": "Unk140538EB0::RemoveAt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140538EB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "3a5423b13fd23bf6d56a1950e6623bf5829eda84167b6b819c5d8279fa45dc14",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 07:15:04",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57"
+}

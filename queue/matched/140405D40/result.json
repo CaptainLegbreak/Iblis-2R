@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140405D40",
+ "target": "FunctionImpl_140405D40::CopyTo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, FunctionImplBase::FunctionImplBase, Callable_140405D40::Callable_140405D40, FunctionImpl_140405D40::FunctionImpl_140405D40"
+ ],
+ "functions_verified": [
+  "0x0000000140405D40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "9e7004d19f292997e1bc5f632349aa88195d9aa91000b2171c402db2579f742a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 06:31:23",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57"
+}

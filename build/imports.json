@@ -1,6 +1,8 @@
 {
  "note": "Import slots. The retail D2R.exe's own import table names only a loader module (the protected build resolves its Windows functions at run time; the installed D2R.exe still matches Blizzard's signature), and the slots hold runtime stubs, so no file names the function behind a slot. Names are learned: a verified function that calls __imp_X through an unnamed slot binds X to it (tools/verify.py writes the binding here); from then on that slot matches only X and X only that slot.",
  "named": {
+  "0x00000001415DC0B0": "SetServiceStatus",
+  "0x00000001415DC420": "GetTickCount",
   "0x00000001415DC448": "GetTickCount64",
   "0x00000001415DC470": "IsDebuggerPresent",
   "0x00000001415DC4B0": "CreateToolhelp32Snapshot",
@@ -17,10 +19,14 @@
   "0x00000001415DC878": "LoadLibraryW",
   "0x00000001415DC8A0": "FreeLibrary",
   "0x00000001415DC8B8": "InitializeCriticalSection",
+  "0x00000001415DCA10": "AcquireSRWLockExclusive",
+  "0x00000001415DCA18": "ReleaseSRWLockExclusive",
   "0x00000001415DCA68": "RaiseException",
+  "0x00000001415DCA70": "GetLastError",
   "0x00000001415DCA88": "GetCurrentProcess",
   "0x00000001415DCA90": "GetProcAddress",
-  "0x00000001415DCAC0": "CloseHandle"
+  "0x00000001415DCAC0": "CloseHandle",
+  "0x00000001415DCB18": "WriteFile"
  },
  "slots": [
   "0x00000001415DC000",

@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140648B00",
+ "target": "sub_0000000140648B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_0000000140648B00Color::sub_0000000140648B00Color"
+ ],
+ "functions_verified": [
+  "0x0000000140648B00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "ee3c33a804a75bc6da2316844f76fe83350225eb1c6124df6a620b5fd52053be",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 07:21:24",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57"
+}

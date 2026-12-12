@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407C6430",
+ "target": "sub_00000001407C6430",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, OwnedPair::OwnedPair, PairCapture::PairCapture"
+ ],
+ "functions_verified": [
+  "0x00000001407C6430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "f05358273fc68033daa7241ce3a2fb0cd7cf4dc1a88dec6dd6492de28f49a78c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:34:33",
+ "contributor": "claude",
+ "chat": "2r-lym7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57"
+}
