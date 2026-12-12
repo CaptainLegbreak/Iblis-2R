@@ -186,6 +186,10 @@ game code, operators, EnTT) still hold.
   that copies member by member (0x140B22570).
 - **An array global's dynamic initializer** with a 4-byte element and a ctor: line 919 applies (0x140057680, 16
   elements). Hand loops never give `rdi` the pointer and `rbx` the count.
+- **`add rcx,-0x20` with no null check, then members read through the old `this`** is a virtual override of a
+  function that the derived class's second base declares: MSVC passes that base's address as `this`. Write the
+  derived class with both bases (the first one 0x20 bytes with its vptr) and define the override (0x140A4D6E0 and
+  five siblings).
 - Try ideas with `match.py <VA> --scratch`: the same compile and comparison, not logged as an attempt.
 
 ## Asserts
