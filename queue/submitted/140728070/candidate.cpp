@@ -1,0 +1,14 @@
+struct Owned_140728070
+{
+    virtual ~Owned_140728070();
+};
+
+extern Owned_140728070* g_0000000141DDCD88;   // 0x0000000141DDCD88
+extern void* g_0000000141EF82C0;   // 0x0000000141EF82C0
+
+// 0x0000000140728070
+void sub_0000000140728070()
+{
+    delete g_0000000141DDCD88;
+    delete static_cast<Owned_140728070*>(g_0000000141EF82C0);
+}

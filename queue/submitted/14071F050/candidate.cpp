@@ -1,0 +1,14 @@
+struct Owned_14071F050
+{
+    virtual ~Owned_14071F050();
+};
+
+extern Owned_14071F050* g_0000000141DDCD50;   // 0x0000000141DDCD50
+extern void* g_0000000141EF8230;   // 0x0000000141EF8230
+
+// 0x000000014071F050
+void sub_000000014071F050()
+{
+    delete g_0000000141DDCD50;
+    delete static_cast<Owned_14071F050*>(g_0000000141EF8230);
+}
