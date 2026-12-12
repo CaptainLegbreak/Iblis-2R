@@ -9,5 +9,15 @@
   "distance": 1017,
   "last_problem": "ACT2Q6_Callback08_MonsterKilled: ours is 568 bytes, the original is 543",
   "best": true
+ },
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:26:10",
+  "released": "2026-12-12 06:33:22",
+  "reason": "agree with 2r-cl1: LTCG inter-procedural register allocation keeps the door GUID in r8d across the call to 0x140377260; a per-unit compile needs a callee-saved register (546 vs 543 B after LTCG arg removal). Needs a /GL build mode",
+  "compiles": 2,
+  "distance": 1017,
+  "last_problem": "ACT2Q6_Callback08_MonsterKilled: ours is 560 bytes, the original is 543"
  }
 ]
