@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406AC2D0",
+ "target": "sub_00000001406AC2D0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406AC2D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "01cad4caa4f2b02fa1083abe7dc9893c5648f15c5302a64f87ffe0b19474090e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 15:50:24",
+ "contributor": "Codex",
+ "chat": "2r-ij91",
+ "attempts": 1,
+ "history": []
+}
