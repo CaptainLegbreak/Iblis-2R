@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-12 21:42:25",
+  "released": "2026-12-12 21:45:33",
+  "reason": "sibling of 0x1412ADBE0 (same event post, other constants): same schedule difference, the global sink is hoisted into rax and the vtable read into r10 (50 vs 46 bytes); see 0x1412ADBE0's notes",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "sub_00000001412AF800: ours is 50 bytes, the original is 46",
+  "best": true
+ }
+]
