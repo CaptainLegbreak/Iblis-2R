@@ -6,7 +6,7 @@ struct Pool_1405EDB20
     unsigned int nFree;     // 0x60
 };
 
-void sub_00000001405339A0(Pool_1405EDB20* pPool, unsigned int nHandle);   // 0x00000001405339A0
+void sub_00000001405339A0(void* pPool, int nHandle);   // 0x00000001405339A0
 
 struct Release_1405EDB20
 {
