@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 13:55:28",
+  "released": "2026-12-13 14:00:58",
+  "reason": "Slot table with self-relative int arrays at 0x1C/0x24 and mfence publish. Original keeps &tValues in r11, walks values by pointer and re-reads the states offset per iteration; tried RelativeArray class, pointer walk, Get() per access.",
+  "compiles": 6,
+  "distance": 107,
+  "last_problem": "sub_0000000140B73590: 107 byte(s) differ, first at +0x4: ours 45 33 c9 44 8b 41 0c 48 / original 4c 8d 59 1c 44 8b 41 0c",
+  "best": true
+ }
+]
