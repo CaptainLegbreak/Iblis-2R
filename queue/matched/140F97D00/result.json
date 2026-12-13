@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F97D00",
+ "target": "D2TextureImageSamplerDataStrc::GetTypeName",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F97D00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "bb62f9a7dd1b4fa3bf524958b9d2606637f2033df3b846c039eb45baf51eb67a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 06:44:12",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:05:56"
+}

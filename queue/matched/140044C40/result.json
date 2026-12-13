@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140044C40",
+ "target": "sub_0000000140044C40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_0000000140044C40_LockedList::Init"
+ ],
+ "functions_verified": [
+  "0x0000000140044C40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "60bd61785ce087c582697c83d8a9d7e0453883c0acbb3aef97ad929a160c1e8b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:00:08",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:05:55"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410C9100",
+ "target": "D2RecordStrc::D2RecordStrc",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001410C9100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "a34e328e78ede07fae9dfea565135988b9ca328694a88aba044126564f43d419",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 06:54:45",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:05:56"
+}

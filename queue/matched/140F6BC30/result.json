@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F6BC30",
+ "target": "State_F6BC30::State_F6BC30",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F6BC30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "79153890ca16358ac2d9b79e836c2415cde69e73cf33d10e172e6bba39276b2f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:22:16",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:05:55"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014103F700",
+ "target": "Unk14103F700::Get",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014103F700"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "dbcbca65bcc7fa6fe6fa58145b1695d14e4401aff34336936078ead76da8600d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 07:20:39",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:05:56"
+}
