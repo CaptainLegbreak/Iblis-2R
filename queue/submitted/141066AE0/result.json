@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141066AE0",
+ "target": "Capsule_0000000141066AE0::GetArea",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SphereArea"
+ ],
+ "functions_verified": [
+  "0x0000000141066AE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "5ec49a36c0f5e95b395b934e944d219aa6b879b99d7138f4afb8f48a055716cd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:07:57",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 3,
+ "history": []
+}
