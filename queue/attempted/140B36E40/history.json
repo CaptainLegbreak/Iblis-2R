@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:40:35",
+  "released": "2026-12-13 00:43:25",
+  "reason": "9 bytes: argument setup order for 0x140BC8180 (original mov rdx,rsi before lea rcx,[rdi+0xA10]); scoped lock guard fixes registers; tried member fns, inline AddEntry, locals, casts",
+  "compiles": 10,
+  "distance": 9,
+  "last_problem": "sub_0000000140B36E40: 9 byte(s) differ, first at +0x29: ours 8d 8f 10 0a 00 00 48 8b / original 8b d6 48 8d 8f 10 0a 00",
+  "best": true
+ }
+]
