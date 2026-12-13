@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:59:43",
+  "released": "2026-12-13 08:03:10",
+  "reason": "prologue move order (mov ebx,edx before mov rdi,rcx); see NOTES.md",
+  "compiles": 5,
+  "distance": 14,
+  "last_problem": "sub_0000000140B22FB0: 14 byte(s) differ, first at +0xa: ours 48 8b f9 8b da 48 83 c1 / original 8b da 48 8b f9 48 83 c1",
+  "best": true
+ }
+]
