@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 16:43:06",
+  "released": "2026-12-13 16:47:39",
+  "reason": "Tier check: (unsigned)tier>2 -> 0; tier 2: (v&0x1F00) >= (kind==1?0x800:0xA00) -> 2 else drop to 1; tier 1: >= (kind==1?0x400:0x500) -> 1 else 0; tier 0 -> 0. Retail uses branches (not cmov) for the thresholds and setae into a bool. Tried a switch with fallthrough, explicit if/else per case, and an unrolled while loop over an inline ReachesTier; none get the shape.",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000140C02680: ours ends after 142 bytes, but the original continues (next byte 10)"
+ }
+]
