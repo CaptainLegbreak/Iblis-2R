@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 09:22:14",
+  "released": "2026-12-13 09:24:56",
+  "reason": "6-byte register choice diff: original moves rcx/rdx to r10/r11 and uses rcx as index temp; ours keeps rcx live. Tried 5 source orderings, no change. See NOTES.",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "sub_00000001410353C0: ours is 92 bytes, the original is 98",
+  "best": true
+ }
+]
