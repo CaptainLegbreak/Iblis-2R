@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 10:43:32",
+  "released": "2026-12-13 10:46:26",
+  "reason": "same instructions, different order: retail loads the bucket count early and keeps the search loop unrotated (PGO layout?)",
+  "compiles": 1,
+  "distance": 58,
+  "last_problem": "HashMap_140C0FD50::Find: 58 byte(s) differ, first at +0x22: ours 48 8b d0 48 c1 ea 21 48 / original 49 8b 48 38 48 8b d0 48",
+  "best": true
+ }
+]
