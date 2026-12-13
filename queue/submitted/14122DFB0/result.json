@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014122DFB0",
+ "target": "sub_000000014122DFB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_14122DFB0::Object_14122DFB0, operator new"
+ ],
+ "functions_verified": [
+  "0x000000014122DFB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f1c3a89e8523a9f4b0d44656e2613c73c20870e5923428fe29f3c32ed15b5e69",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:28:45",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 09:43:01",
+   "released": "2026-12-13 09:48:23",
+   "reason": "alloc-and-construct family: null path xor ecx/mov eax,ecx not reproduced (229-function family); see NOTES.md",
+   "compiles": 1,
+   "distance": 1004,
+   "last_problem": "sub_000000014122DFB0: ours is 98 bytes, the original is 102",
+   "best": true
+  }
+ ]
+}
