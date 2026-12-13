@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:09:52",
+  "released": "2026-12-13 07:12:54",
+  "reason": "repeated-message serializer (field 1 loop, then unknown fields tail call): body matches except the prologue; the original pushes rbx/rbp/rdi and keeps only rsi in a home slot, ours saves rbx/rbp to home slots (116 vs 92 bytes with loop padding); extra parameters did not move it",
+  "compiles": 9,
+  "distance": 1024,
+  "last_problem": "sub_00000001413D0260: ours is 116 bytes, the original is 92",
+  "best": true
+ }
+]
