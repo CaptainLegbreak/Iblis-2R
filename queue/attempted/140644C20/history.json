@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-13 08:16:42",
+  "released": "2026-12-13 08:19:18",
+  "reason": "lower_bound find over 64-byte entries: equal up to the end, but the original re-reads *key after the loop (keeps rdx in r11) where ours reuses the loaded key; tried plain loop, inline helper, template with comparator. See NOTES.md",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_0000000140644C20: ours ends after 93 bytes, but the original continues (next byte 8b)"
+ }
+]
