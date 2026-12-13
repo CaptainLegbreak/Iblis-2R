@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 13:11:50",
+  "released": "2026-12-13 13:14:46",
+  "reason": "volatile r8/r9/r10 kept across the call to 1406659D0 (LTCG)",
+  "compiles": 3,
+  "distance": 1015,
+  "last_problem": "sub_0000000140665A00: ours is 122 bytes, the original is 107",
+  "best": true
+ }
+]
