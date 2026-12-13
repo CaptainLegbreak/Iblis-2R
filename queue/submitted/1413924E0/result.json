@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413924E0",
+ "target": "sub_00000001413924E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, CopyBound_1413924E0"
+ ],
+ "functions_verified": [
+  "0x00000001413924E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "634be5f55d3e2d1114996b3d3fc879e9c5a81d52e29b98fc755afd38758bee72",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:53:10",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-y25v",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:23:21",
+   "released": "2026-12-13 00:26:36",
+   "reason": "callee-saved register permutation (rbx/rdi swapped); best form and tries in NOTES.md",
+   "compiles": 2,
+   "distance": 3,
+   "last_problem": "sub_00000001413924E0: 3 byte(s) differ, first at +0x14: ours 59 08 48 8d 05 00 00 00 / original 79 08 48 8d 05 4b 50 38",
+   "best": true
+  }
+ ]
+}
