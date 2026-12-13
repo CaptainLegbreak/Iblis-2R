@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:06:29",
+  "released": "2026-12-13 07:08:31",
+  "reason": "weak/strong pointer-pair copy where the original keeps the destination in r8 and loads ref blocks into rdx (shared zero in r10 when there are two pairs); our generated layout keeps pDest in rdx. Same open question as 0x141383BF0",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\141384220\\candidate.cpp(54): error C2039: 'pObject': is not a member of 'Callable_0000000141384220'"
+ }
+]
