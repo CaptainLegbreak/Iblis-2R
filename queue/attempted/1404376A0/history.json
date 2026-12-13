@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 11:29:57",
+  "released": "2026-12-13 11:32:04",
+  "reason": "logic exact (sibling of 1404229A0: 'bbb ' item, quest 17, table {-1,0,1,2}); retail saves r15 in the local area (sub rsp,0x28, push rsi/rdi) and keeps bDone in r14; ours pushes r14. Same shrink-wrap/regalloc family as 1404229A0",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "sub_00000001404376A0: ours is 327 bytes, the original is 331",
+  "best": true
+ }
+]
