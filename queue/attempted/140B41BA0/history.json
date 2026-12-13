@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:54:39",
+  "released": "2026-12-13 08:00:32",
+  "reason": "same twelve cases, but our compiler splits the switch at 404 and never builds the original's jump table for 404..504",
+  "compiles": 11,
+  "distance": null,
+  "last_problem": "sub_0000000140B41BA0: ours ends after 92 bytes, but the original continues (next byte ff)"
+ }
+]
