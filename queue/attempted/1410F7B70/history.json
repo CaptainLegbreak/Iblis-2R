@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 12:02:07",
+  "released": "2026-12-13 12:10:05",
+  "reason": "tagged value 141224340 zero-init scheduling; same cause as 1410FABE0",
+  "compiles": 153,
+  "distance": 1002,
+  "last_problem": "sub_00000001410F7B70+0x2f: g_00000001417E0FB0 is marked 0x1417e0fb0 but the original uses 0x1a67dd0f6",
+  "best": true
+ }
+]
