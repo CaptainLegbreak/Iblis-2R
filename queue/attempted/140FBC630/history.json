@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 10:14:25",
+  "released": "2026-12-13 10:28:35",
+  "reason": "address-taken 8-byte local with /GS not reproduced; see NOTES.md",
+  "compiles": 13,
+  "distance": 1019,
+  "last_problem": "Curve_140FBC630::sub_0000000140FBC630: ours is 85 bytes, the original is 104",
+  "best": true
+ }
+]
