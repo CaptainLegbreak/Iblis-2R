@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 13:23:58",
+  "released": "2026-12-13 13:28:50",
+  "reason": "redundant -1 index test kept by LTCG, folded by our build",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_00000001407625A0: ours ends after 98 bytes, but the original continues (next byte c2)"
+ }
+]
