@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:06:44",
+  "released": "2026-12-13 00:10:28",
+  "reason": "74 vs 78: the early exit returns through xor ecx,ecx; mov eax,ecx; the null branch has lea edx,[rbx-1]; xor ecx,ecx (ours xor cl,cl first); non-null loads movsx edx before movzx ecx. Closest: inline UNITS_GetMonsterRecord with the null case first. Tried ternaries, int locals, &&, int/bool result variables.",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "sub_0000000140075310: ours is 74 bytes, the original is 78",
+  "best": true
+ }
+]
