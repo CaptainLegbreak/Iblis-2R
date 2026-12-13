@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l5k9",
+  "contributor": "claude-cloud5",
+  "claimed": "2026-12-13 13:55:20",
+  "released": "2026-12-13 13:59:40",
+  "reason": "1 byte long: the original computes the slot into eax before reading pSlots through the saved pool in rdi; ours reads it through rax. Nine variants tried, see NOTES.md",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "sub_0000000140927E10: ours is 111 bytes, the original is 110",
+  "best": true
+ }
+]
