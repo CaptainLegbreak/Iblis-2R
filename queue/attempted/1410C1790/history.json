@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:05:53",
+  "released": "2026-12-13 00:08:13",
+  "reason": "image fill: same body, but the original scales the byte count with lea r8d,[r8*4] (8-byte form) after n0*(h*w) in eax; ours uses shl and multiplies in r8 (72 vs 77)",
+  "compiles": 4,
+  "distance": 1005,
+  "last_problem": "sub_00000001410C1790: ours is 72 bytes, the original is 77",
+  "best": true
+ }
+]
