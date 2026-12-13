@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 11:29:57",
+  "released": "2026-12-13 11:39:56",
+  "reason": "logic exact (text index 3 with state 1, 4 when the player is on the GUID list at 0x1E8 (word count at 0x268), else init-step table at 0x14164DB28 with state 13 needed from step 4). Same NPC-text family register-allocation gap as 1404229A0: retail keeps pQuestData in rbx, pQuestArg in rdi, -1/nGUID in esi; ours rotates rdi/rsi/ebx. Retail also aligns the GUID loop with a nop. Candidate kept in work.",
+  "compiles": 5,
+  "distance": 1004,
+  "last_problem": "sub_0000000140409350: ours is 338 bytes, the original is 342",
+  "best": true
+ }
+]
