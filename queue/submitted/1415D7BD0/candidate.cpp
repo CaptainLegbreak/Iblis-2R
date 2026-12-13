@@ -2,6 +2,7 @@
 // mark): the compiler's vector destructor iterator, inlined, destroys the 4 40-byte elements from last to first
 // with sub_000000014005CBF0.
 void sub_000000014005CBF0(void* pObject);   // 0x000000014005CBF0
+// iblis: differs the vector destructor iterator takes the helper's address as a function of the element pointer, so it is declared on void*
 extern char g_0000000142620F20[160];   // 0x0000000142620F20
 
 // non-original: the compiler's `vector destructor iterator' (??_I), written out so it inlines here as in ??__F
