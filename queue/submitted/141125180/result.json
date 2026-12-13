@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141125180",
+ "target": "sub_0000000141125180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Tail_141125180::CopyFrom"
+ ],
+ "functions_verified": [
+  "0x0000000141125180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2bed3faba5a39a00598a83d581503e97a0d0a69f2dcf82321ee7a416631f6662",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:48:25",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "history": []
+}
