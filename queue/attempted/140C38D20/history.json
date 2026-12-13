@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 10:43:46",
+  "released": "2026-12-13 10:46:09",
+  "reason": "fixed-key hash lookup: logic matches; unrotated loop and early bucket-count load look like PGO layout",
+  "compiles": 2,
+  "distance": 57,
+  "last_problem": "sub_0000000140C38D20: 57 byte(s) differ, first at +0x22: ours 48 8b d0 48 c1 ea 21 48 / original 49 8b 48 38 48 8b d0 48",
+  "best": true
+ }
+]
