@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 12:05:05",
+  "released": "2026-12-13 12:10:11",
+  "reason": "running stats: 105/105, only the average store and minimum load are swapped; see NOTES",
+  "compiles": 5,
+  "distance": 10,
+  "last_problem": "sub_0000000141320FD0: 10 byte(s) differ, first at +0x26: ours 10 52 08 66 0f 2f d0 f2 / original 11 0a f2 0f 10 52 08 66",
+  "best": true
+ }
+]
