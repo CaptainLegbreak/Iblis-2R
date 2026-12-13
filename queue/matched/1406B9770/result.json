@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406B9770",
+ "target": "sub_00000001406B9770",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406B9770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "c870a3fe7e1ef7c3718da7eefab1dbaefa2cc3692c613eac3df6e165092616e7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 20:28:47",
+ "contributor": "Codex",
+ "chat": "2r-ij91",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 06:34:31"
+}

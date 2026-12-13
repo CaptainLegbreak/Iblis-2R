@@ -4979,6 +4979,44 @@
 "0x0000000140E383D0"
 ]
 },
+"CompositePanel": {
+"first": [
+1808,
+8,
+"Member140677510 first;",
+"0x00000001406C7CD0"
+],
+"header": [
+1480,
+8,
+"Member140677510 header;",
+"0x00000001406C7CD0"
+],
+"optional": [
+7568,
+8,
+"Member140677510 optional;",
+"0x00000001406C7CD0"
+],
+"primary": [
+2160,
+8,
+"Member140677510 primary;",
+"0x00000001406C7CD0"
+],
+"second": [
+1984,
+8,
+"Member140677510 second;",
+"0x00000001406C7CD0"
+],
+"secondary": [
+4864,
+8,
+"Member140677510 secondary;",
+"0x00000001406C7CD0"
+]
+},
 "Config_0000000140A0D7E0": {
 "pMode": [
 144,
@@ -5301,6 +5339,44 @@
 1,
 "bool inactive;",
 "0x00000001406C81C0"
+]
+},
+"ControlPanel": {
+"buffer": [
+496,
+16,
+"unsigned char buffer[16];",
+"0x00000001401F1E30"
+],
+"first": [
+512,
+8,
+"Widget* first;",
+"0x00000001401F1E30"
+],
+"fourth": [
+536,
+8,
+"void* fourth;",
+"0x00000001401F1E30"
+],
+"second": [
+520,
+8,
+"Widget* second;",
+"0x00000001401F1E30"
+],
+"source": [
+360,
+8,
+"void* source;",
+"0x00000001401F1E30"
+],
+"third": [
+528,
+8,
+"void* third;",
+"0x00000001401F1E30"
 ]
 },
 "Control_0000000140DE7E50": {
@@ -10093,6 +10169,44 @@
 "0x0000000140A9F6F0"
 ]
 },
+"DelayWidget": {
+"duration": [
+248,
+4,
+"int duration;",
+"0x00000001406C4E20"
+],
+"elapsed": [
+140,
+4,
+"unsigned long elapsed;",
+"0x00000001406C4D20"
+],
+"enabled": [
+144,
+1,
+"bool enabled;",
+"0x00000001406C4D20"
+],
+"running": [
+160,
+1,
+"bool running;",
+"0x00000001406C4D20"
+],
+"start": [
+136,
+4,
+"unsigned long start;",
+"0x00000001406C4D20"
+],
+"timestamp": [
+152,
+8,
+"unsigned long long timestamp;",
+"0x00000001406C4E20"
+]
+},
 "Deletable_00000001412507B0": {
 "pField": [
 24,
@@ -10595,6 +10709,26 @@
 1,
 "volatile bool bStop;",
 "0x0000000140B442D0"
+]
+},
+"DualPanel": {
+"secondBuffer": [
+1576,
+8,
+"char secondBuffer[8];",
+"0x000000014021D2E0"
+],
+"secondEntry": [
+1536,
+8,
+"void* secondEntry;",
+"0x000000014021D2E0"
+],
+"secondSource": [
+1528,
+8,
+"void* secondSource;",
+"0x000000014021D2E0"
 ]
 },
 "DynamicPath": {
@@ -11657,6 +11791,12 @@
 24,
 "Registry registry;",
 "0x000000014066D490"
+],
+"selection": [
+376,
+8,
+"RepeatControl* selection;",
+"0x00000001406B6820"
 ]
 },
 "Forwarder_140ACEB20": {
@@ -11679,6 +11819,20 @@
 8,
 "Entry_14131C5A0* pEntry;",
 "0x000000014131C5A0"
+]
+},
+"FrameBuffer": {
+"alternate": [
+8,
+8,
+"AlternateFrames* alternate;",
+"0x000000014067BE90"
+],
+"primary": [
+0,
+8,
+"PrimaryFrames* primary;",
+"0x000000014067BE90"
 ]
 },
 "FuncImpl": {
@@ -12203,6 +12357,62 @@
 8,
 "_RTL_SRWLOCK tLock;",
 "0x000000014064B570"
+]
+},
+"Hit": {
+"count": [
+4,
+4,
+"int index, count;",
+"0x0000000140678700"
+]
+},
+"HitList": {
+"count": [
+1960,
+8,
+"unsigned long long count;",
+"0x0000000140678700"
+],
+"entries": [
+1952,
+8,
+"HitRegion* entries;",
+"0x0000000140678700"
+]
+},
+"HitRegion": {
+"height": [
+12,
+4,
+"int x, y, width, height;",
+"0x0000000140678700"
+]
+},
+"HoldControl": {
+"active": [
+33,
+1,
+"bool active;",
+"0x00000001401E4180"
+],
+"restart": [
+80,
+1,
+"bool restart;",
+"0x00000001401E4180"
+],
+"running": [
+72,
+1,
+"bool running;",
+"0x00000001401E4180"
+],
+"startTime": [
+64,
+8,
+"__int64 startTime;",
+"0x00000001401E4180"
 ]
 },
 "Holder": {
@@ -13333,6 +13543,20 @@
 4,
 "int nFlag;",
 "0x0000000140F58F20"
+]
+},
+"Label": {
+"length": [
+8,
+8,
+"unsigned long long length;",
+"0x00000001406B9770"
+],
+"text": [
+0,
+8,
+"const char* text;",
+"0x00000001406B9770"
 ]
 },
 "Layout_14095B9F0": {
@@ -15072,11 +15296,29 @@
 ]
 },
 "Obj": {
+"b459": [
+1113,
+1,
+"bool b459;",
+"0x000000014021D2E0"
+],
 "nValue": [
 16,
 4,
 "int nValue;",
 "0x00000001407BC670"
+],
+"p580": [
+1408,
+8,
+"void* p580;",
+"0x000000014021D2E0"
+],
+"p588": [
+1416,
+8,
+"void* p588;",
+"0x000000014021D2E0"
 ],
 "pContext": [
 8,
@@ -15095,6 +15337,12 @@
 8,
 "void* pSecond;",
 "0x00000001407BC670"
+],
+"sub5a8": [
+1448,
+8,
+"char sub5a8[8];",
+"0x000000014021D2E0"
 ],
 "vt": [
 0,
@@ -21651,6 +21899,26 @@
 "0x0000000141395600"
 ]
 },
+"Registry": {
+"current": [
+8,
+8,
+"Widget* current;",
+"0x000000014065D5F0"
+],
+"handle": [
+16,
+8,
+"Widget* handle;",
+"0x000000014065D5F0"
+],
+"notify": [
+0,
+1,
+"bool notify;",
+"0x000000014065D5F0"
+]
+},
 "Registry_083750": {
 "nCount": [
 136,
@@ -21707,6 +21975,26 @@
 8,
 "void** pVtbl;",
 "0x0000000140A2C400"
+]
+},
+"RepeatControl": {
+"interval": [
+2696,
+4,
+"unsigned long interval;",
+"0x00000001406B6820"
+],
+"lastTick": [
+2700,
+4,
+"unsigned long lastTick;",
+"0x00000001406B6820"
+],
+"pending": [
+1401,
+1,
+"bool pending;",
+"0x00000001406B6820"
 ]
 },
 "Request": {
@@ -22517,6 +22805,32 @@
 8,
 "Listener_1406C5B80 tListener;",
 "0x00000001406C5B80"
+]
+},
+"ScrollPanel": {
+"delta": [
+4844,
+4,
+"int delta;",
+"0x000000014068B960"
+],
+"running": [
+4848,
+1,
+"bool running;",
+"0x000000014068B960"
+],
+"step": [
+4816,
+4,
+"int step;",
+"0x000000014068B960"
+],
+"timestamp": [
+4856,
+8,
+"unsigned __int64 timestamp;",
+"0x000000014068B960"
 ]
 },
 "SearchContext": {
@@ -25291,6 +25605,34 @@
 "0x0000000140BD3D70"
 ]
 },
+"TimePoint": {
+"ticks": [
+0,
+8,
+"__int64 ticks;",
+"0x00000001401E4180"
+]
+},
+"TimedPanel": {
+"duration": [
+372,
+4,
+"float delay, duration;",
+"0x0000000140692660"
+],
+"mode": [
+440,
+4,
+"int mode;",
+"0x0000000140691BC0"
+],
+"timestamp": [
+360,
+8,
+"unsigned __int64 timestamp;",
+"0x0000000140691BC0"
+]
+},
 "TimedWidget": {
 "lastTick": [
 140,
@@ -27506,6 +27848,12 @@
 "unsigned long long count;",
 "0x000000014014D730"
 ],
+"enabled": [
+325,
+1,
+"bool enabled;",
+"0x000000014067BF90"
+],
 "handle": [
 352,
 8,
@@ -27547,6 +27895,12 @@
 1,
 "bool state;",
 "0x000000014066EE30"
+],
+"timestamp": [
+328,
+8,
+"unsigned __int64 timestamp;",
+"0x000000014067BF90"
 ],
 "unit": [
 1488,
@@ -29930,6 +30284,12 @@
 "char aBuffer[1];",
 "0x000000014066C040"
 ],
+"frame": [
+144,
+4,
+"int frame;",
+"0x000000014067BE90"
+],
 "pActive": [
 136,
 8,
@@ -29947,6 +30307,18 @@
 8,
 "void* pSource;",
 "0x000000014066C040"
+],
+"rate": [
+320,
+4,
+"float rate;",
+"0x000000014067BE90"
+],
+"timestamp": [
+328,
+8,
+"unsigned __int64 timestamp;",
+"0x000000014067BE90"
 ]
 },
 "sub_00000001406808C0Strc": {
@@ -29996,6 +30368,12 @@
 ]
 },
 "sub_00000001406B9730_Owner": {
+"label": [
+1368,
+16,
+"Label label;",
+"0x00000001406B9770"
+],
 "nCycle": [
 2696,
 4,

@@ -122,6 +122,7 @@ struct Allocator_0000000140A2A010;
 struct Allocator_0000000140A2A1C0;
 struct Allocator_140A29E40;
 struct Allocator_140A2A270;
+struct AlternateFrames;
 struct Arena_140A4B7F0;
 struct Arena_140A4D1B0;
 struct Args_0170F0;
@@ -438,6 +439,7 @@ struct Command_140A4C430;
 struct Command_140A4D110;
 struct Command_140A4DBE0;
 struct Common_140E383D0;
+struct CompositePanel;
 struct Config_0000000140A0D7E0;
 struct Config_1409A0670;
 struct Config_140AE23C0;
@@ -470,6 +472,7 @@ struct Context_140E383D0;
 struct Context_141337F50;
 struct Context_1413AC750;
 struct Control;
+struct ControlPanel;
 struct Control_0000000140DE7E50;
 struct Controller;
 struct Coord_140FA7000;
@@ -837,6 +840,7 @@ struct DefaultAllocator;
 struct Defaults_140A9BC00;
 struct Defaults_140A9DB20;
 struct Defaults_140A9F6F0;
+struct DelayWidget;
 struct Delegate_00000001410EE480;
 struct Delegate_00000001410F9910;
 struct Delegate_000000014111BF70;
@@ -879,6 +883,7 @@ struct Device_140E385D0;
 struct Dispatcher_140D269C0;
 struct Dispatcher_1413562E0;
 struct Downloader_140B442D0;
+struct DualPanel;
 struct DynArray;
 struct DynamicPath;
 struct Effect;
@@ -990,6 +995,7 @@ struct FloatCursor_0000000140FC5950;
 struct FocusState;
 struct Forwarder_140ACEB20;
 struct Found_14131C5A0;
+struct FrameBuffer;
 struct FuncImpl;
 struct Function_141337F50;
 struct Function_1413A3610;
@@ -1041,6 +1047,10 @@ struct HashedString_0000000140542630;
 struct Header_0000000140AE6930;
 struct Header_1409EB1C0;
 struct Heap_14064B570;
+struct Hit;
+struct HitList;
+struct HitRegion;
+struct HoldControl;
 struct Holder;
 struct Holder_0000000140D5E9C0;
 struct Holder_0000000140E14060;
@@ -1154,6 +1164,7 @@ struct Key_140B0E630;
 struct Key_1413729A0;
 struct Key_141372A10;
 struct KindInfo;
+struct Label;
 struct Layout_14095B9F0;
 struct Layout_140A7A9B0;
 struct Layout_140FCFE50;
@@ -1641,6 +1652,7 @@ struct Pools;
 struct Port_140A335B0;
 struct Position;
 struct Position_0000000140B11140;
+struct PrimaryFrames;
 struct Progress_140927860;
 struct ProtoString_1413B9650;
 struct ProtoString_1413B9F40;
@@ -1749,6 +1761,7 @@ struct Registry_1413729A0;
 struct Registry_141372A10;
 struct Renderer_140527F00;
 struct Renderer_140A2C400;
+struct RepeatControl;
 struct Request;
 struct RequestSource;
 struct RequestTarget;
@@ -1802,6 +1815,7 @@ struct Runner;
 struct Scaler_140FDA3E0;
 struct Scene_140527F00;
 struct Screen_1406C5B80;
+struct ScrollPanel;
 struct SearchContext;
 struct Search_1404B1E00;
 struct Seed;
@@ -2049,6 +2063,8 @@ struct Text_1409B6ED0;
 struct Text_140A8F3D0;
 struct Text_140ADEE70;
 struct Text_BD3D70;
+struct TimePoint;
+struct TimedPanel;
 struct TimedWidget;
 struct Timer_14067A890;
 struct Timestamp_1414F8850;
@@ -5781,6 +5797,27 @@ struct Common_140E383D0
     int nValue;                                      // +0x4814  0x0000000140E383D0
 };
 
+struct Member140677510
+{
+    char _unk0x00[0x8];                           // size only, from 0x0000000140677510
+};
+
+struct CompositePanel
+{
+    char _unk0x00[0x5C8];
+    Member140677510 header;                          // +0x5C8  0x00000001406C7CD0
+    char _unk0x5D0[0x140];
+    Member140677510 first;                           // +0x710  0x00000001406C7CD0
+    char _unk0x718[0xA8];
+    Member140677510 second;                          // +0x7C0  0x00000001406C7CD0
+    char _unk0x7C8[0xA8];
+    Member140677510 primary;                         // +0x870  0x00000001406C7CD0
+    char _unk0x878[0xA88];
+    Member140677510 secondary;                       // +0x1300  0x00000001406C7CD0
+    char _unk0x1308[0xA88];
+    Member140677510 optional;                        // +0x1D90  0x00000001406C7CD0
+};
+
 struct Config_0000000140A0D7E0
 {
     char _unk0x00[0x90];
@@ -5984,6 +6021,18 @@ struct Control
 {
     char _unk0x00[0x57A];
     bool inactive;                                   // +0x57A  0x00000001406C81C0
+};
+
+struct ControlPanel
+{
+    char _unk0x00[0x168];
+    void* source;                                    // +0x168  0x00000001401F1E30
+    char _unk0x170[0x80];
+    unsigned char buffer[16];                        // +0x1F0  0x00000001401F1E30
+    Widget* first;                                   // +0x200  0x00000001401F1E30
+    Widget* second;                                  // +0x208  0x00000001401F1E30
+    void* third;                                     // +0x210  0x00000001401F1E30
+    void* fourth;                                    // +0x218  0x00000001401F1E30
 };
 
 struct Control_0000000140DE7E50
@@ -8493,6 +8542,19 @@ struct Defaults_140A9F6F0
     Checker_140A9F6F0* pChecker;                     // +0x30  0x0000000140A9F6F0
 };
 
+struct DelayWidget
+{
+    char _unk0x00[0x88];
+    unsigned long start;                             // +0x88  0x00000001406C4D20
+    unsigned long elapsed;                           // +0x8C  0x00000001406C4D20
+    bool enabled;                                    // +0x90  0x00000001406C4D20
+    char _unk0x91[0x7];
+    unsigned long long timestamp;                    // +0x98  0x00000001406C4E20
+    bool running;                                    // +0xA0  0x00000001406C4D20
+    char _unk0xA1[0x57];
+    int duration;                                    // +0xF8  0x00000001406C4E20
+};
+
 struct Delegate_00000001410EE480
 {
     char _unk0x00[0x8];                           // size only, from 0x00000001410EE480
@@ -8765,6 +8827,15 @@ struct Downloader_140B442D0
 {
     char _unk0x00[0xD8];
     volatile bool bStop;                             // +0xD8  0x0000000140B442D0
+};
+
+struct DualPanel
+{
+    char _unk0x00[0x5F8];
+    void* secondSource;                              // +0x5F8  0x000000014021D2E0
+    void* secondEntry;                               // +0x600  0x000000014021D2E0
+    char _unk0x608[0x20];
+    char secondBuffer[8];                            // +0x628  0x000000014021D2E0
 };
 
 struct DynamicPath
@@ -9350,12 +9421,16 @@ struct FloatCursor_0000000140FC5950
 
 struct Registry
 {
-    char _unk0x00[0x18];                           // size only, from 0x000000014066D490
+    bool notify;                                     // +0x00  0x000000014065D5F0
+    char _unk0x01[0x7];
+    Widget* current;                                 // +0x08  0x000000014065D5F0
+    Widget* handle;                                  // +0x10  0x000000014065D5F0
 };
 
 struct FocusState
 {
-    char _unk0x00[0x180];
+    char _unk0x00[0x178];
+    RepeatControl* selection;                        // +0x178  0x00000001406B6820
     Registry registry;                               // +0x180  0x000000014066D490
     Widget* current;                                 // +0x198  0x000000014066D490
 };
@@ -9370,6 +9445,12 @@ struct Forwarder_140ACEB20
 struct Found_14131C5A0
 {
     Entry_14131C5A0* pEntry;                         // +0x00  0x000000014131C5A0
+};
+
+struct FrameBuffer
+{
+    PrimaryFrames* primary;                          // +0x00  0x000000014067BE90
+    AlternateFrames* alternate;                      // +0x08  0x000000014067BE90
 };
 
 struct FuncImpl
@@ -9687,6 +9768,36 @@ struct Heap_14064B570
 {
     char _unk0x00[0x28];
     _RTL_SRWLOCK tLock;                              // +0x28  0x000000014064B570
+};
+
+struct Hit
+{
+    char _unk0x00[0x4];
+    int index, count;                                // +0x04  0x0000000140678700
+};
+
+struct HitList
+{
+    char _unk0x00[0x7A0];
+    HitRegion* entries;                              // +0x7A0  0x0000000140678700
+    unsigned long long count;                        // +0x7A8  0x0000000140678700
+};
+
+struct HitRegion
+{
+    char _unk0x00[0xC];
+    int x, y, width, height;                         // +0x0C  0x0000000140678700
+};
+
+struct HoldControl
+{
+    char _unk0x00[0x21];
+    bool active;                                     // +0x21  0x00000001401E4180
+    char _unk0x22[0x1E];
+    __int64 startTime;                               // +0x40  0x00000001401E4180
+    bool running;                                    // +0x48  0x00000001401E4180
+    char _unk0x49[0x7];
+    bool restart;                                    // +0x50  0x00000001401E4180
 };
 
 struct Holder
@@ -10366,6 +10477,12 @@ struct KindInfo
     int nFlag;                                       // +0x00  0x0000000140F58F20
 };
 
+struct Label
+{
+    const char* text;                                // +0x00  0x00000001406B9770
+    unsigned long long length;                       // +0x08  0x00000001406B9770
+};
+
 struct Layout_14095B9F0
 {
     char _unk0x00[0x8];
@@ -10720,11 +10837,6 @@ struct Matrix_14104E650
 struct Measure_140F82650
 {
     MeasureOps_140F82650* pOps;                      // +0x00  0x0000000140F82650
-};
-
-struct Member140677510
-{
-    char _unk0x00[0x8];                           // size only, from 0x0000000140677510
 };
 
 struct Member_140161DA0
@@ -11297,6 +11409,13 @@ struct Obj
     char _unk0x14[0x4];
     void* pFirst;                                    // +0x18  0x00000001407BC670
     void* pSecond;                                   // +0x20  0x00000001407BC670
+    char _unk0x28[0x431];
+    bool b459;                                       // +0x459  0x000000014021D2E0
+    char _unk0x45A[0x126];
+    void* p580;                                      // +0x580  0x000000014021D2E0
+    void* p588;                                      // +0x588  0x000000014021D2E0
+    char _unk0x590[0x18];
+    char sub5a8[8];                                  // +0x5A8  0x000000014021D2E0
 };
 
 struct Obj140097E60
@@ -13584,7 +13703,11 @@ struct Widget
     char _unk0x80[0x8];
     Widget* parent;                                  // +0x88  0x000000014066BC50
     int value;                                       // +0x90  0x000000014018A890
-    char _unk0x94[0xCC];
+    char _unk0x94[0xB1];
+    bool enabled;                                    // +0x145  0x000000014067BF90
+    char _unk0x146[0x2];
+    unsigned __int64 timestamp;                      // +0x148  0x000000014067BF90
+    char _unk0x150[0x10];
     void* handle;                                    // +0x160  0x000000014066D490
     Widget* selected;                                // +0x168  0x00000001401F0AB0
     char _unk0x170[0x30];
@@ -14538,6 +14661,15 @@ struct Renderer_140A2C400
     void** pVtbl;                                    // +0x00  0x0000000140A2C400
 };
 
+struct RepeatControl
+{
+    char _unk0x00[0x579];
+    bool pending;                                    // +0x579  0x00000001406B6820
+    char _unk0x57A[0x50E];
+    unsigned long interval;                          // +0xA88  0x00000001406B6820
+    unsigned long lastTick;                          // +0xA8C  0x00000001406B6820
+};
+
 struct Request
 {
     void* pContext;                                  // +0x00  0x0000000141088150
@@ -14902,6 +15034,17 @@ struct Screen_1406C5B80
     Listener_1406C5B80 tListener;                    // +0xA88  0x00000001406C5B80
     char _unk0xA90[0x2B10];
     char aTitle[0x20];                               // +0x35A0  0x00000001406C5B80
+};
+
+struct ScrollPanel
+{
+    char _unk0x00[0x12D0];
+    int step;                                        // +0x12D0  0x000000014068B960
+    char _unk0x12D4[0x18];
+    int delta;                                       // +0x12EC  0x000000014068B960
+    bool running;                                    // +0x12F0  0x000000014068B960
+    char _unk0x12F1[0x7];
+    unsigned __int64 timestamp;                      // +0x12F8  0x000000014068B960
 };
 
 struct SearchContext
@@ -16193,6 +16336,21 @@ struct Text_BD3D70
 {
     char szText[0x400];                              // +0x00  0x0000000140BD3D70
     int nLength;                                     // +0x400  0x0000000140BD3D70
+};
+
+struct TimePoint
+{
+    __int64 ticks;                                   // +0x00  0x00000001401E4180
+};
+
+struct TimedPanel
+{
+    char _unk0x00[0x168];
+    unsigned __int64 timestamp;                      // +0x168  0x0000000140691BC0
+    char _unk0x170[0x4];
+    float delay, duration;                           // +0x174  0x0000000140692660
+    char _unk0x178[0x40];
+    int mode;                                        // +0x1B8  0x0000000140691BC0
 };
 
 struct TimedWidget
@@ -18464,11 +18622,16 @@ struct sub_000000014066C040_Panel
 {
     char _unk0x00[0x88];
     void* pActive;                                   // +0x88  0x000000014066C040
-    char _unk0x90[0x78];
+    int frame;                                       // +0x90  0x000000014067BE90
+    char _unk0x94[0x74];
     void* pSource;                                   // +0x108  0x000000014066C040
     void* pPending;                                  // +0x110  0x000000014066C040
     char _unk0x118[0x18];
     char aBuffer[1];                                 // +0x130  0x000000014066C040
+    char _unk0x131[0xF];
+    float rate;                                      // +0x140  0x000000014067BE90
+    char _unk0x144[0x4];
+    unsigned __int64 timestamp;                      // +0x148  0x000000014067BE90
 };
 
 struct sub_00000001406808C0Strc
@@ -18490,7 +18653,9 @@ struct sub_00000001406B8C50_Callable
 
 struct sub_00000001406B9730_Owner
 {
-    char _unk0x00[0xA88];
+    char _unk0x00[0x558];
+    Label label;                                     // +0x558  0x00000001406B9770
+    char _unk0x568[0x520];
     int nCycle;                                      // +0xA88  0x00000001406B9730
 };
 
