@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 16:21:13",
+  "released": "2026-12-13 16:25:21",
+  "reason": "alloc-and-construct with immediate zero stores (not the null-return family); placement new gives 105/96 vs 110",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "sub_00000001412BE990: ours is 96 bytes, the original is 110",
+  "best": true
+ }
+]
