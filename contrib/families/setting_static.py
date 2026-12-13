@@ -61,6 +61,8 @@ APPLY = ['mov rcx, qword ptr [rsp + 0x20]', 'test cl, 1', 'je J', 'and rcx, 0xff
 def parse(img, va, ln):
     if ln < 200:
         return parse_short(img, va, ln)
+    if ln == 438:
+        return parse_handlers(img, va, ln)
     if not 270 <= ln <= 420:
         return None
     md.detail = True
@@ -124,7 +126,7 @@ def parse(img, va, ln):
         apply = dict(member=target(u[29]), code=target(u[13]), vtbl=target(u[15]))
         if any(target(u[n]) != apply['member'] for n in (12, 18, 22, 26)):
             return None
-        if not 0xF8 <= apply['member'] - s < 0x1000 or (apply['member'] - s) % 8:
+        if not 0xF0 <= apply['member'] - s < 0x1000 or (apply['member'] - s) % 8:
             return None
         apply['member'] -= s
         rest, exp = rest[:9], exp[:9]
@@ -227,7 +229,7 @@ def apply_struct(V):
         '// A second callable kind, move-constructed in place (0x1400781C0) when assigned.',
         'struct Callable2_%s' % V, '{', '    virtual void Destroy(bool bFree) = 0;', '};',
         'struct Function2_%s' % V, '{', '    unsigned long long nWord;', '    unsigned long long nCapture;',
-        '    unsigned long long n10, n18, n20, n28;',
+        '    unsigned long long n10, n18, n20;',
         '    Function2_%s(const void* pVtbl, unsigned long long nCaptured)' % V,
         '    {', '        nCapture = nCaptured;', '        nWord = (unsigned long long)pVtbl;', '    }',
         '    Function2_%s(Function2_%s&& tOther);   // 0x00000001400781C0' % (V, V),
@@ -240,6 +242,65 @@ def apply_struct(V):
         '};', '']
 
 
+# Settings that also take two handlers by value through an inline helper (438 bytes).
+HANDLERS = ['push rbx', 'sub rsp, 0x70', 'mov rax, qword ptr gs:[0x58]', 'lea rbx, R', 'mov edx, 0x18',
+            'mov rcx, qword ptr [rax]', 'mov eax, dword ptr [rdx + rcx]', 'cmp dword ptr R, eax', 'jle J', 'lea rcx, R',
+            'call HEADER', 'cmp dword ptr R, -1', 'jne J', 'lea rax, R', 'mov rcx, rbx', 'lea r8, [rsp + 0x48]',
+            'mov qword ptr [rsp + 0x48], rax', 'lea rdx, R', 'call CTOR', 'lea rcx, R', 'call ATEXIT', 'lea rcx, R',
+            'call FOOTER', 'cmp byte ptr R, 0', 'jne J', 'mov byte ptr R, 1', 'cmp byte ptr R, 0', 'jne J',
+            'mov byte ptr R, 1', 'mov dword ptr [rsp + 0x80], *', 'lea rdx, [rsp + 0x20]',
+            'mov dword ptr [rsp + 0x84], *', 'lea rcx, R', 'mov rax, qword ptr [rsp + 0x80]',
+            'mov qword ptr [rsp + 0x28], rax', 'lea rax, R', 'mov qword ptr [rsp + 0x20], rax', 'call ASSIGN',
+            'mov rcx, qword ptr [rsp + 0x20]', 'test cl, 1', 'je J', 'and rcx, 0xfffffffffffffffe', 'je J', 'jmp J',
+            'lea rcx, [rsp + 0x20]', 'mov rax, qword ptr [rcx]', 'xor edx, edx', 'call qword ptr [rax]',
+            'lea rcx, [rsp + 0x20]', 'call FREE', 'lea rax, R', 'mov qword ptr [rsp + 0x48], rax',
+            'lea rdx, [rsp + 0x20]', 'lea rax, R', 'lea rcx, R', 'mov qword ptr [rsp + 0x20], rax', 'call ASSIGN',
+            'lea rdx, [rsp + 0x48]', 'lea rcx, R', 'call ASSIGN', 'mov rcx, qword ptr [rsp + 0x20]', 'test cl, 1',
+            'je J', 'and rcx, 0xfffffffffffffffe', 'je J', 'jmp J', 'lea rcx, [rsp + 0x20]',
+            'mov rax, qword ptr [rcx]', 'xor edx, edx', 'call qword ptr [rax]', 'lea rcx, [rsp + 0x20]', 'call FREE',
+            'mov rcx, qword ptr [rsp + 0x48]', 'test cl, 1', 'je J', 'and rcx, 0xfffffffffffffffe', 'jne J',
+            'mov rax, rbx', 'add rsp, 0x70', 'pop rbx', 'ret', 'lea rcx, [rsp + 0x48]', 'mov rax, qword ptr [rcx]',
+            'xor edx, edx', 'call qword ptr [rax]', 'lea rcx, [rsp + 0x48]', 'call FREE', 'mov rax, rbx',
+            'add rsp, 0x70', 'pop rbx', 'ret']
+
+
+def parse_handlers(img, va, ln):
+    md.detail = True
+    ins = list(md.disasm(img.read(va - BASE, ln), va))
+    if sum(i.size for i in ins) != ln:
+        return None
+    stores = [i for i in ins if norm(i).startswith('mov dword ptr R, ')]
+    rest = [i for i in ins if not norm(i).startswith('mov dword ptr R, ')]
+    got = [norm(i) for i in rest]
+    if len(got) != len(HANDLERS) or not all(g == r or (r.endswith('*') and g.startswith(r[:-1]))
+                                            for g, r in zip(got, HANDLERS)):
+        return None
+    s = target(rest[3])
+    val = {}
+    for i in stores:
+        slot = {s + 0x30: 'flag', s + 0x34: 'lo', s + 0x3C: 'hi'}.get(target(i))
+        src = i.op_str.split(', ')[-1]
+        if slot is None or slot in val or not re.fullmatch(r'0x[0-9a-f]+|[0-9]+', src):
+            return None
+        val[slot] = int(src, 0)
+    if len(val) != 3 or any(v >= 0x80000000 for v in val.values()):
+        return None
+    r = [int(rest[n].op_str.split(', ')[-1], 0) for n in (29, 31)]
+    if r != [val['lo'], val['hi']] or target(rest[32]) != s + 0xC8:
+        return None
+    if target(rest[54]) != s + 0xF0 or target(rest[58]) != s + 0x118:
+        return None
+    onchange, name, dtor = target(rest[13]), target(rest[17]), target(rest[19])
+    if not exit_thunk_ok(img, dtor, s):
+        return None
+    nm = img.cstr(name - BASE)
+    if not nm or any(ord(c) < 0x20 or ord(c) > 0x7e for c in nm):
+        return None
+    late = next(i for i in stores if target(i) == s + 0x30).address > rest[29].address
+    return dict(form='handlers', s=s, name=nm, onchange=onchange, validator=target(rest[35]),
+                reset=target(rest[50]), set=target(rest[53]), late=late, **val)
+
+
 def literal(s):
     return '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('?', '\\?') + '"'
 
@@ -250,14 +311,14 @@ def gen(va, p):
     return '\n'.join([
         '// iblis: std:c++17',
         ('// The "%s" setting: built on first use, then its range (%d to %d) and range validator set on every call.'
-         % (p['name'], p['lo'], p['hi']) if p['form'] == 'full' else '// The "%s" setting, built on first use.' % p['name']),
+         % (p['name'], p['lo'], p['hi']) if p['form'] in ('full', 'handlers') else '// The "%s" setting, built on first use.' % p['name']),
         'struct Callable_%s' % V, '{', '    virtual void Destroy(bool bFree) = 0;', '};', '',
         'union Tagged14005F1C0', '{', '    unsigned char bHeap : 1;', '    unsigned long long nValue;', '};',
         'void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0', '',
         '// A small-buffer callable: word 0 is the vtable of an inline target, or a heap pointer tagged with bit 0.',
         'struct Function_%s' % V, '{',
         '    unsigned long long nWord;', '    unsigned long long nCapture;',
-        '    unsigned long long n10, n18, n20, n28;',
+        '    unsigned long long n10, n18, n20;',
         '    explicit Function_%s(const void* pVtbl) { nWord = (unsigned long long)pVtbl; }' % V,
         '    Function_%s(const void* pVtbl, unsigned long long nCaptured)' % V,
         '    {', '        nCapture = nCaptured;', '        nWord = (unsigned long long)pVtbl;', '    }',
@@ -281,21 +342,31 @@ def gen(va, p):
         '    char pad00[0x30];', '    int nFlags;                       // +0x30',
         '    OptionalInt_%s tMin;              // +0x34' % V, '    OptionalInt_%s tMax;              // +0x3C' % V,
         '    char pad44[0xC8 - 0x44];', '    Function_%s tValidator;           // +0xC8' % V] +
-        (['    char padF8[0x%X - 0xF8];' % p['apply']['member'],
+        (['    Function_%s tOnSet;               // +0xF0' % V, '    Function_%s tOnReset;             // +0x118' % V,
+          '    void SetHandlers(Function_%s tSet, Function_%s tReset)' % (V, V), '    {',
+          '        tOnSet = (Function_%s&&)tSet;' % V, '        tOnReset = (Function_%s&&)tReset;' % V, '    }']
+         if p['form'] == 'handlers' else []) +
+        (['    char padF0[0x%X - 0xF0];' % p['apply']['member'],
           '    Function2_%s tOnApply;            // +0x%X' % (V, p['apply']['member'])] if p.get('apply') else []) +
         ['};', '',
         '// 0x%s' % O, 'extern const char g_%s[];' % O] +
         (['// 0x%s' % full(p['validator']), 'extern const char g_%s[];' % full(p['validator'])]
-         if p['form'] == 'full' else []) +
+         if p['form'] in ('full', 'handlers') else []) +
+        (['// 0x%s' % full(p[k]) if j == 0 else 'extern const char g_%s[];' % full(p[k])
+          for k in ('set', 'reset') for j in (0, 1)] if p['form'] == 'handlers' else []) +
         ([code_decl(p['apply']['code']), '// 0x%s' % full(p['apply']['vtbl']),
           'extern const char g_%s[];' % full(p['apply']['vtbl'])] if p.get('apply') else []) + ['',
         '// 0x%s' % V, 'Setting_%s* sub_%s()' % (V, V), '{',
         '    static Setting_%s s_tSetting(%s, Function_%s(g_%s));' % (V, literal(p['name']), V, O)] +
-        (['    s_tSetting.nFlags = %d;' % p['flag']] if p['form'] in ('full', 'flag') else []) +
+        (['    s_tSetting.nFlags = %d;' % p['flag']]
+         if p['form'] in ('full', 'flag') or (p['form'] == 'handlers' and not p['late']) else []) +
         (['    s_tSetting.tMin = %d;' % p['lo'], '    s_tSetting.tMax = %d;' % p['hi'],
           '    Range_%s tRange = { %d, %d };' % (V, p['lo'], p['hi']),
           '    s_tSetting.tValidator = Function_%s(g_%s, *(unsigned long long*)&tRange);' % (V, full(p['validator']))]
-         if p['form'] == 'full' else []) +
+         if p['form'] in ('full', 'handlers') else []) +
+        (['    s_tSetting.nFlags = %d;' % p['flag']] if p['form'] == 'handlers' and p['late'] else []) +
+        (['    s_tSetting.SetHandlers(Function_%s(g_%s), Function_%s(g_%s));' % (V, full(p['set']), V, full(p['reset']))]
+         if p['form'] == 'handlers' else []) +
         (['    s_tSetting.tOnApply = Function2_%s(g_%s, (unsigned long long)&sub_%s);'
           % (V, full(p['apply']['vtbl']), full(p['apply']['code']))] if p.get('apply') else []) +
         ['    return &s_tSetting;', '}'])
