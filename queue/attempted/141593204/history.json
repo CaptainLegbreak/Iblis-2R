@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:42:32",
+  "released": "2026-12-13 00:46:47",
+  "reason": "CRT command-line skipper (wide winmain command line); logic matches but register choice (rax/rcx swapped, bool zeroed through r8) and loop alignment differ, likely the CRT's own build flags",
+  "compiles": 2,
+  "distance": 70,
+  "last_problem": "sub_0000000141593204: 70 byte(s) differ, first at +0x2: ours 0d 00 00 00 00 48 8d 05 / original 05 75 3c 7d 00 48 8d 0d",
+  "best": true
+ }
+]
