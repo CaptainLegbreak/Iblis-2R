@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-13 08:20:43",
+  "released": "2026-12-13 08:27:46",
+  "reason": "per-component float compare mask returned through the hidden result pointer: same compares and setae/dec, but the original copies this and the result pointer to r9/r11 and rotates eax/edx/ecx/r10 per component, while ours reuses eax and comes out 10 bytes shorter. Free-function, member, constructor, locals-first and bool-minus-one forms tried; sibling 0x1407EE5D0 parked the same way. (6 compiles)",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "Vector4_1407EE310::LessThan: ours ends after 88 bytes, but the original continues (next byte 93)"
+ }
+]
