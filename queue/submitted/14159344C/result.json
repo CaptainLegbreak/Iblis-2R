@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014159344C",
+ "target": "sub_000000014159344C",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014159344C"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "0887c6d0770bd262304093812bfb0d0b84a962e2e9e86aaadd05691587dc449a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 08:11:40",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lu6u",
+   "contributor": "claude",
+   "claimed": "2026-12-11 20:06:25",
+   "released": "2026-12-12 04:36:45",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
