@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:53:36",
+  "released": "2026-12-13 07:53:48",
+  "reason": "type-id magic static: the original's thread-local slot index is folded to 0 by link-time code generation and the init epoch is read section-relative; ours loads the slot index",
+  "compiles": 1,
+  "distance": 1009,
+  "last_problem": "sub_00000001405DED80: ours is 105 bytes, the original is 96",
+  "best": true
+ }
+]
