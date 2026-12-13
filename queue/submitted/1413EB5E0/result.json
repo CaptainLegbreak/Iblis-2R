@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413EB5E0",
+ "target": "sub_00000001413EB5E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer::~Buffer, ??_GBuffer@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001413EB5E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "50c3c67463c7041ca234a765dadf7926dbd3172f9217972a00e54878f2662c38",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 06:57:05",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": []
+}
