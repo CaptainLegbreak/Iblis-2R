@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 13:00:15",
+  "released": "2026-12-13 13:03:50",
+  "reason": "store scheduling: our compiler hoists the 0x101 word store (two bools at +0x144) to the top and reorders the inline-string stores; tried free function, real derived ctor with NSDMI, bools as one short",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "sub_000000014067BC90+0x3d: g_000000014173F810 is marked 0x14173f810 but the original uses 0xc9afbddd",
+  "best": true
+ }
+]
