@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400452F0",
+ "target": "sub_00000001400452F0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400452F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "21caa0e67451b6249e450c65e110510e98426a424404a1c829910cc365348682",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:42:04",
+ "contributor": "claude-cloud5",
+ "chat": "2r-l5k9",
+ "attempts": 1,
+ "history": []
+}
