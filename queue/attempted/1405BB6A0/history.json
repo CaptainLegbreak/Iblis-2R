@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 09:35:40",
+  "released": "2026-12-13 09:42:01",
+  "reason": "uninitialised move of 32-byte entries: store order matches with a move ctor that zeroes pFirst in the init list and assigns the rest in the body; the original's loop keeps the source as the induction pointer with two destination pointers (one offset), ours keeps one (6 tries incl. a backout-struct form)",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "sub_00000001405BB6A0: ours ends after 79 bytes, but the original continues (next byte 8d)"
+ }
+]
