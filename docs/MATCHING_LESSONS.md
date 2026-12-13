@@ -437,6 +437,11 @@ What came up while matching the loot filter, pets, the advanced stash, Terror Zo
   reloading it from its home slot routes the call through an inline `_vsprintf_s_l`-style helper that takes the
   format as a parameter and returns `r < 0 ? -1 : r`. Calling `common_vsprintf_s` (0x14157A6F8, the tree's name)
   directly from the variadic body reloads the format (0x14144F4E0).
+- A clone-into (`return new (pOut) T(*this)`) that keeps `lea rbx, [rcx + 0x10]` and reads a later field as
+  `[rbx + 0x48]` copies a member struct: put the copied object and the fields after it in one struct with an implicit
+  copy constructor (0x140C80780, 0x140C809C0). `__assume(pOut != 0)` drops the placement-new null test.
+- A field compared after a lock call as `mov eax, [..]; cmp eax, 4` (not `cmp dword ptr [..], 4`) is `volatile`;
+  it also moves the object pointer into rdi and the result into rbx (0x140C2FD00).
 - An intrinsic `strlen` (declared `extern "C"`, no header) gives the `rax = -1; inc; cmp byte` loop (0x1409E8060).
 - Two branches that both clear the same field: write the clear once after the if/else. Two copies make the compiler share a zero register; the original stores the known-null pointer in one branch and an immediate in the other (0x14038F1A0).
 - An index clamp `[0, count - 1]` matches with the upper bound computed first: `nMax = count - 1; n = i > 0 ? i : 0;
