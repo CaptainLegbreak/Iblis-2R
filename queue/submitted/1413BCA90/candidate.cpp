@@ -7,6 +7,7 @@ struct Deletable_00000001413BCA90
 extern Deletable_00000001413BCA90* g_0000000141E105F8;   // 0x0000000141E105F8
 extern Deletable_00000001413BCA90* g_0000000141E10610;   // 0x0000000141E10610
 extern Deletable_00000001413BCA90* g_0000000141E10608;   // 0x0000000141E10608
+// iblis: differs used here through its own type; the other unit only handles the pointer
 extern Deletable_00000001413BCA90* g_0000000141E10600;   // 0x0000000141E10600
 
 // 0x00000001413BCA90
