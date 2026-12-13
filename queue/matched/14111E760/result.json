@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014111E760",
+ "target": "Message_000000014111E760::Message_000000014111E760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): List_1407245B0::List_1407245B0, List_1407245B0::operator=, Tagged_000000014111E760::Tagged_000000014111E760"
+ ],
+ "functions_verified": [
+  "0x000000014111E760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bb7b7d1ef66a71a8e7207a122a8d174aed83acadce41ef716ef65276e0e7dfb2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:13:30",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 14:03:06"
+}

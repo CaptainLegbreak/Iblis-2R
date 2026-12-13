@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D64D40",
+ "target": "sub_0000000140D64D40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MoveVector_140D64D40, MoveBound_140D64D40"
+ ],
+ "functions_verified": [
+  "0x0000000140D64D40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3697eb68535e1bc462314b4d37c3e184529d480d4ca9fbdf5f7139187e8f312c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:55:07",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:44:52",
+   "released": "2026-12-13 00:49:47",
+   "reason": "Matches but for one int load scheduled two stores early. See NOTES.",
+   "compiles": 4,
+   "distance": 10,
+   "last_problem": "sub_0000000140D64D40: 10 byte(s) differ, first at +0x39: ours 8b 41 38 4c 89 41 20 4c / original 4c 89 41 20 4c 89 41 28",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 14:03:06"
+}

@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C44170",
+ "target": "sub_0000000140C44170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, CopyBound_140C44170"
+ ],
+ "functions_verified": [
+  "0x0000000140C44170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "98d5fcea7214f821e6b27f42a5ccd959bfbefd7613d3e2b7c7514ac649f63af3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 14:00:28",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:47:56",
+   "released": "2026-12-13 00:52:02",
+   "reason": "register assignment: the original keeps the source captures in rdi and saves an unused rbx; every source shape tried puts it in rbx (3 bytes off)",
+   "compiles": 5,
+   "distance": 3,
+   "last_problem": "sub_0000000140C44170: 3 byte(s) differ, first at +0x14: ours 59 08 48 8d 05 00 00 00 / original 79 08 48 8d 05 bb 33 ad",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 14:03:06"
+}

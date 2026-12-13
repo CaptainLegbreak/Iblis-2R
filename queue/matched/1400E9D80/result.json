@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400E9D80",
+ "target": "sub_00000001400E9D80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HasNode, FindUnit"
+ ],
+ "functions_verified": [
+  "0x00000001400E9D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d5b9a8d8b63f0ec3defcf3b42d07e0e6f3fe062dbcde3aa0624918fdb377a902",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:52:43",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 14:03:06"
+}

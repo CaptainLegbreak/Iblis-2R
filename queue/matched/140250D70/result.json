@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140250D70",
+ "target": "sub_0000000140250D70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IntArray_140250D70::Begin, IntArray_140250D70::End, LowerBound_140250D70"
+ ],
+ "functions_verified": [
+  "0x0000000140250D70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9c02b01beb73d56be564272347895d7f092df8c7dddca571740f6b356bd24bf7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:51:16",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 14:03:06"
+}

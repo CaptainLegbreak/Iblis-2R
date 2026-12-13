@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141125400",
+ "target": "Callable_141125400::Callable_141125400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Bound_141125400::CopyFrom"
+ ],
+ "functions_verified": [
+  "0x0000000141125400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4067303c02c978186addbc961bdc80b0ce2cb9f3de29321455f06bac6f151364",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:13:47",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 14:03:06"
+}

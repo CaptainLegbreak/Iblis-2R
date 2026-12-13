@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FCA700",
+ "target": "sub_0000000140FCA700",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FCA700"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "349f85ed23209d6f293ea5f71d0892c30cb87bca494ed54dbbeaae5b61093104",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 14:01:08",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 14:03:06"
+}

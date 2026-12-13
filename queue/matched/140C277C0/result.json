@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C277C0",
+ "target": "sub_0000000140C277C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPtr_140C277C0::Release, Object_140C277C0::Destroy"
+ ],
+ "functions_verified": [
+  "0x0000000140C277C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a2abe788fe549849fbb77625bb4409b4341b43bb414094921af0a2bae669e494",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 14:00:15",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 14:03:06"
+}

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014008EA70",
+ "target": "sub_000000014008EA70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, MoveString_140035890, MoveBound_14008EA70"
+ ],
+ "functions_verified": [
+  "0x000000014008EA70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5b2a134d6ee3479a29623563e63fe4be85f151b37e7250cb6d451f8ba024427e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:59:11",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 14:03:06"
+}
