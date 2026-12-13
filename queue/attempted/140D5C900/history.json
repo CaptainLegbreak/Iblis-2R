@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 09:06:24",
+  "released": "2026-12-13 09:12:08",
+  "reason": "93/96: weak-ptr expired check reproduced (untheaded bool, *pHandle reload) with a volatile use count; original keeps the bool in dl and saves both args (mov r9,rdx; mov r10,rcx), ours uses r8b and saves only rcx; original stores the float before the two |=0x80, ours after. Tried bool-flag, use_count form, combined guard, unsigned count, reference param, store order. See NOTES.md",
+  "compiles": 11,
+  "distance": null,
+  "last_problem": "sub_0000000140D5C900: ours ends after 93 bytes, but the original continues (next byte 32)"
+ }
+]
