@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 11:42:47",
+  "released": "2026-12-13 11:48:48",
+  "reason": "slot move: bytes all match except rbx saved in r8's home slot (+0x18) instead of rcx's; tried free, member, owner-member, extra param, by-value slot forms",
+  "compiles": 7,
+  "distance": 2,
+  "last_problem": "sub_0000000140653270: 2 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 48 8d / original 18 57 48 83 ec 20 48 8d",
+  "best": true
+ }
+]
