@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 10:52:59",
+  "released": "2026-12-13 10:58:08",
+  "reason": "Quest callback (options 110-112 / message 109). Logic complete in candidate; retail keeps pQuestArg in r10 across sub_14036AF00 (LTCG knows the callee leaves r10 alone), same blocker as 140437A40, so the frame differs.",
+  "compiles": 1,
+  "distance": 1011,
+  "last_problem": "sub_0000000140386E50: ours is 287 bytes, the original is 276",
+  "best": true
+ }
+]
