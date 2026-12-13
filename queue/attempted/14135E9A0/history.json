@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 09:27:13",
+  "released": "2026-12-13 09:32:31",
+  "reason": "all but the weak-count test match: original does lock xadd [rbx+0xc],edi; lea eax,[rdi-1]; test eax,eax where every form tried (InterlockedDecrement ==0, !, ExchangeAdd-1, STL Decref/Decwref members) folds to cmp edi,1.",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "Object_14135E9A0::~Object_14135E9A0: ours is 96 bytes, the original is 98",
+  "best": true
+ }
+]
