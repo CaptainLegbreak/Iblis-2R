@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 09:35:41",
+  "released": "2026-12-13 09:39:58",
+  "reason": "loop not rotated in the original and the bucket count is loaded mid-hash; ours rotates the loop. Likely PGO. See NOTES.",
+  "compiles": 3,
+  "distance": 57,
+  "last_problem": "sub_0000000140C57B10: 57 byte(s) differ, first at +0x22: ours 48 8b d0 48 c1 ea 21 48 / original 49 8b 48 38 48 8b d0 48",
+  "best": true
+ }
+]
