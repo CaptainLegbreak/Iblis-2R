@@ -1,0 +1,28 @@
+void sub_0000000140675420(char* pThis);   // 0x0000000140675420
+void sub_000000014005F410(void*, int);   // 0x000000014005F410
+// iblis: differs the other declaration takes no parameters; this call passes its arguments in registers
+struct IAllocator_00000001415B6610
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
+// iblis: differs the allocator object is called through its vtable here; char[] elsewhere only takes its address
+
+// Deleting destructor: destroys the object, then frees it if asked.
+// 0x0000000140CCB160
+char* sub_0000000140CCB160(char* pThis, unsigned int nFlags)
+{
+    sub_0000000140675420(pThis);
+    if (nFlags & 1)
+    {
+        if (!(nFlags & 4))
+            (&g_0000000141A87F18)->Free(pThis);
+        else
+            sub_000000014005F410(pThis, 0x1d0);
+    }
+    return pThis;
+}
