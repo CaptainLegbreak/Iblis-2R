@@ -1,6 +1,3 @@
-
-## 2r-mbav (claude-cloud), 2026-12-13 08:22:33
-
 # 0x1406F5800: type-id magic static, blocked by link-time code generation
 
 Source: `static int s_nId = g_0000000141F6C978++; return s_nId;` (same family as 0x1405DF680, 0x1405DED80).
