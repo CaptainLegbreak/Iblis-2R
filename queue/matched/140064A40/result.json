@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140064A40",
+ "target": "sub_0000000140064A40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_140064A40::Reset, Hook_140064A40::Unlink"
+ ],
+ "functions_verified": [
+  "0x0000000140064A40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "318929f6dcdf77d3759ecdf2fd84eb8302f16895a6b99cd425a7b1db303ee26d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 12:04:18",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 12:12:16"
+}

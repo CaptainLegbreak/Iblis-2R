@@ -1356,6 +1356,44 @@ struct Forwarder_140ACEB20;
 struct Found_14131C5A0;
 struct FrameBuffer;
 struct FuncImpl;
+struct Function_00000001400A4060;
+struct Function_00000001400A4190;
+struct Function_00000001400A42C0;
+struct Function_00000001400A43F0;
+struct Function_00000001400A4520;
+struct Function_00000001400A4860;
+struct Function_00000001400A4990;
+struct Function_00000001400A4C20;
+struct Function_00000001400A4D40;
+struct Function_00000001400A5840;
+struct Function_00000001400A5A00;
+struct Function_00000001400A5B20;
+struct Function_00000001400A5C40;
+struct Function_00000001400A5E00;
+struct Function_00000001400A5FC0;
+struct Function_00000001400A6180;
+struct Function_00000001400A6340;
+struct Function_00000001400A6500;
+struct Function_00000001400A66B0;
+struct Function_00000001400A67D0;
+struct Function_00000001400A68F0;
+struct Function_00000001400A6A10;
+struct Function_00000001400A74E0;
+struct Function_00000001400A8E90;
+struct Function_00000001400A8FB0;
+struct Function_00000001400A90D0;
+struct Function_00000001400A9380;
+struct Function_00000001400A94A0;
+struct Function_00000001400A9650;
+struct Function_00000001400A9770;
+struct Function_00000001400A9A50;
+struct Function_00000001400A9CA0;
+struct Function_00000001400A9DC0;
+struct Function_00000001400A9EE0;
+struct Function_00000001400AA000;
+struct Function_00000001400AA120;
+struct Function_00000001400AA4A0;
+struct Function_140064A40;
 struct Function_141337F50;
 struct Function_1413A3610;
 struct Function_1413AC750;
@@ -1446,6 +1484,7 @@ struct Holder_1410F4EE0;
 struct Holder_141199150;
 struct Holder_1413A35C0;
 struct Holder_141485850;
+struct Hook_140064A40;
 struct Hooks_140B40DC0;
 struct Hooks_B52010;
 struct Hooks_B58DA0;
@@ -1942,6 +1981,7 @@ struct Object_0000000141538720;
 struct Object_00000001415387D0;
 struct Object_0000000141538830;
 struct Object_0000000141538890;
+struct Object_140064A40;
 struct Object_14008B540;
 struct Object_1400E7330;
 struct Object_1401C89E0;
@@ -2029,6 +2069,43 @@ struct Ops1409DAFC0;
 struct Ops1409E1190;
 struct Ops_140B9FCD0;
 struct OptionalHolder;
+struct OptionalInt_00000001400A4060;
+struct OptionalInt_00000001400A4190;
+struct OptionalInt_00000001400A42C0;
+struct OptionalInt_00000001400A43F0;
+struct OptionalInt_00000001400A4520;
+struct OptionalInt_00000001400A4860;
+struct OptionalInt_00000001400A4990;
+struct OptionalInt_00000001400A4C20;
+struct OptionalInt_00000001400A4D40;
+struct OptionalInt_00000001400A5840;
+struct OptionalInt_00000001400A5A00;
+struct OptionalInt_00000001400A5B20;
+struct OptionalInt_00000001400A5C40;
+struct OptionalInt_00000001400A5E00;
+struct OptionalInt_00000001400A5FC0;
+struct OptionalInt_00000001400A6180;
+struct OptionalInt_00000001400A6340;
+struct OptionalInt_00000001400A6500;
+struct OptionalInt_00000001400A66B0;
+struct OptionalInt_00000001400A67D0;
+struct OptionalInt_00000001400A68F0;
+struct OptionalInt_00000001400A6A10;
+struct OptionalInt_00000001400A74E0;
+struct OptionalInt_00000001400A8E90;
+struct OptionalInt_00000001400A8FB0;
+struct OptionalInt_00000001400A90D0;
+struct OptionalInt_00000001400A9380;
+struct OptionalInt_00000001400A94A0;
+struct OptionalInt_00000001400A9650;
+struct OptionalInt_00000001400A9770;
+struct OptionalInt_00000001400A9A50;
+struct OptionalInt_00000001400A9CA0;
+struct OptionalInt_00000001400A9DC0;
+struct OptionalInt_00000001400A9EE0;
+struct OptionalInt_00000001400AA000;
+struct OptionalInt_00000001400AA120;
+struct OptionalInt_00000001400AA4A0;
 struct OptionalSelection;
 struct Optional_14057C560;
 struct Optional_14110CFC0;
@@ -2448,6 +2525,7 @@ struct RecordArray_140538160;
 struct RecordOwner;
 struct Record_0000000140D266F0;
 struct Record_0000000140FC2980;
+struct Record_1400754D0;
 struct Record_1400AB780;
 struct Record_1401ABF00;
 struct Record_1401B75D0;
@@ -2638,6 +2716,49 @@ struct Service_0000000140AF3720;
 struct Service_1400672D0;
 struct SetRecord;
 struct Set_1401890E0;
+struct Setting_00000001400A4060;
+struct Setting_00000001400A4190;
+struct Setting_00000001400A42C0;
+struct Setting_00000001400A43F0;
+struct Setting_00000001400A4520;
+struct Setting_00000001400A4860;
+struct Setting_00000001400A4990;
+struct Setting_00000001400A4C20;
+struct Setting_00000001400A4D40;
+struct Setting_00000001400A5020;
+struct Setting_00000001400A57B0;
+struct Setting_00000001400A5840;
+struct Setting_00000001400A5A00;
+struct Setting_00000001400A5B20;
+struct Setting_00000001400A5C40;
+struct Setting_00000001400A5E00;
+struct Setting_00000001400A5FC0;
+struct Setting_00000001400A6180;
+struct Setting_00000001400A6340;
+struct Setting_00000001400A6500;
+struct Setting_00000001400A6620;
+struct Setting_00000001400A66B0;
+struct Setting_00000001400A67D0;
+struct Setting_00000001400A68F0;
+struct Setting_00000001400A6A10;
+struct Setting_00000001400A74E0;
+struct Setting_00000001400A8E90;
+struct Setting_00000001400A8FB0;
+struct Setting_00000001400A90D0;
+struct Setting_00000001400A9380;
+struct Setting_00000001400A94A0;
+struct Setting_00000001400A9650;
+struct Setting_00000001400A9770;
+struct Setting_00000001400A9890;
+struct Setting_00000001400A9A50;
+struct Setting_00000001400A9B80;
+struct Setting_00000001400A9C10;
+struct Setting_00000001400A9CA0;
+struct Setting_00000001400A9DC0;
+struct Setting_00000001400A9EE0;
+struct Setting_00000001400AA000;
+struct Setting_00000001400AA120;
+struct Setting_00000001400AA4A0;
 struct Setting_00000001407D0010;
 struct Settings141383680;
 struct Settings_077F30;
@@ -3266,11 +3387,313 @@ struct _SERVICE_STATUS;
 struct __m128;
 struct __std_exception_data;
 struct _iobuf;
+struct sub_000000014002CC70_Allocator;
+struct sub_000000014002CC70_AllocatorVtbl;
+struct sub_000000014002D1E0_Allocator;
+struct sub_000000014002D1E0_AllocatorVtbl;
+struct sub_000000014002D430_Allocator;
+struct sub_000000014002D430_AllocatorVtbl;
+struct sub_000000014002D5F0_Allocator;
+struct sub_000000014002D5F0_AllocatorVtbl;
+struct sub_000000014002E030_Allocator;
+struct sub_000000014002E030_AllocatorVtbl;
+struct sub_000000014002F850_Allocator;
+struct sub_000000014002F850_AllocatorVtbl;
+struct sub_000000014002F940_Allocator;
+struct sub_000000014002F940_AllocatorVtbl;
+struct sub_000000014002FCD0_Allocator;
+struct sub_000000014002FCD0_AllocatorVtbl;
+struct sub_0000000140032A90_Allocator;
+struct sub_0000000140032A90_AllocatorVtbl;
+struct sub_0000000140032BC0_Allocator;
+struct sub_0000000140032BC0_AllocatorVtbl;
+struct sub_0000000140032CF0_Allocator;
+struct sub_0000000140032CF0_AllocatorVtbl;
+struct sub_0000000140034E90_Allocator;
+struct sub_0000000140034E90_AllocatorVtbl;
+struct sub_0000000140035790_Allocator;
+struct sub_0000000140035790_AllocatorVtbl;
+struct sub_00000001400359F0_Allocator;
+struct sub_00000001400359F0_AllocatorVtbl;
+struct sub_0000000140035A90_Allocator;
+struct sub_0000000140035A90_AllocatorVtbl;
+struct sub_0000000140035B80_Allocator;
+struct sub_0000000140035B80_AllocatorVtbl;
+struct sub_0000000140035C20_Allocator;
+struct sub_0000000140035C20_AllocatorVtbl;
+struct sub_0000000140037010_Allocator;
+struct sub_0000000140037010_AllocatorVtbl;
+struct sub_00000001400371C0_Allocator;
+struct sub_00000001400371C0_AllocatorVtbl;
+struct sub_00000001400373D0_Allocator;
+struct sub_00000001400373D0_AllocatorVtbl;
+struct sub_0000000140037530_Allocator;
+struct sub_0000000140037530_AllocatorVtbl;
+struct sub_0000000140037690_Allocator;
+struct sub_0000000140037690_AllocatorVtbl;
+struct sub_00000001400379C0_Allocator;
+struct sub_00000001400379C0_AllocatorVtbl;
+struct sub_0000000140037A60_Allocator;
+struct sub_0000000140037A60_AllocatorVtbl;
+struct sub_0000000140037B80_Allocator;
+struct sub_0000000140037B80_AllocatorVtbl;
+struct sub_0000000140037C20_Allocator;
+struct sub_0000000140037C20_AllocatorVtbl;
+struct sub_0000000140037CE0_Allocator;
+struct sub_0000000140037CE0_AllocatorVtbl;
+struct sub_0000000140037E70_Allocator;
+struct sub_0000000140037E70_AllocatorVtbl;
+struct sub_0000000140037FC0_Allocator;
+struct sub_0000000140037FC0_AllocatorVtbl;
+struct sub_0000000140038060_Allocator;
+struct sub_0000000140038060_AllocatorVtbl;
+struct sub_0000000140038120_Allocator;
+struct sub_0000000140038120_AllocatorVtbl;
+struct sub_00000001400381C0_Allocator;
+struct sub_00000001400381C0_AllocatorVtbl;
+struct sub_0000000140038260_Allocator;
+struct sub_0000000140038260_AllocatorVtbl;
+struct sub_0000000140038300_Allocator;
+struct sub_0000000140038300_AllocatorVtbl;
+struct sub_00000001400383A0_Allocator;
+struct sub_00000001400383A0_AllocatorVtbl;
+struct sub_0000000140038440_Allocator;
+struct sub_0000000140038440_AllocatorVtbl;
+struct sub_000000014003F960_Allocator;
+struct sub_000000014003F960_AllocatorVtbl;
+struct sub_000000014003FA00_Allocator;
+struct sub_000000014003FA00_AllocatorVtbl;
+struct sub_000000014003FAC0_Allocator;
+struct sub_000000014003FAC0_AllocatorVtbl;
+struct sub_000000014003FB60_Allocator;
+struct sub_000000014003FB60_AllocatorVtbl;
+struct sub_000000014003FCE0_Allocator;
+struct sub_000000014003FCE0_AllocatorVtbl;
+struct sub_000000014003FDA0_Allocator;
+struct sub_000000014003FDA0_AllocatorVtbl;
+struct sub_000000014003FE40_Allocator;
+struct sub_000000014003FE40_AllocatorVtbl;
+struct sub_000000014003FEE0_Allocator;
+struct sub_000000014003FEE0_AllocatorVtbl;
+struct sub_0000000140040090_Allocator;
+struct sub_0000000140040090_AllocatorVtbl;
+struct sub_00000001400402B0_Allocator;
+struct sub_00000001400402B0_AllocatorVtbl;
+struct sub_00000001400404F0_Allocator;
+struct sub_00000001400404F0_AllocatorVtbl;
+struct sub_00000001400405B0_Allocator;
+struct sub_00000001400405B0_AllocatorVtbl;
+struct sub_0000000140040710_Allocator;
+struct sub_0000000140040710_AllocatorVtbl;
+struct sub_00000001400407C0_Allocator;
+struct sub_00000001400407C0_AllocatorVtbl;
+struct sub_0000000140040860_Allocator;
+struct sub_0000000140040860_AllocatorVtbl;
+struct sub_0000000140040A20_Allocator;
+struct sub_0000000140040A20_AllocatorVtbl;
+struct sub_0000000140040B00_Allocator;
+struct sub_0000000140040B00_AllocatorVtbl;
+struct sub_0000000140040BD0_Allocator;
+struct sub_0000000140040BD0_AllocatorVtbl;
+struct sub_0000000140040C70_Allocator;
+struct sub_0000000140040C70_AllocatorVtbl;
+struct sub_0000000140040D10_Allocator;
+struct sub_0000000140040D10_AllocatorVtbl;
+struct sub_0000000140040DB0_Allocator;
+struct sub_0000000140040DB0_AllocatorVtbl;
+struct sub_0000000140040E60_Allocator;
+struct sub_0000000140040E60_AllocatorVtbl;
+struct sub_0000000140040F00_Allocator;
+struct sub_0000000140040F00_AllocatorVtbl;
+struct sub_0000000140040FA0_Allocator;
+struct sub_0000000140040FA0_AllocatorVtbl;
+struct sub_0000000140041040_Allocator;
+struct sub_0000000140041040_AllocatorVtbl;
+struct sub_00000001400410E0_Allocator;
+struct sub_00000001400410E0_AllocatorVtbl;
+struct sub_0000000140041180_Allocator;
+struct sub_0000000140041180_AllocatorVtbl;
+struct sub_00000001400412E0_Allocator;
+struct sub_00000001400412E0_AllocatorVtbl;
+struct sub_0000000140041380_Allocator;
+struct sub_0000000140041380_AllocatorVtbl;
+struct sub_0000000140041430_Allocator;
+struct sub_0000000140041430_AllocatorVtbl;
+struct sub_0000000140041550_Allocator;
+struct sub_0000000140041550_AllocatorVtbl;
+struct sub_0000000140041640_Allocator;
+struct sub_0000000140041640_AllocatorVtbl;
+struct sub_00000001400417A0_Allocator;
+struct sub_00000001400417A0_AllocatorVtbl;
+struct sub_0000000140041840_Allocator;
+struct sub_0000000140041840_AllocatorVtbl;
+struct sub_00000001400418E0_Allocator;
+struct sub_00000001400418E0_AllocatorVtbl;
+struct sub_0000000140041980_Allocator;
+struct sub_0000000140041980_AllocatorVtbl;
+struct sub_0000000140041AF0_Allocator;
+struct sub_0000000140041AF0_AllocatorVtbl;
+struct sub_0000000140041B90_Allocator;
+struct sub_0000000140041B90_AllocatorVtbl;
+struct sub_0000000140041C60_Allocator;
+struct sub_0000000140041C60_AllocatorVtbl;
+struct sub_0000000140041D00_Allocator;
+struct sub_0000000140041D00_AllocatorVtbl;
+struct sub_0000000140041DA0_Allocator;
+struct sub_0000000140041DA0_AllocatorVtbl;
+struct sub_0000000140041ED0_Allocator;
+struct sub_0000000140041ED0_AllocatorVtbl;
+struct sub_0000000140041F70_Allocator;
+struct sub_0000000140041F70_AllocatorVtbl;
+struct sub_0000000140042040_Allocator;
+struct sub_0000000140042040_AllocatorVtbl;
+struct sub_00000001400420F0_Allocator;
+struct sub_00000001400420F0_AllocatorVtbl;
+struct sub_0000000140042190_Allocator;
+struct sub_0000000140042190_AllocatorVtbl;
+struct sub_0000000140042330_Allocator;
+struct sub_0000000140042330_AllocatorVtbl;
+struct sub_00000001400423D0_Allocator;
+struct sub_00000001400423D0_AllocatorVtbl;
+struct sub_0000000140042570_Allocator;
+struct sub_0000000140042570_AllocatorVtbl;
+struct sub_00000001400426D0_Allocator;
+struct sub_00000001400426D0_AllocatorVtbl;
+struct sub_0000000140042770_Allocator;
+struct sub_0000000140042770_AllocatorVtbl;
+struct sub_0000000140042810_Allocator;
+struct sub_0000000140042810_AllocatorVtbl;
+struct sub_00000001400428B0_Allocator;
+struct sub_00000001400428B0_AllocatorVtbl;
+struct sub_0000000140042950_Allocator;
+struct sub_0000000140042950_AllocatorVtbl;
+struct sub_00000001400429F0_Allocator;
+struct sub_00000001400429F0_AllocatorVtbl;
+struct sub_0000000140042A90_Allocator;
+struct sub_0000000140042A90_AllocatorVtbl;
+struct sub_0000000140042B30_Allocator;
+struct sub_0000000140042B30_AllocatorVtbl;
+struct sub_0000000140042BD0_Allocator;
+struct sub_0000000140042BD0_AllocatorVtbl;
+struct sub_0000000140042DF0_Allocator;
+struct sub_0000000140042DF0_AllocatorVtbl;
+struct sub_0000000140042EF0_Allocator;
+struct sub_0000000140042EF0_AllocatorVtbl;
+struct sub_0000000140042F90_Allocator;
+struct sub_0000000140042F90_AllocatorVtbl;
+struct sub_0000000140043030_Allocator;
+struct sub_0000000140043030_AllocatorVtbl;
+struct sub_00000001400430D0_Allocator;
+struct sub_00000001400430D0_AllocatorVtbl;
+struct sub_0000000140043170_Allocator;
+struct sub_0000000140043170_AllocatorVtbl;
+struct sub_0000000140043210_Allocator;
+struct sub_0000000140043210_AllocatorVtbl;
+struct sub_00000001400432B0_Allocator;
+struct sub_00000001400432B0_AllocatorVtbl;
+struct sub_0000000140043350_Allocator;
+struct sub_0000000140043350_AllocatorVtbl;
+struct sub_00000001400433F0_Allocator;
+struct sub_00000001400433F0_AllocatorVtbl;
+struct sub_0000000140043490_Allocator;
+struct sub_0000000140043490_AllocatorVtbl;
 struct sub_0000000140043530_Pool;
 struct sub_0000000140043580_Pool;
 struct sub_00000001400435D0_Pool;
 struct sub_0000000140043620_Pool;
 struct sub_0000000140043670_Pool;
+struct sub_00000001400436C0_Allocator;
+struct sub_00000001400436C0_AllocatorVtbl;
+struct sub_0000000140043760_Allocator;
+struct sub_0000000140043760_AllocatorVtbl;
+struct sub_0000000140043800_Allocator;
+struct sub_0000000140043800_AllocatorVtbl;
+struct sub_00000001400438A0_Allocator;
+struct sub_00000001400438A0_AllocatorVtbl;
+struct sub_0000000140043940_Allocator;
+struct sub_0000000140043940_AllocatorVtbl;
+struct sub_00000001400439E0_Allocator;
+struct sub_00000001400439E0_AllocatorVtbl;
+struct sub_0000000140043A80_Allocator;
+struct sub_0000000140043A80_AllocatorVtbl;
+struct sub_0000000140043B20_Allocator;
+struct sub_0000000140043B20_AllocatorVtbl;
+struct sub_0000000140043BC0_Allocator;
+struct sub_0000000140043BC0_AllocatorVtbl;
+struct sub_0000000140043C60_Allocator;
+struct sub_0000000140043C60_AllocatorVtbl;
+struct sub_0000000140043D00_Allocator;
+struct sub_0000000140043D00_AllocatorVtbl;
+struct sub_0000000140043E90_Allocator;
+struct sub_0000000140043E90_AllocatorVtbl;
+struct sub_0000000140043F30_Allocator;
+struct sub_0000000140043F30_AllocatorVtbl;
+struct sub_0000000140043FD0_Allocator;
+struct sub_0000000140043FD0_AllocatorVtbl;
+struct sub_0000000140044070_Allocator;
+struct sub_0000000140044070_AllocatorVtbl;
+struct sub_0000000140044110_Allocator;
+struct sub_0000000140044110_AllocatorVtbl;
+struct sub_00000001400441B0_Allocator;
+struct sub_00000001400441B0_AllocatorVtbl;
+struct sub_00000001400442B0_Allocator;
+struct sub_00000001400442B0_AllocatorVtbl;
+struct sub_0000000140044350_Allocator;
+struct sub_0000000140044350_AllocatorVtbl;
+struct sub_0000000140044420_Allocator;
+struct sub_0000000140044420_AllocatorVtbl;
+struct sub_00000001400444C0_Allocator;
+struct sub_00000001400444C0_AllocatorVtbl;
+struct sub_0000000140044560_Allocator;
+struct sub_0000000140044560_AllocatorVtbl;
+struct sub_0000000140044600_Allocator;
+struct sub_0000000140044600_AllocatorVtbl;
+struct sub_00000001400446A0_Allocator;
+struct sub_00000001400446A0_AllocatorVtbl;
+struct sub_0000000140044800_Allocator;
+struct sub_0000000140044800_AllocatorVtbl;
+struct sub_00000001400448A0_Allocator;
+struct sub_00000001400448A0_AllocatorVtbl;
+struct sub_0000000140044940_Allocator;
+struct sub_0000000140044940_AllocatorVtbl;
+struct sub_00000001400449E0_Allocator;
+struct sub_00000001400449E0_AllocatorVtbl;
+struct sub_0000000140044AD0_Allocator;
+struct sub_0000000140044AD0_AllocatorVtbl;
+struct sub_0000000140044BA0_Allocator;
+struct sub_0000000140044BA0_AllocatorVtbl;
+struct sub_0000000140044C90_Allocator;
+struct sub_0000000140044C90_AllocatorVtbl;
+struct sub_0000000140044D30_Allocator;
+struct sub_0000000140044D30_AllocatorVtbl;
+struct sub_0000000140044E20_Allocator;
+struct sub_0000000140044E20_AllocatorVtbl;
+struct sub_0000000140044F10_Allocator;
+struct sub_0000000140044F10_AllocatorVtbl;
+struct sub_0000000140044FB0_Allocator;
+struct sub_0000000140044FB0_AllocatorVtbl;
+struct sub_0000000140045050_Allocator;
+struct sub_0000000140045050_AllocatorVtbl;
+struct sub_00000001400451B0_Allocator;
+struct sub_00000001400451B0_AllocatorVtbl;
+struct sub_0000000140045250_Allocator;
+struct sub_0000000140045250_AllocatorVtbl;
+struct sub_00000001400452F0_Allocator;
+struct sub_00000001400452F0_AllocatorVtbl;
+struct sub_00000001400453E0_Allocator;
+struct sub_00000001400453E0_AllocatorVtbl;
+struct sub_0000000140045480_Allocator;
+struct sub_0000000140045480_AllocatorVtbl;
+struct sub_0000000140045520_Allocator;
+struct sub_0000000140045520_AllocatorVtbl;
+struct sub_00000001400455C0_Allocator;
+struct sub_00000001400455C0_AllocatorVtbl;
+struct sub_0000000140053F80_Allocator;
+struct sub_0000000140053F80_AllocatorVtbl;
+struct sub_00000001400541C0_Allocator;
+struct sub_00000001400541C0_AllocatorVtbl;
+struct sub_0000000140054AA0_Allocator;
+struct sub_0000000140054AA0_AllocatorVtbl;
 struct sub_00000001400569B0_Span;
 struct sub_000000014005CBF0_Handle;
 struct sub_000000014005EEF0_Target;
@@ -4514,6 +4937,157 @@ typedef void (Unk140519D10Target::*Unk140519D10Method)(void* pArg, void* pExtra)
 typedef void (Unk140519D70Target::*Unk140519D70Method)(void* pArg);
 using Widget = sub_0000000140189160_Node;
 typedef void (*Write_0000000141339E30)(void* pSink, Value_0000000141339E30* pValue, void* pThird, void* pFourth, void* pFifth);
+typedef void* (*sub_000000014002CC70_AllocFn)(sub_000000014002CC70_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_000000014002D1E0_AllocFn)(sub_000000014002D1E0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_000000014002D430_AllocFn)(sub_000000014002D430_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_000000014002D5F0_AllocFn)(sub_000000014002D5F0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_000000014002E030_AllocFn)(sub_000000014002E030_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_000000014002F850_AllocFn)(sub_000000014002F850_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_000000014002F940_AllocFn)(sub_000000014002F940_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_000000014002FCD0_AllocFn)(sub_000000014002FCD0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140032A90_AllocFn)(sub_0000000140032A90_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140032BC0_AllocFn)(sub_0000000140032BC0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140032CF0_AllocFn)(sub_0000000140032CF0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140034E90_AllocFn)(sub_0000000140034E90_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140035790_AllocFn)(sub_0000000140035790_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400359F0_AllocFn)(sub_00000001400359F0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140035A90_AllocFn)(sub_0000000140035A90_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140035B80_AllocFn)(sub_0000000140035B80_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140035C20_AllocFn)(sub_0000000140035C20_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140037010_AllocFn)(sub_0000000140037010_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400371C0_AllocFn)(sub_00000001400371C0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400373D0_AllocFn)(sub_00000001400373D0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140037530_AllocFn)(sub_0000000140037530_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140037690_AllocFn)(sub_0000000140037690_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400379C0_AllocFn)(sub_00000001400379C0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140037A60_AllocFn)(sub_0000000140037A60_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140037B80_AllocFn)(sub_0000000140037B80_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140037C20_AllocFn)(sub_0000000140037C20_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140037CE0_AllocFn)(sub_0000000140037CE0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140037E70_AllocFn)(sub_0000000140037E70_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140037FC0_AllocFn)(sub_0000000140037FC0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140038060_AllocFn)(sub_0000000140038060_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140038120_AllocFn)(sub_0000000140038120_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400381C0_AllocFn)(sub_00000001400381C0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140038260_AllocFn)(sub_0000000140038260_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140038300_AllocFn)(sub_0000000140038300_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400383A0_AllocFn)(sub_00000001400383A0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140038440_AllocFn)(sub_0000000140038440_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_000000014003F960_AllocFn)(sub_000000014003F960_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_000000014003FA00_AllocFn)(sub_000000014003FA00_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_000000014003FAC0_AllocFn)(sub_000000014003FAC0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_000000014003FB60_AllocFn)(sub_000000014003FB60_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_000000014003FCE0_AllocFn)(sub_000000014003FCE0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_000000014003FDA0_AllocFn)(sub_000000014003FDA0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_000000014003FE40_AllocFn)(sub_000000014003FE40_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_000000014003FEE0_AllocFn)(sub_000000014003FEE0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140040090_AllocFn)(sub_0000000140040090_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400402B0_AllocFn)(sub_00000001400402B0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400404F0_AllocFn)(sub_00000001400404F0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400405B0_AllocFn)(sub_00000001400405B0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140040710_AllocFn)(sub_0000000140040710_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400407C0_AllocFn)(sub_00000001400407C0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140040860_AllocFn)(sub_0000000140040860_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140040A20_AllocFn)(sub_0000000140040A20_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140040B00_AllocFn)(sub_0000000140040B00_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140040BD0_AllocFn)(sub_0000000140040BD0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140040C70_AllocFn)(sub_0000000140040C70_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140040D10_AllocFn)(sub_0000000140040D10_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140040DB0_AllocFn)(sub_0000000140040DB0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140040E60_AllocFn)(sub_0000000140040E60_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140040F00_AllocFn)(sub_0000000140040F00_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140040FA0_AllocFn)(sub_0000000140040FA0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140041040_AllocFn)(sub_0000000140041040_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400410E0_AllocFn)(sub_00000001400410E0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140041180_AllocFn)(sub_0000000140041180_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400412E0_AllocFn)(sub_00000001400412E0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140041380_AllocFn)(sub_0000000140041380_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140041430_AllocFn)(sub_0000000140041430_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140041550_AllocFn)(sub_0000000140041550_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140041640_AllocFn)(sub_0000000140041640_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400417A0_AllocFn)(sub_00000001400417A0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140041840_AllocFn)(sub_0000000140041840_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400418E0_AllocFn)(sub_00000001400418E0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140041980_AllocFn)(sub_0000000140041980_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140041AF0_AllocFn)(sub_0000000140041AF0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140041B90_AllocFn)(sub_0000000140041B90_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140041C60_AllocFn)(sub_0000000140041C60_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140041D00_AllocFn)(sub_0000000140041D00_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140041DA0_AllocFn)(sub_0000000140041DA0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140041ED0_AllocFn)(sub_0000000140041ED0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140041F70_AllocFn)(sub_0000000140041F70_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140042040_AllocFn)(sub_0000000140042040_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400420F0_AllocFn)(sub_00000001400420F0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140042190_AllocFn)(sub_0000000140042190_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140042330_AllocFn)(sub_0000000140042330_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400423D0_AllocFn)(sub_00000001400423D0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140042570_AllocFn)(sub_0000000140042570_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400426D0_AllocFn)(sub_00000001400426D0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140042770_AllocFn)(sub_0000000140042770_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140042810_AllocFn)(sub_0000000140042810_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400428B0_AllocFn)(sub_00000001400428B0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140042950_AllocFn)(sub_0000000140042950_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400429F0_AllocFn)(sub_00000001400429F0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140042A90_AllocFn)(sub_0000000140042A90_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140042B30_AllocFn)(sub_0000000140042B30_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140042BD0_AllocFn)(sub_0000000140042BD0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140042DF0_AllocFn)(sub_0000000140042DF0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140042EF0_AllocFn)(sub_0000000140042EF0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140042F90_AllocFn)(sub_0000000140042F90_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043030_AllocFn)(sub_0000000140043030_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400430D0_AllocFn)(sub_00000001400430D0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043170_AllocFn)(sub_0000000140043170_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043210_AllocFn)(sub_0000000140043210_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400432B0_AllocFn)(sub_00000001400432B0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043350_AllocFn)(sub_0000000140043350_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400433F0_AllocFn)(sub_00000001400433F0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043490_AllocFn)(sub_0000000140043490_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400436C0_AllocFn)(sub_00000001400436C0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043760_AllocFn)(sub_0000000140043760_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043800_AllocFn)(sub_0000000140043800_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400438A0_AllocFn)(sub_00000001400438A0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043940_AllocFn)(sub_0000000140043940_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400439E0_AllocFn)(sub_00000001400439E0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043A80_AllocFn)(sub_0000000140043A80_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043B20_AllocFn)(sub_0000000140043B20_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043BC0_AllocFn)(sub_0000000140043BC0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043C60_AllocFn)(sub_0000000140043C60_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043D00_AllocFn)(sub_0000000140043D00_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043E90_AllocFn)(sub_0000000140043E90_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043F30_AllocFn)(sub_0000000140043F30_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140043FD0_AllocFn)(sub_0000000140043FD0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140044070_AllocFn)(sub_0000000140044070_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140044110_AllocFn)(sub_0000000140044110_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400441B0_AllocFn)(sub_00000001400441B0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400442B0_AllocFn)(sub_00000001400442B0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140044350_AllocFn)(sub_0000000140044350_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140044420_AllocFn)(sub_0000000140044420_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400444C0_AllocFn)(sub_00000001400444C0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140044560_AllocFn)(sub_0000000140044560_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140044600_AllocFn)(sub_0000000140044600_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400446A0_AllocFn)(sub_00000001400446A0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140044800_AllocFn)(sub_0000000140044800_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400448A0_AllocFn)(sub_00000001400448A0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140044940_AllocFn)(sub_0000000140044940_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400449E0_AllocFn)(sub_00000001400449E0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140044AD0_AllocFn)(sub_0000000140044AD0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140044BA0_AllocFn)(sub_0000000140044BA0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140044C90_AllocFn)(sub_0000000140044C90_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140044D30_AllocFn)(sub_0000000140044D30_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140044E20_AllocFn)(sub_0000000140044E20_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140044F10_AllocFn)(sub_0000000140044F10_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140044FB0_AllocFn)(sub_0000000140044FB0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140045050_AllocFn)(sub_0000000140045050_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400451B0_AllocFn)(sub_00000001400451B0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140045250_AllocFn)(sub_0000000140045250_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400452F0_AllocFn)(sub_00000001400452F0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400453E0_AllocFn)(sub_00000001400453E0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140045480_AllocFn)(sub_0000000140045480_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140045520_AllocFn)(sub_0000000140045520_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400455C0_AllocFn)(sub_00000001400455C0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140053F80_AllocFn)(sub_0000000140053F80_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400541C0_AllocFn)(sub_00000001400541C0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140054AA0_AllocFn)(sub_0000000140054AA0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
 typedef void (*sub_0000000140415D10_Fn)(void* p1, void* p2, void* p3, void* p4, void* p5, void* p6);
 typedef void (*sub_0000000140BC71E0_Function)(void* pContext, sub_0000000140BC71E0_Callback* pCallback);
 typedef void (*sub_0000000140C39650_Callback)(void* pContext, int nKey, sub_0000000140C39650_Text* pText);
@@ -11286,7 +11860,7 @@ struct D2UnitStrc
     unsigned int dwFlagEx;                           // +0x124  0x0000000140184D00
     unsigned int secondaryFlags;                     // +0x128  0x00000001401C3800
     char _unk0x12C[0x91];
-    unsigned char tableIndex;                        // +0x1BD  0x00000001401CF7C0
+    unsigned char tableIndex;                        // +0x1BD  0x00000001400754D0
 };
 
 struct D2UnitStrc_14027D9A0
@@ -13084,6 +13658,196 @@ struct FuncImpl
     Callback pfnCallback;                            // +0x08  0x0000000140257080
 };
 
+struct Function_00000001400A4060
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A4060
+};
+
+struct Function_00000001400A4190
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A4190
+};
+
+struct Function_00000001400A42C0
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A42C0
+};
+
+struct Function_00000001400A43F0
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A43F0
+};
+
+struct Function_00000001400A4520
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A4520
+};
+
+struct Function_00000001400A4860
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A4860
+};
+
+struct Function_00000001400A4990
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A4990
+};
+
+struct Function_00000001400A4C20
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A4C20
+};
+
+struct Function_00000001400A4D40
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A4D40
+};
+
+struct Function_00000001400A5840
+{
+    char _unk0x00[0x28];                           // size only, from 0x00000001400A5840
+};
+
+struct Function_00000001400A5A00
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A5A00
+};
+
+struct Function_00000001400A5B20
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A5B20
+};
+
+struct Function_00000001400A5C40
+{
+    char _unk0x00[0x28];                           // size only, from 0x00000001400A5C40
+};
+
+struct Function_00000001400A5E00
+{
+    char _unk0x00[0x28];                           // size only, from 0x00000001400A5E00
+};
+
+struct Function_00000001400A5FC0
+{
+    char _unk0x00[0x28];                           // size only, from 0x00000001400A5FC0
+};
+
+struct Function_00000001400A6180
+{
+    char _unk0x00[0x28];                           // size only, from 0x00000001400A6180
+};
+
+struct Function_00000001400A6340
+{
+    char _unk0x00[0x28];                           // size only, from 0x00000001400A6340
+};
+
+struct Function_00000001400A6500
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A6500
+};
+
+struct Function_00000001400A66B0
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A66B0
+};
+
+struct Function_00000001400A67D0
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A67D0
+};
+
+struct Function_00000001400A68F0
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A68F0
+};
+
+struct Function_00000001400A6A10
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A6A10
+};
+
+struct Function_00000001400A74E0
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A74E0
+};
+
+struct Function_00000001400A8E90
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A8E90
+};
+
+struct Function_00000001400A8FB0
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A8FB0
+};
+
+struct Function_00000001400A90D0
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A90D0
+};
+
+struct Function_00000001400A9380
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A9380
+};
+
+struct Function_00000001400A94A0
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A94A0
+};
+
+struct Function_00000001400A9650
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A9650
+};
+
+struct Function_00000001400A9770
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A9770
+};
+
+struct Function_00000001400A9A50
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A9A50
+};
+
+struct Function_00000001400A9CA0
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A9CA0
+};
+
+struct Function_00000001400A9DC0
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A9DC0
+};
+
+struct Function_00000001400A9EE0
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400A9EE0
+};
+
+struct Function_00000001400AA000
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400AA000
+};
+
+struct Function_00000001400AA120
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400AA120
+};
+
+struct Function_00000001400AA4A0
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001400AA4A0
+};
+
+struct Function_140064A40
+{
+    char _unk0x00[0x28];                           // size only, from 0x0000000140064A40
+};
+
 struct Function_1413A3610
 {
     char _unk0x00[0x8];                           // size only, from 0x00000001413A3610
@@ -13676,6 +14440,11 @@ struct Holder_141485850
 {
     char _unk0x00[0x10];
     void* pChild;                                    // +0x10  0x0000000141485850
+};
+
+struct Hook_140064A40
+{
+    char _unk0x00[0x10];                           // size only, from 0x0000000140064A40
 };
 
 struct Hooks_140B40DC0
@@ -16662,6 +17431,13 @@ struct Object_0000000141538890
     Method_0000000141538890* pVtable;                // +0x00  0x0000000141538890
 };
 
+struct Object_140064A40
+{
+    char _unk0x00[0x8];
+    Function_140064A40 tFunction;                    // +0x08  0x0000000140064A40
+    Hook_140064A40 tHook;                            // +0x30  0x0000000140064A40
+};
+
 struct Object_14008B540
 {
     const void* pVtbl;                               // +0x00  0x000000014008B540
@@ -17368,6 +18144,191 @@ struct OptionalHolder
     unsigned long long nStorage;                     // +0x00  0x00000001407C07B0
     char _unk0x08[0x20];
     bool bEngaged;                                   // +0x28  0x00000001407C07B0
+};
+
+struct OptionalInt_00000001400A4060
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A4060
+};
+
+struct OptionalInt_00000001400A4190
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A4190
+};
+
+struct OptionalInt_00000001400A42C0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A42C0
+};
+
+struct OptionalInt_00000001400A43F0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A43F0
+};
+
+struct OptionalInt_00000001400A4520
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A4520
+};
+
+struct OptionalInt_00000001400A4860
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A4860
+};
+
+struct OptionalInt_00000001400A4990
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A4990
+};
+
+struct OptionalInt_00000001400A4C20
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A4C20
+};
+
+struct OptionalInt_00000001400A4D40
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A4D40
+};
+
+struct OptionalInt_00000001400A5840
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A5840
+};
+
+struct OptionalInt_00000001400A5A00
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A5A00
+};
+
+struct OptionalInt_00000001400A5B20
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A5B20
+};
+
+struct OptionalInt_00000001400A5C40
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A5C40
+};
+
+struct OptionalInt_00000001400A5E00
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A5E00
+};
+
+struct OptionalInt_00000001400A5FC0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A5FC0
+};
+
+struct OptionalInt_00000001400A6180
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A6180
+};
+
+struct OptionalInt_00000001400A6340
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A6340
+};
+
+struct OptionalInt_00000001400A6500
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A6500
+};
+
+struct OptionalInt_00000001400A66B0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A66B0
+};
+
+struct OptionalInt_00000001400A67D0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A67D0
+};
+
+struct OptionalInt_00000001400A68F0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A68F0
+};
+
+struct OptionalInt_00000001400A6A10
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A6A10
+};
+
+struct OptionalInt_00000001400A74E0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A74E0
+};
+
+struct OptionalInt_00000001400A8E90
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A8E90
+};
+
+struct OptionalInt_00000001400A8FB0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A8FB0
+};
+
+struct OptionalInt_00000001400A90D0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A90D0
+};
+
+struct OptionalInt_00000001400A9380
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A9380
+};
+
+struct OptionalInt_00000001400A94A0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A94A0
+};
+
+struct OptionalInt_00000001400A9650
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A9650
+};
+
+struct OptionalInt_00000001400A9770
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A9770
+};
+
+struct OptionalInt_00000001400A9A50
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A9A50
+};
+
+struct OptionalInt_00000001400A9CA0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A9CA0
+};
+
+struct OptionalInt_00000001400A9DC0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A9DC0
+};
+
+struct OptionalInt_00000001400A9EE0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400A9EE0
+};
+
+struct OptionalInt_00000001400AA000
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400AA000
+};
+
+struct OptionalInt_00000001400AA120
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400AA120
+};
+
+struct OptionalInt_00000001400AA4A0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001400AA4A0
 };
 
 struct OptionalSelection
@@ -20462,6 +21423,12 @@ struct Record_0000000140FC2980
     int nSecond;                                     // +0x0C  0x0000000140FC2980
 };
 
+struct Record_1400754D0
+{
+    char _unk0x00[0x35];
+    unsigned char nKind;                             // +0x35  0x00000001400754D0
+};
+
 struct Record_1400AB780
 {
     char _unk0x00[0xBB];
@@ -21628,6 +22595,412 @@ struct SetRecord
 struct Set_1401890E0
 {
     char _unk0x00[0x1];                           // size only, from 0x00000001401890E0
+};
+
+struct Setting_00000001400A4060
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A4060
+    OptionalInt_00000001400A4060 tMin;               // +0x34  0x00000001400A4060
+    OptionalInt_00000001400A4060 tMax;               // +0x3C  0x00000001400A4060
+    char _unk0x44[0x84];
+    Function_00000001400A4060 tValidator;            // +0xC8  0x00000001400A4060
+};
+
+struct Setting_00000001400A4190
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A4190
+    OptionalInt_00000001400A4190 tMin;               // +0x34  0x00000001400A4190
+    OptionalInt_00000001400A4190 tMax;               // +0x3C  0x00000001400A4190
+    char _unk0x44[0x84];
+    Function_00000001400A4190 tValidator;            // +0xC8  0x00000001400A4190
+};
+
+struct Setting_00000001400A42C0
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A42C0
+    OptionalInt_00000001400A42C0 tMin;               // +0x34  0x00000001400A42C0
+    OptionalInt_00000001400A42C0 tMax;               // +0x3C  0x00000001400A42C0
+    char _unk0x44[0x84];
+    Function_00000001400A42C0 tValidator;            // +0xC8  0x00000001400A42C0
+};
+
+struct Setting_00000001400A43F0
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A43F0
+    OptionalInt_00000001400A43F0 tMin;               // +0x34  0x00000001400A43F0
+    OptionalInt_00000001400A43F0 tMax;               // +0x3C  0x00000001400A43F0
+    char _unk0x44[0x84];
+    Function_00000001400A43F0 tValidator;            // +0xC8  0x00000001400A43F0
+};
+
+struct Setting_00000001400A4520
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A4520
+    OptionalInt_00000001400A4520 tMin;               // +0x34  0x00000001400A4520
+    OptionalInt_00000001400A4520 tMax;               // +0x3C  0x00000001400A4520
+    char _unk0x44[0x84];
+    Function_00000001400A4520 tValidator;            // +0xC8  0x00000001400A4520
+};
+
+struct Setting_00000001400A4860
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A4860
+    OptionalInt_00000001400A4860 tMin;               // +0x34  0x00000001400A4860
+    OptionalInt_00000001400A4860 tMax;               // +0x3C  0x00000001400A4860
+    char _unk0x44[0x84];
+    Function_00000001400A4860 tValidator;            // +0xC8  0x00000001400A4860
+};
+
+struct Setting_00000001400A4990
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A4990
+    OptionalInt_00000001400A4990 tMin;               // +0x34  0x00000001400A4990
+    OptionalInt_00000001400A4990 tMax;               // +0x3C  0x00000001400A4990
+    char _unk0x44[0x84];
+    Function_00000001400A4990 tValidator;            // +0xC8  0x00000001400A4990
+};
+
+struct Setting_00000001400A4C20
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A4C20
+    OptionalInt_00000001400A4C20 tMin;               // +0x34  0x00000001400A4C20
+    OptionalInt_00000001400A4C20 tMax;               // +0x3C  0x00000001400A4C20
+    char _unk0x44[0x84];
+    Function_00000001400A4C20 tValidator;            // +0xC8  0x00000001400A4C20
+};
+
+struct Setting_00000001400A4D40
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A4D40
+    OptionalInt_00000001400A4D40 tMin;               // +0x34  0x00000001400A4D40
+    OptionalInt_00000001400A4D40 tMax;               // +0x3C  0x00000001400A4D40
+    char _unk0x44[0x84];
+    Function_00000001400A4D40 tValidator;            // +0xC8  0x00000001400A4D40
+};
+
+struct Setting_00000001400A5020
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A5020
+};
+
+struct Setting_00000001400A57B0
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A57B0
+};
+
+struct Setting_00000001400A5840
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A5840
+    OptionalInt_00000001400A5840 tMin;               // +0x34  0x00000001400A5840
+    OptionalInt_00000001400A5840 tMax;               // +0x3C  0x00000001400A5840
+    char _unk0x44[0x84];
+    Function_00000001400A5840 tValidator;            // +0xC8  0x00000001400A5840
+};
+
+struct Setting_00000001400A5A00
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A5A00
+    OptionalInt_00000001400A5A00 tMin;               // +0x34  0x00000001400A5A00
+    OptionalInt_00000001400A5A00 tMax;               // +0x3C  0x00000001400A5A00
+    char _unk0x44[0x84];
+    Function_00000001400A5A00 tValidator;            // +0xC8  0x00000001400A5A00
+};
+
+struct Setting_00000001400A5B20
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A5B20
+    OptionalInt_00000001400A5B20 tMin;               // +0x34  0x00000001400A5B20
+    OptionalInt_00000001400A5B20 tMax;               // +0x3C  0x00000001400A5B20
+    char _unk0x44[0x84];
+    Function_00000001400A5B20 tValidator;            // +0xC8  0x00000001400A5B20
+};
+
+struct Setting_00000001400A5C40
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A5C40
+    OptionalInt_00000001400A5C40 tMin;               // +0x34  0x00000001400A5C40
+    OptionalInt_00000001400A5C40 tMax;               // +0x3C  0x00000001400A5C40
+    char _unk0x44[0x84];
+    Function_00000001400A5C40 tValidator;            // +0xC8  0x00000001400A5C40
+};
+
+struct Setting_00000001400A5E00
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A5E00
+    OptionalInt_00000001400A5E00 tMin;               // +0x34  0x00000001400A5E00
+    OptionalInt_00000001400A5E00 tMax;               // +0x3C  0x00000001400A5E00
+    char _unk0x44[0x84];
+    Function_00000001400A5E00 tValidator;            // +0xC8  0x00000001400A5E00
+};
+
+struct Setting_00000001400A5FC0
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A5FC0
+    OptionalInt_00000001400A5FC0 tMin;               // +0x34  0x00000001400A5FC0
+    OptionalInt_00000001400A5FC0 tMax;               // +0x3C  0x00000001400A5FC0
+    char _unk0x44[0x84];
+    Function_00000001400A5FC0 tValidator;            // +0xC8  0x00000001400A5FC0
+};
+
+struct Setting_00000001400A6180
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A6180
+    OptionalInt_00000001400A6180 tMin;               // +0x34  0x00000001400A6180
+    OptionalInt_00000001400A6180 tMax;               // +0x3C  0x00000001400A6180
+    char _unk0x44[0x84];
+    Function_00000001400A6180 tValidator;            // +0xC8  0x00000001400A6180
+};
+
+struct Setting_00000001400A6340
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A6340
+    OptionalInt_00000001400A6340 tMin;               // +0x34  0x00000001400A6340
+    OptionalInt_00000001400A6340 tMax;               // +0x3C  0x00000001400A6340
+    char _unk0x44[0x84];
+    Function_00000001400A6340 tValidator;            // +0xC8  0x00000001400A6340
+};
+
+struct Setting_00000001400A6500
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A6500
+    OptionalInt_00000001400A6500 tMin;               // +0x34  0x00000001400A6500
+    OptionalInt_00000001400A6500 tMax;               // +0x3C  0x00000001400A6500
+    char _unk0x44[0x84];
+    Function_00000001400A6500 tValidator;            // +0xC8  0x00000001400A6500
+};
+
+struct Setting_00000001400A6620
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A6620
+};
+
+struct Setting_00000001400A66B0
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A66B0
+    OptionalInt_00000001400A66B0 tMin;               // +0x34  0x00000001400A66B0
+    OptionalInt_00000001400A66B0 tMax;               // +0x3C  0x00000001400A66B0
+    char _unk0x44[0x84];
+    Function_00000001400A66B0 tValidator;            // +0xC8  0x00000001400A66B0
+};
+
+struct Setting_00000001400A67D0
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A67D0
+    OptionalInt_00000001400A67D0 tMin;               // +0x34  0x00000001400A67D0
+    OptionalInt_00000001400A67D0 tMax;               // +0x3C  0x00000001400A67D0
+    char _unk0x44[0x84];
+    Function_00000001400A67D0 tValidator;            // +0xC8  0x00000001400A67D0
+};
+
+struct Setting_00000001400A68F0
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A68F0
+    OptionalInt_00000001400A68F0 tMin;               // +0x34  0x00000001400A68F0
+    OptionalInt_00000001400A68F0 tMax;               // +0x3C  0x00000001400A68F0
+    char _unk0x44[0x84];
+    Function_00000001400A68F0 tValidator;            // +0xC8  0x00000001400A68F0
+};
+
+struct Setting_00000001400A6A10
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A6A10
+    OptionalInt_00000001400A6A10 tMin;               // +0x34  0x00000001400A6A10
+    OptionalInt_00000001400A6A10 tMax;               // +0x3C  0x00000001400A6A10
+    char _unk0x44[0x84];
+    Function_00000001400A6A10 tValidator;            // +0xC8  0x00000001400A6A10
+};
+
+struct Setting_00000001400A74E0
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A74E0
+    OptionalInt_00000001400A74E0 tMin;               // +0x34  0x00000001400A74E0
+    OptionalInt_00000001400A74E0 tMax;               // +0x3C  0x00000001400A74E0
+    char _unk0x44[0x84];
+    Function_00000001400A74E0 tValidator;            // +0xC8  0x00000001400A74E0
+};
+
+struct Setting_00000001400A8E90
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A8E90
+    OptionalInt_00000001400A8E90 tMin;               // +0x34  0x00000001400A8E90
+    OptionalInt_00000001400A8E90 tMax;               // +0x3C  0x00000001400A8E90
+    char _unk0x44[0x84];
+    Function_00000001400A8E90 tValidator;            // +0xC8  0x00000001400A8E90
+};
+
+struct Setting_00000001400A8FB0
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A8FB0
+    OptionalInt_00000001400A8FB0 tMin;               // +0x34  0x00000001400A8FB0
+    OptionalInt_00000001400A8FB0 tMax;               // +0x3C  0x00000001400A8FB0
+    char _unk0x44[0x84];
+    Function_00000001400A8FB0 tValidator;            // +0xC8  0x00000001400A8FB0
+};
+
+struct Setting_00000001400A90D0
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A90D0
+    OptionalInt_00000001400A90D0 tMin;               // +0x34  0x00000001400A90D0
+    OptionalInt_00000001400A90D0 tMax;               // +0x3C  0x00000001400A90D0
+    char _unk0x44[0x84];
+    Function_00000001400A90D0 tValidator;            // +0xC8  0x00000001400A90D0
+};
+
+struct Setting_00000001400A9380
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A9380
+    OptionalInt_00000001400A9380 tMin;               // +0x34  0x00000001400A9380
+    OptionalInt_00000001400A9380 tMax;               // +0x3C  0x00000001400A9380
+    char _unk0x44[0x84];
+    Function_00000001400A9380 tValidator;            // +0xC8  0x00000001400A9380
+};
+
+struct Setting_00000001400A94A0
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A94A0
+    OptionalInt_00000001400A94A0 tMin;               // +0x34  0x00000001400A94A0
+    OptionalInt_00000001400A94A0 tMax;               // +0x3C  0x00000001400A94A0
+    char _unk0x44[0x84];
+    Function_00000001400A94A0 tValidator;            // +0xC8  0x00000001400A94A0
+};
+
+struct Setting_00000001400A9650
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A9650
+    OptionalInt_00000001400A9650 tMin;               // +0x34  0x00000001400A9650
+    OptionalInt_00000001400A9650 tMax;               // +0x3C  0x00000001400A9650
+    char _unk0x44[0x84];
+    Function_00000001400A9650 tValidator;            // +0xC8  0x00000001400A9650
+};
+
+struct Setting_00000001400A9770
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A9770
+    OptionalInt_00000001400A9770 tMin;               // +0x34  0x00000001400A9770
+    OptionalInt_00000001400A9770 tMax;               // +0x3C  0x00000001400A9770
+    char _unk0x44[0x84];
+    Function_00000001400A9770 tValidator;            // +0xC8  0x00000001400A9770
+};
+
+struct Setting_00000001400A9890
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A9890
+};
+
+struct Setting_00000001400A9A50
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A9A50
+    OptionalInt_00000001400A9A50 tMin;               // +0x34  0x00000001400A9A50
+    OptionalInt_00000001400A9A50 tMax;               // +0x3C  0x00000001400A9A50
+    char _unk0x44[0x84];
+    Function_00000001400A9A50 tValidator;            // +0xC8  0x00000001400A9A50
+};
+
+struct Setting_00000001400A9B80
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A9B80
+};
+
+struct Setting_00000001400A9C10
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A9C10
+};
+
+struct Setting_00000001400A9CA0
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A9CA0
+    OptionalInt_00000001400A9CA0 tMin;               // +0x34  0x00000001400A9CA0
+    OptionalInt_00000001400A9CA0 tMax;               // +0x3C  0x00000001400A9CA0
+    char _unk0x44[0x84];
+    Function_00000001400A9CA0 tValidator;            // +0xC8  0x00000001400A9CA0
+};
+
+struct Setting_00000001400A9DC0
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A9DC0
+    OptionalInt_00000001400A9DC0 tMin;               // +0x34  0x00000001400A9DC0
+    OptionalInt_00000001400A9DC0 tMax;               // +0x3C  0x00000001400A9DC0
+    char _unk0x44[0x84];
+    Function_00000001400A9DC0 tValidator;            // +0xC8  0x00000001400A9DC0
+};
+
+struct Setting_00000001400A9EE0
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400A9EE0
+    OptionalInt_00000001400A9EE0 tMin;               // +0x34  0x00000001400A9EE0
+    OptionalInt_00000001400A9EE0 tMax;               // +0x3C  0x00000001400A9EE0
+    char _unk0x44[0x84];
+    Function_00000001400A9EE0 tValidator;            // +0xC8  0x00000001400A9EE0
+};
+
+struct Setting_00000001400AA000
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400AA000
+    OptionalInt_00000001400AA000 tMin;               // +0x34  0x00000001400AA000
+    OptionalInt_00000001400AA000 tMax;               // +0x3C  0x00000001400AA000
+    char _unk0x44[0x84];
+    Function_00000001400AA000 tValidator;            // +0xC8  0x00000001400AA000
+};
+
+struct Setting_00000001400AA120
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400AA120
+    OptionalInt_00000001400AA120 tMin;               // +0x34  0x00000001400AA120
+    OptionalInt_00000001400AA120 tMax;               // +0x3C  0x00000001400AA120
+    char _unk0x44[0x84];
+    Function_00000001400AA120 tValidator;            // +0xC8  0x00000001400AA120
+};
+
+struct Setting_00000001400AA4A0
+{
+    char _unk0x00[0x30];
+    int nFlags;                                      // +0x30  0x00000001400AA4A0
+    OptionalInt_00000001400AA4A0 tMin;               // +0x34  0x00000001400AA4A0
+    OptionalInt_00000001400AA4A0 tMax;               // +0x3C  0x00000001400AA4A0
+    char _unk0x44[0x84];
+    Function_00000001400AA4A0 tValidator;            // +0xC8  0x00000001400AA4A0
 };
 
 struct Settings_077F30
@@ -25083,6 +26456,1161 @@ struct __std_exception_data
     char _unk0x00[0x10];                           // size only, from 0x0000000140B18D70
 };
 
+struct sub_000000014002CC70_Allocator
+{
+    sub_000000014002CC70_AllocatorVtbl* pVtbl;       // +0x00  0x000000014002CC70
+};
+
+struct sub_000000014002CC70_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014002CC70_AllocFn pfnAlloc;           // +0x08  0x000000014002CC70
+};
+
+struct sub_000000014002D1E0_Allocator
+{
+    sub_000000014002D1E0_AllocatorVtbl* pVtbl;       // +0x00  0x000000014002D1E0
+};
+
+struct sub_000000014002D1E0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014002D1E0_AllocFn pfnAlloc;           // +0x08  0x000000014002D1E0
+};
+
+struct sub_000000014002D430_Allocator
+{
+    sub_000000014002D430_AllocatorVtbl* pVtbl;       // +0x00  0x000000014002D430
+};
+
+struct sub_000000014002D430_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014002D430_AllocFn pfnAlloc;           // +0x08  0x000000014002D430
+};
+
+struct sub_000000014002D5F0_Allocator
+{
+    sub_000000014002D5F0_AllocatorVtbl* pVtbl;       // +0x00  0x000000014002D5F0
+};
+
+struct sub_000000014002D5F0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014002D5F0_AllocFn pfnAlloc;           // +0x08  0x000000014002D5F0
+};
+
+struct sub_000000014002E030_Allocator
+{
+    sub_000000014002E030_AllocatorVtbl* pVtbl;       // +0x00  0x000000014002E030
+};
+
+struct sub_000000014002E030_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014002E030_AllocFn pfnAlloc;           // +0x08  0x000000014002E030
+};
+
+struct sub_000000014002F850_Allocator
+{
+    sub_000000014002F850_AllocatorVtbl* pVtbl;       // +0x00  0x000000014002F850
+};
+
+struct sub_000000014002F850_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014002F850_AllocFn pfnAlloc;           // +0x08  0x000000014002F850
+};
+
+struct sub_000000014002F940_Allocator
+{
+    sub_000000014002F940_AllocatorVtbl* pVtbl;       // +0x00  0x000000014002F940
+};
+
+struct sub_000000014002F940_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014002F940_AllocFn pfnAlloc;           // +0x08  0x000000014002F940
+};
+
+struct sub_000000014002FCD0_Allocator
+{
+    sub_000000014002FCD0_AllocatorVtbl* pVtbl;       // +0x00  0x000000014002FCD0
+};
+
+struct sub_000000014002FCD0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014002FCD0_AllocFn pfnAlloc;           // +0x08  0x000000014002FCD0
+};
+
+struct sub_0000000140032A90_Allocator
+{
+    sub_0000000140032A90_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140032A90
+};
+
+struct sub_0000000140032A90_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140032A90_AllocFn pfnAlloc;           // +0x08  0x0000000140032A90
+};
+
+struct sub_0000000140032BC0_Allocator
+{
+    sub_0000000140032BC0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140032BC0
+};
+
+struct sub_0000000140032BC0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140032BC0_AllocFn pfnAlloc;           // +0x08  0x0000000140032BC0
+};
+
+struct sub_0000000140032CF0_Allocator
+{
+    sub_0000000140032CF0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140032CF0
+};
+
+struct sub_0000000140032CF0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140032CF0_AllocFn pfnAlloc;           // +0x08  0x0000000140032CF0
+};
+
+struct sub_0000000140034E90_Allocator
+{
+    sub_0000000140034E90_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140034E90
+};
+
+struct sub_0000000140034E90_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140034E90_AllocFn pfnAlloc;           // +0x08  0x0000000140034E90
+};
+
+struct sub_0000000140035790_Allocator
+{
+    sub_0000000140035790_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140035790
+};
+
+struct sub_0000000140035790_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140035790_AllocFn pfnAlloc;           // +0x08  0x0000000140035790
+};
+
+struct sub_00000001400359F0_Allocator
+{
+    sub_00000001400359F0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400359F0
+};
+
+struct sub_00000001400359F0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400359F0_AllocFn pfnAlloc;           // +0x08  0x00000001400359F0
+};
+
+struct sub_0000000140035A90_Allocator
+{
+    sub_0000000140035A90_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140035A90
+};
+
+struct sub_0000000140035A90_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140035A90_AllocFn pfnAlloc;           // +0x08  0x0000000140035A90
+};
+
+struct sub_0000000140035B80_Allocator
+{
+    sub_0000000140035B80_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140035B80
+};
+
+struct sub_0000000140035B80_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140035B80_AllocFn pfnAlloc;           // +0x08  0x0000000140035B80
+};
+
+struct sub_0000000140035C20_Allocator
+{
+    sub_0000000140035C20_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140035C20
+};
+
+struct sub_0000000140035C20_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140035C20_AllocFn pfnAlloc;           // +0x08  0x0000000140035C20
+};
+
+struct sub_0000000140037010_Allocator
+{
+    sub_0000000140037010_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140037010
+};
+
+struct sub_0000000140037010_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140037010_AllocFn pfnAlloc;           // +0x08  0x0000000140037010
+};
+
+struct sub_00000001400371C0_Allocator
+{
+    sub_00000001400371C0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400371C0
+};
+
+struct sub_00000001400371C0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400371C0_AllocFn pfnAlloc;           // +0x08  0x00000001400371C0
+};
+
+struct sub_00000001400373D0_Allocator
+{
+    sub_00000001400373D0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400373D0
+};
+
+struct sub_00000001400373D0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400373D0_AllocFn pfnAlloc;           // +0x08  0x00000001400373D0
+};
+
+struct sub_0000000140037530_Allocator
+{
+    sub_0000000140037530_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140037530
+};
+
+struct sub_0000000140037530_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140037530_AllocFn pfnAlloc;           // +0x08  0x0000000140037530
+};
+
+struct sub_0000000140037690_Allocator
+{
+    sub_0000000140037690_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140037690
+};
+
+struct sub_0000000140037690_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140037690_AllocFn pfnAlloc;           // +0x08  0x0000000140037690
+};
+
+struct sub_00000001400379C0_Allocator
+{
+    sub_00000001400379C0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400379C0
+};
+
+struct sub_00000001400379C0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400379C0_AllocFn pfnAlloc;           // +0x08  0x00000001400379C0
+};
+
+struct sub_0000000140037A60_Allocator
+{
+    sub_0000000140037A60_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140037A60
+};
+
+struct sub_0000000140037A60_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140037A60_AllocFn pfnAlloc;           // +0x08  0x0000000140037A60
+};
+
+struct sub_0000000140037B80_Allocator
+{
+    sub_0000000140037B80_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140037B80
+};
+
+struct sub_0000000140037B80_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140037B80_AllocFn pfnAlloc;           // +0x08  0x0000000140037B80
+};
+
+struct sub_0000000140037C20_Allocator
+{
+    sub_0000000140037C20_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140037C20
+};
+
+struct sub_0000000140037C20_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140037C20_AllocFn pfnAlloc;           // +0x08  0x0000000140037C20
+};
+
+struct sub_0000000140037CE0_Allocator
+{
+    sub_0000000140037CE0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140037CE0
+};
+
+struct sub_0000000140037CE0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140037CE0_AllocFn pfnAlloc;           // +0x08  0x0000000140037CE0
+};
+
+struct sub_0000000140037E70_Allocator
+{
+    sub_0000000140037E70_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140037E70
+};
+
+struct sub_0000000140037E70_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140037E70_AllocFn pfnAlloc;           // +0x08  0x0000000140037E70
+};
+
+struct sub_0000000140037FC0_Allocator
+{
+    sub_0000000140037FC0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140037FC0
+};
+
+struct sub_0000000140037FC0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140037FC0_AllocFn pfnAlloc;           // +0x08  0x0000000140037FC0
+};
+
+struct sub_0000000140038060_Allocator
+{
+    sub_0000000140038060_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140038060
+};
+
+struct sub_0000000140038060_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140038060_AllocFn pfnAlloc;           // +0x08  0x0000000140038060
+};
+
+struct sub_0000000140038120_Allocator
+{
+    sub_0000000140038120_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140038120
+};
+
+struct sub_0000000140038120_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140038120_AllocFn pfnAlloc;           // +0x08  0x0000000140038120
+};
+
+struct sub_00000001400381C0_Allocator
+{
+    sub_00000001400381C0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400381C0
+};
+
+struct sub_00000001400381C0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400381C0_AllocFn pfnAlloc;           // +0x08  0x00000001400381C0
+};
+
+struct sub_0000000140038260_Allocator
+{
+    sub_0000000140038260_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140038260
+};
+
+struct sub_0000000140038260_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140038260_AllocFn pfnAlloc;           // +0x08  0x0000000140038260
+};
+
+struct sub_0000000140038300_Allocator
+{
+    sub_0000000140038300_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140038300
+};
+
+struct sub_0000000140038300_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140038300_AllocFn pfnAlloc;           // +0x08  0x0000000140038300
+};
+
+struct sub_00000001400383A0_Allocator
+{
+    sub_00000001400383A0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400383A0
+};
+
+struct sub_00000001400383A0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400383A0_AllocFn pfnAlloc;           // +0x08  0x00000001400383A0
+};
+
+struct sub_0000000140038440_Allocator
+{
+    sub_0000000140038440_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140038440
+};
+
+struct sub_0000000140038440_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140038440_AllocFn pfnAlloc;           // +0x08  0x0000000140038440
+};
+
+struct sub_000000014003F960_Allocator
+{
+    sub_000000014003F960_AllocatorVtbl* pVtbl;       // +0x00  0x000000014003F960
+};
+
+struct sub_000000014003F960_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014003F960_AllocFn pfnAlloc;           // +0x08  0x000000014003F960
+};
+
+struct sub_000000014003FA00_Allocator
+{
+    sub_000000014003FA00_AllocatorVtbl* pVtbl;       // +0x00  0x000000014003FA00
+};
+
+struct sub_000000014003FA00_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014003FA00_AllocFn pfnAlloc;           // +0x08  0x000000014003FA00
+};
+
+struct sub_000000014003FAC0_Allocator
+{
+    sub_000000014003FAC0_AllocatorVtbl* pVtbl;       // +0x00  0x000000014003FAC0
+};
+
+struct sub_000000014003FAC0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014003FAC0_AllocFn pfnAlloc;           // +0x08  0x000000014003FAC0
+};
+
+struct sub_000000014003FB60_Allocator
+{
+    sub_000000014003FB60_AllocatorVtbl* pVtbl;       // +0x00  0x000000014003FB60
+};
+
+struct sub_000000014003FB60_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014003FB60_AllocFn pfnAlloc;           // +0x08  0x000000014003FB60
+};
+
+struct sub_000000014003FCE0_Allocator
+{
+    sub_000000014003FCE0_AllocatorVtbl* pVtbl;       // +0x00  0x000000014003FCE0
+};
+
+struct sub_000000014003FCE0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014003FCE0_AllocFn pfnAlloc;           // +0x08  0x000000014003FCE0
+};
+
+struct sub_000000014003FDA0_Allocator
+{
+    sub_000000014003FDA0_AllocatorVtbl* pVtbl;       // +0x00  0x000000014003FDA0
+};
+
+struct sub_000000014003FDA0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014003FDA0_AllocFn pfnAlloc;           // +0x08  0x000000014003FDA0
+};
+
+struct sub_000000014003FE40_Allocator
+{
+    sub_000000014003FE40_AllocatorVtbl* pVtbl;       // +0x00  0x000000014003FE40
+};
+
+struct sub_000000014003FE40_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014003FE40_AllocFn pfnAlloc;           // +0x08  0x000000014003FE40
+};
+
+struct sub_000000014003FEE0_Allocator
+{
+    sub_000000014003FEE0_AllocatorVtbl* pVtbl;       // +0x00  0x000000014003FEE0
+};
+
+struct sub_000000014003FEE0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_000000014003FEE0_AllocFn pfnAlloc;           // +0x08  0x000000014003FEE0
+};
+
+struct sub_0000000140040090_Allocator
+{
+    sub_0000000140040090_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140040090
+};
+
+struct sub_0000000140040090_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140040090_AllocFn pfnAlloc;           // +0x08  0x0000000140040090
+};
+
+struct sub_00000001400402B0_Allocator
+{
+    sub_00000001400402B0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400402B0
+};
+
+struct sub_00000001400402B0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400402B0_AllocFn pfnAlloc;           // +0x08  0x00000001400402B0
+};
+
+struct sub_00000001400404F0_Allocator
+{
+    sub_00000001400404F0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400404F0
+};
+
+struct sub_00000001400404F0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400404F0_AllocFn pfnAlloc;           // +0x08  0x00000001400404F0
+};
+
+struct sub_00000001400405B0_Allocator
+{
+    sub_00000001400405B0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400405B0
+};
+
+struct sub_00000001400405B0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400405B0_AllocFn pfnAlloc;           // +0x08  0x00000001400405B0
+};
+
+struct sub_0000000140040710_Allocator
+{
+    sub_0000000140040710_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140040710
+};
+
+struct sub_0000000140040710_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140040710_AllocFn pfnAlloc;           // +0x08  0x0000000140040710
+};
+
+struct sub_00000001400407C0_Allocator
+{
+    sub_00000001400407C0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400407C0
+};
+
+struct sub_00000001400407C0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400407C0_AllocFn pfnAlloc;           // +0x08  0x00000001400407C0
+};
+
+struct sub_0000000140040860_Allocator
+{
+    sub_0000000140040860_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140040860
+};
+
+struct sub_0000000140040860_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140040860_AllocFn pfnAlloc;           // +0x08  0x0000000140040860
+};
+
+struct sub_0000000140040A20_Allocator
+{
+    sub_0000000140040A20_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140040A20
+};
+
+struct sub_0000000140040A20_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140040A20_AllocFn pfnAlloc;           // +0x08  0x0000000140040A20
+};
+
+struct sub_0000000140040B00_Allocator
+{
+    sub_0000000140040B00_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140040B00
+};
+
+struct sub_0000000140040B00_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140040B00_AllocFn pfnAlloc;           // +0x08  0x0000000140040B00
+};
+
+struct sub_0000000140040BD0_Allocator
+{
+    sub_0000000140040BD0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140040BD0
+};
+
+struct sub_0000000140040BD0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140040BD0_AllocFn pfnAlloc;           // +0x08  0x0000000140040BD0
+};
+
+struct sub_0000000140040C70_Allocator
+{
+    sub_0000000140040C70_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140040C70
+};
+
+struct sub_0000000140040C70_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140040C70_AllocFn pfnAlloc;           // +0x08  0x0000000140040C70
+};
+
+struct sub_0000000140040D10_Allocator
+{
+    sub_0000000140040D10_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140040D10
+};
+
+struct sub_0000000140040D10_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140040D10_AllocFn pfnAlloc;           // +0x08  0x0000000140040D10
+};
+
+struct sub_0000000140040DB0_Allocator
+{
+    sub_0000000140040DB0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140040DB0
+};
+
+struct sub_0000000140040DB0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140040DB0_AllocFn pfnAlloc;           // +0x08  0x0000000140040DB0
+};
+
+struct sub_0000000140040E60_Allocator
+{
+    sub_0000000140040E60_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140040E60
+};
+
+struct sub_0000000140040E60_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140040E60_AllocFn pfnAlloc;           // +0x08  0x0000000140040E60
+};
+
+struct sub_0000000140040F00_Allocator
+{
+    sub_0000000140040F00_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140040F00
+};
+
+struct sub_0000000140040F00_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140040F00_AllocFn pfnAlloc;           // +0x08  0x0000000140040F00
+};
+
+struct sub_0000000140040FA0_Allocator
+{
+    sub_0000000140040FA0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140040FA0
+};
+
+struct sub_0000000140040FA0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140040FA0_AllocFn pfnAlloc;           // +0x08  0x0000000140040FA0
+};
+
+struct sub_0000000140041040_Allocator
+{
+    sub_0000000140041040_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140041040
+};
+
+struct sub_0000000140041040_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140041040_AllocFn pfnAlloc;           // +0x08  0x0000000140041040
+};
+
+struct sub_00000001400410E0_Allocator
+{
+    sub_00000001400410E0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400410E0
+};
+
+struct sub_00000001400410E0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400410E0_AllocFn pfnAlloc;           // +0x08  0x00000001400410E0
+};
+
+struct sub_0000000140041180_Allocator
+{
+    sub_0000000140041180_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140041180
+};
+
+struct sub_0000000140041180_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140041180_AllocFn pfnAlloc;           // +0x08  0x0000000140041180
+};
+
+struct sub_00000001400412E0_Allocator
+{
+    sub_00000001400412E0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400412E0
+};
+
+struct sub_00000001400412E0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400412E0_AllocFn pfnAlloc;           // +0x08  0x00000001400412E0
+};
+
+struct sub_0000000140041380_Allocator
+{
+    sub_0000000140041380_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140041380
+};
+
+struct sub_0000000140041380_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140041380_AllocFn pfnAlloc;           // +0x08  0x0000000140041380
+};
+
+struct sub_0000000140041430_Allocator
+{
+    sub_0000000140041430_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140041430
+};
+
+struct sub_0000000140041430_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140041430_AllocFn pfnAlloc;           // +0x08  0x0000000140041430
+};
+
+struct sub_0000000140041550_Allocator
+{
+    sub_0000000140041550_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140041550
+};
+
+struct sub_0000000140041550_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140041550_AllocFn pfnAlloc;           // +0x08  0x0000000140041550
+};
+
+struct sub_0000000140041640_Allocator
+{
+    sub_0000000140041640_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140041640
+};
+
+struct sub_0000000140041640_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140041640_AllocFn pfnAlloc;           // +0x08  0x0000000140041640
+};
+
+struct sub_00000001400417A0_Allocator
+{
+    sub_00000001400417A0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400417A0
+};
+
+struct sub_00000001400417A0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400417A0_AllocFn pfnAlloc;           // +0x08  0x00000001400417A0
+};
+
+struct sub_0000000140041840_Allocator
+{
+    sub_0000000140041840_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140041840
+};
+
+struct sub_0000000140041840_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140041840_AllocFn pfnAlloc;           // +0x08  0x0000000140041840
+};
+
+struct sub_00000001400418E0_Allocator
+{
+    sub_00000001400418E0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400418E0
+};
+
+struct sub_00000001400418E0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400418E0_AllocFn pfnAlloc;           // +0x08  0x00000001400418E0
+};
+
+struct sub_0000000140041980_Allocator
+{
+    sub_0000000140041980_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140041980
+};
+
+struct sub_0000000140041980_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140041980_AllocFn pfnAlloc;           // +0x08  0x0000000140041980
+};
+
+struct sub_0000000140041AF0_Allocator
+{
+    sub_0000000140041AF0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140041AF0
+};
+
+struct sub_0000000140041AF0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140041AF0_AllocFn pfnAlloc;           // +0x08  0x0000000140041AF0
+};
+
+struct sub_0000000140041B90_Allocator
+{
+    sub_0000000140041B90_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140041B90
+};
+
+struct sub_0000000140041B90_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140041B90_AllocFn pfnAlloc;           // +0x08  0x0000000140041B90
+};
+
+struct sub_0000000140041C60_Allocator
+{
+    sub_0000000140041C60_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140041C60
+};
+
+struct sub_0000000140041C60_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140041C60_AllocFn pfnAlloc;           // +0x08  0x0000000140041C60
+};
+
+struct sub_0000000140041D00_Allocator
+{
+    sub_0000000140041D00_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140041D00
+};
+
+struct sub_0000000140041D00_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140041D00_AllocFn pfnAlloc;           // +0x08  0x0000000140041D00
+};
+
+struct sub_0000000140041DA0_Allocator
+{
+    sub_0000000140041DA0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140041DA0
+};
+
+struct sub_0000000140041DA0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140041DA0_AllocFn pfnAlloc;           // +0x08  0x0000000140041DA0
+};
+
+struct sub_0000000140041ED0_Allocator
+{
+    sub_0000000140041ED0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140041ED0
+};
+
+struct sub_0000000140041ED0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140041ED0_AllocFn pfnAlloc;           // +0x08  0x0000000140041ED0
+};
+
+struct sub_0000000140041F70_Allocator
+{
+    sub_0000000140041F70_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140041F70
+};
+
+struct sub_0000000140041F70_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140041F70_AllocFn pfnAlloc;           // +0x08  0x0000000140041F70
+};
+
+struct sub_0000000140042040_Allocator
+{
+    sub_0000000140042040_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140042040
+};
+
+struct sub_0000000140042040_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140042040_AllocFn pfnAlloc;           // +0x08  0x0000000140042040
+};
+
+struct sub_00000001400420F0_Allocator
+{
+    sub_00000001400420F0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400420F0
+};
+
+struct sub_00000001400420F0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400420F0_AllocFn pfnAlloc;           // +0x08  0x00000001400420F0
+};
+
+struct sub_0000000140042190_Allocator
+{
+    sub_0000000140042190_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140042190
+};
+
+struct sub_0000000140042190_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140042190_AllocFn pfnAlloc;           // +0x08  0x0000000140042190
+};
+
+struct sub_0000000140042330_Allocator
+{
+    sub_0000000140042330_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140042330
+};
+
+struct sub_0000000140042330_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140042330_AllocFn pfnAlloc;           // +0x08  0x0000000140042330
+};
+
+struct sub_00000001400423D0_Allocator
+{
+    sub_00000001400423D0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400423D0
+};
+
+struct sub_00000001400423D0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400423D0_AllocFn pfnAlloc;           // +0x08  0x00000001400423D0
+};
+
+struct sub_0000000140042570_Allocator
+{
+    sub_0000000140042570_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140042570
+};
+
+struct sub_0000000140042570_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140042570_AllocFn pfnAlloc;           // +0x08  0x0000000140042570
+};
+
+struct sub_00000001400426D0_Allocator
+{
+    sub_00000001400426D0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400426D0
+};
+
+struct sub_00000001400426D0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400426D0_AllocFn pfnAlloc;           // +0x08  0x00000001400426D0
+};
+
+struct sub_0000000140042770_Allocator
+{
+    sub_0000000140042770_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140042770
+};
+
+struct sub_0000000140042770_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140042770_AllocFn pfnAlloc;           // +0x08  0x0000000140042770
+};
+
+struct sub_0000000140042810_Allocator
+{
+    sub_0000000140042810_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140042810
+};
+
+struct sub_0000000140042810_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140042810_AllocFn pfnAlloc;           // +0x08  0x0000000140042810
+};
+
+struct sub_00000001400428B0_Allocator
+{
+    sub_00000001400428B0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400428B0
+};
+
+struct sub_00000001400428B0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400428B0_AllocFn pfnAlloc;           // +0x08  0x00000001400428B0
+};
+
+struct sub_0000000140042950_Allocator
+{
+    sub_0000000140042950_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140042950
+};
+
+struct sub_0000000140042950_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140042950_AllocFn pfnAlloc;           // +0x08  0x0000000140042950
+};
+
+struct sub_00000001400429F0_Allocator
+{
+    sub_00000001400429F0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400429F0
+};
+
+struct sub_00000001400429F0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400429F0_AllocFn pfnAlloc;           // +0x08  0x00000001400429F0
+};
+
+struct sub_0000000140042A90_Allocator
+{
+    sub_0000000140042A90_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140042A90
+};
+
+struct sub_0000000140042A90_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140042A90_AllocFn pfnAlloc;           // +0x08  0x0000000140042A90
+};
+
+struct sub_0000000140042B30_Allocator
+{
+    sub_0000000140042B30_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140042B30
+};
+
+struct sub_0000000140042B30_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140042B30_AllocFn pfnAlloc;           // +0x08  0x0000000140042B30
+};
+
+struct sub_0000000140042BD0_Allocator
+{
+    sub_0000000140042BD0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140042BD0
+};
+
+struct sub_0000000140042BD0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140042BD0_AllocFn pfnAlloc;           // +0x08  0x0000000140042BD0
+};
+
+struct sub_0000000140042DF0_Allocator
+{
+    sub_0000000140042DF0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140042DF0
+};
+
+struct sub_0000000140042DF0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140042DF0_AllocFn pfnAlloc;           // +0x08  0x0000000140042DF0
+};
+
+struct sub_0000000140042EF0_Allocator
+{
+    sub_0000000140042EF0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140042EF0
+};
+
+struct sub_0000000140042EF0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140042EF0_AllocFn pfnAlloc;           // +0x08  0x0000000140042EF0
+};
+
+struct sub_0000000140042F90_Allocator
+{
+    sub_0000000140042F90_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140042F90
+};
+
+struct sub_0000000140042F90_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140042F90_AllocFn pfnAlloc;           // +0x08  0x0000000140042F90
+};
+
+struct sub_0000000140043030_Allocator
+{
+    sub_0000000140043030_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043030
+};
+
+struct sub_0000000140043030_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043030_AllocFn pfnAlloc;           // +0x08  0x0000000140043030
+};
+
+struct sub_00000001400430D0_Allocator
+{
+    sub_00000001400430D0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400430D0
+};
+
+struct sub_00000001400430D0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400430D0_AllocFn pfnAlloc;           // +0x08  0x00000001400430D0
+};
+
+struct sub_0000000140043170_Allocator
+{
+    sub_0000000140043170_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043170
+};
+
+struct sub_0000000140043170_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043170_AllocFn pfnAlloc;           // +0x08  0x0000000140043170
+};
+
+struct sub_0000000140043210_Allocator
+{
+    sub_0000000140043210_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043210
+};
+
+struct sub_0000000140043210_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043210_AllocFn pfnAlloc;           // +0x08  0x0000000140043210
+};
+
+struct sub_00000001400432B0_Allocator
+{
+    sub_00000001400432B0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400432B0
+};
+
+struct sub_00000001400432B0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400432B0_AllocFn pfnAlloc;           // +0x08  0x00000001400432B0
+};
+
+struct sub_0000000140043350_Allocator
+{
+    sub_0000000140043350_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043350
+};
+
+struct sub_0000000140043350_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043350_AllocFn pfnAlloc;           // +0x08  0x0000000140043350
+};
+
+struct sub_00000001400433F0_Allocator
+{
+    sub_00000001400433F0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400433F0
+};
+
+struct sub_00000001400433F0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400433F0_AllocFn pfnAlloc;           // +0x08  0x00000001400433F0
+};
+
+struct sub_0000000140043490_Allocator
+{
+    sub_0000000140043490_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043490
+};
+
+struct sub_0000000140043490_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043490_AllocFn pfnAlloc;           // +0x08  0x0000000140043490
+};
+
 struct sub_0000000140043530_Pool
 {
     char* pFirst;                                    // +0x00  0x0000000140043530
@@ -25106,6 +27634,512 @@ struct sub_0000000140043620_Pool
 struct sub_0000000140043670_Pool
 {
     char* pFirst;                                    // +0x00  0x0000000140043670
+};
+
+struct sub_00000001400436C0_Allocator
+{
+    sub_00000001400436C0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400436C0
+};
+
+struct sub_00000001400436C0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400436C0_AllocFn pfnAlloc;           // +0x08  0x00000001400436C0
+};
+
+struct sub_0000000140043760_Allocator
+{
+    sub_0000000140043760_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043760
+};
+
+struct sub_0000000140043760_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043760_AllocFn pfnAlloc;           // +0x08  0x0000000140043760
+};
+
+struct sub_0000000140043800_Allocator
+{
+    sub_0000000140043800_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043800
+};
+
+struct sub_0000000140043800_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043800_AllocFn pfnAlloc;           // +0x08  0x0000000140043800
+};
+
+struct sub_00000001400438A0_Allocator
+{
+    sub_00000001400438A0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400438A0
+};
+
+struct sub_00000001400438A0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400438A0_AllocFn pfnAlloc;           // +0x08  0x00000001400438A0
+};
+
+struct sub_0000000140043940_Allocator
+{
+    sub_0000000140043940_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043940
+};
+
+struct sub_0000000140043940_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043940_AllocFn pfnAlloc;           // +0x08  0x0000000140043940
+};
+
+struct sub_00000001400439E0_Allocator
+{
+    sub_00000001400439E0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400439E0
+};
+
+struct sub_00000001400439E0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400439E0_AllocFn pfnAlloc;           // +0x08  0x00000001400439E0
+};
+
+struct sub_0000000140043A80_Allocator
+{
+    sub_0000000140043A80_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043A80
+};
+
+struct sub_0000000140043A80_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043A80_AllocFn pfnAlloc;           // +0x08  0x0000000140043A80
+};
+
+struct sub_0000000140043B20_Allocator
+{
+    sub_0000000140043B20_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043B20
+};
+
+struct sub_0000000140043B20_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043B20_AllocFn pfnAlloc;           // +0x08  0x0000000140043B20
+};
+
+struct sub_0000000140043BC0_Allocator
+{
+    sub_0000000140043BC0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043BC0
+};
+
+struct sub_0000000140043BC0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043BC0_AllocFn pfnAlloc;           // +0x08  0x0000000140043BC0
+};
+
+struct sub_0000000140043C60_Allocator
+{
+    sub_0000000140043C60_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043C60
+};
+
+struct sub_0000000140043C60_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043C60_AllocFn pfnAlloc;           // +0x08  0x0000000140043C60
+};
+
+struct sub_0000000140043D00_Allocator
+{
+    sub_0000000140043D00_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043D00
+};
+
+struct sub_0000000140043D00_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043D00_AllocFn pfnAlloc;           // +0x08  0x0000000140043D00
+};
+
+struct sub_0000000140043E90_Allocator
+{
+    sub_0000000140043E90_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043E90
+};
+
+struct sub_0000000140043E90_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043E90_AllocFn pfnAlloc;           // +0x08  0x0000000140043E90
+};
+
+struct sub_0000000140043F30_Allocator
+{
+    sub_0000000140043F30_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043F30
+};
+
+struct sub_0000000140043F30_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043F30_AllocFn pfnAlloc;           // +0x08  0x0000000140043F30
+};
+
+struct sub_0000000140043FD0_Allocator
+{
+    sub_0000000140043FD0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140043FD0
+};
+
+struct sub_0000000140043FD0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140043FD0_AllocFn pfnAlloc;           // +0x08  0x0000000140043FD0
+};
+
+struct sub_0000000140044070_Allocator
+{
+    sub_0000000140044070_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140044070
+};
+
+struct sub_0000000140044070_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140044070_AllocFn pfnAlloc;           // +0x08  0x0000000140044070
+};
+
+struct sub_0000000140044110_Allocator
+{
+    sub_0000000140044110_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140044110
+};
+
+struct sub_0000000140044110_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140044110_AllocFn pfnAlloc;           // +0x08  0x0000000140044110
+};
+
+struct sub_00000001400441B0_Allocator
+{
+    sub_00000001400441B0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400441B0
+};
+
+struct sub_00000001400441B0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400441B0_AllocFn pfnAlloc;           // +0x08  0x00000001400441B0
+};
+
+struct sub_00000001400442B0_Allocator
+{
+    sub_00000001400442B0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400442B0
+};
+
+struct sub_00000001400442B0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400442B0_AllocFn pfnAlloc;           // +0x08  0x00000001400442B0
+};
+
+struct sub_0000000140044350_Allocator
+{
+    sub_0000000140044350_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140044350
+};
+
+struct sub_0000000140044350_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140044350_AllocFn pfnAlloc;           // +0x08  0x0000000140044350
+};
+
+struct sub_0000000140044420_Allocator
+{
+    sub_0000000140044420_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140044420
+};
+
+struct sub_0000000140044420_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140044420_AllocFn pfnAlloc;           // +0x08  0x0000000140044420
+};
+
+struct sub_00000001400444C0_Allocator
+{
+    sub_00000001400444C0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400444C0
+};
+
+struct sub_00000001400444C0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400444C0_AllocFn pfnAlloc;           // +0x08  0x00000001400444C0
+};
+
+struct sub_0000000140044560_Allocator
+{
+    sub_0000000140044560_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140044560
+};
+
+struct sub_0000000140044560_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140044560_AllocFn pfnAlloc;           // +0x08  0x0000000140044560
+};
+
+struct sub_0000000140044600_Allocator
+{
+    sub_0000000140044600_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140044600
+};
+
+struct sub_0000000140044600_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140044600_AllocFn pfnAlloc;           // +0x08  0x0000000140044600
+};
+
+struct sub_00000001400446A0_Allocator
+{
+    sub_00000001400446A0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400446A0
+};
+
+struct sub_00000001400446A0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400446A0_AllocFn pfnAlloc;           // +0x08  0x00000001400446A0
+};
+
+struct sub_0000000140044800_Allocator
+{
+    sub_0000000140044800_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140044800
+};
+
+struct sub_0000000140044800_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140044800_AllocFn pfnAlloc;           // +0x08  0x0000000140044800
+};
+
+struct sub_00000001400448A0_Allocator
+{
+    sub_00000001400448A0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400448A0
+};
+
+struct sub_00000001400448A0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400448A0_AllocFn pfnAlloc;           // +0x08  0x00000001400448A0
+};
+
+struct sub_0000000140044940_Allocator
+{
+    sub_0000000140044940_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140044940
+};
+
+struct sub_0000000140044940_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140044940_AllocFn pfnAlloc;           // +0x08  0x0000000140044940
+};
+
+struct sub_00000001400449E0_Allocator
+{
+    sub_00000001400449E0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400449E0
+};
+
+struct sub_00000001400449E0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400449E0_AllocFn pfnAlloc;           // +0x08  0x00000001400449E0
+};
+
+struct sub_0000000140044AD0_Allocator
+{
+    sub_0000000140044AD0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140044AD0
+};
+
+struct sub_0000000140044AD0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140044AD0_AllocFn pfnAlloc;           // +0x08  0x0000000140044AD0
+};
+
+struct sub_0000000140044BA0_Allocator
+{
+    sub_0000000140044BA0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140044BA0
+};
+
+struct sub_0000000140044BA0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140044BA0_AllocFn pfnAlloc;           // +0x08  0x0000000140044BA0
+};
+
+struct sub_0000000140044C90_Allocator
+{
+    sub_0000000140044C90_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140044C90
+};
+
+struct sub_0000000140044C90_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140044C90_AllocFn pfnAlloc;           // +0x08  0x0000000140044C90
+};
+
+struct sub_0000000140044D30_Allocator
+{
+    sub_0000000140044D30_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140044D30
+};
+
+struct sub_0000000140044D30_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140044D30_AllocFn pfnAlloc;           // +0x08  0x0000000140044D30
+};
+
+struct sub_0000000140044E20_Allocator
+{
+    sub_0000000140044E20_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140044E20
+};
+
+struct sub_0000000140044E20_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140044E20_AllocFn pfnAlloc;           // +0x08  0x0000000140044E20
+};
+
+struct sub_0000000140044F10_Allocator
+{
+    sub_0000000140044F10_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140044F10
+};
+
+struct sub_0000000140044F10_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140044F10_AllocFn pfnAlloc;           // +0x08  0x0000000140044F10
+};
+
+struct sub_0000000140044FB0_Allocator
+{
+    sub_0000000140044FB0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140044FB0
+};
+
+struct sub_0000000140044FB0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140044FB0_AllocFn pfnAlloc;           // +0x08  0x0000000140044FB0
+};
+
+struct sub_0000000140045050_Allocator
+{
+    sub_0000000140045050_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140045050
+};
+
+struct sub_0000000140045050_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140045050_AllocFn pfnAlloc;           // +0x08  0x0000000140045050
+};
+
+struct sub_00000001400451B0_Allocator
+{
+    sub_00000001400451B0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400451B0
+};
+
+struct sub_00000001400451B0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400451B0_AllocFn pfnAlloc;           // +0x08  0x00000001400451B0
+};
+
+struct sub_0000000140045250_Allocator
+{
+    sub_0000000140045250_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140045250
+};
+
+struct sub_0000000140045250_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140045250_AllocFn pfnAlloc;           // +0x08  0x0000000140045250
+};
+
+struct sub_00000001400452F0_Allocator
+{
+    sub_00000001400452F0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400452F0
+};
+
+struct sub_00000001400452F0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400452F0_AllocFn pfnAlloc;           // +0x08  0x00000001400452F0
+};
+
+struct sub_00000001400453E0_Allocator
+{
+    sub_00000001400453E0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400453E0
+};
+
+struct sub_00000001400453E0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400453E0_AllocFn pfnAlloc;           // +0x08  0x00000001400453E0
+};
+
+struct sub_0000000140045480_Allocator
+{
+    sub_0000000140045480_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140045480
+};
+
+struct sub_0000000140045480_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140045480_AllocFn pfnAlloc;           // +0x08  0x0000000140045480
+};
+
+struct sub_0000000140045520_Allocator
+{
+    sub_0000000140045520_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140045520
+};
+
+struct sub_0000000140045520_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140045520_AllocFn pfnAlloc;           // +0x08  0x0000000140045520
+};
+
+struct sub_00000001400455C0_Allocator
+{
+    sub_00000001400455C0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400455C0
+};
+
+struct sub_00000001400455C0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400455C0_AllocFn pfnAlloc;           // +0x08  0x00000001400455C0
+};
+
+struct sub_0000000140053F80_Allocator
+{
+    sub_0000000140053F80_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140053F80
+};
+
+struct sub_0000000140053F80_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140053F80_AllocFn pfnAlloc;           // +0x08  0x0000000140053F80
+};
+
+struct sub_00000001400541C0_Allocator
+{
+    sub_00000001400541C0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400541C0
+};
+
+struct sub_00000001400541C0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400541C0_AllocFn pfnAlloc;           // +0x08  0x00000001400541C0
+};
+
+struct sub_0000000140054AA0_Allocator
+{
+    sub_0000000140054AA0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140054AA0
+};
+
+struct sub_0000000140054AA0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140054AA0_AllocFn pfnAlloc;           // +0x08  0x0000000140054AA0
 };
 
 struct sub_00000001400569B0_Span
