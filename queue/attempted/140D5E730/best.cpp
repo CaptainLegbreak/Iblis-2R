@@ -1,0 +1,32 @@
+struct Vec3_0000000140D5E3A0
+{
+    float fX;                               // 0x00
+    float fY;                               // 0x04
+    float fZ;                               // 0x08
+};
+
+int sub_0000000140D7F250(void* pScene, void* pUnused, void* pArg3, int nFlags, void* pOut1, Vec3_0000000140D5E3A0* pPosition);   // 0x0000000140D7F250
+// iblis: differs this caller passes the position as the sixth argument and nothing in the third
+
+struct Object_0000000140D5E3A0
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual bool IsActive();
+    void* unk0x08;
+    void* unk0x10;
+    void* pScene;                           // 0x18
+};
+
+// Asks the scene to accept (x, y, z) when the object is active; true when the scene returns 0.
+// 0x0000000140D5E730
+bool sub_0000000140D5E730(Object_0000000140D5E3A0* pThis, float fX, float fY, float fZ)
+{
+    if (!pThis->IsActive())
+        return false;
+    Vec3_0000000140D5E3A0 tPosition = { fX, fY, fZ };
+    return sub_0000000140D7F250(pThis->pScene, nullptr, nullptr, 0, nullptr, &tPosition) == 0;
+}
