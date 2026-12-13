@@ -9,5 +9,15 @@
   "distance": 1,
   "last_problem": "sub_0000000140227310: 1 byte(s) differ, first at +0x22: ours 39 41 04 74 08 32 c0 48 / original 3b 41 04 74 08 32 c0 48",
   "best": true
+ },
+ {
+  "chat": "2r-l5k9",
+  "contributor": "claude-cloud5",
+  "claimed": "2026-12-13 13:21:36",
+  "released": "2026-12-13 13:22:16",
+  "reason": "still 1 byte (cmp operand encoding); inline operator== and IsSame member in both orders make it longer; see NOTES.md",
+  "compiles": 6,
+  "distance": 1007,
+  "last_problem": "sub_0000000140227310: ours is 62 bytes, the original is 55"
  }
 ]

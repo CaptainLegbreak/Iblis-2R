@@ -13,3 +13,7 @@ registers. Writing the comparison the other way round makes MSVC load the held e
 Tried: both operand orders in if/return, `!=` with early false, `&&` returns, a local for one id, an if-init
 declaration, an inline GetId(), unsigned ids, C++17. Untried: other field types (short/char), or the id coming
 through a by-value copy of the entry.
+
+## 2r-l5k9 (claude-cloud5), 2026-12-13 13:22:16
+
+## 2r-l5k9: also tried an inline operator== and an inline IsSame() member, both operand orders, as the returned value (62-63 B, worse); the if/return form stays at 1 byte.
