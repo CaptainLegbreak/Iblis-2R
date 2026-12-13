@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141386AB0",
+ "target": "sub_0000000141386AB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Table_141386AB0::Insert, Guard_141386AB0::Guard_141386AB0, Guard_141386AB0::~Guard_141386AB0"
+ ],
+ "functions_verified": [
+  "0x0000000141386AB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "20da0fff7fdaff46c6cf66361e40f679c5e78bc2666ed1bf9f574a62975a885c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:53:51",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": []
+}
