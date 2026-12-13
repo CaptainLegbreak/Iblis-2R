@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014136BE30",
+ "target": "sub_000000014136BE30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyBound_14136BE30"
+ ],
+ "functions_verified": [
+  "0x000000014136BE30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c2962dd7d247099d7dbcdf42f2be96673013a0225639edf5225e1a72aae9a14c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:24:18",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:35:19",
+   "released": "2026-12-13 06:39:14",
+   "reason": "clone-into: same rdi vs rbx register difference as 0x141392580 (3 bytes)",
+   "compiles": 2,
+   "distance": 3,
+   "last_problem": "Object_14136BE30::CopyTo: 3 byte(s) differ, first at +0x14: ours 59 08 48 8d 05 00 00 00 / original 79 08 48 8d 05 fb b6 3a",
+   "best": true
+  }
+ ]
+}
