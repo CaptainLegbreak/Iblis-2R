@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406210E0",
+ "target": "sub_00000001406210E0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406210E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "eda588b8b13f6d3b2fe3c97aaa4a68bef4d71a15c99c14719b600d9c78910677",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:50:52",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 10:10:33",
+   "released": "2026-12-13 10:12:07",
+   "reason": "Posts the event to the notifier, then calls each 16-byte listener {fn, context} in [+0x38, +0x40) with (context, owner, event). 5 bytes left: the original keeps the owner in rsi and the end pointer in rbp; ours swaps them. Tried a hoisted end local, range-for with begin/end, a call operator on the listener, a copied owner local.",
+   "compiles": 7,
+   "distance": 5,
+   "last_problem": "sub_00000001406210E0: 5 byte(s) differ, first at +0x18: ours e9 e8 00 00 00 00 8b d7 / original f1 e8 92 a6 f8 ff 8b d7",
+   "best": true
+  }
+ ]
+}

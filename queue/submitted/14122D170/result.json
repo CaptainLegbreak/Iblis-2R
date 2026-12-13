@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014122D170",
+ "target": "sub_000000014122D170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Object_14126A8D0::Object_14126A8D0"
+ ],
+ "functions_verified": [
+  "0x000000014122D170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4425ea1e8f0be6731d77c318bbc4f160bb54d18e54076ad26ddc056a01a792e6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:50:54",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:15:18",
+   "released": "2026-12-13 08:18:32",
+   "reason": "Protobuf New(): allocator Alloc(0x18,16) then construct {vtbl, metadata 0, has-bits/cached-size 0}. All matches but the zero stores: the original writes both zeros as immediates (mov qword [rax+8],0 / mov qword [rax+0x10],0), ours shares a zeroed register or uses one for whichever is written through memset. Tried plain stores, member init, int pair, nested cached-size ctor, memset on either field. Best source uses placement new with an in-class constructor.",
+   "compiles": 2,
+   "distance": 1004,
+   "last_problem": "sub_000000014122D170: ours is 96 bytes, the original is 100",
+   "best": true
+  }
+ ]
+}
