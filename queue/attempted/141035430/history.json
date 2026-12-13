@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 09:11:36",
+  "released": "2026-12-13 09:18:09",
+  "reason": "size not folded: original computes (n+4)<<4 as add 4 then shl, ours shl then lea +0x40 (91 vs 98 B); row address right with a 16-byte element index. Tried shift, *sizeof, named local.",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_0000000141035430: ours is 91 bytes, the original is 98",
+  "best": true
+ }
+]
