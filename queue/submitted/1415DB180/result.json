@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415DB180",
+ "target": "sub_00000001415DB180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new"
+ ],
+ "functions_verified": [
+  "0x00000001415DB180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2fbbf2c48a513b69cabee190557604eb9a32b572688bfc3b917c9beae1ba6fe7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:41:09",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:23:38",
+   "released": "2026-12-13 23:26:52",
+   "reason": "Zeroing differs (immediate store vs rax); see NOTES.md",
+   "compiles": 9,
+   "distance": 1002,
+   "last_problem": "sub_00000001415DB180: ours is 71 bytes, the original is 69",
+   "best": true
+  }
+ ]
+}
