@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 16:36:36",
+  "released": "2026-12-13 16:42:31",
+  "reason": "Table lookup over the 138 ten-byte entries at 0x1419E95F0 (id at +4, count at +6), tail call to 0x140155510. Blocked: the callee never reads arg 1 (rdx) and no call site sets it, so it needs an LTCG dropped-args entry for arg 1 of 0x140155510 (owner's call). Also left: the original keeps a pointer to the count field (+6) and compares with jl, and loads the id into ecx after the 8/0x10 test.",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "no \"// 0x000000014007A780\" line directly above the definition of the function",
+  "best": true
+ }
+]
