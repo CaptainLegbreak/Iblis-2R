@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-13 08:20:08",
+  "released": "2026-12-13 08:25:31",
+  "reason": "matches in shape, but the original keeps the loop counter in r11 across the call to sub_1405F8BC0 (LTCG register knowledge, MATCHING_LESSONS line 159); ours uses rbx/rdi and is 3 bytes longer",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "sub_00000001405F1DA0: ours is 101 bytes, the original is 98",
+  "best": true
+ }
+]
