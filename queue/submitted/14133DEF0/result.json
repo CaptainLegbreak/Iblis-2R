@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014133DEF0",
+ "target": "Object_14133DEF0::~Object_14133DEF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Callback_14133DEF0::~Callback_14133DEF0"
+ ],
+ "functions_verified": [
+  "0x000000014133DEF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "78512578490d4d43c1060f451675cc1848f2eab134da11aa6af8e273e6c1f816",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:09:01",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 2,
+ "history": []
+}
