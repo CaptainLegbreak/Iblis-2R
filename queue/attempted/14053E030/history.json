@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 10:44:43",
+  "released": "2026-12-13 10:50:52",
+  "reason": "store order in tail, 14 B; 6 permutations tried",
+  "compiles": 17,
+  "distance": 14,
+  "last_problem": "sub_000000014053E030: 14 byte(s) differ, first at +0x4b: ours 43 08 48 8d 04 af 48 8b / original 3b 48 89 43 08 48 8d 04",
+  "best": true
+ }
+]
