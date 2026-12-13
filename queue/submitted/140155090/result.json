@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140155090",
+ "target": "sub_0000000140155090",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Arg_140662810::Arg_140662810, Invoke"
+ ],
+ "functions_verified": [
+  "0x0000000140155090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bbf9cdc83bc80a54704d550336b09fa1de486bd0b5240e15acaabae80302d611",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:42:39",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:42:08",
+   "released": "2026-12-13 07:47:02",
+   "reason": "the original copies each 16-byte value qword by qword into its slot, then reloads it with movaps and stores it back with movdqa before the call (a by-value copy kept in place); ours passes the copies directly. Tried direct deref args, named copies, field copies, inline by-value wrapper, align(16)",
+   "compiles": 6,
+   "distance": 1022,
+   "last_problem": "sub_0000000140155090: ours is 59 bytes, the original is 97",
+   "best": true
+  }
+ ]
+}

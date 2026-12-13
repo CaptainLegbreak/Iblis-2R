@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408F4410",
+ "target": "sub_00000001408F4410",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408F4410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "b86d757ad33ebb21d76746e21f0c469ee63bc0acdf12353648f8a6b73134ec0d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:42:40",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:33:41",
+   "released": "2026-12-13 16:33:45",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
