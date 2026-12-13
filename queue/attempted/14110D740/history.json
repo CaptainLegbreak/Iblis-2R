@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 13:37:56",
+  "released": "2026-12-13 13:39:08",
+  "reason": "held-value scheduling family (CE390); see 14110DBB0 NOTES",
+  "compiles": 1,
+  "distance": 1049,
+  "last_problem": "sub_000000014110D740: ours is 162 bytes, the original is 211",
+  "best": true
+ }
+]
