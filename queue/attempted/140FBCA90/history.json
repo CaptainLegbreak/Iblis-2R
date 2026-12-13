@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:46:21",
+  "released": "2026-12-13 23:49:12",
+  "reason": "2 bytes off, only the save slot: original saves rbx at [rsp+0x10]; ours [rsp+8]. Matched functions with [rsp+0x10] saves (e.g. 140847080, 1407245B0) all have a second, shrink-wrapped save in rcx's home slot; here the original has none, so a register that was later optimized away probably reserved it. Tried inline release helper, smart-pointer Reset member, member function, const& param, _InterlockedDecrement.",
+  "compiles": 10,
+  "distance": 2,
+  "last_problem": "sub_0000000140FBCA90: 2 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 48 8b / original 10 57 48 83 ec 20 48 8b",
+  "best": true
+ }
+]
