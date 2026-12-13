@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 09:03:13",
+  "released": "2026-12-13 09:07:48",
+  "reason": "94 vs 96 B: original zeroes +0x08 and +0x0C with two dword stores (ours merges to one qword) and loads the vtable into rcx early, stores it last; branch layout fixed with a tagged placement new (see NOTES)",
+  "compiles": 11,
+  "distance": 1002,
+  "last_problem": "sub_0000000140F77750: ours is 94 bytes, the original is 96",
+  "best": true
+ }
+]
