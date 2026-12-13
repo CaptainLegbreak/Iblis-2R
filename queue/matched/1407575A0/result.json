@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407575A0",
+ "target": "sub_00000001407575A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1407575A0::Object_1407575A0, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001407575A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7cc7eadede94b2c32f1576ce7afc956f1b17c64944a3fce845ae6ea226e00fcf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:14:31",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 12:12:37",
+   "released": "2026-12-13 12:13:42",
+   "reason": "229 null-return family, ON HOLD for the user's decision: best.cpp is byte-equal (placement new + a byte-typed member). Do not submit until the hold is lifted.",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): GetAllocator, Object_1407575A0::Object_1407575A0, operator new",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:40:46"
+}

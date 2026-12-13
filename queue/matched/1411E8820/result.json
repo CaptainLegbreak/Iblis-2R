@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411E8820",
+ "target": "sub_00000001411E8820",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001411E8820"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1dcae5371d50053f1339ceaee6f3185d97b839aec366465b39a87ec6eeccc351",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:21:40",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 16:16:28",
+   "released": "2026-12-13 16:19:33",
+   "reason": "Protobuf-style message dtor (derived vtable, default-instance test, delete 3 owned sub-messages via slot 0, runtime 0x140A7CCF0 on +8, base vtable 14176C5F0). Plain struct source gives correct body but MSVC cannot hoist the default-instance cmp above the vtable store (115 vs 110 B); retail's ordering needs a real vptr store, i.e. a real polymorphic class whose ~20 virtuals (see vtable) would all need definitions with markers. Lane 2r-zsni source in /root/b25 pattern: bool local before store still 115 B.",
+   "compiles": 3,
+   "distance": 1005,
+   "last_problem": "sub_00000001411E8820: ours is 115 bytes, the original is 110",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:40:46"
+}

@@ -1,0 +1,62 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014038F760",
+ "target": "sub_000000014038F760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState"
+ ],
+ "functions_verified": [
+  "0x000000014038F760"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x5a",
+   "callee": "0x000000014036B470",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, qword ptr [rbx]",
+   "bytes": "488b0b"
+  },
+  {
+   "at": "+0x7d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xa3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "654691bb30d561cb834f98e8a33fbb6891b188a8b919272bfb31f8e5921d8a15",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:15:57",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 10:19:08",
+   "released": "2026-12-13 10:23:24",
+   "reason": "only difference: our call to sub_14036B470 loads rcx (pGame); the original never sets rcx there (LTCG dropped its unused first argument). ltcg.py --scan does not list 0x14036B470, so match.py cannot strip it. Needs a build/ltcg_dropped_args.json entry for 0x14036B470 arg 0; the source in best.cpp is otherwise byte-equal.",
+   "compiles": 1,
+   "distance": 1017,
+   "last_problem": "sub_000000014038F760: ours is 193 bytes, the original is 176",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:40:46"
+}

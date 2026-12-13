@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140743E90",
+ "target": "sub_0000000140743E90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_140743E90::Object_140743E90, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000140743E90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d6ae3b42cdecaf7d581cbd430b28e35acd605aa0653736878f119e665f0fef5b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:20:08",
+ "contributor": "claude-lane8",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 16:16:57",
+   "released": "2026-12-13 16:18:09",
+   "reason": "Null-return family (cleared by the user; waiting for lane 1's pattern in the guide). With 'if (pMemory) return new (pMemory) T(); return 0;' the whole body matches; only the null path differs. Ours returns rax as it is (109 bytes), but the original rematerialises xor ecx,ecx; mov eax,ecx at the end (113).",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "sub_0000000140743E90: ours is 109 bytes, the original is 113",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:40:46"
+}

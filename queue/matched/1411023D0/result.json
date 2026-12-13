@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411023D0",
+ "target": "sub_00000001411023D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyBound_1411023D0"
+ ],
+ "functions_verified": [
+  "0x00000001411023D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "beccaa4da2befa4f3f1e34be65ed6e7bb7ddb88f3bbb4f32b51053ce65266178",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:13:19",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:19:47",
+   "released": "2026-12-13 07:23:03",
+   "reason": "string-capture CopyTo: ours is 83 bytes, original 93: the original saves rbx, rsi and rdi (rbx unused in the body, likely an unwind frame artifact) where we save two; C-style and template forms, string and base destructors tried",
+   "compiles": 5,
+   "distance": 1010,
+   "last_problem": "FunctionImpl_1411023D0::CopyTo: ours is 83 bytes, the original is 93",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:40:46"
+}
