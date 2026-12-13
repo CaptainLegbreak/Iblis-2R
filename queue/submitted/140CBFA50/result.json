@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CBFA50",
+ "target": "Object_140CBFA50::Object_140CBFA50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, String_140CBFA50::String_140CBFA50"
+ ],
+ "functions_verified": [
+  "0x0000000140CBFA50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e00e1a5695a27bed1a68644abb214d1ac85f3fd8e95d31d9709a78ae73c1060f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:46:28",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
