@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 07:42:11",
+  "released": "2026-12-13 07:44:53",
+  "reason": "Type-id magic static (static int s_nId = g_141F6C978++), family of 0x1401B41A0: original reads TLS slot 0 directly (_tls_index resolved to 0 by the linker) and loads the epoch offset as mov edx,0x18 (SECREL); per-unit compile loads _tls_index (105 vs 96 bytes). Hand-written guard with __readgsqword(0x58) and slot 0 reaches 91 bytes (offset becomes disp8). Needs match.py to treat _tls_index as 0.",
+  "compiles": 1,
+  "distance": 1009,
+  "last_problem": "sub_000000014059B710: ours is 105 bytes, the original is 96",
+  "best": true
+ }
+]
