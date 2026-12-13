@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 09:06:36",
+  "released": "2026-12-13 09:17:27",
+  "reason": "LTCG dropped stack args 6 and 7 at the call to the 8-arg callee (callee reads only arg8 at entry+0x40); original never stores [rsp+0x28]/[rsp+0x30] and reserves a 0x50 frame, ours stores garbage for them (0x40 frame, +10 bytes). match.py's ltcg tolerance covers register args only. Body otherwise straightforward: if (table && table->p0 && table->p8 && idx < table->n18 && callee(out, table, a3, a4, a5, ?, ?, table->vals[idx])) return; tail-call the +inf buffer clear. Siblings 0x14101E9F0/EA50/EB10.",
+  "compiles": 1,
+  "distance": 1010,
+  "last_problem": "sub_000000014101EB10: ours is 106 bytes, the original is 96",
+  "best": true
+ }
+]
