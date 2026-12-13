@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 10:46:13",
+  "released": "2026-12-13 10:50:31",
+  "reason": "range-check block layout: 0x25 return placed after the first check in the original; list search matches; see NOTES.md",
+  "compiles": 10,
+  "distance": 41,
+  "last_problem": "sub_0000000140D7F1E0: 41 byte(s) differ, first at +0x39: ours 77 25 0f 2f c2 73 20 0f / original 76 06 b8 25 00 00 00 c3",
+  "best": true
+ }
+]
