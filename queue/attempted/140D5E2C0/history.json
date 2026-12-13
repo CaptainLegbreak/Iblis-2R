@@ -8,5 +8,15 @@
   "compiles": 2,
   "distance": null,
   "last_problem": "sub_0000000140D5E2C0: ours ends after 61 bytes, but the original continues (next byte 32)"
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:05:52",
+  "released": "2026-12-13 23:09:15",
+  "reason": "weak-handle getter: original reloads the handle after the expiry check and uses rax/ecx (late LTCG inline); plain source keeps it in a register",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000140D5E2C0: ours ends after 61 bytes, but the original continues (next byte 32)"
  }
 ]
