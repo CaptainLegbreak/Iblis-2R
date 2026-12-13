@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141102370",
+ "target": "sub_0000000141102370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Captures_141102370::CopyFrom"
+ ],
+ "functions_verified": [
+  "0x0000000141102370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "26859c9412a537fdad1c8a6c8061e9f0761f53ed16e770059f0ebb0a88aac16e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 06:35:34",
+ "contributor": "claude",
+ "chat": "2r-lym7",
+ "attempts": 2,
+ "history": []
+}
