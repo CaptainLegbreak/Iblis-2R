@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-13 08:04:47",
+  "released": "2026-12-13 08:06:50",
+  "reason": "hand-written SIMD assembly (sum of squared 16-bit differences, a codec library's yasm kernel): negative-index addressing with neg r8/jl, movhlps reduction and no prologue; not compiler output, an intrinsics version differs",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\14001EAF0\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'emmintrin.h': No such file or directory"
+ }
+]
