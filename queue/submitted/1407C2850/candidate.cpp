@@ -36,10 +36,18 @@ void sub_00000001407C2850(Object1407C2850* pObject)
         char* pBuffer = pObject->pBuffer;
         sub_0000000140BB4BD0()->Free(pBuffer);
     }
-    IOwned1407C2850* pOwned = pObject->tSlot.Get();
-    if (pOwned)
+    IOwned1407C2850* pOwned;
+    if (*(unsigned char*)&pObject->tSlot.nTagged & 1)
     {
-        pOwned->Destroy(0);
-        sub_000000014005F1C0(&pObject->tSlot);
+        pOwned = (IOwned1407C2850*)(pObject->tSlot.nTagged & ~1ull);
+        if (pOwned)
+        {
+            goto Destroy;
+        }
+        return;
     }
+    pOwned = (IOwned1407C2850*)&pObject->tSlot;
+Destroy:
+    pOwned->Destroy(0);
+    sub_000000014005F1C0(&pObject->tSlot);
 }
