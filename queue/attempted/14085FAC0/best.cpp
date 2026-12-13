@@ -14,7 +14,8 @@ void sub_000000014085FB50(Element_14085FAC0* pElement);   // 0x000000014085FB50
 Array_14085FAC0* sub_000000014085FAC0(Array_14085FAC0* pArray)
 {
     Element_14085FAC0* pElement = pArray->aItems;
-    for (long long n = 4; n != 0; n--)
+    unsigned long long nCount = 4;
+    while (nCount--)
     {
         sub_000000014085FB50(pElement);
         pElement++;
