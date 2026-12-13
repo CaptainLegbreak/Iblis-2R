@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 10:27:37",
+  "released": "2026-12-13 10:34:50",
+  "reason": "logic matches; 97 vs 101 bytes, original keeps base in r9 and clears via [r9+0x3d0] instead of reusing end pointer (LTCG regalloc/CSE)",
+  "compiles": 7,
+  "distance": 1004,
+  "last_problem": "sub_00000001414EDF40: ours is 97 bytes, the original is 101",
+  "best": true
+ }
+]
