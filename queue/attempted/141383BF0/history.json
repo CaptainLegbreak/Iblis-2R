@@ -8,5 +8,15 @@
   "compiles": 9,
   "distance": null,
   "last_problem": "sub_0000000141383BF0+0x5a: g_0000000141800328 is marked 0x141800328 but the original uses 0x18a388414"
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 16:16:32",
+  "released": "2026-12-13 16:22:48",
+  "reason": "only pWhere/rep register swap (rdx/r8); tried local/direct bound, reread rep, nested if, placement ctor (see NOTES.md)",
+  "compiles": 8,
+  "distance": null,
+  "last_problem": "sub_0000000141383BF0+0x5a: g_0000000141800328 is marked 0x141800328 but the original uses 0x18a388414"
  }
 ]
