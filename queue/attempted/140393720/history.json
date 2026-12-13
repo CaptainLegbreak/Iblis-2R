@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:12:53",
+  "released": "2026-12-13 00:17:01",
+  "reason": "logic and size match; only the callee-saved register assignment differs (rdi/rsi/rbp rotated); 8 forms tried",
+  "compiles": 11,
+  "distance": 6,
+  "last_problem": "sub_0000000140393720: 6 byte(s) differ, first at +0x19: ours f8 48 8b f2 0f b6 e9 e8 / original e8 48 8b fa 0f b6 f1 e8",
+  "best": true
+ }
+]
