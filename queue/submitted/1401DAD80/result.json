@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401DAD80",
+ "target": "sub_00000001401DAD80",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001401DAD80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "bbc003e8f68d2200943404751ad5e51de22610d05850a014d76e39b8e43ef482",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 06:50:52",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:31:14",
+   "released": "2026-12-12 21:27:04",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
