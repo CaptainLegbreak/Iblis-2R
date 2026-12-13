@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 12:19:14",
+  "released": "2026-12-13 12:55:44",
+  "reason": "6 bytes: original stores +0x2C before mov rcx,rbx for the call, ours after; tried member Clear/Free helpers, store order swaps, n18 inside an inline call wrapper",
+  "compiles": 2,
+  "distance": 6,
+  "last_problem": "sub_0000000140EFF510: 6 byte(s) differ, first at +0x36: ours 48 8b cb 89 7b 2c 89 7b / original 89 7b 2c 48 8b cb 89 7b",
+  "best": true
+ }
+]
