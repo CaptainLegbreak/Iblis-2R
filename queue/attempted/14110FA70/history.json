@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 13:19:02",
+  "released": "2026-12-13 13:23:18",
+  "reason": "6-byte held-value vptr/lea scheduling diff (family of 14110F5E0); leads in NOTES",
+  "compiles": 4,
+  "distance": 6,
+  "last_problem": "sub_000000014110FA70: 6 byte(s) differ, first at +0x60: ours 8d 53 30 48 89 01 48 89 / original 89 01 48 8d 53 30 48 89",
+  "best": true
+ }
+]
