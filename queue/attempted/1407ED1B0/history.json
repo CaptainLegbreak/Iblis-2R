@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 11:57:01",
+  "released": "2026-12-13 12:04:20",
+  "reason": "field value address by type (20-case jump table): bitfield getters give btr/cdqe and shr/test; still differs in register choice (flags in edx, storage in r8 vs the reverse) and case 5's wide return placed after its narrow test; tried per-case storage reads, ternaries, fallthrough",
+  "compiles": 13,
+  "distance": null,
+  "last_problem": "sub_00000001407ED1B0: ours ends after 196 bytes, but the original continues (next byte 1e)"
+ }
+]
