@@ -51151,7 +51151,7 @@ address,name,source,evidence,module,file,note
 0x0000000141467D30,sub_0000000141467D30,placeholder,,Botan,,
 0x0000000141467DB0,sub_0000000141467DB0,library,botan-block,Botan,,Botan 2.10 (package_cache/botan asserts and messages throughout the block)
 0x0000000141467E90,sub_0000000141467E90,placeholder,,,,
-0x0000000141467F00,sub_0000000141467F00,placeholder,,,,
+0x0000000141467F00,sub_0000000141467F00,library,botan-block,Botan,,Botan 2.10 (package_cache/botan asserts and messages throughout the block)
 0x0000000141467F70,sub_0000000141467F70,placeholder,,,,
 0x0000000141467FC0,sub_0000000141467FC0,placeholder,,,,
 0x0000000141468000,sub_0000000141468000,library,botan-block,Botan,,Botan 2.10 (package_cache/botan asserts and messages throughout the block)
