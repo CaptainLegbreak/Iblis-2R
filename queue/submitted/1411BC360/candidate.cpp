@@ -47,7 +47,7 @@ struct Object_1411BC360
 
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
-// Member of the alloc-and-construct null-return family (on hold): placement new on the default allocator.
+// Allocates the object on the default allocator and constructs it in place; null when the allocation fails.
 // 0x00000001411BC360
 Object_1411BC360* sub_00000001411BC360()
 {
