@@ -20,6 +20,7 @@ struct sub_0000000140565E60_Args
 };
 
 void sub_000000014057BDF0(void* pQueue, sub_0000000140565E60_Event* pEvent);   // 0x000000014057BDF0
+// iblis: differs this event type carries a bool at +0x18 where 0x140565F30's carries an int
 
 // 0x0000000140565E60
 void sub_0000000140565E60(char* pThis, sub_0000000140565E60_Args* pArgs)
