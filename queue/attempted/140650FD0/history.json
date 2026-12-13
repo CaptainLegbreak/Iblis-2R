@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-13 08:20:43",
+  "released": "2026-12-13 08:26:35",
+  "reason": "every instruction matches (range check, store, tagged-pointer listener with a late value copy in rdx's home slot) except block layout: the original puts the shared 'return true' block right after the equality test at the top, ours puts it after the listener null check or at the end. Tried early-return, nested, split-inline, result-variable and goto layouts (11 compiles).",
+  "compiles": 12,
+  "distance": 51,
+  "last_problem": "sub_0000000140650FD0: 51 byte(s) differ, first at +0x7: ours 74 2b 3b 11 7c 4e 3b 51 / original 75 07 b0 01 48 83 c4 28",
+  "best": true
+ }
+]
