@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 10:10:33",
+  "released": "2026-12-13 10:12:16",
+  "reason": "Byte-equal apart from LTCG: the call to 0x140336660 leaves r9 unset (arg 4 dropped). Matches as written (copy of 1403790D0's event loop) once build/ltcg_dropped_args.json lists 0x140336660 arg 4.",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "sub_00000001403798A0: ours is 110 bytes, the original is 107",
+  "best": true
+ }
+]
