@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141521CB0",
+ "target": "sub_0000000141521CB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): VarintSize, Message_141521CB0::HasSub, Message_141521CB0::HasSecond, Message_141521CB0::HasThird"
+ ],
+ "functions_verified": [
+  "0x0000000141521CB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7ab2f2cab3cd06ced7dfd4c2218f68b88224b6db9f1e61fac8e6c4c7a1e01f01",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:29:23",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "history": []
+}
