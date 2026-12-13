@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 08:05:34",
+  "released": "2026-12-13 08:06:20",
+  "reason": "twin of 0x0000000140C99630 re-addressed, not equal: sub_0000000140066270: ours is 93 bytes, the original is 105 numbers that differ: 0x28->0xc0",
+  "compiles": 1,
+  "distance": 1012,
+  "last_problem": "sub_0000000140066270: ours is 93 bytes, the original is 105",
+  "best": true
+ }
+]
