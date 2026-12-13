@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "Callable_14016FD30::Callable_14016FD30: ours is 101 bytes, the original is 111",
   "best": true
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 16:23:26",
+  "released": "2026-12-13 16:24:51",
+  "reason": "Not reworked: same open prologue case (unused rbx save plus rsi/rdi choice), stores already equal. Released to work the cleared null-return family.",
+  "compiles": 1,
+  "distance": 1010,
+  "last_problem": "sub_000000014016FD30: ours is 101 bytes, the original is 111"
  }
 ]
