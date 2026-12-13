@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 09:38:15",
+  "released": "2026-12-13 09:44:01",
+  "reason": "60 bytes of the body are overwritten protection bytes that do not decode; see NOTES.md",
+  "compiles": 1,
+  "distance": 1067,
+  "last_problem": "sub_000000014006EE70: ours is 32 bytes, the original is 99",
+  "best": true
+ }
+]
