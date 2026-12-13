@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:57:33",
+  "released": "2026-12-13 13:57:54",
+  "reason": "Tried once. Retail keeps the converted value in xmm2 across the call to 0x1406AFFA0 (LTCG knows the callee leaves it alone), so our compile must spill it; the mode-2 path copies the 16-byte pair at +0x70 to the stack and takes its second int.",
+  "compiles": 1,
+  "distance": 1013,
+  "last_problem": "sub_00000001406B1C80: ours is 123 bytes, the original is 110",
+  "best": true
+ }
+]
