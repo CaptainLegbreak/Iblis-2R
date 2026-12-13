@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 13:55:12",
+  "released": "2026-12-13 13:57:50",
+  "reason": "register choice for the slot pointer plus two compare shapes; logic settled, see NOTES",
+  "compiles": 7,
+  "distance": null,
+  "last_problem": "sub_000000014076CBA0: ours ends after 107 bytes, but the original continues (next byte ff)"
+ }
+]
