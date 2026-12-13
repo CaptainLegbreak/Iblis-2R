@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "sub_0000000141087550: ours is 69 bytes, the original is 64",
   "best": true
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:05:52",
+  "released": "2026-12-13 23:08:36",
+  "reason": "matches like 0x141087510 once its callee's arg 8 (index 7) is in build/ltcg_dropped_args.json; that entry needs owner approval",
+  "compiles": 3,
+  "distance": 1005,
+  "last_problem": "sub_0000000141087550: ours is 69 bytes, the original is 64"
  }
 ]
