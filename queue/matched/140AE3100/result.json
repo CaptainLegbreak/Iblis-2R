@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AE3100",
+ "target": "sub_0000000140AE3100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeBlock_0000000140AE3100"
+ ],
+ "functions_verified": [
+  "0x0000000140AE3100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "5cf0e0dc93d5741cbd3acbfabb6d17791a2a569c246194a03c2c7f169d39f030",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 01:35:54",
+ "contributor": "claude",
+ "chat": "2r-y25v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 01:38:29"
+}
