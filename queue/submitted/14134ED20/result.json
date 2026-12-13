@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014134ED20",
+ "target": "sub_000000014134ED20",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014134ED20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7f0190de6ca5fabed5766a08015ee6cedf9546a1476d3167572ab45805eaf6e6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:03:01",
+ "contributor": "claude-lane8",
+ "chat": "2r-s87y",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:46:11",
+   "released": "2026-12-12 06:48:42",
+   "reason": "virtual member (vtable slots 3 and 4 of 0x1417FA148) returning a copy of *this by value, not a ctor; needs both classes' full vtables declared with slot markers (base: dtor 0x14005F380 + 5 purecalls). See NOTES",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "data ??_7D2BaseStrc@@6B@+0x0: ??_ED2BaseStrc@@UEAAPEAXI@Z has no address marker; the original uses 0x14005f380. Declare it with a trailing \"// 0x000000014005f380\""
+  },
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-13 00:44:10",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
