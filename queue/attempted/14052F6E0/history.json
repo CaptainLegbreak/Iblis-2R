@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 16:21:13",
+  "released": "2026-12-13 16:25:30",
+  "reason": "float vector built over a pointer's bytes; first try 138 vs 110, see NOTES",
+  "compiles": 1,
+  "distance": 1028,
+  "last_problem": "sub_000000014052F6E0: ours is 138 bytes, the original is 110",
+  "best": true
+ }
+]
