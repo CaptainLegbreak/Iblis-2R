@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 11:57:48",
+  "released": "2026-12-13 12:03:12",
+  "reason": "child update loop: 105/105, only the zero register differs (eax copied to edi in the original); see NOTES",
+  "compiles": 7,
+  "distance": 23,
+  "last_problem": "sub_0000000140DB2540: 23 byte(s) differ, first at +0xb: ours ff 0f 29 74 24 20 0f 28 / original c0 0f 29 74 24 20 0f 28",
+  "best": true
+ }
+]
