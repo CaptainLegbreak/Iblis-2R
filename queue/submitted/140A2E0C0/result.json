@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A2E0C0",
+ "target": "sub_0000000140A2E0C0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A2E0C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1108a0500017ca101f36a7c8a70559536b0ff0e887220beb09f01ddec90f2ac0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:36:25",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:07:10",
+   "released": "2026-12-12 05:09:07",
+   "reason": "adjustor thunk: add rcx,-0x20; jmp override; compiler-made for a secondary base at +0x20, no source definition",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "sub_0000000140A2E0C0: ours ends after 3 bytes, but the original continues (next byte e0)"
+  }
+ ]
+}
