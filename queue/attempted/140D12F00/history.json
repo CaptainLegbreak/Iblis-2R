@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 11:31:54",
+  "released": "2026-12-13 11:37:37",
+  "reason": "2 bytes off: lea rax,[r8+rcx] in the original vs our [rcx+r8] for begin+size; tried operand orders, integer math, a span helper, reloading the global",
+  "compiles": 17,
+  "distance": 2,
+  "last_problem": "sub_0000000140D12F00: 2 byte(s) differ, first at +0x48: ours 4a 8d 04 01 48 3b c8 4c / original 49 8d 04 08 48 3b c8 4c",
+  "best": true
+ }
+]
