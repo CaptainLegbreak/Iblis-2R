@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:33:31",
+  "released": "2026-12-13 07:36:23",
+  "reason": "size scaling codegen (lea vs shl) not reached; see NOTES.md",
+  "compiles": 12,
+  "distance": 1005,
+  "last_problem": "sub_00000001410C0A40: ours is 90 bytes, the original is 95",
+  "best": true
+ }
+]
