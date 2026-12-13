@@ -43,3 +43,15 @@ its own chat id; lanes never touch each other's `work/<VA>/`.
   the name); assign-then-return in `lower_bound` shapes to stop key CSE; reading fields into locals to get the
   original load-before-store order; and reusing the verified tree's names and prototypes (an arena's `Allocate`, a
   recorder's `Record`) or the logged match reports INCONSISTENT.
+
+## The alloc-and-construct null-return family (229 functions)
+
+Cleared to match on 2026-12-13 with the byte-member form in docs/MATCHING_LESSONS.md. The open members are split by
+address into one slice per matching lane, so lanes don't collide: `contrib/families/alloc_null_slices/lane<N>.txt`
+(lane 1 to 9, 23 or 24 each). Run your own slice with
+
+    contrib/families/run.sh alloc_null <chat id> contrib/families/alloc_null_slices/lane<N>.txt
+
+A chat never gets back a function it attempted, so claim those with `claim.py --va` and generate them with
+`python contrib/families/alloc_null.py gen <VA> <form>` (`forms <VA>` lists the forms to try). Lane 1 also takes the
+six non-zero-immediate members named in the lessons by hand.
