@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 13:43:02",
+  "released": "2026-12-13 13:48:06",
+  "reason": "Reverse-copy of a node kind's operands (OpInfo table 0x141671710, nOperands at +0xC, flags 0x141671F90 bit 0x100). Best (body 'h' in candidate) differs only in which of r8/r9 holds the count vs index and where lea of the source end sits. Tried ~12 loop shapes.",
+  "compiles": 9,
+  "distance": null,
+  "last_problem": "sub_0000000140A36900+0xe: __ImageBase resolves to 0x12bb0f65a"
+ }
+]
