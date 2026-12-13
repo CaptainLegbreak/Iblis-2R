@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 13:48:25",
+  "released": "2026-12-13 13:52:04",
+  "reason": "store merging/scheduling: our compiler merges the zero stores at +8 and +0xC into one qword (original: two dwords) and loads the vtable after the field stores (original: lea rcx before them). Volatile at +0xC splits the stores but is not justified and still leaves the vtable lea late; tried float, wrapped members, four store orders, vtable store first",
+  "compiles": 11,
+  "distance": 1002,
+  "last_problem": "sub_0000000140F776D0: ours is 126 bytes, the original is 128",
+  "best": true
+ }
+]
