@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:51:49",
+  "released": "2026-12-13 01:34:35",
+  "reason": "shared_ptr reset: logic matches; original clears the object pointer before loading the control block and compares the weak count as (old-1)==0 rather than old==1. Tried swap, volatile load, ExchangeAdd forms.",
+  "compiles": 7,
+  "distance": 1002,
+  "last_problem": "sub_00000001404D4910: ours is 85 bytes, the original is 87",
+  "best": true
+ }
+]
