@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:59:05",
+  "released": "2026-12-13 00:01:45",
+  "reason": "the create call leaves rcx unset (only rdx = &flags); an empty tag argument still makes MSVC load a byte into ecx",
+  "compiles": 3,
+  "distance": 1005,
+  "last_problem": "sub_0000000140AD63A0: ours is 81 bytes, the original is 76",
+  "best": true
+ }
+]
