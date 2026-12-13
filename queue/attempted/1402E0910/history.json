@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ij91",
+  "contributor": "Codex",
+  "claimed": "2026-12-13 17:01:56",
+  "released": "2026-12-13 17:04:09",
+  "reason": "Saving the old head before allocation reproduced its lifetime. Aggregate and member initialization still scheduled the node state store differently.",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "TEXT_AddQuestDialog: ours is 150 bytes, the original is 143",
+  "best": true
+ }
+]
