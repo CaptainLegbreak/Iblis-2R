@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 16:13:46",
+  "released": "2026-12-13 16:15:11",
+  "reason": "register allocation only: original saves rsi and an unused rdi (100 vs 110)",
+  "compiles": 2,
+  "distance": 1010,
+  "last_problem": "Object_141102BE0::~Object_141102BE0: ours is 100 bytes, the original is 110",
+  "best": true
+ }
+]
