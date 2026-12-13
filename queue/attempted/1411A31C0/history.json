@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:30:34",
+  "released": "2026-12-13 00:32:18",
+  "reason": "everything matches except the rbx save slot: the original saves rbx at [rsp+0x10], ours at [rsp+8]; tried member/free forms, int/long long index, --i loop, an inlined AllAreInitialized template and an extra parameter",
+  "compiles": 8,
+  "distance": 3,
+  "last_problem": "sub_00000001411A31C0: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 8b 41 / original 10 57 48 83 ec 20 8b 41",
+  "best": true
+ }
+]
