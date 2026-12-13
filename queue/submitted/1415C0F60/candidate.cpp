@@ -1,6 +1,6 @@
 // Written by port/gen3.py from the disassembly.
 
-struct IAllocator_415C0F60
+struct IAllocator_415AEB00
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -8,9 +8,10 @@ struct IAllocator_415C0F60
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415C0F60* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 extern unsigned long long g_0000000141E54730;   // 0x0000000141E54730
 extern void* g_0000000141E54720;   // 0x0000000141E54720
+// iblis: differs the buffer's data pointer is read here; another unit only takes the object's address (char[])
 
 // 0x00000001415C0F60
 void sub_00000001415C0F60()
