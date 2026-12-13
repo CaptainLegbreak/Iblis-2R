@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014139C0D0",
+ "target": "FileBuf_14139C0D0::SetBuf",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014139C0D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "779c2a32fa24976cf4c494c7740ef8dc3e5d378007906f0bc91123f32ff6dd67",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 01:37:32",
+ "contributor": "claude",
+ "chat": "2r-hhbb",
+ "attempts": 1,
+ "history": []
+}
