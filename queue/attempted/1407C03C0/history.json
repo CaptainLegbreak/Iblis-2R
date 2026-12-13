@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 16:50:20",
+  "released": "2026-12-13 18:04:47",
+  "reason": "1 byte: lea base/index order; 7 forms tried (see NOTES.md); lane stopped by the user",
+  "compiles": 11,
+  "distance": 1,
+  "last_problem": "sub_00000001407C03C0: 1 byte(s) differ, first at +0x39: ours 4d 8d 04 09 4c 89 54 24 / original 4e 8d 04 09 4c 89 54 24",
+  "best": true
+ }
+]
