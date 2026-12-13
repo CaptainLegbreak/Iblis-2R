@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 13:44:42",
+  "released": "2026-12-13 13:50:14",
+  "reason": "rsi/rdi swap only (pOwner vs third argument), same size",
+  "compiles": 8,
+  "distance": 17,
+  "last_problem": "sub_00000001403FD2B0: 17 byte(s) differ, first at +0x11: ours f0 48 8b da 48 8b f9 48 / original f8 48 8b da 48 8b f1 48",
+  "best": true
+ }
+]
