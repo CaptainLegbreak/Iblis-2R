@@ -230,6 +230,12 @@ game code, operators, EnTT) still hold.
   `test byte [x],4`: `static_cast<bool>((nFlags >> 2) & 1)` (0x14140DE10).
 - A switch that maps 0..3 to themselves with an explicit `test ecx,ecx; je` before the subtractions has a real
   `case 0:` (0x140C01DA0).
+- **A struct result with a /GS cookie** (`lea rcx,[rsp+0x20]; call; movups xmm0,[rax]` then a copy to an out pointer):
+  declare the callee as filling an out pointer and returning it (`T* Get(T* pOut, float f)`), and write
+  `T tValue; *pResult = *Get(&tValue, f);`. A by-value return copied into a named local gives no cookie
+  (0x141055750, 0x14103F5E0).
+- Two ints copied as `mov edx,[b]; mov eax,[a]; mov [x],eax; mov [y],edx` (both loads first, second one first): an inline
+  setter taking both values (`SetCoord(p, nX, nY)`) or a local for the second (0x140FA7000).
 - Try ideas with `match.py <VA> --scratch`: the same compile and comparison, not logged as an attempt.
 
 ## Asserts
