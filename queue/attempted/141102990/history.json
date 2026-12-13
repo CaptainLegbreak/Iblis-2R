@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 13:30:55",
+  "released": "2026-12-13 13:33:48",
+  "reason": "body matches; retail prologue saves unused rbx/rbp/rdi + r14 (PGO/LTCG leftover?)",
+  "compiles": 2,
+  "distance": 1023,
+  "last_problem": "sub_0000000141102990: ours is 167 bytes, the original is 190",
+  "best": true
+ }
+]
