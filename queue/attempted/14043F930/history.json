@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 11:18:27",
+  "released": "2026-12-13 11:29:30",
+  "reason": "logic exact (sibling of 14043DC00, quest 22, table 0x14164E390); retail spills pBuffer to rsi and image base to r14 (extra callee-saved regs, likely PGO allocation); ours keeps them volatile",
+  "compiles": 1,
+  "distance": 1009,
+  "last_problem": "sub_000000014043F930: ours is 320 bytes, the original is 329",
+  "best": true
+ }
+]
