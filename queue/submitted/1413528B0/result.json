@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413528B0",
+ "target": "IostreamCategory_1413528B0::Message",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413528B0::String_1413528B0"
+ ],
+ "functions_verified": [
+  "0x00000001413528B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "357f32d3735fd8d87ffc3b04ef70f0858772ffb1064efa31466f29ce9b3c3218",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:05:50",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
