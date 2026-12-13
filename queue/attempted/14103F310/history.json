@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 11:22:44",
+  "released": "2026-12-13 11:29:03",
+  "reason": "mean point: sum from 14103FE20 (hidden-pointer return, points in rdx) times 1/count; needs an array-backed Vec2 with a ctor for the /GS cookie and hidden return. Best (112 vs 115) reads the sum through rax; the original reads [rsp+0x20/0x24] and multiplies y first. Named locals and an out-param callee load into registers (120)",
+  "compiles": 21,
+  "distance": 1003,
+  "last_problem": "sub_000000014103F310: ours is 112 bytes, the original is 115",
+  "best": true
+ }
+]
