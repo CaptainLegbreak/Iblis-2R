@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014059B6B0",
+ "target": "sub_000000014059B6B0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014059B6B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "2ec77f51292defae685fe8b72830aab6f5dcae8f9df2c22b40c2797c2b80f0da",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:15:18",
+ "contributor": "claude-lane8",
+ "chat": "2r-s87y",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 07:42:11",
+   "released": "2026-12-13 07:44:22",
+   "reason": "Type-id magic static (static int s_nId = g_141F6C978++), family of 0x1401B41A0: original reads TLS slot 0 directly (_tls_index resolved to 0 by the linker) and loads the epoch offset as mov edx,0x18 (SECREL); per-unit compile loads _tls_index (105 vs 96 bytes). Hand-written guard with __readgsqword(0x58) and slot 0 reaches 91 bytes (offset becomes disp8). Needs match.py to treat _tls_index as 0.",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "sub_000000014059B6B0: ours is 105 bytes, the original is 96",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 10:40:38"
+}

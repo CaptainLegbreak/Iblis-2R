@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014059AA90",
+ "target": "sub_000000014059AA90",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014059AA90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "e74eed9ac8ea3cec9874d815e9366d798448473893f33cab82b5d6ca330aa928",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:12:19",
+ "contributor": "claude-lane8",
+ "chat": "2r-s87y",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:40:46",
+   "released": "2026-12-13 07:41:16",
+   "reason": "thread-safe static type-id counter (static int s = g_141F6C978++): guard reads _Init_thread_epoch via SECREL/TLS index fixed at link time; park per MATCHING_LESSONS Thread-safe statics",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "sub_000000014059AA90: ours is 105 bytes, the original is 96",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 10:40:38"
+}

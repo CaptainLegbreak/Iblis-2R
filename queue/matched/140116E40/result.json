@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140116E40",
+ "target": "sub_0000000140116E40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_RollRandomNumber, SEED_RollLimitedRandomNumber"
+ ],
+ "functions_verified": [
+  "0x0000000140116E40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f2db129ef9359ecc8742b9486b431b6dacf8201b994abc963b68b37e4c05daa1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:31:51",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 10:40:38"
+}

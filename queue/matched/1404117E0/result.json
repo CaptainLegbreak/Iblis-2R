@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404117E0",
+ "target": "sub_00000001404117E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_ClearQuestState, QUESTRECORD_GetQuestState"
+ ],
+ "functions_verified": [
+  "0x00000001404117E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa6",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "61e0a4a849d03427e75ed177a3f8a9169dddecd9d94f3d9c8f2561d959a316c6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:22:53",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 10:40:38"
+}

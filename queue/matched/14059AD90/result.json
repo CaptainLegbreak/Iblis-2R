@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014059AD90",
+ "target": "sub_000000014059AD90",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014059AD90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "c604cb99b4cd1a9ed575e6c1d925bcea893c038b49f0fd26535b3bc8889af487",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:12:32",
+ "contributor": "claude-cloud",
+ "chat": "2r-t1d5",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:41:29",
+   "released": "2026-12-13 07:42:49",
+   "reason": "thread-safe static: needs /GA and LTCG guard layout; see NOTES.md",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "sub_000000014059AD90: ours is 105 bytes, the original is 96",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 10:40:38"
+}

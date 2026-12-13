@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140599D30",
+ "target": "sub_0000000140599D30",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140599D30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "6edae26f17ef82aa2030b6df69d23cf5ab4f7a202758c45578759f2dc47d1e37",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:09:30",
+ "contributor": "claude-cloud",
+ "chat": "2r-t1d5",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:39:43",
+   "released": "2026-12-13 07:41:05",
+   "reason": "thread-safe static type-id getter (static int = counter++); ours is 9 bytes longer because the original reads _Init_thread_epoch as [gs:0x58][0]+0x18 with no _tls_index load (LTCG-resolved TLS index), same blocker as 0x140BD1C10 and 0x140F3DFC0",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "sub_0000000140599D30: ours is 105 bytes, the original is 96",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 10:40:38"
+}

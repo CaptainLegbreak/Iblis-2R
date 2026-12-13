@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405D9DD0",
+ "target": "sub_00000001405D9DD0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405D9DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "62cc9c68fcd7d9285f151a1fbab495bfd9b5fd17adab7d37a607c4149470c2d2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:31:35",
+ "contributor": "claude-lane8",
+ "chat": "2r-s87y",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:49:24",
+   "released": "2026-12-13 07:54:08",
+   "reason": "thread-safe static id getter: correct source kept, but LTCG folded _tls_index (original has no _tls_index load) and SECREL is not compared yet",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "sub_00000001405D9DD0: ours is 105 bytes, the original is 96",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 10:40:38"
+}
