@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-ij91",
+  "contributor": "Codex",
+  "claimed": "2026-12-13 22:07:45",
+  "released": "2026-12-13 22:13:10",
+  "reason": "Widget position lookup compiled with alternate flag and table index expressions. The final candidate ended early.",
+  "compiles": 7,
+  "distance": null,
+  "last_problem": "sub_0000000140663EB0: ours ends after 175 bytes, but the original continues (next byte [reference bytes omitted])"
+ }
+]
