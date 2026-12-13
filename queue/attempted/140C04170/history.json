@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 13:29:01",
+  "released": "2026-12-13 13:34:03",
+  "reason": "2-byte miss: weak-count test compiles to cmp edi,1 but original has lea eax,[rdi-1]; test eax,eax (unfolded, likely LTCG-inlined _Decwref). Tried _InterlockedDecrement, -1 forms, named local.",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_0000000140C04170: ours is 106 bytes, the original is 108",
+  "best": true
+ }
+]
