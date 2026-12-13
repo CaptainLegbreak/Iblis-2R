@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:14:31",
+  "released": "2026-12-13 23:18:17",
+  "reason": "Close but block layout differs; see NOTES.md",
+  "compiles": 8,
+  "distance": 1004,
+  "last_problem": "sub_0000000141183E10: ours is 52 bytes, the original is 56",
+  "best": true
+ }
+]
