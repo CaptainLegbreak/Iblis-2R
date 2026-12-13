@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:00:32",
+  "released": "2026-12-13 00:03:04",
+  "reason": "register choice only: original tests the first id word in eax and re-reads the second for the by-id path; ours keeps it in r9d so the tag lea lands at a different offset",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "Query_141372B40::Run+0x2b: g_00000001415F6C40 is marked 0x1415f6c40 but the original uses 0x16977fb7c"
+ }
+]
