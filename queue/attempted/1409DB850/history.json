@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:43:40",
+  "released": "2026-12-13 00:47:48",
+  "reason": "register allocation: the original keeps the caller in rcx and the owner in rax; every source shape tried assigns them the other way",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_00000001409DB850+0x33: sub_00000001409DB7F0 is marked 0x1409db7f0 but the original uses 0x112290186",
+  "best": true
+ }
+]
