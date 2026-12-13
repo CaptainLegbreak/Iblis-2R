@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407F08C0",
+ "target": "sub_00000001407F08C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SmallArray_00000001407F08C0::IsHeap, SmallArray_00000001407F08C0::Data"
+ ],
+ "functions_verified": [
+  "0x00000001407F08C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f5a34f5cfb495600ca2e7a98a725b1a856f2a9dd19ce2086f179a3ff9d871a0d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:43:17",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
