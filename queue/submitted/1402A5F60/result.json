@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402A5F60",
+ "target": "sub_00000001402A5F60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Capture_1402A5F60::Capture_1402A5F60, FuncBase_1402A5F60::FuncBase_1402A5F60, Callable_1402A5F60::Callable_1402A5F60"
+ ],
+ "functions_verified": [
+  "0x00000001402A5F60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "b04de9780bd52a71bb607b3603ec104dcbb0fe45fc3340c9f4761f9d1aed91df",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 01:32:54",
+ "contributor": "claude",
+ "chat": "2r-hhbb",
+ "attempts": 1,
+ "history": []
+}
