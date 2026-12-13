@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414E99A0",
+ "target": "Object_00000001414E99A0::~Object_00000001414E99A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_00000001414E99A0::Decref, Tree_00000001414E99A0::~Tree_00000001414E99A0, SharedPtr_00000001414E99A0::~SharedPtr_00000001414E99A0, Container_00000001414E99A0::~Container_00000001414E99A0"
+ ],
+ "functions_verified": [
+  "0x00000001414E99A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2a3ebaba5e8539aefa72afeb6cb9c19b1cdc5aca92fe14e117c2e5e5921258bd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:32:45",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": []
+}
