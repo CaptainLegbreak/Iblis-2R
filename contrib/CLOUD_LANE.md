@@ -33,7 +33,9 @@ its own chat id; lanes never touch each other's `work/<VA>/`.
 
 - **The retail exe is profile-optimised (PGO).** Functions with a thread-safe static could not match: LTCG folded
   `_tls_index` and the profile moved each guard's initialiser inline. `match.py` now reproduces both
-  (`tools/pgo.py`); `contrib/families/type_id.py` generates the 96-byte type-id family (402 functions).
+  (`tools/pgo.py`); `contrib/families/type_id.py` generates the 96-byte type-id family (402 functions) and
+  `contrib/families/enum_static.py` the 159-byte enum-type singletons (127). Run one with
+  `contrib/families/run.sh <family> <new chat id>`.
 - **Picking work.** Claiming from a list of open 60 to 220 byte functions that do not start with the TLS guard, and
   are outside the CRT range 0x141540000 to 0x1416B0000, gave a high hit rate (`claim.py --list <file>`).
 - **Patterns that matched:** vtable pointers written through marked globals with volatile stores;

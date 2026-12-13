@@ -33,9 +33,9 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   initialiser ends the function, the original also copies the epilogue and tail-calls `_Init_thread_footer`.
   `match.py` makes those changes to our object itself after a plain compare fails (`tools/pgo.py`) and says so
   (`PGO: ...`): write the static as Blizzard did (`static int s_nId = g_Counter++;`). Verified on the 96-byte type-id
-  family (0x1406F5680, 402 of 402) and on 0x14065C2E0 (a static object with a constructor and destructor). Not
-  reproduced: an initialiser whose return path the profile duplicated with a register kept from the init
-  (`mov rax, rbx` before a second epilogue, 0x1407C68F0 and about 400 like it); release those with that reason.
+  family (0x1406F5680, 402 of 402), on 0x14065C2E0 (a static object with a constructor and destructor) and on
+  0x140D560D0 (`static Panel s; return &s;`, where the initialiser returns through `mov rax, rbx`: the compiler
+  makes that itself).
 - **Leaf functions** (no `.pdata`) are in `build/functions.json` as found from call sites (1,521): their length is
   decoded, not recorded, so a leaf that ends in a jump table or padding may be measured short. Tell the owner.
 
