@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FCA0F0",
+ "target": "Owner_140FCA0F0::Apply",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FloatBits"
+ ],
+ "functions_verified": [
+  "0x0000000140FCA0F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "4dca6b3de0481f52c51258d3a9e070a7f60a564b17f7aec74608b482aeadc1ce",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 01:38:44",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FB5F50",
+ "target": "Holder_140FB5F50::Release",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FB5F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "2f2441cea1291002c5aa1f2892315bbf8568dacf682afe5b6292471c6ee8937c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 01:38:38",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": []
+}

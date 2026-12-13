@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FAF8D0",
+ "target": "Holder_140FAF8D0::Release",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FAF8D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "0efdb0d015039846b5aeda7c37fc1257e17ed2d6e3cc499aa4eab7a7bcbdda5a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 01:38:41",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": []
+}
