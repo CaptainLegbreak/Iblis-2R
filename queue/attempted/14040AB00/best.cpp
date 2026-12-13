@@ -1,0 +1,139 @@
+#include "D2Assert.h"
+typedef unsigned char uint8_t;
+typedef unsigned int uint32_t;
+struct D2GameStrc
+{
+    char unk0x00[0x106];
+    uint8_t nItemsTxtVersion;               // 0x106
+};
+struct D2UnitStrc
+{
+    int nUnitType;                          // 0x00
+    uint32_t dwClassId;                     // 0x04
+};
+struct D2ItemsTxt
+{
+    char unk0x00[0x80];
+    uint32_t dwCode;                        // 0x80
+};
+struct D2BitBufferStrc
+{
+    uint8_t* pBuffer;                       // 0x00
+};
+struct Level
+{
+    char unk0x00[0x1F8];
+    int id;                                // 0x1F8
+};
+struct RoomData
+{
+    char unk0x00[0x90];
+    Level* level;                           // 0x90
+};
+struct D2ActiveRoomStrc
+{
+    char unk0x00[0x18];
+    RoomData* data;                         // 0x18
+};
+struct D2QuestDataStrc
+{
+    char unk0x00[0x08];
+    D2GameStrc* pGame;                      // 0x08
+    uint8_t nAct;                           // 0x10
+    char unk0x11[0x13 - 0x11];
+    uint8_t nState;                         // 0x13
+    char unk0x14[0x1C - 0x14];
+    uint8_t nStatusFlags;                   // 0x1C
+};
+struct D2QuestArgStrc
+{
+    D2GameStrc* pGame;                      // 0x00
+    char unk0x08[0x10 - 0x08];
+    D2UnitStrc* pTarget;                    // 0x10
+    D2UnitStrc* pPlayer;                    // 0x18
+};
+D2ItemsTxt* sub_000000014025BCE0(uint8_t nVersion, int nItemId);   // 0x000000014025BCE0
+D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
+unsigned char sub_00000001402593D0(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
+void sub_000000014040A0D0(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014040A0D0
+
+inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
+{
+    static const int gnMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
+    const int nBit = nQuest * 16 + nState;
+    return (pQuestFlags->pBuffer[nBit >> 3] & gnMasks[nBit & 7]) != 0;
+}
+
+inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
+{
+    if (!pRoom)
+        return 0;
+    return pRoom->data->level->id;
+}
+
+// Quest item picked up: reads the item's code, clears the status flags and checks the player's act; 'tr1 ' moves to
+// state 1 unless quest 10 has state 3, 'vip ' and 'box ' and 'msf ' move to state 2 with quest 10's state 3 and to
+// state 6 without it, then sub_000000014040A0D0 runs for the player.
+// 0x000000014040AB00
+void sub_000000014040AB00(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
+{
+    D2ItemsTxt* pItemsTxtRecord = sub_000000014025BCE0(pQuestData->pGame->nItemsTxtVersion, !pQuestArg->pTarget ? -1 : pQuestArg->pTarget->dwClassId);
+    D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pQuestArg->pGame, pQuestArg->pPlayer);
+    D2_ASSERT(pQuestFlags);
+    const int bState3 = QUESTRECORD_GetQuestState(pQuestFlags, 10, 3);
+    pQuestData->nStatusFlags = 0;
+    if (pQuestData->nAct == sub_00000001402593D0(pQuestArg->pGame->nItemsTxtVersion, DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(pQuestArg->pPlayer))))
+    {
+        D2BitBufferStrc* pPlayerFlags = sub_000000014030DF30(pQuestArg->pGame, pQuestArg->pPlayer);
+        D2_ASSERT(pPlayerFlags);
+    }
+    const uint32_t dwCode = pItemsTxtRecord->dwCode;
+    if (dwCode == ' 1rt')
+    {
+        if (!bState3)
+        {
+            pQuestData->nState = 1;
+            sub_000000014040A0D0(pQuestData->pGame, pQuestArg->pPlayer);
+        }
+    }
+    else if (dwCode == ' piv')
+    {
+        if (bState3)
+        {
+            pQuestData->nState = 2;
+            sub_000000014040A0D0(pQuestData->pGame, pQuestArg->pPlayer);
+        }
+        else
+        {
+            pQuestData->nState = 6;
+            sub_000000014040A0D0(pQuestData->pGame, pQuestArg->pPlayer);
+        }
+    }
+    else if (dwCode == ' xob')
+    {
+        if (bState3)
+        {
+            pQuestData->nState = 2;
+            sub_000000014040A0D0(pQuestData->pGame, pQuestArg->pPlayer);
+        }
+        else
+        {
+            pQuestData->nState = 6;
+            sub_000000014040A0D0(pQuestData->pGame, pQuestArg->pPlayer);
+        }
+    }
+    else if (dwCode == ' fsm')
+    {
+        if (!bState3)
+        {
+            pQuestData->nState = 6;
+            sub_000000014040A0D0(pQuestData->pGame, pQuestArg->pPlayer);
+        }
+        else
+        {
+            pQuestData->nState = 2;
+            sub_000000014040A0D0(pQuestData->pGame, pQuestArg->pPlayer);
+        }
+    }
+}
