@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 11:52:19",
+  "released": "2026-12-13 12:01:50",
+  "reason": "held value zero-init: tag stored before flags; only volatile fields reproduce it",
+  "compiles": 124,
+  "distance": 0,
+  "last_problem": "sub_00000001410FABE0: 9 byte(s) differ, first at +0x48: ours 89 41 10 c7 41 20 53 55 / original c7 41 20 53 55 6e 65 89",
+  "best": true
+ }
+]
