@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:16:34",
+  "released": "2026-12-13 13:17:20",
+  "reason": "Body is SetEvent(owner+0x80) after a dead 0x90-byte copy of *rdx onto the stack; a plain source drops the copy (ours is 14 bytes). Looks like a call LTCG removed after its by-value argument was built. candidate.cpp holds the plain form.",
+  "compiles": 1,
+  "distance": 1093,
+  "last_problem": "sub_0000000140EE46B0: ours is 14 bytes, the original is 107",
+  "best": true
+ }
+]
