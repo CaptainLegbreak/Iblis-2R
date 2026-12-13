@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014139C860",
+ "target": "sub_000000014139C860",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StreamBuf_000000014139C860::gptr, StreamBuf_000000014139C860::egptr"
+ ],
+ "functions_verified": [
+  "0x000000014139C860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a6860fbea3bdf6bd5ad1882a83953360efc94950201b327558fe97a2a61f9a30",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:28:44",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
