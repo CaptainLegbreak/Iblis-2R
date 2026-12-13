@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 17:57:39",
+  "released": "2026-12-13 17:59:58",
+  "reason": "Byte-sample twin of 141320860 (same stats fold). /root/b29/141320320.cpp is 10 B off for the same reason: ours stores dAverage after the dMin load/compare; retail stores it first. Solve one and both fall.",
+  "compiles": 1,
+  "distance": 10,
+  "last_problem": "sub_0000000141320320: 10 byte(s) differ, first at +0x2d: ours 10 52 08 66 0f 2f d0 f2 / original 11 0a f2 0f 10 52 08 66",
+  "best": true
+ }
+]
