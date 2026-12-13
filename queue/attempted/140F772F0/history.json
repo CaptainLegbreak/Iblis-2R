@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 10:55:22",
+  "released": "2026-12-13 10:57:04",
+  "reason": "destructor: body is right, but the original saves rbx at [rsp+0x10] and loads +0x50 after the vtable store; plain and inline-helper forms hoist the load and save at [rsp+8] (likely a real C++ dtor with a smart-pointer member)",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000140F772F0+0x11: g_00000001417B1AC0 is marked 0x1417b1ac0 but the original uses 0x189f0fe4d"
+ }
+]
