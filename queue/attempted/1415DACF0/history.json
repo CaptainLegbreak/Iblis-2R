@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 10:30:42",
+  "released": "2026-12-13 10:35:11",
+  "reason": "shared_ptr release shape: weak test folds to cmp 1 and arg scheduling differs, 99/101 B; see NOTES.md",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_00000001415DACF0: ours is 99 bytes, the original is 101",
+  "best": true
+ }
+]
