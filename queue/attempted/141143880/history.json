@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 13:43:23",
+  "released": "2026-12-13 13:52:04",
+  "reason": "1-byte allocator-call register diff (same as 140C7BD90 group); body otherwise equal",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_0000000141143880: ours is 334 bytes, the original is 333",
+  "best": true
+ }
+]
