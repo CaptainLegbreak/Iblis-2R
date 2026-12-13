@@ -9,5 +9,15 @@
   "distance": 2146,
   "last_problem": "DATATBLS_LoadQualityItemsTxt: ours is 3 bytes, the original is 1149",
   "best": true
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:53:36",
+  "released": "2026-12-13 23:53:54",
+  "reason": "claimed by mistake (large DATATBLS loader, known D2BinFieldStrc init blocker); not attempted",
+  "compiles": 1,
+  "distance": 2146,
+  "last_problem": "DATATBLS_LoadQualityItemsTxt: ours is 3 bytes, the original is 1149"
  }
 ]
