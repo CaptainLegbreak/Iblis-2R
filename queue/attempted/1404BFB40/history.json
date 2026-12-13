@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:29:44",
+  "released": "2026-12-13 07:30:57",
+  "reason": "the list pointer is loaded through rdx here, through rax in the original (4 bytes)",
+  "compiles": 8,
+  "distance": 1007,
+  "last_problem": "sub_00000001404BFB40: ours is 102 bytes, the original is 95",
+  "best": true
+ }
+]
