@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140322D80",
+ "target": "sub_0000000140322D80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeBlock_140322D80"
+ ],
+ "functions_verified": [
+  "0x0000000140322D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "502e980ee92c83ff39a85f1350a942682890cac6aa1812239cb94341e5f31a8d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:11:00",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:22:52"
+}

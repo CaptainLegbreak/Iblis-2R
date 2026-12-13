@@ -29,6 +29,7 @@
   "0x00000001415DC7C8": "InitializeCriticalSectionAndSpinCount",
   "0x00000001415DC7E0": "GetCurrentThreadId",
   "0x00000001415DC7F0": "CreateEventW",
+  "0x00000001415DC7F8": "ResetEvent",
   "0x00000001415DC800": "SetEvent",
   "0x00000001415DC808": "WaitForSingleObject",
   "0x00000001415DC818": "LeaveCriticalSection",

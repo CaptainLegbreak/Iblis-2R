@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407C1C10",
+ "target": "Deleter_1407C1C10::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, List_1407C1C10::~List_1407C1C10, Object_1407C1C10::~Object_1407C1C10, ??_GObject_1407C1C10@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001407C1C10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ea434179568ebcc8d3321c34494c52962ae69fbaaed253ecc8b84e1cc1e78295",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:13:09",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:22:52"
+}
