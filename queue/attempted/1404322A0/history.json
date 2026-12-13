@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 11:41:32",
+  "released": "2026-12-13 11:42:43",
+  "reason": "source exact except one jump size: every instruction matches, but the je at +0xBD to the third D2_ASSERT block is rel32 in ours because the dropped lea rdx (FOG_DisplayHalt arg 2) adds 7 bytes per earlier assert block and pushes the target past rel8 range; retail is rel8. Same matcher limitation as 14040FA10. Candidate in work is final; resubmit once the matcher accounts for jump shrink after dropped-argument removal.",
+  "compiles": 3,
+  "distance": 1024,
+  "last_problem": "sub_00000001404322A0: ours is 370 bytes, the original is 345",
+  "best": true
+ }
+]
