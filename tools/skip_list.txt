@@ -708,3 +708,12 @@
 0x00000001415D4870 test-dtor
 0x00000001415D7AD0 test-dtor
 0x00000001415D7E10 test-dtor
+#
+# ltcg-list-move: move a 32-byte list at +0xB8 into the result, then call a reset helper. The original keeps the
+# result pointer in r9/r10 across the call (link-time register knowledge); per-unit compiles must save it in rbx.
+0x000000014131F500 ltcg-list-move
+0x000000014131F860 ltcg-list-move
+0x000000014131F8B0 ltcg-list-move
+0x000000014131F900 ltcg-list-move
+0x000000014131F950 ltcg-list-move
+0x000000014131F9A0 ltcg-list-move
