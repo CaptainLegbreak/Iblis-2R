@@ -1,6 +1,5 @@
-// Written by port/gen3.py from the disassembly.
-
-struct IAllocator_415CB350
+// The compiler's atexit destructor of a global buffer: frees the owned memory unless its capacity is marked not owned.
+struct IAllocator_415AEB00
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -8,9 +7,10 @@ struct IAllocator_415CB350
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415CB350* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 extern unsigned long long g_0000000141E57C78;   // 0x0000000141E57C78
 extern void* g_0000000141E57C68;   // 0x0000000141E57C68
+// iblis: differs the other unit declares the buffer object as raw bytes; here its data pointer and capacity are read as fields
 
 // 0x00000001415CB350
 void sub_00000001415CB350()
