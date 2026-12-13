@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 12:19:14",
+  "released": "2026-12-13 12:58:06",
+  "reason": "15 bytes short: the original also stores the zero element's int to the stack (dead store) and 16-aligns the loop; tried brace-init, ctor temporary, field stores, const& setter, 3 ints, double",
+  "compiles": 9,
+  "distance": 1008,
+  "last_problem": "sub_000000014100D120: ours is 107 bytes, the original is 122",
+  "best": true
+ }
+]
