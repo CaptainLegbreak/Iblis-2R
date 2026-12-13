@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:02:10",
+  "released": "2026-12-13 13:12:13",
+  "reason": "Sibling of matched 0x140428DC0 (quest 6, level 37, three GUID lists at 0x20/0xA4/0x128, then sub_14042AB10). candidate.cpp gets every block; left: the original keeps flags in r14 (no rbx) and its second AddPlayerGUID is less optimised (compares the count in memory, walks via r10=list, reloads the count for the store), which looks like an LTCG cross-module inline we can't reproduce in one unit. Tried forceinline helper, list array, loop over lists.",
+  "compiles": 5,
+  "distance": 1006,
+  "last_problem": "sub_000000014042AB80: ours is 421 bytes, the original is 415",
+  "best": true
+ }
+]
