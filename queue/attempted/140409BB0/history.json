@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 10:12:57",
+  "released": "2026-12-13 10:18:19",
+  "reason": "keeps the quest arg in r10 across sub_14036AF00 (LTCG knows it leaves r10 alone) and tail-calls the iterate; source otherwise matches byte for byte. Park per MATCHING_LESSONS r10/r11 rule.",
+  "compiles": 1,
+  "distance": 1011,
+  "last_problem": "sub_0000000140409BB0: ours is 190 bytes, the original is 179",
+  "best": true
+ }
+]
