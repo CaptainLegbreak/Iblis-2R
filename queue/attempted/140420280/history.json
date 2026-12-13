@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 10:03:25",
+  "released": "2026-12-13 10:07:10",
+  "reason": "register only: retail holds the NPC id 0x94 in r8d, ours in eax; tried 5 forms",
+  "compiles": 7,
+  "distance": 1004,
+  "last_problem": "sub_0000000140420280: ours is 150 bytes, the original is 145",
+  "best": true
+ }
+]
