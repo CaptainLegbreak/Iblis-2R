@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141384CB0",
+ "target": "sub_0000000141384CB0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141384CB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b90372ef723e7c77114b4b211e937be8b6faa7bd2adce843a0f508c49b0c6b4a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:04:20",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:06:44",
+   "released": "2026-12-13 00:12:31",
+   "reason": "74 vs 77: original keeps the profile in rcx and sets rcx=rbx (return slot) in each branch before the call (rdx before r8); ours hoists mov rcx,rbx and uses rdx for the profile. Tried named local, inline ctors, Profile::GetName, null-first, ternary.",
+   "compiles": 6,
+   "distance": 1003,
+   "last_problem": "Client_141384CB0::GetProfileName: ours is 74 bytes, the original is 77",
+   "best": true
+  }
+ ]
+}
