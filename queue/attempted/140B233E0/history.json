@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 10:43:32",
+  "released": "2026-12-13 10:48:32",
+  "reason": "retail stores the vtable first (real C++ destructor); our hand-written store gets scheduled later; same instructions",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "sub_0000000140B233E0+0x17: g_0000000141776A20 is marked 0x141776a20 but the original uses 0xc94bc143"
+ }
+]
