@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 10:56:38",
+  "released": "2026-12-13 10:57:24",
+  "reason": "alloc-and-construct family: all bytes match except the shared-zero null return (xor ecx,ecx; mov eax,ecx), 98 vs 102",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "sub_0000000141260570: ours is 98 bytes, the original is 102",
+  "best": true
+ }
+]
