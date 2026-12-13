@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D3E630",
+ "target": "sub_0000000140D3E630",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CinematicsModal_0000000140D3E630::CinematicsModal_0000000140D3E630, CinematicsModal_0000000140D3E630::~CinematicsModal_0000000140D3E630"
+ ],
+ "functions_verified": [
+  "0x0000000140D3E630",
+  "0x00000001415D7A00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "moved the static guard's initialiser inline at +0x27 (111 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "9a94822c8e1ef926c026459171430e7c808c1c705bd8d76ef81c4119f86ecc20",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:28:20",
+ "contributor": "claude-cloud",
+ "chat": "2r-en5t",
+ "attempts": 1,
+ "history": []
+}
