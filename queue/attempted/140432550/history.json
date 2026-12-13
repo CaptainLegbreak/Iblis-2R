@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 10:42:49",
+  "released": "2026-12-13 10:52:00",
+  "reason": "Messages 103 and 105 handler (level-105 unit count via 0x140378EF0 with callback 0x140310270). Byte-equal apart from two stack slots: retail keeps the count record in rcx's home slot and the saved rsi in rdx's home; ours has them the other way round. Declaration order, an inline helper for the 103 step and swapped branches tried.",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "sub_0000000140432550: ours is 280 bytes, the original is 273",
+  "best": true
+ }
+]
