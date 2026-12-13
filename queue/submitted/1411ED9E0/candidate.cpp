@@ -1,0 +1,52 @@
+struct IMessage_1411ED9E0
+{
+    virtual void* DeletingDestructor(unsigned int nFlags);
+};
+
+extern const char g_00000001417DA5A0[];   // 0x00000001417DA5A0
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
+void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
+
+struct Base_1411ED9E0
+{
+    const void* pVtbl;
+    ~Base_1411ED9E0() { pVtbl = g_000000014176C5F0; }
+};
+
+struct Metadata_1411ED9E0
+{
+    void* pData;            // 0x08
+    ~Metadata_1411ED9E0() { sub_0000000140A7CCF0(this); }
+};
+
+struct Message_1411ED9E0 : Base_1411ED9E0
+{
+    Metadata_1411ED9E0 tMetadata;      // 0x08
+    char aUnk10[0x08];          // 0x10
+    IMessage_1411ED9E0* pFirst;        // 0x18
+    IMessage_1411ED9E0* pSecond;       // 0x20
+    ~Message_1411ED9E0();
+};
+
+extern Message_1411ED9E0* const g_0000000141E0FD58;   // 0x0000000141E0FD58
+
+// Message destructor: frees the two owned sub-messages unless this is the default instance, then destroys the metadata.
+// 0x00000001411ED9E0
+void sub_00000001411ED9E0(Message_1411ED9E0* pMessage)
+{
+    pMessage->~Message_1411ED9E0();
+}
+
+inline Message_1411ED9E0::~Message_1411ED9E0()
+{
+    if (this == g_0000000141E0FD58)
+        pVtbl = g_00000001417DA5A0;
+    else
+    {
+        pVtbl = g_00000001417DA5A0;
+        if (pFirst)
+            pFirst->DeletingDestructor(1);
+        if (pSecond)
+            pSecond->DeletingDestructor(1);
+    }
+}
