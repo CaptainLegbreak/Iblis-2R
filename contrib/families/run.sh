@@ -2,6 +2,7 @@
 # Claims, generates, matches and submits one function family until none is left open.
 #   contrib/families/run.sh delete_globals <chat id>
 #   contrib/families/run.sh callable_copy <chat id>
+#   contrib/families/run.sh test_dtor <chat id>
 # Run from the repo root after tools/setup.py. Anything not EQUAL is printed and left held for you to attempt or release.
 set -u
 FAM=$1; CHAT=$2; GEN="python3 contrib/families/$FAM.py"
