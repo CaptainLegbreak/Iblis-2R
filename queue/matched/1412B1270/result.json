@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412B1270",
+ "target": "sub_00000001412B1270",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001412B1270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "e9d5a410fc1837748519474bcf9eacb832f071c47515bace8260321e9bfd0a23",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 21:51:46",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-12 21:42:34",
+   "released": "2026-12-12 21:46:28",
+   "reason": "logger wrapper g_141EBC5B8->vslot5(hash, level, ecx, rdx, r8): ours hoists the global load into rax (mov rcx,rax; vtable via r10, 50 B); original loads rcx after mov r9d,ecx (46 B). Tried: local ptr, volatile global, variadic/const char* Write, explicit vtable struct, inline LOG helper, bool return, unsigned->u64 zext, C++17. Likely LTCG scheduling",
+   "compiles": 1,
+   "distance": 1004,
+   "last_problem": "sub_00000001412B1270: ours is 50 bytes, the original is 46",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}

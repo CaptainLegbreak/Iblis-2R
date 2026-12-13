@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D266F0",
+ "target": "Less_0000000140D266F0::operator()",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D266F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "a7e7deb9f47c9f6c0569fab8c2c9f37ded9a17f1d014fedc297dff4dcce80072",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:06:00",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}

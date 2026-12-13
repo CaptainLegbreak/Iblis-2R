@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413AC750",
+ "target": "sub_00000001413AC750",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_1413AC750::Get, Function_1413AC750::operator()"
+ ],
+ "functions_verified": [
+  "0x00000001413AC750"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "1992713795f7f6e120c7c640a94b8b2dbe104a6e257c278afe5931395cc21c94",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:05:30",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}

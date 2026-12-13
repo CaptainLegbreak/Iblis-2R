@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014064B5C0",
+ "target": "sub_000000014064B5C0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014064B5C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "11c5aa568ed61efc2a96bf30dcf674a0d8672926653ec6c42236e237079fb4d4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:12:22",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-hhbb",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:26:06",
+   "released": "2026-12-12 23:30:15",
+   "reason": "Lock at +0x28 around sub_140BBDAF0(pQueue, pItem), using the same unnamed import slots 0x1415DCA10/DCA18 as 1414DF130 and 140B1BED0 (an SRW acquire/release pair; exclusive or shared can't be told from the bytes). Once someone names those slots this is a quick match.",
+   "compiles": 1,
+   "distance": 1060,
+   "last_problem": "sub_000000014064B5C0: ours is 9 bytes, the original is 69",
+   "best": true
+  },
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-12 23:52:40",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}

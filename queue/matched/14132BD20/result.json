@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014132BD20",
+ "target": "BadConversion_14132BD20::BadConversion_14132BD20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Exception_14132BD20::Exception_14132BD20"
+ ],
+ "functions_verified": [
+  "0x000000014132BD20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "d82512a1ce3f109887cc41aa475a380a37b5da02e7afd065420a48ddef0ff594",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:58:40",
+ "contributor": "claude",
+ "chat": "2r-ri6x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}

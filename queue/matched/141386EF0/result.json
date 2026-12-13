@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141386EF0",
+ "target": "Owner_141386EF0::Update",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_141386EF0::Lock_141386EF0, Lock_141386EF0::~Lock_141386EF0"
+ ],
+ "functions_verified": [
+  "0x0000000141386EF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "21b9e5c9af0ba9fe51eb21dcf12e4c85559e2175ad7ebf248f4b5fd2fc9da1a9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:27:52",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}

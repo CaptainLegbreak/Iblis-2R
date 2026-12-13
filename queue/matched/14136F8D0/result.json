@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014136F8D0",
+ "target": "sub_000000014136F8D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LockGuard_14136F8D0::LockGuard_14136F8D0, LockGuard_14136F8D0::~LockGuard_14136F8D0"
+ ],
+ "functions_verified": [
+  "0x000000014136F8D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "b26f8ca9ace47402a813d43e5e254db8be840c1afafbc60eeb8c4e0f3d052a45",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:12:32",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}

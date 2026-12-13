@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412AF800",
+ "target": "sub_00000001412AF800",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001412AF800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "c0f97865e57f684bb68c9e9f8d75175243ff25ea10e95b5646ba500bf3be4706",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 21:50:14",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 21:42:25",
+   "released": "2026-12-12 21:45:33",
+   "reason": "sibling of 0x1412ADBE0 (same event post, other constants): same schedule difference, the global sink is hoisted into rax and the vtable read into r10 (50 vs 46 bytes); see 0x1412ADBE0's notes",
+   "compiles": 1,
+   "distance": 1004,
+   "last_problem": "sub_00000001412AF800: ours is 50 bytes, the original is 46",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}

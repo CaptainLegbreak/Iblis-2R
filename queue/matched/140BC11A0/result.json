@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BC11A0",
+ "target": "SystemError_140BC11A0::SystemError_140BC11A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Exception_140BC11A0::Exception_140BC11A0"
+ ],
+ "functions_verified": [
+  "0x0000000140BC11A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "8f320b5eb8d91e57af31d66a7b033f756f1b7a614315a45d9bcc58008f70505d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:09:03",
+ "contributor": "claude",
+ "chat": "2r-lym7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}

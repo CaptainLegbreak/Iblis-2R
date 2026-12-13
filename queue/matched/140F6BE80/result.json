@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F6BE80",
+ "target": "Variant_140F6BE80::Variant_140F6BE80",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F6BE80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "dddcc28212b32de8271cbc43f2fc05bee6e1fdf76c7fc0e1bc23f29cf625ee47",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:17:34",
+ "contributor": "claude",
+ "chat": "2r-lym7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}

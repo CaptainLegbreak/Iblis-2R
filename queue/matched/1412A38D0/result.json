@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412A38D0",
+ "target": "Settings_1412A38D0::IsAllowed",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Settings_1412A38D0::GetCheck, Settings_1412A38D0::HasFlag"
+ ],
+ "functions_verified": [
+  "0x00000001412A38D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "8dac355552e23fa9c408371d4731728ae9ddf1bc7ee9a5396403b5bb203d7c51",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:28:04",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}

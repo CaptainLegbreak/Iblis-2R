@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014139C080",
+ "target": "FileBuffer_14139C080::Sync",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014139C080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "6f22ba88552f9f1bfb88e8f6620eb1049a8fe41ed06cfcaeefd5677b0482dcdb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:35:56",
+ "contributor": "claude",
+ "chat": "2r-hhbb",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}

@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413270D0",
+ "target": "sub_00000001413270D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_00000001413270D0_Callable::Owner::MoveFrom"
+ ],
+ "functions_verified": [
+  "0x00000001413270D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "00bcae5c80191e1f1cae9c455751a63b833daa1522f9ab0b0e7c5874218a85d6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:34:27",
+ "contributor": "claude",
+ "chat": "2r-gg31",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}

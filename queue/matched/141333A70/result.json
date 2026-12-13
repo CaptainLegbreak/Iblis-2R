@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141333A70",
+ "target": "Owner_141333A70::Update",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_141333A70::Lock_141333A70, Lock_141333A70::~Lock_141333A70"
+ ],
+ "functions_verified": [
+  "0x0000000141333A70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "a18720c2dced8152de93d96e12f96595b59e01dc6b9b15f271f658ac7c8b53b5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:28:01",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}

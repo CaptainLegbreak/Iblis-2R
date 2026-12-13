@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014136FAB0",
+ "target": "sub_000000014136FAB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_000000014136FAB0_Guard::sub_000000014136FAB0_Guard, sub_000000014136FAB0_Guard::~sub_000000014136FAB0_Guard"
+ ],
+ "functions_verified": [
+  "0x000000014136FAB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "4d450432d544d8afa8d47bb6195be37cde615831411aa3f2c5a63e48a7e48f25",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:21:31",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}
