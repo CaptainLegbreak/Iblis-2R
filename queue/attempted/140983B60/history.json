@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-13 01:39:13",
+  "released": "2026-12-13 06:40:07",
+  "reason": "register copies of both params at entry; logic matches; see NOTES.md",
+  "compiles": 9,
+  "distance": null,
+  "last_problem": "sub_0000000140983B60: ours ends after 82 bytes, but the original continues (next byte 8b)"
+ }
+]
