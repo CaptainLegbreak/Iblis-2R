@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:49:20",
+  "released": "2026-12-13 13:53:25",
+  "reason": "Logic matches; retail keeps the unit in r10, uses a 0x38 frame and puts the three address-taken locals in the home slots (mode 0x40, speed 0x48, class 0x50); ours uses a 0x28 frame. Declaration order did not move them; maybe an inlined helper whose parameters are the three values.",
+  "compiles": 5,
+  "distance": 1009,
+  "last_problem": "sub_00000001400DD5D0: ours is 101 bytes, the original is 110",
+  "best": true
+ }
+]
