@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 13:33:13",
+  "released": "2026-12-13 13:33:54",
+  "reason": "needs build/ltcg_dropped_args.json entry for 0x14010FAC0 arg 2 (r8 never set at the tail call; callee overwrites r8). Source in candidate/NOTES.md; otherwise close",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_000000014010D5D0: ours ends after 131 bytes, but the original continues (next byte 28)"
+ }
+]
