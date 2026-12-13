@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 11:34:34",
+  "released": "2026-12-13 11:42:36",
+  "reason": "wide-string move ctor (heap: steal and reset source to inline, cap 15 with the top-bit inline flag; inline: copy via 140A2CBF0): all logic matches; only the order of the last two source stores (capacity, first char) and mov rax,rbx differs (11 bytes). Tried all 24 store orders, a real ctor and a raw union store",
+  "compiles": 30,
+  "distance": 11,
+  "last_problem": "sub_0000000140BC1610: 11 byte(s) differ, first at +0x4f: ours 66 44 89 00 48 8b c3 48 / original 48 89 4a 10 66 44 89 00",
+  "best": true
+ }
+]
