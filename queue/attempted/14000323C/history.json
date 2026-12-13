@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-13 06:58:19",
+  "released": "2026-12-13 07:02:11",
+  "reason": "hand-written assembly routine: rbp frame that homes all four registers, pxor/punpcklbw widening loop with a dec/jne count; no C form under the rules reproduces the frame (no inline asm allowed)",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "sub_000000014000323C: ours ends after 3 bytes, but the original continues (next byte e5)"
+ }
+]
