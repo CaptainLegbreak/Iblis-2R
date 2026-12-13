@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405ACA50",
+ "target": "Object_1405ACA50::Object_1405ACA50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_1405ACA50::IncrefNz"
+ ],
+ "functions_verified": [
+  "0x00000001405ACA50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "829dd60d645ed1c15fb0e2dda66e2b0c33354c60db09799fc561c95d301003d6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:06:38",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:03:47"
+}

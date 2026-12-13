@@ -71,6 +71,14 @@
 "0x00000001404AA3E0"
 ]
 },
+"Allocator_1401048D0": {
+"pVtbl": [
+0,
+8,
+"AllocatorVtbl_1401048D0* pVtbl;",
+"0x00000001401048D0"
+]
+},
 "Allocator_14051DA60": {
 "pVtbl": [
 0,
@@ -603,6 +611,60 @@
 "0x0000000140087250"
 ]
 },
+"Array_1400BC7C0": {
+"nCapacity": [
+16,
+8,
+"long long nCapacity;",
+"0x00000001400BC7C0"
+],
+"nCount": [
+8,
+8,
+"long long nCount;",
+"0x00000001400BC7C0"
+],
+"pData": [
+0,
+8,
+"Element_1400BC7C0* pData;",
+"0x00000001400BC7C0"
+]
+},
+"Array_1400DB4E0": {
+"nCapacity": [
+16,
+8,
+"long long nCapacity;",
+"0x00000001400DB4E0"
+],
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x00000001400DB4E0"
+],
+"pData": [
+0,
+8,
+"Owned_1400DB4E0** pData;",
+"0x00000001400DB4E0"
+]
+},
+"Array_14024D090": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x000000014024D090"
+],
+"pData": [
+0,
+8,
+"int* pData;",
+"0x000000014024D090"
+]
+},
 "Array_14024EBE0": {
 "nCapacity": [
 16,
@@ -709,6 +771,26 @@
 8,
 "Element_1405459D0* pData;",
 "0x00000001405459D0"
+]
+},
+"Array_1405A2E40": {
+"nCapacity": [
+16,
+8,
+"long long nCapacity;",
+"0x00000001405A2E40"
+],
+"nCount": [
+8,
+8,
+"long long nCount;",
+"0x00000001405A2E40"
+],
+"pData": [
+0,
+8,
+"Element_1405B7240* pData;",
+"0x00000001405A2E40"
 ]
 },
 "Array_1405EB170": {
@@ -910,13 +992,13 @@
 8,
 8,
 "unsigned long long nCount;",
-"0x00000001415B18B0"
+"0x00000001401B1BC0"
 ],
 "pData": [
 0,
 8,
 "Element_1415B18B0* pData;",
-"0x00000001415B18B0"
+"0x00000001401B1BC0"
 ]
 },
 "Array_1415B3BF0": {
@@ -1473,6 +1555,14 @@
 "0x0000000140B26B20"
 ]
 },
+"Block_140377340": {
+"tStyle": [
+20,
+8,
+"Style_140377340 tStyle;",
+"0x0000000140377340"
+]
+},
 "Block_140B0A350": {
 "pObject": [
 16,
@@ -1565,6 +1655,32 @@
 8,
 "void* pFirst;",
 "0x000000014103F770"
+]
+},
+"Bound_14016FBD0": {
+"nValue": [
+0,
+8,
+"unsigned long long nValue;",
+"0x000000014016FBD0"
+],
+"pContext": [
+40,
+8,
+"void* pContext;",
+"0x000000014016FBD0"
+],
+"pObject": [
+48,
+8,
+"void* pObject;",
+"0x000000014016FBD0"
+],
+"pRep": [
+56,
+8,
+"RefCount_0000000140359280* pRep;",
+"0x000000014016FBD0"
 ]
 },
 "Bound_140C6BBE0": {
@@ -1769,6 +1885,20 @@
 16,
 "Rect140A32D30 rect;",
 "0x0000000140A32D30"
+]
+},
+"BucketArray_140239AE0": {
+"nCount": [
+0,
+4,
+"unsigned int nCount;",
+"0x0000000140239AE0"
+],
+"pData": [
+8,
+8,
+"Bucket_140239AE0* pData;",
+"0x0000000140239AE0"
 ]
 },
 "Buf1410230B0": {
@@ -5063,6 +5193,20 @@
 "0x000000014008E350"
 ]
 },
+"Callable_14016FBD0": {
+"pVtbl": [
+0,
+8,
+"void** pVtbl;",
+"0x000000014016FBD0"
+],
+"tBound": [
+8,
+64,
+"Bound_14016FBD0 tBound;",
+"0x000000014016FBD0"
+]
+},
 "Callable_1402A5F00": {
 "tCapture": [
 8,
@@ -7029,6 +7173,14 @@
 "0x00000001402F38F0"
 ]
 },
+"Cell_1402F3960": {
+"aData": [
+0,
+8,
+"char aData[0x8];",
+"0x00000001402F3960"
+]
+},
 "CharBuffer": {
 "nSize": [
 24,
@@ -7209,6 +7361,20 @@
 8,
 "RecordOwner* pOwner;",
 "0x00000001407EEC90"
+]
+},
+"Client_14033AAC0": {
+"nNextFrame": [
+1292,
+4,
+"int nNextFrame;",
+"0x000000014033AAC0"
+],
+"pGame": [
+736,
+8,
+"Game_14033AAC0* pGame;",
+"0x000000014033AAC0"
 ]
 },
 "ClockWidget": {
@@ -7569,12 +7735,34 @@
 "0x00000001404316C0"
 ]
 },
+"Context_140436730": {
+"pOwner": [
+8,
+8,
+"Owner_140436730* pOwner;",
+"0x0000000140436730"
+]
+},
 "Context_140436F80": {
 "pFlags": [
 0,
 8,
 "Flags_140436F80* pFlags;",
 "0x0000000140436F80"
+]
+},
+"Context_14043D8D0": {
+"bLocked": [
+44,
+1,
+"unsigned char bLocked;",
+"0x000000014043D8D0"
+],
+"nMode": [
+20,
+1,
+"unsigned char nMode;",
+"0x000000014043D8D0"
 ]
 },
 "Context_140898870": {
@@ -8057,6 +8245,24 @@
 8,
 "RoomData* data;",
 "0x0000000140310270"
+],
+"nNumRooms": [
+64,
+4,
+"unsigned int nNumRooms;",
+"0x000000014038C820"
+],
+"pUnitFirst": [
+168,
+8,
+"D2UnitStrc* pUnitFirst;",
+"0x0000000140411E50"
+],
+"ppRoomList": [
+0,
+8,
+"D2ActiveRoomStrc** ppRoomList;",
+"0x000000014038C820"
 ]
 },
 "D2Archive140B22C00Strc": {
@@ -8500,10 +8706,22 @@
 0,
 8,
 "D2DataTablesStrc* pDataTables;",
-"0x00000001401B75D0"
+"0x00000001401B7560"
 ]
 },
 "D2DataTablesStrc": {
+"nFlagCount": [
+720,
+4,
+"int nFlagCount;",
+"0x000000014029D7D0"
+],
+"nLinkedMonRecords": [
+4840,
+4,
+"int nLinkedMonRecords;",
+"0x00000001402BBF90"
+],
 "nRecords": [
 5576,
 4,
@@ -8516,6 +8734,12 @@
 "unsigned long long nRecords10B8;",
 "0x00000001402B49F0"
 ],
+"nRecords_11F0": [
+4592,
+8,
+"unsigned long long nRecords_11F0;",
+"0x00000001401B7560"
+],
 "nRecords_1680": [
 5760,
 8,
@@ -8527,6 +8751,18 @@
 344,
 "void* pEntries[43];",
 "0x000000014029D900"
+],
+"pFlagBits": [
+864,
+8,
+"uint32_t* pFlagBits;",
+"0x000000014029D7D0"
+],
+"pLinkedMonRecords": [
+4832,
+8,
+"MonStatsRecord_1402BBF90* pLinkedMonRecords;",
+"0x00000001402BBF90"
 ],
 "pLvlTypesTxt": [
 6320,
@@ -8545,6 +8781,12 @@
 8,
 "Record_1402B49F0* pRecords10B0;",
 "0x00000001402B49F0"
+],
+"pRecords_11E8": [
+4584,
+8,
+"Record_1401B7560* pRecords_11E8;",
+"0x00000001401B7560"
 ],
 "pRecords_1678": [
 5752,
@@ -8606,11 +8848,41 @@
 ]
 },
 "D2DynamicPathStrc": {
+"fUnitSize": [
+128,
+4,
+"float fUnitSize;",
+"0x000000014027D8B0"
+],
 "pRoom": [
 32,
 8,
 "D2ActiveRoomStrc* pRoom;",
 "0x000000014027EBF0"
+],
+"wPosX": [
+2,
+2,
+"unsigned short wPosX;",
+"0x00000001401678B0"
+],
+"wPosY": [
+6,
+2,
+"unsigned short wPosY;",
+"0x00000001401678B0"
+],
+"x": [
+2,
+2,
+"unsigned short x;",
+"0x000000014027E6D0"
+],
+"y": [
+6,
+2,
+"unsigned short y;",
+"0x000000014027E6D0"
 ]
 },
 "D2Entry1409E5F30Strc": {
@@ -8772,7 +9044,7 @@
 260,
 1,
 "unsigned char nSlot;",
-"0x00000001403902C0"
+"0x000000014038D8F0"
 ],
 "pQuestControl": [
 8664,
@@ -11662,41 +11934,47 @@
 ]
 },
 "D2QuestArgStrc": {
-"nMessage": [
+"nEvent": [
 40,
 2,
-"uint16_t nMessage;",
-"0x0000000140412900"
+"uint16_t nEvent;",
+"0x000000014038C4E0"
+],
+"nMessage": [
+40,
+4,
+"int nMessage;",
+"0x0000000140390C30"
 ],
 "nOption": [
 48,
 2,
 "uint16_t nOption;",
-"0x0000000140412900"
+"0x000000014038C4E0"
 ],
 "pGame": [
 0,
 8,
 "D2GameStrc* pGame;",
-"0x00000001403883C0"
+"0x00000001403870A0"
 ],
 "pPlayer": [
 24,
 8,
 "D2UnitStrc* pPlayer;",
-"0x00000001403883C0"
+"0x00000001403870A0"
 ],
 "pTarget": [
 16,
 8,
 "D2UnitStrc* pTarget;",
-"0x0000000140420420"
+"0x0000000140412D80"
 ],
 "pTextControl": [
 40,
 8,
 "D2TextHeaderStrc* pTextControl;",
-"0x0000000140431630"
+"0x0000000140412D80"
 ]
 },
 "D2QuestControlStrc": {
@@ -11708,6 +11986,12 @@
 ]
 },
 "D2QuestDataStrc": {
+"b20": [
+32,
+1,
+"bool b20;",
+"0x000000014043A8B0"
+],
 "b21": [
 33,
 1,
@@ -11726,17 +12010,47 @@
 "uint8_t b5D;",
 "0x00000001404117E0"
 ],
+"bA6": [
+166,
+1,
+"bool bA6;",
+"0x000000014038C4E0"
+],
+"bA7": [
+167,
+1,
+"bool bA7;",
+"0x000000014038C4E0"
+],
+"bA8": [
+168,
+1,
+"bool bA8;",
+"0x000000014038C4E0"
+],
 "bActive": [
 18,
 1,
 "uint8_t bActive;",
 "0x0000000140422AF0"
 ],
+"bB8": [
+184,
+1,
+"bool bB8;",
+"0x0000000140390FD0"
+],
 "bNotIntro": [
 17,
 1,
-"uint8_t bNotIntro;",
-"0x000000014043B600"
+"bool bNotIntro;",
+"0x00000001403870A0"
+],
+"bShowActive": [
+50,
+1,
+"bool bShowActive;",
+"0x000000014040E7F0"
 ],
 "bTriggered": [
 62,
@@ -11750,11 +12064,47 @@
 "int id;",
 "0x00000001403865A0"
 ],
+"n2C": [
+44,
+4,
+"int n2C;",
+"0x00000001404406B0"
+],
 "n3C": [
 60,
 4,
 "int n3C;",
 "0x000000014043F7E0"
+],
+"n5C": [
+92,
+4,
+"int n5C;",
+"0x000000014043E710"
+],
+"n60": [
+96,
+4,
+"int n60;",
+"0x000000014043E710"
+],
+"nA8": [
+168,
+4,
+"int nA8;",
+"0x00000001403905A0"
+],
+"nActiveState": [
+100,
+2,
+"uint16_t nActiveState;",
+"0x000000014040E7F0"
+],
+"nC0": [
+192,
+4,
+"int nC0;",
+"0x000000014040CE10"
 ],
 "nCC": [
 204,
@@ -11790,7 +12140,7 @@
 752,
 4,
 "int nQuest;",
-"0x000000014040FF40"
+"0x00000001403870A0"
 ],
 "nState": [
 19,
@@ -11802,7 +12152,7 @@
 28,
 1,
 "uint8_t nStatusFlags;",
-"0x0000000140422CE0"
+"0x000000014038C4E0"
 ],
 "nX": [
 68,
@@ -11840,11 +12190,29 @@
 "bool opened;",
 "0x0000000140411FC0"
 ],
+"p288": [
+648,
+8,
+"void* p288;",
+"0x0000000140422BE0"
+],
 "pGame": [
 8,
 8,
 "D2GameStrc* pGame;",
 "0x00000001403669E0"
+],
+"pRoom": [
+104,
+8,
+"struct D2ActiveRoomStrc* pRoom;",
+"0x0000000140433D30"
+],
+"pRoomB0": [
+176,
+8,
+"struct D2ActiveRoomStrc* pRoomB0;",
+"0x000000014038C820"
 ],
 "pending": [
 44,
@@ -11869,8 +12237,22 @@
 "unk0x01": [
 1,
 1,
-"uint8_t unk0x01;",
-"0x0000000140422AF0"
+"unsigned char unk0x01;",
+"0x0000000140412070"
+]
+},
+"D2QuestGUIDStrc": {
+"dwPlayerGUIDs": [
+0,
+128,
+"int dwPlayerGUIDs[32];",
+"0x0000000140428DC0"
+],
+"nGUIDCount": [
+128,
+2,
+"unsigned short nGUIDCount;",
+"0x0000000140428DC0"
 ]
 },
 "D2QuestInfoStrc": {
@@ -12974,6 +13356,24 @@
 ]
 },
 "D2StaticPathStrc": {
+"dwPosX": [
+16,
+4,
+"int dwPosX;",
+"0x000000014033AB30"
+],
+"dwPosY": [
+20,
+4,
+"int dwPosY;",
+"0x000000014033AB30"
+],
+"nUnitSize": [
+32,
+1,
+"unsigned char nUnitSize;",
+"0x000000014027D8B0"
+],
 "nValue": [
 92,
 4,
@@ -12986,11 +13386,23 @@
 "uint16_t nX;",
 "0x000000014027DA70"
 ],
+"nXPos": [
+16,
+4,
+"int nXPos;",
+"0x00000001401678B0"
+],
 "nY": [
 18,
 2,
 "uint16_t nY;",
 "0x000000014027DAD0"
+],
+"nYPos": [
+20,
+4,
+"int nYPos;",
+"0x00000001401678B0"
 ],
 "pRoom": [
 0,
@@ -13144,7 +13556,7 @@
 56,
 8,
 "D2DynamicPathStrc* pDynamicPath;",
-"0x000000014027EBF0"
+"0x00000001401678B0"
 ],
 "pItemData": [
 16,
@@ -13164,6 +13576,12 @@
 "D2PlayerDataStrc* pPlayerData;",
 "0x000000014036B560"
 ],
+"pRoomNext": [
+352,
+8,
+"D2UnitStrc* pRoomNext;",
+"0x0000000140411E50"
+],
 "pSoundSync": [
 184,
 8,
@@ -13174,13 +13592,13 @@
 56,
 8,
 "D2StaticPathStrc* pStaticPath;",
-"0x000000014026CF30"
+"0x00000001401678B0"
 ],
 "pUnkD8": [
 216,
 8,
 "void* pUnkD8;",
-"0x00000001404110F0"
+"0x000000014040E650"
 ],
 "path": [
 56,
@@ -13198,7 +13616,7 @@
 136,
 8,
 "StatList* stats;",
-"0x00000001403C5CD0"
+"0x000000014038D8F0"
 ],
 "tableIndex": [
 445,
@@ -13927,6 +14345,20 @@
 "0x000000014036F110"
 ]
 },
+"Data_140377340": {
+"nFlags": [
+48,
+1,
+"unsigned char nFlags;",
+"0x0000000140377340"
+],
+"tBlock": [
+120,
+60,
+"Block_140377340 tBlock;",
+"0x0000000140377340"
+]
+},
 "Data_140401B70": {
 "tPayload": [
 48,
@@ -13941,6 +14373,14 @@
 1,
 "unsigned char nFlags;",
 "0x000000014040F5F0"
+]
+},
+"Data_1404317B0": {
+"nFlags": [
+50,
+1,
+"unsigned char nFlags;",
+"0x00000001404317B0"
 ]
 },
 "Data_1409900D0": {
@@ -13989,6 +14429,32 @@
 8,
 "const void* pVtbl;",
 "0x000000014005D740"
+]
+},
+"Defaults_140377340": {
+"nFirst": [
+260,
+1,
+"unsigned char nFirst;",
+"0x0000000140377340"
+],
+"nSecond": [
+262,
+1,
+"unsigned char nSecond;",
+"0x0000000140377340"
+],
+"nThird": [
+257,
+1,
+"unsigned char nThird;",
+"0x0000000140377340"
+],
+"nValue": [
+264,
+4,
+"int nValue;",
+"0x0000000140377340"
 ]
 },
 "Defaults_140A9BC00": {
@@ -15037,6 +15503,26 @@
 "0x000000014009A570"
 ]
 },
+"Element_0000000140548120": {
+"nCapacity": [
+40,
+8,
+"long long nCapacity;",
+"0x0000000140548120"
+],
+"pData": [
+24,
+8,
+"void* pData;",
+"0x0000000140548120"
+],
+"pItem": [
+0,
+8,
+"void* pItem;",
+"0x0000000140548120"
+]
+},
 "Element_00000001408530F0": {
 "pData": [
 0,
@@ -15085,6 +15571,32 @@
 "0x0000000140087250"
 ]
 },
+"Element_1401B1CB0": {
+"aBody": [
+16,
+48,
+"char aBody[0x40 - 0x10];",
+"0x00000001401B1CB0"
+],
+"pFirst": [
+64,
+8,
+"void* pFirst;",
+"0x00000001401B1CB0"
+],
+"pSecond": [
+72,
+8,
+"void* pSecond;",
+"0x00000001401B1CB0"
+],
+"pThird": [
+80,
+8,
+"void* pThird;",
+"0x00000001401B1CB0"
+]
+},
 "Element_14024ED70": {
 "tBuffer": [
 56,
@@ -15115,6 +15627,20 @@
 8,
 "void* pItem;",
 "0x00000001405760F0"
+]
+},
+"Element_1405762A0": {
+"aValue": [
+8,
+40,
+"char aValue[0x28];",
+"0x00000001405762A0"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x00000001405762A0"
 ]
 },
 "Element_140576CD0": {
@@ -15188,13 +15714,13 @@
 16,
 8,
 "long long nCapacity;",
-"0x00000001405B7240"
+"0x00000001405A2E40"
 ],
 "pData": [
 0,
 8,
 "void* pData;",
-"0x00000001405B7240"
+"0x00000001405A2E40"
 ]
 },
 "Element_140834E10": {
@@ -15235,6 +15761,14 @@
 24,
 "Buffer_14091AF30 tBuffer;",
 "0x000000014091AF30"
+]
+},
+"Element_1415B18B0": {
+"nKey": [
+0,
+8,
+"unsigned long long nKey;",
+"0x00000001401B1BC0"
 ]
 },
 "Encoder_140B7E760": {
@@ -15429,6 +15963,14 @@
 "0x00000001400DE810"
 ]
 },
+"Entry_1400EC250": {
+"nId": [
+4,
+4,
+"int nId;",
+"0x00000001400EC250"
+]
+},
 "Entry_1401109D0": {
 "fDistance": [
 32,
@@ -15477,6 +16019,20 @@
 "0x00000001401EEFF0"
 ]
 },
+"Entry_14023D330": {
+"dwFlags": [
+80,
+4,
+"unsigned int dwFlags;",
+"0x000000014023D330"
+],
+"pNext": [
+72,
+8,
+"Entry_14023D330* pNext;",
+"0x000000014023D330"
+]
+},
 "Entry_1402D76C0": {
 "nType": [
 0,
@@ -15497,6 +16053,14 @@
 1,
 "bool bLive;",
 "0x000000014053D7B0"
+]
+},
+"Entry_14057A7B0": {
+"pRep": [
+80,
+8,
+"RefCount_14057A7B0* pRep;",
+"0x000000014057A7B0"
 ]
 },
 "Entry_140610610": {
@@ -16513,6 +17077,28 @@
 "0x00000001407DFA10"
 ]
 },
+"FlagMask_1402E32F0": {
+"nMask": [
+2,
+2,
+"unsigned short nMask;",
+"0x00000001402E32F0"
+],
+"nWord": [
+0,
+2,
+"unsigned short nWord;",
+"0x00000001402E32F0"
+]
+},
+"Flag_14021BED0": {
+"bEnabled": [
+8,
+1,
+"bool bEnabled;",
+"0x000000014021BED0"
+]
+},
 "Flags": {
 "bFirst": [
 0,
@@ -16791,6 +17377,14 @@
 "0x0000000140336EA0"
 ]
 },
+"Game_14033AAC0": {
+"nGameFrame": [
+368,
+4,
+"int nGameFrame;",
+"0x000000014033AAC0"
+]
+},
 "Game_140527EC0": {
 "nSelected": [
 61160,
@@ -16969,6 +17563,32 @@
 4,
 "unsigned int nVertsPerRow;",
 "0x0000000140F32260"
+]
+},
+"Grids_1402F3960": {
+"pFirstCells": [
+32,
+8,
+"Cell_1402F3960* pFirstCells;",
+"0x00000001402F3960"
+],
+"pFirstRows": [
+40,
+8,
+"int* pFirstRows;",
+"0x00000001402F3960"
+],
+"pSecondCells": [
+112,
+8,
+"Cell_1402F3960* pSecondCells;",
+"0x00000001402F3960"
+],
+"pSecondRows": [
+120,
+8,
+"int* pSecondRows;",
+"0x00000001402F3960"
 ]
 },
 "Guard_14137B1B0": {
@@ -17157,6 +17777,14 @@
 4,
 "int nId;",
 "0x0000000140087940"
+]
+},
+"Handle_1400AF6A0": {
+"nId": [
+0,
+4,
+"int nId;",
+"0x00000001400AF6A0"
 ]
 },
 "Handle_1409B2840": {
@@ -17441,6 +18069,22 @@
 8,
 "void* pName;",
 "0x000000014129CAB0"
+]
+},
+"Holder_14021BED0": {
+"pFlag": [
+0,
+8,
+"Flag_14021BED0* pFlag;",
+"0x000000014021BED0"
+]
+},
+"Holder_14043D8D0": {
+"pRecord": [
+0,
+8,
+"Record_14043D8D0* pRecord;",
+"0x000000014043D8D0"
 ]
 },
 "Holder_1404E1D40": {
@@ -18557,6 +19201,26 @@
 "0x0000000141440F40"
 ]
 },
+"IntArray_00000001402675C0": {
+"nCapacity": [
+16,
+8,
+"long long nCapacity;",
+"0x00000001402675C0"
+],
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x00000001402675C0"
+],
+"pData": [
+0,
+8,
+"int* pData;",
+"0x00000001402675C0"
+]
+},
 "IntVector_141449FE0": {
 "pBegin": [
 8,
@@ -18569,6 +19233,14 @@
 8,
 "int* pEnd;",
 "0x0000000141449FE0"
+]
+},
+"Interface_141D0B640": {
+"vtbl": [
+0,
+8,
+"Interface_141D0B640_VTable* vtbl;",
+"0x000000014051F5D0"
 ]
 },
 "Inventory": {
@@ -18624,7 +19296,7 @@
 52,
 4,
 "int fileIndex;",
-"0x000000014028AC50"
+"0x0000000140273B40"
 ],
 "flags": [
 24,
@@ -18657,6 +19329,14 @@
 4,
 "unsigned int dwItemFlags;",
 "0x00000001403C6290"
+]
+},
+"ItemData_1400FEA50": {
+"dwFlags": [
+24,
+4,
+"unsigned int dwFlags;",
+"0x00000001400FEA50"
 ]
 },
 "ItemLink": {
@@ -19485,6 +20165,20 @@
 8,
 "Node_1400DB630* pPrev;",
 "0x00000001400DB630"
+]
+},
+"List_1402E08A0": {
+"nCount": [
+0,
+2,
+"short nCount;",
+"0x00000001402E08A0"
+],
+"pHead": [
+8,
+8,
+"Node_1402E08A0* pHead;",
+"0x00000001402E08A0"
 ]
 },
 "List_140336E40": {
@@ -21265,6 +21959,20 @@
 "0x00000001411BCD50"
 ]
 },
+"MissileData_1402D77D0": {
+"nTargetX": [
+32,
+4,
+"int nTargetX;",
+"0x00000001402D77D0"
+],
+"nTargetY": [
+36,
+4,
+"int nTargetY;",
+"0x00000001402D77D0"
+]
+},
 "ModeChange": {
 "unit": [
 8,
@@ -21423,6 +22131,12 @@
 1,
 "unsigned char flags;",
 "0x00000001402994D0"
+],
+"nLinkedIndex": [
+96,
+2,
+"short nLinkedIndex;",
+"0x00000001402BBF90"
 ],
 "speed": [
 104,
@@ -21685,6 +22399,14 @@
 "0x0000000140132E90"
 ]
 },
+"NodeList_140436730": {
+"pFirst": [
+0,
+8,
+"Node_140436730* pFirst;",
+"0x0000000140436730"
+]
+},
 "Node_0000000140297050": {
 "aValues": [
 36,
@@ -21843,6 +22565,40 @@
 "0x00000001400DB630"
 ]
 },
+"Node_14021BED0": {
+"nKey": [
+8,
+8,
+"unsigned long long nKey;",
+"0x000000014021BED0"
+],
+"pNext": [
+0,
+8,
+"Node_14021BED0* pNext;",
+"0x000000014021BED0"
+],
+"pValue": [
+16,
+8,
+"Value_14021BED0* pValue;",
+"0x000000014021BED0"
+]
+},
+"Node_140236BA0": {
+"nChildren": [
+304,
+8,
+"unsigned long long nChildren;",
+"0x0000000140236BA0"
+],
+"pChildren": [
+296,
+8,
+"Node_140236BA0* pChildren;",
+"0x0000000140236BA0"
+]
+},
 "Node_1402CA680": {
 "nId": [
 0,
@@ -21861,6 +22617,14 @@
 4,
 "Data_1402CA680 tData;",
 "0x00000001402CA680"
+]
+},
+"Node_1402E08A0": {
+"pNext": [
+8,
+8,
+"Node_1402E08A0* pNext;",
+"0x00000001402E08A0"
 ]
 },
 "Node_1402E6240": {
@@ -21895,6 +22659,50 @@
 8,
 "Data_14036F110* pData;",
 "0x000000014036F110"
+]
+},
+"Node_140436730": {
+"bEnabled": [
+17,
+1,
+"unsigned char bEnabled;",
+"0x0000000140436730"
+],
+"bFirstFlag": [
+35,
+1,
+"unsigned char bFirstFlag;",
+"0x0000000140436730"
+],
+"bSecondFlag": [
+36,
+1,
+"unsigned char bSecondFlag;",
+"0x0000000140436730"
+],
+"nMode": [
+40,
+4,
+"int nMode;",
+"0x0000000140436730"
+],
+"nState": [
+52,
+4,
+"int nState;",
+"0x0000000140436730"
+],
+"nType": [
+0,
+4,
+"int nType;",
+"0x0000000140436730"
+],
+"pNext": [
+784,
+8,
+"Node_140436730* pNext;",
+"0x0000000140436730"
 ]
 },
 "Node_14062ADB0": {
@@ -23367,6 +24175,20 @@
 "0x0000000140141140"
 ]
 },
+"Object_000000014026C740": {
+"nType": [
+0,
+4,
+"int nType;",
+"0x000000014026C740"
+],
+"pTarget": [
+56,
+8,
+"void* pTarget;",
+"0x000000014026C740"
+]
+},
 "Object_00000001402C1AA0": {
 "n50": [
 80,
@@ -24185,6 +25007,56 @@
 "0x00000001400E7330"
 ]
 },
+"Object_1401B03A0": {
+"bField78": [
+120,
+1,
+"bool bField78;",
+"0x00000001401B03A0"
+],
+"nField10": [
+16,
+4,
+"int nField10;",
+"0x00000001401B03A0"
+],
+"nField20": [
+32,
+4,
+"int nField20;",
+"0x00000001401B03A0"
+],
+"pField18": [
+24,
+8,
+"void* pField18;",
+"0x00000001401B03A0"
+],
+"pFirst": [
+0,
+8,
+"void* pFirst;",
+"0x00000001401B03A0"
+],
+"pSecond": [
+8,
+8,
+"void* pSecond;",
+"0x00000001401B03A0"
+],
+"tMember": [
+40,
+72,
+"Member_1401B03A0 tMember;",
+"0x00000001401B03A0"
+],
+"tPair": [
+112,
+8,
+"Pair_1401B03A0 tPair;",
+"0x00000001401B03A0"
+]
+},
 "Object_1401C89E0": {
 "pVtbl": [
 0,
@@ -24237,6 +25109,14 @@
 "0x0000000140239930"
 ]
 },
+"Object_14026B870": {
+"p388": [
+904,
+8,
+"char* p388;",
+"0x000000014026B870"
+]
+},
 "Object_140358DA0": {
 "aData": [
 8,
@@ -24249,6 +25129,26 @@
 8,
 "void** pVtbl;",
 "0x0000000140358DA0"
+]
+},
+"Object_1403DDAC0": {
+"nId1": [
+262,
+1,
+"unsigned char nId1;",
+"0x00000001403DDAC0"
+],
+"nId2": [
+260,
+1,
+"unsigned char nId2;",
+"0x00000001403DDAC0"
+],
+"nValue": [
+102232,
+4,
+"int nValue;",
+"0x00000001403DDAC0"
 ]
 },
 "Object_1404CDB30": {
@@ -24385,6 +25285,20 @@
 "0x0000000140574BC0"
 ]
 },
+"Object_140577E00": {
+"pBegin": [
+56,
+8,
+"Entry_140577E00* pBegin;",
+"0x0000000140577E00"
+],
+"pEnd": [
+64,
+8,
+"Entry_140577E00* pEnd;",
+"0x0000000140577E00"
+]
+},
 "Object_14057D390": {
 "n20": [
 32,
@@ -24415,6 +25329,66 @@
 8,
 "void* p8;",
 "0x000000014057D390"
+]
+},
+"Object_1405ACA50": {
+"pObject": [
+288,
+8,
+"void* pObject;",
+"0x00000001405ACA50"
+],
+"pRefCount": [
+296,
+8,
+"RefCount_1405ACA50* pRefCount;",
+"0x00000001405ACA50"
+],
+"tBase": [
+0,
+16,
+"Payload_1405ACA50 tBase;",
+"0x00000001405ACA50"
+]
+},
+"Object_1405ADE10": {
+"pObject": [
+288,
+8,
+"void* pObject;",
+"0x00000001405ADE10"
+],
+"pRefCount": [
+296,
+8,
+"RefCount_1405ADE10* pRefCount;",
+"0x00000001405ADE10"
+],
+"tBase": [
+0,
+16,
+"Payload_140847C60 tBase;",
+"0x00000001405ADE10"
+]
+},
+"Object_1405B6F60": {
+"nCapacity": [
+16,
+8,
+"long long nCapacity;",
+"0x00000001405B6F60"
+],
+"pData": [
+0,
+8,
+"void* pData;",
+"0x00000001405B6F60"
+],
+"pHandle": [
+192,
+8,
+"void* pHandle;",
+"0x00000001405B6F60"
 ]
 },
 "Object_1405FA9B0": {
@@ -25687,6 +26661,20 @@
 "0x000000014067E930"
 ]
 },
+"Optional_1404E74A0": {
+"bHasValue": [
+4,
+1,
+"bool bHasValue;",
+"0x00000001404E74A0"
+],
+"nValue": [
+0,
+4,
+"int nValue;",
+"0x00000001404E74A0"
+]
+},
 "Optional_14057C560": {
 "bEngaged": [
 64,
@@ -26593,6 +27581,14 @@
 "0x00000001402E6240"
 ]
 },
+"Owner_1402F3960": {
+"pGrids": [
+24,
+8,
+"Grids_1402F3960* pGrids;",
+"0x00000001402F3960"
+]
+},
 "Owner_14030DF30": {
 "nSlot": [
 260,
@@ -26621,6 +27617,14 @@
 8,
 "Source_14036F110* pSource;",
 "0x000000014036F110"
+]
+},
+"Owner_140436730": {
+"pNodes": [
+8664,
+8,
+"NodeList_140436730* pNodes;",
+"0x0000000140436730"
 ]
 },
 "Owner_14043F5B0": {
@@ -26677,6 +27681,20 @@
 "0x00000001404E6040"
 ]
 },
+"Owner_1404E74A0": {
+"pSettings": [
+368,
+8,
+"Settings_1404E74A0* pSettings;",
+"0x00000001404E74A0"
+],
+"pState": [
+376,
+8,
+"State_1404E74A0* pState;",
+"0x00000001404E74A0"
+]
+},
 "Owner_140565E00": {
 "aQueue": [
 4112,
@@ -26727,6 +27745,20 @@
 "0x00000001405760F0"
 ]
 },
+"Owner_1405762A0": {
+"pBegin": [
+56,
+8,
+"Element_1405762A0* pBegin;",
+"0x00000001405762A0"
+],
+"pEnd": [
+64,
+8,
+"Element_1405762A0* pEnd;",
+"0x00000001405762A0"
+]
+},
 "Owner_140576CD0": {
 "pBegin": [
 56,
@@ -26741,6 +27773,20 @@
 "0x0000000140576CD0"
 ]
 },
+"Owner_1405773D0": {
+"pBegin": [
+56,
+8,
+"Entry_1405773D0* pBegin;",
+"0x00000001405773D0"
+],
+"pEnd": [
+64,
+8,
+"Entry_1405773D0* pEnd;",
+"0x00000001405773D0"
+]
+},
 "Owner_140577BC0": {
 "pFirst": [
 56,
@@ -26753,6 +27799,20 @@
 8,
 "Element_140577BC0* pLast;",
 "0x0000000140577BC0"
+]
+},
+"Owner_14057A7B0": {
+"pBegin": [
+56,
+8,
+"Entry_14057A7B0* pBegin;",
+"0x000000014057A7B0"
+],
+"pEnd": [
+64,
+8,
+"Entry_14057A7B0* pEnd;",
+"0x000000014057A7B0"
 ]
 },
 "Owner_140587D10": {
@@ -26935,6 +27995,20 @@
 8,
 "Slot_14059F370* pEnd;",
 "0x000000014059F370"
+]
+},
+"Owner_14059F970": {
+"pBegin": [
+56,
+8,
+"Entry_14059F970* pBegin;",
+"0x000000014059F970"
+],
+"pEnd": [
+64,
+8,
+"Entry_14059F970* pEnd;",
+"0x000000014059F970"
 ]
 },
 "Owner_14059FFF0": {
@@ -29435,6 +30509,20 @@
 "0x00000001400FCDD0"
 ]
 },
+"Packet_1400FA930": {
+"dwUnitId": [
+2,
+4,
+"unsigned int dwUnitId;",
+"0x00000001400FA930"
+],
+"nUnitType": [
+1,
+1,
+"unsigned char nUnitType;",
+"0x00000001400FA930"
+]
+},
 "Packet_1400FD510": {
 "nFlag": [
 7,
@@ -29473,6 +30561,14 @@
 2,
 "unsigned short nValue;",
 "0x00000001400FD790"
+]
+},
+"Packet_1400FF7F0": {
+"nValue": [
+1,
+4,
+"int nValue;",
+"0x00000001400FF7F0"
 ]
 },
 "Packet_1401017B0": {
@@ -30105,6 +31201,14 @@
 "0x000000014037A570"
 ]
 },
+"PlayerData_1400FF7F0": {
+"nValue": [
+120,
+4,
+"int nValue;",
+"0x00000001400FF7F0"
+]
+},
 "PlayerData_14030DF30": {
 "aEntries": [
 64,
@@ -30119,6 +31223,14 @@
 8,
 "void* aEntries[1];",
 "0x000000014033AA50"
+]
+},
+"PlayerData_14033AAC0": {
+"pClient": [
+240,
+8,
+"Client_14033AAC0* pClient;",
+"0x000000014033AAC0"
 ]
 },
 "PlayerData_14035EB80": {
@@ -30570,13 +31682,13 @@
 0,
 4,
 "int x;",
-"0x00000001404344A0"
+"0x000000014027E6D0"
 ],
 "y": [
 4,
 4,
 "int y;",
-"0x00000001404344A0"
+"0x000000014027E6D0"
 ]
 },
 "Progress_140927860": {
@@ -31781,6 +32893,14 @@
 "0x00000001401ABE90"
 ]
 },
+"Record_1401B7560": {
+"nValue": [
+388,
+2,
+"short nValue;",
+"0x00000001401B7560"
+]
+},
 "Record_1401C1D70": {
 "nValue": [
 84,
@@ -31797,12 +32917,34 @@
 "0x00000001402019A0"
 ]
 },
+"Record_14025BCE0": {
+"nType": [
+200,
+4,
+"int nType;",
+"0x0000000140273EC0"
+]
+},
 "Record_14027FDE0": {
 "nKind": [
 50,
 1,
 "unsigned char nKind;",
 "0x000000014027FDE0"
+]
+},
+"Record_140294980": {
+"nMax": [
+460,
+4,
+"int nMax;",
+"0x0000000140294980"
+],
+"nMin": [
+456,
+4,
+"int nMin;",
+"0x0000000140294980"
 ]
 },
 "Record_1402CA680": {
@@ -31827,6 +32969,22 @@
 4,
 "int nValue;",
 "0x0000000140365B00"
+]
+},
+"Record_1403DDAC0": {
+"nLimit": [
+4,
+4,
+"int nLimit;",
+"0x00000001403DDAC0"
+]
+},
+"Record_14043D8D0": {
+"nFlags": [
+42,
+1,
+"unsigned char nFlags;",
+"0x000000014043D8D0"
 ]
 },
 "Record_14043F5B0": {
@@ -31857,6 +33015,44 @@
 8,
 "unsigned long long nId;",
 "0x0000000140538160"
+]
+},
+"Record_14057E040": {
+"nId": [
+0,
+4,
+"int nId;",
+"0x000000014057E040"
+],
+"pValue": [
+48,
+8,
+"void* pValue;",
+"0x000000014057E040"
+],
+"tFirst": [
+32,
+16,
+"Member20_14057E040 tFirst;",
+"0x000000014057E040"
+],
+"tOwned": [
+8,
+8,
+"Owned_14057E040 tOwned;",
+"0x000000014057E040"
+],
+"tPair": [
+16,
+16,
+"Pair_14057E040 tPair;",
+"0x000000014057E040"
+],
+"tSecond": [
+56,
+16,
+"Member38_14057E040 tSecond;",
+"0x000000014057E040"
 ]
 },
 "Record_1405B6EA0": {
@@ -32280,13 +33476,13 @@
 8,
 4,
 "volatile long nUses;",
-"0x0000000140359280"
+"0x000000014016FBD0"
 ],
 "pVtbl": [
 0,
 8,
 "void** pVtbl;",
-"0x0000000140359280"
+"0x000000014016FBD0"
 ]
 },
 "RefCount_00000001404D5F90": {
@@ -32807,6 +34003,14 @@
 "0x00000001414EA310"
 ]
 },
+"RefCount_14057A7B0": {
+"nWeaks": [
+12,
+4,
+"volatile long nWeaks;",
+"0x000000014057A7B0"
+]
+},
 "RefCount_14064B770": {
 "nUses": [
 8,
@@ -32899,6 +34103,14 @@
 "0x0000000141508860"
 ]
 },
+"Ref_1404317B0": {
+"pData": [
+0,
+8,
+"Data_1404317B0* pData;",
+"0x00000001404317B0"
+]
+},
 "Ref_140614030": {
 "pObj": [
 0,
@@ -32947,6 +34159,20 @@
 8,
 "Entry_083750* pEntries;",
 "0x0000000140083750"
+]
+},
+"Registry_14021BED0": {
+"nBuckets": [
+0,
+8,
+"unsigned long long nBuckets;",
+"0x000000014021BED0"
+],
+"ppBuckets": [
+8,
+8,
+"Node_14021BED0** ppBuckets;",
+"0x000000014021BED0"
 ]
 },
 "Registry_140904140": {
@@ -33167,6 +34393,26 @@
 1,
 "bool bOpen;",
 "0x0000000140094350"
+]
+},
+"Request_1400FEA50": {
+"bSet": [
+9,
+4,
+"int bSet;",
+"0x00000001400FEA50"
+],
+"dwFlags": [
+5,
+4,
+"unsigned int dwFlags;",
+"0x00000001400FEA50"
+],
+"nUnitId": [
+1,
+4,
+"int nUnitId;",
+"0x00000001400FEA50"
 ]
 },
 "Request_1406F37D0": {
@@ -35328,11 +36574,31 @@
 "float f18;",
 "0x0000000140077F30"
 ],
+"n0C": [
+12,
+4,
+"int n0C;",
+"0x000000014026CB90"
+],
 "n5C": [
 92,
 1,
 "unsigned char n5C;",
 "0x000000014016B4D0"
+],
+"nFrame": [
+12,
+4,
+"int nFrame;",
+"0x00000001401B94F0"
+]
+},
+"Settings_1404E74A0": {
+"nMode": [
+3524,
+4,
+"int nMode;",
+"0x00000001404E74A0"
 ]
 },
 "Settings_1408559E0": {
@@ -36063,6 +37329,32 @@
 "0x000000014095B9F0"
 ]
 },
+"SkillRecord_140295CA0": {
+"nBaseDamage": [
+554,
+2,
+"short nBaseDamage;",
+"0x0000000140295CA0"
+],
+"nDamagePerLevel": [
+556,
+2,
+"short nDamagePerLevel;",
+"0x0000000140295CA0"
+],
+"nHitShift": [
+552,
+1,
+"unsigned char nHitShift;",
+"0x0000000140295CA0"
+],
+"nMinDamage": [
+550,
+2,
+"short nMinDamage;",
+"0x0000000140295CA0"
+]
+},
 "Slot": {
 "nId": [
 0,
@@ -36167,6 +37459,14 @@
 8,
 "Slot_140C885B0* pSlots;",
 "0x0000000140C885B0"
+]
+},
+"Slot_000000014026CB90": {
+"nValue": [
+12,
+4,
+"int nValue;",
+"0x000000014026CB90"
 ]
 },
 "Slot_0000000140A0D7E0": {
@@ -36275,6 +37575,26 @@
 4,
 "int nId;",
 "0x000000014153F350"
+]
+},
+"Slots_000000014026CB90": {
+"aSlots": [
+0,
+352,
+"Slot_000000014026CB90 aSlots[8];",
+"0x000000014026CB90"
+],
+"bActive": [
+356,
+1,
+"char bActive;",
+"0x000000014026CB90"
+],
+"nCurrent": [
+352,
+4,
+"int nCurrent;",
+"0x000000014026CB90"
 ]
 },
 "Slots_1405F92A0": {
@@ -37615,6 +38935,34 @@
 "0x0000000140158B10"
 ]
 },
+"State_1403AF410": {
+"nFlags": [
+0,
+4,
+"unsigned int nFlags;",
+"0x00000001403AF410"
+],
+"nMarked": [
+100,
+4,
+"int nMarked;",
+"0x00000001403AF410"
+]
+},
+"State_1404317B0": {
+"bEnabled": [
+17,
+1,
+"unsigned char bEnabled;",
+"0x00000001404317B0"
+],
+"nMode": [
+20,
+1,
+"unsigned char nMode;",
+"0x00000001404317B0"
+]
+},
 "State_140435570": {
 "bBlocked": [
 60,
@@ -37633,6 +38981,14 @@
 1,
 "char nMode;",
 "0x0000000140435570"
+]
+},
+"State_1404E74A0": {
+"nSlot": [
+328,
+4,
+"int nSlot;",
+"0x00000001404E74A0"
 ]
 },
 "State_140AEA9A0": {
@@ -37802,6 +39158,12 @@
 ]
 },
 "StaticPath": {
+"position": [
+16,
+8,
+"Position position;",
+"0x000000014027E6D0"
+],
 "y": [
 20,
 4,
@@ -38375,6 +39737,32 @@
 "0x00000001414499D0"
 ]
 },
+"Style_140377340": {
+"nFirst": [
+4,
+1,
+"unsigned char nFirst;",
+"0x0000000140377340"
+],
+"nSecond": [
+5,
+1,
+"unsigned char nSecond;",
+"0x0000000140377340"
+],
+"nThird": [
+6,
+1,
+"unsigned char nThird;",
+"0x0000000140377340"
+],
+"nValue": [
+0,
+4,
+"int nValue;",
+"0x0000000140377340"
+]
+},
 "Sub_140CBD860": {
 "nMode": [
 138,
@@ -38599,6 +39987,32 @@
 8,
 "Record_1401B75D0* pRecords;",
 "0x00000001401B75D0"
+]
+},
+"Table_140239AE0": {
+"nCount": [
+32,
+4,
+"int nCount;",
+"0x0000000140239AE0"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000140239AE0"
+],
+"tBuckets": [
+40,
+16,
+"BucketArray_140239AE0 tBuckets;",
+"0x0000000140239AE0"
+],
+"tList": [
+8,
+24,
+"char tList[0x18];",
+"0x0000000140239AE0"
 ]
 },
 "Table_1402EE110": {
@@ -38893,6 +40307,20 @@
 1,
 "Set_1401890E0 tSet;",
 "0x00000001401890E0"
+]
+},
+"Target_1402D77D0": {
+"nX": [
+0,
+4,
+"int nX;",
+"0x00000001402D77D0"
+],
+"nY": [
+8,
+4,
+"int nY;",
+"0x00000001402D77D0"
 ]
 },
 "Target_14035EB80": {
@@ -39259,6 +40687,20 @@
 "0x00000001414F8850"
 ]
 },
+"Timing_1401B94F0": {
+"fDelay": [
+36,
+4,
+"float fDelay;",
+"0x00000001401B94F0"
+],
+"nFlags": [
+28,
+4,
+"unsigned int nFlags;",
+"0x00000001401B94F0"
+]
+},
 "Toggle_140DE4200": {
 "bApplied": [
 128,
@@ -39477,6 +40919,20 @@
 "0x0000000140E60400"
 ]
 },
+"TypeEntry_140273EC0": {
+"nType": [
+0,
+4,
+"int nType;",
+"0x0000000140273EC0"
+],
+"nValue": [
+4,
+2,
+"unsigned short nValue;",
+"0x0000000140273EC0"
+]
+},
 "TypeInfo_140D3DA50": {
 "pParent": [
 16,
@@ -39561,8 +41017,8 @@
 "id": [
 8,
 4,
-"int id;",
-"0x000000014016CA80"
+"unsigned int id;",
+"0x00000001400FA930"
 ],
 "mode": [
 12,
@@ -39580,7 +41036,19 @@
 56,
 8,
 "D2DynamicPathStrc* pDynamicPath;",
-"0x0000000140463700"
+"0x000000014027E6D0"
+],
+"pItemData": [
+16,
+8,
+"D2ItemDataStrc* pItemData;",
+"0x00000001402D3540"
+],
+"pPlayerData": [
+16,
+8,
+"PlayerData_1400FF7F0* pPlayerData;",
+"0x00000001400FF7F0"
 ],
 "player": [
 16,
@@ -39610,7 +41078,7 @@
 0,
 4,
 "int type;",
-"0x000000014016D180"
+"0x00000001400FF7F0"
 ]
 },
 "Unit140982560": {
@@ -39759,6 +41227,26 @@
 "0x00000001400E7DA0"
 ]
 },
+"Unit_000000014026CB90": {
+"nFlags": [
+72,
+4,
+"unsigned int nFlags;",
+"0x000000014026CB90"
+],
+"pSlots": [
+904,
+8,
+"Slots_000000014026CB90* pSlots;",
+"0x000000014026CB90"
+],
+"pState": [
+64,
+8,
+"int* pState;",
+"0x000000014026CB90"
+]
+},
 "Unit_000000014026FA60": {
 "classId": [
 4,
@@ -39815,6 +41303,40 @@
 "0x000000014006EC60"
 ]
 },
+"Unit_1400FEA50": {
+"nUnitType": [
+0,
+4,
+"int nUnitType;",
+"0x00000001400FEA50"
+],
+"pItemData": [
+16,
+8,
+"ItemData_1400FEA50* pItemData;",
+"0x00000001400FEA50"
+]
+},
+"Unit_140119820": {
+"nFlags124": [
+292,
+4,
+"unsigned int nFlags124;",
+"0x0000000140119820"
+],
+"nFlags128": [
+296,
+4,
+"unsigned int nFlags128;",
+"0x0000000140119820"
+],
+"pA8": [
+168,
+8,
+"void* pA8;",
+"0x0000000140119820"
+]
+},
 "Unit_1401FD290": {
 "pInner": [
 256,
@@ -39861,6 +41383,32 @@
 "0x000000014029D900"
 ]
 },
+"Unit_1402D77D0": {
+"dwClassId": [
+4,
+4,
+"int dwClassId;",
+"0x00000001402D77D0"
+],
+"dwUnitType": [
+0,
+4,
+"int dwUnitType;",
+"0x00000001402D77D0"
+],
+"nVersion": [
+445,
+1,
+"unsigned char nVersion;",
+"0x00000001402D77D0"
+],
+"pMissileData": [
+16,
+8,
+"MissileData_1402D77D0* pMissileData;",
+"0x00000001402D77D0"
+]
+},
 "Unit_14030A6D0": {
 "dwFlags": [
 1296,
@@ -39891,6 +41439,20 @@
 "0x000000014030DF30"
 ]
 },
+"Unit_140318430": {
+"dwUnitType": [
+0,
+4,
+"int dwUnitType;",
+"0x0000000140318430"
+],
+"tableIndex": [
+445,
+1,
+"unsigned char tableIndex;",
+"0x0000000140318430"
+]
+},
 "Unit_14033AA50": {
 "dwUnitType": [
 0,
@@ -39903,6 +41465,26 @@
 8,
 "PlayerData_14033AA50* pPlayerData;",
 "0x000000014033AA50"
+]
+},
+"Unit_14033AAC0": {
+"nUnitId": [
+8,
+4,
+"int nUnitId;",
+"0x000000014033AAC0"
+],
+"nUnitType": [
+0,
+4,
+"int nUnitType;",
+"0x000000014033AAC0"
+],
+"pPlayerData": [
+16,
+8,
+"PlayerData_14033AAC0* pPlayerData;",
+"0x000000014033AAC0"
 ]
 },
 "Unit_14035EB80": {
@@ -39945,6 +41527,20 @@
 8,
 "PlayerData_14035ED40* pPlayerData;",
 "0x000000014035ED40"
+]
+},
+"Unit_140377340": {
+"nType": [
+0,
+4,
+"int nType;",
+"0x0000000140377340"
+],
+"pData": [
+16,
+8,
+"Data_140377340* pData;",
+"0x0000000140377340"
 ]
 },
 "Unit_140386B80": {
@@ -40029,6 +41625,32 @@
 8,
 "void* pD8;",
 "0x00000001403903A0"
+]
+},
+"Unit_140393590": {
+"dwAnimMode": [
+12,
+4,
+"int dwAnimMode;",
+"0x0000000140393590"
+],
+"dwFlagEx": [
+296,
+4,
+"unsigned int dwFlagEx;",
+"0x0000000140393590"
+],
+"dwFlags": [
+292,
+4,
+"unsigned int dwFlags;",
+"0x0000000140393590"
+],
+"dwUnitType": [
+0,
+4,
+"int dwUnitType;",
+"0x0000000140393590"
 ]
 },
 "Unit_140400670": {
@@ -40161,6 +41783,14 @@
 8,
 "void* pD8;",
 "0x0000000140440070"
+]
+},
+"Unit_14045B500": {
+"pGame": [
+216,
+8,
+"D2GameStrc* pGame;",
+"0x000000014045B500"
 ]
 },
 "Unit_140465BA0": {
@@ -41419,6 +43049,14 @@
 "0x0000000141339E30"
 ]
 },
+"Value_14021BED0": {
+"pHolder": [
+16,
+8,
+"Holder_14021BED0* pHolder;",
+"0x000000014021BED0"
+]
+},
 "Value_1404CD150": {
 "nFlags": [
 14,
@@ -42183,6 +43821,46 @@
 8,
 "Entry_14053D7B0* pEnd;",
 "0x000000014053D7B0"
+]
+},
+"Vector_14059C430": {
+"pBegin": [
+0,
+8,
+"Element_140574BC0* pBegin;",
+"0x000000014059C430"
+],
+"pCapacity": [
+16,
+8,
+"Element_140574BC0* pCapacity;",
+"0x000000014059C430"
+],
+"pEnd": [
+8,
+8,
+"Element_140574BC0* pEnd;",
+"0x000000014059C430"
+]
+},
+"Vector_1405BACB0": {
+"pBegin": [
+0,
+8,
+"Element_14059A060* pBegin;",
+"0x00000001405BACB0"
+],
+"pCapacity": [
+16,
+8,
+"Element_14059A060* pCapacity;",
+"0x00000001405BACB0"
+],
+"pEnd": [
+8,
+8,
+"Element_14059A060* pEnd;",
+"0x00000001405BACB0"
 ]
 },
 "Vector_14136BB10": {
@@ -54184,13 +55862,13 @@
 12,
 4,
 "unsigned int dwOwnerId;",
-"0x0000000140CEDC90"
+"0x00000001400FA930"
 ],
 "dwUnitId": [
 8,
 4,
 "unsigned int dwUnitId;",
-"0x0000000140115840"
+"0x00000001400FA930"
 ],
 "nState": [
 32,
@@ -54202,13 +55880,13 @@
 4,
 4,
 "int nType;",
-"0x0000000140115840"
+"0x00000001400FA930"
 ],
 "pNext": [
 48,
 8,
 "sub_0000000140CEDC90_Link* pNext;",
-"0x0000000140115840"
+"0x00000001400FA930"
 ]
 },
 "sub_0000000140CF21A0_Obj": {
