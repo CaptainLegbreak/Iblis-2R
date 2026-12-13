@@ -1,0 +1,56 @@
+// Queues a request keyed by a handle with the given kind, flags and index.
+struct Key_140A30A60
+{
+    void* pHandle;
+    unsigned long long nVersion;
+};
+
+struct Options_140A30A60
+{
+    unsigned char bKind;
+    bool bFirst;
+    bool bSecond;
+    int nIndex;
+};
+
+struct Request_140A30A60
+{
+    Key_140A30A60 tKey;
+    Options_140A30A60 tOptions;
+};
+
+inline Request_140A30A60 MakeRequest(void* pHandle, unsigned char bKind, bool bFirst, bool bSecond, int nIndex)
+{
+    Request_140A30A60 tRequest;
+    tRequest.tKey.pHandle = pHandle;
+    tRequest.tKey.nVersion = 0;
+    tRequest.tOptions.bKind = bKind;
+    tRequest.tOptions.bFirst = bFirst;
+    tRequest.tOptions.bSecond = bSecond;
+    tRequest.tOptions.nIndex = nIndex;
+    return tRequest;
+}
+
+class Queue_140A30A60
+{
+public:
+    char aPad0[0x18];
+};
+
+void sub_0000000140A60560(Queue_140A30A60* pQueue, const Request_140A30A60* pRequest);   // 0x0000000140A60560
+
+class Owner_140A30B60
+{
+public:
+    void Enqueue(void* pHandle, bool bFirst, bool bSecond, int nIndex);
+
+    char aPad0[0x18];
+    Queue_140A30A60 tQueue;
+};
+
+// 0x0000000140A30B60
+void Owner_140A30B60::Enqueue(void* pHandle, bool bFirst, bool bSecond, int nIndex)
+{
+    Request_140A30A60 tRequest = MakeRequest(pHandle, 5, bFirst, bSecond, nIndex);
+    sub_0000000140A60560(&tQueue, &tRequest);
+}
