@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-13 08:20:26",
+  "released": "2026-12-13 08:25:42",
+  "reason": "stack desc {8,0,0,1.0f}: our compile merges stride+first into one movdqu; original stores each field (tried ctor init list and body order)",
+  "compiles": 4,
+  "distance": 15,
+  "last_problem": "sub_00000001413A3390: ours is 101 bytes, the original is 100",
+  "best": true
+ }
+]
