@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:49:20",
+  "released": "2026-12-13 13:53:14",
+  "reason": "Body is 0x140174090 inlined plus the counter reset, mode call and event 8 post. 2 bytes off: retail never sets rdx for 0x140183680 (its unused second argument holds whatever Free left) and keeps the zeroed value at rsp+0x38; ours zeroes edx. An uninitialised pUnused local made it worse.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001401766A0: ours is 112 bytes, the original is 110",
+  "best": true
+ }
+]
