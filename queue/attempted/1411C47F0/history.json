@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:48:58",
+  "released": "2026-12-13 23:51:43",
+  "reason": "save slots shifted one home slot (rbx/rsi/r14); body identical",
+  "compiles": 3,
+  "distance": 6,
+  "last_problem": "Message_1411C47F0::ByteSize: 6 byte(s) differ, first at +0x4: ours 18 57 48 83 ec 20 8b 59 / original 20 57 48 83 ec 20 8b 59",
+  "best": true
+ }
+]
