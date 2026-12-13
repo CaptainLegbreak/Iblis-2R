@@ -9,5 +9,15 @@
   "distance": 1759,
   "last_problem": "DATATBLS_LoadShrinesTxt: ours is 3 bytes, the original is 762",
   "best": true
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-13 08:06:38",
+  "released": "2026-12-13 08:08:52",
+  "reason": "Same frame as DATATBLS_LoadLowQualityItemsTxt (0x140261760): still blocked on its D2BinFieldStrc table init (our adjacent zero qwords merge into movdqa; the original stores each from a zero register). Seen in 0x1402A1B50: the original stores every field name pointer first, then the other fields, with type and length merged into one qword constant (mov qword [rbp-0x58], 2), so its store merging stops at 8 bytes. Solve 0x140261760 first.",
+  "compiles": 1,
+  "distance": 1759,
+  "last_problem": "DATATBLS_LoadShrinesTxt: ours is 3 bytes, the original is 762"
  }
 ]
