@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-13 06:56:52",
+  "released": "2026-12-13 06:58:37",
+  "reason": "keeps rcx live across the twist call, which needs whole-program knowledge of the callee (lesson: registers across a call)",
+  "compiles": 1,
+  "distance": 1005,
+  "last_problem": "sub_00000001400ADDD0: ours is 96 bytes, the original is 91",
+  "best": true
+ }
+]
