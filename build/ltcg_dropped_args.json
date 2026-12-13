@@ -369,6 +369,59 @@
    ],
    "manual": true,
    "evidence": "all 86 call sites set rdx, r8, r9 (and rcx where not carried in) but none stores the 5th argument at [rsp+0x20]; LTCG dropped it"
+  },
+  "0x000000014036B470": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 5,
+   "set_counts": [
+    0,
+    4,
+    5,
+    5
+   ],
+   "manual": true,
+   "evidence": "none of its 5 call sites sets rcx; lane 2r-l7 found it, user approved 2026-12-13; unlocks 0x14038F760"
+  },
+  "0x0000000140336660": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 3,
+   "set_counts": [
+    2,
+    2,
+    2,
+    0,
+    3,
+    3,
+    3
+   ],
+   "manual": true,
+   "evidence": "none of its 3 call sites sets r9; lane 9 found it, user approved 2026-12-13; unlocks 0x1403798A0"
+  },
+  "0x0000000141089940": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    0,
+    2
+   ],
+   "manual": true,
+   "evidence": "both call sites (0x141087294, 0x141087646) store stack args 5-7 and 9 but never 8; user approved 2026-12-13; unlocks 0x141087230"
   }
  }
 }
