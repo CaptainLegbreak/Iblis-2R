@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014143B320",
+ "target": "Channel_14143B320::Check",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RecordLength_14143B320"
+ ],
+ "functions_verified": [
+  "0x000000014143B320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7c50dc8ed66d574816d6aae9e2391823dce30b89239791d11d7df4ef56a12b67",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:13:05",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "history": []
+}
