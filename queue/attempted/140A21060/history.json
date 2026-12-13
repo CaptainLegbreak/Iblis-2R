@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-13 08:14:04",
+  "released": "2026-12-13 08:16:28",
+  "reason": "lock-free CAS loops: original uses cmpxchg ZF with no loop rotation (std::atomic compare_exchange_weak shape); no STL headers in toolchain, ICE intrinsic form rotates loops (191/147 B vs 120)",
+  "compiles": 4,
+  "distance": 1027,
+  "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\140A21060\\v3.cpp(1): fatal error C1083: Cannot open include file: 'atomic': No such file or directory",
+  "best": true
+ }
+]
