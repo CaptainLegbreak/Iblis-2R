@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lym7",
+  "contributor": "claude",
+  "claimed": "2026-12-13 01:33:32",
+  "released": "2026-12-13 01:39:02",
+  "reason": "Logic matches; the original copies pKey into r9 (unused) and sets dl for the optional compare, ours uses al. Tried inline matchers, argument orders and STL-style optional equality.",
+  "compiles": 16,
+  "distance": 81,
+  "last_problem": "sub_0000000140C211D0: ours ends after 85 bytes, but the original continues (next byte b0)",
+  "best": true
+ }
+]
