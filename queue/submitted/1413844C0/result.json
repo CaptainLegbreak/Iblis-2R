@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413844C0",
+ "target": "sub_00000001413844C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MovePair_1413844C0"
+ ],
+ "functions_verified": [
+  "0x00000001413844C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "85fafa04bc6257c78b554d973414522327f44b5ae57d2dba5103aff19275cf65",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:06:53",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": []
+}
