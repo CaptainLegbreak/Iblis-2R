@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EDE7B0",
+ "target": "Object_140EDE7B0::~Object_140EDE7B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BaseA_140EDE7B0::~BaseA_140EDE7B0, BaseB_140EDE7B0::~BaseB_140EDE7B0, Middle_140EDE7B0::~Middle_140EDE7B0"
+ ],
+ "functions_verified": [
+  "0x0000000140EDE7B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1574eb3dc5ddec6253af460e128d97dc8b45a5c1746285b0b09aa4db90f6104e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 12:55:30",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": []
+}
