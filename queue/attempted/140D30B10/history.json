@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 13:56:16",
+  "released": "2026-12-13 13:59:27",
+  "reason": "layout only: original saves all regs up front with one shared exit; ours shrink-wraps (110 vs 125-134)",
+  "compiles": 6,
+  "distance": 1015,
+  "last_problem": "sub_0000000140D30B10: ours is 134 bytes, the original is 110",
+  "best": true
+ }
+]
