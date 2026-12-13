@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 13:33:09",
+  "released": "2026-12-13 13:38:38",
+  "reason": "null test only on the allocator-init path; likely compiler-generated vbase dtor",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "sub_0000000140326B60: ours is 109 bytes, the original is 108",
+  "best": true
+ }
+]
