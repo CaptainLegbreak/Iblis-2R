@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402202F0",
+ "target": "Area_1402202F0::sub_00000001402202F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator-, operator+"
+ ],
+ "functions_verified": [
+  "0x00000001402202F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "31fbacc05ecf53a8b643855689115621eead50443fc85dad7c777aa70678b7d3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:23:34",
+ "contributor": "claude",
+ "chat": "2r-ri6x",
+ "attempts": 1,
+ "history": []
+}
