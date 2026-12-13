@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 10:38:00",
+  "released": "2026-12-13 10:39:14",
+  "reason": "anti-tamper (Arxan) obfuscated body with junk bytes; not compiler output",
+  "compiles": 1,
+  "distance": 1099,
+  "last_problem": "sub_0000000140116D50: ours is 3 bytes, the original is 102",
+  "best": true
+ }
+]
