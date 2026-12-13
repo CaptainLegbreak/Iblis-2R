@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F62300",
+ "target": "sub_0000000140F62300",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_140F62300::Resize"
+ ],
+ "functions_verified": [
+  "0x0000000140F62300"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "dd3ec27a35b15e31b4096453c36b4128ec2a9a0edb9e4bc5483a17b6ec4bcc9d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 06:37:54",
+ "contributor": "claude",
+ "chat": "2r-hhbb",
+ "attempts": 1,
+ "history": []
+}
