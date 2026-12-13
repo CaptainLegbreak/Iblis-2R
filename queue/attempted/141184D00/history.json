@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_0000000141184D00: ours is 104 bytes, the original is 108",
   "best": true
+ },
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:37:29",
+  "released": "2026-12-13 13:38:12",
+  "reason": "Still close. The 'if (pMemory) { fields...; return p; } return nullptr;' form (kept) matches all but the null path's 'xor ecx,ecx; mov eax,ecx'. The placement-new ctor form that matched 0x141291320 (same null path) gives 'mov rcx,rax' and returns through rcx here; tried declaration-order body, pack(4) with an 8-byte field at +0x14.",
+  "compiles": 9,
+  "distance": 1002,
+  "last_problem": "sub_0000000141184D00: ours is 104 bytes, the original is 108"
  }
 ]
