@@ -15,14 +15,15 @@ struct Screen_1406C5B80
     char aTitle[0x20];              // 0x35A0
 };
 
-void sub_000000014066CD70(Screen_1406C5B80* pScreen);   // 0x000000014066CD70
+struct Object;
+void sub_000000014066CD70(Object* pObject);   // 0x000000014066CD70
 void sub_0000000140069E00(void* pString, const char* szText, unsigned long long nLength);   // 0x0000000140069E00
 void sub_00000001406C6170(Screen_1406C5B80* pScreen, int nMode);   // 0x00000001406C6170
 
 // 0x00000001406C5B80
 void sub_00000001406C5B80(Screen_1406C5B80* pScreen)
 {
-    sub_000000014066CD70(pScreen);
+    sub_000000014066CD70((Object*)pScreen);
     pScreen->tListener.Reset();
     sub_0000000140069E00(pScreen->aTitle, pScreen->szName, pScreen->nNameLength);
     sub_00000001406C6170(pScreen, 0);
