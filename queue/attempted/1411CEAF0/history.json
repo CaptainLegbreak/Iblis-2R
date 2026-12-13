@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:22:27",
+  "released": "2026-12-13 07:24:15",
+  "reason": "protobuf ByteSizeLong: original keeps the total in r8 across the unknown-fields call (LTCG register knowledge), which MATCHING_LESSONS says to park; rest matches",
+  "compiles": 1,
+  "distance": 1009,
+  "last_problem": "sub_00000001411CEAF0: ours is 102 bytes, the original is 93",
+  "best": true
+ }
+]
