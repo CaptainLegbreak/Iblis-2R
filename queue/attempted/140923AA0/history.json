@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 12:10:18",
+  "released": "2026-12-13 12:12:16",
+  "reason": "keeps xmm3/xmm4 live across the call to 140E0B020 (LTCG knew the callee leaves them alone); a standalone unit must spill them, as in the r10/r11 lesson",
+  "compiles": 1,
+  "distance": 1118,
+  "last_problem": "sub_0000000140923AA0: ours is 3 bytes, the original is 121",
+  "best": true
+ }
+]
