@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407C2130",
+ "target": "_Locinfo::_Locinfo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::D::?$_Yarn::?$_Yarn, std::_W::?$_Yarn::?$_Yarn"
+ ],
+ "functions_verified": [
+  "0x00000001407C2130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8a7ec5976df048f761380bc8f20dd78ca84f1746797f08c2238442ba7a7216f7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 17:56:13",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": []
+}
