@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-13 08:21:43",
+  "released": "2026-12-13 08:23:51",
+  "reason": "only the rbx save slot differs (rsp+0x10), see NOTES",
+  "compiles": 6,
+  "distance": 3,
+  "last_problem": "sub_0000000140FA2F70: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 48 8d / original 10 57 48 83 ec 20 48 8d",
+  "best": true
+ }
+]
