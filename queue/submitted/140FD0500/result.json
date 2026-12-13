@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FD0500",
+ "target": "sub_0000000140FD0500",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Argument_140FD0500::Argument_140FD0500"
+ ],
+ "functions_verified": [
+  "0x0000000140FD0500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "d9081e15da9c0397c0d11e69acf599698e96fff1a72ca11b746a3bc851c0ecff",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:31:15",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": []
+}
