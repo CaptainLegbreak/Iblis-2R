@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FD39D0",
+ "target": "sub_0000000140FD39D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MakeCallback_140FD39D0"
+ ],
+ "functions_verified": [
+  "0x0000000140FD39D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "919064288aa9eb9f784cf6bc38a5f18c71ed6a8d9094c98c0819a77d14ed203f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:20:56",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:51:23"
+}

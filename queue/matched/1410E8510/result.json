@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410E8510",
+ "target": "sub_00000001410E8510",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetStreamBase, PutChar"
+ ],
+ "functions_verified": [
+  "0x00000001410E8510"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c8c3f3f19aebc9aee3b020f404c6bd75913d554a81e494f387ab968021e55512",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 12:58:44",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 5,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:51:23"
+}

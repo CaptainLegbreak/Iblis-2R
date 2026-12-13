@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410EA340",
+ "target": "sub_00000001410EA340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DestroySlot_00000001410EA340"
+ ],
+ "functions_verified": [
+  "0x00000001410EA340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "14fe4e26a27b30aacde2c345e2c3349a99ffcc5584af21397a741f60b0cdd733",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:54:01",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 5,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:51:23"
+}
