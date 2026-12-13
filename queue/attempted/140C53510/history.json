@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 09:44:38",
+  "released": "2026-12-13 09:47:53",
+  "reason": "80 vs 99 B: original keeps std::optional's redundant engaged checks on a local copy; ours folds them, see NOTES.md",
+  "compiles": 8,
+  "distance": null,
+  "last_problem": "sub_0000000140C53510: ours ends after 80 bytes, but the original continues (next byte c9)"
+ }
+]
