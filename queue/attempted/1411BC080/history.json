@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 12:59:07",
+  "released": "2026-12-13 13:04:48",
+  "reason": "Protobuf ByteSize shape is right (has-bits, default-instance fallback, unknown-fields add, cached size). Original keeps the running total in r8 across the call to protobuf runtime 0x140A6CFB0 (LTCG inter-procedural register use), so MSVC here saves it in rbx/rdi instead. Not reachable from source.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_00000001411BC080: ours is 107 bytes, the original is 106",
+  "best": true
+ }
+]
