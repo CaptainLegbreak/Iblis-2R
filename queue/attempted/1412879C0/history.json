@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 10:24:07",
+  "released": "2026-12-13 10:26:17",
+  "reason": "100/101 B: same null-return shape as 0x141278D90; see NOTES.md",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_00000001412879C0: ours is 100 bytes, the original is 101",
+  "best": true
+ }
+]
