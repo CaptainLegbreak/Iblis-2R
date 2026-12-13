@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:54:39",
+  "released": "2026-12-13 07:58:51",
+  "reason": "the original adds the buffer's offset to the stream pointer once and addresses the fields from there; ours folds the offset into each access",
+  "compiles": 7,
+  "distance": 96,
+  "last_problem": "sub_0000000140B7E4C0: 96 byte(s) differ, first at +0x1: ours 8b 81 a8 00 00 00 4c 8b / original 81 c1 a0 00 00 00 4c 8b",
+  "best": true
+ }
+]
