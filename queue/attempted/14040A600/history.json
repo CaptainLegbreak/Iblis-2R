@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 11:51:14",
+  "released": "2026-12-13 12:01:20",
+  "reason": "Source exact in work/14040A600/candidate.cpp. Only difference: the dropped arg 1 of 0x14035E2F0 (xor edx,edx, 2 bytes) is still emitted in our build, which moves the second quest-list loop head from +0xC7 to +0xC9, so MSVC pads it with a 7-byte nop to 0xD0; retail (no setup) needs 9 and gets none. Matcher issue: removing a dropped setup should also allow loop-alignment padding to differ. Same kind as the rel8/rel32 case at 0x1404322A0.",
+  "compiles": 5,
+  "distance": 1013,
+  "last_problem": "sub_000000014040A600: ours is 382 bytes, the original is 366",
+  "best": true
+ }
+]
