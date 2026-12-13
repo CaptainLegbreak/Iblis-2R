@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 13:07:49",
+  "released": "2026-12-13 13:15:38",
+  "reason": "block layout only: the original puts the shared zero-result block right after the null test (PGO-style placement, found-case jumps back to it); tried result variable, nested ifs, early returns",
+  "compiles": 8,
+  "distance": 1004,
+  "last_problem": "sub_0000000141337D40+0x3c: sub_00000001404F14E0 is marked 0x1404f14e0 but the original uses 0x12953a1d4",
+  "best": true
+ }
+]
