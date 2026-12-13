@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_0000000141179DC0: ours is 98 bytes, the original is 108",
   "best": true
+ },
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:36:32",
+  "released": "2026-12-13 13:37:21",
+  "reason": "Form found for this family: 'return new (GetAllocator()->Allocate(size, 16)) Object();' with a non-noexcept placement new and an inline ctor (matched 0x14117BFE0, 0x141277680, 0x141291320 this way; 0x14126BCA0 is the verified twin). Here retail stores the three zeros as immediates (+8, vtbl, +0x10, +0x18) while ours shares a zero register; with two zero fields (0x14126BCA0) MSVC uses immediates. Tried int fields, a nested Range::Clear, mem-init p08(0).",
+  "compiles": 13,
+  "distance": 1004,
+  "last_problem": "sub_0000000141179DC0: ours is 104 bytes, the original is 108"
  }
 ]
