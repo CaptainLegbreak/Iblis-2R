@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409B5640",
+ "target": "MemoryStream_1409B5640::Read",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409B5640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "aa02620b097f9519cb4bfb9ab64ae48dadda65b7e30e28c7fbfc475224703810",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:17:45",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:25:18"
+}
