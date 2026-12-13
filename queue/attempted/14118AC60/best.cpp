@@ -1,3 +1,6 @@
+// 0x000000014118AC60  lane 2r-djd1
+// Allocates and constructs a 0x20-byte object from the default allocator (installed on first use); null when the
+// allocation fails.
 struct IAllocator
 {
     virtual void Slot0();
@@ -29,20 +32,20 @@ struct Object_14118AC60
     const void* pVtbl;              // 0x00
     void* p08;                      // 0x08
     void* p10;                      // 0x10
-    int n18;                        // 0x18
+    unsigned int n18;               // 0x18
+
+    Object_14118AC60() : p08(nullptr)
+    {
+        pVtbl = g_00000001417CB4D0;
+        p10 = nullptr;
+        n18 = 0;
+    }
 };
+
+inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 // 0x000000014118AC60
 Object_14118AC60* sub_000000014118AC60()
 {
-    Object_14118AC60* pObject = static_cast<Object_14118AC60*>(GetAllocator()->Alloc(0x20, 0x10));
-    if (pObject)
-    {
-        pObject->p08 = nullptr;
-        pObject->pVtbl = g_00000001417CB4D0;
-        pObject->p10 = nullptr;
-        pObject->n18 = 0;
-        return pObject;
-    }
-    return nullptr;
+    return new (GetAllocator()->Alloc(0x20, 0x10)) Object_14118AC60;
 }

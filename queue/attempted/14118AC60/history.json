@@ -9,5 +9,16 @@
   "distance": 1010,
   "last_problem": "sub_000000014118AC60: ours is 97 bytes, the original is 107",
   "best": true
+ },
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 16:28:47",
+  "released": "2026-12-13 16:33:03",
+  "reason": "zero register versus immediate stores; two forms tried, see NOTES.md",
+  "compiles": 6,
+  "distance": 1004,
+  "last_problem": "sub_000000014118AC60: ours is 103 bytes, the original is 107",
+  "best": true
  }
 ]
