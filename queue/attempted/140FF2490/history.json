@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l5k9",
+  "contributor": "claude-cloud5",
+  "claimed": "2026-12-13 14:05:36",
+  "released": "2026-12-13 16:16:30",
+  "reason": "about 10 bytes off: our cap-at-2 becomes cmova where the original branches, and the image-base lea is placed earlier; see NOTES.md",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_0000000140FF2490+0x39: __ImageBase resolves to 0x14d8c664f"
+ }
+]
