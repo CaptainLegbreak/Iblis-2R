@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 11:34:47",
+  "released": "2026-12-13 11:40:51",
+  "reason": "bounds writer; original keeps a /GS cookie from cross-module LTCG inlining of the Vec3 code, ours scalar-replaces (69 vs 104)",
+  "compiles": 5,
+  "distance": 1035,
+  "last_problem": "sub_000000014105E090: ours is 69 bytes, the original is 104",
+  "best": true
+ }
+]
