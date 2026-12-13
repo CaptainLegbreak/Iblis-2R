@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C6C290",
+ "target": "sub_0000000140C6C290",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Captures_140C6C290::Captures_140C6C290"
+ ],
+ "functions_verified": [
+  "0x0000000140C6C290"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "35f2555c232a3aab7fb10eda1879ebe37bd22465a53c730288eec0bcce076966",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:34:20",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 3,
+ "history": []
+}
