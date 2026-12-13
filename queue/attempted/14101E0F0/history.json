@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:33:20",
+  "released": "2026-12-13 07:35:12",
+  "reason": "table-id dispatch wrapper family (0x14101E0F0-0x14101E330): logic matches but original keeps pTable in rdx and uses ecx/rax for the id lookup; ours copies pTable to r10 and indexes with edx (101 vs 95 bytes; tried nested if, negated form, int index)",
+  "compiles": 1,
+  "distance": 1006,
+  "last_problem": "sub_000000014101E0F0: ours is 101 bytes, the original is 95",
+  "best": true
+ }
+]
