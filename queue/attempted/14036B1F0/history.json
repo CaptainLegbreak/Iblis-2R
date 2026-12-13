@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 10:34:27",
+  "released": "2026-12-13 10:41:52",
+  "reason": "Player-list removal (inlined fast-remove of the unit id from +0x1E8, count +0x268). Best candidate in work dir differs only in r8/r9 swap and a movsxd on the index in the found branch; 6 shapes tried (count hoisted or reread, unsigned index, pointer walk, break form, swapped params).",
+  "compiles": 10,
+  "distance": 1001,
+  "last_problem": "sub_000000014036B1F0: ours is 264 bytes, the original is 250",
+  "best": true
+ }
+]
