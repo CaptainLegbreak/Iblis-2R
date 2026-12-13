@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 13:20:19",
+  "released": "2026-12-13 13:22:54",
+  "reason": "Name lookup in the 0x1404C3BF0 tables (default 0x1506). Hand loop strlen gives the right loop but a by-value key copy through xmm0; intrinsic strlen drops the copy but schedules the key stores late. Original stores the name pointer before the length loop. Probably a string-view constructor; tried 8 shapes.",
+  "compiles": 16,
+  "distance": 1008,
+  "last_problem": "sub_000000014023D9F0: ours is 119 bytes, the original is 108",
+  "best": true
+ }
+]
