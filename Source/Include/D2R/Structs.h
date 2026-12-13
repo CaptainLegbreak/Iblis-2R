@@ -845,6 +845,8 @@ struct Delegate_000000014134F810;
 struct Delegate_140C790D0;
 struct Delegate_140C79180;
 struct Delegate_140C791D0;
+struct Deletable_00000001412507B0;
+struct Deletable_000000014125F150;
 struct Desc;
 struct DescBits_1409B0B20;
 struct Desc_0000000140A2FD10;
@@ -1243,6 +1245,9 @@ struct Message_14142CD30;
 struct Message_17BEC0;
 struct Message_194F40;
 struct Meta_1403C9FF0;
+struct Metadata_00000001412513B0;
+struct Metadata_000000014125FE10;
+struct Metadata_00000001412606B0;
 struct ModeChange;
 struct Mode_0000000140A0D7E0;
 struct Mode_1400A7CF0;
@@ -1266,6 +1271,9 @@ struct Node;
 struct Node_00000001400E7DA0;
 struct Node_0000000140A2A010;
 struct Node_0000000140A2A1C0;
+struct Node_00000001412513B0;
+struct Node_000000014125FE10;
+struct Node_00000001412606B0;
 struct Node_0000000141438DB0;
 struct Node_140773CE0;
 struct Node_140773EB0;
@@ -1482,6 +1490,7 @@ struct Owner_140587D60;
 struct Owner_140587DB0;
 struct Owner_140588AA0;
 struct Owner_1405898A0;
+struct Owner_1405A2080;
 struct Owner_140610610;
 struct Owner_140628350;
 struct Owner_14064B5C0;
@@ -1991,6 +2000,7 @@ struct Table_1405898A0;
 struct Table_140620950;
 struct Table_1409055F0;
 struct Table_140905640;
+struct Table_140AE6BA0;
 struct Table_140CBDC20;
 struct Table_140DE7EE0;
 struct Table_141386AB0;
@@ -3199,6 +3209,8 @@ struct sub_00000001413AFEC0_Owner;
 struct sub_00000001413B0AE0_Object;
 struct sub_00000001413D5370_Message;
 struct sub_00000001413D5370_String;
+struct sub_00000001413DAF90_Message;
+struct sub_00000001413DAF90_String;
 struct sub_000000014142EA70_Message;
 struct sub_000000014142EA70_String;
 struct sub_0000000141436C80_Record;
@@ -8511,6 +8523,18 @@ struct Delegate_140C791D0
     char _unk0x00[0x8];                           // size only, from 0x0000000140C791D0
 };
 
+struct Deletable_00000001412507B0
+{
+    char _unk0x00[0x18];
+    Deletable_00000001412507B0* pField;              // +0x18  0x00000001412513B0
+};
+
+struct Deletable_000000014125F150
+{
+    char _unk0x00[0x18];
+    Deletable_000000014125F150* pField;              // +0x18  0x000000014125FE10
+};
+
 struct Desc
 {
     int nKind;                                       // +0x00  0x0000000140956190
@@ -10898,6 +10922,21 @@ struct Meta_1403C9FF0
     unsigned long long nTagged;                      // +0x00  0x00000001403C9FF0
 };
 
+struct Metadata_00000001412513B0
+{
+    Node_00000001412513B0* pNode;                    // +0x00  0x00000001412513B0
+};
+
+struct Metadata_000000014125FE10
+{
+    Node_000000014125FE10* pNode;                    // +0x00  0x000000014125FE10
+};
+
+struct Metadata_00000001412606B0
+{
+    Node_00000001412606B0* pNode;                    // +0x00  0x00000001412606B0
+};
+
 struct ModeChange
 {
     char _unk0x00[0x8];
@@ -11061,6 +11100,24 @@ struct Node_0000000140A2A1C0
     void* pKey;                                      // +0x10  0x0000000140A2A1C0
     char _unk0x18[0xC];
     unsigned int nBits;                              // +0x24  0x0000000140A2A1C0
+};
+
+struct Node_00000001412513B0
+{
+    char _unk0x00[0x8];
+    void* p8;                                        // +0x08  0x00000001412513B0
+};
+
+struct Node_000000014125FE10
+{
+    char _unk0x00[0x8];
+    void* p8;                                        // +0x08  0x000000014125FE10
+};
+
+struct Node_00000001412606B0
+{
+    char _unk0x00[0x8];
+    void* p8;                                        // +0x08  0x00000001412606B0
 };
 
 struct Node_0000000141438DB0
@@ -12637,6 +12694,18 @@ struct Owner_1405898A0
     Table_1405898A0* pTable;                         // +0x00  0x00000001405898A0
     char _unk0x08[0x8];
     void* pValue;                                    // +0x10  0x00000001405898A0
+};
+
+struct Owner_1405A2080
+{
+    char _unk0x00[0x110];
+    void* pData;                                     // +0x110  0x00000001405A2080
+    char _unk0x118[0x8];
+    long long nCapacity;                             // +0x120  0x00000001405A2080
+    char _unk0x128[0xA0];
+    void* p1C8;                                      // +0x1C8  0x00000001405A2080
+    char _unk0x1D0[0x10];
+    void* p1E0;                                      // +0x1E0  0x00000001405A2080
 };
 
 struct Owner_140610610
@@ -15890,6 +15959,13 @@ struct Table_140905640
     unsigned int** ppPages;                          // +0x08  0x0000000140905640
     char _unk0x10[0x28];
     Record_140905640* pRecords;                      // +0x38  0x0000000140905640
+};
+
+struct Table_140AE6BA0
+{
+    char _unk0x00[0x8];
+    const unsigned int* pWide;                       // +0x08  0x0000000140AE6BA0
+    const unsigned short* pNarrow;                   // +0x10  0x0000000140AE6BA0
 };
 
 struct Table_140CBDC20
@@ -23238,6 +23314,22 @@ struct sub_00000001413D5370_Message
     char _unk0x34[0x4];
     long long nValue;                                // +0x38  0x00000001413D5370
     sub_00000001413D5370_String* pName;              // +0x40  0x00000001413D5370
+};
+
+struct sub_00000001413DAF90_String
+{
+    char* pData;                                     // +0x00  0x00000001413DAF90
+    unsigned long long nSize;                        // +0x08  0x00000001413DAF90
+};
+
+struct sub_00000001413DAF90_Message
+{
+    char _unk0x00[0x8];
+    sub_00000001413DAF90_String tUnknown;            // +0x08  0x00000001413DAF90
+    char _unk0x18[0x18];
+    unsigned int nHasBits;                           // +0x30  0x00000001413DAF90
+    char _unk0x34[0x4];
+    sub_00000001413DAF90_String* pName;              // +0x38  0x00000001413DAF90
 };
 
 struct sub_000000014142EA70_String

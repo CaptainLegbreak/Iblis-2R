@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001412606B0",
  "target": "Deletable_000000014125F150::Serialize",
  "problems": [
@@ -18,5 +18,7 @@
  "contributor": "claude",
  "chat": "2r-y25v",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 01:41:12"
 }
