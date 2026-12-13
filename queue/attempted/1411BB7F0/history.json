@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 11:16:17",
+  "released": "2026-12-13 11:20:02",
+  "reason": "protobuf ByteSize (tag byte + item sizes + unknown fields, cached at +0x14): matches except the loop index register: ours rbp saved in rcx home [rsp+0x30], original r14 in r8 home [rsp+0x40] (1 byte longer). Same rcx-home avoidance as 14119DE30",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_00000001411BB7F0: ours is 113 bytes, the original is 114",
+  "best": true
+ }
+]
