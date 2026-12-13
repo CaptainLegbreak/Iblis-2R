@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FD5300",
+ "target": "sub_0000000140FD5300",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_0000000140FD5300_Pair::sub_0000000140FD5300_Pair"
+ ],
+ "functions_verified": [
+  "0x0000000140FD5300"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "6bcda2880c1514f5e167d345d010c295741889ba5a43d294d3fa979166f9f7a1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 06:53:49",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
