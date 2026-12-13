@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400A4D40",
+ "target": "sub_00000001400A4D40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_00000001400A4D40::Function_00000001400A4D40, Function_00000001400A4D40::Function_00000001400A4D40, Function_00000001400A4D40::~Function_00000001400A4D40, OptionalInt_00000001400A4D40::operator="
+ ],
+ "functions_verified": [
+  "0x00000001400A4D40",
+  "0x00000001415AE2E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x16",
+  "gave the index register to the guard read at +0x1c",
+  "moved the static guard's initialiser inline at +0x30 (81 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "07376d0b4b04528c1396e74155244f41a8acc9187a9db58395736a8a987153c6",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-13 10:48:02",
+ "contributor": "claude-cloud",
+ "chat": "2r-st71",
+ "attempts": 1,
+ "history": []
+}
