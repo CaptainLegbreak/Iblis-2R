@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412155E0",
+ "target": "sub_00000001412155E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1412155E0::Object_1412155E0, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001412155E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0f022017996879bbff5628ba6b43726eddad42f5f8873687f22dd5874a57df4c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:27:05",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 09:40:41",
+   "released": "2026-12-13 09:44:35",
+   "reason": "factory family: success path matches; original zeroes ecx separately on the failure path (xor ecx,ecx; mov eax,ecx). Tried 6 shapes on 1412155E0. See NOTES.",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_00000001412155E0: ours is 98 bytes, the original is 102",
+   "best": true
+  }
+ ]
+}
