@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:07:38",
+  "released": "2026-12-13 07:10:39",
+  "reason": "LTCG cross-unit inlining keeps a redundant null test; see NOTES.md",
+  "compiles": 3,
+  "distance": 1005,
+  "last_problem": "sub_0000000140937B70: ours is 87 bytes, the original is 92",
+  "best": true
+ }
+]
