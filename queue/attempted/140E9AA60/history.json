@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 09:24:30",
+  "released": "2026-12-13 09:29:12",
+  "reason": "third-party: libvpx vpx_sum_squares_2d_i16_sse2; the libvpx source compiles byte-equal (best.cpp). Not submitted; suggest marking the codec cluster middleware",
+  "compiles": 1,
+  "distance": 0,
+  "last_problem": "EQUAL",
+  "best": true
+ }
+]
