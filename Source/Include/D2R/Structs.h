@@ -335,8 +335,12 @@ struct Callable_140C75AD0;
 struct Callable_140C769A0;
 struct Callable_140C77310;
 struct Callable_140C77F60;
+struct Callable_1410EE4D0;
 struct Callable_1410FB4A0;
 struct Callable_1410FB4E0;
+struct Callable_141102190;
+struct Callable_141102370;
+struct Callable_1411025B0;
 struct Callable_14111C8D0;
 struct Callable_14111C910;
 struct Callable_14111D580;
@@ -404,7 +408,11 @@ struct Captures_140C75AD0;
 struct Captures_140C769A0;
 struct Captures_140C77310;
 struct Captures_140C77F60;
+struct Captures_1410EE4D0;
 struct Captures_1410FB4A0;
+struct Captures_141102190;
+struct Captures_141102370;
+struct Captures_1411025B0;
 struct Captures_14134B450;
 struct Captures_141383110;
 struct Captures_1413832F0;
@@ -1423,6 +1431,7 @@ struct Object_140A15730;
 struct Object_140A337C0;
 struct Object_140A43480;
 struct Object_140ADC670;
+struct Object_140AF0530;
 struct Object_140B22BA0;
 struct Object_140B40DC0;
 struct Object_140CC3770;
@@ -1815,6 +1824,7 @@ struct Room;
 struct RoomData;
 struct Root_140ADC960;
 struct Runner;
+struct SaveMount_1407C9F30;
 struct Scaler_140FDA3E0;
 struct Scene_140527F00;
 struct Screen_1406C5B80;
@@ -2064,6 +2074,7 @@ struct Text_0000000140D2CC30;
 struct Text_0000000140D49F00;
 struct Text_0000000140D54F80;
 struct Text_14065B750;
+struct Text_1407C9F30;
 struct Text_1409B6ED0;
 struct Text_140A8F3D0;
 struct Text_140ADEE70;
@@ -5340,6 +5351,18 @@ struct Callable_140C77F60
     Captures_140C77F60 tCaptures;                    // +0x08  0x0000000140C77F60
 };
 
+struct Captures_1410EE4D0
+{
+    char _unk0x00[0x70];                           // size only, from 0x00000001410EE4D0
+};
+
+struct Callable_1410EE4D0
+{
+    void** volatile pVtbl;                           // +0x00  0x00000001410EE4D0
+    void* pField_8;                                  // +0x08  0x00000001410EE4D0
+    Captures_1410EE4D0 tCaptures;                    // +0x10  0x00000001410EE4D0
+};
+
 struct Captures_1410FB4A0
 {
     char _unk0x00[0x18];                           // size only, from 0x00000001410FB4A0
@@ -5357,6 +5380,42 @@ struct Callable_1410FB4E0
     void* pTarget;                                   // +0x08  0x00000001410FB4E0
     RefBlock_1410FB4E0* pRef;                        // +0x10  0x00000001410FB4E0
     void* pContext;                                  // +0x18  0x00000001410FB4E0
+};
+
+struct Captures_141102190
+{
+    char _unk0x00[0x40];                           // size only, from 0x0000000141102190
+};
+
+struct Callable_141102190
+{
+    void** volatile pVtbl;                           // +0x00  0x0000000141102190
+    void* pField_8;                                  // +0x08  0x0000000141102190
+    Captures_141102190 tCaptures;                    // +0x10  0x0000000141102190
+};
+
+struct Captures_141102370
+{
+    char _unk0x00[0x38];                           // size only, from 0x0000000141102370
+};
+
+struct Callable_141102370
+{
+    void** volatile pVtbl;                           // +0x00  0x0000000141102370
+    void* pField_8;                                  // +0x08  0x0000000141102370
+    Captures_141102370 tCaptures;                    // +0x10  0x0000000141102370
+};
+
+struct Captures_1411025B0
+{
+    char _unk0x00[0x30];                           // size only, from 0x00000001411025B0
+};
+
+struct Callable_1411025B0
+{
+    void** volatile pVtbl;                           // +0x00  0x00000001411025B0
+    void* pField_8;                                  // +0x08  0x00000001411025B0
+    Captures_1411025B0 tCaptures;                    // +0x10  0x00000001411025B0
 };
 
 struct Callable_14111C8D0
@@ -7513,9 +7572,9 @@ struct D2QuestArgStrc
     D2UnitStrc* pTarget;                             // +0x10  0x000000014043B600
     D2UnitStrc* pPlayer;                             // +0x18  0x00000001403883C0
     char _unk0x20[0x8];
-    uint16_t nMessage;                               // +0x28  0x00000001404203C0
+    uint16_t nMessage;                               // +0x28  0x0000000140412D20
     char _unk0x2A[0x6];
-    uint16_t nOption;                                // +0x30  0x00000001404203C0
+    uint16_t nOption;                                // +0x30  0x0000000140412D20
 };
 
 struct D2QuestControlStrc
@@ -8183,7 +8242,10 @@ struct D2StateStrc
 struct D2StaticPathStrc
 {
     D2ActiveRoomStrc* pRoom;                         // +0x00  0x000000014027EBF0
-    char _unk0x08[0x54];
+    char _unk0x08[0x8];
+    uint16_t nX;                                     // +0x10  0x000000014027DA70
+    uint16_t nY;                                     // +0x12  0x000000014027DAD0
+    char _unk0x14[0x48];
     int nValue;                                      // +0x5C  0x000000014026CF30
 };
 
@@ -12232,6 +12294,13 @@ struct Object_140ADC670
     int nId;                                         // +0x13C  0x0000000140ADC670
 };
 
+struct Object_140AF0530
+{
+    char _unk0x00[0x34];
+    int nSize;                                       // +0x34  0x0000000140AF0530
+    void* pBlock;                                    // +0x38  0x0000000140AF0530
+};
+
 struct Object_140B22BA0
 {
     char _unk0x00[0x88];
@@ -15034,6 +15103,20 @@ struct Runner
 {
     char _unk0x00[0x8];
     Worker tWorker;                                  // +0x08  0x000000014130D160
+};
+
+struct Text_1407C9F30
+{
+    char _unk0x00[0x10];                           // size only, from 0x00000001407C9F30
+};
+
+struct SaveMount_1407C9F30
+{
+    const char* szName;                              // +0x00  0x00000001407C9F30
+    char _unk0x08[0x30];
+    Text_1407C9F30 tPath;                            // +0x38  0x00000001407C9F30
+    char _unk0x48[0x338];
+    volatile long nUnmounted;                        // +0x380  0x00000001407C9F30
 };
 
 struct Scaler_140FDA3E0
@@ -22544,6 +22627,7 @@ struct sub_0000000140FEF700_Result
 struct sub_0000000141003B10_Row
 {
     int nValue;                                      // +0x00  0x0000000141003B10
+    int nUnused04;                                   // +0x04  0x0000000141005A00
 };
 
 struct sub_0000000141003B50_Row

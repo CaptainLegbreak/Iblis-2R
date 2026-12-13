@@ -3989,6 +3989,26 @@
 "0x0000000140C77F60"
 ]
 },
+"Callable_1410EE4D0": {
+"pField_8": [
+8,
+8,
+"void* pField_8;",
+"0x00000001410EE4D0"
+],
+"pVtbl": [
+0,
+8,
+"void** volatile pVtbl;",
+"0x00000001410EE4D0"
+],
+"tCaptures": [
+16,
+112,
+"Captures_1410EE4D0 tCaptures;",
+"0x00000001410EE4D0"
+]
+},
 "Callable_1410FB4A0": {
 "pVtbl": [
 0,
@@ -4027,6 +4047,66 @@
 8,
 "void** pVtbl;",
 "0x00000001410FB4E0"
+]
+},
+"Callable_141102190": {
+"pField_8": [
+8,
+8,
+"void* pField_8;",
+"0x0000000141102190"
+],
+"pVtbl": [
+0,
+8,
+"void** volatile pVtbl;",
+"0x0000000141102190"
+],
+"tCaptures": [
+16,
+64,
+"Captures_141102190 tCaptures;",
+"0x0000000141102190"
+]
+},
+"Callable_141102370": {
+"pField_8": [
+8,
+8,
+"void* pField_8;",
+"0x0000000141102370"
+],
+"pVtbl": [
+0,
+8,
+"void** volatile pVtbl;",
+"0x0000000141102370"
+],
+"tCaptures": [
+16,
+56,
+"Captures_141102370 tCaptures;",
+"0x0000000141102370"
+]
+},
+"Callable_1411025B0": {
+"pField_8": [
+8,
+8,
+"void* pField_8;",
+"0x00000001411025B0"
+],
+"pVtbl": [
+0,
+8,
+"void** volatile pVtbl;",
+"0x00000001411025B0"
+],
+"tCaptures": [
+16,
+48,
+"Captures_1411025B0 tCaptures;",
+"0x00000001411025B0"
 ]
 },
 "Callable_14111C8D0": {
@@ -8088,13 +8168,13 @@
 40,
 2,
 "uint16_t nMessage;",
-"0x00000001404203C0"
+"0x0000000140412D20"
 ],
 "nOption": [
 48,
 2,
 "uint16_t nOption;",
-"0x00000001404203C0"
+"0x0000000140412D20"
 ],
 "pGame": [
 0,
@@ -9273,6 +9353,18 @@
 4,
 "int nValue;",
 "0x000000014026CF30"
+],
+"nX": [
+16,
+2,
+"uint16_t nX;",
+"0x000000014027DA70"
+],
+"nY": [
+18,
+2,
+"uint16_t nY;",
+"0x000000014027DAD0"
 ],
 "pRoom": [
 0,
@@ -17037,6 +17129,20 @@
 "0x0000000140ADC670"
 ]
 },
+"Object_140AF0530": {
+"nSize": [
+52,
+4,
+"int nSize;",
+"0x0000000140AF0530"
+],
+"pBlock": [
+56,
+8,
+"void* pBlock;",
+"0x0000000140AF0530"
+]
+},
 "Object_140B22BA0": {
 "pTable": [
 136,
@@ -22791,6 +22897,26 @@
 8,
 "Worker tWorker;",
 "0x000000014130D160"
+]
+},
+"SaveMount_1407C9F30": {
+"nUnmounted": [
+896,
+4,
+"volatile long nUnmounted;",
+"0x00000001407C9F30"
+],
+"szName": [
+0,
+8,
+"const char* szName;",
+"0x00000001407C9F30"
+],
+"tPath": [
+56,
+16,
+"Text_1407C9F30 tPath;",
+"0x00000001407C9F30"
 ]
 },
 "Scaler_140FDA3E0": {
@@ -37884,6 +38010,12 @@
 ]
 },
 "sub_0000000141003B10_Row": {
+"nUnused04": [
+4,
+4,
+"int nUnused04;",
+"0x0000000141005A00"
+],
 "nValue": [
 0,
 4,
