@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:46:21",
+  "released": "2026-12-13 23:52:49",
+  "reason": "104 vs 114: allocator New() of a message. The original writes the zero members as immediates (mov qword ptr [rax+8],0 before the vtable, then [rax+0x10], dword [rax+0x18]) and has two epilogues; MSVC 16.9 always shares one xor ecx zero. Tried plain stores, early return, placement new with ctor body, base ctor init-list plus SharedCtor. Same family as 141183F10.",
+  "compiles": 6,
+  "distance": 1010,
+  "last_problem": "sub_000000014117EC10: ours is 104 bytes, the original is 114",
+  "best": true
+ }
+]
