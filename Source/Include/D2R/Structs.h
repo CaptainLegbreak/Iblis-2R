@@ -173,6 +173,7 @@ struct Block_140B0C270;
 struct Block_140B2DDA0;
 struct Block_140D5C8A0;
 struct Blocks_140B2DDA0;
+struct Body_1406B2570;
 struct Bound_000000014103F6B0;
 struct Bound_000000014103F770;
 struct Bound_140C10470;
@@ -203,6 +204,7 @@ struct Buffer_00000001415BA700;
 struct Buffer_00000001415BA750;
 struct Buffer_00000001415D70A0;
 struct Buffer_140326560;
+struct Buffer_140518770;
 struct Buffer_140561100;
 struct Buffer_1406579A0;
 struct Buffer_140808FE0;
@@ -2028,6 +2030,7 @@ struct Text_140A8F3D0;
 struct Text_140ADEE70;
 struct Text_BD3D70;
 struct TimedWidget;
+struct Timer_14067A890;
 struct Timestamp_1414F8850;
 struct Toggle_140DE4200;
 struct Toggle_140DE8740;
@@ -3832,6 +3835,12 @@ struct Blocks_140B2DDA0
     unsigned int nCount;                             // +0x10  0x0000000140B2DDA0
 };
 
+struct Body_1406B2570
+{
+    char _unk0x00[0x5C8];
+    unsigned char b5C8;                              // +0x5C8  0x00000001406B2570
+};
+
 struct Bound_000000014103F6B0
 {
     void* pFirst;                                    // +0x00  0x000000014103F6B0
@@ -4041,6 +4050,15 @@ struct Buffer_140326560
     char _unk0x30[0x8];
     char* pStorage;                                  // +0x38  0x0000000140326560
     unsigned long long nHighMark;                    // +0x40  0x0000000140326560
+};
+
+struct Buffer_140518770
+{
+    void* pData;                                     // +0x00  0x0000000140518770
+    char _unk0x08[0x8];
+    long long nCapacity;                             // +0x10  0x0000000140518770
+    char _unk0x18[0x200];
+    bool bOwned;                                     // +0x218  0x0000000140518770
 };
 
 struct Buffer_140561100
@@ -16027,6 +16045,12 @@ struct TimedWidget
 {
     char _unk0x00[0x8C];
     unsigned long lastTick;                          // +0x8C  0x00000001406B9E60
+};
+
+struct Timer_14067A890
+{
+    char _unk0x00[0xA48];
+    unsigned long long nNanoseconds;                 // +0xA48  0x000000014067A890
 };
 
 struct Timestamp_1414F8850

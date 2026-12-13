@@ -977,6 +977,14 @@
 "0x0000000140B2DDA0"
 ]
 },
+"Body_1406B2570": {
+"b5C8": [
+1480,
+1,
+"unsigned char b5C8;",
+"0x00000001406B2570"
+]
+},
 "Bound_000000014103F6B0": {
 "pFirst": [
 0,
@@ -1403,6 +1411,26 @@
 8,
 "unsigned char* pWriteNext;",
 "0x0000000140326560"
+]
+},
+"Buffer_140518770": {
+"bOwned": [
+536,
+1,
+"bool bOwned;",
+"0x0000000140518770"
+],
+"nCapacity": [
+16,
+8,
+"long long nCapacity;",
+"0x0000000140518770"
+],
+"pData": [
+0,
+8,
+"void* pData;",
+"0x0000000140518770"
 ]
 },
 "Buffer_140808FE0": {
@@ -25015,6 +25043,14 @@
 4,
 "unsigned long lastTick;",
 "0x00000001406B9E60"
+]
+},
+"Timer_14067A890": {
+"nNanoseconds": [
+2632,
+8,
+"unsigned long long nNanoseconds;",
+"0x000000014067A890"
 ]
 },
 "Timestamp_1414F8850": {
