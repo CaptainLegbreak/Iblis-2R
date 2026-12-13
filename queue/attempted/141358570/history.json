@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 11:18:01",
+  "released": "2026-12-13 11:22:50",
+  "reason": "std::basic_ios::clear (STL, exceptions off): retail keeps the message in rdx across the call to 141352880 (LTCG); see NOTES.md",
+  "compiles": 2,
+  "distance": 1012,
+  "last_problem": "sub_0000000141358570: ours is 115 bytes, the original is 103",
+  "best": true
+ }
+]
