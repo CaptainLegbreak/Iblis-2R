@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 10:10:33",
+  "released": "2026-12-13 10:17:08",
+  "reason": "Constructor: vtable g_1417A7AF8, empty self-linked lists at +0x08, +0x28 (index -1 at +0x40), +0x48 (index -1 at +0x60), +0x140, then 0x140D97560(this). The original returns this with mov rax,rcx straight after the call (LTCG knows the callee keeps rcx), so it saves no rbx; ours must keep this in rbx. LTCG register knowledge, same family as the r11-across-calls functions.",
+  "compiles": 2,
+  "distance": 1009,
+  "last_problem": "Registry_140D974F0::Registry_140D974F0: ours is 115 bytes, the original is 106",
+  "best": true
+ }
+]
