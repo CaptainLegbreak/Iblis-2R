@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:46:21",
+  "released": "2026-12-13 23:47:34",
+  "reason": "3 bytes off, only the callee-saved home slot: original saves rbx at [rsp+0x10] (rdx home), MSVC 16.9 picks [rsp+8]. Body otherwise equal (for (int i = n; --i >= 0;) loop). Same as the protobuf Clear() family; protobuf code may come from a prebuilt lib built with another toolset.",
+  "compiles": 2,
+  "distance": 3,
+  "last_problem": "sub_0000000141195EF0: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 f6 41 / original 10 57 48 83 ec 20 f6 41",
+  "best": true
+ }
+]
