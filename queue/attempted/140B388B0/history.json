@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 13:15:58",
+  "released": "2026-12-13 13:19:41",
+  "reason": "our build keeps &nRefs in a register across the call (138 vs 119)",
+  "compiles": 6,
+  "distance": 1019,
+  "last_problem": "sub_0000000140B388B0: ours is 138 bytes, the original is 119",
+  "best": true
+ }
+]
