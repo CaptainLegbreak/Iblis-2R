@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 11:44:11",
+  "released": "2026-12-13 11:52:22",
+  "reason": "twin of 1411A1F30: 1-byte rdi save slot (see NOTES.md)",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "sub_00000001411BCB30: 2 byte(s) differ, first at +0x2f: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+  "best": true
+ }
+]
