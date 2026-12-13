@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:10:20",
+  "released": "2026-12-13 07:14:54",
+  "reason": "all but the final clear matches (original zeroes through xor eax,eax + mov [g],rax); see NOTES.md and best.cpp",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_000000014003F670+0x4b: sub_00000001415BA430 is marked 0x1415ba430 but the original uses 0xed73044c"
+ }
+]
