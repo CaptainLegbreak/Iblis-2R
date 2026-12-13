@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:52:27",
+  "released": "2026-12-13 01:30:44",
+  "reason": "zero register choice: the original zeroes ecx before the default store and a separate eax for the field at 0x10; every shape tried uses one register",
+  "compiles": 9,
+  "distance": 1002,
+  "last_problem": "sub_00000001407333C0: ours is 85 bytes, the original is 87",
+  "best": true
+ }
+]
