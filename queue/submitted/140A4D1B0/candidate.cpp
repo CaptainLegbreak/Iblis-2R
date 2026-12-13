@@ -17,18 +17,21 @@ struct Source_140A4D1B0
     void* pOwner;           // 0x10
 };
 
+struct Arena_140A4D1B0
+{
+    void* Allocate(int nSize, int nAlignment);   // 0x0000000140A3AA20
+};
+
 struct Writer_140A4D1B0
 {
     char pad0[0x20];
-    char tStream[0x8];      // 0x20
+    Arena_140A4D1B0 tArena;   // 0x20
 };
-
-void* sub_0000000140A3AA20(void* pStream, unsigned int nSize, unsigned int nAlignment);   // 0x0000000140A3AA20
 
 // 0x0000000140A4D1B0
 void sub_0000000140A4D1B0(Writer_140A4D1B0* pWriter, Source_140A4D1B0* pSource, const Value_140A4D1B0* pValue)
 {
-    Record_140A4D1B0* pRecord = (Record_140A4D1B0*)sub_0000000140A3AA20(pWriter->tStream, sizeof(Record_140A4D1B0), 8);
+    Record_140A4D1B0* pRecord = (Record_140A4D1B0*)pWriter->tArena.Allocate(sizeof(Record_140A4D1B0), 8);
     pRecord->nType = 7;
     pRecord->nSize = sizeof(Record_140A4D1B0);
     pRecord->pOwner = pSource->pOwner;
