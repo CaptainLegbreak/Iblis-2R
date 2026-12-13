@@ -9,5 +9,15 @@
   "distance": 1819,
   "last_problem": "ERRORMANAGER_FormatModule: ours is 3 bytes, the original is 822",
   "best": true
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-13 08:06:38",
+  "released": "2026-12-13 08:09:38",
+  "reason": "Two thread-safe function-local statics (_Init_thread_header/footer): the guard reads _Init_thread_epoch through a SECREL relocation that match.py cannot compare yet; parked until the owner adds SECREL.",
+  "compiles": 1,
+  "distance": 1819,
+  "last_problem": "ERRORMANAGER_FormatModule: ours is 3 bytes, the original is 822"
  }
 ]
