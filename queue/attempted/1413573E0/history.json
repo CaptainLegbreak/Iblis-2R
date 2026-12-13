@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 10:24:07",
+  "released": "2026-12-13 10:28:14",
+  "reason": "92/101 B: STL stringbuf underflow, the original keeps a self-store in setg; see NOTES.md",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_00000001413573E0: ours ends after 92 bytes, but the original continues (next byte b6)"
+ }
+]
