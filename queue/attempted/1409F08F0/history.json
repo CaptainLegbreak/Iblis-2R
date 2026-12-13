@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:41:20",
+  "released": "2026-12-13 23:46:09",
+  "reason": "112 vs 114: original zeroes the two pool fields from a separate xor ecx,ecx (materialized early, before the block stores) and then xor eax,eax for the return; ours shares one zero. Tried early return, if/else, error variable, goto Exit, reordered stores, chained assign, struct copy, inline helpers, int64 fields, a named null local. Same shape as the New() null-path blocker.",
+  "compiles": 12,
+  "distance": 43,
+  "last_problem": "sub_00000001409F08F0: ours is 112 bytes, the original is 114",
+  "best": true
+ }
+]
