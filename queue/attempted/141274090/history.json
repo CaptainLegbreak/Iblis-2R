@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 16:21:13",
+  "released": "2026-12-13 16:25:14",
+  "reason": "protobuf message dtor: default-instance compare must precede the vptr store (113 vs 110); see NOTES",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "Message_141274090::~Message_141274090+0x9: g_00000001417EBA98 is marked 0x1417eba98 but the original uses 0x141e10298",
+  "best": true
+ }
+]
