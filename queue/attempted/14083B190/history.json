@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:53:34",
+  "released": "2026-12-13 07:59:25",
+  "reason": "move loop: best has the early dest increment and the two-float copy (movsd) but keeps dest in r9; the original addresses dest as src plus a difference register (r10) from a src base at +0x14, a loop strength-reduction choice none of 13 forms (placement new, defaulted move, backout emplace, field copies) reproduced",
+  "compiles": 11,
+  "distance": null,
+  "last_problem": "sub_000000014083B190: ours ends after 80 bytes, but the original continues (next byte 51)"
+ }
+]
