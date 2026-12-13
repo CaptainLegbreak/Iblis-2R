@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D0F660",
+ "target": "sub_0000000140D0F660",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ChronicleRecyclingListWidget_0000000140D0F660::ChronicleRecyclingListWidget_0000000140D0F660, ChronicleRecyclingListWidget_0000000140D0F660::~ChronicleRecyclingListWidget_0000000140D0F660"
+ ],
+ "functions_verified": [
+  "0x0000000140D0F660",
+  "0x00000001415D6950"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "moved the static guard's initialiser inline at +0x27 (111 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "c80cdc942dbe65d8c156f18bb4f8818debba0dbb4c2448e5f499dbfd06dfceab",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:25:11",
+ "contributor": "claude-cloud",
+ "chat": "2r-en5t",
+ "attempts": 1,
+ "history": []
+}
