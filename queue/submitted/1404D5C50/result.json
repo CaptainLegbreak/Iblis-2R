@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404D5C50",
+ "target": "sub_00000001404D5C50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Captures_1404D5C50::Captures_1404D5C50, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001404D5C50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9cb7a12aa4952a469f2b137b3519cb45a812e4438fef2cdb9a1d060917d6c1da",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:56:26",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6r2d",
+   "contributor": "claude",
+   "claimed": "2026-12-11 20:17:12",
+   "released": "2026-12-12 04:36:45",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
