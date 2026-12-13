@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 12:17:13",
+  "released": "2026-12-13 12:53:24",
+  "reason": "Switch maps 1->9, 2->1, else -1; copy reuses nMode home slot. Only diff: MSVC picks r9 as the flags temp and saves r9 in r11, original keeps mode in eax and flags in r10. Tried if-chain, switch, inline helper, param types.",
+  "compiles": 9,
+  "distance": 1007,
+  "last_problem": "sub_0000000140B26CD0: ours is 115 bytes, the original is 106",
+  "best": true
+ }
+]
