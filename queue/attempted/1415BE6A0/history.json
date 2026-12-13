@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-gg31",
+  "contributor": "claude",
+  "claimed": "2026-12-13 01:36:47",
+  "released": "2026-12-13 01:40:58",
+  "reason": "store/move order at the loop end; copy propagation",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_00000001415BE6A0+0x41: g_0000000142093788 is marked 0x142093788 but the original uses 0xe179702d"
+ }
+]
