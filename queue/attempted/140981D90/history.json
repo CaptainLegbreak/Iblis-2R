@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 13:55:28",
+  "released": "2026-12-13 13:58:27",
+  "reason": "Same capacity-grower shape as 0x14099FEC0 (global 0x141E4F8C0, 16-byte entries, align 8): only movabs scheduling and the xor operand order of the bitfield insert differ.",
+  "compiles": 2,
+  "distance": 11,
+  "last_problem": "sub_0000000140981D90: 11 byte(s) differ, first at +0x11: ours 49 b8 ff ff ff ff ff ff / original 4c 8b c9 49 b8 ff ff ff",
+  "best": true
+ }
+]
