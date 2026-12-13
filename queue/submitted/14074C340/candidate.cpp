@@ -7,7 +7,8 @@ extern void* g_0000000141DDCE60;   // 0x0000000141DDCE60
 extern void* g_0000000141EF8528;   // 0x0000000141EF8528
 
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
-void sub_0000000140A6A0B0(void* pRegistry, void* pName, void* pType);   // 0x0000000140A6A0B0
+struct Owned_140718EE0;
+void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
 
 // 0x000000014074C340
 void sub_000000014074C340()
@@ -21,5 +22,5 @@ void sub_000000014074C340()
     }
     void* pName = g_0000000141EF8528;
     void* pRegistry = sub_0000000140A69D80();
-    sub_0000000140A6A0B0(pRegistry, pName, pType);
+    sub_0000000140A6A0B0(pRegistry, pName, (Owned_140718EE0*)pType);
 }
