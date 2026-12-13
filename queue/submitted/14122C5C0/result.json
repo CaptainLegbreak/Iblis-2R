@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014122C5C0",
+ "target": "sub_000000014122C5C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CodedInput_14122C5C0::ReadTag"
+ ],
+ "functions_verified": [
+  "0x000000014122C5C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ea568cc8a460ce968105d7767b323affb0bf5a249d1ba25e6853f5e93fff49d2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 17:55:35",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 4,
+ "history": []
+}
