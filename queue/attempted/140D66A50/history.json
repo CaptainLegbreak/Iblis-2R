@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:57:33",
+  "released": "2026-12-13 16:12:34",
+  "reason": "Factory: 0x30 bytes from the default allocator, vtable 0x147A34E0, then five zeroed pointers. 2 bytes off: retail stores the vtable first, zeroes the fields through rcx and returns nullptr as xor ecx,ecx; mov eax,ecx; ours stores the vtable last and returns rax. Same shape as 0x140D707D0 and 0x141184D00.",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_0000000140D66A50: ours is 112 bytes, the original is 110",
+  "best": true
+ }
+]
