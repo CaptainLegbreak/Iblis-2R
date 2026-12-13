@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 09:42:30",
+  "released": "2026-12-13 09:49:46",
+  "reason": "register allocation only: retail has the quest pointer in rbx and difficulty in edi, ours swaps them; tried 11 source forms",
+  "compiles": 16,
+  "distance": 1012,
+  "last_problem": "sub_0000000140409890: ours is 336 bytes, the original is 311",
+  "best": true
+ }
+]
