@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:37:00",
+  "released": "2026-12-13 23:38:42",
+  "reason": "only the double at +0x18 differs: original copies via movsd/xmm0, ours via mov rax",
+  "compiles": 8,
+  "distance": 1002,
+  "last_problem": "Entry_14057DAC0::operator=: ours is 112 bytes, the original is 114",
+  "best": true
+ }
+]
