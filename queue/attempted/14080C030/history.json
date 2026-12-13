@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 13:29:38",
+  "released": "2026-12-13 13:32:20",
+  "reason": "register allocation differs from verified twin 14080C0B0 (r8 reused as length), 5 bytes",
+  "compiles": 7,
+  "distance": null,
+  "last_problem": "sub_000000014080C030: ours ends after 116 bytes, but the original continues (next byte d0)"
+ }
+]
