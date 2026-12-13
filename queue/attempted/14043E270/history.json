@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 11:04:04",
+  "released": "2026-12-13 11:08:43",
+  "reason": "Quest 21 init from player record. Everything matches except one store order: with states 2 and 3 both set, retail writes nInitNo (4/5) before nState=3; ours writes nState first (the other two copies match). Tried returns, nested ifs, temp local, arithmetic form.",
+  "compiles": 10,
+  "distance": 1001,
+  "last_problem": "sub_000000014043E270: ours is 318 bytes, the original is 297",
+  "best": true
+ }
+]
