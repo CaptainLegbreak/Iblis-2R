@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:02:10",
+  "released": "2026-12-13 13:14:33",
+  "reason": "Register-only miss, 2 bytes: candidate.cpp has every block; the original keeps the quest flag pointer in rdx and 16*nQuest in rcx, and builds state 1's bit with lea rax,[rcx+1]; mov rcx,rax, while ours swaps rcx/rdx and uses inc. Tried assert in or out of the helper, nQuest local, operand orders, a CanStart inline, a file-scope mask table, a third param.",
+  "compiles": 11,
+  "distance": 1019,
+  "last_problem": "sub_00000001404276C0: ours is 426 bytes, the original is 407",
+  "best": true
+ }
+]
