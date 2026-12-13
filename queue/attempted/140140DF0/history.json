@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 09:28:10",
+  "released": "2026-12-13 09:31:00",
+  "reason": "LTCG dropped the 5th (stack) argument of sub_140293F90: original frame 0x38 with nothing stored at [rsp+0x20]. candidate.cpp declares the callee with an unused 5th int and passes an uninitialised local: every other byte is equal (8 extra bytes = load + store of that arg). Needs matcher tolerance for dropped stack-argument stores, same as 0x14101E9F0.",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "sub_0000000140140DF0: ours is 107 bytes, the original is 99",
+  "best": true
+ }
+]
