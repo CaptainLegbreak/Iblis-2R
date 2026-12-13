@@ -162,6 +162,8 @@ struct Binding;
 struct Binding_1406E2890;
 struct Binding_1406E28E0;
 struct Binding_140C21160;
+struct Blob_140FCA000;
+struct Blob_140FCA0F0;
 struct Block14028A4F0;
 struct Block_0000000140359220_28;
 struct Block_00000001408C6420_8;
@@ -207,6 +209,7 @@ struct Buffer_140808FE0;
 struct Buffer_1409B72E0;
 struct Buffer_1409EB080;
 struct Buffer_140B26A70;
+struct Buffer_140B374D0;
 struct Buffer_140C9FAF0;
 struct Buffer_140FCA9E0;
 struct Buffer_1412C7FA0;
@@ -460,6 +463,7 @@ struct Context_140A43120;
 struct Context_140A4BD60;
 struct Context_140A4BDA0;
 struct Context_140A4C650;
+struct Context_140B374D0;
 struct Context_140E383D0;
 struct Context_141337F50;
 struct Context_1413AC750;
@@ -803,6 +807,7 @@ struct D2ThreadNameInfoStrc;
 struct D2TileLibraryHashStrc;
 struct D2TypeNameStrc;
 struct D2UnitStrc;
+struct D2UnitStrc_14027D9A0;
 struct D2UnkGlobal141E11688;
 struct D2UnkRecord1407D0060;
 struct D2UnkState1404F0980;
@@ -821,6 +826,7 @@ struct Data_0000000140470F50;
 struct Data_0000000140E39600;
 struct Data_1400FD790;
 struct Data_1401C2240;
+struct Data_14027D9A0;
 struct Data_1402D76C0;
 struct Data_14030D720;
 struct Data_140401B70;
@@ -1465,6 +1471,7 @@ struct Owner_000000014111BF70;
 struct Owner_0000000141125280;
 struct Owner_000000014134F810;
 struct Owner_0000000141396DA0;
+struct Owner_1401C8C90;
 struct Owner_14043F5B0;
 struct Owner_1404CE830;
 struct Owner_1404E6040;
@@ -1511,6 +1518,7 @@ struct Owner_140C27BA0;
 struct Owner_140C790D0;
 struct Owner_140C79180;
 struct Owner_140C791D0;
+struct Owner_140CB8C20;
 struct Owner_140D120C0;
 struct Owner_140D4CE10;
 struct Owner_140D59B90;
@@ -1898,6 +1906,7 @@ struct Source_141384C30;
 struct Source_1413867E0;
 struct Span;
 struct Span_0000000140B3B330;
+struct Span_140FE5F70;
 struct Span_1415DAC00;
 struct Span_1415DAEB0;
 struct Spot_140336E40;
@@ -2019,6 +2028,7 @@ struct Text_140A8F3D0;
 struct Text_140ADEE70;
 struct Text_BD3D70;
 struct TimedWidget;
+struct Timestamp_1414F8850;
 struct Toggle_140DE4200;
 struct Toggle_140DE8740;
 struct Tracker_1409C6B90;
@@ -3756,6 +3766,20 @@ struct Binding_140C21160
     Target_140C21160* pTarget;                       // +0x40  0x0000000140C21160
 };
 
+struct Blob_140FCA000
+{
+    void* pData;                                     // +0x00  0x0000000140FCA000
+    int nSize;                                       // +0x08  0x0000000140FCA000
+    int nFormat;                                     // +0x0C  0x0000000140FCA000
+};
+
+struct Blob_140FCA0F0
+{
+    void* pData;                                     // +0x00  0x0000000140FCA0F0
+    int nSize;                                       // +0x08  0x0000000140FCA0F0
+    int nFormat;                                     // +0x0C  0x0000000140FCA0F0
+};
+
 struct Block14028A4F0
 {
     char _unk0x00[0x10];
@@ -4056,6 +4080,18 @@ struct Buffer_140B26A70
     char* pData;                                     // +0x00  0x0000000140B26A70
     unsigned int nPosition;                          // +0x08  0x0000000140B26A70
     unsigned int nCapacity;                          // +0x0C  0x0000000140B26A70
+};
+
+struct Buffer_140B374D0
+{
+    char _unk0x00[0x10];
+    Context_140B374D0* pContext;                     // +0x10  0x0000000140B374D0
+    char _unk0x18[0x80];
+    void* pInline;                                   // +0x98  0x0000000140B374D0
+    char _unk0xA0[0x28];
+    int nSize;                                       // +0xC8  0x0000000140B374D0
+    char _unk0xCC[0x4];
+    void* volatile pData;                            // +0xD0  0x0000000140B374D0
 };
 
 struct Buffer_140C9FAF0
@@ -5876,6 +5912,12 @@ struct Context_140A4C650
 {
     char _unk0x00[0x98];
     void* pTarget;                                   // +0x98  0x0000000140A4C650
+};
+
+struct Context_140B374D0
+{
+    char _unk0x00[0x890];
+    unsigned char aHeap[1];                          // +0x890  0x0000000140B374D0
 };
 
 struct Context_140E383D0
@@ -8127,6 +8169,13 @@ struct D2UnitStrc
     unsigned char tableIndex;                        // +0x1BD  0x00000001401CF7C0
 };
 
+struct D2UnitStrc_14027D9A0
+{
+    int dwUnitType;                                  // +0x00  0x000000014027D9A0
+    char _unk0x04[0xC];
+    Data_14027D9A0* pData;                           // +0x10  0x000000014027D9A0
+};
+
 struct D2UnkGlobal141E11688
 {
     char _unk0x00[0x5C];
@@ -8344,6 +8393,12 @@ struct Data_1401C2240
     int nValue;                                      // +0x5C  0x00000001401C2240
     char _unk0x60[0xA];
     unsigned char bActive;                           // +0x6A  0x00000001401C2240
+};
+
+struct Data_14027D9A0
+{
+    char _unk0x00[0x8];
+    unsigned char nValue;                            // +0x08  0x000000014027D9A0
 };
 
 struct Data_1402D76C0
@@ -12500,6 +12555,11 @@ struct Owner_0000000141396DA0
     Sink_0000000141396DA0* pSink;                    // +0x18  0x0000000141396DA0
 };
 
+struct Owner_1401C8C90
+{
+    const void* pVtbl;                               // +0x00  0x00000001401C8C90
+};
+
 struct Owner_14043F5B0
 {
     char _unk0x00[0x14];
@@ -12843,6 +12903,12 @@ struct Owner_140C791D0
 {
     char _unk0x00[0x178];
     Delegate_140C791D0 tDelegate;                    // +0x178  0x0000000140C791D0
+};
+
+struct Owner_140CB8C20
+{
+    char _unk0x00[0x1B0];
+    void* p1B0;                                      // +0x1B0  0x0000000140CB8C20
 };
 
 struct Owner_140D120C0
@@ -15377,6 +15443,13 @@ struct Span_0000000140B3B330
     int nCount;                                      // +0x08  0x0000000140B3B330
 };
 
+struct Span_140FE5F70
+{
+    int* pValues;                                    // +0x00  0x0000000140FE5F70
+    char _unk0x08[0x4];
+    int nCount;                                      // +0x0C  0x0000000140FE5F70
+};
+
 struct Stack_140B0E860
 {
     char _unk0x00[0xC];
@@ -15954,6 +16027,11 @@ struct TimedWidget
 {
     char _unk0x00[0x8C];
     unsigned long lastTick;                          // +0x8C  0x00000001406B9E60
+};
+
+struct Timestamp_1414F8850
+{
+    unsigned long long nNanoseconds;                 // +0x00  0x00000001414F8850
 };
 
 struct Toggle_140DE4200

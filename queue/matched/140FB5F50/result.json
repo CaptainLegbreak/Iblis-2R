@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140FB5F50",
  "target": "Holder_140FB5F50::Release",
  "problems": [],
@@ -16,5 +16,7 @@
  "contributor": "claude",
  "chat": "2r-w2zu",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 01:39:19"
 }
