@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 10:49:25",
+  "released": "2026-12-13 10:55:38",
+  "reason": "rax/rcx register role swap only (11 bytes); see NOTES",
+  "compiles": 11,
+  "distance": 11,
+  "last_problem": "Table_14110C260::FindBefore: 11 byte(s) differ, first at +0x7: ours 02 49 8b d8 4c 8b ca 48 / original 0a 49 8b d8 4c 8b ca 48",
+  "best": true
+ }
+]
