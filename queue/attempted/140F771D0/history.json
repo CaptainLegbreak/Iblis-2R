@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 10:55:22",
+  "released": "2026-12-13 10:58:34",
+  "reason": "allocating ctor: all stores right; original loads the vtable into rcx before the zero stores and stores it after mov rax,rbx; four orderings, a local, and an inline Construct() all put lea late. +8/+0xC are volatile refcounts",
+  "compiles": 11,
+  "distance": 37,
+  "last_problem": "sub_0000000140F771D0+0x5a: g_00000001417B1AC0 is marked 0x1417b1ac0 but the original uses 0x1913afb76",
+  "best": true
+ }
+]
