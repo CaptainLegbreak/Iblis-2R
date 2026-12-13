@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_000000014124D220: ours is 103 bytes, the original is 101",
   "best": true
+ },
+ {
+  "chat": "2r-s87y",
+  "contributor": "claude-lane8",
+  "claimed": "2026-12-13 16:29:35",
+  "released": "2026-12-13 16:34:00",
+  "reason": "Gap at 0x18 (no store there) breaks the byte-member form: forms a/b/e, bytes at 0x20 (named or array), a member at 0x18, moving the stores all give 107 B with immediate stores and no null-path rematerialisation. Closest is a plain unsigned int at 0x20 (103 B): body right but the object lives in rcx, not rax, and the null path is a bare return instead of xor ecx,ecx; mov eax,ecx.",
+  "compiles": 11,
+  "distance": 1002,
+  "last_problem": "sub_000000014124D220: ours is 103 bytes, the original is 101"
  }
 ]
