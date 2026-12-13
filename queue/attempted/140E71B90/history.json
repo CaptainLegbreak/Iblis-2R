@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 09:24:02",
+  "released": "2026-12-13 09:29:32",
+  "reason": "94/98: only the first stack-arg load differs: original movsxd rax,[rsp+0x88], ours [r11+0x30] (same value, 4 bytes shorter); tried int 6th param, pointer local, int index. See NOTES.md",
+  "compiles": 5,
+  "distance": 1004,
+  "last_problem": "sub_0000000140E71B90: ours is 94 bytes, the original is 98",
+  "best": true
+ }
+]
