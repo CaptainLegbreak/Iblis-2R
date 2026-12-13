@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ij91",
+  "contributor": "Codex",
+  "claimed": "2026-12-13 22:13:47",
+  "released": "2026-12-13 22:16:09",
+  "reason": "Quest distance arithmetic and assert sites align. After three dropped argument setups, the compiler retains a longer conditional branch, leaving four extra bytes.",
+  "compiles": 5,
+  "distance": 1025,
+  "last_problem": "sub_0000000140413400: ours is 201 bytes, the original is 176",
+  "best": true
+ }
+]
