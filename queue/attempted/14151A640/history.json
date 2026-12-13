@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:10:20",
+  "released": "2026-12-13 07:12:59",
+  "reason": "only the order of the last load/stores differs (load g, store +0x30, store +0x38); see NOTES.md",
+  "compiles": 6,
+  "distance": 13,
+  "last_problem": "Object_14151A640::Object_14151A640+0x44: g_0000000141DEAF58 is marked 0x141deaf58 but the original uses 0x14151a688",
+  "best": true
+ }
+]
