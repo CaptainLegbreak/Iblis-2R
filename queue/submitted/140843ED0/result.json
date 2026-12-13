@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140843ED0",
+ "target": "Array_140843ED0::~Array_140843ED0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner_140843ED0::~Owner_140843ED0, ??_GOwner_140843ED0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140843ED0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9f947b39bc64cafe4647fd0865d5406f3151d1991234eb1839dce3a848f9882e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:15:25",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": []
+}
