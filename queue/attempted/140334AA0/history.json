@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:46:08",
+  "released": "2026-12-13 07:50:37",
+  "reason": "LTCG late inlining of the index getter: original repeats the unit-type checks and reloads +0x10; see NOTES.md",
+  "compiles": 2,
+  "distance": 1020,
+  "last_problem": "sub_0000000140334AA0: ours is 77 bytes, the original is 97",
+  "best": true
+ }
+]
