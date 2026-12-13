@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lym7",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:42:12",
+  "released": "2026-12-13 00:44:33",
+  "reason": "standard library node construction with an EH state slot (-2 at rsp+0x20); exception handling is not enabled by the flags",
+  "compiles": 1,
+  "distance": 1081,
+  "last_problem": "sub_000000014153FBD0: ours is 3 bytes, the original is 84",
+  "best": true
+ }
+]
