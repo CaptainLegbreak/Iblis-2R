@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-13 22:49:26",
+  "released": "2026-12-13 22:51:31",
+  "reason": "12-byte at-exit thunk compiles to the same bytes, but the next function follows at 0x1415DBC4C with no padding, so match.py says the original continues; needs a survey entry at 0x1415DBC4C (see NOTES.md)",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "sub_00000001415DBC40: ours ends after 12 bytes, but the original continues (next byte 48)"
+ }
+]
