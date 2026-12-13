@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 10:21:38",
+  "released": "2026-12-13 10:22:27",
+  "reason": "same as 0x140726400: LTCG keeps the message in r10 (volatile) across the writer calls; see NOTES.md",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_00000001411A8780: ours is 102 bytes, the original is 101",
+  "best": true
+ }
+]
