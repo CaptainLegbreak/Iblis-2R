@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 09:24:02",
+  "released": "2026-12-13 09:26:50",
+  "reason": "EQUAL source in candidate/best (98 B), held back only because submitting binds unnamed import slot 0x1415DC580 and the bytes can't tell WakeAllConditionVariable from WakeConditionVariable; pick the right name and submit. See NOTES.md",
+  "compiles": 1,
+  "distance": 0,
+  "last_problem": "EQUAL",
+  "best": true
+ }
+]
