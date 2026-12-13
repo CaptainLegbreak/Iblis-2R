@@ -17,11 +17,13 @@ Forms, tried in order by `try` (a store is a zeroing `mov [rax+off],reg`):
   a  dword stores and unaligned qword stores written as unsigned char members (0x141227A80, 0x1407575A0)
   b  dword stores as unsigned char members, unaligned qwords as two unsigned ints (0x141281DB0)
   c  every store a qword: the last one is unsigned char[8], cleared in a loop (0x14071E290)
+  e  only the lowest dword as unsigned chars, the other dwords and unaligned qwords as unsigned ints, so the bytes do
+     not merge with a neighbouring word store (0x140751140)
   d  every store a qword: the last one is four unsigned chars and an unsigned int (0x1411BCAC0, a 0x20-byte object)
 Word and byte stores keep their own width (a real byte member already gives the tail: 0x14120EA30).
 
   python contrib/families/alloc_null.py scan              open VAs, one per line (for grind.py --list)
-  python contrib/families/alloc_null.py gen VA [a|b|c|d]    the candidate source on stdout (default: first form that fits)
+  python contrib/families/alloc_null.py gen VA [a|b|c|d|e]    the candidate source on stdout (default: first form that fits)
   python contrib/families/alloc_null.py forms VA          the forms that fit, in the order to try them
 """
 import os, re, subprocess, sys
@@ -89,6 +91,8 @@ def forms(p):
         f = ['a']
         if any(w == 8 and o % 8 for o, w in p['stores']) and any(w == 4 for o, w in p['stores']):
             f.append('b')
+        if sum(1 for o, w in p['stores'] if w == 4) > 1:
+            f.append('e')
         return f
     if all(w == 8 for o, w in p['stores']):
         return ['c', 'd']
@@ -120,7 +124,13 @@ def gen(va, p, form):
             names = ['n%02X' % (o + k) for k in range(4)]
             members[o] = (w, '    unsigned char %s;   // 0x%02X\n    unsigned int n%02X;' % (', '.join(names), o, o + 4))
             body += ['        %s = 0;' % n for n in names] + ['        n%02X = 0;' % (o + 4)]
-        elif (w == 4 and form in 'ab') or (w == 8 and o % 8 and form == 'a'):
+        elif form == 'e' and w == 4 and o != min(x for x, y in p['stores'] if y == 4):
+            members[o] = (w, '    unsigned int n%02X;   // 0x%02X' % (o, o))
+            body.append('        n%02X = 0;' % o)
+        elif form == 'e' and w == 8 and o % 8:
+            members[o] = (w, '    unsigned int n%02X, n%02X;   // 0x%02X' % (o, o + 4, o))
+            body += ['        n%02X = 0;' % o, '        n%02X = 0;' % (o + 4)]
+        elif (w == 4 and form in 'abe') or (w == 8 and o % 8 and form == 'a'):
             names = ['n%02X' % (o + k) for k in range(w)]
             members[o] = (w, '    unsigned char %s;   // 0x%02X' % (', '.join(names), o))
             body += ['        %s = 0;' % n for n in names]
