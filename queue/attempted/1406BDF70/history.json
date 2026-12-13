@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 11:45:17",
+  "released": "2026-12-13 11:47:47",
+  "reason": "same length; only the this-copy is scheduled before the flag store",
+  "compiles": 8,
+  "distance": 10,
+  "last_problem": "sub_00000001406BDF70: 10 byte(s) differ, first at +0xf: ours 48 8b f9 c6 81 a0 05 00 / original c6 81 a0 05 00 00 00 48",
+  "best": true
+ }
+]
