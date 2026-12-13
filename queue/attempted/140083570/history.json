@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 16:48:26",
+  "released": "2026-12-13 17:59:10",
+  "reason": "zero ctor folds to constant init; original keeps the three zero stores",
+  "compiles": 2,
+  "distance": 1023,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (45 bytes)): sub_0000000140083570: ours is 89 bytes, the original is 112",
+  "best": true
+ }
+]
