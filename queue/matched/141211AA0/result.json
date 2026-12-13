@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141211AA0",
+ "target": "sub_0000000141211AA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_141211AA0::Object_141211AA0, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000141211AA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1731d442024f69858221b7c11a4e27baffdb02cf73de84751696c83263ea80cf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:26:03",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 10:54:31",
+   "released": "2026-12-13 10:55:42",
+   "reason": "alloc-and-construct family: all bytes match except the shared-zero null return (xor ecx,ecx; mov eax,ecx), 98 vs 102",
+   "compiles": 1,
+   "distance": 1004,
+   "last_problem": "sub_0000000141211AA0: ours is 98 bytes, the original is 102",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:44:36"
+}

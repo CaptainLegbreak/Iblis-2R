@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411754E0",
+ "target": "sub_00000001411754E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1411754E0::Object_1411754E0, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001411754E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4c1cd5a1a5002a3391984f16d1610d46576b2897d6232159cb7fc7848480ebf7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:37:15",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 09:30:45",
+   "released": "2026-12-13 09:34:38",
+   "reason": "100 vs 101: zero register hoisted above the null test in ours; original zeroes ecx on each path. Store order fixed (ctor body). See NOTES.",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_00000001411754E0: ours is 100 bytes, the original is 101",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:44:36"
+}

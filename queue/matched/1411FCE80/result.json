@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411FCE80",
+ "target": "sub_00000001411FCE80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1411FCE80::Object_1411FCE80, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001411FCE80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e760d4a716602d74c4c119b47c4aa49569e703e020fda6337d3f8653aa83acc2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:32:19",
+ "contributor": "claude-cloud5",
+ "chat": "2r-l5k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 16:21:13",
+   "released": "2026-12-13 16:22:02",
+   "reason": "alloc-and-construct null-return family (larger variant): the lane 1 placement-new pattern did not match this variant yet",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "sub_00000001411FCE80: ours is 98 bytes, the original is 110",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:44:36"
+}

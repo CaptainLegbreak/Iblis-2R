@@ -494,6 +494,7 @@ struct Buffer_00000001415BA750;
 struct Buffer_00000001415D70A0;
 struct Buffer_1400863A0;
 struct Buffer_1400940E0;
+struct Buffer_1401910A0;
 struct Buffer_1401C89E0;
 struct Buffer_14024ED70;
 struct Buffer_140326560;
@@ -2076,6 +2077,7 @@ struct Grid1402F38F0;
 struct Grid_0000000140F322C0;
 struct Grid_140F32260;
 struct Grids_1402F3960;
+struct Group_0000000140A302B0;
 struct Guard_14137B1B0;
 struct Guard_141381340;
 struct Guard_141386AB0;
@@ -2312,6 +2314,7 @@ struct ItemPath;
 struct ItemTypeRecord;
 struct ItemWidget;
 struct Item_00000001401B8EC0;
+struct Item_0000000140A302B0;
 struct Item_0000000140A428C0;
 struct Item_0000000140AF3720;
 struct Item_0000000140D25920;
@@ -2810,6 +2813,7 @@ struct Object_0000000140CAA430;
 struct Object_0000000140CB3B10;
 struct Object_0000000140CFA0E0;
 struct Object_0000000140D0C4E0;
+struct Object_0000000140D12830;
 struct Object_0000000140D5E3A0;
 struct Object_0000000140D9BCD0;
 struct Object_0000000140DAFA00;
@@ -2903,9 +2907,31 @@ struct Object_1406BD650;
 struct Object_1406DC730;
 struct Object_140705800;
 struct Object_140712770;
+struct Object_140715210;
 struct Object_1407192B0;
+struct Object_14071A710;
+struct Object_14071AE40;
 struct Object_14071E290;
+struct Object_14071F420;
+struct Object_140720420;
+struct Object_140721640;
+struct Object_140722820;
+struct Object_140726120;
+struct Object_140729E70;
+struct Object_14072BE20;
+struct Object_14072FB00;
+struct Object_14073A280;
+struct Object_14073B5C0;
+struct Object_14073C820;
+struct Object_140741A60;
+struct Object_140742D90;
 struct Object_140743E90;
+struct Object_140746160;
+struct Object_14074D5A0;
+struct Object_140751140;
+struct Object_1407523A0;
+struct Object_140754700;
+struct Object_140755350;
 struct Object_1407575A0;
 struct Object_1407B8470;
 struct Object_1407BAE50;
@@ -2971,6 +2997,13 @@ struct Object_140CC37B0;
 struct Object_140CC6230;
 struct Object_140CC84C0;
 struct Object_140D060C0;
+struct Object_140D658E0;
+struct Object_140D66A50;
+struct Object_140D69CD0;
+struct Object_140D6C930;
+struct Object_140D71A80;
+struct Object_140D73CC0;
+struct Object_140D7B450;
 struct Object_140DD1FE0;
 struct Object_140DE3DC0;
 struct Object_140E562B0;
@@ -3003,47 +3036,178 @@ struct Object_141115760;
 struct Object_141115D10;
 struct Object_141142F20;
 struct Object_141145B90;
+struct Object_1411754E0;
+struct Object_141177DB0;
+struct Object_141178430;
+struct Object_1411797A0;
+struct Object_14117B2E0;
 struct Object_14117BFE0;
+struct Object_141182510;
+struct Object_141184D00;
+struct Object_141187740;
+struct Object_141187F10;
+struct Object_141188DC0;
+struct Object_14118D040;
+struct Object_14118D590;
+struct Object_1411930C0;
+struct Object_141193420;
+struct Object_141193D60;
+struct Object_1411946B0;
+struct Object_1411957D0;
+struct Object_14119CD20;
 struct Object_14119DDC0;
+struct Object_1411A1EC0;
 struct Object_1411A7BC0;
+struct Object_1411A8BE0;
+struct Object_1411AA140;
+struct Object_1411AB0F0;
+struct Object_1411AB990;
 struct Object_1411B1620;
 struct Object_1411B3130;
 struct Object_1411BB610;
 struct Object_1411BBA60;
+struct Object_1411BBCD0;
+struct Object_1411BC360;
+struct Object_1411BCAC0;
+struct Object_1411BDD20;
+struct Object_1411BE160;
+struct Object_1411C56C0;
+struct Object_1411C5D20;
 struct Object_1411CBA30;
+struct Object_1411CD000;
 struct Object_1411CD460;
 struct Object_1411CDAB0;
+struct Object_1411CE5E0;
+struct Object_1411CED30;
+struct Object_1411D29C0;
 struct Object_1411D2D70;
 struct Object_1411D5970;
+struct Object_1411D5FF0;
 struct Object_1411D9920;
+struct Object_1411DAC10;
+struct Object_1411DAE60;
+struct Object_1411E0EF0;
+struct Object_1411E19D0;
 struct Object_1411E20E0;
+struct Object_1411E2B50;
+struct Object_1411E31E0;
 struct Object_1411E3C90;
+struct Object_1411E4440;
+struct Object_1411E4EF0;
+struct Object_1411E55E0;
+struct Object_1411E5AB0;
+struct Object_1411E7220;
 struct Object_1411E7F90;
 struct Object_1411E8890;
+struct Object_1411E9310;
+struct Object_1411E9A40;
+struct Object_1411EA4D0;
 struct Object_1411EACD0;
 struct Object_1411EB760;
+struct Object_1411EBDF0;
 struct Object_1411EC900;
+struct Object_1411ED2A0;
+struct Object_1411EDA40;
+struct Object_1411EE020;
+struct Object_1411EE990;
+struct Object_1411EFAD0;
+struct Object_1411F0630;
+struct Object_1411F1230;
+struct Object_1411F3AE0;
+struct Object_1411F47B0;
+struct Object_1411F53C0;
+struct Object_1411F5E40;
 struct Object_1411F6960;
+struct Object_1411FA0D0;
+struct Object_1411FA680;
+struct Object_1411FAC10;
+struct Object_1411FB1C0;
+struct Object_1411FB600;
 struct Object_1411FBA80;
 struct Object_1411FC3D0;
+struct Object_1411FCE80;
 struct Object_1411FD760;
+struct Object_1411FFFD0;
+struct Object_141200750;
+struct Object_141201040;
+struct Object_141201840;
+struct Object_141201E10;
 struct Object_14120EA30;
+struct Object_14120F1D0;
+struct Object_14120F760;
+struct Object_1412114C0;
+struct Object_141211AA0;
+struct Object_1412122E0;
+struct Object_141212CA0;
+struct Object_141213220;
+struct Object_141213FF0;
+struct Object_141214500;
+struct Object_1412155E0;
+struct Object_141215D60;
+struct Object_1412161A0;
+struct Object_1412175D0;
+struct Object_141217A10;
+struct Object_1412180C0;
+struct Object_141218500;
 struct Object_141218C30;
 struct Object_141219570;
+struct Object_14121A690;
+struct Object_14121E640;
 struct Object_14121ECE0;
+struct Object_14121EE50;
 struct Object_14121FA30;
 struct Object_1412214A0;
+struct Object_141223E30;
 struct Object_141227A80;
+struct Object_14122A130;
+struct Object_14122A4E0;
+struct Object_14122A890;
+struct Object_14122C9F0;
+struct Object_14122D3E0;
+struct Object_14122D7E0;
+struct Object_14122DFB0;
+struct Object_141237FA0;
+struct Object_14123D6A0;
 struct Object_14123D900;
+struct Object_14123DFB0;
+struct Object_14123E900;
+struct Object_14123F6C0;
 struct Object_14123F910;
+struct Object_14123FC20;
+struct Object_1412408E0;
+struct Object_141241520;
+struct Object_141241B40;
+struct Object_141242410;
+struct Object_1412427C0;
+struct Object_141242B90;
 struct Object_141246830;
 struct Object_141247530;
 struct Object_141247BC0;
 struct Object_141247FA0;
+struct Object_14124CE40;
+struct Object_14124FC00;
+struct Object_141250CE0;
+struct Object_141251270;
+struct Object_1412516E0;
+struct Object_141253CD0;
+struct Object_141254220;
 struct Object_141256C40;
+struct Object_141257420;
+struct Object_141258C80;
+struct Object_1412597B0;
+struct Object_141259C20;
+struct Object_14125A7B0;
+struct Object_14125ADD0;
+struct Object_14125B420;
+struct Object_14125BB30;
+struct Object_14125C0C0;
 struct Object_14125F850;
+struct Object_14125FC00;
 struct Object_1412600B0;
 struct Object_141260300;
+struct Object_141260570;
+struct Object_141260970;
+struct Object_141261200;
 struct Object_14126A8D0;
 struct Object_14126BCA0;
 struct Object_14129CB00;
@@ -3328,6 +3492,7 @@ struct Owner_140A5D7B0;
 struct Owner_140A5DE20;
 struct Owner_140A607A0;
 struct Owner_140B46850;
+struct Owner_140B49350;
 struct Owner_140B4D300;
 struct Owner_140B7E440;
 struct Owner_140B7F5D0;
@@ -3575,6 +3740,7 @@ struct Pool_0000000140A3A9A0;
 struct Pool_0000000140A428C0;
 struct Pool_00000001415BB330;
 struct Pool_1405EDB20;
+struct Pool_140C897C0;
 struct Pool_140C8BFB0;
 struct Pool_140C8CFD0;
 struct Pool_15B2CC0;
@@ -3607,6 +3773,7 @@ struct RTL_CRITICAL_SECTION;
 struct RTL_SRWLOCK;
 struct Range;
 struct RangeCallable_14136D9F0;
+struct Range_0000000140A302B0;
 struct Range_0000000140B29550;
 struct Range_0000000140DE7E50;
 struct Range_14067BB00;
@@ -3770,6 +3937,7 @@ struct RefCounted_140C6F440;
 struct RefCounted_140C6FF00;
 struct RefCounted_140F05F80;
 struct RefPtr141508860;
+struct RefString_1400363A0;
 struct Ref_000000014063F490;
 struct Ref_0000000140847EF0;
 struct Ref_1404317B0;
@@ -4038,11 +4206,13 @@ struct SlotArray_140C87EF0;
 struct SlotArray_140C88190;
 struct SlotArray_140C883A0;
 struct SlotArray_140C885B0;
+struct SlotArray_140C897C0;
 struct SlotTable_140EDAA70;
 struct Slot_000000014026CB90;
 struct Slot_00000001409A1370;
 struct Slot_0000000140A0D7E0;
 struct Slot_0000000140B0D790;
+struct Slot_1401910A0;
 struct Slot_140575570;
 struct Slot_14058F320;
 struct Slot_14059EBD0;
@@ -4060,6 +4230,7 @@ struct Slot_140C87EF0;
 struct Slot_140C88190;
 struct Slot_140C883A0;
 struct Slot_140C885B0;
+struct Slot_140C897C0;
 struct Slot_140DD3360;
 struct Slot_140EDAA70;
 struct Slot_140F4C600;
@@ -4362,6 +4533,7 @@ struct TSLink;
 struct Table140B850D0;
 struct Table140B8C3A0;
 struct Table_0000000140238E60;
+struct Table_0000000140A302B0;
 struct Table_0000000140B2FF70;
 struct Table_0000000140E38420;
 struct Table_00000001414DEDB0;
@@ -4386,6 +4558,7 @@ struct Table_140A43590;
 struct Table_140AE6BA0;
 struct Table_140B2DFC0;
 struct Table_140B33910;
+struct Table_140B49350;
 struct Table_140C894D0;
 struct Table_140C896F0;
 struct Table_140CBDC20;
@@ -9929,6 +10102,12 @@ struct Buffer_1400940E0
     void* pData;                                     // +0x00  0x00000001400940E0
     unsigned long long nCount;                       // +0x08  0x00000001400940E0
     unsigned long long nCapacity;                    // +0x10  0x00000001400940E0
+};
+
+struct Buffer_1401910A0
+{
+    char _unk0x00[0x8];
+    void* pEnd;                                      // +0x08  0x00000001401910A0
 };
 
 struct Buffer_1401C89E0
@@ -20652,6 +20831,13 @@ struct Grids_1402F3960
     int* pSecondRows;                                // +0x78  0x00000001402F3960
 };
 
+struct Group_0000000140A302B0
+{
+    Range_0000000140A302B0* pRanges;                 // +0x00  0x0000000140A302B0
+    char _unk0x08[0x8];
+    unsigned int nBase;                              // +0x10  0x0000000140A302B0
+};
+
 struct Guard_14137B1B0
 {
     Lock_14137B1B0* pLock;                           // +0x00  0x000000014137B1B0
@@ -21749,6 +21935,12 @@ struct ItemWidget
     int unitType;                                    // +0x5C8  0x00000001401DD180
     char _unk0x5CC[0xC];
     int slot;                                        // +0x5D8  0x000000014021DA40
+};
+
+struct Item_0000000140A302B0
+{
+    char _unk0x00[0x8];
+    void* pValue;                                    // +0x08  0x0000000140A302B0
 };
 
 struct Item_0000000140A428C0
@@ -25158,6 +25350,11 @@ struct Object_0000000140D0C4E0
     char tTree1B0[0x58];                             // +0x1B0  0x0000000140D0C4E0
 };
 
+struct Object_0000000140D12830
+{
+    const void* pVtbl;                               // +0x00  0x0000000140D12830
+};
+
 struct Object_0000000140D5E3A0
 {
     char _unk0x00[0x18];
@@ -25822,9 +26019,24 @@ struct Object_140712770
     const void* pVtbl;                               // +0x00  0x0000000140712770
 };
 
+struct Object_140715210
+{
+    const void* pVtbl;                               // +0x00  0x0000000140715210
+};
+
 struct Object_1407192B0
 {
     const void* pVtbl;                               // +0x00  0x00000001407192B0
+};
+
+struct Object_14071A710
+{
+    const void* pVtbl;                               // +0x00  0x000000014071A710
+};
+
+struct Object_14071AE40
+{
+    const void* pVtbl;                               // +0x00  0x000000014071AE40
 };
 
 struct Object_14071E290
@@ -25832,9 +26044,104 @@ struct Object_14071E290
     const void* pVtbl;                               // +0x00  0x000000014071E290
 };
 
+struct Object_14071F420
+{
+    const void* pVtbl;                               // +0x00  0x000000014071F420
+};
+
+struct Object_140720420
+{
+    const void* pVtbl;                               // +0x00  0x0000000140720420
+};
+
+struct Object_140721640
+{
+    const void* pVtbl;                               // +0x00  0x0000000140721640
+};
+
+struct Object_140722820
+{
+    const void* pVtbl;                               // +0x00  0x0000000140722820
+};
+
+struct Object_140726120
+{
+    const void* pVtbl;                               // +0x00  0x0000000140726120
+};
+
+struct Object_140729E70
+{
+    const void* pVtbl;                               // +0x00  0x0000000140729E70
+};
+
+struct Object_14072BE20
+{
+    const void* pVtbl;                               // +0x00  0x000000014072BE20
+};
+
+struct Object_14072FB00
+{
+    const void* pVtbl;                               // +0x00  0x000000014072FB00
+};
+
+struct Object_14073A280
+{
+    const void* pVtbl;                               // +0x00  0x000000014073A280
+};
+
+struct Object_14073B5C0
+{
+    const void* pVtbl;                               // +0x00  0x000000014073B5C0
+};
+
+struct Object_14073C820
+{
+    const void* pVtbl;                               // +0x00  0x000000014073C820
+};
+
+struct Object_140741A60
+{
+    const void* pVtbl;                               // +0x00  0x0000000140741A60
+};
+
+struct Object_140742D90
+{
+    const void* pVtbl;                               // +0x00  0x0000000140742D90
+};
+
 struct Object_140743E90
 {
     const void* pVtbl;                               // +0x00  0x0000000140743E90
+};
+
+struct Object_140746160
+{
+    const void* pVtbl;                               // +0x00  0x0000000140746160
+};
+
+struct Object_14074D5A0
+{
+    const void* pVtbl;                               // +0x00  0x000000014074D5A0
+};
+
+struct Object_140751140
+{
+    const void* pVtbl;                               // +0x00  0x0000000140751140
+};
+
+struct Object_1407523A0
+{
+    const void* pVtbl;                               // +0x00  0x00000001407523A0
+};
+
+struct Object_140754700
+{
+    const void* pVtbl;                               // +0x00  0x0000000140754700
+};
+
+struct Object_140755350
+{
+    const void* pVtbl;                               // +0x00  0x0000000140755350
 };
 
 struct Object_1407575A0
@@ -26430,6 +26737,41 @@ struct Object_140D060C0
     unsigned long long nChildren;                    // +0x60  0x0000000140D060C0
 };
 
+struct Object_140D658E0
+{
+    const void* pVtbl;                               // +0x00  0x0000000140D658E0
+};
+
+struct Object_140D66A50
+{
+    const void* pVtbl;                               // +0x00  0x0000000140D66A50
+};
+
+struct Object_140D69CD0
+{
+    const void* pVtbl;                               // +0x00  0x0000000140D69CD0
+};
+
+struct Object_140D6C930
+{
+    const void* pVtbl;                               // +0x00  0x0000000140D6C930
+};
+
+struct Object_140D71A80
+{
+    const void* pVtbl;                               // +0x00  0x0000000140D71A80
+};
+
+struct Object_140D73CC0
+{
+    const void* pVtbl;                               // +0x00  0x0000000140D73CC0
+};
+
+struct Object_140D7B450
+{
+    const void* pVtbl;                               // +0x00  0x0000000140D7B450
+};
+
 struct Object_140DD1FE0
 {
     char _unk0x00[0x1C0];
@@ -26777,9 +27119,99 @@ struct Object_141145B90
     Part_141145B90 tPart40;                          // +0x40  0x0000000141145B90
 };
 
+struct Object_1411754E0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411754E0
+};
+
+struct Object_141177DB0
+{
+    const void* pVtbl;                               // +0x00  0x0000000141177DB0
+};
+
+struct Object_141178430
+{
+    const void* pVtbl;                               // +0x00  0x0000000141178430
+};
+
+struct Object_1411797A0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411797A0
+};
+
+struct Object_14117B2E0
+{
+    const void* pVtbl;                               // +0x00  0x000000014117B2E0
+};
+
 struct Object_14117BFE0
 {
     const void* pVtbl;                               // +0x00  0x000000014117BFE0
+};
+
+struct Object_141182510
+{
+    const void* pVtbl;                               // +0x00  0x0000000141182510
+};
+
+struct Object_141184D00
+{
+    const void* pVtbl;                               // +0x00  0x0000000141184D00
+};
+
+struct Object_141187740
+{
+    const void* pVtbl;                               // +0x00  0x0000000141187740
+};
+
+struct Object_141187F10
+{
+    const void* pVtbl;                               // +0x00  0x0000000141187F10
+};
+
+struct Object_141188DC0
+{
+    const void* pVtbl;                               // +0x00  0x0000000141188DC0
+};
+
+struct Object_14118D040
+{
+    const void* pVtbl;                               // +0x00  0x000000014118D040
+};
+
+struct Object_14118D590
+{
+    const void* pVtbl;                               // +0x00  0x000000014118D590
+};
+
+struct Object_1411930C0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411930C0
+};
+
+struct Object_141193420
+{
+    const void* pVtbl;                               // +0x00  0x0000000141193420
+};
+
+struct Object_141193D60
+{
+    const void* pVtbl;                               // +0x00  0x0000000141193D60
+};
+
+struct Object_1411946B0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411946B0
+};
+
+struct Object_1411957D0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411957D0
+};
+
+struct Object_14119CD20
+{
+    const void* pVtbl;                               // +0x00  0x000000014119CD20
 };
 
 struct Object_14119DDC0
@@ -26787,9 +27219,34 @@ struct Object_14119DDC0
     const void* pVtbl;                               // +0x00  0x000000014119DDC0
 };
 
+struct Object_1411A1EC0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411A1EC0
+};
+
 struct Object_1411A7BC0
 {
     const void* pVtbl;                               // +0x00  0x00000001411A7BC0
+};
+
+struct Object_1411A8BE0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411A8BE0
+};
+
+struct Object_1411AA140
+{
+    const void* pVtbl;                               // +0x00  0x00000001411AA140
+};
+
+struct Object_1411AB0F0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411AB0F0
+};
+
+struct Object_1411AB990
+{
+    const void* pVtbl;                               // +0x00  0x00000001411AB990
 };
 
 struct Object_1411B1620
@@ -26812,12 +27269,52 @@ struct Object_1411BBA60
     const void* pVtbl;                               // +0x00  0x00000001411BBA60
 };
 
+struct Object_1411BBCD0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411BBCD0
+};
+
+struct Object_1411BC360
+{
+    const void* pVtbl;                               // +0x00  0x00000001411BC360
+};
+
+struct Object_1411BCAC0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411BCAC0
+};
+
+struct Object_1411BDD20
+{
+    const void* pVtbl;                               // +0x00  0x00000001411BDD20
+};
+
+struct Object_1411BE160
+{
+    const void* pVtbl;                               // +0x00  0x00000001411BE160
+};
+
+struct Object_1411C56C0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411C56C0
+};
+
+struct Object_1411C5D20
+{
+    const void* pVtbl;                               // +0x00  0x00000001411C5D20
+};
+
 struct Object_1411CBA30
 {
     const void* pVtbl;                               // +0x00  0x00000001411CBA30
     char tMetadata08[0x20 - 0x08];                   // +0x08  0x00000001411CBA30
     char tString20[0x48 - 0x20];                     // +0x20  0x00000001411CBA30
     void* pBuffer;                                   // +0x48  0x00000001411CBA30
+};
+
+struct Object_1411CD000
+{
+    const void* pVtbl;                               // +0x00  0x00000001411CD000
 };
 
 struct Object_1411CD460
@@ -26830,6 +27327,21 @@ struct Object_1411CDAB0
     const void* pVtbl;                               // +0x00  0x00000001411CDAB0
 };
 
+struct Object_1411CE5E0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411CE5E0
+};
+
+struct Object_1411CED30
+{
+    const void* pVtbl;                               // +0x00  0x00000001411CED30
+};
+
+struct Object_1411D29C0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411D29C0
+};
+
 struct Object_1411D2D70
 {
     const void* pVtbl;                               // +0x00  0x00000001411D2D70
@@ -26840,9 +27352,34 @@ struct Object_1411D5970
     const void* pVtbl;                               // +0x00  0x00000001411D5970
 };
 
+struct Object_1411D5FF0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411D5FF0
+};
+
 struct Object_1411D9920
 {
     const void* pVtbl;                               // +0x00  0x00000001411D9920
+};
+
+struct Object_1411DAC10
+{
+    const void* pVtbl;                               // +0x00  0x00000001411DAC10
+};
+
+struct Object_1411DAE60
+{
+    const void* pVtbl;                               // +0x00  0x00000001411DAE60
+};
+
+struct Object_1411E0EF0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411E0EF0
+};
+
+struct Object_1411E19D0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411E19D0
 };
 
 struct Object_1411E20E0
@@ -26850,9 +27387,44 @@ struct Object_1411E20E0
     const void* pVtbl;                               // +0x00  0x00000001411E20E0
 };
 
+struct Object_1411E2B50
+{
+    const void* pVtbl;                               // +0x00  0x00000001411E2B50
+};
+
+struct Object_1411E31E0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411E31E0
+};
+
 struct Object_1411E3C90
 {
     const void* pVtbl;                               // +0x00  0x00000001411E3C90
+};
+
+struct Object_1411E4440
+{
+    const void* pVtbl;                               // +0x00  0x00000001411E4440
+};
+
+struct Object_1411E4EF0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411E4EF0
+};
+
+struct Object_1411E55E0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411E55E0
+};
+
+struct Object_1411E5AB0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411E5AB0
+};
+
+struct Object_1411E7220
+{
+    const void* pVtbl;                               // +0x00  0x00000001411E7220
 };
 
 struct Object_1411E7F90
@@ -26865,6 +27437,21 @@ struct Object_1411E8890
     const void* pVtbl;                               // +0x00  0x00000001411E8890
 };
 
+struct Object_1411E9310
+{
+    const void* pVtbl;                               // +0x00  0x00000001411E9310
+};
+
+struct Object_1411E9A40
+{
+    const void* pVtbl;                               // +0x00  0x00000001411E9A40
+};
+
+struct Object_1411EA4D0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411EA4D0
+};
+
 struct Object_1411EACD0
 {
     const void* pVtbl;                               // +0x00  0x00000001411EACD0
@@ -26875,14 +27462,99 @@ struct Object_1411EB760
     const void* pVtbl;                               // +0x00  0x00000001411EB760
 };
 
+struct Object_1411EBDF0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411EBDF0
+};
+
 struct Object_1411EC900
 {
     const void* pVtbl;                               // +0x00  0x00000001411EC900
 };
 
+struct Object_1411ED2A0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411ED2A0
+};
+
+struct Object_1411EDA40
+{
+    const void* pVtbl;                               // +0x00  0x00000001411EDA40
+};
+
+struct Object_1411EE020
+{
+    const void* pVtbl;                               // +0x00  0x00000001411EE020
+};
+
+struct Object_1411EE990
+{
+    const void* pVtbl;                               // +0x00  0x00000001411EE990
+};
+
+struct Object_1411EFAD0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411EFAD0
+};
+
+struct Object_1411F0630
+{
+    const void* pVtbl;                               // +0x00  0x00000001411F0630
+};
+
+struct Object_1411F1230
+{
+    const void* pVtbl;                               // +0x00  0x00000001411F1230
+};
+
+struct Object_1411F3AE0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411F3AE0
+};
+
+struct Object_1411F47B0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411F47B0
+};
+
+struct Object_1411F53C0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411F53C0
+};
+
+struct Object_1411F5E40
+{
+    const void* pVtbl;                               // +0x00  0x00000001411F5E40
+};
+
 struct Object_1411F6960
 {
     const void* pVtbl;                               // +0x00  0x00000001411F6960
+};
+
+struct Object_1411FA0D0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411FA0D0
+};
+
+struct Object_1411FA680
+{
+    const void* pVtbl;                               // +0x00  0x00000001411FA680
+};
+
+struct Object_1411FAC10
+{
+    const void* pVtbl;                               // +0x00  0x00000001411FAC10
+};
+
+struct Object_1411FB1C0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411FB1C0
+};
+
+struct Object_1411FB600
+{
+    const void* pVtbl;                               // +0x00  0x00000001411FB600
 };
 
 struct Object_1411FBA80
@@ -26895,14 +27567,124 @@ struct Object_1411FC3D0
     const void* pVtbl;                               // +0x00  0x00000001411FC3D0
 };
 
+struct Object_1411FCE80
+{
+    const void* pVtbl;                               // +0x00  0x00000001411FCE80
+};
+
 struct Object_1411FD760
 {
     const void* pVtbl;                               // +0x00  0x00000001411FD760
 };
 
+struct Object_1411FFFD0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411FFFD0
+};
+
+struct Object_141200750
+{
+    const void* pVtbl;                               // +0x00  0x0000000141200750
+};
+
+struct Object_141201040
+{
+    const void* pVtbl;                               // +0x00  0x0000000141201040
+};
+
+struct Object_141201840
+{
+    const void* pVtbl;                               // +0x00  0x0000000141201840
+};
+
+struct Object_141201E10
+{
+    const void* pVtbl;                               // +0x00  0x0000000141201E10
+};
+
 struct Object_14120EA30
 {
     const void* pVtbl;                               // +0x00  0x000000014120EA30
+};
+
+struct Object_14120F1D0
+{
+    const void* pVtbl;                               // +0x00  0x000000014120F1D0
+};
+
+struct Object_14120F760
+{
+    const void* pVtbl;                               // +0x00  0x000000014120F760
+};
+
+struct Object_1412114C0
+{
+    const void* pVtbl;                               // +0x00  0x00000001412114C0
+};
+
+struct Object_141211AA0
+{
+    const void* pVtbl;                               // +0x00  0x0000000141211AA0
+};
+
+struct Object_1412122E0
+{
+    const void* pVtbl;                               // +0x00  0x00000001412122E0
+};
+
+struct Object_141212CA0
+{
+    const void* pVtbl;                               // +0x00  0x0000000141212CA0
+};
+
+struct Object_141213220
+{
+    const void* pVtbl;                               // +0x00  0x0000000141213220
+};
+
+struct Object_141213FF0
+{
+    const void* pVtbl;                               // +0x00  0x0000000141213FF0
+};
+
+struct Object_141214500
+{
+    const void* pVtbl;                               // +0x00  0x0000000141214500
+};
+
+struct Object_1412155E0
+{
+    const void* pVtbl;                               // +0x00  0x00000001412155E0
+};
+
+struct Object_141215D60
+{
+    const void* pVtbl;                               // +0x00  0x0000000141215D60
+};
+
+struct Object_1412161A0
+{
+    const void* pVtbl;                               // +0x00  0x00000001412161A0
+};
+
+struct Object_1412175D0
+{
+    const void* pVtbl;                               // +0x00  0x00000001412175D0
+};
+
+struct Object_141217A10
+{
+    const void* pVtbl;                               // +0x00  0x0000000141217A10
+};
+
+struct Object_1412180C0
+{
+    const void* pVtbl;                               // +0x00  0x00000001412180C0
+};
+
+struct Object_141218500
+{
+    const void* pVtbl;                               // +0x00  0x0000000141218500
 };
 
 struct Object_141218C30
@@ -26915,10 +27697,25 @@ struct Object_141219570
     const void* pVtbl;                               // +0x00  0x0000000141219570
 };
 
+struct Object_14121A690
+{
+    const void* pVtbl;                               // +0x00  0x000000014121A690
+};
+
+struct Object_14121E640
+{
+    const void* pVtbl;                               // +0x00  0x000000014121E640
+};
+
 struct Object_14121ECE0
 {
     char _unk0x00[0x10];
     unsigned int nFlags;                             // +0x10  0x000000014121ECE0
+};
+
+struct Object_14121EE50
+{
+    const void* pVtbl;                               // +0x00  0x000000014121EE50
 };
 
 struct Object_14121FA30
@@ -26931,9 +27728,59 @@ struct Object_1412214A0
     const void* pVtbl;                               // +0x00  0x00000001412214A0
 };
 
+struct Object_141223E30
+{
+    const void* pVtbl;                               // +0x00  0x0000000141223E30
+};
+
 struct Object_141227A80
 {
     const void* pVtbl;                               // +0x00  0x0000000141227A80
+};
+
+struct Object_14122A130
+{
+    const void* pVtbl;                               // +0x00  0x000000014122A130
+};
+
+struct Object_14122A4E0
+{
+    const void* pVtbl;                               // +0x00  0x000000014122A4E0
+};
+
+struct Object_14122A890
+{
+    const void* pVtbl;                               // +0x00  0x000000014122A890
+};
+
+struct Object_14122C9F0
+{
+    const void* pVtbl;                               // +0x00  0x000000014122C9F0
+};
+
+struct Object_14122D3E0
+{
+    const void* pVtbl;                               // +0x00  0x000000014122D3E0
+};
+
+struct Object_14122D7E0
+{
+    const void* pVtbl;                               // +0x00  0x000000014122D7E0
+};
+
+struct Object_14122DFB0
+{
+    const void* pVtbl;                               // +0x00  0x000000014122DFB0
+};
+
+struct Object_141237FA0
+{
+    const void* pVtbl;                               // +0x00  0x0000000141237FA0
+};
+
+struct Object_14123D6A0
+{
+    const void* pVtbl;                               // +0x00  0x000000014123D6A0
 };
 
 struct Object_14123D900
@@ -26941,9 +27788,59 @@ struct Object_14123D900
     const void* pVtbl;                               // +0x00  0x000000014123D900
 };
 
+struct Object_14123DFB0
+{
+    const void* pVtbl;                               // +0x00  0x000000014123DFB0
+};
+
+struct Object_14123E900
+{
+    const void* pVtbl;                               // +0x00  0x000000014123E900
+};
+
+struct Object_14123F6C0
+{
+    const void* pVtbl;                               // +0x00  0x000000014123F6C0
+};
+
 struct Object_14123F910
 {
     const void* pVtbl;                               // +0x00  0x000000014123F910
+};
+
+struct Object_14123FC20
+{
+    const void* pVtbl;                               // +0x00  0x000000014123FC20
+};
+
+struct Object_1412408E0
+{
+    const void* pVtbl;                               // +0x00  0x00000001412408E0
+};
+
+struct Object_141241520
+{
+    const void* pVtbl;                               // +0x00  0x0000000141241520
+};
+
+struct Object_141241B40
+{
+    const void* pVtbl;                               // +0x00  0x0000000141241B40
+};
+
+struct Object_141242410
+{
+    const void* pVtbl;                               // +0x00  0x0000000141242410
+};
+
+struct Object_1412427C0
+{
+    const void* pVtbl;                               // +0x00  0x00000001412427C0
+};
+
+struct Object_141242B90
+{
+    const void* pVtbl;                               // +0x00  0x0000000141242B90
 };
 
 struct Object_141246830
@@ -26966,14 +27863,99 @@ struct Object_141247FA0
     const void* pVtbl;                               // +0x00  0x0000000141247FA0
 };
 
+struct Object_14124CE40
+{
+    const void* pVtbl;                               // +0x00  0x000000014124CE40
+};
+
+struct Object_14124FC00
+{
+    const void* pVtbl;                               // +0x00  0x000000014124FC00
+};
+
+struct Object_141250CE0
+{
+    const void* pVtbl;                               // +0x00  0x0000000141250CE0
+};
+
+struct Object_141251270
+{
+    const void* pVtbl;                               // +0x00  0x0000000141251270
+};
+
+struct Object_1412516E0
+{
+    const void* pVtbl;                               // +0x00  0x00000001412516E0
+};
+
+struct Object_141253CD0
+{
+    const void* pVtbl;                               // +0x00  0x0000000141253CD0
+};
+
+struct Object_141254220
+{
+    const void* pVtbl;                               // +0x00  0x0000000141254220
+};
+
 struct Object_141256C40
 {
     const void* pVtbl;                               // +0x00  0x0000000141256C40
 };
 
+struct Object_141257420
+{
+    const void* pVtbl;                               // +0x00  0x0000000141257420
+};
+
+struct Object_141258C80
+{
+    const void* pVtbl;                               // +0x00  0x0000000141258C80
+};
+
+struct Object_1412597B0
+{
+    const void* pVtbl;                               // +0x00  0x00000001412597B0
+};
+
+struct Object_141259C20
+{
+    const void* pVtbl;                               // +0x00  0x0000000141259C20
+};
+
+struct Object_14125A7B0
+{
+    const void* pVtbl;                               // +0x00  0x000000014125A7B0
+};
+
+struct Object_14125ADD0
+{
+    const void* pVtbl;                               // +0x00  0x000000014125ADD0
+};
+
+struct Object_14125B420
+{
+    const void* pVtbl;                               // +0x00  0x000000014125B420
+};
+
+struct Object_14125BB30
+{
+    const void* pVtbl;                               // +0x00  0x000000014125BB30
+};
+
+struct Object_14125C0C0
+{
+    const void* pVtbl;                               // +0x00  0x000000014125C0C0
+};
+
 struct Object_14125F850
 {
     const void* pVtbl;                               // +0x00  0x000000014125F850
+};
+
+struct Object_14125FC00
+{
+    const void* pVtbl;                               // +0x00  0x000000014125FC00
 };
 
 struct Object_1412600B0
@@ -26984,6 +27966,21 @@ struct Object_1412600B0
 struct Object_141260300
 {
     const void* pVtbl;                               // +0x00  0x0000000141260300
+};
+
+struct Object_141260570
+{
+    const void* pVtbl;                               // +0x00  0x0000000141260570
+};
+
+struct Object_141260970
+{
+    const void* pVtbl;                               // +0x00  0x0000000141260970
+};
+
+struct Object_141261200
+{
+    const void* pVtbl;                               // +0x00  0x0000000141261200
 };
 
 struct Object_14126A8D0
@@ -28970,6 +29967,17 @@ struct Owner_140B46850
     void* pContext;                                  // +0x28  0x0000000140B46850
 };
 
+struct Table_140B49350
+{
+    char _unk0x00[0x30];                           // size only, from 0x0000000140B49350
+};
+
+struct Owner_140B49350
+{
+    char _unk0x00[0x18];
+    Table_140B49350 aTables[1];                      // +0x18  0x0000000140B49350
+};
+
 struct Owner_140B4D300
 {
     char _unk0x00[0xD0];
@@ -30620,6 +31628,22 @@ struct Pool_1405EDB20
     unsigned int nFree;                              // +0x60  0x00000001405EDB20
 };
 
+struct SlotArray_140C897C0
+{
+    char _unk0x00[0x10];                           // size only, from 0x0000000140C897C0
+};
+
+struct Pool_140C897C0
+{
+    char _unk0x00[0x8];
+    SlotArray_140C897C0 slots;                       // +0x08  0x0000000140C897C0
+    char _unk0x18[0x348];
+    unsigned long long nUnknown360;                  // +0x360  0x0000000140C897C0
+    unsigned long long nUnknown368;                  // +0x368  0x0000000140C897C0
+    _RTL_SRWLOCK lock;                               // +0x370  0x0000000140C897C0
+    bool bUnknown378;                                // +0x378  0x0000000140C897C0
+};
+
 struct Pool_140C8BFB0
 {
     char _unk0x00[0x8];
@@ -30891,6 +31915,12 @@ struct RangeCallable_14136D9F0
     void** pVtbl;                                    // +0x00  0x000000014136D9F0
     const void* pData;                               // +0x08  0x000000014136D9F0
     unsigned long long nSize;                        // +0x10  0x000000014136D9F0
+};
+
+struct Range_0000000140A302B0
+{
+    char _unk0x00[0x8];
+    unsigned int nStart;                             // +0x08  0x0000000140A302B0
 };
 
 struct Range_0000000140B29550
@@ -31873,6 +32903,15 @@ struct RefCounted_140C6FF00
 struct RefPtr141508860
 {
     RefCounted141508860* pObject;                    // +0x00  0x0000000141508860
+};
+
+struct RefString_1400363A0
+{
+    long nRefs;                                      // +0x00  0x00000001400363A0
+    char _unk0x04[0x4];
+    unsigned long long nLength;                      // +0x08  0x00000001400363A0
+    unsigned long long nCapacity;                    // +0x10  0x00000001400363A0
+    char aText[1];                                   // +0x18  0x00000001400363A0
 };
 
 struct Ref_000000014063F490
@@ -33608,6 +34647,15 @@ struct Slot_0000000140A0D7E0
     int nCount;                                      // +0x04  0x0000000140A0D7E0
 };
 
+struct Slot_1401910A0
+{
+    int nId;                                         // +0x00  0x00000001401910A0
+    int nCount;                                      // +0x04  0x00000001401910A0
+    int nTotal;                                      // +0x08  0x00000001401910A0
+    char _unk0x0C[0x4];
+    Buffer_1401910A0 tBuffer;                        // +0x10  0x00000001401910A0
+};
+
 struct Slot_14058F320
 {
     char _unk0x00[0x20];
@@ -33670,6 +34718,12 @@ struct Slot_140C885B0
 {
     char _unk0x00[0x30];
     int nState;                                      // +0x30  0x0000000140C885B0
+};
+
+struct Slot_140C897C0
+{
+    char _unk0x00[0x60];
+    int nState;                                      // +0x60  0x0000000140C897C0
 };
 
 struct Slot_140DD3360
@@ -35345,6 +36399,16 @@ struct Table140B8C3A0
     char _unk0x00[0x28];
     void* apUnused28[9];                             // +0x28  0x0000000140B8C430
     // overlapping member at 0x60: Handler_140B8C3D0 pHandler; (from 0x0000000140B8C3D0)
+};
+
+struct Table_0000000140A302B0
+{
+    char _unk0x00[0x138];
+    unsigned long long nDirtyMask;                   // +0x138  0x0000000140A302B0
+    char _unk0x140[0x20];
+    Group_0000000140A302B0* pGroups;                 // +0x160  0x0000000140A302B0
+    char _unk0x168[0x8];
+    void** pSlots;                                   // +0x170  0x0000000140A302B0
 };
 
 struct Table_0000000140B2FF70

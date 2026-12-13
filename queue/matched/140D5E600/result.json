@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D5E600",
+ "target": "sub_0000000140D5E600",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec3_0000000140D5E3A0::Vec3_0000000140D5E3A0"
+ ],
+ "functions_verified": [
+  "0x0000000140D5E600"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x4a",
+   "callee": "0x0000000140D7F250",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2e2693e6fc86b19d5ad9ca68face03e2ee8899759355ba6476f255f761cc2286",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:35:29",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:44:36"
+}

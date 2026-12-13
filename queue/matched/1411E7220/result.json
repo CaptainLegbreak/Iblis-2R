@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411E7220",
+ "target": "sub_00000001411E7220",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1411E7220::Object_1411E7220, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001411E7220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f385111531bf5826128c3a75a63a6238856d61b2153b5b46c27e57114cc07293",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:24:43",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 16:16:28",
+   "released": "2026-12-13 16:20:50",
+   "reason": "Protobuf-style message New() (twin of 1411E8890): plain struct always stores vtable last, 112 vs 110 B; needs the real polymorphic class.",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_00000001411E7220: ours is 112 bytes, the original is 110",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:44:36"
+}

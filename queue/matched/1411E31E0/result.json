@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411E31E0",
+ "target": "sub_00000001411E31E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1411E31E0::Object_1411E31E0, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001411E31E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2bf9d2eefca52d112fc619abc71db9ae6884fded9b839cd2ba92f4ea71f8c61f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:30:47",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 13:57:21",
+   "released": "2026-12-13 13:59:40",
+   "reason": "Alloc-and-construct null-return family member: the original returns null through the shared zero (xor ecx,ecx; mov eax,ecx). Passed over on the coordinator's instruction until the user decides on this family; otherwise a default-allocator factory with zeroed fields (generator /root/scripts/gen_factory30_v2.py in lane 9).",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "sub_00000001411E31E0: ours is 112 bytes, the original is 110",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:44:36"
+}

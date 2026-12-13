@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141223E30",
+ "target": "sub_0000000141223E30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_141223E30::Object_141223E30, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000141223E30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ee4b6c5b5202dbb9198aeff90cedc03eba4a06177203d20d9f90c6f358b77886",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:35:22",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 11:15:15",
+   "released": "2026-12-13 11:26:48",
+   "reason": "alloc null-return family: the original returns null through xor ecx,ecx; mov eax,ecx, ours is 4 bytes shorter there; body otherwise as best.cpp; set aside for the matcher-side answer",
+   "compiles": 2,
+   "distance": 1004,
+   "last_problem": "sub_0000000141223E30: ours is 107 bytes, the original is 111",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:44:36"
+}
