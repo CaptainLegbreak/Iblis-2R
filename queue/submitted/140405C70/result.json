@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140405C70",
+ "target": "sub_0000000140405C70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TaggedSlot140405C70::Get"
+ ],
+ "functions_verified": [
+  "0x0000000140405C70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "9f6c8a154f7b23b95c8d23044eeae683a41d79c2b67ea2ad5d47fd36acbac46c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:54:15",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": []
+}
