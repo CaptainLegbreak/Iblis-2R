@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FD3230",
+ "target": "sub_0000000140FD3230",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value_140FD2EE0::Value_140FD2EE0"
+ ],
+ "functions_verified": [
+  "0x0000000140FD3230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ba197fded5785022b6896f747c37ed47257d2680928862fd9d258006790c1ebb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:02:19",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
