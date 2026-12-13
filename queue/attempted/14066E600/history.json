@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:06:23",
+  "released": "2026-12-13 07:09:09",
+  "reason": "body matches instruction for instruction except the prolog: the original saves rbx to its home slot then pushes rdi up front; this compiler pushes rbx and sinks the rdi home save past the global load (tried guard/early-return forms and member re-reads)",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "sub_000000014066E600+0xd: g_0000000141EF6910 is marked 0x141ef6910 but the original uses 0xcbaf06fd"
+ }
+]
