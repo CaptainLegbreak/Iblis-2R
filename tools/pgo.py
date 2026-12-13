@@ -74,6 +74,41 @@ def _mov_load(dst, base):
     return bytes([rex, 0x8B, ((d & 7) << 3) | (b & 7)])
 
 
+def _reallocate(insns, k, j, X, B, base, rel, obj, replaced, shift, notes, start):
+    """With the index gone, LTCG gives its register to the rest of the guard read: where our slot load went to another
+    register B, the original loads the slot into X (the index's register) and puts the TLS offset in B:
+        ours  mov A32, SECREL ; mov B, [base+X*8] ; mov eax, [A+B]
+        LTCG  mov B32, SECREL ; mov X, [base]     ; mov eax, [B+X]"""
+    if B == X or j + 1 >= len(insns):
+        return
+    use = insns[j + 1]
+    sec = [n for n in insns[k + 1:j] if any(rel.get(o, (0, ''))[1] == 'SECREL' for o in range(n.address, n.address + n.size))]
+    if len(sec) != 1 or sec[0].mnemonic != 'mov' or sec[0].operands[0].type != x86.X86_OP_REG \
+            or sec[0].operands[0].reg not in R32TO64:
+        return
+    a_ins = sec[0]
+    A = R32TO64[a_ins.operands[0].reg]
+    if use.mnemonic != 'mov' or len(use.operands) != 2 or use.operands[1].type != x86.X86_OP_MEM:
+        return
+    m = use.operands[1].mem
+    if {m.base, m.index} != {A, B} or m.scale != 1 or m.disp != 0 or use.operands[0].reg not in R32TO64:
+        return
+    nb, nx, d = REG64[B], REG64[X], REG64[R32TO64[use.operands[0].reg]]
+    if nb & 7 == 5 or nx == 4:
+        return
+    old_imm = next(o for o in range(a_ins.address, a_ins.address + a_ins.size) if o in rel) - a_ins.address
+    mov_imm = (b'\x41' if nb >= 8 else b'') + bytes([0xB8 + (nb & 7)]) + bytes(a_ins.bytes[-4:])
+    replaced[a_ins.address] = mov_imm
+    shift[a_ins.address] = (len(mov_imm) - 4) - old_imm
+    lo = _mov_load(X, base)
+    if lo is None:
+        return
+    replaced[insns[j].address] = lo
+    rex = 0x40 | (0x04 if d >= 8 else 0) | (0x02 if nx >= 8 else 0) | (0x01 if nb >= 8 else 0)
+    replaced[use.address] = (bytes([rex]) if rex != 0x40 else b'') + bytes([0x8B, ((d & 7) << 3) | 4, ((nx & 7) << 3) | (nb & 7)])
+    notes.append('gave the index register to the guard read at +%#x' % (a_ins.address - start))
+
+
 def _epilogue(insns, k, relocs_in):
     """The instructions from insns[k] when they are only an epilogue (add rsp / pop, then ret), else None."""
     out = []
@@ -122,7 +157,7 @@ def normalise(obj, fsym):
         return obj.symbols[r[0][0]]['name'] if r and r[0][0] in obj.symbols else None
 
     notes = []
-    removed, replaced = set(), {}
+    removed, replaced, shift = set(), {}, {}
     # 1. the _tls_index read folded to 0
     for k, ins in enumerate(insns):
         if ins.mnemonic != 'mov' or sym_name(ins) != '_tls_index' or len(ins.operands) != 2 \
@@ -141,6 +176,7 @@ def normalise(obj, fsym):
                 removed.add(ins.address)
                 replaced[n.address] = b
                 notes.append('folded _tls_index to 0 at +%#x' % (ins.address - start))
+                _reallocate(insns, k, j, r64, ops[0].reg, ops[1].mem.base, rel, obj, replaced, shift, notes, start)
                 break
             regs_r, regs_w = n.regs_access()
             if r64 in regs_r or r64 in regs_w or ins.operands[0].reg in regs_r or ins.operands[0].reg in regs_w:
@@ -253,7 +289,7 @@ def normalise(obj, fsym):
         if a in removed:
             nxt = [b for b in order if not isinstance(b, tuple) and b > a]
             return pos[nxt[0]] if nxt else new_end
-        return pos[a] + (off - a)
+        return pos[a] + (off - a) + shift.get(a, 0)
 
     out = bytearray(data[:start])
     for a in order:
