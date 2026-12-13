@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AC2030",
+ "target": "sub_0000000140AC2030",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnicodeString::length, UnicodeString::getArrayStart"
+ ],
+ "functions_verified": [
+  "0x0000000140AC2030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "b188778c659813e439ea9609f2aea3a21bf85c3b8a8565de4fbb4201cb27cd83",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 08:01:11",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": []
+}
