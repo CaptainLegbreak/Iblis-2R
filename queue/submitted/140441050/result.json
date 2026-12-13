@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140441050",
+ "target": "sub_0000000140441050",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140441050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e657bdc63ba8baedd95928bb4eb9aac1eacf5c4fe3793e0a8f6b341bb58a0f4f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:37:18",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:06:32",
+   "released": "2026-12-13 23:09:51",
+   "reason": "Capture copy matches but the double store is scheduled after the derived vtable store",
+   "compiles": 17,
+   "distance": 11,
+   "last_problem": "sub_0000000140441050: ours ends after 50 bytes, but the original continues (next byte ec)",
+   "best": true
+  }
+ ]
+}

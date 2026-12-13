@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140044B70",
+ "target": "sub_0000000140044B70",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140044B70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "31eea3f23b0cb0054e6309009e9bd9a660fb254b5f26f693c8bf2ff0307edac9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:37:16",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-12 23:11:42",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "import names clash with ones accepted earlier in this run: InitializeCriticalSection=0x00000001415DC548 (slot is InitializeSRWLock)",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
