@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 11:40:49",
+  "released": "2026-12-13 11:42:01",
+  "reason": "anti-tamper filler, not compiled code",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_000000014138C3A0: ours ends after 3 bytes, but the original continues (next byte 20)"
+ }
+]
