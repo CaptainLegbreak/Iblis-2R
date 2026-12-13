@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 10:14:25",
+  "released": "2026-12-13 10:26:22",
+  "reason": "register choice: global in r10 not rcx (6 B); see NOTES.md",
+  "compiles": 9,
+  "distance": null,
+  "last_problem": "sub_0000000140C288B0+0x5b: sub_0000000140C29110 is marked 0x140c29110 but the original uses 0xf1044c0f"
+ }
+]
