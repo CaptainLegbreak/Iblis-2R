@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 11:18:27",
+  "released": "2026-12-13 11:22:22",
+  "reason": "body identical instruction for instruction; only diff is jump size: the assert's dropped szMessage lea rdx (7 B x3) pushes the pQuestFlags assert past short-jump range (je rel32 vs rel8 at +0xa8, 322 vs 318 B after dropped-arg removal). Needs the matcher to allow branch relaxation from dropped args",
+  "compiles": 5,
+  "distance": 1025,
+  "last_problem": "sub_000000014040FA10: ours is 343 bytes, the original is 318",
+  "best": true
+ }
+]
