@@ -8,5 +8,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\141383AE0\\candidate.cpp(52): error C2039: 'pObject': is not a member of 'Callable_0000000141383AE0'"
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 16:23:26",
+  "released": "2026-12-13 16:25:52",
+  "reason": "Not reworked: weak-lock clone of the 141383BF0 kind; that one's only difference is which of rdx/r8/r9 holds the destination and the rep pointer, and five source variants did not move it (see queue/attempted/141383BF0). Released to work the cleared null-return family.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000141383AE0: ours ends after 3 bytes, but the original continues (next byte 61)"
  }
 ]
