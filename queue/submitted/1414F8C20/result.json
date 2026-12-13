@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414F8C20",
+ "target": "sub_00000001414F8C20_Timer::GetAverage",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MinCount, SumDurations"
+ ],
+ "functions_verified": [
+  "0x00000001414F8C20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "36eb13ed6030f6bdaf0034034cf87ddfa34132166cb29dbddcf15603cca34df2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:29:41",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 4,
+ "history": []
+}
