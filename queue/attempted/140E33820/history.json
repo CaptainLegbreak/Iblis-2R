@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:57:33",
+  "released": "2026-12-13 16:14:57",
+  "reason": "Reset of a buffer reader. Best is 4 bytes over: the eight weights of 1 at +0x20 as an NSDMI struct assigned from a value-initialised temporary give the original's two movups from the 16-byte constant, but ours hoists them above the scalar stores and adds a movdqa copy. A placement-new settings struct and plain stores give eight dword stores.",
+  "compiles": 8,
+  "distance": 1004,
+  "last_problem": "sub_0000000140E33820: ours is 114 bytes, the original is 110",
+  "best": true
+ }
+]
