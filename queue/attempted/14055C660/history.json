@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 16:38:53",
+  "released": "2026-12-13 16:42:11",
+  "reason": "Checked handle lookup family (6 twins: 14055C0F0, 14055C660, 1405641E0, 140556610, 14054D500, 14054CA70; differ only in table getter and record stride). Logic right (page (h>>8)&0xFFF bounds-checked against the page vector at +8/+0x10, slot (u8)h, 0xFFFFF = free, record = pRecords(+0x38)[entry]) but 104 vs 111 B: retail keeps the page index in rdx (ours r8), keeps the slot byte offset in rdx (lea rdx,[rax*4]) and re-reads the entry for the index; MSVC CSEs our two reads. Tried plain, inline FindEntry helper, volatile entry (volatile gets the reread but not the registers). Unchecked siblings are 140904140/1409055A0 (registry ppPages[...][...]).",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_000000014055C660: ours is 104 bytes, the original is 111",
+  "best": true
+ }
+]
