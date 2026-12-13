@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141342F90",
+ "target": "Subscription_141342F90::~Subscription_141342F90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_141342F90::~Function_141342F90, SharedPtr_141342F90::~SharedPtr_141342F90"
+ ],
+ "functions_verified": [
+  "0x0000000141342F90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e3dbf0d6be50d68599d1a2cfa2db5f99f6aa52e4cbde609553f3d281b7a4bc0b",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-13 13:52:53",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": []
+}
