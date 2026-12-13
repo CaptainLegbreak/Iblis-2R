@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140ABEC90",
+ "target": "sub_0000000140ABEC90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TextLength"
+ ],
+ "functions_verified": [
+  "0x0000000140ABEC90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "946fcbacb4757777ab15f2d61ae28aa7df55c180adbc8a32fabb54e9054adf21",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:36:53",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
