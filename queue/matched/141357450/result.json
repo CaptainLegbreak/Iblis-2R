@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141357450",
+ "target": "StringBuf_141357450::pbackfail",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringBuf_141357450::gptr, StringBuf_141357450::eback, StringBuf_141357450::gbump"
+ ],
+ "functions_verified": [
+  "0x0000000141357450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "47b80b848a44c6c01b16ad8a5febbfd3643b188e4a86a13c540222be245ce9bc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:33:55",
+ "contributor": "claude",
+ "chat": "2r-hhbb",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:56:25"
+}

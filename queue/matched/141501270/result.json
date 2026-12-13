@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141501270",
+ "target": "Guarded::Find",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141501270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "ade4e25a3c3e4bf347a173a040b4f133a1f14d04c3940035f7078b2be3caef3a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:22:07",
+ "contributor": "claude",
+ "chat": "2r-hhbb",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:56:25"
+}

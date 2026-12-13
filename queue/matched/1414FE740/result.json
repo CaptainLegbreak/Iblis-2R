@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414FE740",
+ "target": "sub_00000001414FE740_Object::GetDuration",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_00000001414FE740_Seconds::count, sub_00000001414FE740_Microseconds::sub_00000001414FE740_Microseconds, ToMicroseconds"
+ ],
+ "functions_verified": [
+  "0x00000001414FE740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "caa922125d0fe826290f3f5a11b53f8dd3099abce1232dbad35381435e4b8f1c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 21:48:49",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:56:25"
+}

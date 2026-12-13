@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414ECC70",
+ "target": "sub_00000001414ECC70",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001414ECC70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {
+  "EnterCriticalSection": "0x00000001415DC898",
+  "LeaveCriticalSection": "0x00000001415DC818"
+ },
+ "source_sha256": "84c4566947398514b31ba643703c5900db799e1f5fd7d99f117a8d052ec0e144",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:35:42",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:26:12",
+   "released": "2026-12-12 22:29:26",
+   "reason": "EQUAL with EnterCriticalSection/LeaveCriticalSection, but slots 0x1415DC818/0x1415DC898 are unnamed and the names unconfirmed; candidate kept for when they are (see NOTES)",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:56:25"
+}

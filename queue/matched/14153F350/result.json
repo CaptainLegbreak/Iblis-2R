@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014153F350",
+ "target": "sub_000000014153F350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindSlot"
+ ],
+ "functions_verified": [
+  "0x000000014153F350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "07223c70a15709e93f2f055e7013b82d07c9e73773fc5746fb6aa47e8094974f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:20:25",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:56:25"
+}

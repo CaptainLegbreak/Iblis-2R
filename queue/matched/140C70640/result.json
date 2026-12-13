@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C70640",
+ "target": "sub_0000000140C70640",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OwnedPtr_0000000140C70640::~OwnedPtr_0000000140C70640, OwnedPtr_0000000140C70640::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140C70640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "31a824af3a00bcc8f35a2c09b5c0e52ffe5dd6d9f8d138ed2cdc7d8aa5f334d4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:33:52",
+ "contributor": "claude",
+ "chat": "2r-y25v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:56:25"
+}

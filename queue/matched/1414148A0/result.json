@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414148A0",
+ "target": "sub_00000001414148A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x00000001414148A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "3089416568313d6051d78f3648e2dda6d72e69cbbd92cefbc527ca58d90f3449",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:27:47",
+ "contributor": "claude",
+ "chat": "2r-ri6x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:56:25"
+}

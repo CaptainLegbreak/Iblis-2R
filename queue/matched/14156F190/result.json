@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014156F190",
+ "target": "__scrt_set_unhandled_exception_filter",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014156F190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {
+  "SetUnhandledExceptionFilter": "0x00000001415DC668"
+ },
+ "source_sha256": "27f5205f63323dc41f30a19fc0e6203c81c9b5244ae387719c526e05e171f01d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 06:33:24",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:22:42",
+   "released": "2026-12-12 06:22:49",
+   "reason": "Microsoft runtime range (0x14154xxxx-0x1415Axxxx), library code library_identity missed; not a game target",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014156F190: ours ends after 3 bytes, but the original continues (next byte 09)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:56:25"
+}

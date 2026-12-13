@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141460430",
+ "target": "HashFunction_141460430::GetName",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_141460430::String_141460430"
+ ],
+ "functions_verified": [
+  "0x0000000141460430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "ee4b44978b3c7e9e96958bdb9aba9b6d35fd9d0beb4a2f1267c99bd6216750bb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:36:11",
+ "contributor": "claude",
+ "chat": "2r-ri6x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:56:25"
+}

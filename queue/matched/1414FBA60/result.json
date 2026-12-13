@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414FBA60",
+ "target": "D2Object1414FBA60Strc::Get",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001414FBA60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "4be856be678d5525680701fa4e1dcdc556e14464bf4c522f1ef9f50feb47d1fb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 06:50:21",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:56:25"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014156E94C",
+ "target": "__dyn_tls_on_demand_init",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014156E94C"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "38772ee9f2d004e80d14c6932a415fcba84b89f7e8fdb7d4a1376303bfbcdd49",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 06:22:53",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:56:25"
+}
