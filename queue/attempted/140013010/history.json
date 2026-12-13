@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:37:50",
+  "released": "2026-12-13 00:38:44",
+  "reason": "looks compiled by another compiler: its constant sits in a .rodata section (MSVC never makes one), it zeroes with pxor and unrolls the 8 stores with lea rdx*3; MSVC gives xorps and a loop",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140013010: ours ends after 62 bytes, but the original continues (next byte 91)"
+ }
+]
