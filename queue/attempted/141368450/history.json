@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 13:29:01",
+  "released": "2026-12-13 13:29:23",
+  "reason": "Arxan-obfuscated: junk instructions (jns/js into the middle, a call to 0x14137E831) between the prologue and a real tail that calls 0x14005CDA0(pOut, src+0x30, src+0x38). Not source-matchable; candidate has the tail only.",
+  "compiles": 1,
+  "distance": 1073,
+  "last_problem": "sub_0000000141368450: ours is 34 bytes, the original is 107",
+  "best": true
+ }
+]
