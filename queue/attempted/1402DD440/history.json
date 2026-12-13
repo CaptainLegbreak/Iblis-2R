@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 09:29:18",
+  "released": "2026-12-13 09:33:20",
+  "reason": "register choice only: size and flow match with a MISSILE_GetData inline (see NOTES.md); original keeps the level in eax and the skill in eax/r10d, ours r8d/r9d",
+  "compiles": 16,
+  "distance": null,
+  "last_problem": "sub_00000001402DD440+0x53: g_000000014163DB10 is marked 0x14163db10 but the original uses 0x100325fe4"
+ }
+]
