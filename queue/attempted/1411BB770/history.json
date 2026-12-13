@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 14:01:50",
+  "released": "2026-12-13 14:02:38",
+  "reason": "needs a dropped-args entry: the original never sets ecx before calling 0x1411C27D0 (arg 1, the field number, was dropped by LTCG), so our mov ecx,1 adds 5 bytes. The register choice and tail call also differ (the original keeps the target in rdx and makes a plain call), so it may not match even with the entry. Otherwise protobuf SerializeWithCachedSizesToArray for a repeated sub-message plus unknown fields.",
+  "compiles": 2,
+  "distance": 1017,
+  "last_problem": "sub_00000001411BB770: ours is 132 bytes, the original is 115",
+  "best": true
+ }
+]
