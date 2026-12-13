@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 11:34:34",
+  "released": "2026-12-13 11:37:05",
+  "reason": "setup packet handler (globals 141D68268/141EDAE44, settings +0x5C mode map 1-3 else 0, +0x60 level, +0x64 = 0, then 14009AE40 and ready flag): the original reads mode, value and dword before the first store and keeps mode in edx, packet in r8, dword in r9d; reading them into locals gets the order but uses r8d/r9/r10d (121 vs 117)",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_00000001400F9F20: ours is 121 bytes, the original is 117",
+  "best": true
+ }
+]
