@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:29:44",
+  "released": "2026-12-13 07:34:06",
+  "reason": "the callee's third argument register is never set in the original (an argument dropped at link time, not in the dropped-argument list yet)",
+  "compiles": 3,
+  "distance": 1017,
+  "last_problem": "sub_000000014052A860: ours is 112 bytes, the original is 95",
+  "best": true
+ }
+]
