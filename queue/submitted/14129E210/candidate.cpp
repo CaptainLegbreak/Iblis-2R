@@ -33,7 +33,8 @@ struct Object_14129E210
     unsigned long long n10;   // 0x10
     unsigned long long n18;   // 0x18
     unsigned long long n20;   // 0x20
-    unsigned long long n28;   // 0x28
+    unsigned char n28[8];   // 0x28
+
     Object_14129E210()
     {
         pVtbl = g_00000001417EFF78;
@@ -41,13 +42,14 @@ struct Object_14129E210
         n10 = 0;
         n18 = 0;
         n20 = 0;
-        n28 = 0;
+        for (int i = 0; i < 8; ++i)
+            n28[i] = 0;
     }
 };
 
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
-// Member of the alloc-and-construct null-return family: placement new on the default allocator.
+// Allocates the object on the default allocator and constructs it in place; null when the allocation fails.
 // 0x000000014129E210
 Object_14129E210* sub_000000014129E210()
 {
