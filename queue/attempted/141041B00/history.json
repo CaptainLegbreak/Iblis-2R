@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l5k9",
+  "contributor": "claude-cloud5",
+  "claimed": "2026-12-13 14:05:36",
+  "released": "2026-12-13 16:14:56",
+  "reason": "6 bytes off in the clear loop: the original keeps the index in edx and the table pointer in rax, ours swaps them; four variants tried, see NOTES.md",
+  "compiles": 6,
+  "distance": 6,
+  "last_problem": "sub_0000000141041B00: 6 byte(s) differ, first at +0x4a: ours c0 0f 1f 44 00 00 48 8b / original d0 0f 1f 44 00 00 48 8b",
+  "best": true
+ }
+]
