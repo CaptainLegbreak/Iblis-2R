@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:35:57",
+  "released": "2026-12-13 07:40:15",
+  "reason": "list search by class and id: original's loop is rotated (jmp to the bottom test, aligned body) and 3 bytes longer; for/while/do-while/next-pointer/continue forms all give the unrotated loop",
+  "compiles": 8,
+  "distance": 1002,
+  "last_problem": "sub_000000014028FAC0: ours is 100 bytes, the original is 96",
+  "best": true
+ }
+]
