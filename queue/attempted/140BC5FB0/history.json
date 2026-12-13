@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 09:59:06",
+  "released": "2026-12-13 10:08:13",
+  "reason": "lowercase compare right; our loop folds the two pointers into one, the original steps both; 93 vs 103",
+  "compiles": 6,
+  "distance": 1010,
+  "last_problem": "sub_0000000140BC5FB0: ours is 71 bytes, the original is 103",
+  "best": true
+ }
+]
