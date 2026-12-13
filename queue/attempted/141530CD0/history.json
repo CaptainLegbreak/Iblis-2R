@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-gg31",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:31:30",
+  "released": "2026-12-13 00:34:14",
+  "reason": "scheduling: this copy and allocator install order differ from the standard template",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "sub_0000000141530CD0+0x9: g_0000000141821D68 is marked 0x141821d68 but the original uses 0xc9589a25"
+ }
+]
