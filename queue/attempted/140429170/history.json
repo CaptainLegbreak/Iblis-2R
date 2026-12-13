@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 12:04:05",
+  "released": "2026-12-13 12:20:12",
+  "reason": "Logic complete in work/140429170/candidate.cpp (goto UpdatePlayers keeps the three nState stores apart). Left: block layout puts the shared player-update tail after the NPC 25 block, retail after NPC 20 (looks like PGO placement); GUID in r8d vs retail r9d; nQuest loaded after vs before the flag null test.",
+  "compiles": 12,
+  "distance": 1009,
+  "last_problem": "sub_0000000140429170: ours is 414 bytes, the original is 405",
+  "best": true
+ }
+]
