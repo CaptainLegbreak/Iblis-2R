@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:24:54",
+  "released": "2026-12-13 23:29:04",
+  "reason": "allocator New() of a message: null path is 'xor ecx,ecx; mov eax,ecx' and the member zeros come from a late 'xor ecx' after the vtable store with the object kept in rax. Tried init-list zeros, body assignments, a throw() placement new (null check by the compiler), an explicit nullptr result variable (hoists one zero reg above the test) and memset (merges into xmm). Same family as 141183F10/141181710/14127FA70/14141D410/141181E50; 14141D410 shows memset(has_bits) gets its own edx zero.",
+  "compiles": 14,
+  "distance": 1001,
+  "last_problem": "sub_0000000141183F10: ours is 104 bytes, the original is 102",
+  "best": true
+ }
+]
