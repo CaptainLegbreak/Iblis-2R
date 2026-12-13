@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 07:59:13",
+  "released": "2026-12-13 07:59:30",
+  "reason": "twin of 0x00000001405A0740 re-addressed, not equal: sub_000000014070EA50: 2 byte(s) differ, first at +0x2b: ours b0 06 00 00 48 3b de 75 / original 98 0b 00 00 48 3b de 75 numbers that differ: 0x6b0->0xb98",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "sub_000000014070EA50: 2 byte(s) differ, first at +0x2b: ours b0 06 00 00 48 3b de 75 / original 98 0b 00 00 48 3b de 75",
+  "best": true
+ }
+]
