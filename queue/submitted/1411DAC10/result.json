@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411DAC10",
+ "target": "sub_00000001411DAC10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1411DAC10::Object_1411DAC10, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001411DAC10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "823c1458a58e5ccc075b9526df6c23a6120878ca2b060cc13f2d54304d34295a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:26:52",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 10:21:38",
+   "released": "2026-12-13 10:27:04",
+   "reason": "factory family: matches except the null return (xor ecx,ecx; mov eax,ecx); see NOTES.md",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_00000001411DAC10: ours is 103 bytes, the original is 101",
+   "best": true
+  }
+ ]
+}
