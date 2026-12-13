@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:35:19",
+  "released": "2026-12-13 07:53:39",
+  "reason": "Same 96 bytes and instructions, but MSVC schedules ours differently: it interleaves the avg2 pavgb and the first movd store into the three-tap average, where the original computes the whole three-tap average, then avg2, then all four stores. Tried avg2 first, a two-row loop, and a libvpx-style pointer avg3 helper. The three masks at 0x14275C970..990 are zero in the file (dynamically initialized).",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "sub_0000000140015CF0+0x12: g_000000014275C990 is marked 0x14275c990 but the original uses 0x113706c6c"
+ }
+]
