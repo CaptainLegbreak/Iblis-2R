@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 09:57:34",
+  "released": "2026-12-13 09:58:03",
+  "reason": "only the head of a much longer function (jumps to 0x140CE3A53 and 0x140CE3C93); see NOTES.md",
+  "compiles": 1,
+  "distance": 1096,
+  "last_problem": "sub_0000000140CE39F0: ours is 3 bytes, the original is 99",
+  "best": true
+ }
+]
