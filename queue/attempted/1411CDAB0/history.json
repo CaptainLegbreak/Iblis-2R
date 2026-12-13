@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 12:06:44",
+  "released": "2026-12-13 12:12:07",
+  "reason": "229 null-return family, ON HOLD for the user's decision: best.cpp is byte-equal (placement new + byte-typed member makes MSVC keep the object in rax with xor ecx,ecx/mov eax,ecx). Do not submit until the hold is lifted.",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): GetAllocator, Object_1411CDAB0::Object_1411CDAB0, operator new",
+  "best": true
+ }
+]
