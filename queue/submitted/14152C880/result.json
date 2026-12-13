@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014152C880",
+ "target": "sub_000000014152C880",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): VarintSize32, Int32Size"
+ ],
+ "functions_verified": [
+  "0x000000014152C880"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e2632c9eebb964b0557eece7c6c2906d54e1525ec94f6679b40e02688d0b06b8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:11:49",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
