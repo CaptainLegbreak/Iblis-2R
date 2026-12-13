@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 11:02:50",
+  "released": "2026-12-13 11:08:12",
+  "reason": "LTCG keeps r9/edx live across the call to 6CEB0; see NOTES.md",
+  "compiles": 1,
+  "distance": 1033,
+  "last_problem": "sub_000000014006EEE0: ours is 136 bytes, the original is 103",
+  "best": true
+ }
+]
