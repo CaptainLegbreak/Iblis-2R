@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 13:17:52",
+  "released": "2026-12-13 13:23:37",
+  "reason": "immediate zero stores vs a zero register (LTCG)",
+  "compiles": 3,
+  "distance": 1005,
+  "last_problem": "sub_00000001413DD730: ours is 102 bytes, the original is 107",
+  "best": true
+ }
+]
