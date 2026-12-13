@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-y25v",
+  "contributor": "claude",
+  "claimed": "2026-12-13 01:32:43",
+  "released": "2026-12-13 01:35:43",
+  "reason": "one byte off: our vtable load is hoisted above the inner branch, the original loads it in each branch",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_0000000140A491E0: ours is 87 bytes, the original is 88",
+  "best": true
+ }
+]
