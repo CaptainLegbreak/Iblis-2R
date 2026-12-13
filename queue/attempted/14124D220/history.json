@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 10:21:38",
+  "released": "2026-12-13 10:27:19",
+  "reason": "factory family: matches except the null return (xor ecx,ecx; mov eax,ecx); see NOTES.md",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_000000014124D220: ours is 103 bytes, the original is 101",
+  "best": true
+ }
+]
