@@ -1,0 +1,41 @@
+// std::_Func_impl_no_alloc::_Copy/_Move of a small callable (a pointer and a 16-byte capture): writes the
+// _Func_base vtable, copies the callable, then the derived vtable.
+extern void* g_0000000141717548[];   // 0x0000000141717548
+extern void* g_0000000141736420[];   // 0x0000000141736420
+
+struct Capture_1404D5F10
+{
+    void* pFirst;                           // 0x00
+    void* pSecond;                          // 0x08
+};
+
+struct Captures_1404D5F10
+{
+    void* pObject;                          // 0x00
+    Capture_1404D5F10 tCapture;             // 0x08
+
+    Captures_1404D5F10(const Captures_1404D5F10& tOther) : pObject(tOther.pObject), tCapture(tOther.tCapture) {}
+};
+
+struct Callable_1404D5F10
+{
+    void** pVtbl;                           // 0x00
+    Captures_1404D5F10 tCaptures;           // 0x08
+};
+
+typedef unsigned long long size_t;
+
+[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept
+{
+    (void)_Size;
+    return _Where;
+}
+
+// 0x00000001404D5F10
+Callable_1404D5F10* sub_00000001404D5F10(const Callable_1404D5F10* pThis, Callable_1404D5F10* pWhere)
+{
+    pWhere->pVtbl = g_0000000141717548;
+    new (&pWhere->tCaptures) Captures_1404D5F10(pThis->tCaptures);
+    pWhere->pVtbl = g_0000000141736420;
+    return pWhere;
+}
