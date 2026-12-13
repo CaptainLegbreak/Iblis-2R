@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:46:54",
+  "released": "2026-12-13 00:51:34",
+  "reason": "library tree-node allocation (0x40 bytes through the new hook, three links set to the head); the original has an exception-handling frame (state -2 at [rsp+0x20], this and the result spilled to home slots) that plain code here doesn't produce; probably built with the library's own flags",
+  "compiles": 1,
+  "distance": 1018,
+  "last_problem": "Tree_141540470::BuyNode: ours is 67 bytes, the original is 85",
+  "best": true
+ }
+]
