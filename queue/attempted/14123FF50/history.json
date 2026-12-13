@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 09:10:20",
+  "released": "2026-12-13 09:15:16",
+  "reason": "original keeps size/has-bits/this in r8d/edx/r9 across calls to 0x140A6BCC0 and 0x140A6CFB0 (LTCG knows callee register use); logic matches; needs both callees as static noinline in-unit, 0x140A6CFB0 is 673 B libprotobuf",
+  "compiles": 2,
+  "distance": 1017,
+  "last_problem": "sub_000000014123FF50: ours is 113 bytes, the original is 96",
+  "best": true
+ }
+]
