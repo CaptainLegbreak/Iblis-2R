@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141392580",
+ "target": "sub_0000000141392580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, CopyBound_141392580"
+ ],
+ "functions_verified": [
+  "0x0000000141392580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "59e8252f1b54b2c00a30317326c9370cacd5ffaffacf31dc1b4b674265b7ff7c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 14:02:48",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:35:19",
+   "released": "2026-12-13 06:39:08",
+   "reason": "clone-into: only registers differ; original keeps the source data pointer in rdi with an unused rbx save (same as 0x140C56C60); data-member grouping as in 0x140C80780 is not enough when no field is copied before the call",
+   "compiles": 8,
+   "distance": 14,
+   "last_problem": "Object_141392580::CopyTo: 14 byte(s) differ, first at +0x14: ours 59 08 48 8d 05 00 00 00 / original 79 08 48 8d 05 ab 4f 38",
+   "best": true
+  }
+ ]
+}
