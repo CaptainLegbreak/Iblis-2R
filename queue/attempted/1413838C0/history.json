@@ -8,5 +8,15 @@
   "compiles": 2,
   "distance": null,
   "last_problem": "sub_00000001413838C0: ours ends after 93 bytes, but the original continues (next byte 75)"
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 16:23:26",
+  "released": "2026-12-13 16:25:08",
+  "reason": "Not reworked: weak-lock clone of the 141383BF0 kind; that one's only difference is which of rdx/r8/r9 holds the destination and the rep pointer, and five source variants did not move it (see queue/attempted/141383BF0). Released to work the cleared null-return family.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001413838C0: ours ends after 3 bytes, but the original continues (next byte 81)"
  }
 ]
