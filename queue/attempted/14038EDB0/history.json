@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 10:23:33",
+  "released": "2026-12-13 10:27:02",
+  "reason": "12 bytes differ only in the second state test (nQuest state 2): original computes the bit in rax and the bit index in rcx (lea rax,[r8+2]; mov rcx,rax; sar rax,3; and ecx,7), ours uses rdx/rax. Tried else-if, early return, nested else, re-reading pQuestData->nQuest, '!= 0' forms; none moved it.",
+  "compiles": 8,
+  "distance": 1007,
+  "last_problem": "sub_000000014038EDB0: ours is 206 bytes, the original is 199",
+  "best": true
+ }
+]
