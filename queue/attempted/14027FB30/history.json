@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 16:16:57",
+  "released": "2026-12-13 16:21:53",
+  "reason": "Scroll by fAmount pages: remember the old position, add (long long)(nVisible * fAmount) (the 64-bit cvttss2si), set bit 27 of +0x128 when position + visible >= range, then clamp to [0, range-1] with a by-reference Min whose compare is (a > b). Everything matches except scheduling: our compiler loads the +0x128 flags before the position store, where the original loads them after it, through a copy of this in r10 (1 byte longer). Tried: a ternary flag update, reversed branches, and a bitfield.",
+  "compiles": 6,
+  "distance": 67,
+  "last_problem": "sub_000000014027FB30: ours is 131 bytes, the original is 130",
+  "best": true
+ }
+]
