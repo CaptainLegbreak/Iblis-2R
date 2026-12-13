@@ -9,7 +9,6 @@ int sub_00000001407E7F60(char* pBuffer, unsigned long long nBufferCount, unsigne
 int sub_0000000140BECC90(char* pBuffer, unsigned long long nBufferCount, const char* pFormat, ...)
 {
     va_list_140BECC90 args;
-    void* pUnused;
     __va_start(&args, pFormat);
-    return sub_00000001407E7F60(pBuffer, nBufferCount, ~0ull, pFormat, pUnused, args);
+    return sub_00000001407E7F60(pBuffer, nBufferCount, ~0ull, pFormat, nullptr, args);
 }

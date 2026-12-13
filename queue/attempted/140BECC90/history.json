@@ -9,5 +9,16 @@
   "distance": 1010,
   "last_problem": "sub_0000000140BECC90: ours is 54 bytes, the original is 44",
   "best": true
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:31:43",
+  "released": "2026-12-13 23:31:55",
+  "reason": "Rechecked: match.py's dropped-argument stripping covers register setups, not this stack slot",
+  "compiles": 4,
+  "distance": 1009,
+  "last_problem": "sub_0000000140BECC90: ours is 53 bytes, the original is 44",
+  "best": true
  }
 ]
