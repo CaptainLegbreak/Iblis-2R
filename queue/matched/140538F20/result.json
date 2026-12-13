@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140538F20",
+ "target": "sub_0000000140538F20",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140538F20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "ea80fbd8d495354b03475b7fc2208943fc98fadb0e73f92d4a3aa79dc7346dbb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:03:48",
+ "contributor": "claude-cloud",
+ "chat": "2r-t1d5",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:36:54",
+   "released": "2026-12-13 07:38:20",
+   "reason": "thread-safe static: original built with /GA (TLS slot 0, no _tls_index); see NOTES.md",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "sub_0000000140538F20: ours is 105 bytes, the original is 96",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 10:32:44"
+}

@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401F67D0",
+ "target": "sub_00000001401F67D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ImbueSocketWidget_00000001401F67D0::ImbueSocketWidget_00000001401F67D0, ImbueSocketWidget_00000001401F67D0::~ImbueSocketWidget_00000001401F67D0"
+ ],
+ "functions_verified": [
+  "0x00000001401F67D0",
+  "0x00000001415B23B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "moved the static guard's initialiser inline at +0x27 (111 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "ae28cf4fcb0d4e38eb5c31fd90bb638a99ad8281278bcf2f90c49017773ae7fc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:06:08",
+ "contributor": "claude-cloud",
+ "chat": "2r-en5t",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 10:32:44"
+}

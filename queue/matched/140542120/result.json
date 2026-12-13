@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140542120",
+ "target": "sub_0000000140542120",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140542120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "71fd9e093e93d7b059090322c70a275b7b0326b38328d636f6a3e5e5d48666c0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:06:27",
+ "contributor": "claude-cloud",
+ "chat": "2r-t1d5",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:38:07",
+   "released": "2026-12-13 07:39:35",
+   "reason": "thread-safe function-local static id (static int s_nId = counter++): guard reads _Init_thread_epoch through SECREL, which match.py cannot compare yet (docs/MATCHING_LESSONS.md); ours is 105 bytes because it loads _tls_index where the original uses TLS slot 0. Intended source kept in best.cpp and NOTES.md",
+   "compiles": 3,
+   "distance": 1009,
+   "last_problem": "sub_0000000140542120: ours is 105 bytes, the original is 96",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 10:32:44"
+}

@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140431F20",
+ "target": "sub_0000000140431F20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QuestRecord_GetBit, SUNIT_AttachSound"
+ ],
+ "functions_verified": [
+  "0x0000000140431F20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x56",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x7c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "682e5e97086859a042853b40d9b0a73cedef6466707f5cbf6392c26aafe9b309",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:40:55",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 10:32:44"
+}

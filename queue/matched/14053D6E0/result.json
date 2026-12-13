@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014053D6E0",
+ "target": "sub_000000014053D6E0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014053D6E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "67c6651b018cd94ffef017e4380633ee1ba2a9e34ab5765346318b4f713dafce",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:05:30",
+ "contributor": "claude-cloud",
+ "chat": "2r-t1d5",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:37:56",
+   "released": "2026-12-13 07:38:31",
+   "reason": "type-id accessor family (static int s = g_141F6C978++): original drops the _tls_index load (TLS index 0 under LTCG) and lays the init block inline; plain compile is 105 vs 96 bytes",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "sub_000000014053D6E0: ours is 105 bytes, the original is 96",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 10:32:44"
+}
