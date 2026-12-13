@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 13:03:50",
+  "released": "2026-12-13 13:05:33",
+  "reason": "same nCount zero-register difference as 14110F5E0; see NOTES.md",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_000000014110DA60: ours is 147 bytes, the original is 149",
+  "best": true
+ }
+]
