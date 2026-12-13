@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400DD530",
+ "target": "sub_00000001400DD530",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_00000001400DD530_Format"
+ ],
+ "functions_verified": [
+  "0x00000001400DD530"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "30895028667472e7ac1fe6b3ad7843404194b2a9664c2045f1dce77a1773ce49",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:02:19",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
