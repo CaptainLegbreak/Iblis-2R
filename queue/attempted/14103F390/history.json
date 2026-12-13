@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 14:01:50",
+  "released": "2026-12-13 16:13:31",
+  "reason": "Mean of a point set: Sum(&v, pSet) (out-param local, which gives the /GS cookie), then v * (1.0f / count). Best source is the out-param form: the cookie and frame match. Still off: rbx is saved in r8's home [rsp+0x18] in the original but [rsp+8] in ours, and the original multiplies fScale by each memory component (movaps copy, mulss reg,[mem]) where ours loads each component first, so ours is 6 bytes longer. Tried: return by value, an array member, an inline operator*, swapped operand order, and an explicit out pointer.",
+  "compiles": 9,
+  "distance": 1006,
+  "last_problem": "sub_000000014103F390: ours is 135 bytes, the original is 129",
+  "best": true
+ }
+]
