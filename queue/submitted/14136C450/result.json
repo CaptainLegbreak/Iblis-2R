@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014136C450",
+ "target": "sub_000000014136C450",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, CopyBound_14136C450"
+ ],
+ "functions_verified": [
+  "0x000000014136C450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "762f51e170f6ec0e311e6c29b4060caa770df5592c60b0148883c7999e99bedd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:18:45",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:19:32",
+   "released": "2026-12-13 08:26:13",
+   "reason": "Constructor from a value: equal when 0x14008D6F0 is declared as a plain copy function, but the verified tree names it Payload_1413832F0's copy constructor; calling that through placement new adds a null check on this+0x68 (and swaps rbx/rdi). Needs a way to construct the member in place with no null check (the Bound_140C104D0::CopyFrom trick works only at offset 0).",
+   "compiles": 6,
+   "distance": 0,
+   "last_problem": "Object_14136C450::Construct: ours is 105 bytes, the original is 100",
+   "best": true
+  }
+ ]
+}
