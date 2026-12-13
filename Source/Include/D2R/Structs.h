@@ -339,6 +339,7 @@ struct Callable_1410EE4D0;
 struct Callable_1410FB4A0;
 struct Callable_1410FB4E0;
 struct Callable_141102190;
+struct Callable_1411021F0;
 struct Callable_141102370;
 struct Callable_1411025B0;
 struct Callable_14111C8D0;
@@ -348,6 +349,10 @@ struct Callable_14111FC70;
 struct Callable_14111FCB0;
 struct Callable_14113B000;
 struct Callable_14113B060;
+struct Callable_14113D7D0;
+struct Callable_14113D830;
+struct Callable_14113D890;
+struct Callable_141143790;
 struct Callable_141340300;
 struct Callable_14134B030;
 struct Callable_14134B070;
@@ -411,8 +416,13 @@ struct Captures_140C77F60;
 struct Captures_1410EE4D0;
 struct Captures_1410FB4A0;
 struct Captures_141102190;
+struct Captures_1411021F0;
 struct Captures_141102370;
 struct Captures_1411025B0;
+struct Captures_14113D7D0;
+struct Captures_14113D830;
+struct Captures_14113D890;
+struct Captures_141143790;
 struct Captures_14134B450;
 struct Captures_141383110;
 struct Captures_1413832F0;
@@ -1424,6 +1434,7 @@ struct Object_1405FA9B0;
 struct Object_1406449D0;
 struct Object_1406579A0;
 struct Object_140683CE0;
+struct Object_1408B7750;
 struct Object_1409B0B20;
 struct Object_140A0D450;
 struct Object_140A156B0;
@@ -1618,6 +1629,7 @@ struct Packed_140A2AC00;
 struct Packed_140A431E0;
 struct Packet_1400FD510;
 struct Packet_1400FD790;
+struct Pages_1408B7750;
 struct Pair;
 struct PairCallable;
 struct PairCapture;
@@ -1959,6 +1971,7 @@ struct Span_1415DAC00;
 struct Span_1415DAEB0;
 struct Spot_140336E40;
 struct Spot_140336EA0;
+struct Stack_1408B7750;
 struct Stack_140B0E860;
 struct StatList;
 struct StateObject;
@@ -5394,6 +5407,18 @@ struct Callable_141102190
     Captures_141102190 tCaptures;                    // +0x10  0x0000000141102190
 };
 
+struct Captures_1411021F0
+{
+    char _unk0x00[0x40];                           // size only, from 0x00000001411021F0
+};
+
+struct Callable_1411021F0
+{
+    void** volatile pVtbl;                           // +0x00  0x00000001411021F0
+    void* pField_8;                                  // +0x08  0x00000001411021F0
+    Captures_1411021F0 tCaptures;                    // +0x10  0x00000001411021F0
+};
+
 struct Captures_141102370
 {
     char _unk0x00[0x38];                           // size only, from 0x0000000141102370
@@ -5483,6 +5508,50 @@ struct Callable_14113B060
     char _unk0x12[0x6];
     Inner_14113B060 tInner;                          // +0x18  0x000000014113B060
     void* pTail;                                     // +0x78  0x000000014113B060
+};
+
+struct Captures_14113D7D0
+{
+    char _unk0x00[0x48];                           // size only, from 0x000000014113D7D0
+};
+
+struct Callable_14113D7D0
+{
+    void** pVtbl;                                    // +0x00  0x000000014113D7D0
+    Captures_14113D7D0 tCaptures;                    // +0x08  0x000000014113D7D0
+};
+
+struct Captures_14113D830
+{
+    char _unk0x00[0x40];                           // size only, from 0x000000014113D830
+};
+
+struct Callable_14113D830
+{
+    void** pVtbl;                                    // +0x00  0x000000014113D830
+    Captures_14113D830 tCaptures;                    // +0x08  0x000000014113D830
+};
+
+struct Captures_14113D890
+{
+    char _unk0x00[0x40];                           // size only, from 0x000000014113D890
+};
+
+struct Callable_14113D890
+{
+    void** pVtbl;                                    // +0x00  0x000000014113D890
+    Captures_14113D890 tCaptures;                    // +0x08  0x000000014113D890
+};
+
+struct Captures_141143790
+{
+    char _unk0x00[0x50];                           // size only, from 0x0000000141143790
+};
+
+struct Callable_141143790
+{
+    void** pVtbl;                                    // +0x00  0x0000000141143790
+    Captures_141143790 tCaptures;                    // +0x08  0x0000000141143790
 };
 
 struct Callable_141340300
@@ -12241,6 +12310,15 @@ struct Object_140683CE0
     int nCount;                                      // +0x1244  0x0000000140683CE0
 };
 
+struct Object_1408B7750
+{
+    char _unk0x00[0x20];
+    Stack_1408B7750* pStack;                         // +0x20  0x00000001408B7750
+    unsigned long long nCount;                       // +0x28  0x00000001408B7750
+    char _unk0x30[0x8];
+    Pages_1408B7750* pPages;                         // +0x38  0x00000001408B7750
+};
+
 struct SourceBits_1409B0B20
 {
     char _unk0x00[0x1];                           // size only, from 0x00000001409B0B20
@@ -13719,6 +13797,13 @@ struct Packet_1400FD790
     char _unk0x00[0x1];
     int nUnitId;                                     // +0x01  0x00000001400FD790
     unsigned short nValue;                           // +0x05  0x00000001400FD790
+};
+
+struct Pages_1408B7750
+{
+    char _unk0x00[0x8];
+    unsigned int** ppFirst;                          // +0x08  0x00000001408B7750
+    unsigned int** ppLast;                           // +0x10  0x00000001408B7750
 };
 
 struct PairCapture
@@ -15863,6 +15948,11 @@ struct Span_140FE5F70
     int* pValues;                                    // +0x00  0x0000000140FE5F70
     char _unk0x08[0x4];
     int nCount;                                      // +0x0C  0x0000000140FE5F70
+};
+
+struct Stack_1408B7750
+{
+    unsigned int* pData;                             // +0x00  0x00000001408B7750
 };
 
 struct Stack_140B0E860
