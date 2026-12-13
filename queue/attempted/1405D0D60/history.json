@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:53:40",
+  "released": "2026-12-13 13:54:05",
+  "reason": "STL uninitialized move of 0x28-byte entries {p00, p08, array{pData 0x10, nSize 0x18, dword 0x20}}; the source's pData and nSize are zeroed. Same family as 0x1405D0510: placement new adds a null test, and retail addresses the destination as source + (dest - first).",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001405D0D60: ours ends after 93 bytes, but the original continues (next byte 89)"
+ }
+]
