@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413E68E0",
+ "target": "sub_00000001413E68E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413E68E0::~String_1413E68E0, Base_1413E68E0::~Base_1413E68E0, Object_1413E68E0::~Object_1413E68E0, ??_GObject_1413E68E0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001413E68E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f2faca3f3c7c84248d909de1d8e6115abde7eec1fe8b9bc7a1be783c955b4206",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:05:28",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:54:44",
+   "released": "2026-12-13 06:56:17",
+   "reason": "string-buffer member dtor family: compiler hoists the capacity cmp above the vtable store (marked-global vtables); volatile keeps order but splits cmp (92 B); likely needs a real class pair; see NOTES.md",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_00000001413E68E0+0xe: g_0000000141808408 is marked 0x141808408 but the original uses 0xca87627d",
+   "best": true
+  }
+ ]
+}
