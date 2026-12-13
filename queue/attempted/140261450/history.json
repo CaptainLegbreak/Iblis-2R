@@ -9,5 +9,16 @@
   "distance": 1766,
   "last_problem": "DATATBLS_LoadBooksTxt: ours is 3 bytes, the original is 769",
   "best": true
+ },
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 07:47:01",
+  "released": "2026-12-13 07:49:39",
+  "reason": "bin-field table: ours merges constant pairs into movdqa .rdata loads; original stores every field as a qword (strings first, zeros from rsi) though its table is also 16-byte aligned. Aggregate init and 50 field-by-field assignments give the same SSE stores; likely LTCG codegen, see NOTES. Frame 0x1E0 vs 0x200 with a 0x20 callable.",
+  "compiles": 3,
+  "distance": 1020,
+  "last_problem": "DATATBLS_LoadBooksTxt: ours is 749 bytes, the original is 769",
+  "best": true
  }
 ]
