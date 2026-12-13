@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C78F70",
+ "target": "sub_0000000140C78F70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_0000000140C78F70_Slot::IsIndirect, sub_0000000140C78F70_Slot::Get"
+ ],
+ "functions_verified": [
+  "0x0000000140C78F70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "9b6a6483af10363d0106599ecbd9f882cf2366eb0967565be5cdf0c2361fd27d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:15:53",
+ "contributor": "claude",
+ "chat": "2r-gg31",
+ "attempts": 2,
+ "history": []
+}
