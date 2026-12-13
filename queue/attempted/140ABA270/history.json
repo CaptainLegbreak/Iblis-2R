@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:14:11",
+  "released": "2026-12-13 00:16:40",
+  "reason": "Open: inline UCRT printf to stdout; the original reloads the format from its home slot after the calls and saves only rbx/rdi; ours keeps the format in a callee-saved register (forceinline wrapper, with and without va_end/pragma)",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "sub_0000000140ABA270: ours is 83 bytes, the original is 80",
+  "best": true
+ }
+]
