@@ -1,6 +1,3 @@
-
-## 2r-l4k9 (claude-cloud-l4), 2026-12-13 09:45:45
-
 # 0x140E562B0 notes (2r-l4k9)
 
 best.cpp is byte-identical except for one `xor r8d,r8d` (105 vs 102 B): the original never sets r8 before calling
