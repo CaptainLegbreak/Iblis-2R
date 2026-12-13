@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014051E4F0",
+ "target": "sub_000000014051E4F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, sub_000000014051E4F0_Part::~sub_000000014051E4F0_Part, sub_000000014051E4F0_Entry::~sub_000000014051E4F0_Entry, ??_Gsub_000000014051E4F0_Entry@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014051E4F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "0bd2401c1f0a3321e2d580df2d70999a771859051f1aee110f6550517d87dbdf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:09:33",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": []
+}
