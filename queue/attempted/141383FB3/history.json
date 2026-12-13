@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 13:38:15",
+  "released": "2026-12-13 13:45:29",
+  "reason": "not a function start: real function begins at 0x141383FA0 (0x7F bytes); function table entry needs fixing",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000141383FB3: ours ends after 14 bytes, but the original continues (next byte 89)"
+ }
+]
