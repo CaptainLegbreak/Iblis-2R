@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 12:14:34",
+  "released": "2026-12-13 12:16:29",
+  "reason": "rbp/rsi register choice only; notify-listeners inline otherwise equal",
+  "compiles": 5,
+  "distance": 5,
+  "last_problem": "sub_0000000140898910: 5 byte(s) differ, first at +0x18: ours e9 e8 00 00 00 00 8b d7 / original f1 e8 d2 d3 e6 ff 8b d7",
+  "best": true
+ }
+]
