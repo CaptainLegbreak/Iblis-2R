@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 11:30:21",
+  "released": "2026-12-13 11:33:29",
+  "reason": "entry n-1 clamped to the record limit and the list's last entry (0xE0-byte entries): everything matches except the index widening: the original sign-extends (movsxd rax, ebx), ours zero-extends (mov eax, ebx) because MSVC knows n > 0; a 64-bit local and an inline helper do the same",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_00000001403DDB40: ours is 115 bytes, the original is 116",
+  "best": true
+ }
+]
