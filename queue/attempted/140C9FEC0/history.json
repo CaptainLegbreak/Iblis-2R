@@ -9,5 +9,16 @@
   "distance": 5,
   "last_problem": "sub_0000000140C9FEC0: 5 byte(s) differ, first at +0x14: ours 59 08 48 8d 05 00 00 00 / original 79 08 48 8d 05 6b 76 a7",
   "best": true
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 16:09:58",
+  "released": "2026-12-13 16:16:14",
+  "reason": "2-byte diff: final vtable via lea rdx in retail; see NOTES",
+  "compiles": 2,
+  "distance": 2,
+  "last_problem": "sub_0000000140C9FEC0: 2 byte(s) differ, first at +0x46: ours 05 00 00 00 00 48 89 06 / original 15 95 37 af 00 48 89 16",
+  "best": true
  }
 ]

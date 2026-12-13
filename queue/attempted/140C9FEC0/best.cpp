@@ -1,40 +1,48 @@
-// The virtual copy of a callable: base vtable, the captures through their copy constructor, derived vtable.
-typedef unsigned long long size_t;
-
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept
+struct Payload_1402A5F60
 {
-    (void)_Size;
-    return _Where;
-}
+    void* aData[0xB8 / 8];
 
+    Payload_1402A5F60(const Payload_1402A5F60& other);   // 0x0000000140111C30
+};
+struct Member_140C9C730
+{
+    void* aData[0x10 / 8];
+
+    Member_140C9C730(const Member_140C9C730& other);   // 0x0000000140C9C730
+};
+typedef unsigned long long size_t;
+inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
+{
+    (void)nSize;
+    return pWhere;
+}
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417936A0[];   // 0x00000001417936A0
-void sub_0000000140111C30(void* pTo, const void* pFrom);   // 0x0000000140111C30
-void sub_0000000140C9C730(void* pTo, const void* pFrom);   // 0x0000000140C9C730
 
-struct Captures_140C9FEC0
+struct Bound_140C9FEC0
 {
-    unsigned char aFirst[0xB8];   // 0x08
-    unsigned char aSecond[0x10];   // 0xC0
-
-    Captures_140C9FEC0(const Captures_140C9FEC0& other)
-    {
-        sub_0000000140111C30(aFirst, other.aFirst);
-        sub_0000000140C9C730(aSecond, other.aSecond);
-    }
+    Payload_1402A5F60 tPayload0;            // 0x00
+    Member_140C9C730 tMemberB8;             // 0xB8
+};
+struct Event140C9FEC0
+{
+    void** pVTable;                         // 0x00
+    Bound_140C9FEC0 tBound;                     // 0x08
 };
 
-struct Callable_0000000140C9FEC0
+__forceinline void CopyBound_140C9FEC0(Bound_140C9FEC0* pTo, const Bound_140C9FEC0* pFrom)
 {
-    void** pVtbl;
-    Captures_140C9FEC0 tCaptures;
-};
+    new (&pTo->tPayload0) Payload_1402A5F60(pFrom->tPayload0);
+    new (&pTo->tMemberB8) Member_140C9C730(pFrom->tMemberB8);
+}
 
+// Copies the callable into pWhere: the payload and the member through their copy constructors, then sets the final vtable.
 // 0x0000000140C9FEC0
-Callable_0000000140C9FEC0* sub_0000000140C9FEC0(const Callable_0000000140C9FEC0* pThis, Callable_0000000140C9FEC0* pWhere)
+Event140C9FEC0* sub_0000000140C9FEC0(const Event140C9FEC0* pThis, Event140C9FEC0* pWhere)
 {
-    pWhere->pVtbl = g_0000000141717548;
-    new (&pWhere->tCaptures) Captures_140C9FEC0(pThis->tCaptures);
-    pWhere->pVtbl = g_00000001417936A0;
+    const Bound_140C9FEC0* pFrom = &pThis->tBound;
+    pWhere->pVTable = g_0000000141717548;
+    CopyBound_140C9FEC0(&pWhere->tBound, pFrom);
+    pWhere->pVTable = g_00000001417936A0;
     return pWhere;
 }
