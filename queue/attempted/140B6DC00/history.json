@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 16:43:06",
+  "released": "2026-12-13 16:47:31",
+  "reason": "SEH retry wrapper on 140B6DDB0's form (__try call 0x140B6E360(pWorker, a, b, aDone, 0) then 0x140B73E70(nAttempts, pTask); __except filter 0x140B73EB0, Sleep(500)). 13 bytes off only in the except continuation: retail reloads rbx (pWorker) from its home slot before r8 and rdx, ours reloads r8 first. 16-byte out local (aDone[2]) fixes the 0x60 frame.",
+  "compiles": 2,
+  "distance": 13,
+  "last_problem": "sub_0000000140B6DC00: 13 byte(s) differ, first at +0x5b: ours 4c 8b 84 24 80 00 00 00 / original 48 8b 5c 24 70 4c 8b 84",
+  "best": true
+ }
+]
