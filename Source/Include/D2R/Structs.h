@@ -1480,6 +1480,7 @@ struct Owner_0000000140F88BB0;
 struct Owner_0000000140F88C10;
 struct Owner_0000000140F88C70;
 struct Owner_0000000140F88CD0;
+struct Owner_0000000140F88D30;
 struct Owner_00000001410EE480;
 struct Owner_00000001410F9910;
 struct Owner_000000014111BF70;
@@ -12635,6 +12636,12 @@ struct Owner_0000000140F88CD0
 {
     char _unk0x00[0x90];
     String_0000000140F88AF0 tText;                   // +0x90  0x0000000140F88CD0
+};
+
+struct Owner_0000000140F88D30
+{
+    char _unk0x00[0xA0];
+    String_0000000140F88AF0 tText;                   // +0xA0  0x0000000140F88D30
 };
 
 struct Owner_00000001410EE480
