@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 13:55:12",
+  "released": "2026-12-13 13:56:25",
+  "reason": "alloc-and-construct family: LTCG null-return difference only",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "sub_0000000140746160: ours is 106 bytes, the original is 110",
+  "best": true
+ }
+]
