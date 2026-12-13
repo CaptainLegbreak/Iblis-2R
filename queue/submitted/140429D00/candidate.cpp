@@ -1,5 +1,3 @@
-// Quest callback: unless this quest's record has state 0 or 15, derive its nState and nInitNo from record 5
-// (states 4, 6, 5, 3, 2 in that order).
 #include "D2Assert.h"
 
 typedef unsigned char uint8_t;
@@ -7,13 +5,9 @@ typedef unsigned char uint8_t;
 struct D2GameStrc;
 struct D2UnitStrc;
 
-struct D2QuestDataStrc
+struct D2BitBufferStrc
 {
-    char unk0x00[0x13];
-    uint8_t nState;                         // 0x13
-    uint8_t nInitNo;                        // 0x14
-    char unk0x15[0x2F0 - 0x15];
-    int nQuestRecordId;                     // 0x2F0
+    uint8_t* pBuffer;                       // 0x00
 };
 
 struct D2QuestArgStrc
@@ -23,31 +17,35 @@ struct D2QuestArgStrc
     D2UnitStrc* pPlayer;                    // 0x18
 };
 
-struct D2BitBufferStrc
+struct D2QuestDataStrc
 {
-    uint8_t* pBuffer;                       // 0x00
+    char unk0x00[0x13];
+    uint8_t nState;                         // 0x13
+    uint8_t nInitNo;                        // 0x14
+    char unk0x15[0x2F0 - 0x15];
+    int nQuest;                             // 0x2F0
 };
 
-struct Owner_14030DF30;
-struct Unit_14030DF30;
-void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
+D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
+// iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
+    static const int gnMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
     const int nBit = nQuest * 16 + nState;
-    return (pQuestFlags->pBuffer[nBit >> 3] & (1 << (nBit & 7))) != 0;
+    return (pQuestFlags->pBuffer[nBit >> 3] & gnMasks[nBit & 7]) != 0;
 }
 
+// Sets the quest's step from quest 5's flags (state 4: 1/3, state 6: 4/3, state 5: 3/2, state 3: 1/3,
+// state 2: 1/2) unless the quest's first or last state flag is set.
 // 0x0000000140429D00
 void sub_0000000140429D00(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
-    D2BitBufferStrc* pQuestFlags = (D2BitBufferStrc*)sub_000000014030DF30((Owner_14030DF30*)pQuestArg->pGame, (Unit_14030DF30*)pQuestArg->pPlayer);
-    int nQuest = pQuestData->nQuestRecordId;
+    D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pQuestArg->pGame, pQuestArg->pPlayer);
+    const int nQuest = pQuestData->nQuest;
     D2_ASSERT(pQuestFlags);
-
     if (QUESTRECORD_GetQuestState(pQuestFlags, nQuest, 0) || QUESTRECORD_GetQuestState(pQuestFlags, nQuest, 15))
         return;
-
     if (QUESTRECORD_GetQuestState(pQuestFlags, 5, 4))
     {
         pQuestData->nState = 1;
