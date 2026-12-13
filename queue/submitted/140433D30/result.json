@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140433D30",
+ "target": "sub_0000000140433D30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTS_GetQuestData, DUNGEON_IsRoomInRoomList"
+ ],
+ "functions_verified": [
+  "0x0000000140433D30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xf3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ad55a12d72f3d563fd2d650f50031797a4d36d9de25809c3ade4a8ab24c49fb1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:03:30",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 10,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 10:42:49",
+   "released": "2026-12-13 10:48:24",
+   "reason": "Quest 26 room check (inlined DUNGEON_IsRoomInRoomList against quest 23's room at +0x68, neighbours at +0x00 with count +0x40). Best differs only in one instruction's place: retail loads the room list pointer before testing the count; 8 loop shapes tried.",
+   "compiles": 8,
+   "distance": 1007,
+   "last_problem": "sub_0000000140433D30: ours is 273 bytes, the original is 266",
+   "best": true
+  }
+ ]
+}

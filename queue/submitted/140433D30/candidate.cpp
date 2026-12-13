@@ -86,13 +86,20 @@ inline int DUNGEON_IsRoomInRoomList(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc* p
     }
     else
     {
-        for (unsigned int i = 0; i < pRoom->nNumRooms; ++i)
+        unsigned int i = 0;
+        const unsigned int nNumRooms = pRoom->nNumRooms;
+        D2ActiveRoomStrc** ppRoomList = pRoom->ppRoomList;
+        if (nNumRooms)
         {
-            if (pRoom->ppRoomList[i] == pOther)
+            do
             {
-                bFound = 1;
-                break;
+                if (ppRoomList[i] == pOther)
+                {
+                    bFound = 1;
+                    break;
+                }
             }
+            while (++i < nNumRooms);
         }
     }
     return bFound;
