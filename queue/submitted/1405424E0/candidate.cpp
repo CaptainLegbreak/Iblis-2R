@@ -1,5 +1,4 @@
-// Returns this type's id, taken once from the global id counter on first use (a thread-safe static).
-extern "C" unsigned long _tls_index;   // 0x00000001435B44C8
+// A type id: the first call takes the next number from the shared counter.
 extern int g_0000000141F6C978;   // 0x0000000141F6C978
 
 // 0x00000001405424E0
