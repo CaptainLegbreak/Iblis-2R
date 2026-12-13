@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:25:01",
+  "released": "2026-12-13 07:29:11",
+  "reason": "nested switch on state then event type: structure matches, but ours keeps this in r8 and reads the second type into ecx; original keeps this in rcx and uses edx in both branches (tried if-chains, outer switch, case order, unsigned/short types)",
+  "compiles": 9,
+  "distance": 1002,
+  "last_problem": "sub_00000001406B1C20: ours is 100 bytes, the original is 94",
+  "best": true
+ }
+]
