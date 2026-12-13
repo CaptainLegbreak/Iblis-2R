@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 11:29:07",
+  "released": "2026-12-13 11:32:46",
+  "reason": "103/104: rbx/rdi swap between rect and context; logic identical",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_0000000140A392D0: ours is 103 bytes, the original is 104",
+  "best": true
+ }
+]
