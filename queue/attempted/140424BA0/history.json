@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 10:29:23",
+  "released": "2026-12-13 10:31:53",
+  "reason": "5 bytes differ: the player count is held in r10 in the original, r9 in ours (movzx/cmp/test/cmp/store all otherwise equal). Tried inline helper with id or unit param, int-returning helper, body written in place, unsigned count, re-read count at the store; register never moved.",
+  "compiles": 9,
+  "distance": 1004,
+  "last_problem": "sub_0000000140424BA0: ours is 226 bytes, the original is 219",
+  "best": true
+ }
+]
