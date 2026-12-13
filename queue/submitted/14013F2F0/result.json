@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014013F2F0",
+ "target": "sub_000000014013F2F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Set_14013F2F0::Hash, Set_14013F2F0::Find"
+ ],
+ "functions_verified": [
+  "0x000000014013F2F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b10b9e02755fdc7145a52952e1b75a7ccae5ec6617d6687fb4cde761c9d25364",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:44:41",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "history": []
+}
