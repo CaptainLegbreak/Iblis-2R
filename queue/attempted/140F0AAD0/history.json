@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 11:31:54",
+  "released": "2026-12-13 11:33:56",
+  "reason": "one diff left: the 12-byte case loads both halves before storing (movsd load, mov load, movsd store, mov store); memcpy or a struct copy stores the first half first, and reading both into locals moves rcx to r9",
+  "compiles": 7,
+  "distance": 7,
+  "last_problem": "data $LN10: 7 byte(s) differ, first at +0x4: ours f2 0f 11 01 8b 42 08 89 / original 8b 42 08 f2 0f 11 01 89",
+  "best": true
+ }
+]
