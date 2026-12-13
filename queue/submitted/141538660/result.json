@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141538660",
+ "target": "sub_0000000141538660",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141538660"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "722f397d6afbfd2c2b92cbbedb89e5fb5cd5522794cb858c1b1ab80c775402e3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:34:51",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:33:17",
+   "released": "2026-12-13 00:34:08",
+   "reason": "Control Flow Guard: the virtual tail call goes through __guard_check_icall (0x1415DD258), which needs /guard:cf, a flag change",
+   "compiles": 1,
+   "distance": 1079,
+   "last_problem": "sub_0000000141538660: ours is 3 bytes, the original is 82",
+   "best": true
+  }
+ ]
+}
