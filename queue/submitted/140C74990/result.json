@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C74990",
+ "target": "sub_0000000140C74990",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C74990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0579d0f980c4085ae62588cd8f3dbd5b9f6bc9dca103cea86bac87db623eed38",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:56:47",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lym7",
+   "contributor": "claude",
+   "claimed": "2026-12-13 01:33:32",
+   "released": "2026-12-13 01:39:34",
+   "reason": "Same as 140C6D730: weak-count decrement codegen (lea/test vs cmp 1) not reproduced.",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_0000000140C74990: ours is 86 bytes, the original is 88",
+   "best": true
+  }
+ ]
+}
