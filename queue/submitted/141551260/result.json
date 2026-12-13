@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141551260",
+ "target": "sub_0000000141551260",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141551260"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b15676dcb9ebbd74eba37a27e11431d605c15d3fd39e1d654571ad815578afc2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:07:19",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:28:29",
+   "released": "2026-12-13 07:30:13",
+   "reason": "Microsoft C/C++ runtime library code (0x141540000-0x1415AFFFF range), not game source; same as the 2r-8hy5 precedent",
+   "compiles": 1,
+   "distance": 1091,
+   "last_problem": "sub_0000000141551260: ours is 3 bytes, the original is 94",
+   "best": true
+  }
+ ]
+}
