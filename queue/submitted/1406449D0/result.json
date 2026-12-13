@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406449D0",
+ "target": "sub_00000001406449D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetLevel"
+ ],
+ "functions_verified": [
+  "0x00000001406449D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "61f9c9b657dcbace8826a0b45479e9e9c18f7817378e1aa158751a8f7e8fe4e6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 01:35:18",
+ "contributor": "claude",
+ "chat": "2r-ri6x",
+ "attempts": 1,
+ "history": []
+}
