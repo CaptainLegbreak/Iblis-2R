@@ -13,9 +13,12 @@ void sub_000000014083F030(Element_14085F880* pElement);   // 0x000000014083F030
 // 0x000000014085F880
 Array_14085F880* sub_000000014085F880(Array_14085F880* pArray)
 {
-    for (int i = 0; i < 0x15; i++)
+    Element_14085F880* pElement = pArray->aItems;
+    unsigned long long nCount = 0x15;
+    while (nCount--)
     {
-        sub_000000014083F030(&pArray->aItems[i]);
+        sub_000000014083F030(pElement);
+        pElement++;
     }
     return pArray;
 }
