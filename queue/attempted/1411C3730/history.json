@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 13:34:26",
+  "released": "2026-12-13 13:37:37",
+  "reason": "constructor inlined across units (this kept in rcx), 6 bytes",
+  "compiles": 5,
+  "distance": 1006,
+  "last_problem": "sub_00000001411C3730: ours is 116 bytes, the original is 122",
+  "best": true
+ }
+]
