@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 09:50:24",
+  "released": "2026-12-13 09:55:50",
+  "reason": "scalar tail unrolled by 4 in ours, a plain loop in the original (likely PGO); SSE part equal; see NOTES.md",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "sub_0000000140F18B20: ours ends after 175 bytes, but the original continues (next byte 00)"
+ }
+]
