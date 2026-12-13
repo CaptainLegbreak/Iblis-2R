@@ -12438,6 +12438,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern void* g_0000000141D381C0;"
 },
+"0x0000000141D38238": {
+"name": "g_0000000141D38238",
+"proto": "void*",
+"source": "declarations in 1 unit(s)",
+"text": "extern void* g_0000000141D38238;"
+},
 "0x0000000141D382D0": {
 "name": "g_0000000141D382D0",
 "proto": "char[]",
@@ -13317,7 +13323,7 @@
 "0x0000000141DE7278": {
 "name": "g_0000000141DE7278",
 "proto": "void(*)(void*,int)",
-"source": "declarations in 30 unit(s)",
+"source": "declarations in 32 unit(s)",
 "text": "extern Free_0000000140614050 g_0000000141DE7278;"
 },
 "0x0000000141DE7528": {
@@ -18423,7 +18429,7 @@
 "0x0000000141E2A220": {
 "name": "g_0000000141E2A220",
 "proto": "void*",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern void* g_0000000141E2A220;"
 },
 "0x0000000141E2A228": {
@@ -130325,7 +130331,7 @@
 "0x00000001415BA030": {
 "name": "sub_00000001415BA030",
 "proto": "void()",
-"source": "declarations in 1 unit(s)",
+"source": "definition in 0x00000001415BA030",
 "text": "void sub_00000001415BA030();"
 },
 "0x00000001415BA080": {
@@ -130517,7 +130523,7 @@
 "0x00000001415BA3B0": {
 "name": "sub_00000001415BA3B0",
 "proto": "void()",
-"source": "declarations in 1 unit(s)",
+"source": "definition in 0x00000001415BA3B0",
 "text": "void sub_00000001415BA3B0();"
 },
 "0x00000001415BA400": {
