@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411CD000",
+ "target": "sub_00000001411CD000",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1411CD000::Object_1411CD000, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001411CD000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ad2fe2da3bf1acdb5c72c531783e418cc25909d104180215065e3cff90f2240f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:25:27",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 10:21:38",
+   "released": "2026-12-13 10:22:11",
+   "reason": "twin of 0x140754700: matches except the null return (xor ecx,ecx; mov eax,ecx); see NOTES.md",
+   "compiles": 1,
+   "distance": 1004,
+   "last_problem": "sub_00000001411CD000: ours is 97 bytes, the original is 101",
+   "best": true
+  }
+ ]
+}
