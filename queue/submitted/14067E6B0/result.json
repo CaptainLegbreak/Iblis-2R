@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014067E6B0",
+ "target": "sub_000000014067E6B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x000000014067E6B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "04fc0897457f49b63937c283bf62ed82956615f4e88a64dc4a33df22c7f758a6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:36:54",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-12 23:25:57",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
