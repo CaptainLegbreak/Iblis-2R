@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 13:35:59",
+  "released": "2026-12-13 13:41:54",
+  "reason": "Near miss: original compares the mode twice straight from memory (cmp [rcx],0 / cmp [rcx],1); ours loads it once into a register or merges into an unsigned <=1 test. Tried volatile, switch, enum, inline helpers, struct field.",
+  "compiles": 10,
+  "distance": 1001,
+  "last_problem": "sub_0000000140250EA0: ours is 110 bytes, the original is 109",
+  "best": true
+ }
+]
