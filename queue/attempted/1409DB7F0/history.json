@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:29:58",
+  "released": "2026-12-13 00:33:04",
+  "reason": "branch layout: inline early return 0 for 0xFFFF not reproduced",
+  "compiles": 14,
+  "distance": 52,
+  "last_problem": "sub_00000001409DB7F0: 52 byte(s) differ, first at +0x1a: ours 74 2f 81 f9 86 01 00 00 / original 75 03 33 c0 c3 81 f9 86",
+  "best": true
+ }
+]
