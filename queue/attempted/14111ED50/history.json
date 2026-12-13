@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-13 01:42:21",
+  "released": "2026-12-13 06:37:28",
+  "reason": "register allocation: original loads the global after the pointer chain (rcx reused); every ordering tried compiles 1 byte longer",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "sub_000000014111ED50: ours is 90 bytes, the original is 89",
+  "best": true
+ }
+]
