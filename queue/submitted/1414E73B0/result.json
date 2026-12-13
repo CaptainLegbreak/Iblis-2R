@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414E73B0",
+ "target": "sub_00000001414E73B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Tree1414E9630::~Tree1414E9630"
+ ],
+ "functions_verified": [
+  "0x00000001414E73B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2e6ffaf41e3e0a3e3b8483ea703459b8571065ee1fe8bf6401e74a0d2f8578b8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:48:16",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
