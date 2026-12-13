@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411BD720",
+ "target": "Message_1411BD720::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_1411BD720::HasValue, Message_1411BD720::HasOther"
+ ],
+ "functions_verified": [
+  "0x00000001411BD720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "44f12b31af788553efd1a64e2ad41bcb14af44763736876311ebbf3f78d4e288",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:18:44",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 2,
+ "history": []
+}
