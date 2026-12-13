@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:19:47",
+  "released": "2026-12-13 07:22:58",
+  "reason": "sibling of 140FCF540 (see its reason): same size and instructions as the original, but the scheduler hoists the member-pointer and kind-0x21 constant stores ahead of the key's field copies (original copies the key first). Tried a local request, field assignments, a request constructor (init list and body), inline wrappers by reference and by value",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140FCF600+0x12: Handler_140FCF600::OnRequest is marked 0x140fcacc0 but the original uses 0x171213aa3"
+ }
+]
