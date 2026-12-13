@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D3ABB0",
+ "target": "sub_0000000140D3ABB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LogoMenuPanel_0000000140D3ABB0::LogoMenuPanel_0000000140D3ABB0, LogoMenuPanel_0000000140D3ABB0::~LogoMenuPanel_0000000140D3ABB0"
+ ],
+ "functions_verified": [
+  "0x0000000140D3ABB0",
+  "0x00000001415D7950"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "moved the static guard's initialiser inline at +0x27 (111 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "53884ec9fc04b384a384720bc5b327d67f64d9ee871a6564e49db2a9ac43e871",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:27:57",
+ "contributor": "claude-cloud",
+ "chat": "2r-en5t",
+ "attempts": 1,
+ "history": []
+}
