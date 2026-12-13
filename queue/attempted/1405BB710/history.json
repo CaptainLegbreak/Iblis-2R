@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 16:50:20",
+  "released": "2026-12-13 17:55:30",
+  "reason": "field copies right; only loop induction (dest bumped early, r10 = dest - first addressing) differs; 4 loop forms tried (see NOTES.md)",
+  "compiles": 7,
+  "distance": null,
+  "last_problem": "sub_00000001405BB710: ours ends after 91 bytes, but the original continues (next byte 51)"
+ }
+]
