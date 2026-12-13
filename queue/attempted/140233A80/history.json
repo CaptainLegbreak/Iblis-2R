@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 12:02:58",
+  "released": "2026-12-13 12:07:47",
+  "reason": "LTCG keeps this in r11 across the call",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_0000000140233A80: ours is 99 bytes, the original is 106",
+  "best": true
+ }
+]
