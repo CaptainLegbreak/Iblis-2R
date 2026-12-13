@@ -7,6 +7,7 @@ a range validator callable ({lo, hi} captured) at +0xC8 through Function::operat
     mov [rsp+20h],rax; lea rdx,"Name"; call 1400A3CB0; lea rcx,dtor; call atexit; <_Init_thread_footer>;
     s+30h = flag; s+34h = lo (optional); s+3Ch = hi (optional); s+0C8h = Function(validator, {lo, hi}); return s
                                                                                                    (279 to 284 bytes)
+Two shorter forms share the object: nothing after the guard (140 bytes), or only the flag word stored (135 bytes).
 The retail build's profile-guided layout of the guard is reproduced by match.py (tools/pgo.py).
 
   python contrib/families/setting_static.py scan     open VAs, one per line (for grind.py --list)
@@ -47,6 +48,8 @@ def target(i):
 
 
 def parse(img, va, ln):
+    if ln < 200:
+        return parse_short(img, va, ln)
     if not 270 <= ln <= 300:
         return None
     md.detail = True
@@ -118,7 +121,59 @@ def parse(img, va, ln):
     nm = img.cstr(name - BASE)
     if not nm or any(ord(c) < 0x20 or ord(c) > 0x7e for c in nm):
         return None
-    return dict(s=s, name=nm, onchange=onchange, validator=target(t[6]), **val)
+    return dict(form='full', s=s, name=nm, onchange=onchange, validator=target(t[6]), **val)
+
+
+# The two shorter forms: nothing after the guard (bare), or only the flag word stored (flag).
+BARE = ['push rbx', 'sub rsp, 0x50', 'mov rax, qword ptr gs:[0x58]', 'mov edx, 0x18', 'mov rcx, qword ptr [rax]',
+        'mov eax, dword ptr [rdx + rcx]', 'cmp dword ptr R, eax', 'jle J', 'lea rcx, R', 'call HEADER',
+        'cmp dword ptr R, -1', 'jne J', 'lea rax, R', 'lea rbx, R', 'mov qword ptr [rsp + 0x20], rax', 'mov rcx, rbx',
+        'lea r8, [rsp + 0x20]', 'lea rdx, R', 'call CTOR', 'lea rcx, R', 'call ATEXIT', 'lea rcx, R', 'call FOOTER',
+        'mov rax, rbx', 'add rsp, 0x50', 'pop rbx', 'ret', 'lea rax, R', 'add rsp, 0x50', 'pop rbx', 'ret']
+FLAG = ['sub rsp, 0x58', 'mov rax, qword ptr gs:[0x58]', 'mov edx, 0x18', 'mov rcx, qword ptr [rax]',
+        'mov eax, dword ptr [rdx + rcx]', 'cmp dword ptr R, eax', 'jle J', 'lea rcx, R', 'call HEADER',
+        'cmp dword ptr R, -1', 'jne J', 'lea rdx, R', 'mov qword ptr [rsp + 0x20], rdx', 'lea r8, [rsp + 0x20]',
+        'lea rdx, R', 'lea rcx, R', 'call CTOR', 'lea rcx, R', 'call ATEXIT', 'lea rcx, R', 'call FOOTER',
+        'mov dword ptr R, *', 'lea rax, R', 'add rsp, 0x58', 'ret']
+
+
+def exit_thunk_ok(img, dtor, s):
+    d = img.read(dtor - BASE, 12)
+    return (d[:3] == b'\x48\x8d\x0d' and d[7] == 0xe9 and dtor + 7 + struct.unpack('<i', d[3:7])[0] == s
+            and dtor + 12 + struct.unpack('<i', d[8:12])[0] == DTOR)
+
+
+def parse_short(img, va, ln):
+    md.detail = True
+    ins = list(md.disasm(img.read(va - BASE, ln), va))
+    if sum(i.size for i in ins) != ln:
+        return None
+    got = [norm(i) for i in ins]
+    for form, ref in (('bare', BARE), ('flag', FLAG)):
+        if len(got) == len(ref) and all(g == r or (r.endswith('*') and g.startswith(r[:-1])) for g, r in zip(got, ref)):
+            break
+    else:
+        return None
+    if form == 'bare':
+        s, onchange, name, dtor = target(ins[13]), target(ins[12]), target(ins[17]), target(ins[19])
+        if target(ins[27]) != s:
+            return None
+        p = dict(form=form)
+    else:
+        s, onchange, name, dtor = target(ins[15]), target(ins[11]), target(ins[14]), target(ins[17])
+        if target(ins[22]) != s or target(ins[21]) != s + 0x30:
+            return None
+        flag = int(ins[21].op_str.split(', ')[-1], 0)
+        if flag >= 0x80000000:
+            return None
+        p = dict(form=form, flag=flag)
+    if not exit_thunk_ok(img, dtor, s):
+        return None
+    nm = img.cstr(name - BASE)
+    if not nm or any(ord(c) < 0x20 or ord(c) > 0x7e for c in nm):
+        return None
+    p.update(s=s, name=nm, onchange=onchange)
+    return p
 
 
 def literal(s):
@@ -127,11 +182,11 @@ def literal(s):
 
 def gen(va, p):
     V = full(va)
-    O, W = full(p['onchange']), full(p['validator'])
+    O = full(p['onchange'])
     return '\n'.join([
         '// iblis: std:c++17',
-        '// The "%s" setting: built on first use, then its range (%d to %d) and range validator set on every call.'
-        % (p['name'], p['lo'], p['hi']),
+        ('// The "%s" setting: built on first use, then its range (%d to %d) and range validator set on every call.'
+         % (p['name'], p['lo'], p['hi']) if p['form'] == 'full' else '// The "%s" setting, built on first use.' % p['name']),
         'struct Callable_%s' % V, '{', '    virtual void Destroy(bool bFree) = 0;', '};', '',
         'union Tagged14005F1C0', '{', '    unsigned char bHeap : 1;', '    unsigned long long nValue;', '};',
         'void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0', '',
@@ -161,15 +216,17 @@ def gen(va, p):
         '    char pad00[0x30];', '    int nFlags;                       // +0x30',
         '    OptionalInt_%s tMin;              // +0x34' % V, '    OptionalInt_%s tMax;              // +0x3C' % V,
         '    char pad44[0xC8 - 0x44];', '    Function_%s tValidator;           // +0xC8' % V, '};', '',
-        '// 0x%s' % O, 'extern const char g_%s[];' % O,
-        '// 0x%s' % W, 'extern const char g_%s[];' % W, '',
+        '// 0x%s' % O, 'extern const char g_%s[];' % O] +
+        (['// 0x%s' % full(p['validator']), 'extern const char g_%s[];' % full(p['validator'])]
+         if p['form'] == 'full' else []) + ['',
         '// 0x%s' % V, 'Setting_%s* sub_%s()' % (V, V), '{',
-        '    static Setting_%s s_tSetting(%s, Function_%s(g_%s));' % (V, literal(p['name']), V, O),
-        '    s_tSetting.nFlags = %d;' % p['flag'], '    s_tSetting.tMin = %d;' % p['lo'],
-        '    s_tSetting.tMax = %d;' % p['hi'],
-        '    Range_%s tRange = { %d, %d };' % (V, p['lo'], p['hi']),
-        '    s_tSetting.tValidator = Function_%s(g_%s, *(unsigned long long*)&tRange);' % (V, W),
-        '    return &s_tSetting;', '}'])
+        '    static Setting_%s s_tSetting(%s, Function_%s(g_%s));' % (V, literal(p['name']), V, O)] +
+        (['    s_tSetting.nFlags = %d;' % p['flag']] if p['form'] in ('full', 'flag') else []) +
+        (['    s_tSetting.tMin = %d;' % p['lo'], '    s_tSetting.tMax = %d;' % p['hi'],
+          '    Range_%s tRange = { %d, %d };' % (V, p['lo'], p['hi']),
+          '    s_tSetting.tValidator = Function_%s(g_%s, *(unsigned long long*)&tRange);' % (V, full(p['validator']))]
+         if p['form'] == 'full' else []) +
+        ['    return &s_tSetting;', '}'])
 
 
 if __name__ == '__main__':
