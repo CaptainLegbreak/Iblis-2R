@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 13:38:15",
+  "released": "2026-12-13 13:43:38",
+  "reason": "assert + packed value set; 3 bytes, add lands in edx not eax",
+  "compiles": 9,
+  "distance": 1007,
+  "last_problem": "sub_00000001403E47F0: ours is 116 bytes, the original is 109",
+  "best": true
+ }
+]
