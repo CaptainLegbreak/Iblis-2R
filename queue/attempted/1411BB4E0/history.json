@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 11:16:17",
+  "released": "2026-12-13 11:19:52",
+  "reason": "protobuf IsInitialized (child or default child, then repeated items last first): matches except rbx is saved at [rsp+8] (rcx home) where the original uses [rsp+0x10]; an unused 2nd parameter does not move it. Same rcx-home avoidance as 14119DE30/1411BBD40",
+  "compiles": 3,
+  "distance": 3,
+  "last_problem": "sub_00000001411BB4E0: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 f6 41 / original 10 57 48 83 ec 20 f6 41",
+  "best": true
+ }
+]
