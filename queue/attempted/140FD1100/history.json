@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 09:03:13",
+  "released": "2026-12-13 09:11:15",
+  "reason": "right size (96 B) but the two stack values are swapped: original puts the empty 0x21 value at rsp+0x40 and the 0x20 value at rsp+0x58; every declaration/temporary order tried keeps the 0x20 value at 0x40 (see NOTES)",
+  "compiles": 9,
+  "distance": 69,
+  "last_problem": "sub_0000000140FD1100: 69 byte(s) differ, first at +0xd: ours 49 89 43 c8 33 d2 8b 41 / original c7 44 24 50 21 00 00 00",
+  "best": true
+ }
+]
