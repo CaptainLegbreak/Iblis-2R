@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 09:35:41",
+  "released": "2026-12-13 09:40:20",
+  "reason": "original keeps a separate index == -1 test that our compiler folds into index < 0; tried 4 shapes. See NOTES.",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_0000000140761BE0+0x1a: g_00000001419966F8 is marked 0x1419966f8 but the original uses 0x1450167ff"
+ }
+]
