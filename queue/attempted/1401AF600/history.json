@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 16:38:26",
+  "released": "2026-12-13 16:48:05",
+  "reason": "original reads the slot twice (masked check, then full value); ours CSEs it, 104 vs 111",
+  "compiles": 2,
+  "distance": 1007,
+  "last_problem": "sub_00000001401AF600: ours is 104 bytes, the original is 111",
+  "best": true
+ }
+]
