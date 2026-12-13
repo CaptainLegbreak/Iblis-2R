@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 13:38:51",
+  "released": "2026-12-13 13:43:10",
+  "reason": "loop strength reduction differs (one biased pointer plus fixed offset in retail); logic settled, see NOTES",
+  "compiles": 3,
+  "distance": 1034,
+  "last_problem": "sub_0000000140839ED0: ours is 143 bytes, the original is 109",
+  "best": true
+ }
+]
