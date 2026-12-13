@@ -142,6 +142,7 @@ struct Array_14085F880;
 struct Array_14085FAC0;
 struct Array_140933660;
 struct Array_1409A0670;
+struct Array_141023EB0;
 struct Array_1415B17B0;
 struct Array_1415B18B0;
 struct Array_1415B8430;
@@ -3668,6 +3669,13 @@ struct Array_1409A0670
     char* pData;                                     // +0x00  0x00000001409A0670
     unsigned int nCount;                             // +0x08  0x00000001409A0670
     unsigned int nStride;                            // +0x0C  0x00000001409A0670
+};
+
+struct Array_141023EB0
+{
+    unsigned char* pData;                            // +0x00  0x0000000141023EB0
+    unsigned int nCount;                             // +0x08  0x0000000141023EB0
+    unsigned int nStride;                            // +0x0C  0x0000000141023EB0
 };
 
 struct Array_1415B17B0

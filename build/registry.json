@@ -96686,6 +96686,18 @@
 "source": "definition in 0x0000000140F5E500",
 "text": "bool sub_0000000140F5E500(void* pUnused, D2Object140F5E500Strc* pObject);"
 },
+"0x0000000140F62300": {
+"name": "sub_0000000140F62300",
+"proto": "void(Array_140F62300*)",
+"source": "definition in 0x0000000140F62300",
+"text": "void sub_0000000140F62300(Array_140F62300* pThis);"
+},
+"0x0000000140F624B0": {
+"name": "sub_0000000140F624B0",
+"proto": "void(Element_140F62300*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_0000000140F624B0(Element_140F62300* pElement);"
+},
 "0x0000000140F627B0": {
 "name": "sub_0000000140F627B0",
 "proto": "bool(sub_0000000140F627B0_Object*)",
@@ -100480,9 +100492,9 @@
 },
 "0x0000000141023EB0": {
 "name": "sub_0000000141023EB0",
-"proto": "void(void*)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_0000000141023EB0(void* pThis);"
+"proto": "void(Array_141023EB0*)",
+"source": "definition in 0x0000000141023EB0",
+"text": "void sub_0000000141023EB0(Array_141023EB0* pArray);"
 },
 "0x0000000141024310": {
 "name": "sub_0000000141024310",

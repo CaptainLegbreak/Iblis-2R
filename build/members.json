@@ -429,6 +429,26 @@
 "0x00000001409A0670"
 ]
 },
+"Array_141023EB0": {
+"nCount": [
+8,
+4,
+"unsigned int nCount;",
+"0x0000000141023EB0"
+],
+"nStride": [
+12,
+4,
+"unsigned int nStride;",
+"0x0000000141023EB0"
+],
+"pData": [
+0,
+8,
+"unsigned char* pData;",
+"0x0000000141023EB0"
+]
+},
 "Array_1415B17B0": {
 "nCapacity": [
 16,
