@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413925E0",
+ "target": "sub_00000001413925E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Call1413925E0, Copy1413925E0, Copy1413925E0"
+ ],
+ "functions_verified": [
+  "0x00000001413925E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "a4dbbf2a4764384440b915a4db36ae217da423e9bc7e7eaa176d076f7a054512",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:14:09",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": []
+}
