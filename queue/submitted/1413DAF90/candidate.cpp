@@ -16,7 +16,9 @@ struct sub_00000001413DAF90_Message
 };
 
 void sub_0000000140A7C730(int nField, const sub_00000001413DAF90_String* pValue, void* pOutput);   // 0x0000000140A7C730
+// iblis: differs the value is this message's string field, laid out locally
 void sub_0000000140A6B840(void* pOutput, const char* pData, int nSize);   // 0x0000000140A6B840
+// iblis: differs passes the raw bytes of the unknown-fields string
 
 // 0x00000001413DAF90
 void sub_00000001413DAF90(const sub_00000001413DAF90_Message* pThis, void* pOutput)
