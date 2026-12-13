@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AEB940",
+ "target": "sub_0000000140AEB940",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_140AEB940::HasShortLength, Text_140AEB940::GetShortLength, Text_140AEB940::Length, Text_140AEB940::Chars, Text_140AEB940::PinIndices, Text_140AEB940::DoAppend, Text_140AEB940::Append"
+ ],
+ "functions_verified": [
+  "0x0000000140AEB940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "4181247997fab65181bf3009d9bb603651f2f31642c64c4d16ab32b5d84717cb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:37:24",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": []
+}
