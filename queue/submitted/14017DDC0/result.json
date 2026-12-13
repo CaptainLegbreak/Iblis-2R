@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014017DDC0",
+ "target": "sub_000000014017DDC0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014017DDC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x30",
+   "callee": "0x0000000140183680",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "imports": {},
+ "source_sha256": "bb1acb62e13b7a3ec5399c34c32c4d735e2ad76178cde7fdb6f68ad38ccbb0e3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:17:49",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": []
+}
