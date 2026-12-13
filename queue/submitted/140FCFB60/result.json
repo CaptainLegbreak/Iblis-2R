@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FCFB60",
+ "target": "sub_0000000140FCFB60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Descriptor_0000000140FCFB60::Descriptor_0000000140FCFB60"
+ ],
+ "functions_verified": [
+  "0x0000000140FCFB60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "b85cf533b9ca8ec1cc7a9d2b6f25f235dc8bc18403fd7d21d353e849c16a61c5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:21:29",
+ "contributor": "claude",
+ "chat": "2r-y25v",
+ "attempts": 1,
+ "history": []
+}
