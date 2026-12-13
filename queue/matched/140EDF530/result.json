@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EDF530",
+ "target": "sub_0000000140EDF530",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Triple_140EDF530::Triple_140EDF530"
+ ],
+ "functions_verified": [
+  "0x0000000140EDF530"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "2cc79a77a7622bb567378f4cdbdab712402e7ceb2f632b5ba10cf33fec785a98",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:00:06",
+ "contributor": "claude",
+ "chat": "2r-hhbb",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:02:27"
+}

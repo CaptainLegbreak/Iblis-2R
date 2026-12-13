@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C81040",
+ "target": "sub_0000000140C81040",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetHandler"
+ ],
+ "functions_verified": [
+  "0x0000000140C81040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "9aa65d8456fed804cfaf71b07c20eaee34491708d6aa33f0b532f55c4180b95c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:15:38",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:02:27"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C30730",
+ "target": "Object::GetName",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C30730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "35a9f91c8f20f434250140eec1dd690567af0e8ec322375547f667e985efd0b5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 07:21:17",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:02:27"
+}

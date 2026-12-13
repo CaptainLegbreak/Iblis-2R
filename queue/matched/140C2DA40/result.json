@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C2DA40",
+ "target": "sub_0000000140C2DA40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Captures_140C2DA40::Captures_140C2DA40"
+ ],
+ "functions_verified": [
+  "0x0000000140C2DA40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "ae253992f33f98f03930a0dd862f18e2524555935c4f36049a8031b5d3fb54cf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:50:34",
+ "contributor": "claude",
+ "chat": "2r-ri6x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:02:27"
+}

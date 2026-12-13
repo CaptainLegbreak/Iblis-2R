@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C70450",
+ "target": "sub_0000000140C70450",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Ref_140C70450::Ref_140C70450, Captures_140C70450::Captures_140C70450"
+ ],
+ "functions_verified": [
+  "0x0000000140C70450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "9a826a1995400ab7044777281ce78c0ba58de634f6aecb075404ee6f70c6c95e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:00:41",
+ "contributor": "claude",
+ "chat": "2r-ri6x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:02:27"
+}

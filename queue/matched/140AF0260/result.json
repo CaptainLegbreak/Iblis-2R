@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AF0260",
+ "target": "sub_0000000140AF0260",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_0000000140AF0260_String::IsShared, sub_0000000140AF0260_String::GetLength, sub_0000000140AF0260_String::Release, sub_0000000140AF0260_String::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000140AF0260"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "b07ae7561ec500e619520fbbf3dc7fba3c27b9ffc4f771ffd1e32d8cebd64398",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:48:03",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:02:27"
+}

@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C3BBB0",
+ "target": "sub_0000000140C3BBB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Owned_C3BBB0::Owned_C3BBB0, CallableBase_C3BBB0::CallableBase_C3BBB0, Callable_C3BBB0::Callable_C3BBB0"
+ ],
+ "functions_verified": [
+  "0x0000000140C3BBB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "7f596a49ee6d2f0e64e5042ea5504d75255c48e7868caea75d305379f4fca546",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:25:53",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:02:27"
+}

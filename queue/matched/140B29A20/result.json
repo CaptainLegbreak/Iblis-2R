@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B29A20",
+ "target": "Query_140B29A20::Find",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Result_140B29A20::Result_140B29A20"
+ ],
+ "functions_verified": [
+  "0x0000000140B29A20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "30360f36f1bb49730cd8071f4ec110b0de17c4f6d2ed21bca02de76c4d055aad",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:12:34",
+ "contributor": "claude",
+ "chat": "2r-hhbb",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:02:27"
+}

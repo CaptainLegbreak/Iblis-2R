@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AE8620",
+ "target": "Owner_140AE8620::CountStrings",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140AE8620"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "73ebaef82645b8ff201d93893097a0a72cd8de0bdc09f85acd65f42e022458a4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 22:13:44",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:02:27"
+}

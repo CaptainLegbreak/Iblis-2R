@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A2F2A0",
+ "target": "Owner_140A2F2A0::Draw",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A2F2A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "4a600e88db7aef1abe6e1e98e5466877fe65f7e7498f159e1a8373d8d1ed2f88",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:47:18",
+ "contributor": "claude",
+ "chat": "2r-hhbb",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:02:27"
+}

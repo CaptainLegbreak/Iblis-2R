@@ -2,10 +2,14 @@
  "note": "Import slots. The retail D2R.exe's own import table names only a loader module (the protected build resolves its Windows functions at run time; the installed D2R.exe still matches Blizzard's signature), and the slots hold runtime stubs, so no file names the function behind a slot. Names are learned: a verified function that calls __imp_X through an unnamed slot binds X to it (tools/verify.py writes the binding here); from then on that slot matches only X and X only that slot.",
  "named": {
   "0x00000001415DC0B0": "SetServiceStatus",
+  "0x00000001415DC108": "CryptCreateHash",
+  "0x00000001415DC118": "CryptAcquireContextW",
+  "0x00000001415DC390": "SetFilePointer",
   "0x00000001415DC420": "GetTickCount",
   "0x00000001415DC448": "GetTickCount64",
   "0x00000001415DC470": "IsDebuggerPresent",
   "0x00000001415DC4B0": "CreateToolhelp32Snapshot",
+  "0x00000001415DC530": "TerminateProcess",
   "0x00000001415DC548": "InitializeSRWLock",
   "0x00000001415DC588": "InitializeConditionVariable",
   "0x00000001415DC5A8": "RtlCaptureContext",
@@ -14,6 +18,7 @@
   "0x00000001415DC5D0": "OpenThread",
   "0x00000001415DC670": "Module32FirstW",
   "0x00000001415DC678": "Module32NextW",
+  "0x00000001415DC720": "Sleep",
   "0x00000001415DC728": "ResumeThread",
   "0x00000001415DC7C8": "InitializeCriticalSectionAndSpinCount",
   "0x00000001415DC7E0": "GetCurrentThreadId",
@@ -24,6 +29,7 @@
   "0x00000001415DC898": "EnterCriticalSection",
   "0x00000001415DC8A0": "FreeLibrary",
   "0x00000001415DC8A8": "QueryPerformanceCounter",
+  "0x00000001415DC8B0": "QueryPerformanceFrequency",
   "0x00000001415DC8B8": "InitializeCriticalSection",
   "0x00000001415DCA10": "AcquireSRWLockExclusive",
   "0x00000001415DCA18": "ReleaseSRWLockExclusive",
@@ -35,7 +41,9 @@
   "0x00000001415DCAC0": "CloseHandle",
   "0x00000001415DCAF0": "ReleaseSemaphore",
   "0x00000001415DCB08": "SetFilePointerEx",
-  "0x00000001415DCB18": "WriteFile"
+  "0x00000001415DCB18": "WriteFile",
+  "0x00000001415DCB20": "GetFileSizeEx",
+  "0x00000001415DD208": "CoInitializeEx"
  },
  "slots": [
   "0x00000001415DC000",

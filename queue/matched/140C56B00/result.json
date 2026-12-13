@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C56B00",
+ "target": "sub_0000000140C56B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CallbackSlot_0000000140C56B00::Get"
+ ],
+ "functions_verified": [
+  "0x0000000140C56B00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "67dd10396c2a41930c9d2fa33aaac32fd1a5a8af784406346e532258bede2433",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:34:50",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:02:27"
+}
