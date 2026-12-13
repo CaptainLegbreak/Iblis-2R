@@ -1,7 +1,8 @@
 void sub_000000014073D2E0(void* p1, void* p2);   // 0x000000014073D2E0
 void sub_000000014073D400();   // 0x000000014073D400
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
-void sub_0000000140A6A0B0(void* pRegistry, void* pKey, void* pType);   // 0x0000000140A6A0B0
+struct Owned_140718EE0;
+void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
 
 extern void* g_0000000141DDCE08;   // 0x0000000141DDCE08
 extern void* g_0000000141EF8420;   // 0x0000000141EF8420
@@ -18,5 +19,5 @@ void sub_000000014073D370(void* p1, void* p2)
     }
     void* pKey = g_0000000141EF8420;
     void* pRegistry = sub_0000000140A69D80();
-    sub_0000000140A6A0B0(pRegistry, pKey, pType);
+    sub_0000000140A6A0B0(pRegistry, pKey, reinterpret_cast<Owned_140718EE0*>(pType));
 }
