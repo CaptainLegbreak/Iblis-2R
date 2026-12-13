@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 13:14:39",
+  "released": "2026-12-13 13:20:10",
+  "reason": "Swap-remove then unlock tail call: logic matches (find loop, i < n-1 swap, count reload). Left: original keeps the registry in rbx (push rbx at entry) and duplicates the tail call into both exits; ours shrink-wraps rbx for the item array. Tried 6 shapes.",
+  "compiles": 10,
+  "distance": 101,
+  "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\140B39CB0\\candidate.cpp(20): error C2084: function 'unsigned int FindIndex(Registry_140B39CB0 *,void *)' already has a body",
+  "best": true
+ }
+]
