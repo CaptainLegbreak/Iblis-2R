@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 12:04:05",
+  "released": "2026-12-13 12:54:18",
+  "reason": "Logic and frame complete in work/140431D20/candidate.cpp (NPC 406 gets its own text call with 406 and 3). Left: volatile register choice only (quest flag buffer r8 vs r9, -1 in edx vs r8d, bit base r9 vs rdx); statement order of the state 0/13 reads and the GUID read moves it around but no order tried gives retail's.",
+  "compiles": 10,
+  "distance": 1001,
+  "last_problem": "sub_0000000140431D20: ours is 410 bytes, the original is 405",
+  "best": true
+ }
+]
