@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 16:35:56",
+  "released": "2026-12-13 16:37:09",
+  "reason": "9 bytes of scheduling left after the LTCG strip; notes in NOTES.md",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_0000000140D5E860: ours is 179 bytes, the original is 177",
+  "best": true
+ }
+]
