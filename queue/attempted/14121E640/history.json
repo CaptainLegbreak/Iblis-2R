@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 16:21:13",
+  "released": "2026-12-13 16:21:28",
+  "reason": "alloc-and-construct null-return family (larger variant): the lane 1 placement-new pattern did not match this variant yet",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_000000014121E640: ours is 98 bytes, the original is 110",
+  "best": true
+ }
+]
