@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014081EB60",
+ "target": "sub_000000014081EB60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_14081EB60::AddRef, Shared_14081EB60::Release"
+ ],
+ "functions_verified": [
+  "0x000000014081EB60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f80cb7f484e1729921e10c64601d8bf52964aac9116cee3261bc5efea61ddbab",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 12:16:08",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": []
+}
