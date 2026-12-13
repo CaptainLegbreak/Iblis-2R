@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 16:48:26",
+  "released": "2026-12-13 17:56:39",
+  "reason": "handle lookup: original reads the slot twice via a byte offset; ours differs in reg alloc",
+  "compiles": 1,
+  "distance": 1006,
+  "last_problem": "sub_000000014055C080: ours is 118 bytes, the original is 112",
+  "best": true
+ }
+]
