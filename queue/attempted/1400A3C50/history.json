@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:17:26",
+  "released": "2026-12-13 00:23:06",
+  "reason": "sscanf wrapper: only rbx/rdi are swapped (format vs buffer); 6 forms of the UCRT inline tried",
+  "compiles": 8,
+  "distance": 4,
+  "last_problem": "sub_00000001400A3C50: 4 byte(s) differ, first at +0x18: ours fa 48 8d 74 24 60 48 8b / original da 48 8d 74 24 60 48 8b",
+  "best": true
+ }
+]
