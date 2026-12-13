@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lym7",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:51:17",
+  "released": "2026-12-13 00:55:30",
+  "reason": "Logic and layout match; MSVC keeps the popped text in rax and the strlen counter in rcx, while the original keeps the text in rcx with a separate null path. Tried inline helpers, a result variable and reordered checks.",
+  "compiles": 10,
+  "distance": null,
+  "last_problem": "sub_0000000141438E20: ours ends after 77 bytes, but the original continues (next byte 8b)"
+ }
+]
