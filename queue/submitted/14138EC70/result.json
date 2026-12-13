@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014138EC70",
+ "target": "sub_000000014138EC70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Call14138EC70, Copy14138EC70, Copy14138EC70, Copy14138EC70"
+ ],
+ "functions_verified": [
+  "0x000000014138EC70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "bb3847b0ce0ae87d4fc974320704203706dc0d1225121c01b0271b87fd86dd63",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 06:53:23",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": []
+}
