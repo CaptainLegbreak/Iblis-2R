@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 13:15:58",
+  "released": "2026-12-13 13:18:17",
+  "reason": "r8/r9 swap between default and string pointer only (9 bytes)",
+  "compiles": 10,
+  "distance": 9,
+  "last_problem": "sub_00000001413C2AB0: ours ends after 131 bytes, but the original continues (next byte 49)",
+  "best": true
+ }
+]
