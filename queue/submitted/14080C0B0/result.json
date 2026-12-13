@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014080C0B0",
+ "target": "sub_000000014080C0B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SseStrlen_14080C0B0"
+ ],
+ "functions_verified": [
+  "0x000000014080C0B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "cc0081c682eb77e6bf13152c3b17e01417bbe74aec8aa495f6e9e7d862eef01b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:02:23",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
