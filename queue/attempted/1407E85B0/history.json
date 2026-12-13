@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 10:14:25",
+  "released": "2026-12-13 10:16:01",
+  "reason": "equal except the null path stores the global before the flag; ours keeps one order on both paths",
+  "compiles": 6,
+  "distance": 1004,
+  "last_problem": "sub_00000001407E85B0+0x44: g_0000000141DE8038 is marked 0x141de8038 but the original uses 0x14607cdf9",
+  "best": true
+ }
+]
