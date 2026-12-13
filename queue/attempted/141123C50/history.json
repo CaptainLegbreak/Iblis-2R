@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 12:00:15",
+  "released": "2026-12-13 12:02:03",
+  "reason": "rbx/rdi register allocation only (LTCG)",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000141123C50+0x56: g_000000014176C5F0 is marked 0x14176c5f0 but the original uses 0xce5a6cce"
+ }
+]
