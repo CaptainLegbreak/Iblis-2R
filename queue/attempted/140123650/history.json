@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 10:35:24",
+  "released": "2026-12-13 10:40:24",
+  "reason": "null-unit id default: original mov edx,-1, ours lea edx,[rcx-1]; 100/102 B; see NOTES.md",
+  "compiles": 6,
+  "distance": 21,
+  "last_problem": "sub_0000000140123650: ours is 100 bytes, the original is 102",
+  "best": true
+ }
+]
