@@ -19,6 +19,7 @@ struct Pool_15B2CC0
 };
 
 void sub_0000000140BC7C80(Pool_15B2CC0* pPool);   // 0x0000000140BC7C80
+// iblis: differs takes the pool object; this unit names its layout as a pool
 extern Pool_15B2CC0 g_0000000141E14F00;   // 0x0000000141E14F00
 
 // 0x00000001415B2D10
