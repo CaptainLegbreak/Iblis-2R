@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l5k9",
+  "contributor": "claude-cloud5",
+  "claimed": "2026-12-13 10:30:08",
+  "released": "2026-12-13 10:32:27",
+  "reason": "same length; the +0x40 vtable store comes before the owner/id loads in the original, ours hoists the loads; tried local owner, char-typed store; see NOTES",
+  "compiles": 6,
+  "distance": 1133,
+  "last_problem": "sub_00000001413AFDC0+0x29: g_000000014171B3F0 is marked 0x14171b3f0 but the original uses 0x181828735",
+  "best": true
+ }
+]
