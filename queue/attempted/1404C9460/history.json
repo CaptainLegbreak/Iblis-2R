@@ -8,5 +8,15 @@
   "compiles": 6,
   "distance": null,
   "last_problem": "sub_00000001404C9460: ours ends after 90 bytes, but the original continues (next byte 0c)"
+ },
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 11:08:17",
+  "released": "2026-12-13 11:09:31",
+  "reason": "97/103: materialised mode flag now reproduced; count select and result register still differ; see NOTES.md",
+  "compiles": 15,
+  "distance": null,
+  "last_problem": "sub_00000001404C9460: ours ends after 97 bytes, but the original continues (next byte 45)"
  }
 ]
