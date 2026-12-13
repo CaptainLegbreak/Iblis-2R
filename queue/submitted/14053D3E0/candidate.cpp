@@ -1,4 +1,4 @@
-// 0x000000014053D3E0-family type id
+// A type id: the first call takes the next number from the shared counter.
 extern int g_0000000141F6C978;   // 0x0000000141F6C978
 
 // 0x000000014053D3E0
