@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014025BCE0",
+ "target": "sub_000000014025BCE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables"
+ ],
+ "functions_verified": [
+  "0x000000014025BCE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x48",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "imports": {},
+ "source_sha256": "07425cbf87d9e88d47afa5c07f4239c21b88272f71044cbf62dbd0b8d942de1f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:32:25",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:38"
+}

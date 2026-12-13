@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400875F0",
+ "target": "sub_00000001400875F0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400875F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "2409037377d39d2c9e577acf4689a87b44dbe0760c08c3b31cbd908b3a1d5fcb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 08:14:38",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:44:44",
+   "released": "2026-12-12 06:45:54",
+   "reason": "MSVC drops the dead base-vtable store in every form tried; see NOTES",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "Obj_1400875F0::Get: ours ends after 20 bytes, but the original continues (next byte 11)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:38"
+}

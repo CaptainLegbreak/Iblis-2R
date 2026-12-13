@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140ABE940",
+ "target": "sub_0000000140ABE940",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TextLength"
+ ],
+ "functions_verified": [
+  "0x0000000140ABE940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "4864fba355a800a746def3dcf0562f1cbd912f0283c357f2dc9ed6f4e773adab",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 08:01:05",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39"
+}

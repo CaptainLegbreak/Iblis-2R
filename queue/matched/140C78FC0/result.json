@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C78FC0",
+ "target": "sub_0000000140C78FC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot::Get"
+ ],
+ "functions_verified": [
+  "0x0000000140C78FC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "7d81d9fe6cc599389dc563853dedb8f9eb2d57857e42977abfbed78e7c5b92f5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:02:55",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39"
+}

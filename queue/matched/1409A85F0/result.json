@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409A85F0",
+ "target": "Obj1409A85F0::GetPair",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Pair1409A85F0::Pair1409A85F0"
+ ],
+ "functions_verified": [
+  "0x00000001409A85F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "463fb287dfe45a667ab163903ded46f8e9195d20685c83e077b6f07e6d261cbe",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 08:23:59",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:29:47",
+   "released": "2026-12-12 07:31:37",
+   "reason": "the zero stores of the returned record must come before its type store; every field order and a constructor put the type store first or sink it",
+   "compiles": 5,
+   "distance": 14,
+   "last_problem": "sub_00000001409A85F0: ours ends after 55 bytes, but the original continues (next byte 74)",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39"
+}

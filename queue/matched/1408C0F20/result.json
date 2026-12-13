@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408C0F20",
+ "target": "FunctionImpl_1408C0F20::CopyTo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, SmallFunctionImplBase::SmallFunctionImplBase, Callable_1408C0F20::Callable_1408C0F20, FunctionImpl_1408C0F20::FunctionImpl_1408C0F20"
+ ],
+ "functions_verified": [
+  "0x00000001408C0F20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "6aa8faf65ac4b912bc6a0c5d8524d14aae58345934d47597bb5f738a916f673e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 06:56:11",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-12 23:52:40",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39"
+}

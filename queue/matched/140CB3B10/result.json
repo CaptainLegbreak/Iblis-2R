@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CB3B10",
+ "target": "sub_0000000140CB3B10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_0000000140CB3B10::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000140CB3B10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "28d7fd31e6cb3a42b68683cdbbf71fd1790a1c08a3239cb30a92ae4874acfdcc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:31:48",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39"
+}

@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014038E4A0",
+ "target": "sub_000000014038E4A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QuestRecord_GetBit"
+ ],
+ "functions_verified": [
+  "0x000000014038E4A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x46",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "imports": {},
+ "source_sha256": "070d6d34cb13d5223f5dfcba15f8c94ada0cc6765bca380ede6e0b696f7615d9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:15:19",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:38"
+}

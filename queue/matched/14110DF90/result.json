@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014110DF90",
+ "target": "sub_000000014110DF90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Tagged_000000014110DF90::Get"
+ ],
+ "functions_verified": [
+  "0x000000014110DF90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "04a2ae27b3ede26ea9201b41f2548500f1913729dc02958f38a6ace6d364e2a4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 08:24:33",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:14:55",
+   "released": "2026-12-12 22:18:26",
+   "reason": "twin of 0x14110D090 (field at +30h): same hoisted bit test problem, closest shape in candidate (see NOTES)",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014110DF90+0x2f: g_00000001416D2B78 is marked 0x1416d2b78 but the original uses 0x189126b0b"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39"
+}

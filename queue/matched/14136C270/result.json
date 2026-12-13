@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014136C270",
+ "target": "FunctionImpl_14136C270::CopyTo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, FunctionImplBase::FunctionImplBase, Callable_14136C270::Callable_14136C270, FunctionImpl_14136C270::FunctionImpl_14136C270"
+ ],
+ "functions_verified": [
+  "0x000000014136C270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "178bb37494ee68873acbb857d4eb36d35078c4bddd18f53087f1ca362c2a5c99",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:00:25",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:51:47",
+   "released": "2026-12-12 06:53:20",
+   "reason": "copy-construct with base then derived vtable: the original stores the 16-byte payload before the second vtable store; this compiler sinks the payload store past it with plain structs, memcpy and real polymorphic classes alike",
+   "compiles": 6,
+   "distance": 10,
+   "last_problem": "sub_000000014136C270: ours ends after 40 bytes, but the original continues (next byte 94)",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39"
+}

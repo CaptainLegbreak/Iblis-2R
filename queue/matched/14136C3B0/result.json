@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014136C3B0",
+ "target": "FunctionImpl_14136C3B0::CopyTo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, FunctionImplBase::FunctionImplBase, Callable_14136C3B0::Callable_14136C3B0, FunctionImpl_14136C3B0::FunctionImpl_14136C3B0"
+ ],
+ "functions_verified": [
+  "0x000000014136C3B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "f7bb7c9c931a03ec89dfdfe2cb190d71fb16cbe8951376bc09cef95e0aacfe0d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:00:55",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:51:47",
+   "released": "2026-12-12 06:53:28",
+   "reason": "copy-construct with base then derived vtable: the original stores the 16-byte payload before the second vtable store; this compiler sinks the payload store past it with plain structs, memcpy and real polymorphic classes alike",
+   "compiles": 1,
+   "distance": 10,
+   "last_problem": "sub_000000014136C3B0: 10 byte(s) differ, first at +0x15: ours 48 89 02 48 8b c2 0f 11 / original 0f 11 42 08 48 89 02 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39"
+}

@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014002EEA0",
+ "target": "sub_000000014002EEA0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014002EEA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "e94cdefd6374d962cae2a232c9a2162196970a0c7d98417ca1134ee839eaefca",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 08:16:20",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:46:58",
+   "released": "2026-12-12 06:49:13",
+   "reason": "2-byte global zeroed through a stack temp; plain forms fold the temp away; see NOTES",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "sub_000000014002EEA0+0x5: sub_00000001415AED50 is marked 0x1415aed50 but the original uses 0xcd4aeea9"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:38"
+}

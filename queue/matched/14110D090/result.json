@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014110D090",
+ "target": "sub_000000014110D090",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Tagged_000000014110D090::Get"
+ ],
+ "functions_verified": [
+  "0x000000014110D090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "be75467a2e94a69d0f87b837fd40754cf15e9e3933c7831ef2bdef47a2dfd658",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 08:24:23",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:14:55",
+   "released": "2026-12-12 22:18:23",
+   "reason": "tagged-pointer setter: original repeats the bit test inside each branch after cmp [rdx],0; every getter/branch shape tried hoists the test above the cmp (see NOTES)",
+   "compiles": 13,
+   "distance": null,
+   "last_problem": "sub_000000014110D090+0x2f: g_00000001416D2B78 is marked 0x1416d2b78 but the original uses 0x189125c0b"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39"
+}
