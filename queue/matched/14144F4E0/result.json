@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014144F4E0",
+ "target": "sub_000000014144F4E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): VSPrintfS_14144F4E0"
+ ],
+ "functions_verified": [
+  "0x000000014144F4E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "6bffc07903c2fc2699baf45a14e007ef52ff307019f12c1a6578f76861e9f232",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 01:34:58",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 01:37:25"
+}
