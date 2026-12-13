@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 11:50:41",
+  "released": "2026-12-13 11:57:33",
+  "reason": "uninitialized move loop: 85 vs 105, original has PGO hot-loop alignment nops and a different induction variable; see NOTES",
+  "compiles": 8,
+  "distance": 1015,
+  "last_problem": "sub_00000001408B7FF0: ours is 85 bytes, the original is 105",
+  "best": true
+ }
+]
