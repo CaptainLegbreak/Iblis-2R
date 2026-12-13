@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 11:04:04",
+  "released": "2026-12-13 11:15:46",
+  "reason": "close: register allocation differs (retail keeps quest flags in rdx, nQuest in eax) and the nInitNo store is scheduled before the A8 compare; logic and bit math (64-bit nQuest*16+state) match",
+  "compiles": 6,
+  "distance": 1007,
+  "last_problem": "sub_000000014038CE30: ours is 317 bytes, the original is 307",
+  "best": true
+ }
+]
