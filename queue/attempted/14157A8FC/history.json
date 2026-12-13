@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:12:53",
+  "released": "2026-12-13 00:13:46",
+  "reason": "CRT range (_strnicmp argument check), runtime code",
+  "compiles": 1,
+  "distance": 1076,
+  "last_problem": "sub_000000014157A8FC: ours is 3 bytes, the original is 79",
+  "best": true
+ }
+]
