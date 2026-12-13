@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:38:27",
+  "released": "2026-12-13 13:43:21",
+  "reason": "STL-style uninitialized move of 0x30-byte entries (an owned pointer with a deleter at +8/+0x10 is released from the source first, as unique_ptr's move ctor does). Field order matches; retail addresses the destination as source + (dest - first) in r10 while returning a separately stepped r9, which looks like _Uninitialized_backout. Placement new in our compiler always adds a null test, even through a reference; direct field stores lose the r10 form.",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_00000001405D0510: ours ends after 88 bytes, but the original continues (next byte 8b)"
+ }
+]
