@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:30:59",
+  "released": "2026-12-13 13:33:45",
+  "reason": "Close: same allocator factory family as 0x141184D00 (size 0x20, vtable 0x1417CC018). Structure and store order match (+8, vtbl, +0x10, +0x18; two epilogues from 'if (pMemory) {...; return p;} return nullptr;'). Retail stores immediate zeros (mov qword [rax+8],0) while ours shares a zero register; tried integer field types, base/derived ctors with a custom operator new, an inline Construct. Likely an LTCG-inlined constructor.",
+  "compiles": 8,
+  "distance": 1004,
+  "last_problem": "sub_0000000141179DC0: ours is 98 bytes, the original is 108",
+  "best": true
+ }
+]
