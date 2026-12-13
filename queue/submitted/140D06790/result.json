@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D06790",
+ "target": "sub_0000000140D06790",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LevelNamePanel_0000000140D06790::LevelNamePanel_0000000140D06790, LevelNamePanel_0000000140D06790::~LevelNamePanel_0000000140D06790"
+ ],
+ "functions_verified": [
+  "0x0000000140D06790",
+  "0x00000001415D6270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "moved the static guard's initialiser inline at +0x27 (111 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "283705aff0fe6887f967d234708398b2dab09dd67c4869c2323005ee2dc34898",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:23:22",
+ "contributor": "claude-cloud",
+ "chat": "2r-en5t",
+ "attempts": 1,
+ "history": []
+}
