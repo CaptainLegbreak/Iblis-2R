@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 09:03:13",
+  "released": "2026-12-13 09:09:13",
+  "reason": "after the inline emptiness test the original reloads [rdx], keeps the bool in cl with this moved to r9, and keeps the float store before the two ORs; ours keeps the resource in r8 and hoists the ORs (likely an LTCG cross-file inline). See NOTES",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_0000000140D5BDF0: ours ends after 88 bytes, but the original continues (next byte e9)"
+ }
+]
