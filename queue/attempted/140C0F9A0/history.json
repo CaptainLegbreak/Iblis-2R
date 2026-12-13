@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-13 06:59:31",
+  "released": "2026-12-13 07:02:29",
+  "reason": "2 bytes off on block layout: the original puts the return between the tagged and untagged owner paths; ternary, if/else getters and early-return forms all place the untagged path first",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_0000000140C0F9A0: ours is 100 bytes, the original is 91",
+  "best": true
+ }
+]
