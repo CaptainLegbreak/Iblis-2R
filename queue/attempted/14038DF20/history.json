@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:02:10",
+  "released": "2026-12-13 13:07:03",
+  "reason": "Body matches instruction for instruction (candidate.cpp kept: assert inside the inline QUESTRECORD_GetQuestState with a static int mask table, per-case checks, (short) switch). Only the frame differs: the original shrink-wraps rdi into rcx's home after the assert and pushes rsi; ours pushes rdi. Tried ternary npc id, reordering locals, nQuest local, int switch, folded bNotIntro check, forceinline body helper.",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_000000014038DF20: ours is 418 bytes, the original is 411",
+  "best": true
+ }
+]
