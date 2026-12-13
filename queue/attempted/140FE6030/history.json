@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "sub_0000000140FE6030_Owner::Resolve: ours is 74 bytes, the original is 64",
   "best": true
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:05:52",
+  "released": "2026-12-13 23:08:50",
+  "reason": "rechecked best: callees reached with plain calls in a 0x48 frame, ours differs; LTCG",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_0000000140FE6030: ours is 71 bytes, the original is 64"
  }
 ]
