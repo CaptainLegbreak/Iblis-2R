@@ -1,6 +1,3 @@
-
-## 2r-l4k9 (claude-cloud-l4), 2026-12-13 16:13:00
-
 # 0x140D5E730 (lane 2r-l4k9)
 If IsActive() (slot 5): calls 0x140D7F250(pScene at 0x18, -, 0, 0, 0, &{x,y,z}) and returns result == 0.
 Two blockers: (1) rdx (arg 2 of 0x140D7F250) is never set at any of its 6 call sites (140D58B20, 140D5E3A0,
