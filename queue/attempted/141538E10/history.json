@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:34:40",
+  "released": "2026-12-13 00:37:46",
+  "reason": "Open: run-time loaded entry caller (0xBAD00007 when the module is missing, 0xBAD0000C when the entry is missing, then the CFG check and a tail call). Only the missing-entry exit differs: the original sets eax before restoring rbx; return types, a hoisted local and branch order all restore rbx first",
+  "compiles": 2,
+  "distance": 10,
+  "last_problem": "sub_0000000141538E10: 10 byte(s) differ, first at +0x2f: ours 48 8b 5c 24 30 b8 0c 00 / original b8 0c 00 d0 ba 48 8b 5c",
+  "best": true
+ }
+]
