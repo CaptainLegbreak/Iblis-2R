@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:25:43",
+  "released": "2026-12-13 07:28:42",
+  "reason": "the 16-bit running key is kept in 32-bit registers with a movzx each step in the original; ours drops the truncation or uses 16-bit operations",
+  "compiles": 13,
+  "distance": 125,
+  "last_problem": "sub_00000001409F4290: ours ends after 91 bytes, but the original continues (next byte 72)",
+  "best": true
+ }
+]
