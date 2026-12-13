@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CBBA50",
+ "target": "sub_0000000140CBBA50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPayload_140CBBA50::~SharedPayload_140CBBA50"
+ ],
+ "functions_verified": [
+  "0x0000000140CBBA50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "25d0781fb76a9b2a3effc5be24435ea5e0680e5ca1a38d757e53f71485bb9d41",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:37:05",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "history": []
+}
