@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 14:01:50",
+  "released": "2026-12-13 16:13:53",
+  "reason": "Same family as 140743F10 and 1411A1F30 (protobuf Clear with an inlined unknown-field ClearFallback): the original saves rdi in rdx's home [rsp+0x38] and uses immediate zero stores, where ours keeps zero in rsi and saves registers differently, so ours is 2 bytes longer. Source is otherwise accurate: clear the string unless it is the shared empty string, zero the int, reset the has-bits and the unknown fields.",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_0000000141189620: ours is 131 bytes, the original is 129",
+  "best": true
+ }
+]
