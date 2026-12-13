@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:15:44",
+  "released": "2026-12-13 00:20:56",
+  "reason": "all logic matches; the original loads the index value into eax, sets rcx after it, and its failure branches skip the redundant mov rcx,rbx before the tail call; tried member/free forms, early-return, combined condition and a local, all keep ecx and branch onto the mov",
+  "compiles": 8,
+  "distance": 12,
+  "last_problem": "sub_00000001410211E0: 12 byte(s) differ, first at +0xd: ours 2f 48 83 3a 00 74 29 48 / original 32 48 83 3a 00 74 2c 48",
+  "best": true
+ }
+]
