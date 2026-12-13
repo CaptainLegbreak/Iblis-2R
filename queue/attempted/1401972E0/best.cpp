@@ -1,0 +1,7 @@
+unsigned char sub_0000000140196AE0(); // 0x0000000140196AE0
+
+// 0x00000001401972E0
+unsigned char sub_00000001401972E0()
+{
+    return sub_0000000140196AE0();
+}
