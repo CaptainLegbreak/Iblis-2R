@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 13:51:30",
+  "released": "2026-12-13 13:58:56",
+  "reason": "best 114 vs 125: compiler merges the two capacity stores; notes in NOTES.md",
+  "compiles": 8,
+  "distance": 36,
+  "last_problem": "sub_00000001404CAB30: 36 byte(s) differ, first at +0x1e: ours 48 8b d9 48 b9 0f 00 00 / original 49 b8 0f 00 00 00 00 00",
+  "best": true
+ }
+]
