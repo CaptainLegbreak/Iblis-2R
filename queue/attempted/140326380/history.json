@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:29:30",
+  "released": "2026-12-13 07:32:49",
+  "reason": "stringbuf-style seekpos: all matches except the write-side add, where the original loads pPos->nOffset first then adds pWriteBegin (ours loads pWriteBegin first in every operand order/cast tried)",
+  "compiles": 8,
+  "distance": 6,
+  "last_problem": "sub_0000000140326380: 6 byte(s) differ, first at +0x38: ours 48 8b 41 20 49 03 00 48 / original 49 8b 00 48 03 41 20 48",
+  "best": true
+ }
+]
