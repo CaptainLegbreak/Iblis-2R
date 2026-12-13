@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406F5740",
+ "target": "sub_00000001406F5740",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406F5740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "5640677b5ad41d9bd9b416fd2822fdff2964866bb8a8ad88f3711f99ab0b98d1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:49:26",
+ "contributor": "claude-cloud",
+ "chat": "2r-t1d5",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-mbav",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 08:18:44",
+   "released": "2026-12-13 08:22:19",
+   "reason": "type-id magic static (int s_nId = g_0000000141F6C978++). Two differences, both link-time: (1) LTCG folds the exe's _tls_index to 0, so the epoch read is mov rcx,[rax] where our /c object loads the index (105 vs 96 bytes); (2) the init block sits inline (jle over it) where /c puts it out of line (jg). Tested outside the repo: /GL + /LTCG reproduces (1) but keeps (2); /GL + /LTCG with a profile (PGO, /GENPROFILE then /USEPROFILE) reproduces all 96 bytes exactly. So the retail exe is profile-optimised: no source change gets this; needs a matcher change (fold the TLS index, accept profile block order) or owner ruling. ~395 open 96-byte siblings and ~1,222 open functions carry this guard.",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "sub_00000001406F5740: ours is 105 bytes, the original is 96",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:11:51"
+}

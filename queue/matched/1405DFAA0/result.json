@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405DFAA0",
+ "target": "sub_00000001405DFAA0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405DFAA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "b17a3cfcf50f1c75b64490b715edf778e632d92b6cbff878be0d191aea601d9e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:40:06",
+ "contributor": "claude-lane8",
+ "chat": "2r-s87y",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:58:07",
+   "released": "2026-12-13 07:59:52",
+   "reason": "type-id magic static: the original's thread-local slot index is folded to 0 by link-time code generation and the init epoch is read section-relative; ours loads the slot index (same family as 1405DED80, parked with source)",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "sub_00000001405DFAA0: ours is 105 bytes, the original is 96",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:11:51"
+}

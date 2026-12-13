@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406AE990",
+ "target": "Optional_1406AE990::Reset",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_1406AE990::~Array_1406AE990, OptionalByte_1406AE990::~OptionalByte_1406AE990, Value_1406AE990::~Value_1406AE990, ??_GValue_1406AE990@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001406AE990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f2bfbe2d628a88dde09284ca6e553be081f477d05256855ea455ec3ec1cef8a4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 12:13:34",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:11:51"
+}

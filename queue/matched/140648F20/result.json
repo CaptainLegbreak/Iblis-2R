@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140648F20",
+ "target": "sub_0000000140648F20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ToVector_140648F20"
+ ],
+ "functions_verified": [
+  "0x0000000140648F20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fbccd028693337bd439fb69b18d03fa56e5823b16c185907f39da12de40c4e68",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:51:59",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:11:51"
+}
