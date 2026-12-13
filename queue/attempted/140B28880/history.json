@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lym7",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:31:03",
+  "released": "2026-12-13 00:35:11",
+  "reason": "the body matches; the store of the default allocator vtable comes before lea of its address in the original but after it in ours, and the vtable lea/mov rbx order differs (scheduling, same as 140BC1250)",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000140B28880+0x9: g_0000000141776B80 is marked 0x141776b80 but the original uses 0x130b815d5"
+ }
+]
