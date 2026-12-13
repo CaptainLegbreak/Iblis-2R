@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:23:36",
+  "released": "2026-12-13 07:27:28",
+  "reason": "the inline inventory check (signature 0x01020304) lays its null branch out after the test with jne in the original, ours with je; four forms of the check did not move it",
+  "compiles": 8,
+  "distance": 14,
+  "last_problem": "sub_000000014016D370: 18 byte(s) differ, first at +0x1d: ours 74 0e 81 3b 04 03 02 01 / original 75 04 33 c9 eb 0c 81 3b",
+  "best": true
+ }
+]
