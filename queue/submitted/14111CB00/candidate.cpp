@@ -1,0 +1,27 @@
+// A callable's invoke: copies the captured object with its copy helper and hands it, with both arguments, to the
+// captured target's handler.
+struct Object_000000014111CB00
+{
+    unsigned long long nState;
+    void* aData[4];
+};
+
+void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+void sub_00000001411137E0(void* pTarget, void* pFirst, void* pSecond, Object_000000014111CB00* pObject);   // 0x00000001411137E0
+
+struct Callable_000000014111CB00
+{
+    void* pVtbl;
+    void* pValue;                       // 0x08
+    Object_000000014111CB00 tObject;           // 0x10
+};
+
+// 0x000000014111CB00
+void sub_000000014111CB00(Callable_000000014111CB00* pThis, void* pFirst, void* pSecond)
+{
+    void* pTarget = pThis->pValue;
+    Object_000000014111CB00 tCopy;
+    tCopy.nState = 1;
+    sub_00000001400781C0(&tCopy.nState, &pThis->tObject.nState);
+    sub_00000001411137E0(pTarget, pFirst, pSecond, &tCopy);
+}
