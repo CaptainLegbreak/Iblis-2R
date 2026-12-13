@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 13:51:30",
+  "released": "2026-12-13 13:54:54",
+  "reason": "same size; rbx/rdi swap and version-byte load placement differ",
+  "compiles": 7,
+  "distance": 32,
+  "last_problem": "sub_000000014012E9B0: ours is 130 bytes, the original is 125",
+  "best": true
+ }
+]
