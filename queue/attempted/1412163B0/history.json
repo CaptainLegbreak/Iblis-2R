@@ -8,5 +8,16 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "sub_00000001412163B0+0x1e: g_0000000141E0FE88 is marked 0x141e0fe88 but the original uses 0x181acabd2"
+ },
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 23:06:41",
+  "released": "2026-12-13 23:06:48",
+  "reason": "twin of 0x00000001411A2150 re-addressed, not equal: candidate.cpp:25: function sub_00000001411905F0 is declared unsigned char*(int,Sub_1412163B0*,unsigned char*) here but unsigned char*(int,Sub_1411841A0*,unsigned char*) by its declarations in 1 unit(s",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
  }
 ]
