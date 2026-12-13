@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413BB3A0",
+ "target": "sub_00000001413BB3A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413BB3A0::~String_1413BB3A0, Base_1413BB3A0::~Base_1413BB3A0, Object_1413BB3A0::~Object_1413BB3A0, ??_GObject_1413BB3A0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001413BB3A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3734cfa7d8795569e66a17a2c061d7609d55ab86a9d33502b7a293d2896f2303",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:04:42",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:53:47",
+   "released": "2026-12-13 06:56:26",
+   "reason": "derived destructor (vtable, free buffer to default allocator if capacity at +0x18 >= 0, base vtable 0x14176C5F0): same instructions as the original except order: the original stores the derived vtable before the cmp [rcx+0x18]; a plain struct store lets MSVC hoist the cmp above it (volatile vptr, volatile read, member-object destructor tried). Probably needs a real C++ class whose compiler-generated vptr store is not reordered, with its vtable (slots 0x1413BA4F0...) defined in the unit",
+   "compiles": 2,
+   "distance": 1013,
+   "last_problem": "sub_00000001413BB3A0+0xe: g_0000000141805128 is marked 0x141805128 but the original uses 0xca84ad3d",
+   "best": true
+  }
+ ]
+}
