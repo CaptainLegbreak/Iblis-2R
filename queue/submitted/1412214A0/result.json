@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412214A0",
+ "target": "sub_00000001412214A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1412214A0::Object_1412214A0, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001412214A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9929f76ead63a0af056aa7e1c771ec15d8707ce1171425537a49379ba06102e6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:13:50",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 12:06:44",
+   "released": "2026-12-13 12:12:20",
+   "reason": "229 null-return family, ON HOLD for the user's decision: best.cpp is byte-equal (placement new + byte-typed member makes MSVC keep the object in rax with xor ecx,ecx/mov eax,ecx). Do not submit until the hold is lifted.",
+   "compiles": 6,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): GetAllocator, Object_1412214A0::Object_1412214A0, operator new",
+   "best": true
+  }
+ ]
+}
