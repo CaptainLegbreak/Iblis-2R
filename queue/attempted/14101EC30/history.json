@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 09:02:29",
+  "released": "2026-12-13 09:05:39",
+  "reason": "LTCG dropped args 6 and 7 of callee 0x0000000141028210 (only stack args 5 and 8 set, frame 0x50); no entry in build/ltcg_dropped_args.json, so ours sets them: 110 vs 96 bytes. Needs an owner manual dropped-args entry; logic and guards otherwise identical.",
+  "compiles": 1,
+  "distance": 1014,
+  "last_problem": "sub_000000014101EC30: ours is 110 bytes, the original is 96",
+  "best": true
+ }
+]
