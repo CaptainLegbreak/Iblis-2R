@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:24:51",
+  "released": "2026-12-13 07:32:43",
+  "reason": "logic and bytes right except block order: original places the player-unit path (unit id load, party-id call) after the return and jumps back; 8 branch shapes (nested, inverted, goto, flag, comma, split sends) all keep it inline",
+  "compiles": 8,
+  "distance": null,
+  "last_problem": "sub_000000014035EC40+0x2c: sub_000000014037E960 is marked 0x14037e960 but the original uses 0x140355b85"
+ }
+]
