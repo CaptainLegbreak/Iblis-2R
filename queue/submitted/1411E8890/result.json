@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411E8890",
+ "target": "sub_00000001411E8890",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1411E8890::Object_1411E8890, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001411E8890"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f28208190e23a696ad72b4c061f5e036ff85544a4e1f5354d600856ab1a42239",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:23:39",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 7,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 16:16:28",
+   "released": "2026-12-13 16:19:42",
+   "reason": "Protobuf-style message New(): 0x30 from default allocator, vtable + zeroed fields. Every plain-struct spelling (init list, placement new incl. vcruntime noexcept, body stores) stores the vtable last: 112 vs 110 B. Needs the real polymorphic class (dtor twin family 1411E8820/1411E99D0/1411EA460, base vtable 14176C5F0).",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "sub_00000001411E8890: ours is 112 bytes, the original is 110",
+   "best": true
+  }
+ ]
+}
