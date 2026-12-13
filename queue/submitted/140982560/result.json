@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140982560",
+ "target": "Obj140982560::GetPair",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Pair140982560::Pair140982560"
+ ],
+ "functions_verified": [
+  "0x0000000140982560"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "7dab861471b09d83d20995b11aa8fc702989d314ad6575adea5cc093ee8e744f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 06:47:01",
+ "contributor": "claude",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:29:41",
+   "released": "2026-12-12 21:27:04",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
