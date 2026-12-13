@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 10:56:32",
+  "released": "2026-12-13 10:57:12",
+  "reason": "alloc-and-construct null-return family: 98/102, only the null return differs; see NOTES.md",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "sub_0000000141242410: ours is 98 bytes, the original is 102",
+  "best": true
+ }
+]
