@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 13:29:01",
+  "released": "2026-12-13 13:35:51",
+  "reason": "Scheduling only: original computes status ((al!=0)+1) before the null checks on the callback; ours hoists the checks. Tried ternary, enum, nested ifs, inline helper and member Invoke.",
+  "compiles": 10,
+  "distance": 27,
+  "last_problem": "sub_0000000140B29B00: 27 byte(s) differ, first at +0x44: ours 48 85 db 74 1d 4c 8b 03 / original 33 c9 84 c0 0f 95 c1 ff",
+  "best": true
+ }
+]
