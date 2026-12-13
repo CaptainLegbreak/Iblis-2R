@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 11:51:14",
+  "released": "2026-12-13 12:03:27",
+  "reason": "Logic exact in work/14040DCA0/candidate.cpp (quest 12 text; NPC 331 seed roll; table {-1,0,1,2,3,4}, index < 12). Left: our build shares the -1 of the class-id/GUID defaults with the assert's exit(-1) and so keeps it in a callee-saved register (extra rsi save, registers rotate); retail keeps -1 in edx and reloads the constant on the cold assert path (likely PGO cold-block effect).",
+  "compiles": 10,
+  "distance": 1013,
+  "last_problem": "sub_000000014040DCA0: ours is 400 bytes, the original is 377",
+  "best": true
+ }
+]
