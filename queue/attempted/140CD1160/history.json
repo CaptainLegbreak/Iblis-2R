@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 09:22:06",
+  "released": "2026-12-13 09:27:04",
+  "reason": "original keeps the first result in r10 across the call to sub_1401891A0 (LTCG interprocedural register allocation); a standalone unit cannot keep a volatile register live across a call. Shape in best.cpp.",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "Panel_140CD1160::GetChildRect: ours is 94 bytes, the original is 98",
+  "best": true
+ }
+]
