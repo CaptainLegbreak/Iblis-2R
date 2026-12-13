@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BB4BD0",
+ "target": "sub_0000000140BB4BD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, IAllocator_415AEB00::IAllocator_415AEB00, DefaultAllocator_140BB4BD0::DefaultAllocator_140BB4BD0"
+ ],
+ "functions_verified": [
+  "0x0000000140BB4BD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (61 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "d52ba4662fca8df08128a0dcb63be5dbddb295268faab77136387c981ea7ed81",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:59:14",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
