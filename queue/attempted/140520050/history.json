@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 13:38:15",
+  "released": "2026-12-13 13:40:37",
+  "reason": "slot resource getter; same size, case blocks in the other order (PGO layout?)",
+  "compiles": 9,
+  "distance": 17,
+  "last_problem": "sub_0000000140520050: 17 byte(s) differ, first at +0x26: ours 74 0e 83 ff 01 75 10 48 / original 75 09 48 8d 99 20 35 00",
+  "best": true
+ }
+]
