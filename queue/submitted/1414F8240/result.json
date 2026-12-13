@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414F8240",
+ "target": "Array_1414F8240::~Array_1414F8240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_GElement_1414F8240@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001414F8240"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1f8b5c912b9b09684dd53d4fa39b85a56023996abd938ef50e87a34865d2b803",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:11:49",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": []
+}
