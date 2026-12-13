@@ -9,5 +9,15 @@
   "distance": 1011,
   "last_problem": "Object_140C6BFA0::Object_140C6BFA0: ours is 94 bytes, the original is 105",
   "best": true
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 16:23:26",
+  "released": "2026-12-13 16:24:41",
+  "reason": "Not reworked: the open difference is the prologue (unused rbx save, this in rsi, source in rdi), an open register-permutation case in the lessons. Released to work the cleared null-return family.",
+  "compiles": 1,
+  "distance": 1011,
+  "last_problem": "Object_140C6BFA0::Object_140C6BFA0: ours is 94 bytes, the original is 105"
  }
 ]
