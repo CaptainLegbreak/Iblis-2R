@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 09:38:15",
+  "released": "2026-12-13 09:40:47",
+  "reason": "LTCG interprocedural register allocation: volatile r9-r11 live across the logging call; see NOTES.md",
+  "compiles": 2,
+  "distance": 1022,
+  "last_problem": "sub_00000001408090C0: ours is 121 bytes, the original is 99",
+  "best": true
+ }
+]
