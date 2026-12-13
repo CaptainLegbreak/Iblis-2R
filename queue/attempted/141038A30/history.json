@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:33:31",
+  "released": "2026-12-13 07:36:48",
+  "reason": "LTCG: xmm1 and r11 kept live across a known call; see NOTES.md",
+  "compiles": 2,
+  "distance": 1016,
+  "last_problem": "sub_0000000141038A30: ours is 111 bytes, the original is 95",
+  "best": true
+ }
+]
