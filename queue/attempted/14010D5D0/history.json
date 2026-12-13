@@ -8,5 +8,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "sub_000000014010D5D0: ours ends after 131 bytes, but the original continues (next byte 28)"
+ },
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 16:48:40",
+  "released": "2026-12-13 16:49:21",
+  "reason": "With the 0x14010FAC0 arg-2 dropped-args entry in, still differs: since the original never sets r8, it keeps the object in rcx and the tables pointer in r8; ours must free r8 for the argument, so the object moves to r10 and every register shifts. Needs the true /GL+/LTCG build mode, not the setup-removal pass.",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_000000014010D5D0: ours ends after 131 bytes, but the original continues (next byte 28)"
  }
 ]
