@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 10:26:21",
+  "released": "2026-12-13 10:32:16",
+  "reason": "2 bytes: retail ors state 5 straight into memory, ours reuses the cached byte; rest equal",
+  "compiles": 9,
+  "distance": 1009,
+  "last_problem": "sub_000000014040D650: ours is 227 bytes, the original is 218",
+  "best": true
+ }
+]
