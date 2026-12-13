@@ -10169,6 +10169,32 @@
 "0x0000000140A9F6F0"
 ]
 },
+"DeflateState_140BDEB30": {
+"nBitBuf": [
+5904,
+2,
+"unsigned short nBitBuf;",
+"0x0000000140BDEB30"
+],
+"nBitValid": [
+5908,
+4,
+"int nBitValid;",
+"0x0000000140BDEB30"
+],
+"nPending": [
+40,
+4,
+"unsigned int nPending;",
+"0x0000000140BDEB30"
+],
+"pPendingBuf": [
+16,
+8,
+"unsigned char* pPendingBuf;",
+"0x0000000140BDEB30"
+]
+},
 "DelayWidget": {
 "duration": [
 248,
@@ -16341,6 +16367,14 @@
 8,
 "char tSecond[0x08];",
 "0x0000000140AE3100"
+]
+},
+"Object_0000000140AF0BC0": {
+"pChild": [
+8,
+8,
+"Child_0000000140AF0BC0* pChild;",
+"0x0000000140AF0BC0"
 ]
 },
 "Object_0000000140C70640": {
@@ -24507,6 +24541,26 @@
 "0x0000000140AEA9A0"
 ]
 },
+"State_140C2FD00": {
+"nPhase": [
+5276056,
+4,
+"volatile int nPhase;",
+"0x0000000140C2FD00"
+],
+"pResult": [
+5276288,
+8,
+"void* pResult;",
+"0x0000000140C2FD00"
+],
+"tLock": [
+5276272,
+8,
+"_RTL_SRWLOCK tLock;",
+"0x0000000140C2FD00"
+]
+},
 "State_140C34970": {
 "nState": [
 8,
@@ -25169,6 +25223,14 @@
 16,
 "Code_140BC11A0 tCode;",
 "0x0000000140BC11A0"
+]
+},
+"Table140B8C3A0": {
+"pHandler": [
+96,
+8,
+"Handler_140B8C3D0 pHandler;",
+"0x0000000140B8C3D0"
 ]
 },
 "Table_0000000140E38420": {

@@ -421,6 +421,7 @@ struct ChildA_0000000140A168F0;
 struct ChildB_0000000140A168F0;
 struct ChildPair;
 struct ChildRef_141175620;
+struct Child_0000000140AF0BC0;
 struct Child_1404E5FE0;
 struct Child_140B7F5D0;
 struct Child_140CB74C0;
@@ -840,6 +841,7 @@ struct DefaultAllocator;
 struct Defaults_140A9BC00;
 struct Defaults_140A9DB20;
 struct Defaults_140A9F6F0;
+struct DeflateState_140BDEB30;
 struct DelayWidget;
 struct Delegate_00000001410EE480;
 struct Delegate_00000001410F9910;
@@ -1372,6 +1374,7 @@ struct Object_0000000140A2C070;
 struct Object_0000000140AD5AA0;
 struct Object_0000000140ADF9F0;
 struct Object_0000000140AE3100;
+struct Object_0000000140AF0BC0;
 struct Object_0000000140C70640;
 struct Object_0000000140D9BCD0;
 struct Object_0000000140E38540;
@@ -1957,6 +1960,7 @@ struct State_140158B10;
 struct State_14093C0B0;
 struct State_1409F33E0;
 struct State_140AEA9A0;
+struct State_140C2FD00;
 struct State_140C34970;
 struct State_14135EF10;
 struct StaticArray_15B1280;
@@ -2013,6 +2017,7 @@ struct Subsystem_140C2F990;
 struct Summary_0000000140A168F0;
 struct SystemError_140BC11A0;
 struct TSLink;
+struct Table140B8C3A0;
 struct Table_0000000140E38420;
 struct Table_00000001414DEDB0;
 struct Table_1402EE110;
@@ -3366,6 +3371,7 @@ typedef int (*GotoTableFn_1409ECED0)(Face_1409ECED0* pFace, unsigned long nTag, 
 typedef int (*GotoTableFn_1409ECF20)(Face_1409ECF20* pFace, unsigned long nTag, Stream_1409ECF20* pStream, unsigned long* pLength);
 typedef int (*GotoTableFn_1409ED750)(Face_1409ED750* pFace, unsigned long nTag, Stream_1409ED750* pStream, unsigned long* pLength);
 typedef int (*GotoTableFn_1409ED7A0)(Face_1409ED7A0* pFace, unsigned long nTag, Stream_1409ED7A0* pStream, unsigned long* pLength);
+typedef int (*Handler_140B8C3D0)(void* pFirst, void* pSecond, int nValue);
 typedef void (Target_140C21160::*Handler_140C21160)(void* pBody, void* pData, int nId, void* pArg);
 typedef void (*Handler_14111D580)(void* pTarget, Value_14111D580* pValue);
 typedef void (*Method_0000000141538310)(Object_0000000141538310* pSelf, void* pArg1, void* pArg2);
@@ -8542,6 +8548,18 @@ struct Defaults_140A9F6F0
     Checker_140A9F6F0* pChecker;                     // +0x30  0x0000000140A9F6F0
 };
 
+struct DeflateState_140BDEB30
+{
+    char _unk0x00[0x10];
+    unsigned char* pPendingBuf;                      // +0x10  0x0000000140BDEB30
+    char _unk0x18[0x10];
+    unsigned int nPending;                           // +0x28  0x0000000140BDEB30
+    char _unk0x2C[0x16E4];
+    unsigned short nBitBuf;                          // +0x1710  0x0000000140BDEB30
+    char _unk0x1712[0x2];
+    int nBitValid;                                   // +0x1714  0x0000000140BDEB30
+};
+
 struct DelayWidget
 {
     char _unk0x00[0x88];
@@ -11924,6 +11942,12 @@ struct Object_0000000140AE3100
 {
     void* pFirst;                                    // +0x00  0x0000000140AE3100
     char tSecond[0x08];                              // +0x08  0x0000000140AE3100
+};
+
+struct Object_0000000140AF0BC0
+{
+    char _unk0x00[0x8];
+    Child_0000000140AF0BC0* pChild;                  // +0x08  0x0000000140AF0BC0
 };
 
 struct OwnedPtr_0000000140C70640
@@ -15844,6 +15868,16 @@ struct State_140AEA9A0
     int nCount;                                      // +0xB0  0x0000000140AEA9A0
 };
 
+struct State_140C2FD00
+{
+    char _unk0x00[0x508198];
+    volatile int nPhase;                             // +0x508198  0x0000000140C2FD00
+    char _unk0x50819C[0xD4];
+    _RTL_SRWLOCK tLock;                              // +0x508270  0x0000000140C2FD00
+    char _unk0x508278[0x8];
+    void* pResult;                                   // +0x508280  0x0000000140C2FD00
+};
+
 struct State_140C34970
 {
     char _unk0x00[0x8];
@@ -16142,6 +16176,12 @@ struct SystemError_140BC11A0
 {
     char _unk0x00[0x18];
     Code_140BC11A0 tCode;                            // +0x18  0x0000000140BC11A0
+};
+
+struct Table140B8C3A0
+{
+    char _unk0x00[0x60];
+    Handler_140B8C3D0 pHandler;                      // +0x60  0x0000000140B8C3D0
 };
 
 struct Table_0000000140E38420
