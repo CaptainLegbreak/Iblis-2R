@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014083BF70",
+ "target": "sub_000000014083BF70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ref_000000014063F490::Ref_000000014063F490, Ref_000000014063F490::Ref_000000014063F490, Ref_000000014063F490::~Ref_000000014063F490, StartOnce_000000014063F490"
+ ],
+ "functions_verified": [
+  "0x000000014083BF70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "72a9d3da4bd06c518dc7184037ba41633d2ee4fbe9ba184bd80af93527ae30cd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:35:10",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": []
+}
