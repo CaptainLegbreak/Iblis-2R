@@ -9,5 +9,15 @@
   "distance": 4,
   "last_problem": "sub_0000000140180650: 4 byte(s) differ, first at +0x10: ours 15 00 00 00 00 b8 01 00 / original 05 78 a7 d5 01 ba 01 00",
   "best": true
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:53:04",
+  "released": "2026-12-13 23:57:59",
+  "reason": "Still the eax/edx swap (4 bytes). New tries on top of the earlier notes: != with g as the else arm, a bool local defaulting to true with a conditional overwrite, named bOld/bTrue locals in a ternary, a mixed | form. None changes the register choice.",
+  "compiles": 5,
+  "distance": 4,
+  "last_problem": "sub_0000000140180650: 4 byte(s) differ, first at +0x10: ours 15 00 00 00 00 b8 01 00 / original 05 78 a7 d5 01 ba 01 00"
  }
 ]
