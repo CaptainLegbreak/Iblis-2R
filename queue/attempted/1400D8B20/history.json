@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l5k9",
+  "contributor": "claude-cloud5",
+  "claimed": "2026-12-13 09:03:40",
+  "released": "2026-12-13 09:08:47",
+  "reason": "diff only at the call to 0x1400EC670: original never sets rcx (LTCG dropped arg 1, callee not in ltcg_dropped_args.json); ours keeps pArg in rsi (+saved rbp, 134 vs 132 B). Needs a manual ltcg_dropped_args entry for 0x1400EC670 param 1",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_00000001400D8B20: ours is 134 bytes, the original is 132",
+  "best": true
+ }
+]
