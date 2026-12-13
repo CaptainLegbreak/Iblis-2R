@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 10:13:08",
+  "released": "2026-12-13 10:17:56",
+  "reason": "logic matches; argument registers and store order differ; see NOTES.md",
+  "compiles": 10,
+  "distance": null,
+  "last_problem": "sub_0000000140D5D4D0: ours ends after 98 bytes, but the original continues (next byte 32)"
+ }
+]
