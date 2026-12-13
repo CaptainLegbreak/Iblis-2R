@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 16:42:41",
+  "released": "2026-12-13 16:46:31",
+  "reason": "only r8/r9 swap for text and view; 6 source forms tried (see NOTES.md)",
+  "compiles": 11,
+  "distance": 9,
+  "last_problem": "sub_00000001407FC350: 9 byte(s) differ, first at +0x2: ours ca 4c 8b c1 48 85 d2 75 / original c2 4c 8b c9 48 85 d2 75",
+  "best": true
+ }
+]
