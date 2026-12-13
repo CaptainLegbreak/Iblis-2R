@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-13 08:00:56",
+  "released": "2026-12-13 08:10:03",
+  "reason": "LTCG custom convention: manager kept in r10 across the call to 0x140C0FDC0",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000140C00F20+0xe: sub_0000000140C062C0 is marked 0x140c062c0 but the original uses 0x189909a7e"
+ }
+]
