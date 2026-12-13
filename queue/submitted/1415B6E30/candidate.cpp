@@ -1,0 +1,9 @@
+// Destroys the static object at 0x000000014205FEF8 at exit.
+void sub_0000000140069240(void* pObject);   // 0x0000000140069240
+extern char g_000000014205FEF8[];   // 0x000000014205FEF8
+
+// 0x00000001415B6E30
+void sub_00000001415B6E30()
+{
+    sub_0000000140069240(g_000000014205FEF8);
+}
