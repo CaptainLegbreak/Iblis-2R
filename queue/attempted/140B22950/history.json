@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l5k9",
+  "contributor": "claude-cloud5",
+  "claimed": "2026-12-13 09:51:29",
+  "released": "2026-12-13 09:54:22",
+  "reason": "flags saved before the vtable load (mov ebx, edx first); ours loads the vtable first; only the first three instructions differ; see NOTES",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "sub_0000000140B22950+0xd: g_00000001417769E0 is marked 0x1417769e0 but the original uses 0xcdfb22ec"
+ }
+]
