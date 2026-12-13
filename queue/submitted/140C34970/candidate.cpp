@@ -1,6 +1,6 @@
 struct Subsystem_140C2F990;
 
-struct Context_140C062C0
+struct Manager
 {
     char pad0[0x508578];
     Subsystem_140C2F990* tSubsystem;   // 0x508578 (object, address passed)
@@ -12,7 +12,7 @@ struct State_140C34970
     int nState;    // 0x08
 };
 
-Context_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
+Manager* sub_0000000140C062C0();   // 0x0000000140C062C0
 void sub_0000000140C2F990(void* pSubsystem);   // 0x0000000140C2F990
 
 // 0x0000000140C34970
