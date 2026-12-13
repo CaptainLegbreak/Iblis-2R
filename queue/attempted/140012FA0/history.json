@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:48:51",
+  "released": "2026-12-13 07:49:32",
+  "reason": "not a target: hand-vectorised video codec routine (8x8 DC intra prediction), middleware in the first code pages; an SSE2-intrinsics version compiles to the same 97 bytes with a different register for the second half's row pointer",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140012FA0: ours ends after 97 bytes, but the original continues (next byte 0f)"
+ }
+]
