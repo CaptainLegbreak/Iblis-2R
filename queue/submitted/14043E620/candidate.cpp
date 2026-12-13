@@ -1,0 +1,42 @@
+#include "D2Assert.h"
+
+typedef unsigned char uint8_t;
+
+struct D2GameStrc;
+struct D2UnitStrc;
+
+struct D2BitBufferStrc
+{
+    uint8_t* pBuffer;                       // 0x00
+};
+
+D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
+void sub_000000014036BB80(D2UnitStrc* pPlayer, int nQuestId);   // 0x000000014036BB80
+
+inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
+{
+    static const uint8_t gnMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
+    const int nBit = nQuest * 16 + nState;
+    return (pQuestFlags->pBuffer[nBit >> 3] & gnMasks[nBit & 7]) != 0;
+}
+
+inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
+{
+    static const uint8_t gnMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
+    const int nBit = nQuest * 16 + nState;
+    pQuestFlags->pBuffer[nBit >> 3] |= gnMasks[nBit & 7];
+}
+
+// Quest 21: unless state 0 or state 4 is set, set state 14 and notify quest 19.
+// 0x000000014043E620
+int sub_000000014043E620(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+{
+    D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pGame, pPlayer);
+    D2_ASSERT(pQuestFlags);
+    if (!QUESTRECORD_GetQuestState(pQuestFlags, 21, 0) && !QUESTRECORD_GetQuestState(pQuestFlags, 21, 4))
+    {
+        QUESTRECORD_SetQuestState(pQuestFlags, 21, 14);
+        sub_000000014036BB80(pPlayer, 19);
+    }
+    return 0;
+}
