@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404D4DE0",
+ "target": "sub_00000001404D4DE0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404D4DE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9000f7a59bf1f8dac4b269e6a79e73bc56d25a65ce0028311658b42df2d0bcb1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:07:11",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:24:51",
+   "released": "2026-12-13 07:28:28",
+   "reason": "2 bytes short: second interlocked decrement compiles to cmp edi,1 but the original tests lea eax,[rdi-1]; tried plain, helper, member, ExchangeAdd and unsigned-counter forms",
+   "compiles": 10,
+   "distance": 1002,
+   "last_problem": "sub_00000001404D4DE0: ours is 92 bytes, the original is 94",
+   "best": true
+  }
+ ]
+}
