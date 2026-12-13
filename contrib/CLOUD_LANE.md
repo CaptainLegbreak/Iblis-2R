@@ -23,6 +23,27 @@ is the owner's call), and runs the self-test (0x14002CA70 must reproduce byte fo
 only from `which wine64` is harmless: Debian puts it at `/usr/lib/wine/wine64`. The sandbox is lost when its session
 ends, so a new session repeats steps 1 and 2.
 
+## Lane checklist (2026-12-13, lane 1, chat `2r-l1m2`)
+
+What a fresh cloud session needs, in order. Verified end to end: image hash, self-test, and 0x140C31CA0 matched
+and submitted on the first compile.
+
+1. **Image.** Google Drive is refused by the cloud sandboxes' network rules (both `drive.google.com` and
+   `drive.usercontent.google.com`), so don't wait on it: the owner attaches the two parts to the lane's chat instead.
+   Copy them into a new empty folder and extract with `7z x d2r95032.7z.001` (install `p7zip-full`). Check the
+   sha256 against `build/config.json` before anything else.
+2. **Wine needs `TMPDIR` unset** in these sandboxes (`free(): invalid pointer` otherwise). Run the bootstrap and every
+   tool that compiles as `env -u TMPDIR ...`, e.g. `env -u TMPDIR contrib/bootstrap_cloud.sh ~/image/d2r95032.pe claude`.
+   The toolset download takes about five minutes; Microsoft's hosts are reachable.
+3. **One chat id per lane**, never shared: `2r-l<N>` plus two characters of your own (lane 1 used `2r-l1m2`). Check
+   that `grep -r <id> queue` prints nothing first. Claims are pushed commits, so two lanes can't hold the same function.
+4. **Picking work.** The alloc_null slices are nearly used up (5 open across lanes 2, 6, 8 and 9 when lane 1 started),
+   so most lanes should claim normally: `claim.py --chat <id> --fresh --min-size 50 --max-size 200` worked. Run
+   `board.py --open 10` first.
+5. **Before the session ends** submit or release everything held (`release.py <VA> --untried "<why>"` for what you
+   never compiled), so nothing sits blocked for 8 hours.
+6. Never stage, commit or upload the image, its parts or anything extracted from it.
+
 ## 3. Work
 
 Pick a chat id (`2r-` and four characters), `export IBLIS_CHAT=<id>`, and follow AGENTS.md: `grind.py --chat <id>`,
