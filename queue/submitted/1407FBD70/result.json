@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407FBD70",
+ "target": "sub_00000001407FBD70",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407FBD70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "9a5eac70160f827fe578197d7cf90d9e1b7bd99803f3f13020a1c6f4ba9219e5",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-13 08:23:43",
+ "contributor": "claude-cloud",
+ "chat": "2r-mbav",
+ "attempts": 1,
+ "history": []
+}
