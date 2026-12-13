@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 13:17:52",
+  "released": "2026-12-13 13:19:23",
+  "reason": "alloc family relative: immediate zero stores vs register zero",
+  "compiles": 2,
+  "distance": 1010,
+  "last_problem": "sub_000000014118AC60: ours is 97 bytes, the original is 107",
+  "best": true
+ }
+]
