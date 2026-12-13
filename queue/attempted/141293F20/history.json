@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_0000000141293F20: ours is 100 bytes, the original is 104",
   "best": true
+ },
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 16:35:45",
+  "released": "2026-12-13 16:40:12",
+  "reason": "alloc_null family form a: MSVC schedules the +0x08 qword store above the vtable store and uses immediates instead of the shared zero in ecx; byte-array variant tried too",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_0000000141293F20: ours is 111 bytes, the original is 104"
  }
 ]
