@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l5k9",
+  "contributor": "claude-cloud5",
+  "claimed": "2026-12-13 16:40:55",
+  "released": "2026-12-13 16:49:13",
+  "reason": "1 compare differs only in address operand order: ours [rdx+rax+0x88], original [rax+rdx+0x88]; tried 8 index forms, entries local, entry reference, pointer arithmetic; best source is the 8-byte handle struct with an unsigned -1 check",
+  "compiles": 20,
+  "distance": 1,
+  "last_problem": "sub_0000000140765DC0: 1 byte(s) differ, first at +0x4a: ours 02 88 00 00 00 75 16 48 / original 10 88 00 00 00 75 16 48",
+  "best": true
+ }
+]
