@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 12:08:06",
+  "released": "2026-12-13 12:12:21",
+  "reason": "1 byte short: original uses r14 instead of rbp and skips the rcx home slot (home-slot pattern)",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_000000014122AE30: ours is 113 bytes, the original is 114",
+  "best": true
+ }
+]
