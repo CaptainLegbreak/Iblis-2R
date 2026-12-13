@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014143BC30",
+ "target": "FunctionImpl_14143BC30::CopyTo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, FunctionImplBase::FunctionImplBase, Callable_14143BC30::Callable_14143BC30, FunctionImpl_14143BC30::FunctionImpl_14143BC30"
+ ],
+ "functions_verified": [
+  "0x000000014143BC30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "64dc319f39b01ab6b3bcc33588ba4990e893db94bad531ebc5483ba7d9c53d79",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:01:25",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:52:06",
+   "released": "2026-12-12 06:53:33",
+   "reason": "LTCG-inlined base ctor keeps a dead vtable store that a unit compiled alone drops; see NOTES",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Derived_14143BC30::Clone: ours ends after 30 bytes, but the original continues (next byte c2)"
+  }
+ ]
+}
