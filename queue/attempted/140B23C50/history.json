@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-gg31",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:04:29",
+  "released": "2026-12-13 00:10:50",
+  "reason": "allocator install store order (lea/store interleaved); 4 bytes",
+  "compiles": 5,
+  "distance": 4,
+  "last_problem": "sub_0000000140B23C50: 4 byte(s) differ, first at +0x22: ours 8d 0d 00 00 00 00 48 89 / original 89 05 40 aa 40 01 48 8d",
+  "best": true
+ }
+]
