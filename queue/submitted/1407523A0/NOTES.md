@@ -1,6 +1,3 @@
-
-## 2r-s48u (claude-cloud-l2), 2026-12-13 13:25:34
-
 # 0x1407523A0
 
 Alloc-and-construct family member (0x28-byte object, vtable g_141750D68). Everything matches except the null return:
