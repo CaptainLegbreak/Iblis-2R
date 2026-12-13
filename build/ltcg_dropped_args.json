@@ -213,6 +213,162 @@
    "sites": 1,
    "manual": true,
    "evidence": "its only call site (0x140BED6D9) sets rdx alone; the callee overwrites rcx before reading it"
+  },
+  "0x0000000141027AB0": {
+   "name": "",
+   "dropped": [
+    5,
+    6,
+    8
+   ],
+   "sites": 1,
+   "set_counts": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "manual": true,
+   "evidence": "the single call site (in 0x14101EAB0) stores the 5th and 8th stack arguments but never the 6th, 7th or 9th ([rsp+0x28], [rsp+0x30], [rsp+0x40]); the caller's 0x50 frame has room for nine arguments; rdx, r8 and r9 pass through the caller's own parameters"
+  },
+  "0x0000000141028210": {
+   "name": "",
+   "dropped": [
+    5,
+    6,
+    8
+   ],
+   "sites": 1,
+   "set_counts": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "manual": true,
+   "evidence": "the single call site (in 0x14101EC30) stores the 5th and 8th stack arguments but never the 6th, 7th or 9th ([rsp+0x28], [rsp+0x30], [rsp+0x40]); the caller's 0x50 frame has room for nine arguments; rdx, r8 and r9 pass through the caller's own parameters"
+  },
+  "0x0000000141027730": {
+   "name": "",
+   "dropped": [
+    5,
+    6,
+    8
+   ],
+   "sites": 1,
+   "set_counts": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "manual": true,
+   "evidence": "the single call site (in 0x14101E9F0) stores the 5th and 8th stack arguments but never the 6th, 7th or 9th ([rsp+0x28], [rsp+0x30], [rsp+0x40]); the caller's 0x50 frame has room for nine arguments; rdx, r8 and r9 pass through the caller's own parameters"
+  },
+  "0x00000001410278F0": {
+   "name": "",
+   "dropped": [
+    5,
+    6,
+    8
+   ],
+   "sites": 1,
+   "set_counts": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "manual": true,
+   "evidence": "the single call site (in 0x14101EA50) stores the 5th and 8th stack arguments but never the 6th, 7th or 9th ([rsp+0x28], [rsp+0x30], [rsp+0x40]); the caller's 0x50 frame has room for nine arguments; rdx, r8 and r9 pass through the caller's own parameters"
+  },
+  "0x0000000141027C70": {
+   "name": "",
+   "dropped": [
+    5,
+    6,
+    8
+   ],
+   "sites": 1,
+   "set_counts": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "manual": true,
+   "evidence": "the single call site (in 0x14101EB10) stores the 5th and 8th stack arguments but never the 6th, 7th or 9th ([rsp+0x28], [rsp+0x30], [rsp+0x40]); the caller's 0x50 frame has room for nine arguments; rdx, r8 and r9 pass through the caller's own parameters"
+  },
+  "0x0000000140E55FD0": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "set_counts": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "manual": true,
+   "evidence": "single call site 0x140E562FA (in 0x140E562B0) sets rcx, rdx and r9 but never r8; the callee writes r8 before reading it"
+  },
+  "0x00000001409D8FD0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "set_counts": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "manual": true,
+   "evidence": "single call site 0x1409DAA0D (in 0x1409DA9E0) sets rcx and r8 but never rdx; LTCG dropped the unused second parameter"
+  },
+  "0x0000000140293F90": {
+   "name": "",
+   "dropped": [
+    4
+   ],
+   "sites": 86,
+   "set_counts": [
+    72,
+    86,
+    86,
+    86,
+    0
+   ],
+   "manual": true,
+   "evidence": "all 86 call sites set rdx, r8, r9 (and rcx where not carried in) but none stores the 5th argument at [rsp+0x20]; LTCG dropped it"
   }
  }
 }
