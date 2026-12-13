@@ -10,7 +10,7 @@ are in the [README](README.md) and the [interactive grid](https://raw.githack.co
 | Code bytes | 22,105,052 |
 | Targets | 47,659 game functions |
 | Library code (not a target) | 2,495: Microsoft runtime 965 by identity; FMOD, bgs-sdk, Botan, Granny, NVIDIA NGX, bsNetwork by source path |
-| Missing (not a target) | 105 zero-filled code pages plus 10 shorter zero runs inside code; 442 functions lose bytes, 319 wholly gone (`build/missing.json`) |
+| Missing (not a target) | 1 function grazes a residual zero run; the 105 previously zero-filled pages are now filled from a verified static decode of the retail `.text` (`build/missing.json`) |
 | Arxan-protected (not a target) | 260 functions |
 | Paired with an Iblis-Codex body | 89 (`build/codex_pairs.json`), 4 of them in missing pages |
 | Source file known | 18 functions in 13 files (the retail build keeps almost no paths) |
@@ -23,8 +23,11 @@ assert (`Source/Include/D2Assert.h`) and the way to reproduce LTCG's cross-file 
 
 ## Open questions for the owner
 
-- The 105 missing pages: every page filled in later puts its functions back in the queue on the next
-  `tools/survey.py` run; `build/missing.json` lists them page by page.
+- The 105 missing pages are filled — a static decode of the retail `.text`, verified against the dump's resident
+  pages (0 mismatches over 20.3 M bytes) and against 93847 (30 functions byte-identical) — and re-surveyed: 441
+  functions returned, 440 of them targets. `build/missing.json` is now empty but for 1 function on a residual zero run.
+  Image hash in `build/config.json` updated; lanes need the filled image. Re-run `tools/codex_pairs.py` and a full
+  `tools/survey.py` (for the stub tree) when convenient.
 
 - Most functions have no name and no file. The richest source of names is pairing with Iblis-Codex; with the retail
   build's asserts gone, pairing has only strings and the call graph (89 pairs so far). Every verified function adds

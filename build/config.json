@@ -2,7 +2,8 @@
  "image": {
   "version": "Diablo II Resurrected build 95032 (patch 3.4, Reign of the Warlock), retail D2R.exe",
   "file": "d2r95032.pe",
-  "sha256": "88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c",
+  "file_note": "95032 image with the 105 previously-zero code pages filled from a verified static decode of the retail .text (non-.text sections unchanged from the dump-derived image).",
+  "sha256": "67053568747a927b8e3faa43eecbe535965e6ff4a7d74f243a0278c34f25d377",
   "architecture": "x86-64",
   "image_base": "0x0000000140000000",
   "size_of_image": "0x0279C000",
@@ -16,18 +17,18 @@
   "image": "D2R.exe build 95032 (retail, patch 3.4)"
  },
  "stats": {
-  "total_functions": 57209,
-  "code_bytes": 22297628,
+  "total_functions": 57280,
+  "code_bytes": 22313728,
   "stray_continuations": 170,
-  "functions_with_source_file": 18,
+  "functions_with_source_file": 61,
   "source_files": 13,
   "states": {
-   "middleware": 2775,
-   "missing": 442,
-   "named_unfiled": 88,
-   "protected": 257,
-   "stub": 11,
-   "unattributed": 53636
+   "middleware": 4967,
+   "missing": 1,
+   "named_unfiled": 89,
+   "protected": 265,
+   "stub": 49,
+   "unattributed": 51909
   }
  },
  "toolchain": {
