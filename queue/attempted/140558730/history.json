@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 10:30:27",
+  "released": "2026-12-13 10:32:29",
+  "reason": "slot dword read twice; sibling of 140556AB0; see NOTES.md",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_0000000140558730: ours is 106 bytes, the original is 108",
+  "best": true
+ }
+]
