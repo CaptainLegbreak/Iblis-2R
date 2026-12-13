@@ -1207,6 +1207,13 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
 - Static-object initializers: `F(&g_obj, g_data, n); atexit(dtor);` where `F` is often a string assign; also
   `F(&g_obj); atexit(dtor);` and `g = &x; atexit(dtor);`. 0x14156E12C is `atexit`: declare it under that name.
 - Destructor stubs registered with `atexit` are plain `atexit(sub_X)` with the destructor declared as `void sub_X();`.
+- A static-object initializer that builds a stack temporary for the constructor and still tail-jumps to `atexit`
+  (0x1400457E0): put the temporary and the constructor call in their own `{ }` block. Without the block the
+  address-taken local keeps `atexit` a plain call.
+- Control Flow Guard virtual-call forwarders (`mov rbx,[vtbl+N]; mov rcx,rbx; call [rip+0x1415DD258]; ... jmp rax`,
+  0x141538720, 0x141538610): read the slot into a local, call the check through
+  `extern GuardCheck_00000001415DD258 g_00000001415DD258;` (a typedef'd function pointer, so the marker is found),
+  then call the slot with the original arguments.
 - Global 24-byte records {ptr, ptr, state} reset at exit (`cmp dword [g+0x10],3; cmp qword [g],0; call
   sub_140BB4BD0; ...->Free(g.p); xorps; xor eax,eax; movups [g]; mov [g+0x10],rax`, 0x1415BA5C0 and its run of
   siblings): `if ((int)g.nState == 3 && g.pMemory) sub_140BB4BD0()->Free(g.pMemory); new (&g) Record();` with an
