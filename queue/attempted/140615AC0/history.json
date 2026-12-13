@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:25:01",
+  "released": "2026-12-13 07:29:19",
+  "reason": "reset: body matches except original keeps this in rdi and saves rbx without using it (likely LTCG knowledge of sub_140BC7C80); ours uses rbx",
+  "compiles": 2,
+  "distance": 6,
+  "last_problem": "sub_0000000140615AC0: 6 byte(s) differ, first at +0xc: ours d9 c7 81 c4 00 00 00 00 / original f9 c7 81 c4 00 00 00 00",
+  "best": true
+ }
+]
