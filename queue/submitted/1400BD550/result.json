@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400BD550",
+ "target": "sub_00000001400BD550",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400BD550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f36986dba61f422f16ec91962e902c62805609d309378071425ca6543a316eab",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:54:34",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "history": []
+}
