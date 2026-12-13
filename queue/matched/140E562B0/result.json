@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E562B0",
+ "target": "sub_0000000140E562B0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E562B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x44",
+   "callee": "0x0000000140E55FD0",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "933829b4ecfe5739b5cf3a742d72d3d7817268ce890204cda275012d34f91299",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:13:41",
+ "contributor": "claude-cloud-l4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 09:43:01",
+   "released": "2026-12-13 09:45:45",
+   "reason": "only diff is xor r8d,r8d: LTCG dropped arg 2 of single-call-site callee 0x140E55FD0; needs owner dropped-args entry; see NOTES.md",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "sub_0000000140E562B0: ours is 104 bytes, the original is 102",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:42:55"
+}

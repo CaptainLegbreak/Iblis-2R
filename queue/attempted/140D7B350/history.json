@@ -1,0 +1,22 @@
+[
+ {
+  "chat": null,
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-13 00:02:27",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-s87y",
+  "contributor": "claude-lane8",
+  "claimed": "",
+  "released": "2026-12-13 13:42:55",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]
