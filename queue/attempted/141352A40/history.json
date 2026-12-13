@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 08:04:00",
+  "released": "2026-12-13 08:05:15",
+  "reason": "twin of 0x000000014014D6C0 re-addressed, not equal: candidate.cpp:34: 0x00000001415A56F8 is std::ios_base::_Ios_base_dtor in the verified tree; declare it under that name",
+  "compiles": 1,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
+ }
+]
