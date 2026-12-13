@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 13:58:51",
+  "released": "2026-12-13 14:02:25",
+  "reason": "instruction scheduling only (same bytes, different order); logic settled, see NOTES",
+  "compiles": 3,
+  "distance": 22,
+  "last_problem": "sub_0000000140F0ADF0: 22 byte(s) differ, first at +0x1a: ours 89 71 10 48 83 e3 f8 89 / original 48 83 e3 f8 89 71 10 48",
+  "best": true
+ }
+]
