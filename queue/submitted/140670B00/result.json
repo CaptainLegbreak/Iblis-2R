@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140670B00",
+ "target": "Record_140670B00::Record_140670B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): InlineString16::InlineString16"
+ ],
+ "functions_verified": [
+  "0x0000000140670B00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "dd4f81c5d88a551bd50ceac91f2d8ab933354b7706a6b06b8c32dc36c4959d9b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:05:07",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 7,
+ "history": []
+}
