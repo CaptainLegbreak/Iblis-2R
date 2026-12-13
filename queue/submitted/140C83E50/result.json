@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C83E50",
+ "target": "Owner_140C83E50::Release",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReleaseBuffer"
+ ],
+ "functions_verified": [
+  "0x0000000140C83E50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "f61d747b7da8dbb03d42b0e24a161724f3970eed702fcb99abcd4697e0ab2753",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:53:44",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": []
+}

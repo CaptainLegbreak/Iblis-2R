@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C86F20",
+ "target": "Owner_140C86F20::Flush",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C86F20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "4b6d328ce02deebbb5d01e4b180977d093cc2a0327e2c06dc06c8b1f2e3e231c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:53:54",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": []
+}
