@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001415B13D0",
+ "target": "sub_00000001415B13D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReleaseBuffer"
+ ],
+ "functions_verified": [
+  "0x00000001415B13D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "54f260813baf0428300349b972eedb84f513ca1da54ffe10429fdc04ce502d2b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:41:56",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:58:41"
+}

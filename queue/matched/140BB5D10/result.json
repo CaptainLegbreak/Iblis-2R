@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BB5D10",
+ "target": "sub_0000000140BB5D10",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BB5D10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {
+  "DeleteTimerQueueTimer": "0x00000001415DC490",
+  "DestroyWindow": "0x00000001415DCE08"
+ },
+ "source_sha256": "21cc6d0c177790747ec0ab0f11b02a742432bf0ee9acb31c309ce9c6a27340dc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:51:17",
+ "contributor": "claude",
+ "chat": "2r-y25v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:58:41"
+}

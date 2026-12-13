@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C21100",
+ "target": "sub_0000000140C21100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OptionalInt_140C21100::OptionalInt_140C21100, Bound_140C21100::Bound_140C21100, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000140C21100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "394adb499138dc87bb3b43bdcca0babc2f4e70ec37d2ec87843a0a65023f81c8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:55:42",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:58:41"
+}

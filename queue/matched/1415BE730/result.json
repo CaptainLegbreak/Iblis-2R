@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001415BE730",
+ "target": "sub_00000001415BE730",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415BE730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {
+  "DeleteCriticalSection": "0x00000001415DCA58"
+ },
+ "source_sha256": "5d598f8fc57d3931dda84021ab7028932dc0c691290b96f5d984a85f95de996f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 06:33:21",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:22:42",
+   "released": "2026-12-12 06:24:29",
+   "reason": "atexit destructor shape: passes the address of a global to unnamed import slot 0x1415DCA58 (the same slot 0x1407CA900 and 0x140F69F40 call with a member at +0x10/+0x48). Very likely DeleteCriticalSection, but not proven, so not named here; once named, write it as a plain function: DeleteCriticalSection(&g_X)",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_00000001415BE730: ours ends after 3 bytes, but the original continues (next byte 91)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:58:41"
+}

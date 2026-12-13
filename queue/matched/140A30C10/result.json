@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A30C10",
+ "target": "Owner_140A30C10::Enqueue",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MakeRequest"
+ ],
+ "functions_verified": [
+  "0x0000000140A30C10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "5a38820a184ff9127bb2814226222d029862dd17e14e35cc1db1fe63639555aa",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:47:33",
+ "contributor": "claude",
+ "chat": "2r-ri6x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:58:41"
+}

@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C86D10",
+ "target": "Owner_140C86D10::Flush",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C86D10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "984e6766bcc93f6c4304d6aa57c251975474c63bd86bfb24064a915c261f3b01",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:53:51",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:58:41"
+}
