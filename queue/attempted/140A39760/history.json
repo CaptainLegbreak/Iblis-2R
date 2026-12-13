@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 13:14:39",
+  "released": "2026-12-13 13:16:32",
+  "reason": "Erase-whole-range shape is byte-equal except one alignment nop the original puts before the 16-byte-aligned join label (0x140A397BF). Not reachable from source under the fixed flags.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_0000000140A39760: ours is 106 bytes, the original is 107",
+  "best": true
+ }
+]
