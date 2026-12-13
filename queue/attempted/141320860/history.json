@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 16:47:55",
+  "released": "2026-12-13 17:57:18",
+  "reason": "Running stats fold (avg*0.5, min, max, total += mode==1 ? x : 1.0). /root/b29/141320860.cpp is 10 B off: everything matches except ours schedules the store to dAverage ([rdx]) after the load/compare of dMin; retail stores it first. Tried local, ternary, if/else and a dMin local.",
+  "compiles": 5,
+  "distance": 10,
+  "last_problem": "sub_0000000141320860: 10 byte(s) differ, first at +0x2c: ours 10 52 08 66 0f 2f d0 f2 / original 11 0a f2 0f 10 52 08 66",
+  "best": true
+ }
+]
