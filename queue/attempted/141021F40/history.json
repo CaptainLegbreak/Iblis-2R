@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 13:41:40",
+  "released": "2026-12-13 13:43:40",
+  "reason": "same shape as 0x141021DC0 (released): logic matches, but our compiler copies pTable (rdx) to r10 at entry and indexes with rcx while the original keeps rdx live; 6 bytes longer. Tried nested ifs, bDone flag, early-return split, value/pValues locals, reference, signed values, 64-bit index",
+  "compiles": 1,
+  "distance": 1006,
+  "last_problem": "sub_0000000141021F40: ours is 133 bytes, the original is 127",
+  "best": true
+ }
+]
