@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 11:31:54",
+  "released": "2026-12-13 11:34:49",
+  "reason": "logic right; the two finish paths (result, two nulls, state 4) come out cross-jumped into one tail, the original keeps both copies; tried if/else, bool local, switch",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_0000000140C327A0: ours ends after 88 bytes, but the original continues (next byte 48)"
+ }
+]
