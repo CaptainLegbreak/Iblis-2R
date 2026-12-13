@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C2F910",
+ "target": "sub_0000000140C2F910",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TIME_GetNanoseconds"
+ ],
+ "functions_verified": [
+  "0x0000000140C2F910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "186cffd28e4c9b1c243638c0e9242b2c0a3a2250a7dfe963f16b41bd876c34a1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 12:06:26",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "history": []
+}
