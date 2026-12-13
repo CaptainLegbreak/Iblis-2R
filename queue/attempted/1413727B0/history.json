@@ -8,5 +8,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "sub_00000001413727B0: ours ends after 32 bytes, but the original continues (next byte 8b)"
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:00:41",
+  "released": "2026-12-13 07:03:26",
+  "reason": "function table has no entry at 0x1413727D0 (the Invoke slot of this functor), so the compare treats Invoke's bytes as a continuation of CopyTo; our CopyTo is byte-identical for its 32 bytes (same template as 14136C270, which matched)",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "FunctionImpl_1413727B0::CopyTo: ours ends after 32 bytes, but the original continues (next byte 8b)"
  }
 ]
