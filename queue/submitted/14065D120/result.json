@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014065D120",
+ "target": "sub_000000014065D120",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ObjectPair_14065D120::Reset"
+ ],
+ "functions_verified": [
+  "0x000000014065D120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "44fb852e3a557bc5b874e2a761577396175bf74b350c9282ace1be5b38f5d634",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 12:18:53",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "history": []
+}
