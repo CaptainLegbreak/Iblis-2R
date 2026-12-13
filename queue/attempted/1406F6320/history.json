@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:53:40",
+  "released": "2026-12-13 13:57:24",
+  "reason": "vector _Change_array: frees the old storage (0x1406DC3E0 allocator) then sets begin, end, capacity. Only the store order of begin and end differs (retail stores begin before computing end). Tried a Tidy helper, reference locals and end from pBegin.",
+  "compiles": 7,
+  "distance": 14,
+  "last_problem": "sub_00000001406F6320: 14 byte(s) differ, first at +0x4b: ours 43 08 48 8d 04 ef 48 8b / original 3b 48 89 43 08 48 8d 04",
+  "best": true
+ }
+]
