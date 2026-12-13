@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 10:47:48",
+  "released": "2026-12-13 10:54:04",
+  "reason": "byte-identical except rbx saved at [rsp+0x10] (original) vs [rsp+8]; home-slot choice",
+  "compiles": 17,
+  "distance": 2,
+  "last_problem": "sub_0000000140F972A0: 2 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 48 8b / original 10 57 48 83 ec 20 48 8b",
+  "best": true
+ }
+]
