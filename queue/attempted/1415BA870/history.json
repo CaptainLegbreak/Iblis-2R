@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-13 08:15:37",
+  "released": "2026-12-13 08:19:56",
+  "reason": "shutdown: closes handle, drains the node list, deletes the critical section; matches except the drain loop, where the original keeps the node in rcx and the next pointer in rax (ours loads next into rcx and moves the node, 3 bytes longer); tried while/for/pFree forms",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "sub_00000001415BA870+0x3f: sub_0000000140823C20 is marked 0x140823c20 but the original uses 0x146e6f1b2"
+ }
+]
