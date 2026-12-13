@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:20:13",
+  "released": "2026-12-13 07:23:04",
+  "reason": "Protobuf-style ByteSize: has-bit 0 adds 1 + the sub-message size (default instance's +0x18 when unset); a non-empty unknown-field container at +8 adds 0x140A6CFB0(&+8); caches the total at +0x14. The original keeps the running total in r8d across the call to 0x140A6CFB0 (volatile register, whole-program knowledge), and tests the has-bits as test al,al then test al,1; a plain compile saves the total in rbx and folds the tests with setne (103 vs 93 bytes). Same LTCG pattern as 0x140726470.",
+  "compiles": 2,
+  "distance": 1010,
+  "last_problem": "sub_0000000141184200: ours is 103 bytes, the original is 93",
+  "best": true
+ }
+]
