@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 10:37:02",
+  "released": "2026-12-13 10:44:05",
+  "reason": "store order only (10 B, same size); see NOTES.md",
+  "compiles": 11,
+  "distance": 10,
+  "last_problem": "sub_0000000141320D30: 10 byte(s) differ, first at +0x2a: ours 10 52 08 66 0f 2f d0 f2 / original 11 0a f2 0f 10 52 08 66",
+  "best": true
+ }
+]
