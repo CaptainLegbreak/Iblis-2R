@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 23:08:59",
+  "released": "2026-12-13 23:09:28",
+  "reason": "twin of 0x000000014008EBC0 re-addressed, not equal: candidate.cpp:34: function sub_0000000140C67C30 is declared void(void*) here but void(Owner_140C67C30*) by its definition in 0x0000000140C67C30; use that prototype, or say why it must differ with `//",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
  }
 ]
