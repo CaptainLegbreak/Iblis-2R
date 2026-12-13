@@ -1,7 +1,7 @@
 # Iblis 2R
 
 Reconstruction of the C++ source code of Diablo II Resurrected build 95032 (patch 3.4, Reign of the Warlock), the
-retail `D2R.exe`, byte for byte: 57,209 functions and 22.3 MB of code. It is the sequel to
+retail `D2R.exe`, byte for byte: 57,280 functions and 22.3 MB of code. It is the sequel to
 [Iblis-Codex](https://github.com/CaptainLegbreak/Iblis-Codex), which rebuilt Diablo II 1.14d byte for byte; most of
 D2R's game code is that same code, recompiled for x64.
 
@@ -20,12 +20,12 @@ cell to see the function, search by address, name or file, filter by module, hid
 | ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 47 | 0.0 % |
 | ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 2,933 | 1.8 % |
 | ![#58a6ff](docs/key/58a6ff.svg) | Named | Source file known and function named | 0 | 0.0 % |
-| ![#39c5cf](docs/key/39c5cf.svg) | Named, no file | Function named (Iblis-Codex pair or curated), source file not identified yet | 0 | 0.0 % |
-| ![#a371f7](docs/key/a371f7.svg) | Located | Source file known, placeholder name | 5 | 0.2 % |
-| ![#f85149](docs/key/f85149.svg) | Unknown | No source file or name yet | 31,630 | 76.9 % |
-| ![#6e7681](docs/key/6e7681.svg) | Library | Library code, not a target: the Microsoft C/C++ runtime and third-party code (FMOD, Granny, bgs-sdk, Botan, NVIDIA NGX, bsNetwork) | 4,942 | 11.4 % |
-| ![#000000](docs/key/000000.svg) | Missing | On a code page that is all zeros in the image: not a target | 442 | 3.3 % |
-| ![#30363d](docs/key/30363d.svg) | Arxan | Anti-tamper code woven in after compiling: not a target | 257 | 2.0 % |
+| ![#39c5cf](docs/key/39c5cf.svg) | Named, no file | Function named (Iblis-Codex pair or curated), source file not identified yet | 1 | 0.0 % |
+| ![#a371f7](docs/key/a371f7.svg) | Located | Source file known, placeholder name | 39 | 0.2 % |
+| ![#f85149](docs/key/f85149.svg) | Unknown | No source file or name yet | 32,074 | 79.0 % |
+| ![#6e7681](docs/key/6e7681.svg) | Library | Library code, not a target: the Microsoft C/C++ runtime and third-party code (FMOD, Granny, bgs-sdk, Botan, NVIDIA NGX, bsNetwork) | 4,967 | 11.6 % |
+| ![#000000](docs/key/000000.svg) | Missing | On a code page that is all zeros in the image: not a target | 1 | 0.0 % |
+| ![#30363d](docs/key/30363d.svg) | Arxan | Anti-tamper code woven in after compiling: not a target | 265 | 2.9 % |
 <!-- key:end -->
 
 ## How the work moves: claim up to 7, attempt, release
@@ -56,7 +56,7 @@ reproduce goes back to the pool as an attempt, with the verifier's reason.
 | `build/config.json` | Image identity, the compiler, flags, claim size, current statistics |
 | `build/functions.json` | Every function's address, length and state |
 | `build/protected.json` | Functions Arxan's anti-tamper code was woven into (not targets), with the reason |
-| `build/missing.json` | The 105 zero-filled code pages, 10 shorter zero runs inside code, and the 442 functions they cut |
+| `build/missing.json` | The code pages that were zero in the earlier image and the functions they cut — now filled from a verified decode of the retail `.text`; 1 function remains on a residual zero run |
 | `build/library_functions.json` | The 965 Microsoft runtime functions found by identity |
 | `build/codex_pairs.json` | Functions paired with an Iblis-Codex (1.14d) body |
 | `names.csv` | Every function's address, name, name tier, evidence, module, file and note |
@@ -65,8 +65,8 @@ reproduce goes back to the pool as an attempt, with the verifier's reason.
 
 ## Image
 
-The image is **not included** in this repository. It is the retail `D2R.exe` of build 95032; 105 of its code pages
-are zeros in the copy the project works from (`build/missing.json`):
+The image is **not included** in this repository. It is the retail `D2R.exe` of build 95032. 105 of its code pages were zeros in the copy the project first worked
+from; they are now filled from a verified static decode of the retail `.text` (`build/missing.json`):
 
 | | |
 |---|---|
@@ -74,9 +74,9 @@ are zeros in the copy the project works from (`build/missing.json`):
 | Architecture | x86-64 (AMD64) |
 | Image base | 0x0000000140000000 |
 | Size of image | 0x0279C000 (39.6 MB) |
-| SHA-256 | `88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c` |
+| SHA-256 | `67053568747a927b8e3faa43eecbe535965e6ff4a7d74f243a0278c34f25d377` (pages-filled image; the original dump-derived copy was `88ea0272…`) |
 | PE timestamp | 0x6AD81202 |
-| Functions | 105,976 unwind entries → 49,324 root functions (56,652 chained continuations), plus 7,885 leaf functions with no unwind entry (call targets, address-taken, or in a code pointer table) |
+| Functions | 105,976 unwind entries → 49,324 root functions (56,652 chained continuations), plus 7,956 leaf functions with no unwind entry (call targets, address-taken, or in a code pointer table) |
 | Compiler | MSVC 19.28.29914 (VS2019 16.9), **LTCG**: 3,238 C++ objects compiled with /GL |
 
 ## What makes this build different
@@ -87,11 +87,13 @@ are zeros in the copy the project works from (`build/missing.json`):
 - **Link-time code generation.** Small functions are inlined across source files. A candidate reproduces that by
   defining the inlined callee `inline` in its own unit; per-function matching with the plain compiler still works
   (`UNITS_GetRoom` at 0x14027EBF0 was the first match, with `PATH_GetRoom` inlined from Path.cpp).
-- **Missing code.** 105 of the image's 4 KB code pages are all zeros.
-  442 functions lose bytes to one (319 wholly gone), counting 10 shorter zero runs inside code, so their bytes are unknown. They are black on the grid, listed with
-  their pages in `build/missing.json`, and never handed out. An image with a page filled in, surveyed again with
-  `tools/survey.py`, brings its functions back into the queue.
-- **Arxan.** 260 functions carry anti-tamper code inserted after compiling (junk bytes behind opaque predicates, or
+- **Missing code (now filled).** 105 of the image's 4 KB code pages were all zeros in the copy the project first
+  worked from — 442 functions lost bytes to one, 319 wholly gone. They were filled from a verified static decode of
+  the retail `.text` (checked against the memory dump's resident pages, 0 mismatches over 20.3 M bytes, and against
+  build 93847, 30 of the recovered functions byte-identical) and re-surveyed, returning 441 functions to the pool
+  (440 of them targets). `build/missing.json` now lists only 1 function on a residual zero run. Any page filled in and
+  surveyed again with `tools/survey.py` brings its functions back into the queue.
+- **Arxan.** 265 functions carry anti-tamper code inserted after compiling (junk bytes behind opaque predicates, or
   bytes that decode to nothing). No compiler output can match them; they are dark grey on the grid and never handed out.
 - **Library code**: FMOD, Granny, bgs-sdk, Botan, NVIDIA NGX and bsNetwork (found by their source paths) and the
   Microsoft runtime (found by identity): 2,495 functions, never handed out.
