@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141064760",
+ "target": "sub_0000000141064760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_141064760"
+ ],
+ "functions_verified": [
+  "0x0000000141064760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c956070504c26118fb8ef6fcf7c2071a42bbf089100b7248d2aa7cb04ad03b5a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:13:51",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
