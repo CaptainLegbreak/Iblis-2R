@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 10:05:14",
+  "released": "2026-12-13 10:08:44",
+  "reason": "Sends a 0x1C-byte type-3 message (four floats from +0xC64, +0x9D5C, +0x958C, +0x9FB4) to g_141998658->+0x80 via 0x140DA9A20. Ours is 112 bytes: the original addresses the frame through rax (mov rax,rsp), loads all four floats into xmm0-3 first and stores the 3 as an immediate word. Tried field order, locals first, an inline helper taking the floats; an empty user ctor is needed to drop the /GS cookie.",
+  "compiles": 5,
+  "distance": 1007,
+  "last_problem": "sub_0000000140DD34B0: ours is 112 bytes, the original is 105",
+  "best": true
+ }
+]
