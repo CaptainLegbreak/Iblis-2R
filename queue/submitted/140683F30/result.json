@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140683F30",
+ "target": "sub_0000000140683F30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyText_140683F30"
+ ],
+ "functions_verified": [
+  "0x0000000140683F30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bd36af23b02433ae7f89f149f9e573c189e5d39beebeee9d8e93499ce2b25a54",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:19:21",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
