@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:02:10",
+  "released": "2026-12-13 13:10:36",
+  "reason": "Register-only miss: candidate.cpp has every instruction and the shrink-wrapped rsi right; the original puts pQuestData in rdi and pQuestArg in rbx (ours swaps them), and nGUID in edx (ours ecx). The joined list check must go through a struct pointer (indexed loop); the pending list through an array pointer (pointer walk). Tried ternaries, local order, helper param order, nesting the bNotIntro check.",
+  "compiles": 18,
+  "distance": 1005,
+  "last_problem": "sub_0000000140428C20: ours is 418 bytes, the original is 411",
+  "best": true
+ }
+]
