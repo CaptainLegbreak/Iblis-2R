@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141467E90",
+ "target": "sub_0000000141467E90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ByteVector_141467E90::data, xor_buf"
+ ],
+ "functions_verified": [
+  "0x0000000141467E90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c9c3b6a52cd2172c3f077d2324b4f6e538b4d70ed528b4f368b7cc3477f01354",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:29:18",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 1,
+ "history": []
+}
