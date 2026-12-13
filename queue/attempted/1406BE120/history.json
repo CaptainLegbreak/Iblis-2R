@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-13 01:30:54",
+  "released": "2026-12-13 01:35:58",
+  "reason": "original zeroes a dead 8-byte stack slot and passes a 32-bit zero, then reads the rect through the returned pointer; closest shape is 4 bytes short",
+  "compiles": 8,
+  "distance": 1004,
+  "last_problem": "Widget_1406BE120::Contains: ours is 84 bytes, the original is 88",
+  "best": true
+ }
+]
