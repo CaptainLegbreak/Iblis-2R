@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014038D8F0",
+ "target": "sub_000000014038D8F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, STATLIST_UnitGetStatValue, QUESTS_GetQuestData"
+ ],
+ "functions_verified": [
+  "0x000000014038D8F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xff",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "20212172c0a09ee4d2b79f582a1d3b66feeca772294c2b17d987ed9f0e64a253",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:00:58",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 1,
+ "history": []
+}
