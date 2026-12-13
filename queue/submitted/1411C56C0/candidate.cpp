@@ -13,7 +13,7 @@ struct DefaultAllocator
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
 extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern char g_00000001417D2E00[];   // 0x00000001417D2E00
+extern void* g_00000001417D2E00[];   // 0x00000001417D2E00
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
@@ -47,7 +47,7 @@ struct Object_1411C56C0
 
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
-// Member of the alloc-and-construct null-return family (on hold): placement new on the default allocator.
+// Allocates the object on the default allocator and constructs it in place; null when the allocation fails.
 // 0x00000001411C56C0
 Object_1411C56C0* sub_00000001411C56C0()
 {
