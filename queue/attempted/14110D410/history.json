@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 13:25:26",
+  "released": "2026-12-13 13:30:22",
+  "reason": "held-value vptr/lea scheduling family; leads in 14110DBB0 NOTES",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_000000014110D410+0x89: Payload_1413832F0::Payload_1413832F0 has no address marker; the original uses 0x14008d6f0. Declare it with a trailing \"// 0x000000014008d6f0\""
+ }
+]
