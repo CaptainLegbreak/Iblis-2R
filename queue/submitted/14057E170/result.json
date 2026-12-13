@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014057E170",
+ "target": "Object_14057E170::ReleaseShared",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014057E170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "860e200a1e5de77c18af34ddff2d106e430421a4be64c8eb1f08a601f9ef1b7e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:11:00",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": []
+}
