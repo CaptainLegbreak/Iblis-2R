@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014129D8B0",
+ "target": "sub_000000014129D8B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_14129D8B0::Object_14129D8B0, operator new"
+ ],
+ "functions_verified": [
+  "0x000000014129D8B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0a4ac890cd13589668ac349c9fb4e2e33f2194ebf4e764e569fafb1c66c8010e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:41:59",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 13:05:00",
+   "released": "2026-12-13 13:08:48",
+   "reason": "ON HOLD: byte-equal alloc-and-construct null-return family member (best.cpp). Do not submit until the user lifts the hold.",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): GetAllocator, Object_14129D8B0::Object_14129D8B0, operator new",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 17:55:52"
+}

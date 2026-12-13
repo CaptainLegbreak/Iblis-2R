@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141066B30",
+ "target": "Capsule_0000000141066B30::GetBounds",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator-, Box_0000000141066B30::Set"
+ ],
+ "functions_verified": [
+  "0x0000000141066B30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f816df5d4487633f152d41f45afb166caeba6dffef0a9ba9d491a1a5279f2fa9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:49:35",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 17:55:52"
+}

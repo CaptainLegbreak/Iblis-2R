@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014132DFA0",
+ "target": "sub_000000014132DFA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WString_14132DFA0::~WString_14132DFA0"
+ ],
+ "functions_verified": [
+  "0x000000014132DFA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "26b3ff2ebfbf7e91f79631cfdfd68de6ed493012791efd5ce94e244e8e5fa1d0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:45:02",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 17:55:52"
+}

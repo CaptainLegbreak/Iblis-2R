@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412C3AC0",
+ "target": "sub_00000001412C3AC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_1412C3AC0::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001412C3AC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "337b11de820b7cdd341edf990b01b7d3ff21dcbea57b1b17c0a020d383f6d268",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:07:51",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 17:55:52"
+}

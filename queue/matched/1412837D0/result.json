@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412837D0",
+ "target": "Message_00000001412837D0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_00000001412837D0::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001412837D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "90763a4885bd110d9199a3e9c979ae3df5148b0cf0ec91e977cd869ed3221fa0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:48:19",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 17:55:52"
+}

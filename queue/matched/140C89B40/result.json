@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C89B40",
+ "target": "sub_0000000140C89B40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SlotArray_140C89B40::begin, SlotArray_140C89B40::end"
+ ],
+ "functions_verified": [
+  "0x0000000140C89B40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e6ba48b38efd4833377eaf2c344c678216f9b6151396eb9114a64f2d575f90ba",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:50:29",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 17:55:52"
+}

@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D707D0",
+ "target": "sub_0000000140D707D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_140D707D0::Object_140D707D0, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000140D707D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6be11d899cc9acad2876343f878a190faec335cc2c7a0f8202279ec0e3e1ef32",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:45:22",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 13:57:33",
+   "released": "2026-12-13 16:15:33",
+   "reason": "Factory: 0x30 bytes from the default allocator, vtable 0x1417A5050, then five zeroed pointers. 2 bytes off: retail stores the vtable first, zeroes the fields through rcx and returns nullptr as xor ecx,ecx; mov eax,ecx; ours stores the vtable last and returns rax. Same shape as 0x141184D00.",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_0000000140D707D0: ours is 112 bytes, the original is 110",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 17:55:52"
+}
