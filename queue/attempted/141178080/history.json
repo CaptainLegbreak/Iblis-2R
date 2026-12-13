@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:30:34",
+  "released": "2026-12-13 00:37:33",
+  "reason": "logic matches; the original keeps the running total in r8d across the call to sub_140A6CFB0 (link-time register knowledge), so a normal compile has to save it",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "Message_141178080::ByteSize: ours is 84 bytes, the original is 82",
+  "best": true
+ }
+]
