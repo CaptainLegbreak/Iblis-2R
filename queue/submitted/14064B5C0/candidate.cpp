@@ -2,12 +2,14 @@ struct _RTL_SRWLOCK;
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
-void sub_0000000140BBDAF0(void* pQueue, void* pItem);   // 0x0000000140BBDAF0
+struct Registry_14064ACE0;
+
+void sub_0000000140BBDAF0(Registry_14064ACE0* pRegistry, void* pEntry);   // 0x0000000140BBDAF0
 
 struct Owner_14064B5C0
 {
     char pad_0000[0x20];   // 0x00
-    void* pQueue;          // 0x20
+    Registry_14064ACE0* pQueue;   // 0x20
     void* aLock[1];        // 0x28
 };
 
