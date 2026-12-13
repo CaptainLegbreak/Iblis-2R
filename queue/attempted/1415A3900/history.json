@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lym7",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:36:08",
+  "released": "2026-12-13 00:38:14",
+  "reason": "prebuilt C runtime code (MXCSR status conversion via stmxcsr); not compiled from game source",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001415A3900: ours ends after 3 bytes, but the original continues (next byte 24)"
+ }
+]
