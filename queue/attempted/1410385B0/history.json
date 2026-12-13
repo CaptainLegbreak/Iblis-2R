@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 13:59:08",
+  "released": "2026-12-13 16:12:03",
+  "reason": "best 132 vs 125: row copy kept but sign becomes cmovs; notes in NOTES.md",
+  "compiles": 11,
+  "distance": 1007,
+  "last_problem": "sub_00000001410385B0: ours is 134 bytes, the original is 125",
+  "best": true
+ }
+]
