@@ -1,0 +1,46 @@
+struct IItem_1413E84F0
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Clear();                   // 0x18
+};
+
+struct Record_1413E84F0
+{
+    const void* pVtbl;                      // 0x00
+    char* pText;                            // 0x08
+    long long nTextLength;                  // 0x10
+    char unk0x18[0x30 - 0x18];
+    int nValue;                             // 0x30
+    char unk0x34[0x38 - 0x34];
+    IItem_1413E84F0** ppItems;              // 0x38
+    int nItemCount;                         // 0x40
+    char unk0x44[0x50 - 0x44];
+    int nFlags;                             // 0x50
+};
+
+struct ItemList_1413E84F0
+{
+    IItem_1413E84F0** ppItems;
+    int nCount;
+};
+
+__forceinline void ClearItems_1413E84F0(Record_1413E84F0* pRecord)
+{
+    int nCount = pRecord->nItemCount;
+    for (int i = 0; i < nCount; ++i)
+        pRecord->ppItems[i]->Clear();
+    pRecord->nItemCount = 0;
+}
+
+// Clears the record: resets the flags, clears every item and empties the list, zeroes the value and empties the text.
+// 0x00000001413E84F0
+void sub_00000001413E84F0(Record_1413E84F0* pRecord)
+{
+    pRecord->nFlags = 0;
+    ClearItems_1413E84F0(pRecord);
+    pRecord->nValue = 0;
+    pRecord->pText[0] = '\0';
+    pRecord->nTextLength = 0;
+}
