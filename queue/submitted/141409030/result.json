@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141409030",
+ "target": "sub_0000000141409030",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_0000000141409030::String_0000000141409030, Object_0000000141409030::Object_0000000141409030"
+ ],
+ "functions_verified": [
+  "0x0000000141409030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "dde860bddb0dbc9c0ec7ae96a1f6e83eeb2b7f8cefba281d15fd60918029f943",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:23:04",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "history": []
+}
