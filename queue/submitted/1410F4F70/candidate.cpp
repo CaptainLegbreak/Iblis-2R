@@ -2,7 +2,7 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BD840[];   // 0x00000001417BD840
 
-void sub_000000014008D6F0(void* pDest, const void* pSource);   // 0x000000014008D6F0
+void* sub_000000014008D6F0(void* pDest, const void* pSource);   // 0x000000014008D6F0
 
 struct sub_00000001410F4F70_Callable
 {
