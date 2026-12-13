@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:16:34",
+  "released": "2026-12-13 13:22:11",
+  "reason": "Close (104 of 107 B). Body and control flow match once the use count is read volatile (shared-pointer style counter), which gives the reload of the holder after the expired test. Left: retail keeps pHandle in r9 and the expired bool in dl (ours keeps pHandle in rdx, bool in r9b), and retail stores nIndex before the two flag ORs while ours schedules the ORs first. Register and scheduling only; candidate kept in work/140D5C9A0/candidate.cpp.",
+  "compiles": 9,
+  "distance": null,
+  "last_problem": "sub_0000000140D5C9A0: ours ends after 104 bytes, but the original continues (next byte 32)"
+ }
+]
