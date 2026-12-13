@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:39:28",
+  "released": "2026-12-13 00:41:41",
+  "reason": "register choice: status kept in edx, byte in eax",
+  "compiles": 9,
+  "distance": 23,
+  "last_problem": "sub_00000001409E4970: ours is 82 bytes, the original is 84",
+  "best": true
+ }
+]
