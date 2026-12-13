@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:03:52",
+  "released": "2026-12-13 23:04:04",
+  "reason": "C++ exception handling unwind handler: not a target under the fixed flags (no /EH)",
+  "compiles": 1,
+  "distance": 1110,
+  "last_problem": "sub_0000000140B28A20: ours is 3 bytes, the original is 113",
+  "best": true
+ }
+]
