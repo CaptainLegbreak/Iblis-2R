@@ -1262,3 +1262,7 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
   `D2_ASSERT(expr)`: the 6 sites that do set rdx match as they are. QUESTS_CreateTimer 0x1403669E0 is the first.
 - Not covered yet: arguments dropped at a callee with fewer than 20 call sites, constants propagated into a callee
   (SErrReportNamedResourceLeak's SRegLoadValue), and specialised clones. A true /GL + /LTCG build mode is next.
+- **81-byte allocate-and-construct wrappers** (`mov rcx,[g_141F2E780]; test; jne; ...; mov edx,N; lea r8d,[rdx-K];
+  call [rax+8]; test rax,rax; je; mov rcx,rax; jmp ctor`): `void* p = GetAllocator()->Alloc(N, 16); if (p) return
+  ctor(p); return 0;` with GetAllocator inlined as 0x140BB4A70 has it, and the constructor declared `void*(void*)`
+  (0x1412A59B0, 0x1413F6480 and their siblings).
