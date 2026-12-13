@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411CED30",
+ "target": "sub_00000001411CED30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1411CED30::Object_1411CED30, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001411CED30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "26e4dc1aec5ed8f4c96939655220d13d3d43cdb644ec17800565e13a3ea29bf3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:34:09",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 09:26:23",
+   "released": "2026-12-13 09:33:04",
+   "reason": "null path returns 0 via xor ecx/mov eax,ecx; body equal; 97 vs 101 B; see NOTES.md",
+   "compiles": 7,
+   "distance": 1002,
+   "last_problem": "sub_00000001411CED30: ours is 97 bytes, the original is 101",
+   "best": true
+  }
+ ]
+}

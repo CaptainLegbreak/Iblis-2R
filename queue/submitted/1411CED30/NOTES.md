@@ -1,6 +1,3 @@
-
-## 2r-l4k9 (claude-cloud-l4), 2026-12-13 09:33:04
-
 # notes (2r-l4k9)
 
 Allocate-and-construct: GetAllocator() inline (0x141F2E780 lazy default), Alloc(size, 0x10), then an inlined
