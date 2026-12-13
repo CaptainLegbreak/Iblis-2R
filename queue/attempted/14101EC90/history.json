@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 09:06:43",
+  "released": "2026-12-13 09:14:57",
+  "reason": "LTCG dropped args 6 and 7 of the callee sub_1410283D0 (its only call site, here, never stores [rsp+0x28]/[rsp+0x30]; frame 0x50 vs our 0x40). Rest of the body reproduces. Needs an ltcg_dropped_args entry [5,6] for 0x1410283D0 (owner).",
+  "compiles": 1,
+  "distance": 1012,
+  "last_problem": "sub_000000014101EC90: ours is 108 bytes, the original is 96",
+  "best": true
+ }
+]
