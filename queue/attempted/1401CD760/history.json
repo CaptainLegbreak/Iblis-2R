@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:12:13",
+  "released": "2026-12-13 23:12:39",
+  "reason": "100 vs 101 bytes: original keeps pUnit in rbx and spills it to its home slot only after the 0x14028B4C0 call, and zeroes +4..+0xC as one qword and one dword from xor ecx; a 12-byte struct assign made it 112. best.cpp is the 100-byte version",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "sub_00000001401CD760: ours is 100 bytes, the original is 101",
+  "best": true
  }
 ]
