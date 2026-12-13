@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 09:42:30",
+  "released": "2026-12-13 09:52:11",
+  "reason": "10 bytes: retail loads the quest-flag buffer after the level pointer and reuses rax; ours loads it first into rdx. Tried 9 forms",
+  "compiles": 13,
+  "distance": 1010,
+  "last_problem": "sub_0000000140429010: ours is 352 bytes, the original is 338",
+  "best": true
+ }
+]
