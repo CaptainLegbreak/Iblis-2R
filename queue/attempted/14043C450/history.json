@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 11:51:14",
+  "released": "2026-12-13 11:56:37",
+  "reason": "Real function spans 0x14043C450-0x14043C671 (chained unwind). Logic and prologue exact in work/14043C450/candidate.cpp (uint16 nNpcId, int-with-if GetClassId inline, state-0 read before class id). Left: register choice for the 0xF5/0xFC compare constants (ours keeps 0xF5 in ecx/edx and propagates it as the NPC arg on the 245 path; retail uses eax, clobbered by the flags load) and the j34 block's index selection (retail sets r9d per path, ours via ecx/eax).",
+  "compiles": 21,
+  "distance": 1310,
+  "last_problem": "sub_000000014043C450: ours is 553 bytes, the original is 184",
+  "best": true
+ }
+]
