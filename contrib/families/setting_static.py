@@ -17,7 +17,7 @@ import re, struct, sys
 from familylib import image, functions, taken, short, full, BASE
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-CTOR, DTOR, ASSIGN, FREE = 0x1400A3CB0, 0x1400A3DB0, 0x1407D6AF0, 0x14005F1C0
+CTOR, DTOR, ASSIGN, FREE, MOVE = 0x1400A3CB0, 0x1400A3DB0, 0x1407D6AF0, 0x14005F1C0, 0x1400781C0
 ATEXIT, HEADER, FOOTER = 0x14156E12C, 0x14156E2CC, 0x14156E26C
 md = Cs(CS_ARCH_X86, CS_MODE_64)
 
@@ -32,7 +32,7 @@ def norm(i):
     op = re.sub(r'\[rip \+ 0x[0-9a-f]+\]', 'R', i.op_str)
     if i.mnemonic == 'call' and op.startswith('0x'):
         op = {CTOR: 'CTOR', ATEXIT: 'ATEXIT', HEADER: 'HEADER', FOOTER: 'FOOTER', ASSIGN: 'ASSIGN',
-              FREE: 'FREE'}.get(int(op, 16), op)
+              FREE: 'FREE', MOVE: 'MOVE'}.get(int(op, 16), op)
     elif i.mnemonic.startswith('j') and op.startswith('0x'):
         op = 'J'
     return (i.mnemonic + ' ' + op).strip()
@@ -46,11 +46,22 @@ def target(i):
             return i.address + i.size + o.mem.disp
     return None
 
+APPLY = ['mov rcx, qword ptr [rsp + 0x20]', 'test cl, 1', 'je J', 'and rcx, 0xfffffffffffffffe', 'je J', 'jmp J',
+         'lea rcx, [rsp + 0x20]', 'mov rax, qword ptr [rcx]', 'xor edx, edx', 'call qword ptr [rax]',
+         'lea rcx, [rsp + 0x20]', 'call FREE', 'test byte ptr R, 1', 'lea rax, R', 'mov qword ptr [rsp + 0x28], rax',
+         'lea rax, R', 'mov qword ptr [rsp + 0x20], rax', 'je J', 'mov rcx, qword ptr R',
+         'and rcx, 0xfffffffffffffffe', 'je J', 'jmp J', 'lea rcx, R', 'mov rax, qword ptr [rcx]', 'xor edx, edx',
+         'call qword ptr [rax]', 'lea rcx, R', 'call FREE', 'lea rdx, [rsp + 0x20]', 'lea rcx, R', 'call MOVE',
+         'mov rcx, qword ptr [rsp + 0x20]', 'test cl, 1', 'je J', 'and rcx, 0xfffffffffffffffe', 'jne J',
+         'mov rax, rbx', 'add rsp, 0x50', 'pop rbx', 'ret', 'lea rcx, [rsp + 0x20]', 'mov rax, qword ptr [rcx]',
+         'xor edx, edx', 'call qword ptr [rax]', 'lea rcx, [rsp + 0x20]', 'call FREE', 'mov rax, rbx',
+         'add rsp, 0x50', 'pop rbx', 'ret']
+
 
 def parse(img, va, ln):
     if ln < 200:
         return parse_short(img, va, ln)
-    if not 270 <= ln <= 300:
+    if not 270 <= ln <= 420:
         return None
     md.detail = True
     ins = list(md.disasm(img.read(va - BASE, ln), va))
@@ -106,6 +117,17 @@ def parse(img, va, ln):
            'and rcx, 0xfffffffffffffffe', 'jne J', 'mov rax, rbx', 'add rsp, 0x50', 'pop rbx', 'ret',
            'lea rcx, [rsp + 0x20]', 'mov rax, qword ptr [rcx]', 'xor edx, edx', 'call qword ptr [rax]',
            'lea rcx, [rsp + 0x20]', 'call FREE', 'mov rax, rbx', 'add rsp, 0x50', 'pop rbx', 'ret']
+    apply = None
+    if len(rest) == 9 + len(APPLY) and all(g == e for g, e in zip(rest[9:], APPLY)):
+        # a second callable assigned in place after the validator
+        u = tail[k + 9:]
+        apply = dict(member=target(u[29]), code=target(u[13]), vtbl=target(u[15]))
+        if any(target(u[n]) != apply['member'] for n in (12, 18, 22, 26)):
+            return None
+        if not 0xF8 <= apply['member'] - s < 0x1000 or (apply['member'] - s) % 8:
+            return None
+        apply['member'] -= s
+        rest, exp = rest[:9], exp[:9]
     if len(rest) != len(exp):
         return None
     for got, e in zip(rest, exp):
@@ -127,7 +149,7 @@ def parse(img, va, ln):
     nm = img.cstr(name - BASE)
     if not nm or any(ord(c) < 0x20 or ord(c) > 0x7e for c in nm):
         return None
-    return dict(form='full', s=s, name=nm, onchange=onchange, validator=target(t[6]), **val)
+    return dict(form='full', s=s, name=nm, onchange=onchange, validator=target(t[6]), apply=apply, **val)
 
 
 # The two shorter forms: nothing after the guard (bare), or only the flag word stored (flag).
@@ -182,6 +204,42 @@ def parse_short(img, va, ln):
     return p
 
 
+def code_decl(va):
+    """The declaration of a captured function: its prototype from the tree where a unit defines it."""
+    import os
+    from familylib import ROOT
+    F = full(va)
+    for sub in ('matched', 'submitted'):
+        path = os.path.join(ROOT, 'queue', sub, short(va), 'candidate.cpp')
+        if os.path.exists(path):
+            lines = open(path).read().split('\n')
+            for n, l in enumerate(lines[:-1]):
+                if l.strip() == '// 0x%s' % F:
+                    m = re.fullmatch(r'(\w[\w ]*?) ?(sub_%s)\((void)?\)' % F, lines[n + 1].strip())
+                    if m:
+                        return '%s %s();   // 0x%s' % (m.group(1), m.group(2), F)
+    return 'void sub_%s();   // 0x%s' % (F, F)
+
+
+def apply_struct(V):
+    return [
+        'inline void* operator new(unsigned long long, void* pPlace) { return pPlace; }', '',
+        '// A second callable kind, move-constructed in place (0x1400781C0) when assigned.',
+        'struct Callable2_%s' % V, '{', '    virtual void Destroy(bool bFree) = 0;', '};',
+        'struct Function2_%s' % V, '{', '    unsigned long long nWord;', '    unsigned long long nCapture;',
+        '    unsigned long long n10, n18, n20, n28;',
+        '    Function2_%s(const void* pVtbl, unsigned long long nCaptured)' % V,
+        '    {', '        nCapture = nCaptured;', '        nWord = (unsigned long long)pVtbl;', '    }',
+        '    Function2_%s(Function2_%s&& tOther);   // 0x00000001400781C0' % (V, V),
+        '    ~Function2_%s()' % V, '    {',
+        '        Callable2_%s* pTarget = (nWord & 1) ? (Callable2_%s*)(nWord & ~1ull) : (Callable2_%s*)this;' % (V, V, V),
+        '        if (pTarget)', '        {', '            pTarget->Destroy(false);',
+        '            sub_000000014005F1C0((Tagged14005F1C0*)this);', '        }', '    }',
+        '    Function2_%s& operator=(Function2_%s&& tOther)' % (V, V), '    {', '        this->~Function2_%s();' % V,
+        '        new (this) Function2_%s((Function2_%s&&)tOther);' % (V, V), '        return *this;', '    }',
+        '};', '']
+
+
 def literal(s):
     return '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('?', '\\?') + '"'
 
@@ -211,6 +269,7 @@ def gen(va, p):
         '        Callable_%s* pTarget = (nWord & 1) ? (Callable_%s*)(nWord & ~1ull) : (Callable_%s*)this;' % (V, V, V),
         '        if (pTarget)', '        {', '            pTarget->Destroy(false);',
         '            sub_000000014005F1C0((Tagged14005F1C0*)this);', '        }', '    }', '};', '',
+        ] + (apply_struct(V) if p.get('apply') else []) + [
         'struct OptionalInt_%s' % V, '{', '    int nValue;', '    bool bHasValue;',
         '    OptionalInt_%s& operator=(int n)' % V, '    {', '        if (bHasValue)', '            nValue = n;',
         '        else', '        {', '            nValue = n;', '            bHasValue = true;', '        }',
@@ -221,10 +280,15 @@ def gen(va, p):
         '    ~Setting_%s();   // 0x00000001400A3DB0' % V,
         '    char pad00[0x30];', '    int nFlags;                       // +0x30',
         '    OptionalInt_%s tMin;              // +0x34' % V, '    OptionalInt_%s tMax;              // +0x3C' % V,
-        '    char pad44[0xC8 - 0x44];', '    Function_%s tValidator;           // +0xC8' % V, '};', '',
+        '    char pad44[0xC8 - 0x44];', '    Function_%s tValidator;           // +0xC8' % V] +
+        (['    char padF8[0x%X - 0xF8];' % p['apply']['member'],
+          '    Function2_%s tOnApply;            // +0x%X' % (V, p['apply']['member'])] if p.get('apply') else []) +
+        ['};', '',
         '// 0x%s' % O, 'extern const char g_%s[];' % O] +
         (['// 0x%s' % full(p['validator']), 'extern const char g_%s[];' % full(p['validator'])]
-         if p['form'] == 'full' else []) + ['',
+         if p['form'] == 'full' else []) +
+        ([code_decl(p['apply']['code']), '// 0x%s' % full(p['apply']['vtbl']),
+          'extern const char g_%s[];' % full(p['apply']['vtbl'])] if p.get('apply') else []) + ['',
         '// 0x%s' % V, 'Setting_%s* sub_%s()' % (V, V), '{',
         '    static Setting_%s s_tSetting(%s, Function_%s(g_%s));' % (V, literal(p['name']), V, O)] +
         (['    s_tSetting.nFlags = %d;' % p['flag']] if p['form'] in ('full', 'flag') else []) +
@@ -232,6 +296,8 @@ def gen(va, p):
           '    Range_%s tRange = { %d, %d };' % (V, p['lo'], p['hi']),
           '    s_tSetting.tValidator = Function_%s(g_%s, *(unsigned long long*)&tRange);' % (V, full(p['validator']))]
          if p['form'] == 'full' else []) +
+        (['    s_tSetting.tOnApply = Function2_%s(g_%s, (unsigned long long)&sub_%s);'
+          % (V, full(p['apply']['vtbl']), full(p['apply']['code']))] if p.get('apply') else []) +
         ['    return &s_tSetting;', '}'])
 
 
