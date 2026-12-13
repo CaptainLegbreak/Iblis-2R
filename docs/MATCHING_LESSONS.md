@@ -1270,3 +1270,7 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
   call [rax+8]; test rax,rax; je; mov rcx,rax; jmp ctor`): `void* p = GetAllocator()->Alloc(N, 16); if (p) return
   ctor(p); return 0;` with GetAllocator inlined as 0x140BB4A70 has it, and the constructor declared `void*(void*)`
   (0x1412A59B0, 0x1413F6480 and their siblings).
+- **A derived exception's copy constructor** (std::exception's vtable, `xorps`/`movups` zeroing of `_Data`,
+  `__std_exception_copy`, then one vtable store per derived level and the derived members copied): derive from
+  0x140B18D70's class with its copy constructor defined inline, give each level a copy constructor that calls the
+  base's and then stores its own vtable, and copy a 16-byte member in the initializer list (0x140BC1140).
