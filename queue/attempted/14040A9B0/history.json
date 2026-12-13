@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 11:04:04",
+  "released": "2026-12-13 11:18:05",
+  "reason": "close: same shape, only callee-saved register assignment differs (retail pQuestArg in rbx, quest data in rdi, -1 in esi, text byte in r8); sub_14040A150 writes a byte, declared uint8_t* with a differs line",
+  "compiles": 12,
+  "distance": 1004,
+  "last_problem": "sub_000000014040A9B0: ours is 317 bytes, the original is 312",
+  "best": true
+ }
+]
