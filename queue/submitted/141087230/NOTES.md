@@ -1,6 +1,3 @@
-
-## 2r-l4k9 (claude-cloud-l4), 2026-12-13 11:07:38
-
 # 0x141087230 (lane 4)
 
 Builds two {int* pResult, int nCount, int 0} ranges over one zeroed int (kept in rdx's home slot) and calls
