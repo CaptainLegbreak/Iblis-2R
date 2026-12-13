@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 12:19:14",
+  "released": "2026-12-13 13:00:00",
+  "reason": "rbx/rdi swap only (ours keeps the new object in rdi); tried null-checked placement, out-of-class ctor, inline allocator getter",
+  "compiles": 5,
+  "distance": 16,
+  "last_problem": "sub_0000000141189D30: 16 byte(s) differ, first at +0x1: ours 57 48 83 ec 20 48 8b 0d / original 53 48 83 ec 20 48 8b 0d",
+  "best": true
+ }
+]
