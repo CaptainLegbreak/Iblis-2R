@@ -9,5 +9,15 @@
   "distance": 1571,
   "last_problem": "AppendTimestamp: ours is 3 bytes, the original is 574",
   "best": true
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-13 08:06:38",
+  "released": "2026-12-13 08:09:57",
+  "reason": "Needs the engine's intrusive list and small-buffer string templates (see notes); no verified unit has them yet.",
+  "compiles": 1,
+  "distance": 1571,
+  "last_problem": "AppendTimestamp: ours is 3 bytes, the original is 574"
  }
 ]
