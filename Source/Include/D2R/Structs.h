@@ -963,6 +963,7 @@ struct Event;
 struct EventHolder;
 struct EventSink;
 struct EventSinkHolder;
+struct Event_140565E00;
 struct Event_140B3EBB0;
 struct Event_140FA6540;
 struct Event_141364DD0;
@@ -1232,6 +1233,7 @@ struct Message_00000001413CB220;
 struct Message_00000001413D3410;
 struct Message_00000001415218F0;
 struct Message_140401B70;
+struct Message_140565E00;
 struct Message_14074CA20;
 struct Message_141199150;
 struct Message_1413B9650;
@@ -1475,6 +1477,9 @@ struct Owner_0000000140F5D010;
 struct Owner_0000000140F88AF0;
 struct Owner_0000000140F88B50;
 struct Owner_0000000140F88BB0;
+struct Owner_0000000140F88C10;
+struct Owner_0000000140F88C70;
+struct Owner_0000000140F88CD0;
 struct Owner_00000001410EE480;
 struct Owner_00000001410F9910;
 struct Owner_000000014111BF70;
@@ -1485,6 +1490,7 @@ struct Owner_1401C8C90;
 struct Owner_14043F5B0;
 struct Owner_1404CE830;
 struct Owner_1404E6040;
+struct Owner_140565E00;
 struct Owner_140587D10;
 struct Owner_140587D60;
 struct Owner_140587DB0;
@@ -1625,9 +1631,11 @@ struct Point;
 struct Point_14095B9F0;
 struct PointerArray_140B3B4B0;
 struct PoolAllocator;
+struct PoolAllocator_15B2CC0;
 struct Pool_0000000140A428C0;
 struct Pool_00000001415BB330;
 struct Pool_1405EDB20;
+struct Pool_15B2CC0;
 struct Pools;
 struct Port_140A335B0;
 struct Position;
@@ -1888,6 +1896,7 @@ struct Source_0000000140FE11B0;
 struct Source_0000000140FE5F20;
 struct Source_1401EEFF0;
 struct Source_1404AA380;
+struct Source_140565E00;
 struct Source_140823FC0;
 struct Source_14098A380;
 struct Source_14099B280;
@@ -9176,6 +9185,15 @@ struct EventSinkHolder
     EventSink* pSink;                                // +0x00  0x00000001412ACE10
 };
 
+struct Event_140565E00
+{
+    Source_140565E00* pSource;                       // +0x00  0x0000000140565E00
+    int n08;                                         // +0x08  0x0000000140565E00
+    int n0C;                                         // +0x0C  0x0000000140565E00
+    int n10;                                         // +0x10  0x0000000140565E00
+    char b14;                                        // +0x14  0x0000000140565E00
+};
+
 struct Event_140B3EBB0
 {
     char _unk0x00[0x10];
@@ -10792,6 +10810,18 @@ struct Message_140401B70
     int nType;                                       // +0x00  0x0000000140401B70
     char _unk0x04[0xC];
     Data_140401B70* pData;                           // +0x10  0x0000000140401B70
+};
+
+struct Message_140565E00
+{
+    int nType;                                       // +0x00  0x0000000140565E00
+    char _unk0x04[0x4];
+    void* pD8;                                       // +0x08  0x0000000140565E00
+    Source_140565E00* pSource;                       // +0x10  0x0000000140565E00
+    int n18;                                         // +0x18  0x0000000140565E00
+    int n1C;                                         // +0x1C  0x0000000140565E00
+    int n20;                                         // +0x20  0x0000000140565E00
+    char b24;                                        // +0x24  0x0000000140565E00
 };
 
 struct Message_14074CA20
@@ -12589,6 +12619,24 @@ struct Owner_0000000140F88BB0
     String_0000000140F88BB0 tText;                   // +0x78  0x0000000140F88BB0
 };
 
+struct Owner_0000000140F88C10
+{
+    char _unk0x00[0x80];
+    String_0000000140F88AF0 tText;                   // +0x80  0x0000000140F88C10
+};
+
+struct Owner_0000000140F88C70
+{
+    char _unk0x00[0x88];
+    String_0000000140F88AF0 tText;                   // +0x88  0x0000000140F88C70
+};
+
+struct Owner_0000000140F88CD0
+{
+    char _unk0x00[0x90];
+    String_0000000140F88AF0 tText;                   // +0x90  0x0000000140F88CD0
+};
+
 struct Owner_00000001410EE480
 {
     char _unk0x00[0x8];
@@ -12659,6 +12707,12 @@ struct Owner_1404E6040
     char _unk0x51[0x7];
     Item_1404E6040** ppItems;                        // +0x58  0x00000001404E6040
     unsigned long long nCount;                       // +0x60  0x00000001404E6040
+};
+
+struct Owner_140565E00
+{
+    char _unk0x00[0x1010];
+    char aQueue[0x8];                                // +0x1010  0x0000000140565E00
 };
 
 struct Owner_140587D10
@@ -13699,6 +13753,17 @@ struct Pool_1405EDB20
     unsigned int* pSlots;                            // +0x30  0x00000001405EDB20
     char _unk0x38[0x28];
     unsigned int nFree;                              // +0x60  0x00000001405EDB20
+};
+
+struct Pool_15B2CC0
+{
+    PoolAllocator_15B2CC0* pAllocator;               // +0x00  0x00000001415B0D00
+    char _unk0x08[0x70];
+    void* pMemory;                                   // +0x78  0x00000001415B0D00
+    char _unk0x80[0x4];
+    int nCount;                                      // +0x84  0x00000001415B0D00
+    char _unk0x88[0xC];
+    int nState;                                      // +0x94  0x00000001415B0D00
 };
 
 struct Pools
@@ -15351,6 +15416,12 @@ struct Source_1404AA380
 {
     char _unk0x00[0x1C4];
     short nRecordId;                                 // +0x1C4  0x00000001404AA380
+};
+
+struct Source_140565E00
+{
+    char _unk0x00[0xD8];
+    void* pD8;                                       // +0xD8  0x0000000140565E00
 };
 
 struct Source_140823FC0
