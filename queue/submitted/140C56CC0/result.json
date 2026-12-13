@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C56CC0",
+ "target": "sub_0000000140C56CC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, CopyBound_140C440B0"
+ ],
+ "functions_verified": [
+  "0x0000000140C56CC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d927d9fe0eae9b244671ba00811d2e64755559f2edbd717bda492e6eaaf50533",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:41:57",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:51:32",
+   "released": "2026-12-13 06:53:24",
+   "reason": "virtual copy of a callable: the original saves rbx without using it (rsi/rdi carry the objects); plain stores, member copy constructors and a base-class form all allocate rbx/rdi and come out 10 bytes short",
+   "compiles": 1,
+   "distance": 1010,
+   "last_problem": "sub_0000000140C56CC0: ours is 80 bytes, the original is 90",
+   "best": true
+  }
+ ]
+}

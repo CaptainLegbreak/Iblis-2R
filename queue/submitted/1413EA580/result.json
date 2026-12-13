@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413EA580",
+ "target": "sub_00000001413EA580",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001413EA580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3e0f25bf9fbd4a71ac259669cdf9bba7045a5dfe964878dacde92dfcc3f55c3a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:42:00",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:21:48",
+   "released": "2026-12-13 07:24:34",
+   "reason": "the cleared fields are stored around the shared empty-string load in another order here (13 bytes)",
+   "compiles": 2,
+   "distance": 13,
+   "last_problem": "sub_00000001413EA580: 13 byte(s) differ, first at +0x41: ours 89 43 40 48 8b c3 48 c7 / original c7 43 30 00 00 00 00 48",
+   "best": true
+  }
+ ]
+}
