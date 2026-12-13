@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-y25v",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:43:24",
+  "released": "2026-12-13 00:46:50",
+  "reason": "seven byte flags are stored from a zeroed eax in the original; every form tried stores immediates",
+  "compiles": 7,
+  "distance": 91,
+  "last_problem": "Entry_00000001407B7370::Entry_00000001407B7370: 91 byte(s) differ, first at +0x0: ours c6 01 00 0f 57 c0 c6 41 / original 33 c0 0f 57 c0 88 01 88",
+  "best": true
+ }
+]
