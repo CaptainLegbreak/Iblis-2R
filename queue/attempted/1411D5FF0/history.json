@@ -9,5 +9,16 @@
   "distance": 1004,
   "last_problem": "sub_00000001411D5FF0: ours is 98 bytes, the original is 102",
   "best": true
+ },
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 11:48:01",
+  "released": "2026-12-13 11:50:04",
+  "reason": "null-return family: placement-new form tested, best 101 vs 102 (zero hoisted to rdx instead of rematerialised in rcx); see NOTES",
+  "compiles": 13,
+  "distance": 1001,
+  "last_problem": "sub_00000001411D5FF0: ours is 101 bytes, the original is 102",
+  "best": true
  }
 ]
