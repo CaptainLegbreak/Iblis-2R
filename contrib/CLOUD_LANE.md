@@ -53,5 +53,5 @@ address into one slice per matching lane, so lanes don't collide: `contrib/famil
     contrib/families/run.sh alloc_null <chat id> contrib/families/alloc_null_slices/lane<N>.txt
 
 A chat never gets back a function it attempted, so claim those with `claim.py --va` and generate them with
-`python contrib/families/alloc_null.py gen <VA> <form>` (`forms <VA>` lists the forms to try). Lane 1 also takes the
-six non-zero-immediate members named in the lessons by hand.
+`python contrib/families/alloc_null.py gen <VA> <form>` (`forms <VA>` lists the forms to try). The non-zero-immediate
+members named in the lessons are open for anyone who can stop MSVC hoisting that store.

@@ -14,8 +14,10 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   `unsigned char`s (0x141227A80, 0x1407575A0); or dwords as bytes and unaligned qwords as two `unsigned int`s
   (0x141281DB0); with only qword stores, the last qword as `unsigned char[8]` cleared in a loop (0x14071E290) or as four
   `unsigned char`s and an `unsigned int` (0x1411BCAC0, 0x20-byte objects). `contrib/families/alloc_null.py` generates
-  every form and `contrib/families/run.sh` tries them in turn. Six members store a non-zero immediate and are left to
-  hand (0x1411E6910, 0x1411F3050, 0x141223E30, 0x141268920, 0x141274100, 0x1412BADD0).
+  every form and `contrib/families/run.sh` tries them in turn. Six members also store a non-zero immediate. 0x141223E30 matched
+  with form b and the value split across the byte members. The other five (0x1411E6910, 0x1411F3050, 0x141268920,
+  0x141274100, 0x1412BADD0) are open: in every form we tried, MSVC hoists the immediate store above the vtable store,
+  where the original keeps it last.
 - **Toolchain.** Same compiler as Iblis-Resurrected's 93847: the Rich header names cl 19.28.29914 (VS2019 16.9);
   cl 19.28.29924 (the 16.9 toolset Microsoft still ships) reproduces it. Flags `/O2 /Gy /GS`, compiled per unit with
   `/c` (no /GL), and still byte-equal. 0x14027EBF0.
