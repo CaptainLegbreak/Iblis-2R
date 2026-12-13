@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 13:15:58",
+  "released": "2026-12-13 13:22:56",
+  "reason": "LTCG cross-call register use (r10/r11 kept across the call); body identical, 127 vs 121",
+  "compiles": 1,
+  "distance": 1006,
+  "last_problem": "sub_000000014023A3B0: ours is 127 bytes, the original is 121",
+  "best": true
+ }
+]
