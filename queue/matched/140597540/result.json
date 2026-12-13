@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140597540",
+ "target": "sub_0000000140597540",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WeakPtr_140597540::~WeakPtr_140597540, Element_140597540::~Element_140597540, ??_GElement_140597540@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140597540"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c1db24270c98e1e223185f6c0a0e56d1d59dd54bb793004769fc1af3668d696c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:26:56",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:35:11"
+}

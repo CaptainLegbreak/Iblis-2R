@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CC9B90",
+ "target": "Object_140CC9B90::OnEvent",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SetFlags_140CC9B90"
+ ],
+ "functions_verified": [
+  "0x0000000140CC9B90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5455561b92fb05a2a0e7d9b6071d1e0a4b2507e7a138e4acaa2d57a0fe25c491",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 12:58:20",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:35:11"
+}

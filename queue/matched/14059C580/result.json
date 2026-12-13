@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014059C580",
+ "target": "sub_000000014059C580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DestroyRange_14059C580"
+ ],
+ "functions_verified": [
+  "0x000000014059C580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7758dff85cb9f962f14c9e4422045330783b23ceb517ebfa9399d5ee24044449",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:25:05",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:35:11"
+}

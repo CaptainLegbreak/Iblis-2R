@@ -60,6 +60,7 @@
   "0x00000001415DCB18": "WriteFile",
   "0x00000001415DCB20": "GetFileSizeEx",
   "0x00000001415DCE08": "DestroyWindow",
+  "0x00000001415DCE88": "GetKeyState",
   "0x00000001415DCEF0": "GetWindowLongPtrW",
   "0x00000001415DD098": "setsockopt",
   "0x00000001415DD208": "CoInitializeEx"
