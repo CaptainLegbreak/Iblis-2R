@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141086FF0",
+ "target": "sub_0000000141086FF0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141086FF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3d",
+   "callee": "0x0000000141088230",
+   "name": "",
+   "argument": 8,
+   "removed": "mov qword ptr [rsp + 0x38], r11",
+   "bytes": "4c895c2438"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a7a4000c2afcff0f9056c3948263623bf5f9641318a3e3fd16a8384d74cb54fc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:51:22",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 16:13:46",
+   "released": "2026-12-13 16:19:01",
+   "reason": "needs LTCG dropped-args entry: arg 7 of 0x141088230 (122 vs 110, otherwise identical)",
+   "compiles": 1,
+   "distance": 1012,
+   "last_problem": "sub_0000000141086FF0: ours is 122 bytes, the original is 110",
+   "best": true
+  }
+ ]
+}

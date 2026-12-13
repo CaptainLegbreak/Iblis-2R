@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014125C050",
+ "target": "sub_000000014125C050",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014125C050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4ee0a899299a6dedd146578a1737c32b3959f53bc61077c05554df42a4d30e1b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:51:30",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 16:21:13",
+   "released": "2026-12-13 16:24:49",
+   "reason": "protobuf message dtor: default-instance compare must precede the vptr store (113 vs 110); see NOTES",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "Message_14125C050::~Message_14125C050+0x9: g_00000001417E7D50 is marked 0x1417e7d50 but the original uses 0x141e10180",
+   "best": true
+  }
+ ]
+}
