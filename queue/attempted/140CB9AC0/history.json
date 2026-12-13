@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 11:53:58",
+  "released": "2026-12-13 11:59:15",
+  "reason": "two 16-element reverse destroy loops; everything equal except which of rsi/rdi/rbp the two counters and the inner end pointer get (7 bytes)",
+  "compiles": 22,
+  "distance": 7,
+  "last_problem": "sub_0000000140CB9AC0: 7 byte(s) differ, first at +0x14: ours be 10 00 00 00 48 8d 99 / original bf 10 00 00 00 48 8d 99",
+  "best": true
+ }
+]
