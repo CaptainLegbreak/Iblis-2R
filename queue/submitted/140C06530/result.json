@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C06530",
+ "target": "sub_0000000140C06530",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_140C06530::~Buffer_140C06530, ??_GBuffer_140C06530@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140C06530"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "cfbf2b7f363b751d26cbd0f20c274cc71ff673a3bfa4f520e86b6aceeac4b82d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 12:03:40",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
