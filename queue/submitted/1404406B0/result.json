@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404406B0",
+ "target": "sub_00000001404406B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, QUESTS_SetGlobalState"
+ ],
+ "functions_verified": [
+  "0x00000001404406B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xff",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x125",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x14b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1865cee4ac238f2651913ce7f3e03cbe7c1ff46587805ec742067a8fa14e8aaa",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:37:54",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 1,
+ "history": []
+}
