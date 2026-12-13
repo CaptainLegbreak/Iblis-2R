@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-y25v",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:13:32",
+  "released": "2026-12-13 00:19:22",
+  "reason": "keeps this in rdx across the regenerate call (LTCG register allocation); shape and notes in NOTES.md",
+  "compiles": 2,
+  "distance": 1008,
+  "last_problem": "sub_00000001408085A0: ours is 88 bytes, the original is 80",
+  "best": true
+ }
+]
