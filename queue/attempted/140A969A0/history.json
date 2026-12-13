@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:30:09",
+  "released": "2026-12-13 00:32:22",
+  "reason": "3 bytes: original saves rbx at [rsp+0x10] (rdx home), ours at [rsp+8]; body equal; tried member fn, unused 2nd param, widened count",
+  "compiles": 5,
+  "distance": 3,
+  "last_problem": "sub_0000000140A969A0: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 8b 41 / original 10 57 48 83 ec 20 8b 41",
+  "best": true
+ }
+]
