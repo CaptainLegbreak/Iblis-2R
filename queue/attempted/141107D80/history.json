@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 11:57:01",
+  "released": "2026-12-13 11:59:59",
+  "reason": "two-message holder dtor: everything matches except the original compares this+0x30 with the default-instance global before storing the vtable (scheduler knows the vptr store cannot alias); explicit vtable stores force the load after it. Tried local copy, const global, real member dtors",
+  "compiles": 8,
+  "distance": 1003,
+  "last_problem": "sub_0000000141107D80+0x19: g_00000001417CE390 is marked 0x1417ce390 but the original uses 0x141e0f9b8",
+  "best": true
+ }
+]
