@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 09:11:36",
+  "released": "2026-12-13 09:18:35",
+  "reason": "original keeps an 8-byte result local in memory under /GS (qword 0 or two movss, then movsd copy via lea rcx,[rsp]); every form scalarises it with no cookie (struct float[2], local float[2], memset/memcpy, union with char[8]).",
+  "compiles": 5,
+  "distance": 1024,
+  "last_problem": "sub_0000000141048030_Curve::GetRange: ours is 47 bytes, the original is 98",
+  "best": true
+ }
+]
