@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414774A0",
+ "target": "sub_00000001414774A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1414774A0::String_1414774A0, StringPair_1414774A0::StringPair_1414774A0"
+ ],
+ "functions_verified": [
+  "0x00000001414774A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "490dbc6d3710b66e9296ba98e1dd03be7e57be65b6a9e015faacc3143af9fee1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:21:11",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": []
+}
