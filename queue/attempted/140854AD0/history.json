@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 13:25:26",
+  "released": "2026-12-13 13:29:35",
+  "reason": "register swap (zero r8 vs rep rdx), 1 byte; see NOTES",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_0000000140854AD0: ours is 180 bytes, the original is 179",
+  "best": true
+ }
+]
