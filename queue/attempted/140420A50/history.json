@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 11:29:57",
+  "released": "2026-12-13 11:41:20",
+  "reason": "logic and register allocation exact (text 3 with state 1, 4 on the GUID list, else init-step table 0x14164E1E0 needing bNotIntro and state 13 from step 4, limit 8). Only diff left is inside the inlined quest-bit tests: retail does mov rax,rcx; and eax,7; sar rcx,3 for state 13 and lea rax,[rdx+1] for state 1, ours sar-then-and and inc rdx. Same pattern in 140409350. Tried 32/64-bit nBit, operand order, BITMANIP two-level inline. Candidate kept.",
+  "compiles": 6,
+  "distance": 1007,
+  "last_problem": "sub_0000000140420A50: ours is 351 bytes, the original is 344",
+  "best": true
+ }
+]
