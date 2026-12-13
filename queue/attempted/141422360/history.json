@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:06:44",
+  "released": "2026-12-13 00:12:43",
+  "reason": "79 vs 77: original zeroes flags +0x30 as xor eax,eax; mov [rbx+0x30],eax before loading the text pointer; ours mov dword [rbx+0x30],0 after. Tried bit-field union, named zero, volatile.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_0000000141422360: ours is 79 bytes, the original is 77",
+  "best": true
+ }
+]
