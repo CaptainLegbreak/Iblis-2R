@@ -9,5 +9,15 @@
   "distance": 1029,
   "last_problem": "sub_00000001415AAB9B: ours is 3 bytes, the original is 32",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:03:56",
+  "released": "2026-12-13 07:05:02",
+  "reason": "compiler-generated C++ EH unwind funclet (push rbp; mov rbp,rdx establisher frame; sized delete of a parent's local); emitted with its parent's unwind map, not writable as a standalone definition; not a target per AGENTS.md",
+  "compiles": 1,
+  "distance": 1029,
+  "last_problem": "sub_00000001415AAB9B: ours is 3 bytes, the original is 32"
  }
 ]
