@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 11:12:33",
+  "released": "2026-12-13 11:17:42",
+  "reason": "protobuf-style serialize; only the target register differs: the original holds the output pointer in r8 from entry (mov r8, rdx hoisted before the first test) and passes it back in rdx to the tail call; ours keeps it in rdx. Tried a local copy, a ternary tail, an inline (deterministic, target) helper (that gives r8 but copies twice: 104 vs 103)",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "Message_14081ABE0::Serialize+0x39: sub_000000014071CC80 is marked 0x14071cc80 but the original uses 0x1010cf91c",
+  "best": true
+ }
+]
