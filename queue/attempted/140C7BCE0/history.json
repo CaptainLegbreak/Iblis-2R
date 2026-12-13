@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 11:53:03",
+  "released": "2026-12-13 11:56:46",
+  "reason": "needs dropped arg 0 of 0x140C7AE90 in ltcg_dropped_args.json; otherwise equal",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_0000000140C7BCE0: ours is 108 bytes, the original is 105",
+  "best": true
+ }
+]
