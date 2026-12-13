@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:50:49",
+  "released": "2026-12-13 07:58:53",
+  "reason": "shared zero register for the state store and first loop index (original xor eax,eax at entry); see NOTES.md",
+  "compiles": 10,
+  "distance": 41,
+  "last_problem": "sub_000000014071A780: 41 byte(s) differ, first at +0x6: ours 48 c7 41 18 00 00 00 00 / original 33 c0 48 c7 41 18 00 00",
+  "best": true
+ }
+]
