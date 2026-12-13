@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014128A9F0",
+ "target": "sub_000000014128A9F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_14128A9F0::Object_14128A9F0, operator new"
+ ],
+ "functions_verified": [
+  "0x000000014128A9F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "814885f512bdf6571245a090f212cba51e2d995b75b141660b6246e437a45c6b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:45:11",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 13:48:23",
+   "released": "2026-12-13 13:48:38",
+   "reason": "alloc-and-construct null-return family (larger variant): passed over until the family is decided",
+   "compiles": 1,
+   "distance": 1011,
+   "last_problem": "sub_000000014128A9F0: ours is 98 bytes, the original is 109",
+   "best": true
+  }
+ ]
+}
