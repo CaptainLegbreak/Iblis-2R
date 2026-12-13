@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 16:38:58",
+  "released": "2026-12-13 16:44:54",
+  "reason": "body equal; only the save slots differ (+0x18/+0x20 vs +8/+0x10), 4 bytes",
+  "compiles": 5,
+  "distance": 4,
+  "last_problem": "sub_0000000140D25F30: 4 byte(s) differ, first at +0x4: ours 08 48 89 74 24 10 57 48 / original 18 48 89 74 24 20 57 48",
+  "best": true
+ }
+]
