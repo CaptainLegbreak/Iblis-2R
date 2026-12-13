@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 10:14:25",
+  "released": "2026-12-13 10:30:10",
+  "reason": "alloc null-return family difference; see NOTES.md",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "sub_0000000141178430: ours is 100 bytes, the original is 104",
+  "best": true
+ }
+]
