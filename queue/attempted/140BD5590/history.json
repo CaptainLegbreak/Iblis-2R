@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 10:37:31",
+  "released": "2026-12-13 10:46:02",
+  "reason": "VirtualProtectEx(GetCurrentProcess(), addr, size, prot, &old) wrapper; slot 0x1415DCA80 is VirtualProtectEx by signature (DWORD prot, PDWORD old). Only 4 B left: retail saves r8->rdi before r9d->ebx, ours the other way round; tried member fn, bool return, if-ok form, hProcess local, int/uint/long prot",
+  "compiles": 9,
+  "distance": 4,
+  "last_problem": "sub_0000000140BD5590: 4 byte(s) differ, first at +0xf: ours 41 8b d9 49 8b f8 48 8b / original 49 8b f8 41 8b d9 48 8b",
+  "best": true
+ }
+]
