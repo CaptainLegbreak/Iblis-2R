@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 11:04:04",
+  "released": "2026-12-13 11:06:36",
+  "reason": "NPC text (index 3 with state 1 unless 5; else table {-1,0,1,2,3,4} at g_14164C4A0, needs state 13 from init 4). Logic complete. Retail evaluates state 0 and state 13 eagerly with one fewer register (image base in rsi, npc id in edx); ours with eager states adds r14; with lazy state 13 the frame matches but the hoist is missing.",
+  "compiles": 5,
+  "distance": 1004,
+  "last_problem": "sub_0000000140386840: ours is 300 bytes, the original is 296",
+  "best": true
+ }
+]
