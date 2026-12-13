@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 13:35:59",
+  "released": "2026-12-13 13:40:26",
+  "reason": "Missile owner lookup with source fallback. Original re-reads pMissileData from the unit for each inlined getter (no CSE, address null-checks after add); ours CSEs. Looks like LTCG-inlined getters. Two candidate shapes tried.",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_000000014012F2A0: ours ends after 77 bytes, but the original continues (next byte 09)"
+ }
+]
