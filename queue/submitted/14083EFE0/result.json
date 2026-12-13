@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014083EFE0",
+ "target": "sub_000000014083EFE0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014083EFE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "4190a69e5bd2142b2751d28f8255a48665f22c4a7fc76a75adff03eec3e58bf9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:06:37",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:26:17",
+   "released": "2026-12-12 23:30:06",
+   "reason": "array ctor loop: rbx/rdi register swap only",
+   "compiles": 2,
+   "distance": 5,
+   "last_problem": "sub_000000014083EFE0: 5 byte(s) differ, first at +0x14: ours d9 bf 03 00 00 00 66 0f / original f9 bb 03 00 00 00 66 0f",
+   "best": true
+  },
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:04:51",
+   "released": "2026-12-13 00:05:00",
+   "reason": "array ctor loop: rbx/rdi register swap only",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}
