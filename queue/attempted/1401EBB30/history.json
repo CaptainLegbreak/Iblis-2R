@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 09:59:06",
+  "released": "2026-12-13 10:11:42",
+  "reason": "sibling 0x1401EA0F0's source gives its codegen; original shrink-wraps rbx and skips xor al (PGO layout); 97 vs 104",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "sub_00000001401EBB30: ours is 101 bytes, the original is 104",
+  "best": true
+ }
+]
