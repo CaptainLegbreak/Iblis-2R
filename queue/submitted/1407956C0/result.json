@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407956C0",
+ "target": "InlineBuffer_1407956C0::InlineBuffer_1407956C0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407956C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c0c91684f2fd8109ffd0f949a40527f058fa2fa8acdb414e0f4d9670c30c37b4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:05:17",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
