@@ -10,7 +10,7 @@ struct sub_000000014135A460_Object
     sub_000000014135A460_String tVersion;
 };
 
-void sub_0000000140069E00(sub_000000014135A460_String* pString, const char* szText, unsigned long long nLength);   // 0x0000000140069E00
+void sub_0000000140069E00(void* pString, const char* szText, unsigned long long nLength);   // 0x0000000140069E00
 
 // 0x000000014135A460
 sub_000000014135A460_String* sub_000000014135A460(sub_000000014135A460_Object* pObject)
