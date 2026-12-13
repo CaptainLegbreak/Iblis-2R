@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 12:05:08",
+  "released": "2026-12-13 12:08:41",
+  "reason": "3x4 to 3x3 matrix copy: element ctor loop matches; our compiler fully unrolls the 3-row copy loop (int, unsigned, pointer forms), the original keeps a down-counted loop with dword moves",
+  "compiles": 6,
+  "distance": 1018,
+  "last_problem": "Matrix34_140EFF700::GetRotation: ours is 139 bytes, the original is 121",
+  "best": true
+ }
+]
