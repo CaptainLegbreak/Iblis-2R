@@ -474,6 +474,22 @@
    ],
    "manual": true,
    "evidence": "neither of its 2 call sites writes the eighth argument's stack slot; lane 3 found it, user approved 2026-12-13; frees 0x141086FF0"
+  },
+  "0x00000001411C27D0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "set_counts": [
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   "manual": true,
+   "evidence": "its one call site does not set rcx; lane 9 found it, user approved 2026-12-13; frees 0x1411BB770"
   }
  }
 }
