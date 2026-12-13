@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 13:51:30",
+  "released": "2026-12-13 13:52:41",
+  "reason": "loop counter and register layout differ (original counts up in the zero register), 10 bytes",
+  "compiles": 6,
+  "distance": 1009,
+  "last_problem": "sub_0000000140F07730: ours is 146 bytes, the original is 124",
+  "best": true
+ }
+]
