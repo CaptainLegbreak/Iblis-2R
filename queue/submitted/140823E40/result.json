@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140823E40",
+ "target": "sub_0000000140823E40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_0000000140823E40_Holder::Get"
+ ],
+ "functions_verified": [
+  "0x0000000140823E40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "59f195651755205b1cb158eb4799e3be641a223909954ac5f6244ab44a07ac4f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:50:07",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 4,
+ "history": []
+}
