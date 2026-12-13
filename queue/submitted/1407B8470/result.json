@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407B8470",
+ "target": "Deleter_1407B8470::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x00000001407B8470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "46ee8f3b75fe52debf397b76e633a08e65bd5876fcff94951b64727a6585c913",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:12:30",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
