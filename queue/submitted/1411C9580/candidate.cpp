@@ -5,22 +5,22 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 extern "C" long long _InterlockedCompareExchange64(long long volatile* pDest, long long nExchange, long long nComparand);
 #pragma intrinsic(_InterlockedCompareExchange64)
 
-struct sub_00000001411C9580_Callable;
-typedef void (*sub_00000001411C9580_InvokeFn)(sub_00000001411C9580_Callable* pThis);
-struct sub_00000001411C9580_CallableVtbl
+struct sub_00000001407122B0_Callable;
+typedef void (*sub_00000001407122B0_InvokeFn)(sub_00000001407122B0_Callable* pThis);
+struct sub_00000001407122B0_CallableVtbl
 {
     void* pfnSlot0;
-    sub_00000001411C9580_InvokeFn pfnInvoke;   // 0x08
+    sub_00000001407122B0_InvokeFn pfnInvoke;   // 0x08
 };
-struct sub_00000001411C9580_Callable
+struct sub_00000001407122B0_Callable
 {
-    const sub_00000001411C9580_CallableVtbl* pVtbl;   // 0x00
+    const sub_00000001407122B0_CallableVtbl* pVtbl;   // 0x00
     void (*pfnTarget)();                              // 0x08
     bool bDone;                                       // 0x10
 };
 
 void sub_00000001411C8C50();   // 0x00000001411C8C50
-extern const sub_00000001411C9580_CallableVtbl g_000000014176AF18;   // 0x000000014176AF18
+extern const sub_00000001407122B0_CallableVtbl g_000000014176AF18;   // 0x000000014176AF18
 extern volatile long long g_0000000141F669F8;   // 0x0000000141F669F8
 
 // 0x00000001411C9580
@@ -28,7 +28,7 @@ void sub_00000001411C9580(void* p1, void* p2)   // callers pass two arguments th
 {
     if (g_0000000141F669F8 == 2)
         return;
-    sub_00000001411C9580_Callable tCallable;
+    sub_00000001407122B0_Callable tCallable;
     tCallable.pVtbl = &g_000000014176AF18;
     tCallable.pfnTarget = sub_00000001411C8C50;
     tCallable.bDone = false;
