@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A17520",
+ "target": "sub_0000000140A17520",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock140A17520::Lock140A17520, Lock140A17520::~Lock140A17520"
+ ],
+ "functions_verified": [
+  "0x0000000140A17520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "dfce0d62096ee0cae9b86a285f4e20fb4c404fad1139d27d488dc4caf334853a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 06:52:31",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141540970",
+ "target": "Tree141540970::Rrotate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141540970"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "f425d09ca520196e9fd5504fefdde1ca0242f46452dbc135787825b8ad92e01f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 06:52:25",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": []
+}
