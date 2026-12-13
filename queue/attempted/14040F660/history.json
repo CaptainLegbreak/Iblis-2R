@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 10:42:49",
+  "released": "2026-12-13 10:46:33",
+  "reason": "Quest 13 NPC text (scroll text chain index from state 1, player-list check, init-step table {-1,0,1,2}). Logic and most bytes match; open: the inlined player-list (GUID) search loop compiles to indexed form where retail walks a pointer with a 64-bit counter (same inline as 14036B1F0), and retail computes the class id before the assert test. Int, 64-bit, pointer-walk loops tried.",
+  "compiles": 9,
+  "distance": 1002,
+  "last_problem": "sub_000000014040F660: ours is 269 bytes, the original is 265",
+  "best": true
+ }
+]
