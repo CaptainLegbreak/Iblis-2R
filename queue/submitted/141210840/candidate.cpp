@@ -13,7 +13,7 @@ struct DefaultAllocator
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
 extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern char g_00000001417DECE8[];   // 0x00000001417DECE8
+extern void* g_00000001417DECE8[];   // 0x00000001417DECE8
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
