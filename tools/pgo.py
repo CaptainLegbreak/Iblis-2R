@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""The profile-guided (PGO) build of D2R.exe: the matcher's tolerance for what PGO and LTCG did to thread-safe statics.
+
+The retail exe was built with /GL, /LTCG and profile-guided optimisation. Two things in it cannot come out of a unit
+compiled on its own, and both sit in every function with a thread-safe function-local static (C++11 "magic static"):
+
+  * The thread-local guard read. A unit reads the TLS slot through _tls_index:
+        mov  ecx, [_tls_index]
+        mov  rcx, [rax+rcx*8]
+    LTCG knows an exe's own TLS index is 0 and folds it:
+        mov  rcx, [rax]
+  * Where the initialiser goes. A unit puts it after the rest of the function and jumps back:
+        cmp  [$TSS0], eax ; jg INIT ; <rest> ... INIT: <initialiser> ; jmp <rest>
+    In the retail exe the profile put it inline, on the fall-through:
+        cmp  [$TSS0], eax ; jle REST ; <initialiser> ; REST: <rest>
+    tools/match.py cannot run a profile, so it reproduces that layout from the object instead.
+
+normalise() makes both changes to a copy of the object: it removes the _tls_index load and rewrites the slot read,
+and moves each guard's initialiser block (from the guard's jg target to the jmp that returns to the fall-through)
+right after the guard with the condition inverted, dropping the jmp. Every branch inside the function is laid out
+again at its shortest form, as the compiler would. match.py tries it only after a plain compare has failed, and
+only on a function that reads _tls_index or a $TSS guard, and records what it changed in the result.
+
+A function whose other branches the profile also reordered still differs after this; that is real PGO block
+layout and is not reproduced here.
+"""
+import copy, os, struct, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import *
+import capstone
+from capstone import x86
+
+JCC_SHORT = {0x70 + c: c for c in range(16)}
+REG64 = {x86.X86_REG_RAX: 0, x86.X86_REG_RCX: 1, x86.X86_REG_RDX: 2, x86.X86_REG_RBX: 3, x86.X86_REG_RSP: 4,
+         x86.X86_REG_RBP: 5, x86.X86_REG_RSI: 6, x86.X86_REG_RDI: 7, x86.X86_REG_R8: 8, x86.X86_REG_R9: 9,
+         x86.X86_REG_R10: 10, x86.X86_REG_R11: 11, x86.X86_REG_R12: 12, x86.X86_REG_R13: 13, x86.X86_REG_R14: 14,
+         x86.X86_REG_R15: 15}
+R32TO64 = {x86.X86_REG_EAX: x86.X86_REG_RAX, x86.X86_REG_ECX: x86.X86_REG_RCX, x86.X86_REG_EDX: x86.X86_REG_RDX,
+           x86.X86_REG_EBX: x86.X86_REG_RBX, x86.X86_REG_ESI: x86.X86_REG_RSI, x86.X86_REG_EDI: x86.X86_REG_RDI,
+           x86.X86_REG_R8D: x86.X86_REG_R8, x86.X86_REG_R9D: x86.X86_REG_R9, x86.X86_REG_R10D: x86.X86_REG_R10,
+           x86.X86_REG_R11D: x86.X86_REG_R11}
+
+
+def _md():
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    md.detail = True
+    return md
+
+
+def _branch(ins):
+    """(kind, condition) for a relative jmp/jcc: ('jmp', None) or ('jcc', 0..15); None for anything else."""
+    b = bytes(ins.bytes)
+    if b[0] == 0xEB or b[0] == 0xE9:
+        return 'jmp', None
+    if b[0] in JCC_SHORT:
+        return 'jcc', JCC_SHORT[b[0]]
+    if len(b) == 6 and b[0] == 0x0F and 0x80 <= b[1] <= 0x8F:
+        return 'jcc', b[1] - 0x80
+    return None
+
+
+def _encode(kind, cc, rel, short):
+    if kind == 'jmp':
+        return bytes([0xEB, rel & 0xFF]) if short else b'\xE9' + struct.pack('<i', rel)
+    return bytes([0x70 + cc, rel & 0xFF]) if short else bytes([0x0F, 0x80 + cc]) + struct.pack('<i', rel)
+
+
+def _mov_load(dst, base):
+    """mov dst64, [base64] (no displacement), or None where the form needs a SIB byte or a displacement."""
+    d, b = REG64[dst], REG64[base]
+    if b & 7 in (4, 5):
+        return None
+    rex = 0x48 | (0x04 if d >= 8 else 0) | (0x01 if b >= 8 else 0)
+    return bytes([rex, 0x8B, ((d & 7) << 3) | (b & 7)])
+
+
+def _epilogue(insns, k, relocs_in):
+    """The instructions from insns[k] when they are only an epilogue (add rsp / pop, then ret), else None."""
+    out = []
+    for ins in insns[k:k + 10]:
+        if relocs_in(ins):
+            return None
+        out.append(ins)
+        if ins.mnemonic == 'ret':
+            return out
+        if not (ins.mnemonic == 'pop' or (ins.mnemonic == 'add' and ins.op_str.startswith('rsp,'))):
+            return None
+    return None
+
+
+def interesting(obj, fsym):
+    """Does the function read _tls_index or a thread-safe static's $TSS guard?"""
+    sec = obj.sections[fsym['sec'] - 1]
+    names = {obj.symbols[i]['name'] for _, i, _ in sec['relocs'] if i in obj.symbols}
+    return '_tls_index' in names or any('$TSS' in n for n in names)
+
+
+def normalise(obj, fsym):
+    """A copy of `obj` with the function `fsym` laid out as the PGO/LTCG build has it. Returns (new obj, [notes]) or
+    (None, [reason])."""
+    sec_i = fsym['sec'] - 1
+    sec = obj.sections[sec_i]
+    data = sec['data']
+    later = [s['value'] for s in obj.symbols.values() if s['sec'] == fsym['sec'] and s['type'] == 0x20 and s['value'] > fsym['value']]
+    end = min(later) if later else len(data)
+    start = fsym['value']
+    insns = list(_md().disasm(data[start:end], start))
+    if not insns or insns[-1].address + insns[-1].size != end:
+        return None, ['the function does not disassemble to its end (a jump table inside it?)']
+    rel = {}
+    for off, idx, kind in sec['relocs']:
+        if start <= off < end:
+            rel[off] = (idx, kind)
+    by_addr = {ins.address: ins for ins in insns}
+    idx_of = {ins.address: k for k, ins in enumerate(insns)}
+
+    def relocs_in(ins):
+        return [rel[o] for o in range(ins.address, ins.address + ins.size) if o in rel]
+
+    def sym_name(ins):
+        r = relocs_in(ins)
+        return obj.symbols[r[0][0]]['name'] if r and r[0][0] in obj.symbols else None
+
+    notes = []
+    removed, replaced = set(), {}
+    # 1. the _tls_index read folded to 0
+    for k, ins in enumerate(insns):
+        if ins.mnemonic != 'mov' or sym_name(ins) != '_tls_index' or len(ins.operands) != 2 \
+                or ins.operands[0].type != x86.X86_OP_REG or ins.operands[0].reg not in R32TO64:
+            continue
+        r64 = R32TO64[ins.operands[0].reg]
+        for j in range(k + 1, min(k + 5, len(insns))):
+            n = insns[j]
+            ops = n.operands
+            if n.mnemonic == 'mov' and len(ops) == 2 and ops[0].type == x86.X86_OP_REG and ops[1].type == x86.X86_OP_MEM \
+                    and ops[1].mem.index == r64 and ops[1].mem.scale == 8 and ops[1].mem.disp == 0 and ops[0].reg in REG64 \
+                    and ops[1].mem.base in REG64 and ops[1].mem.segment == 0:
+                b = _mov_load(ops[0].reg, ops[1].mem.base)
+                if b is None:
+                    break
+                removed.add(ins.address)
+                replaced[n.address] = b
+                notes.append('folded _tls_index to 0 at +%#x' % (ins.address - start))
+                break
+            regs_r, regs_w = n.regs_access()
+            if r64 in regs_r or r64 in regs_w or ins.operands[0].reg in regs_r or ins.operands[0].reg in regs_w:
+                break
+    # 2. each guard's initialiser moved inline
+    order = [ins.address for ins in insns if ins.address not in removed]
+    target = {}       # branch address -> its (possibly new) target
+    cond = {}         # jcc address -> its (possibly inverted) condition
+    for ins in insns:
+        br = _branch(ins)
+        if br and not relocs_in(ins):
+            target[ins.address] = ins.operands[0].imm
+            cond[ins.address] = br[1]
+    dropped = {}      # a dropped jmp's address -> where it went
+    synth = {}        # an instruction made here (a copied epilogue) -> its bytes
+    for k, ins in enumerate(insns):
+        if ins.mnemonic != 'cmp' or not (sym_name(ins) or '').count('$TSS') or k + 1 >= len(insns):
+            continue
+        jg = insns[k + 1]
+        br = _branch(jg)
+        if not br or br[0] != 'jcc' or br[1] != 0xF or relocs_in(jg):     # 0xF: jg
+            continue
+        B = jg.address + jg.size
+        T = target[jg.address]
+        if T <= B or T not in by_addr:
+            continue
+        # the initialiser runs from T to its first unconditional exit: a jmp back to B (dropped once it is inline),
+        # or a block that leaves the function (ret, or a relocated tail jump such as `jmp _Init_thread_footer`)
+        J, back = None, False
+        for n in insns[idx_of[T]:]:
+            nb = _branch(n)
+            if nb and nb[0] == 'jmp':
+                J, back = n.address, target.get(n.address) == B
+                if not back and n.address in target:
+                    J = None        # a jmp elsewhere inside the function: not a shape this handles
+                break
+            if n.mnemonic == 'ret' or (n.mnemonic == 'jmp' and relocs_in(n)):
+                J = n.address
+                break
+        if J is None:
+            continue
+        cold = [a for a in order if T <= a <= J]
+        if any(not (T <= src <= J) and T < t <= J for src, t in target.items() if src != jg.address):
+            continue    # something else jumps into the initialiser: leave it
+        i_jg, i_B, i_T = order.index(jg.address), order.index(B), order.index(T)
+        moved = [a for a in cold if not (back and a == J)]
+        # the initialiser ends `call _Init_thread_footer ; jmp B` and B is only the epilogue: the profile-built code
+        # copies the epilogue and tail-calls the footer instead (`add rsp, N ; jmp _Init_thread_footer`)
+        epi = _epilogue(insns, idx_of[B], relocs_in) if back else None
+        if epi and len(moved) >= 1 and by_addr[moved[-1]].mnemonic == 'call' and bytes(by_addr[moved[-1]].bytes)[0] == 0xE8 \
+                and relocs_in(by_addr[moved[-1]]) and (sym_name(by_addr[moved[-1]]) or '').startswith('_Init_thread_footer'):
+            call = moved[-1]
+            keys = []
+            for e in epi[:-1]:          # the stack adjustment and pops, not the ret
+                key = ('dup', call, e.address)
+                synth[key] = bytes(e.bytes)
+                keys.append(key)
+            replaced[call] = b'\xE9' + bytes(by_addr[call].bytes[1:])
+            moved = moved[:-1] + keys + [call]
+            notes.append('copied the epilogue and tail-called _Init_thread_footer at +%#x' % (call - start))
+        order = order[:i_jg + 1] + moved + order[i_B:i_T] + order[i_T + len(cold):]
+        cond[jg.address] = 0xE                                                  # jle
+        target[jg.address] = B
+        if back:
+            dropped[J] = B
+        notes.append('moved the static guard\'s initialiser inline at +%#x (%d bytes)' % (jg.address - start, J - T))
+    if not notes:
+        return None, ['no folded TLS read or guard layout to change']
+    for a, t in list(target.items()):
+        while t in dropped:
+            t = dropped[t]
+        target[a] = t
+    order = [a for a in order if a not in dropped]
+
+    # lay out: every intra-function branch at its shortest, repeated until the sizes settle
+    short = {a: True for a in order if a in target}
+    while True:
+        pos, at = {}, start
+        for a in order:
+            pos[a] = at
+            if a in target:
+                at += 2 if short[a] else (5 if _branch(by_addr[a])[0] == 'jmp' else 6)
+            elif a in synth:
+                at += len(synth[a])
+            else:
+                at += len(replaced.get(a, b'')) or by_addr[a].size
+        new_end = at
+        changed = False
+        for a in order:
+            if a in target and short[a]:
+                d = pos[target[a]] - (pos[a] + 2) if target[a] in pos else None
+                if d is None:
+                    return None, ['a branch leaves the function at +%#x' % (a - start)]
+                if not -128 <= d < 128:
+                    short[a] = False
+                    changed = True
+        if not changed:
+            break
+
+    def new(off):
+        if off >= end:
+            return off - end + new_end
+        if off < start:
+            return off
+        a = off
+        while a not in by_addr:
+            a -= 1
+        if a in dropped:
+            return pos[dropped[a]]
+        if a in removed:
+            nxt = [b for b in order if not isinstance(b, tuple) and b > a]
+            return pos[nxt[0]] if nxt else new_end
+        return pos[a] + (off - a)
+
+    out = bytearray(data[:start])
+    for a in order:
+        ins = by_addr.get(a)
+        if a in target:
+            kind = _branch(ins)[0]
+            sz = 2 if short[a] else (5 if kind == 'jmp' else 6)
+            out += _encode(kind, cond[a], pos[target[a]] - (pos[a] + sz), short[a])
+        elif a in synth:
+            out += synth[a]
+        elif a in replaced:
+            out += replaced[a]
+        else:
+            out += bytes(ins.bytes)
+    out += data[end:]
+    o2 = copy.copy(obj)
+    o2.sections = [dict(s) for s in obj.sections]
+    o2.symbols = {i: dict(s) for i, s in obj.symbols.items()}
+    s2 = o2.sections[sec_i]
+    s2['data'] = bytes(out)
+    gone = removed | set(dropped)
+
+    def inside_gone(off):
+        a = off
+        while a not in by_addr:
+            a -= 1
+        return a in gone
+
+    s2['relocs'] = [(new(off), idx, kind) for off, idx, kind in sec['relocs']
+                    if not (start <= off < end and inside_gone(off))]
+    for s in o2.symbols.values():
+        if s['sec'] == fsym['sec'] and s['value'] >= start:
+            s['value'] = new(s['value'])
+    # references from other sections into this one (the .pdata end): the addend sits in the field
+    for si, sx in enumerate(o2.sections):
+        if si == sec_i:
+            continue
+        d = bytearray(sx['data'])
+        ch = False
+        for off, idx, kind in sx['relocs']:
+            t = obj.symbols.get(idx)
+            if not t or t['sec'] != fsym['sec'] or kind not in ('ADDR32NB', 'ADDR64', 'REL32'):
+                continue
+            n = 8 if kind == 'ADDR64' else 4
+            a = struct.unpack_from('<q' if n == 8 else '<i', d, off)[0]
+            na = new(t['value'] + a) - new(t['value'])
+            if na != a:
+                struct.pack_into('<q' if n == 8 else '<i', d, off, na)
+                ch = True
+        if ch:
+            sx['data'] = bytes(d)
+    return o2, notes

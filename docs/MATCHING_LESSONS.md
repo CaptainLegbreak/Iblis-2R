@@ -27,6 +27,15 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   (`image.runtime_base` in build/config.json). Code is RIP-relative and unaffected.
 - **Thread-safe statics.** `_Init_thread_header/footer` at 0x14156E2CC/0x14156E26C; `_Init_thread_epoch` is TLS
   offset 0x18 (known_symbols). The stack cookie is `__security_cookie` 0x14198B178.
+- **Thread-safe statics were profile-optimised (PGO).** In the retail exe LTCG folded `_tls_index` to 0
+  (`mov rcx, [rax]`, no `mov ecx, [_tls_index]`), and the profile put each guard's initialiser inline on the
+  fall-through (`cmp [$TSS0], eax ; jle skip`), where a unit puts it at the end (`jg init ... jmp back`). When the
+  initialiser ends the function, the original also copies the epilogue and tail-calls `_Init_thread_footer`.
+  `match.py` makes those changes to our object itself after a plain compare fails (`tools/pgo.py`) and says so
+  (`PGO: ...`): write the static as Blizzard did (`static int s_nId = g_Counter++;`). Verified on the 96-byte type-id
+  family (0x1406F5680, 402 of 402) and on 0x14065C2E0 (a static object with a constructor and destructor). Not
+  reproduced: an initialiser whose return path the profile duplicated with a register kept from the init
+  (`mov rax, rbx` before a second epilogue, 0x1407C68F0 and about 400 like it); release those with that reason.
 - **Leaf functions** (no `.pdata`) are in `build/functions.json` as found from call sites (1,521): their length is
   decoded, not recorded, so a leaf that ends in a jump table or padding may be measured short. Tell the owner.
 

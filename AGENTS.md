@@ -85,6 +85,9 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   Codex calls a function, define that callee `inline` in your unit with its real body (and say so in a comment):
   `UNITS_GetRoom` (0x14027EBF0) matched that way with `PATH_GetRoom` inlined. `codex_convert.py` brings such bodies
   along from any Codex file. Calling conventions are unchanged (x64 has one).
+- **Profile-guided layout of thread-safe statics.** About 1,550 functions start with a thread-safe static's guard. The
+  retail build was profile-optimised, so their guard code differs from a unit's; `match.py` reproduces the
+  difference itself (`PGO: ...` in its output, `tools/pgo.py`, docs/MATCHING_LESSONS.md). Write the static plainly.
 - **Not targets:** the Microsoft runtime and third-party code (grey, `middleware`), functions Arxan's anti-tamper code
   was woven into after compiling (`protected`, `build/protected.json`), and functions on the 105 code pages that are
   all zeros in the image (`missing`, `build/missing.json`). The queue never hands those

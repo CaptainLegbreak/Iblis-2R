@@ -31,11 +31,9 @@ its own chat id; lanes never touch each other's `work/<VA>/`.
 
 ## What the first lane found
 
-- **The retail exe is profile-optimised (PGO).** With `/GL` + `/LTCG` the compiler folds `_tls_index` to 0, but only
-  PGO reproduces the block layout of the inline magic-static init (the `jle` into a cold block). About 1,200 open
-  functions start with that folded thread-local guard; 395 of them are one 96-byte type-id family
-  (0x1406F5680 and its neighbours). None can match until the matcher can reproduce PGO layout, so a lane should skip
-  them. Listing them in `tools/skip_list.txt`, or teaching the matcher PGO, is an owner decision.
+- **The retail exe is profile-optimised (PGO).** Functions with a thread-safe static could not match: LTCG folded
+  `_tls_index` and the profile moved each guard's initialiser inline. `match.py` now reproduces both
+  (`tools/pgo.py`); `contrib/families/type_id.py` generates the 96-byte type-id family (402 functions).
 - **Picking work.** Claiming from a list of open 60 to 220 byte functions that do not start with the TLS guard, and
   are outside the CRT range 0x141540000 to 0x1416B0000, gave a high hit rate (`claim.py --list <file>`).
 - **Patterns that matched:** vtable pointers written through marked globals with volatile stores;
