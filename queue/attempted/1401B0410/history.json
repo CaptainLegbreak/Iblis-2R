@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 13:35:59",
+  "released": "2026-12-13 13:39:00",
+  "reason": "Only miss: weak-count decrement. Original 'lock xadd [rbx+0xc],edi; lea eax,[rdi-1]; test eax,eax'; ours folds to 'cmp edi,1'. Same as 140C04170: shared_ptr _Decwref pattern, likely needs a matcher rule.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001401B0410: ours is 107 bytes, the original is 109",
+  "best": true
+ }
+]
