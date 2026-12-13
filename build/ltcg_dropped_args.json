@@ -422,6 +422,38 @@
    ],
    "manual": true,
    "evidence": "both call sites (0x141087294, 0x141087646) store stack args 5-7 and 9 but never 8; user approved 2026-12-13; unlocks 0x141087230"
+  },
+  "0x0000000140D7F250": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 6,
+   "set_counts": [
+    6,
+    0,
+    6,
+    6,
+    6,
+    6
+   ],
+   "manual": true,
+   "evidence": "none of its 6 call sites sets rdx; user approved 2026-12-13; frees 0x140D58B20, 0x140D5E3A0, 0x140D5E4D0, 0x140D5E600, 0x140D5E730, 0x140D5E860"
+  },
+  "0x000000014010FAC0": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 12,
+   "set_counts": [
+    9,
+    12,
+    0,
+    12
+   ],
+   "manual": true,
+   "evidence": "none of its 12 call sites sets r8; lane 9 found it, user approved 2026-12-13; frees 0x14010D5D0"
   }
  }
 }
