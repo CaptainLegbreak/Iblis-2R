@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 10:33:22",
+  "released": "2026-12-13 10:39:43",
+  "reason": "adjacency loop: retail loads the room list before the count test, ours after; same length",
+  "compiles": 12,
+  "distance": 1007,
+  "last_problem": "sub_00000001403869E0: ours is 239 bytes, the original is 232",
+  "best": true
+ }
+]
