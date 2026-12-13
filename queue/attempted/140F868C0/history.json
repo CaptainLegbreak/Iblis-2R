@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 13:30:07",
+  "released": "2026-12-13 13:37:13",
+  "reason": "factory; 106 vs 108, original keeps two dword zero stores at 8/0xC that ours merges",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_0000000140F868C0: ours is 106 bytes, the original is 108",
+  "best": true
+ }
+]
