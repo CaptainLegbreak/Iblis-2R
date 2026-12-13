@@ -1,6 +1,6 @@
+// A type id: the first call takes the next number from the shared counter.
 extern int g_0000000141F6C978;   // 0x0000000141F6C978
 
-// Returns a type id taken from the global counter the first time it is asked for.
 // 0x000000014059B830
 int sub_000000014059B830()
 {
