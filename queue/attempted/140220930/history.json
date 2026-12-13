@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 12:02:58",
+  "released": "2026-12-13 12:07:24",
+  "reason": "same instructions, register choice differs (type in r9d, path in rcx)",
+  "compiles": 4,
+  "distance": 94,
+  "last_problem": "Owner_140220930::sub_0000000140220930: 94 byte(s) differ, first at +0x0: ours 41 8b 08 44 8b c9 41 83 / original 45 8b 08 41 8b c9 83 e9",
+  "best": true
+ }
+]
