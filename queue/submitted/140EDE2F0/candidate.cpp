@@ -1,7 +1,7 @@
 extern void* g_00000001417AFCB8[];   // 0x00000001417AFCB8
 extern void* g_00000001417AE598[];   // 0x00000001417AE598
-extern void* g_00000001417320E0[];   // 0x00000001417320E0
-extern void* g_000000014171B3F0[];   // 0x000000014171B3F0
+extern char g_00000001417320E0[];   // 0x00000001417320E0
+extern char g_000000014171B3F0[];   // 0x000000014171B3F0
 
 // 0x0000000140F0A650
 void sub_0000000140F0A650(void* pMember);
@@ -21,6 +21,6 @@ void sub_0000000140EDE2F0(sub_0000000140EDE2F0_Object* pThis)
     pThis->pVtbl = g_00000001417AFCB8;
     pThis->pSecondVtbl = g_00000001417AE598;
     sub_0000000140F0A650(&pThis->tMember);
-    pThis->pSecondVtbl = g_00000001417320E0;
-    pThis->pVtbl = g_000000014171B3F0;
+    pThis->pSecondVtbl = reinterpret_cast<void**>(g_00000001417320E0);
+    pThis->pVtbl = reinterpret_cast<void**>(g_000000014171B3F0);
 }
