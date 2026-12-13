@@ -433,6 +433,10 @@ What came up while matching the loot filter, pets, the advanced stash, Terror Zo
 - D2R's CRT is the UCRT: `_vsnprintf` and `vsprintf` are inline wrappers that call `__local_stdio_printf_options`
   (0x140083930) and `__stdio_common_vsprintf` (0x1412DE650) with options `| 1`, returning `r < 0 ? -1 : r`. Write
   the wrapper as `__forceinline`; plain `inline` leaves one call out of line (0x14123D8F0).
+- A variadic `sprintf_s`-style function that keeps the format pointer in a saved register (`mov rsi, r8`) instead of
+  reloading it from its home slot routes the call through an inline `_vsprintf_s_l`-style helper that takes the
+  format as a parameter and returns `r < 0 ? -1 : r`. Calling `common_vsprintf_s` (0x14157A6F8, the tree's name)
+  directly from the variadic body reloads the format (0x14144F4E0).
 - An intrinsic `strlen` (declared `extern "C"`, no header) gives the `rax = -1; inc; cmp byte` loop (0x1409E8060).
 - Two branches that both clear the same field: write the clear once after the if/else. Two copies make the compiler share a zero register; the original stores the known-null pointer in one branch and an immediate in the other (0x14038F1A0).
 - An index clamp `[0, count - 1]` matches with the upper bound computed first: `nMax = count - 1; n = i > 0 ? i : 0;
