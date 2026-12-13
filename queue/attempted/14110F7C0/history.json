@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 13:30:55",
+  "released": "2026-12-13 13:37:36",
+  "reason": "held-value scheduling family; candidate lacks the 2nd message; see NOTES",
+  "compiles": 1,
+  "distance": 1049,
+  "last_problem": "sub_000000014110F7C0: ours is 161 bytes, the original is 210",
+  "best": true
+ }
+]
