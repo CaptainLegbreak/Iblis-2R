@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 13:12:47",
+  "released": "2026-12-13 13:15:35",
+  "reason": "6 bytes: value vptr store vs Assign-argument lea scheduling after a proto message; see NOTES.md",
+  "compiles": 3,
+  "distance": 6,
+  "last_problem": "sub_00000001410F9D70: 6 byte(s) differ, first at +0x57: ours 8d 57 20 48 89 01 48 89 / original 89 01 48 8d 57 20 48 89",
+  "best": true
+ }
+]
