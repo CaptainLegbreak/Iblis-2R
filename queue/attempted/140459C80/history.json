@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 11:25:23",
+  "released": "2026-12-13 11:26:36",
+  "reason": "LTCG: the original keeps the id in r8d across the call to 0x140377260 (callee known not to clobber it); MSVC alone saves it in rbx. Same shape as 0x140405D90",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_0000000140459C80: ours is 111 bytes, the original is 104",
+  "best": true
+ }
+]
