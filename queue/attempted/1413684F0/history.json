@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:50:59",
+  "released": "2026-12-13 00:56:18",
+  "reason": "obfuscated protection junk, not a real function",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001413684F0: ours ends after 3 bytes, but the original continues (next byte c0)"
+ }
+]
