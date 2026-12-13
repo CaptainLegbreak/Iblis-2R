@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 16:13:46",
+  "released": "2026-12-13 16:13:59",
+  "reason": "alloc-and-construct null-return family (larger variant): held for the per-lane family slices lane 1 is adding to the lane guide",
+  "compiles": 1,
+  "distance": 1012,
+  "last_problem": "sub_00000001411AB0F0: ours is 98 bytes, the original is 110",
+  "best": true
+ }
+]
