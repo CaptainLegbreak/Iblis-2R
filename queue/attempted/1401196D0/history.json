@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:46:01",
+  "released": "2026-12-13 00:48:24",
+  "reason": "83 vs 86 bytes: original pushes rbx before the null test (ours shrink-wraps) and tail-jumps to 0x1401300B0 with rcx = the null +0xA8 value; tried object or attachment as argument",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_00000001401196D0: ours is 83 bytes, the original is 86",
+  "best": true
+ }
+]
