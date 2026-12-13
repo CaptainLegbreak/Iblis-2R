@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 09:50:24",
+  "released": "2026-12-13 09:54:15",
+  "reason": "6 bytes: original derives the constant 1 from the zero sum (lea r11d,[r8+1]); see NOTES.md",
+  "compiles": 13,
+  "distance": 6,
+  "last_problem": "sub_0000000140E34B80: 6 byte(s) differ, first at +0x2a: ours 41 bb 01 00 00 00 0f b7 / original 45 8d 58 01 66 90 0f b7",
+  "best": true
+ }
+]
