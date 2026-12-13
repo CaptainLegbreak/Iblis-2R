@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 11:18:27",
+  "released": "2026-12-13 11:24:07",
+  "reason": "logic exact; only scheduling: our bNotIntro compare (+0x11) is hoisted above the p2B0/pTarget stores, retail keeps source order. Callbacks 1404322A0/140432060/140431EC0, timer 1404320F0",
+  "compiles": 6,
+  "distance": 1007,
+  "last_problem": "sub_0000000140432400: ours is 332 bytes, the original is 325",
+  "best": true
+ }
+]
