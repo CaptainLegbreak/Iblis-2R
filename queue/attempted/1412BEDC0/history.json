@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:03:59",
+  "released": "2026-12-13 07:07:03",
+  "reason": "LTCG keeps volatile registers live across a known callee; see NOTES.md",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_00000001412BEDC0: ours is 89 bytes, the original is 91",
+  "best": true
+ }
+]
