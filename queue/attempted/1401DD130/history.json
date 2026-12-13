@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:02:22",
+  "released": "2026-12-13 00:04:21",
+  "reason": "register choice in the id branch: the id is loaded into ecx instead of eax (switch, if-chain and constructor forms tried)",
+  "compiles": 9,
+  "distance": 6,
+  "last_problem": "Resolver_1401DD130::sub_00000001401DD130: 6 byte(s) differ, first at +0x45: ours 48 10 48 8b c2 89 0a c3 / original 40 10 89 02 48 8b c2 c3",
+  "best": true
+ }
+]
