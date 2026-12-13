@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 11:02:50",
+  "released": "2026-12-13 11:07:11",
+  "reason": "90/103: flow, compares and result match; retail keeps 'mode != 1' as a materialised bool (setne) that our build folds; see NOTES.md",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_00000001404C9460: ours ends after 90 bytes, but the original continues (next byte 0c)"
+ }
+]
