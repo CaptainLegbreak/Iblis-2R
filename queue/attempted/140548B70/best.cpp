@@ -1,8 +1,0 @@
-extern int g_0000000141F6C978; // 0x0000000141F6C978
-
-// 0x0000000140548B70
-int sub_0000000140548B70()
-{
-    static int s_nId = g_0000000141F6C978++;
-    return s_nId;
-}
