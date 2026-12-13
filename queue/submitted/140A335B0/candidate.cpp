@@ -34,7 +34,7 @@ struct Link_140A335B0
     void* pPending;         // 0x40
 };
 
-void sub_0000000140A38BA0(Link_140A335B0* pLink);   // 0x0000000140A38BA0
+void sub_0000000140A38BA0(void* pLink);   // 0x0000000140A38BA0
 
 // 0x0000000140A335B0
 void sub_0000000140A335B0(Link_140A335B0* pLink, Port_140A335B0* pSource, Port_140A335B0* pTarget)
