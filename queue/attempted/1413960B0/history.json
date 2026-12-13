@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 11:53:15",
+  "released": "2026-12-13 11:58:19",
+  "reason": "2 bytes: this kept in rcx, save slot (see NOTES.md)",
+  "compiles": 9,
+  "distance": 1002,
+  "last_problem": "sub_00000001413960B0: ours is 111 bytes, the original is 113",
+  "best": true
+ }
+]
