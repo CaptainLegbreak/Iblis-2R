@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140667600",
+ "target": "UI_FindDescendantByName",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140667600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3e6e8450f38241deff05cd786c84dd91c936f77fe4c5265259cd9dd39674c05f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 22:00:52",
+ "contributor": "Codex",
+ "chat": "2r-ij91",
+ "attempts": 4,
+ "history": []
+}
