@@ -9,5 +9,15 @@
   "distance": 2057,
   "last_problem": "ERRORMANAGER_PrintFrames: ours is 3 bytes, the original is 1060",
   "best": true
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-13 08:07:54",
+  "released": "2026-12-13 08:09:24",
+  "reason": "recompiled the previous best only (no new progress this pass); see the earlier note in ATTEMPTS.md for what blocks it",
+  "compiles": 1,
+  "distance": 2057,
+  "last_problem": "ERRORMANAGER_PrintFrames: ours is 3 bytes, the original is 1060"
  }
 ]
