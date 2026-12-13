@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 10:29:40",
+  "released": "2026-12-13 10:32:33",
+  "reason": "protobuf 2.x WireFormatLite::WriteInt64ToArray (WriteTagToArray fast paths + tail WriteVarint64ToArray); source in work/candidate.cpp is right but retail keeps the value in r9 across the call to 0x140A6B9B0 (LTCG knows that callee leaves r9 alone), so we save it in rbx: 116 vs 109 B",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_0000000140711FE0: ours is 116 bytes, the original is 109",
+  "best": true
+ }
+]
