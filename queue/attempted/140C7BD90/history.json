@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-13 13:30:55",
+  "released": "2026-12-13 13:37:18",
+  "reason": "1 byte: allocator vtable loaded into r9 instead of rax; see NOTES",
+  "compiles": 14,
+  "distance": 1001,
+  "last_problem": "sub_0000000140C7BD90: ours is 209 bytes, the original is 208",
+  "best": true
+ }
+]
