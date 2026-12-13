@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l1m2",
+  "contributor": "claude",
+  "claimed": "2026-12-13 19:48:45",
+  "released": "2026-12-13 19:53:27",
+  "reason": "ORs to +0xA4/+0xA8 hoisted above the three float stores (orig stores z,x,y then ORs), and orig parks rdx/rcx in r9/r10 with the bool in dl; tried aggregate Vec3, volatile masks, getter, source order",
+  "compiles": 12,
+  "distance": null,
+  "last_problem": "sub_0000000140D5D3F0: ours ends after 109 bytes, but the original continues (next byte 32)"
+ }
+]
