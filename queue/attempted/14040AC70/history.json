@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 10:52:59",
+  "released": "2026-12-13 10:57:11",
+  "reason": "Quest 10 item pickup (vip/box/msf clear 10:4/6/5). Only register choice differs: retail loads dwCode into ecx and the flag byte into edx, ours swaps them. Tried int/uint dwCode, assert inside Get, operand order, call order.",
+  "compiles": 5,
+  "distance": 1020,
+  "last_problem": "sub_000000014040AC70: ours is 295 bytes, the original is 275",
+  "best": true
+ }
+]
