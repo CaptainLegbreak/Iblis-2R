@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:08:58",
+  "released": "2026-12-13 00:18:36",
+  "reason": "14 bytes off: scheduling of the inlined string ctor's strlen (mov r8,-1 placement); see NOTES.md",
+  "compiles": 19,
+  "distance": 14,
+  "last_problem": "Category_140BC1200::Message: 14 byte(s) differ, first at +0x11: ours 49 c7 c0 ff ff ff ff 48 / original 48 c7 43 10 00 00 00 00",
+  "best": true
+ }
+]
