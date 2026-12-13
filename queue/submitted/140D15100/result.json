@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D15100",
+ "target": "Owner_140D15100::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReleaseBuffer, FreeBuffer"
+ ],
+ "functions_verified": [
+  "0x0000000140D15100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "0fdbe3a571356aef4e958a22b0e3101941a9649e156f6e3cc2633614d475b649",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 06:34:37",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": []
+}

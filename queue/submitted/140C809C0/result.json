@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C809C0",
+ "target": "Object_140C809C0::CopyTo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Value_140C809C0::Value_140C809C0, Data_140C809C0::Data_140C809C0, Base_140C809C0::Base_140C809C0, Object_140C809C0::Object_140C809C0"
+ ],
+ "functions_verified": [
+  "0x0000000140C809C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "e287c1fcc95e2bde9388449a860632121733ebc9b8498660f56be2f60e39f344",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 06:34:56",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": []
+}
