@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410EB000",
+ "target": "sub_00000001410EB000",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x00000001410EB000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "452e97ab4413e7a8984dd99f55bb69fe51dd22b6d67c35307a787195dab530bf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 08:01:32",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
