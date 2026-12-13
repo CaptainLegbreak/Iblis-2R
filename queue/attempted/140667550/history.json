@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 16:21:59",
+  "released": "2026-12-13 16:32:53",
+  "reason": "Name search with inlined byte compare: body matches except register allocation (c2/pRight land in r8d/rdx vs edx/r8, rbx/rdi swapped), 134 vs 131; operand orders tried",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "sub_0000000140667550: ours is 134 bytes, the original is 131",
+  "best": true
+ }
+]
