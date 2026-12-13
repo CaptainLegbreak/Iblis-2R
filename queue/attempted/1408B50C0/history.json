@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 11:01:45",
+  "released": "2026-12-13 11:07:56",
+  "reason": "shared-pointer range destroy: body right, only rbx/rdi swapped (iterator vs object) and save slots; four loop shapes gave the same allocation",
+  "compiles": 6,
+  "distance": 15,
+  "last_problem": "sub_00000001408B50C0: 15 byte(s) differ, first at +0x7: ours 74 24 10 57 48 83 ec 20 / original 5c 24 10 56 48 83 ec 20",
+  "best": true
+ }
+]
