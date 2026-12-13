@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 12:56:51",
+  "released": "2026-12-13 13:00:19",
+  "reason": "size equal; only the epilogue restore order differs (13 bytes)",
+  "compiles": 6,
+  "distance": 13,
+  "last_problem": "sub_000000014088B230: 13 byte(s) differ, first at +0x5f: ours 8b 74 24 38 48 89 02 48 / original 89 02 48 ff 43 08 48 8b",
+  "best": true
+ }
+]
