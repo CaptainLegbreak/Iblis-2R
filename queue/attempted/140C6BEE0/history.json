@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 12:19:14",
+  "released": "2026-12-13 12:54:09",
+  "reason": "our compiler folds the end() reload after the find loop and drops the empty-array path; tried plain loop, begin/end members, find_if with lambda",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000140C6BEE0: ours ends after 100 bytes, but the original continues (next byte 20)"
+ }
+]
