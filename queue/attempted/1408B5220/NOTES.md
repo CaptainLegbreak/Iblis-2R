@@ -1,0 +1,4 @@
+
+## 2r-8hy5 (claude), 2026-12-13 08:27:57
+
+Thread-safe function-local static: the guard g_000000014206B518 is checked against _Init_thread_epoch (TLS, read through a SECREL relocation), then _Init_thread_header/footer, and the static g_000000014206BC90 is set from the id counter g_0000000141F6C978, which is then incremented. candidate.cpp is the intended source. Parked on SECREL per docs/MATCHING_LESSONS.md.
