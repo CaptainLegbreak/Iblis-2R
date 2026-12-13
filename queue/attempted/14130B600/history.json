@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-13 01:42:21",
+  "released": "2026-12-13 06:37:23",
+  "reason": "thread-safe function-local static (_Init_thread_header/atexit); the static's guard and storage can't be placed at the original globals",
+  "compiles": 1,
+  "distance": 1086,
+  "last_problem": "sub_000000014130B600: ours is 3 bytes, the original is 89",
+  "best": true
+ }
+]
