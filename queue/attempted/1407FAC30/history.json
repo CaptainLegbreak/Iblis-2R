@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 11:47:05",
+  "released": "2026-12-13 11:53:52",
+  "reason": "array assign: body equal with a pData local reloaded after the grow call; only rdi's save differs (ours shrink-wraps it into the home slot, original saves rbx/rsi in home slots and pushes rdi in the prologue)",
+  "compiles": 5,
+  "distance": 40,
+  "last_problem": "sub_00000001407FAC30: ours is 102 bytes, the original is 105",
+  "best": true
+ }
+]
