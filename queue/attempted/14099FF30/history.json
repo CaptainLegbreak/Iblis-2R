@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 10:53:42",
+  "released": "2026-12-13 10:58:42",
+  "reason": "register choice (rcx vs rax) for the old word; instructions otherwise equal",
+  "compiles": 9,
+  "distance": 33,
+  "last_problem": "sub_000000014099FF30: ours ends after 97 bytes, but the original continues (next byte cf)",
+  "best": true
+ }
+]
