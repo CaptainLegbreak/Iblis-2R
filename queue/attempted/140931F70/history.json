@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 13:14:39",
+  "released": "2026-12-13 13:18:05",
+  "reason": "Pointer-array release (as 0x14057E370) but the per-item callee 0x140932C60 gets the item in rdx with rcx never set: LTCG dropped its first argument. Needs a build/ltcg_dropped_args.json entry for arg 1 of 0x140932C60 (lane 4 owns that file; user decides entries).",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "sub_0000000140931F70: 2 byte(s) differ, first at +0x24: ours 0b 48 85 c9 74 05 e8 00 / original 13 48 85 d2 74 05 e8 c1",
+  "best": true
+ }
+]
