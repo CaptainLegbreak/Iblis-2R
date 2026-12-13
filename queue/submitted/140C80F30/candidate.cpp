@@ -1,7 +1,7 @@
 // The virtual copy of a callable: base vtable, the capture's copy constructor, derived vtable.
-void sub_0000000140C80D50(void* pTo, const void* pFrom);   // 0x0000000140C80D50
-extern char g_0000000141717548[];   // 0x0000000141717548
-extern char g_0000000141792A08[];   // 0x0000000141792A08
+void* sub_0000000140C80D50(void* pTo, const void* pFrom);   // 0x0000000140C80D50
+extern void* g_0000000141717548[];   // 0x0000000141717548
+extern void* g_0000000141792A08[];   // 0x0000000141792A08
 
 // 0x0000000140C80F30
 void** sub_0000000140C80F30(void** pThis, void** pWhere)
