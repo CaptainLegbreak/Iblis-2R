@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:05:20",
+  "released": "2026-12-13 00:09:36",
+  "reason": "LTCG: rdx is reused after the call to sub_140C9FA00, which a normal call would clobber",
+  "compiles": 1,
+  "distance": 1074,
+  "last_problem": "sub_0000000140CA00B0: ours is 3 bytes, the original is 77",
+  "best": true
+ }
+]
