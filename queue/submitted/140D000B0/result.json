@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D000B0",
+ "target": "sub_0000000140D000B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HDRCalibrationPanel_0000000140D000B0::HDRCalibrationPanel_0000000140D000B0, HDRCalibrationPanel_0000000140D000B0::~HDRCalibrationPanel_0000000140D000B0"
+ ],
+ "functions_verified": [
+  "0x0000000140D000B0",
+  "0x00000001415D60C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "moved the static guard's initialiser inline at +0x27 (111 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "4bca45b854196aed94a5390939a0a85f0e5da1db8c462e5a873b06335db1bf0f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:21:51",
+ "contributor": "claude-cloud",
+ "chat": "2r-en5t",
+ "attempts": 1,
+ "history": []
+}
