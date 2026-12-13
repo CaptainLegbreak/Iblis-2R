@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:54:39",
+  "released": "2026-12-13 07:59:03",
+  "reason": "the original keeps this, the status pointer and the owner in volatile registers across the first call, which needs link-time knowledge of the callee",
+  "compiles": 1,
+  "distance": 1051,
+  "last_problem": "sub_0000000140AC3B70: ours is 151 bytes, the original is 100",
+  "best": true
+ }
+]
