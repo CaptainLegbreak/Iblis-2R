@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 13:02:34",
+  "released": "2026-12-13 13:10:42",
+  "reason": "rbx/rdi register swap only (9 bytes); shape and length match",
+  "compiles": 15,
+  "distance": 9,
+  "last_problem": "sub_00000001409C7B30: 9 byte(s) differ, first at +0x1c: ours f9 8d 5e 01 3b 71 0c 72 / original d9 8d 7e 01 3b 71 0c 72",
+  "best": true
+ }
+]
