@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:09:06",
+  "released": "2026-12-13 07:10:08",
+  "reason": "blz::function copy: none of my generated capture layouts (memberwise 4/8/16-byte copies, weak/strong pointer pair) matched; the rest of this family matched with them",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\1413843A0\\candidate.cpp(66): error C2039: 'pObject': is not a member of 'Callable_00000001413843A0'"
+ }
+]
