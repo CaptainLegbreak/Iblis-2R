@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 16:49:44",
+  "released": "2026-12-13 17:54:54",
+  "reason": "Frees three CRT buffers per 0x60-byte entry at +0x46D0 and returns arg 3. Logic and stores match; the loop's induction pointer differs (original biases it to +0x46D8 inside the n>0 guard with a zero-extended count; index form gives +0x46E0 and movsxd, pointer form hoists the lea above the guard).",
+  "compiles": 4,
+  "distance": 56,
+  "last_problem": "sub_0000000140BF31F0: 56 byte(s) differ, first at +0x0: ours 48 89 5c 24 18 56 48 83 / original 40 56 48 83 ec 20 41 8b",
+  "best": true
+ }
+]
