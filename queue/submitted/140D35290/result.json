@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D35290",
+ "target": "sub_0000000140D35290",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): KoreaComplianceSplashPanel_0000000140D35290::KoreaComplianceSplashPanel_0000000140D35290, KoreaComplianceSplashPanel_0000000140D35290::~KoreaComplianceSplashPanel_0000000140D35290"
+ ],
+ "functions_verified": [
+  "0x0000000140D35290",
+  "0x00000001415D74D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "moved the static guard's initialiser inline at +0x27 (111 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "b06f2fa012586801d7e7f00c340a2b14bf606a039d413b48d5ce140a0a01b81f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:27:15",
+ "contributor": "claude-cloud",
+ "chat": "2r-en5t",
+ "attempts": 1,
+ "history": []
+}
