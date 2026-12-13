@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:54:25",
+  "released": "2026-12-13 00:55:54",
+  "reason": "flag compare scheduled before the global store",
+  "compiles": 6,
+  "distance": 37,
+  "last_problem": "sub_0000000140D2ABA0: 37 byte(s) differ, first at +0x4: ours 0f b6 41 51 c6 05 00 00 / original 80 79 51 00 c6 05 a0 e2",
+  "best": true
+ }
+]
