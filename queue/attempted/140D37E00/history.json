@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l5k9",
+  "contributor": "claude-cloud5",
+  "claimed": "2026-12-13 16:49:31",
+  "released": "2026-12-13 17:55:31",
+  "reason": "original keeps pThis in r9 across the call to 0x140D37850 (LTCG register knowledge); needs that 126 B callee defined static noinline in the unit; rest of body matches in shape, see NOTES.md",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_0000000140D37E00: ours is 112 bytes, the original is 111",
+  "best": true
+ }
+]
