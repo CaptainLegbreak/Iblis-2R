@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413E9310",
+ "target": "sub_00000001413E9310",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413E9310::~String_1413E9310, Base_1413E9310::~Base_1413E9310, Object_1413E9310::~Object_1413E9310, ??_GObject_1413E9310@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001413E9310"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "06354b19d4613226b033289e932d9c5763689276236ab55189ca2581f81f9ced",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:06:35",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:54:44",
+   "released": "2026-12-13 06:58:33",
+   "reason": "string-buffer member dtor family: compiler hoists the capacity cmp above the vtable store (marked-global vtables); volatile keeps order but splits cmp (92 B); likely needs a real class pair; see NOTES.md",
+   "compiles": 2,
+   "distance": 1013,
+   "last_problem": "sub_00000001413E9310+0xe: g_0000000141808A68 is marked 0x141808a68 but the original uses 0xca878cad",
+   "best": true
+  }
+ ]
+}
