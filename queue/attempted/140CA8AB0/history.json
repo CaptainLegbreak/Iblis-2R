@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 13:16:34",
+  "released": "2026-12-13 13:19:33",
+  "reason": "candidate.cpp (if-chain with early base returns) gives the original's block order exactly; the only difference is that our compiler turns the two 'je' tail calls into conditional jumps straight to the callees (je rel32), while the original jumps to local 'jmp callee' stubs at the end (2 bytes longer). No source change found that keeps the stubs; may need a matcher rule.",
+  "compiles": 11,
+  "distance": null,
+  "last_problem": "sub_0000000140CA8AB0: ours ends after 105 bytes, but the original continues (next byte 00)"
+ }
+]
