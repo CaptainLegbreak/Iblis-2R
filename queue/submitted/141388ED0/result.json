@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141388ED0",
+ "target": "Owner_141388ED0::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ScopedLock_141388ED0::ScopedLock_141388ED0, ScopedLock_141388ED0::~ScopedLock_141388ED0"
+ ],
+ "functions_verified": [
+  "0x0000000141388ED0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "bb3b5a1076a2b528e11fa82c1d92b75d784898e04c5be904c354b9c38856a490",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 01:40:18",
+ "contributor": "claude",
+ "chat": "2r-y25v",
+ "attempts": 1,
+ "history": []
+}

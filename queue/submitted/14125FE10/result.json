@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014125FE10",
+ "target": "Deletable_000000014125F150::Serialize",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014125FE10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "6660bb683828b72c159c6a7589530aa3aefe9ae6351877ff9a9f8cc7f94c5d62",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 01:40:37",
+ "contributor": "claude",
+ "chat": "2r-y25v",
+ "attempts": 1,
+ "history": []
+}
