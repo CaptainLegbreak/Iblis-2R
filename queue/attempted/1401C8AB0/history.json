@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 08:05:34",
+  "released": "2026-12-13 08:05:58",
+  "reason": "twin of 0x00000001410EA2E0 re-addressed, not equal:  numbers that differ: 0x90->0x210, 0x80->0x200, 0x68->0x98, 0x58->0x88",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001401C8AB0+0x61: sub_00000001410EA340 is marked 0x1410ea340 but the original uses 0x140666fd0"
+ }
+]
