@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 11:28:31",
+  "released": "2026-12-13 11:33:44",
+  "reason": "handle lookup: all checks match; slot base/index kept apart and cmp operand order differ (101 vs 104)",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_0000000140762340: ours ends after 101 bytes, but the original continues (next byte ef)"
+ }
+]
