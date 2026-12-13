@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407DFA10",
+ "target": "sub_00000001407DFA10",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407DFA10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "d46a8fe444e56cb295a1b8bf2d99a0209c12b4c0fc0d46593e4069582345e04c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:20:29",
+ "contributor": "claude",
+ "chat": "2r-lym7",
+ "attempts": 1,
+ "history": []
+}
