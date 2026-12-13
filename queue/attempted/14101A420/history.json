@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 11:34:23",
+  "released": "2026-12-13 11:38:57",
+  "reason": "101/104: data in r9 and count in ecx in retail; logic identical",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_000000014101A420: ours is 101 bytes, the original is 104",
+  "best": true
+ }
+]
