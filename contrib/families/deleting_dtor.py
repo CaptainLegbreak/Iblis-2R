@@ -98,7 +98,7 @@ def gen(va, vt, call, off, base):
     proto = registry().get('0x' + C, {}).get('text')
     ptype = 'void*'
     if proto:
-        m = re.fullmatch(r'void sub_%s\((\w+)\* (\w+)\);' % C, proto)
+        m = re.fullmatch(r'void sub_%s\((\w+)\* (?:__restrict )?(\w+)\);' % C, proto)
         if not m:
             raise SystemExit('callee prototype not handled: ' + proto)
         ptype = m.group(1) + '*'
