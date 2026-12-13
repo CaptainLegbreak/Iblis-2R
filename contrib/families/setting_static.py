@@ -25,7 +25,7 @@ md = Cs(CS_ARCH_X86, CS_MODE_64)
 SHAPE = '''push rbx|sub rsp, 0x50|mov rax, qword ptr gs:[0x58]|lea rbx, R|mov edx, 0x18|mov rcx, qword ptr [rax]
 mov eax, dword ptr [rdx + rcx]|cmp dword ptr R, eax|jle J|lea rcx, R|call HEADER|cmp dword ptr R, -1|jne J
 lea rax, R|mov rcx, rbx|lea r8, [rsp + 0x20]|mov qword ptr [rsp + 0x20], rax|lea rdx, R|call CTOR|lea rcx, R
-call ATEXIT|lea rcx, R|call FOOTER|xor eax, eax|*'''
+call ATEXIT|lea rcx, R|call FOOTER|*'''
 
 
 def norm(i):
@@ -67,34 +67,38 @@ def parse(img, va, ln):
         return None
     if dtor + 7 + struct.unpack('<i', d[3:7])[0] != s or dtor + 12 + struct.unpack('<i', d[8:12])[0] != DTOR:
         return None
-    # the rest must be exactly the reference tail, with immediates or eax (= 0) in the value slots
+    # then the flag word and the two optional ints, in whatever order the scheduler left them; eax holds 0
     tail = ins[len(head):]
-    val = {}
-    want = [('mov', 'dword', s + 0x30, 'flag'), ('cmp', 'byte', s + 0x38, None), ('mov', 'dword', s + 0x34, 'lo'),
-            ('jne', None, None, None), ('mov', 'byte', s + 0x38, 1), ('cmp', 'byte', s + 0x40, None),
-            ('mov', 'dword', s + 0x3C, 'hi'), ('jne', None, None, None), ('mov', 'byte', s + 0x40, 1)]
-    # with the flag word 0 the compiler moves its store after the first presence test
-    rank = lambda i: [target(i) == s + 0x30, i.mnemonic == 'cmp', target(i) == s + 0x34, True].index(True)
-    first = sorted(tail[:3], key=rank)
-    tail = first + tail[3:]
+    zero = False
+    if norm(tail[0]) == 'xor eax, eax':
+        zero, tail = True, tail[1:]
+    val, seen = {}, []
     k = 0
-    for mn, width, addr, slot in want:
+    while k < len(tail) and '[rsp + 0x60]' not in tail[k].op_str:
         i = tail[k]; k += 1
-        if i.mnemonic != mn:
-            return None
-        if mn == 'jne':
+        if i.mnemonic == 'jne':
             continue
-        if width + ' ptr' not in i.op_str or target(i) != addr:
-            return None
         src = i.op_str.split(', ')[-1]
-        v = 0 if src in ('eax', 'al') else int(src, 0)
-        if mn == 'cmp':
-            if v != 0:
+        if src in ('eax', 'al'):
+            if not zero:
                 return None
-        elif isinstance(slot, str):
-            val[slot] = v
-        elif v != slot:
+            v = 0
+        elif re.fullmatch(r'-?(0x[0-9a-f]+|[0-9]+)', src):
+            v = int(src, 0)
+        else:
             return None
+        a = target(i)
+        if i.mnemonic == 'mov' and i.op_str.startswith('dword') and a in (s + 0x30, s + 0x34, s + 0x3C):
+            val[{s + 0x30: 'flag', s + 0x34: 'lo', s + 0x3C: 'hi'}[a]] = v
+        elif i.mnemonic in ('mov', 'cmp') and i.op_str.startswith('byte') and a in (s + 0x38, s + 0x40):
+            if v != (1 if i.mnemonic == 'mov' else 0):
+                return None
+            seen.append((i.mnemonic, a))
+        else:
+            return None
+    if len(val) != 3 or sorted(seen) != sorted([('cmp', s + 0x38), ('mov', s + 0x38), ('cmp', s + 0x40),
+                                                 ('mov', s + 0x40)]):
+        return None
     rest = [norm(i) for i in tail[k:]]
     exp = ['mov dword ptr [rsp + 0x60], *', 'lea rdx, [rsp + 0x20]', 'mov dword ptr [rsp + 0x64], *', 'lea rcx, R',
            'mov rax, qword ptr [rsp + 0x60]', 'mov qword ptr [rsp + 0x28], rax', 'lea rax, R',
@@ -112,6 +116,8 @@ def parse(img, va, ln):
             return None
     t = tail[k:]
     r = [t[0].op_str.split(', ')[-1], t[2].op_str.split(', ')[-1]]
+    if 'eax' in r and not zero:
+        return None
     rlo, rhi = [0 if x == 'eax' else int(x, 0) for x in r]
     if target(t[3]) != s + 0xC8 or (rlo, rhi) != (val['lo'], val['hi']):
         return None
