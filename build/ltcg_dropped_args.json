@@ -454,6 +454,26 @@
    ],
    "manual": true,
    "evidence": "none of its 12 call sites sets r8; lane 9 found it, user approved 2026-12-13; frees 0x14010D5D0"
+  },
+  "0x0000000141088230": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "manual": true,
+   "evidence": "neither of its 2 call sites writes the eighth argument's stack slot; lane 3 found it, user approved 2026-12-13; frees 0x141086FF0"
   }
  }
 }
