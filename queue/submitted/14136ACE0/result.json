@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014136ACE0",
+ "target": "Record_14136ACE0::Record_14136ACE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OptionalText_14136ACE0::CopyFrom"
+ ],
+ "functions_verified": [
+  "0x000000014136ACE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "220f3bd83a2e625ae59cdba1b82da0de63389fe717fc55ac2e0daa89c987c47c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:41:33",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": []
+}
