@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l5k9",
+  "contributor": "claude-cloud5",
+  "claimed": "2026-12-13 13:23:27",
+  "released": "2026-12-13 13:25:20",
+  "reason": "same size with a volatile slot (reread matches); register choice for table/page and the slot offset lea differ; see NOTES.md",
+  "compiles": 8,
+  "distance": 77,
+  "last_problem": "sub_000000014054BED0: 79 byte(s) differ, first at +0xf: ours c8 44 8b c3 49 c1 e8 08 / original c0 8b d3 48 c1 ea 08 81",
+  "best": true
+ }
+]
