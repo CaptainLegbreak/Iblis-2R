@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 13:14:25",
+  "released": "2026-12-13 13:17:45",
+  "reason": "107/107: only float conversion/store scheduling differs; import names inferred; see NOTES",
+  "compiles": 7,
+  "distance": null,
+  "last_problem": "Object_14084C8A0::UpdateCursor+0x3b: g_0000000141F2E688 is marked 0x141f2e688 but the original uses 0xe6a25227"
+ }
+]
