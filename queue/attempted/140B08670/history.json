@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-13 06:49:25",
+  "released": "2026-12-13 06:51:54",
+  "reason": "1-insn scheduling: original places mov al,1 after the qword store to 0x141F263F8, ours before; tried separate globals and a struct global; see NOTES.md",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000140B08670+0x44: g_0000000141F263F8 is marked 0x141f263f8 but the original uses 0x1426087f9"
+ }
+]
