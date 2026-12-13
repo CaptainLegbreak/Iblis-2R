@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-djd1",
+  "contributor": "claude-cloud-l3",
+  "claimed": "2026-12-13 16:38:26",
+  "released": "2026-12-13 16:41:29",
+  "reason": "all but the branch shape: original duplicates the add on the hot path (likely PGO), 113 vs 111",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_000000014017DE20: ours is 113 bytes, the original is 111",
+  "best": true
+ }
+]
