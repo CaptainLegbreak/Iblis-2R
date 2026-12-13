@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 09:46:29",
+  "released": "2026-12-13 09:51:47",
+  "reason": "original recomputes the store in 16-bit math and multiplies by 0x100 through a register, plus an unneeded rbx save: late LTCG inlining artifacts. Logic in NOTES.",
+  "compiles": 1,
+  "distance": 1033,
+  "last_problem": "sub_00000001403333B0: ours is 70 bytes, the original is 103",
+  "best": true
+ }
+]
