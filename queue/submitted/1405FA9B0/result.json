@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405FA9B0",
+ "target": "sub_00000001405FA9B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Clamp_1405FA9B0"
+ ],
+ "functions_verified": [
+  "0x00000001405FA9B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "85b4d92dc2560109e076c1c8ab5f67119e30b9b89462b447c353bfebff9ecffd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:39:09",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": []
+}
