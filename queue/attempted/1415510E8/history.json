@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-13 07:11:20",
+  "released": "2026-12-13 07:11:45",
+  "reason": "Microsoft C/C++ runtime library code (0x141540000-0x1415AFFFF range), not game source; same as the 2r-8hy5 precedent",
+  "compiles": 1,
+  "distance": 1089,
+  "last_problem": "sub_00000001415510E8: ours is 3 bytes, the original is 92",
+  "best": true
+ }
+]
