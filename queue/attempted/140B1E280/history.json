@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 13:30:47",
+  "released": "2026-12-14 13:32:30",
+  "reason": "scheduling only (9 bytes): TSLink-style Unlink; original loads prevlink before next for prevlink->next = next, and orders the default-allocator lea/stores differently. Tried local copies, setter, pointer-typed next, address-of store.",
+  "compiles": 9,
+  "distance": 9,
+  "last_problem": "sub_0000000140B1E280: 9 byte(s) differ, first at +0x42: ours 43 08 48 8b 0b 48 89 41 / original 0b 48 8b 43 08 48 89 41",
+  "best": true
+ }
+]
