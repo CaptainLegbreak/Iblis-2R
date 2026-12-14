@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 06:10:34",
+  "released": "2026-12-14 06:13:14",
+  "reason": "prologue register choice in resize-to-zero loop",
+  "compiles": 11,
+  "distance": 1009,
+  "last_problem": "sub_0000000140EE3750: ours is 136 bytes, the original is 126",
+  "best": true
+ }
+]
