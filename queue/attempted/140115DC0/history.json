@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 13:00:24",
+  "released": "2026-12-14 13:00:36",
+  "reason": "not matchable here: brief.py fails because the code references address 0x170d32cef outside the image (protected or missing page)",
+  "compiles": 1,
+  "distance": 1139,
+  "last_problem": "sub_0000000140115DC0: ours is 3 bytes, the original is 142",
+  "best": true
+ }
+]
