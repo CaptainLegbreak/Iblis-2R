@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 11:10:25",
+  "released": "2026-12-14 11:10:53",
+  "reason": "missing: zero-filled page in the image",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_00000001415DB8B0: ours is 3 bytes, the original is 140",
+  "best": true
+ }
+]
