@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 11:18:57",
+  "released": "2026-12-14 11:20:48",
+  "reason": "our build shares one -1 register between the class id default and the inline strlen and keeps the slot in rdi; original keeps them apart (2 bytes longer here)",
+  "compiles": 13,
+  "distance": 1002,
+  "last_problem": "sub_0000000140076510: ours is 143 bytes, the original is 141",
+  "best": true
+ }
+]
