@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 12:20:47",
+  "released": "2026-12-14 12:24:26",
+  "reason": "LTCG custom register use: the running total stays in r8d (and this in r9) across the call to 140A6CFB0",
+  "compiles": 1,
+  "distance": 1138,
+  "last_problem": "sub_00000001411806A0: ours is 3 bytes, the original is 141",
+  "best": true
+ }
+]
