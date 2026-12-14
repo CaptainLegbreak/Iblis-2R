@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413D5CE0",
+ "target": "sub_00000001413D5CE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413D5CE0::Clear, ClearField_1413D5CE0"
+ ],
+ "functions_verified": [
+  "0x00000001413D5CE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "435d7f21771c2c08b584c0550e7e09f1c39e0409f703c1c9affaa4b763cf606f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 12:47:00",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 5,
+ "history": []
+}
