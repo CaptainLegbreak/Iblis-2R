@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 04:22:03",
+  "released": "2026-12-14 04:25:00",
+  "reason": "original keeps a dead store of the moved-from pointer; our compile removes it",
+  "compiles": 14,
+  "distance": null,
+  "last_problem": "sub_000000014059A890: ours ends after 115 bytes, but the original continues (next byte 88)"
+ }
+]
