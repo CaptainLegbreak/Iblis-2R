@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F76B20",
+ "target": "Params_140F76B20::Params_140F76B20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Range_140F76B20::Range_140F76B20"
+ ],
+ "functions_verified": [
+  "0x0000000140F76B20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6d0ae42610ab25af246cb8d1779e321f90b76a607ac88fde3afbbd29a9278fe7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 09:23:31",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 2,
+ "history": []
+}
