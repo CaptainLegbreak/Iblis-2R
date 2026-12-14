@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 11:51:48",
+  "released": "2026-12-14 11:57:49",
+  "reason": "C++ EH handler (__CxxFrameHandler4); the flags do not enable /EH",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "sub_0000000140B1B230: ours is 140 bytes, the original is 141",
+  "best": true
+ }
+]
