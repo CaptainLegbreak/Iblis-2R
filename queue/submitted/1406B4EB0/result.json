@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406B4EB0",
+ "target": "sub_00000001406B4EB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Max_1406B4EB0, Clamp_1406B4EB0"
+ ],
+ "functions_verified": [
+  "0x00000001406B4EB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "88ac55fae0841d6a5b95c8830089196b85d77cc67dd7fafd21ff00e7aed9386b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:50:26",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 6,
+ "history": []
+}
