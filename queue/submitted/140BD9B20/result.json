@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BD9B20",
+ "target": "sub_0000000140BD9B20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): inflateStateCheck"
+ ],
+ "functions_verified": [
+  "0x0000000140BD9B20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "07da472c4f4c89eccdd10adbf59d4b1e49bf575f007415f5c3ab20c5e67206e2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 01:01:38",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
