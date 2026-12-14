@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 10:56:44",
+  "released": "2026-12-14 10:59:18",
+  "reason": "original keeps r8d/r9 live across the call to the protobuf runtime 0x140A6CFB0 (callee register knowledge); a plain declaration saves them in rbx/rdi",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_0000000141276890: ours is 138 bytes, the original is 140",
+  "best": true
+ }
+]
