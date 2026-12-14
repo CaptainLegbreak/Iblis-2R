@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014139CE30",
+ "target": "sub_000000014139CE30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ostream_14139CE30::Ios"
+ ],
+ "functions_verified": [
+  "0x000000014139CE30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "140a46a4d7c25d7051cadb85f0ca648044354ef18a76283cc0c5638a0795f5da",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 19:23:54",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
