@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 14:28:27",
+  "released": "2026-12-14 14:30:24",
+  "reason": "Arxan: after the send call the body is Arxan junk (opaque predicates, bytes that decode to no sensible code); not a target",
+  "compiles": 1,
+  "distance": 1100,
+  "last_problem": "sub_000000014014AE80: ours is 43 bytes, the original is 143",
+  "best": true
+ }
+]
