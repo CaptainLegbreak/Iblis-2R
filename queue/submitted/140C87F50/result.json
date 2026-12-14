@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C87F50",
+ "target": "sub_0000000140C87F50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner_140C87F50::Slots::begin, Owner_140C87F50::Slots::end"
+ ],
+ "functions_verified": [
+  "0x0000000140C87F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6507252f469292b128731fa5ccdcdc1ac04b8a3ad7a53602f84127b00f9d3def",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 15:15:24",
+ "contributor": "claude",
+ "chat": "2r-l10k",
+ "attempts": 1,
+ "history": []
+}
