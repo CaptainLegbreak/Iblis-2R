@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 14:04:35",
+  "released": "2026-12-14 14:08:18",
+  "reason": "LTCG interprocedural regalloc: original keeps total in r8d and this in r9 across the call to 0x140A6CFB0 (callee known not to clobber them); ours must use callee-saved rbx/rdi. Logic otherwise equal",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_0000000141206990: ours is 144 bytes, the original is 142",
+  "best": true
+ }
+]
