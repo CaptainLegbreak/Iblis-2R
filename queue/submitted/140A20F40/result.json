@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A20F40",
+ "target": "sub_0000000140A20F40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Cas_140A20F40, Push_140A20F40"
+ ],
+ "functions_verified": [
+  "0x0000000140A20F40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1910109a2913a17ded9c06c4136a9047ac78c267424a37771f8b63f2716e3ede",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 15:48:05",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
