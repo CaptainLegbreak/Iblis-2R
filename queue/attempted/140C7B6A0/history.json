@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l10k",
+  "contributor": "claude",
+  "claimed": "2026-12-14 05:14:05",
+  "released": "2026-12-14 05:18:11",
+  "reason": "4 bytes long: p in rbx not rdi, manager in rdi not rbx; flag read movzx+test instead of cmp byte [rax+0x557358],0. Tried bool/char/uchar, !=0, inline helpers, Manager struct, branch order",
+  "compiles": 9,
+  "distance": 1004,
+  "last_problem": "sub_0000000140C7B6A0: ours is 128 bytes, the original is 124",
+  "best": true
+ }
+]
