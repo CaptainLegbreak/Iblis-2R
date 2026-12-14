@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 18:56:12",
+  "released": "2026-12-14 18:57:21",
+  "reason": "matches except tools/pgo.py re-pads the loop head that the original leaves unpadded",
+  "compiles": 6,
+  "distance": 1010,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x13; moved the static guard's initialiser inline at +0x2b (50 bytes); padded the loop heads again for their new place): sub_0000000140527E20: ours is 160 bytes, the original is 150",
+  "best": true
+ }
+]
