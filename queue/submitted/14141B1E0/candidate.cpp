@@ -1,3 +1,5 @@
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
 typedef unsigned long long size_t;
 [[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
 
@@ -57,7 +59,7 @@ struct Message_14141B1E0
         n34 = 0;
         n38 = 0;
         n3C = 0;
-        n30 = 0;
+        memset(&n30, 0, sizeof(n30));
     }
 };
 

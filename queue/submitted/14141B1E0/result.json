@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014141B1E0",
+ "target": "sub_000000014141B1E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Message_14141B1E0::Message_14141B1E0"
+ ],
+ "functions_verified": [
+  "0x000000014141B1E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bbbc89b86ab42cc85368ab6fff1a97d474542435f316ad4642a223294fa08fef",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:12:06",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 9,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 08:03:59",
+   "released": "2026-12-14 08:08:39",
+   "reason": "register choice: separate zero for the int at 0x30",
+   "compiles": 11,
+   "distance": 1002,
+   "last_problem": "sub_000000014141B1E0: ours is 127 bytes, the original is 129",
+   "best": true
+  }
+ ]
+}
