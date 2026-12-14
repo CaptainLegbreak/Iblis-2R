@@ -15,46 +15,55 @@ struct Locale_1410FAB30
 
 void sub_0000000141224340(Locale_1410FAB30* pDest, const Locale_1410FAB30* pSrc);   // 0x0000000141224340
 
-struct Bound_1410F7D50
+struct Value_1410F7D50
 {
     Locale_1410FAB30 tLocale;               // 0x00
     char unk0x28[0x10];
-    void* p38;                              // 0x38
+    void* pTail;                            // 0x38
 };
 
-struct Source_1410F7D50
+struct Bound_1410F7D50
 {
-    void* p00;                              // 0x00
-    Bound_1410F7D50 tBound;                 // 0x08
+    void* pHead;                            // 0x00
+    Value_1410F7D50 tValue;                 // 0x08
 };
 
 struct Callable_1410F7D50
 {
     void** volatile pVtbl;                  // 0x00
-    void* p08;                              // 0x08
-    Locale_1410FAB30 tLocale;               // 0x10
-    char unk0x38[0x10];
-    void* p48;                              // 0x48
+    Bound_1410F7D50 tBound;                 // 0x08
 };
 
-// Builds the callable from its bound state: copies the first pointer, default-builds the locale member, copies it over,
-// copies the last pointer, then sets the final vtable.
+__forceinline void CopyLocale_1410F7D50(Locale_1410FAB30* pTo, const Locale_1410FAB30* pFrom)
+{
+    pTo->pVtbl = g_00000001417E0FB0;
+    pTo->p08 = nullptr;
+    pTo->n14 = 0;
+    pTo->n18 = 0;
+    pTo->n1C = 0;
+    pTo->n10 = 0;
+    pTo->nLocale = 'enUS';
+    sub_0000000141224340(pTo, pFrom);
+}
+
+__forceinline void CopyValue_1410F7D50(Value_1410F7D50* pTo, const Value_1410F7D50* pFrom)
+{
+    CopyLocale_1410F7D50(&pTo->tLocale, &pFrom->tLocale);
+    pTo->pTail = pFrom->pTail;
+}
+
+__forceinline void CopyBound_1410F7D50(Bound_1410F7D50* pTo, const Bound_1410F7D50* pFrom)
+{
+    pTo->pHead = pFrom->pHead;
+    CopyValue_1410F7D50(&pTo->tValue, &pFrom->tValue);
+}
+
+// Builds the callable from its bound state: the head pointer, the locale and the tail pointer.
 // 0x00000001410F7D50
-Callable_1410F7D50* sub_00000001410F7D50(Callable_1410F7D50* pThis, const Source_1410F7D50* pSource)
+Callable_1410F7D50* sub_00000001410F7D50(Callable_1410F7D50* pThis, const Bound_1410F7D50* pFrom)
 {
     pThis->pVtbl = g_0000000141717548;
-    pThis->p08 = pSource->p00;
-    const Bound_1410F7D50* pBound = &pSource->tBound;
-    Locale_1410FAB30* pLocale = &pThis->tLocale;
-    pLocale->pVtbl = g_00000001417E0FB0;
-    pLocale->nLocale = 'enUS';
-    pLocale->p08 = nullptr;
-    pLocale->n14 = 0;
-    pLocale->n18 = 0;
-    pLocale->n1C = 0;
-    pLocale->n10 = 0;
-    sub_0000000141224340(pLocale, &pBound->tLocale);
-    pThis->p48 = pBound->p38;
+    CopyBound_1410F7D50(&pThis->tBound, pFrom);
     pThis->pVtbl = g_00000001417BDB80;
     return pThis;
 }
