@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 07:08:53",
+  "released": "2026-12-14 07:11:34",
+  "reason": "1 byte longer: register choice for the stack-argument copies (original keeps the looked-up index in eax and copies through r10; ours uses r11d and rax); logic matches",
+  "compiles": 4,
+  "distance": 35,
+  "last_problem": "sub_000000014101AC90: ours is 129 bytes, the original is 128",
+  "best": true
+ }
+]
