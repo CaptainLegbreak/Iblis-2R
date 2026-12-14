@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014060E910",
+ "target": "sub_000000014060E910",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Entry_14060E910::~Entry_14060E910, ??_GEntry_14060E910@@QEAAPEAXI@Z, EntryArray_14060E910::begin, EntryArray_14060E910::end"
+ ],
+ "functions_verified": [
+  "0x000000014060E910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f1ca0ac483fdfb637ff18a58d7bba8fb2f38159d537b31e23a763835ab272f2b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 20:14:35",
+ "contributor": "claude",
+ "chat": "2r-l3q4",
+ "attempts": 1,
+ "history": []
+}
