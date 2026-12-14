@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 06:27:48",
+  "released": "2026-12-14 06:35:08",
+  "reason": "17 bytes off: only argument setup order around the allocator slot call differs (original sets r8d=0x10 first and uses rdx as the vtable temp, then moves the size into rdx). Tried virtual call, function-pointer local, inline wrappers, member Reserve, bitfield capacity, reordered size computation.",
+  "compiles": 22,
+  "distance": 17,
+  "last_problem": "sub_00000001405199D0: 17 byte(s) differ, first at +0x2d: ours 48 8b d6 48 8b c8 4c 8b / original 41 b8 10 00 00 00 48 8b",
+  "best": true
+ }
+]
