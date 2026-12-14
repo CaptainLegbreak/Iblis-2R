@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403C6630",
+ "target": "ACT1Q4_SendStoneOrderToClient",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_GetQuestData, UNITS_GetClient, D2GAME_SendPacket0x50"
+ ],
+ "functions_verified": [
+  "0x00000001403C6630"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x13d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c3f6afe4200fd7c5df8839f2092af365d40aa59840e0a629cfcbcdffbfe4ae21",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 17:37:09",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
