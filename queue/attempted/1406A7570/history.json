@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 18:45:11",
+  "released": "2026-12-14 18:46:15",
+  "reason": "1 byte: same jump-target residue as 0x1406A2670",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "sub_00000001406A7570: 1 byte(s) differ, first at +0x30: ours 48 4c 8b 01 4d 85 c0 75 / original 11 4c 8b 01 4d 85 c0 75",
+  "best": true
+ }
+]
