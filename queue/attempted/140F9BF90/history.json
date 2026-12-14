@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 15:17:53",
+  "released": "2026-12-14 15:22:16",
+  "reason": "home slot: callee saves at rsp+0x10/0x18 vs ours at rsp+8/0x10; rest byte-equal",
+  "compiles": 4,
+  "distance": 4,
+  "last_problem": "sub_0000000140F9BF90: 4 byte(s) differ, first at +0x4: ours 08 48 89 74 24 10 57 48 / original 10 48 89 74 24 18 57 48",
+  "best": true
+ }
+]
