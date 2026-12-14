@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 12:16:15",
+  "released": "2026-12-14 12:20:36",
+  "reason": "deleting destructor reached through a virtual-base adjustor (this-0x78, vbtable offset store), same family as 140C804E0; needs real virtual inheritance layout",
+  "compiles": 1,
+  "distance": 1138,
+  "last_problem": "sub_0000000141143070: ours is 3 bytes, the original is 141",
+  "best": true
+ }
+]
