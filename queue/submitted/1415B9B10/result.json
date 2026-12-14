@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415B9B10",
+ "target": "sub_00000001415B9B10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DestroySlot_1415B9B10, FreeArray_1415B9B10"
+ ],
+ "functions_verified": [
+  "0x00000001415B9B10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9938f25281e10ec4d1567fe21c22bfb94729bb35f4d8f8e2a72246abdd15538f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 20:13:28",
+ "contributor": "claude",
+ "chat": "2r-l1m2",
+ "attempts": 1,
+ "history": []
+}
