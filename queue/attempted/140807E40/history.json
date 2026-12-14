@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 12:26:18",
+  "released": "2026-12-14 12:33:05",
+  "reason": "stack slot assignment: home-slot order, rdi saved one slot higher in the original; 2 bytes differ",
+  "compiles": 9,
+  "distance": 2,
+  "last_problem": "sub_0000000140807E40: 2 byte(s) differ, first at +0x1d: ours 38 48 f7 de 48 8d 78 01 / original 40 48 f7 de 48 8d 78 01",
+  "best": true
+ }
+]
