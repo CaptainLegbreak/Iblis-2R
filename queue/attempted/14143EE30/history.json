@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 16:39:33",
+  "released": "2026-12-14 16:46:08",
+  "reason": "register allocation only (rbp/r14 swap); best source in NOTES",
+  "compiles": 9,
+  "distance": 83,
+  "last_problem": "sub_000000014143EE30: 83 byte(s) differ, first at +0x7: ours 74 24 18 48 89 7c 24 20 / original 6c 24 18 48 89 74 24 20",
+  "best": true
+ }
+]
