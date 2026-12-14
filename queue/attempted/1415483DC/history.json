@@ -8,5 +8,15 @@
   "compiles": 2,
   "distance": null,
   "last_problem": "sub_00000001415483DC: ours ends after 42 bytes, but the original continues (next byte ec)"
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-14 00:10:00",
+  "released": "2026-12-14 00:10:22",
+  "reason": "STL runtime built for size; #pragma optimize(\"s\") would be the way and match.py forbids it. Not a game target.",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "forbidden construct(s): #pragma optimize"
  }
 ]
