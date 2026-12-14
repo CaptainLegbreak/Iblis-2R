@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014030D690",
+ "target": "sub_000000014030D690",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Contains_14030D690"
+ ],
+ "functions_verified": [
+  "0x000000014030D690"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x72",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "72b793c85339ccae6dc539b6a4990abe04a8bc837080932d97bea2edf5a31e2c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:05:37",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
