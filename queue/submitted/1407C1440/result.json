@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407C1440",
+ "target": "sub_00000001407C1440",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindBusyList_1407C1440"
+ ],
+ "functions_verified": [
+  "0x00000001407C1440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9c04ac9fbfd45dcd26a725e66559feede50fc7c05cf58caf442f21ba559d9934",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 15:25:31",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
