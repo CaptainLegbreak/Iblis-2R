@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7qx",
+  "contributor": "claude",
+  "claimed": "2026-12-14 00:16:31",
+  "released": "2026-12-14 05:14:30",
+  "reason": "5 bytes short: MSVC hoists zero into rbp for every store; original stores immediates (n30 via xor eax,eax; mov [rbx+0x30],eax, so likely a computed value), i in esi, offset in rdi. Tried chained assign, inline member loop, unsigned n30",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "sub_00000001413BBD90: ours is 111 bytes, the original is 116",
+  "best": true
+ }
+]
