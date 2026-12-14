@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "sub_00000001411CA020: ours is 103 bytes, the original is 109",
   "best": true
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 08:27:24",
+  "released": "2026-12-14 08:28:01",
+  "reason": "zeros must be immediates; plain stores share rdi, memset gives xor regs",
+  "compiles": 4,
+  "distance": 1003,
+  "last_problem": "sub_00000001411CA020: ours is 101 bytes, the original is 109"
  }
 ]
