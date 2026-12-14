@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 13:52:34",
+  "released": "2026-12-14 13:53:49",
+  "reason": "regalloc: original keeps nType in edx and loads the stack nKey into ebx; ours moves nType to ebx up front and loads nKey into edx. Tried compare orientations, inline matcher, cached count, unsigned key",
+  "compiles": 9,
+  "distance": 35,
+  "last_problem": "sub_0000000140FBD770: 36 byte(s) differ, first at +0xd: ours 8b da 4d 89 51 08 4d 89 / original 4d 89 51 08 4d 89 11 45",
+  "best": true
+ }
+]
