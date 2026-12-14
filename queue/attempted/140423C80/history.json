@@ -9,5 +9,15 @@
   "distance": 2525,
   "last_problem": "ACT1Q4_Callback11_ScrollMessage: ours is 3 bytes, the original is 1528",
   "best": true
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 16:29:08",
+  "released": "2026-12-14 16:31:01",
+  "reason": "large quest callback (1528 B) with cross-file inlining; not worked in depth this pass",
+  "compiles": 1,
+  "distance": 2525,
+  "last_problem": "ACT1Q4_Callback11_ScrollMessage: ours is 3 bytes, the original is 1528"
  }
 ]
