@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 11:59:59",
+  "released": "2026-12-14 12:04:55",
+  "reason": "SEH __try/__except retry loop with Sleep(500) under __C_specific_handler; handler not known to the project and the filter funclet is out of view",
+  "compiles": 1,
+  "distance": 1138,
+  "last_problem": "sub_0000000140B6DFA0: ours is 3 bytes, the original is 141",
+  "best": true
+ }
+]
