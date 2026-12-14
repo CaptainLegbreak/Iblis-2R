@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413BFB70",
+ "target": "sub_00000001413BFB70",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001413BFB70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1c197a6746f59918f25b5128223c8a7e865ef63b3d07e11fc2ee9ec60a3dead4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:24:27",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:35:56",
+   "released": "2026-12-13 00:39:13",
+   "reason": "78 vs 83 bytes: original zeroes flags via xor eax then stores immediates to the text byte and length; ours shares one zero register; tried inline Clear, reordering, signed flags",
+   "compiles": 8,
+   "distance": 1004,
+   "last_problem": "sub_00000001413BFB70: ours is 78 bytes, the original is 83",
+   "best": true
+  }
+ ]
+}
