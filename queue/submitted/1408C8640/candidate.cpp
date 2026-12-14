@@ -1,0 +1,30 @@
+// Asks a type-erased holder for its type; when it holds the expected type, takes the object and passes it on.
+struct TypeInfo_1408C8640
+{
+    int n0 = 0;
+    int nTypeId = 0;   // 0x04
+    struct { void* p0; void* p8; } tData{};   // 0x08
+};
+
+struct Holder_1408C8640
+{
+    void* (*pfnHandler)(int nOp, Holder_1408C8640* pHolder, void* pOut);
+};
+
+int sub_00000001408CC960();   // 0x00000001408CC960
+void sub_00000001401B4F60(void* pObject, void* pArg1, void* pArg2, void* pArg3);   // 0x00000001401B4F60
+
+// 0x00000001408C8640
+void sub_00000001408C8640(Holder_1408C8640* pHolder, void* pArg1, void* pArg2, void* pArg3)
+{
+    void* pObject = nullptr;
+    TypeInfo_1408C8640 tInfo;
+    pHolder->pfnHandler(8, pHolder, &tInfo);
+    sub_00000001408CC960();
+    if (tInfo.nTypeId == sub_00000001408CC960())
+    {
+        void* (*pfnHandler)(int, Holder_1408C8640*, void*) = pHolder->pfnHandler;
+        pObject = pfnHandler(4, pHolder, nullptr);
+    }
+    sub_00000001401B4F60(pObject, pArg1, pArg2, pArg3);
+}
