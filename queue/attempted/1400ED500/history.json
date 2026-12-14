@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 12:53:02",
+  "released": "2026-12-14 12:53:46",
+  "reason": "only the 142-byte head of a larger float-heavy function: it branches to 0x1400ED884 and beyond, outside the claimed range; needs the whole body as one unit",
+  "compiles": 1,
+  "distance": 1139,
+  "last_problem": "sub_00000001400ED500: ours is 3 bytes, the original is 142",
+  "best": true
+ }
+]
