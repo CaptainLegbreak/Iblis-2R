@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400ACE70",
+ "target": "sub_00000001400ACE70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashTable_1400ACF00::Hash, HashTable_1400ACF00::Find"
+ ],
+ "functions_verified": [
+  "0x00000001400ACE70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0de4a813a013e981294afd7943e34ddb04a18957da5cb92c1fd7bb031efa8a77",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 17:40:33",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
