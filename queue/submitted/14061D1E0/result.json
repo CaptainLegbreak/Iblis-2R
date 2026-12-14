@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014061D1E0",
+ "target": "sub_000000014061D1E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_14061D1E0::Release"
+ ],
+ "functions_verified": [
+  "0x000000014061D1E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "50ebb09205c54954a40567146fcc0cac8b448ce9ec203e489fd9ae0f53ba3e24",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:48:02",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
