@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 06:42:51",
+  "released": "2026-12-14 06:45:17",
+  "reason": "logic matches; the original never sets rdx/r8/r9 for the call to 0x141029AB0 (LTCG dropped arguments 2-4, it seems), and 0x141029AB0 is not in build/ltcg_dropped_args.json, so our setup of arg 2 (pSource, kept in r10) stays. Owner: worth an ltcg.py --scan look for 0x141029AB0.",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "sub_0000000141022040: ours is 133 bytes, the original is 127",
+  "best": true
+ }
+]
