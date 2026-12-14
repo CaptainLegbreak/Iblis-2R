@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 18:14:04",
+  "released": "2026-12-14 18:16:00",
+  "reason": "same as 1407E2800: vtable load in r8 instead of rax",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_00000001407E2890: ours is 140 bytes, the original is 139",
+  "best": true
+ }
+]
