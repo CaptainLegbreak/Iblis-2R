@@ -65,6 +65,20 @@ def _encode(kind, cc, rel, short):
     return bytes([0x70 + cc, rel & 0xFF]) if short else bytes([0x0F, 0x80 + cc]) + struct.pack('<i', rel)
 
 
+# MSVC's x64 padding nops by length (as the image has them: 4 + 9 for 13 bytes, a lone 6 for 6)
+_NOP = {1: b'\x90', 2: b'\x66\x90', 3: b'\x0f\x1f\x00', 4: b'\x0f\x1f\x40\x00', 5: b'\x0f\x1f\x44\x00\x00',
+        6: b'\x66\x0f\x1f\x44\x00\x00', 7: b'\x0f\x1f\x80\x00\x00\x00\x00',
+        8: b'\x0f\x1f\x84\x00\x00\x00\x00\x00', 9: b'\x66\x0f\x1f\x84\x00\x00\x00\x00\x00',
+        10: b'\x66\x66\x0f\x1f\x84\x00\x00\x00\x00\x00', 11: b'\x66\x66\x66\x0f\x1f\x84\x00\x00\x00\x00\x00'}
+
+
+def _nops(n):
+    """n bytes of padding: one nop up to 11 bytes, else a 4-byte nop and the rest."""
+    if n == 0:
+        return b''
+    return _NOP[n] if n <= 11 else _NOP[4] + _NOP[n - 4]
+
+
 def _mov_load(dst, base):
     """mov dst64, [base64] (no displacement), or None where the form needs a SIB byte or a displacement."""
     d, b = REG64[dst], REG64[base]
@@ -251,13 +265,34 @@ def normalise(obj, fsym):
         target[a] = t
     order = [a for a in order if a not in dropped]
 
+    # loop-head padding: the compiler pads a branch target to 16 bytes with multi-byte nops. Moving the initialiser
+    # moves the loop heads, so the padding is worked out again for the new position (none where it lands aligned)
+    heads = set(target.values())
+    pad_first = {}    # first nop of a padding run -> the addresses of the run
+    run = []
+    for a in order:
+        ins = by_addr.get(a) if not isinstance(a, tuple) else None
+        if ins is not None and ins.mnemonic == 'nop' and not relocs_in(ins) and a not in replaced:
+            run.append(a)
+            continue
+        if run and a in heads:
+            pad_first[run[0]] = run
+        run = []
+    pad_rest = {x for r in pad_first.values() for x in r[1:]}
+    pad_size = {}
+
     # lay out: every intra-function branch at its shortest, repeated until the sizes settle
     short = {a: True for a in order if a in target}
     while True:
         pos, at = {}, start
         for a in order:
             pos[a] = at
-            if a in target:
+            if a in pad_first:
+                pad_size[a] = (-at) % 16
+                at += pad_size[a]
+            elif a in pad_rest:
+                pass
+            elif a in target:
                 at += 2 if short[a] else (5 if _branch(by_addr[a])[0] == 'jmp' else 6)
             elif a in synth:
                 at += len(synth[a])
@@ -292,9 +327,19 @@ def normalise(obj, fsym):
         return pos[a] + (off - a) + shift.get(a, 0)
 
     out = bytearray(data[:start])
+    relaid_pads = False
     for a in order:
         ins = by_addr.get(a)
-        if a in target:
+        if a in pad_first:
+            ours = sum(by_addr[x].size for x in pad_first[a])
+            if ours == pad_size[a]:
+                out += b''.join(bytes(by_addr[x].bytes) for x in pad_first[a])
+            else:
+                out += _nops(pad_size[a])
+                relaid_pads = True
+        elif a in pad_rest:
+            pass
+        elif a in target:
             kind = _branch(ins)[0]
             sz = 2 if short[a] else (5 if kind == 'jmp' else 6)
             out += _encode(kind, cond[a], pos[target[a]] - (pos[a] + sz), short[a])
@@ -305,6 +350,8 @@ def normalise(obj, fsym):
         else:
             out += bytes(ins.bytes)
     out += data[end:]
+    if relaid_pads:
+        notes.append('padded the loop heads again for their new place')
     o2 = copy.copy(obj)
     o2.sections = [dict(s) for s in obj.sections]
     o2.symbols = {i: dict(s) for i, s in obj.symbols.items()}
