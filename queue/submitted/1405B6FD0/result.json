@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405B6FD0",
+ "target": "sub_00000001405B6FD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_1405B6FD0::~Array_1405B6FD0, WeakRef_1405B6FD0::~WeakRef_1405B6FD0, Element_1405B6FD0::~Element_1405B6FD0, ??_GElement_1405B6FD0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001405B6FD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1b3f65963d00e92cdc87097fefe7a72b803be0a11bf70cb66529701fec5f206b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 01:38:28",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 6,
+ "history": []
+}
