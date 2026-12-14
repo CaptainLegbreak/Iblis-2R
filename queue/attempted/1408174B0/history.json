@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 15:12:25",
+  "released": "2026-12-14 15:17:45",
+  "reason": "chunk split if-converted to cmov; original keeps branches (see NOTES)",
+  "compiles": 24,
+  "distance": 40,
+  "last_problem": "sub_00000001408174B0: ours is 137 bytes, the original is 135",
+  "best": true
+ }
+]
