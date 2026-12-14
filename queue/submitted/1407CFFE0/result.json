@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407CFFE0",
+ "target": "sub_00000001407CFFE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new"
+ ],
+ "functions_verified": [
+  "0x00000001407CFFE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "15fb70c85dd48a1e77cd2bac2adcc2a45430ca0b413efef64bdaa1ffd500c209",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:01:00",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:19:03",
+   "released": "2026-12-12 07:20:40",
+   "reason": "the double capture is copied through xmm (movsd); member, struct, placement copy-ctor and local forms all copy it as an integer",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "sub_00000001407CFFE0: ours ends after 38 bytes, but the original continues (next byte c2)"
+  }
+ ]
+}
