@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408B79D0",
+ "target": "Vector_1408B79D0::ChangeArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Allocator_1408B79D0::deallocate"
+ ],
+ "functions_verified": [
+  "0x00000001408B79D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6c357b94e5b48e6f30f588b7ddbbc35e8458402d6a4c55299dc3aa755bc07de5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:16:06",
+ "contributor": "claude",
+ "chat": "2r-l8q4",
+ "attempts": 1,
+ "history": []
+}
