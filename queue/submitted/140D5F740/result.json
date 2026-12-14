@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D5F740",
+ "target": "sub_0000000140D5F740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WeakPtr_140D5F740::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140D5F740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ca32c7ce9bf15a4510369c280f6d98539e74929864d77d9fbabe279355738f99",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 05:16:02",
+ "contributor": "claude",
+ "chat": "2r-l10k",
+ "attempts": 1,
+ "history": []
+}
