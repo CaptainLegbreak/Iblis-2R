@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 09:27:05",
+  "released": "2026-12-14 09:29:31",
+  "reason": "pointer-array free: original aligns the join after the array free and orders the clear stores differently (199 vs 200 B)",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "sub_0000000141079970: ours is 199 bytes, the original is 200",
+  "best": true
+ }
+]
