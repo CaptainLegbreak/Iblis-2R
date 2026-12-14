@@ -9,5 +9,16 @@
   "distance": 1002,
   "last_problem": "sub_000000014110DA60: ours is 147 bytes, the original is 149",
   "best": true
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 08:16:18",
+  "released": "2026-12-14 08:16:49",
+  "reason": "store scheduling after the nCount fix (memset gives the fresh zero)",
+  "compiles": 4,
+  "distance": 6,
+  "last_problem": "sub_000000014110DA60: 6 byte(s) differ, first at +0x61: ours 8d 53 38 48 89 01 48 89 / original 89 01 48 8d 53 38 48 89",
+  "best": true
  }
 ]

@@ -1,3 +1,5 @@
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
 extern void* g_00000001417CE390[];   // 0x00000001417CE390
@@ -48,7 +50,7 @@ __forceinline void CopyBound_14110DA60(Bound_14110DA60* pTo, const Bound_14110DA
     pObject->pFirst = 0;
     pObject->pSecond = 0;
     pObject->pThird = 0;
-    pObject->nCount = 0;
+    memset(&pObject->nCount, 0, sizeof(pObject->nCount));
     sub_00000001411765B0(pObject, &pFrom->tObject);
     Value_14119D330* pValue = &pTo->tValue;
     pValue->pVtable = g_00000001417CE390;
