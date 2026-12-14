@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014057EB70",
+ "target": "sub_000000014057EB70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ref_14057EB70::Reset, Handle_14057EB70::Destroy"
+ ],
+ "functions_verified": [
+  "0x000000014057EB70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "068bd80c7df89f93b6567ec74c2edadfbc79d24eb76d386bd6ee8d4751e11c1e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 15:38:25",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 2,
+ "history": []
+}
