@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-c7q4",
+  "contributor": "claude-cloud-c7",
+  "claimed": "2026-12-14 18:19:46",
+  "released": "2026-12-14 22:29:45",
+  "reason": "diff at +0x0..+0x13: original keeps this in rcx and computes the count (pEnd-pBegin)/2 into rdx before mov rdi,rcx, zero via ecx; ours moves rdi first, count in rcx. Tried count before/after vtable store, free fn, member fn, inline Grow/Sync helpers, volatile vtable, C++17. Next: real classes so the vfptr store is compiler-made",
+  "compiles": 10,
+  "distance": null,
+  "last_problem": "sub_000000014143D410+0xc: g_0000000141813178 is marked 0x141813178 but the original uses 0x17ea12b25"
+ }
+]
