@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 10:59:42",
+  "released": "2026-12-14 11:01:40",
+  "reason": "register roles: original scans the string in rbx and keeps the length there (n+1 recomputed twice), this/source in rdi/rsi; tried pointer, index, inline-helper and signed-length forms",
+  "compiles": 9,
+  "distance": 1002,
+  "last_problem": "CString_14132EA10::operator=: ours is 142 bytes, the original is 140",
+  "best": true
+ }
+]
