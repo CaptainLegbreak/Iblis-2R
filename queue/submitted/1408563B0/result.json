@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408563B0",
+ "target": "sub_00000001408563B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Tagged14005F1C0::Get, DestroySlot_1408563B0"
+ ],
+ "functions_verified": [
+  "0x00000001408563B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ce3b14810012dce3ab4f8f0335506bdcd97301ca860ed84f6f54998debfef29e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:13:35",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": []
+}
