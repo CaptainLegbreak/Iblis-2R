@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 07:14:38",
+  "released": "2026-12-14 07:20:56",
+  "reason": "hand-written SIMD (frame pointer, homed args)",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_00000001400208B0: ours ends after 255 bytes, but the original continues (next byte d6)"
+ }
+]
