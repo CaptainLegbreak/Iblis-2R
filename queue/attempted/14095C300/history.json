@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 15:39:53",
+  "released": "2026-12-14 15:42:27",
+  "reason": "frame shrink-wrap and tail call of the parameter release (see NOTES)",
+  "compiles": 5,
+  "distance": 1024,
+  "last_problem": "sub_000000014095C300: ours is 112 bytes, the original is 136",
+  "best": true
+ }
+]
