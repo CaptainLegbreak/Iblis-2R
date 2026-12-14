@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l5q3",
+  "contributor": "claude",
+  "claimed": "2026-12-13 19:53:16",
+  "released": "2026-12-14 00:17:33",
+  "reason": "EQUAL except a matcher limitation: the LTCG-dropped 5th arg (nullptr) shares xor ecx,ecx with the kept 7th arg, so match.py can't remove it; (void*)-1 as the dropped arg gives EQUAL but isn't the source value, so not submitted (see NOTES)",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "sub_0000000140435FE0: ours is 129 bytes, the original is 113",
+  "best": true
+ }
+]
