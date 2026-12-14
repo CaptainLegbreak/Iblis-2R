@@ -135,6 +135,8 @@ def d2r_functions(img):
                     calls.append(None)
             elif ins.mnemonic == 'lea' and 'rip' in ins.op_str:
                 m = re.search(r'rip ([+-]) (0x[0-9a-f]+)', ins.op_str)
+                if not m:  # e.g. `lea reg, [rip]` with no displacement (seen in the recovered pages)
+                    continue
                 t = ins.address + ins.size + int(m.group(2), 16) * (1 if m.group(1) == '+' else -1) - BASE
                 if img.section(t) == '.rdata':
                     s = img.cstr(t, 200)
