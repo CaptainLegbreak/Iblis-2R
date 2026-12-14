@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 08:22:34",
+  "released": "2026-12-14 08:23:37",
+  "reason": "Rest matches; the original keeps the GUID in r8 across the call to sub_140377260 (LTCG knows the callee leaves r8 alone), so it skips our save in ebx and reload into r8d. Not reproducible without /GL.",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "sub_000000014040D7B0: ours is 206 bytes, the original is 200",
+  "best": true
+ }
+]
