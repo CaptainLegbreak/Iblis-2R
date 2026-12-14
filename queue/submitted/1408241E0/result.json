@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408241E0",
+ "target": "sub_00000001408241E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UIIdHandler_1408241E0::?$TaggedSlot_1408241E0::Get, UIPayloadHandler_1408241E0::?$TaggedSlot_1408241E0::Get, UIPredicate_1408241E0::?$TaggedSlot_1408241E0::Get"
+ ],
+ "functions_verified": [
+  "0x00000001408241E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d6302f7637c20d3ac9255148d65e16afc7eb67b2c4e60539202bc193d3736508",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 09:05:20",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
