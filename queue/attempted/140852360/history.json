@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 07:02:15",
+  "released": "2026-12-14 07:03:56",
+  "reason": "load-factor check on a global hash map (family of 0x1405EAF20): the rehash callee 0x1408523E0 takes an LTCG-folded this; needs it in build/ltcg_dropped_args.json",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_0000000140852360: ours is 129 bytes, the original is 128",
+  "best": true
+ }
+]
