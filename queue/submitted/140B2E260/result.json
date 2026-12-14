@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B2E260",
+ "target": "sub_0000000140B2E260",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TaggedBuffer_140B2E260::~TaggedBuffer_140B2E260, Buffer_140B2E260::~Buffer_140B2E260, Entry_140B2E260::~Entry_140B2E260, ??_GEntry_140B2E260@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140B2E260"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "385bebcc048b4305841b24f8204e2a3b4db24622404a00c746064c7944aa7e39",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:56:31",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 9,
+ "history": []
+}
