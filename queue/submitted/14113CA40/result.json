@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014113CA40",
+ "target": "sub_000000014113CA40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Entry_14113CA40::Get"
+ ],
+ "functions_verified": [
+  "0x000000014113CA40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "51138cf86ad71ebe956f640812b5fa29bfad48e440d893f306f82cd6499a0d5d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:45:51",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
