@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E13630",
+ "target": "Layout_140E13630::AddUInt",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E13630"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d7b39e305633076c630eba4841c8b4d347cf3d5fa11fa7edda90fc72b072662b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 07:52:42",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 6,
+ "history": []
+}
