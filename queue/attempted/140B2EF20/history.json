@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 13:30:47",
+  "released": "2026-12-14 13:38:02",
+  "reason": "register allocation: original computes the grown capacity in r9d (cmova/cmovb with 8 in r8d) and copies it to esi, ours computes straight into esi with a different cmov pairing. Memcpy and free parts match with a 64-bit count local. Tried 16 max() forms, if-chains, ternaries, member reads.",
+  "compiles": 27,
+  "distance": 1004,
+  "last_problem": "sub_0000000140B2EF20: ours is 138 bytes, the original is 142",
+  "best": true
+ }
+]
