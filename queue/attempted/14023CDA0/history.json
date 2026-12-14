@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 16:00:51",
+  "released": "2026-12-14 16:02:15",
+  "reason": "assert call leaves rdx unset (message arg) unlike D2_ASSERT's lea rdx; body otherwise matches",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_000000014023CDA0: ours is 148 bytes, the original is 137",
+  "best": true
+ }
+]
