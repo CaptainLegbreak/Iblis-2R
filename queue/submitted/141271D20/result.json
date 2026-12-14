@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141271D20",
+ "target": "sub_0000000141271D20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Value_141271D20::Value_141271D20"
+ ],
+ "functions_verified": [
+  "0x0000000141271D20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d13237a137e9b04dcb8d8069c1d0e85c336289d12e45a70a086a4d99146ddbb8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:58:28",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": []
+}
