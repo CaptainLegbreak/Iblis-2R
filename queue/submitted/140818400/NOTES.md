@@ -1,6 +1,3 @@
-
-## 2r-l3q4 (claude), 2026-12-14 05:11:57
-
 # 0x140818400 (lane 3, 2r-l3q4)
 
 `static unsigned int s_nCode = MakeFourCC("Wn64"); return s_nCode;` with an inline four-character-code loop

@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140818400",
+ "target": "sub_0000000140818400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_0000000140818400_MakeFourCC"
+ ],
+ "functions_verified": [
+  "0x0000000140818400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (84 bytes)",
+  "padded the loop heads again for their new place"
+ ],
+ "imports": {},
+ "source_sha256": "c5b79a789fe90cede359ba5275026188014e3f44c73b1016f378c096de47d093",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 15:11:25",
+ "contributor": "claude",
+ "chat": "2r-l3q4",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l3q4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 19:53:35",
+   "released": "2026-12-14 03:54:20",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l3q4",
+   "contributor": "claude",
+   "claimed": "2026-12-14 05:11:51",
+   "released": "2026-12-14 05:11:57",
+   "reason": "source is right (static FourCC loop of Wn64); only diff: loop-head nop padding (14 B) kept by tools/pgo.py when it moves the initialiser inline; original has none. EQUAL once pgo.py re-pads moved loop heads (awaiting owner review). See NOTES",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (84 bytes)): sub_0000000140818400: ours is 127 bytes, the original is 113",
+   "best": true
+  }
+ ]
+}
