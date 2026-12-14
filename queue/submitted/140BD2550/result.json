@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BD2550",
+ "target": "sub_0000000140BD2550",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BD2550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {
+  "GetModuleHandleExW": "0x00000001415DCAD8",
+  "LoadStringW": "0x00000001415DCF20",
+  "WideCharToMultiByte": "0x00000001415DCAA8"
+ },
+ "source_sha256": "85a48b87faf4062494c45d06b2b2a1363655500761a87cae221377dd2a9e7707",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 09:14:15",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
