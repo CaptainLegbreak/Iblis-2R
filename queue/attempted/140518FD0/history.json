@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 07:27:27",
+  "released": "2026-12-14 07:31:16",
+  "reason": "body matches but the original reserves 0x30 of stack (a 16-byte local optimized away) and ours 0x20; grow call also has an LTCG-folded count",
+  "compiles": 3,
+  "distance": 5,
+  "last_problem": "sub_0000000140518FD0: 5 byte(s) differ, first at +0xe: ours 20 4c 8b 51 18 48 8b d9 / original 30 4c 8b 51 18 48 8b d9",
+  "best": true
+ }
+]
