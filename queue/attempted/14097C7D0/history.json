@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 14:07:47",
+  "released": "2026-12-14 14:10:45",
+  "reason": "store scheduling: vtable store vs compare order; logic and size equal",
+  "compiles": 14,
+  "distance": 1009,
+  "last_problem": "sub_000000014097C7D0+0xe: g_000000014175F4F8 is marked 0x14175f4f8 but the original uses 0x178bc3c6b",
+  "best": true
+ }
+]
