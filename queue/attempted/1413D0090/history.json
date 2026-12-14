@@ -9,5 +9,16 @@
   "distance": 35,
   "last_problem": "sub_00000001413D0090: ours ends after 68 bytes, but the original continues (next byte c3)",
   "best": true
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 08:21:22",
+  "released": "2026-12-14 08:23:24",
+  "reason": "has-bits memset and entry local applied; 12 bytes left: r8/r9 swap in the loop (register choice)",
+  "compiles": 13,
+  "distance": 12,
+  "last_problem": "sub_00000001413D0090: 12 byte(s) differ, first at +0x5: ours c2 44 39 51 40 7e 24 45 / original ca 44 39 51 40 7e 24 45",
+  "best": true
  }
 ]

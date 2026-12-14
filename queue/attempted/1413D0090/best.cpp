@@ -1,3 +1,5 @@
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
 // Clears a buffer list: empties every entry's text, drops the entry count, then empties the owner's own text.
 struct Text_00000001413D0090
 {
@@ -11,7 +13,7 @@ struct Owner_00000001413D0090
     char* pData;                        // 0x08
     unsigned long long nLength;         // 0x10
     char aUnk0x18[0x18];
-    int nUnk0x30;                       // 0x30
+    unsigned nUnk0x30;                  // 0x30  the has-bits, cleared with memset as protobuf does
     Text_00000001413D0090** ppEntries;  // 0x38
     int nEntries;                       // 0x40
 };
@@ -20,14 +22,15 @@ inline void ClearEntries(Owner_00000001413D0090* p)
 {
     for (int i = 0; i < p->nEntries; ++i)
     {
-        p->ppEntries[i]->pData[0] = 0;
-        p->ppEntries[i]->nLength = 0;
+        Text_00000001413D0090* pEntry = p->ppEntries[i];
+        pEntry->pData[0] = 0;
+        pEntry->nLength = 0;
     }
     p->nEntries = 0;
 }
 inline void ClearText(Owner_00000001413D0090* p)
 {
-    p->nUnk0x30 = 0;
+    memset(&p->nUnk0x30, 0, sizeof(p->nUnk0x30));
     p->pData[0] = 0;
     p->nLength = 0;
 }
