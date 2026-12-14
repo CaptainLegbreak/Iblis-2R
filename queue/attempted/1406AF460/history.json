@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 06:31:52",
+  "released": "2026-12-14 06:34:20",
+  "reason": "LTCG register knowledge: r11 kept across a call",
+  "compiles": 4,
+  "distance": 9,
+  "last_problem": "sub_00000001406AF460: 9 byte(s) differ, first at +0x4d: ours 48 8b 9e c0 00 00 00 48 / original 4c 8b 9e c0 00 00 00 4d",
+  "best": true
+ }
+]
