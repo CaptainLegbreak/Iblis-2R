@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 07:05:16",
+  "released": "2026-12-14 07:08:35",
+  "reason": "third-party, not a target: libcurl content_encoding zlib close (\"Error while processing content unencoding\" strings)",
+  "compiles": 1,
+  "distance": 1125,
+  "last_problem": "sub_0000000140B9F7C0: ours is 3 bytes, the original is 128",
+  "best": true
+ }
+]
