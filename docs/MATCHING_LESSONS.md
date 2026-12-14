@@ -1301,3 +1301,18 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
   `__std_exception_copy`, then one vtable store per derived level and the derived members copied): derive from
   0x140B18D70's class with its copy constructor defined inline, give each level a copy constructor that calls the
   base's and then stores its own vtable, and copy a 16-byte member in the initializer list (0x140BC1140).
+
+### Lane 1 batch (2r-l1m2, 2026-12-14)
+- **Radical inverse to float** (0x14104F940): a 32-bit bit reversal written with the usual full masks compiles to an
+  xor-merge (`lea; shr; xor; and; xor`). The original's narrowed masks (0x555555/0x155555, 0x333333/0x233333,
+  0xF0F0F/0xE0F0F, 0xFFFE00FF and `movzx al`) and its single `rol 7` come out when the source states them that way.
+  The float step matched as `_mm_set_ss(_mm_cvtss_f32(bits as float) - 1.0f)` (xmm1); `_mm_sub_ss` with
+  `_mm_set_ss(1.0f)` gives xmm2.
+- **16-byte compare-exchange stacks** (0x140C0C2C0): `_InterlockedCompareExchange128` on a `{pointer, tag}` head;
+  an atomic read helper returning the pair by value gives the original's `movaps`/`movdqa` copy. Make the first
+  member a pointer, or /GS adds a cookie (as in the /GS lesson above).
+- **Destructor bodies that drop a refcounted member** (parks 0x140F718A0, 0x140F73390): a volatile store of the own
+  vtable plus a volatile read of the member keeps the original's store-then-load order; only the rbx save slot
+  (`[rsp+0x10]` vs ours `[rsp+8]`) is left, the open home-slot family.
+- **Set-vector-and-mark-dirty twins** (parks 0x140D5D3F0, 0x140D5D460): a volatile count in the weak-handle check
+  gives the reload; MSVC still hoists the two flag ORs above the float stores.
