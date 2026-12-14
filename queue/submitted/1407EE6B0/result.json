@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407EE6B0",
+ "target": "sub_00000001407EE6B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_00000001407FD010::Data"
+ ],
+ "functions_verified": [
+  "0x00000001407EE6B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "164270aaa38321ccd4ee7d548af5fd554ac26c3467047a3223622f527721f592",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:15:29",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
