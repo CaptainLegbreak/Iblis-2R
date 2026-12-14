@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141418EA0",
+ "target": "Factory_141418EA0::Create",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, RefCountBase_141418EA0::RefCountBase_141418EA0, RefCountVtable_141418EA0::RefCountVtable_141418EA0, RefCount_141418EA0::RefCount_141418EA0"
+ ],
+ "functions_verified": [
+  "0x0000000141418EA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1b16b7267b27767c92e25dec293b1c7ded57f0ca0f2175eccb93b1b7bc706821",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 17:33:09",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
