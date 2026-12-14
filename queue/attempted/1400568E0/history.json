@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l9k4",
+  "contributor": "claude",
+  "claimed": "2026-12-14 00:17:24",
+  "released": "2026-12-14 05:17:02",
+  "reason": "temp's dword zero propagated as a register (ours 111 B vs 117): original stores qword+dword zero temp and reloads both after the ctor loop; tried brace init, memset, float/int/byte/packed element types",
+  "compiles": 5,
+  "distance": 1006,
+  "last_problem": "sub_00000001400568E0: ours is 111 bytes, the original is 117",
+  "best": true
+ }
+]
