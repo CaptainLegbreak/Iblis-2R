@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l5q3",
+  "contributor": "claude",
+  "claimed": "2026-12-14 15:14:54",
+  "released": "2026-12-14 15:16:34",
+  "reason": "two inline-buffer strings ctor: all instructions right; original saves rbx/rsi at +0x10/+0x18 (ours +0x08/+0x10) and builds the 2nd buffer ptr in rcx not rax; tried explicit ctor, extra param, by-value return (see NOTES)",
+  "compiles": 5,
+  "distance": 33,
+  "last_problem": "Pair_140C7C590::Pair_140C7C590: 33 byte(s) differ, first at +0x4: ours 08 48 89 74 24 10 57 48 / original 10 48 89 74 24 18 57 48",
+  "best": true
+ }
+]
