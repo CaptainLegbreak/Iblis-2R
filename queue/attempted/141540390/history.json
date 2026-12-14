@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 15:55:25",
+  "released": "2026-12-14 15:59:40",
+  "reason": "constant folding of the compare result differs (original keeps -1 then shr 31); likely needs the real STL char_traits path",
+  "compiles": 7,
+  "distance": null,
+  "last_problem": "Less_141540390::operator(): ours ends after 112 bytes, but the original continues (next byte b9)"
+ }
+]
