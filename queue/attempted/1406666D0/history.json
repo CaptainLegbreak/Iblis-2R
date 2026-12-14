@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 18:35:51",
+  "released": "2026-12-14 18:41:27",
+  "reason": "LTCG late inlining: iterator increment null test (same family as 140188480)",
+  "compiles": 4,
+  "distance": 1018,
+  "last_problem": "sub_00000001406666D0: ours is 126 bytes, the original is 144",
+  "best": true
+ }
+]
