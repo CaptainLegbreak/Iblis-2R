@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 15:52:17",
+  "released": "2026-12-14 15:54:38",
+  "reason": "LTCG interprocedural register use: message pointer kept in r11 across calls, no rbx save",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_0000000141248D40: ours is 135 bytes, the original is 136",
+  "best": true
+ }
+]
