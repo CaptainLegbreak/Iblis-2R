@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404EE2E0",
+ "target": "sub_00000001404EE2E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TIME_Now"
+ ],
+ "functions_verified": [
+  "0x00000001404EE2E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ff5e97eea890596c7e3df4afaf187c3015ff1757bb308880ac90cac8f62ccc14",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 05:21:41",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
