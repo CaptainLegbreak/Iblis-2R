@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A47F50",
+ "target": "Owner_0000000140A47F50::ReleaseResources",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A47F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "720b81926822050af48203d4a61e9ca7992df2514dc846d7851c6f6d6efa3054",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 06:05:41",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
