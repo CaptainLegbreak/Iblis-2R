@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B3CCE0",
+ "target": "sub_0000000140B3CCE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindIndex"
+ ],
+ "functions_verified": [
+  "0x0000000140B3CCE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c7eb99735c353aaa2c3a902bf1a2de4c0030ea680a6253ce94bcb0324e28fb6d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 04:48:14",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 6,
+ "history": []
+}
