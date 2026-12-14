@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 11:29:32",
+  "released": "2026-12-14 11:38:03",
+  "reason": "search loop: MSVC keeps a separate 64-bit index or strength-reduces the address; the original re-zero-extends the 32-bit index each pass. Tried unsigned/int index, void** and packed struct views, while form, inlined finder",
+  "compiles": 12,
+  "distance": null,
+  "last_problem": "sub_00000001407EC5C0+0x2c: g_0000000141D38140 is marked 0x141d38140 but the original uses 0x1827439f1"
+ }
+]
