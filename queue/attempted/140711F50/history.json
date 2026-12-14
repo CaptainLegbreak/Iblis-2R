@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 14:00:54",
+  "released": "2026-12-14 14:04:40",
+  "reason": "LTCG register knowledge: r11 (this) kept across call to runtime sub_140A6AFF0",
+  "compiles": 3,
+  "distance": 1019,
+  "last_problem": "sub_0000000140711F50: ours is 153 bytes, the original is 134",
+  "best": true
+ }
+]
