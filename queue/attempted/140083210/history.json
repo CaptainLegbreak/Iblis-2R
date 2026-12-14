@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 04:09:42",
+  "released": "2026-12-14 04:13:47",
+  "reason": "settings pointer register swap (rax/rcx) after the mode switch",
+  "compiles": 15,
+  "distance": 1008,
+  "last_problem": "sub_0000000140083210+0x3e: g_0000000141E11688 is marked 0x141e11688 but the original uses 0x145937a88",
+  "best": true
+ }
+]
