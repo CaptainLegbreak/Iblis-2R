@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 04:43:16",
+  "released": "2026-12-14 04:47:11",
+  "reason": "original saves and restores rbx without using it (dead save), 113 vs 123; see NOTES.md",
+  "compiles": 5,
+  "distance": 1010,
+  "last_problem": "sub_00000001410FA9C0: ours is 113 bytes, the original is 123",
+  "best": true
+ }
+]
