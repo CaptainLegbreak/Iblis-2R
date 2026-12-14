@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 10:24:35",
+  "released": "2026-12-14 10:27:30",
+  "reason": "float: compiler folds -pi into subss and spills xmm6; original keeps addss with -pi",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "sub_0000000141074FD0: ours ends after 150 bytes, but the original continues (next byte 0f)"
+ }
+]
