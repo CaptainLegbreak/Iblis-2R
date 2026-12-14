@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408C59C0",
+ "target": "Object_1408C59C0::Object_1408C59C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): InnerCopy_1408C5930::InnerCopy_1408C5930"
+ ],
+ "functions_verified": [
+  "0x00000001408C59C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bf73803506d01708873e151d8f06bec9cf54a2a53f6bf2be8c21465e12e3808b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 17:04:31",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
