@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D33980",
+ "target": "sub_0000000140D33980",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Widget_140D33980::Widget_140D33980, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000140D33980"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "741897cb0c9955abf8fc3b975e84b28cfaaac63ff87cec1ebf09db12b8e283aa",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 22:26:31",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 3,
+ "history": []
+}
