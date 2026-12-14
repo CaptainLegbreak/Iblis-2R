@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 17:04:42",
+  "released": "2026-12-14 17:08:45",
+  "reason": "LTCG register use: twin of 140A2FB40, keeps this in r11 across the call",
+  "compiles": 3,
+  "distance": 1016,
+  "last_problem": "sub_0000000140A34B20: ours is 154 bytes, the original is 138",
+  "best": true
+ }
+]
