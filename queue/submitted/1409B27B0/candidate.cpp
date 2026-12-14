@@ -1,6 +1,6 @@
-struct _RTL_SRWLOCK { void* Ptr; };
-extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
-extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
+struct _RTL_SRW141E53128 { void* Ptr; };
+extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRW141E53128* pLock);
+extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRW141E53128* pLock);
 
 struct sub_0000000140044A80_Link
 {
@@ -11,13 +11,15 @@ struct sub_0000000140044A80_Link
 
 struct sub_0000000140044A80_LockedList
 {
-    _RTL_SRWLOCK lock;
+    _RTL_SRW141E53128 lock;
     sub_0000000140044A80_Link head;
     bool bFlag;
     void* pUnknown28;
 };
 
 extern sub_0000000140044A80_LockedList g_0000000141E53128; // 0x0000000141E53128
+extern char g_0000000141E53130[];   // 0x0000000141E53130
+// The tree head, seen here under its own symbol: the find compares against it, the caller against the list member.
 
 struct Node_1409B27B0
 {
@@ -31,9 +33,10 @@ struct Node_1409B27B0
 void sub_00000001409B2B90(sub_0000000140044A80_Link* pHead, sub_0000000140044A80_Link* pNode);   // 0x00000001409B2B90
 
 struct Iterator_1409B27B0 { sub_0000000140044A80_Link* pNode; };
+
 inline Iterator_1409B27B0 Find_1409B27B0(unsigned long long nKey)
 {
-    sub_0000000140044A80_Link* pHead = &g_0000000141E53128.head;
+    sub_0000000140044A80_Link* pHead = (sub_0000000140044A80_Link*)g_0000000141E53130;
     sub_0000000140044A80_Link* pResult = pHead;
     sub_0000000140044A80_Link* pNode = pHead->pNext;
     while (pNode)
@@ -48,12 +51,13 @@ inline Iterator_1409B27B0 Find_1409B27B0(unsigned long long nKey)
     }
     Iterator_1409B27B0 it;
     if (pResult == pHead || nKey < ((Node_1409B27B0*)pResult)->nKey)
-        it.pNode = pHead;
+        it.pNode = &g_0000000141E53128.head;
     else
         it.pNode = pResult;
     return it;
 }
 
+// Drops one reference on the keyed node under the lock, erasing it at zero.
 // 0x00000001409B27B0
 void sub_00000001409B27B0(void* pOwner, unsigned long long nKey)
 {
@@ -65,7 +69,7 @@ void sub_00000001409B27B0(void* pOwner, unsigned long long nKey)
         if (pFound != &g_0000000141E53128.head)
         {
             if (--((Node_1409B27B0*)pFound)->nRefs == 0)
-                sub_00000001409B2B90(&g_0000000141E53128.head, pFound);
+                sub_00000001409B2B90((sub_0000000140044A80_Link*)g_0000000141E53130, pFound);
         }
     }
     ReleaseSRWLockExclusive(&g_0000000141E53128.lock);
