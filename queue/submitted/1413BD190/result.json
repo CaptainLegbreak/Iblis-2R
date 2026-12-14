@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413BD190",
+ "target": "sub_00000001413BD190",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Buffer_1413BD190::~Buffer_1413BD190, ??_GBuffer_1413BD190@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001413BD190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "25bf56e9b8cc490ed4c7337349054524acee83368a3c74f83ce762f035016022",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 19:26:39",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
