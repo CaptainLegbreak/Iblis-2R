@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 03:43:20",
+  "released": "2026-12-14 03:49:36",
+  "reason": "register/scheduling: this in rsi with an unused rdi push; locale stores before add rcx",
+  "compiles": 15,
+  "distance": 1011,
+  "last_problem": "sub_00000001410F7D50: ours is 111 bytes, the original is 122",
+  "best": true
+ }
+]
