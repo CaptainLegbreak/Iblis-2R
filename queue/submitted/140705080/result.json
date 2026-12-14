@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140705080",
+ "target": "Handle_0000000140705080::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPtr_0000000140705080::SharedPtr_0000000140705080, SharedPtr_0000000140705080::~SharedPtr_0000000140705080, SharedPtr_0000000140705080::Swap, SharedPtr_0000000140705080::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140705080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "deb8fffecab0c8baa1f2a6e1eb890466b387cc702e3dfe1219d2e27eaafb3ea8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:08:33",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
