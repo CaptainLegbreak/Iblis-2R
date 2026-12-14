@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413D7E70",
+ "target": "Msg_1413D7E70::Msg_1413D7E70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413D7E70::String_1413D7E70, RepeatedA_1413D7E70::RepeatedA_1413D7E70, RepeatedB_1413D7E70::RepeatedB_1413D7E70"
+ ],
+ "functions_verified": [
+  "0x00000001413D7E70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fad6ea2f77f1675cc1ffd2e7bc8c85991e938d99bb6ff63b02599c367a7a5588",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:18:32",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
