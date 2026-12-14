@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140416E70",
+ "target": "sub_0000000140416E70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SendToClient"
+ ],
+ "functions_verified": [
+  "0x0000000140416E70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c4b288dfcde8c9816ce87bc4c1e5a4e1b8e7281ecd9d99f621929df359cc5f7e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 15:14:50",
+ "contributor": "claude",
+ "chat": "2r-l2k7",
+ "attempts": 3,
+ "history": []
+}
