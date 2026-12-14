@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CD57E0",
+ "target": "sub_0000000140CD57E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsActiveMode_140CD57E0"
+ ],
+ "functions_verified": [
+  "0x0000000140CD57E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f263d1bac5d105a0b65add0093dd149d5e81ab64e1801bd1bf1d113b5644ad65",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 17:15:54",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": []
+}
