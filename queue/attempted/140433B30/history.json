@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 13:00:24",
+  "released": "2026-12-14 13:07:42",
+  "reason": "needs an LTCG dropped-argument entry for callee 0x140432AB0: the original never sets rcx before that call (the callee homes but never reads its first argument), so our mov rcx,this stays; that also shifts register choice (rdi vs rbx). Manual LTCG entries need owner approval. Source otherwise complete (same quest file as 140433A20).",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_0000000140433B30: ours is 145 bytes, the original is 142",
+  "best": true
+ }
+]
