@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 12:09:39",
+  "released": "2026-12-14 12:16:01",
+  "reason": "LTCG custom register use: the call to 1407EEF60 passes rcx left over from 140F65F70 (first argument never set), which plain C++ cannot express",
+  "compiles": 1,
+  "distance": 1138,
+  "last_problem": "sub_0000000140F664A0: ours is 3 bytes, the original is 141",
+  "best": true
+ }
+]
