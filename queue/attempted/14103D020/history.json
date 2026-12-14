@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 19:05:06",
+  "released": "2026-12-14 19:10:26",
+  "reason": "register allocation: rbx save slot and scale register differ (LTCG)",
+  "compiles": 6,
+  "distance": 20,
+  "last_problem": "sub_000000014103D020: 20 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 40 48 8b / original 18 57 48 83 ec 40 48 8b",
+  "best": true
+ }
+]
