@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409E89C0",
+ "target": "sub_00000001409E89C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): tt_cmap2_get_subheader"
+ ],
+ "functions_verified": [
+  "0x00000001409E89C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7729887348c183bcd54828362c882da6fe45ec10c17fc40088a883e495c7b3f3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:35:48",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": []
+}
