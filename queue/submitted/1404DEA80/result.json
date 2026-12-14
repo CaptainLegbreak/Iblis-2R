@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404DEA80",
+ "target": "sub_00000001404DEA80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CastWidget_1404DEA80"
+ ],
+ "functions_verified": [
+  "0x00000001404DEA80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b8ba512c7a6c165620101bcc9932d223b4f3f47de8b8dbf427f1ff16f8fea152",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 07:29:45",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 2,
+ "history": []
+}
