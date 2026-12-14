@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412A57A0",
+ "target": "sub_00000001412A57A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Deletable_00000001412A4480::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001412A57A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d39c79b0fb9c16aebe4f04f8e54385c1786b0211c3ebdc614a09d05150610e36",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 06:49:00",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 2,
+ "history": []
+}
