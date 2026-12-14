@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 18:17:34",
+  "released": "2026-12-14 18:22:31",
+  "reason": "store scheduling: same size, rbx restore and byte store order differ",
+  "compiles": 8,
+  "distance": 68,
+  "last_problem": "sub_00000001409A9C40: 68 byte(s) differ, first at +0x41: ours 5c 24 30 48 8b 48 28 48 / original 48 28 48 8b 51 08 8b 0e",
+  "best": true
+ }
+]
