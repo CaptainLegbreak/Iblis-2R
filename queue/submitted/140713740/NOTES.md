@@ -1,0 +1,2 @@
+Lazy create of an owner member on the default allocator (the alloc-and-construct family inlined into a getter).
+Matched with docs/MATCHING_LESSONS.md form b: the unaligned qword at +0x14 as two unsigned ints, dwords at +0x10 and +0x20 as unsigned chars, stored in the original order with n10 last; the null tail then comes out as xor ecx,ecx; mov eax,ecx. A plain dword +0x10 hoists the zero above the null test.
