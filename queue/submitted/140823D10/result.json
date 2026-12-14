@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140823D10",
+ "target": "sub_0000000140823D10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Initializer_0000000140823D10::Initializer_0000000140823D10"
+ ],
+ "functions_verified": [
+  "0x0000000140823D10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (87 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "c5f8810e7923339bb5252739e2b025620a02003de41219a44f6c5d0266afd618",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:12:31",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": []
+}
