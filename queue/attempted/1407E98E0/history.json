@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 19:10:01",
+  "released": "2026-12-14 19:15:56",
+  "reason": "callee 1407EEF60 has its rcx argument dropped by LTCG (needs owner approval)",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "sub_00000001407E98E0: ours is 155 bytes, the original is 150",
+  "best": true
+ }
+]
