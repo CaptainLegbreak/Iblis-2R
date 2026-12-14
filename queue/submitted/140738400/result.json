@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140738400",
+ "target": "sub_0000000140738400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Msg_0000000140738400::Msg_0000000140738400"
+ ],
+ "functions_verified": [
+  "0x0000000140738400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8ffb168631dede767759a006ab0788d14b0fb265582f2e0ccedbaae1313fad8c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 17:26:15",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 16:55:58",
+   "released": "2026-12-14 16:58:02",
+   "reason": "store scheduling (protobuf New family with 1412A3A90)",
+   "compiles": 8,
+   "distance": 1007,
+   "last_problem": "sub_0000000140738400+0x6a: g_0000000141DEAF58 is marked 0x141deaf58 but the original uses 0x14073846e",
+   "best": true
+  }
+ ]
+}
