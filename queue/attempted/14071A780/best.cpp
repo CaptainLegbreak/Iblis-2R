@@ -1,3 +1,5 @@
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
 struct Elem_14071A780
 {
     char data[0x10];
@@ -17,7 +19,7 @@ struct State_14071A780
     void Reset()
     {
         pCurrent = nullptr;
-        nState = 0;
+        memset(&nState, 0, sizeof(nState));
     }
 };
 
