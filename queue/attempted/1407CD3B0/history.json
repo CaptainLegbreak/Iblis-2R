@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 08:39:18",
+  "released": "2026-12-14 08:42:26",
+  "reason": "Bit writer; 8 bytes differ: after a full byte the original holds the next byte pointer in rcx and the byte position in rdx, ours swaps them. Key finds: the loop returns when the bit position is not 8 (it does not shift on that path), and a pNext local fixes the pointer register width. Tried reversed compare, position local, statement order.",
+  "compiles": 17,
+  "distance": 8,
+  "last_problem": "sub_00000001407CD3B0: 8 byte(s) differ, first at +0x97: ours 10 48 8b 48 10 48 ff c2 / original 08 48 8b 50 10 48 ff c1",
+  "best": true
+ }
+]
