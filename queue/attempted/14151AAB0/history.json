@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 09:36:29",
+  "released": "2026-12-14 09:39:20",
+  "reason": "protobuf ByteSize: logic matches but the original keeps the constant 1 in r8 for the has-bit test and the varint sizes and does not fold the +1 tag size (196 vs 200 B after 15 shapes)",
+  "compiles": 20,
+  "distance": null,
+  "last_problem": "sub_000000014151AAB0: ours ends after 196 bytes, but the original continues (next byte 34)"
+ }
+]
