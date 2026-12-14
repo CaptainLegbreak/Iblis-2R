@@ -18,15 +18,21 @@ struct Owner_00000001413D0090
     int nEntries;                       // 0x40
 };
 
+struct List_00000001413D0090
+{
+    Text_00000001413D0090** ppItems;
+    int nCount;
+};
 inline void ClearEntries(Owner_00000001413D0090* p)
 {
-    for (int i = 0; i < p->nEntries; ++i)
+    List_00000001413D0090* pList = (List_00000001413D0090*)&p->ppEntries;
+    for (int i = 0; i < pList->nCount; ++i)
     {
-        Text_00000001413D0090* pEntry = p->ppEntries[i];
+        Text_00000001413D0090* pEntry = pList->ppItems[i];
         pEntry->pData[0] = 0;
         pEntry->nLength = 0;
     }
-    p->nEntries = 0;
+    pList->nCount = 0;
 }
 inline void ClearText(Owner_00000001413D0090* p)
 {

@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413D0090",
+ "target": "sub_00000001413D0090",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClearEntries, ClearText"
+ ],
+ "functions_verified": [
+  "0x00000001413D0090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e6bb8c5f2af225ce199b9743134628bfd51d58c9d81ebbdea8ed65190b2e892e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:26:59",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 7,
+ "history": [
+  {
+   "chat": "2r-y25v",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:27:49",
+   "released": "2026-12-12 23:32:18",
+   "reason": "loop counter/offset registers swapped and +0x30 zeroed with a fresh xor eax in the original; see NOTES.md",
+   "compiles": 7,
+   "distance": 35,
+   "last_problem": "sub_00000001413D0090: ours ends after 68 bytes, but the original continues (next byte c3)",
+   "best": true
+  },
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 08:21:22",
+   "released": "2026-12-14 08:23:24",
+   "reason": "has-bits memset and entry local applied; 12 bytes left: r8/r9 swap in the loop (register choice)",
+   "compiles": 13,
+   "distance": 12,
+   "last_problem": "sub_00000001413D0090: 12 byte(s) differ, first at +0x5: ours c2 44 39 51 40 7e 24 45 / original ca 44 39 51 40 7e 24 45",
+   "best": true
+  }
+ ]
+}
