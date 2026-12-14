@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 10:56:44",
+  "released": "2026-12-14 10:59:37",
+  "reason": "original keeps r8/r10/r11 and the loop registers live across calls to the protobuf runtime 0x140A6BCC0/0x140A6CFB0 and to 0x141295F70 (callee register knowledge); plain declarations make it save them",
+  "compiles": 1,
+  "distance": 1028,
+  "last_problem": "sub_0000000141292DA0: ours is 168 bytes, the original is 140",
+  "best": true
+ }
+]
