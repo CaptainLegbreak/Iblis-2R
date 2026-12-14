@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 04:09:42",
+  "released": "2026-12-14 04:15:24",
+  "reason": "size kept in stack slots in the original; one-unit compile folds it to an immediate",
+  "compiles": 12,
+  "distance": 1007,
+  "last_problem": "sub_00000001400AF960: ours is 130 bytes, the original is 123",
+  "best": true
+ }
+]
