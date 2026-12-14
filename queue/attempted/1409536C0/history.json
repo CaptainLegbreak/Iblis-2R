@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-14 00:14:14",
+  "released": "2026-12-14 00:18:26",
+  "reason": "home-slot family: body matches, rbx saved at [rsp+0x10] in original vs [rsp+8] ours; tried member, extra param, inline release helpers, null local",
+  "compiles": 7,
+  "distance": 13,
+  "last_problem": "sub_00000001409536C0: 13 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 48 8b / original 10 57 48 83 ec 20 48 8b",
+  "best": true
+ }
+]
