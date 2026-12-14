@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140413030",
+ "target": "sub_0000000140413030",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetXPosition, UNITS_GetYPosition"
+ ],
+ "functions_verified": [
+  "0x0000000140413030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "894b97c95ba898ba8fce4ce4fa0df8749506f5fa61fa05a9e3bab20e039eeb6e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:57:53",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
