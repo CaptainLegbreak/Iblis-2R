@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413DD730",
+ "target": "sub_00000001413DD730",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001413DD730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2bb367a2c6d1c7dbe7c0cbd6724bc2e3b5e69eb505b83e94b1cd085d99f2d434",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:25:04",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 13:17:52",
+   "released": "2026-12-13 13:23:37",
+   "reason": "immediate zero stores vs a zero register (LTCG)",
+   "compiles": 3,
+   "distance": 1005,
+   "last_problem": "sub_00000001413DD730: ours is 102 bytes, the original is 107",
+   "best": true
+  }
+ ]
+}

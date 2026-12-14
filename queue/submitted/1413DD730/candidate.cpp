@@ -49,7 +49,7 @@ void sub_00000001413DD730(Message_1413DD730* pThis)
     {
         memset(pThis->aFirst, 0, sizeof(pThis->aFirst));
         memset(pThis->aSecond, 0, sizeof(pThis->aSecond));
-        if (pThis->tHas.bString)
+        if (static_cast<bool>((pThis->aHasBits[0] >> 4) & 1))
         {
             ProtoString_1413B9650* pString = pThis->pString;
             if (pString != g_0000000141DEAF58)
@@ -59,9 +59,9 @@ void sub_00000001413DD730(Message_1413DD730* pThis)
             }
         }
     }
-    pThis->n78 = 0;
+    memset(&pThis->n78, 0, sizeof(pThis->n78));
     sub_00000001407245B0(&pThis->tList);
-    pThis->aHasBits[0] = 0;
+    memset(pThis->aHasBits, 0, sizeof(pThis->aHasBits));
     pThis->tUnknown.pData[0] = 0;
     pThis->tUnknown.nSize = 0;
 }
