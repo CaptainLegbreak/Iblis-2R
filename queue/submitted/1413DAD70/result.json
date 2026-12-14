@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413DAD70",
+ "target": "sub_00000001413DAD70",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001413DAD70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "15f46ebddb127250d2b81255f5738cca0e27d37259f2bc4f996468e5f184ffc9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:20:52",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-12 21:58:53",
+   "released": "2026-12-12 22:02:19",
+   "reason": "+0x24: original zeroes flags (+0x30) with a fresh xor eax,eax and stores it before loading +0x08; ours reuses the r8 zero after the load (48 B vs 49). Tried long/unsigned flags, order swap, one-int struct = Flags(), member function",
+   "compiles": 9,
+   "distance": null,
+   "last_problem": "sub_00000001413DAD70: ours ends after 48 bytes, but the original continues (next byte c3)"
+  }
+ ]
+}
