@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F43B0",
+ "target": "sub_00000001409F43B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindName_1409F43B0"
+ ],
+ "functions_verified": [
+  "0x00000001409F43B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "df11721806e53308d0064bb6a12d9be5110c5682d215f2e8e59fc56ceafc37a7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 09:01:25",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
