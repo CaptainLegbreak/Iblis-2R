@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "TEXT_AddQuestDialog: ours is 150 bytes, the original is 143",
   "best": true
+ },
+ {
+  "chat": "2r-si60",
+  "contributor": "claude",
+  "claimed": "2026-12-14 09:46:15",
+  "released": "2026-12-14 17:48:24",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
