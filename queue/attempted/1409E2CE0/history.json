@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 05:11:39",
+  "released": "2026-12-14 05:16:39",
+  "reason": "induction-variable choice in the countdown loop",
+  "compiles": 8,
+  "distance": 10,
+  "last_problem": "sub_00000001409E2CE0: 10 byte(s) differ, first at +0x50: ours 8b c3 48 8b 0c c7 ff 56 / original ff cb 48 8b 4c df 08 ff",
+  "best": true
+ }
+]
