@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C265D0",
+ "target": "sub_0000000140C265D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, FreeBuffer_140C265D0"
+ ],
+ "functions_verified": [
+  "0x0000000140C265D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0f32e5940b8ed7a70eaef3f9acf2b18de65c7ffa0cc0d7a63014c78024d623eb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 06:09:54",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
