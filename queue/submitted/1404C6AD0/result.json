@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404C6AD0",
+ "target": "Unk1404C6AD0::Unk1404C6AD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z"
+ ],
+ "functions_verified": [
+  "0x00000001404C6AD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "cc239271ca9e25c64ff33b84e21f5faf276e15f3481a2dd3e378d93442de0344",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:58:19",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 2,
+ "history": []
+}
