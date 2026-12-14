@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_0000000141575390: ours is 3 bytes, the original is 1",
   "best": true
+ },
+ {
+  "chat": "2r-si60",
+  "contributor": "claude",
+  "claimed": "2026-12-14 09:58:22",
+  "released": "2026-12-14 17:59:12",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
