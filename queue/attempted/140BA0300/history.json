@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 17:07:02",
+  "released": "2026-12-14 17:11:55",
+  "reason": "6 bytes: in-loop uppercase is sub al,0x20 in the original; every source form gives add al,0xE0",
+  "compiles": 16,
+  "distance": 4,
+  "last_problem": "sub_0000000140BA0300: 6 byte(s) differ, first at +0x26: ours 04 e0 41 8d 49 9f 80 f9 / original 2c 20 41 8d 49 9f 80 f9",
+  "best": true
+ }
+]
