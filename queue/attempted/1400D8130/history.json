@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 15:56:12",
+  "released": "2026-12-14 15:58:59",
+  "reason": "loop IV/PGO layout: loop base register at +0xDD0 vs slot start",
+  "compiles": 4,
+  "distance": 1134,
+  "last_problem": "Owner_00000001400D8130::Refresh+0x41: sub_00000001400DAA50 is marked 0x1400daa50 but the original uses 0x140365c5d",
+  "best": true
+ }
+]
