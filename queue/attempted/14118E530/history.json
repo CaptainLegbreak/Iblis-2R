@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 11:30:31",
+  "released": "2026-12-14 11:35:05",
+  "reason": "LTCG register knowledge: original keeps this/partial total in r8/r9 across sub_140A6CFB0",
+  "compiles": 4,
+  "distance": 1038,
+  "last_problem": "sub_000000014118E530: ours is 170 bytes, the original is 132",
+  "best": true
+ }
+]
