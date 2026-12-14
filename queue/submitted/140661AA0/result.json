@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140661AA0",
+ "target": "sub_0000000140661AA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_0000000140661AA0::Iterator_0000000140661AA0, ConstIterator_0000000140661AA0::ConstIterator_0000000140661AA0, Ring_0000000140661AA0::Begin, Ring_0000000140661AA0::End"
+ ],
+ "functions_verified": [
+  "0x0000000140661AA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9c39fde5c9fa7824acab2b809acc210f37417ea94e4fecf86d304f4437e91172",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:38:48",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:38:02",
+   "released": "2026-12-13 06:40:15",
+   "reason": "not attempted: matching paused by the user; free for the next chat",
+   "compiles": 1,
+   "distance": 1087,
+   "last_problem": "sub_0000000140661AA0: ours is 3 bytes, the original is 90",
+   "best": true
+  }
+ ]
+}
