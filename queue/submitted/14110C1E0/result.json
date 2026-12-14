@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014110C1E0",
+ "target": "sub_000000014110C1E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DestroyMessage_14110C1E0"
+ ],
+ "functions_verified": [
+  "0x000000014110C1E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6810139114d46e6005739c7a1e91a471ef0ccd0efcd2dca0c3c45080282dc105",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 03:51:53",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 6,
+ "history": []
+}
