@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7qx",
+  "contributor": "claude",
+  "claimed": "2026-12-14 00:16:31",
+  "released": "2026-12-14 05:13:51",
+  "reason": "one register differs at +0x2e: original reloads pSource (+0x18) into rcx, ours into rax, before the weak-lock copy of +0x1F8/+0x200; tried local, load order, inline free and member lock helpers",
+  "compiles": 5,
+  "distance": 3,
+  "last_problem": "sub_00000001414EDA70: 3 byte(s) differ, first at +0x2e: ours 47 18 48 8b 90 00 02 00 / original 4f 18 48 8b 91 00 02 00",
+  "best": true
+ }
+]
