@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413E84F0",
+ "target": "sub_00000001413E84F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClearItems_1413E84F0"
+ ],
+ "functions_verified": [
+  "0x00000001413E84F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9deb981e3727f217bd9e80b046bda823607095e53606e7e7ec95f5ce8ab60a47",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:26:30",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 10:57:37",
+   "released": "2026-12-13 11:00:58",
+   "reason": "zero-register CSE across the clears; see NOTES",
+   "compiles": 3,
+   "distance": 1006,
+   "last_problem": "sub_00000001413E84F0: ours is 111 bytes, the original is 102",
+   "best": true
+  }
+ ]
+}

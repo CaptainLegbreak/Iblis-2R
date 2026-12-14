@@ -1,3 +1,5 @@
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
 struct IItem_1413E84F0
 {
     virtual void Slot0();
@@ -28,9 +30,9 @@ struct ItemList_1413E84F0
 
 __forceinline void ClearItems_1413E84F0(Record_1413E84F0* pRecord)
 {
-    int nCount = pRecord->nItemCount;
-    for (int i = 0; i < nCount; ++i)
-        pRecord->ppItems[i]->Clear();
+    ItemList_1413E84F0* pList = (ItemList_1413E84F0*)&pRecord->ppItems;
+    for (int i = 0; i < pList->nCount; ++i)
+        pList->ppItems[i]->Clear();
     pRecord->nItemCount = 0;
 }
 
@@ -40,7 +42,7 @@ void sub_00000001413E84F0(Record_1413E84F0* pRecord)
 {
     pRecord->nFlags = 0;
     ClearItems_1413E84F0(pRecord);
-    pRecord->nValue = 0;
+    memset(&pRecord->nValue, 0, sizeof(pRecord->nValue));
     pRecord->pText[0] = '\0';
     pRecord->nTextLength = 0;
 }
