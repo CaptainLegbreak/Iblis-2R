@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 14:20:34",
+  "released": "2026-12-14 14:28:16",
+  "reason": "option-bit read: original uses movzx/shr al,2/test al,1, every source form tried folds to test byte; flow matches otherwise (see NOTES.md)",
+  "compiles": 18,
+  "distance": 1010,
+  "last_problem": "sub_0000000140081900: ours is 127 bytes, the original is 143",
+  "best": true
+ }
+]
