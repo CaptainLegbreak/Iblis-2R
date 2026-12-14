@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 07:13:48",
+  "released": "2026-12-14 07:18:14",
+  "reason": "load-factor rehash family: callee's this folded by LTCG (not in ltcg_dropped_args.json), cannot be expressed",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_00000001413ADC40: ours is 129 bytes, the original is 128",
+  "best": true
+ }
+]
