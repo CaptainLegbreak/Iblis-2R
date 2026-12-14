@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B3CC50",
+ "target": "sub_0000000140B3CC50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Key_140B3CC50::operator==, Map_140B3CC50::Find"
+ ],
+ "functions_verified": [
+  "0x0000000140B3CC50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4c8b4141d206936579a6918b4f9c1a04eed773484c0fff3f179201fdaee6b0b7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:17:52",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
