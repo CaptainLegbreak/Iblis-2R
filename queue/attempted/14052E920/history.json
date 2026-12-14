@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 15:34:09",
+  "released": "2026-12-14 15:37:15",
+  "reason": "slot read twice in the original; ours CSEs it (see NOTES)",
+  "compiles": 4,
+  "distance": 1008,
+  "last_problem": "sub_000000014052E920: ours is 128 bytes, the original is 136",
+  "best": true
+ }
+]
