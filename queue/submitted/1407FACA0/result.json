@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407FACA0",
+ "target": "sub_00000001407FACA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mask2_1407FACA0::Mask2_1407FACA0, LessThan_1407FACA0, GreaterThan_1407FACA0, Any_1407FACA0"
+ ],
+ "functions_verified": [
+  "0x00000001407FACA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ba14f2a687743459296a7bb8613767102e675368758a1204a41e919b91ecd085",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:43:24",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
