@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014006B760",
+ "target": "sub_000000014006B760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Base_14006B760::~Base_14006B760, Metadata_14006B760::~Metadata_14006B760, Message_14006B760::~Message_14006B760, ??_GMessage_14006B760@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014006B760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2edd65038213c70e3dff0eaaa4ebb966ffbff285e7cb6f8ac21964a642bb66c1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 02:10:07",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": []
+}
