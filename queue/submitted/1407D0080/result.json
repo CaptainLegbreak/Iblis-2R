@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407D0080",
+ "target": "sub_00000001407D0080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lerp_1407D0080"
+ ],
+ "functions_verified": [
+  "0x00000001407D0080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "49c78d5077edebfddf5a42c8f2429095a6ffa3ea45b060ddb970c7336ec5481b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 02:25:57",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 7,
+ "history": []
+}
