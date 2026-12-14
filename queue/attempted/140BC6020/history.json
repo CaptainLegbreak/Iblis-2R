@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 14:50:28",
+  "released": "2026-12-14 14:57:46",
+  "reason": "strnicmp shape; add -0x41 vs sub and pointer register swap not reproduced (see NOTES)",
+  "compiles": 14,
+  "distance": 54,
+  "last_problem": "sub_0000000140BC6020: 54 byte(s) differ, first at +0xf: ours fa 48 8b d9 4d 85 c0 74 / original da 48 8b f9 4d 85 c0 74",
+  "best": true
+ }
+]
