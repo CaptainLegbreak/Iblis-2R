@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F549C0",
+ "target": "sub_0000000140F549C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reallocate_140F549C0"
+ ],
+ "functions_verified": [
+  "0x0000000140F549C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "777389e1257dcd4d4d5b1d0d1707cd5338ec14c24ad5efc5db671ba35de2d7b5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 22:28:37",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": []
+}
