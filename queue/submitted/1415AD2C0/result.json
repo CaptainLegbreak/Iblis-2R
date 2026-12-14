@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415AD2C0",
+ "target": "sub_00000001415AD2C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_1415AD2C0, Buffer_1415AD2C0::~Buffer_1415AD2C0, Handle_1415AD2C0::~Handle_1415AD2C0, Object_1415AD2C0::MemberHolder::~MemberHolder, Object_1415AD2C0::~Object_1415AD2C0, ??_GObject_1415AD2C0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001415AD2C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "35ede60fd50d1c72e5de78835d24cf7fd660bf6c2d57b44cc402f2b89ca961f9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:15:54",
+ "contributor": "claude",
+ "chat": "2r-l2k7",
+ "attempts": 1,
+ "history": []
+}
