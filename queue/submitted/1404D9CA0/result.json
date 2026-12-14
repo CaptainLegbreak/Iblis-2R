@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404D9CA0",
+ "target": "Writer_00000001404D9CA0::Store",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404D9CA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "10f5ccbb565980074c8a6c6424a722c798e3b87071f6e2daf25c532ee3f87265",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:35:08",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:38:02",
+   "released": "2026-12-13 06:41:00",
+   "reason": "not attempted: matching paused by the user; free for the next chat",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001404D9CA0: ours ends after 3 bytes, but the original continues (next byte 20)"
+  }
+ ]
+}
