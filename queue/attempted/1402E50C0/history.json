@@ -9,5 +9,15 @@
   "distance": 2489,
   "last_problem": "DATATBLS_LoadOverlayTxt: ours is 3 bytes, the original is 1492",
   "best": true
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 16:29:08",
+  "released": "2026-12-14 16:30:43",
+  "reason": "large data-table loader: needs the D2R x64 sgtDataTables layout first (no DATATBLS loader matched yet); draft does not compile",
+  "compiles": 1,
+  "distance": 2489,
+  "last_problem": "DATATBLS_LoadOverlayTxt: ours is 3 bytes, the original is 1492"
  }
 ]
