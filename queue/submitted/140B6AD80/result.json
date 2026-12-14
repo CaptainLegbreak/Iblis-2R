@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B6AD80",
+ "target": "sub_0000000140B6AD80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindChar_0000000140B6AD80"
+ ],
+ "functions_verified": [
+  "0x0000000140B6AD80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "87d278870c7ada06cf15ffbd8e3971ca9e72a9f2e9da8fe5934a423e663bf458",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 15:47:30",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
