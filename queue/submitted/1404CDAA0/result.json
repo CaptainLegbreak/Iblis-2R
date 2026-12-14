@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404CDAA0",
+ "target": "sub_00000001404CDAA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, FreeArray_1404CDAA0"
+ ],
+ "functions_verified": [
+  "0x00000001404CDAA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "37894591d07cacaddca96263d3da0d3947f23f6c28151445837c0486e4637c69",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:37:50",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
