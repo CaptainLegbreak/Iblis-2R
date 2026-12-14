@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CE2E60",
+ "target": "sub_0000000140CE2E60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetStored_140CE2E60, DestroyTagged_140CE2E60, FreeBuffer"
+ ],
+ "functions_verified": [
+  "0x0000000140CE2E60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "75273cfa56c0193c5d6fea4930c31434d61acc48b33189a086a3bb4c5daf05c3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 20:13:37",
+ "contributor": "claude",
+ "chat": "2r-l4q7",
+ "attempts": 1,
+ "history": []
+}
