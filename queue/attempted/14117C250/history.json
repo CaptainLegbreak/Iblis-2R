@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 12:20:47",
+  "released": "2026-12-14 12:24:22",
+  "reason": "LTCG custom register use: the original keeps this in r11 across calls to the protobuf varint writers 140A6B9B0/140A6BAE0",
+  "compiles": 3,
+  "distance": 1018,
+  "last_problem": "sub_000000014117C250: ours is 159 bytes, the original is 141",
+  "best": true
+ }
+]
