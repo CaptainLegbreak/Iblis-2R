@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 11:56:04",
+  "released": "2026-12-14 11:59:49",
+  "reason": "LTCG late inlining: end() recomputed after the find loop",
+  "compiles": 4,
+  "distance": 1005,
+  "last_problem": "sub_00000001402A15D0: ours is 128 bytes, the original is 133",
+  "best": true
+ }
+]
