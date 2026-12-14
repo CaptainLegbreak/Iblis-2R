@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141435CD0",
+ "target": "sub_0000000141435CD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TrailBytes_141435CD0"
+ ],
+ "functions_verified": [
+  "0x0000000141435CD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b5f4351938c06b609394aed01809acc128acc9f23faf5a7da32af2fa1d074f30",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 15:07:08",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
