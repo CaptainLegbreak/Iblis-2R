@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l10k",
+  "contributor": "claude",
+  "claimed": "2026-12-13 19:52:29",
+  "released": "2026-12-14 00:14:55",
+  "reason": "static Buffer{pData,nSize,nCapacity} accessor: original keeps the ctor's 3 zero stores in the guard; MSVC per-unit folds them (mem-init, body, volatile casts, out-of-class ctor with a call, nonzero init all fold). Likely LTCG-inlined ctor. 23 bytes short",
+  "compiles": 5,
+  "distance": 1018,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (50 bytes)): sub_00000001413296D0: ours is 94 bytes, the original is 112",
+  "best": true
+ }
+]
