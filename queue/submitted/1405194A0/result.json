@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405194A0",
+ "target": "sub_00000001405194A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocBlock"
+ ],
+ "functions_verified": [
+  "0x00000001405194A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0760aef0152f2ef979081a08413014ab481c00b5d08fe1bb9590d75dd06baddb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 05:51:28",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
