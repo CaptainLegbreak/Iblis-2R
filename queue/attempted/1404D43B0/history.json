@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 14:38:36",
+  "released": "2026-12-14 14:43:33",
+  "reason": "function continues past its listed 143 bytes under a chained unwind entry (0x1404D443F-0x1404D4500); match.py compares only the root, so it cannot be matched until the tool merges chained continuations",
+  "compiles": 3,
+  "distance": 1151,
+  "last_problem": "sub_00000001404D43B0: ours is 294 bytes, the original is 143",
+  "best": true
+ }
+]
