@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 16:20:14",
+  "released": "2026-12-14 16:27:10",
+  "reason": "register choice only (push rbx vs home-save rbx + push rdi, xmm1 vs xmm0); out-pointer form found",
+  "compiles": 9,
+  "distance": 1006,
+  "last_problem": "sub_0000000140F7C4C0: ours is 146 bytes, the original is 137",
+  "best": true
+ }
+]
