@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 08:10:45",
+  "released": "2026-12-14 08:15:42",
+  "reason": "string-keyed hash map operator[]; all but 3 bytes match. The lookup 0x140086090 never reads rcx and LTCG left the bucket mask there (and rax,rcx). Passing the mask as a dummy first argument makes MSVC copy it (mov rdx,rcx; and rdx,rax). Needs rcx-dropped-argument support in ltcg handling",
+  "compiles": 16,
+  "distance": 1001,
+  "last_problem": "sub_0000000140085D60: ours is 203 bytes, the original is 200",
+  "best": true
+ }
+]
