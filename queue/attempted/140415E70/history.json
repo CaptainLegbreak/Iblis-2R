@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ij91",
+  "contributor": "Codex",
+  "claimed": "2026-12-14 18:03:02",
+  "released": "2026-12-14 18:04:07",
+  "reason": "Tried signed and unsigned flag promotion and explicit branching. The unsigned mask aligned, but the compiler emitted an extra game-pointer reload before the second call.",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "UpdateQuest: ours is 157 bytes, the original is 153",
+  "best": true
+ }
+]
