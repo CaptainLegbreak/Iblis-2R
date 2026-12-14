@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 14:43:44",
+  "released": "2026-12-14 14:49:08",
+  "reason": "prologue saves rbx in the 4th home slot with the stack cookie; every source form gives push rbx/push rdi",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_0000000140817CF0: ours is 133 bytes, the original is 143",
+  "best": true
+ }
+]
