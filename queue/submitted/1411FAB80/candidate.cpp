@@ -41,7 +41,7 @@ struct Owned
 {
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
 };
-extern const char g_00000001417DB660[];   // 0x00000001417DB660
+extern void* g_00000001417DB660[];   // 0x00000001417DB660
 extern Object* g_0000000141E0FDE8;   // 0x0000000141E0FDE8
 // iblis: differs the default instance of this message, compared with the object being destroyed
 
