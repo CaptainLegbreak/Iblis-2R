@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 09:06:11",
+  "released": "2026-12-14 09:08:22",
+  "reason": "discarded GetUnlocked result lives in the caller's home slots (rsp+0x30)",
+  "compiles": 7,
+  "distance": 0,
+  "last_problem": "Object_140A35CB0::Destroy: 3 byte(s) differ, first at +0x5: ours 30 48 83 79 40 00 48 8d / original 20 48 83 79 40 00 48 8d",
+  "best": true
+ }
+]
