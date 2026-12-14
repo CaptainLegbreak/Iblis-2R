@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7qx",
+  "contributor": "claude",
+  "claimed": "2026-12-14 00:16:31",
+  "released": "2026-12-14 05:16:57",
+  "reason": "known alloc-null immediate case: MSVC hoists mov dword [rax+0x30],1 above the vtable store; tried byte members at 0x28 and 0x30 (immediate as bytes 1,0,0,0); rest matches",
+  "compiles": 3,
+  "distance": 25,
+  "last_problem": "sub_00000001412BADD0: 25 byte(s) differ, first at +0x47: ours c7 40 30 01 00 00 00 48 / original 48 89 08 33 c9 48 89 48",
+  "best": true
+ }
+]
