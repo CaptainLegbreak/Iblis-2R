@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 07:22:41",
+  "released": "2026-12-14 07:27:16",
+  "reason": "entry type kept in r11 across the call to sub_1404C3AB0 (LTCG inter-procedural register use); not expressible",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_00000001402DE5A0: ours is 126 bytes, the original is 129",
+  "best": true
+ }
+]
