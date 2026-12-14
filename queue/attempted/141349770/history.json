@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 12:34:05",
+  "released": "2026-12-14 12:36:34",
+  "reason": "home-slot family: rbx/rsi saved at [rsp+0x38]/[rsp+0x40] in the original vs [rsp+0x30]/[rsp+0x38]; 4 bytes, rest equal",
+  "compiles": 8,
+  "distance": 4,
+  "last_problem": "sub_0000000141349770: 4 byte(s) differ, first at +0x14: ours 30 48 8b 59 28 48 85 db / original 38 48 8b 59 28 48 85 db",
+  "best": true
+ }
+]
