@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 08:54:49",
+  "released": "2026-12-14 09:05:43",
+  "reason": "conditional intrusive-ref temp (cleanup flag in sil): everything matches except the frame, 0x30 in the original against our 0x20 (8 bytes of offsets); by-value/const-ref helper, copy-from-member, extra locals and a wider ref did not grow it",
+  "compiles": 10,
+  "distance": 8,
+  "last_problem": "sub_0000000140953B10: 8 byte(s) differ, first at +0x14: ours 20 33 f6 49 8b f8 89 74 / original 30 33 f6 49 8b f8 89 74",
+  "best": true
+ }
+]
