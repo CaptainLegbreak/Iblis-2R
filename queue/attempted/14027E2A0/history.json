@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 08:10:45",
+  "released": "2026-12-14 08:18:28",
+  "reason": "object retire: same instructions, only the order differs: the original stores type 6 and id -1 before loading the shared pointer at +0xA0; MSVC hoists our load above the stores (tried a smart-pointer member, volatile fields, a this-copy, _InterlockedDecrement)",
+  "compiles": 10,
+  "distance": 18,
+  "last_problem": "sub_000000014027E2A0: 18 byte(s) differ, first at +0x5a: ours 48 8b 8f a0 00 00 00 c7 / original c7 07 06 00 00 00 c7 47",
+  "best": true
+ }
+]
