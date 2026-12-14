@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 13:20:28",
+  "released": "2026-12-14 13:23:52",
+  "reason": "register allocation only: the kind-weight pair lands in edx/ecx and count in eax, original uses edx/r8d with count in ecx. Control flow (bit-mask test 0x2F, kind-4 test, zero default) matches. Tried switch forms, struct return, operator overloads, helper with weight args, unsigned types.",
+  "compiles": 1,
+  "distance": 1008,
+  "last_problem": "sub_0000000140937680: ours is 134 bytes, the original is 142",
+  "best": true
+ }
+]
