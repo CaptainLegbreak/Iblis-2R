@@ -1,0 +1,70 @@
+struct Table_140250F10
+{
+    char _unk0x00[0xB8];
+};
+
+struct Entry_140250F10
+{
+    int n00;
+    int nValue;                     // 0x04
+};
+
+enum Mode_140250F10_Kind
+{
+    MODE_140250F10_0 = 0,
+    MODE_140250F10_1 = 1,
+};
+
+struct Mode_140250F10
+{
+    Mode_140250F10_Kind nMode;      // 0x00
+};
+
+struct Owner_140250F10
+{
+    char _unk0x00[0x1C];
+    int nFlags;                     // 0x1C
+    char _unk0x20[0x10];
+    Table_140250F10 tPrimary;       // 0x30
+    Table_140250F10 tSecondary;     // 0xE8
+};
+
+struct Info_140250F10
+{
+    char _unk0x00[5];
+    unsigned char nFlags;           // 0x05
+    char _unk0x06[0x0E];
+    unsigned char nShift;           // 0x14
+    char _unk0x15[0x13];
+    int nMinimum;                   // 0x28
+};
+
+Entry_140250F10* sub_0000000140250C10(Table_140250F10* pTable, int nKey);   // 0x0000000140250C10
+
+static inline bool IsActive(const Mode_140250F10* pMode)
+{
+    switch (pMode->nMode)
+    {
+    case MODE_140250F10_0:
+        return true;
+    case MODE_140250F10_1:
+        return true;
+    }
+    return false;
+}
+
+// 0x0000000140250F10
+int sub_0000000140250F10(Owner_140250F10* pOwner, int nKey, Info_140250F10* pInfo)
+{
+    Entry_140250F10* pEntry = sub_0000000140250C10(pOwner->nFlags < 0 ? &pOwner->tSecondary : &pOwner->tPrimary, nKey);
+    if (!pEntry)
+        return 0;
+    int nValue = pEntry->nValue;
+    if (pInfo && (pInfo->nFlags & 2) && pOwner->nFlags < 0)
+    {
+        Mode_140250F10* pMode = *(Mode_140250F10**)((char*)pOwner + 0xE0);
+        if (pMode && IsActive(pMode) && nValue < pInfo->nMinimum)
+            nValue = pInfo->nMinimum << pInfo->nShift;
+    }
+    return nValue;
+}
