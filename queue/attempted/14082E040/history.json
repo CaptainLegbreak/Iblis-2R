@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 15:12:25",
+  "released": "2026-12-14 15:23:36",
+  "reason": "store scheduling of the cleared small buffer (see NOTES)",
+  "compiles": 14,
+  "distance": null,
+  "last_problem": "sub_000000014082E040+0x12: sub_000000014083A420 is marked 0x14083a420 but the original uses 0x14082e05e"
+ }
+]
