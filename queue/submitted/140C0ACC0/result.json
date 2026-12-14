@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C0ACC0",
+ "target": "sub_0000000140C0ACC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Engaged_0000000140C0ACC0::~Engaged_0000000140C0ACC0, Value_0000000140C0ACC0::~Value_0000000140C0ACC0, ??_GValue_0000000140C0ACC0@@QEAAPEAXI@Z, Entry_0000000140C0ACC0::~Entry_0000000140C0ACC0, ??_GEntry_0000000140C0ACC0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140C0ACC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a74516be8b9b110a8b6b3b68866724fbf0f08cabe1484269ea8f23c1a6b29550",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 12:57:29",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
