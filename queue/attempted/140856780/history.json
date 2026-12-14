@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 13:13:33",
+  "released": "2026-12-14 13:18:52",
+  "reason": "scheduling only: the original stores the vtable before the capacity compare (cmp after mov esi,edx); our build hoists the compare to the top, shifting 13 bytes. Same shape as 0x1406DC570, which matched with the buffer at 0x10. Tried a member buffer with its own dtor, int flags, a member-function form.",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_0000000140856780+0xe: g_00000001417598E0 is marked 0x1417598e0 but the original uses 0x178a9dc1b"
+ }
+]
