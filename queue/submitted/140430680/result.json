@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140430680",
+ "target": "sub_0000000140430680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetUnitX_140430680, GetUnitY_140430680, SpawnArgs_140430680::SpawnArgs_140430680"
+ ],
+ "functions_verified": [
+  "0x0000000140430680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0c490bb66d68a90703ebf958e0283a6dc8440429b1b9f5d08880a75ba2f0f321",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:24:40",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
