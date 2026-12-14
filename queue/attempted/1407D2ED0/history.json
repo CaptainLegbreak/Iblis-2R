@@ -9,5 +9,16 @@
   "distance": 1087,
   "last_problem": "sub_00000001407D2ED0: ours is 3 bytes, the original is 90",
   "best": true
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 16:31:12",
+  "released": "2026-12-14 16:38:25",
+  "reason": "store scheduling: float store at +0x30 moves next to the qword zero; all else equal",
+  "compiles": 8,
+  "distance": 33,
+  "last_problem": "sub_00000001407D2ED0: 33 byte(s) differ, first at +0x28: ours 30 c7 40 30 00 00 80 3f / original 10 48 89 48 30 89 48 38",
+  "best": true
  }
 ]
