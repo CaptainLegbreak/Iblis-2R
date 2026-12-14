@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141547364",
+ "target": "sub_0000000141547364",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141547364"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8269bfcc90754d12e307f778abeaa5c99b128835a112f398daa7baa235ad73bb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:00:16",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:52:06",
+   "released": "2026-12-12 06:54:23",
+   "reason": "Microsoft C/C++ runtime library code (0x141540000-0x1415AFFFF range), not game source; same as the 2r-8hy5 precedent",
+   "compiles": 1,
+   "distance": 1029,
+   "last_problem": "sub_0000000141547364: ours is 3 bytes, the original is 32",
+   "best": true
+  },
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:03:56",
+   "released": "2026-12-13 07:04:19",
+   "reason": "Microsoft C/C++ runtime library code (0x141540000-0x1415AFFFF range; throws via _CxxThrowException / calls _log_special_common), not game source and not a target per AGENTS.md",
+   "compiles": 1,
+   "distance": 1029,
+   "last_problem": "sub_0000000141547364: ours is 3 bytes, the original is 32"
+  }
+ ]
+}
