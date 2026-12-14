@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 06:59:25",
+  "released": "2026-12-14 07:02:31",
+  "reason": "LTCG dropped this argument to sub_140374940 (rcx left unset)",
+  "compiles": 3,
+  "distance": 1007,
+  "last_problem": "sub_00000001403748C0: ours is 135 bytes, the original is 128",
+  "best": true
+ }
+]
