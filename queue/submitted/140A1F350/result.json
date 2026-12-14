@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A1F350",
+ "target": "sub_0000000140A1F350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_140A1F350::Lock_140A1F350, Lock_140A1F350::~Lock_140A1F350"
+ ],
+ "functions_verified": [
+  "0x0000000140A1F350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a9d65b29e8ef62c7e605037c7f84e30fe53d3d30797a325e631878943116e8f4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 05:26:15",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
