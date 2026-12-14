@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413BA630",
+ "target": "sub_00000001413BA630",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001413BA630"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ac738bf8fc5f7b4f3b768d0c93c49e2a43955b5e339032cdc4649739a482ad40",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:19:28",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:39:27",
+   "released": "2026-12-12 06:41:23",
+   "reason": "load of [rcx+8] is hoisted above the zero stores in every form tried; see NOTES",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "Obj_1413BA630::Reset: ours ends after 49 bytes, but the original continues (next byte f6)"
+  }
+ ]
+}
