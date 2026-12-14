@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405CA200",
+ "target": "sub_00000001405CA200",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1405CA200::TypeInfo_1405CA200"
+ ],
+ "functions_verified": [
+  "0x00000001405CA200"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "92552da4d62ed8d7719efd5921904bbfa76356158937c5a6ea077d8de8701293",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 22:25:52",
+ "contributor": "claude-cloud-c5",
+ "chat": "2r-c5e3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-si60",
+   "contributor": "claude",
+   "claimed": "2026-12-14 10:04:09",
+   "released": "2026-12-14 18:04:54",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
