@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A16A00",
+ "target": "Owner_0000000140A16A00::GetItems",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A16A00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6f60274472b74c6310269f0401571af3a51c4b23a3c7dd47217f877b3f4630fb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 06:05:07",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": []
+}
