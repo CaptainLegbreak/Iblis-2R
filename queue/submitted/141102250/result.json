@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141102250",
+ "target": "sub_0000000141102250",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Captures_141102250::Captures_141102250, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000141102250"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7b97710d9cdd7234a8cdec33ce1cb075b2464508554e3e46edf163b7f6d8b36b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:09:37",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-13 00:05:56",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
