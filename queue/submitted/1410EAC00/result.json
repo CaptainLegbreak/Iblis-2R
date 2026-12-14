@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410EAC00",
+ "target": "sub_00000001410EAC00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Holder_1410EAC00::Holder_1410EAC00, Holder_1410EAC00::~Holder_1410EAC00"
+ ],
+ "functions_verified": [
+  "0x00000001410EAC00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1194149e5689207bf3d2f305559d9c3735b25d8ac4dfbf5d199daa1f7b12d918",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:31:05",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
