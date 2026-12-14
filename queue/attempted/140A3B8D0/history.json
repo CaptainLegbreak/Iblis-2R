@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7qx",
+  "contributor": "claude",
+  "claimed": "2026-12-14 15:14:48",
+  "released": "2026-12-14 20:15:59",
+  "reason": "same body as 0x140A213C0: bucket iterator jump threading differs (21 bytes)",
+  "compiles": 1,
+  "distance": 22,
+  "last_problem": "sub_0000000140A3B8D0: 22 byte(s) differ, first at +0x2a: ours 5b 0f 1f 44 00 00 4c 8b / original 16 0f 1f 44 00 00 4c 8b",
+  "best": true
+ }
+]
