@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014006BE20",
+ "target": "sub_000000014006BE20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_14006BE20::IsInline, String_14006BE20::GetLength, String_14006BE20::GetData"
+ ],
+ "functions_verified": [
+  "0x000000014006BE20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4ce7a544b5408a7ef343a7f9166dd390d4b7bdcd377c5daf79ed9168f1114d7b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:42:31",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 2,
+ "history": []
+}
