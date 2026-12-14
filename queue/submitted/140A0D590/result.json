@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A0D590",
+ "target": "sub_0000000140A0D590",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_DivFix_140A0D590"
+ ],
+ "functions_verified": [
+  "0x0000000140A0D590"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6fbd18f8bc71ef6833cc27350de1f1ea4ea57a0350976dc92ad4e5e1379c1217",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:13:36",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": []
+}
