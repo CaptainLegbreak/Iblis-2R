@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 18:20:36",
+  "released": "2026-12-14 18:24:45",
+  "reason": "home-slot order: rbx/rsi/r14 saved one slot higher than ours; body otherwise byte-exact",
+  "compiles": 20,
+  "distance": 6,
+  "last_problem": "sub_0000000141247140: 6 byte(s) differ, first at +0x4: ours 18 57 48 83 ec 20 8b 51 / original 20 57 48 83 ec 20 8b 51",
+  "best": true
+ }
+]
