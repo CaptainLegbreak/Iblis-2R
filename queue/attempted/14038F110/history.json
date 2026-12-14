@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 18:30:25",
+  "released": "2026-12-14 18:33:14",
+  "reason": "SIB base/index order in the switch-indexed mode read; rest byte-exact",
+  "compiles": 3,
+  "distance": 3,
+  "last_problem": "sub_000000014038F110: 3 byte(s) differ, first at +0x69: ours 10 e9 00 00 00 00 b8 50 / original 02 e9 a1 01 ef ff b8 50",
+  "best": true
+ }
+]
