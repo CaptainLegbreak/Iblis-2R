@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 07:05:16",
+  "released": "2026-12-14 07:06:21",
+  "reason": "deleting dtor: logic and null check match (member Buffer dtor + inline operator delete); off by rbx/rsi shrink-wrapping and the order of the default-allocator stores",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "sub_0000000140B293B0: ours is 129 bytes, the original is 128",
+  "best": true
+ }
+]
