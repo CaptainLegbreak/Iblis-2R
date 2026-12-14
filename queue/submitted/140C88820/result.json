@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C88820",
+ "target": "sub_0000000140C88820",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Pending_0000000140C88820::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000140C88820"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f6cc982d2ff24a6dbcdedba887c6f14f619fd9b8984f45a9ee626427864df35a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:17:00",
+ "contributor": "claude",
+ "chat": "2r-l9k4",
+ "attempts": 1,
+ "history": []
+}
