@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 09:43:32",
+  "released": "2026-12-14 09:50:11",
+  "reason": "handle move with nesting depth (sibling of 0x140087940): logic matches; the original keeps the released handle in rbx as a phi of 0 and the id (mov ebx,esi before the release), ours gives the id rbx and passes 0 directly (148 vs 150 B after 8 shapes)",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "Table_140087610::sub_0000000140087610: ours is 148 bytes, the original is 150",
+  "best": true
+ }
+]
