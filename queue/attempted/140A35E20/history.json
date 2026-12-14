@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 07:05:16",
+  "released": "2026-12-14 07:07:24",
+  "reason": "7 bytes: callee-saved permutation (original keeps the submitter in rdi and saves an unused rbx); logic and the Wait literal match",
+  "compiles": 4,
+  "distance": 7,
+  "last_problem": "sub_0000000140A35E20: 7 byte(s) differ, first at +0x16: ours d9 49 8b f0 48 83 c1 28 / original f9 49 8b f0 48 83 c1 28",
+  "best": true
+ }
+]
