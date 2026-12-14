@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 12:28:03",
+  "released": "2026-12-14 12:33:42",
+  "reason": "count increment: original loads the 1.0 constant into a register and keeps the store on both paths; every C form tried folds the constant into addsd and drops the store",
+  "compiles": 15,
+  "distance": null,
+  "last_problem": "sub_000000014131FEE0: ours ends after 137 bytes, but the original continues (next byte 11)"
+ }
+]
