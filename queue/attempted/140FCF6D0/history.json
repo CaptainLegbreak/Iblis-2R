@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 09:21:45",
+  "released": "2026-12-14 09:26:53",
+  "reason": "SIMD vertex pack: stream structs copied by value and strides read as qword>>32 in the original; ours reads dwords and shrink-wraps rbx (179 vs 200 B)",
+  "compiles": 6,
+  "distance": 1017,
+  "last_problem": "sub_0000000140FCF6D0: ours is 179 bytes, the original is 200",
+  "best": true
+ }
+]
