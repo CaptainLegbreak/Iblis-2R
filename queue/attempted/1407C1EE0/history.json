@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 19:10:01",
+  "released": "2026-12-14 19:11:42",
+  "reason": "one register left: vtable load before the write call uses r9, the original rax (as 140326880)",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_00000001407C1EE0: ours is 151 bytes, the original is 150",
+  "best": true
+ }
+]
