@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 12:09:39",
+  "released": "2026-12-14 12:14:49",
+  "reason": "ctor with one pushed entry: all but one store match; the dword store at offset 0 schedules before the lea of the inline buffer in ours and after it in the original",
+  "compiles": 9,
+  "distance": 6,
+  "last_problem": "sub_0000000140F69800: 6 byte(s) differ, first at +0x11: ours 89 01 48 8d 79 78 48 89 / original 48 8d 79 78 89 01 48 89",
+  "best": true
+ }
+]
