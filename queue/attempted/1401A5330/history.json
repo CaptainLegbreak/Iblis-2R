@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 17:37:26",
+  "released": "2026-12-14 17:41:07",
+  "reason": "one register: allocator vtable loaded into r8 instead of rax",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_00000001401A5330: ours is 140 bytes, the original is 139",
+  "best": true
+ }
+]
