@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 15:25:42",
+  "released": "2026-12-14 15:30:37",
+  "reason": "register allocation of the previous-link variable (see NOTES)",
+  "compiles": 25,
+  "distance": 1001,
+  "last_problem": "Map_1413722F0::FindBefore: ours is 137 bytes, the original is 135",
+  "best": true
+ }
+]
