@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 14:08:30",
+  "released": "2026-12-14 14:14:14",
+  "reason": "one instruction scheduled differently (mov rax,rdi between the two body stores); everything else matches (see NOTES.md)",
+  "compiles": 14,
+  "distance": 6,
+  "last_problem": "sub_0000000141293830: 6 byte(s) differ, first at +0x6b: ours 8b c7 48 89 5f 10 48 89 / original 89 5f 10 48 8b c7 48 89",
+  "best": true
+ }
+]
