@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 13:46:33",
+  "released": "2026-12-14 13:52:23",
+  "reason": "constructor through a three-level hierarchy with two vptrs (5 vtables); plain stores get merged/hoisted (8+0xC and 0x2C+0x30 become qword stores, the 1 hoisted to the top). Needs the real class chain with virtuals, or the store-merge cause found",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "sub_0000000140EDE820: ours ends after 137 bytes, but the original continues (next byte d0)"
+ }
+]
