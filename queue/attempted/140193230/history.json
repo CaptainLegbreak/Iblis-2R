@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 07:21:41",
+  "released": "2026-12-14 07:28:17",
+  "reason": "null-check knowledge: iterator advance null test kept in original",
+  "compiles": 10,
+  "distance": null,
+  "last_problem": "sub_0000000140193230: ours ends after 120 bytes, but the original continues (next byte ff)"
+ }
+]
