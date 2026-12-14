@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l2k7",
+  "contributor": "claude",
+  "claimed": "2026-12-14 15:11:01",
+  "released": "2026-12-14 15:13:55",
+  "reason": "Item class name by table range (weapon/armor/misc). Logic right; best tries 114-134 B vs 135. Original recomputes record ptr per check and does not jump-thread weapon-fail into armor range; looks like LTCG cross-module inlining of IsWeapon/IsArmor/IsMisc(pRecord) helpers. Tried plain if-chain, inline helpers, nullable getter, ternary chain.",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_000000014051C4A0+0xb: g_0000000141E14C70 is marked 0x141e14c70 but the original uses 0x1892427f7"
+ }
+]
