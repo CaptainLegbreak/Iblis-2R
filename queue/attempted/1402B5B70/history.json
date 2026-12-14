@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 18:29:45",
+  "released": "2026-12-14 18:32:19",
+  "reason": "instruction scheduling around the DATATBLS slot load",
+  "compiles": 8,
+  "distance": 1007,
+  "last_problem": "sub_00000001402B5B70: ours is 151 bytes, the original is 144",
+  "best": true
+ }
+]
