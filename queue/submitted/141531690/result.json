@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141531690",
+ "target": "Builder_141531690::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_141531690::Data, String_141531690::Append"
+ ],
+ "functions_verified": [
+  "0x0000000141531690"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "128812846300e0ccdc02062b0b1551ce4e59aba29e28daa42f89cd4457322e8a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 12:49:30",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
