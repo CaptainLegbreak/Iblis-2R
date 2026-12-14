@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140666FD0",
+ "target": "Object_0000000140666FD0::~Object_0000000140666FD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Children_0000000140666FD0::~Children_0000000140666FD0, Items_0000000140666FD0::~Items_0000000140666FD0"
+ ],
+ "functions_verified": [
+  "0x0000000140666FD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "032a147cfbed80bc2aa86a557bef4f7c918b3b6ae7cb7a2f4072a351c910d381",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:24:43",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
