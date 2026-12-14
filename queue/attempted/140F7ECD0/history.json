@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 07:45:58",
+  "released": "2026-12-14 07:51:59",
+  "reason": "our build saves an unused rdi (mov [rsp+0x10],rbx; push rdi) once the ready check guards the two by-value calls; out-param, member, temp scope, struct ctor and condition forms tried",
+  "compiles": 29,
+  "distance": 1007,
+  "last_problem": "sub_0000000140F7ECD0: ours is 138 bytes, the original is 129",
+  "best": true
+ }
+]
