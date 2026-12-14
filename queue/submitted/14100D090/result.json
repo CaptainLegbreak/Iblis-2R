@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014100D090",
+ "target": "Quat_14100D090::Inverse",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014100D090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ff7c4aa6cbb4483e89154e1757b9adc22b1478d1330a84420ef85c9aa26f0def",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:48:03",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
