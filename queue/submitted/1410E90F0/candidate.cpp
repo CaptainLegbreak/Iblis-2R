@@ -1,0 +1,57 @@
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
+extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+
+// The inlined operator delete: installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_0000000141F2E780)
+    {
+        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
+        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+    }
+    return g_0000000141F2E780;
+}
+
+extern const char g_00000001417BD458[];   // 0x00000001417BD458
+extern const char g_00000001417BFE40[];   // 0x00000001417BFE40
+
+struct Array_1410F41A0;
+struct Array_1410F4430;
+void sub_00000001410F41A0(Array_1410F41A0* pArray);   // 0x00000001410F41A0
+void sub_00000001410F4430(Array_1410F4430* pArray);   // 0x00000001410F4430
+void sub_00000001410EA7D0(void* pMember);   // 0x00000001410EA7D0
+
+struct Object_1410E90F0
+{
+    const void* volatile pVtbl;             // 0x00; volatile stands in for the compiler-written derived then base vptr stores
+    char unk0x08[8];
+    char aArray[0x18];                      // 0x10
+    char aMember[1];                        // 0x28
+};
+
+// Scalar deleting destructor: destroys the member at 0x28, then the base's array at 0x10, and frees the object when bit 0 of the flags is set.
+// 0x00000001410E90F0
+Object_1410E90F0* sub_00000001410E90F0(Object_1410E90F0* pObject, unsigned int nFlags)
+{
+    pObject->pVtbl = g_00000001417BD458;
+    sub_00000001410EA7D0(pObject->aMember);
+    pObject->pVtbl = g_00000001417BFE40;
+    sub_00000001410F41A0((Array_1410F41A0*)pObject->aArray);
+    sub_00000001410F4430((Array_1410F4430*)pObject->aArray);
+    if (nFlags & 1)
+        GetAllocator()->Free(pObject);
+    return pObject;
+}
