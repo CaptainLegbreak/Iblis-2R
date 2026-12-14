@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 16:00:51",
+  "released": "2026-12-14 16:05:27",
+  "reason": "LTCG interprocedural register use: packed point kept in r11 across the call to 0x1400A3BB0",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_000000014021E5B0: ours is 144 bytes, the original is 137",
+  "best": true
+ }
+]
