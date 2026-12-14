@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 13:59:51",
+  "released": "2026-12-14 14:04:17",
+  "reason": "protobuf New(): original zeroes the fields after the init call with immediate stores (mov qword [rbx+X],0) and the metadata store after the vtable lea via rbx; ours CSEs a zero register (xor eax,eax) and stores metadata via rax first. Same immediate-vs-register issue as 0x141170B30; tried field orders, memset ranges, the null-check-free new form",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_00000001411B1C10: ours is 132 bytes, the original is 142",
+  "best": true
+ }
+]
