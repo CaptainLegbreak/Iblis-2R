@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l10k",
+  "contributor": "claude",
+  "claimed": "2026-12-14 05:14:05",
+  "released": "2026-12-14 10:14:37",
+  "reason": "1 byte: memset size; original lea r8d,[rbx*4]; add r8d,0x40 (32-bit, separate). n*4+0x40ull gives add r8,0x40 (64-bit); every 32-bit form folds into one lea. All else matches",
+  "compiles": 16,
+  "distance": 1,
+  "last_problem": "sub_0000000140E351A0: 1 byte(s) differ, first at +0x2b: ours 49 83 c0 40 e8 00 00 00 / original 41 83 c0 40 e8 6c c0 73",
+  "best": true
+ }
+]
