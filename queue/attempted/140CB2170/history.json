@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 09:05:56",
+  "released": "2026-12-14 09:09:40",
+  "reason": "event handler: 10 bytes are an rbx/rdi swap between panel and event; inline pair-test helper, member function, operand order and a self alias did not move it",
+  "compiles": 8,
+  "distance": 10,
+  "last_problem": "sub_0000000140CB2170: 10 byte(s) differ, first at +0xc: ours da 48 8b f9 48 ba 86 1f / original fa 48 8b d9 48 ba 86 1f",
+  "best": true
+ }
+]
