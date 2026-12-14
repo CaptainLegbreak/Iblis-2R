@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014091F920",
+ "target": "Array_14091F920::~Array_14091F920",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OwnerA_14091F920::~OwnerA_14091F920, OwnerB_14091F920::~OwnerB_14091F920, Element_14091F920::~Element_14091F920, ??_GElement_14091F920@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014091F920"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9227d3a58a9ddf59d833b3bea61d870f087b05ac43397319fb0b65780c4f5832",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 05:17:18",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
