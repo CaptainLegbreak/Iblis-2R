@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 10:35:14",
+  "released": "2026-12-14 10:41:33",
+  "reason": "vector and its abs per lane: the original keeps the lanes in xmm2-5 across the static fabs helper and has a GS cookie; ours saves xmm6/xmm7 and has no cookie; 6 variants incl. static noinline callee",
+  "compiles": 7,
+  "distance": 1017,
+  "last_problem": "sub_0000000140F48C20: ours is 123 bytes, the original is 140",
+  "best": true
+ }
+]
