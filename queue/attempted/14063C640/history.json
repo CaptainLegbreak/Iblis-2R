@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 00:12:55",
+  "released": "2026-12-14 00:17:33",
+  "reason": "loop induction variable choice differs; field logic matches, see NOTES.md",
+  "compiles": 10,
+  "distance": 102,
+  "last_problem": "sub_000000014063C640: 102 byte(s) differ, first at +0x4: ours 6c 48 8d 42 28 49 2b d1 / original 6b 4d 8b d1 48 8d 4a 28",
+  "best": true
+ }
+]
