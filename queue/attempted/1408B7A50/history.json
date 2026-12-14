@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 00:45:02",
+  "released": "2026-12-14 00:48:52",
+  "reason": "two independent instructions swapped at +0x50 (store last vs lea for end); see NOTES.md",
+  "compiles": 3,
+  "distance": 8,
+  "last_problem": "sub_00000001408B7A50: 8 byte(s) differ, first at +0x50: ours 4b 8d 04 f6 48 89 4b 08 / original 48 89 4b 08 4b 8d 04 f6",
+  "best": true
+ }
+]
