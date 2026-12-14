@@ -1,0 +1,1 @@
+The second half is the typed-child lookup of 0x1401A3DD0 (child by name, then walk type()->parent against an expected type), inlined. It only matched written as its own inline function with one exit (`if (child) { ... } return nullptr;`): flat in the caller, or with an early `if (!child) return nullptr;`, the register saves were shrink-wrapped differently.
