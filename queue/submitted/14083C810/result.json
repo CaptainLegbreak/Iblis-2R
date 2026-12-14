@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014083C810",
+ "target": "sub_000000014083C810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Name_14083C810::Name_14083C810, Info_14083C810::Info_14083C810"
+ ],
+ "functions_verified": [
+  "0x000000014083C810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d14123507213a55854f34148120db0f5e9556339a1a19e15ec7aca5a9e2c9177",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:39:27",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
