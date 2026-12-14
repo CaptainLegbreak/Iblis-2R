@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B29990",
+ "target": "Writer_140B29990::Append",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B29990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9985304012b60be508050e54df9433e5efd8855889787460ed9a2863cce645e7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 01:52:52",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": []
+}
