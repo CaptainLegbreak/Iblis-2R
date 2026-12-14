@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141142A60",
+ "target": "FileBuf_141142A60::SeekOff",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141142A60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5177b2909ef5a6dba8fc2aa4e4ef0b700f692ac9233ec21a9588b5900f148d19",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 19:19:00",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
