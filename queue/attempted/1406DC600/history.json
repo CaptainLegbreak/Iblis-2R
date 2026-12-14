@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 08:34:21",
+  "released": "2026-12-14 08:39:08",
+  "reason": "Constructor; all but the prologue schedule matches: original stores 0x68, then mov rbx,rcx, then 0x08 and 0x10 before the vtable; ours moves mov rbx,rcx below them and emits rex push rbx. Best source: volatile vtable pointer, explicit stores in that order, the 0x70 string started by an inline Init() so it is addressed from rcx.",
+  "compiles": 10,
+  "distance": 1004,
+  "last_problem": "sub_00000001406DC600+0x17: g_0000000141748270 is marked 0x141748270 but the original uses 0x150af4f67",
+  "best": true
+ }
+]
