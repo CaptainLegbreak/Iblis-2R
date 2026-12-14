@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 16:46:14",
+  "released": "2026-12-14 16:50:10",
+  "reason": "register/addressing differences only; best source in NOTES",
+  "compiles": 15,
+  "distance": 128,
+  "last_problem": "sub_000000014021EEC0: ours ends after 137 bytes, but the original continues (next byte c3)",
+  "best": true
+ }
+]
