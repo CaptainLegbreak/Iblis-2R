@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-14 18:20:28",
+  "released": "2026-12-14 22:28:09",
+  "reason": "LTCG dropped rcx at the call to 0x140BBA110 (it never reads its first argument); best source matches all but our mov rcx,rdi, and match.py never strips rcx. Import slot 0x1415DCDE8 is ShowWindow(hwnd, SW_MINIMIZE). See NOTES.md",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "sub_0000000140D55350: ours is 148 bytes, the original is 143",
+  "best": true
+ }
+]
