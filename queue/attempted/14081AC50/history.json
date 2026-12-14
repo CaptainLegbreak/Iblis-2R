@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 13:13:33",
+  "released": "2026-12-14 13:17:01",
+  "reason": "LTCG custom registers: the original keeps the running total in r8 and the message in r9 across the call to 0x140A6CFB0 (the callee is known not to clobber them), so no callee-saved registers are pushed; our build must save rbx/rdi. Logic otherwise complete (protobuf ByteSizeLong: string field + bool field + unknown fields).",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_000000014081AC50: ours is 144 bytes, the original is 142",
+  "best": true
+ }
+]
