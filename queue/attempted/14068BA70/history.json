@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7qx",
+  "contributor": "claude",
+  "claimed": "2026-12-13 19:53:26",
+  "released": "2026-12-14 00:16:10",
+  "reason": "LTCG register knowledge: original keeps this in volatile r10 across calls to 0x14066E0F0/0x14066E050 (saves only rbx); unit must use callee-saved regs, 119 vs 113 bytes. Logic and stores otherwise identical.",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "sub_000000014068BA70: ours is 119 bytes, the original is 113",
+  "best": true
+ }
+]
