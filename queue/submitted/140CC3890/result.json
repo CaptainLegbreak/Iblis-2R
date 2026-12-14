@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CC3890",
+ "target": "sub_0000000140CC3890",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mix_140CC3890, Find_140CC3890"
+ ],
+ "functions_verified": [
+  "0x0000000140CC3890"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8aece5c91581b1d10a7faa3043078db1a491ed887e110d31cd776243982ae650",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 12:07:11",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
