@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014141B420",
+ "target": "sub_000000014141B420",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WriteUInt32_14141B420"
+ ],
+ "functions_verified": [
+  "0x000000014141B420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5da17207c13d34a2b8680c7ea3f56e119bd54c26bcfa641e1e2720eca622f49f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 02:02:43",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 9,
+ "history": []
+}
