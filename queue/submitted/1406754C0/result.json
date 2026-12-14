@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406754C0",
+ "target": "sub_00000001406754C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Color_1406754C0::Color_1406754C0, FillScreen_1406754C0"
+ ],
+ "functions_verified": [
+  "0x00000001406754C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "66c58e50240314a628d0cf4abc048c798541494a0e686b57b11365f05329f7b7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:12:02",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": []
+}
