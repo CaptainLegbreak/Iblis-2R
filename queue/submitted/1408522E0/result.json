@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408522E0",
+ "target": "sub_00000001408522E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HeapBuffer_1408522E0::~HeapBuffer_1408522E0, PoolBuffer_1408522E0::~PoolBuffer_1408522E0, Object_1408522E0::~Object_1408522E0, ??_GObject_1408522E0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001408522E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e05ebc1afda9ec23737dd9760ba787a0271b324d287deb8500d9d746d5f9c1dc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 02:32:23",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
