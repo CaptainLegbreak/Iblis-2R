@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F69CE0",
+ "target": "Array_140F69CE0::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Index_140F69CE0::Index_140F69CE0"
+ ],
+ "functions_verified": [
+  "0x0000000140F69CE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6cb7eea52da2db2b229e332b9d8220af06f2bb9dc596a43cb6397f92fe98d87a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 13:54:32",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
