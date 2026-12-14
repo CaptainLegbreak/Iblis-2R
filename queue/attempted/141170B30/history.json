@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 13:59:51",
+  "released": "2026-12-14 14:01:55",
+  "reason": "protobuf mutable_ accessor: original stores the zero fields as immediates (mov qword [rax+8],0 first, then vtable, qword 0 at +0x10, dword 0 at +0x18, 1 at +0x1C); every ctor order tried (template, metadata-first, memset placements) zeroes through xor'd registers. Sibling 0x1411711D0 matched with the standard template",
+  "compiles": 11,
+  "distance": 1005,
+  "last_problem": "sub_0000000141170B30: ours is 122 bytes, the original is 142",
+  "best": true
+ }
+]
