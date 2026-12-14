@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c6q3",
+  "contributor": "claude-cloud-c6",
+  "claimed": "2026-12-14 22:22:47",
+  "released": "2026-12-14 22:28:53",
+  "reason": "16 bytes differ after the type_id call (+0x1D..+0x39), register choice only: original loads node into rdx first, moves type ptr to rcx, compares eax. Passing node as a 2nd (LTCG-dropped) arg of sub_140548C50 with the info by value gets rdx right but leaves the ptr in rax (216 B). Tried operator==, operand order, c++17/if-init, const/ref copies, aggregate init. See NOTES.md",
+  "compiles": 28,
+  "distance": 16,
+  "last_problem": "sub_0000000140548CE0: ours is 216 bytes, the original is 219",
+  "best": true
+ }
+]
