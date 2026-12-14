@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413BEEE0",
+ "target": "sub_00000001413BEEE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WriteBool, Message_1413BEEE0::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001413BEEE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2174ccec2a09c2f42a1af4fa071a5e9d4ade9d3ec6b564e50103e6b18630e858",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:15:19",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
