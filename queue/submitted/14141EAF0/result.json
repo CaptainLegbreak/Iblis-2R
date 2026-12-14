@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014141EAF0",
+ "target": "Message14141EAF0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClearString14141EAF0"
+ ],
+ "functions_verified": [
+  "0x000000014141EAF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "673dd96e1ac1911c2109cb84e80ca518ce10f3f750cd70f2cced9f831562fbc0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:00:00",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
