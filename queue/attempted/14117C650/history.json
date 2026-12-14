@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 00:31:20",
+  "released": "2026-12-14 00:35:07",
+  "reason": "has-bits clear scheduled with the other zero stores; see NOTES.md",
+  "compiles": 9,
+  "distance": 13,
+  "last_problem": "sub_000000014117C650: 13 byte(s) differ, first at +0x36: ours 43 30 48 89 43 40 48 89 / original 7b 10 48 89 43 30 48 89",
+  "best": true
+ }
+]
