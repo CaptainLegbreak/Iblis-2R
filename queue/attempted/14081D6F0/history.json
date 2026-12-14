@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 08:39:18",
+  "released": "2026-12-14 08:47:04",
+  "reason": "Constructor; only the frame size differs (original sub rsp,0x30, ours 0x20; 6 bytes). Vectors via memset and the list head via an inline Init() match the body. = {} temporaries make it bigger, not this; an aligned type, a list local and a -1 local did not change it. Possibly an EH-related or dropped-argument frame.",
+  "compiles": 8,
+  "distance": 6,
+  "last_problem": "sub_000000014081D6F0: 6 byte(s) differ, first at +0x19: ours 20 0f 57 c0 48 8d 05 00 / original 30 0f 57 c0 48 8d 05 4c",
+  "best": true
+ }
+]
