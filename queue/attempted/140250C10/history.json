@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l5q3",
+  "contributor": "claude",
+  "claimed": "2026-12-13 19:53:16",
+  "released": "2026-12-14 00:13:14",
+  "reason": "lower_bound loop: original copies key to r9d and walks first in rcx, recomputes end; ours keeps first in r8 plus a spare begin copy; inline helper with const int& key was worse (see NOTES)",
+  "compiles": 2,
+  "distance": 54,
+  "last_problem": "sub_0000000140250C10: 54 byte(s) differ, first at +0xc: ours c2 49 8b ca 4f 8d 04 da / original ca 4f 8d 04 da 4d 3b d0",
+  "best": true
+ }
+]
