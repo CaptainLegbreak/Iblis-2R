@@ -1,0 +1,43 @@
+struct Any_1405CC400;
+
+struct TypeQuery_1405CC400
+{
+    int nKind;                              // 0x00
+    int nTypeId;                            // 0x04
+    struct { void* p0; void* p8; } tData;   // 0x08
+};
+
+typedef void* (*Manager_1405CC400)(int nOp, Any_1405CC400* pAny, TypeQuery_1405CC400* pQuery);
+
+// A type-erased value: its first field is the manager that answers queries about the held value.
+struct Any_1405CC400
+{
+    Manager_1405CC400 pfnManager;           // 0x00
+};
+
+int sub_00000001405DEEA0();   // 0x00000001405DEEA0
+void sub_00000001405C1D50(void* pValue, void* pArg1, void* pArg2, void* pArg3);   // 0x00000001405C1D50
+
+inline void* Cast_1405CC400(Any_1405CC400* pAny)
+{
+    void* pValue = nullptr;
+    TypeQuery_1405CC400 tQuery;
+    tQuery.nKind = 0;
+    tQuery.nTypeId = 0;
+    tQuery.tData = {};
+    pAny->pfnManager(8, pAny, &tQuery);
+    sub_00000001405DEEA0();
+    if (tQuery.nTypeId == sub_00000001405DEEA0())
+    {
+        Manager_1405CC400 pfnManager = pAny->pfnManager;
+        pValue = pfnManager(4, pAny, nullptr);
+    }
+    return pValue;
+}
+
+// Gets the held value when its type matches and passes it on with the three arguments.
+// 0x00000001405CC400
+void sub_00000001405CC400(Any_1405CC400* pAny, void* pArg1, void* pArg2, void* pArg3)
+{
+    sub_00000001405C1D50(Cast_1405CC400(pAny), pArg1, pArg2, pArg3);
+}
