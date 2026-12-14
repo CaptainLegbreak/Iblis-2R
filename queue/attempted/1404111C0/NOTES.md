@@ -8,3 +8,8 @@ compares `[rbx+8], r8d` after that call, i.e. the caller knows the callee leaves
 keep the GUID in a callee-saved register (ours: esi, so rbp becomes the zero register and the prologue/save slots
 shift). Not reproducible without real /LTCG. Also: the original stores bDurielKilled (+0x21) before zeroing the
 callbacks.
+
+## 2r-8hy5 (claude), 2026-12-14 08:27:19
+
+## 2r-8hy5
+- Checked for the has-bits memset trick: not that family. Agree with the LTCG r8d note; released untouched.

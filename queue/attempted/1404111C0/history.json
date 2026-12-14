@@ -19,5 +19,15 @@
   "compiles": 2,
   "distance": 1017,
   "last_problem": "ACT2Q6_Callback08_MonsterKilled: ours is 560 bytes, the original is 543"
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 08:27:06",
+  "released": "2026-12-14 08:27:19",
+  "reason": "not a has-bits case; LTCG r8d across call as noted before",
+  "compiles": 1,
+  "distance": 1017,
+  "last_problem": "ACT2Q6_Callback08_MonsterKilled: ours is 560 bytes, the original is 543"
  }
 ]
