@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141175BB0",
+ "target": "sub_0000000141175BB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_141175BB0::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000141175BB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "19e5e08123886d59c05c3d3647bd19dba7e2c8a2f2f76a46e00c66316504ed16",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:51:35",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 2,
+ "history": []
+}
