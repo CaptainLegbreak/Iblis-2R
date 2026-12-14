@@ -1,0 +1,15 @@
+// The FocusLink enum type: built on first use from its name and its entry table, with no descriptor count.
+struct EnumType_000000014014D5A0
+{
+    EnumType_000000014014D5A0(const char* szName, long long nCount, const void* pEntries);   // 0x00000001406655A0
+    ~EnumType_000000014014D5A0();   // 0x00000001406657F0
+    const void* pVtbl;
+};
+
+extern const char g_0000000141D2C640[];   // 0x0000000141D2C640
+
+// 0x000000014065C2E0
+void sub_000000014065C2E0()
+{
+    static EnumType_000000014014D5A0 s_tType("FocusLink", 0, g_0000000141D2C640);
+}
