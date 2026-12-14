@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D5CF00",
+ "target": "sub_0000000140D5CF00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_0000000140D5CF00::IsExpired"
+ ],
+ "functions_verified": [
+  "0x0000000140D5CF00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "79479b5e2a0e5fbe8674cfe2326e034a3b428629e7c31b8ad89cb58d14dd8f99",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 15:55:49",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
