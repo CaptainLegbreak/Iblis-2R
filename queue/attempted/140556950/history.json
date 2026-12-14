@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 17:50:39",
+  "released": "2026-12-14 17:54:00",
+  "reason": "double slot read and register choice in a handle-table lookup; best DIFF 22",
+  "compiles": 15,
+  "distance": 83,
+  "last_problem": "sub_0000000140556950: ours is 135 bytes, the original is 139",
+  "best": true
+ }
+]
