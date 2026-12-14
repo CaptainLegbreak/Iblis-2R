@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 04:28:39",
+  "released": "2026-12-14 04:31:51",
+  "reason": "LTCG dropped first argument of sub_140161930, not in ltcg_dropped_args.json",
+  "compiles": 18,
+  "distance": 1,
+  "last_problem": "sub_00000001406CDBD0: ours is 125 bytes, the original is 123",
+  "best": true
+ }
+]

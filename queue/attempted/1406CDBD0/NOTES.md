@@ -1,0 +1,13 @@
+
+## 2r-8hy5 (claude), 2026-12-14 04:31:51
+
+# 0x1406CDBD0 release notes
+
+Init step: registers the two {id, callback} entries of g_141A88E18 with sub_140089CE0 (written as a
+pointer walk with an int counter to get the count-down loop with `lea rbx,[rbx+0x10]`), calls
+sub_140160170, clears g_141EDADCC, sets g_141EDADCF, runs sub_140663DD0 on each of the eight 0x18-byte
+entries of g_1419E9D38, then calls sub_140161930 with 0 as its second argument, and returns 1.
+The only difference is that last call: the original sets only edx and leaves rcx unset (an argument
+LTCG proved unused), and build/ltcg_dropped_args.json does not list 0x140161930, so our `xor ecx, ecx`
+stays (125 vs 123 bytes). Declaring a one-argument callee instead puts the 0 in ecx. Once the scan lists
+0x140161930 with argument 0 dropped, candidate.cpp should match as is.
