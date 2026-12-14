@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 15:28:53",
+  "released": "2026-12-14 15:30:53",
+  "reason": "PGO block layout: return-0 block placed after the stats test",
+  "compiles": 5,
+  "distance": 1007,
+  "last_problem": "sub_0000000140254600: ours is 143 bytes, the original is 136",
+  "best": true
+ }
+]
