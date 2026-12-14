@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414FB600",
+ "target": "Owner_1414FB600::AreAllReady",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner_1414FB600::CheckEntries"
+ ],
+ "functions_verified": [
+  "0x00000001414FB600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fe8be562075bc636d3525038cd7594085813a7554c754f564a4f5eb82b79848d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:16:29",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
