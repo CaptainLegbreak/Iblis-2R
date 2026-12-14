@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140170F10",
+ "target": "sub_0000000140170F10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_00000001400A9CA0::Function_00000001400A9CA0, Function_00000001400A9CA0::Function_00000001400A9CA0, Function_00000001400A9CA0::~Function_00000001400A9CA0, OptionalInt_00000001400A9CA0::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140170F10",
+  "0x00000001415B0EB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x16",
+  "gave the index register to the guard read at +0x1c",
+  "moved the static guard's initialiser inline at +0x30 (81 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "c0b64feb636cc1821bd75e64b6db61652f9fe83528c84a7c63b686992ce7d1d8",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-14 00:06:37",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-st71",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-13 13:03:47",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
