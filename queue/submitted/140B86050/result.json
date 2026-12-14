@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B86050",
+ "target": "sub_0000000140B86050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_140B86050::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000140B86050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1a8ff04f8a3716316879cab21a002482dc73e5759e8ca35d673a9efce4e019a0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 01:01:30",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
