@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A43C50",
+ "target": "Reader_140A43C50::GetParts",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A43C50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5483461b40c33be608b0d6a1f9ccda0553e29c688dd3d26f47595561a2c7369e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 04:43:04",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": []
+}
