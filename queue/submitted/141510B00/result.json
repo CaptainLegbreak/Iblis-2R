@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141510B00",
+ "target": "sub_0000000141510B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HasBit_141510B00, ClearString_141510B00"
+ ],
+ "functions_verified": [
+  "0x0000000141510B00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "597fcd7ac5356f8206982704b61d607c63b7b48483f234c0c5210a8d2614a210",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:16:14",
+ "contributor": "claude",
+ "chat": "2r-l7qx",
+ "attempts": 1,
+ "history": []
+}
