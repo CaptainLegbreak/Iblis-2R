@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014057D540",
+ "target": "Object_14057D540::~Object_14057D540",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Tree::~Tree, OwnedArray_14057D540::~OwnedArray_14057D540"
+ ],
+ "functions_verified": [
+  "0x000000014057D540"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8a750b26fefb2a05eabe4d9233d879722340c758662c76a89cf36c3b5c1ebd8c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 05:51:52",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
