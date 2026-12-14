@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 06:46:55",
+  "released": "2026-12-14 06:47:30",
+  "reason": "same shape as 0x141022040: logic matches, but the original never sets rdx/r8/r9 for the fill call (LTCG dropped arguments 2-4) and that callee is not in build/ltcg_dropped_args.json; our kept rdx costs 6 bytes. Owner: an ltcg.py --scan look at 0x141029AB0/0x141029D00/0x141029F80 would unlock this family.",
+  "compiles": 1,
+  "distance": 1006,
+  "last_problem": "sub_0000000141022540: ours is 133 bytes, the original is 127",
+  "best": true
+ }
+]
