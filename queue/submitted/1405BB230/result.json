@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405BB230",
+ "target": "Vector_00000001405BB230::Tidy",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_00000001405BB230::~String_00000001405BB230, Element_00000001405BB230::~Element_00000001405BB230, ??_GElement_00000001405BB230@@QEAAPEAXI@Z, DestroyRange_00000001405BB230"
+ ],
+ "functions_verified": [
+  "0x00000001405BB230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "170a02f2c79464a8603ef5f53eaf1861790b3ee07763e1a1ce8c450ea636a21a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:08:25",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
