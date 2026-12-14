@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 03:31:52",
+  "released": "2026-12-14 03:42:30",
+  "reason": "GS cookie on leaf box builder; no single-unit shape draws it (likely LTCG-inlined helper)",
+  "compiles": 25,
+  "distance": 1037,
+  "last_problem": "sub_000000014104FA80: ours is 85 bytes, the original is 122",
+  "best": true
+ }
+]
