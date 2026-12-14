@@ -9,5 +9,16 @@
   "distance": 2182,
   "last_problem": "DATATBLS_LoadItemRatioTxt: ours is 3 bytes, the original is 1185",
   "best": true
+ },
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 06:14:51",
+  "released": "2026-12-14 06:19:56",
+  "reason": "volatile offset/link fields give the original's scalar zero stores (see NOTES); frame 0x320 vs 0x340: original has a 0x10 hole above the functor and saves rdi/r14 in-frame with 0x8000000000000000 in r14",
+  "compiles": 3,
+  "distance": 1017,
+  "last_problem": "DATATBLS_LoadItemRatioTxt: ours is 1168 bytes, the original is 1185",
+  "best": true
  }
 ]
