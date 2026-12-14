@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 11:38:14",
+  "released": "2026-12-14 11:40:45",
+  "reason": "deleting dtor: original keeps the null test on this after the member dtors dereference it and shrink-wraps rbx/rsi; MSVC drops the test from both explicit and ~T() forms",
+  "compiles": 3,
+  "distance": 1014,
+  "last_problem": "sub_00000001408242D0: ours is 127 bytes, the original is 141",
+  "best": true
+ }
+]
