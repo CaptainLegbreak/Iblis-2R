@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 16:20:14",
+  "released": "2026-12-14 16:22:11",
+  "reason": "vptr stores of inlined base ctors are dead-store eliminated when written by hand; needs real virtual classes",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000140EF75E0: ours ends after 130 bytes, but the original continues (next byte 89)"
+ }
+]
