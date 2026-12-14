@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A2C2B0",
+ "target": "BundleBase_0000000140A2C2B0::CloseBundle",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ErrorInfo_0000000140A2C2B0::ErrorInfo_0000000140A2C2B0"
+ ],
+ "functions_verified": [
+  "0x0000000140A2C2B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ad46c774cddc2c11bdd935e479db7d99bf9b0fdebf35a3d4974a0bb326e4bb93",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 17:10:29",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": []
+}
