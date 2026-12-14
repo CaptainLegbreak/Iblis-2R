@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140388330",
+ "target": "sub_0000000140388330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindHandler_140388330"
+ ],
+ "functions_verified": [
+  "0x0000000140388330"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2ca10b39d3ed410706cb73d4300d2c189899cddec5e760c949364ffb3cd3f1fe",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:49:27",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": []
+}
