@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 09:05:56",
+  "released": "2026-12-14 09:12:39",
+  "reason": "vcall argument schedule: original loads arg4 from rdx before saving rcx; 32 B differ, tried locals/types",
+  "compiles": 9,
+  "distance": 32,
+  "last_problem": "sub_0000000140B55B10: 32 byte(s) differ, first at +0x19: ours 48 8b d9 48 89 7c 24 30 / original 44 8b 4a 08 48 8b d9 48",
+  "best": true
+ }
+]
