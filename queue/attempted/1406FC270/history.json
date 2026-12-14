@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l1m2",
+  "contributor": "claude",
+  "claimed": "2026-12-14 15:12:15",
+  "released": "2026-12-14 20:12:13",
+  "reason": "register allocation: the original strength-reduces on the source (rbx=src+0x54, rsi=dest-src) and shrink-wraps rbx/rsi; ours keeps rdi=dest+0x54. Logic right, 132 vs 135 B. Tried operator=, loop shapes, index and delta loops, tail struct; see NOTES.md",
+  "compiles": 16,
+  "distance": 1003,
+  "last_problem": "sub_00000001406FC270: ours is 132 bytes, the original is 135",
+  "best": true
+ }
+]
