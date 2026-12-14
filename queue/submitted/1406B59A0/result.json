@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406B59A0",
+ "target": "Owner_1406B59A0::Run",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Node_1406B59A0::UpdateChildren"
+ ],
+ "functions_verified": [
+  "0x00000001406B59A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5d6a65a00efcd81ac905fb58a1fd603f0787aeb61b4a0c70e56d6fedd2a5ba96",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:20:25",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 9,
+ "history": []
+}
