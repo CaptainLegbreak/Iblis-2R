@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4q7",
+  "contributor": "claude",
+  "claimed": "2026-12-14 00:12:19",
+  "released": "2026-12-14 00:17:22",
+  "reason": "regalloc only: original keeps unit in rbx and target in rdi, flag in eax; ours swaps (unit rdi, target rbx, flag ecx). Needs the flag-local form for movzx/and; tried nested ifs, inline helpers, top-declared locals, C++17",
+  "compiles": 19,
+  "distance": 7,
+  "last_problem": "sub_00000001401CFE60: 7 byte(s) differ, first at +0xc: ours f9 e8 00 00 00 00 48 8b / original d9 e8 0e 66 ea ff 48 8b",
+  "best": true
+ }
+]
