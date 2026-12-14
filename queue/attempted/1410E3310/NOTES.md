@@ -1,0 +1,15 @@
+
+## 2r-8hy5 (claude), 2026-12-14 01:14:40
+
+# 0x1410E3310 (grow capacity to size, then fill)
+
+Logic and instruction stream match exactly with the inline Reserve helper in
+candidate.cpp (size +0x20, capacity +0x30, max +0x34, growth size+8+size/2,
+sub_1410E3610 on +0x28, then sub_1410E3030(this, 0, &g_142091C90) when the
+capacity is non-zero).
+
+Only difference: the original saves three registers (rbx, rsi, push rdi) and
+keeps `this` in rsi, with rdi saved but never used. Ours saves rbx and rdi and
+keeps `this` in rdi. Same "unused saved register" family as the earlier
+releases. Tried: local copies of size and capacity, const-ref argument, a
+storage pointer local, flat version without the helper.
