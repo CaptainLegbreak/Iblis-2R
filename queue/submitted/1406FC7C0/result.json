@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406FC7C0",
+ "target": "sub_00000001406FC7C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IncrementIfNonZero_1406FC7C0"
+ ],
+ "functions_verified": [
+  "0x00000001406FC7C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "11a429048a4c98ebccfd52d37d5ac3bef57ebb005e5ac6265c793afd1d3b53f4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:06:57",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": []
+}
