@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014052A370",
+ "target": "sub_000000014052A370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UElement_1405382C0::?$Vector_14052A370::~?$Vector_14052A370, UEntry_0000000140538240::?$Vector_14052A370::~?$Vector_14052A370, Owner_14052A370::~Owner_14052A370, ??_GOwner_14052A370@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014052A370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "465c6c78a188fd2c5e9725ffc1e9aabea236bcb8894c6a9b84c704e3d5c1d850",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 20:15:44",
+ "contributor": "claude",
+ "chat": "2r-l3q4",
+ "attempts": 1,
+ "history": []
+}
