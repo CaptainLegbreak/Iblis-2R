@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140568800",
+ "target": "sub_0000000140568800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetPool_140568800"
+ ],
+ "functions_verified": [
+  "0x0000000140568800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5ad894e781571559582c65e8567e82a4ad65e5df1d103a9f3a268e2a6afa54bc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:57:08",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
