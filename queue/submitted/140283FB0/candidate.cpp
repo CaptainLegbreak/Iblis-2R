@@ -34,13 +34,16 @@ struct D2UnitStrc
 // 0x0000000140283FB0
 void sub_0000000140283FB0(D2UnitStrc* pUnit)
 {
-    if (pUnit && pUnit->dwUnitType == 0)
+    if (!pUnit || pUnit->dwUnitType != 0)
+        return;
+    PlayerData_140283FB0* pPlayerData = pUnit->pPlayerData;
+    D2_ASSERT(pPlayerData);
+    Record_140283FB0* pRecord = pUnit->pHolder->pRecord;
+    if (!pRecord)
     {
-        PlayerData_140283FB0* pPlayerData = pUnit->pPlayerData;
-        D2_ASSERT(pPlayerData);
-        Record_140283FB0* pRecord = pUnit->pHolder->pRecord;
-        pPlayerData->nC4 = pRecord ? *pRecord->pValue : 0;
+        pPlayerData->nC4 = 0;
         D2_ASSERT(pRecord);
-        pPlayerData->nCC = pRecord->n44;
     }
+    pPlayerData->nC4 = *pRecord->pValue;
+    pPlayerData->nCC = pRecord->n44;
 }

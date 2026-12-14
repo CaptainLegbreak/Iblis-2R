@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140283FB0",
+ "target": "sub_0000000140283FB0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140283FB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x4a",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x7a",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "70efcd33878f4ac156ed710765649ab2de89a81713a917a2503313ec3d8bbb88",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:55:48",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 16:47:47",
+   "released": "2026-12-14 16:53:21",
+   "reason": "cold assert block order swapped; hot path equal",
+   "compiles": 8,
+   "distance": 1014,
+   "last_problem": "sub_0000000140283FB0: ours is 152 bytes, the original is 138",
+   "best": true
+  }
+ ]
+}
