@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 13:03:38",
+  "released": "2026-12-14 13:10:07",
+  "reason": "folded vtable alias 0x1417AE598 loaded twice in the original; one symbol is CSE'd (same as 140EE62A0)",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000140EF7440+0x6: g_000000014171B3F0 is marked 0x14171b3f0 but the original uses 0xc9eff689"
+ }
+]
