@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 13:07:54",
+  "released": "2026-12-14 13:09:38",
+  "reason": "needs an LTCG dropped-argument entry for callee 0x140522C60: the original never sets r8 before that call (the callee never reads its third argument); any C argument (empty struct, uninitialized int) still loads r8. Also the zeroed 16-byte temp is stored with movdqa (aligned) in the original vs movups here. Manual LTCG entries need owner approval.",
+  "compiles": 5,
+  "distance": 1004,
+  "last_problem": "sub_0000000140527BB0: ours is 146 bytes, the original is 142",
+  "best": true
+ }
+]
