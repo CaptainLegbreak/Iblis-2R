@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413403D0",
+ "target": "Owner_1413403D0::Owner_1413403D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, SharedBase_1413403D0::SharedBase_1413403D0, SharedTyped_1413403D0::SharedTyped_1413403D0, Shared_1413403D0::Shared_1413403D0"
+ ],
+ "functions_verified": [
+  "0x00000001413403D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "957fce3c411dffe3598d77a078dc04cc8b30854962bfde73d3637a45702ffb11",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 12:40:25",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
