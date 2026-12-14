@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 07:57:15",
+  "released": "2026-12-14 07:59:03",
+  "reason": "protobuf Clear family: the known residue is the shrink-wrapped save slot ([rsp+0x38] in the original, 0x30 ours); see the notes on 14074C810",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001411DB150+0x1b: g_0000000141DEAF58 is marked 0x141deaf58 but the original uses 0x1915f3ab7"
+ }
+]
