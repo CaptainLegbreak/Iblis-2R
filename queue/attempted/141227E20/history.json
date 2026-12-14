@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 01:15:30",
+  "released": "2026-12-14 01:17:57",
+  "reason": "protobuf serialize-to-array family (cursor in r8, LTCG); see NOTES.md",
+  "compiles": 2,
+  "distance": 1115,
+  "last_problem": "sub_0000000141227E20: ours is 3 bytes, the original is 118",
+  "best": true
+ }
+]
