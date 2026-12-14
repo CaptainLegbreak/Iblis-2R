@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140856BF0",
+ "target": "sub_0000000140856BF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_0000000140847080::DecRef, RefCount_0000000140847080::DecWeakRef, SharedPtr_140856BF0::~SharedPtr_140856BF0, WeakPtr_140856BF0::WeakPtr_140856BF0, WeakPtr_140856BF0::~WeakPtr_140856BF0, WeakPtr_140856BF0::operator=, WeakPtr_140856BF0::Swap"
+ ],
+ "functions_verified": [
+  "0x0000000140856BF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7686d24f4e464a422fc9b7fcebf185fac06ac26247d2b30ac049d74f325bbe9a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 11:48:24",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
