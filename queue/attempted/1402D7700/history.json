@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:54:40",
+  "released": "2026-12-14 00:00:44",
+  "reason": "close; data pointer not kept across the call",
+  "compiles": 14,
+  "distance": 1001,
+  "last_problem": "sub_00000001402D7700: ours is 114 bytes, the original is 115",
+  "best": true
+ }
+]
