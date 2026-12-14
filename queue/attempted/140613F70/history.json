@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 19:02:34",
+  "released": "2026-12-14 19:09:19",
+  "reason": "stack slots only: the original leaves rcx's home slot free",
+  "compiles": 13,
+  "distance": 5,
+  "last_problem": "NameRef_0000000140613F70::NameRef_0000000140613F70: 5 byte(s) differ, first at +0x1e: ours 30 48 89 7c 24 38 e8 00 / original 38 48 89 7c 24 40 e8 67",
+  "best": true
+ }
+]
