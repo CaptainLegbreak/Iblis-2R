@@ -9,5 +9,15 @@
   "distance": 97,
   "last_problem": "sub_00000001409EA7E0: 97 byte(s) differ, first at +0x5c: ours 18 41 c1 e0 08 44 0b c1 / original 19 41 c1 e0 08 44 0b c1",
   "best": true
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-14 00:33:54",
+  "released": "2026-12-14 00:34:16",
+  "reason": "retried with FreeType's exact FT_PEEK/FT_NEXT macros (casts matter elsewhere in ttcmap.c); still the start_id b0/b1 combine order differs",
+  "compiles": 1,
+  "distance": 97,
+  "last_problem": "sub_00000001409EA7E0: 97 byte(s) differ, first at +0x5c: ours 18 41 c1 e0 08 44 0b c1 / original 19 41 c1 e0 08 44 0b c1"
  }
 ]
