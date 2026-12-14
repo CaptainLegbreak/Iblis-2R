@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402B5C90",
+ "target": "sub_00000001402B5C90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RecordArray_1402B5C90::begin, RecordArray_1402B5C90::end"
+ ],
+ "functions_verified": [
+  "0x00000001402B5C90"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x74",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d169787cd0c340375fa9ba91c62e4f0dfd07c54bbaf1d1d59175b441940b5318",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 17:45:27",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
