@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414EC340",
+ "target": "Dispatcher_1414EC340::Dispatch",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Scope_1414EC340::Scope_1414EC340"
+ ],
+ "functions_verified": [
+  "0x00000001414EC340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2e218231dfe233f152a5f2f6e60ac1b03e908486327d01beba8a008df84aa303",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 09:50:17",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
