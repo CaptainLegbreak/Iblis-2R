@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C36E90",
+ "target": "sub_0000000140C36E90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CompareN_140C36E90, FindDomain_140C36E90"
+ ],
+ "functions_verified": [
+  "0x0000000140C36E90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "59d2b8ac45d3cd49813d20a20790b1f1e5a3812bbc42ab6b8875b2f8f3e07376",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 03:31:33",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 11,
+ "history": []
+}
