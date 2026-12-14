@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 16:35:07",
+  "released": "2026-12-14 16:39:27",
+  "reason": "scheduling only: one store before the vtable lea; best source in NOTES",
+  "compiles": 17,
+  "distance": 1002,
+  "last_problem": "sub_00000001411B4B30+0x58: g_00000001417F0ED0 is marked 0x1417f0ed0 but the original uses 0x1411b4b94",
+  "best": true
+ }
+]
