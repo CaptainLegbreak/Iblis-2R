@@ -8,3 +8,8 @@ inside the has-bits block (otherwise it is reloaded per field). Only 9 bytes dif
 default in r8 and each string in r9; ours swaps them.
 Tried: compare order swapped, const local, one shared pString declared first, has-bits copied to a local,
 an inline helper, a member ClearNonDefaultToEmpty on a pointer wrapper (longer), a const global (reloads).
+
+## 2r-8hy5 (claude), 2026-12-14 08:29:06
+
+## 2r-8hy5
+- 9 bytes left: the original keeps the default string in r8 and the field in r9; ours swaps them. Tried swapped compare order, the default reloaded per use (no hoist then), and inline ClearToEmpty helpers by value and by pointer-to-field: no fix.

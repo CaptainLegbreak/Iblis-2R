@@ -9,5 +9,15 @@
   "distance": 9,
   "last_problem": "sub_00000001413C2AB0: ours ends after 131 bytes, but the original continues (next byte 49)",
   "best": true
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 08:28:20",
+  "released": "2026-12-14 08:29:06",
+  "reason": "9 bytes: r8/r9 swap of default string vs field",
+  "compiles": 8,
+  "distance": 9,
+  "last_problem": "sub_00000001413C2AB0: 9 byte(s) differ, first at +0xd: ours 0d 00 00 00 00 f6 c2 01 / original 05 96 84 a2 00 f6 c2 01"
  }
 ]
