@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 15:25:42",
+  "released": "2026-12-14 15:31:02",
+  "reason": "MS runtime (ceilf), not a target",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "no \"// 0x00000001415A72F8\" line directly above the definition of the function"
+ }
+]
