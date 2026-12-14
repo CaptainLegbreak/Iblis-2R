@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405C26E0",
+ "target": "sub_00000001405C26E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Cast_1401B5120"
+ ],
+ "functions_verified": [
+  "0x00000001405C26E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4ee3b8810363777dd3bd1d9762436cb2ad50591ff27a7b1105ce23c7e49bbc08",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 17:55:47",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
