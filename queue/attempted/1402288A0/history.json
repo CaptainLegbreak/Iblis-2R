@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 18:29:45",
+  "released": "2026-12-14 18:34:04",
+  "reason": "ltcg_dropped_args (first arg of sub_140228930 dropped) and register allocation",
+  "compiles": 4,
+  "distance": 1008,
+  "last_problem": "sub_00000001402288A0: ours is 152 bytes, the original is 144",
+  "best": true
+ }
+]
