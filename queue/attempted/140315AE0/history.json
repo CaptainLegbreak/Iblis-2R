@@ -8,5 +8,16 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140315AE0\\candidate.cpp(702): error C3861: 'ITEMMODE_RecalcEquippedItemStates': identifier not found"
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 16:29:08",
+  "released": "2026-12-14 16:30:07",
+  "reason": "large data-table loader: needs the D2R x64 sgtDataTables layout first (no DATATBLS loader matched yet); draft does not compile",
+  "compiles": 1,
+  "distance": 2170,
+  "last_problem": "PLRSAVE_ReadLegacyMerc: ours is 3 bytes, the original is 1173",
+  "best": true
  }
 ]
