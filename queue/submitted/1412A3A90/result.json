@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412A3A90",
+ "target": "sub_00000001412A3A90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Msg_00000001412A3A90::Msg_00000001412A3A90"
+ ],
+ "functions_verified": [
+  "0x00000001412A3A90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5803599dc434458948d89ca582e100ddccdc4d99a7c8ee5bf4916ea578e52190",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 17:26:44",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 16:39:02",
+   "released": "2026-12-14 16:42:02",
+   "reason": "store scheduling: qword zero at +0x10 lands after the string pointers",
+   "compiles": 14,
+   "distance": 14,
+   "last_problem": "sub_00000001412A3A90: 14 byte(s) differ, first at +0x67: ours 89 4b 18 48 89 4b 20 48 / original c7 43 10 00 00 00 00 48",
+   "best": true
+  }
+ ]
+}
