@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 18:30:25",
+  "released": "2026-12-14 18:37:02",
+  "reason": "register shape differs (constants kept in registers, rbx used); semantics in notes",
+  "compiles": 4,
+  "distance": 1006,
+  "last_problem": "sub_00000001402D5270: ours is 136 bytes, the original is 144",
+  "best": true
+ }
+]
