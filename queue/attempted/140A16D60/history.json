@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 11:51:48",
+  "released": "2026-12-14 11:55:14",
+  "reason": "ctor store order: original loads the vtable address first, stores the owner at 0x30, then the vtable; MSVC stores the owner before the lea in every form tried (order swap, local, struct-typed vtable, init-list ctor via placement new)",
+  "compiles": 16,
+  "distance": 1023,
+  "last_problem": "sub_0000000140A16D60+0xd: g_00000001417630E0 is marked 0x1417630e0 but the original uses 0x170f2f6b9",
+  "best": true
+ }
+]
