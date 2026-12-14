@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 14:50:28",
+  "released": "2026-12-14 15:02:03",
+  "reason": "scheduling only: state byte compare hoisted above stores (see NOTES)",
+  "compiles": 15,
+  "distance": 38,
+  "last_problem": "sub_0000000140989A40: 38 byte(s) differ, first at +0x2e: ours 80 7a 11 02 41 8b c1 4c / original 4c 89 12 41 8b c1 c6 42",
+  "best": true
+ }
+]
