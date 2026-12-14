@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140173670",
+ "target": "sub_0000000140173670",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140173670"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x66",
+   "callee": "0x0000000140183680",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "53bc0b60326209e2e82c06a592b89907627be3f83363ae8cfded670c0280c16f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:52:47",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 2,
+ "history": []
+}
