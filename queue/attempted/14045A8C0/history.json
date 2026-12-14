@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 10:01:19",
+  "released": "2026-12-14 10:04:28",
+  "reason": "rbp/rsi saved-register permutation only",
+  "compiles": 5,
+  "distance": 15,
+  "last_problem": "sub_000000014045A8C0: 15 byte(s) differ, first at +0x1b: ours e9 41 8b f8 45 8b c8 48 / original f1 41 8b f8 45 8b c8 48",
+  "best": true
+ }
+]
