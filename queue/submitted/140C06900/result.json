@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C06900",
+ "target": "Object_140C06900::~Object_140C06900",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, Element_140C279E0::~Element_140C279E0, Flag_140C06900::~Flag_140C06900, OptionalShared_140C06900::~OptionalShared_140C06900"
+ ],
+ "functions_verified": [
+  "0x0000000140C06900"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6ad859c97fff42008eb87e86101d825f3b22cb46890bb51503af95c21d8aabbe",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:29:30",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 3,
+ "history": []
+}
