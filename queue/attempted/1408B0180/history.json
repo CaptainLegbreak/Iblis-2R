@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 08:49:46",
+  "released": "2026-12-14 08:54:31",
+  "reason": "vector reserve family: the element-move helper's first argument (rcx) is never set at the call site (LTCG dropped it; ltcg_dropped_args.json has no entry), and the allocator vcall schedules edx/r8d before the vtable load in rcx; empty-tag and uninitialised-pointer first arguments each add a load",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_00000001408B0180: ours is 202 bytes, the original is 200",
+  "best": true
+ }
+]
