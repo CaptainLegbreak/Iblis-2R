@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413E38E0",
+ "target": "Factory_1413E38E0::Create",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, operator new, RefCountObj_1413E38E0::RefCountObj_1413E38E0"
+ ],
+ "functions_verified": [
+  "0x00000001413E38E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "98eebf2269041aad455648cc7ba302808890e243b14ab1c8c5a5be805e300abb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 17:30:21",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
