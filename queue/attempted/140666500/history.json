@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 05:47:08",
+  "released": "2026-12-14 05:51:22",
+  "reason": "original keeps a provably-redundant null test in the iterator increment",
+  "compiles": 8,
+  "distance": null,
+  "last_problem": "sub_0000000140666500: ours ends after 117 bytes, but the original continues (next byte ca)"
+ }
+]
