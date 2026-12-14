@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EF9350",
+ "target": "sub_0000000140EF9350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Builder_140EF9350::Items"
+ ],
+ "functions_verified": [
+  "0x0000000140EF9350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3d13f4f6e8e04e68696f65c9425a9117613553e815496f217faced57a1f4e835",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 11:24:51",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
