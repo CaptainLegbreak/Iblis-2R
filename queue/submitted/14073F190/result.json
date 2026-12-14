@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014073F190",
+ "target": "sub_000000014073F190",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WriteUInt32_14073F190, Message_000000014073F190::HasBit"
+ ],
+ "functions_verified": [
+  "0x000000014073F190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a8c63e5a570b70fb3350166db06ffe4130819ed2c5690f8f81d46dcfcc985dbc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 07:42:04",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 3,
+ "history": []
+}
