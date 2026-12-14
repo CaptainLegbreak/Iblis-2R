@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B1A580",
+ "target": "sub_0000000140B1A580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Span_140B1A580::Span_140B1A580, Result_140B1A580::~Result_140B1A580"
+ ],
+ "functions_verified": [
+  "0x0000000140B1A580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "84e22eb3038b65e0520737f64b67323cb2b0fab37102c07d6ac2904a016f6641",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 19:20:02",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
