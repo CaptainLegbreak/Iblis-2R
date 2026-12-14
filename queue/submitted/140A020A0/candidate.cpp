@@ -1,0 +1,31 @@
+struct Viewport_140A020A0
+{
+	char pad0[0xCC];
+	int nX;            // 0xCC
+	int nY;            // 0xD0
+	char pad1[0x198 - 0xD4];
+	int nWidth;        // 0x198
+	int nHeight;       // 0x19C
+	char tSize[0x10];  // 0x1A0
+};
+
+void sub_0000000140A01740(Viewport_140A020A0* pThis, int nIndex);   // 0x0000000140A01740
+void sub_0000000140A01AD0(void* pSize, int nWidth, int nHeight);   // 0x0000000140A01AD0
+
+// 0x0000000140A020A0
+void sub_0000000140A020A0(Viewport_140A020A0* pThis, int nX, int nWidth, int nY, int nHeight)
+{
+	if (nX != pThis->nX || nY != pThis->nY)
+	{
+		pThis->nX = nX;
+		pThis->nY = nY;
+		sub_0000000140A01740(pThis, 0);
+	}
+	if (nWidth != pThis->nWidth || nHeight != pThis->nHeight)
+	{
+		pThis->nWidth = nWidth;
+		pThis->nHeight = nHeight;
+		sub_0000000140A01740(pThis, 1);
+		sub_0000000140A01AD0(pThis->tSize, nWidth, nHeight);
+	}
+}
