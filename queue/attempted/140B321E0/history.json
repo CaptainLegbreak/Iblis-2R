@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 10:21:01",
+  "released": "2026-12-14 10:25:49",
+  "reason": "array grow for 0x2C items: logic matches, but MSVC keeps the new capacity in edi instead of r8d then esi, and loads the allocator early; 133 vs 140 bytes after nine variants",
+  "compiles": 12,
+  "distance": 1007,
+  "last_problem": "sub_0000000140B321E0: ours is 133 bytes, the original is 140",
+  "best": true
+ }
+]
