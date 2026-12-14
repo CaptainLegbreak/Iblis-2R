@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 09:20:20",
+  "released": "2026-12-14 09:27:30",
+  "reason": "register allocation (source view in rbx with a save); logic and size match",
+  "compiles": 8,
+  "distance": null,
+  "last_problem": "sub_0000000140FEC070+0x40: memcpy is marked 0x1415714e0 but the original uses 0x17443c10c"
+ }
+]
