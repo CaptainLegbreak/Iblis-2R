@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 13:39:49",
+  "released": "2026-12-14 13:40:19",
+  "reason": "4 bytes, open home-slot family: same body as 0x140B68730; the original saves rsi/rdi in the r8/r9 home slots (0x18/0x20) and leaves the rdx slot empty, ours uses 0x10/0x18.",
+  "compiles": 1,
+  "distance": 4,
+  "last_problem": "sub_0000000140B688E0: 4 byte(s) differ, first at +0x9: ours 10 48 89 7c 24 18 41 56 / original 18 48 89 7c 24 20 41 56",
+  "best": true
+ }
+]
