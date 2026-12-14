@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 10:35:14",
+  "released": "2026-12-14 10:43:02",
+  "reason": "entry lookup by flag-picked slot: logic matches, only register roles differ (original keeps this in r8 and the device in rcx); 7 variants",
+  "compiles": 8,
+  "distance": null,
+  "last_problem": "sub_0000000140DE6080: ours ends after 135 bytes, but the original continues (next byte 25)"
+ }
+]
