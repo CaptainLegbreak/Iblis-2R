@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413BB890",
+ "target": "sub_00000001413BB890",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001413BB890"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "dbaac9fc9a0882d11b818b3b642e7f88c69742e6eebc58e50020a45eb7fdc2fe",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:17:23",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:17:09",
+   "released": "2026-12-12 06:19:08",
+   "reason": "buffer reset: original reloads the data pointer after two stores and uses two zero registers; see NOTES",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "sub_00000001413BB890: ours ends after 20 bytes, but the original continues (next byte 10)"
+  }
+ ]
+}
