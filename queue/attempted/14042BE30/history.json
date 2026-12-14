@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 11:18:57",
+  "released": "2026-12-14 11:23:56",
+  "reason": "LTCG register use: original keeps the game, event and GUID in r8-r10 across the call to sub_140377260 (callee known not to touch them); a normal build saves them in rbx/rsi/rdi",
+  "compiles": 2,
+  "distance": 1035,
+  "last_problem": "sub_000000014042BE30: ours is 176 bytes, the original is 141",
+  "best": true
+ }
+]
