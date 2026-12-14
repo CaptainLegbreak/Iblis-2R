@@ -27,6 +27,9 @@ inline IAllocator* GetAllocator()
 
 extern const char g_00000001418066E0[];   // 0x00000001418066E0
 
+extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
+
 struct InlineString16
 {
     char* pData;
@@ -45,7 +48,7 @@ struct Object_00000001413CA310
 {
     const void* pVtbl;                      // 0x00
     InlineString16 tName;                   // 0x08
-    int n30;                                // 0x30
+    unsigned int nHasBits;                                // 0x30
     int n34;                                // 0x34
     int n38;                                // 0x38
     int n3C;                                // 0x3C
@@ -57,7 +60,7 @@ struct Object_00000001413CA310
         n38 = 0;
         n3C = 0;
         p40 = 0;
-        n30 = 0;
+        memset(&nHasBits, 0, sizeof(nHasBits));
     }
 };
 

@@ -1,6 +1,3 @@
-
-## 2r-8hy5 (claude), 2026-12-14 13:37:42
-
 # 0x1413CA310
 
 Factory for a 0x48-byte object (vtable g_1418066E0, inline string at +8, ints at +0x30..+0x3C, pointer at +0x40).

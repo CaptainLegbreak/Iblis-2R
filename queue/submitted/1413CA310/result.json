@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413CA310",
+ "target": "sub_00000001413CA310",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, InlineString16::InlineString16, Object_00000001413CA310::Object_00000001413CA310"
+ ],
+ "functions_verified": [
+  "0x00000001413CA310"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "699830b85b21bba5ac21d7a17c1caa2234e6598011238c3acb25527fe21c763a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 13:47:17",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 13:33:14",
+   "released": "2026-12-14 13:37:42",
+   "reason": "register allocation: original uses a separate zeroed ecx for the +0x30 store; all else matches",
+   "compiles": 11,
+   "distance": 1002,
+   "last_problem": "sub_00000001413CA310: ours is 131 bytes, the original is 133",
+   "best": true
+  }
+ ]
+}
