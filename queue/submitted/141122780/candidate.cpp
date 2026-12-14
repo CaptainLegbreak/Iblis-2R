@@ -1,3 +1,5 @@
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417CBD98[];   // 0x00000001417CBD98
 extern void* g_00000001417BFD18[];   // 0x00000001417BFD18
@@ -22,7 +24,7 @@ __forceinline void CopyValue_141122780(Value_1410F4EE0* pTo, const Value_1410F4E
     pTo->pData = nullptr;
     pTo->nSize = 0;
     pTo->nCapacity = 0;
-    pTo->nFlags = 0;
+    memset(&pTo->nFlags, 0, sizeof(pTo->nFlags));
     pTo->Assign(pFrom);
 }
 

@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141122780",
+ "target": "sub_0000000141122780",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyValue_141122780, CopyBound_141122780"
+ ],
+ "functions_verified": [
+  "0x0000000141122780"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "76cb189e15682ab53fa3a79b5ec2a175457f2a385a7fe9e82b42c75a773faf15",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:25:36",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 11:18:17",
+   "released": "2026-12-13 11:20:56",
+   "reason": "flags zero comes from a separate eax in retail; see NOTES",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "sub_0000000141122780: ours is 234 bytes, the original is 235",
+   "best": true
+  }
+ ]
+}
