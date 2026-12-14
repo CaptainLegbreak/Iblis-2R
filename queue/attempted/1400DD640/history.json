@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 06:52:10",
+  "released": "2026-12-14 06:55:20",
+  "reason": "9 bytes short: original has a 0x38 frame and copies the object to r10, reloading the kind into ecx on the hooked path (LTCG inlining shape); logic matches",
+  "compiles": 5,
+  "distance": 1009,
+  "last_problem": "sub_00000001400DD640: ours is 119 bytes, the original is 128",
+  "best": true
+ }
+]
