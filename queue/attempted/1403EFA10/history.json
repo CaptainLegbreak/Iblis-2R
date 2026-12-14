@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 02:19:12",
+  "released": "2026-12-14 02:22:33",
+  "reason": "member-address null tests kept in the original (add rax,0x30; je) are folded away by our getters; logic is in NOTES.md",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_00000001403EFA10: ours ends after 76 bytes, but the original continues (next byte 74)"
+ }
+]
