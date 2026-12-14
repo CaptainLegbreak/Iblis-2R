@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 06:35:18",
+  "released": "2026-12-14 06:38:55",
+  "reason": "array delete (count cookie at -8, 0x18-byte elements, engine operator delete). Logic and null test match; only callee-saved register choice differs (original keeps the count in rdi and the element pointer in rbx; ours swaps them, and the vtable temp lands in r8, one byte longer). Tried for/while/do loops, byte arithmetic, an inline delete helper.",
+  "compiles": 16,
+  "distance": 1001,
+  "last_problem": "sub_00000001407E2920: ours is 128 bytes, the original is 127",
+  "best": true
+ }
+]
