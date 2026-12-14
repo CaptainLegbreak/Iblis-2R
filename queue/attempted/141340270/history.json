@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 12:34:05",
+  "released": "2026-12-14 12:43:05",
+  "reason": "trace-flag test: original shr eax,4 / test al,1; best C gives and al,1 (1 byte, +rip displacement noise). Tracer global needs a volatile read for the mov/test form",
+  "compiles": 17,
+  "distance": 10,
+  "last_problem": "sub_0000000141340270: 11 byte(s) differ, first at +0x1f: ours 24 01 74 12 48 8b 05 00 / original a8 01 74 12 48 8b 05 86",
+  "best": true
+ }
+]
