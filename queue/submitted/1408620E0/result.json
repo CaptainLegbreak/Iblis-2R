@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408620E0",
+ "target": "Record_00000001408620E0::Destroy",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_00000001408620E0::~String_00000001408620E0, ??_GString_00000001408620E0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001408620E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a4d0d7f66dacb06c8eaa9629420da344cb68ef64afe809c13b1b9dafa67723dd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:13:44",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
