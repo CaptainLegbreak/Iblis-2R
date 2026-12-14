@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406485A0",
+ "target": "sub_00000001406485A0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406485A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f08237de8ef6d7b3cb01efd5d8adee60964e2c45cae610e447252aafeafffcf8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:38:40",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:38:02",
+   "released": "2026-12-13 06:40:28",
+   "reason": "not attempted: matching paused by the user; free for the next chat",
+   "compiles": 1,
+   "distance": 1087,
+   "last_problem": "sub_00000001406485A0: ours is 3 bytes, the original is 90",
+   "best": true
+  }
+ ]
+}
