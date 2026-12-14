@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 16:46:14",
+  "released": "2026-12-14 16:47:49",
+  "reason": "first loop's induction form (offset vs constant) not reproduced; best source in NOTES",
+  "compiles": 10,
+  "distance": 1005,
+  "last_problem": "sub_0000000140160170: ours is 133 bytes, the original is 138",
+  "best": true
+ }
+]
