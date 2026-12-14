@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A14C00",
+ "target": "Object_140A14C00::Object_140A14C00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ListNode_140A14C00::ListNode_140A14C00"
+ ],
+ "functions_verified": [
+  "0x0000000140A14C00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "cba7a3c8ff6fad167d89f86c58b0975d1af35deef542e9538ed60d707a2bf24d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 01:48:31",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 21,
+ "history": []
+}
