@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 15:48:23",
+  "released": "2026-12-14 15:51:37",
+  "reason": "register allocation: count/current pointer in rdi/rsi swapped (10 bytes)",
+  "compiles": 13,
+  "distance": 8,
+  "last_problem": "System_0000000140EEFA80::Update: 10 byte(s) differ, first at +0x1b: ours 72 78 41 8b c0 44 8b 5a / original 7a 78 41 8b c0 44 8b 5a",
+  "best": true
+ }
+]
