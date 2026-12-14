@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140839220",
+ "target": "sub_0000000140839220",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SmallArray_140839220::SmallArray_140839220, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000140839220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "df00cec3fb43bad0d4acaece8562572e64156f45a3dc603a84bea641dc744c7f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 12:33:57",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": []
+}
