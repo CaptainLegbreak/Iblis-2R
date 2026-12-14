@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 18:23:43",
+  "released": "2026-12-14 18:28:49",
+  "reason": "register allocation: 9 bytes, both differences computed before the store; slot 0x1415DCDD8 is GetClientRect",
+  "compiles": 8,
+  "distance": 9,
+  "last_problem": "sub_00000001400659D0: ours is 169 bytes, the original is 144",
+  "best": true
+ }
+]
