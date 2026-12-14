@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 01:02:23",
+  "released": "2026-12-14 01:06:36",
+  "reason": "same folded-vtable family as 0x140EF1720; see NOTES.md",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000140F82190: ours ends after 3 bytes, but the original continues (next byte 8d)"
+ }
+]
