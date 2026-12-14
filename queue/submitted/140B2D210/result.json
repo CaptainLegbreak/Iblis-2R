@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B2D210",
+ "target": "sub_0000000140B2D210",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owned_0000000140B2D210::Release"
+ ],
+ "functions_verified": [
+  "0x0000000140B2D210"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b55104d5c2bc3cbc14e605af5197ca8f75c5c21f574ca615744a8ad45efe90d8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 12:53:18",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
