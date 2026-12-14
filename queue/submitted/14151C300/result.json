@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014151C300",
+ "target": "sub_000000014151C300",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_14151C300::Clear, ItemList_14151C300::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014151C300"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ab6e80f9f8155a4ee29ca43a8ebc50cbd5ced103e80c19c6ac8ab5e9a57127a8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 04:15:59",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": []
+}
