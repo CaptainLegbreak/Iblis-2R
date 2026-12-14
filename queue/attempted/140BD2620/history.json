@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 12:48:22",
+  "released": "2026-12-14 12:53:10",
+  "reason": "unnamed import slots 0x1415DC640/0x1415DC630/0x1415DCAD8 (likely GetProcessHeap/HeapAlloc + one unknown)",
+  "compiles": 3,
+  "distance": 1047,
+  "last_problem": "sub_0000000140BD2620: ours is 86 bytes, the original is 133",
+  "best": true
+ }
+]
