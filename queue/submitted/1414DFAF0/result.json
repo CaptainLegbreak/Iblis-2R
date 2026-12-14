@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414DFAF0",
+ "target": "sub_00000001414DFAF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1414DFAF0::~String_1414DFAF0, InnerTree_1414DFAF0::~InnerTree_1414DFAF0, Node_1414DFAF0::~Node_1414DFAF0, ??_GNode_1414DFAF0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001414DFAF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6f463344a03ad1d87a8ad0df3d1747e38f9d3bcbe1ffe6fb5938b9d35b26051a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 11:10:13",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
