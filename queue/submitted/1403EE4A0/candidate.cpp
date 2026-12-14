@@ -1,0 +1,40 @@
+struct StatList;
+struct StatRecord;
+struct Unit {
+    unsigned char reserved[136];
+    StatList* stats;
+    unsigned char padding[301];
+    unsigned char tableIndex;
+};
+StatRecord* sub_00000001400F94C0(unsigned char, int); // 0x1400F94C0
+int sub_0000000140250F10(StatList*, int, StatRecord*); // 0x140250F10
+int sub_0000000140256210(Unit*); // 0x140256210
+void sub_0000000140254410(Unit*, int, int, int); // 0x140254410
+void sub_00000001403C3040(Unit*);   // 0x00000001403C3040
+
+inline int GetStat6_1403EE4A0(Unit* unit)
+{
+    if (!unit)
+        return 0;
+    StatList* stats = unit->stats;
+    if (!stats)
+        return 0;
+    StatRecord* record = sub_00000001400F94C0(unit->tableIndex, 6);
+    if (!record)
+        return 0;
+    return sub_0000000140250F10(stats, 6 << 16, record);
+}
+
+// Raises the unit's stat 6 to the cap that 0x140256210 reports, flagging pChanged when it did, then refreshes the unit.
+// 0x00000001403EE4A0
+void sub_00000001403EE4A0(void* pUnused1, void* pUnused2, Unit* unit, bool* pChanged)
+{
+    int nValue = GetStat6_1403EE4A0(unit);
+    int nMax = sub_0000000140256210(unit);
+    if (nValue < nMax)
+    {
+        sub_0000000140254410(unit, 6, nMax, 0);
+        *pChanged = true;
+    }
+    sub_00000001403C3040(unit);
+}
