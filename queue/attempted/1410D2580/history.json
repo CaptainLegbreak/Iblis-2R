@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 10:44:45",
+  "released": "2026-12-14 10:45:59",
+  "reason": "three hook frees then count clears: only the xor edi,edi zero is placed before the first load in the original and after the first free in ours; 4 variants",
+  "compiles": 7,
+  "distance": null,
+  "last_problem": "sub_00000001410D2580+0x19: g_0000000141DE7278 is marked 0x141de7278 but the original uses 0x18de62b28"
+ }
+]
