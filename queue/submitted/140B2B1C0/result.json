@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B2B1C0",
+ "target": "Flags_140B2B1C0::MarkCurrent",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_140B2B1C0::Resize, Vector_140B2B1C0::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140B2B1C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4802cef2201708edc0d3febee6fe20337cfac4a97d60dd22795399ff47a27d4a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 17:16:00",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 8,
+ "history": []
+}
