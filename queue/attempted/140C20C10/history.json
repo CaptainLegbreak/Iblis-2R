@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 13:39:49",
+  "released": "2026-12-14 13:46:22",
+  "reason": "regalloc: original masks capacity into rdx with the constant in rax and passes cap+1 via inc rdx; ours keeps the constant in rcx and needs mov rcx,rbx; construct stores also scheduled differently. Tried size local, nSize+1 arg, ++cap, reversed compare, inline Capacity()/Grow helpers",
+  "compiles": 14,
+  "distance": 1003,
+  "last_problem": "sub_0000000140C20C10: ours is 146 bytes, the original is 142",
+  "best": true
+ }
+]
