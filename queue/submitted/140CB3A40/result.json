@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CB3A40",
+ "target": "sub_0000000140CB3A40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindTyped_140CB3A40, FindTyped_140CB3A40"
+ ],
+ "functions_verified": [
+  "0x0000000140CB3A40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fe154c107a6cc983d8168778491efeecea8a9e7165341870c2fa373e0d9a9730",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 09:07:57",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 3,
+ "history": []
+}
