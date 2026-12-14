@@ -1,0 +1,70 @@
+typedef unsigned long long size_t;
+[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
+
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
+extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_0000000141F2E780)
+    {
+        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
+        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+    }
+    return g_0000000141F2E780;
+}
+
+void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
+
+extern void* g_000000014180D168[];   // 0x000000014180D168
+
+struct InlineString14141B1E0
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char pBuffer[0x10];
+};
+
+struct Message_14141B1E0
+{
+    const void* pVTable;                // 0x00
+    InlineString14141B1E0 Name;         // 0x08
+    int n30;                            // 0x30
+    int n34;                            // 0x34
+    int n38;                            // 0x38
+    int n3C;                            // 0x3C
+
+    Message_14141B1E0()
+    {
+        Name.nSize = 0;
+        pVTable = (const void*)g_000000014180D168;
+        char* pBuffer = Name.pBuffer;
+        Name.pData = pBuffer;
+        Name.nCapacity = 0x800000000000000Full;
+        Name.pData[0] = 0;
+        n34 = 0;
+        n38 = 0;
+        n3C = 0;
+        n30 = 0;
+    }
+};
+
+// Allocates a new message from the default allocator and constructs it (no shared-defaults call).
+// 0x000000014141B1E0
+Message_14141B1E0* sub_000000014141B1E0()
+{
+    void* pMemory = GetAllocator()->Allocate(sizeof(Message_14141B1E0), 0x10);
+    return pMemory ? new (pMemory) Message_14141B1E0() : nullptr;
+}
