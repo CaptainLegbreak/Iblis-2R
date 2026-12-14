@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 11:44:55",
+  "released": "2026-12-14 11:45:47",
+  "reason": "deleting dtor like 1408242D0/14083EF50: original keeps the null test on this after the member dtors and shrink-wraps rbx/rsi; MSVC drops the test (a volatile capacity keeps the test but changes the compare)",
+  "compiles": 2,
+  "distance": 1014,
+  "last_problem": "sub_00000001408F6140: ours is 127 bytes, the original is 141",
+  "best": true
+ }
+]
