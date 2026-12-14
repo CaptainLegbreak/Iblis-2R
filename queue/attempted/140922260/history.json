@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l6q7",
+  "contributor": "claude",
+  "claimed": "2026-12-14 15:13:12",
+  "released": "2026-12-14 20:11:58",
+  "reason": "weak lock + read: body equal except rbx/rsi saved one home slot higher (entry+0x18/+0x10) and weak decref as lea edx,[rsi-1];test instead of cmp esi,1. Tried unused 2nd param, by-value pair, Decrement vs ExchangeAdd-1.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_0000000140922260: ours is 133 bytes, the original is 135",
+  "best": true
+ }
+]
