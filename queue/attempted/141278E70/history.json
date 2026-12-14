@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l1m2",
+  "contributor": "claude",
+  "claimed": "2026-12-14 05:16:16",
+  "released": "2026-12-14 05:17:56",
+  "reason": "twin of 0x1411CD200 (protobuf ByteSize): total kept in r8d across middleware call 0x140A6CFB0; same blocker",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000141278E70+0x66: sub_0000000140A6CFB0 is marked 0x140a6cfb0 but the original uses 0x1150f974e"
+ }
+]
