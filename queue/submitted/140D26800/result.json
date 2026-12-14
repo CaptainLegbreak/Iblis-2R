@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D26800",
+ "target": "Owner_140D26800::Refresh",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_140D26800::operator++"
+ ],
+ "functions_verified": [
+  "0x0000000140D26800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "59930aa9c1e2bc6484e610cc0dc7c6a3439f717b74daced8a34d09e2b17d42a0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:33:52",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 2,
+ "history": []
+}
