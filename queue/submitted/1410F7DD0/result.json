@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410F7DD0",
+ "target": "sub_00000001410F7DD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, CopyValue_1410F7DD0, CopyBound_1410F7DD0"
+ ],
+ "functions_verified": [
+  "0x00000001410F7DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "020f122bf6448a060f115beb15b67d50e681daf449db76834ccd9318bcecc9fc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 03:51:45",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": []
+}
