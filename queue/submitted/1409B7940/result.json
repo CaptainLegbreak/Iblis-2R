@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409B7940",
+ "target": "sub_00000001409B7940",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Find_1409B7940"
+ ],
+ "functions_verified": [
+  "0x00000001409B7940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "324fe3fa728f2483f0d6524b907be016c7a0040e613ccbe8977907658e7746ac",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 07:43:53",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 07:36:55",
+   "released": "2026-12-14 07:39:53",
+   "reason": "CSE: redundant end check after find kept in original (twin of 1409B27B0)",
+   "compiles": 3,
+   "distance": 1012,
+   "last_problem": "sub_00000001409B7940: ours is 117 bytes, the original is 129",
+   "best": true
+  }
+ ]
+}
