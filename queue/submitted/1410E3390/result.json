@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410E3390",
+ "target": "sub_00000001410E3390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Resize_1410E3390"
+ ],
+ "functions_verified": [
+  "0x00000001410E3390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f2f6f518e03654c5fa0eec058592cb742a347e3a61a9fd240e86dafce031ff76",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 06:25:33",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 7,
+ "history": []
+}
