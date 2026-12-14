@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141128550",
+ "target": "sub_0000000141128550",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ByteRange_141128550::Contains"
+ ],
+ "functions_verified": [
+  "0x0000000141128550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "568c67e93043ab4536e12fe6be4b7cac740955ac1689d9e4836a109250ccfff2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 07:57:00",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 3,
+ "history": []
+}
