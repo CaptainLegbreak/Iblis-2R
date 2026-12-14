@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F14380",
+ "target": "sub_0000000140F14380",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SqrtEst_140F14380"
+ ],
+ "functions_verified": [
+  "0x0000000140F14380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "aac5f7603e65ef4ca03b298edd97d5b19057f71c51ce6e0ddeedc45df82316af",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:30:39",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 6,
+ "history": []
+}
