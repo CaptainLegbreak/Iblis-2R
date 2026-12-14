@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 15:41:49",
+  "released": "2026-12-14 15:44:24",
+  "reason": "register allocation: this in rdi vs rbx; unnamed import fits SleepConditionVariableSRW",
+  "compiles": 5,
+  "distance": 16,
+  "last_problem": "Worker_0000000140A47090::WaitAll: 16 byte(s) differ, first at +0x1: ours 53 48 83 ec 20 8b 81 14 / original 57 48 83 ec 20 8b 81 14",
+  "best": true
+ }
+]
