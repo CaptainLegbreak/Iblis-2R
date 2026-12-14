@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E13AB0",
+ "target": "sub_0000000140E13AB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AlignUp_140E13AB0"
+ ],
+ "functions_verified": [
+  "0x0000000140E13AB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fdfc87449049758f7b37ec4b544d523781e678456b58b96feb514e4fa508d8e5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 07:53:37",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 3,
+ "history": []
+}
