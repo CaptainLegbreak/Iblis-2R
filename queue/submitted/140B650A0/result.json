@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B650A0",
+ "target": "sub_0000000140B650A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Map_140B650A0::Hash, Map_140B650A0::Find"
+ ],
+ "functions_verified": [
+  "0x0000000140B650A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2048083ba6a3c943b6e55e1fb63dfb22a4a062727ac8aad5996cff0a31dcb6ea",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 19:33:01",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
