@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 07:08:53",
+  "released": "2026-12-14 07:09:39",
+  "reason": "4 bytes: original saves rbx/rsi at [rsp+0x10]/[rsp+0x18] (first home slot reserved, likely an optimised-away address-taken local); tried an address-taken local in an inline release helper",
+  "compiles": 3,
+  "distance": 4,
+  "last_problem": "sub_0000000140FA2340: 4 byte(s) differ, first at +0x4: ours 08 48 89 74 24 10 57 48 / original 10 48 89 74 24 18 57 48",
+  "best": true
+ }
+]
