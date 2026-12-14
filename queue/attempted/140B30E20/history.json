@@ -9,5 +9,16 @@
   "distance": 1007,
   "last_problem": "sub_0000000140B30E20: ours is 47 bytes, the original is 40",
   "best": true
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-14 00:03:59",
+  "released": "2026-12-14 00:06:15",
+  "reason": "The original indexes TLS slot 0 directly (gs:[0x58] then [rax], no _tls_index load) and the 0x138 is a SECREL offset in edx; written through __readgsqword it folds the offset (38 vs 40). Needs SECREL support in match.py, parked like 0x14123D4B0.",
+  "compiles": 3,
+  "distance": 2,
+  "last_problem": "sub_0000000140B30E20: ours is 38 bytes, the original is 40",
+  "best": true
  }
 ]
