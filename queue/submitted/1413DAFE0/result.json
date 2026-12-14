@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413DAFE0",
+ "target": "Message_00000001413DAFE0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_00000001413DAFE0::HasBytes, VarintSize32_00000001413DAFE0"
+ ],
+ "functions_verified": [
+  "0x00000001413DAFE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6b178a1060d22cab396a60062b355fd4840407478a5228039ba259aefeb91aee",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:18:00",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
