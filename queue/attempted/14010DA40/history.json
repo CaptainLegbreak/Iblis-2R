@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 14:28:27",
+  "released": "2026-12-14 14:30:11",
+  "reason": "LTCG interprocedural regalloc: iterator/key/end live in r9/r10/r11 across the call to 0x1401ABE90 (see NOTES.md)",
+  "compiles": 2,
+  "distance": 1038,
+  "last_problem": "sub_000000014010DA40: ours is 181 bytes, the original is 143",
+  "best": true
+ }
+]
