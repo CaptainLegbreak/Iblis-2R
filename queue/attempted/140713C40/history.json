@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 11:29:32",
+  "released": "2026-12-14 11:32:36",
+  "reason": "LTCG register use: original keeps the string pointer in r9 across the protobuf varint call sub_140A6B9B0; a normal build saves it in a callee-saved register",
+  "compiles": 2,
+  "distance": 1013,
+  "last_problem": "sub_0000000140713C40: ours is 154 bytes, the original is 141",
+  "best": true
+ }
+]
