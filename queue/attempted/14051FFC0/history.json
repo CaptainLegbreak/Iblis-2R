@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 15:34:09",
+  "released": "2026-12-14 15:36:14",
+  "reason": "needs owner-approved LTCG dropped-arg entry for 0x140A153A0 arg 6 (see NOTES)",
+  "compiles": 1,
+  "distance": 1017,
+  "last_problem": "sub_000000014051FFC0: ours is 153 bytes, the original is 136",
+  "best": true
+ }
+]
