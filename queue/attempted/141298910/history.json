@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 14:08:30",
+  "released": "2026-12-14 14:14:07",
+  "reason": "regalloc: original keeps the output pointer in rdx across the loop and spills to r8/r9 home slots; structure matches (see NOTES.md)",
+  "compiles": 6,
+  "distance": 1010,
+  "last_problem": "sub_0000000141298910: ours is 155 bytes, the original is 142",
+  "best": true
+ }
+]
