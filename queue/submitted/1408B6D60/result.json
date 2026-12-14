@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408B6D60",
+ "target": "sub_00000001408B6D60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, UniquePtr_00000001408B6D60::UniquePtr_00000001408B6D60"
+ ],
+ "functions_verified": [
+  "0x00000001408B6D60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3dc6b0a50001d169ddcb3ca7293d2d3055ef2fcfe83d656d6c6dd70b68199c48",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:14:34",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": []
+}
