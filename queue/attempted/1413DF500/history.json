@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 09:27:05",
+  "released": "2026-12-14 09:35:10",
+  "reason": "protobuf serialize with two repeated fields; logic matches but the save scheme differs (original pushes rbx and swaps r14/r15 for counter and offset), 204 vs 200 B after 8 loop shapes",
+  "compiles": 11,
+  "distance": 1004,
+  "last_problem": "sub_00000001413DF500: ours is 204 bytes, the original is 200",
+  "best": true
+ }
+]
