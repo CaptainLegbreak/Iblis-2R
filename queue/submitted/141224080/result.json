@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141224080",
+ "target": "sub_0000000141224080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_141224080::HasFirst, Message_141224080::HasSecond, Message_141224080::HasThird"
+ ],
+ "functions_verified": [
+  "0x0000000141224080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "df5a1e89886a6f807b01474c9fc99e6ae0b3be35bc7aa84f3bd212f2a9468e80",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:36:11",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
