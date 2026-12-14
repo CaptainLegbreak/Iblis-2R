@@ -1,0 +1,45 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C6BFA0",
+ "target": "sub_0000000140C6BFA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyBound_140C6BFA0"
+ ],
+ "functions_verified": [
+  "0x0000000140C6BFA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b83fa8b57ac635b5cb6f109b391fa501639268135f2237be419ebff80a8a8527",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:00:26",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 09:59:55",
+   "released": "2026-12-13 10:05:06",
+   "reason": "Constructor: base vtable g_141717548, member at +8 with vtable g_1417CBF80 (zeroed, then filled by 0x1411765B0 from the source), +0x30 = source+0x28, final vtable g_141790910. Ours is 94 bytes: the original saves rbx and rsi with rdi pushed (rbx restored but unused) and keeps this in rsi, the source in rdi. Tried a flat function and real constructors with a base and member class.",
+   "compiles": 2,
+   "distance": 1011,
+   "last_problem": "Object_140C6BFA0::Object_140C6BFA0: ours is 94 bytes, the original is 105",
+   "best": true
+  },
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 16:23:26",
+   "released": "2026-12-13 16:24:41",
+   "reason": "Not reworked: the open difference is the prologue (unused rbx save, this in rsi, source in rdi), an open register-permutation case in the lessons. Released to work the cleared null-return family.",
+   "compiles": 1,
+   "distance": 1011,
+   "last_problem": "Object_140C6BFA0::Object_140C6BFA0: ours is 94 bytes, the original is 105"
+  }
+ ]
+}
