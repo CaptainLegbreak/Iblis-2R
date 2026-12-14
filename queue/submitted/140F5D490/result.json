@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F5D490",
+ "target": "sub_0000000140F5D490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OwnedArray_140F5D490::Data, OwnedArray_140F5D490::~OwnedArray_140F5D490, Entry_140F5D490::~Entry_140F5D490, ??_GEntry_140F5D490@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140F5D490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "387666e2bb1313996fee3b4975e40df506a56a25557a466678e8f01813710aff",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:38:22",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 4,
+ "history": []
+}
