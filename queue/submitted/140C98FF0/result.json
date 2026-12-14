@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C98FF0",
+ "target": "sub_0000000140C98FF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_140C98FF0::SetValue1C, Message_140C98FF0::SetValue18, Message_140C98FF0::SetValue1D, Message_140C98FF0::SetValue1E, Message_140C98FF0::SetValue20"
+ ],
+ "functions_verified": [
+  "0x0000000140C98FF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4d722cbd495236d5f73c8721d0ef5c27754638103ec3f4c62e8ea5305f8ba5d4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 09:19:59",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": []
+}
