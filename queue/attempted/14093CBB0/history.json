@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 11:44:55",
+  "released": "2026-12-14 11:51:37",
+  "reason": "open home-slot family: everything matches but the rbx save slot ([rsp+0x10] in the original vs [rsp+8]); tried an extra unused parameter and real member destructors",
+  "compiles": 1,
+  "distance": 3,
+  "last_problem": "sub_000000014093CBB0: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 48 8b / original 10 57 48 83 ec 20 48 8b",
+  "best": true
+ }
+]
