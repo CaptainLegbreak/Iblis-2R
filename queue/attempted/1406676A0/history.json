@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 11:29:32",
+  "released": "2026-12-14 11:32:01",
+  "reason": "inline name compare: ours swaps the hoisted first-char and key+1 registers (rbx/r11), costing 3 REX bytes; every loop form and argument order tried gives the same allocation",
+  "compiles": 13,
+  "distance": 1003,
+  "last_problem": "sub_00000001406676A0: ours is 144 bytes, the original is 141",
+  "best": true
+ }
+]
