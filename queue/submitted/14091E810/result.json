@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014091E810",
+ "target": "sub_000000014091E810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_000000014091E810::~Shared_000000014091E810, Shared_000000014091E810::Shared_000000014091E810"
+ ],
+ "functions_verified": [
+  "0x000000014091E810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9882edf2342a06e9e6a1f1b91f15c92af1632aa0d810c4dc3e46dc1eb9b910d6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 12:41:17",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
