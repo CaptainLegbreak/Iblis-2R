@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 04:22:03",
+  "released": "2026-12-14 04:25:59",
+  "reason": "same family as 14059A890: dead store of the moved-from pointer kept in the original",
+  "compiles": 7,
+  "distance": 88,
+  "last_problem": "sub_000000014059BD10: 88 byte(s) differ, first at +0x1a: ours f3 41 0f 10 4a 04 f3 41 / original f2 41 0f 10 4a 04 45 8b",
+  "best": true
+ }
+]
