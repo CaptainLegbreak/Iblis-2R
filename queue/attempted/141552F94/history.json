@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 09:36:29",
+  "released": "2026-12-14 09:37:10",
+  "reason": "MS STL runtime: std::numpunct::_Getcat (locale facet factory with EH states), not a target",
+  "compiles": 1,
+  "distance": 1197,
+  "last_problem": "sub_0000000141552F94: ours is 3 bytes, the original is 200",
+  "best": true
+ }
+]
