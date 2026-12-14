@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 10:06:59",
+  "released": "2026-12-14 10:09:37",
+  "reason": "int-array copy assignment; logic matches (grow via sub_1407E47E0, null-checked element construct). The original keeps an up-counting index in edi (also used for the nCount=0 store) and loads this->pData before the compare; ours turns the loop into a countdown (131 vs 140). Tried placement new, explicit null check, pointer and index forms.",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "Array_1407E3A90::operator=: ours is 131 bytes, the original is 140",
+  "best": true
+ }
+]
