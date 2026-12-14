@@ -194,12 +194,20 @@
    "confidence": "high"
   },
   {
+   "va": "0x0000000140273B40",
+   "codex": "0x00629DA0",
+   "codex_name": "ITEMS_GetFileIndex",
+   "codex_file": "Source/D2Common/ITEMS/Items.cpp",
+   "method": "name",
+   "confidence": "high"
+  },
+  {
    "va": "0x000000014027EBF0",
    "codex": "0x00620BB0",
    "codex_name": "UNITS_GetRoom",
    "codex_file": "Source/D2Common/UNITS/Units.cpp",
-   "method": "callee order",
-   "confidence": "medium"
+   "method": "name",
+   "confidence": "high"
   },
   {
    "va": "0x000000014029A5E0",
@@ -314,6 +322,14 @@
    "confidence": "high"
   },
   {
+   "va": "0x00000001402E0910",
+   "codex": "0x006612F0",
+   "codex_name": "TEXT_AddNodeToTextList",
+   "codex_file": "Source/D2Common/Text/Text.cpp",
+   "method": "callee order",
+   "confidence": "medium"
+  },
+  {
    "va": "0x00000001402E0C30",
    "codex": "0x00660290",
    "codex_name": "DATATBLS_LoadBeltsTxt",
@@ -350,7 +366,7 @@
    "codex": "0x0066F240",
    "codex_name": "DRLGROOMTILE_LoadDT1FilesForRoom",
    "codex_file": "Source/D2Common/DRLG/RoomTile.cpp",
-   "method": "string",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -370,28 +386,28 @@
    "confidence": "high"
   },
   {
-   "va": "0x000000014034FE60",
-   "codex": "0x00579D60",
-   "codex_name": "NPC_HandleDialogMessage",
-   "codex_file": "Source/D2Game/UNIT/SUNITNPC.CPP",
-   "method": "shared callees",
-   "confidence": "medium"
+   "va": "0x0000000140365F90",
+   "codex": "0x00543790",
+   "codex_name": "QUESTS_InitScrollTextChain",
+   "codex_file": "Source/D2Game/Quests/QUESTS.CPP",
+   "method": "name",
+   "confidence": "high"
   },
   {
    "va": "0x00000001403669E0",
    "codex": "0x00543F10",
    "codex_name": "QUESTS_CreateTimer",
    "codex_file": "Source/D2Game/Quests/QUESTS.CPP",
-   "method": "callee order",
-   "confidence": "medium"
+   "method": "name",
+   "confidence": "high"
   },
   {
    "va": "0x0000000140367AF0",
    "codex": "0x00544350",
    "codex_name": "QUESTS_StateDebug",
    "codex_file": "Source/D2Game/Quests/QUESTS.CPP",
-   "method": "callee order",
-   "confidence": "medium"
+   "method": "name",
+   "confidence": "high"
   },
   {
    "va": "0x0000000140378CE0",
@@ -399,6 +415,22 @@
    "codex_name": "SUNIT_IterateUnitsOfType",
    "codex_file": "Source/D2Game/UNIT/SUnit.cpp",
    "method": "callee order",
+   "confidence": "medium"
+  },
+  {
+   "va": "0x0000000140385130",
+   "codex": "0x00580A70",
+   "codex_name": "StartModeID",
+   "codex_file": "Source/D2Game/PLAYER/PlrModes.cpp",
+   "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001403C6630",
+   "codex": "0x00593CB0",
+   "codex_name": "ACT1Q4_SendStoneOrderToClient",
+   "codex_file": "Source/D2Game/Quests/a1q4.cpp",
+   "method": "shared callees",
    "confidence": "medium"
   },
   {
@@ -414,7 +446,7 @@
    "codex": "0x0059C150",
    "codex_name": "ACT2Q5_Callback08_MonsterKilled",
    "codex_file": "Source/D2Game/Quests/a2q5.cpp",
-   "method": "string",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -430,7 +462,7 @@
    "codex": "0x00591790",
    "codex_name": "ACT1Q3_SetRewardGranted",
    "codex_file": "Source/D2Game/Quests/a1q3.cpp",
-   "method": "string",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -446,7 +478,7 @@
    "codex": "0x00592E20",
    "codex_name": "ACT1Q4_Callback04_ItemPickedUp",
    "codex_file": "Source/D2Game/Quests/a1q4.cpp",
-   "method": "string",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -470,7 +502,7 @@
    "codex": "0x005B7970",
    "codex_name": "ACT3Q1_Callback04_ItemPickedUp",
    "codex_file": "Source/D2Game/Quests/a3q1.cpp",
-   "method": "string",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -478,7 +510,7 @@
    "codex": "0x005B9520",
    "codex_name": "ACT3Q3_Callback04_ItemPickedUp",
    "codex_file": "Source/D2Game/Quests/a3q3.cpp",
-   "method": "string",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -486,7 +518,7 @@
    "codex": "0x005BA6A0",
    "codex_name": "ACT3Q4_Callback04_ItemPickedUp",
    "codex_file": "Source/D2Game/Quests/a3q4.cpp",
-   "method": "string",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -502,7 +534,7 @@
    "codex": "0x004FB480",
    "codex_name": "PALETTE_LoadActPalette",
    "codex_file": "Source/D2Win/Src/D2WinTextBox.cpp",
-   "method": "string",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -510,7 +542,7 @@
    "codex": "0x004FB500",
    "codex_name": "PALETTE_LoadPalettes",
    "codex_file": "Source/D2Win/Src/D2WinTextBox.cpp",
-   "method": "string",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -518,7 +550,7 @@
    "codex": "0x005013A0",
    "codex_name": "FONT_BuildFontPath",
    "codex_file": "Source/D2Win/Src/D2WinFont.cpp",
-   "method": "string set",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -554,6 +586,14 @@
    "confidence": "high"
   },
   {
+   "va": "0x00000001407BD220",
+   "codex": "0x00518BA0",
+   "codex_name": "Write",
+   "codex_file": "Source/D2BNClient/BnDownload.cpp",
+   "method": "name",
+   "confidence": "high"
+  },
+  {
    "va": "0x00000001407BF260",
    "codex": "0x004082E0",
    "codex_name": "ERRORMANAGER_CrashHandler",
@@ -562,11 +602,27 @@
    "confidence": "medium"
   },
   {
+   "va": "0x00000001407C0350",
+   "codex": "0x00408A60",
+   "codex_name": "FOG_DisplayHalt",
+   "codex_file": "Source/Fog/Src/ErrorManager.cpp",
+   "method": "name",
+   "confidence": "high"
+  },
+  {
    "va": "0x00000001407C0590",
    "codex": "0x00408900",
    "codex_name": "ERRORMANAGER_RaiseErrorReport",
    "codex_file": "Source/Fog/Src/ErrorManager.cpp",
-   "method": "string",
+   "method": "name",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001407C0760",
+   "codex": "0x00408090",
+   "codex_name": "FOG_GetReturnAddress",
+   "codex_file": "Source/Fog/Unknown_00408090.cpp",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -590,7 +646,23 @@
    "codex": "0x0040F3D0",
    "codex_name": "LOGMANAGER_SweepLogFile",
    "codex_file": "Source/Fog/Src/LogManager.cpp",
-   "method": "string",
+   "method": "name",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140A368B0",
+   "codex": "0x0041E9E0",
+   "codex_name": "Get",
+   "codex_file": "Source/Storm/SOURCE/SCOMP.CPP",
+   "method": "name",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140AE73A0",
+   "codex": "0x004212F0",
+   "codex_name": "Compare",
+   "codex_file": "Source/Storm/SOURCE/SBig.cpp",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -618,35 +690,27 @@
    "confidence": "high"
   },
   {
+   "va": "0x0000000140B29990",
+   "codex": "0x00425DD0",
+   "codex_name": "Append",
+   "codex_file": "Source/Storm/Unknown_00425720.cpp",
+   "method": "name",
+   "confidence": "high"
+  },
+  {
    "va": "0x0000000140BD3C20",
    "codex": "0x0041D010",
    "codex_name": "SErrReportNamedResourceLeak",
    "codex_file": "Source/Storm/SOURCE/SERR.CPP",
-   "method": "string set",
-   "confidence": "high"
-  },
-  {
-   "va": "0x0000000140BD8320",
-   "codex": "0x00429BB0",
-   "codex_name": "inflate",
-   "codex_file": "Source/Storm/zlib/inflate.c",
-   "method": "string",
-   "confidence": "high"
-  },
-  {
-   "va": "0x0000000140BDCB70",
-   "codex": "0x0042DCA0",
-   "codex_name": "inflate_fast",
-   "codex_file": "Source/Storm/zlib/inffast.c",
-   "method": "string set",
+   "method": "name",
    "confidence": "high"
   },
   {
    "va": "0x0000000140BE9600",
-   "codex": "0x004027C0",
-   "codex_name": "LOGMANAGER_DbgHelpThreadProc",
+   "codex": "0x00401A70",
+   "codex_name": "ERRORMANAGER_SetMiniDumpThreadName",
    "codex_file": "Source/Fog/Unknown_004025F0.cpp",
-   "method": "string",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -654,7 +718,7 @@
    "codex": "0x00401B00",
    "codex_name": "ERRORMANAGER_LoadDbgHelp",
    "codex_file": "Source/Fog/Unknown_00401010.cpp",
-   "method": "string",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -678,6 +742,14 @@
    "codex": "0x004032F0",
    "codex_name": "ERRORMANAGER_DumpRegisters",
    "codex_file": "Source/Fog/Unknown_00402820.cpp",
+   "method": "name",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140BEC7C0",
+   "codex": "0x00403AC0",
+   "codex_name": "ERRORMANAGER_GetExceptionName",
+   "codex_file": "Source/Fog/Unknown_00402820.cpp",
    "method": "string",
    "confidence": "high"
   },
@@ -686,7 +758,15 @@
    "codex": "0x00404C60",
    "codex_name": "ERRORMANAGER_EnumModulesPsapi",
    "codex_file": "Source/Fog/Unknown_00404330.cpp",
-   "method": "string",
+   "method": "name",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140C86D10",
+   "codex": "0x0041D9A0",
+   "codex_name": "Flush",
+   "codex_file": "Source/Storm/SOURCE/SCOMP.CPP",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -702,7 +782,7 @@
    "codex": "0x0060BDB0",
    "codex_name": "CodecEncodeSprite",
    "codex_file": "Source/D2CMP/SRC/Codec.cpp",
-   "method": "string",
+   "method": "name",
    "confidence": "high"
   },
   {
@@ -711,6 +791,30 @@
    "codex_name": "CodecDecodeDccData",
    "codex_file": "Source/D2CMP/SRC/Codec.cpp",
    "method": "string",
+   "confidence": "high"
+  },
+  {
+   "va": "0x0000000140EDB450",
+   "codex": "0x0041D940",
+   "codex_name": "GetSize",
+   "codex_file": "Source/Storm/SOURCE/SCOMP.CPP",
+   "method": "name",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001413528B0",
+   "codex": "0x0040FE10",
+   "codex_name": "Message",
+   "codex_file": "Source/Fog/Src/LogManager.cpp",
+   "method": "name",
+   "confidence": "high"
+  },
+  {
+   "va": "0x00000001413EFEE0",
+   "codex": "0x006B1A90",
+   "codex_name": "Create",
+   "codex_file": "Source/D2Direct3D/Src/d3dCore.cpp",
+   "method": "name",
    "confidence": "high"
   }
  ]
