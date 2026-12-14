@@ -1,0 +1,45 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014124D220",
+ "target": "sub_000000014124D220",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_14124D220::Object_14124D220, operator new"
+ ],
+ "functions_verified": [
+  "0x000000014124D220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "aeaec08253cab414352845b2bdb0aeb98c3e8bf8d5cd0c812605993bd5df9511",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:12:37",
+ "contributor": "claude",
+ "chat": "2r-l8q4",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 10:21:38",
+   "released": "2026-12-13 10:27:19",
+   "reason": "factory family: matches except the null return (xor ecx,ecx; mov eax,ecx); see NOTES.md",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_000000014124D220: ours is 103 bytes, the original is 101",
+   "best": true
+  },
+  {
+   "chat": "2r-s87y",
+   "contributor": "claude-lane8",
+   "claimed": "2026-12-13 16:29:35",
+   "released": "2026-12-13 16:34:00",
+   "reason": "Gap at 0x18 (no store there) breaks the byte-member form: forms a/b/e, bytes at 0x20 (named or array), a member at 0x18, moving the stores all give 107 B with immediate stores and no null-path rematerialisation. Closest is a plain unsigned int at 0x20 (103 B): body right but the object lives in rcx, not rax, and the null path is a bare return instead of xor ecx,ecx; mov eax,ecx.",
+   "compiles": 11,
+   "distance": 1002,
+   "last_problem": "sub_000000014124D220: ours is 103 bytes, the original is 101"
+  }
+ ]
+}
