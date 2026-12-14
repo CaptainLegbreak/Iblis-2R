@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 07:05:16",
+  "released": "2026-12-14 07:08:39",
+  "reason": "third-party, not a target: zlib trees.c bi_flush (bi_buf at 0x1710, bi_valid at 0x1714)",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140BDEAB0: ours ends after 3 bytes, but the original continues (next byte 17)"
+ }
+]
