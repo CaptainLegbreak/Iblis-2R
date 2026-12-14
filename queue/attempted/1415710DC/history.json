@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 02:59:04",
+  "released": "2026-12-14 02:59:32",
+  "reason": "Microsoft runtime range (0x14154xxxx-0x1415Axxxx), library code library_identity missed; not a game target",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001415710DC: ours ends after 3 bytes, but the original continues (next byte 4c)"
+ }
+]
