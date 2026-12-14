@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014090FB40",
+ "target": "sub_000000014090FB40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HandleArray_14090FB40::operator=, FindEmpty_14090FB40"
+ ],
+ "functions_verified": [
+  "0x000000014090FB40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6c5f137921736dc081859bf4b1f30d1e477c043df93f795b7277070041abb564",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:59:21",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
