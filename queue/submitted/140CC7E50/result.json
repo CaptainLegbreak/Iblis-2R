@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CC7E50",
+ "target": "sub_0000000140CC7E50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MonsterHealthPanel_000000014019F5B0::MonsterHealthPanel_000000014019F5B0, MonsterHealthPanel_000000014019F5B0::~MonsterHealthPanel_000000014019F5B0"
+ ],
+ "functions_verified": [
+  "0x0000000140CC7E50",
+  "0x00000001415D5500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "moved the static guard's initialiser inline at +0x27 (111 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "86a99c2811e26bee2608f589f6960f88eb157ae0618e63c21c730bd0d83ea9fc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:02:21",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-en5t",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-13 13:35:11",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
