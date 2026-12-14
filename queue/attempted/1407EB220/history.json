@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 08:39:18",
+  "released": "2026-12-14 08:45:41",
+  "reason": "Swap-remove of a ref array; only 4 prologue bytes differ: the original saves rbp and rsi in the r8/r9 home slots (+0x18, +0x20), leaving rdx's home unused; ours uses +0x10 and +0x18. Body matches with the release written as the end pointer's [-1] element and the move as a byte loop. Tried by-reference index helper, forceinline, reference relocate.",
+  "compiles": 11,
+  "distance": 4,
+  "last_problem": "sub_00000001407EB220: 4 byte(s) differ, first at +0x9: ours 10 48 89 74 24 18 57 48 / original 18 48 89 74 24 20 57 48",
+  "best": true
+ }
+]
