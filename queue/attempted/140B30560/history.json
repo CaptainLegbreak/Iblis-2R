@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 17:07:02",
+  "released": "2026-12-14 17:09:18",
+  "reason": "register allocation: new capacity computed in r9d and copied to esi; ours uses edi/rsi",
+  "compiles": 8,
+  "distance": 1008,
+  "last_problem": "List_0000000140B30560::Init: ours is 129 bytes, the original is 138",
+  "best": true
+ }
+]
