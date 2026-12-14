@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014061FED0",
+ "target": "Named_14061FED0::Named_14061FED0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashText"
+ ],
+ "functions_verified": [
+  "0x000000014061FED0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c1fc3c608022b5b43f332cf4aa6cd6b35dcb56b0c248369ded92f222053b501c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:00:32",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
