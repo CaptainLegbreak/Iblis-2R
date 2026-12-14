@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141395510",
+ "target": "sub_0000000141395510",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reset"
+ ],
+ "functions_verified": [
+  "0x0000000141395510"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d745b46bc87cb47c628b65a3cb7eafd2b59b77cf2ef974c1dbe14bdce18731f3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 19:23:44",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
