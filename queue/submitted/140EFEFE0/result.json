@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EFEFE0",
+ "target": "Matrix3_140EFEFE0::Transposed",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Matrix3_140EFEFE0::Matrix3_140EFEFE0"
+ ],
+ "functions_verified": [
+  "0x0000000140EFEFE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "861e1460c123db5f76a9a4a2aae65665b50aa9de172c1689527e914d28a9dab5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 13:50:37",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": []
+}
