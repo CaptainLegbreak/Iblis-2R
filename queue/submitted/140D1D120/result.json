@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D1D120",
+ "target": "Message_0000000140D1D120::ScalarDeletingDestructor",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, String_0000000140D1D120::~String_0000000140D1D120, ??_GString_0000000140D1D120@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140D1D120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "11873c17b3f8f7dff1708538668f43be9ca10b4db6dba525a4f818d6f9019dbf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:20:31",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
