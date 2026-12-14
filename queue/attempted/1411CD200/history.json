@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l1m2",
+  "contributor": "claude",
+  "claimed": "2026-12-14 05:16:16",
+  "released": "2026-12-14 05:17:51",
+  "reason": "protobuf ByteSize: body equal in shape, but the original keeps the total in r8d across the middleware call 0x140A6CFB0 (LTCG register knowledge); needs that 673-byte protobuf callee defined static noinline in the unit",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_00000001411CD200+0x66: sub_0000000140A6CFB0 is marked 0x140a6cfb0 but the original uses 0x18504dade"
+ }
+]
