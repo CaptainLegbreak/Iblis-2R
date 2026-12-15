@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 08:33:58",
+  "released": "2026-12-15 08:34:52",
+  "reason": "Library code (UCRT guarded-call wrapper with an rbp frame and homed args); the runtime was built with Microsoft's flags. Should be grey, not in the queue.",
+  "compiles": 1,
+  "distance": 1010,
+  "last_problem": "sub_000000014157A518: ours is 149 bytes, the original is 139",
+  "best": true
+ }
+]
