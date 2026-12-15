@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-15 13:38:16",
+  "released": "2026-12-15 13:40:55",
+  "reason": "same family as 0x140F0DEA0: array of structs whose element owns a freed pointer; the body matches but MSVC shrink-wraps the rbp/rdi saves after the first null check, while the original saves them in the prologue and zeroes ebp before the check; early return, guarded block, inline destructors and a hoisted null local all tried",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_0000000140EE3690: ours is 181 bytes, the original is 185",
+  "best": true
+ }
+]
