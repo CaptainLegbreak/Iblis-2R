@@ -1,0 +1,3 @@
+# 0x1409D3780
+
+For each of three 0x38-byte entries at +0x208, calls the device's C-style vtable slot +0xE8 four times (device from the context's +0x10, a pointer into the global state's +0x1E0 block from 0x14085BA30), and hands each result to 0x1402CA6E0 with the entry. Two things fix the shape: read the slot into a local function pointer before the call (so it is loaded ahead of 0x14085BA30 and kept in rdi), and loop the outer index as `unsigned int` while indexing with `(int)i` (gives `movsxd; imul` per pass and `inc; cmp; jb`). With an int index the compiler strength-reduces to a moving pointer and a countdown.
