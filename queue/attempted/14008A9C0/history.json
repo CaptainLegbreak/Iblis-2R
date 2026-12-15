@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-15 23:46:08",
+  "released": "2026-12-15 23:49:19",
+  "reason": "chained hash map dtor (free each node after destroying its tagged value, then the buckets): shape matches; original holds the bucket array in rbx with a copy in rax, reloading only after a non-empty chain; ours reloads differently (best tried: local pp reloaded at end of each bucket)",
+  "compiles": 13,
+  "distance": 1005,
+  "last_problem": "sub_000000014008A9C0: ours is 199 bytes, the original is 205",
+  "best": true
+ }
+]
