@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-c10z",
+  "contributor": "claude-cloud-c10",
+  "claimed": "2026-12-15 03:24:33",
+  "released": "2026-12-15 03:25:21",
+  "reason": "original copies a 16-byte aligned {ring, index} iterator once via movaps/movdqa before the loop and computes the wrapped next index twice per step (store and compare); plain iterator loops give a clean 85-91 B loop, it = it.Next() by value gives the copy but inside the loop (148 B). See NOTES",
+  "compiles": 15,
+  "distance": 1009,
+  "last_problem": "sub_0000000140C19460: ours is 148 bytes, the original is 139",
+  "best": true
  }
 ]
