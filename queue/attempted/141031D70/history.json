@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-15 13:21:59",
+  "released": "2026-12-15 13:23:08",
+  "reason": "Vec3 sibling of 0x141032000 (same ECS column lookup, stride 1..11 rejected, zero default). Logic and layout match; only register allocation differs: ours saves rbx to hold nComponent and puts the invalid id in r11, original keeps it in eax and reuses rdx/r8 (146 vs 174). Tried ternary column, 64-bit params, 64-bit row.",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_0000000141031D70: ours ends after 174 bytes, but the original continues (next byte 72)"
+ }
+]
