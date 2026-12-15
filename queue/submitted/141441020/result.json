@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141441020",
+ "target": "sub_0000000141441020",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, SecureBuffer_141441020::~SecureBuffer_141441020, ??_GSecureBuffer_141441020@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000141441020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bf98cb691ac389180540244aec38d6bc59cc537c6bb8d897e1b9742c605f9f1b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 18:24:40",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 2,
+ "history": []
+}
