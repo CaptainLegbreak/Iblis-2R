@@ -1,0 +1,3 @@
+# 0x140DE4C10
+
+EQUAL first try. Unless flag 0x20 is set at +0x4C, ORs 2 into +0x1C0 of the node at +0x88 (always present), of +0x270 when +0x38 is non-null, then of +0x498, +0x4A0, +0x4A8, +0x4B8 and +0x40 when present. Returns 0.
