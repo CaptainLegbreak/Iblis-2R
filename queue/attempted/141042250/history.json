@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-15 08:28:15",
+  "released": "2026-12-15 08:29:51",
+  "reason": "same body, but original saves rbx/rsi at [rsp+0x10]/[rsp+0x18] with rsi never used (LTCG-removed code?) and loads +0xD0 after the vptr stores; ours hoists it; see NOTES",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000141042250+0x19: g_00000001417BC010 is marked 0x1417bc010 but the original uses 0x18905abb5"
+ }
+]
