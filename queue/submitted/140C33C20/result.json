@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C33C20",
+ "target": "Record_140C33C20::Record_140C33C20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owned_140C33C20::Owned_140C33C20"
+ ],
+ "functions_verified": [
+  "0x0000000140C33C20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b6fae23e77c19342e3338b0e91e53fd323506ff395f82d1bb4e0882affab6025",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 23:52:09",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 1,
+ "history": []
+}
