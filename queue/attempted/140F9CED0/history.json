@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-15 08:24:12",
+  "released": "2026-12-15 08:28:01",
+  "reason": "only diff: LTCG dropped rcx (pUnused) at call 0x1407EEF60, ours sets xor ecx,ecx; 0x1407EEF60 param 0 missing from build/ltcg_dropped_args.json; candidate is otherwise equal",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_0000000140F9CED0: ours is 147 bytes, the original is 145",
+  "best": true
+ }
+]
