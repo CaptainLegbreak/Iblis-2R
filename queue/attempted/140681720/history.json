@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 18:47:37",
+  "released": "2026-12-15 18:54:19",
+  "reason": "1-byte residue: first loop vtable load uses r8 where the original uses rax; 12 source shapes tried",
+  "compiles": 19,
+  "distance": 1001,
+  "last_problem": "sub_0000000140681720: ours is 147 bytes, the original is 146",
+  "best": true
+ }
+]
