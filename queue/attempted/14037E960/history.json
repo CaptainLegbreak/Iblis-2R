@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ij91",
+  "contributor": "Codex",
+  "claimed": "2026-12-15 06:31:01",
+  "released": "2026-12-15 06:32:35",
+  "reason": "Explicit identifier initialization yielded the closest party lookup. After dropped argument normalization its length matched, but the branch at offset 0x4c and subsequent layout differed.",
+  "compiles": 3,
+  "distance": 1014,
+  "last_problem": "sub_000000014037E960: ours is 263 bytes, the original is 236",
+  "best": true
+ }
+]
