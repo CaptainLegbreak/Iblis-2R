@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c4q7",
+  "contributor": "claude-cloud-c4",
+  "claimed": "2026-12-15 03:24:41",
+  "released": "2026-12-15 03:27:36",
+  "reason": "float compare is ucomiss+jne with no jp; every /fp:precise C++ form (!=, !(==), while ==, bool flag) adds jp; <,> gives comiss. Likely /fp:fast in the original's file or an unknown construct. See NOTES.md",
+  "compiles": 5,
+  "distance": 1017,
+  "last_problem": "sub_000000014080BEB0: ours is 183 bytes, the original is 145",
+  "best": true
+ }
+]
