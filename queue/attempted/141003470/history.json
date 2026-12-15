@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-15 08:28:15",
+  "released": "2026-12-15 08:34:59",
+  "reason": "10-byte diff only in nIndex>=0 branch mask: original 'and dl,1; neg dl; sbb edx,edx' (bool?-1:0 with explicit and); MSVC folds every tried form ((x&1)?-1:0, bitfield, bool helper, if/else, char local) to 'not dl; and edx,1; dec edx' or 'and; neg'. Loop body, unsigned index cast and 16-byte span copy match; best in work candidate uses 1-bit flag struct.",
+  "compiles": 28,
+  "distance": 10,
+  "last_problem": "sub_0000000141003470: 10 byte(s) differ, first at +0x21: ours f6 d2 48 8b 09 83 e2 01 / original 80 e2 01 48 8b 09 f6 da",
+  "best": true
+ }
+]
