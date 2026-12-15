@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-15 08:28:15",
+  "released": "2026-12-15 08:38:14",
+  "reason": "Logic and block layout match (entity!=invalid then cold default, slot dword +4 split lo16 row/hi16 archetype, column 24B {pData,nCount,nStride}, stride 1..7 rejected, shared zero tail). Only register allocation differs: ours loads the slot dword into ecx and saves rbx to keep nComponent; original keeps the invalid id in eax, page in rdx, slot dword in r8, no saved reg (145 vs 162). Tried location as two shorts, page local, signed global, invalid local, bool, index casts.",
+  "compiles": 21,
+  "distance": null,
+  "last_problem": "sub_0000000141032000: ours ends after 162 bytes, but the original continues (next byte ec)"
+ }
+]
