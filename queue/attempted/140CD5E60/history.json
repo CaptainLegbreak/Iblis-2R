@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q7",
+  "contributor": "claude-cloud-c9",
+  "claimed": "2026-12-14 18:19:58",
+  "released": "2026-12-15 03:21:47",
+  "reason": "body byte-equal; only prologue save placement differs: original saves rbp/rsi before push rdi and rbx later before the first call, ours pushes rdi first and shrink-wraps all saves. Tried inline/flat type test, nested ifs, key types, c++17; see NOTES (maybe PGO)",
+  "compiles": 9,
+  "distance": 29,
+  "last_problem": "sub_0000000140CD5E60: 29 byte(s) differ, first at +0x9: ours 57 48 83 ec 20 48 89 5c / original 48 89 6c 24 10 48 89 74",
+  "best": true
+ }
+]
