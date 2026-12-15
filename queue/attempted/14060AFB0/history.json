@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-15 23:36:24",
+  "released": "2026-12-15 23:38:40",
+  "reason": "clear via erase(begin,end) of 0x58-byte buffer-owning elements: every instruction matches; the original pads the epilogue (je target) with a 5-byte nop to 16-byte alignment, ours does not",
+  "compiles": 9,
+  "distance": 1002,
+  "last_problem": "sub_000000014060AFB0: ours is 162 bytes, the original is 167",
+  "best": true
+ }
+]
