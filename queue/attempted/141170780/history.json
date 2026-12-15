@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-c2b4",
+  "contributor": "claude-cloud-c2",
+  "claimed": "2026-12-15 08:29:20",
+  "released": "2026-12-15 08:29:30",
+  "reason": "diff in the sub-object constructor: original zeroes [8],[10]q,[18]d,[1c]b with immediates and stores rax on the null path; plain stores pool a xor-ecx zero (null path mov rax,rcx), a memset breaks pooling but its own stores use a register. Closest form in NOTES: only [18]/[1c] differ",
+  "compiles": 26,
+  "distance": 1002,
+  "last_problem": "sub_0000000141170780: ours is 136 bytes, the original is 139",
+  "best": true
  }
 ]
