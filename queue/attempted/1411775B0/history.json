@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 08:40:18",
+  "released": "2026-12-15 13:27:01",
+  "reason": "1 byte off: rdi shrink-wrap save in [rsp+0x38] (orig) vs [rsp+0x30] (ours); everything else equal. 10 forms tried, see NOTES.md.",
+  "compiles": 12,
+  "distance": 2,
+  "last_problem": "sub_00000001411775B0: 2 byte(s) differ, first at +0x4b: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+  "best": true
+ }
+]
