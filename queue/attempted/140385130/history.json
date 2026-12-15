@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-c2b4",
+  "contributor": "claude-cloud-c2",
+  "claimed": "2026-12-15 08:34:08",
+  "released": "2026-12-15 08:40:28",
+  "reason": "full body written; blocked by an LTCG-dropped 6th argument of 0x14033E200 (under 20 call sites, not in the dropped-args table, so our store cannot be stripped); also a setne-vs-shr bool form; see NOTES.md",
+  "compiles": 16,
+  "distance": 1014,
+  "last_problem": "sub_0000000140385130: ours is 801 bytes, the original is 787",
+  "best": true
  }
 ]
