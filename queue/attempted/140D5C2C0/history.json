@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 08:33:58",
+  "released": "2026-12-15 08:40:06",
+  "reason": "Twin of 0x140D5BE50 (+0x2C, callee 0x140D815E0); same register-choice gap (handle in r8 + bool in dl vs ours rdx + r9b). See NOTES.md.",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_0000000140D5C2C0: ours is 142 bytes, the original is 145",
+  "best": true
+ }
+]
