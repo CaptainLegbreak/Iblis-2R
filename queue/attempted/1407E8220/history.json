@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 23:28:30",
+  "released": "2026-12-15 23:36:37",
+  "reason": "Same as 0x1407F3CA0: 2 bytes left, the string temporary lands in rdx's home (+0x38), the original uses r8's (+0x40). Body matches with the string ctor out of line (0x1407E4900) and the reset inside the move-assign. Open home-slot-order family (see 0x140613F70, 0x141247140).",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "Option_1407E8220::Describe: 2 byte(s) differ, first at +0x1f: ours 38 e8 00 00 00 00 4c 8b / original 40 e8 bb c6 ff ff 4c 8b",
+  "best": true
+ }
+]
