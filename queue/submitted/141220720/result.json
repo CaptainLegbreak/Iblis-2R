@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141220720",
+ "target": "sub_0000000141220720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ScalarArray_141220720::~ScalarArray_141220720, ??_GScalarArray_141220720@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000141220720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5f9db838f3f8278e69743e2b5242a8cc5ce7522ec548dc2d26ed33edea1f505a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 13:48:06",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 2,
+ "history": []
+}
