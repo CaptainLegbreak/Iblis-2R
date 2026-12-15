@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 18:38:45",
+  "released": "2026-12-15 18:42:53",
+  "reason": "Only the rbx save slot differs ([rsp+0x10] vs ours [rsp+8]), the rcx-home-reserved effect of the 0x1411775B0 family; body matches (std::optional<int> global), see NOTES",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_00000001401EF030: ours is 145 bytes, the original is 146",
+  "best": true
+ }
+]
