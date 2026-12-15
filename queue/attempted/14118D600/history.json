@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 08:40:18",
+  "released": "2026-12-15 13:30:26",
+  "reason": "Protobuf Clear family of 0x1411775B0: only the rdi shrink-wrap save slot differs ([rsp+0x38] vs ours [rsp+0x30], 2 bytes).",
+  "compiles": 3,
+  "distance": 2,
+  "last_problem": "sub_000000014118D600: 2 byte(s) differ, first at +0x4b: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+  "best": true
+ }
+]
