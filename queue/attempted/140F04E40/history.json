@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-15 13:30:31",
+  "released": "2026-12-15 13:34:35",
+  "reason": "Same size, 15 bytes differ, all register assignment: original keeps this in rbx, the masked flags in edi, &world->pShared in rsi and the index in edx; ours rotates them (this rdi, flags esi, guard rbx, index ecx). Shape in candidate: flags (&~0xE | f&0xE) at +0xAC, then if index>=0 a conditional shared-lock guard (lock taken only when +0x10 > 1) around flags[(unsigned)idx] = (b|0xE) & ~f. Tried local orders, block vs early return, world local.",
+  "compiles": 17,
+  "distance": 15,
+  "last_problem": "sub_0000000140F04E40: 15 byte(s) differ, first at +0x2: ours 74 24 10 57 48 83 ec 20 / original 5c 24 10 57 48 83 ec 20",
+  "best": true
+ }
+]
