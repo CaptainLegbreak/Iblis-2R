@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A044F0",
+ "target": "sub_0000000140A044F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReadU16, ReadS16"
+ ],
+ "functions_verified": [
+  "0x0000000140A044F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e4632e2bfd645860324b8ea601f7932991d128af9af9f1720b30efad233369a1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 23:38:25",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 1,
+ "history": []
+}
