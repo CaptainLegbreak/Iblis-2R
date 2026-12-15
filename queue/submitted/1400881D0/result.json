@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400881D0",
+ "target": "sub_00000001400881D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DestroyHeld, DestroyRepeated"
+ ],
+ "functions_verified": [
+  "0x00000001400881D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f3a5fb7fb807a974be7e0fce201313b9b03eee9204187a9b4bd7bf13f2d80557",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 23:37:05",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": []
+}
