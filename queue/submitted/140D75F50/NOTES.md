@@ -1,0 +1,3 @@
+# 0x140D75F50
+
+EQUAL. Protobuf message constructor in the family of 0x1411B75D0: vtable, metadata, the repeated field at 0x48 (two qwords and a dword) before the InitSCC-style call 0x140713320, then the empty-string default for 0x18 and 0x20 and zeros for 0x28..0x40 and 0x60..0xA0. Zeros must be single assignments (the zero lives in rdi across the call; memset of the ranges gives movups). The 0x10 qword store comes from the reference's pattern: `nCachedSize = 0` before the strings and `memset(_has_bits_)` at the end, which MSVC merges into one store right after the empty-string load; a single 8-byte field lands before the load or after all the strings.
