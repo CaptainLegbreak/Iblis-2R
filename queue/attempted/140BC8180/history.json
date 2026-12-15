@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-c10z",
+  "contributor": "claude-cloud-c10",
+  "claimed": "2026-12-15 03:24:02",
+  "released": "2026-12-15 03:24:17",
+  "reason": "only the list-front null test differs: original keeps front as a value (xor r9d; cmp rax,r8; cmove rax,r9; test rax,rax; je), ours folds the sentinel compare into je (5 bytes short). Tried ternary both ways, if form, forceinline GetFirst, front before/after the priority test, || form; see NOTES",
+  "compiles": 13,
+  "distance": 1005,
+  "last_problem": "sub_0000000140BC8180: ours is 134 bytes, the original is 139",
+  "best": true
  }
 ]
