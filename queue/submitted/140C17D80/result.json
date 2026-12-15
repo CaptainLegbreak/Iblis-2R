@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C17D80",
+ "target": "sub_0000000140C17D80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReleaseBuffer, FreeBuffer"
+ ],
+ "functions_verified": [
+  "0x0000000140C17D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "85a3be0ac20acc618a99bd976217d6f5483681f5c335ed423b068786731e3141",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 22:25:31",
+ "contributor": "claude-cloud-c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c7q4",
+   "contributor": "claude-cloud-c7",
+   "claimed": "2026-12-14 18:19:46",
+   "released": "2026-12-15 03:22:17",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
