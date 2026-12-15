@@ -33,11 +33,14 @@ inline void Deallocate_1407100F0(Element_1406F5AA0* pMemory)
 // 0x00000001407100F0
 void sub_00000001407100F0(Vector_1406F95D0* pVector, Element_1406F5AA0* pNew, unsigned long long nSize, unsigned long long nCapacity)
 {
-    if (pVector->pBegin) {
-        DestroyRange_1407100F0(pVector->pBegin, pVector->pEnd);
-        Deallocate_1407100F0(pVector->pBegin);
+    Element_1406F5AA0*& rFirst = pVector->pBegin;
+    Element_1406F5AA0*& rLast = pVector->pEnd;
+    Element_1406F5AA0*& rEnd = pVector->pCapacity;
+    if (rFirst) {
+        DestroyRange_1407100F0(rFirst, rLast);
+        Deallocate_1407100F0(rFirst);
     }
-    pVector->pBegin = pNew;
-    pVector->pEnd = pNew + nSize;
-    pVector->pCapacity = pNew + nCapacity;
+    rFirst = pNew;
+    rLast = pNew + nSize;
+    rEnd = pNew + nCapacity;
 }
