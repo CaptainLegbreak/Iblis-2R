@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-c2b4",
+  "contributor": "claude-cloud-c2",
+  "claimed": "2026-12-15 08:29:59",
+  "released": "2026-12-15 08:30:02",
+  "reason": "register assignment only: original context rdi, entry r14, type ebp, value rsi; ours context rsi, entry rdi, type r14d, value rbp. Instructions and order equal; variants tried in NOTES",
+  "compiles": 8,
+  "distance": 21,
+  "last_problem": "sub_0000000141434B20: ours is 140 bytes, the original is 139",
+  "best": true
  }
 ]
