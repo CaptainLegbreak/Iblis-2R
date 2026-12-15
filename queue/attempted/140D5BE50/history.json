@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 08:33:58",
+  "released": "2026-12-15 08:40:02",
+  "reason": "Weak-handle cached read; everything but register choice: original keeps the handle in r8 (moved back to rdx for the vcall) and the expiry bool in dl, ours uses rdx and r9b (3 bytes shorter). 7 shapes of the expiry check tried; see NOTES.md.",
+  "compiles": 9,
+  "distance": 1003,
+  "last_problem": "sub_0000000140D5BE50: ours is 142 bytes, the original is 145",
+  "best": true
+ }
+]
