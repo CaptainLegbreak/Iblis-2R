@@ -1,0 +1,3 @@
+# 0x1409AE380
+
+EQUAL. A deleter: `if (p) { p->~Object(); pAllocator->Free(p); }` with the object's implicit destructor inlined. The three list heads at 0x28 are an array of a type whose destructor is out of line (0x14088B2C0), so MSVC emits its own counted array-destroy loop (`mov ebx,3; sub rdi,0x10; call; sub rbx,1; jne`) with the registers in the right order. Hand-written loops (pointer compare, counted for/do-while) give the loop but swap rbx/rdi or schedule `mov r14,rcx` late. The list at 0x10 has an inline destructor that unlinks every node and resets the head; members are destroyed in reverse order, so it runs after the array.
