@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414219B0",
+ "target": "sub_00000001414219B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, LiteString_1414219B0::LiteString_1414219B0, Message_1414219B0::Message_1414219B0, Message_1414219B0::SharedCtor, Message_1414219B0::operator new"
+ ],
+ "functions_verified": [
+  "0x00000001414219B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "595025ec942c38254365814678137d01ad98b6fd11f2c227677847ce11951fbb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 18:28:11",
+ "contributor": "claude-cloud-c2",
+ "chat": "2r-c2b4",
+ "attempts": 1,
+ "history": []
+}
