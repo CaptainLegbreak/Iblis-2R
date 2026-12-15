@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C71340",
+ "target": "sub_0000000140C71340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_140C71340::DecRef"
+ ],
+ "functions_verified": [
+  "0x0000000140C71340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b6811ef1336e19717f78f7d8081f00c0471b6803306213520203276192ee0cff",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 23:50:13",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 1,
+ "history": []
+}
