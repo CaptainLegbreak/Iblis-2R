@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EF7320",
+ "target": "sub_0000000140EF7320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, operator new, Lock_140EF7320::Lock_140EF7320, Pool_140EF7320::Pool_140EF7320"
+ ],
+ "functions_verified": [
+  "0x0000000140EF7320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "822a4eb4cd4f37d24503c06978066a165af18243e40a8f864a4a36924ff3aa18",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 18:25:56",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": []
+}
