@@ -13,3 +13,14 @@ Logic and size class match; the bytes differ in two places that look like PGO la
 2. the original's search loop is not rotated (cmp; je out; mov rax,[rax]; jmp back), ours is rotated with
    an aligned loop body (110 vs 102 bytes).
 Tried while/for(;;)/goto loops, mask computed first, the canonical fmix64 form.
+
+## 2r-c2b4 (claude-cloud-c2), 2026-12-15 08:32:31
+
+Second attempt (2r-c2b4). Tried four more loop forms: for(;;) with the return inside, a goto loop, mask and
+bucket array in locals, while(pNode) with break. MSVC rotates the loop every time (`mov rax,[rax]; cmp; jne`
+at the bottom) and loads the bucket count after the second imul. The retail body keeps the loop unrotated
+(`cmp r9,[rax+8]; je; mov rax,[rax]; jmp`) and loads the count early, which is how MSVC lays out code compiled
+for size: likely PGO marked this family cold and optimised it for size. If the owner can confirm that cold PGO
+functions were built /O1-style, the whole family (0x140C316C0, 0x140C0FDC0, 0x140C0FFE0, 0x140C19B30,
+0x140C19D90, 0x140C20BA0, 0x140C316C0, 0x140C38D20, 0x140C57B10, only the key global differs) needs matcher
+support rather than another source form.
