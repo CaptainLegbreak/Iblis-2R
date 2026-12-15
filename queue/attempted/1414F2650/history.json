@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 18:27:24",
+  "released": "2026-12-15 18:34:57",
+  "reason": "Call to 0x1414F2970 passes a 5th argument whose stack store the original omits (looks like LTCG dead-argument elimination); everything else matches, see NOTES",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_00000001414F2650: ours is 147 bytes, the original is 145",
+  "best": true
+ }
+]
