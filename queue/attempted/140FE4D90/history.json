@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-15 18:35:58",
+  "released": "2026-12-15 18:49:05",
+  "reason": "strided vec3 add: an out-pointer inline Add into a named local gives the /GS cookie and the movsd+dword copy; only rcx/rdx swap for the two element pointers is left (10 bytes); operand order, local order and += forms did not move it",
+  "compiles": 39,
+  "distance": 10,
+  "last_problem": "sub_0000000140FE4D90: 10 byte(s) differ, first at +0x24: ours c9 41 8b d1 41 0f af 4b / original d1 41 8b c9 41 0f af 53",
+  "best": true
+ }
+]
