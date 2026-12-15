@@ -9,5 +9,15 @@
   "distance": 57,
   "last_problem": "sub_0000000140C20BA0: 57 byte(s) differ, first at +0x22: ours 48 8b d0 48 c1 ea 21 48 / original 49 8b 48 38 48 8b d0 48",
   "best": true
+ },
+ {
+  "chat": "2r-c2b4",
+  "contributor": "claude-cloud-c2",
+  "claimed": "2026-12-15 08:30:35",
+  "released": "2026-12-15 08:32:27",
+  "reason": "same bytes as retail except layout: retail keeps the key-search loop unrotated (cmp; je; mov rax,[rax]; jmp) and loads the bucket count right after the first imul; MSVC /O2 rotates it in every form tried (for(;;)+return, goto, locals, while+break). Looks like PGO cold code optimised for size; needs owner/matcher support (NOTES)",
+  "compiles": 1,
+  "distance": 58,
+  "last_problem": "HashMap_140C20BA0::Find: 58 byte(s) differ, first at +0x22: ours 48 8b d0 48 c1 ea 21 48 / original 49 8b 48 38 48 8b d0 48"
  }
 ]
