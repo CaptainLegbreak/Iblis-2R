@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-15 13:21:59",
+  "released": "2026-12-15 13:30:18",
+  "reason": "Shape known: local counted ref copied from g_0000000141E2AED8 (lock inc), copied again by value into the call's home slot (lock inc) for sub_0000000140F51130(this+0x178, 0, ref), then the local's release (xadd -1, Destroy(0), free hook), returns the bool. Ours merges the two null checks and tail-duplicates the null path with rdi shrink-wrapped (153 vs 147); the original tests rbx twice around the home-slot store and pushes rdi in the prologue. Tried bool local, target local first, const-ref helper.",
+  "compiles": 7,
+  "distance": 1006,
+  "last_problem": "sub_0000000140EFD320: ours is 153 bytes, the original is 147",
+  "best": true
+ }
+]
