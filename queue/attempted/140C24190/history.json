@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-15 18:50:12",
+  "released": "2026-12-15 18:56:02",
+  "reason": "key scan clearing tagged slots: shape matches; left are the found flag in bpl vs sil (end pointer register swapped) and the inlined slot clear loading the allocator vtable before the pointer ternary (orig mov rcx,rax; mov rax,[rax]; call [rax+0x20]); virtual call, vtbl local and wrapper forms tried",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_0000000140C24190: ours is 211 bytes, the original is 210",
+  "best": true
+ }
+]
