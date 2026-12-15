@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141244530",
+ "target": "sub_0000000141244530",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_141244530::UnknownFieldSet_141244530, Repeated_141244530_30::Repeated_141244530_30, Message_141244530::Message_141244530, Message_141244530::SharedCtor, Message_141244530::operator new"
+ ],
+ "functions_verified": [
+  "0x0000000141244530"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9124da88f2b9f75d1d6ec673da51172cdd97ebe8568cea540f16d9d35d94ac8b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 23:25:11",
+ "contributor": "claude-cloud-c2",
+ "chat": "2r-c2b4",
+ "attempts": 1,
+ "history": []
+}
