@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 23:36:56",
+  "released": "2026-12-15 23:46:08",
+  "reason": "5 bytes left, register choice only: the original loads the global into rcx and the 1 for the add-ref into edx; ours swaps them. Shape is right: context getter into a local first, then a counted ref temporary passed by value to 0x14061CB20 (callee releases it), then the global's own release and clear (as 0x1415BB330). Tried: ctor using its parameter, member AddRef, copy from the global as a ref, getter returning the ref, named pointer, member call on the context, volatile count.",
+  "compiles": 12,
+  "distance": 5,
+  "last_problem": "sub_00000001408CFB80: 5 byte(s) differ, first at +0x1a: ours 15 00 00 00 00 48 89 54 / original 0d a9 c3 57 01 48 89 4c",
+  "best": true
+ }
+]
