@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408542D0",
+ "target": "sub_00000001408542D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetHeld"
+ ],
+ "functions_verified": [
+  "0x00000001408542D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a7817bc87c3f92b00ad111a75a59104761f1c2f5aff83787b21c5b95bdcb9740",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 23:31:07",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": []
+}
