@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014113D420",
+ "target": "sub_000000014113D420",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_000000014113D420_Function::GetObject, ??Bsub_000000014113D420_Function@@QEAA_NXZ, sub_000000014113D420_Function::operator()"
+ ],
+ "functions_verified": [
+  "0x000000014113D420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "97e8894a89b7024e285da7f157cc44c6d88bf9d93d3be83f14c977aa71008c80",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 03:21:37",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 1,
+ "history": []
+}
