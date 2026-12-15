@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408E7440",
+ "target": "sub_00000001408E7440",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeBuffer"
+ ],
+ "functions_verified": [
+  "0x00000001408E7440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d656ca2dbccdf4d7429ee37271c2473ce8a2a5c3dfa6a56d84095c634bf0d636",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 03:25:57",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 2,
+ "history": []
+}
