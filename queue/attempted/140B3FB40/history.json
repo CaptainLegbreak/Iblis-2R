@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 08:27:05",
+  "released": "2026-12-15 08:28:26",
+  "reason": "LTCG register allocation: the original keeps the callback in r8 across the call to leaf 0x140B31BB0 and calls r8; plain /O2 reloads it. Source shape is in candidate.cpp (also misses the Release tail jump and uses rbx for rdi).",
+  "compiles": 1,
+  "distance": 1005,
+  "last_problem": "sub_0000000140B3FB40: ours is 140 bytes, the original is 145",
+  "best": true
+ }
+]
