@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140969800",
+ "target": "sub_0000000140969800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PushBack_140969800"
+ ],
+ "functions_verified": [
+  "0x0000000140969800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "752a7d70c3cc850a7548a33a763ecffc36f80c58d6bb9de28a1b6dfcadb0eedb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 23:46:51",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 1,
+ "history": []
+}
