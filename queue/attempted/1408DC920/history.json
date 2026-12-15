@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 23:36:56",
+  "released": "2026-12-15 23:41:51",
+  "reason": "1 byte off: the original clears the entry's first byte with an immediate (mov byte [rax],0) after the +0x28..+0x40 stores. A volatile store gets the position but uses cl; a plain szName[0]=0 is hoisted to the front with cl; memset(sz,0,1) gets the position but a second zero register. Push-back with the vcruntime-style placement new (no null test) and a ctor with default member inits for +0x28..+0x40 matches everything else.",
+  "compiles": 18,
+  "distance": 15,
+  "last_problem": "sub_00000001408DC920: ours is 145 bytes, the original is 146",
+  "best": true
+ }
+]
