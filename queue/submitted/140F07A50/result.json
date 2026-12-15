@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F07A50",
+ "target": "sub_0000000140F07A50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): InitBody_140F07A50"
+ ],
+ "functions_verified": [
+  "0x0000000140F07A50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "92658c824c5062aa9635b98a016142a01c647b97fc0e569e3d0b160b92eddcb2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 13:44:04",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": []
+}
