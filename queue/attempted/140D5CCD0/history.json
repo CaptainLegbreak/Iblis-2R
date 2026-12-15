@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-ye9q",
+  "contributor": "claude-cloud-c8",
+  "claimed": "2026-12-15 03:22:44",
+  "released": "2026-12-15 03:25:32",
+  "reason": "136/139: logic and order identical; original copies pRef to r9 at entry (mov r9,rdx) and builds the weak_ptr-style expired bool in dl, ours keeps pRef in rdx and uses r9b. volatile long use count gives the load+test+sete and the reload. Tried const-ref param, operator bool, named bool, nested ifs, member fn, &pRef->pEntry to the vcall, c++17.",
+  "compiles": 18,
+  "distance": 1003,
+  "last_problem": "sub_0000000140D5CCD0: ours is 136 bytes, the original is 139",
+  "best": true
  }
 ]
