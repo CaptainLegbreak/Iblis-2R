@@ -34,8 +34,10 @@ inline uint64_t HashKey_140C0FD50(uint64_t nKey)
 void* HashMap_140C0FD50::Find()
 {
 	const uint64_t nKey = g_000000014199B788;
-	HashNode_140C0FD50* pNode = ppBuckets[HashKey_140C0FD50(nKey) & (nBuckets - 1)];
-	while (pNode->nKey != nKey)
+	const uint64_t nMask = nBuckets - 1;
+	HashNode_140C0FD50** ppBucket = ppBuckets;
+	HashNode_140C0FD50* pNode = ppBucket[HashKey_140C0FD50(nKey) & nMask];
+	while (nKey != pNode->nKey)
 		pNode = pNode->pNext;
 	return pNode->pValue;
 }
