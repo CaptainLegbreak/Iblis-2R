@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 18:57:14",
+  "released": "2026-12-15 23:28:01",
+  "reason": "4-byte residue: rbx save slot one home slot higher in the original (save-slot family)",
+  "compiles": 4,
+  "distance": 4,
+  "last_problem": "sub_00000001407597A0: 4 byte(s) differ, first at +0x4: ours 10 56 48 83 ec 20 8b 41 / original 18 56 48 83 ec 20 8b 41",
+  "best": true
+ }
+]
