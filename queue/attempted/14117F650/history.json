@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 08:40:18",
+  "released": "2026-12-15 13:27:42",
+  "reason": "Protobuf Clear: original re-reads the has-bits from memory per test and uses immediate zeros; ours caches both (147 vs 145 B). Tail shares 0x1411775B0's rdi save-slot gap.",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_000000014117F650: ours is 147 bytes, the original is 145",
+  "best": true
+ }
+]
