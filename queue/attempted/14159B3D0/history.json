@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 08:33:58",
+  "released": "2026-12-15 08:34:32",
+  "reason": "Library code: UCRT __acrt_add_locale_ref. UCRT source compiles with the loop unrolled (341 B) under the game flags; the runtime was built with Microsoft's own. Should be grey, not in the queue.",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_000000014159B3D0: ours ends after 341 bytes, but the original continues (next byte 00)"
+ }
+]
