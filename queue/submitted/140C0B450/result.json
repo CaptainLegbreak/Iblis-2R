@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C0B450",
+ "target": "sub_0000000140C0B450",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_140C0B450::~Buffer_140C0B450, EntryA_140C0B450::~EntryA_140C0B450, ??_GEntryA_140C0B450@@QEAAPEAXI@Z, UEntryA_140C0B450::?$Optional_140C0B450::~?$Optional_140C0B450, $0DI::?$EntryB_140C0B450::~?$EntryB_140C0B450, ??_G?$EntryB_140C0B450@$0DI@@@QEAAPEAXI@Z, $0DI::U?$EntryB_140C0B450::?$Optional_140C0B450::~?$Optional_140C0B450, $07::U?$Inline_140C0B450::?$Optional_140C0B450::~?$Optional_140C0B450, $0BAA::?$EntryB_140C0B450::~?$EntryB_140C0B450, ??_G?$EntryB_140C0B450@$0BAA@@@QEAAPEAXI@Z, $0BAA::U?$EntryB_140C0B450::?$Optional_140C0B450::~?$Optional_140C0B450, $02::U?$Inline_140C0B450::?$Optional_140C0B450::~?$Optional_140C0B450, Object_140C0B450::~Object_140C0B450, ??_GObject_140C0B450@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140C0B450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2d9563b145b777798c23986593ddb02ac91ffcc512927e93d43a6f7d65ce3f35",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 23:42:59",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": []
+}
