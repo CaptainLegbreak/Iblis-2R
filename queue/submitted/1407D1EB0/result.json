@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407D1EB0",
+ "target": "sub_00000001407D1EB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x00000001407D1EB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7a",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8f29e2d7ee6004e6b831504417e95be839071ffb135a91279ab58529332ea960",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 03:26:10",
+ "contributor": "claude-cloud-c7",
+ "chat": "2r-c7q4",
+ "attempts": 1,
+ "history": []
+}
