@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C71C50",
+ "target": "sub_0000000140C71C50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_140C71C50::~Buffer_140C71C50, Element_140C71C50::~Element_140C71C50, ??_GElement_140C71C50@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140C71C50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "26fc6a40acc4f49817263b3b5b927111a8855895f044e64d1c2ac062061aac3c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 23:41:57",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": []
+}
