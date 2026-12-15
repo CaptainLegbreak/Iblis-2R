@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141170810",
+ "target": "sub_0000000141170810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, SubMessage_141170810::SubMessage_141170810, SubMessage_141170810::operator new"
+ ],
+ "functions_verified": [
+  "0x0000000141170810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4f30822336f48866a2a40c898df9717323d73b99d855d75ffed4af0521f539a9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 13:36:50",
+ "contributor": "claude-cloud-c2",
+ "chat": "2r-c2b4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 15:48:23",
+   "released": "2026-12-14 15:55:42",
+   "reason": "LTCG late inlining: ctor zeroing via shared GPR zero, 1 byte off",
+   "compiles": 6,
+   "distance": 1001,
+   "last_problem": "Message_0000000141170810::MutableChild: ours is 135 bytes, the original is 136",
+   "best": true
+  }
+ ]
+}
