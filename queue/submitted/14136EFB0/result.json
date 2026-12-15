@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014136EFB0",
+ "target": "sub_000000014136EFB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Set_14136EFB0::Hash, Set_14136EFB0::Find"
+ ],
+ "functions_verified": [
+  "0x000000014136EFB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3aad4c574e8dbaef28c78ea7131b89f9805e4dbfbd3568342f869845e913adbe",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 08:26:57",
+ "contributor": "claude-cloud-c2",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c2b4",
+   "contributor": "claude-cloud-c2",
+   "claimed": "2026-12-14 18:19:36",
+   "released": "2026-12-15 03:22:17",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
