@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-15 08:28:15",
+  "released": "2026-12-15 08:41:45",
+  "reason": "Near match, scheduling only. Result 0x50 returned via rcx {Vec4 color@0, float sign@10 = flagtable[g_F64F2C]?1:-1, Vec4* begin@18 = pData+idx*stride*4, end@20 = begin+count*4, two zero Vec4 @28/@38 sharing one xorps, float blend@48 copied via GPR, 1-blend@4C re-read from source}. Writing through an explicit Result* (in candidate) gives the exact store order and blend reload but loads g_F64F2C after the color store; returning by value (or a ctor) hoists that load like the original but reorders the pointer/blend stores and CSEs the blend (145 vs 146).",
+  "compiles": 18,
+  "distance": 87,
+  "last_problem": "data __real@3f800000 would sit at 0x134c5431f, outside the image: the original's instruction there is not ours",
+  "best": true
+ }
+]
