@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-15 13:48:13",
+  "released": "2026-12-15 13:52:41",
+  "reason": "resize-or-free of a tagged buffer; all but 6 bytes match: in the free path's fallback copy of the tail the original stores the tag before xor eax,eax, ours after (store reorders, inline release helper, pointer-typed field, counts sub-struct tried)",
+  "compiles": 6,
+  "distance": 6,
+  "last_problem": "sub_00000001410CC460: 6 byte(s) differ, first at +0x42: ours 2b 48 8b 05 00 00 00 00 / original 2e 48 8b 05 ce ad d1 00",
+  "best": true
+ }
+]
