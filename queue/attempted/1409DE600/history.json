@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 03:24:51",
+  "released": "2026-12-15 08:24:17",
+  "reason": "FreeType cff_parse_maxstack: parse matches, the 513 clamp compiles to cmov (ours) vs two branches (original); maybe a C unit. See NOTES.md",
+  "compiles": 6,
+  "distance": 1018,
+  "last_problem": "sub_00000001409DE600: ours is 166 bytes, the original is 145",
+  "best": true
+ }
+]
