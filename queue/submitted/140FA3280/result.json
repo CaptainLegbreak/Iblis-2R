@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FA3280",
+ "target": "sub_0000000140FA3280",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTypeId_0000000140FA3280"
+ ],
+ "functions_verified": [
+  "0x0000000140FA3280"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x12",
+  "moved the static guard's initialiser inline at +0x2a (52 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "7405fe80ad384f02919aea58d8156d6c43d8779d67b29201cff7e488c78a0e66",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 08:36:29",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 4,
+ "history": []
+}
