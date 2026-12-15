@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-c2b4",
+  "contributor": "claude-cloud-c2",
+  "claimed": "2026-12-15 08:30:07",
+  "released": "2026-12-15 08:30:10",
+  "reason": "LTCG dropped rcx: original never sets rcx before 0x14143E200/0x14143E4C0 (first parameter unused); match.py strips only listed callees and never rcx, so ours keeps mov rcx,r14. Everything else matches; needs matcher support",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_000000014143ADD0: ours is 142 bytes, the original is 139",
+  "best": true
  }
 ]
