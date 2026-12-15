@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401AA330",
+ "target": "sub_00000001401AA330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetStatLevel_1401AA330"
+ ],
+ "functions_verified": [
+  "0x00000001401AA330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6dd50ea9d77313971d5469e0e758c71137f4de9670639e5cbdd71e1fee367b41",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 18:41:22",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 1,
+ "history": []
+}
