@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-15 18:32:13",
+  "released": "2026-12-15 18:35:24",
+  "reason": "visitor loop over a container (iterator on the stack: container pointer, SmallArray_1407ECC80 with 16 inline entries, object, visitor, index, generation; reserve via sub_1407F3920 when count > 16; Next until false; sub_1407ECC80 at the end). Source shape in 0x140EF79D0's best is right apart from one thing: the original reloads the iterator's container pointer from the stack before reading the count for the reserve, ours forwards it (registers differ by that); ctor init list, body assignments, inline Begin(), volatile and a base class tried",
+  "compiles": 12,
+  "distance": 1002,
+  "last_problem": "sub_0000000140EF79D0+0x45: sub_00000001407F3920 is marked 0x1407f3920 but the original uses 0x16913c6a6",
+  "best": true
+ }
+]
