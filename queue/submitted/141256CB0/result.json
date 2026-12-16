@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141256CB0",
+ "target": "Message_141256CB0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000141256CB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0e34778437b5b817817390dd72035893147151c5a85fdd35b2c412527935c073",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:06:16",
+ "contributor": "claude",
+ "chat": "2r-c02q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:09:36",
+   "released": "2026-12-13 08:13:24",
+   "reason": "protobuf-style Clear of a repeated 16-byte field (sub_140A7D770 per element): loop now matches register for register when the list pointer is re-read at the end of each iteration; the remaining diff is the original zeroing eax first and storing the cached size (and other fields) before loading pItems, ours hoists the pItems load above the stores (volatile cached size and a shared zero local did not help)",
+   "compiles": 4,
+   "distance": 1017,
+   "last_problem": "sub_0000000141256CB0: ours is 114 bytes, the original is 97",
+   "best": true
+  }
+ ]
+}
