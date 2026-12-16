@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014120EAA0",
+ "target": "Message_14120EAA0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014120EAA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "71d3c5320c23a23fd27e2efeb740be04d03ad5b733cc926600fa35324a6f7844",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:14:23",
+ "contributor": "claude",
+ "chat": "2r-c07v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:50:49",
+   "released": "2026-12-13 23:53:05",
+   "reason": "protobuf method, reserved rcx home slot family",
+   "compiles": 3,
+   "distance": 1111,
+   "last_problem": "sub_000000014120EAA0: ours is 3 bytes, the original is 114",
+   "best": true
+  }
+ ]
+}
