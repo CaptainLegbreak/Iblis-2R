@@ -9,5 +9,15 @@
   "distance": 1037,
   "last_problem": "sub_00000001415AB910: ours is 15 bytes, the original is 52",
   "best": true
+ },
+ {
+  "chat": "2r-t04a",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:50:28",
+  "released": "2026-12-16 14:04:49",
+  "reason": "compiler-generated CRT SEH __except filter funclet (rbp=rdx parent frame stores, code==0xE06D7363, trailing int3, 52B); cannot be reproduced as a standalone top-level C++ function (15B); suggest runtime/funclet exclusion",
+  "compiles": 1,
+  "distance": 1037,
+  "last_problem": "sub_00000001415AB910: ours is 15 bytes, the original is 52"
  }
 ]
