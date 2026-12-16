@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A3AA20",
+ "target": "Arena_140A3AA20::Allocate",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A3AA20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "672c2a868584bf8af409c2edaeff1ad0c4f0b2a02babfa13de6d93085bcf7b44",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:23:43",
+ "contributor": "claude",
+ "chat": "2r-f16o",
+ "attempts": 1,
+ "history": []
+}
