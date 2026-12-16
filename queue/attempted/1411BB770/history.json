@@ -9,5 +9,16 @@
   "distance": 1017,
   "last_problem": "sub_00000001411BB770: ours is 132 bytes, the original is 115",
   "best": true
+ },
+ {
+  "chat": "2r-s3jm",
+  "contributor": "claude",
+  "claimed": "2026-12-16 11:31:33",
+  "released": "2026-12-16 11:36:38",
+  "reason": "rsi/rdi swap only: 115 B after dropped-arg removal, 16 bytes differ from +0xd (orig this=rsi, offset=rdi). RepeatedPtrFieldBase::Get's two GOOGLE_DCHECKs fix the non-tail call and home slots. Tried accessor/template layers, inline forwarder and loop helper, free function, const& field, C++17, extra DCHECKs, static stub callee. Closest source is in NOTES.md (best.cpp is misleading)",
+  "compiles": 20,
+  "distance": 1001,
+  "last_problem": "Message_1411BB770::Serialize: ours is 120 bytes, the original is 115",
+  "best": true
  }
 ]
