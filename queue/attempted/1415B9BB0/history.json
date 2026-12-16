@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_00000001415B9BB0: ours is 53 bytes, the original is 51",
   "best": true
+ },
+ {
+  "chat": "2r-t01a",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:05:56",
+  "released": "2026-12-16 13:25:18",
+  "reason": "LTCG dropped arg 0 (rcx) of 0x1407C1C10 (Deleter_1407C1C10::operator() const) at all 3 sites (0x14005EA98, 0x1407C1298, 0x1415B9BCE; set_counts [0,3]); needs manual entry in build/ltcg_dropped_args.json. Tested in-unit static noinline callee (keeps xor ecx,ecx); clean Deleter_1407C1C10 candidate matches all bytes outside lea rcx,[rsp+0x30]",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001415B9BB0: ours is 56 bytes, the original is 51"
  }
 ]
