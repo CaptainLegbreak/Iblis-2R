@@ -9,5 +9,15 @@
   "distance": 8,
   "last_problem": "sub_0000000140D32750: 8 byte(s) differ, first at +0x2a: ours 48 83 7f 28 00 c6 47 49 / original c6 47 49 00 48 83 7f 28",
   "best": true
+ },
+ {
+  "chat": "2r-c3m5",
+  "contributor": "claude-cloud-c3",
+  "claimed": "2026-12-16 04:47:22",
+  "released": "2026-12-16 13:49:46",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
