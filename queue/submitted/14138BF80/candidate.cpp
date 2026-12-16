@@ -1,3 +1,4 @@
+struct Array_14005CC30;
 struct IAllocator
 {
     virtual void Slot0();
@@ -26,7 +27,7 @@ inline IAllocator* GetAllocator()
 }
 
 struct DynArray;
-void sub_000000014005CC30(DynArray* pMember);   // 0x000000014005CC30
+void sub_000000014005CC30(Array_14005CC30* pArray);   // 0x000000014005CC30
 extern const char g_0000000141718768[];   // 0x0000000141718768
 
 // Scalar deleting destructor (compiler-made in the original): runs the destructor body, then frees the object when
@@ -34,7 +35,7 @@ extern const char g_0000000141718768[];   // 0x0000000141718768
 // 0x000000014138BF80
 void* sub_000000014138BF80(void* pObject, unsigned int nFlags)
 {
-    sub_000000014005CC30(reinterpret_cast<DynArray*>(reinterpret_cast<char*>(pObject) + 0x8));
+    sub_000000014005CC30(reinterpret_cast<Array_14005CC30*>(reinterpret_cast<DynArray*>(reinterpret_cast<char*>(pObject) + 0x8)));
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_0000000141718768;
     if (nFlags & 1)
     {
