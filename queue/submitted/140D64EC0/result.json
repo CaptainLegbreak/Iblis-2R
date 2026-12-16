@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D64EC0",
+ "target": "sub_0000000140D64EC0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D64EC0",
+  "0x0000000140D65040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f5286f34bad762070acc2ca400a722dd0eb18f2403dd3281cee07c63a042fa4d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:12:30",
+ "contributor": "claude",
+ "chat": "2r-t08m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:24:32",
+   "released": "2026-12-12 22:25:52",
+   "reason": "Copy pointer kept in r10 across a leaf call (whole-program register allocation)",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_0000000140D64EC0: ours is 59 bytes, the original is 56",
+   "best": true
+  }
+ ]
+}
