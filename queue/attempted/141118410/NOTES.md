@@ -9,3 +9,9 @@ and `and dword [rcx+0x2B8],0xFFFFFFFE` second; ours always emits the `and` first
 Tried: both statement orders, a 1-bit bitfield (with and without the other 31 bits), int and unsigned flags,
 unsigned ids, a ternary for the entry. `if (pOwner->nId == pEntry->nId)` changes the compare form (worse).
 Ideas: the two stores may come from an inlined helper of another file (LTCG) or a flags class with operator&=.
+
+## 2r-k7q2 (claude), 2026-12-16 10:44:21
+
+Only the order of the last two stores differs (original: `mov dword [rcx+0x2C0],0` then `and dword [rcx+0x2B8],~1`; ours always `and` first).
+Source order has no effect at all, in either order, with a plain int, a bitfield, an inline flags class with Clear(mask), an inline SetId(p, 0) that clears the bit when the id is 0, or an early-return form.
+`volatile` on nId alone changes nothing; `volatile` on both members gives the original order but turns the `and` into load/and/store (13 bytes differ), so the scheduler is free to sink the RMW in the original but hoists it here. Likely an LTCG code-generation difference; untried: the members belonging to two different structs reached through separate pointers.
