@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141250D50",
+ "target": "Message_141250D50::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000141250D50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "44f9bd62d9c049c8825cf283f3452daeec31ac9df1a6c5bc2f2d0ee54b3badf4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:11:22",
+ "contributor": "claude",
+ "chat": "2r-c06q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:39:59",
+   "released": "2026-12-13 23:44:55",
+   "reason": "loop scheduling: array load hoisted above the flag store",
+   "compiles": 9,
+   "distance": 11,
+   "last_problem": "sub_0000000141250D50: 11 byte(s) differ, first at +0x1d: ours 48 8b 4b 08 33 c0 89 43 / original 33 c0 89 43 10 48 8b 4b",
+   "best": true
+  }
+ ]
+}
