@@ -1,0 +1,92 @@
+extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
+
+struct LogMessage
+{
+    LogMessage(int nLevel, const char* szFile, int nLine);
+    ~LogMessage();
+    LogMessage& operator<<(const char* szText);
+    char aData[0x30];
+};
+
+struct LogFinisher
+{
+    void operator=(LogMessage& tMessage);
+};
+
+// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
+#define GOOGLE_DCHECK(EXPRESSION) \
+    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
+
+struct UnknownField
+{
+    void* p0;
+    void* p8;
+    void Delete();   // 0x0000000140A7D770
+};
+
+struct UnknownFields
+{
+    UnknownField* pData;        // 0x00
+    unsigned long long nSize;   // 0x08
+};
+
+struct UnknownFieldSet
+{
+    UnknownFields* pFields;
+
+    void ClearFallback()
+    {
+        GOOGLE_DCHECK(pFields != 0);
+        for (int i = 0; i < pFields->nSize; i++)
+            pFields->pData[i].Delete();
+        pFields->nSize = 0;
+    }
+
+    void Clear()
+    {
+        if (pFields != 0)
+            ClearFallback();
+    }
+};
+
+struct Item_1407245B0;
+struct List_1407245B0
+{
+    Item_1407245B0** ppItems;
+    int nCount;
+    int nAllocated;
+    int nCapacity;
+};
+
+void sub_00000001407245B0(List_1407245B0* pThis);   // 0x00000001407245B0
+
+struct SubMessage_141195850;
+void sub_0000000141179810(SubMessage_141195850* pMessage);   // 0x0000000141179810
+
+struct Message_141195850
+{
+    void* pVtbl;
+    UnknownFieldSet tUnknown;
+    unsigned int aHasBits[1];
+    int nCachedSize;
+    SubMessage_141195850* pSub;
+    List_1407245B0 tList;
+    bool bValue;
+
+    void Clear();
+};
+
+// 0x0000000141195850
+void Message_141195850::Clear()
+{
+    if (aHasBits[0] & 5)
+    {
+        if ((aHasBits[0] & 1) && pSub)
+            sub_0000000141179810(pSub);
+        bValue = false;
+    }
+    sub_00000001407245B0(&tList);
+    memset(aHasBits, 0, sizeof(aHasBits));
+    tUnknown.Clear();
+}

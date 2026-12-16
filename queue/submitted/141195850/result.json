@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141195850",
+ "target": "Message_141195850::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000141195850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fa9b950b42cfacade3d45115951013c46266d97889ea58f5d35eecf445c721b1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:12:47",
+ "contributor": "claude",
+ "chat": "2r-c09z",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 07:54:03",
+   "released": "2026-12-14 07:56:13",
+   "reason": "protobuf Clear family: 2 bytes off, only the shrink-wrapped save slot ([rsp+0x38] in the original, 0x30 ours); see the notes on 14074C810",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "sub_0000000141195850: 2 byte(s) differ, first at +0x41: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ]
+}
