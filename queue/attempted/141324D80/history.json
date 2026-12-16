@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-m2f3",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:55:43",
+  "released": "2026-12-16 15:01:49",
+  "reason": "Unlisted LTCG dropped rcx arg on callee 0x140069FB0 (verified across 193 call sites; not in build/ltcg_dropped_args.json); candidate shifts +3 B at +0x40 call",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "HashMap_141324D80::Erase+0x44: HashMap_141324D80::FindPrev is marked 0x140069fb0 but the original uses 0x131bd9ac6"
+ }
+]
