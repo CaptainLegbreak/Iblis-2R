@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411831D0",
+ "target": "sub_00000001411831D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Member08_1411831D0::~Member08_1411831D0, ??_GMember08_1411831D0@@QEAAPEAXI@Z, Base_1411831D0::~Base_1411831D0, GetAllocator_1411831D0"
+ ],
+ "functions_verified": [
+  "0x00000001411831D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "33702ba94e939cdaef87ede5515927c314729675b846a32439cf7e942545d5a1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:38:37",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": []
+}
