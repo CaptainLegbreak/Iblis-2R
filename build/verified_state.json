@@ -1,12 +1,12 @@
 {
  "verifier": "claude",
- "time": "2026-12-13 18:03:11",
+ "time": "2026-12-15 21:21:52",
  "files": {
   "tools/board.py": "9aff559a7993be7dc6b0b845c40892b1bc28727caa64e846bccb0d3685b457b9",
   "tools/brief.py": "408dcb3f0286917ce62da93234ea88fe1071e95ec16ea3d0b150c5d05285f0f3",
   "tools/claim.py": "a4e99d4bb7d478c39ec79e67cd708df80b342a25c9adc82d1c1882da2693fb91",
   "tools/codex_convert.py": "57ba74d11829fa28122d64ff9d09cb5575693e1b5414d0633d904b124afdc9b0",
-  "tools/codex_pairs.py": "3445fdeee56d63e845d08b2c67e5aa9b16974bb26b535f3798420bc817dd9035",
+  "tools/codex_pairs.py": "2b582f9b7182e34a3da84a54b809ba04dde0c231bc1bb4a679f941587d543372",
   "tools/common.py": "7de7d7f070d4a7611e6a8fab0dc7f2fc9cba8a778589a2fcf460059d0cf755ba",
   "tools/consistency.py": "1f827fb995e8c625c6f77ba7eb26f919d3be317c4467dd30c5317968cbe90fe8",
   "tools/grid.py": "9b7684c117217d9346f1c5a1d04aab453f4a850eecddf242ac7af89de90aa937",
@@ -15,7 +15,7 @@
   "tools/library_identity.py": "80c556468d1d9fab1d46da592333921f375f2789b50fb985f3bf590143fa3e64",
   "tools/ltcg.py": "16dd58c11a3892a273c7720f5bd161d4c9fd0faeaed7823148d3038b30c74737",
   "tools/match.py": "549587dc75e33d8fecfc266a56fc1c859541c66dc1100995313740a253bb5eae",
-  "tools/pgo.py": "ef798b9499b4fce40077d14cd38fcce82e3d17cd396dc8201f0ba5f8850a841c",
+  "tools/pgo.py": "cd1355fc379db4aa2e08c64c7756848df79da677fe0ad1764733e2ca07002b8a",
   "tools/release.py": "6f8232515ae7a09e80c916256ba86e15946de58057f26c1436c4248551bea83c",
   "tools/relink.py": "451dace5487c7939d6d9f43d9b044f27f2cdc5e5111b0764b304d39eb75d04af",
   "tools/setup.py": "e8735d4690849449133c64917eb705fa16ac88403ee02169b69f41cbcc880422",
@@ -26,8 +26,8 @@
   "tools/verify.py": "930442117ce72011cf4e077e95ceb81da7c4562593782a0ed927f5dceb2a1cc8",
   "tools/workqueue.py": "7bd3c376072ceb499e354a777ca084f02929a47e599e41f5cc650c4bd5aec481",
   "Source/Include/D2Assert.h": "e66dc82ba78135fc2751e51fc229594b09fae0adc083744ba203894447d57712",
-  "Source/Include/D2R/Structs.h": "19cac9e0d6f04c66b898ac1fd1cbaefc1d42d513d92dbd72d38eb9694f4aaec4",
-  "build/config.json": "2b7c47181914d12a06438f2dd4913712ee633a96615a3ad5ea499e16c35a38dd",
+  "Source/Include/D2R/Structs.h": "77b0be08fa42424990aec0112277ddab93015ff0e73e45bbf0c26a7aba43f65a",
+  "build/config.json": "bc4b2932aded53c961c98168e493625b6415a11f2a3b105e511bd821e902f72b",
   "build/toolchain.sha256": "36ea89f7185017cee44aafbb844327cef98630972034218bd2381b94892f9a19",
   "build/library_functions.json": "9cbdc54ed11df8a156385162ebc4587e389a2ea30fbb8c90e71505b94319f073"
  }

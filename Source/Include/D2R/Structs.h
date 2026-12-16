@@ -3836,7 +3836,6 @@ struct Pool140C89FE0;
 struct Pool140C8AA40;
 struct Pool140C8ACD0;
 struct PoolAllocator;
-struct PoolAllocator_15B2CC0;
 struct Pool_0000000140A3A9A0;
 struct Pool_0000000140A428C0;
 struct Pool_00000001415BB330;
@@ -5174,12 +5173,22 @@ struct sub_000000014002CC70_Allocator;
 struct sub_000000014002CC70_AllocatorVtbl;
 struct sub_000000014002D1E0_Allocator;
 struct sub_000000014002D1E0_AllocatorVtbl;
+struct sub_000000014002D290_ListNode;
+struct sub_000000014002D350_ListNode;
 struct sub_000000014002D430_Allocator;
 struct sub_000000014002D430_AllocatorVtbl;
 struct sub_000000014002D5F0_Allocator;
 struct sub_000000014002D5F0_AllocatorVtbl;
 struct sub_000000014002E030_Allocator;
 struct sub_000000014002E030_AllocatorVtbl;
+struct sub_000000014002ECE0_ListNode;
+struct sub_000000014002EDA0_ListNode;
+struct sub_000000014002EED0_ListNode;
+struct sub_000000014002EF90_ListNode;
+struct sub_000000014002F050_ListNode;
+struct sub_000000014002F240_ListNode;
+struct sub_000000014002F300_ListNode;
+struct sub_000000014002F3C0_ListNode;
 struct sub_000000014002F850_Allocator;
 struct sub_000000014002F850_AllocatorVtbl;
 struct sub_000000014002F940_Allocator;
@@ -5192,8 +5201,24 @@ struct sub_0000000140032BC0_Allocator;
 struct sub_0000000140032BC0_AllocatorVtbl;
 struct sub_0000000140032CF0_Allocator;
 struct sub_0000000140032CF0_AllocatorVtbl;
+struct sub_0000000140033680_ListNode;
+struct sub_0000000140033740_ListNode;
+struct sub_0000000140033800_ListNode;
+struct sub_00000001400338C0_ListNode;
+struct sub_0000000140033980_ListNode;
+struct sub_0000000140033A40_ListNode;
+struct sub_0000000140033B00_ListNode;
+struct sub_0000000140033BC0_ListNode;
+struct sub_0000000140033C80_ListNode;
+struct sub_0000000140033D40_ListNode;
+struct sub_0000000140033E00_ListNode;
+struct sub_0000000140033EC0_ListNode;
+struct sub_0000000140033FC0_ListNode;
+struct sub_00000001400340D0_ListNode;
+struct sub_0000000140034290_ListNode;
 struct sub_0000000140034E90_Allocator;
 struct sub_0000000140034E90_AllocatorVtbl;
+struct sub_0000000140035090_ListNode;
 struct sub_0000000140035790_Allocator;
 struct sub_0000000140035790_AllocatorVtbl;
 struct sub_00000001400359F0_Allocator;
@@ -5204,6 +5229,42 @@ struct sub_0000000140035B80_Allocator;
 struct sub_0000000140035B80_AllocatorVtbl;
 struct sub_0000000140035C20_Allocator;
 struct sub_0000000140035C20_AllocatorVtbl;
+struct sub_0000000140035D20_Allocator;
+struct sub_0000000140035D20_AllocatorVtbl;
+struct sub_0000000140035D20_StringData;
+struct sub_0000000140035DB0_Allocator;
+struct sub_0000000140035DB0_AllocatorVtbl;
+struct sub_0000000140035DB0_StringData;
+struct sub_0000000140035E40_Allocator;
+struct sub_0000000140035E40_AllocatorVtbl;
+struct sub_0000000140035E40_StringData;
+struct sub_0000000140035EC0_Allocator;
+struct sub_0000000140035EC0_AllocatorVtbl;
+struct sub_0000000140035EC0_StringData;
+struct sub_0000000140035F50_Allocator;
+struct sub_0000000140035F50_AllocatorVtbl;
+struct sub_0000000140035F50_StringData;
+struct sub_0000000140035FE0_Allocator;
+struct sub_0000000140035FE0_AllocatorVtbl;
+struct sub_0000000140035FE0_StringData;
+struct sub_0000000140036060_Allocator;
+struct sub_0000000140036060_AllocatorVtbl;
+struct sub_0000000140036060_StringData;
+struct sub_00000001400360F0_Allocator;
+struct sub_00000001400360F0_AllocatorVtbl;
+struct sub_00000001400360F0_StringData;
+struct sub_0000000140036170_Allocator;
+struct sub_0000000140036170_AllocatorVtbl;
+struct sub_0000000140036170_StringData;
+struct sub_0000000140036200_Allocator;
+struct sub_0000000140036200_AllocatorVtbl;
+struct sub_0000000140036200_StringData;
+struct sub_0000000140036290_Allocator;
+struct sub_0000000140036290_AllocatorVtbl;
+struct sub_0000000140036290_StringData;
+struct sub_0000000140036310_Allocator;
+struct sub_0000000140036310_AllocatorVtbl;
+struct sub_0000000140036310_StringData;
 struct sub_0000000140037010_Allocator;
 struct sub_0000000140037010_AllocatorVtbl;
 struct sub_00000001400371C0_Allocator;
@@ -6148,7 +6209,6 @@ struct sub_0000000140BBEDA0_Ref;
 struct sub_0000000140BC18A0_Writer;
 struct sub_0000000140BC18F0_Buffer;
 struct sub_0000000140BC71E0_Callback;
-struct sub_0000000140BC7BB0_Allocator;
 struct sub_0000000140BC7BB0_Object;
 struct sub_0000000140BEA160Strc;
 struct sub_0000000140C10530_Object;
@@ -6847,6 +6907,18 @@ typedef void* (*sub_00000001400359F0_AllocFn)(sub_00000001400359F0_Allocator* pT
 typedef void* (*sub_0000000140035A90_AllocFn)(sub_0000000140035A90_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
 typedef void* (*sub_0000000140035B80_AllocFn)(sub_0000000140035B80_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
 typedef void* (*sub_0000000140035C20_AllocFn)(sub_0000000140035C20_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140035D20_AllocFn)(sub_0000000140035D20_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140035DB0_AllocFn)(sub_0000000140035DB0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140035E40_AllocFn)(sub_0000000140035E40_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140035EC0_AllocFn)(sub_0000000140035EC0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140035F50_AllocFn)(sub_0000000140035F50_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140035FE0_AllocFn)(sub_0000000140035FE0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140036060_AllocFn)(sub_0000000140036060_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_00000001400360F0_AllocFn)(sub_00000001400360F0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140036170_AllocFn)(sub_0000000140036170_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140036200_AllocFn)(sub_0000000140036200_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140036290_AllocFn)(sub_0000000140036290_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*sub_0000000140036310_AllocFn)(sub_0000000140036310_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
 typedef void* (*sub_0000000140037010_AllocFn)(sub_0000000140037010_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
 typedef void* (*sub_00000001400371C0_AllocFn)(sub_00000001400371C0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
 typedef void* (*sub_00000001400373D0_AllocFn)(sub_00000001400373D0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
@@ -16181,7 +16253,7 @@ struct D2Object140C8ACD0Strc
 
 struct _RTL_SRWLOCK
 {
-    char _unk0x00[0x8];                           // size only, from 0x000000014064B570
+    char _unk0x00[0x8];                           // size only, from 0x000000014002D290
 };
 
 struct D2Object140C8C770Strc
@@ -32407,15 +32479,29 @@ struct Pool_140C8CFD0
     _RTL_SRWLOCK tLock;                              // +0x1F0  0x0000000140C8CFD0
 };
 
+struct sub_0000000140033680_ListNode
+{
+    sub_0000000140033680_ListNode* pNext;            // +0x00  0x0000000140033680
+    sub_0000000140033680_ListNode* pPrev;            // +0x08  0x0000000140033680
+};
+
 struct Pool_15B2CC0
 {
-    PoolAllocator_15B2CC0* pAllocator;               // +0x00  0x00000001415B0D00
-    char _unk0x08[0x70];
-    void* pMemory;                                   // +0x78  0x00000001415B0D00
-    char _unk0x80[0x4];
-    int nCount;                                      // +0x84  0x00000001415B0D00
-    char _unk0x88[0xC];
-    int nState;                                      // +0x94  0x00000001415B0D00
+    IAllocator_415AEB00* pAllocator;                 // +0x00  0x0000000140033680
+    int nBlockSize;                                  // +0x08  0x0000000140033680
+    int nChunkSize;                                  // +0x0C  0x0000000140033680
+    int nAlign;                                      // +0x10  0x0000000140033680
+    char _unk0x14[0x4];
+    sub_0000000140033680_ListNode tFree;             // +0x18  0x0000000140033680
+    sub_0000000140033680_ListNode tUsed;             // +0x28  0x0000000140033680
+    void* aSlots[8];                                 // +0x38  0x0000000140033680
+    void* pMemory;                                   // +0x78  0x0000000140033680
+    int nUnknown80;                                  // +0x80  0x0000000140033680
+    int nCount;                                      // +0x84  0x0000000140033680
+    long long nUnknown88;                            // +0x88  0x0000000140033680
+    int nUnknown90;                                  // +0x90  0x0000000140033680
+    int nState;                                      // +0x94  0x0000000140033680
+    _RTL_SRWLOCK tLock;                              // +0x98  0x0000000140033680
 };
 
 struct Pools
@@ -40080,6 +40166,18 @@ struct sub_000000014002D1E0_AllocatorVtbl
     sub_000000014002D1E0_AllocFn pfnAlloc;           // +0x08  0x000000014002D1E0
 };
 
+struct sub_000000014002D290_ListNode
+{
+    sub_000000014002D290_ListNode* pNext;            // +0x00  0x000000014002D290
+    sub_000000014002D290_ListNode* pPrev;            // +0x08  0x000000014002D290
+};
+
+struct sub_000000014002D350_ListNode
+{
+    sub_000000014002D350_ListNode* pNext;            // +0x00  0x000000014002D350
+    sub_000000014002D350_ListNode* pPrev;            // +0x08  0x000000014002D350
+};
+
 struct sub_000000014002D430_Allocator
 {
     sub_000000014002D430_AllocatorVtbl* pVtbl;       // +0x00  0x000000014002D430
@@ -40111,6 +40209,54 @@ struct sub_000000014002E030_AllocatorVtbl
 {
     char _unk0x00[0x8];
     sub_000000014002E030_AllocFn pfnAlloc;           // +0x08  0x000000014002E030
+};
+
+struct sub_000000014002ECE0_ListNode
+{
+    sub_000000014002ECE0_ListNode* pNext;            // +0x00  0x000000014002ECE0
+    sub_000000014002ECE0_ListNode* pPrev;            // +0x08  0x000000014002ECE0
+};
+
+struct sub_000000014002EDA0_ListNode
+{
+    sub_000000014002EDA0_ListNode* pNext;            // +0x00  0x000000014002EDA0
+    sub_000000014002EDA0_ListNode* pPrev;            // +0x08  0x000000014002EDA0
+};
+
+struct sub_000000014002EED0_ListNode
+{
+    sub_000000014002EED0_ListNode* pNext;            // +0x00  0x000000014002EED0
+    sub_000000014002EED0_ListNode* pPrev;            // +0x08  0x000000014002EED0
+};
+
+struct sub_000000014002EF90_ListNode
+{
+    sub_000000014002EF90_ListNode* pNext;            // +0x00  0x000000014002EF90
+    sub_000000014002EF90_ListNode* pPrev;            // +0x08  0x000000014002EF90
+};
+
+struct sub_000000014002F050_ListNode
+{
+    sub_000000014002F050_ListNode* pNext;            // +0x00  0x000000014002F050
+    sub_000000014002F050_ListNode* pPrev;            // +0x08  0x000000014002F050
+};
+
+struct sub_000000014002F240_ListNode
+{
+    sub_000000014002F240_ListNode* pNext;            // +0x00  0x000000014002F240
+    sub_000000014002F240_ListNode* pPrev;            // +0x08  0x000000014002F240
+};
+
+struct sub_000000014002F300_ListNode
+{
+    sub_000000014002F300_ListNode* pNext;            // +0x00  0x000000014002F300
+    sub_000000014002F300_ListNode* pPrev;            // +0x08  0x000000014002F300
+};
+
+struct sub_000000014002F3C0_ListNode
+{
+    sub_000000014002F3C0_ListNode* pNext;            // +0x00  0x000000014002F3C0
+    sub_000000014002F3C0_ListNode* pPrev;            // +0x08  0x000000014002F3C0
 };
 
 struct sub_000000014002F850_Allocator
@@ -40179,6 +40325,90 @@ struct sub_0000000140032CF0_AllocatorVtbl
     sub_0000000140032CF0_AllocFn pfnAlloc;           // +0x08  0x0000000140032CF0
 };
 
+struct sub_0000000140033740_ListNode
+{
+    sub_0000000140033740_ListNode* pNext;            // +0x00  0x0000000140033740
+    sub_0000000140033740_ListNode* pPrev;            // +0x08  0x0000000140033740
+};
+
+struct sub_0000000140033800_ListNode
+{
+    sub_0000000140033800_ListNode* pNext;            // +0x00  0x0000000140033800
+    sub_0000000140033800_ListNode* pPrev;            // +0x08  0x0000000140033800
+};
+
+struct sub_00000001400338C0_ListNode
+{
+    sub_00000001400338C0_ListNode* pNext;            // +0x00  0x00000001400338C0
+    sub_00000001400338C0_ListNode* pPrev;            // +0x08  0x00000001400338C0
+};
+
+struct sub_0000000140033980_ListNode
+{
+    sub_0000000140033980_ListNode* pNext;            // +0x00  0x0000000140033980
+    sub_0000000140033980_ListNode* pPrev;            // +0x08  0x0000000140033980
+};
+
+struct sub_0000000140033A40_ListNode
+{
+    sub_0000000140033A40_ListNode* pNext;            // +0x00  0x0000000140033A40
+    sub_0000000140033A40_ListNode* pPrev;            // +0x08  0x0000000140033A40
+};
+
+struct sub_0000000140033B00_ListNode
+{
+    sub_0000000140033B00_ListNode* pNext;            // +0x00  0x0000000140033B00
+    sub_0000000140033B00_ListNode* pPrev;            // +0x08  0x0000000140033B00
+};
+
+struct sub_0000000140033BC0_ListNode
+{
+    sub_0000000140033BC0_ListNode* pNext;            // +0x00  0x0000000140033BC0
+    sub_0000000140033BC0_ListNode* pPrev;            // +0x08  0x0000000140033BC0
+};
+
+struct sub_0000000140033C80_ListNode
+{
+    sub_0000000140033C80_ListNode* pNext;            // +0x00  0x0000000140033C80
+    sub_0000000140033C80_ListNode* pPrev;            // +0x08  0x0000000140033C80
+};
+
+struct sub_0000000140033D40_ListNode
+{
+    sub_0000000140033D40_ListNode* pNext;            // +0x00  0x0000000140033D40
+    sub_0000000140033D40_ListNode* pPrev;            // +0x08  0x0000000140033D40
+};
+
+struct sub_0000000140033E00_ListNode
+{
+    sub_0000000140033E00_ListNode* pNext;            // +0x00  0x0000000140033E00
+    sub_0000000140033E00_ListNode* pPrev;            // +0x08  0x0000000140033E00
+};
+
+struct sub_0000000140033EC0_ListNode
+{
+    sub_0000000140033EC0_ListNode* pNext;            // +0x00  0x0000000140033EC0
+    sub_0000000140033EC0_ListNode* pPrev;            // +0x08  0x0000000140033EC0
+};
+
+struct sub_0000000140033FC0_ListNode
+{
+    sub_0000000140033FC0_ListNode* pNext;            // +0x00  0x0000000140033FC0
+    sub_0000000140033FC0_ListNode* pPrev;            // +0x08  0x0000000140033FC0
+};
+
+struct sub_00000001400340D0_ListNode
+{
+    sub_00000001400340D0_ListNode* pNext;            // +0x00  0x00000001400340D0
+    sub_00000001400340D0_ListNode* pPrev;            // +0x08  0x00000001400340D0
+};
+
+struct sub_0000000140034290_ListNode
+{
+    sub_0000000140034290_ListNode* pNext;            // +0x00  0x0000000140034290
+    sub_0000000140034290_ListNode* pPrev;            // +0x08  0x0000000140034290
+};
+
 struct sub_0000000140034E90_Allocator
 {
     sub_0000000140034E90_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140034E90
@@ -40188,6 +40418,12 @@ struct sub_0000000140034E90_AllocatorVtbl
 {
     char _unk0x00[0x8];
     sub_0000000140034E90_AllocFn pfnAlloc;           // +0x08  0x0000000140034E90
+};
+
+struct sub_0000000140035090_ListNode
+{
+    sub_0000000140035090_ListNode* pNext;            // +0x00  0x0000000140035090
+    sub_0000000140035090_ListNode* pPrev;            // +0x08  0x0000000140035090
 };
 
 struct sub_0000000140035790_Allocator
@@ -40243,6 +40479,246 @@ struct sub_0000000140035C20_AllocatorVtbl
 {
     char _unk0x00[0x8];
     sub_0000000140035C20_AllocFn pfnAlloc;           // +0x08  0x0000000140035C20
+};
+
+struct sub_0000000140035D20_Allocator
+{
+    sub_0000000140035D20_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140035D20
+};
+
+struct sub_0000000140035D20_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140035D20_AllocFn pfnAlloc;           // +0x08  0x0000000140035D20
+};
+
+struct sub_0000000140035D20_StringData
+{
+    long nRefCount;                                  // +0x00  0x0000000140035D20
+    char _unk0x04[0x4];
+    unsigned long long nLength;                      // +0x08  0x0000000140035D20
+    unsigned long long nCapacity;                    // +0x10  0x0000000140035D20
+    char szText[1];                                  // +0x18  0x0000000140035D20
+};
+
+struct sub_0000000140035DB0_Allocator
+{
+    sub_0000000140035DB0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140035DB0
+};
+
+struct sub_0000000140035DB0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140035DB0_AllocFn pfnAlloc;           // +0x08  0x0000000140035DB0
+};
+
+struct sub_0000000140035DB0_StringData
+{
+    long nRefCount;                                  // +0x00  0x0000000140035DB0
+    char _unk0x04[0x4];
+    unsigned long long nLength;                      // +0x08  0x0000000140035DB0
+    unsigned long long nCapacity;                    // +0x10  0x0000000140035DB0
+    char szText[1];                                  // +0x18  0x0000000140035DB0
+};
+
+struct sub_0000000140035E40_Allocator
+{
+    sub_0000000140035E40_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140035E40
+};
+
+struct sub_0000000140035E40_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140035E40_AllocFn pfnAlloc;           // +0x08  0x0000000140035E40
+};
+
+struct sub_0000000140035E40_StringData
+{
+    long nRefCount;                                  // +0x00  0x0000000140035E40
+    char _unk0x04[0x4];
+    unsigned long long nLength;                      // +0x08  0x0000000140035E40
+    unsigned long long nCapacity;                    // +0x10  0x0000000140035E40
+    char szText[1];                                  // +0x18  0x0000000140035E40
+};
+
+struct sub_0000000140035EC0_Allocator
+{
+    sub_0000000140035EC0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140035EC0
+};
+
+struct sub_0000000140035EC0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140035EC0_AllocFn pfnAlloc;           // +0x08  0x0000000140035EC0
+};
+
+struct sub_0000000140035EC0_StringData
+{
+    long nRefCount;                                  // +0x00  0x0000000140035EC0
+    char _unk0x04[0x4];
+    unsigned long long nLength;                      // +0x08  0x0000000140035EC0
+    unsigned long long nCapacity;                    // +0x10  0x0000000140035EC0
+    char szText[1];                                  // +0x18  0x0000000140035EC0
+};
+
+struct sub_0000000140035F50_Allocator
+{
+    sub_0000000140035F50_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140035F50
+};
+
+struct sub_0000000140035F50_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140035F50_AllocFn pfnAlloc;           // +0x08  0x0000000140035F50
+};
+
+struct sub_0000000140035F50_StringData
+{
+    long nRefCount;                                  // +0x00  0x0000000140035F50
+    char _unk0x04[0x4];
+    unsigned long long nLength;                      // +0x08  0x0000000140035F50
+    unsigned long long nCapacity;                    // +0x10  0x0000000140035F50
+    char szText[1];                                  // +0x18  0x0000000140035F50
+};
+
+struct sub_0000000140035FE0_Allocator
+{
+    sub_0000000140035FE0_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140035FE0
+};
+
+struct sub_0000000140035FE0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140035FE0_AllocFn pfnAlloc;           // +0x08  0x0000000140035FE0
+};
+
+struct sub_0000000140035FE0_StringData
+{
+    long nRefCount;                                  // +0x00  0x0000000140035FE0
+    char _unk0x04[0x4];
+    unsigned long long nLength;                      // +0x08  0x0000000140035FE0
+    unsigned long long nCapacity;                    // +0x10  0x0000000140035FE0
+    char szText[1];                                  // +0x18  0x0000000140035FE0
+};
+
+struct sub_0000000140036060_Allocator
+{
+    sub_0000000140036060_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140036060
+};
+
+struct sub_0000000140036060_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140036060_AllocFn pfnAlloc;           // +0x08  0x0000000140036060
+};
+
+struct sub_0000000140036060_StringData
+{
+    long nRefCount;                                  // +0x00  0x0000000140036060
+    char _unk0x04[0x4];
+    unsigned long long nLength;                      // +0x08  0x0000000140036060
+    unsigned long long nCapacity;                    // +0x10  0x0000000140036060
+    char szText[1];                                  // +0x18  0x0000000140036060
+};
+
+struct sub_00000001400360F0_Allocator
+{
+    sub_00000001400360F0_AllocatorVtbl* pVtbl;       // +0x00  0x00000001400360F0
+};
+
+struct sub_00000001400360F0_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_00000001400360F0_AllocFn pfnAlloc;           // +0x08  0x00000001400360F0
+};
+
+struct sub_00000001400360F0_StringData
+{
+    long nRefCount;                                  // +0x00  0x00000001400360F0
+    char _unk0x04[0x4];
+    unsigned long long nLength;                      // +0x08  0x00000001400360F0
+    unsigned long long nCapacity;                    // +0x10  0x00000001400360F0
+    char szText[1];                                  // +0x18  0x00000001400360F0
+};
+
+struct sub_0000000140036170_Allocator
+{
+    sub_0000000140036170_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140036170
+};
+
+struct sub_0000000140036170_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140036170_AllocFn pfnAlloc;           // +0x08  0x0000000140036170
+};
+
+struct sub_0000000140036170_StringData
+{
+    long nRefCount;                                  // +0x00  0x0000000140036170
+    char _unk0x04[0x4];
+    unsigned long long nLength;                      // +0x08  0x0000000140036170
+    unsigned long long nCapacity;                    // +0x10  0x0000000140036170
+    char szText[1];                                  // +0x18  0x0000000140036170
+};
+
+struct sub_0000000140036200_Allocator
+{
+    sub_0000000140036200_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140036200
+};
+
+struct sub_0000000140036200_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140036200_AllocFn pfnAlloc;           // +0x08  0x0000000140036200
+};
+
+struct sub_0000000140036200_StringData
+{
+    long nRefCount;                                  // +0x00  0x0000000140036200
+    char _unk0x04[0x4];
+    unsigned long long nLength;                      // +0x08  0x0000000140036200
+    unsigned long long nCapacity;                    // +0x10  0x0000000140036200
+    char szText[1];                                  // +0x18  0x0000000140036200
+};
+
+struct sub_0000000140036290_Allocator
+{
+    sub_0000000140036290_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140036290
+};
+
+struct sub_0000000140036290_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140036290_AllocFn pfnAlloc;           // +0x08  0x0000000140036290
+};
+
+struct sub_0000000140036290_StringData
+{
+    long nRefCount;                                  // +0x00  0x0000000140036290
+    char _unk0x04[0x4];
+    unsigned long long nLength;                      // +0x08  0x0000000140036290
+    unsigned long long nCapacity;                    // +0x10  0x0000000140036290
+    char szText[1];                                  // +0x18  0x0000000140036290
+};
+
+struct sub_0000000140036310_Allocator
+{
+    sub_0000000140036310_AllocatorVtbl* pVtbl;       // +0x00  0x0000000140036310
+};
+
+struct sub_0000000140036310_AllocatorVtbl
+{
+    char _unk0x00[0x8];
+    sub_0000000140036310_AllocFn pfnAlloc;           // +0x08  0x0000000140036310
+};
+
+struct sub_0000000140036310_StringData
+{
+    long nRefCount;                                  // +0x00  0x0000000140036310
+    char _unk0x04[0x4];
+    unsigned long long nLength;                      // +0x08  0x0000000140036310
+    unsigned long long nCapacity;                    // +0x10  0x0000000140036310
+    char szText[1];                                  // +0x18  0x0000000140036310
 };
 
 struct sub_0000000140037010_Allocator
@@ -45860,13 +46336,21 @@ struct sub_0000000140BC71E0_Callback
 
 struct sub_0000000140BC7BB0_Object
 {
-    sub_0000000140BC7BB0_Allocator* pAllocator;      // +0x00  0x0000000140BC7BB0
-    char _unk0x08[0x70];
-    void* pMemory;                                   // +0x78  0x0000000140BC7BB0
-    char _unk0x80[0x4];
-    int nCount;                                      // +0x84  0x0000000140BC7BB0
-    char _unk0x88[0xC];
-    int nState;                                      // +0x94  0x0000000140BC7BB0
+    IAllocator_415AEB00* pAllocator;                 // +0x00  0x000000014002D290
+    int nBlockSize;                                  // +0x08  0x000000014002D290
+    int nChunkSize;                                  // +0x0C  0x000000014002D290
+    int nAlign;                                      // +0x10  0x000000014002D290
+    char _unk0x14[0x4];
+    sub_000000014002D290_ListNode tFree;             // +0x18  0x000000014002D290
+    sub_000000014002D290_ListNode tUsed;             // +0x28  0x000000014002D290
+    void* aSlots[8];                                 // +0x38  0x000000014002D290
+    void* pMemory;                                   // +0x78  0x000000014002D290
+    int nUnknown80;                                  // +0x80  0x000000014002D290
+    int nCount;                                      // +0x84  0x000000014002D290
+    long long nUnknown88;                            // +0x88  0x000000014002D290
+    int nUnknown90;                                  // +0x90  0x000000014002D290
+    int nState;                                      // +0x94  0x000000014002D290
+    _RTL_SRWLOCK tLock;                              // +0x98  0x000000014002D290
 };
 
 struct sub_0000000140BEA160Strc
