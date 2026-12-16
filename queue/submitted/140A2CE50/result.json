@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A2CE50",
+ "target": "Tree_140A2CE50::Erase",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A2CE50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f3df5da92bfa25ec467ceb853bbcbd62ffb8832b20c234a18778ae524c068017",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:23:03",
+ "contributor": "claude",
+ "chat": "2r-f16o",
+ "attempts": 1,
+ "history": []
+}
