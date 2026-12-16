@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407127F0",
+ "target": "Message_1407127F0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear, Message_1407127F0::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001407127F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e9c05afee4fe5d774bdf00ce952f877e6debcb95ad80b9c3f947bc97ad68cbfa",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:12:23",
+ "contributor": "claude",
+ "chat": "2r-c07v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 07:32:07",
+   "released": "2026-12-14 07:34:05",
+   "reason": "protobuf Clear(): has-bits zero and loop index share one zeroed eax and rdi is saved in rdx's home slot; no source form found (see 140719330 notes)",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001407127F0+0x2c: sub_0000000140748E70 is marked 0x140748e70 but the original uses 0x128769ce9"
+  }
+ ]
+}
