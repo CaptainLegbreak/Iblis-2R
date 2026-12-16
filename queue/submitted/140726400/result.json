@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140726400",
+ "target": "Message_140726400::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_140726400::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_140726400::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000140711FE0",
+  "0x000000014071CC80",
+  "0x0000000140726400",
+  "0x0000000140A6B9B0",
+  "0x0000000140A6BAE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b4884955db1c6a25626149dd95fe737cc48f01800873c08fb9b5f39aa8709ad2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:43:45",
+ "contributor": "claude",
+ "chat": "2r-m2s5",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 10:04:46",
+   "released": "2026-12-13 10:12:52",
+   "reason": "LTCG keeps the message in r11 (volatile) across the writer calls; logic in candidate.cpp; see NOTES.md",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "sub_0000000140726400: ours is 102 bytes, the original is 101",
+   "best": true
+  }
+ ]
+}
