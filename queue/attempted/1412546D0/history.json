@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-m3s7",
+  "contributor": "claude",
+  "claimed": "2026-12-16 15:36:54",
+  "released": "2026-12-16 15:38:09",
+  "reason": "blocked: callee 0x141252360 has LTCG-dropped rcx (hardcoded tag 0x0A) and is not in build/ltcg_dropped_args.json; honest call emits an extra mov ecx,1 at the loop call",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Message_1412546D0::Serialize+0x30: sub_0000000141252360 is marked 0x141252360 but the original uses 0xce6e0f03"
+ }
+]
