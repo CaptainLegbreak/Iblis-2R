@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411D99A0",
+ "target": "sub_00000001411D99A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001411D99A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b824f2883b7d9f432d0b3990f78b79306b0307a017920e160b6f23c577623054",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:22:02",
+ "contributor": "claude",
+ "chat": "2r-c15q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-15 13:32:13",
+   "released": "2026-12-15 13:37:38",
+   "reason": "Twin of 0x1411C45E0: only the save slots differ, each one home slot lower than the original (rbx +0x10 vs +0x18, rsi +0x08 vs +0x10); see NOTES.",
+   "compiles": 2,
+   "distance": 4,
+   "last_problem": "sub_00000001411D99A0: 4 byte(s) differ, first at +0x4: ours 10 57 48 83 ec 20 48 89 / original 18 57 48 83 ec 20 48 89",
+   "best": true
+  }
+ ]
+}
