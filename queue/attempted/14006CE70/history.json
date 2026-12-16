@@ -8,5 +8,15 @@
   "compiles": 3,
   "distance": null,
   "last_problem": "sub_000000014006CE70+0x17: sub_0000000140078280 is marked 0x140078280 but the original uses 0x19491ce8b"
+ },
+ {
+  "chat": "2r-t06m",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:55:08",
+  "released": "2026-12-16 14:11:22",
+  "reason": "LTCG interprocedural regalloc: keeps pOut in volatile r8 across call 0x140078280; standalone unit must save in rbx",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_000000014006CE70+0x17: sub_0000000140078280 is marked 0x140078280 but the original uses 0x19491ce8b"
  }
 ]
