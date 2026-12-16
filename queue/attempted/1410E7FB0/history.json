@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2fe",
+  "contributor": "claude",
+  "claimed": "2026-12-16 15:47:20",
+  "released": "2026-12-16 15:49:27",
+  "reason": "1 byte: virtual Write call loads vtable into r9 (mov r9,[rcx]; call [r9+0x50]) where original uses rax; rest identical. Tried inline Sputn wrapper, pBuf local, member form, C++17 (worse), int count (worse)",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "Stream_1410E7FB0::sub_00000001410E7FB0: ours is 151 bytes, the original is 150",
+  "best": true
+ }
+]
