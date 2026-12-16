@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct String_0000000140D326D0
 {
@@ -27,7 +28,7 @@ struct Record_0000000140D326D0
 // 0x0000000140D326D0
 Record_0000000140D326D0* sub_0000000140D326D0(Record_0000000140D326D0* pThis, const Record_0000000140D326D0* pOther)
 {
-    sub_000000014005CDA0(&pThis->tName, pOther->tName.pData, pOther->tName.nSize);
+    sub_000000014005CDA0(reinterpret_cast<String_140035890*>(&pThis->tName), pOther->tName.pData, pOther->tName.nSize);
     pThis->n28 = pOther->n28;
     pThis->n2C = pOther->n2C;
     pThis->n2E = pOther->n2E;
@@ -35,7 +36,7 @@ Record_0000000140D326D0* sub_0000000140D326D0(Record_0000000140D326D0* pThis, co
     pThis->bHasOptional = bHas;
     if (bHas)
         pThis->nOptional = pOther->nOptional;
-    sub_000000014005CDA0(&pThis->tText, pOther->tText.pData, pOther->tText.nSize);
+    sub_000000014005CDA0(reinterpret_cast<String_140035890*>(&pThis->tText), pOther->tText.pData, pOther->tText.nSize);
     pThis->n60 = pOther->n60;
     pThis->n68 = pOther->n68;
     pThis->n70 = pOther->n70;
