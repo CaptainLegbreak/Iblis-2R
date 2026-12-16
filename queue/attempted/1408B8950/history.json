@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l8q4",
+  "contributor": "claude",
+  "claimed": "2026-12-16 10:04:39",
+  "released": "2026-12-16 10:10:34",
+  "reason": "Same length, one register off: callback-list remove_if+erase of {fn,ctx} entries equal to {next function, null}. Ours keeps the fn address in r8, the original in rcx (rcx is dead after loading the list). STL-shaped helpers (find_if, remove_if with if(first!=last) while(++next!=last), erase with memcpy of the tail) fix the jump threading and size. Tried: key by ref/value/static, lambda predicates, operator==, member Erase, member function form, memmove, extra param, loop forms. All five siblings (0x1408B8690/87F0/88A0/8950/0x1408BBCD0) are byte-identical and park on the same register.",
+  "compiles": 1,
+  "distance": 7,
+  "last_problem": "sub_00000001408B8950: 7 byte(s) differ, first at +0xe: ours 4c 8d 05 00 00 00 00 48 / original 48 8d 0d 8b 00 00 00 48",
+  "best": true
+ }
+]
