@@ -1,0 +1,3 @@
+# 0x140A03020
+
+Unless an error is already stored at +0x08, checks that nTotal equals the counts of the two 0x30-byte parts at +0x18 and +0x48 added together, then runs 0x140A02890 on the first part (offset = second's count, count = first's) and, if that returned 0, on the second (offset 0); a non-zero result is stored as the error. The parts are an array: take a pointer to the first and `pFirst + 1` for the second, so the second lives in rsi (`lea rsi,[rcx+0x30]`) and its count is read through it. Naming the two parts as separate members gives `[rbx+0x48]` addressing and a different call setup.
