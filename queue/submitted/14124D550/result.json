@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014124D550",
+ "target": "Message_14124D550::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_14124D550::HasFields, WriteVarint32ToArray, WriteTagToArray"
+ ],
+ "functions_verified": [
+  "0x0000000140719C70",
+  "0x0000000140A6B9B0",
+  "0x000000014124D550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "284714796d3e1a477186c20c9702357076647a5791b81dc0200a1080b842c331",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:42:47",
+ "contributor": "claude",
+ "chat": "2r-m2s4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:09:20",
+   "released": "2026-12-13 08:15:01",
+   "reason": "logic matches (kind 1/2 lookups with the value passed as default, then the optional table pass as a tail call), but the original homes the running value in r8 from entry while ours keeps it in rdx and moves it into r8 per call, shifting every later byte. Tried a local copy, an assign-back tail, and a ternary first step (5 compiles).",
+   "compiles": 5,
+   "distance": 1006,
+   "last_problem": "sub_000000014124D550+0x33: sub_000000014118E0E0 is marked 0x14118e0e0 but the original uses 0x101b02286",
+   "best": true
+  }
+ ]
+}
