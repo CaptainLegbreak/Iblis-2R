@@ -2,16 +2,12 @@
 
 struct PointerPair
 {
-
-
     void* pFirst;   // 0x00
     void* pSecond;  // 0x08
 };
 
 struct PairRange
 {
-    PairRange() {}
-
     PointerPair tA;     // 0x00
     PointerPair tB;     // 0x10
     PointerPair tC;     // 0x20
@@ -24,11 +20,10 @@ struct PairRangeHolder
     PairRange tRange;       // 0x08
 };
 
-void sub_0000000140900360(PairRange* pRange);   // 0x0000000140900360
+void sub_0000000140900360(const PairRange& tRange);   // 0x0000000140900360
 
 // 0x0000000140900B80
 void sub_0000000140900B80(PairRangeHolder* pHolder)
 {
-    PairRange tRange = pHolder->tRange;
-    sub_0000000140900360(&tRange);
+    sub_0000000140900360(PairRange(pHolder->tRange));
 }
