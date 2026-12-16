@@ -20,5 +20,15 @@
   "distance": 16,
   "last_problem": "Message_141259480::Serialize: ours is 120 bytes, the original is 115",
   "best": true
+ },
+ {
+  "chat": "2r-m2s7",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:45:31",
+  "released": "2026-12-16 14:50:54",
+  "reason": "LTCG dropped param 0 of element writer 0x14125CFE0 (only call site, rcx unset, tag hard-coded). Even with an in-memory dropped [0] entry, 16 bytes differ: this and the induction offset swap rsi/rdi. About 20 loop, accessor and writer variants did not move it; see NOTES",
+  "compiles": 47,
+  "distance": 16,
+  "last_problem": "Message_141259480::Serialize: ours is 120 bytes, the original is 115"
  }
 ]
