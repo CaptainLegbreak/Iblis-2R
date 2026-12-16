@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s4k7",
+  "contributor": "claude",
+  "claimed": "2026-12-16 11:31:15",
+  "released": "2026-12-16 11:42:24",
+  "reason": "14 bytes, one register choice from +0x0F: original loads pBegin into rax and keeps this in rcx for the null test and grow branch; ours moves this to rbx first and loads pBegin into rcx. Size equal. Tried local, accessors, helper, member fn, integer pointers, C++17, operand order. See NOTES.md",
+  "compiles": 13,
+  "distance": 14,
+  "last_problem": "sub_0000000140097640: 14 byte(s) differ, first at +0x11: ours d9 48 8b fa 48 8b 49 10 / original 41 10 48 8b fa 48 8b d9",
+  "best": true
+ }
+]
