@@ -8,5 +8,15 @@
   "compiles": 2,
   "distance": null,
   "last_problem": "sub_000000014158B78C: ours ends after 74 bytes, but the original continues (next byte 1c)"
+ },
+ {
+  "chat": "2r-t04a",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:50:28",
+  "released": "2026-12-16 14:04:42",
+  "reason": "UCRT wcspbrk compiled with /O1 (/Os): 4B-aligned ...8C holding 0 in r9w with no loop-alignment NOPs and top-of-loop jmp (52B); under fixed /O2 standard while/for loops emit 74B with movzx and alignment padding; suggest middleware exclusion",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_000000014158B78C: ours ends after 74 bytes, but the original continues (next byte 1c)"
  }
 ]
