@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411D5BA0",
+ "target": "Message_1411D5BA0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1411D5BA0::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_1411D5BA0::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000140711FE0",
+  "0x0000000140719C70",
+  "0x0000000140A6B9B0",
+  "0x0000000140A6BAE0",
+  "0x00000001411D5BA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a5176855c24801d6b0a679c3de7f7babedf3d49f8c4753ce2d3d69cf9e85b0b7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:43:22",
+ "contributor": "claude",
+ "chat": "2r-m2s5",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:06:00",
+   "released": "2026-12-13 08:12:56",
+   "reason": "the running output pointer and this stay in volatile registers across the field writers, which needs link-time knowledge of the callees",
+   "compiles": 1,
+   "distance": 1072,
+   "last_problem": "sub_00000001411D5BA0: ours is 28 bytes, the original is 100",
+   "best": true
+  }
+ ]
+}
