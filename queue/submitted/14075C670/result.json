@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014075C670",
+ "target": "Message_14075C670::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014075C670"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b2c0a9e4f26337b2d014745f01d8558b2a3429879aa1f0303ff6f0b4dc614974",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:09:28",
+ "contributor": "claude",
+ "chat": "2r-c03k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l5k9",
+   "contributor": "claude-cloud5",
+   "claimed": "2026-12-13 09:03:40",
+   "released": "2026-12-13 09:12:09",
+   "reason": "9 B off, same length: original holds pThis->pArray in rcx (ours rdx) and saves rbx at [rsp+0x38] (ours 0x30). Zeroing solved with memset (see NOTES). Tried 2nd param, accessors, local reload, while, inline helper, C++17",
+   "compiles": 14,
+   "distance": 9,
+   "last_problem": "sub_000000014075C670: 9 byte(s) differ, first at +0x25: ours 57 08 48 85 d2 74 3f 48 / original 4f 08 48 85 c9 74 3f 48",
+   "best": true
+  }
+ ]
+}
