@@ -9,5 +9,16 @@
   "distance": 45,
   "last_problem": "sub_0000000140BBD4D0: ours ends after 48 bytes, but the original continues (next byte 04)",
   "best": true
+ },
+ {
+  "chat": "2r-k7q2",
+  "contributor": "claude",
+  "claimed": "2026-12-16 10:38:37",
+  "released": "2026-12-16 10:45:46",
+  "reason": "volatile low-dword read (bit0) + qword for bit1/pointer gives 50 B, 28 differ: orig loads dword into r8d and computes bit1 before the [r9] store, ours stores immediately and computes bit1 after; statement permutations no effect; non-volatile dword gets CSE'd into the qword",
+  "compiles": 8,
+  "distance": 28,
+  "last_problem": "sub_0000000140BBD4D0: 28 byte(s) differ, first at +0x4: ours 8b 41 f8 45 8b 01 83 e0 / original 44 8b 41 f8 41 8b ca 41",
+  "best": true
  }
 ]
