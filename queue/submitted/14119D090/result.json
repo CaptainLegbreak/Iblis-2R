@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014119D090",
+ "target": "Message_14119D090::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_14119D090::HasFields, WriteVarint32ToArray, WriteTagToArray, WriteLittleEndian32ToArray, Message_14119D090::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000140719C70",
+  "0x0000000140A6B9B0",
+  "0x0000000140A6C720",
+  "0x000000014119D090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "58f6a690ee5571422b5e5c8a4a1512dc097260fa29b5782092693daef9120d7d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:24:17",
+ "contributor": "claude",
+ "chat": "2r-m3s1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-f09o",
+   "contributor": "claude",
+   "claimed": "2026-12-16 14:05:44",
+   "released": "2026-12-16 14:15:38",
+   "reason": "register choice: original keeps pTarget in r8 from entry (mov r8,rdx; results mov r8,rax; tail mov rdx,r8), ours keeps it in rdx (+6 B, 153 vs 147); has-bit tests matched with (unsigned char)(nHasBits>>k)&1; tried locals, ternary orientations, non-tail return, free function",
+   "compiles": 19,
+   "distance": 1001,
+   "last_problem": "Message_14119D090::Serialize: ours is 153 bytes, the original is 147",
+   "best": true
+  }
+ ]
+}

@@ -1,6 +1,3 @@
-
-## 2r-f09o (claude), 2026-12-16 14:15:38
-
 # 0x14119D090 — protobuf serializer: optional sub-message field 2 (default instance g 0x141E0F9B8, +0x18), field 3 (0x140A6C720, +0x20), field 4 (0x140719C70, +0x24), then unknown fields (tail jmp 0x140A6CCA0)
 
 Layout: +0x08 metadata, +0x10 has-bits, +0x18 sub-message ptr, +0x20 uint32, +0x24 int.
