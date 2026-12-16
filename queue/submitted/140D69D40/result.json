@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D69D40",
+ "target": "Message_140D69D40::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000140D69D40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "692759797458a240840fc23dbe1cb0507772450f536be0c340cbab4d1268be58",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 12:16:00",
+ "contributor": "claude",
+ "chat": "2r-g1q8",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:03:06",
+   "released": "2026-12-13 08:04:15",
+   "reason": "sibling of 0x140A98A80 (released after 10 shapes): the original clears the fields from a xor'd rax before loading pEntries and reuses rax as the loop's first 64-bit index; ours loads pEntries first, stores immediates and re-zeroes eax inside the loop. Free and member-function forms tried.",
+   "compiles": 2,
+   "distance": 1016,
+   "last_problem": "Owner_140D69D40::Reset: ours is 117 bytes, the original is 97",
+   "best": true
+  }
+ ]
+}
