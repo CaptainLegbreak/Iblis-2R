@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "Message_000000014120EE60::Serialize: ours is 117 bytes, the original is 114",
   "best": true
+ },
+ {
+  "chat": "2r-m2s6",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:44:07",
+  "released": "2026-12-16 14:53:42",
+  "reason": "owner: add 0x14121AE30 dropped [0] to ltcg_dropped_args.json (1 call site, rcx unset, callee never reads it). With that entry the source in NOTES.md is EQUAL as is (tested in memory); today only our 5-byte field-number setup differs, all helpers byte-equal",
+  "compiles": 26,
+  "distance": 1002,
+  "last_problem": "Message_14120EE60::Serialize: ours is 119 bytes, the original is 114"
  }
 ]
