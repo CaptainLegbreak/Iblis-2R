@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141500D50",
+ "target": "Outer_141500D50::~Outer_141500D50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Inner_141500D50::~Inner_141500D50, RefCount_141500D50::DecWeakRef, RefCount_141500D50::DecRef, SharedPtr_141500D50::~SharedPtr_141500D50"
+ ],
+ "functions_verified": [
+  "0x0000000141500D50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9432d75e702056f9cefe605f7f7e662bc6e459ee0ba69a600b13e38ec22b4e0c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:16:48",
+ "contributor": "claude",
+ "chat": "2r-f10o",
+ "attempts": 1,
+ "history": []
+}
