@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-f10o",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:08:56",
+  "released": "2026-12-16 14:15:54",
+  "reason": "147-byte goto form has identical layout; diff only in prologue regalloc: original loads *pp into rcx and copies sext(nSize) to rax (mov rax,rbx), add ebx,8 before realloc call; ours loads into rax, mov rcx,rax, add after call. Tried locals, ||-form, nCapacity local, cast/order variants (see NOTES)",
+  "compiles": 20,
+  "distance": 1001,
+  "last_problem": "sub_0000000141435690+0x24: sub_0000000141434100 is marked 0x141434100 but the original uses 0x1872b5f7b",
+  "best": true
+ }
+]
