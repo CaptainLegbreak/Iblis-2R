@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014059FAB0",
+ "target": "sub_000000014059FAB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Inner_1405A26B0::~Inner_1405A26B0"
+ ],
+ "functions_verified": [
+  "0x000000014059FAB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "77970799f088faa8b08c586aee8f39bed2cce2fe10caea08dc79a90dec575d7d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:28:41",
+ "contributor": "claude",
+ "chat": "2r-f13m",
+ "attempts": 1,
+ "history": []
+}
