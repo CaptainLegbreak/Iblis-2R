@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s04k",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:54:36",
+  "released": "2026-12-16 13:59:54",
+  "reason": "unlisted LTCG dropped arg: only diff is our 'mov ecx, 2' before the looped call to 0x141196B40 (168 vs 163 B); all 4 call sites leave rcx unset; needs dropped [0] for 0x141196B40 in ltcg_dropped_args.json",
+  "compiles": 1,
+  "distance": 1005,
+  "last_problem": "Message_1411953F0::Serialize: ours is 168 bytes, the original is 163",
+  "best": true
+ }
+]
