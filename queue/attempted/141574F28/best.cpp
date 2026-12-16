@@ -1,10 +1,20 @@
-// 0x0000000141574F28  (starter written by tools/brief.py)
+struct RTL_CRITICAL_SECTION_x64
+{
+    char data[40];
+};
 
-// Declare every callee and global with a trailing marker; fix the signatures.
-extern int g_0000000141D661A0;   // 0x0000000141D661A0
-extern int g_0000000141D661C8;   // 0x0000000141D661C8
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(RTL_CRITICAL_SECTION_x64* lpCriticalSection);
+
+extern RTL_CRITICAL_SECTION_x64 g_0000000141D661A0[];   // 0x0000000141D661A0
+extern unsigned long g_0000000141D661C8;   // 0x0000000141D661C8
 
 // 0x0000000141574F28
-void sub_0000000141574F28()
+bool sub_0000000141574F28()
 {
+    for (unsigned long i = g_0000000141D661C8; i > 0; --i)
+    {
+        DeleteCriticalSection(&g_0000000141D661A0[i - 1]);
+        --g_0000000141D661C8;
+    }
+    return true;
 }

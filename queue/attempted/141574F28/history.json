@@ -9,5 +9,16 @@
   "distance": 1052,
   "last_problem": "sub_0000000141574F28: ours is 3 bytes, the original is 55",
   "best": true
+ },
+ {
+  "chat": "2r-t07m",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:58:36",
+  "released": "2026-12-16 14:04:35",
+  "reason": "MSVC runtime lock teardown compiled with /O1 (bottom-tested loop, unhoisted table); fixed /O2 rotates and hoists (71 vs 55 B)",
+  "compiles": 1,
+  "distance": 1016,
+  "last_problem": "sub_0000000141574F28: ours is 71 bytes, the original is 55",
+  "best": true
  }
 ]
