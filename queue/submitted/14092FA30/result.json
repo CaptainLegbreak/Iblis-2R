@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014092FA30",
+ "target": "sub_000000014092FA30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindId"
+ ],
+ "functions_verified": [
+  "0x000000014092FA30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d5242b83b15e6e1152f53c5e402ede43509a32ec4dd7e419d69d091eb8df401f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:58:55",
+ "contributor": "claude-cloud-c1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-16 04:51:44",
+   "released": "2026-12-16 13:54:35",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}

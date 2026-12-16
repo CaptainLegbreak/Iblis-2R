@@ -1,0 +1,3 @@
+# 0x14092FA30
+
+With bDirect set, tail-calls 0x14093E710(store, arg, item, &store->index), the store being owner+0x20 and its index at +0x98. Otherwise, when 0x14093E580(store, arg, item) succeeds, looks the item's key (+0x18) up in the index through 0x140941650 and, unless the id found equals g_141D38140, passes the key to the listener at owner+0x08 (virtual slot 2). Put the out-parameter lookup in an inline helper that returns the id: with the int local in the function body itself, MSVC gives up the tail call on the bDirect path; through the helper the id lands in the r9 home slot as in the original.
