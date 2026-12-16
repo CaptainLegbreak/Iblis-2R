@@ -1,3 +1,4 @@
+struct Array_140724520;
 struct IAllocator
 {
     virtual void Slot0();
@@ -26,7 +27,7 @@ inline IAllocator* GetAllocator()
 }
 
 extern const char g_0000000141810230[];   // 0x0000000141810230
-void sub_0000000140724520(void* p0);   // 0x0000000140724520
+void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
 void sub_0000000140A7CCF0(void* p0);   // 0x0000000140A7CCF0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
@@ -36,7 +37,7 @@ extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void* sub_000000014141CA60(void* pObject, unsigned int nFlags)
 {
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_0000000141810230;
-    sub_0000000140724520(reinterpret_cast<char*>(pObject) + 0x18);
+    sub_0000000140724520(reinterpret_cast<Array_140724520*>(reinterpret_cast<char*>(pObject) + 0x18));
     sub_0000000140A7CCF0(reinterpret_cast<char*>(pObject) + 0x8);
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_000000014176C5F0;
     if (nFlags & 1)
