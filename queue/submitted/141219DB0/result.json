@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141219DB0",
+ "target": "sub_0000000141219DB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Member08_141219DB0::~Member08_141219DB0, Member18_141219DB0::~Member18_141219DB0, Base_141219DB0::~Base_141219DB0, Message_141219DB0::~Message_141219DB0, ??_GMessage_141219DB0@@QEAAPEAXI@Z, GetAllocator_141219DB0"
+ ],
+ "functions_verified": [
+  "0x0000000141219DB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a1ccbb070b2c7061040dedb6c5dd50078f093bcc1e7677ed1d913cb30493b573",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 09:29:00",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": []
+}
