@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411BC000",
+ "target": "Message_1411BC000::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1411BC000::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_1411BC000::HasBit, Message_1411BC000::sub"
+ ],
+ "functions_verified": [
+  "0x000000014071CC80",
+  "0x0000000140A6B9B0",
+  "0x00000001411BC000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b9b03624a29dc6eccb633f205d37b2ad47b9a8d3aa80aa865fef26629a1cde74",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:46:29",
+ "contributor": "claude",
+ "chat": "2r-m2s7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 01:53:31",
+   "released": "2026-12-14 01:58:02",
+   "reason": "target kept in r8 vs rdx across two writer calls (protobuf serialize family)",
+   "compiles": 7,
+   "distance": 1004,
+   "last_problem": "sub_00000001411BC000: ours is 123 bytes, the original is 119",
+   "best": true
+  }
+ ]
+}
