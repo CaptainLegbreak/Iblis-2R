@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140365AC0",
+ "target": "sub_0000000140365AC0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140365AC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "948cffa5e98c1d19c4f05df6844777504b074e8a23e045243c04f00b44c309fc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:33:43",
+ "contributor": "claude",
+ "chat": "2r-t02a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:06:40",
+   "released": "2026-12-12 22:11:30",
+   "reason": "LTCG dropped argument 3 of 0x140364590 (r8 never set); callee missing from build/ltcg_dropped_args.json, so ours keeps xor r8d,r8d (55 vs 52 B); otherwise equal",
+   "compiles": 3,
+   "distance": 1003,
+   "last_problem": "sub_0000000140365AC0: ours is 55 bytes, the original is 52",
+   "best": true
+  }
+ ]
+}
