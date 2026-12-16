@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401B5020",
+ "target": "sub_00000001401B5020",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1401B5020::TypeInfo_1401B5020"
+ ],
+ "functions_verified": [
+  "0x00000001401B5020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8726c720eaf99eba59e85bc701e5e732113a4429a83c72604046ee74afd83bf7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 22:25:46",
+ "contributor": "claude-cloud-c5",
+ "chat": "2r-c5e3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l5k9",
+   "contributor": "claude-cloud5",
+   "claimed": "2026-12-13 10:37:48",
+   "released": "2026-12-13 10:39:48",
+   "reason": "same length, 10 B off: rbx/rdi swapped (zero/target vs handler); same as 0x14063E500; group of ~180 copies; see NOTES",
+   "compiles": 10,
+   "distance": 10,
+   "last_problem": "sub_00000001401B5020: 10 byte(s) differ, first at +0x1a: ours ff 48 8b d9 4c 8b f2 48 / original db 48 8b f9 4c 8b f2 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:29:08"
+}

@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140157A00",
+ "target": "sub_0000000140157A00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Initializer_0000000140157A00::Initializer_0000000140157A00"
+ ],
+ "functions_verified": [
+  "0x0000000140157A00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (50 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "ff15efbd1d065807d9b130cd3e72b1c6551819fec8b0b3d3f6b609d89184b67c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 06:59:28",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:29:08"
+}

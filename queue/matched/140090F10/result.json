@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140090F10",
+ "target": "sub_0000000140090F10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetSystemTimeNanoseconds, D2WaitTimerStrc::D2WaitTimerStrc, D2WaitTimerStrc::GetElapsed"
+ ],
+ "functions_verified": [
+  "0x0000000140090F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {
+  "TryEnterCriticalSection": "0x00000001415DC570"
+ },
+ "source_sha256": "be2bac42bd6443d68f4d0e52ed1796a7e31332101d21282cc0ab0eb8e4e7598b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 11:38:38",
+ "contributor": "claude",
+ "chat": "2r-s4k7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:29:08"
+}

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140087440",
+ "target": "sub_0000000140087440",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReleaseBuffer_140087440"
+ ],
+ "functions_verified": [
+  "0x0000000140087440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "92abef260405ae7abc869d6077c49cb13f60b7eb1c0a44a7a83bac919fc0417e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 09:48:03",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:29:08"
+}

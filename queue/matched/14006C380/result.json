@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014006C380",
+ "target": "sub_000000014006C380",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ShaderRef_14006C380::~ShaderRef_14006C380"
+ ],
+ "functions_verified": [
+  "0x000000014006C380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d3b55be519598e5e6844728e0203341db857762a027db3f9fe33ee54c30f8126",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 07:22:21",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:29:08"
+}

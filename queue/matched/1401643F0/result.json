@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401643F0",
+ "target": "sub_00000001401643F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ChannelHasDevice_00000001401643F0, FindChannel_00000001401643F0"
+ ],
+ "functions_verified": [
+  "0x00000001401643F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0667dc694d15ee4fbf29eb839b44c3141422919d54752f2d59587390685c3699",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:01:51",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:29:08"
+}

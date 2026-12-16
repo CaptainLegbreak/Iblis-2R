@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400E9F10",
+ "target": "sub_00000001400E9F10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HasNode, Find"
+ ],
+ "functions_verified": [
+  "0x00000001400E9F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "981a430d9649b398c23e654a1b00827fd65ee19b747f0869e605f53ea02ba241",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 18:29:22",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 6,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:29:08"
+}

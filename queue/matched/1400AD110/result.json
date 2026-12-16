@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400AD110",
+ "target": "sub_00000001400AD110",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400AD110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f7a34c5c90ea76d13609f52a0e8eeb5da9571b233b1ab84a4bb6caf959027a4e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:14:52",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:54:40",
+   "released": "2026-12-14 00:00:38",
+   "reason": "13 bytes: epilogue restore scheduled before the final store",
+   "compiles": 7,
+   "distance": 13,
+   "last_problem": "sub_00000001400AD110: 13 byte(s) differ, first at +0x5d: ours 48 8b 74 24 38 89 02 48 / original 89 02 48 ff 43 08 48 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:29:08"
+}

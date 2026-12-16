@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014006C5A0",
+ "target": "sub_000000014006C5A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): STATLIST_UnitGetStatValue"
+ ],
+ "functions_verified": [
+  "0x000000014006C5A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {
+  "PostMessageW": "0x00000001415DCE30"
+ },
+ "source_sha256": "ca66657bc0cc0a08e59265d703916c4fe6110534b7c7bc528f17f6b68f726a1a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 15:12:15",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:29:08"
+}

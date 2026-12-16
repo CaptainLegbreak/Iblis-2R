@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014006C430",
+ "target": "sub_000000014006C430",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ShaderRef_14006C430::~ShaderRef_14006C430"
+ ],
+ "functions_verified": [
+  "0x000000014006C430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d8e4dbc09474044d3090345eb47d0b5f7ad28fd8c5a5a6ecf7225f2786e65b50",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 07:30:09",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:29:08"
+}
