@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2fe",
+  "contributor": "claude",
+  "claimed": "2026-12-16 15:42:38",
+  "released": "2026-12-16 15:42:54",
+  "reason": "same family as 0x140F70B60: unlisted LTCG dropped arg, original never sets rcx before sub_1407EEF60 (verified pUnused first param, not in ltcg_dropped_args.json); ours adds mov rcx,rdi. Also +8/+0xC zero stores merge into one qword in ours",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_0000000140F73290: ours is 151 bytes, the original is 150",
+  "best": true
+ }
+]
