@@ -1,9 +1,10 @@
+struct Owned_140718EE0;
 void sub_00000001407122B0(void* pFirst, void* pSecond);   // 0x00000001407122B0
 void sub_00000001407123D0();   // 0x00000001407123D0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
 struct Owned_140712390;
 
-void sub_0000000140A6A0B0(void* pContext, void* pFirst, Owned_140712390* pSecond);   // 0x0000000140A6A0B0
+void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
 
 extern Owned_140712390* g_0000000141DDCD10;   // 0x0000000141DDCD10
 extern void* g_0000000141EF8190;   // 0x0000000141EF8190
@@ -21,5 +22,5 @@ void sub_0000000140712340(void* pFirst, void* pSecond)
     }
     void* pGlobal = g_0000000141EF8190;
     void* pContext = sub_0000000140A69D80();
-    sub_0000000140A6A0B0(pContext, pGlobal, pInstance);
+    sub_0000000140A6A0B0(pContext, pGlobal, reinterpret_cast<Owned_140718EE0*>(pInstance));
 }
