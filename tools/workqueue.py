@@ -17,7 +17,7 @@ recording "claim expired", and the function is open again.
 A VA is open when it is a target (not library code, not Arxan-protected, not verified) and nobody holds it. Folder
 and file names are the VA's last 9 hex digits (14048FF00 for 0x000000014048FF00).
 """
-import json, os, shutil, time
+import calendar, json, os, shutil, time
 from common import *
 
 CLAIM_SIZE = int(CFG.get('claim_size', 7))
@@ -43,9 +43,22 @@ def best_distance(hist):
     return min(ds) if ds else None
 
 
+def stamp():
+    """Now, in UTC, marked as such: claims are compared across contributors' machines in different time zones."""
+    return time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())
+
+
+def parse_stamp(s):
+    """Seconds since the epoch for a stamp(); older stamps without ' UTC' were written in the writer's local time,
+    which this machine can only read as its own."""
+    if s.endswith(' UTC'):
+        return calendar.timegm(time.strptime(s[:-4], '%Y-%m-%d %H:%M:%S'))
+    return time.mktime(time.strptime(s, '%Y-%m-%d %H:%M:%S'))
+
+
 def expired(info, now=None):
     try:
-        t = time.mktime(time.strptime(info['claimed'], '%Y-%m-%d %H:%M:%S'))
+        t = parse_stamp(info['claimed'])
     except (KeyError, ValueError):
         return False
     return ((now or time.time()) - t) / 3600 > CLAIM_HOURS
@@ -113,7 +126,7 @@ def open_functions(filters, chat=None):
 
 def write_claim(va, chat, who, row, size, batch, via=''):
     os.makedirs(os.path.join(Q, 'claimed'), exist_ok=True)
-    json.dump(dict(va=va_key(va), chat=chat, contributor=who, claimed=time.strftime('%Y-%m-%d %H:%M:%S'),
+    json.dump(dict(va=va_key(va), chat=chat, contributor=who, claimed=stamp(),
                    batch=batch, size=size, name=row.get('name', ''), file=row.get('file', ''), via=via),
               open(claim_file(va), 'w'), indent=1)
 
@@ -152,7 +165,7 @@ def release(va, reason, chat=None, who=None, expired_claim=False):
     hist = json.load(open(hp)) if os.path.exists(hp) else []
     att = dict(compiles=0, distance=None, last_problem='') if expired_claim else this_attempt(va)
     entry = dict(chat=claim.get('chat') or chat, contributor=claim.get('contributor') or who or settings()['name'],
-                 claimed=claim.get('claimed', ''), released=time.strftime('%Y-%m-%d %H:%M:%S'),
+                 claimed=claim.get('claimed', ''), released=stamp(),
                  reason=reason, **att)
     if not any(h.get('chat') == entry['chat'] and h.get('claimed') == entry['claimed'] for h in hist):
         hist.append(entry)
