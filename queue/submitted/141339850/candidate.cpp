@@ -1,8 +1,9 @@
+struct String_140035890;
 // Constructs a callable from its moved-in lambda: base vtable, captures (the second one moved), the string capture
 // assigned from its bytes, derived vtable.
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417F8E88[];   // 0x00000001417F8E88
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct String_141339850
 {
@@ -36,7 +37,7 @@ Callable_141339850* sub_0000000141339850(Callable_141339850* pWhere, Lambda_1413
     pWhere->pOwned = pLambda->pOwned;
     pLambda->pOwned = nullptr;
     const String_141339850& tText = pLambda->tText;
-    sub_000000014005CDA0(&pWhere->tText, tText.pData, tText.nSize);
+    sub_000000014005CDA0(reinterpret_cast<String_140035890*>(&pWhere->tText), reinterpret_cast<const char*>(tText.pData), tText.nSize);
     pWhere->pLast = pLambda->pLast;
     pWhere->pVtbl = g_00000001417F8E88;
     return pWhere;
