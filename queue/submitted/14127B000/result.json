@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014127B000",
+ "target": "Message_14127B000::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_14127B000::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_14127B000::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000140711FE0",
+  "0x0000000140719C70",
+  "0x0000000140A6B9B0",
+  "0x0000000140A6BAE0",
+  "0x000000014127B000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ad74197ea5da2b5d7edf92d5889541569b549d8bc67670878c582c7fb418a2d6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:58:15",
+ "contributor": "claude",
+ "chat": "2r-m2s0",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 10:31:46",
+   "released": "2026-12-14 10:34:20",
+   "reason": "LTCG register knowledge: message pointer kept in r11 across calls",
+   "compiles": 4,
+   "distance": 1003,
+   "last_problem": "sub_000000014127B000: ours is 134 bytes, the original is 131",
+   "best": true
+  }
+ ]
+}
