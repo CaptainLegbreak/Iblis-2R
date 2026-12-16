@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "sub_0000000140936AA0: ours is 62 bytes, the original is 52",
   "best": true
+ },
+ {
+  "chat": "2r-t02a",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:27:38",
+  "released": "2026-12-16 13:40:56",
+  "reason": "LTCG dropped stack args [5,8,9] of 0x140942460 (callee only reads [rsp+0xa0],[rsp+0xb0],[rsp+0xb8]); 0x140942460 missing from build/ltcg_dropped_args.json; all other 52 bytes match",
+  "compiles": 2,
+  "distance": 1018,
+  "last_problem": "sub_0000000140936AA0: ours is 70 bytes, the original is 52"
  }
 ]
