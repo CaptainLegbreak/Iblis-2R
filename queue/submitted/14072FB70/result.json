@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014072FB70",
+ "target": "Message_14072FB70::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014072FB70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f1ed118aeb4686a0882ca478f2660af90ab083084b4dd9f1c383e928403e4c26",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 11:32:33",
+ "contributor": "claude",
+ "chat": "2r-s3jm",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:50:49",
+   "released": "2026-12-13 07:59:28",
+   "reason": "shared zero register for the state store and first loop index (original xor eax,eax at entry); see NOTES.md",
+   "compiles": 3,
+   "distance": 1017,
+   "last_problem": "sub_000000014072FB70: ours is 114 bytes, the original is 97",
+   "best": true
+  }
+ ]
+}
