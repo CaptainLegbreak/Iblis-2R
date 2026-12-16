@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l5q3",
+  "contributor": "claude",
+  "claimed": "2026-12-16 15:01:56",
+  "released": "2026-12-16 15:04:37",
+  "reason": "remove-callback family: only the callback address register differs (rcx vs ours r9); see NOTES.md",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001405C5800+0x11: sub_00000001405C58A0 is marked 0x1405c58a0 but the original uses 0xc869e55d"
+ }
+]
