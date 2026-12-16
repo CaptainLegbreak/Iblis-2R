@@ -1,4 +1,4 @@
-name: Iblis 2R single Wine diagnostic
+name: Iblis 2R Wine matching pilot
 on:
   push:
     branches: ['cloud/wine-pilot-57c0ee76']
@@ -7,7 +7,7 @@ on:
       - 'contrib/wine_pilot.sh'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: iblis-2r-wine-pilot
@@ -17,7 +17,7 @@ jobs:
   wine:
     if: github.repository == 'CaptainLegbreak/Iblis-2R' && github.actor == 'Eskeshehir'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -107,7 +107,15 @@ jobs:
               sys.exit("Unexpected download digest")
           print("Analysis EXE SHA-256 verified")
           PY
-      - name: Verify the toolchain and 58 functions under Wine
+      - name: Check out a separate clean copy of the contributor queue
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          path: matching
+          ref: main
+          fetch-depth: 5
+      - name: Verify 58 functions, submit one fresh match, then open independent lanes
+        env:
+          IBLIS_MATCH_FRESH: '1'
         run: bash contrib/wine_pilot.sh --accept-msvc-license "$RUNNER_TEMP/image.pe"
       - name: Remove ephemeral inputs
         if: always()
