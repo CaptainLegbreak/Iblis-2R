@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014123FC90",
+ "target": "Message_14123FC90::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014123FC90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "94e40146067884a81be3e3341f290ae67a608af0b6c9b5abee6d54d71224afd3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:06:16",
+ "contributor": "claude",
+ "chat": "2r-c02q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:09:20",
+   "released": "2026-12-13 08:13:53",
+   "reason": "family of 0x140A98A80 (clear fields, then destroy each 16-byte entry with 0x140A7D770 and zero the count): the original stores the int field from a xor'd eax before loading pEntries and reuses that rax as the loop's first 64-bit index; our build hoists the pEntries load and stores an immediate. About 20 shapes tried across the family.",
+   "compiles": 1,
+   "distance": 1017,
+   "last_problem": "sub_000000014123FC90: ours is 114 bytes, the original is 97",
+   "best": true
+  }
+ ]
+}
