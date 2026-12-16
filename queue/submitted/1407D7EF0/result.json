@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407D7EF0",
+ "target": "sub_00000001407D7EF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator_1407D7EF0, Owned_1407D7EF0::~Owned_1407D7EF0, ??_GOwned_1407D7EF0@@QEAAPEAXI@Z, OwnedPtr_1407D7EF0::~OwnedPtr_1407D7EF0, Node_1407D7EF0::~Node_1407D7EF0, ??_GNode_1407D7EF0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001407D7EF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "db96321dfb7390faa4120f6e67f2e6e6dc704d26841b8fa7c6e41a9a663b19a6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:36:52",
+ "contributor": "claude-cloud-c3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-16 04:33:08",
+   "released": "2026-12-16 13:34:57",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
