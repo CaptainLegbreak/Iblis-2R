@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401AC2B0",
+ "target": "sub_00000001401AC2B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_140CA7240::Reset"
+ ],
+ "functions_verified": [
+  "0x00000001401AC2B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0aab0a16152bf6d12dd48827d779335740b49a50cf6d754622a78bc2c6bf1738",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 11:39:58",
+ "contributor": "claude",
+ "chat": "2r-s4k7",
+ "attempts": 1,
+ "history": []
+}
