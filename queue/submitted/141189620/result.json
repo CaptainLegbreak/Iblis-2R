@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141189620",
+ "target": "Message_141189620::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear, ProtoString_1413B9650::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000141189620"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8d53296eb5a3aea68f7dc01cd986533e530536559d04664f8df4a35dee7406d5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:12:47",
+ "contributor": "claude",
+ "chat": "2r-c09z",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 14:01:50",
+   "released": "2026-12-13 16:13:53",
+   "reason": "Same family as 140743F10 and 1411A1F30 (protobuf Clear with an inlined unknown-field ClearFallback): the original saves rdi in rdx's home [rsp+0x38] and uses immediate zero stores, where ours keeps zero in rsi and saves registers differently, so ours is 2 bytes longer. Source is otherwise accurate: clear the string unless it is the shared empty string, zero the int, reset the has-bits and the unknown fields.",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "sub_0000000141189620: ours is 131 bytes, the original is 129",
+   "best": true
+  }
+ ]
+}
