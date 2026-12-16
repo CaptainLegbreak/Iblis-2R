@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C95A90",
+ "target": "sub_0000000140C95A90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HandlerSlot_140C95A90::Get"
+ ],
+ "functions_verified": [
+  "0x0000000140C95A90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b890f0050b8f9875bfa17433348475dab4315b88415a71b246c5390f6307a45d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:55:54",
+ "contributor": "claude",
+ "chat": "2r-m2f1",
+ "attempts": 1,
+ "history": []
+}
