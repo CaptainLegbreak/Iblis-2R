@@ -5,17 +5,24 @@ struct Slot_14138E1C0
 	~Slot_14138E1C0();   // 0x000000014131F210
 };
 
-struct SlotSet_14138E1C0
+struct SlotArray_14138E1C0
 {
-	Slot_14138E1C0 tFirst;    // +0x00
-	Slot_14138E1C0 tSecond;   // +0x10
-	Slot_14138E1C0 tThird;    // +0x20
+	char aStorage[3 * sizeof(Slot_14138E1C0)];
+
+	~SlotArray_14138E1C0()
+	{
+		Slot_14138E1C0* pSlots = (Slot_14138E1C0*)aStorage;
+		for (int i = 0; i < 3; ++i)
+		{
+			pSlots[2 - i].~Slot_14138E1C0();
+		}
+	}
 };
 
 struct Owner_14138E1C0
 {
 	char pad00[0x10];
-	SlotSet_14138E1C0 tSlots;   // +0x10
+	SlotArray_14138E1C0 tSlots;   // +0x10
 
 	~Owner_14138E1C0();
 };
