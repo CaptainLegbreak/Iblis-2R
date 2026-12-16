@@ -1,3 +1,4 @@
+struct Array_14005CC30;
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -14,7 +15,7 @@ struct DynArray
     __int64 nCount;                         // 0x08
     __int64 nCapacity;                      // 0x10
 };
-void sub_000000014005CC30(DynArray* pArray);   // 0x000000014005CC30
+void sub_000000014005CC30(Array_14005CC30* pArray);   // 0x000000014005CC30
 
 struct Buffer_140C6DCE0
 {
@@ -39,7 +40,7 @@ struct Element_140C6DCE0
     char pad40[0x50 - 0x40];
     DynArray tThird;                        // 0x50
     char pad68[0x70 - 0x68];
-    ~Element_140C6DCE0() { sub_000000014005CC30(&tThird); }
+    ~Element_140C6DCE0() { sub_000000014005CC30(reinterpret_cast<Array_14005CC30*>(&tThird)); }
 };
 
 // Destroys the 0x70-byte elements in [pFirst, pLast).
