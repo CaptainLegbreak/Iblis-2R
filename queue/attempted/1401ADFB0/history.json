@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-16 14:40:07",
+  "released": "2026-12-16 14:48:32",
+  "reason": "register allocation only: control block and object land in rcx/r8 instead of r8/r9; 11 variants tried",
+  "compiles": 13,
+  "distance": 1002,
+  "last_problem": "Handle_14090FB40::operator=: ours is 150 bytes, the original is 152",
+  "best": true
+ }
+]
