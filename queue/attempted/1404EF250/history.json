@@ -9,5 +9,15 @@
   "distance": 47,
   "last_problem": "sub_00000001404EF250: ours ends after 40 bytes, but the original continues (next byte 01)",
   "best": true
+ },
+ {
+  "chat": "2r-t05a",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:51:48",
+  "released": "2026-12-16 14:05:34",
+  "reason": "IsConnected() || (nState==3 && !pResult) gives 52/53 B with dead cmp 3, but folds 1||3 to lea/test and swaps cmp 2 jne/ret; see NOTES.md",
+  "compiles": 26,
+  "distance": 48,
+  "last_problem": "sub_00000001404EF250: ours ends after 40 bytes, but the original continues (next byte 01)"
  }
 ]
