@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014122CC80",
+ "target": "sub_000000014122CC80",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014122CC80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "23f86de631f0a8e7a62e689286bb744f9ca6254baaac4458515435bcf9d9d12a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:31:41",
+ "contributor": "claude",
+ "chat": "2r-m2s1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-13 01:36:11",
+   "released": "2026-12-13 01:41:30",
+   "reason": "register flow: the original keeps the output pointer in rdx until the call and selects the field in rax; with a bool flag the flow matches but the test becomes cmp, with a bit test it hoists the move",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Strc_14122CC80::Get+0x1e: g_0000000141E0FFE0 is marked 0x141e0ffe0 but the original uses 0x181ae14a2"
+  }
+ ]
+}
