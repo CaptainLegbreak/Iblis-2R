@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409503F0",
+ "target": "sub_00000001409503F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FuncBase_1409503F0::FuncBase_1409503F0, Callable_1409503F0::Callable_1409503F0"
+ ],
+ "functions_verified": [
+  "0x00000001409503F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "cb53b6f86d6a04bed6b4746b826a003970bcbb372b8ac4d86645d1b88c734989",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 12:18:38",
+ "contributor": "claude",
+ "chat": "2r-n3k8",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-12 23:52:40",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
