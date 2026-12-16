@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-f11m",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:10:43",
+  "released": "2026-12-16 14:19:47",
+  "reason": "regalloc only: dwUnitType in ecx vs original r8d at 3 sites (142 B vs 148 B); tried 11 variants",
+  "compiles": 15,
+  "distance": 1004,
+  "last_problem": "sub_000000014026DFA0: ours is 142 bytes, the original is 148",
+  "best": true
+ }
+]
