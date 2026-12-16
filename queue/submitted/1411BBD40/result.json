@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411BBD40",
+ "target": "Message_1411BBD40::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001411BBD40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5eac26a0f140c324417e695c1716db51293b625159f0fa689b62dddba4b5249b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:13:48",
+ "contributor": "claude",
+ "chat": "2r-c07v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 11:16:17",
+   "released": "2026-12-13 11:18:24",
+   "reason": "protobuf Clear (same family as 14119DE30): everything matches except rdi is saved at [rsp+0x30] (rcx home) where the original uses [rsp+0x38]; a virtual member form gives the same",
+   "compiles": 3,
+   "distance": 2,
+   "last_problem": "sub_00000001411BBD40: 2 byte(s) differ, first at +0x38: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ]
+}
