@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "Message_1411953F0::Serialize: ours is 168 bytes, the original is 163",
   "best": true
+ },
+ {
+  "chat": "2r-m2sf",
+  "contributor": "claude",
+  "claimed": "2026-12-16 15:08:44",
+  "released": "2026-12-16 15:12:55",
+  "reason": "unlisted LTCG dropped arg: 0x141196B40 never reads rcx, 0/4 call sites set it; honest candidate is EQUAL unmodified once ltcg_dropped_args.json has dropped [0] (manual) for it",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "Message_1411953F0::Serialize: ours is 168 bytes, the original is 163"
  }
 ]
