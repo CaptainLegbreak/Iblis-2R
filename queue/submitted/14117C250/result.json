@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014117C250",
+ "target": "Message_14117C250::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RepeatedField::size, RepeatedField::Get, WriteVarint32ToArray"
+ ],
+ "functions_verified": [
+  "0x0000000140A6B9B0",
+  "0x0000000140A6BAE0",
+  "0x000000014117C250"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "daef6d6354e86029f357316c91c6b759f2480add143d1ba5b335f2626c732b9e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:14:29",
+ "contributor": "claude",
+ "chat": "2r-s01k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 12:20:47",
+   "released": "2026-12-14 12:24:22",
+   "reason": "LTCG custom register use: the original keeps this in r11 across calls to the protobuf varint writers 140A6B9B0/140A6BAE0",
+   "compiles": 3,
+   "distance": 1018,
+   "last_problem": "sub_000000014117C250: ours is 159 bytes, the original is 141",
+   "best": true
+  }
+ ]
+}
