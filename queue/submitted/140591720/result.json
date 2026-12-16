@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140591720",
+ "target": "Copy_140591720::Copy_140591720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Control_140591720::TryAddRef, Handle_140591720::Handle_140591720"
+ ],
+ "functions_verified": [
+  "0x0000000140591720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5dfb2e6cb8b847419b96c598ca435ecc5c4b45885032eeb4ea1a7c3c5345095e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:51:01",
+ "contributor": "claude",
+ "chat": "2r-f03z",
+ "attempts": 1,
+ "history": []
+}
