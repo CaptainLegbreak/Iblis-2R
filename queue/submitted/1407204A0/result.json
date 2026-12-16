@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407204A0",
+ "target": "Message_1407204A0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001407204A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c6a9485f37019e251b8e292e6b14449240dfd5f9e7f4925ba1c1455a5beddef8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:29:28",
+ "contributor": "claude",
+ "chat": "2r-m2c1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 07:32:07",
+   "released": "2026-12-14 07:35:05",
+   "reason": "protobuf Clear() family (see 140719330): shared zeroed eax and rdx-home save not reproduced",
+   "compiles": 1,
+   "distance": 1016,
+   "last_problem": "sub_00000001407204A0: ours is 145 bytes, the original is 129",
+   "best": true
+  }
+ ]
+}
