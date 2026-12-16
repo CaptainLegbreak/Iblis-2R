@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014024EC40",
+ "target": "Array_14024EC40::~Array_14024EC40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_14024EC40::~Buffer_14024EC40, Entry_14024EC40::~Entry_14024EC40, ??_GEntry_14024EC40@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014024EC40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9dfbca3ab6531d69c26a44772e72afce1471bae05ed26bdb38649db1e85c6142",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:12:42",
+ "contributor": "claude",
+ "chat": "2r-m2f4",
+ "attempts": 1,
+ "history": []
+}
