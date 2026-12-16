@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D1D220",
+ "target": "sub_0000000140D1D220",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D1D220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1106828da4ea79a573604fd436864b27392550dfdf043926f4c2fede77f1cf4d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:37:11",
+ "contributor": "claude",
+ "chat": "2r-t02a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-hhbb",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:07:41",
+   "released": "2026-12-12 22:14:17",
+   "reason": "block layout only (54 vs 52): original's null-heap return epilogue sits between the heap test and the inline path; every shape puts it last with an extra jmp; see NOTES",
+   "compiles": 8,
+   "distance": 1002,
+   "last_problem": "sub_0000000140D1D220: ours is 54 bytes, the original is 52",
+   "best": true
+  }
+ ]
+}
