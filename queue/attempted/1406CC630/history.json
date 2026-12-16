@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-f03z",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:47:15",
+  "released": "2026-12-16 13:51:38",
+  "reason": "Three bytes differ from +0x34, rdx vs rax for vtable load. Tried both standards, explicit dispatch, qualifiers, inline predicate and lambdas.",
+  "compiles": 11,
+  "distance": 3,
+  "last_problem": "sub_00000001406CC630+0x5c: sub_00000001406CC6D0 is marked 0x1406cc6d0 but the original uses 0x17891431b",
+  "best": true
+ }
+]
