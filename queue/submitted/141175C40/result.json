@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141175C40",
+ "target": "Message_141175C40::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141175C40::HasFields, WriteVarint32ToArray, WriteTagToArray, WriteFieldTagToArray"
+ ],
+ "functions_verified": [
+  "0x0000000140711FE0",
+  "0x0000000140719C70",
+  "0x0000000140A6B9B0",
+  "0x0000000140A6BAE0",
+  "0x0000000141175C40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0a105c51ec5a0e17bfa11b8673de3176f769711a8f4468460cec94a3157dcc24",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:42:16",
+ "contributor": "claude",
+ "chat": "2r-m2s4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 09:30:45",
+   "released": "2026-12-13 09:35:13",
+   "reason": "original keeps this in r11 across two calls (LTCG custom register convention); ours must push rbx, 101 vs 99. See NOTES.",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "Message_0000000141175C40::Serialize: ours is 101 bytes, the original is 99",
+   "best": true
+  }
+ ]
+}
