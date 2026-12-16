@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403E5120",
+ "target": "sub_00000001403E5120",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HasClassFlag_1403E5120"
+ ],
+ "functions_verified": [
+  "0x00000001403E5120"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x105",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x12b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x151",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b8353bb741db3063298abf7dfc0535bfb766d24f895be03487d044bbbca77bfc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:42:30",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": []
+}
