@@ -1,7 +1,7 @@
 struct Node_000000014131C6D0
 {
     char aPad[0x30];
-    void* pData;          // 0x30
+    const char* pData;    // 0x30
     unsigned long long nSize;   // 0x38
 };
 
@@ -17,7 +17,7 @@ struct Map_000000014131C6D0
     Found_000000014131C6D0 Find(const void* pKey);   // 0x0000000140095180
 };
 
-void sub_0000000140069E00(void* pOut, void* pData, unsigned long long nSize);   // 0x0000000140069E00
+void sub_0000000140069E00(void* pOut, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 
 struct Owner_000000014131C6D0
 {
