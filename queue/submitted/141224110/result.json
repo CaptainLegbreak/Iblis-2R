@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141224110",
+ "target": "Message_141224110::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141224110::HasFields, WriteTagToArray, WriteLittleEndian32ToArray, Message_141224110::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000140A6B9B0",
+  "0x0000000140A6C720",
+  "0x0000000141224110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b5cfa3b5814afa97956f42a225225a83aafa18d3ccf95d441b31ef69e6cc6597",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:57:31",
+ "contributor": "claude",
+ "chat": "2r-m2s9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 09:35:25",
+   "released": "2026-12-14 09:37:06",
+   "reason": "LTCG register knowledge (this kept in r10 across calls)",
+   "compiles": 3,
+   "distance": 1004,
+   "last_problem": "sub_0000000141224110: ours is 126 bytes, the original is 130",
+   "best": true
+  }
+ ]
+}
