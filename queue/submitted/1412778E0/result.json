@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412778E0",
+ "target": "Message_1412778E0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RepeatedField::size, RepeatedField::Get, WriteVarint32ToArray"
+ ],
+ "functions_verified": [
+  "0x0000000140A6B9B0",
+  "0x00000001412778E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c7e553d77a943142c6518b136797c3bf8a0e04983f7d9feb6d72ad206257ec25",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 11:33:38",
+ "contributor": "claude",
+ "chat": "2r-s3jm",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-k7q9",
+   "contributor": "claude",
+   "claimed": "2026-12-16 10:38:15",
+   "released": "2026-12-16 10:46:48",
+   "reason": "1 byte off: original ends call 0x140A6CCA0; add rsp,28; ret, ours tail-jmps; everything else matches once the varint fallback 0x140A6B9B0 is defined in-unit as static noinline (IPRA keeps r8-r10 across it). Tried 4 params, virtual, struct return, const& alias, by-ref cursor, [&] lambda, inline helper with const& members: all tail-jmp. See NOTES.md",
+   "compiles": 13,
+   "distance": 1001,
+   "last_problem": "Message_1412778E0::Serialize: ours is 145 bytes, the original is 146",
+   "best": true
+  }
+ ]
+}

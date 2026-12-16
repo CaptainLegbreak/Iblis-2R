@@ -1,4 +1,40 @@
 // Writes the message's packed repeated field 1 (tag, cached byte size, each element as a varint), then any unknown fields.
+struct LogMessage
+{
+    LogMessage(int nLevel, const char* szFile, int nLine);
+    ~LogMessage();
+    LogMessage& operator<<(const char* szText);
+    char aData[0x30];
+};
+
+struct LogFinisher
+{
+    void operator=(LogMessage& tMessage);
+};
+
+// protobuf's release GOOGLE_DCHECK: dead code whose temporaries still shape the frame.
+#define GOOGLE_DCHECK(EXPRESSION) \
+    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
+
+struct RepeatedField
+{
+    unsigned int* pElements;   // 0x00
+    int nSize;                 // 0x08
+    int nTotal;                // 0x0C
+
+    int size() const
+    {
+        return nSize;
+    }
+
+    const unsigned int& Get(int nIndex) const
+    {
+        GOOGLE_DCHECK((nIndex) >= (0));
+        GOOGLE_DCHECK((nIndex) < (size()));
+        return pElements[nIndex];
+    }
+};
+
 struct Node_1412778E0
 {
     void* p0;
@@ -57,9 +93,7 @@ struct Message_1412778E0
     void* pVtbl;
     Metadata_1412778E0 tMetadata;   // 0x08
     unsigned int nHasBits;          // 0x10
-    unsigned int* pElements;        // 0x18
-    int nCount;                     // 0x20
-    int nTotal;                     // 0x24
+    RepeatedField tValues;          // 0x18
     unsigned int nCachedSize;       // 0x28
 
     unsigned char* Serialize(unsigned char* pTarget);
@@ -68,13 +102,13 @@ struct Message_1412778E0
 // 0x00000001412778E0
 unsigned char* Message_1412778E0::Serialize(unsigned char* pTarget)
 {
-    if (nCount > 0)
+    if (tValues.size() > 0)
     {
         *pTarget++ = 0x0A;
         pTarget = WriteVarint32ToArray(nCachedSize, pTarget);
     }
-    for (int i = 0; i < nCount; i++)
-        pTarget = WriteVarint32ToArray(pElements[i], pTarget);
+    for (int i = 0; i < tValues.size(); i++)
+        pTarget = WriteVarint32ToArray(tValues.Get(i), pTarget);
     if (tMetadata.pNode && tMetadata.pNode->p8)
         return tMetadata.Get(pTarget);
     return pTarget;

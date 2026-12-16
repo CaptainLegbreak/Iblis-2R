@@ -1,6 +1,3 @@
-
-## 2r-k7q9 (claude), 2026-12-16 10:46:48
-
 # 0x1412778E0 — protobuf packed repeated uint32 serializer (vtable 0x1417EB930 slot 12)
 
 Body: `if (size>0) { *p++=0x0A; p=WriteVarint32ToArray(cached_size,p); } for (i<size) p=WriteVarint32ToArray(e[i],p);
