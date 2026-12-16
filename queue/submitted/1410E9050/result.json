@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410E9050",
+ "target": "sub_00000001410E9050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_1410E9050::~Buffer_1410E9050, ??_GBuffer_1410E9050@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001410E9050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0daf0d32d075de0fa64d9bc9614a6a83df93e0f0511a574fd9eae83372b15754",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:11:08",
+ "contributor": "claude",
+ "chat": "2r-l2k7",
+ "attempts": 1,
+ "history": []
+}
