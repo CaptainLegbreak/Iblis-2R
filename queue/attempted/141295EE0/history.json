@@ -8,5 +8,16 @@
   "compiles": 3,
   "distance": null,
   "last_problem": "sub_0000000141295EE0+0x27: sub_0000000140A6B9B0 is marked 0x140a6b9b0 but the original uses 0xcc765e88"
+ },
+ {
+  "chat": "2r-m2sb",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:59:33",
+  "released": "2026-12-16 15:04:55",
+  "reason": "one byte off: second has-bit test is mov eax/shr eax/test al where the original uses ecx/cl; rest identical with static noinline 0x140A6B9B0/0x140A6BAE0/0x140711FE0 and size written in the body; see NOTES.md for variants",
+  "compiles": 37,
+  "distance": 1001,
+  "last_problem": "sub_0000000141295EE0: ours is 135 bytes, the original is 136",
+  "best": true
  }
 ]
