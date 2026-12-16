@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 struct Payload_1413832F0
 {
     void* aData[2];
@@ -23,7 +24,7 @@ struct OptionalText_14136ACE0
     {
         bHasValue = other.bHasValue;
         if (bHasValue)
-            sub_000000014005CDA0(&tText, other.tText.pData, other.tText.nSize);
+            sub_000000014005CDA0(reinterpret_cast<String_140035890*>(&tText), other.tText.pData, other.tText.nSize);
     }
 };
 
@@ -45,6 +46,6 @@ struct Record_14136ACE0
 Record_14136ACE0::Record_14136ACE0(const Record_14136ACE0& other)
     : pKey(other.pKey), bFlag(other.bFlag), tValue(other.tValue)
 {
-    sub_000000014005CDA0(&tName, other.tName.pData, other.tName.nSize);
+    sub_000000014005CDA0(reinterpret_cast<String_140035890*>(&tName), other.tName.pData, other.tName.nSize);
     tAlias.CopyFrom(other.tAlias);
 }
