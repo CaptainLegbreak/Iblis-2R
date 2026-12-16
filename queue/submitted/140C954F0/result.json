@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C954F0",
+ "target": "sub_0000000140C954F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Member08_140C954F0::~Member08_140C954F0, Base_140C954F0::~Base_140C954F0, Message_140C954F0::~Message_140C954F0, ??_GMessage_140C954F0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140C954F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e679869ed567b39525b4ce910cd8fbbd1ee8aaaea1e2d639d8049d4c371ed72a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 09:23:21",
+ "contributor": "claude-cloud-c3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-16 04:58:32",
+   "released": "2026-12-16 14:01:21",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
