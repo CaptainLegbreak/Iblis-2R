@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "Message_000000014128BB80::Serialize: ours is 118 bytes, the original is 113",
   "best": true
+ },
+ {
+  "chat": "2r-m2s6",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:44:07",
+  "released": "2026-12-16 14:54:05",
+  "reason": "owner: needs dropped [0] for 0x14128D030 (1 site) and 0x141282760 (6 sites), rcx unset at all 7, AND match.py stripping dropped setups in helpers (the second call is inside in-unit helper 0x14128D030). Only those two field-number setups differ; 0x14128D030 is byte-equal as target with the entry. Source in NOTES.md",
+  "compiles": 7,
+  "distance": 1005,
+  "last_problem": "Message_14128BB80::Serialize: ours is 118 bytes, the original is 113"
  }
 ]
