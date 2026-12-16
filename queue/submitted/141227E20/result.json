@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141227E20",
+ "target": "Message_141227E20::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141227E20::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_141227E20::HasBit, Message_141227E20::sub"
+ ],
+ "functions_verified": [
+  "0x0000000140719C70",
+  "0x0000000140A6B9B0",
+  "0x0000000141227E20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5cdf7c4f9928b68fadb463a8e37dd259470aa33f71169b008956a7e69682d728",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:47:04",
+ "contributor": "claude",
+ "chat": "2r-m2s7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 01:15:30",
+   "released": "2026-12-14 01:17:57",
+   "reason": "protobuf serialize-to-array family (cursor in r8, LTCG); see NOTES.md",
+   "compiles": 2,
+   "distance": 1115,
+   "last_problem": "sub_0000000141227E20: ours is 3 bytes, the original is 118",
+   "best": true
+  }
+ ]
+}
