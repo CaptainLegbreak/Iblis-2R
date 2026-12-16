@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413488F0",
+ "target": "sub_00000001413488F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Inner_1413488F0::~Inner_1413488F0, Outer_1413488F0::~Outer_1413488F0"
+ ],
+ "functions_verified": [
+  "0x00000001413488F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "330e79fd99aa2b6b0c1370224d45dfb5691d6d30a637a7d1b1fffce161744ca5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:46:24",
+ "contributor": "claude",
+ "chat": "2r-t03a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lym7",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:08:10",
+   "released": "2026-12-12 22:17:31",
+   "reason": "open cmp/jl allocator-free family (same as 0x141148860): unreachable mov rbx,[rsp+20h] before the shared epilogue (57 vs 52 B); same forms tried, see NOTES.md",
+   "compiles": 2,
+   "distance": 1005,
+   "last_problem": "sub_00000001413488F0: ours is 57 bytes, the original is 52",
+   "best": true
+  }
+ ]
+}
