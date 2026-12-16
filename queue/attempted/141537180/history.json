@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "Object_0000000141537180::~Object_0000000141537180: ours is 59 bytes, the original is 55",
   "best": true
+ },
+ {
+  "chat": "2r-t07m",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:58:36",
+  "released": "2026-12-16 14:03:52",
+  "reason": "__CxxFrameHandler4: C++ exception handling (/EH) not enabled by project flags",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "Object_0000000141537180::~Object_0000000141537180: ours is 59 bytes, the original is 55"
  }
 ]
