@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-f09o",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:05:44",
+  "released": "2026-12-16 14:20:56",
+  "reason": "target 147/147 equal and VarintSize64/field_count helpers equal, but the in-unit WireFormat::ComputeUnknownFieldsSize (0x140A6CFB0, needed static noinline for LTCG IPRA of r8/r9) has rsi/rdi swapped (size in rsi, field ptr in rdi in the original; 31 B); tried ref/ptr params, accessors, loop forms, uint size, C++17",
+  "compiles": 29,
+  "distance": 6,
+  "last_problem": "ComputeUnknownFieldsSize: 31 byte(s) differ, first at +0x2: ours 57 41 57 48 83 ec 20 33 / original 56 41 57 48 83 ec 20 33",
+  "best": true
+ }
+]
