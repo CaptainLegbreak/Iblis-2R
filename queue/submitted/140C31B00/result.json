@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C31B00",
+ "target": "sub_0000000140C31B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DestroyHeld, DestroyRepeated"
+ ],
+ "functions_verified": [
+  "0x0000000140C31B00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "acf9a379812bb8eea51e34811333f5a46986445e675f5c50e871aa01e8f6e7d4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:44:06",
+ "contributor": "claude-cloud-c3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-16 04:42:30",
+   "released": "2026-12-16 13:43:54",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
