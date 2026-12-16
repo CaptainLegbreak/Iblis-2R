@@ -9,5 +9,16 @@
   "distance": 2792,
   "last_problem": "D2COMP_LoadItems: ours is 3 bytes, the original is 1795",
   "best": true
+ },
+ {
+  "chat": "2r-l3a9",
+  "contributor": "claude",
+  "claimed": "2026-12-16 10:38:43",
+  "released": "2026-12-16 10:57:17",
+  "reason": "full D2R body, frame equal, 1779 vs 1795 B. Blocker: D2BinFieldStrc table built from __xmm constant pairs (movdqa) where the original stores each qword separately (tried aggregate, member assignment, c++17). Also differs: index reserve keeps grown cap not requested count in the cmov register (+0x4A5); push_back/resize register roles (+0x51F..+0x637); linker float store order. Callback must be a 0x28-B temp bound to const&, 0x140269010 noalias move ctor. See NOTES.md",
+  "compiles": 16,
+  "distance": 1010,
+  "last_problem": "D2COMP_LoadItems: ours is 1779 bytes, the original is 1795",
+  "best": true
  }
 ]
