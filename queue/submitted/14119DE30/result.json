@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014119DE30",
+ "target": "Message_14119DE30::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014119DE30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6180bacb62c3ba6530901c3c5540ddaf43b04454861c11c272576513ad19ac05",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:06:46",
+ "contributor": "claude",
+ "chat": "2r-c04q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 11:08:58",
+   "released": "2026-12-13 11:16:07",
+   "reason": "protobuf Clear: everything matches except rdi is saved at [rsp+0x38] instead of [rsp+0x30] (2 bytes); free function, member, and three loop shapes all pick 0x30",
+   "compiles": 7,
+   "distance": 2,
+   "last_problem": "sub_000000014119DE30: 2 byte(s) differ, first at +0x36: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ]
+}
