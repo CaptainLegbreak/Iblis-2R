@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014117AAC0",
+ "target": "Message_14117AAC0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014117AAC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e52f49de81fc291f43067280288946aa7b917c6bd3cee0bca7fe44a236a50e0d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:09:57",
+ "contributor": "claude",
+ "chat": "2r-c03k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:08:29",
+   "released": "2026-12-13 23:14:30",
+   "reason": "rdi saved in rdx's home slot ([rsp+0x38]); ours uses [rsp+0x30]; otherwise equal",
+   "compiles": 6,
+   "distance": 2,
+   "last_problem": "sub_000000014117AAC0: 2 byte(s) differ, first at +0x29: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ]
+}
