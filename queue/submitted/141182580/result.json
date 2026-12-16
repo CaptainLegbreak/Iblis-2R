@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141182580",
+ "target": "Message_141182580::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000141182580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "afbe7496038c9abd4b1562817302ce7cfeb344a466be4b5c9c4eba0fe81e9539",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:06:41",
+ "contributor": "claude",
+ "chat": "2r-c03k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 09:27:13",
+   "released": "2026-12-13 09:38:03",
+   "reason": "PGO loop layout: ours aligns the loop head and loads zero separately; see NOTES.md",
+   "compiles": 4,
+   "distance": 1015,
+   "last_problem": "sub_0000000141182580: ours is 113 bytes, the original is 98",
+   "best": true
+  }
+ ]
+}
