@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411B4320",
+ "target": "Message_1411B4320::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001411B4320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1066ed25761da741a72bcee65df9ed38b7913730e38c562540ea20168ef9dd18",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:07:39",
+ "contributor": "claude",
+ "chat": "2r-c04q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:14:46",
+   "released": "2026-12-13 23:17:36",
+   "reason": "protobuf Clear family: loop register saved in rdx's home slot (LTCG-inlined ClearFallback); otherwise equal",
+   "compiles": 2,
+   "distance": 2,
+   "last_problem": "sub_00000001411B4320: 2 byte(s) differ, first at +0x2c: ours 30 33 db 48 39 42 08 76 / original 38 33 db 48 39 42 08 76",
+   "best": true
+  }
+ ]
+}
