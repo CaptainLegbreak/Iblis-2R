@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140726810",
+ "target": "sub_0000000140726810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Member08_140726810::~Member08_140726810, Member28_140726810::~Member28_140726810, Base_140726810::~Base_140726810, Message_140726810::~Message_140726810, ??_GMessage_140726810@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140726810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "62f0118f466d514817cc5d90d5afa3f1b7c497027084d6acf53e26b80bcf5c11",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 09:37:53",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": []
+}
