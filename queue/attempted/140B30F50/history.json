@@ -9,5 +9,16 @@
   "distance": 1007,
   "last_problem": "sub_0000000140B30F50: ours is 63 bytes, the original is 56",
   "best": true
+ },
+ {
+  "chat": "2r-t08m",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:05:27",
+  "released": "2026-12-16 14:15:12",
+  "reason": "14B PGO TLS schedule diff at +0x06 (mov rbx,rcx before gs:[0x58]) + unnamed import 0x1415DC578 (WakeConditionVariable vs WakeAllConditionVariable uncertain)",
+  "compiles": 8,
+  "distance": 14,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x6): sub_0000000140B30F50: 14 byte(s) differ, first at +0x6: ours 48 8b d9 65 48 8b 04 25 / original 65 48 8b 04 25 58 00 00",
+  "best": true
  }
 ]
