@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014102A400",
+ "target": "sub_000000014102A400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec3_14102A400::Vec3_14102A400"
+ ],
+ "functions_verified": [
+  "0x000000014102A400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "167226b6a32cb7e3f1a7a2ccd5ca27bad89b92829540329c6bd174a6366e67ff",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:07:51",
+ "contributor": "claude",
+ "chat": "2r-t05a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:13:09",
+   "released": "2026-12-12 22:17:16",
+   "reason": "same shape as 0x14101CF60 (last store at +0x1C): unfolded unpcklps of two zeros and an int via a stack slot in a 0x18 frame; we fold both; looks like an LTCG inline",
+   "compiles": 1,
+   "distance": 1020,
+   "last_problem": "sub_000000014102A400: ours is 33 bytes, the original is 53",
+   "best": true
+  }
+ ]
+}
