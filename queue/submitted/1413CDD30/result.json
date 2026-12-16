@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413CDD30",
+ "target": "Message_1413CDD30::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_1413CDD30::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001413CDD30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "46bff58b2a744518dec6d065a561ce2ec620f77403d87c70a5bc826422134237",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:57:32",
+ "contributor": "claude",
+ "chat": "2r-m2f3",
+ "attempts": 1,
+ "history": []
+}
