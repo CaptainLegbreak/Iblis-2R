@@ -23,8 +23,6 @@ void sub_0000000140A1DFC0(Owner_140A1DFC0* pOwner, Item_140A1DFC0* pItem)
 {
     if (pItem)
     {
-        Pool_140A1DFC0* pPool = pOwner->pPool;
-        pItem->~Item_140A1DFC0();
-        pPool->Free(pItem);
+        pOwner->pPool->Free((pItem->~Item_140A1DFC0(), pItem));
     }
 }

@@ -9,5 +9,16 @@
   "distance": 26,
   "last_problem": "sub_0000000140A1DFC0: 26 byte(s) differ, first at +0x5: ours 57 48 83 ec 20 48 8b 02 / original 48 89 5c 24 08 57 48 83",
   "best": true
+ },
+ {
+  "chat": "2r-t06m",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:55:08",
+  "released": "2026-12-16 14:10:30",
+  "reason": "13B diff (down from 26B): omitting pPool local matches prologue and rbx/rdi roles, but standalone MSVC reloads pOwner->pPool after virtual ~Item(); hoisting pPool swaps rbx/rdi (26B)",
+  "compiles": 11,
+  "distance": 13,
+  "last_problem": "sub_0000000140A1DFC0: 13 byte(s) differ, first at +0x17: ours f9 33 d2 48 8b cb ff 10 / original 79 10 33 d2 48 8b cb ff",
+  "best": true
  }
 ]
