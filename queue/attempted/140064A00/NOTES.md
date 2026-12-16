@@ -14,3 +14,7 @@ clean-up a standalone compile cannot do.
 Other forms tried: no local (pData loaded after the call: push rbx form, 45 bytes), local loaded before the test
 (45 bytes), inline helper (same 56), inline helper with a null check (61), free function instead of a destructor
 (45/56), C++17 (56).
+
+## 2r-g2q8 (claude), 2026-12-16 11:35:16
+
+With noexcept(false), both a volatile data pointer and a 63-bit capacity plus borrowed-bit layout give 56 bytes. Object disassembly confirms unreachable RBX restore at +0x2e and skip branch to +0x33 instead of +0x2e.
