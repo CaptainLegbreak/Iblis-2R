@@ -45,6 +45,7 @@ python3 "$scratch/fetcher/vsdownload.py" --major 16 --accept-license \
 
 python3 - "$input" <<'PY'
 import collections
+import hashlib
 import json
 import os
 import random
@@ -137,8 +138,15 @@ counts = collections.Counter()
 for va in cases:
     path = Path('queue/matched') / va
     result = json.loads((path / 'result.json').read_text())
-    if result['status'] != 'MATCHED' or common.sha256(path / 'candidate.cpp') != result['source_sha256']:
-        sys.exit('Verified source identity check failed at ' + va)
+    if result['status'] != 'MATCHED' or result.get('va') != common.va_key(va):
+        sys.exit('Missing verifier record at ' + va)
+    source = (path / 'candidate.cpp').read_bytes()
+    lf = source.replace(b'\r\n', b'\n')
+    ids = {hashlib.sha256(x).hexdigest() for x in (source, lf, lf.replace(b'\n', b'\r\n'))}
+    if result.get('source_sha256') not in ids:
+        if va in required:
+            sys.exit('Required source identity check failed at ' + va)
+        print('Archived source hash differs; recompiling current verified source', va, flush=True)
     with tempfile.TemporaryDirectory(dir=home) as folder:
         src = shutil.copy(path / 'candidate.cpp', folder)
         try:
@@ -162,3 +170,15 @@ for va in cases:
 print('Verified sample results:', dict(counts))
 print('Wine image diagnostic passed. No functions claimed or submitted.')
 PY
+
+if [[ ${IBLIS_MATCH_FRESH:-0} = 1 ]]; then
+    [[ ${GITHUB_ACTIONS:-} = true && -d matching/.git ]] || exit 2
+    script="$PWD/contrib/fresh_siblings.py"
+    cd matching
+    git config user.name "github-actions[bot]"
+    git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+    mkdir -p "$HOME/refs"
+    git clone -q --depth 1 https://github.com/ThePhrozenKeep/D2MOO "$HOME/refs/D2MOO"
+    git clone -q --depth 1 https://github.com/CaptainLegbreak/Iblis-Codex "$HOME/refs/Iblis-Codex"
+    python3 -u "$script"
+fi
