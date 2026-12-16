@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411C7070",
+ "target": "Message_1411C7070::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001411C7070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "103df2cafc0d1ab81ca85fdb90bfd29c296f83e3c648bf721bad41d80a2a6660",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:08:33",
+ "contributor": "claude",
+ "chat": "2r-c01q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:08:16",
+   "released": "2026-12-13 08:10:52",
+   "reason": "reset-and-clear-list family: shared zero register for the state store and first loop index; see NOTES.md",
+   "compiles": 5,
+   "distance": 34,
+   "last_problem": "sub_00000001411C7070: 34 byte(s) differ, first at +0xe: ours 48 8b 57 08 c7 47 10 00 / original 33 c0 89 47 10 48 8b 57",
+   "best": true
+  }
+ ]
+}
