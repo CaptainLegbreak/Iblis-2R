@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141298910",
+ "target": "Message_141298910::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141298910::HasFields, RepeatedPtrFieldBase::size, USub_141298910::?$RepeatedPtrField::Get, Message_141298910::unknown_fields, Message_141298910::items_size, Message_141298910::items, Get"
+ ],
+ "functions_verified": [
+  "0x0000000141298910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0f9d71226622ba4b87089e86948a713dfa7b678e28c552ad1b5c79415101ea13",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:01:07",
+ "contributor": "claude",
+ "chat": "2r-m2sb",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 14:08:30",
+   "released": "2026-12-14 14:14:07",
+   "reason": "regalloc: original keeps the output pointer in rdx across the loop and spills to r8/r9 home slots; structure matches (see NOTES.md)",
+   "compiles": 6,
+   "distance": 1010,
+   "last_problem": "sub_0000000141298910: ours is 155 bytes, the original is 142",
+   "best": true
+  }
+ ]
+}
