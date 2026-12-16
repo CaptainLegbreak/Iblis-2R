@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014075A4B0",
+ "target": "Message_14075A4B0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_14075A4B0::HasFields, WriteTagToArray, RepeatedPtrFieldBase::size, UItem_14075A4B0::?$RepeatedPtrField::Get, Message_14075A4B0::HasBit, Message_14075A4B0::items_size, Message_14075A4B0::items, Get"
+ ],
+ "functions_verified": [
+  "0x0000000140711FE0",
+  "0x000000014075A4B0",
+  "0x0000000140A6B9B0",
+  "0x0000000140A6BAE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "86b960487c04b1f27aea777dda06b35d3f26a51484d768ebf2b3c8aca0dd1fa3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:25:26",
+ "contributor": "claude",
+ "chat": "2r-m3s1",
+ "attempts": 1,
+ "history": []
+}
