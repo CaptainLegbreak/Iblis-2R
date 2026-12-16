@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_000000014122C670: ours is 55 bytes, the original is 53",
   "best": true
+ },
+ {
+  "chat": "2r-t05a",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:51:48",
+  "released": "2026-12-16 14:09:43",
+  "reason": "LTCG IPRA keeps this in r8 across 0x140A6CFB0 (673 B protobuf middleware, never writes r8); standalone /c uses push rbx (55 vs 53 B, all other insns identical); in-TU static IPRA requires matching 673 B + 155 B middleware callees",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_000000014122C670: ours is 55 bytes, the original is 53"
  }
 ]
