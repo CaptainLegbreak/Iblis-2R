@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l2k7",
+  "contributor": "claude",
+  "claimed": "2026-12-16 10:03:28",
+  "released": "2026-12-16 10:09:23",
+  "reason": "Unregister: vector<{pfn,ctx}>::erase(remove_if(pfn==own callback at VA+0xA0 && !ctx)). Hand-written find_if/remove_if/erase (no STL headers here) is byte-exact except one register: the callback address goes to r8, retail uses rcx (7 bytes). Tried struct/value/template/lambda captures, operator== remove, statement orders. Same fix should apply to all six 8B8270..8B85E0 siblings.",
+  "compiles": 1,
+  "distance": 7,
+  "last_problem": "sub_00000001408B85E0: 7 byte(s) differ, first at +0xe: ours 4c 8d 05 00 00 00 00 48 / original 48 8d 0d 8b 00 00 00 48",
+  "best": true
+ }
+]
