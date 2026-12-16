@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-k7q1",
+  "contributor": "claude",
+  "claimed": "2026-12-16 10:29:35",
+  "released": "2026-12-16 10:33:19",
+  "reason": "stopped by owner before finishing: switching to the pinned image; protobuf 2.6 ByteSize() (bool field 1, int32 field 2, Int32Size/VarintSize32Fallback inlined, unknown fields) one compile: ours 150 B vs 146 B, not yet diffed",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "sub_00000001412942C0_Message::ByteSize: ours is 150 bytes, the original is 146",
+  "best": true
+ }
+]
