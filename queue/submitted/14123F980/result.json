@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014123F980",
+ "target": "Message_14123F980::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014123F980"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8cf2bf60bcf55201eb6efbe11a2c136fe42e920195df5afbf920563a0918afbb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:09:08",
+ "contributor": "claude",
+ "chat": "2r-c01q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:09:20",
+   "released": "2026-12-13 08:13:46",
+   "reason": "family of 0x140A98A80 (clear fields, then destroy each 16-byte entry with 0x140A7D770 and zero the count): the original stores the int field from a xor'd eax before loading pEntries and reuses that rax as the loop's first 64-bit index; our build hoists the pEntries load and stores an immediate. About 20 shapes tried across the family.",
+   "compiles": 1,
+   "distance": 42,
+   "last_problem": "sub_000000014123F980: 42 byte(s) differ, first at +0x6: ours 48 8b 51 08 48 8b f9 c6 / original 33 c0 c6 41 18 00 89 41",
+   "best": true
+  }
+ ]
+}
