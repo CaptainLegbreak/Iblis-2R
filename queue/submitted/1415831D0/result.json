@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415831D0",
+ "target": "sub_00000001415831D0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415831D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "08bcf2b1df96e3b218ffa228c49d1a6ac51dc596c5c9a6add0e4a441fa4e1c5f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:56:52",
+ "contributor": "claude",
+ "chat": "2r-t04a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:11:22",
+   "released": "2026-12-12 22:13:23",
+   "reason": "C runtime encoded-pointer handler setter; scheduling of encode vs decode differs. Runtime, not game code",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "sub_00000001415831D0+0x13: g_0000000141D66228 is marked 0x141d66228 but the original uses 0xcca171c9"
+  }
+ ]
+}
