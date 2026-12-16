@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140743F10",
+ "target": "Message_140743F10::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000140743F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "97c250471fa6cbe264462398e25216747cfccd43ce2b74e568ed8b9ddffa2376",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:26:33",
+ "contributor": "claude",
+ "chat": "2r-m2c1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 13:48:25",
+   "released": "2026-12-13 13:57:08",
+   "reason": "home-slot spill: one byte short of a match. The shrink-wrapped rdi save lands in rcx's home slot [rsp+0x30], but the original uses rdx's home [rsp+0x38]. Tried: an inline UnknownFieldSet::Clear/ClearFallback, Message::Clear as a member function, and an extra unused parameter; none moved it. Otherwise source-accurate (protobuf 2.6 Clear: ZR_ memset 0x20..0x34, submessage Clear, unknown-field Delete loop)",
+   "compiles": 6,
+   "distance": 2,
+   "last_problem": "sub_0000000140743F10: 2 byte(s) differ, first at +0x41: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ]
+}
