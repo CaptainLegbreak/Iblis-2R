@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411C58D0",
+ "target": "Message_1411C58D0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1411C58D0::HasFields, WriteTagToArray, WriteLittleEndian64ToArray, Message_1411C58D0::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000140A6B9B0",
+  "0x0000000140A6C790",
+  "0x00000001411C58D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "cece9ac6cc3926448c430c81a37e93cdae2505f0c338b1f0117e5db927fbd9c6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:44:34",
+ "contributor": "claude",
+ "chat": "2r-m2s5",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:06:00",
+   "released": "2026-12-13 08:12:45",
+   "reason": "the running output pointer and this stay in volatile registers across the field writers, which needs link-time knowledge of the callees",
+   "compiles": 1,
+   "distance": 1072,
+   "last_problem": "sub_00000001411C58D0: ours is 28 bytes, the original is 100",
+   "best": true
+  }
+ ]
+}
