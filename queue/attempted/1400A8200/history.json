@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "sub_00000001400A8200+0x9: g_0000000141E15E38 is marked 0x141e15e38 but the original uses 0x116f1381a",
   "best": true
+ },
+ {
+  "chat": "2r-t04a",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:50:28",
+  "released": "2026-12-16 14:04:13",
+  "reason": "diff at +0x04..+0x15 (53B same size): original loads *pValue into ecx and tests before store/load; ours uses eax and hoists g_141E15E38; tried C++17, switch, volatile, _ReadWriteBarrier, member/lambda/struct/enum/return variants (see NOTES.md)",
+  "compiles": 31,
+  "distance": 1001,
+  "last_problem": "sub_00000001400A8200+0x9: g_0000000141E15E38 is marked 0x141e15e38 but the original uses 0x116f1381a",
+  "best": true
  }
 ]
