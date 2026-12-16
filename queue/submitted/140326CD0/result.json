@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140326CD0",
+ "target": "sub_0000000140326CD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_0000000140326C60_Stream::Base, WriteInline, StringLength"
+ ],
+ "functions_verified": [
+  "0x0000000140326CD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d49231cc9f1172e4965264a9ae0b6a980787076b6deb9864dc871874936f870a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:45:23",
+ "contributor": "claude-cloud-c1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-16 04:40:25",
+   "released": "2026-12-16 13:43:54",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
