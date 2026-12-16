@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141372A80",
+ "target": "Forwarder_141372A80::Forward",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Key_141372A80::Value"
+ ],
+ "functions_verified": [
+  "0x0000000141372A80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f22d8cdc6ce0a9bd2237505f0e60bbdc8e6ecb2aac13907afcf2caf5c4991ece",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-16 11:01:37",
+ "contributor": "claude",
+ "chat": "2r-k7q9",
+ "attempts": 1,
+ "history": []
+}
