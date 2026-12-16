@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-f13m",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:12:23",
+  "released": "2026-12-16 14:21:09",
+  "reason": "146B vs 148B: LTCG non-escape needed to keep pointer live across volatile/atomic state byte load at +0x29",
+  "compiles": 12,
+  "distance": 1002,
+  "last_problem": "sub_000000014058B720: ours is 146 bytes, the original is 148",
+  "best": true
+ }
+]
