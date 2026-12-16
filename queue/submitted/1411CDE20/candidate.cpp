@@ -1,28 +1,46 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nCount);
+extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
-struct UnknownField_1411CDE20
+struct LogMessage
 {
-    char aData[0x10];
-};
-void sub_0000000140A7D770(UnknownField_1411CDE20* pField);   // 0x0000000140A7D770
-
-struct UnknownFields_1411CDE20
-{
-    UnknownField_1411CDE20* pFields;         // 0x00
-    unsigned long long nCount;               // 0x08
+    LogMessage(int nLevel, const char* szFile, int nLine);
+    ~LogMessage();
+    LogMessage& operator<<(const char* szText);
+    char aData[0x30];
 };
 
-// The unknown-field holder at +0x08 (inline clear).
-struct Metadata_1411CDE20
+struct LogFinisher
 {
-    UnknownFields_1411CDE20* pFields;        // 0x00
+    void operator=(LogMessage& tMessage);
+};
+
+// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
+#define GOOGLE_DCHECK(EXPRESSION) \
+    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
+
+struct UnknownField
+{
+    void* p0;
+    void* p8;
+    void Delete();   // 0x0000000140A7D770
+};
+
+struct UnknownFields
+{
+    UnknownField* pData;        // 0x00
+    unsigned long long nSize;   // 0x08
+};
+
+struct UnknownFieldSet
+{
+    UnknownFields* pFields;
 
     void ClearFallback()
     {
-        for (int i = 0; i < pFields->nCount; ++i)
-            sub_0000000140A7D770(&pFields->pFields[i]);
-        pFields->nCount = 0;
+        GOOGLE_DCHECK(pFields != 0);
+        for (int i = 0; i < pFields->nSize; i++)
+            pFields->pData[i].Delete();
+        pFields->nSize = 0;
     }
 
     void Clear()
@@ -32,7 +50,7 @@ struct Metadata_1411CDE20
     }
 };
 
-struct String_1411CDE20
+struct ProtoString_1413B9650
 {
     char* pData;
     unsigned long long nSize;
@@ -43,23 +61,21 @@ struct String_1411CDE20
         nSize = 0;
     }
 };
-extern String_1411CDE20* g_0000000141DEAF58;   // 0x0000000141DEAF58
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 
 struct Message_1411CDE20
 {
     void* pVtable;                           // 0x00
-    Metadata_1411CDE20 tMetadata;            // 0x08
+    UnknownFieldSet tMetadata;               // 0x08
     unsigned int nHasBits;                   // 0x10
     int nCachedSize;                         // 0x14
-    String_1411CDE20* pName;                 // 0x18
+    ProtoString_1413B9650* pName;                 // 0x18
     int n20;                                 // 0x20
     int n24;                                 // 0x24
     int n28;                                 // 0x28
     int n2C;                                 // 0x2C
 };
 
-// Clears the message: the four scalars at +0x20 (one memset, as protobuf does for a run of scalars), the name string
-// unless it is the shared empty string, the has-bits, then the unknown fields.
 // 0x00000001411CDE20
 void sub_00000001411CDE20(Message_1411CDE20* pMessage)
 {
@@ -69,7 +85,7 @@ void sub_00000001411CDE20(Message_1411CDE20* pMessage)
         const bool bHasName = ((pMessage->nHasBits >> 1) & 1) != 0;
         if (bHasName)
         {
-            String_1411CDE20* pName = pMessage->pName;
+            ProtoString_1413B9650* pName = pMessage->pName;
             if (pName != g_0000000141DEAF58)
                 pName->Clear();
         }
