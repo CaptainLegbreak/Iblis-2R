@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141209470",
+ "target": "Message_141209470::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141209470::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_141209470::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000140713C40",
+  "0x0000000140719C70",
+  "0x0000000140A6B9B0",
+  "0x0000000141209470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4d6c2d0198e9b6fa28235130466df2cf262df6813afc0439ba0e79fda6996528",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:06:58",
+ "contributor": "claude",
+ "chat": "2r-m2sd",
+ "attempts": 1,
+ "history": []
+}
