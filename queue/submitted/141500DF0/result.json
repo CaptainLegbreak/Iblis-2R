@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141500DF0",
+ "target": "Outer_141500DF0::~Outer_141500DF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Inner_141500DF0::~Inner_141500DF0"
+ ],
+ "functions_verified": [
+  "0x0000000141500DF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b4c778e2603c7185d719be64d132d9e28fe2b03f30595455450fe7bc8d44dd09",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:46:27",
+ "contributor": "claude",
+ "chat": "2r-t03a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:08:23",
+   "released": "2026-12-12 22:12:58",
+   "reason": "47/52 equal: original has no dead 'mov rbx,[rsp+0x20]' before the early-return epilogue (per-unit MSVC emits it, as in matched 0x1415AEB00); likely LTCG. Shape right, see NOTES.",
+   "compiles": 10,
+   "distance": 1005,
+   "last_problem": "sub_0000000141500DF0: ours is 57 bytes, the original is 52",
+   "best": true
+  }
+ ]
+}
