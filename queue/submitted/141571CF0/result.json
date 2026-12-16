@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141571CF0",
+ "target": "sub_0000000141571CF0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141571CF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5c7376b23406af3be1c487bb6ad38dc1d9ac1f015a36e0e34d8da981664cf4d2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:03:07",
+ "contributor": "claude",
+ "chat": "2r-t07m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:20:31",
+   "released": "2026-12-12 22:23:48",
+   "reason": "Not a target: Microsoft runtime stack-limit check between identified runtime functions",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000141571CF0: ours ends after 3 bytes, but the original continues (next byte 61)"
+  }
+ ]
+}
