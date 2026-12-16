@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000141248D40: ours is 135 bytes, the original is 136",
   "best": true
+ },
+ {
+  "chat": "2r-m2sb",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:59:33",
+  "released": "2026-12-16 15:06:17",
+  "reason": "one byte off: second has-bit test is mov eax/shr eax/test al where the original uses ecx/cl; rest identical; same residue as twin 0x141295EE0; see NOTES.md",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "sub_0000000141248D40: ours is 135 bytes, the original is 136"
  }
 ]
