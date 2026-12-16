@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D71D80",
+ "target": "Message_140D71D80::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_140D71D80::HasFields, Message_140D71D80::sub"
+ ],
+ "functions_verified": [
+  "0x0000000140D71D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "aeea0b1684cee063f548a2038cad8becd948ccecee9ffb5b91e6c3bd64111ba5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:34:42",
+ "contributor": "claude",
+ "chat": "2r-m2s2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:19:20",
+   "released": "2026-12-13 07:23:56",
+   "reason": "register allocation not reached; see NOTES.md",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "sub_0000000140D71D80+0x1e: g_0000000141DEB8C8 is marked 0x141deb8c8 but the original uses 0x1816265a3"
+  }
+ ]
+}
