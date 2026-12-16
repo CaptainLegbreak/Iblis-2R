@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407FCA30",
+ "target": "sub_00000001407FCA30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringData_1407FCA30::GetText, SharedRef_0000000140614050::GetText"
+ ],
+ "functions_verified": [
+  "0x00000001407FCA30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2cbbec53fb58ed25760a0295628f903575b2dd89436772a51e16695d53a5f498",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:21:45",
+ "contributor": "claude",
+ "chat": "2r-m2f7",
+ "attempts": 1,
+ "history": []
+}
