@@ -9,5 +9,15 @@
   "distance": 1009,
   "last_problem": "sub_000000014156F408: ours is 61 bytes, the original is 52",
   "best": true
+ },
+ {
+  "chat": "2r-t04a",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:50:28",
+  "released": "2026-12-16 14:04:28",
+  "reason": "CRT/runtime code compiled with /O1 (/Os): 4B-aligned ...08 with 'and [mem],0' zero stores (52B); under fixed /O2 both =0 and &=0 emit xor+mov+duplicated epilogue (61B); suggest middleware exclusion",
+  "compiles": 1,
+  "distance": 1009,
+  "last_problem": "sub_000000014156F408: ours is 61 bytes, the original is 52"
  }
 ]
