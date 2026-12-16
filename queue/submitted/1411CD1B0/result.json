@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411CD1B0",
+ "target": "Message_1411CD1B0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1411CD1B0::HasFields, WriteVarint32ToArray, WriteTagToArray"
+ ],
+ "functions_verified": [
+  "0x0000000140719C70",
+  "0x0000000140A6B9B0",
+  "0x00000001411CD1B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ae68ceb108c94fba249007fcbbcb6edb0a45340e0ccf92fca4908da6021dbab1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:27:57",
+ "contributor": "claude",
+ "chat": "2r-m2s1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:41:35",
+   "released": "2026-12-12 23:44:51",
+   "reason": "original keeps this in volatile r10 across the field-writer call (cross-module register knowledge)",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "Message_1411CD1B0::sub_00000001411CD1B0: ours is 73 bytes, the original is 72",
+   "best": true
+  }
+ ]
+}
