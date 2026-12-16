@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F84660",
+ "target": "sub_0000000140F84660",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F84660"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x12",
+  "moved the static guard's initialiser inline at +0x2a (52 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "9dc798a36dcd32f25e93f0c1f6b195f12947cc9c6c186097f5bb2526e607c335",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:11:56",
+ "contributor": "claude",
+ "chat": "2r-m2f2",
+ "attempts": 1,
+ "history": []
+}
