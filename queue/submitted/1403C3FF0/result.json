@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403C3FF0",
+ "target": "sub_00000001403C3FF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ITEMS_CheckItemFlag"
+ ],
+ "functions_verified": [
+  "0x00000001403C3FF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9503a217066fba555d47917f4aefac9c14adf47d7494b4c5997f05459adad1af",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:01:46",
+ "contributor": "claude",
+ "chat": "2r-t06m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:14:08",
+   "released": "2026-12-12 22:17:40",
+   "reason": "flag test: original 'mov eax,[rax+0x18]; and eax,0x10; je', ours 'test byte [rax+0x18],0x10'. Tried != 0, getter, bitfield, local, volatile (1 byte off)",
+   "compiles": 8,
+   "distance": 1001,
+   "last_problem": "sub_00000001403C3FF0: ours is 53 bytes, the original is 54",
+   "best": true
+  }
+ ]
+}
