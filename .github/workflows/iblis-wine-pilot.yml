@@ -7,15 +7,15 @@ on:
       - 'contrib/wine_pilot.sh'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: iblis-2r-wine-pilot
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   wine:
-    if: github.repository == 'CaptainLegbreak/Iblis-2R' && github.actor == 'Eskeshehir'
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
