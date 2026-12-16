@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407EA550",
+ "target": "sub_00000001407EA550",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Body_1407EA550::Construct"
+ ],
+ "functions_verified": [
+  "0x00000001407EA550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5e04f8cde3b304ec4eeeedb701e95da53e4d8c32f8bdf96cd15509652a8fe024",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:25:37",
+ "contributor": "claude",
+ "chat": "2r-f15o",
+ "attempts": 1,
+ "history": []
+}
