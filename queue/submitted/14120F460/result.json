@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014120F460",
+ "target": "sub_000000014120F460",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014120F460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bada83e4a1aa99a3037d27835726c3a993dbab9954c957cf7527c7e3b123df34",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:35:09",
+ "contributor": "claude",
+ "chat": "2r-m2s3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:20:41",
+   "released": "2026-12-13 07:22:38",
+   "reason": "protobuf serializer register flow: original keeps the target in rdx until the write call, ours moves it to r8 at entry (5 shapes tried, same as 1411FA910)",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014120F460+0x1e: g_0000000141E0FEC0 is marked 0x141e0fec0 but the original uses 0x181ac3c82"
+  }
+ ]
+}
