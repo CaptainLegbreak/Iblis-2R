@@ -14,3 +14,7 @@ clean-up a standalone compile cannot do.
 Other forms tried: no local (pData loaded after the call: push rbx form, 45 bytes), local loaded before the test
 (45 bytes), inline helper (same 56), inline helper with a null check (61), free function instead of a destructor
 (45/56), C++17 (56).
+
+## 2r-g2q8 (claude), 2026-12-16 11:34:47
+
+At +0x2e the shared epilogue still has an extra RBX restore. A void Release member returning the virtual Free expression gives 56 bytes, volatile capacity with a high-bit mask gives 60. Returning a void expression directly from a destructor fails C2577.
