@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141178010",
+ "target": "Message_141178010::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141178010::HasFields, WriteTagToArray, WriteLittleEndian32ToArray"
+ ],
+ "functions_verified": [
+  "0x0000000140A6B9B0",
+  "0x0000000140A6C720",
+  "0x0000000141178010"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "48b99e190bfd89b8785a5000e853df86a2da0917be581ba1ddb7e8144a20d93b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:41:33",
+ "contributor": "claude",
+ "chat": "2r-m2s4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 09:56:14",
+   "released": "2026-12-13 09:57:05",
+   "reason": "park: original keeps this in r10 across calls to 0x140A6C720 (LTCG register knowledge); source is right, 100 vs 99 B, see NOTES.md",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_0000000141178010: ours is 100 bytes, the original is 99",
+   "best": true
+  }
+ ]
+}
