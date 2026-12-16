@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411FA210",
+ "target": "Message_1411FA210::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1411FA210::HasFields, Message_1411FA210::sub"
+ ],
+ "functions_verified": [
+  "0x00000001411FA210"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b6f9e6599c1aa20442382f0a2de891944685065b6dfc2aafc7d18d952cd389ba",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:35:32",
+ "contributor": "claude",
+ "chat": "2r-m2s2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:20:21",
+   "released": "2026-12-13 07:22:20",
+   "reason": "protobuf serialize (field 1 sub-message, then unknown fields tail call): logic matches, only argument register order differs (original keeps target in rdx and picks the sub-message into rax first); tried ternary, inline getter, local for result, stream param",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001411FA210+0x1e: g_0000000141E0FDE0 is marked 0x141e0fde0 but the original uses 0x181aaea32"
+  }
+ ]
+}
