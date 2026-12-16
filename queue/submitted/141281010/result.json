@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141281010",
+ "target": "Message_141281010::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141281010::HasFields, WriteVarint32ToArray, WriteTagToArray"
+ ],
+ "functions_verified": [
+  "0x0000000140719C70",
+  "0x0000000140A6B9B0",
+  "0x0000000141281010"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6d62e7064b74bcf4652768554b69056916afa8ddaca831afe8a186bca9034a38",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:43:00",
+ "contributor": "claude",
+ "chat": "2r-m2s4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:09:36",
+   "released": "2026-12-13 08:13:44",
+   "reason": "one-of field serialize: same family as the protobuf serialize functions released earlier; original keeps target in r8 between the writer calls, ours in rdx",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_0000000141281010+0x33: sub_0000000140719C70 is marked 0x140719c70 but the original uses 0x101b35d46"
+  }
+ ]
+}
