@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C53180",
+ "target": "sub_0000000140C53180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Buffer_140C53180::~Buffer_140C53180, Block_140C53180::~Block_140C53180, ??_GBlock_140C53180@@QEAAPEAXI@Z, Optional_140C53180::Optional_140C53180, Optional_140C53180::Get, Optional_140C53180::~Optional_140C53180"
+ ],
+ "functions_verified": [
+  "0x0000000140C53180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a209843aefca88a9818394e138edf271540167fc95d5f522bb1f44ff5c2e451c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:07:41",
+ "contributor": "claude",
+ "chat": "2r-f07o",
+ "attempts": 1,
+ "history": []
+}
