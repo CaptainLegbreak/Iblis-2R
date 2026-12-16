@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014118D600",
+ "target": "Message_14118D600::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014118D600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "aaa40256f8ba1c60744c10bafe4753376ecef12eaf639cb45d80a2b3c224c104",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:19:29",
+ "contributor": "claude",
+ "chat": "2r-c14q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-15 08:40:18",
+   "released": "2026-12-15 13:30:26",
+   "reason": "Protobuf Clear family of 0x1411775B0: only the rdi shrink-wrap save slot differs ([rsp+0x38] vs ours [rsp+0x30], 2 bytes).",
+   "compiles": 3,
+   "distance": 2,
+   "last_problem": "sub_000000014118D600: 2 byte(s) differ, first at +0x4b: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ]
+}
