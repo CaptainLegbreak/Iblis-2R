@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412A8FF0",
+ "target": "Message_1412A8FF0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1412A8FF0::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_1412A8FF0::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000140713C40",
+  "0x0000000140719C70",
+  "0x0000000140A6B9B0",
+  "0x00000001412A8FF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0f4e0bccc7ed90830fb4a32ad5151015960740c752689aa1af158ece8af01c9a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:58:34",
+ "contributor": "claude",
+ "chat": "2r-m2s0",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 10:31:46",
+   "released": "2026-12-14 10:34:16",
+   "reason": "register preference: output pointer in r8 vs rdx (3 bytes)",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "sub_00000001412A8FF0: ours is 134 bytes, the original is 131",
+   "best": true
+  }
+ ]
+}
