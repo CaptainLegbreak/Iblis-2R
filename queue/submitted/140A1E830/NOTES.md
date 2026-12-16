@@ -1,0 +1,1 @@
+Table scan over 0x221 entries of 0x30 bytes. The per-pass reload of `pTarget->nId` and the non-unrolled loop come from a by-reference lambda (`[&]`) called from the loop: a plain loop hoists the id and unrolls by five. The 64-bit countdown with rax on the flag byte wants an `unsigned int` index (int gives an end-pointer compare, size_t unrolls).
