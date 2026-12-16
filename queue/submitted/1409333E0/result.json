@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409333E0",
+ "target": "sub_00000001409333E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Flags_1409333E0::Flags_1409333E0"
+ ],
+ "functions_verified": [
+  "0x00000001409333E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "94828b57c357ae25827a2cb6b49b168828edaac46d7d3afdfd57fc57636a41d7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:55:38",
+ "contributor": "claude-cloud-c1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-16 04:51:44",
+   "released": "2026-12-16 13:54:35",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+# 0x1409333E0
+
+Resets an object: clears the pointer pair at +0x00/+0x08 when +0x08 is set, fills the three ints at +0x10 and at +0x5C with g_141D38140, zeroes +0x28, +0x30, +0x36, +0x38, +0x40, +0x48 and +0x58, clears bit 0 of +0x68, resets the member at +0x50 through 0x1407E4D20, and rebuilds the two-byte flags member at +0x34 with placement new. That placement new is the `lea rax,[rcx+0x34]; test rax,rax` null check; its constructor clears the two low bits of the second byte, then the first byte. The global is re-read for each store because the int stores may alias it. Matched as written in store order.
