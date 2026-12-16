@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014118A940",
+ "target": "Message_14118A940::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_14118A940::HasFields, WriteVarint32ToArray, WriteTagToArray"
+ ],
+ "functions_verified": [
+  "0x0000000140713C40",
+  "0x0000000140719C70",
+  "0x0000000140A6B9B0",
+  "0x000000014118A940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "200f3be91d69f9cb7a5db59bc22f0d3345c7aa79f7e20d5426bf69a7068f2476",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:45:59",
+ "contributor": "claude",
+ "chat": "2r-m2s6",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 10:53:12",
+   "released": "2026-12-13 10:56:13",
+   "reason": "register allocation only (output pointer in r8 vs rdx); same length; see NOTES.md",
+   "compiles": 10,
+   "distance": 1001,
+   "last_problem": "Message_14118A940::Write+0x38: sub_0000000140719C70 is marked 0x140719c70 but the original uses 0x101a3f67b",
+   "best": true
+  }
+ ]
+}
