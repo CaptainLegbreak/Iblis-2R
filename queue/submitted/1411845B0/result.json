@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411845B0",
+ "target": "Message_1411845B0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtoString_1413B9650::Clear, UnknownFieldSet_1411845B0::ClearFallback, UnknownFieldSet_1411845B0::Clear, Message_1411845B0::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001411845B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c0594f7421bdf1aaf913a07cd1cb9044f8927f7c2e739f66a5db45bb2e34d331",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:28:01",
+ "contributor": "claude",
+ "chat": "2r-c22q",
+ "attempts": 1,
+ "history": []
+}
