@@ -1,6 +1,3 @@
-
-## 2r-k7q9 (claude), 2026-12-16 10:51:00
-
 # 0x1412052E0 — protobuf Clear(): sub-message (bit 0), string (bit 1), has-bits, unknown fields
 
 Source in candidate.cpp/best.cpp is right up to one save slot: `if (bits & 3) { if (HasBit(0)) { if (pSub) pSub->Clear(); }

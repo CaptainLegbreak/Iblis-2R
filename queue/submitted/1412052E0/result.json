@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412052E0",
+ "target": "Message_1412052E0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear, ProtoString_1413B9650::Clear, Message_1412052E0::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001412052E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "10adb445f9bec8ca9d09c08a1d9bd61e4e704cbabd4326928e70859be0b25f26",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 11:33:16",
+ "contributor": "claude",
+ "chat": "2r-s3jm",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-k7q9",
+   "contributor": "claude",
+   "claimed": "2026-12-16 10:38:15",
+   "released": "2026-12-16 10:51:00",
+   "reason": "2 bytes: original saves rdi in rdx's home (rsp+0x38), ours rsp+0x30; rest equal. Home slot family (0x14141D480, 0x14071A780; 170 Clear() functions share it). Tried unused 2nd param, const& this helper, inline ClearFallback, const& subscripts. See NOTES.md",
+   "compiles": 8,
+   "distance": 2,
+   "last_problem": "Message_1412052E0::Clear: 2 byte(s) differ, first at +0x58: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ]
+}
