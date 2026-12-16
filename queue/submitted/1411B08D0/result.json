@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411B08D0",
+ "target": "Message_1411B08D0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001411B08D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1b8a91af67577f24161dbbdc16c1ba0d040aeff103d15ad7e009d0f3a99999f4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:06:57",
+ "contributor": "claude",
+ "chat": "2r-c04q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:12:44",
+   "released": "2026-12-13 23:16:25",
+   "reason": "same size; only difference is the callee-saved save in the loop going to [rsp+0x30] (rcx home) where the original uses [rsp+0x38]. memset for the has-bits/zeroed fields is what gives the shared xor eax zero (the earlier miss). Tried a second unused param, a by-reference inline helper for the list, a const& to this, and a member function: no change. best.cpp is 2 bytes off",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "sub_00000001411B08D0: 2 byte(s) differ, first at +0x2b: ours 30 33 db 48 39 42 08 76 / original 38 33 db 48 39 42 08 76",
+   "best": true
+  }
+ ]
+}
