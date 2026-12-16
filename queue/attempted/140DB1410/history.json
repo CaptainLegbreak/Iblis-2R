@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-f08o",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:01:22",
+  "released": "2026-12-16 14:11:01",
+  "reason": "matcher can't match: real body is 241 B (0x1410-0x1501); pdata entry 0x14A3 chains to later 0x14DE so unwind_chain stops at 147 B. Best source: same instrs/regs, only diff int clamp scheduled late + store order (orig +68,+70,+6C,+64)",
+  "compiles": 22,
+  "distance": 1079,
+  "last_problem": "sub_0000000140DB1410: ours is 241 bytes, the original is 147",
+  "best": true
+ }
+]
