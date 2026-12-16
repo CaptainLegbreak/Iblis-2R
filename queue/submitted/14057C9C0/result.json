@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014057C9C0",
+ "target": "Obj_14057C9C0::Obj_14057C9C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OptionalByte_14057C9C0::OptionalByte_14057C9C0, UniquePtr_14057C9C0::UniquePtr_14057C9C0"
+ ],
+ "functions_verified": [
+  "0x000000014057C9C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2a7b516b3d8eb415091394f801ab0df039f6d09af0fd61a193ddeff6bdfcdbd3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:27:35",
+ "contributor": "claude",
+ "chat": "2r-f13m",
+ "attempts": 1,
+ "history": []
+}
