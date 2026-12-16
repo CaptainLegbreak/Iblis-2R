@@ -7,3 +7,27 @@ Closest: 116 vs 115 bytes (candidate.cpp). The call to the element writer (0x141
 (LTCG dropped its first argument, as in 0x14128BB80, 0x14120EE60 and 0x141259480), and the original's frame is LTCG-shaped:
 rbx and rsi in r8's and r9's home slots and rdi in the local area at [rsp+0x20]. Without LTCG ours moves `this`
 into rcx each iteration and uses the ordinary save slots.
+
+## 2r-s01k (claude), 2026-12-16 13:18:28
+
+# 0x1412B6D80 (lite protobuf serialize: repeated message field 1, then unknown fields)
+
+Function body is solved except the call to the element writer 0x1412B7020. That callee hard-codes tag 0x0A (field number 1
+propagated into it by LTCG, parameter removed): the original call site is `mov r8, rdx; mov rdx, [rdi+rax]; call`, rcx never set.
+
+Source shape: the 0x1411C3FA0 template (RepeatedPtrFieldBase::Get with two GOOGLE_DCHECKs), with the older
+RepeatedPtrFieldBase layout {elements +0, size +8, allocated +0xC, total +0x10} at message +0x18. The same shape with a
+writer that does take the field number is EQUAL (0x14123DAE0, 0x14123F1F0).
+
+Register allocation depends on rcx being undefined at the call. Original: this=rsi, counter=ebx, offset=rdi. Variants compiled:
+- writer(1, elem, target): 120 bytes, extra `mov ecx, 1`, and this=rdi / offset=rsi (swapped).
+- writer(0, ...), writer(i, ...), unsigned char field: 117 bytes, same swap.
+- writer(this, ...), member function on the message: 118 bytes, this=rbx.
+- float first parameter: 118 bytes (xorps), same swap. Empty struct: 139. Uninitialized local: 138 (load from stack).
+- writer(tItems.ppElements, ...): 115 bytes, 16 differ (elements load into rcx, this/offset swapped).
+- static __declspec(noinline) writer in the unit that ignores the parameter: MSVC still emits `mov ecx, 1`.
+- writer(elem, target), two parameters: this/counter/offset, prologue, saves and tail all as the original; only the call
+  site differs (element in rcx, target in rdx, no `mov r8, rdx`).
+
+So a manual entry in build/ltcg_dropped_args.json (param 0 of 0x1412B7020) would not be enough by itself: removing our rcx setup
+after compiling leaves rsi/rdi swapped. It needs the parameter gone before register allocation (a real /GL + /LTCG mode).
