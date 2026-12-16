@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411B3860",
+ "target": "Message_1411B3860::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1411B3860::HasFields, RepeatedField::size, RepeatedField::Get, Message_1411B3860::has_value"
+ ],
+ "functions_verified": [
+  "0x00000001411B3860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5a89c7f9d373a4e29fa776003019ff4ee702b77702ba67a72c502ff959f9564c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:53:38",
+ "contributor": "claude",
+ "chat": "2r-s02k",
+ "attempts": 1,
+ "history": []
+}
