@@ -44,6 +44,37 @@ and submitted on the first compile.
    never compiled), so nothing sits blocked for 8 hours.
 6. Never stage, commit or upload the image, its parts or anything extracted from it.
 
+## Lane setup with the decoded-analysis image (2026-12-14, chat `2r-c1a7`)
+
+The owner's current image file is `D2R-decoded-analysis.exe` (sent zipped as `D2R-decoded-analysis.zip`, about
+12 MB, because of sharing size limits). It is build 95032 (same PE timestamp 0x6AD81202 and size of image) but a
+different file layout from the pinned `d2r95032.pe`, so its SHA-256 (`befa2da00594b25c24c1b89c5a5d113444d76c9ebda483ac87edd503e4696b88`) is not the one in
+build/config.json and `tools/setup.py` refuses it. Its code is the same: 251 of 251 randomly chosen verified functions
+recompiled byte for byte against it (15 report INCONSISTENT, which is old sources disagreeing with today's names, not
+the image), and chat `2r-c1a7` matched and submitted 7 new functions with it. Its pointers are at 0x140000000, which
+`common.unrebase` already passes through unchanged.
+
+One command does the whole lane, Wine and all, in the cloud sandbox:
+
+    IBLIS_ACCEPT_MSVC_LICENSE=1 contrib/cloud_lane_setup.sh /path/to/D2R-decoded-analysis.zip claude-cloud-c<N>
+
+- Attach `D2R-decoded-analysis.zip` to the lane's chat (Drive is refused by the sandbox network); the script unzips it
+  into a new empty folder and stages it at `~/image/d2r95032.pe`. A `.pe` with the pinned hash goes through
+  `tools/setup.py` as before.
+- `IBLIS_ACCEPT_MSVC_LICENSE=1` records that the owner accepted Microsoft's Build Tools licence for the toolset
+  download (the owner said yes on 2026-12-14). Without it the script stops before downloading.
+- The toolset download takes about five minutes; the pins in build/toolchain.sha256 are checked.
+- It ends with `contrib/check_image.py`: setup's self-test function plus 50 random verified functions must reproduce.
+  `contrib/check_image.py 250` checks more.
+- Then: `export IBLIS_CHAT=2r-c<N><two characters>` (check `grep -r <id> queue` prints nothing first) and follow
+  AGENTS.md. Batches of `claim.py --chat <id> --fresh --min-size 50 --max-size 200` work; `submit.py` takes VAs only.
+- Every compile needs `TMPDIR` unset (the script unsets it for itself; run tools as `env -u TMPDIR python3 ...`).
+
+What the first batch taught (0x1405C4480 and six siblings, 139 bytes each, an EnTT `basic_any`-style cast): zero the
+type info through a constructor (`nIndex(0), nId(0), tName()` with an aggregate name), declare the null result before
+the `if`, and read the operation function into a local before the second call (`mov rax,[rdi]; call rax`). The notes
+are in each function's NOTES.md.
+
 ## 3. Work
 
 Pick a chat id (`2r-` and four characters), `export IBLIS_CHAT=<id>`, and follow AGENTS.md: `grind.py --chat <id>`,
