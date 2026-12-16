@@ -1,0 +1,32 @@
+name: Iblis 2R single Wine diagnostic
+on:
+  push:
+    branches: ['cloud/wine-pilot-57c0ee76']
+    paths:
+      - '.github/workflows/iblis-wine-pilot.yml'
+      - 'contrib/wine_pilot.sh'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iblis-2r-wine-pilot
+  cancel-in-progress: false
+
+jobs:
+  wine:
+    if: github.repository == 'CaptainLegbreak/Iblis-2R' && github.actor == 'Eskeshehir'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq --no-install-recommends wine64 msitools python3-venv
+      - name: Test MSVC and compare verified sources when an image is available
+        env:
+          IBLIS_D2R_DRIVE_ID: ${{ secrets.IBLIS_D2R_DRIVE_ID }}
+        run: bash contrib/wine_pilot.sh --accept-msvc-license
