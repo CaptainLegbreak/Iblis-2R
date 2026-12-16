@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014132F350",
+ "target": "Object_14132F350::~Object_14132F350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ComPtr::~ComPtr, ComPtr::Reset"
+ ],
+ "functions_verified": [
+  "0x000000014132F350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {
+  "CoUninitialize": "0x00000001415DD210"
+ },
+ "source_sha256": "061cb83e9737da4ae4e221786ce2252f58346a19721436006c2ac69d77fdaafc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:11:11",
+ "contributor": "claude",
+ "chat": "2r-f09o",
+ "attempts": 1,
+ "history": []
+}
