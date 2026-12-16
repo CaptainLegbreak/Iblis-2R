@@ -1,3 +1,4 @@
+struct Map_140069240;
 // Destructor body: frees the buffer at 0x58, destroys the member at 0x38 (0x140069240), frees the buffer at 0x08,
 // then installs the base vtable.
 
@@ -10,7 +11,7 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_0000000140069240(void* pObject);   // 0x0000000140069240
+void sub_0000000140069240(Map_140069240* pMap);   // 0x0000000140069240
 extern const char g_000000014175FD70[];   // 0x000000014175FD70
 
 struct Buffer
@@ -42,7 +43,7 @@ struct Object_0000000141360960
 void sub_0000000141360960(Object_0000000141360960* pThis)
 {
     FreeBuffer(pThis->tSecond);
-    sub_0000000140069240(pThis->tMember);
+    sub_0000000140069240(reinterpret_cast<Map_140069240*>(pThis->tMember));
     FreeBuffer(pThis->tFirst);
     pThis->pVtbl = g_000000014175FD70;
 }
