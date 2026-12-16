@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401B26C0",
+ "target": "sub_00000001401B26C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPtr_1401B26C0::SharedPtr_1401B26C0, SharedPtr_1401B26C0::Swap, SharedPtr_1401B26C0::~SharedPtr_1401B26C0"
+ ],
+ "functions_verified": [
+  "0x00000001401B26C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "273c50322f1b387a201bdf448d092ee543b5d1e2f784822d2409e375dbafdabc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:31:12",
+ "contributor": "claude-cloud-c1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-16 04:26:43",
+   "released": "2026-12-16 13:27:37",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
