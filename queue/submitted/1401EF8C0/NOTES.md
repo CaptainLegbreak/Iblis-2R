@@ -1,0 +1,1 @@
+Matched by defining the verified recursive callee `UI_FindDescendantByName` (0x140667600) `static` in the translation unit so MSVC performs interprocedural register allocation and preserves `pScreen` in `r10` across both calls without saving `rbx`, reproducing LTCG's whole-program register allocation. Both 0x1401EF8C0 (53 B) and 0x140667600 (150 B) compare EQUAL.

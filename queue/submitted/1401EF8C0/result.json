@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401EF8C0",
+ "target": "sub_00000001401EF8C0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001401EF8C0",
+  "0x0000000140667600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8c69a55d514e5241fd7bbd86b863da18f7b09d9334853328c541e51524f8bf27",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:55:14",
+ "contributor": "claude",
+ "chat": "2r-t05a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:10:08",
+   "released": "2026-12-12 22:12:48",
+   "reason": "Owner kept in r10 across a leaf call (whole-program register allocation); /c saves it in rbx",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_00000001401EF8C0: ours is 56 bytes, the original is 53",
+   "best": true
+  }
+ ]
+}
