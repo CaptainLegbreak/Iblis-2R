@@ -2,7 +2,8 @@
 # One read-only Linux cloud pilot. Requires wine64, msitools, git, curl and python3-venv.
 # Run with --accept-msvc-license only after accepting the Microsoft Build Tools terms.
 # Optional input: IBLIS_D2R_DRIVE_ID as a CI secret, or a staged image as argument 2.
-# Only a canonical image and an EQUAL self-test can produce exit 0. Never writes queue state.
+# Two exact file identities are recognized, as documented on main and in PR #2.
+# An EQUAL self-test and verified byte comparisons are mandatory. No queue writes.
 set +x
 set -euo pipefail
 umask 077
@@ -43,7 +44,10 @@ python3 "$scratch/fetcher/vsdownload.py" --major 16 --accept-license \
     --with-atl no --with-mfc no --with-asan no --cache "$scratch/msvc-cache" --dest "$HOME/msvc1428"
 
 python3 - "$input" <<'PY'
+import collections
 import json
+import os
+import random
 from pathlib import Path
 import shutil
 import struct
@@ -58,7 +62,7 @@ import match
 home = Path.home()
 image = Path(sys.argv[1]) if sys.argv[1] else None
 pin = common.CFG['image']
-# The separate analysis export is a diagnostic input only. Never change build/config.json.
+# PR #2 documents this exact build 95032 analysis layout. No changes to the project pins.
 analysis_sha = 'befa2da00594b25c24c1b89c5a5d113444d76c9ebda483ac87edd503e4696b88'
 digest = common.sha256(image) if image and image.is_file() else None
 canonical = digest == pin['sha256']
@@ -88,6 +92,13 @@ else:
         cl=str(compiler), image=str(image) if digest == analysis_sha else ''
     )))
 
+# Limit Wine startup overhead across this job's function comparisons.
+server = Path('/usr/lib/wine/wineserver64')
+if server.exists():
+    prefix = common.settings()['wineprefix']
+    Path(prefix).mkdir(exist_ok=True, mode=0o700)
+    subprocess.run([str(server), '-p90'], env=dict(os.environ, WINEPREFIX=prefix), check=False)
+
 class MissingImage(Exception):
     pass
 
@@ -110,14 +121,20 @@ if canonical or digest == analysis_sha:
         sys.exit('PE identity differs from build 95032. No match attempted.')
     print('Canonical image' if canonical else 'Analysis image only. Sample matches cannot prove full identity.')
 else:
+    if image:
+        print('Download did not match either supported SHA-256. Check Drive access and the selected file.', flush=True)
     print('No recognized image. Only testing source compilation.', flush=True)
     img = CompileOnly()
 
-# Use only verified code, including the stock self-test and a known cross-file inline.
-cases = ['14002CA70', '14027EBF0']
-verified = sorted(p.name for p in Path('queue/matched').iterdir() if (p / 'candidate.cpp').is_file())
-cases.extend(verified[(len(verified)-1)*i//9] for i in range(1,10))
-for va in dict.fromkeys(cases):
+# Reproduce the setup self-test and the first seven verified submissions from PR #2.
+# Check 50 additional verified functions with a repeatable sample.
+required = ['14002CA70', '1405C4480', '1405C4580', '1405C4680', '1405C4780',
+            '1405C4880', '1405C4980', '1405C4A30']
+others = sorted(p.name for p in Path('queue/matched').iterdir()
+                if (p / 'candidate.cpp').is_file() and p.name not in required)
+cases = required + random.Random(1).sample(others, 50)
+counts = collections.Counter()
+for va in cases:
     path = Path('queue/matched') / va
     result = json.loads((path / 'result.json').read_text())
     if result['status'] != 'MATCHED' or common.sha256(path / 'candidate.cpp') != result['source_sha256']:
@@ -132,10 +149,16 @@ for va in dict.fromkeys(cases):
                 sys.exit('Compiler did not emit the expected function')
             print('Wine compiled', va, 'and the COFF object contains the expected function.', flush=True)
             sys.exit('Image comparison pending. Stage the build image or set IBLIS_D2R_DRIVE_ID as a CI secret.')
-        print(va, outcome['status'], flush=True)
-        if outcome['status'] != 'EQUAL' or common.va_key(va) not in outcome['functions_verified']:
-            sys.exit('Comparison failed at ' + va)
-if not canonical:
-    sys.exit('Diagnostic samples passed. Canonical image still required for queue work.')
-print('Wine pilot passed. No functions claimed or submitted.')
+        status = outcome['status']
+        print(va, status, flush=True)
+        counts[status] += 1
+        if status == 'EQUAL' and common.va_key(va) in outcome['functions_verified']:
+            continue
+        # As in PR #2, INCONSISTENT on archived sources means equal bytes with a
+        # source consistency issue. Never accept it for the self-test or a new match.
+        if va not in required and status == 'INCONSISTENT':
+            continue
+        sys.exit('Comparison failed at ' + va)
+print('Verified sample results:', dict(counts))
+print('Wine image diagnostic passed. No functions claimed or submitted.')
 PY
