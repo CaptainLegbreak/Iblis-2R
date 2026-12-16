@@ -1,3 +1,4 @@
+struct List_14005ECB0;
 // Exit-time destructor of a global object: shuts it down, then its members in reverse order: a handle, an
 // object with an out-of-line destructor, and a buffer freed through the default allocator when it owns memory.
 typedef void* HANDLE;
@@ -35,7 +36,7 @@ struct Member_1415AD2C0
 {
     char aData[0x28];
 };
-void sub_000000014005ECB0(Member_1415AD2C0* pMember);   // 0x000000014005ECB0
+void sub_000000014005ECB0(List_14005ECB0* pList);   // 0x000000014005ECB0
 
 struct Handle_1415AD2C0
 {
@@ -60,7 +61,7 @@ struct Object_1415AD2C0
     struct MemberHolder
     {
         Member_1415AD2C0 tMember;
-        ~MemberHolder() { sub_000000014005ECB0(&tMember); }
+        ~MemberHolder() { sub_000000014005ECB0(reinterpret_cast<List_14005ECB0*>(&tMember)); }
     } tMember;                           // 0x328
     Handle_1415AD2C0 tHandle;            // 0x350
     ~Object_1415AD2C0() { sub_000000014005D530(this); }
