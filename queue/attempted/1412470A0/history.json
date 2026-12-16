@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "Message_1412470A0::Serialize: ours is 150 bytes, the original is 147",
   "best": true
+ },
+ {
+  "chat": "2r-m2sb",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:59:33",
+  "released": "2026-12-16 15:08:02",
+  "reason": "only diff is mov ecx,2 before call 0x141248D40: callee drops arg 0 (never reads rcx; its single call site never sets it); needs owner manual entry in ltcg_dropped_args.json for 0x141248D40 dropped [0]",
+  "compiles": 19,
+  "distance": 1002,
+  "last_problem": "Message_1412470A0::Serialize: ours is 152 bytes, the original is 147"
  }
 ]
