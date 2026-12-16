@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 struct Payload_1413832F0
 {
     void* aData[2];
@@ -34,7 +35,7 @@ __forceinline void CopyOptional_14136BF10(OptionalText_14136BF10* pTo, const Opt
     const bool bHasValue = pFrom->bHasValue;
     pTo->bHasValue = bHasValue;
     if (bHasValue)
-        sub_000000014005CDA0(pTo->aText, (const void*)pFrom->aText[0], pFrom->aText[1]);
+        sub_000000014005CDA0(reinterpret_cast<String_140035890*>(pTo->aText), reinterpret_cast<const char*>((const void*)pFrom->aText[0]), pFrom->aText[1]);
 }
 
 // Copies the callable into pWhere: the context, the text, the optional text and the payload.
@@ -43,7 +44,7 @@ Callable_14136BF10* sub_000000014136BF10(const Callable_14136BF10* pThis, Callab
 {
     pWhere->pVtbl = g_0000000141717548;
     pWhere->pContext = pThis->pContext;
-    sub_000000014005CDA0(pWhere->aText, (const void*)pThis->aText[0], pThis->aText[1]);
+    sub_000000014005CDA0(reinterpret_cast<String_140035890*>(pWhere->aText), reinterpret_cast<const char*>((const void*)pThis->aText[0]), pThis->aText[1]);
     CopyOptional_14136BF10(&pWhere->tOptional, &pThis->tOptional);
     new (&pWhere->tPayload) Payload_1413832F0(pThis->tPayload);
     pWhere->pVtbl = g_00000001417FEE30;
