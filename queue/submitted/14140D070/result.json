@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014140D070",
+ "target": "sub_000000014140D070",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014140D070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8d5ac9ef456ed8757f6a4e13c67895d466d0f649cd481522ef385d5262ab886b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:46:26",
+ "contributor": "claude",
+ "chat": "2r-t03a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:08:23",
+   "released": "2026-12-12 22:13:30",
+   "reason": "int at +0x30 zeroed via xor eax,eax; mov [rbx+0x30],eax in the original, ours mov dword imm (54 vs 52). Rest equal, see NOTES.",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_000000014140D070: ours is 54 bytes, the original is 52",
+   "best": true
+  }
+ ]
+}
