@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141214930",
+ "target": "Message_141214930::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141214930::HasFields, WriteVarint32ToArray, WriteMessageToArray, Message_141214930::sub"
+ ],
+ "functions_verified": [
+  "0x0000000140A6B9B0",
+  "0x0000000141214930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "26cffb08bf3cb5d46cecacfd7ab311168908937109242a4402210f6ce9cbbf97",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:55:17",
+ "contributor": "claude",
+ "chat": "2r-m2s8",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 13:39:31",
+   "released": "2026-12-13 13:40:34",
+   "reason": "LTCG keeps the sub-message in r8 across the varint helper call, 12 bytes",
+   "compiles": 1,
+   "distance": 1012,
+   "last_problem": "sub_0000000141214930: ours is 134 bytes, the original is 122",
+   "best": true
+  }
+ ]
+}
