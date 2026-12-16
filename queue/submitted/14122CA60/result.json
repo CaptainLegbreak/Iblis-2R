@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014122CA60",
+ "target": "Message_14122CA60::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014122CA60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9bf408bfb2d422c703bede7b4da5311fc9fbc30606f290faac542606aff2eabe",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:11:22",
+ "contributor": "claude",
+ "chat": "2r-c06q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l9k4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 19:53:04",
+   "released": "2026-12-14 00:17:08",
+   "reason": "2 bytes: shrink-wrapped rdi save in rdx home [rsp+0x38], ours rcx home [rsp+0x30]; rest equal (protobuf Clear family, see 0x1407228A0)",
+   "compiles": 2,
+   "distance": 2,
+   "last_problem": "Message_000000014122CA60::Clear: 2 byte(s) differ, first at +0x2f: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ]
+}
