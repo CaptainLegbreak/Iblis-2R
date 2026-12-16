@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412A0B70",
+ "target": "Message_1412A0B70::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001412A0B70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9287eeaa7ca9e111966ac22094f37de8ebe3515f300a21fea211adaf419eddd5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:06:16",
+ "contributor": "claude",
+ "chat": "2r-c02q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:11:13",
+   "released": "2026-12-13 08:16:39",
+   "reason": "register choice: zero kept in a saved register and reused for the final count store",
+   "compiles": 1,
+   "distance": 1016,
+   "last_problem": "sub_00000001412A0B70: ours is 113 bytes, the original is 97",
+   "best": true
+  }
+ ]
+}
