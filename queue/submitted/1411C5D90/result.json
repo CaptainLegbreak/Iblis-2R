@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411C5D90",
+ "target": "sub_00000001411C5D90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001411C5D90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6123e8adb8528784f09ab688076313d0cecd5d579a9c59bce2346b6be1801adc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:21:55",
+ "contributor": "claude",
+ "chat": "2r-c15q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-15 13:32:13",
+   "released": "2026-12-15 13:34:54",
+   "reason": "Protobuf Clear family of 0x1411775B0: only the rdi save slot differs ([rsp+0x38] vs ours [rsp+0x30]); the original keeps rcx's home slot reserved (see NOTES, likely /GL codegen).",
+   "compiles": 7,
+   "distance": 2,
+   "last_problem": "sub_00000001411C5D90: 2 byte(s) differ, first at +0x4b: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ]
+}
