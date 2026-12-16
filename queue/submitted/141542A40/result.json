@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141542A40",
+ "target": "sub_0000000141542A40",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141542A40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "cfd4e2bad693970d404ce183f73a0d314064128c14cd65790786334086fcdfe0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:01:48",
+ "contributor": "claude",
+ "chat": "2r-t07m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:20:31",
+   "released": "2026-12-12 22:23:23",
+   "reason": "Loop keeps an int counter plus a walking pointer; ours strength-reduces it (likely third-party)",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "sub_0000000141542A40: ours ends after 49 bytes, but the original continues (next byte 00)"
+  }
+ ]
+}
