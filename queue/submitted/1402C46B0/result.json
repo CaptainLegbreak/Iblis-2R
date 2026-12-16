@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402C46B0",
+ "target": "sub_00000001402C46B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_1402C46B0::Release, Array_1402C46B0::Release"
+ ],
+ "functions_verified": [
+  "0x00000001402C46B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d337a2de10439121d587c468815e569b97e485920285d7d9bf87fe96894c6e07",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 09:57:01",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 2,
+ "history": []
+}
