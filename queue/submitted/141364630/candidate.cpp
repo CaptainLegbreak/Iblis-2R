@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct String_141364630
 {
@@ -37,6 +38,6 @@ String_141364630* sub_0000000141364630(Object_141364630* pObject, String_1413646
         pOut->pData[0] = 0;
         return pOut;
     }
-    sub_000000014005CDA0(pOut, pObject->pName->pData, pObject->pName->nSize);
+    sub_000000014005CDA0(reinterpret_cast<String_140035890*>(pOut), pObject->pName->pData, pObject->pName->nSize);
     return pOut;
 }
