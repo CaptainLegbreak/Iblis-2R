@@ -50,7 +50,10 @@
   "0x00000001415DC8B0": "QueryPerformanceFrequency",
   "0x00000001415DC8B8": "InitializeCriticalSection",
   "0x00000001415DC920": "InitializeSListHead",
+  "0x00000001415DC928": "IsProcessorFeaturePresent",
   "0x00000001415DC948": "SleepConditionVariableCS",
+  "0x00000001415DC9E8": "VirtualAlloc",
+  "0x00000001415DC9F0": "VirtualFree",
   "0x00000001415DC9F8": "VirtualProtect",
   "0x00000001415DCA00": "AcquireSRWLockShared",
   "0x00000001415DCA08": "ReleaseSRWLockShared",
@@ -81,7 +84,8 @@
   "0x00000001415DCEF0": "GetWindowLongPtrW",
   "0x00000001415DCF20": "LoadStringW",
   "0x00000001415DD098": "setsockopt",
-  "0x00000001415DD208": "CoInitializeEx"
+  "0x00000001415DD208": "CoInitializeEx",
+  "0x00000001415DD210": "CoUninitialize"
  },
  "slots": [
   "0x00000001415DC000",
