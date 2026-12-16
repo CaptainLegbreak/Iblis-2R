@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411B1CA0",
+ "target": "Message_1411B1CA0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear, ProtoString_1413B9650::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001411B1CA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2b8c864f88c401500240600ad21b7576abdd527512eb78becf5917d5ef742321",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:20:12",
+ "contributor": "claude",
+ "chat": "2r-c14q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c2b4",
+   "contributor": "claude-cloud-c2",
+   "claimed": "2026-12-15 08:40:42",
+   "released": "2026-12-15 13:28:32",
+   "reason": "identical except the shrink-wrapped rdi save slot ([rsp+0x38] vs ours [rsp+0x30]); home-slot family, see NOTES.md and 0x140714830",
+   "compiles": 22,
+   "distance": 2,
+   "last_problem": "sub_00000001411B1CA0: 2 byte(s) differ, first at +0x49: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ]
+}
