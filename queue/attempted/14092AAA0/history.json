@@ -9,5 +9,16 @@
   "distance": 1051,
   "last_problem": "sub_000000014092AAA0: ours is 3 bytes, the original is 54",
   "best": true
+ },
+ {
+  "chat": "2r-t06m",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:55:08",
+  "released": "2026-12-16 14:00:58",
+  "reason": "LTCG dead 0x48-byte stack copy (sibling of 0x14092AAE0); non-volatile forms fold to 3B ret, volatile prevents movups vectorization (70B)",
+  "compiles": 7,
+  "distance": 1016,
+  "last_problem": "sub_000000014092AAA0: ours is 70 bytes, the original is 54",
+  "best": true
  }
 ]
