@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406CD270",
+ "target": "sub_00000001406CD270_ResetCallbacks",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406CD270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b1fb49cacff58cc7c26716b93c2af0e69644aab72e24321aeb440483f7d021e3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:51:11",
+ "contributor": "claude",
+ "chat": "2r-f04q",
+ "attempts": 1,
+ "history": []
+}
