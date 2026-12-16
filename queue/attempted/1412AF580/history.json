@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m3s7",
+  "contributor": "claude",
+  "claimed": "2026-12-16 15:38:24",
+  "released": "2026-12-16 15:39:10",
+  "reason": "blocked: callee 0x141196B40 has LTCG-dropped rcx (hardcoded tag 0x12) and is not in build/ltcg_dropped_args.json; honest call emits an extra mov ecx,2 (199 vs 195 B)",
+  "compiles": 2,
+  "distance": 1004,
+  "last_problem": "sub_00000001412AF580: ours is 199 bytes, the original is 195",
+  "best": true
+ }
+]
