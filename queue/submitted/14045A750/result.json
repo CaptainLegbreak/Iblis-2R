@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014045A750",
+ "target": "sub_000000014045A750",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_IsDead"
+ ],
+ "functions_verified": [
+  "0x000000014045A750"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a8526dcc7cf2f4f74f140856068c179e540e08576d7267d78a6b4479565f7ee0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 12:25:10",
+ "contributor": "claude",
+ "chat": "2r-n6k7",
+ "attempts": 1,
+ "history": []
+}
