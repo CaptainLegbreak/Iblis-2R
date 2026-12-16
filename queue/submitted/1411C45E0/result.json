@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411C45E0",
+ "target": "Message_1411C45E0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001411C45E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1f973ba0772231f7db8e3db2277cc9eac1bc393b8e511e1df570783393841b83",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:21:03",
+ "contributor": "claude",
+ "chat": "2r-c14q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-15 13:32:13",
+   "released": "2026-12-15 13:37:14",
+   "reason": "Protobuf repeated-field Clear: only the save slots differ, each one home slot lower than the original (rbx +0x10 vs +0x18, rsi +0x08 vs +0x10); the original never uses rcx's home here (see NOTES).",
+   "compiles": 3,
+   "distance": 4,
+   "last_problem": "sub_00000001411C45E0: 4 byte(s) differ, first at +0x4: ours 10 57 48 83 ec 20 48 89 / original 18 57 48 83 ec 20 48 89",
+   "best": true
+  }
+ ]
+}
