@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2fb",
+  "contributor": "claude",
+  "claimed": "2026-12-16 15:25:58",
+  "released": "2026-12-16 15:32:48",
+  "reason": "Arxan-woven: ~0x70 bytes of anti-tamper junk (rdtsc, bogus calls/jumps) between a plain prologue and a String ctor tail (0x14005CDA0 on rdx from .rdata 0x141801040); not in build/protected.json, should be excluded",
+  "compiles": 1,
+  "distance": 1113,
+  "last_problem": "sub_0000000141388900: ours is 36 bytes, the original is 149",
+  "best": true
+ }
+]
