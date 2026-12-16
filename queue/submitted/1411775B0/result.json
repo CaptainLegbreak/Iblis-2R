@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411775B0",
+ "target": "Message_1411775B0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001411775B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c4b4af4eb4dc13a7f4de25774a4fc55736b908a5479f1f6d4697c8c2b8372a66",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:19:14",
+ "contributor": "claude",
+ "chat": "2r-c13z",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-15 08:40:18",
+   "released": "2026-12-15 13:27:01",
+   "reason": "1 byte off: rdi shrink-wrap save in [rsp+0x38] (orig) vs [rsp+0x30] (ours); everything else equal. 10 forms tried, see NOTES.md.",
+   "compiles": 12,
+   "distance": 2,
+   "last_problem": "sub_00000001411775B0: 2 byte(s) differ, first at +0x4b: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ]
+}
