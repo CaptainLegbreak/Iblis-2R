@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-f07o",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:58:27",
+  "released": "2026-12-16 14:04:56",
+  "reason": "1 byte at +0x22: SIB order of the length loop cmp [str+len+1] (original base=string, index=counter). Hand do-while from -1 gives the shape but swapped SIB; intrinsic strlen gives right SIB but inc/cmp shape in rbx (144 B). See NOTES.md",
+  "compiles": 30,
+  "distance": 1,
+  "last_problem": "sub_0000000140BD1F90: ours is 131 bytes, the original is 147",
+  "best": true
+ }
+]
