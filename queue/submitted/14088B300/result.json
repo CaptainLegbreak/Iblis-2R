@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014088B300",
+ "target": "sub_000000014088B300",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Table_14088B300::Has, Object_14088B300::GetTop"
+ ],
+ "functions_verified": [
+  "0x000000014088B300"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "299e73ff30f2603d6da5460f9a6146d0483ded94c3a503ead79fb1ee753753c1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:28:51",
+ "contributor": "claude",
+ "chat": "2r-f15o",
+ "attempts": 1,
+ "history": []
+}
