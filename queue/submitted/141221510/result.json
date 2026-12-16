@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141221510",
+ "target": "Message_141221510::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000141221510"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ddb362b59eaa58a1f4ed23acd8ce7e117acd023d782fdb2c50645d1b73433030",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:15:01",
+ "contributor": "claude",
+ "chat": "2r-c10k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 07:59:19",
+   "released": "2026-12-14 08:00:38",
+   "reason": "protobuf Clear family: the known residue is the shrink-wrapped save slot ([rsp+0x38] in the original, 0x30 ours); see the notes on 14074C810",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000141221510+0x1b: g_0000000141DEAF58 is marked 0x141deaf58 but the original uses 0x1200a1aa3"
+  }
+ ]
+}
