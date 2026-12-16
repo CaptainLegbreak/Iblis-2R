@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411BE4F0",
+ "target": "Message_1411BE4F0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1411BE4F0::HasFields, WriteVarint32ToArray, WriteMessageToArray, Message_1411BE4F0::sub"
+ ],
+ "functions_verified": [
+  "0x0000000140A6B9B0",
+  "0x00000001411BE4F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "87482f50541032072d085926645a3d8ed0018791f16e940eca6f467deddd8b57",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:53:32",
+ "contributor": "claude",
+ "chat": "2r-m2s8",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 03:54:21",
+   "released": "2026-12-14 03:59:28",
+   "reason": "child kept in r8 across the varint call (LTCG register knowledge); frame differs",
+   "compiles": 4,
+   "distance": 1011,
+   "last_problem": "sub_00000001411BE4F0: ours is 133 bytes, the original is 122",
+   "best": true
+  }
+ ]
+}
