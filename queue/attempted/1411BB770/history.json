@@ -20,5 +20,15 @@
   "distance": 1001,
   "last_problem": "Message_1411BB770::Serialize: ours is 120 bytes, the original is 115",
   "best": true
+ },
+ {
+  "chat": "2r-m2s6",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:44:07",
+  "released": "2026-12-16 14:54:12",
+  "reason": "rsi/rdi swap only: 16 bytes from +0xd after dropped-arg removal (orig this=rsi, offset=rdi). Callee 0x1411C27D0 now defined in-unit and byte-equal, as are all its writers; that did not move the swap, nor 13 more loop/Get/DCHECK/C++17 variants. Source in NOTES.md",
+  "compiles": 18,
+  "distance": 1005,
+  "last_problem": "Message_1411BB770::Serialize: ours is 120 bytes, the original is 115"
  }
 ]
