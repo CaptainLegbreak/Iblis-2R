@@ -7,8 +7,8 @@ typedef unsigned long long size_t;
     return _Where;
 }
 
-extern void* g_0000000141717B20[];   // 0x0000000141717B20
-extern void* g_000000014175C050[];   // 0x000000014175C050
+extern char g_0000000141717B20[];   // 0x0000000141717B20
+extern char g_000000014175C050[];   // 0x000000014175C050
 
 struct Captures_140900B40
 {
@@ -17,7 +17,7 @@ struct Captures_140900B40
 
 struct Callable_140900B40
 {
-    void** pVtbl;
+    char* pVtbl;
     Captures_140900B40 tCaptures;
 };
 
