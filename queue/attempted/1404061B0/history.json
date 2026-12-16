@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-f12o",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:11:52",
+  "released": "2026-12-16 14:20:22",
+  "reason": "3B short: original reloads pData after the binary-search loop (pArray r9, first r8, last rdx, mid rcx); ours keeps pData live in r9. Shape/frame otherwise exact; ~12 variants tried, see NOTES",
+  "compiles": 14,
+  "distance": 1001,
+  "last_problem": "sub_00000001404061B0: ours is 147 bytes, the original is 148",
+  "best": true
+ }
+]
