@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2f1",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:50:04",
+  "released": "2026-12-16 15:01:31",
+  "reason": "149 vs 148 B: callee-saved register choice only. Original: session ptr (p18) in rdi, tree ptr (p1B8) in rsi, zero-extended command byte in rbx; ours always gives the command rsi/rdi (REX on the byte store). Tried pointer-local orders, no locals, command local, memset/={} order, store reorders, inline init helper, member fn, nested NetBIOS/SMB structs, int/ushort params. Slot 0x1415DD078 is htons (sin_port use at 3 other sites).",
+  "compiles": 22,
+  "distance": 1001,
+  "last_problem": "sub_0000000140BA4200: ours is 149 bytes, the original is 148",
+  "best": true
+ }
+]
