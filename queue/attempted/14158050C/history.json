@@ -8,5 +8,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "sub_000000014158050C: ours ends after 3 bytes, but the original continues (next byte 4c)"
+ },
+ {
+  "chat": "2r-t07m",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:58:36",
+  "released": "2026-12-16 14:03:59",
+  "reason": "UCRT _strrev compiled with /O1 (8-bit loads, no loop alignment); fixed /O2 emits movzx and alignment padding (60 vs 55 B)",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_000000014158050C: ours ends after 60 bytes, but the original continues (next byte 24)"
  }
 ]
