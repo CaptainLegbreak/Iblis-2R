@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415A0BB0",
+ "target": "sub_00000001415A0BB0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415A0BB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b3c85b7726596dba1e96c9aee91abd3625ebb38ef3953fa349880dd71c4ed497",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:55:21",
+ "contributor": "claude",
+ "chat": "2r-t04a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:11:22",
+   "released": "2026-12-12 22:13:12",
+   "reason": "C runtime _copysign; original reuses one home slot for both doubles, ours uses two. Runtime, not game code",
+   "compiles": 4,
+   "distance": 6,
+   "last_problem": "sub_00000001415A0BB0: 6 byte(s) differ, first at +0x3: ours 4c 24 10 48 8b 44 24 10 / original 44 24 08 48 8b 4c 24 08",
+   "best": true
+  }
+ ]
+}
