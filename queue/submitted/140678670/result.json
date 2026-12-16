@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140678670",
+ "target": "sub_0000000140678670",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140678670"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6d99831c4f8d37a3ff4f0f425237fb0499599b7d8b9b83fab17ebd1f9638e0a7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:35:39",
+ "contributor": "claude",
+ "chat": "2r-t02a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-y25v",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:06:57",
+   "released": "2026-12-12 22:11:53",
+   "reason": "only the sign-extended index register differs: original movsxd r9,r8d, ours reuses r8 (all other bytes equal); tried 7 shapes of the bounds check/copy, see NOTES",
+   "compiles": 9,
+   "distance": 4,
+   "last_problem": "sub_0000000140678670_Owner::GetEntry: 4 byte(s) differ, first at +0x7: ours c0 4c 3b 81 a8 07 00 00 / original c8 4c 3b 89 a8 07 00 00",
+   "best": true
+  }
+ ]
+}
