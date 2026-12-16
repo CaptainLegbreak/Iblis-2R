@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140533650",
+ "target": "sub_0000000140533650",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LowerBound_140533650"
+ ],
+ "functions_verified": [
+  "0x0000000140533650"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e23a230b2317c6d73f48b32110ddc60320794d93efe3890f35d58a6c84a0b649",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-16 10:04:36",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 1,
+ "history": []
+}
