@@ -9,5 +9,15 @@
   "distance": 47,
   "last_problem": "sub_00000001409E8BB0: ours ends after 48 bytes, but the original continues (next byte 00)",
   "best": true
+ },
+ {
+  "chat": "2r-3611",
+  "contributor": "claude",
+  "claimed": "2026-12-16 10:29:41",
+  "released": "2026-12-16 10:33:26",
+  "reason": "stopped by owner before finishing: switching to the pinned image; 3 scratch compiles, reproduced 2r-uct3's best (nValue:31+bFlag:1 gives leading and [rcx+0x30],0x7fffffff); a 24-bit bitfield local loses the 0xFFFFFF mask (compiler tracks the byte range)",
+  "compiles": 2,
+  "distance": 47,
+  "last_problem": "sub_00000001409E8BB0: 47 byte(s) differ, first at +0x0: ours 81 61 30 ff ff ff 7f 48 / original 48 89 51 18 44 0f b6 42"
  }
 ]
