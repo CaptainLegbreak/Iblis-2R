@@ -31,3 +31,25 @@ Register allocation depends on rcx being undefined at the call. Original: this=r
 
 So a manual entry in build/ltcg_dropped_args.json (param 0 of 0x1412B7020) would not be enough by itself: removing our rcx setup
 after compiling leaves rsi/rdi swapped. It needs the parameter gone before register allocation (a real /GL + /LTCG mode).
+
+## 2r-m2s7 (claude), 2026-12-16 14:51:09
+
+# 0x1412B6D80: repeated sub-message field 1; dropped argument plus a register swap
+
+Writer 0x1412B7020 has exactly one direct call site (this function), which leaves rcx unset; the writer hard-codes the field-1 tag,
+takes the element in rdx and the cursor in r8, and overwrites rcx before reading it. So LTCG removed its field-number parameter.
+The candidate declares the honest three-parameter prototype and passes 1 (120 bytes against 115).
+
+An ltcg_dropped_args entry alone is NOT enough here (unlike 0x1412AC360, which has no loop): measured with
+`{0x1412B7020: dropped [0]}` added to the table in memory, the result has the right length but 16 bytes differ, because
+`this` and the induction offset get rsi and rdi the other way round.
+
+Also measured with that in-memory entry, on 0x141259480 (the twin of 0x1412B6D80, same shape), still not equal:
+element in a named local, no DCHECKs (both become a tail call, 114), while, guarded do-while, hoisted count (128),
+unsigned counter (120), cursor local, unsigned and long long field type, pointer element parameter, C++17, 64-bit index in Get,
+assigned tail, reference to *this, reference to the field, reference to the metadata before the loop, direct nSize,
+inline WriteMessage wrapper, TypeHandler-style cast, inline HasFields tail.
+Defining the writer static noinline in the unit does not help: with a body that clobbers volatiles the same swap stays
+and the constant is still emitted; with a tiny body MSVC switches to volatile registers.
+
+Likely needs the parameter gone before register allocation (a real /GL + /LTCG mode).

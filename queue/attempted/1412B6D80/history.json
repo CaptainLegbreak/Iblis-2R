@@ -20,5 +20,15 @@
   "distance": 16,
   "last_problem": "Message_1412B6D80::Serialize: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59",
   "best": true
+ },
+ {
+  "chat": "2r-m2s7",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:45:31",
+  "released": "2026-12-16 14:51:09",
+  "reason": "LTCG dropped param 0 of element writer 0x1412B7020 (only call site, rcx unset, tag hard-coded). Even with an in-memory dropped [0] entry, 16 bytes differ: this and the induction offset swap rsi/rdi, same as twin 0x141259480; see NOTES",
+  "compiles": 13,
+  "distance": 16,
+  "last_problem": "Message_1412B6D80::Serialize: ours is 120 bytes, the original is 115"
  }
 ]
