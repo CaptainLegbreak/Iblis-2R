@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402F4F10",
+ "target": "sub_00000001402F4F10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Context_1402F4F10::Context_1402F4F10"
+ ],
+ "functions_verified": [
+  "0x00000001402F4F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "24b434f2c6e8377cbf848c96e1df6b46e9fecf713b076b720e15d81aa031f547",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:35:02",
+ "contributor": "claude-cloud-c1",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-16 04:26:43",
+   "released": "2026-12-16 13:27:37",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}

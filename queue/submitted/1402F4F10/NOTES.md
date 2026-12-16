@@ -1,0 +1,3 @@
+# 0x1402F4F10
+
+Builds a 0x68-byte search context on the stack (owner, three pointers into the owner's search block at +0xA8/+0x08/+0x58, target, best = -1, start, a zeroed dword, two grid tests 0x1402F39D0/0x1402F3A00, a zeroed 16-byte pair, three visitors 0x1402F38F0/0x1402F3960/0x1402F3BA0) and hands it to 0x1402FE970 with the caller's rcx. The two zeroes come first in the original: a context constructor `: tSteps(), tReserved() {}` gives that. The dword at +0x2C must be a one-int struct value-initialized (`xor eax,eax; mov [rsp+0x4c],eax`); a plain int gives an immediate store and the 16-byte pair a movups either way.
