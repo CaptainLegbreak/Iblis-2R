@@ -9,5 +9,15 @@
   "distance": 0,
   "last_problem": "bodies not compared (no marker and not used by the target): Metadata_141292CF0::HasFields, WriteUInt64ToArray, _K::?$RepeatedField::size, _K::?$RepeatedField::Get, Message_141292CF0::sub, Message_141292CF0::values_size, Message_141292CF0::values",
   "best": true
+ },
+ {
+  "chat": "2r-m2sf",
+  "contributor": "claude",
+  "claimed": "2026-12-16 15:08:44",
+  "released": "2026-12-16 15:13:03",
+  "reason": "unlisted LTCG dropped arg: 0x141295EE0 never reads rcx, 0/5 call sites set it; honest candidate is EQUAL unmodified once ltcg_dropped_args.json has dropped [0] (manual) for it; do not submit the old void*/this probe",
+  "compiles": 9,
+  "distance": 0,
+  "last_problem": "Message_141292CF0::Serialize+0x32: sub_0000000141295EE0 is marked 0x141295ee0 but the original uses 0x1746efdb1"
  }
 ]
