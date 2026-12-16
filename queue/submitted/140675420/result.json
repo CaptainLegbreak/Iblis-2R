@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140675420",
+ "target": "sub_0000000140675420",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_GBase_14066E3D0@@QEAAPEAXI@Z, Initializer_0000000140675420::Initializer_0000000140675420"
+ ],
+ "functions_verified": [
+  "0x0000000140675420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x22",
+  "moved the static guard's initialiser inline at +0x3a (50 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "1b6a521e9c4d7bffa2ffac7897fcc89f98637e6fb4a3ac65d47e3512ee7f747a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 10:07:28",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 2,
+ "history": []
+}
