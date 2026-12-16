@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141215EA0",
+ "target": "sub_0000000141215EA0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141215EA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "79acfd130bdc6c02f0f958c3269bee3899acdde6bf21f946fb2e099e1d95588a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:35:58",
+ "contributor": "claude",
+ "chat": "2r-m2s3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:20:56",
+   "released": "2026-12-13 07:23:42",
+   "reason": "protobuf serialize: same 93 bytes but the original keeps the target in rdx and the field in rax (mov r8,rdx; mov rdx,rax at the call); ours moves the target into r8 at entry. Tried ternary, if/else fallback, by-reference field, a cached has-bits local, an output local, and a member function",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000141215EA0+0x1e: g_0000000141E0FF08 is marked 0x141e0ff08 but the original uses 0x181aca6c2"
+  }
+ ]
+}
