@@ -1,0 +1,1 @@
+Matched. EnTT-style emplace: storage getter, insert, on-construct listener loop, then the sparse-page lookup into 0x1E8-byte components. The listener loop needs its end pointer cached in a local (range-for form); re-reading pLast each pass gives cmp against memory and a different save set.
