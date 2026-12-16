@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014118A200",
+ "target": "Message_14118A200::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_14118A200::HasFields, WriteVarint32ToArray, WriteTagToArray, WriteLittleEndian32ToArray"
+ ],
+ "functions_verified": [
+  "0x0000000140713C40",
+  "0x0000000140A6B9B0",
+  "0x0000000140A6C720",
+  "0x000000014118A200"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6854fbd7ada98a6a9b30f313f4758cbe52db1638d69a8c43a3ae840b0139128b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:47:29",
+ "contributor": "claude",
+ "chat": "2r-m2s7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 01:53:31",
+   "released": "2026-12-14 01:57:14",
+   "reason": "target kept in r8 vs rdx across calls (protobuf serialize family)",
+   "compiles": 11,
+   "distance": 1001,
+   "last_problem": "sub_000000014118A200: ours is 122 bytes, the original is 119",
+   "best": true
+  }
+ ]
+}
