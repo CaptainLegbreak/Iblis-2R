@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141183F80",
+ "target": "Message_141183F80::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000141183F80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d8f055e651b51985e7fb78483d6c96c9dc76f210e8af4889a5c1c932634e7032",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:08:55",
+ "contributor": "claude",
+ "chat": "2r-c04q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:31:12",
+   "released": "2026-12-13 23:32:50",
+   "reason": "protobuf Clear(): same 2-byte miss as 141185380/14117EC90/1411B08D0 (rdi saved to [rsp+0x30] here, [rsp+0x38] in the original); memset(&nHasBits,0,4) and reloading pThis->pList at the loop bottom get everything else. Also tried a const int& index helper: no change",
+   "compiles": 3,
+   "distance": 2,
+   "last_problem": "sub_0000000141183F80: 2 byte(s) differ, first at +0x2f: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ]
+}
