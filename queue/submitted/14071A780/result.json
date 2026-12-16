@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014071A780",
+ "target": "Message_14071A780::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014071A780"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ab0c813498bb117ba1f2ac32c845181e1c08443d1a473a37e743173bb5f14e6f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 11:32:03",
+ "contributor": "claude",
+ "chat": "2r-s3jm",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:50:49",
+   "released": "2026-12-13 07:58:53",
+   "reason": "shared zero register for the state store and first loop index (original xor eax,eax at entry); see NOTES.md",
+   "compiles": 10,
+   "distance": 41,
+   "last_problem": "sub_000000014071A780: 41 byte(s) differ, first at +0x6: ours 48 c7 41 18 00 00 00 00 / original 33 c0 48 c7 41 18 00 00",
+   "best": true
+  },
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 08:17:40",
+   "released": "2026-12-14 08:18:21",
+   "reason": "shared zero solved with memset; home slot left (rsp+0x38 vs 0x30)",
+   "compiles": 3,
+   "distance": 2,
+   "last_problem": "sub_000000014071A780: 2 byte(s) differ, first at +0x23: ours 30 33 db 48 39 42 08 76 / original 38 33 db 48 39 42 08 76",
+   "best": true
+  }
+ ]
+}
