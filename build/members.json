@@ -63347,6 +63347,14 @@
 "0x00000001415B9DE0"
 ]
 },
+"Node_1415DBB80": {
+"pParent": [
+8,
+8,
+"Node_1415DBB80* pParent;",
+"0x00000001415DBB80"
+]
+},
 "Node_A4BAC0": {
 "nSize": [
 4,
@@ -113641,6 +113649,14 @@
 "0x0000000141540910"
 ]
 },
+"Tree_1415DBB80": {
+"pHead": [
+0,
+8,
+"Node_1415DBB80* pHead;",
+"0x00000001415DBB80"
+]
+},
 "TripleArray_1407EA320": {
 "nCount": [
 12,
@@ -122349,6 +122365,106 @@
 8,
 "Element_14136BB10* pLast;",
 "0x000000014136BB10"
+]
+},
+"Vector_1415DB9A0": {
+"pEnd": [
+16,
+8,
+"void** pEnd;",
+"0x00000001415DB9A0"
+],
+"pFirst": [
+0,
+8,
+"void** pFirst;",
+"0x00000001415DB9A0"
+],
+"pLast": [
+8,
+8,
+"void** pLast;",
+"0x00000001415DB9A0"
+]
+},
+"Vector_1415DBA00": {
+"pEnd": [
+16,
+8,
+"void** pEnd;",
+"0x00000001415DBA00"
+],
+"pFirst": [
+0,
+8,
+"void** pFirst;",
+"0x00000001415DBA00"
+],
+"pLast": [
+8,
+8,
+"void** pLast;",
+"0x00000001415DBA00"
+]
+},
+"Vector_1415DBA60": {
+"pEnd": [
+16,
+8,
+"void** pEnd;",
+"0x00000001415DBA60"
+],
+"pFirst": [
+0,
+8,
+"void** pFirst;",
+"0x00000001415DBA60"
+],
+"pLast": [
+8,
+8,
+"void** pLast;",
+"0x00000001415DBA60"
+]
+},
+"Vector_1415DBAC0": {
+"pEnd": [
+16,
+8,
+"void** pEnd;",
+"0x00000001415DBAC0"
+],
+"pFirst": [
+0,
+8,
+"void** pFirst;",
+"0x00000001415DBAC0"
+],
+"pLast": [
+8,
+8,
+"void** pLast;",
+"0x00000001415DBAC0"
+]
+},
+"Vector_1415DBB20": {
+"pEnd": [
+16,
+8,
+"void** pEnd;",
+"0x00000001415DBB20"
+],
+"pFirst": [
+0,
+8,
+"void** pFirst;",
+"0x00000001415DBB20"
+],
+"pLast": [
+8,
+8,
+"void** pLast;",
+"0x00000001415DBB20"
 ]
 },
 "Vector_EDB520": {

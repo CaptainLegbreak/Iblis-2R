@@ -4876,6 +4876,7 @@ struct Node_141536E90;
 struct Node_141537930;
 struct Node_141540910;
 struct Node_1415B9DE0;
+struct Node_1415DBB80;
 struct Node_A4BAC0;
 struct Notifier_140554A70;
 struct Obj;
@@ -8389,6 +8390,7 @@ struct Tree_14060B830;
 struct Tree_140A5F640;
 struct Tree_140C17E10;
 struct Tree_141540910;
+struct Tree_1415DBB80;
 struct TripleArray_1407EA320;
 struct TripleArray_1407EE910;
 struct TripleArray_1407EEAD0;
@@ -8975,6 +8977,11 @@ struct Vector_140F48300;
 struct Vector_14104F940;
 struct Vector_141118CD0;
 struct Vector_14136BB10;
+struct Vector_1415DB9A0;
+struct Vector_1415DBA00;
+struct Vector_1415DBA60;
+struct Vector_1415DBAC0;
+struct Vector_1415DBB20;
 struct Vector_EDB520;
 struct ViewIter_140534A50;
 struct ViewList_1404E7510;
@@ -42517,6 +42524,12 @@ struct Node_1415B9DE0
     long long nCapacity;                             // +0x20  0x00000001415B9DE0
 };
 
+struct Node_1415DBB80
+{
+    char _unk0x00[0x8];
+    Node_1415DBB80* pParent;                         // +0x08  0x00000001415DBB80
+};
+
 struct Node_A4BAC0
 {
     int nType;                                       // +0x00  0x0000000140A4BAC0
@@ -66056,6 +66069,11 @@ struct Tree_141540910
     Node_141540910* pHead;                           // +0x00  0x0000000141540910
 };
 
+struct Tree_1415DBB80
+{
+    Node_1415DBB80* pHead;                           // +0x00  0x00000001415DBB80
+};
+
 struct TripleArray_1407EA320
 {
     Entry_1407EA320* pData;                          // +0x00  0x00000001407EA320
@@ -69129,6 +69147,41 @@ struct Vector_14136BB10
     Element_14136BB10* pFirst;                       // +0x00  0x000000014136BB10
     Element_14136BB10* pLast;                        // +0x08  0x000000014136BB10
     Element_14136BB10* pEnd;                         // +0x10  0x000000014136BB10
+};
+
+struct Vector_1415DB9A0
+{
+    void** pFirst;                                   // +0x00  0x00000001415DB9A0
+    void** pLast;                                    // +0x08  0x00000001415DB9A0
+    void** pEnd;                                     // +0x10  0x00000001415DB9A0
+};
+
+struct Vector_1415DBA00
+{
+    void** pFirst;                                   // +0x00  0x00000001415DBA00
+    void** pLast;                                    // +0x08  0x00000001415DBA00
+    void** pEnd;                                     // +0x10  0x00000001415DBA00
+};
+
+struct Vector_1415DBA60
+{
+    void** pFirst;                                   // +0x00  0x00000001415DBA60
+    void** pLast;                                    // +0x08  0x00000001415DBA60
+    void** pEnd;                                     // +0x10  0x00000001415DBA60
+};
+
+struct Vector_1415DBAC0
+{
+    void** pFirst;                                   // +0x00  0x00000001415DBAC0
+    void** pLast;                                    // +0x08  0x00000001415DBAC0
+    void** pEnd;                                     // +0x10  0x00000001415DBAC0
+};
+
+struct Vector_1415DBB20
+{
+    void** pFirst;                                   // +0x00  0x00000001415DBB20
+    void** pLast;                                    // +0x08  0x00000001415DBB20
+    void** pEnd;                                     // +0x10  0x00000001415DBB20
 };
 
 struct Vector_EDB520
