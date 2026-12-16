@@ -9,5 +9,16 @@
   "distance": 1005,
   "last_problem": "sub_00000001400537F0: ours is 60 bytes, the original is 55",
   "best": true
+ },
+ {
+  "chat": "2r-t06m",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:55:08",
+  "released": "2026-12-16 14:03:44",
+  "reason": "1B diff: LTCG dropped arg 0 (rcx) on callee 0x140C9FBA0 (not in build/ltcg_dropped_args.json); 1-arg call differs only at +0x11 (ecx vs edx)",
+  "compiles": 4,
+  "distance": 1,
+  "last_problem": "sub_00000001400537F0: 1 byte(s) differ, first at +0x11: ours c9 33 c0 48 89 05 00 00 / original d2 33 c0 48 89 05 7d 75",
+  "best": true
  }
 ]
