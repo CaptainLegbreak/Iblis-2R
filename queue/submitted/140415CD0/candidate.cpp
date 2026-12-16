@@ -9,7 +9,7 @@ struct Capture_140415CD0
 
 struct Callable_140415CD0
 {
-	void** pVtbl;                // +0x00
+	void** volatile pVtbl;       // +0x00
 	void* pOwner;                // +0x08
 	Capture_140415CD0 tCapture;  // +0x10
 };
