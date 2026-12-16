@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-f14m",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:16:05",
+  "released": "2026-12-16 14:22:16",
+  "reason": "LTCG IPRA keeps pInput in volatile r11 across external call 0x140a6aff0; standalone /c requires extra callee-saved reg",
+  "compiles": 3,
+  "distance": 1005,
+  "last_problem": "sub_000000014071FC60: ours is 153 bytes, the original is 148",
+  "best": true
+ }
+]
