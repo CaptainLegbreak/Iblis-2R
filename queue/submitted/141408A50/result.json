@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141408A50",
+ "target": "sub_0000000141408A50",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141408A50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "cb813b53e4ebced3e2f86b7166c6008c073975d34f8a6d2f6dfaef033a6940f9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:11:13",
+ "contributor": "claude",
+ "chat": "2r-t01a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:05:54",
+   "released": "2026-12-12 22:10:53",
+   "reason": "zero store at +0x30: original 'xor eax,eax; mov [rbx+0x30],eax' then loads pBuffer; ours 'mov dword [rbx+0x30],0' after the load (2 bytes longer). Tried local zero, unsigned, struct = {}, float, bools, store orders",
+   "compiles": 10,
+   "distance": 1002,
+   "last_problem": "sub_0000000141408A50: ours is 53 bytes, the original is 51",
+   "best": true
+  }
+ ]
+}
