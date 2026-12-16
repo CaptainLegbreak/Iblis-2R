@@ -61,15 +61,52 @@ def tried_by(hist, chat):
     return any(h.get('chat') == chat for h in hist)
 
 
-def open_functions(filters, chat=None):
+CLAIM_ORDER = CFG.get('claim_order', 'bottom-up')
+_CALLGRAPH = None
+
+
+def callgraph():
+    """{VA: [direct callee VAs]} from build/callgraph.json (tools/callgraph.py), or {} before it is built."""
+    global _CALLGRAPH
+    if _CALLGRAPH is None:
+        p = os.path.join(ROOT, 'build', 'callgraph.json')
+        _CALLGRAPH = json.load(open(p))['callees'] if os.path.exists(p) else {}
+    return _CALLGRAPH
+
+
+def call_standing(funcs, st):
+    """For every function: (direct callees still open, open callers waiting on it).
+
+    A callee is resolved when it is submitted, verified, or not a target (library, Arxan, missing): its prototype and,
+    if it is ours, its verified body exist. Callers are counted while they are still open: work they are waiting for."""
+    def is_open(v):
+        return funcs.get(v, {}).get('state') not in NOT_TARGETS and st.get(v, (None,))[0] not in ('submitted', 'matched')
+    unresolved, waiting = {}, {}
+    for caller, cs in callgraph().items():
+        caller_open = is_open(caller)
+        unresolved[caller] = sum(1 for c in cs if is_open(c))
+        if caller_open:
+            for c in cs:
+                waiting[c] = waiting.get(c, 0) + 1
+    return unresolved, waiting
+
+
+def open_functions(filters, chat=None, order=None):
     """Open VAs in hand-out order, after filters (module, file, name, max_size, named, codex, fresh, tried).
 
-    Order: fewest attempts first (a function nobody has tried beats one that beat three agents), then functions with
-    an Iblis-Codex body (the fastest to match), then the smallest. A function this chat already tried is never
-    handed back to it. Returns [(size, va, names row, attempts)]."""
+    Order (claim_order in build/config.json, or order=):
+      bottom-up (default): fewest attempts first (a function nobody has tried beats one that beat three agents), then
+        functions whose direct callees are all resolved before those still waiting on one, the most-called first
+        (open callers waiting on it: the ones LTCG most likely inlined into bigger functions), then functions with an
+        Iblis-Codex body, then the smallest. A function's callees are handed out before it, so its agent can declare
+        them, and inline their verified bodies where the original did.
+      size: fewest attempts, then Iblis-Codex pairs, then the smallest (the order before 2026-12-16).
+    A function this chat already tried is never handed back to it. Returns [(size, va, names row, attempts)]."""
     import csv
+    order = order or CLAIM_ORDER
     funcs = functions()
     st = queue_state()
+    unresolved, waiting = call_standing(funcs, st) if order == 'bottom-up' else ({}, {})
     names = {}
     with open(os.path.join(ROOT, 'names.csv')) as f:
         for r in csv.DictReader(f):
@@ -106,9 +143,13 @@ def open_functions(filters, chat=None):
             continue
         if filters.get('tried') and not hist:
             continue
-        out.append((len(hist), va not in paired, fn['size'], va, r))
-    out.sort()
-    return [(size, va, r, n) for n, _, size, va, r in out]
+        if order == 'bottom-up':
+            key = (len(hist), unresolved.get(va, 0) > 0, -waiting.get(va, 0), va not in paired, fn['size'])
+        else:
+            key = (len(hist), va not in paired, fn['size'])
+        out.append((key, fn['size'], va, r, len(hist)))
+    out.sort(key=lambda x: (x[0], x[2]))
+    return [(size, va, r, n) for _, size, va, r, n in out]
 
 
 def write_claim(va, chat, who, row, size, batch, via=''):

@@ -186,6 +186,41 @@ def codex_reference(va, row, size):
                   'is not identified yet). Work from the disassembly and D2MOO.', '']
 
 
+def call_graph_section(vk):
+    """Callees with their state (verified ones with the path to their source) and how many open callers wait on this
+    function (build/callgraph.json; the queue hands out callees before callers)."""
+    from workqueue import callgraph, call_standing, NOT_TARGETS
+    cg = callgraph()
+    if not cg:
+        return []
+    funcs, st = functions(), queue_state()
+    unresolved, waiting = call_standing(funcs, st)
+    out = ['## Call graph', '']
+    rows = []
+    for c in cg.get(vk, []):
+        s = st.get(c, (None,))[0]
+        f = funcs.get(c, {})
+        if f.get('state') in NOT_TARGETS:
+            rows.append('- %s %s: %s, not a target' % (c, f.get('name') or '', f.get('state')))
+        elif s in ('matched', 'submitted'):
+            rows.append('- %s %s: %s, source in queue/%s/%s/candidate.cpp' % (c, f.get('name') or '', s, s, short(c)))
+        else:
+            rows.append('- %s %s: open%s' % (c, f.get('name') or '', ' (claimed)' if s == 'claimed' else ''))
+    if rows:
+        out += ['Direct callees (calls and tail calls). Copy a verified callee\'s declaration from its source; where '
+                'the original has no call but the logic needs one, LTCG inlined it: define it `inline` in your unit '
+                'with that verified body.', ''] + rows + ['']
+    else:
+        out += ['No direct calls to other functions.', '']
+    n = waiting.get(vk, 0)
+    if n:
+        out += ['%d open function(s) call this one directly; more may have it inlined. Matching it unblocks them.' % n, '']
+    if unresolved.get(vk, 0):
+        out += ['%d callee(s) above are still open: if one was inlined here, its body is still unknown. Say so in your '
+                'release reason if that is what stops you.' % unresolved[vk], '']
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('va')
@@ -326,6 +361,7 @@ def main():
                     'Work it out from what the call does (its arguments, what is done with the result, the Iblis-Codex '
                     'body) and call it by name, declared as an import (`__declspec(dllimport)`); when your function '
                     'verifies, that name is recorded for the slot for everyone.', '']
+    out += call_graph_section(va_key(va))
     hist_p = os.path.join(ROOT, 'queue', 'attempted', short(va), 'history.json')
     if os.path.exists(hist_p):
         h = json.load(open(hist_p))
