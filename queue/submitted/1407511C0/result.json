@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407511C0",
+ "target": "Message_1407511C0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001407511C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d5fccd2b153ccbd80f61408b86706facbc7414523621ce7c25186a81861dcf23",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:08:06",
+ "contributor": "claude",
+ "chat": "2r-c03k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l3q4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 19:53:35",
+   "released": "2026-12-14 00:13:54",
+   "reason": "protobuf Clear() with inlined UnknownFieldSet::ClearFallback; only diff +0x31/+0x2a: shrink-wrapped rdi saved in rdx home [rsp+0x38], ours rcx home [rsp+0x30]. Tried member/free fn, inline helpers, accessor, unused 2nd param, C++17. Open home-slot family; see NOTES",
+   "compiles": 2,
+   "distance": 2,
+   "last_problem": "Message_00000001407511C0::Clear: 2 byte(s) differ, first at +0x31: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ]
+}
