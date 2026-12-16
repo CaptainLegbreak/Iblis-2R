@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-16 20:28:33",
+  "released": "2026-12-16 20:45:35",
+  "reason": "252 vs 270 B: the 16-byte member at +8 is built in a zeroed stack temporary (frame 0x38) and copied with movups in the original; ours folds it. Order of the two id calls and the aligned zero members (__m128i + _mm_setzero_si128) already match; see NOTES",
+  "compiles": 11,
+  "distance": 1018,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (200 bytes)): sub_00000001405452E0: ours is 252 bytes, the original is 270",
+  "best": true
+ }
+]
