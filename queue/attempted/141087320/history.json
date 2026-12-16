@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2f2",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:55:00",
+  "released": "2026-12-16 15:01:23",
+  "reason": "unlisted LTCG dropped 8th arg (index 7) on callee 0x000000014108A370 (sibling of 0x141089940/0x141088230); candidate is 150B vs 148B",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "sub_0000000141087320: ours is 150 bytes, the original is 148",
+  "best": true
+ }
+]
