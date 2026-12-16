@@ -1,3 +1,4 @@
+struct OptionalShared_14018B020;
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -15,7 +16,7 @@ struct Buffer_140690660
     long long nCapacity;                // 0x10
 };
 struct Member_140690660;
-void sub_000000014018B020(Member_140690660* pMember);   // 0x000000014018B020
+void sub_000000014018B020(OptionalShared_14018B020* pOptional);   // 0x000000014018B020
 
 struct Element_140690660
 {
@@ -41,7 +42,7 @@ void sub_0000000140690660(Element_140690660* pFirst, Element_140690660* pLast)
 {
     for (; pFirst != pLast; ++pFirst)
     {
-        sub_000000014018B020((Member_140690660*)pFirst->aMember);
+        sub_000000014018B020(reinterpret_cast<OptionalShared_14018B020*>((Member_140690660*)pFirst->aMember));
         FreeBuffer(&pFirst->tSecond);
         FreeBuffer(&pFirst->tFirst);
     }
