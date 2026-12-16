@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-f09o",
+  "contributor": "claude",
+  "claimed": "2026-12-16 14:05:44",
+  "released": "2026-12-16 14:15:38",
+  "reason": "register choice: original keeps pTarget in r8 from entry (mov r8,rdx; results mov r8,rax; tail mov rdx,r8), ours keeps it in rdx (+6 B, 153 vs 147); has-bit tests matched with (unsigned char)(nHasBits>>k)&1; tried locals, ternary orientations, non-tail return, free function",
+  "compiles": 19,
+  "distance": 1001,
+  "last_problem": "Message_14119D090::Serialize: ours is 153 bytes, the original is 147",
+  "best": true
+ }
+]
