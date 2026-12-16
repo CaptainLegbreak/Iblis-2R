@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407597A0",
+ "target": "Message_1407597A0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear, ProtoString_1413B9650::Clear, Message_1407597A0::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001407597A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "35d316b3d78de968e253a2d895434896c8f039624d6d01e4465ec5dc868a79a0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:22:03",
+ "contributor": "claude",
+ "chat": "2r-c18q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-15 18:57:14",
+   "released": "2026-12-15 23:28:01",
+   "reason": "4-byte residue: rbx save slot one home slot higher in the original (save-slot family)",
+   "compiles": 4,
+   "distance": 4,
+   "last_problem": "sub_00000001407597A0: 4 byte(s) differ, first at +0x4: ours 10 56 48 83 ec 20 8b 41 / original 18 56 48 83 ec 20 8b 41",
+   "best": true
+  }
+ ]
+}
