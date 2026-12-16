@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-k7q9",
+  "contributor": "claude",
+  "claimed": "2026-12-16 10:38:15",
+  "released": "2026-12-16 11:02:45",
+  "reason": "14 bytes at +0x28: argument load order of the 0x14005F220 call (orig loads tFind.nSize, xor r9d, then pData into rdi; ours pData first). Original frees the pData it loaded before the call (LTCG knows the string is unchanged); best.cpp reproduces that with a hand-written free plus flag store (non-original). Tried noalias, in-unit static callee bodies, const string, statement/arg orders, C++17. See NOTES.md",
+  "compiles": 24,
+  "distance": 14,
+  "last_problem": "sub_00000001412CB390: ours is 148 bytes, the original is 146",
+  "best": true
+ }
+]
