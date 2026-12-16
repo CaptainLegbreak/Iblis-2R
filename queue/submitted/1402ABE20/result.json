@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402ABE20",
+ "target": "sub_00000001402ABE20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2BoundingBoxStrc::D2BoundingBoxStrc"
+ ],
+ "functions_verified": [
+  "0x00000001402ABE20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "32caf776c7ec2150955b71c7ad30ccad7d3f642450b44443e53259848d40b360",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:23:37",
+ "contributor": "claude",
+ "chat": "2r-f11m",
+ "attempts": 1,
+ "history": []
+}
