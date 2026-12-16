@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406D4E10",
+ "target": "sub_00000001406D4E10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator_1406D4E10, Owned_1406D4E10::~Owned_1406D4E10, ??_GOwned_1406D4E10@@QEAAPEAXI@Z, OwnedPtr_1406D4E10::~OwnedPtr_1406D4E10, Node_1406D4E10::~Node_1406D4E10, ??_GNode_1406D4E10@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001406D4E10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b34bc42f741ea15ea163464293ff70e549f2d71004140cb44b0ee2e4c673ee8c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:37:35",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-16 04:33:08",
+   "released": "2026-12-16 13:34:57",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
