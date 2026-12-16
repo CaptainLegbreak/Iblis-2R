@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414EC3D0",
+ "target": "sub_00000001414EC3D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ScopedTimer_1414EC3D0::ScopedTimer_1414EC3D0"
+ ],
+ "functions_verified": [
+  "0x00000001414EC3D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "767b7ae40dc9d8e2ddc3da423f42dd67d7ea9b7793ee117bf536cd2c25859079",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 11:44:15",
+ "contributor": "claude",
+ "chat": "2r-n1x4",
+ "attempts": 1,
+ "history": []
+}
