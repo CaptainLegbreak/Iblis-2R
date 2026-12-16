@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414EDB70",
+ "target": "sub_00000001414EDB70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Tree_14057F7B0::Minimum, Tree_14057F7B0::Maximum"
+ ],
+ "functions_verified": [
+  "0x00000001414EDB70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "926b2b79976e38a5cabec8e262615cfa49906f87346f4c78fed9f3341e02fefa",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 09:48:00",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 2,
+ "history": []
+}
