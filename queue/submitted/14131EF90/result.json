@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014131EF90",
+ "target": "sub_000000014131EF90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_14131EF90::~Buffer_14131EF90, Node_14131EF90::~Node_14131EF90, ??_GNode_14131EF90@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014131EF90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0f8090f68981f57c077d7c9f5d927bf0d4fa9d896faa28604b3410c584786ed9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:33:46",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": []
+}
