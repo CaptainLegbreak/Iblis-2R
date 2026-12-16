@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014014C620",
+ "target": "sub_000000014014C620",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ByteArray_Erase"
+ ],
+ "functions_verified": [
+  "0x000000014014C620"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ccf234858c2713ea4b13822478734488bb05aab28234d1184c489a23773341ae",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 11:35:23",
+ "contributor": "claude",
+ "chat": "2r-s4k7",
+ "attempts": 1,
+ "history": []
+}
