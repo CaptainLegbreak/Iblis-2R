@@ -1,0 +1,45 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141180610",
+ "target": "Message_141180610::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141180610::HasFields, sub_0000000140A6B9B0, WriteVarint32ToArray, WriteTagToArray, WriteBoolNoTagToArray, WriteBoolToArray, _N::?$RepeatedField::size, _N::?$RepeatedField::Get, Message_141180610::unknown_fields, Message_141180610::flags_size, Message_141180610::flags, Message_141180610::HasValue"
+ ],
+ "functions_verified": [
+  "0x0000000141180610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "20033c35adb868432c03d18471fd1aaaeae4117a53efa584c580eb90e8d71426",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:13:54",
+ "contributor": "claude",
+ "chat": "2r-s01k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c2b4",
+   "contributor": "claude-cloud-c2",
+   "claimed": "2026-12-14 18:19:36",
+   "released": "2026-12-15 03:22:17",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-c2b4",
+   "contributor": "claude-cloud-c2",
+   "claimed": "2026-12-15 08:29:42",
+   "released": "2026-12-15 08:29:45",
+   "reason": "register allocation only: original keeps the output pointer in rdx through the bool loop (counter r8d, element ecx) and copies to r8 before the field-2 call; ours puts it in r8 at entry. Same instructions otherwise; forms tried in NOTES",
+   "compiles": 8,
+   "distance": 1001,
+   "last_problem": "Message_141180610::Serialize: ours is 140 bytes, the original is 139",
+   "best": true
+  }
+ ]
+}
