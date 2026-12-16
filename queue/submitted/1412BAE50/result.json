@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412BAE50",
+ "target": "Message_1412BAE50::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001412BAE50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "155914b56b2e7ba5edaa940d2f893bd43c52a95b6119881737e3e4b85aa78847",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:12:07",
+ "contributor": "claude",
+ "chat": "2r-c07v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:45:56",
+   "released": "2026-12-13 23:49:45",
+   "reason": "2 bytes: save slot, reserved rcx home family",
+   "compiles": 6,
+   "distance": 2,
+   "last_problem": "sub_00000001412BAE50: 2 byte(s) differ, first at +0x2b: ours 30 33 db 48 39 42 08 76 / original 38 33 db 48 39 42 08 76",
+   "best": true
+  }
+ ]
+}
