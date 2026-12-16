@@ -1,3 +1,4 @@
+struct SharedPtr_140548190;
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -20,14 +21,14 @@ struct Array_1415BB930
     long long nCapacity;   // top bit set: storage not owned
 };
 
-void sub_0000000140548190(Element_1415BB930* pBegin, Element_1415BB930* pEnd);   // 0x0000000140548190
+void sub_0000000140548190(SharedPtr_140548190* pFirst, SharedPtr_140548190* pLast);   // 0x0000000140548190
 extern Array_1415BB930 g_0000000141D0CCA0;   // 0x0000000141D0CCA0
 
 // At-exit destructor of a global array.
 // 0x00000001415BB930
 void sub_00000001415BB930()
 {
-    sub_0000000140548190(g_0000000141D0CCA0.pData, g_0000000141D0CCA0.pData + g_0000000141D0CCA0.nCount);
+    sub_0000000140548190(reinterpret_cast<SharedPtr_140548190*>(g_0000000141D0CCA0.pData), reinterpret_cast<SharedPtr_140548190*>(g_0000000141D0CCA0.pData + g_0000000141D0CCA0.nCount));
     if (g_0000000141D0CCA0.nCapacity >= 0)
     {
         void* pMemory = g_0000000141D0CCA0.pData;
