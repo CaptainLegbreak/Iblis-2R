@@ -1,0 +1,57 @@
+#include "D2Assert.h"
+
+struct D2SeedStrc
+{
+    unsigned int nLowSeed;                  // 0x00
+    unsigned int nHighSeed;                 // 0x04
+};
+
+struct D2UnitStrc
+{
+    unsigned int dwUnitType;                // 0x00
+    unsigned int dwClassId;                 // 0x04
+    char pad0x08[0x20];
+    D2SeedStrc pSeed;                       // 0x28
+};
+
+struct Owner_1404002D0
+{
+    char pad0x000[0x106];
+    unsigned char nType;                    // 0x106
+};
+
+struct sub_0000000140127A60_Entry
+{
+    char _00[0x9C];
+    int nChance;                            // 0x9C
+};
+
+struct Result_1404002D0
+{
+    int nUnused;                            // 0x00
+    unsigned short wFlags;                  // 0x04
+};
+
+sub_0000000140127A60_Entry* sub_00000001400DD730(void* pContext, int nId);   // 0x00000001400DD730
+
+inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
+{
+    unsigned long long nValue = (unsigned long long)pSeed->nLowSeed * 0x6AC690C5 + pSeed->nHighSeed;
+    pSeed->nLowSeed = (unsigned int)nValue;
+    pSeed->nHighSeed = (unsigned int)(nValue >> 32);
+    return (unsigned int)nValue;
+}
+
+inline int UNITS_RollPercent(D2UnitStrc* pUnit)
+{
+    D2_ASSERT(pUnit);
+    return SEED_RollRandomNumber(&pUnit->pSeed) % 128;
+}
+
+// 0x00000001404002D0
+void sub_00000001404002D0(Owner_1404002D0* pOwner, D2UnitStrc* pUnit, void* pUnused, Result_1404002D0* pResult)
+{
+    sub_0000000140127A60_Entry* pRecord = sub_00000001400DD730((void*)(unsigned long long)pOwner->nType, !pUnit ? -1 : pUnit->dwClassId);
+    if (pRecord && UNITS_RollPercent(pUnit) < pRecord->nChance)
+        pResult->wFlags |= 0x4000;
+}

@@ -1,0 +1,3 @@
+# 0x1404002D0
+
+Looks up the unit's record through 0x1400DD730 (owner byte at +0x106, class id or -1 when the unit is null) and sets 0x4000 in the result's word at +4 when a seed roll from the unit (seed at unit+0x28) masked to 0..127 is below the record's int at +0x9C. The roll is an inline helper that asserts the unit, so the assert sits after the lookup; return `seed % 128` as unsigned and compare as int to get the `and ecx,0x7f` and signed jge. Write the id as `!pUnit ? -1 : pUnit->dwClassId` (the other order flips the branch), and use the tree's sub_0000000140127A60_Entry*(void*, int) prototype for 0x1400DD730.
