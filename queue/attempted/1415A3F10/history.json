@@ -9,5 +9,15 @@
   "distance": 48,
   "last_problem": "sub_00000001415A3F10: ours ends after 58 bytes, but the original continues (next byte 5c)",
   "best": true
+ },
+ {
+  "chat": "2r-t05a",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:51:48",
+  "released": "2026-12-16 14:06:54",
+  "reason": "Not a target: libucrt.lib wcscmp (between _ltoa_s 0x1415A3EF0 and __mbrtoc32_utf8 0x1415A3F48); exact UCRT source gives 54 vs 53 B (rcx/r8/eax swap + [rdx+2] scheduling under cl 19.28)",
+  "compiles": 3,
+  "distance": 48,
+  "last_problem": "sub_00000001415A3F10: ours ends after 69 bytes, but the original continues (next byte 83)"
  }
 ]
