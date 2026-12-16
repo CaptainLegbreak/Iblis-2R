@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014124FC70",
+ "target": "Message_14124FC70::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014124FC70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ce6d8506466682b830fa7e03fbc382476f41d42653877349c64232b6ca2cceb4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:11:22",
+ "contributor": "claude",
+ "chat": "2r-c06q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:31:12",
+   "released": "2026-12-13 23:33:22",
+   "reason": "same protobuf Clear() shape as 141183F80 (see its note: write it as that source with this child/callee; only blocker is the [rsp+0x38] save slot)",
+   "compiles": 1,
+   "distance": 1110,
+   "last_problem": "sub_000000014124FC70: ours is 3 bytes, the original is 113",
+   "best": true
+  }
+ ]
+}
