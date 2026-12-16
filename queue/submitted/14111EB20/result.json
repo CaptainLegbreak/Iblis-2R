@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014111EB20",
+ "target": "sub_000000014111EB20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_14111EB20::UnknownFieldSet_14111EB20, Repeated_14111EB20_30::Repeated_14111EB20_30, Message_14111EB20::Message_14111EB20, Message_14111EB20::SharedCtor, Message_14111EB20::operator new"
+ ],
+ "functions_verified": [
+  "0x000000014111EB20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bff48a445c9fcec61bfff3ac6250571dd185a0c4506c103df225f294388f22d9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:27:53",
+ "contributor": "claude-cloud-c2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c2b4",
+   "contributor": "claude-cloud-c2",
+   "claimed": "2026-12-16 04:27:13",
+   "released": "2026-12-16 13:27:37",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
