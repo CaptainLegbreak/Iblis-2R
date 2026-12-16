@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B34810",
+ "target": "sub_0000000140B34810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Link_140B34810::IsLinked, Link_140B34810::Unlink, LockGuard_140B34810::LockGuard_140B34810, LockGuard_140B34810::~LockGuard_140B34810"
+ ],
+ "functions_verified": [
+  "0x0000000140B34810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5ed867b2153a5cda30c3d2ec52e936439510cb76f4be81b6e5dca73747953420",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 10:09:02",
+ "contributor": "claude",
+ "chat": "2r-l7qx",
+ "attempts": 1,
+ "history": []
+}
