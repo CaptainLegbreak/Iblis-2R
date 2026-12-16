@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140758910",
+ "target": "Message_140758910::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_140758910::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_140758910::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000140711FE0",
+  "0x0000000140713C40",
+  "0x0000000140719C70",
+  "0x0000000140758910",
+  "0x0000000140A6B9B0",
+  "0x0000000140A6BAE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "311ce33ab40ef0df76ab30a5c974b23a61bc6f9f49f17d40722a8f3db55180a7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:59:15",
+ "contributor": "claude",
+ "chat": "2r-m2s0",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 10:57:32",
+   "released": "2026-12-14 11:02:21",
+   "reason": "register allocation: output pointer kept in r8 vs rdx",
+   "compiles": 7,
+   "distance": 1003,
+   "last_problem": "Strc_140758910::Get: ours is 135 bytes, the original is 132",
+   "best": true
+  }
+ ]
+}
