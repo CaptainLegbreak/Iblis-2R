@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411DA790",
+ "target": "Message_1411DA790::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1411DA790::HasFields, RepeatedPtrFieldBase::size, USub_1411DA790::?$RepeatedPtrField::Get, Message_1411DA790::has_value, Get"
+ ],
+ "functions_verified": [
+  "0x00000001411DA790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2cc40a61ef7593eaf3a444452d4bd85a740f183eccde41a59f04cd4355fdff44",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:53:06",
+ "contributor": "claude",
+ "chat": "2r-s02k",
+ "attempts": 1,
+ "history": []
+}
