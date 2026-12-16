@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F47190",
+ "target": "Pool_140F47190::Pool_140F47190",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Lock_140F47190::Lock_140F47190, FreeList_140F47190::FreeList_140F47190, Entry_140F47190::Entry_140F47190"
+ ],
+ "functions_verified": [
+  "0x0000000140F47190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f393ae1b44377abb008f0201c83ea5068f08604db46922b05caae95812bb3279",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:11:58",
+ "contributor": "claude",
+ "chat": "2r-l3q4",
+ "attempts": 1,
+ "history": []
+}
