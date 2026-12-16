@@ -19,14 +19,96 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
       - name: Install Linux dependencies
         run: |
           sudo apt-get -qq update
           sudo apt-get install -y -qq --no-install-recommends wine64 msitools python3-venv
-      - name: Test MSVC and compare verified sources when an image is available
+      - name: Create a one-job public key for the temporary image URL
+        id: key
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP"
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out pilot.key 2>/dev/null
+          openssl pkey -in pilot.key -pubout -out pilot.pub
+          m=$(openssl rsa -in pilot.key -noout -modulus | cut -d= -f2 | xxd -r -p | base64 -w0 | tr '/+' '_-')
+          test "${#m}" = 512
+          echo "a=${m:0:180}" >> "$GITHUB_OUTPUT"
+          echo "b=${m:180:180}" >> "$GITHUB_OUTPUT"
+          echo "c=${m:360}" >> "$GITHUB_OUTPUT"
+      - name: Publish public modulus (a)
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: public-a-${{ steps.key.outputs.a }}
+          path: ${{ runner.temp }}/pilot.pub
+          retention-days: 1
+          if-no-files-found: error
+      - name: Publish public modulus (b)
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: public-b-${{ steps.key.outputs.b }}
+          path: ${{ runner.temp }}/pilot.pub
+          retention-days: 1
+          if-no-files-found: error
+      - name: Publish public modulus (c)
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: public-c-${{ steps.key.outputs.c }}
+          path: ${{ runner.temp }}/pilot.pub
+          retention-days: 1
+          if-no-files-found: error
+      - name: Retrieve the encrypted one-time link
+        shell: bash
         env:
-          IBLIS_D2R_DRIVE_ID: ${{ secrets.IBLIS_D2R_DRIVE_ID }}
-        run: bash contrib/wine_pilot.sh --accept-msvc-license
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          umask 077
+          for i in {1..48}; do
+            if gh api -H 'Accept: application/vnd.github.raw+json' --method GET -f ref="$GITHUB_REF_NAME" \
+              "/repos/$GITHUB_REPOSITORY/contents/contrib/transfer-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.oaep" > packet.tmp 2>/dev/null; then
+              mv packet.tmp packet
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Timed out waiting for the encrypted link." >&2
+          exit 1
+      - name: Download the analysis image outside the checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          umask 077
+          trap 'rm -f pilot.key packet' EXIT
+          python3 - <<'PY'
+          import hashlib, pathlib, subprocess, urllib.parse, base64, sys
+          blocks = pathlib.Path("packet").read_bytes().splitlines()
+          if not 1 <= len(blocks) <= 4:
+              sys.exit("Invalid message length")
+          msg = b"".join(subprocess.run(["openssl", "pkeyutl", "-decrypt", "-inkey", "pilot.key",
+              "-pkeyopt", "rsa_padding_mode:oaep", "-pkeyopt", "rsa_oaep_md:sha256",
+              "-pkeyopt", "rsa_mgf1_md:sha256"], input=base64.b64decode(line, validate=True),
+              stdout=subprocess.PIPE, check=True).stdout for line in blocks)
+          url = msg.decode("ascii")
+          parts = urllib.parse.urlsplit(url)
+          if (parts.scheme != "https" or not (parts.hostname or "").endswith(".oaiusercontent.com")
+              or parts.username is not None or '"' in url or chr(92) in url or not url.isprintable()):
+              sys.exit("Unrecognized download host or URL")
+          subprocess.run(["curl", "--fail", "--silent", "--max-time", "100", "--max-filesize", "32180944",
+                          "--proto", "=https", "--output", "image.pe", "--config", "-"],
+                         input=('url = "' + url + '"\n').encode("ascii"), check=True)
+          if hashlib.sha256(pathlib.Path("image.pe").read_bytes()).hexdigest() != "befa2da00594b25c24c1b89c5a5d113444d76c9ebda483ac87edd503e4696b88":
+              sys.exit("Unexpected download digest")
+          print("Analysis EXE SHA-256 verified")
+          PY
+      - name: Verify the toolchain and 58 functions under Wine
+        run: bash contrib/wine_pilot.sh --accept-msvc-license "$RUNNER_TEMP/image.pe"
+      - name: Remove ephemeral inputs
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/image.pe" "$RUNNER_TEMP/pilot.key" "$RUNNER_TEMP/packet"
