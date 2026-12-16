@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D32750",
+ "target": "sub_0000000140D32750",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_140D32750::~Buffer_140D32750, ??_GBuffer_140D32750@@QEAAPEAXI@Z, UFlag_140D32750::?$Slot_140D32750::~?$Slot_140D32750, UByteFlag_140D32750::?$Slot_140D32750::~?$Slot_140D32750, Object_140D32750::~Object_140D32750, ??_GObject_140D32750@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140D32750"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "52649003e57cab18aea6d98d6b23f2a0f571e4fe0646b3f5eb5ab134d46436a9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:49:41",
+ "contributor": "claude-cloud-c3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:52:06",
+   "released": "2026-12-13 06:55:26",
+   "reason": "two owned-buffer frees through IAllocator Free; logic matches but the original stores byte +0x49 before the cmp of +0x28 and ours schedules the cmp first (tried bool and char flags)",
+   "compiles": 3,
+   "distance": 8,
+   "last_problem": "sub_0000000140D32750: 8 byte(s) differ, first at +0x2a: ours 48 83 7f 28 00 c6 47 49 / original c6 47 49 00 48 83 7f 28",
+   "best": true
+  },
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-16 04:47:22",
+   "released": "2026-12-16 13:49:46",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
