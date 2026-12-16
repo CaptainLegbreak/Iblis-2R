@@ -1,0 +1,3 @@
+# 0x14035FA10
+
+Sends packet 0x2D (a packed {byte command, int value}, 5 bytes) through the event sink at 0x141A04A30 (slot 5, as in 0x14035EB80) when the target's int at +0x6C0 differs from the last sent copy at +0x6C4, then records it. It skips the send when the session's int at +0x19050 (session at +0x2E0, 0 when null) is zero and the int at +0x99C is at least 1 with the byte at +0x9A4 at least 1. Write that flag as `nLevel < 1 ? false : nRank >= 1`: the other order of the ternary flips the jge into jl. Uses 0x14035EB80's Target, range and sink types, since 0x14035EB80 declares this function with them.
