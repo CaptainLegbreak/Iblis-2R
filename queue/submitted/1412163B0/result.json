@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412163B0",
+ "target": "sub_00000001412163B0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001412163B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "65e1bb4636bd2250ffd0b7b74bbd3364e32f2e297d0cc0c2aaf08567dd890993",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:37:03",
+ "contributor": "claude",
+ "chat": "2r-m2s3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:20:56",
+   "released": "2026-12-13 07:23:52",
+   "reason": "protobuf serialize: same 93 bytes but the original keeps the target in rdx and the field in rax (mov r8,rdx; mov rdx,rax at the call); ours moves the target into r8 at entry. Tried ternary, if/else fallback, by-reference field, a cached has-bits local, an output local, and a member function",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001412163B0+0x1e: g_0000000141E0FE88 is marked 0x141e0fe88 but the original uses 0x181acabd2"
+  },
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 23:06:41",
+   "released": "2026-12-13 23:06:48",
+   "reason": "twin of 0x00000001411A2150 re-addressed, not equal: candidate.cpp:25: function sub_00000001411905F0 is declared unsigned char*(int,Sub_1412163B0*,unsigned char*) here but unsigned char*(int,Sub_1411841A0*,unsigned char*) by its declarations in 1 unit(s",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}
