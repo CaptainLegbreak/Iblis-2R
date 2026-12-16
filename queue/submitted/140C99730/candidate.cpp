@@ -1,9 +1,10 @@
+struct Setting_00000001400A4060; struct Setting_00000001400A9380; struct Setting_00000001400AA4A0;
 int sub_0000000140823E40(void* pObject);   // 0x0000000140823E40
 // iblis: differs the getter result is stored both as an int and tested as nonzero here, so it returns a value; the definition is written as void
-void* sub_00000001400AA4A0();   // 0x00000001400AA4A0
-void* sub_00000001400A9380();   // 0x00000001400A9380
+Setting_00000001400AA4A0* sub_00000001400AA4A0();   // 0x00000001400AA4A0
+Setting_00000001400A9380* sub_00000001400A9380();   // 0x00000001400A9380
 void* sub_00000001400AA810();   // 0x00000001400AA810
-void* sub_00000001401D63F0();   // 0x00000001401D63F0
+Setting_00000001400A4060* sub_00000001401D63F0();   // 0x00000001401D63F0
 
 struct Options_140C99730
 {
