@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014073F220",
+ "target": "Message_14073F220::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_14073F220::HasFields, WriteVarint32ToArray, WriteTagToArray"
+ ],
+ "functions_verified": [
+  "0x0000000140713C40",
+  "0x0000000140719C70",
+  "0x000000014073F220",
+  "0x0000000140A6B9B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d796b416e0ba3ccd869fb83933202d5487394e3ba5ee17b76e93a3a36c25dcac",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:45:43",
+ "contributor": "claude",
+ "chat": "2r-m2s6",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 10:38:00",
+   "released": "2026-12-13 10:42:09",
+   "reason": "matches except the output cursor lives in r8 (original) vs rdx (ours); register allocation",
+   "compiles": 17,
+   "distance": 1001,
+   "last_problem": "Strc_14073F220::Get+0x38: sub_0000000140713C40 is marked 0x140713c40 but the original uses 0x100ff3f5b",
+   "best": true
+  }
+ ]
+}
