@@ -9,5 +9,16 @@
   "distance": 6,
   "last_problem": "sub_0000000140B26EE0: 6 byte(s) differ, first at +0x5: ours 20 8b 02 48 8b da 48 8d / original 30 8b 02 48 8b da 48 8d",
   "best": true
+ },
+ {
+  "chat": "2r-t06m",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:55:08",
+  "released": "2026-12-16 13:58:43",
+  "reason": "frame 0x30 vs 0x20 with local in rdx home (+0x48); 16B struct gives 0x30 frame (3B diff) but moves local to +0x20; likely LTCG dropped 5th arg",
+  "compiles": 8,
+  "distance": 3,
+  "last_problem": "sub_0000000140B26EE0: 24 byte(s) differ, first at +0x5: ours 20 8b 02 48 8b da 48 8d / original 30 8b 02 48 8b da 48 8d",
+  "best": true
  }
 ]
