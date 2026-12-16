@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141376330",
+ "target": "sub_0000000141376330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_141376330::~Buffer_141376330, Member14142F480_141376330::~Member14142F480_141376330, Node_141376330::~Node_141376330, ??_GNode_141376330@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000141376330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bdfe61d2062190ba1d62d17d4e9cdec492019883d0a7e63e4ba4e3f87f4458cf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:26:19",
+ "contributor": "claude-cloud-c3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-16 04:24:18",
+   "released": "2026-12-16 13:24:42",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
