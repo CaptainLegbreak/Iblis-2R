@@ -2,22 +2,22 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BE358[];   // 0x00000001417BE358
 
-struct Value_1411022A0
+struct sub_00000001411022A0_Value
 {
     unsigned long long n0;
     unsigned long long n8;
     double f10;
 };
 
-struct Callable
+struct sub_00000001411022A0_Callable
 {
-    void** pVtbl;
+    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
     void* pCapture;
-    Value_1411022A0 tValue;
+    sub_00000001411022A0_Value tValue;
 };
 
 // 0x00000001411022A0
-Callable* sub_00000001411022A0(const Callable* pThis, Callable* pWhere)
+sub_00000001411022A0_Callable* sub_00000001411022A0(const sub_00000001411022A0_Callable* pThis, sub_00000001411022A0_Callable* pWhere)
 {
     pWhere->pVtbl = g_0000000141717548;
     pWhere->pCapture = pThis->pCapture;
