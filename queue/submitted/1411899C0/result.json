@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411899C0",
+ "target": "Message_1411899C0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RepeatedField::size, RepeatedField::Get, WriteVarint32ToArray, WriteUInt32ToArray"
+ ],
+ "functions_verified": [
+  "0x0000000140A6B9B0",
+  "0x00000001411899C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fbfe970f3f28466c33bf28b3f9b338351c076c710f7a9a5a3214ccf315004345",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:09:47",
+ "contributor": "claude",
+ "chat": "2r-s01k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 17:21:43",
+   "released": "2026-12-14 17:22:52",
+   "reason": "LTCG register use: loop index kept in r8/r9 across the varint writer call",
+   "compiles": 3,
+   "distance": 1135,
+   "last_problem": "sub_00000001411899C0: ours is 3 bytes, the original is 138",
+   "best": true
+  }
+ ]
+}
