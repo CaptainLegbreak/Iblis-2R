@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014072D570",
+ "target": "Message_14072D570::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear, ProtoString_1413B9650::Clear, Message_14072D570::HasBit"
+ ],
+ "functions_verified": [
+  "0x000000014072D570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a930bd7321c70059b0ea119b1be8fb0366cc9796a8409235d137d0ab389d043b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:17:41",
+ "contributor": "claude",
+ "chat": "2r-c12q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q7",
+   "contributor": "claude-cloud-c9",
+   "claimed": "2026-12-15 03:22:18",
+   "released": "2026-12-15 03:26:03",
+   "reason": "protobuf Clear family: byte-equal except shrink-wrapped rdi save slot [rsp+0x38] orig vs [rsp+0x30] ours; tried flat, UnknownSet*& helper, forceinline, lambda, const& alias of this (see NOTES)",
+   "compiles": 7,
+   "distance": 2,
+   "last_problem": "sub_000000014072D570: 2 byte(s) differ, first at +0x4b: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ]
+}
