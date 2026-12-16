@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-16 20:43:22",
+  "released": "2026-12-16 20:50:19",
+  "reason": "Hash table clear: frees each bucket chain through the allocator's Free (slot 4), then the bucket array, then nulls it. The original keeps the bucket array in rdi, overwrites it with the next node inside the chain loop and reloads it from +8 only after a non-empty chain (keeping a copy in rax for the final free). 24 combinations of local or member reads, refresh placement and loop shape got within 4 to 22 bytes but none reproduce that register use.",
+  "compiles": 53,
+  "distance": 1003,
+  "last_problem": "sub_0000000140085E30: ours is 150 bytes, the original is 159",
+  "best": true
+ }
+]
