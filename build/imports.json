@@ -8,6 +8,8 @@
   "0x00000001415DC108": "CryptCreateHash",
   "0x00000001415DC110": "CryptGenRandom",
   "0x00000001415DC118": "CryptAcquireContextW",
+  "0x00000001415DC178": "CertFreeCertificateContext",
+  "0x00000001415DC358": "UnmapViewOfFile",
   "0x00000001415DC390": "SetFilePointer",
   "0x00000001415DC398": "SetEndOfFile",
   "0x00000001415DC3F8": "SetLastError",
