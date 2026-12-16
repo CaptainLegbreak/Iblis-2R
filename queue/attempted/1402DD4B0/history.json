@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-16 14:52:05",
+  "released": "2026-12-16 15:06:17",
+  "reason": "branch tail: type loaded into eax in each arm before the join; ~15 variants",
+  "compiles": 21,
+  "distance": 1002,
+  "last_problem": "sub_00000001402DD4B0: ours is 146 bytes, the original is 152",
+  "best": true
+ }
+]
