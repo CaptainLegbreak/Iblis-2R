@@ -1,7 +1,8 @@
+struct String_140035890;
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417FA0E8[];   // 0x00000001417FA0E8
 
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
 
 struct Source_14134E8A0
@@ -30,7 +31,7 @@ Callable_14134E8A0* sub_000000014134E8A0(Callable_14134E8A0* pWhere, const Sourc
     pWhere->pVtbl = g_0000000141717548;
     pWhere->pFirst = pSource->pFirst;
     pWhere->pSecond = pSource->pSecond;
-    sub_000000014005CDA0(pWhere->aText, pSource->pText, pSource->nTextLength);
+    sub_000000014005CDA0(reinterpret_cast<String_140035890*>(pWhere->aText), pSource->pText, pSource->nTextLength);
     unsigned long long* pValue = &pWhere->nValue;
     *pValue = 1;
     sub_00000001400781C0(pValue, &pSource->nValue);
