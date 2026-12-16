@@ -6599,6 +6599,7 @@ struct PairRangeHolder;
 struct Pair_000000014005DA30;
 struct Pair_0000000140CDFB50;
 struct Pair_00000001410EA340;
+struct Pair_00000001415DAF50;
 struct Pair_1401B01C0;
 struct Pair_1401B03A0;
 struct Pair_1402F4F10;
@@ -7492,6 +7493,7 @@ struct Shared_1415B50A0;
 struct Shared_1415B50E0;
 struct Shared_1415B5120;
 struct Shared_1415B5160;
+struct Shared_1415D8460;
 struct Shared_1415D8670;
 struct Shared_1415D86E0;
 struct Shared_1415D8750;
@@ -55366,6 +55368,12 @@ struct Pair_00000001410EA340
     sub_0000000140069E80_Slot tSecond;               // +0x28  0x00000001410EA340
 };
 
+struct Pair_00000001415DAF50
+{
+    void* pFirst;                                    // +0x00  0x00000001415DAF50
+    void* pSecond;                                   // +0x08  0x00000001415DAF50
+};
+
 struct Pair_1402F4F10
 {
     void* pFirst;                                    // +0x00  0x00000001402F4F10
@@ -61128,6 +61136,12 @@ struct Shared_1415B5160
     unsigned long long nLength;                      // +0x08  0x0000000140036B60
     unsigned long long nCapacity;                    // +0x10  0x0000000140036B60
     char szText[1];                                  // +0x18  0x0000000140036B60
+};
+
+struct Shared_1415D8460
+{
+    char _unk0x00[0x8];
+    long volatile nRefs;                             // +0x08  0x00000001415D8460
 };
 
 struct Shared_1415D8670
