@@ -56,6 +56,7 @@
   "0x00000001415DCA08": "ReleaseSRWLockShared",
   "0x00000001415DCA10": "AcquireSRWLockExclusive",
   "0x00000001415DCA18": "ReleaseSRWLockExclusive",
+  "0x00000001415DCA48": "GetCurrentProcessId",
   "0x00000001415DCA58": "DeleteCriticalSection",
   "0x00000001415DCA68": "RaiseException",
   "0x00000001415DCA70": "GetLastError",
