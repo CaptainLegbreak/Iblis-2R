@@ -1,4 +1,13 @@
-float sub_00000001400C7050(float fValue);   // 0x00000001400C7050
+extern "C" double fabs(double);
+#pragma intrinsic(fabs)
+
+static __declspec(noinline) float sub_00000001400C7050(float f);
+
+// 0x00000001400C7050
+static float sub_00000001400C7050(float f)
+{
+    return (float)fabs(f);
+}
 
 struct Vector_EDB520
 {
