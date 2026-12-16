@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404E4080",
+ "target": "Obj_1404E4080::Obj_1404E4080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LiteString_1404E4080::LiteString_1404E4080, Vec3_1404E4080::Vec3_1404E4080, Sub16_1404E4080::Sub16_1404E4080, Sub16B_1404E4080::Sub16B_1404E4080"
+ ],
+ "functions_verified": [
+  "0x00000001404E4080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7ff486e0cb865ae68166c1c7198abe2e0c3b44a6bc69455e81c225aef01fd683",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:26:56",
+ "contributor": "claude",
+ "chat": "2r-f13m",
+ "attempts": 1,
+ "history": []
+}
