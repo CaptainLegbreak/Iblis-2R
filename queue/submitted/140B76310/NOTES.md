@@ -1,0 +1,1 @@
+Matched. Connection reset: three helpers, two memsets, flag 0x10 at 0xB6C, then 0xD18=-1, 0xCC8=0 and 32 bytes at 0xE18 cleared with memset (an aggregate = {} schedules the movups before the int store), then both states reset.
