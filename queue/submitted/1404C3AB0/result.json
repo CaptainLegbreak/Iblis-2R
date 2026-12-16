@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404C3AB0",
+ "target": "sub_00000001404C3AB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashTable_1404C3AB0::Hash, HashTable_1404C3AB0::Find"
+ ],
+ "functions_verified": [
+  "0x00000001404C3AB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2635ba129b15e00a408f428eef6a5292873bf0c6de4fb3983f72d364f2713b67",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:16:17",
+ "contributor": "claude",
+ "chat": "2r-f13m",
+ "attempts": 1,
+ "history": []
+}
