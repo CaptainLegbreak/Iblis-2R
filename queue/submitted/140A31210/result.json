@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A31210",
+ "target": "CopyCmdListImpl_0000000140A31210::End",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A31210"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "28b8da68d021538f6130c3ea08e061e638ed145dc3b859da9c7ce5a95c221f40",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 09:26:29",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-16 05:00:23",
+   "released": "2026-12-16 14:01:21",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
