@@ -1,0 +1,3 @@
+# 0x1401A3B00
+
+Picks the item-service panel's title key ("OrificePanelTitle" when 0x141EDB0C8 is clear, else "Addsocketsui" for mode 0x1FF, "Personalizeui" for 0x200, otherwise "Upgrade"), wraps it in a {pointer, length} view and returns 0x1404C3C50's lookup. Start from `const char* p = "Upgrade";` and overwrite it in an if/else-if chain: that hoists the "Upgrade" lea to the top and gives the cmovne. The length comes from an inline helper `if (*p) return strlen(p); return 0;`: it duplicates the call tail and materializes the empty length with xor eax,eax; a ternary in the initializer stores an immediate 0, and a length local merges the tails.
