@@ -1,7 +1,8 @@
+struct String_140035890;
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417FA2A0[];   // 0x00000001417FA2A0
 
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 typedef unsigned long long size_t;
 
 [[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept
@@ -36,7 +37,7 @@ Callable_14134E120* sub_000000014134E120(const Callable_14134E120* pThis, Callab
     pWhere->pVtbl = g_0000000141717548;
     pWhere->pFirst = pThis->pFirst;
     pWhere->pSecond = pThis->pSecond;
-    sub_000000014005CDA0(pWhere->aText, (const void*)pThis->aText[0], pThis->aText[1]);
+    sub_000000014005CDA0(reinterpret_cast<String_140035890*>(pWhere->aText), reinterpret_cast<const char*>((const void*)pThis->aText[0]), pThis->aText[1]);
     new (&pWhere->tPayload) Payload_1413832F0(pThis->tPayload);
     unsigned long long* pValue = &pWhere->nValue;
     *pValue = 1;
