@@ -9,5 +9,16 @@
   "distance": 1005,
   "last_problem": "sub_0000000140994D00: ours is 58 bytes, the original is 53",
   "best": true
+ },
+ {
+  "chat": "2r-t05a",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:51:48",
+  "released": "2026-12-16 14:09:00",
+  "reason": "LTCG dropped arg 2 (rdx) on tail-jmp to 0x140998000 (0/2 sites set rdx; callee overwrites rdx at +0x31); not in ltcg_dropped_args.json and ltcg.py only strips call, not jmp (55 vs 53 B + rbx/rdi swap)",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "Obj_140994D00::Run: ours is 55 bytes, the original is 53",
+  "best": true
  }
 ]
