@@ -9,5 +9,16 @@
   "distance": 2769,
   "last_problem": "PALETTE_LoadPaletteFiles: ours is 3 bytes, the original is 1772",
   "best": true
+ },
+ {
+  "chat": "2r-l3a9",
+  "contributor": "claude",
+  "claimed": "2026-12-16 10:38:43",
+  "released": "2026-12-16 10:50:28",
+  "reason": "1754 vs 1772 B; all but remap loop matches (archive/shared-ref part needs noalias LoadInto + inline by-value wrapper, FileResult 24 B, callback slot 0x50). Diff at +0x3CD..+0x4EC: original clamps each channel (cmovg in int) before movzx, ours sinks clamps after truncation (tried ternaries, if-clamp, uchar locals, template min, noalias callee); inner loop load order green/blue/red; status read mov eax,[rsi] (volatile reshuffles regs); end lea/test vs cmp. See NOTES.md",
+  "compiles": 29,
+  "distance": 1018,
+  "last_problem": "PALETTE_LoadPaletteFiles: ours is 1754 bytes, the original is 1772",
+  "best": true
  }
 ]
