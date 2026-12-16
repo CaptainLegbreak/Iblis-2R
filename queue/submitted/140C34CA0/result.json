@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C34CA0",
+ "target": "sub_0000000140C34CA0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C34CA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1acba7314bfc001ee3816eb686e1b363eb86466fa466cb1ff315655b5a02cf85",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 12:17:15",
+ "contributor": "claude",
+ "chat": "2r-n3k8",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-13 00:02:27",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
