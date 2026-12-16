@@ -1,3 +1,4 @@
+struct String_140035890;
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -8,7 +9,7 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct String_140C80CD0
 {
@@ -19,7 +20,7 @@ struct String_140C80CD0
     unsigned long long nUnknown20;          // 0x20
     unsigned long long nUnknown28;          // 0x28
 
-    String_140C80CD0(const void* pText, unsigned long long nSize) { sub_000000014005CDA0(this, pText, nSize); }
+    String_140C80CD0(const void* pText, unsigned long long nSize) { sub_000000014005CDA0(reinterpret_cast<String_140035890*>(this), reinterpret_cast<const char*>(pText), nSize); }
     ~String_140C80CD0()
     {
         if (nCapacity >= 0)
