@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "Message_0000000141259480::Serialize: ours is 116 bytes, the original is 115",
   "best": true
+ },
+ {
+  "chat": "2r-s01k",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:06:29",
+  "released": "2026-12-16 13:16:58",
+  "reason": "LTCG: element writer 0x14125CFE0 has its constant field-number param removed, so rcx is unset at the call. Every form that defines rcx swaps this/offset (rdi/rsi vs original rsi/rdi) or adds bytes; a 2-param prototype matches everything except the call-site registers. A post-compile ltcg_dropped_args entry would not be enough. Variants in NOTES",
+  "compiles": 22,
+  "distance": 16,
+  "last_problem": "Message_141259480::Serialize: ours is 120 bytes, the original is 115",
+  "best": true
  }
 ]
