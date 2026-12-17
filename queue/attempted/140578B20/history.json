@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 11:33:29",
+  "released": "2026-12-17 11:36:53",
+  "reason": "reflection type descriptor built in a function static (two ids from the shared counter, size, getters including itself); retail zeroes the 16-byte name temp on the stack after the two id calls and stores the zero blocks at +0x20/+0x70/+0x80 with aligned movdqa; ours hoists the temp zeroing before the calls and merges +0x68..+0x88. Best tried: a constructor with the span passed by value. Same family as 0x1405450C0, 0x140578B20, 0x1406E7970",
+  "compiles": 1,
+  "distance": 1009,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (227 bytes)): sub_0000000140578B20: ours is 279 bytes, the original is 270",
+  "best": true
+ }
+]
