@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140839C00",
+ "target": "sub_0000000140839C00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Record::Record, uninitialized_copy, _Adl_verify_range, _Get_unwrapped, _Idl_distance, _Get_unwrapped_n, PEAURecord::?$_Uninitialized_backout::?$_Uninitialized_backout, PEAURecord::?$_Uninitialized_backout::~?$_Uninitialized_backout, PEAURecord::?$_Uninitialized_backout::_Release, _Emplace_back, _Seek_wrapped, _Destroy_range, forward, _Construct_in_place, forward, addressof, _Voidify_iter"
+ ],
+ "functions_verified": [
+  "0x0000000140839C00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1b8896fd4c8c346f73314ecf583977b92a5b23bcbb46df3289c7414a1e090096",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 07:57:33",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
