@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 10:29:27
+
+Four scratchcompiles:121baseline (Save notinlined), forceinlineSave285, referenceoffset290, boolEnd+explicitintconversion288/native292. Important sourcecorrection: offset must remainreference toactualroot member10/58, becauseopaqueprintf canmutatecontainer; initial byvalueoffsetincorrectlycachedit. Native decodesnext pointer toRBX beforeprintf; candidate insteadcarriesrawRBX andEndboolEDI acrossprintf andsharesCMOVatloophead, introducingdifferentNVroles/loopshape. Actualfilemodew andformats %s newline /!%s newline fromguardedreferenceddata; filepathE8, nodevalue28, relativeoffsetnext slot+8 allcorrect. TaggedlistEnd true lowbit1 ornull, no magic sentinelguess. Need originaliteratorNext/First source shape to forceexistingdecodephase; no dummyformal/padding.
