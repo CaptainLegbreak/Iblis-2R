@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 20:53:19",
+  "released": "2026-12-16 20:56:30",
+  "reason": "Honest memset tail source179vs180: SSE clear vs original3scalar stores. Best180 EQUAL union model explicitly REJECTED unsupported steering, not submitted; DO NOT ADOPT best.cpp. Full honest source and reason in NOTES.",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "sub_0000000140436870: ours is 179 bytes, the original is 180",
+  "best": true
+ }
+]
