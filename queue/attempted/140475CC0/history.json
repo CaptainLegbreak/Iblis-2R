@@ -9,5 +9,16 @@
   "distance": 1002,
   "last_problem": "sub_0000000140475CC0: ours is 155 bytes, the original is 157",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 18:53:29",
+  "released": "2026-12-16 19:08:31",
+  "reason": "Actual Codex PATH assert getters153 vs157, OR154; unitR8/tempEDX vs targetR9/R8D. Widened switch156 but wrong64-bit instructions.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_0000000140475CC0: ours is 154 bytes, the original is 157",
+  "best": true
  }
 ]
