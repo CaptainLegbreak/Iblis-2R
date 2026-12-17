@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 21:03:24",
+  "released": "2026-12-16 21:11:37",
+  "reason": "Actual GrowBy helper restores306 B but114 scratch/scheduling bytes differ; bounded type/standard/helper probes preserved, need real source context",
+  "compiles": 9,
+  "distance": 114,
+  "last_problem": "sub_00000001402CA6E0: ours is 307 bytes, the original is 306",
+  "best": true
+ }
+]
