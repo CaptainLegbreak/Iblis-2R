@@ -1,0 +1,6 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-17 10:15:49
+
+11 scratches. Retained454/native466, not12 actual differences. Full case-insensitive ASCII JP/SA/KR/GB classification returns1/2/4/8; byte>=80h remains unchanged, matching signedchar range test plus unsigned result. Initial byte-input helper267B incorrectly narrowed loop comparisons relative to native full-int phase; int input with signedbyte range conversion brings451B. Actual one-pointer read cursors plus explicit last-result variable retain independent input/literal pointers and full32bit fourth compare, improving454B. Native keeps original inputR10, cursorRBX/literalR11; ours keeps originalRCX, cursorRAX/literalRDX and uses RBX letter value, changing prefixes/alignments. Lower uchar/char return boundaries inert; Letter value wrapper406 worse and removed. Swapping Compare formal roles/direct ternary446 worse; C++17 and forceinline Lower inert. Final ordinary-inline454 source already freshly reproduced before inert forceinline; unused modifiers/Letter/argument swaps removed. Non-original read-cursor model explicitly labelled, no qualifiers/barriers/padding/extra accesses.
+
+Original-image guarded runner checksum88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; missing/recovered pages excluded.
