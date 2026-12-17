@@ -1,0 +1,3 @@
+162 B first-source EQUAL: beginthreadex suspended, publish callback/context after observed volatile callback clears, ResumeThread. Complete matched callback71E0 returns0 and takes same object pointer; explicit cast changes signedness of32-bit zero return and pointer spelling only under Windowsx64 ABI. Callback read publication volatility corresponds native PAUSE/MOV loop. Runtime beginthreadex/errno recognized, constant final result referenced unchanged.
+
+Original-image compatibility: guarded runner SHA25688ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered105 pages excluded; pinned compiler flags unchanged.
