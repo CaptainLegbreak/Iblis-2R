@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014028CB90",
+ "target": "sub_000000014028CB90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Flags, Special"
+ ],
+ "functions_verified": [
+  "0x000000014028CB90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ed043e5d1e7e82425c3fe096b8c449dc4a564f527d6e66a3fcc3e7efc670aa5a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 05:49:27",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
