@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 05:30:50",
+  "released": "2026-12-17 05:37:43",
+  "reason": "174/native164: default pointerRSI save versus nativeR10 across118E530, extra home. Flags/tag body already native; next campaign grounds actual132B118E530 helper rather than inventing preservation.",
+  "compiles": 1,
+  "distance": 1010,
+  "last_problem": "sub_000000014125C7E0: ours is 174 bytes, the original is 164",
+  "best": true
+ }
+]
