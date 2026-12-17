@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 18:35:03",
+  "released": "2026-12-16 18:40:56",
+  "reason": "Collision/flagcleanup155 vs157 B: originalunitR9/pathRDX andexplicitnull-copy, oursunitRDX/pathR8. RealPATH_GetX/Y factorization unchanged; full source/fieldproof retained.",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_0000000140475CC0: ours is 155 bytes, the original is 157",
+  "best": true
+ }
+]
