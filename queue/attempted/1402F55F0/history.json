@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:41:59",
+  "released": "2026-12-16 17:45:48",
+  "reason": "Reconstructed9x9 coordinate and2/4-column result tables. Widen fifth argument before loops:126\u2192144 B vs145 original. Original rbx/r8 allocation and early imagebase LEA differ; int/64-bit index shapes explored.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_00000001402F55F0: ours is 144 bytes, the original is 145",
+  "best": true
  }
 ]
