@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C05880",
+ "target": "Object_140C05880::Object_140C05880",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140035890::String_140035890, Value_140C05880::Value_140C05880, UString_140035890::?$Optional_140C05880::?$Optional_140C05880, _K::?$Optional_140C05880::?$Optional_140C05880, UValue_140C05880::?$Optional_140C05880::?$Optional_140C05880, H::?$Optional_140C05880::?$Optional_140C05880"
+ ],
+ "functions_verified": [
+  "0x0000000140C05880"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c0d84bbe95d8a9c5bd54b40166d102d14cb031df2c12ad0a8ecfe76d5224a544",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 03:46:56",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
