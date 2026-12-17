@@ -1,0 +1,1 @@
+Original-image compatibility: guarded runner authenticated the documented original image; recovered pages excluded. Inferred unsigned buffered writer, direct cursor/limit and overflow virtual boundary. First candidate EQUAL 160 bytes and three unwind entries. No third-party identity established; pinned MSVC streambuf layout and signed count differ.
