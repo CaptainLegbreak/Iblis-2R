@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-17 07:17:00
+
+Compatibility: authenticated original through guarded runner; recovered pages excluded. One faithful baseline166/native166. Native ignores first arg of real7EEF60 registration and does not setRCX; canonical four-formal sourcecall(nullptr,...) emits XOR ECX2B at+57. Existing known sibling gate, not retried: no verifier patch/fake ABI. Separate native DWORD8/C zero publications merge sourceQWORD8 (saves2B), so equal total size hides two distinct mismatches plus scheduling. All other observed field resets and hooks/lock/globals retained; no extra fields initialized. Actual private full7EEF60 body exists matched but not inserted speculatively to fake clobbers. Private baseline copy C:/Users/Esk/Documents/Codex/2026-11-06/are/work/iblis-140F78030-baseline.cpp. No flags/settings/image changes.

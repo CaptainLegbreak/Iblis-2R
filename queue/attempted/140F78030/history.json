@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 07:12:38",
+  "released": "2026-12-17 07:17:00",
+  "reason": "Baseline166 hides real7EEF60 unusedfirstarg XOR ECX2B plus merged DWORD8/C2B saving; known sibling ABI normalization gate. No new lever, rotateonebaseline.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140F78030+0x5a: sub_00000001407EEF60 is marked 0x1407eef60 but the original uses 0xcc408015"
+ }
+]
