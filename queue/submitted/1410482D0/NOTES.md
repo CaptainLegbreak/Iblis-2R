@@ -1,0 +1,1 @@
+EQUAL158B first-source registry lookup sibling using exactF673E0 source and own registry global. Labelled volatile eager snapshots, canonical strlen/memcmp and pointer-storage refinement retained. Guarded documented original image; recovered pages excluded.
