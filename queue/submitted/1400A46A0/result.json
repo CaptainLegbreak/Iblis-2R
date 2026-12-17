@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400A46A0",
+ "target": "sub_00000001400A46A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, Function_A46A0::Function_A46A0, Function_A46A0::InitEmpty, Function_A46A0::Init, Function_A46A0::Init, Function_A46A0::Function_A46A0, Function_A46A0::~Function_A46A0, Function_A46A0::Reset, Optional_A46A0::Optional_A46A0, ZeroGroup_A46A0::ZeroGroup_A46A0, ZeroGroup_A46A0::Clear, Setting_00000001400A4060::Setting_00000001400A4060"
+ ],
+ "functions_verified": [
+  "0x00000001400A46A0",
+  "0x00000001415AE290"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (259 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "4a9c90ca825d64e620b1ffe23103a521163d98fb5d8ccc9b4f7a9b2ecc34c6c9",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-17 07:07:36",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
