@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014028BD30",
+ "target": "sub_000000014028BD30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Difference_14028BD30, Clamp_14028BD30, VectorF_14028BD30::VectorF_14028BD30, VectorF_14028BD30::operator*"
+ ],
+ "functions_verified": [
+  "0x000000014028BD30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ddedf33b82aded49c875b3a7d0bf4c2d608655426ef3ee6c64132125eec73600",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 22:12:23",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
