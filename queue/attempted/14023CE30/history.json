@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 00:37:09",
+  "released": "2026-12-17 00:41:08",
+  "reason": "240/274 normalized; native preserves separate search join+end reload+bytecount memcpy versus compilerfolded bounds; pinned algorithms andErasehelper inert.",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "sub_000000014023CE30: ours is 268 bytes, the original is 274",
+  "best": true
+ }
+]
