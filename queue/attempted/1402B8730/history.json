@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 2038,
   "last_problem": "DATATBLS_LoadMonTypeTxt: ours is 3 bytes, the original is 1041"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 13:07:43",
+  "released": "2026-12-17 13:10:44",
+  "reason": "Handoff PARK. Full gameplay table+equivalenceDFS replaces empty starter;2scratch compiles1011normalized vs1041. Scalar initialization inert. Sources/NOTES preserved; no EQUAL.",
+  "compiles": 2,
+  "distance": 1023,
+  "last_problem": "DATATBLS_LoadMonTypeTxt: ours is 1018 bytes, the original is 1041",
+  "best": true
  }
 ]
