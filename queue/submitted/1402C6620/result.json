@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402C6620",
+ "target": "sub_00000001402C6620",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindValue"
+ ],
+ "functions_verified": [
+  "0x00000001402C6620"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "38026fed153b93362fdfe977e5484a59ab476a79bea46e1b17e9d43879a53e35",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 10:02:00",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
