@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014098D5A0",
+ "target": "sub_000000014098D5A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): State_98D5A0, Hash_98D5A0, Find_98D5A0"
+ ],
+ "functions_verified": [
+  "0x000000014098D5A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {
+  "SleepConditionVariableSRW": "0x00000001415DC590",
+  "WakeAllConditionVariable": "0x00000001415DC578"
+ },
+ "source_sha256": "f42fe6969145129ab0de13b22e74ddeb6c05a81de3a550a9466d5a795c4645ae",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 04:48:21",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
