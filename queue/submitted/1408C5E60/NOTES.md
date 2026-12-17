@@ -1,0 +1,1 @@
+Compatibility: original authenticated image via guarded runner; recovered pages excluded. Same proven matrix64 plus canonical300-int inline snapshot as8C5D50, actual other comparator8B2F60. Signed ownership-word destructor view gives native164B and540 frame. No tool or flag changes.
