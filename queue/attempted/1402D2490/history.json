@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 12:54:37",
+  "released": "2026-12-17 12:56:49",
+  "reason": "Sibling source177/native174: actual objectID word setup plus obsolete unused second callee formal causes extra setup; ID-forward probe178. Need real2D1180 body/drop evidence, no fabricated clobbers.",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "sub_00000001402D2490: ours is 178 bytes, the original is 174",
+  "best": true
+ }
+]
