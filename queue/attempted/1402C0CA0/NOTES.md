@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 06:11:19
+
+186B bytecode compilation/append wrapper; source201B. Native primary ABI9formals: version,expression,base,offset,unused5/6/7,context8,outputbuffer9. Actual fixed1024B compile buffer proved by covered direct7D4440 bounds. Callee args4/5/6 unused: incomingR9 first referenced byoverwrite LEA7D44A7; audit foundzero incomingstack5/6 refs(RBP4F0/4F8 andRSP5F0/5F8). Extra15B in ordinarysource zero those slots, absentnative; currentLTCGmapping hasno7D4440 entry. Other argument/load ordering also differs, so NOT claiming normalization alone exact. Source usesdefinedzero placeholders, never uninitialized arguments or fabricated callee. Named Success path/ordinaryBuffer::operator[] probe same201B. Two compiles; root notified for owner review, no shared matcheredit.
