@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 01:18:16",
+  "released": "2026-12-17 01:24:45",
+  "reason": "Tagged locator: constructor/factory174 vs183; zero/type/path register sharing differs; explicit outpointerwrapper183 has145 operand differences. Tooloverloadambiguity resolved via labelled generic valuector;5probes.",
+  "compiles": 5,
+  "distance": 145,
+  "last_problem": "Locator::Locator: ours is 174 bytes, the original is 183",
+  "best": true
+ }
+]
