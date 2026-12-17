@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-16 20:51:12
+
+Collision clear wrapper. Canonical signed Unit type, original Codex PATH assert-bearing getters copied from exact14042D400. Best153/157B: original unit R9 and switch temp R8D; ours unitR8 and switch tempECX, four missing REX prefixes. Path pointer loads use saved unit instead of original RCX. Downstream coordinate cases/call/guard shape identical. Unit assertions add real assert and are rejected; unsigned switch147B, unsigned getter return, signed enum, inline flags-clear, compound null-room wrapper leave153B. Context missing for original coordinate helper register allocation. Retained labelled null-room guard wrapper. One initial accidental starter3B compiled when local generator failed reading moved queue source; not substantive evidence. Total compiler launches9, including any starter/diagnostic. Guarded documented original image; recovered pages excluded.
