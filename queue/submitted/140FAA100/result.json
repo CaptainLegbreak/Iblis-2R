@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FAA100",
+ "target": "sub_0000000140FAA100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): swap, swap, swap, swap, move, move, move, move"
+ ],
+ "functions_verified": [
+  "0x0000000140FAA100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c48c89233e557a400ecdd08536ac2be94708419a7da132f09a75588fc2b487ce",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 08:39:11",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
