@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 10:48:52",
+  "released": "2026-12-17 10:59:10",
+  "reason": "Outdoor preset405raw/398normalized vs406, cached-grid and64-bit rowoffset fixed source; GP/mask/load phases remain.5scratches, invalid unconditional empty-range read discarded.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_00000001402F3A00: ours is 405 bytes, the original is 406",
+  "best": true
+ }
+]
