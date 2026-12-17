@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-16 22:45:55
+
+160/158B: current scalar/vptr initialization tail matches original instruction-for-instruction after shifting2B. Labelled volatile n8/C/18/10/14 and vptr views preserve individual stores and vtable-after-prefix order. Only known LTCG-dropped unused first formal of7EEF60 causes extra XOR ECX before call. Ordinary ctor baseline coalesces fields; empty caller-value diagnostic still XOR, user-provided empty ctor loads an uninitialized padding byte and shifts homeslot (discarded). Zero-extent adapter compile failure only inF71210, discarded. Real void*(first) prototype and nullptr restored, current fresh160B receipt. PriorF9FD30/FA2E70 proved full real noinline callee142B EQUAL does not recover omission; not repeated. No shared declaration/verifier changes. Guarded documented original image; recovered pages excluded.
