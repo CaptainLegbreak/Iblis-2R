@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014092A620",
+ "target": "sub_000000014092A620",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Tail_14092A620::Tail_14092A620"
+ ],
+ "functions_verified": [
+  "0x000000014092A620"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a19ff9df7c71bfb71e48a75bb6b5f9c0924e2957c3c0589ce56fb794d7faa220",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 03:37:31",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
