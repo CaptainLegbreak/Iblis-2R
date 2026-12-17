@@ -1,0 +1,1 @@
+EQUAL158B first candidate: nullable item finishes tagged callback, snapshots owner allocator, destroys callback then canonical05F1C0 resets/free tag; owner allocator frees item. Tagged union copied canonical layout; repeated getter intentionally preserves actual mutable callback lookup. Guarded documented original image; recovered pages excluded.
