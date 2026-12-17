@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 23:21:03",
+  "released": "2026-12-16 23:24:32",
+  "reason": "186B35 operandbytes zero/velocity XMM2/3/4 roles and current X/Y load order; explicit coords/addswap inert samebody",
+  "compiles": 3,
+  "distance": 35,
+  "last_problem": "sub_00000001402A9D40: 35 byte(s) differ, first at +0x12: ours 91 8e 00 00 00 4c 8b c9 / original 99 8e 00 00 00 4c 8b c9",
+  "best": true
+ }
+]
