@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:56:58",
+  "released": "2026-12-16 18:10:25",
+  "reason": "State-mask check167B: version/assert and table word-count must stay in loop. Ours hoists them (165B) or partially hoists lower bound (174B); tried accessor shapes, local/member versions, byte/64bit widths, volatile views, valid-version switch. Notes.",
+  "compiles": 9,
+  "distance": 1004,
+  "last_problem": "sub_000000014029D720: ours is 193 bytes, the original is 167",
+  "best": true
+ }
+]
