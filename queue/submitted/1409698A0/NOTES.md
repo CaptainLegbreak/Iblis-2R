@@ -1,0 +1,3 @@
+Compatibility: tested against the documented original image through the guarded runner; all 105 recovered pages remain excluded.
+
+EQUAL: 156 bytes. Allocates a node using the address of the position parameter, initializes its two links from the original position, assigns a by-value shared handle, copies the owner tag, and returns the node body at offset eight. The parameter destructor performs the observed strong/weak release. Caching the original position before allocation is essential: the allocator may modify the addressed local, while the original keeps its earlier value in RBX. A separate body pointer reproduces R14 and the later tag store. Both natural source variants were tested; the second matches exactly.
