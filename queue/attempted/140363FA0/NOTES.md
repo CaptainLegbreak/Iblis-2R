@@ -1,0 +1,8 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-17 05:54:32
+
+Five scratch compiles. Actual Codex PlayerPets.cpp415-440 /D2MOO PlayerPets.cpp710-736 PLAYERPETS_GetPetInfoFromPetGUID identified, plus Codex Units.cpp2156-2163 player getter and actual verified362190 pet-list accessor. D2R adds per-version table selection and32-byte list stride. All native data offsets derived: unit version1BD, player pets98, pet GUID4/info8/next18, table pet-type count1300.
+
+Original-image SHA25688ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c, mandatory coverage runner, no recovered pages. First plain actual source raw361/normalized326 LENGTH, all5 real assertion sites retained; early relocation-position check fails+4E because optimizer hoists version>=1 once before the loop and leaves only upper version<=3 test within it. Native uses one byte-range subtract/compare inside each loop and repeats accessor version assertion. Actual caller/object source saved as candidate.cpp/private363FA0-five-assert-sites361.cpp.
+
+Explicit equivalent byte-domain predicate accepts exactly1/2/3 for all256 inputs but lets optimizer remove inner assertion (raw314/norm286). Separating outer/inner accessors does not prevent elimination. Pure bool bitwise range retains5 assertions but expands to350 normalized; semantic boolean validator again removes inner check. All discarded as preferred source. Tool best314 raw is the four-assert source, not a claim of normalized closeness; notes preserve the five-site mechanism. No fabricated assertion condition, omitted required source assert, extra padding/formals or fake clobbers; full retail D2Assert.h macros used throughout. Need actual version/accessor late-inline phase; do not repeat these five range families blindly.
