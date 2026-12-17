@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140408740",
+ "target": "sub_0000000140408740",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140408740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6f592dbebb28d203978781cc105e33ec3c2cbe3dfbc9ec5482c6c7686f97a3e2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 05:09:42",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 04:45:10",
+   "released": "2026-12-17 04:49:52",
+   "reason": "All five proper NPC-switch probes276/280B; extra pre-call zero nonvolatile and different saved roles versus native EAX-zero reuse.",
+   "compiles": 5,
+   "distance": 1004,
+   "last_problem": "sub_0000000140408740: ours is 276 bytes, the original is 280",
+   "best": true
+  }
+ ]
+}
