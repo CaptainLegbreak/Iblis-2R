@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 11:19:01",
+  "released": "2026-12-17 11:22:13",
+  "reason": "Full scaled helper chain independently EQUAL165/73/59; caller170B/21 home and final operand/schedule bytes. Physical source bounded probes/memberreturn183 exhausted; no padding or fake clobbers added.",
+  "compiles": 6,
+  "distance": 21,
+  "last_problem": "Owner_669::Get: ours is 183 bytes, the original is 170",
+  "best": true
+ }
+]
