@@ -1,0 +1,1 @@
+Compatibility: authenticated original runner, recovered pages excluded. First-source EQUAL168B+4unwind from actual sibling780140 changed onlyelement stride1B0→90. Existing C++17 source convention retained; canonicalallocatorhook aliases, actual capacity/size write beforefree. No fabricated fields/flags. Logged EQUAL required before submit.
