@@ -1,0 +1,3 @@
+Compatibility: documented original image through guarded runner;105 recovered pages excluded.
+
+EQUAL156 bytes after2 compiles. Nullable400-byte aligned4 allocation throughA87F18; real66E350 base constructor receives two inputs; derived installs vtable1740048, type168=125 and clears170/178/180/188. Explicit derived body initializes vtable before pointer members, reproducing actual polymorphic construction order; putting pointer initializers before manual vtablebody first shifted stores. First incoming formalunused as original overwritesRCX withallocator immediately. Canonical basefunction and allocatorglobal declarations retained.
