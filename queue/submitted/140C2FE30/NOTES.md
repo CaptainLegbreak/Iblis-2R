@@ -1,0 +1,3 @@
+Compatibility: documented original image through guarded runner;105 recovered pages excluded.
+
+EQUAL155 bytes, first candidate. Optional pair swap: when both present swaps both strings via88C40; when one present move-constructs the absent pair using verified40-byte string ctor5D060, marks destination present and resets moved source throughC0ADD0. Empty/empty does nothing. Reset's canonical optional-array declaration is used via explicit layout-compatible cast: both members are40-byte pointer/size/capacity/inline-storage records; prior cleanup source describes the common prefix as24-byte arrays plus16-byte padding. No invented operations.
