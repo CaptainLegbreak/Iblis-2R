@@ -186,6 +186,39 @@ def codex_reference(va, row, size):
                   'is not identified yet). Work from the disassembly and D2MOO.', '']
 
 
+def d2r93847_section(vk):
+    """What D2R build 93847 (patch 3.3) shows of this function, from build/d2r93847.json (tools/d2r93847_pairs.py)."""
+    p = os.path.join(ROOT, 'build', 'd2r93847.json')
+    if not os.path.exists(p):
+        return []
+    q = next((r for r in json.load(open(p))['pairs'] if r['va'] == vk), None)
+    if not q:
+        return []
+    trust = {'exact': 'exact: the two builds have the same code here, so a source that matched 93847 should match this '
+                      'build once its addresses are this build\'s',
+             'high': 'high: the call graph pins it',
+             'medium': 'medium: a hint; check it against the disassembly before relying on it'}[q['confidence']]
+    out = ['## D2R 93847 (patch 3.3)', '',
+           'This function is %s in build 93847 (paired by %s; %s).' % (q['va93847'], q['method'], trust), '']
+    if q.get('name'):
+        out += ['- name there: `%s` (%s%s)' % (q['name'], q.get('name_source', ''),
+                                              ', ' + q['name_evidence'] if q.get('name_evidence') else '')]
+    if q.get('file'):
+        out += ['- source file there: %s%s' % (q['file'], ' (%s)' % q['module'] if q.get('module') else '')]
+    if q.get('codex'):
+        c = q['codex']
+        out += ['- its Iblis-Codex pair: %s %s in %s (%s)' % (c['va'], c['name'], c['file'], c['method'])]
+    if q.get('note'):
+        out += ['- what was learned there: ' + q['note'].replace('\n', ' ')]
+    if q.get('source93847'):
+        out += ['', '**93847 has a verified source for it:** `%s`. `python tools/port93847.py %s` turns it into '
+                '`work/%s/port93847_draft.cpp` for this build (addresses moved to this build, asserts made retail); '
+                'read the draft, then match it.' % (q['source93847'], vk, short(vk))]
+    elif q.get('verified93847'):
+        out += ['', '93847 verified this function too; this build already has it.']
+    return out + ['']
+
+
 def call_graph_section(vk):
     """Callees with their state (verified ones with the path to their source) and how many open callers wait on this
     function (build/callgraph.json; the queue hands out callees before callers)."""
@@ -369,6 +402,7 @@ def main():
     if RETAIL_ASSERT & set(callees):
         out += ['## Asserts', '', 'The calls to FOG_GetReturnAddress, FOG_DisplayHalt and exit are the retail '
                 '`D2_ASSERT(expr)` (Source/Include/D2Assert.h): include it and write the assert, not the calls.', '']
+    out += d2r93847_section(va_key(va))
     out += codex_reference(va, row, size)
     if examples:
         out += ['## Verified functions of similar size', '']

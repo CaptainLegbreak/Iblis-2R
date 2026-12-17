@@ -25,7 +25,9 @@ What it finds:
                attributed between them, is that file too (the linker keeps an object's functions together).
   names        build/curated_names.csv (set by hand), then what names.csv already has, then the Microsoft runtime's
                symbols (build/library_functions.json), then Iblis-Codex's names for paired functions
-               (build/codex_pairs.json, with Codex's tier); everything else is sub_<VA>.
+               (build/codex_pairs.json, with Codex's tier), then D2R 93847's names for functions paired with it
+               exactly or with high confidence (build/d2r93847.json, which also gives the file when the path
+               evidence here gives none); everything else is sub_<VA>.
   leaves       a function that never touches the stack has no .pdata entry: direct call targets inside no other
                function are added, their length decoded up to the last ret or jmp. So are functions only reached
                through a pointer, when they are 16-byte aligned and in no other function: a rip-relative lea of a
@@ -315,6 +317,14 @@ def main():
             codex[q['va']] = dict(name=q['codex_name'].split('@')[0].lstrip('?'), source=tier.get(int(q['codex'], 16), 'inferred'),
                                   evidence='codex-' + q['method'].replace(' ', '-'),
                                   note='Iblis-Codex %s %s' % (q['codex'], q['codex_file']))
+    # D2R 93847's names and files for functions paired with it (tools/d2r93847_pairs.py): exact and high pairs only;
+    # medium ones are hints in the brief
+    b93847 = {}
+    bp = os.path.join(ROOT, 'build', 'd2r93847.json')
+    if os.path.exists(bp):
+        for q in json.load(open(bp))['pairs']:
+            if q['confidence'] in ('exact', 'high'):
+                b93847[q['va']] = q
     rows, table, units = [], [], collections.defaultdict(list)
     for s, n, nchain in fns:
         va = va_key(s + BASE)
@@ -322,8 +332,17 @@ def main():
         if va in runtime and not o:
             o = dict(name=undecorate_base(runtime[va]['symbol']), source='library', evidence='runtime-identity',
                      module='MSVC runtime', note='%s %s' % (runtime[va]['lib'], runtime[va]['obj']))
-        elif va in codex and (not o or o.get('evidence', '').startswith('codex-')):
+        elif va in codex and (not o or o.get('evidence', '').startswith(('codex-', 'd2r93847-'))):
             o = codex[va]
+        elif va in b93847 and b93847[va].get('name') and (not o or o.get('source', 'placeholder') == 'placeholder'
+                                                           or o.get('evidence', '').startswith('d2r93847-')):
+            q = b93847[va]
+            keep = o.get('note', '') if o.get('source', 'placeholder') == 'placeholder' else ''
+            o = dict(name=q['name'], source=q.get('name_source') or 'inferred',
+                     evidence='d2r93847-' + q['method'].replace(' ', '-'), module=q.get('module', ''),
+                     file=q.get('file', ''), note=keep or 'D2R 93847 %s' % q['va93847'])
+        if va in b93847 and not o.get('file') and b93847[va].get('file'):
+            o = dict(o, file=b93847[va]['file'], module=o.get('module') or b93847[va].get('module', ''))
         name = o.get('name') or 'sub_' + va[2:]
         source = o.get('source', 'placeholder')
         if s in missing:
