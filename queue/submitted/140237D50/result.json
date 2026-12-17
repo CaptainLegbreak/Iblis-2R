@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140237D50",
+ "target": "sub_0000000140237D50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DestroyNode, ClearTable"
+ ],
+ "functions_verified": [
+  "0x0000000140237D50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b0ac4d8b202d0e2532ffcc571c4a4d29878d9a995c5498c60abba4839d7c660e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 19:34:11",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
