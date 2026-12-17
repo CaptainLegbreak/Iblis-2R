@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140206470",
+ "target": "sub_0000000140206470",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140206470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "08e2129c16ecf7fc20ef80098ad8f1ea000a3ee2852996690646ed32e2f31992",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:37:02",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:11:16",
+   "released": "2026-12-13 23:13:16",
+   "reason": "Whole-program optimization dropped four arguments from the call; needs that build",
+   "compiles": 2,
+   "distance": 1045,
+   "last_problem": "sub_0000000140206470: ours is 3 bytes, the original is 48",
+   "best": true
+  }
+ ]
+}
