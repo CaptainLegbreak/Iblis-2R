@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014085BA30",
+ "target": "sub_000000014085BA30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Holder::Holder"
+ ],
+ "functions_verified": [
+  "0x000000014085BA30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (122 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "36057d9b5c83c557ea73c8a90043c3570fec6919819b83de2cb453b3678104a1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 06:52:04",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
