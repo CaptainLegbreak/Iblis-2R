@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014134D420",
+ "target": "Owner_134D420::sub_000000014134D420",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Callback::Callback, Callback::Reset, Callback::~Callback, operator new"
+ ],
+ "functions_verified": [
+  "0x000000014134D420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "cde1834766db1b5d453bef91443674b57946bbcfdcc992b74a5ca9067f150ea3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 09:03:51",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
