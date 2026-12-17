@@ -1,0 +1,1 @@
+Authenticated documented original-image guard; recovered pages excluded. Firstsource161B EQUAL. Game version106 record lookup, unitflag40, two-coordinate helper and seven-argument action creator. 3B4750 int success result explicitly differs legacyvoid callers that ignore result; native tests EAX. Actual006CD90 canonical void* declaration adopted.
