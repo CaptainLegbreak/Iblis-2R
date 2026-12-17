@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 18:52:41",
+  "released": "2026-12-16 19:03:17",
+  "reason": "Three-map hashlookup: selectorbaseRCX/enumR9 vsoursbaseR9/enumECX;128 byte residue. Preload/localnode/FindSlot forms150 B andremoveoriginalslotreload. Algorithm/proof retained.",
+  "compiles": 5,
+  "distance": 128,
+  "last_problem": "sub_00000001402DDC70: ours ends after 150 bytes, but the original continues (next byte c0)",
+  "best": true
+ }
+]
