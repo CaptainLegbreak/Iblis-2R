@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:05:44",
+  "released": "2026-12-17 04:08:33",
+  "reason": "166/163B faithfulopaque uses RDIowner/RBXtotal, nativeR11/R10 preserved through118E530 twice andA6BCC0/A6CFB0. Full118E530 bodyunknown; peerconfirmed673BUnknownSize still31diff gate. One baseline only, knownnegative family not repeated, no fakeclobbers.",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_00000001412014F0: ours is 166 bytes, the original is 163",
+  "best": true
+ }
+]
