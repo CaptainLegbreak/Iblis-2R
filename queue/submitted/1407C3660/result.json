@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407C3660",
+ "target": "sub_00000001407C3660",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_J::?$numeric_limits::max, std::_K::?$numeric_limits::max, std::_Container_base0::_Orphan_all, std::DH::?$_Char_traits::copy, std::DH::?$_Narrow_char_traits::assign, std::D::U?$_Simple_types::?$_String_val::_Myptr, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, Traits_1407C3660::move, D::?$EngineAllocator_1407C3660::allocate, D::?$EngineAllocator_1407C3660::deallocate, D::U?$EngineAllocator_1407C3660::?$_Normal_allocator_traits::max_size, DUTraits_1407C3660::?$basic_string::assign, DUTraits_1407C3660::?$basic_string::max_size, DUTraits_1407C3660::?$basic_string::_Calculate_growth, DUTraits_1407C3660::?$basic_string::_Calculate_growth, DUTraits_1407C3660::?$basic_string::_Getal, DUTraits_1407C3660::?$basic_string::_Getal, D::U?$EngineAllocator_1407C3660::?$_Compressed_pair::_Get_first, D::U?$EngineAllocator_1407C3660::?$_Compressed_pair::_Get_first, <lambda_eae083499ab70b16a660d6e0842e2781>::operator(), _Reallocate_for, _Unfancy, max, _Construct_in_place, min, addressof, _Voidify_iter, forward"
+ ],
+ "functions_verified": [
+  "0x00000001407C20B0",
+  "0x00000001407C3660"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b807030ea2a223822253c60b97b3feb11237aa90175cbc45497c2596197b2af3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 19:22:59",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
