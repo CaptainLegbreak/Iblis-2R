@@ -1,0 +1,1 @@
+Compatibility provenance: guarded documented original dump;105 recovered code pages excluded. First candidate EQUAL155B/all3 unwindentries. Reused verified37770 CVar registration/free shape; defaultinteger3, namec_tween, helpglobal171AEF0, floatrange0..5, flags1. Established String/allocator/callee types retained.
