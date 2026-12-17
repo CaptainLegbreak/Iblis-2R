@@ -20,5 +20,15 @@
   "distance": 1020,
   "last_problem": "DATATBLS_LoadBooksTxt: ours is 749 bytes, the original is 769",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 13:07:43",
+  "released": "2026-12-17 13:10:29",
+  "reason": "Handoff PARK. Complete gameplay source replaces prior empty starter;2scratch compiles739normalized vs769. Scalar schema view inert. Fullsources/NOTES preserved; no EQUAL.",
+  "compiles": 2,
+  "distance": 1023,
+  "last_problem": "DATATBLS_LoadBooksTxt: ours is 746 bytes, the original is 769"
  }
 ]

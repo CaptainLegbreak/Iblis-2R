@@ -13,3 +13,10 @@ aligned). The original's table is 16-byte aligned too (rbp-0x60, rbp = r11-0x108
 qword store (strings first, then immediates, zeros from rsi). So alignment is not the cause. Tried: aggregate init, and
 every field assigned in its own statement (pTbl[10] then 50 assignments): identical SSE stores. My guess is LTCG's
 code generation (the image's /GL objects) does not do this constant-store merging; a /c compile cannot reproduce it.
+
+## 2r-mkh0 (esk), 2026-12-17 13:10:29
+
+## Dec17 handoff park
+Prior queue best was an empty starter. Reconstructed complete ordinary gameplay table function using existing supported Codex/D2MOO reference, available93847 source and guarded brief. Fresh baseline 739 normalized versus 769; labelled scalar schema initialization view 739 normalized. Two guarded scratch compiles; no EQUAL and no submission. All source/negative receipts retained. Plain baseline: private work/140261450-full-base.cpp; latest scalar-view experiment: private work/140261450-parked-scalar-view.cpp. Both paths are outside Git. No invented callback storage tail/padding, flags, assembly or stub clobbers.
+Books and UMod use actual observed table/linker offsets; UMod clamp invokes existing32-byte record resize. MonsterType includes supported nested-equivalence DFS source, local129-entry stack and masks/bit-table construction. Resize declarations use a labelled equivalent24-byte scalar array view; canonical consistency would need final review before any exact submission. Empty historical stubs are not claimed as meaningful baselines.
+Guarded runner uses documented original image and excludes recovered pages. No new external reference acquisition, process-memory reads, protection work, image/settings changes, reset or paid credits. Released unfinished for Mike handoff; no further work until directed.
