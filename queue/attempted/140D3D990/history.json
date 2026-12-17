@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 23:15:42",
+  "released": "2026-12-16 23:25:29",
+  "reason": "189 B/13 late epilogue ordering bytes; all main stream cursor/string/flag logic exact after explicit branches. Labelled compiler barrier reduces26 to13; real ctor/deferred endstore inert. Notes state unusedRSI is already reproduced naturally.",
+  "compiles": 6,
+  "distance": 13,
+  "last_problem": "sub_0000000140D3D990: 13 byte(s) differ, first at +0xa2: ours 89 7b 30 48 8b 6c 24 38 / original 8b c3 48 89 7b 30 48 8b",
+  "best": true
+ }
+]
