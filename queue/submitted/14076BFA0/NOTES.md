@@ -1,0 +1,1 @@
+EQUAL158B. Reconstructed from typed native layouts; compatibility guarded documented original image, recovered pages excluded.Three ordinary indexed reset loops over448/88/224B records, counts at608/6C8/710 and states190/8/A0. First candidate exact.
