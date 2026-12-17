@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 1752,
   "last_problem": "DATATBLS_LoadExperienceTxt: ours is 3 bytes, the original is 755"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 13:04:22",
+  "released": "2026-12-17 13:06:48",
+  "reason": "Full gameplay source reconstructed from prior empty starter;3compiles normalized727/755. Scalar view worse, constructor boundary inert. No padding. NOTES/fullsource preserved.",
+  "compiles": 3,
+  "distance": 1021,
+  "last_problem": "DATATBLS_LoadExperienceTxt: ours is 734 bytes, the original is 755",
+  "best": true
  }
 ]
