@@ -1,0 +1,78 @@
+// Erases the node an iterator points at from a chained hash map and returns an iterator to the node after it (or
+// the end when the node is not in its bucket).
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);   // 0x08
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);                                          // 0x20
+};
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+
+struct Node_140518110
+{
+    Node_140518110* pNext;                      // 0x00
+};
+struct Iterator_140518110
+{
+    Node_140518110* pNode;                      // 0x00
+    Node_140518110** ppBucket;                  // 0x08
+    Node_140518110** ppEnd;                     // 0x10
+
+    void Advance()
+    {
+        if (pNode)
+            pNode = pNode->pNext;
+        if (!pNode)
+        {
+            for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
+            {
+                pNode = *ppBucket;
+                if (pNode)
+                    break;
+            }
+        }
+    }
+};
+struct Map_140518110
+{
+    unsigned long long nBuckets;                // 0x00
+    Node_140518110** ppBuckets;                 // 0x08
+    unsigned long long nCount;                  // 0x10
+
+    Iterator_140518110 End()
+    {
+        Iterator_140518110 tEnd;
+        tEnd.pNode = nullptr;
+        tEnd.ppBucket = ppBuckets + nBuckets;
+        tEnd.ppEnd = ppBuckets + nBuckets;
+        return tEnd;
+    }
+    Iterator_140518110 Erase(Iterator_140518110 tWhere);
+};
+
+// 0x0000000140518110
+Iterator_140518110 Map_140518110::Erase(Iterator_140518110 tWhere)
+{
+    Node_140518110** ppBucket = tWhere.ppBucket;
+    Node_140518110* pPrev = (Node_140518110*)ppBucket;
+    for (Node_140518110* pNode = *ppBucket; pNode; pNode = pNode->pNext)
+    {
+        if (pNode == tWhere.pNode)
+        {
+            Iterator_140518110 tNext;
+            tNext.pNode = pNode;
+            tNext.ppBucket = ppBucket;
+            tNext.ppEnd = ppBuckets + nBuckets;
+            tNext.Advance();
+            Node_140518110* pAfter = pNode->pNext;
+            sub_0000000140BB4BD0()->Free(pNode);
+            pPrev->pNext = pAfter;
+            --nCount;
+            return tNext;
+        }
+        pPrev = pNode;
+    }
+    return End();
+}
