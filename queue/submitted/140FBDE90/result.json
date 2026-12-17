@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FBDE90",
+ "target": "sub_0000000140FBDE90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Release_140FBDE90, Object_140FBDE90::~Object_140FBDE90, ??_GObject_140FBDE90@@QEAAPEAXI@Z, Delete_140FBDE90"
+ ],
+ "functions_verified": [
+  "0x0000000140FBDE90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fdac6177dc99611f3c8d9bbd82332a1db6f534e081970faa8f246ad02b158515",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 00:33:05",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:25:46",
+   "released": "2026-12-17 00:29:33",
+   "reason": "159B10 scheduling bytes sameF50630 hook/free family; missing commonzeroEDX before hooktest, no fake secondformal",
+   "compiles": 1,
+   "distance": 10,
+   "last_problem": "sub_0000000140FBDE90: 10 byte(s) differ, first at +0x38: ours 48 8b cf 48 85 c0 74 06 / original 33 d2 48 8b cf 48 85 c0",
+   "best": true
+  }
+ ]
+}
