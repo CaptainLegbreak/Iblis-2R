@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 18:53:29",
+  "released": "2026-12-16 19:08:23",
+  "reason": "Real std::pair delegating ctor near exact; PGO unwind1 vs3 on integer SIMD model, float model265 vs266. Preserve source for owner PGO scope review.",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (213 bytes)): sub_000000014057A070: ours is 265 bytes, the original is 266",
+  "best": true
+ }
+]
