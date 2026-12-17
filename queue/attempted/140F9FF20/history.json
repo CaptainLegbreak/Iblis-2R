@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 00:25:46",
+  "released": "2026-12-17 00:29:25",
+  "reason": "159B stagedconstructor but first LEA/store order shiftsreloc; volatile prevents157B mergedfields; helper boundaries flat, needs actual baseIR",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "sub_0000000140F9FF20+0xf: g_000000014171B3F0 is marked 0x14171b3f0 but the original uses 0x188fb887b"
+ }
+]
