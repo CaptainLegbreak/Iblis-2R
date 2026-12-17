@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 11:04:32",
+  "released": "2026-12-17 11:05:03",
+  "reason": "image bytes are all zero here (protected or unpacked-at-runtime region); nothing to match from this dump",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001409F05A0: ours ends after 3 bytes, but the original continues (next byte 00)"
+ }
+]
