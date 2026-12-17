@@ -19,5 +19,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:24:14",
+  "released": "2026-12-16 17:27:16",
+  "reason": "Old-head lifetime restored; original state store precedes next-pointer store, ours schedules it later. Constructor, C++17 and store order forms fail; 28-29 differing normalized bytes.",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "TEXT_AddQuestDialog: ours is 150 bytes, the original is 143"
  }
 ]
