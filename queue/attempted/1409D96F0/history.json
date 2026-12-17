@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 19:09:16",
+  "released": "2026-12-16 19:17:39",
+  "reason": "Window stream270 vs280; correct callbacks/size validation, zero/start/error registers and shrinkwrapped saves differ after8 variants.",
+  "compiles": 8,
+  "distance": 1010,
+  "last_problem": "sub_00000001409D96F0: ours is 270 bytes, the original is 280",
+  "best": true
+ }
+]
