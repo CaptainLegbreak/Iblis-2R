@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 01:43:45",
+  "released": "2026-12-17 01:47:34",
+  "reason": "159/160 B initial scalar-lane SSE; branch unordered/zero handling and register schedule/frame38vs48 differ. Intrinsic equal170,isnan169 worse. Real vector class helper/frame phase needed, no assumed finite or flags.",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "sub_00000001410325A0: ours is 169 bytes, the original is 160",
+  "best": true
+ }
+]
