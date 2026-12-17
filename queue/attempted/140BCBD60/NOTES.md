@@ -1,0 +1,7 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-17 03:57:48
+
+# 140BCBD60
+Seven compiles. Matrix-to-normalized-quaternion algorithm recovered: trace+1 >=1 branch, then largest diagonal x/y/z branches, cyclic4-lane construction, squared length via B1/4E shuffle sums, hardware sqrt and1/length multiply. NaN ordered comparisons and all scalar operand groupings preserved. No original wrapper identity established.
+Initial m128 component model427 B uses7 nonvolatile SSE temps vsnative5. float constructor fed cvtss474 B worse. Scalar m128_f32 component reads398/397 is raw-length best but stores rows/loads scalar homes, unlike native packed-register schedule. Mutable diagonal m128 components379 B recovers native branch reuse and5 nonvolatile saves, but frame58/native68, constant and scalar/output roles differ. Reordering independent diagonal definitions and later one construction inert379; real Normalized member boundary inert379. Four branch-local return constructors duplicate normalization551 B (no LTCG merging) worse. Clean379 mechanism source privately BCBD60-mutable-diagonal379.cpp; raw best398 is not one-byte parity! No fake stack padding, no invented callee/unused formal, no flags.
+Original-image compatibility: mandatory covered runner, originaldump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c, recovered pages excluded. Compiled only. Root/native vector ABI source mechanism remains missing.
