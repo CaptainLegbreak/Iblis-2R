@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 00:50:24",
+  "released": "2026-12-17 01:00:58",
+  "reason": "217/216B: correctcachedInfo.size producesnativeRSIsave/GSframe; onlyallocatorCALL[R9+8]4B versusnativeCALL[RAX+8]3B andargsetup order. Sixprobesstd17/boundary/ABIreturn inert orworse, minimizeddefault14.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_00000001404EDE20: ours is 217 bytes, the original is 216",
+  "best": true
+ }
+]
