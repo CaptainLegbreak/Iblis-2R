@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-17 09:46:01
+
+Compatibility: mandatory guarded original image, recovered pages excluded. Generic bucket teardown known085870 family, fresh source-mechanism probes: directselfdata159; GetBucket outputs current table snapshot164 but final pointer stale if nested destroy mutates table, so NOT candidate; corrected snapshot reload AFTER nonemptychain165 retains exact alias semantics. New165 source exposes native separate primary/backup bucket registers but swapped: oursRAXprimary/RDIbackup, nativeRDIprimary/RAXbackup; initial extra3B MOV plus missingfinal3B move/alignment gives165/native168. Explicit GetBucket(data,index,outSnapshot) cachedprimary variant tested only842990 and collapses146, discarded. Retain honest165 source and actual canonical callee signatures;84C0A0 payload18,others10. Toolbest165. No fabricated padding/fields/flags.3probes each,4at842990. Rotate.
