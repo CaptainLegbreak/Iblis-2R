@@ -1,75 +1,18 @@
-// 0x0000000140839110  copies a range of weak references into new storage, locking each one (null object if it is gone)
-
-extern "C" long _InterlockedCompareExchange(long volatile* pDestination, long nExchange, long nComparand);
+extern "C" long _InterlockedCompareExchange(volatile long*,long,long);
 #pragma intrinsic(_InterlockedCompareExchange)
-
-struct sub_0000000140839110_RefCount
-{
-    void* pVtable;           // 0x00
-    long volatile nUses;     // 0x08
-    long volatile nWeaks;    // 0x0C
-
-    bool IncrefNz()
-    {
-        long nCount = nUses;
-        while (nCount != 0)
-        {
-            long nOld = _InterlockedCompareExchange(&nUses, nCount + 1, nCount);
-            if (nOld == nCount)
-            {
-                return true;
-            }
-            nCount = nOld;
-        }
-        return false;
-    }
+struct RefCount_140548190 {
+ virtual void Slot0();virtual void Slot1();virtual void Destroy();virtual void DeleteThis();
+ volatile long nUses,nWeaks;
+ bool IncrefNz(){long n=nUses;while(n){long old=_InterlockedCompareExchange(&nUses,n+1,n);if(old==n)return true;n=old;}return false;}
 };
+struct SharedPtr_140548190 { void* pObject;RefCount_140548190* pRep; };
+void sub_0000000140548190(SharedPtr_140548190*,SharedPtr_140548190*); // 0x0000000140548190
 
-struct sub_0000000140839110_Entry
-{
-    void* pObject;                            // 0x00
-    sub_0000000140839110_RefCount* pRep;      // 0x08
-
-    sub_0000000140839110_Entry(const sub_0000000140839110_Entry& other)
-    {
-        pObject = other.pObject;
-        pRep = other.pRep;
-        if (pRep && !pRep->IncrefNz())
-        {
-            pObject = 0;
-        }
-    }
-};
-
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
-
-void sub_0000000140548190(sub_0000000140839110_Entry* pFirst, sub_0000000140839110_Entry* pLast); // 0x0000000140548190
-
-struct sub_0000000140839110_Backout
-{
-    sub_0000000140839110_Entry* pFirst;
-    sub_0000000140839110_Entry* pLast;
-
-    ~sub_0000000140839110_Backout()
-    {
-        sub_0000000140548190(pFirst, pLast);
-    }
-};
-
+// non-original: explicit bidirectional integer byte offsets reconstruct the target address arithmetic.
 // 0x0000000140839110
-void sub_0000000140839110(void* pAllocator, sub_0000000140839110_Entry* pFirst, sub_0000000140839110_Entry* pLast, sub_0000000140839110_Entry* pDest)
+void sub_0000000140839110(void*, SharedPtr_140548190* pFirst,SharedPtr_140548190* pLast,SharedPtr_140548190* pDest)
 {
-    long long nDelta = (char*)pDest - (char*)pFirst;
-    for (; pFirst != pLast; ++pFirst)
-    {
-        sub_0000000140839110_Entry* p = (sub_0000000140839110_Entry*)((char*)pFirst + nDelta);
-        p->pObject = pFirst->pObject;
-        p->pRep = pFirst->pRep;
-        if (p->pRep && !p->pRep->IncrefNz())
-        {
-            p->pObject = 0;
-        }
-    }
-    pDest = (sub_0000000140839110_Entry*)((char*)pFirst + nDelta);
-    sub_0000000140548190(pDest, pDest);
+if(pFirst!=pLast) { unsigned long long backward=(unsigned long long)pFirst-(unsigned long long)pDest;unsigned long long forward=(unsigned long long)pDest-(unsigned long long)pFirst+8;for(;pFirst!=pLast;++pDest,++pFirst){pDest->pObject=pFirst->pObject;RefCount_140548190** ppRep=(RefCount_140548190**)((unsigned long long)pFirst+forward);RefCount_140548190* pRep=*(RefCount_140548190**)((unsigned long long)ppRep+backward);*ppRep=pRep;if(pRep&&!pRep->IncrefNz())pDest->pObject=nullptr;}}
+sub_0000000140548190(pDest,pDest);
 }
+

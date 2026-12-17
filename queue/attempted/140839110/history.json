@@ -19,5 +19,16 @@
   "distance": 1003,
   "last_problem": "sub_0000000140839110: ours is 132 bytes, the original is 135",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 18:07:13",
+  "released": "2026-12-16 18:15:55",
+  "reason": "Improved prior132B to135B/50diff: guarded two uintptr byte offsets retain both iterators/frame/atomic loop; source-dest and forward-backward registerroles swapped. Canonical types/proto fixed. AllocatorRCXunused proven; callee still not exact.",
+  "compiles": 12,
+  "distance": 50,
+  "last_problem": "sub_0000000140839110: 50 byte(s) differ, first at +0x4: ours 4c 8b d2 49 3b d0 74 6c / original 4d 8b d1 4c 8b ca 49 3b",
+  "best": true
  }
 ]
