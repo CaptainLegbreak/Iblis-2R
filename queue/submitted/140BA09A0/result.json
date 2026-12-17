@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BA09A0",
+ "target": "sub_0000000140BA09A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): InetNtop4_140BA09A0"
+ ],
+ "functions_verified": [
+  "0x0000000140BA09A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7a6d53c5352ff5aa9cfa3fb60463f1af6b4742c85a085c5adf0843aa6eb494cd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 12:27:42",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
+ "history": []
+}
