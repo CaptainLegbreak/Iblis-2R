@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 22:49:30",
+  "released": "2026-12-16 22:55:51",
+  "reason": "187 B native vs175 cached-empty source; immediate zero stores/ownerRDI versus ours persistent zeroEDI, extra savedreg/ownerRSI. Constructor partitions/types/volatile probes inert; canonical source notes retained.",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_0000000140727C00: ours is 175 bytes, the original is 187",
+  "best": true
+ }
+]
