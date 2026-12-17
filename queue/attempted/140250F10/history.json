@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "sub_0000000140250F10: ours is 120 bytes, the original is 125",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 20:49:42",
+  "released": "2026-12-16 20:52:32",
+  "reason": "Null-safe GetType sentinel6 preserves two branches but126B vs125: CSEs memory type intoEDX. Actual Codex IsType bool/int helper stillfolds120B range. Early-null orientation/nested minimum inert; details/source NOTES.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_0000000140250F10: ours is 126 bytes, the original is 125",
+  "best": true
  }
 ]

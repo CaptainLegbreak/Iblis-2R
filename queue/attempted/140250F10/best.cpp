@@ -41,16 +41,12 @@ struct Info_140250F10
 
 Entry_140250F10* sub_0000000140250C10(Table_140250F10* pTable, int nKey);   // 0x0000000140250C10
 
-static inline bool IsActive(const Mode_140250F10* pMode)
+// Null-safe unit-type accessor; type 6 is the game's absent-unit sentinel.
+static inline int GetType(const Mode_140250F10* pUnit)
 {
-    switch (pMode->nMode)
-    {
-    case MODE_140250F10_0:
-        return true;
-    case MODE_140250F10_1:
-        return true;
-    }
-    return false;
+    if (!pUnit)
+        return 6;
+    return pUnit->nMode;
 }
 
 // 0x0000000140250F10
@@ -63,8 +59,11 @@ int sub_0000000140250F10(Owner_140250F10* pOwner, int nKey, Info_140250F10* pInf
     if (pInfo && (pInfo->nFlags & 2) && pOwner->nFlags < 0)
     {
         Mode_140250F10* pMode = *(Mode_140250F10**)((char*)pOwner + 0xE0);
-        if (pMode && IsActive(pMode) && nValue < pInfo->nMinimum)
-            nValue = pInfo->nMinimum << pInfo->nShift;
+        if ((GetType(pMode) == 0 || GetType(pMode) == 1))
+        {
+            if (nValue < pInfo->nMinimum)
+                nValue = pInfo->nMinimum << pInfo->nShift;
+        }
     }
     return nValue;
 }
