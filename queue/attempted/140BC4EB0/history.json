@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 23:04:57",
+  "released": "2026-12-16 23:14:46",
+  "reason": "Decimal parser172/188; sign-byte whitespace loop placement and overflow/compute block order differ. Character/condition/assignment variants inert. No specific library identity proved; full semantic source notes preserved.",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000140BC4EB0: ours ends after 172 bytes, but the original continues (next byte fa)"
+ }
+]
