@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 03:33:18",
+  "released": "2026-12-17 03:36:15",
+  "reason": "221B allbytes except JNEbackedge displacement+AE:F4 skips XORzero vsnativeF2 includes it. Labelled2BValue ctor +inlineResize boundary recoversbody; plainushort REPSTOSW201, constructorbytewrites5diff.",
+  "compiles": 6,
+  "distance": 1,
+  "last_problem": "sub_000000014024FDC0: 1 byte(s) differ, first at +0xae: ours f4 48 89 5f 08 48 8b 46 / original f2 48 89 5f 08 48 8b 46",
+  "best": true
+ }
+]
