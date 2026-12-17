@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140887050",
+ "target": "State_140887050::State_140887050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Word_887050::Word_887050, Word_887050::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140887050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6f8b3c1157744c9873494a658c1fae274f6cda67c15823cc42b74404629d9ee0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 06:11:18",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
