@@ -1,0 +1,3 @@
+Original-image compatibility: mandatory runner against original dump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; no game/flags/recovered pages.
+
+EQUAL218 B/3unwind. Capacity63/ownership1 bitfields retain native half-capacity masking and capacity update. Allocates2*(newcap+1), copies2*(size+1) bytes unless that unsigned count wraps to0, frees old owned storage, clears ownership. First explicit ABI vtable/C++17 variant229 B. Real virtual allocator221 B under17; default14 yields observed vtable load/call ordering and EQUAL. Local count=size+1 gives native ADD/JE/ADD count sequence versus recomputing size+1 from size twice. Prefix inferred/non-original, canonical allocator getter retained. Unsigned wrap behavior explicit, no range assumptions invented.
