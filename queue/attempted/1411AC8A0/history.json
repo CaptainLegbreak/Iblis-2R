@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 11:43:45",
+  "released": "2026-12-17 11:45:11",
+  "reason": "IPRA: retail keeps the running total in r8 and the constants in r10/r11 across the call to 0x140A6CFB0 (unknown-fields size, a large non-target function); needs matcher support. Same shape as 0x1407255D0; logic is written (two optional uint32 fields, length-prefixed size)",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_00000001411AC8A0: ours is 260 bytes, the original is 257",
+  "best": true
+ }
+]
