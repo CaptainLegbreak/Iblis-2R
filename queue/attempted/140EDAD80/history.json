@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 05:20:23",
+  "released": "2026-12-17 05:32:27",
+  "reason": "376/386 B tool-best;370 B folded-read loop model, original6-XMM cache/output-home and late scalar getter copies unresolved; eight grounded probes, no fake uses",
+  "compiles": 8,
+  "distance": 1010,
+  "last_problem": "sub_0000000140EDAD80: ours is 370 bytes, the original is 386",
+  "best": true
+ }
+]
