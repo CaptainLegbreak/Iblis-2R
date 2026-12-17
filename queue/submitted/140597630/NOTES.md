@@ -1,0 +1,3 @@
+Compatibility provenance: guarded documented original dump;105 recovered code pages excluded.
+
+EQUAL154B. Two explicit scoped refcount release sites preserve the final weak-count result expression (long nWeaks=fetchadd(-1);if(nWeaks-1==0)) as original LEAeax,[edi-1];TEST. A shared inline Release helper collapsed that to CMPedi,1 and shortened152B; replacing weak fetch with InterlockedDecrement or nested weak-decrement helper also152B. Unrolling genuine releases at the two member sites restored154B without extra operations. Members release reverse order128 then110, then real base destructor tailcall. Strong/weak counts32bit and actual virtual Destroy/DeleteThis slots2/3.
