@@ -1,0 +1,1 @@
+EQUAL158B first candidate. LootFilterModalMessage CopyToClipboard dispatch; real recursive FNV entry step from verified0649B0 via prior exactD1E690, full original literals preserved. Canonical WidgetEvent/id,target and baseCEC680/loggingBD1C10 declarations. Clipboard helper returns32B status as observed. Guarded documented original image; recovered pages excluded.
