@@ -1,0 +1,8 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-17 02:04:44
+
+Original-image compatibility: mandatory runner with original dump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c only; no game/flags/recovered pages.
+
+194 B lazy48-byte child getter. Native ORflags10/800, child70, defaultallocator existing canonical globals, alloc48/16. Child vtable1751010, zero8, call actual713320, zero10, sharedempty1DEAF58 at18, zero20/word28/byte2A. Native literal immediate-zero stores; no zero GPR across call. First manualfields173 B savesRSI zero acrosscall; ordinary smallmemsets166 B emitXOREAX three phases. Actual placement new + volatilezero view178 B hoistszeroRDI (volatile did not help, removed). Inferred actual Base/Text constructor group178 B. Explicit success and null-return control flow195 B restores native duplicate allocation-failure return branch, but still zeroRDI (extra save/restore) and different sharedglobal/result scheduling. Raw byte-array aggregate zero model185 B (discarded, correct offsets but weaker typed source). Retained typed Base/Text195 B and private campaign713AE0-195.cpp; bytezero model not asserted original. Blocker actual constructor/lifetime/zeroing source phase, not allocation.
+
+Canonical713320 returns ProtoString_1413B9650*, real shared global retained. No fakector argument, extra callee or unseen tail initialization. Unused fullchild manualctor removed when structural Base/Text source adopted. Peer11809A0vtable17CADB0 is related but native legitimately retainsRDIzero; no proof it is same original ctor. Parent notified. Prior peer139F520 memset4 lever yielded166 here, not exact.

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 01:57:47",
+  "released": "2026-12-17 02:04:44",
+  "reason": "195B versus194: explicit success/null returns restore getter shape, but inferred Base/Text constructor retains zeroRDI across713320 unlike native immediate-zero stores;7structural probes in NOTES.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_0000000140713AE0: ours is 185 bytes, the original is 194",
+  "best": true
+ }
+]
