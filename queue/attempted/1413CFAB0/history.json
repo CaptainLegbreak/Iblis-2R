@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l2k7",
+  "contributor": "claude",
+  "claimed": "2026-12-16 20:09:48",
+  "released": "2026-12-17 01:02:42",
+  "reason": "Body and calls line up; MSVC 14.28 saves rbx to the home slot and pushes rbp only, where retail pushes rbx and rbp (20 bytes off from the prologue and loop alignment). Tried const this, cached count, mask tests and an alias local.",
+  "compiles": 5,
+  "distance": 1012,
+  "last_problem": "sub_00000001413CFAB0: ours is 172 bytes, the original is 152",
+  "best": true
+ }
+]
