@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014037C520",
+ "target": "sub_000000014037C520",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Node::Node"
+ ],
+ "functions_verified": [
+  "0x000000014037C520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8f0d73eb588318d13c368f1a32574eb745506a340480633a38fe3dca85c06ec1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 00:31:12",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
