@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141327CC0",
+ "target": "InStream_141327CC0::Peek",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StreamBuf_141327CC0::GetC, StreamBase_141327CC0::Clear, StreamBase_141327CC0::SetState"
+ ],
+ "functions_verified": [
+  "0x0000000141327CC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3ed9599a1eb848bef678fa2be1f30f3d1e7ec396ea5803bb40c4873a989bb49e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 07:10:54",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
+ "history": []
+}
