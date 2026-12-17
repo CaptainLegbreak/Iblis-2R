@@ -1,0 +1,3 @@
+Original-image compatibility: mandatory original-image runner dump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c only; no game/flags/recovered pages.
+
+Firstsource EQUAL215 B/4unwind. Actual typed Node destructor frees owned string field10 iff capacity20>=0, then caller frees node after saving next0; nullbucket loop/livecount and size10 clear as native. Nested stringdata10/size18/cap20 layout inferred; no source operation on size18. Canonical allocatorgetter +Free20. Cleanup order exactly data thennode, no fakecalls or zero-publication; sourceprefix labellednon-original. Native body independently compared, not assumed from1634B0 earlier plainnode family.
