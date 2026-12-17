@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406736F0",
+ "target": "Panel_1406736F0::~Panel_1406736F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, Member_140673610::~Member_140673610, Buffer_1406736F0::~Buffer_1406736F0, Slot_1406736F0::~Slot_1406736F0"
+ ],
+ "functions_verified": [
+  "0x00000001406736F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c5eaa27dbb2279386102198a68be05f898e276eacb366e3e5790466c41046c17",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 11:41:22",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 5,
+ "history": []
+}
