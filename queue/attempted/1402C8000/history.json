@@ -9,5 +9,15 @@
   "distance": 1,
   "last_problem": "Owner::Owner: 1 byte(s) differ, first at +0x83: ours 31 48 8b da 48 c1 fb 06 / original 0e 48 8b da 48 c1 fb 06",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 09:49:03",
+  "released": "2026-12-17 09:58:11",
+  "reason": "Fresh sole1 SIB byte reproduced; End() and std::next boundaries inert; restored peer minimal source after3 compiles, no exact.",
+  "compiles": 8,
+  "distance": 1,
+  "last_problem": "Owner::Owner: 1 byte(s) differ, first at +0x83: ours 31 48 8b da 48 c1 fb 06 / original 0e 48 8b da 48 c1 fb 06"
  }
 ]
