@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 01:15:27",
+  "released": "2026-12-17 01:22:59",
+  "reason": "162/160 B: sole XOR EDX before canonical event-removal unused formal; full verified private static body still emitted setup. Source restored; genuine LTCG dropped arg knowledge needed.",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_0000000140102490: ours is 162 bytes, the original is 160",
+  "best": true
+ }
+]
