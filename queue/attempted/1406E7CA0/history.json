@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 22:37:39",
+  "released": "2026-12-16 22:48:04",
+  "reason": "Code/relocs270 B exact after PGO normalization; fails1 unwind entry vs3. Seventh owner packet source preserved; not EQUAL.",
+  "compiles": 3,
+  "distance": 2,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (218 bytes)): sub_00000001406E7CA0: 1 unwind entries on our side, 3 on the original",
+  "best": true
+ }
+]
