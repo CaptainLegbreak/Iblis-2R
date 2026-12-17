@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 02:46:23",
+  "released": "2026-12-17 02:52:18",
+  "reason": "Three source families same271vs296; param-to-skill fallback recovered, native entry zero/lazy saves/nullable ownership checks remain; no body diversity",
+  "compiles": 3,
+  "distance": 1025,
+  "last_problem": "sub_00000001403F7EF0: ours is 271 bytes, the original is 296",
+  "best": true
+ }
+]
