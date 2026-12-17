@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:50:39",
+  "released": "2026-12-16 17:57:11",
+  "reason": "Callback-vector remove/erase151 B: actualstd header unavailable in compile environment. Self-contained MSVC-shaped remove154 B, extra cursorcopy; pair/directloop variants unchanged or163 B.",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "sub_00000001401B1870: ours is 163 bytes, the original is 151",
+  "best": true
  }
 ]
