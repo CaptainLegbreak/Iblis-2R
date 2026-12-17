@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403C62C0",
+ "target": "sub_00000001403C62C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_c6f982bf7f40969593d0174a5dd0ffa0>::operator(), <lambda_c6f982bf7f40969593d0174a5dd0ffa0>::<lambda_c6f982bf7f40969593d0174a5dd0ffa0>, any_of, _Adl_verify_range, _Get_unwrapped"
+ ],
+ "functions_verified": [
+  "0x00000001403C62C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bdf6ea86e34d96e4533ec7d9f9f60d91a9053571e94274bef7b5fad4853e7979",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 04:48:33",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
