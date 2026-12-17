@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 21:39:07",
+  "released": "2026-12-16 21:41:48",
+  "reason": "157B/7diff same empty-default RCX vsRAX lifetime family. Scalar11diff, metadata barrier7diff; sibling void-return diagnostic unchanged, not replayed. Need original generated ctor context.",
+  "compiles": 2,
+  "distance": 7,
+  "last_problem": "sub_000000014124D900: 7 byte(s) differ, first at +0x6c: ours 0d 00 00 00 00 48 89 7b / original 05 e7 d5 b9 00 48 89 7b",
+  "best": true
+ }
+]
