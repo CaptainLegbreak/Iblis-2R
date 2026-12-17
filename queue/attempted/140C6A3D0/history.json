@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 06:19:39",
+  "released": "2026-12-17 06:23:33",
+  "reason": "Five bounded custom-key comparator rounds165/native165 but RBP/R14 result/kind roles and min setup shift call offset; guarded original null behavior retained.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_0000000140C6A3D0+0x63: memcmp is marked 0x1415713e0 but the original uses 0xcbc734a6",
+  "best": true
+ }
+]

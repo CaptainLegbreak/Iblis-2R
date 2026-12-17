@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-17 06:23:33
+
+Compatibility: authenticated documented original through mandatory guarded runner; recovered pages excluded. Five semantic comparator/source rounds: early-return165; shared bool less flag165; min tie inversion165; cached kind snapshot166 (unguarded diagnostic rejected); guarded cached kind165. Native keeps resultR14 and kindEBP, source resultRBP/kindR14 changing saves/prologue1B; native MOVR8,keylen then CMOVAE nodeLen versus source reversed min tie allocation. Memcmp relocation diagnostic at+63 is downstream instruction offset mismatch, not a new callee ABI. Original custom-key lower_bound semantics and unsigned kind ordering, excluded kinds3/4 and low32 lengthdiff retained. No helperbody/clobber or flags/settings changes; no source identity asserted.
