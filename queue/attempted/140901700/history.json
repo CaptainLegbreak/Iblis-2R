@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-16 20:45:52",
+  "released": "2026-12-17 02:21:51",
+  "reason": "420 vs 419, three spots: original keeps the buffer handle in the rsp+0x70 home slot and the CreateBuffer status at rsp+0x30 (ours swaps them); new page zeroes +0x10 after the self links (ours first); Map is called through rax (ours r10). NOTES.md lists what fixed everything else (C++17, desc constructor, inline GetFreePage).",
+  "compiles": 25,
+  "distance": 1001,
+  "last_problem": "UploadBuffer_140901700::Allocate: ours is 420 bytes, the original is 419",
+  "best": true
+ }
+]
