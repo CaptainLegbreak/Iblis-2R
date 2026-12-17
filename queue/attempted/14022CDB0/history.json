@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 08:06:32",
+  "released": "2026-12-17 08:10:31",
+  "reason": "Three probes289to267/native249: separate owner lookup fixes zeroarg lifetime; common cache-clear exit helps. NVroles/earlycachepointer/nullrowresult lifetime remain. Best restored; NOTES.",
+  "compiles": 3,
+  "distance": 1018,
+  "last_problem": "sub_000000014022CDB0: ours is 271 bytes, the original is 249",
+  "best": true
+ }
+]
