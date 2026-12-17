@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B28CC0",
+ "target": "sub_0000000140B28CC0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B28CC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {
+  "FlushFileBuffers": "0x00000001415DCAF8"
+ },
+ "source_sha256": "cac76b10fce374117aa574bc447b85e39e2b54afe73018d3702e4aaabd89963b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:30:49",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:23:59",
+   "released": "2026-12-12 05:25:32",
+   "reason": "EQUAL with a placeholder name for import slot 0x1415DCAF8 (handle -> BOOL); not submitted until the slot is named; see NOTES.md",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ]
+}

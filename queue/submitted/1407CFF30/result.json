@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407CFF30",
+ "target": "OwnedObjectVector::MoveTo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OwnedObjectPtr::~OwnedObjectPtr, ??_GOwnedObjectPtr@@QEAAPEAXI@Z, MoveRange, DestroyRange"
+ ],
+ "functions_verified": [
+  "0x00000001407CFF30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "dce33916b5c092841c18dd53d7ed1b3a7083c8f30329a394ed5d31de4e50c26c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:30:40",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": []
+}

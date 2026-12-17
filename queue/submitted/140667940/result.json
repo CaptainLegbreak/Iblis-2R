@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140667940",
+ "target": "D2UIWidgetStrc::GetRect",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2UIPointStrc::D2UIPointStrc, D2UIRectStrc::D2UIRectStrc"
+ ],
+ "functions_verified": [
+  "0x0000000140667940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "80dddc5679051d68f7bbb80151460ee24720e7101a58e86cf7646c96d2727b8c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:30:36",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:43:28",
+   "released": "2026-12-12 23:48:10",
+   "reason": "zero store form/order differs by 2 bytes",
+   "compiles": 13,
+   "distance": 1002,
+   "last_problem": "sub_0000000140667940_Node::GetRect: ours is 75 bytes, the original is 73",
+   "best": true
+  }
+ ]
+}

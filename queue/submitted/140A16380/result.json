@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A16380",
+ "target": "sub_0000000140A16380",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A16380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {
+  "GetVersionExW": "0x00000001415DC880"
+ },
+ "source_sha256": "b67439e40057f0152f6b5147230c24dfef896a969e7eb98c8aefc2d7d1ad9479",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:30:46",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:40:54",
+   "released": "2026-12-12 06:43:54",
+   "reason": "shape is 'return Import(args...) ? 0 : 0xC0000001 (STATUS_UNSUCCESSFUL)' through import slot 0x1415DC880, which nobody has named and I found no caller that identifies the Windows function; name the slot first",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "sub_0000000140A16380: ours is 28 bytes, the original is 29",
+   "best": true
+  }
+ ]
+}
