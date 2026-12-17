@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 09:48:15
+
+Three scratchcompiles. Baseline raw256/PGO244 vs254 original; explicit strlenzeroelse, eager maskedtag ternary and snapshotStringdata beforeallocator producesraw269/PGO253. Native tagRDX/maskedRAX/TESTDL1 (3B), ours tagRAX/maskedRDX/TESTAL1 (2B): accounts remaining lengthbyte; virtualcall argumentLEARDX andvtableload order also swapped withidenticallength. Existing native PGO normalizer correctly shrinks initializerbranch54B ->native50B; no normalizerpatch required. Slot::Get prefixmember model inert, only8B tagprefix claimed, no guessed callablecapacity. Static initializer explicitly registers actual canonical15B3740 destructor, no invented emptydtor body. Guard initializer calls real324790 then atexit(existingdtor). PinnedString05CDA0/allocatorABIs retained. Need fresh meaningful tag-accessor source shape to restore RDXrole.
