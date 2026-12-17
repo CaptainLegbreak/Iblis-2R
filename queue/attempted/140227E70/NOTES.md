@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 07:31:13
+
+Four scratch probes. Engine item transfer callback loops after protected073B10 resolver (declaredexternalonly, no protectedbody copied). Baseline192/native196: initial and post-callback type checks CMP memory directly; native explicitlyMOV EAX,type thenCMP twice, four additionalbytes total. Nativealso saves RBX withRSI before UIcalls; ours RBX shrinkwrapped after validinventory. Meaningful First/Page/Next accessors inert192. Explicit type snapshot refreshed aftercallback inert192. Labelled full-value memcmp comparison avoids known-type propagation but first relocation offset mismatch; not a wrongManager address. Globals/protectedcallee legitimate boundaries remain external. ActualUIrefreshvtable slot18 and service+28 callback flow recovered. Best automatic may prefer memcmp length even though first baseline clearer; inspect both. No claimsole4actualbytes because save/order differences too.
