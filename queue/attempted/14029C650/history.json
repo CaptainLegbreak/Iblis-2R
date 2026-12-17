@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 1759,
   "last_problem": "DATATBLS_LoadShrinesTxt: ours is 3 bytes, the original is 762"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 13:04:22",
+  "released": "2026-12-17 13:06:55",
+  "reason": "Complete gameplay source replaces empty starter;3compiles normalized732/762. Selected scalar and rowconstructor boundary inert. No callback padding. NOTES/source saved.",
+  "compiles": 3,
+  "distance": 1023,
+  "last_problem": "DATATBLS_LoadShrinesTxt: ours is 739 bytes, the original is 762",
+  "best": true
  }
 ]
