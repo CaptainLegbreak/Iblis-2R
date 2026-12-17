@@ -1,0 +1,3 @@
+3 scratches. EQUAL402B/3unwind. Actual63-bit capacity and ownership header; scalar placement construction for both copies and value-zero tail. Source/destination cursor postfix expressions introduced extra physical alias; ordinary explicit construction then increments restore native loop. Last2 operand bytes fixed by establishing output cursor from allocator result before old first/last snapshots. Shrink range uses observed memcpy(end,zero count) erase-tail shape and publishes exact size delta. No qualifiers/barriers/artificial storage. Canonical allocator accessor plus labelled physical slots.
+
+Original-image guarded runner checksum88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; missing/recovered pages excluded, compiler/SDK pinned.
