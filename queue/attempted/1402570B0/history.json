@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 01:44:38",
+  "released": "2026-12-17 01:48:16",
+  "reason": "Three probes224vs241; stable byte partition and allocator semantics recovered, scan kept volatile versus native four preserved pointer roles; RAII buffer inert",
+  "compiles": 3,
+  "distance": 1017,
+  "last_problem": "sub_00000001402570B0: ours is 224 bytes, the original is 241",
+  "best": true
+ }
+]
