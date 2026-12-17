@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410F8DA0",
+ "target": "Root_1410F8DA0::~Root_1410F8DA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Base_1410F8DA0::~Base_1410F8DA0, Unknown_1410F8DA0::~Unknown_1410F8DA0, Outer_1410F8DA0::~Outer_1410F8DA0, Nested_1410F8DA0::~Nested_1410F8DA0, Callback_1410F8DA0::~Callback_1410F8DA0"
+ ],
+ "functions_verified": [
+  "0x00000001410F8DA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5e351ad56d0163c92514a45dc6a2eb716fa083fe3a87eda1993fb1d5cee87600",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 23:13:18",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
