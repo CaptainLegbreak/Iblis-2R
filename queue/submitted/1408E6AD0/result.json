@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408E6AD0",
+ "target": "sub_00000001408E6AD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): fabsf"
+ ],
+ "functions_verified": [
+  "0x00000001408E6AD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "54fed99aa8a59d0568cb5e7ee73c3cfccf31f3ceb3e6b78de57c8615cd0f7199",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 02:27:57",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 01:29:16",
+   "released": "2026-12-17 01:34:11",
+   "reason": "132/160 B float triangle/smoothstep: natural min folds to MINSS; native address-selected clamp homes float+1 and uses CMOVBE/load. Explicit pointer/barrier inert; SSE compare148 worse. Need actual value/helper boundary.",
+   "compiles": 5,
+   "distance": 1012,
+   "last_problem": "sub_00000001408E6AD0: ours is 148 bytes, the original is 160",
+   "best": true
+  }
+ ]
+}
