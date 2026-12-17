@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 19:25:34",
+  "released": "2026-12-16 19:30:06",
+  "reason": "169/155B: original preserves R8D total/R9 this across runtimeSizeA6CFB0; external signature savesRBX/RDI. Need realhelper clobber body;3probes",
+  "compiles": 3,
+  "distance": 1014,
+  "last_problem": "sub_00000001411AE1E0: ours is 170 bytes, the original is 155",
+  "best": true
+ }
+]
