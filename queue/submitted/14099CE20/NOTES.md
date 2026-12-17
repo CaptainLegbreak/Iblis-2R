@@ -1,0 +1,7 @@
+EQUAL335 bytes and5 unwind entries. Original image SHA25688ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c, mandatory guarded runner; no recovered-page bytes.
+
+Typed array append of16-byte records containing a DWORD tag and pointer at8; unnamed four-byte gap is ordinary alignment padding, never initialized/copied as data. Reserve3/2, actual allocator interfaces and alias-index logic preserved. C++17 preserves native allocation vtable operand order. Actual indexed accessor preserves native double-index addressing.
+
+Five scratch compiles: first335B/6 differences, all solely destination cursor RDX versus nativeRCX. Array member entry, constructor-body assignments and trivial rvalue move were inert. Final meaningful Value::operator= boundary fixes all six bytes: placement default construction first begins each destination object's lifetime, then memberwise assignment writes both actual fields before any read. Empty constructor does not manufacture storage or values; it is explicitly labelled non-original. No implicit-lifetime/assignment-to-unconstructed-storage assumption. Source-internal alias indexes refer to existing elements; external source must denote a valid initialized value as native does. Source fields are not reset, matching native trivial payload copy.
+
+No barriers, volatile accesses, padding, extra formals, guessed callee clobbers or shared tool changes.
