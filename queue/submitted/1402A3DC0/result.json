@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402A3DC0",
+ "target": "sub_00000001402A3DC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, Ref::Ref, Ref::~Ref, ??_GRef@@QEAAPEAXI@Z, Destroy, Move, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001402A3DC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bdc5921be8b429bb3a61026cc3b815bee5515e8afaaab16049bf5a6e2d62691c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 10:45:19",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
