@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014076D490",
+ "target": "sub_000000014076D490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocMemory_14076D540"
+ ],
+ "functions_verified": [
+  "0x000000014076D490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b552699f2a0f28cf2c52ecda5d0fe9cdc8b4861c4a7618d8b0c928664fdcd6f2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 03:04:17",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
