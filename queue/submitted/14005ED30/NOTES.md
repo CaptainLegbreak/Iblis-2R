@@ -1,0 +1,3 @@
+173 B first-source EQUAL. Observed large capacity779 is represented by explicit labelled780-byte inline storage, preserving canonical metadata prefix through Reserve035890-compatible view. Constructor initializes size0/default15 capacity first, tests source, then expands local capacity and calls actual Reserve on both empty/nonempty paths as native. Nonempty strlen and guarded memcpy, final NUL andsize exactly match. No smaller inline buffer assumed; no raw bytes or padding emitted.
+
+Original-image compatibility provenance: guardedSHA25688ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered105 pages excluded. Pinned flags and tools unchanged, no game execution.
