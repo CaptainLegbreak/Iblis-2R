@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-7iaq",
+  "contributor": "claude",
+  "claimed": "2026-12-16 20:56:28",
+  "released": "2026-12-16 20:57:22",
+  "reason": "3.4 reshaped it: QUESTS_AddPlayerGUID inlined at +0x1BF..+0x1F7 (GUIDs +0x1E8, count +0x268), new +0x2C/+0x30/+0x280 stores on message 564, 3 retail asserts at the end; 5 callees still open (see NOTES.md). The 93847 port's QUESTRECORD helpers are not used here.",
+  "compiles": 2,
+  "distance": 1100,
+  "last_problem": "ACT3Q1_Callback11_ScrollMessage: ours is 597 bytes, the original is 697",
+  "best": true
+ }
+]
