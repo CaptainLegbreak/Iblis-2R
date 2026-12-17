@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-16 23:14:06
+
+Path177B observed offsetPoint96, mode50!=4, pointindex30, unsignedshort waypointpairC8. Starts output=offset, computes waypointcenter16.16 delta; if abs(deltaX/Y)<=abs(signed dominant oldoffset component), overwrites output andreturn1, else originaloffset stays. Flat localpoint copy176B vs177, loadswaypoint aspackedDWORD and extracts/AND rather native separateWORDloads, different oldY/dominant registers. Directfieldloads, Y-first coordinate expression and conditionalcomparison spellings/explicitselected-component161B, rejected. Three later grounded shape probes, no invented highhalf aliases or narrowcast padding; fixedpoint arithmetic wrapsunsigned32 as native. Native one-elementarraytailview in candidate is a partial flexible-tail model, not known originalarrayextent. Four total compiles.
