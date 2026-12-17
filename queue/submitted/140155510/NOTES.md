@@ -1,0 +1,3 @@
+Three scratches EQUAL331B/3unwind. Actual unsigned4B binding index avoids incorrect MOVSXD;24B binding records and pressed/repeat/allowed bytes observed. Message constructor builds actual32B event, canonical buffer copy4. Labelled Finish groups dispatch and owned-data cleanup returning current UI snapshot after each actual external call, recovering native conditional reloads; no stale UI after callback. Unsigned flag global canonical char declaration. No qualifiers/barriers/padding/extra accesses. Unused middle formal remains explicit physical signature.
+
+Original-image guarded runner checksum88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c, missing/recovered pages excluded, compiler/SDK pinned.
