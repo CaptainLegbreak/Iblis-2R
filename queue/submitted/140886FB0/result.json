@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140886FB0",
+ "target": "Object_140886FB0::Object_140886FB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): _K$03::?$InlineArray_140886FB0::?$InlineArray_140886FB0, I$01::?$InlineArray_140886FB0::?$InlineArray_140886FB0, _K$0O::?$InlineArray_140886FB0::?$InlineArray_140886FB0"
+ ],
+ "functions_verified": [
+  "0x0000000140886FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5d93f02f8d9f3bd111532a97f99c3e283552669832f5d42a04613b55f906ec63",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 19:00:16",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
