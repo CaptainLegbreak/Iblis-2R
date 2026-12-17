@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 09:43:59",
+  "released": "2026-12-17 09:46:19",
+  "reason": "Semantic GetBucket snapshot with correct postchain reload gives165/168 and native backup register mechanism; RAX/RDI primary roles reversed; prior164stale snapshot discarded",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_000000014088A990: ours is 165 bytes, the original is 168",
+  "best": true
+ }
+]
