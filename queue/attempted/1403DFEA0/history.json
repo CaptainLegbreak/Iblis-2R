@@ -9,5 +9,15 @@
   "distance": 10,
   "last_problem": "D2Object1403DFEA0Strc::Call: 10 byte(s) differ, first at +0xe: ours d1 4c 8b c9 48 8b 08 49 / original c9 48 8b 08 49 ff 61 08",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:24:14",
+  "released": "2026-12-16 17:27:07",
+  "reason": "Callback thunk retains extra this-pointer copy; constness, C++17 and ABI-compatible callback forms leave same 10-byte residue.",
+  "compiles": 6,
+  "distance": 10,
+  "last_problem": "D2Object1403DFEA0Strc::Call: 10 byte(s) differ, first at +0xe: ours d1 4c 8b c9 48 8b 08 49 / original c9 48 8b 08 49 ff 61 08"
  }
 ]
