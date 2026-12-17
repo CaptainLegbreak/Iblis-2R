@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-17 08:40:06
+
+Guarded documented original image; recovered pages excluded. Six bounded source probes incl minimization. First generic bitfield append158B. Raw header update `(raw&80000000)|(size+1)` plus class-specific nullable placement operator new restores actual slot-null guard and native ownerRBX/arrayRDI roles:168/native167. All post-reserve header/sign/data alignment/slot/ref increment operations now match. Remaining early sequence: source raw flagsEAX before arrayLEA, capacityECX and heapAL; native arrayLEA then capacityEAX before rawEDX and heapDL, plus opposite RSI/RDI restore order. Capacity return helper, getter-before-size, Array member body all inert and removed. Retained meaningful raw snapshot/setter, two-inline8B storage and null-aware class placement construction. No padding/extra formal/unused-copy forcing.
