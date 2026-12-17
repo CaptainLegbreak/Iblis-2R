@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "sub_000000014054D500: ours is 104 bytes, the original is 111",
   "best": true
+ },
+ {
+  "chat": "2r-7iaq",
+  "contributor": "claude",
+  "claimed": "2026-12-16 20:18:30",
+  "released": "2026-12-16 20:29:00",
+  "reason": "93847 port tried: the medium (anchored order) 93847 pair is a different function (entt sparse_set::index with an assert, 114 vs 111 B); this one calls 0x140580D80 and returns the 0xD0-stride record or null. Start from the earlier attempt's notes, not refs/d2r93847.",
+  "compiles": 3,
+  "distance": 1010,
+  "last_problem": "sub_000000014054D500: ours is 121 bytes, the original is 111"
  }
 ]
