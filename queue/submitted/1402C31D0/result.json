@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402C31D0",
+ "target": "sub_00000001402C31D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_storage::compare_exchange_strong, std::J$03::?$_Atomic_integral::fetch_add, std::J::?$_Atomic_integral_facade::_Negate, std::J::?$_Atomic_integral_facade::fetch_sub, std::_Nontrivial_dummy_type::_Nontrivial_dummy_type, Ref::~Ref, std::_J$00::?$_Optional_destruct_base::?$_Optional_destruct_base, std::_J$00::?$_Optional_destruct_base::reset, std::_J::?$_Optional_construct_base::?$_Optional_construct_base, std::_J::?$optional::?$optional, std::_J::?$optional::operator*, ??B?$optional@_J@std@@QEBA_NXZ, emplace, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as, _Construct, _Construct_in_place, addressof, _Voidify_iter"
+ ],
+ "functions_verified": [
+  "0x00000001402C31D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2e98b27f43d4572b50267cdb86ddc4c0831813317b53215886f0b58d2a15d66c",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-17 09:27:53",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
