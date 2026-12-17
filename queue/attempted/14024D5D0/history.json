@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 20:13:19",
+  "released": "2026-12-16 20:21:01",
+  "reason": "Taggedarray move/copy255vs256B; preserved-reg cycle selfRDI/maskRBP/countR14/endRSI vsRSI/R14/RBP/RDI and vcallload form. C++17/member/allocator/copyhelpers inert. Opaqueelementcopytypehypothesis inNOTES.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "Array::AssignMove: ours is 255 bytes, the original is 256",
+  "best": true
+ }
+]
