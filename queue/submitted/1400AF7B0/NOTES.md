@@ -1,0 +1,7 @@
+# 1400AF7B0
+
+Original-image compatibility: mandatory original-image runner, dump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; missing/recovered pages excluded.
+
+Guarded static settings initialization with existing418-byte retail function, referenced global fields and actual atexit callback1415AE9B0. The explicitly non-original initializer token follows established guarded-global construction pattern. Partial field-symbol bindings describe only observed fields and16-byte reset spans, without claiming an enclosing object extent or adding unknown padding/storage. Intrinsic integer16B zero transfers retain MOVDQA for aligned fields; explicit float-bit zero transfers retain MOVUPS for the two unaligned trailing spans. This expresses the same complete zero writes; no floating arithmetic or extra reads introduced.
+
+Five scratches. Initial memset fields PGO417 had an extra second zero register and MOVAPS; integer zero transfers then420 reproduced aligned operations but used MOVDQU in two tail fields. Direct zero-ps unaligned stores share existing XMM0 and produce exact418-byte function. Normal documented PGO transformation folds tls_index and moves366-byte initializer inline. Static guard symbol uninitialized data also matched. No flags, asm, barriers, qualifiers, fake fields/uses, or manufactured conditions. No unwind comparison beyond the tool's reported EQUAL is claimed.
