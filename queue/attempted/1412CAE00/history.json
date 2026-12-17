@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 01:57:47",
+  "released": "2026-12-17 02:03:06",
+  "reason": "199B/1SIB byte: native LEA[Rsi+R14] vsours[R14+Rsi], all behavior/calls/epilogues exact after byte-tag and arithmetic boundaries; accessor/add variants inert.",
+  "compiles": 8,
+  "distance": 1,
+  "last_problem": "sub_00000001412CAE00: 1 byte(s) differ, first at +0x6b: ours 49 8d 14 36 48 3b f2 74 / original 4a 8d 14 36 48 3b f2 74",
+  "best": true
+ }
+]
