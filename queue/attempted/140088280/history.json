@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 06:15:59",
+  "released": "2026-12-17 06:23:51",
+  "reason": "388/native383B faithful storage move; self/source/dest register roles and zeroR15 materialization differ. Source snapshot407, real constructor390, C++17 and std::uninitialized_copy(move_iterators) inert388; need actual storage helper boundary.",
+  "compiles": 7,
+  "distance": 1005,
+  "last_problem": "sub_0000000140088280: ours is 388 bytes, the original is 383",
+  "best": true
+ }
+]
