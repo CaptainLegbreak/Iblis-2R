@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 10:03:07",
+  "released": "2026-12-17 10:09:18",
+  "reason": "JSONintflag sourceTESTmemory vsnativeMOVZX/SHR/TEST causeskey-reference misalignment; behavior default0 clamp extraepilogue. Unsigned/genericbit/bitfieldaccessors inert; noownerpatch.",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "data ??_C@_05GOMCJNDP@boost@ would sit at 0x1005f59df, outside the image: the original's instruction there is not ours"
+ }
+]
