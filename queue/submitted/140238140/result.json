@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140238140",
+ "target": "sub_0000000140238140",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Link::Unlink"
+ ],
+ "functions_verified": [
+  "0x0000000140238140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6e4bcb23a028d5e31dd686d6ecb131cf0e15f40a8e9fbb7cdb19a176882590c4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 03:11:31",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
