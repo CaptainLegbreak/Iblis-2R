@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 00:21:20",
+  "released": "2026-12-17 00:25:28",
+  "reason": "161vs159 sole extra XOR ECX for7EEF60 unused firstformal; known registration family, no repeated exhausted tests",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "Object_140F8C7E0::Object_140F8C7E0: ours is 161 bytes, the original is 159",
+  "best": true
+ }
+]
