@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014040AB00",
+ "chat": "rook-dot-gameplay",
+ "contributor": "esk",
+ "claimed": "2026-12-17 14:12:24",
+ "batch": "rook-dot-gameplay-20261217141224",
+ "size": 355,
+ "name": "ACT2Q2_Callback04_ItemPickedUp",
+ "file": "Source/D2Game/Quests/a2q2.cpp",
+ "via": "filter"
+}
