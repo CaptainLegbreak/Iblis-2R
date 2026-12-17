@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403F3F50",
+ "target": "sub_00000001403F3F50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Trigger, Y, X"
+ ],
+ "functions_verified": [
+  "0x00000001403F3F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "829007570e7f0e04d416dffce9665afb52826111a3ad16f3e2f943ca4612304f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 10:43:35",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
