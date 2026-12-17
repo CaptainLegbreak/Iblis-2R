@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 01:29:16",
+  "released": "2026-12-17 01:33:15",
+  "reason": "147/160 B; native uses destination-source affine RSI offsets, direct record Copy uses destination field offsets; placement152 and explicit integerdelta218 worse. Real111C30+atomic handle copy retained.",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_0000000140835860: ours is 218 bytes, the original is 160",
+  "best": true
+ }
+]
