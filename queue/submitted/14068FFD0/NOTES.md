@@ -1,0 +1,2 @@
+Observed49-capacity inline string, storage50 includesNUL; canonical Reserve05CEC0. Submitted05ED30 constructor reused with actual capacity49. Manual equivalent strlen loop gave one SIB base/index encoding difference, swapping subscript spelling inert. Actual strlen produces native inlined loop exactly173B. No synthetic accesses/flags.
+Original-image compatibility: mandatory iblis_original_image.py against authorized originalSHA25688ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c, missing/recovered pages excluded. No executable run.
