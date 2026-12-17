@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:57:18",
+  "released": "2026-12-17 05:01:07",
+  "reason": "Complete output extent/fields now grounded28B; copy304B records with nested97B540. Best260/native268 cursor/GPR allocation; ctor/free bytecursor/STLcopy variants exhausted7 probes. No exact/clobber claim.",
+  "compiles": 6,
+  "distance": 1008,
+  "last_problem": "Object::Object: ours is 244 bytes, the original is 268",
+  "best": true
+ }
+]

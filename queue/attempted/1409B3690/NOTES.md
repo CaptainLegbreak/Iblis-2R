@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-17 05:01:07
+
+Compatibility: original authenticated image through guarded runner, recovered pages excluded. Complete actual output copy proves data0/count8/taggedcapacity10/bool18/DWORD20: aligned minimum extent28, not30. Copy allocates304B records aligned8, each word0 plus nested child8 copied by97B540. Thus Popcorn wrapper output object can safely be reconstructed with40B extent grounded by callee writes, not48B cookie padding. Source242 baseline, pointer cursor258, integer member-address cursor260/native268, stduninitialized_copy244. Native uses R15first/RBXchild cursor/RDI delta and7 saves; source strengthens other cursors/chooses different allocation. Integer member-address view explicitly labelled, no fake uses or flags; full output semantics and final scalar copies recovered.7 bounded compiles. Not EQUAL; no callee clobbers or exact status claimed.
