@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:46:25",
+  "released": "2026-12-16 17:50:19",
+  "reason": "Known-callee LTCG keeps r8/r9/r10/r11 across140377260; normalcompile180 B/173 normalized vs145. Exposing verified callee out-of-line worsens190 B; rejected.",
+  "compiles": 2,
+  "distance": 1035,
+  "last_problem": "sub_0000000140359300: ours is 190 bytes, the original is 145",
+  "best": true
  }
 ]
