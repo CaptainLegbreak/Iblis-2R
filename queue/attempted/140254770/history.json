@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 11:45:14",
+  "released": "2026-12-17 11:49:51",
+  "reason": "Three probes277/273/273 vs280; groundednullablegetter/nativecaseorder fixesbranchshape, record/base/jumpoffset roles differ andnullidLEA vsMOV. Originaljumptable decodedexactly, no byteemission.",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "data $LN25 would sit at 0x188002548, outside the image: the original's instruction there is not ours",
+  "best": true
+ }
+]
