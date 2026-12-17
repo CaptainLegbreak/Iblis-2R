@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 02:51:23",
+  "released": "2026-12-17 03:02:03",
+  "reason": "164/162B: loop emits extra RCX=self setup before 7C1620; native omits setup. Full worker body missing; verified sibling uses ListHead* first formal so cannot honestly omit it. Two baseline reproductions; polling/atomic16 lifecycle source and NOTES retained.",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_000000014061CB20: ours is 164 bytes, the original is 162",
+  "best": true
+ }
+]
