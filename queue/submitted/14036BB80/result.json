@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014036BB80",
+ "target": "sub_000000014036BB80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, UnitGetClient, SendTarget"
+ ],
+ "functions_verified": [
+  "0x000000014036BB80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "929f5f4093ecc438d8a0fcfa730922a430832f2cccf19b48eda68b5531f69b9c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 19:43:51",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
