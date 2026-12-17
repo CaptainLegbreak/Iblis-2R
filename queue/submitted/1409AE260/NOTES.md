@@ -1,0 +1,1 @@
+Compatibility: authenticated original image via guarded runner; recovered pages excluded. Canonical16B array move9AE310 with actual global allocator alignment8.63-bit capacity bitfield preserves high notOwned bit on growth, then clears ownership after move. Straight1.5x reserve firstsource exact164B plus3 unwind entries; signed canonical tagged word mapped explicitly.
