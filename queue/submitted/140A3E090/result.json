@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A3E090",
+ "target": "Factory_140A3E090::Create",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A3E090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a5649ebda302676d169d32876f641cc9a6239ef1a8f05e0c5ad25e9c0c741926",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 03:09:46",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
