@@ -26,3 +26,11 @@ stubs: an empty `void f(){}` compiles under the project flags to a 3-byte
 reproduce it. The getters want `movzx`, not the plain 8-bit move the image has.
 Treat this whole band as library/asm residue unless the owner identifies a
 source form; recommend the survey exclude it from the queue.
+
+## 2026-12-16 — Arxan code the survey missed; IPRA stubs in match.py
+- 0x1400A01D0 (524 B, 82 callers): after its switch, several cases call the protected 0x140179E00 and run into Arxan
+  junk (rdtsc, opaque jumps, `mov bl,bl`). Released untried; it should be state `protected`.
+- 0x1407408A0 (protobuf ByteSize) matches instruction for instruction, but only with the middleware helper
+  0x140A6CFB0 defined `static __declspec(noinline)` in the unit (LTCG keeps r8-r11 live across it), and match.py then
+  compares that helper, which differs only by an rsi/rdi swap. Letting a unit mark such a definition "register
+  allocation stub, not compared" would verify it, and likely other protobuf ByteSize/Serialize functions.
