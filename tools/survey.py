@@ -329,6 +329,8 @@ def main():
     for s, n, nchain in fns:
         va = va_key(s + BASE)
         o = curated.get(va) or old.get(va, {})
+        if o.get('evidence', '').startswith('d2r93847-') and not b93847.get(va, {}).get('name'):
+            o = {}      # a 93847 name the pairs no longer give
         if va in runtime and not o:
             o = dict(name=undecorate_base(runtime[va]['symbol']), source='library', evidence='runtime-identity',
                      module='MSVC runtime', note='%s %s' % (runtime[va]['lib'], runtime[va]['obj']))

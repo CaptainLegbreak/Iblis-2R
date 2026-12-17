@@ -218,6 +218,27 @@ for _ in range(12):
         break
 
 # what Iblis-Resurrected knew about each paired function
+def defined_name(src, va):
+    """The name of the function defined under this VA's marker: the marker sits directly above the definition (the
+    same address in a header comment is skipped)."""
+    lines = src.splitlines()
+    for i, line in enumerate(lines[:-1]):
+        if not re.match(r'^//\s*0x0*%s\s*$' % va[2:].lstrip('0'), line, re.I):
+            continue
+        code = []
+        for l in lines[i + 1:i + 6]:
+            t = l.strip()
+            if not t or t.startswith('//'):
+                break
+            code.append(t)
+            if '(' in t:
+                break
+        m = re.search(r'([A-Za-z_~][\w:~]*)\s*\(', ' '.join(code))
+        if m:
+            return m.group(1)
+    return None
+
+
 CONF = {'same code': 'exact', 'callee order': 'high', 'shared callees': 'high'}
 irn = {r['address']: r for r in csv.DictReader(open(os.path.join(IR, 'names.csv')))}
 irc = {}
@@ -240,9 +261,9 @@ for b, a in sorted(pair.items()):
     name = r.get('name') if r.get('source') not in (None, '', 'placeholder') else None
     if va in verified:
         src = open(verified[va], errors='replace').read()
-        m = re.search(r'^//\s*0x0*%s\s*\n[^(]*?\b([\w:~]+)\s*\(' % va[2:].lstrip('0'), src, re.M | re.I)
-        if m and not m.group(1).startswith('sub_') and not name:
-            name = m.group(1)
+        fname = defined_name(src, va)
+        if fname and 'sub_' not in fname and not re.search(r'[0-9A-Fa-f]{9}', fname) and not name:
+            name = fname
             r = dict(r, source='inferred', evidence='verified')
         if st.get(vb, (None,))[0] not in ('matched', 'submitted'):
             shutil.copy(verified[va], os.path.join(refs, short(vb) + '.cpp'))

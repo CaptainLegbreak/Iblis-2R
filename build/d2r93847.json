@@ -646,10 +646,7 @@
 "method": "anchored order",
 "confidence": "medium",
 "source93847": "refs/d2r93847/140086D30.cpp",
-"verified93847": true,
-"name": "string",
-"name_source": "inferred",
-"name_evidence": "verified"
+"verified93847": true
 },
 {
 "va": "0x00000001400872C0",
@@ -7773,10 +7770,7 @@
 "method": "same code",
 "confidence": "exact",
 "source93847": "refs/d2r93847/1404BE2C0.cpp",
-"verified93847": true,
-"name": "pointers",
-"name_source": "inferred",
-"name_evidence": "verified"
+"verified93847": true
 },
 {
 "va": "0x00000001404BEC40",
@@ -11606,10 +11600,7 @@
 "method": "anchored order",
 "confidence": "medium",
 "source93847": "refs/d2r93847/1405EAFA0.cpp",
-"verified93847": true,
-"name": "string",
-"name_source": "inferred",
-"name_evidence": "verified"
+"verified93847": true
 },
 {
 "va": "0x00000001405EB1D0",
@@ -12710,9 +12701,6 @@
 "confidence": "medium",
 "source93847": "refs/d2r93847/140667550.cpp",
 "verified93847": true,
-"name": "only",
-"name_source": "inferred",
-"name_evidence": "verified",
 "note": "`FindChildWidgetByName` `0x856220`, writes button frames at `+0x7e8` / `+0x7ec` and calls the frame setter `0x859700`"
 },
 {
@@ -21624,10 +21612,7 @@
 "va93847": "0x0000000141B08130",
 "method": "same code",
 "confidence": "exact",
-"verified93847": true,
-"name": "Object141B08130::sub_0000000141B08130",
-"name_source": "inferred",
-"name_evidence": "verified"
+"verified93847": true
 },
 {
 "va": "0x0000000140A69B70",
@@ -27036,10 +27021,7 @@
 "va93847": "0x000000014141D090",
 "method": "same code",
 "confidence": "exact",
-"verified93847": true,
-"name": "active",
-"name_source": "inferred",
-"name_evidence": "verified"
+"verified93847": true
 },
 {
 "va": "0x0000000140C79FE0",
@@ -28650,10 +28632,7 @@
 "va93847": "0x0000000141510CF0",
 "method": "same code",
 "confidence": "exact",
-"verified93847": true,
-"name": "object",
-"name_source": "inferred",
-"name_evidence": "verified"
+"verified93847": true
 },
 {
 "va": "0x0000000140D1F390",
@@ -29626,20 +29605,14 @@
 "va93847": "0x00000001415B5E80",
 "method": "same code",
 "confidence": "exact",
-"verified93847": true,
-"name": "22",
-"name_source": "inferred",
-"name_evidence": "verified"
+"verified93847": true
 },
 {
 "va": "0x0000000140DD5030",
 "va93847": "0x00000001415DE730",
 "method": "same code",
 "confidence": "exact",
-"verified93847": true,
-"name": "base",
-"name_source": "inferred",
-"name_evidence": "verified"
+"verified93847": true
 },
 {
 "va": "0x0000000140DD5220",
@@ -36486,10 +36459,7 @@
 "method": "anchored order",
 "confidence": "medium",
 "source93847": "refs/d2r93847/141334FF0.cpp",
-"verified93847": true,
-"name": "string",
-"name_source": "inferred",
-"name_evidence": "verified"
+"verified93847": true
 },
 {
 "va": "0x0000000141335550",
@@ -38823,10 +38793,7 @@
 "va93847": "0x0000000141B8F110",
 "method": "same code",
 "confidence": "exact",
-"verified93847": true,
-"name": "Object141B8F110::sub_0000000141B8F110",
-"name_source": "inferred",
-"name_evidence": "verified"
+"verified93847": true
 },
 {
 "va": "0x00000001415115F0",
