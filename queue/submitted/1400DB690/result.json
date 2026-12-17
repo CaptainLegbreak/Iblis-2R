@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400DB690",
+ "target": "sub_00000001400DB690",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Callback::Callback, Callback::Callback, Callback::~Callback, Record::~Record, Record::Record, Record::Record, ??_GRecord@@QEAAPEAXI@Z, DestroyRange, Array::Reserve"
+ ],
+ "functions_verified": [
+  "0x00000001400DB690"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "066960ee73086dc55de6fb069a3d4317138f73f7b3607be337ca25ca71b0231e",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-17 10:10:28",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
