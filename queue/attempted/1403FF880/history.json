@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 05:26:29",
+  "released": "2026-12-17 05:30:15",
+  "reason": "296B/12diff only+1A..+25 nullable class branch layout; inverse null guard uses shorter LEA -1 instead of native MOV, five bounded probes.",
+  "compiles": 5,
+  "distance": 12,
+  "last_problem": "sub_00000001403FF880: 12 byte(s) differ, first at +0x1a: ours 74 05 8b 52 04 eb 05 ba / original 75 07 ba ff ff ff ff eb",
+  "best": true
+ }
+]
