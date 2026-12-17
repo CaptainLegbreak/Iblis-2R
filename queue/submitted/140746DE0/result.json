@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140746DE0",
+ "target": "Array_140746DE0::~Array_140746DE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator, FreeBuffer_140746DE0, String_140746DE0::~String_140746DE0, String_140746DE0::operator delete, ??_GString_140746DE0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140746DE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4c865b7d7e53edc20e4310c8aee62f1db2955fd0d1353355edb38c3b7692d250",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:11:24",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
