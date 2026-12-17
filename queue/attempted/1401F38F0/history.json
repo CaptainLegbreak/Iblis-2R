@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:25:15",
+  "released": "2026-12-17 04:42:51",
+  "reason": "337/334 B safe physical Point; result/self roles, stack coordinate compare and virtual-slot address/load phase differ; actual registry R8 preservation recovered, nine probes",
+  "compiles": 9,
+  "distance": 1003,
+  "last_problem": "sub_00000001401F38F0: ours is 337 bytes, the original is 334",
+  "best": true
+ }
+]
