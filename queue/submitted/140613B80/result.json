@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140613B80",
+ "target": "sub_0000000140613B80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_140613B80::IncrefNz, SharedPtr_140613B80::~SharedPtr_140613B80, WeakPtr_140613B80::Lock"
+ ],
+ "functions_verified": [
+  "0x0000000140613B80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7191332d6b68db2e57581699b4e05ba12d8f93f7c6d2e814e648aeec91bf04e1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 07:09:10",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
+ "history": []
+}
