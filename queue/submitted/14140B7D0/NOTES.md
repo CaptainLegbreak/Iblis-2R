@@ -1,0 +1,1 @@
+Lite message serializer: boolean field1 normalized from byte, string2, uint64 varint3; unknown raw bytes always forwarded. Canonical serializer/runtime declarations and HasBit source from verified/submitted siblings. EQUAL157B first candidate. Guarded documented original image; recovered pages excluded.
