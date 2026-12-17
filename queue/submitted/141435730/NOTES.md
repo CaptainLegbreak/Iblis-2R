@@ -1,0 +1,1 @@
+Nullable object cleanup: free payload unless shared empty sentinel, then invoke object destroy callback; otherwise free object. Actual global free-hook/default-free declarations. EQUAL 156 bytes, first candidate. Compatibility provenance: guarded documented original image; recovered pages excluded.
