@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 07:28:45",
+  "released": "2026-12-17 07:34:16",
+  "reason": "Four callable lifetime sources; strongest private Local pair164/native167 exactallafterinitializer/frame60/copy20/index48/RBX. Only sharedonezero vsnative2 andctororder remain; numericbest166 misleading.",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "sub_00000001400DB550: ours is 164 bytes, the original is 167",
+  "best": true
+ }
+]
