@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 2067,
   "last_problem": "DATATBLS_LoadMonUModTxt: ours is 3 bytes, the original is 1070"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 13:07:43",
+  "released": "2026-12-17 13:10:58",
+  "reason": "Handoff PARK. Full gameplay modifier table replaces empty starter;2scratch compiles baseline1028/scalar1040normalized vs1070. Better scalar source retained; no EQUAL. NOTES/source checkpointed.",
+  "compiles": 2,
+  "distance": 1023,
+  "last_problem": "DATATBLS_LoadMonUModTxt: ours is 1047 bytes, the original is 1070",
+  "best": true
  }
 ]
