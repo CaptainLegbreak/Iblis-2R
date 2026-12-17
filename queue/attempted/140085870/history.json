@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 09:21:08",
+  "released": "2026-12-17 09:23:45",
+  "reason": "146/168B bucket destructor; native separate RAX bucket shadow and alignment despite ordinary loop snapshot coalescing; two grounded forms",
+  "compiles": 2,
+  "distance": 1022,
+  "last_problem": "sub_0000000140085870: ours is 146 bytes, the original is 168",
+  "best": true
+ }
+]
