@@ -1,0 +1,1 @@
+EQUAL158B using reconstructed generic array Resize/Erase/Construct helpers. Erase retains genuine generic memcpy of remaining suffix; element construction zeros the new range. Compatibility: guarded documented original image; recovered pages excluded.
