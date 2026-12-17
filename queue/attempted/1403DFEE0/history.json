@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 13:07:12",
+  "released": "2026-12-17 13:09:26",
+  "reason": "Normalized176/native179: unit/value/field register roles and X-data-null branch merge differ; real field guards/stores/asserts/path tail preserved. Explicit SetX/SetY boundaries inert2probes.",
+  "compiles": 2,
+  "distance": 1011,
+  "last_problem": "sub_00000001403DFEE0: ours is 190 bytes, the original is 179",
+  "best": true
+ }
+]
