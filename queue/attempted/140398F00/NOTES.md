@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-16 22:41:31
+
+Remove matching object links for both unit and other unit. Faithful baseline179B vs206: compiler merges cleanup call sites and loop tail; retail duplicates head-delete and previous-delete initializer/destructor calls and has different lazy-save scopes. Existing398E40 sibling notes already identify this family. Included actual full verified39E300 destructor with internal noinline linkage and extended initialized field/next view; caller still179B, so real callee visibility does not restore duplicated sites. Did not certify neighbors because main mismatch prevents comparisons. Initializer has real static-object return unused; destructor canonical firstvoid* formal unused, no fake ABI omission. Four own probes including two diagnostic compile-error corrections. No reason to repeat broad branch families from398E40.
