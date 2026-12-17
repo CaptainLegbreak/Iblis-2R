@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A2A120",
+ "target": "sub_0000000140A2A120",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Block_140A2A120::~Block_140A2A120, ??_GBlock_140A2A120@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140A2A120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7fd0b439af7befdc03fee13c4dcc887743cfdd2b043bf5ad2d9ec13f1f3f993d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 00:08:09",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
