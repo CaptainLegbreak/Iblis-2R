@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 23:14:32",
+  "released": "2026-12-16 23:20:44",
+  "reason": "actual Codex UpdateQueue removal192normvs181; nextvalue vs native nextfield address and branch/save layout; early unlink205/197",
+  "compiles": 3,
+  "distance": 1025,
+  "last_problem": "sub_00000001402AA5F0: ours is 206 bytes, the original is 181",
+  "best": true
+ }
+]
