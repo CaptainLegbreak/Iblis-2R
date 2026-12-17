@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-7iaq",
+  "contributor": "claude",
+  "claimed": "2026-12-16 21:30:39",
+  "released": "2026-12-16 21:46:13",
+  "reason": "Target bytes identical (326/326 instructions); blocked only on the middleware helper 0x140A6CFB0 the unit must define for LTCG register allocation: its body matches except rsi/rdi swapped throughout. Needs match.py to accept an uncompared IPRA stub (see NOTES.md).",
+  "compiles": 11,
+  "distance": 31,
+  "last_problem": "sub_0000000140A6CFB0: 31 byte(s) differ, first at +0x2: ours 57 41 57 48 83 ec 20 33 / original 56 41 57 48 83 ec 20 33",
+  "best": true
+ }
+]
