@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406B2930",
+ "target": "sub_00000001406B2930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsType_6B2930"
+ ],
+ "functions_verified": [
+  "0x00000001406B2930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "69b9ec5019d906115d68e4f2cea52f579664cae1e75289db08bfde393ed0278b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 00:24:21",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
