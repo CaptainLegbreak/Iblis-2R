@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:13:29",
+  "released": "2026-12-17 04:17:11",
+  "reason": "Closest162/native164, broader mask/capacitybyte GPR +iterator branch/storephase differs, notonly2bytes. Aggregate169; explicit iteratorctor/nullreturn162; physicalout-entry169. Three groundedprobes, nofakecalleecontracts. Best162source/NOTES retained; actual64860/69FB0 bodiesunknown.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_0000000140095180: ours is 169 bytes, the original is 164",
+  "best": true
+ }
+]
