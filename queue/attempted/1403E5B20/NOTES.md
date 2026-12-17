@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 03:29:20
+
+Object operation dispatcher: room level0 ifnull; codebyte27D9A0&7F under10, type8 needslevel>=75 fallback, type3 fallbackunlesslevel>=40 orlevel25, type1/4 fallbackbelow40. Marked10-entry indirect dispatch table. Plain comparisons specialize tableindex and228B; labelled byte representation equality preserves generic AL index and194B. Explicitnullroom branch193B but relocation abort due differing blocklayout; restored latter source for handoff. Native unitRDI/levelRBX while ours initialternary swapped, explicitbranch recovers closer entry. Native dispatchblock precedes callbacks, our specialtype8 eagerlysetsargs and earlytailcall beforetable. Sharedgoto dispatch/fallback169B tailmerges two original distinctepilogues, discarded but variant retained. Actualcallees declared, source uncertain; no syntheticinstructions.
