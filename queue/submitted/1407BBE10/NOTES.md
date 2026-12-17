@@ -1,0 +1,3 @@
+Compatibility: tested against the documented original image through iblis_original_image.py; all 105 recovered pages are excluded from reads and claims.
+
+EQUAL155 bytes, all3 unwind entries. Erases a32-bit key from the map bucket chain, frees its node through the real allocator interface, and decrements the map count. The input key remains a const reference local, preserving its actual comparison/hash semantics while letting MSVC overwrite the incoming reference register with the loaded key. A copied key local compiled157 bytes using R8D instead of EDX for comparisons; named mask ordering,64-bit return, and member form alone were unchanged. The reference local gave the original EDX key and RAX hash/index allocation. No forced registers or added operations.
