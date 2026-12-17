@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 07:12:38",
+  "released": "2026-12-17 07:16:40",
+  "reason": "Two166B virtual routing/Args boundaries15bytes only three input GPR homes rotated a/b/c; all operational control exact, no type/restrict guesses.",
+  "compiles": 2,
+  "distance": 15,
+  "last_problem": "sub_0000000140F49940: 15 byte(s) differ, first at +0x1b: ours 49 8b e9 4d 8b f0 4c 8b / original 4d 8b f9 49 8b e8 4c 8b",
+  "best": true
+ }
+]
