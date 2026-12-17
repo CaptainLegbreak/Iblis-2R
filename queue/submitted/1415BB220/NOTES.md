@@ -1,0 +1,1 @@
+Sibling global teardown of5BB180, state baseD0CB80 (callable+50). Tagged callable destroyed/reset, then second/first buffers freed/reset. EQUAL157B first candidate. Guarded documented original image; recovered pages excluded.
