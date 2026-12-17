@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 23:21:03",
+  "released": "2026-12-16 23:24:24",
+  "reason": "normalized184 but retained longJNE +18 shifts call+37 to+3B, loopNOP4 shorter; needs branch relaxation/repad after assertion LEA drops",
+  "compiles": 1,
+  "distance": 1014,
+  "last_problem": "sub_0000000140363BB0: ours is 198 bytes, the original is 184",
+  "best": true
+ }
+]
