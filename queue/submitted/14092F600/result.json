@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014092F600",
+ "target": "sub_000000014092F600",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FilterRef_14092F600::Get, AllBound_14092F600"
+ ],
+ "functions_verified": [
+  "0x000000014092F600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2d655c6a7bd040d2ec196b3b71ecf116e362b9405f4b4285a15186034f466b4e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 12:31:17",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
+ "history": []
+}
