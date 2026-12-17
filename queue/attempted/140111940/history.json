@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 12:24:02",
+  "released": "2026-12-17 12:29:52",
+  "reason": "rapidjson-style operator[](const char*): const-string key (flags 0x405, 48-bit pointer, strlen), FindMember loop calling StringEqual (sub_14006BE20), else a zeroed static null value. Retail hoists the member range out of the loop without reloading *this after the call (LTCG knows the compare is pure) yet recomputes the end after the loop; from source I get either reloads every iteration or a fully CSE'd range (tried struct copy, scalar locals, __declspec(noalias), __restrict).",
+  "compiles": 8,
+  "distance": 1007,
+  "last_problem": "sub_0000000140111940: ours is 243 bytes, the original is 252",
+  "best": true
+ }
+]
