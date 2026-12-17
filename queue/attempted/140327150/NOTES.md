@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 07:36:42
+
+Four scratch probes. Eligibility record143positive/13Adisabled/10Dminlevel,10Crarity,12Etype; leadingbyteversion toActForLevel2593D0. Initial201/native203 directrecurrencewithcommonresult; branchflip+eligible<=0 remains201 but producesnativeJBE eligible. Labelled volatile high/lowpublication220 worse, discarded. Actual verified4AE670 Random/Limited helpers signedmaxguard+perbranchRandom calls improve202, but mask R9 precomputed beforeRNG vsnativeEAXafterRNG, power2path MOVEDXlow/ANDR9 vsnativeLEAEDXmask/ANDlow, stores low-before-high vsnativehigh-before-low.202vs203 islengthonly, notoneactualbyte. Currentactualsourcehelpers noqualifiers/barrier. Seed recurrence precise6AC690C5 +high andfull32wrap, power2/mod results correct. No opaqueinlinehelperblocker.
