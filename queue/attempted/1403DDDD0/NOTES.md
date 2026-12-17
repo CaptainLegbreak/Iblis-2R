@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 10:14:38
+
+One scratch compile raw306, two real7B FOG message setups removed =>292/native288. Strong owner-normalizer blocker: near JA at raw+81 targetssecondassert+10C. First removed7B messageLEA isbetweenbranch andtarget, reducing near displacement to126, so it fits rel8. Re-encoding JA as2B yieldstarget+101 withsame126 displacement, precisely native JA+81->+101. Then remainingpre-cold instructions all shift4B tooriginal offsets (raw+87 movEAXECX ->native83, raw+E6 firstassert ->nativeE2). Native/ours mainalgorithm andregisters otherwise identical in guarded disassembly: signedDWORDstatecount, oldflagsOR10/testCL, signedceil(count/32), statewordOR, actual1B75D0recordflag12. ActualtwoD2_ASSERT macros kept, no sourceworkaround/padding. Parent notified missing nearconditional relaxation afterdropped-arg deletion; no sharedtool edits. Preserve this source for owner fix, then fresh compare required before any EQUAL claim.
