@@ -9,5 +9,16 @@
   "distance": 1007,
   "last_problem": "sub_00000001401DCAC0: ours is 148 bytes, the original is 155",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 19:32:04",
+  "released": "2026-12-16 19:48:53",
+  "reason": "Actual return-by-value Point hidden result ABI154 vs155 but reads outslots; target followsRAX. Getter source/prototypes stillunknown; earlier148 explicitoutsource preserved inNOTES.",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "sub_00000001401DCAC0: ours is 154 bytes, the original is 155",
+  "best": true
  }
 ]
