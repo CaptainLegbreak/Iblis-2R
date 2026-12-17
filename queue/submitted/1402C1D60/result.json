@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402C1D60",
+ "target": "sub_00000001402C1D60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StatFormulaContext::BindOwner, StatFormulaContext::BindOperands, StatFormulaContext::StatFormulaContext"
+ ],
+ "functions_verified": [
+  "0x00000001402C1D60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xd1",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4dfc23bf04590c88e12b6efecf8fcdf33239338fea7ebfa769dee57a04724a91",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:42:31",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 19:56:19",
+   "released": "2026-12-16 20:02:34",
+   "reason": "232B normalized explicitcontextABI but groupedfieldstore/vtableLEA scheduling differs. Aggregate,ctor,orderedassignment variants. Needs originalcontext hierarchy; callbackproto inferred. FullsourceinNOTES; do notadoptmisalignedrelocs.",
+   "compiles": 4,
+   "distance": 1007,
+   "last_problem": "sub_00000001402C1D60: ours is 239 bytes, the original is 232",
+   "best": true
+  }
+ ]
+}
