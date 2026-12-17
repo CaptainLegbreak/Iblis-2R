@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140578080",
+ "target": "sub_0000000140578080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): swap, move"
+ ],
+ "functions_verified": [
+  "0x0000000140578080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8a4e7f94dbd80c1ac624ac8a78b6526541290a070c1d1db4eb240f11e1529f1d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:53:59",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
