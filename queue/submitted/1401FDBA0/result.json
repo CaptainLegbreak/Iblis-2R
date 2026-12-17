@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401FDBA0",
+ "target": "sub_00000001401FDBA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, UNITS_GetX, UNITS_GetY"
+ ],
+ "functions_verified": [
+  "0x00000001401FDBA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ac3033002c334273b8dbc962a4bdb1a905217494c5444c13c90d6ccba13f11bc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 02:20:28",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
