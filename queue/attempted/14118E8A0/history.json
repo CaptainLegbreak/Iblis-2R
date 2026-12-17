@@ -9,5 +9,16 @@
   "distance": 1013,
   "last_problem": "sub_000000014118E8A0: ours is 173 bytes, the original is 160",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 02:49:45",
+  "released": "2026-12-17 03:02:18",
+  "reason": "Bounded source-mechanism probes exhausted: individual NOTES document 9694E0 223/221 cursor roles; 7E8080 200/221 tail-merged epilogue; 118E8A0 caller160 blocked by private Size helper673/31 parity. Retain exact helper evidence without bypass.",
+  "compiles": 8,
+  "distance": 31,
+  "last_problem": "?A0x052a38ff::UnknownFieldsSize: 31 byte(s) differ, first at +0x2: ours 57 41 57 48 83 ec 20 33 / original 56 41 57 48 83 ec 20 33",
+  "best": true
  }
 ]

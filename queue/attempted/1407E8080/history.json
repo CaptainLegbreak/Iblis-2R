@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 02:49:45",
+  "released": "2026-12-17 03:02:18",
+  "reason": "Bounded source-mechanism probes exhausted: individual NOTES document 9694E0 223/221 cursor roles; 7E8080 200/221 tail-merged epilogue; 118E8A0 caller160 blocked by private Size helper673/31 parity. Retain exact helper evidence without bypass.",
+  "compiles": 3,
+  "distance": 1021,
+  "last_problem": "Wide_7E8080::Wide_7E8080: ours is 200 bytes, the original is 221",
+  "best": true
+ }
+]
