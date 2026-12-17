@@ -22,3 +22,7 @@ Frame now matches (sub rsp,0xF0): give D2VectorStrc a member-wise constructor (p
 Still different:
 1. The D2BinFieldStrc zeros: the original stores every zero qword of pTbl from r15 separately; ours merges entry0 offset+link and entry1 offset+link into movdqa stores. Tried: aggregate init, an init-list constructor, a constructor assigning in its body, field-by-field assignment of pTbl[2] after declaring it. All fold to the same SSE stores.
 2. Slots: the original has tRecords at rbp-0x59, tMoved at -0x41, pTbl at -0x29, functor at +0x17; ours puts the move destination (tMoved) at -0x59, tRecords -0x41, pTbl -0x19, functor +0x27, whatever the declaration order (4 orders tried).
+
+## 2r-mkh0 (esk), 2026-12-17 13:01:34
+
+Resume gameplay-only pass: saved queue baseline freshly reproduces 584 raw / 577 normalized versus 582. Three bounded new probes: selected volatile schema offset/link initialization view, member-wise vector constructor combined with that view, and compiler boundary after completed schema initialization. All retain identical 584/577 length. No unproved callback extent or unused tail was introduced; historical 32-byte callback claim is not independently established by available source. No exact; baseline retained privately at work/261760-resume-base.cpp outside repo. Compatibility: guarded runner uses documented original image; recovered pages excluded.

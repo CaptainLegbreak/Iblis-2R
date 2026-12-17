@@ -19,5 +19,15 @@
   "compiles": 13,
   "distance": 1002,
   "last_problem": "DATATBLS_LoadLowQualityItemsTxt: ours is 568 bytes, the original is 582"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 12:57:49",
+  "released": "2026-12-17 13:01:34",
+  "reason": "Four guarded compiles: 584 raw / 577 normalized vs582; new scalar initialization and semantic constructor/boundary probes inert. No invented callback tail. See NOTES.",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "DATATBLS_LoadLowQualityItemsTxt: ours is 584 bytes, the original is 582"
  }
 ]
