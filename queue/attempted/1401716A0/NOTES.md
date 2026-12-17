@@ -1,0 +1,5 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-17 00:04:07
+
+Five grounded probes. Reused actual submitted05ED30 large-inline-string constructor, adjusted observed capacity31/storage32. Manual terminated scan (length=-1; increment/test) reproduces native inlinedstrlen/alignment, reduces173 to164B. Best164B uses metadata |=31: compiler emits memory OR on nonempty path and folded MOVABS highbit31 on empty path; native reuses initial highbit15 RCX and OR RCX,31 in both arms, totaling161B. Eager nonvolatile capacity snapshot folds to MOVABS in both arms173B. Natural63/1 capacity/notOwned bitfields178B, eager volatile snapshot177B. No exact; stop known metadata-constant-fold family rather than repeat. Native helper Reserve is actual05CEC0, called through canonicalString035890 prefix cast. Best raw metadata layout is labelled non-original view; semantics storage32 includesNUL.
+Original-image compatibility: mandatory iblis_original_image.py, originalSHA25688ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered/missing pages excluded; no game execution or flag changes.

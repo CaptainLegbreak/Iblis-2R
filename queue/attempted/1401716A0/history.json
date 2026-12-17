@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 23:52:47",
+  "released": "2026-12-17 00:04:07",
+  "reason": "164/161B: metadata OR folds/memory-OR instead of preserving initial highbit15 RCX for OR31 in each arm; manual strlen exactloop, five grounded probes incl63/1bitfields and snapshots.",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "sub_00000001401716A0: ours is 177 bytes, the original is 161",
+  "best": true
+ }
+]
