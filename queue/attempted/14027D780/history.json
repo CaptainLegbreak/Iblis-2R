@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 12:24:02",
+  "released": "2026-12-17 12:25:01",
+  "reason": "contains anti-tamper filler: after the call to sub_140078450 and after the xor with [g+0x234] the body has junk-byte blocks (cmp esp/sub esp, call-next+ret, rdtsc, impossible jumps) that no source produces",
+  "compiles": 1,
+  "distance": 1300,
+  "last_problem": "sub_000000014027D780: ours is 3 bytes, the original is 303",
+  "best": true
+ }
+]
