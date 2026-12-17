@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 11:37:53",
+  "released": "2026-12-17 11:40:52",
+  "reason": "Two probes255/265: rawflagshift and ushortbitfield both collapse native SHRAX10/TESTAL into memoryTEST400; Enditerator roles/strlenloop alignment differ. Stringlifetime/fallbackshape recovered, known inertflagfamily avoided.",
+  "compiles": 2,
+  "distance": 1010,
+  "last_problem": "sub_0000000140237070: ours is 255 bytes, the original is 265",
+  "best": true
+ }
+]
