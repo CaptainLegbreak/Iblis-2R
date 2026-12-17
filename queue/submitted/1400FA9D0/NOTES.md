@@ -1,0 +1,3 @@
+Compatibility provenance: guarded documented original dump;105 recovered code pages excluded.
+
+EQUAL155B after supported assertion-message-argument removal. Actual payload shape inferred from stores: intindex,intunused0,uint64value (zero-extended byte),tail10ints. Clearing tail with intloop gives original two independent zero xmm registers/movdqu stores plus last qwordzero, matching precise frame78/cookie68. A flat intdata[14] aggregate or zero-loop initializes first16B as vectorzero thenoverwritesfields and151B afterLTCG. Structured fields prevent that extrainitialization. Pass asint* to establisheddispatch ABI, count1/flags0; input eventvalue isbyte8 unlike siblingFAB70's DWORDvalue.
