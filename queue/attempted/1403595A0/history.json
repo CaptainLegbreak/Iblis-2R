@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 02:00:57",
+  "released": "2026-12-17 02:04:16",
+  "reason": "159/161B exactsharedref lifecycle except weak decrementCMPESI1 vsnativeLEAEAX[ESI-1]/TESTEAX. Same known1B0260 atomic phase; no repeats of exhausted stdatomic/directhelper families.",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_00000001403595A0: ours is 159 bytes, the original is 161",
+  "best": true
+ }
+]
