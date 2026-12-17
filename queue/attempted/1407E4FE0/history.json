@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:41:01",
+  "released": "2026-12-17 04:44:48",
+  "reason": "164/164 only2 stack-home bytes: temporary entry+8 versus native entry+10. Full automatic/manual Ref destructor inert, actual ctor170 loses returned-output swap. No invented unused formals/padding.",
+  "compiles": 4,
+  "distance": 2,
+  "last_problem": "sub_00000001407E4FE0: ours is 170 bytes, the original is 164",
+  "best": true
+ }
+]
