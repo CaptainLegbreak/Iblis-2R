@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l1m2",
+  "contributor": "claude",
+  "claimed": "2026-12-17 02:01:20",
+  "released": "2026-12-17 02:07:23",
+  "reason": "181 vs 186 bytes: original re-tests pSource and compares nType from memory twice (cmp [rax],7 / test rax / cmp [rax],5) and uses mov edx,-1; else-if, helper and direct-read forms all CSE them",
+  "compiles": 14,
+  "distance": 1003,
+  "last_problem": "sub_00000001400C34C0: ours is 183 bytes, the original is 186",
+  "best": true
+ }
+]
