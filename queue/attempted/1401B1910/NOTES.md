@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-16 17:57:20
+
+Game event callback unregistration: owner+8 points to vector of16-byte callback/user-data pairs. Removes records matching callback1401B3CF0 (1870) or1401B3D00 (1910), userdata null, then erases tail with memcpy. Original151 B. Actual MSVC std::remove_if include fails because environment has no standard-header INCLUDE settings, although algorithm header exists. Read matching19.28 xmemory algorithm and supplied self-contained pointer-only instantiation:154 B, one extra mov from search cursor to retained output cursor and callback address inr8 instead ofrcx. Alternative keeping output cursor through search, explicit main loops and pair-value comparison163/154 B, no improvement. No steering attributes or padding. Baseline std header source should be retried when environment resolved.

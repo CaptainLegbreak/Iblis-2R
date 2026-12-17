@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:50:39",
+  "released": "2026-12-16 17:57:20",
+  "reason": "Twin callback-vector remove/erase151 B: self-contained remove154 B vsoriginal151. Cursorcopy/callbackregister residue; directloops163 B. Standard-header setup unresolved.",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "sub_00000001401B1910: ours is 163 bytes, the original is 151",
+  "best": true
  }
 ]
