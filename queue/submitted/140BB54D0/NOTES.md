@@ -1,0 +1,1 @@
+Original-image guard authenticated documented original image; recovered pages excluded. First source160B EQUAL. Five-argument HRESULT import is SHGetFolderPathW(hwnd0,CSIDL_PERSONAL5,token0,flags0,wchar[260]); success converts null-terminated wide path to UTF8. Import identity inferred uniquely from API arguments/output usage.
