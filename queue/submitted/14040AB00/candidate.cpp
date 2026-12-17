@@ -52,11 +52,15 @@ struct D2QuestArgStrc
     D2UnitStrc* pTarget;                    // 0x10
     D2UnitStrc* pPlayer;                    // 0x18
 };
-D2ItemsTxt* sub_000000014025BCE0(uint8_t nVersion, int nItemId);   // 0x000000014025BCE0
-D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
+struct Record_14025BCE0;
+struct Owner_14030DF30;
+struct Unit_14030DF30;
+
+Record_14025BCE0* sub_000000014025BCE0(uint8_t nVersion, unsigned int nItemId);   // 0x000000014025BCE0
+void* sub_000000014030DF30(Owner_14030DF30* pGame, Unit_14030DF30* pPlayer);   // 0x000000014030DF30
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 unsigned char sub_00000001402593D0(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
-void sub_000000014040A0D0(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014040A0D0
+int sub_000000014040A0D0(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014040A0D0
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -78,62 +82,51 @@ inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
 // 0x000000014040AB00
 void sub_000000014040AB00(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
-    D2ItemsTxt* pItemsTxtRecord = sub_000000014025BCE0(pQuestData->pGame->nItemsTxtVersion, !pQuestArg->pTarget ? -1 : pQuestArg->pTarget->dwClassId);
-    D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pQuestArg->pGame, pQuestArg->pPlayer);
+    const auto* pItemsTxtRecord = reinterpret_cast<const D2ItemsTxt*>(sub_000000014025BCE0(pQuestData->pGame->nItemsTxtVersion, !pQuestArg->pTarget ? static_cast<unsigned int>(-1) : static_cast<unsigned int>(pQuestArg->pTarget->dwClassId)));
+    D2BitBufferStrc* pQuestFlags = static_cast<D2BitBufferStrc*>(sub_000000014030DF30(reinterpret_cast<Owner_14030DF30*>(pQuestArg->pGame), reinterpret_cast<Unit_14030DF30*>(pQuestArg->pPlayer)));
     D2_ASSERT(pQuestFlags);
     const int bState3 = QUESTRECORD_GetQuestState(pQuestFlags, 10, 3);
     pQuestData->nStatusFlags = 0;
     if (pQuestData->nAct == sub_00000001402593D0(pQuestArg->pGame->nItemsTxtVersion, DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(pQuestArg->pPlayer))))
     {
-        D2BitBufferStrc* pPlayerFlags = sub_000000014030DF30(pQuestArg->pGame, pQuestArg->pPlayer);
+        D2BitBufferStrc* pPlayerFlags = static_cast<D2BitBufferStrc*>(sub_000000014030DF30(reinterpret_cast<Owner_14030DF30*>(pQuestArg->pGame), reinterpret_cast<Unit_14030DF30*>(pQuestArg->pPlayer)));
         D2_ASSERT(pPlayerFlags);
     }
     const uint32_t dwCode = pItemsTxtRecord->dwCode;
-    if (dwCode == ' 1rt')
-    {
-        if (!bState3)
-        {
-            pQuestData->nState = 1;
-            sub_000000014040A0D0(pQuestData->pGame, pQuestArg->pPlayer);
-        }
+    if (dwCode == ' 1rt') {
+        if (bState3) return;
+        pQuestData->nState = 1;
+        sub_000000014040A0D0(pQuestData->pGame, pQuestArg->pPlayer);
+        return;
     }
-    else if (dwCode == ' piv')
-    {
-        if (bState3)
-        {
+    if (dwCode == ' piv') {
+        if (bState3) {
             pQuestData->nState = 2;
-            sub_000000014040A0D0(pQuestData->pGame, pQuestArg->pPlayer);
+            sub_000000014040A0D0(pQuestData->pGame,pQuestArg->pPlayer);
+            return;
         }
-        else
-        {
-            pQuestData->nState = 6;
-            sub_000000014040A0D0(pQuestData->pGame, pQuestArg->pPlayer);
-        }
+        pQuestData->nState = 6;
+        sub_000000014040A0D0(pQuestData->pGame,pQuestArg->pPlayer);
+        return;
     }
-    else if (dwCode == ' xob')
-    {
-        if (bState3)
-        {
-            pQuestData->nState = 2;
-            sub_000000014040A0D0(pQuestData->pGame, pQuestArg->pPlayer);
-        }
-        else
-        {
+    if (dwCode == ' xob') {
+        if (!bState3) {
             pQuestData->nState = 6;
-            sub_000000014040A0D0(pQuestData->pGame, pQuestArg->pPlayer);
+            sub_000000014040A0D0(pQuestData->pGame,pQuestArg->pPlayer);
+            return;
         }
+        pQuestData->nState = 2;
+        sub_000000014040A0D0(pQuestData->pGame,pQuestArg->pPlayer);
+        return;
     }
-    else if (dwCode == ' fsm')
-    {
-        if (!bState3)
-        {
+    if (dwCode == ' fsm') {
+        if (!bState3) {
             pQuestData->nState = 6;
-            sub_000000014040A0D0(pQuestData->pGame, pQuestArg->pPlayer);
+            sub_000000014040A0D0(pQuestData->pGame,pQuestArg->pPlayer);
+            return;
         }
-        else
-        {
-            pQuestData->nState = 2;
-            sub_000000014040A0D0(pQuestData->pGame, pQuestArg->pPlayer);
-        }
+        pQuestData->nState = 2;
+        sub_000000014040A0D0(pQuestData->pGame,pQuestArg->pPlayer);
+        return;
     }
 }
