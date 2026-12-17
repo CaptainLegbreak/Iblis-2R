@@ -1,0 +1,1 @@
+Console-setting registration with temporary canonical String_0000000140037770 (40 bytes, inline capacity top-bit ownership). Canonical integer conversion and registration signatures copied from submitted sibling. First candidate EQUAL157 bytes, three unwind entries. Compatibility provenance: guarded documented original image; recovered pages excluded.
