@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140404330",
+ "target": "sub_0000000140404330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::getObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc"
+ ],
+ "functions_verified": [
+  "0x0000000140404330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4f3bc85e15ea2f4f602b18eb4c96ad7cda602effc769c49b52e5c48d6cd11d07",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:27:43",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": []
+}

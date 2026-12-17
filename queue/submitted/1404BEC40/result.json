@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404BEC40",
+ "target": "sub_00000001404BEC40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CompareActions::operator()"
+ ],
+ "functions_verified": [
+  "0x00000001404BEC40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "72d6d3435051580a331c3d150eab56d86931d77ebc0d92338e87b8a227b8d2f0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:27:49",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": []
+}
