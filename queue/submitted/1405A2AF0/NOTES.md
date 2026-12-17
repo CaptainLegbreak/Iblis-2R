@@ -1,0 +1,1 @@
+Guarded documented original image, recovered pages excluded. First source EQUAL160 B including3 unwind entries. Real buffer destructors preserve deferred RBX save. 91C340 pointer argument follows native and verified5B71B0 body despite legacy void() declarations.
