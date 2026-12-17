@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 01:51:15",
+  "released": "2026-12-17 01:53:44",
+  "reason": "Three probes252B45diff baseline restored; initial coordinate-load and table-index scheduling/roles remain, collision-loop tail recovered",
+  "compiles": 3,
+  "distance": 45,
+  "last_problem": "sub_000000014026A4D0: ours is 268 bytes, the original is 252",
+  "best": true
+ }
+]
