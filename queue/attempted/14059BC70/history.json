@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 18:26:00",
+  "released": "2026-12-16 18:35:39",
+  "reason": "157/155B owner-move erase. Prefix8B goes through GP not originalMOVSD; packed-double159B but scalar/register/savehomes differ. Float forms169B, realstdpair165B, field expansion/byvalue/std17 tried. Ownership paths match.",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_000000014059BC70: ours is 165 bytes, the original is 155",
+  "best": true
+ }
+]
