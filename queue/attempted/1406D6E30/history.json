@@ -19,5 +19,15 @@
   "compiles": 5,
   "distance": 1002,
   "last_problem": "FONT_BuildFontTablePath: ours is 644 bytes, the original is 642"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 12:57:49",
+  "released": "2026-12-17 13:01:49",
+  "reason": "Four guarded compiles; baseline637 normalized vs642. Free-slot reference/allocator-before-fallback plus real one-word placement ctor produces639; C++17 inert. Historical642 not reproduced. NOTES saved.",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "FONT_BuildFontTablePath: ours is 646 bytes, the original is 642"
  }
 ]
