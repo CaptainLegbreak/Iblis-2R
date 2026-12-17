@@ -1,0 +1,3 @@
+Compatibility: documented original image via guarded runner;105 recovered pages excluded.
+
+EQUAL155 bytes. Manager lock guards unlinking the object's list entry and subtracting its recorded count atomically, then unlocks, frees the owned memory via the verified default allocator accessor shape, and tails to the verified entry-array destructor. The manager counter getter is sequenced before loading the count; the owned pointer is cached before allocator initialization (both agree with the original). Initial unsequenced call/count expression plus rereading pointer generated169 bytes with an extra saved register. All callee/global markers retained; currently unverified manager getter and unlink prototypes are inferred solely from this caller.
