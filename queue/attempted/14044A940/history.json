@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 22:03:38",
+  "released": "2026-12-16 22:07:55",
+  "reason": "156/158B missile stays EAX instead of copied EDX; ID helper uses EDX vs ECX.8 source variants; canonical helper return-status annotation differs existing void caller.",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_000000014044A940: ours is 156 bytes, the original is 158",
+  "best": true
+ }
+]
