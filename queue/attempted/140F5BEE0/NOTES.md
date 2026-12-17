@@ -1,0 +1,8 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-17 01:49:45
+
+Original-image compatibility: mandatory iblis_original_image.py only against authorized original dump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; no game/flags/recovered-page work.
+
+206 B target. Five source mechanisms all222 B: direct shared-reference local/counter release; compiler barrier after local snapshot (inert, removed); real scoped SharedRef destructor; pointer-reference transfer constructor; actual Header member boundary. Current final source uses inferred scoped transfer/dtor and member; all labelled non-original. Canonical61D0E0 shared assignment and pointer-only7E3030 retained. Explicit Win64 hook ABI adaptation preserves observed zeroEDX without fake formal.
+
+Native loop index EDI, destruction object RBX, local stack48 and RBP home58; ours indexEBX/objectRDI/local40/RBP50. Native local copied from array before clearing its slot, ours hoists LEA slot address and stores null before stack copy; barrier did not alter. Native loop starts33 without alignment, ours40 with11B NOP fill, plus extra LEA5B accounts16B size residue. Rest loop/refcount/destroy/hook semantics same; final hook tailcall correct. Header blocks count32 widened before+1, entries starts(blocks+1)*16, index32 reloads live count4. Transfer+61D0E0 null assignment may clear local but retain defensive ordinary shared-ref destructor as original. No fabricated field access/padding/clobber annotations. Next: genuine owner/shared-reference move constructor ABI boundary or stack-local lifetime declaration causing native save homes/EDI index. Avoid repeating syntactic inlining variants.
