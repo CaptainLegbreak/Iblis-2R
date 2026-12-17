@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 02:12:05",
+  "released": "2026-12-17 02:19:49",
+  "reason": "184 vs 185: logic and layout match, but this/out land in r15/r14 (original rdi/r15, r14 saved unused), nNext in r8 not rcx, and the cap>=n path duplicates the size store; helper-as-member and grow shapes did not move them",
+  "compiles": 10,
+  "distance": 1001,
+  "last_problem": "Pool_14093F770::sub_000000014093F770: ours is 184 bytes, the original is 185",
+  "best": true
+ }
+]
