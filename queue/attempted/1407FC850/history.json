@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 22:56:41",
+  "released": "2026-12-16 23:04:25",
+  "reason": "UTF16 blob constructor204/181 B; plain atomic init+LOCKINC matches real primitive, remaining save/restore layout and widened doubled-offset LEA. Stdatomic216/206, captured flag, member ctor tested; honest source and ABI caveats NOTES.",
+  "compiles": 6,
+  "distance": 1023,
+  "last_problem": "Handle_1407FC850::Handle_1407FC850: ours is 206 bytes, the original is 181",
+  "best": true
+ }
+]
