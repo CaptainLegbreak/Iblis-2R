@@ -1,0 +1,1 @@
+Guarded original-image compatibility; recovered pages excluded. Firstsource160 B EQUAL,3unwind. Actual member destructor reverse cleanup, clear active before buffers, true allocator singleton fallback; no fabricated ABI or fields beyond inferred ownership view.
