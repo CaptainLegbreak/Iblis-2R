@@ -34,3 +34,12 @@ source form; recommend the survey exclude it from the queue.
   0x140A6CFB0 defined `static __declspec(noinline)` in the unit (LTCG keeps r8-r11 live across it), and match.py then
   compares that helper, which differs only by an rsi/rdi swap. Letting a unit mark such a definition "register
   allocation stub, not compared" would verify it, and likely other protobuf ByteSize/Serialize functions.
+
+## 2026-12-17 — sljit is PCRE 8.38-8.44's; Arxan functions still in the queue
+- 0x1412E8D80 is sljit's emit_x86_instruction and matched from the published source (PCRE 1 8.x, bundled sljit
+  with 13 registers and no freg_map: between 8.37 and 8.45). Its 23 open callers are the rest of sljit and the
+  PCRE JIT; they can be ported straight from that source. Two things it needed: the register maps defined
+  `static const` in the unit (so the compiler knows they are read-only), and sljit's `!` written `(int)!`
+  (sljit is C, where `!` is an int; there is no C mode in match.py).
+- The queue handed out 0x1400A01D0 again (released untried yesterday as Arxan) and 0x14033F500, which has Arxan's
+  ror/xor/rol byte scrambling through image-base tables at +0x79..+0x141. Both should be state `protected`.
