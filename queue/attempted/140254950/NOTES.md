@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 06:48:02
+
+Three scratch probes. Minimal stat-removal loop284B initially from generic pointer-range Erase recomputedcount (native directDEC). Cached pre-call count plus actual memcpy suffix and directDEC recovers268B/native266; saved roles nativeListRDI,countRBP,keyRBX,valueESI swappedoursListRBX,countRSI,keyRDI,valueEBP. Packed-key ushort accessor uses two16bit loads vs nativeDWORD snapshot plus redundant AND/MOVZX/ADD. Explicit DWORDsnapshot and equivalent mask+add270B does preserve actual operations but does not fix savedroles. Native uselessR12 save/restore present in source candidate too naturally; do not manufacture register padding. Memcpy suffix algebra differs LEA base-8 beforecountscale vsnativecountscale first/sub/add. Fully precise body; opaque helpers0C10/52730/0DE0 remain calls.
