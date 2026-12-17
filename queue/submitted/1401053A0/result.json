@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401053A0",
+ "target": "sub_00000001401053A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_1401048D0::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001401053A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "64df3eaee53296b563958d4fa5e3878d83de0cfac3c0f1708da437f3ad11e6bd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 23:38:17",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
