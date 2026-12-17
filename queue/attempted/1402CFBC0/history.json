@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 18:35:03",
+  "released": "2026-12-16 18:40:41",
+  "reason": "Nine-input item-property wrapper154 vs157 B: alloperations align but frame50 vs60 causesstackhome/restore offsets. PossibleunusedLTCG argslots unproven; no inventedpadding.",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_00000001402CFBC0: ours is 154 bytes, the original is 157",
+  "best": true
+ }
+]
