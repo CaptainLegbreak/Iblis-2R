@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 21:16:31",
+  "released": "2026-12-16 21:19:57",
+  "reason": "244B2 operandbytes head temp RAX vs RCX only. Commonfree/scopedhead fixed69diff. RemoveAny writablehead helper259B rejected. Best is honest2diff directbody, NOTES.",
+  "compiles": 4,
+  "distance": 2,
+  "last_problem": "sub_00000001404369E0: ours is 259 bytes, the original is 244",
+  "best": true
+ }
+]
