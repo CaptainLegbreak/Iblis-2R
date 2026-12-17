@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 10:35:57
+
+Three scratch compiles: plaincasts raw295/norm288 versus294native; explicitMOVD/CVTDQ2PS scalar-lane intrinsics298/291; pureToFloat accessor plusoppositeflag-if ordering298/291inert. Currentbestbyrawdistance isplaincastsource (1Brawdifference) but normalized6Bshort. Packedsource preserves actualconversionopcodefamily but choosesXMM1result/inputXMM0 andmoveselapsedXMM1->XMM2, unlike original in-placeXMM0 conversion/elapsedXMM1. Thischangesintegercolors andbit27BTS/BTR/CMOV direction; normstill3Bshort. Actualsigned64 CVTTSS2SI andboth fixedframe/remainder algorithms recoveredwithoutadditionalmath. No arbitrarynarrowings, no extraoperations/padding/flags. Needreal vector/fixed-point sourcephase rather than moreinerttypechoices; classicCodexUnits.cpp hasanimationinteger names but no counterpart/floatingelapsed body known.
