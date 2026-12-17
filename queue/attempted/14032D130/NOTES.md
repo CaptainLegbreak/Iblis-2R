@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 06:27:29
+
+Actual D2MOO D2GAME_CreateItemUnit_6FC501A0 at Items.cpp1483 onward supplies the body. Four grounded scratch probes: aggregate partial Drop273B; positive max idiom274; full64-bit flags2 with conditional10/2 and typed trailing member groups271; opaque96-byte trailing data restored271. Native279. Real x64 Drop prefix reconstructed through itemSeed5C; trailing60..BF opaque, flagsC0. Unverified typed tail was discarded. Native uses gameRBX/oneEDI versus candidate gameRDI/oneEBX, mixed trailing qword/dword+sixXMM zero groups vs aggregate overlapping zero ranges. Bitflags conditional now emits CMOV instead NEG/SBB. Native apparent level==-1 branch survives despite max clamp, likewise source. Not blocked on opaque direct callees, which stay calls. Rotate on constructor/default-member initialization and register allocation; do not pad the drop model merely for frame size (frame already100/cookieFF correct).
