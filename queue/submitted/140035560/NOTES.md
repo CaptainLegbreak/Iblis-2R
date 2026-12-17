@@ -1,0 +1,1 @@
+Authenticated original compatibility runner, recovered pages excluded. First source EQUAL160B incl3unwind. Verified00354C0 float-setting initializer with actual sc_size/SpriteCache:Scale strings, default300.0f and global15D20. Canonical formatter/factory and40B SBO lifetime preserved; natural GS frame. No forcing or flags.
