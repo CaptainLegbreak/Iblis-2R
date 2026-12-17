@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FF50C0",
+ "target": "sub_0000000140FF50C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Point3::Point3"
+ ],
+ "functions_verified": [
+  "0x0000000140FF50C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6ee6490ccc15f85d7c7e37d5b69b3c48ea32fd7a3c2972efa6dd14c91f6e04e8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 11:52:14",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
