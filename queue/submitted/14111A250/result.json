@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014111A250",
+ "target": "sub_000000014111A250",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_14008F8C0::Get, ClearSlot_14111A250"
+ ],
+ "functions_verified": [
+  "0x000000014111A250"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f926db073ca6c4cc238ead7ad7d45a2dea36638b6d43dbf6adb4c0f83f8a5a13",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 17:22:52",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
