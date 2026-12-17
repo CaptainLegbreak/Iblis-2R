@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 10:46:59",
+  "released": "2026-12-17 10:53:29",
+  "reason": "Three honest source probes all165/181; optimizer turns indexed five-element table traversal into pointer/countdown loop, native keeps index/row registers. Need real accessor source boundary.",
+  "compiles": 3,
+  "distance": 1016,
+  "last_problem": "sub_0000000140302210: ours is 165 bytes, the original is 181",
+  "best": true
+ }
+]
