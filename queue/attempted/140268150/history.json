@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 10:53:58",
+  "released": "2026-12-17 10:56:49",
+  "reason": "Three probes, closest177/183; callable/array stack layout differs frame70 vs80, only verified16B callable prefix available. Need real storage extent; no invented padding.",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "sub_0000000140268150: ours is 177 bytes, the original is 183",
+  "best": true
+ }
+]
