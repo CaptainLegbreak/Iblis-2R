@@ -1,0 +1,3 @@
+Original-image compatibility: mandatory original-image runner dump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c only; no game/flags/recovered pages.
+
+Firstsource EQUAL211 B using independently exactB33C30 hash-rehash mechanism. Only actual entry stride40 differs from prior16; key0,nextarray10,allocator18,capacity20,count24. Unsigned32 indexed fill gives native memset/AND size; same BSR(required|1) poweroftwo source, unchanged native shift preconditions (no invented clamp/overflow guarantee). Required0 remains0. Widen key before bucketmask, fill sentinelFFFFFFFF, liveentry/count reload during rehash. Prefix/virtualinterface explicitly inferred; no third-party original class/name claimed. Nativebody separately compared exact211, not assumed from twin.
