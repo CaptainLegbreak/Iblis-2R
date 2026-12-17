@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 07:59:44",
+  "released": "2026-12-17 08:05:01",
+  "reason": "Five probes,256/native255 but many role differences: native destRDI/sourceRBX versus reversed and allocator setup. Byte-tag plus labelled pointer-value memcmp retains true redundant cleanup, info-size snapshot fixesRSI; member/const/virtual declarations inert. Best256 restored; see NOTES.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_0000000140D63A60: ours is 256 bytes, the original is 255",
+  "best": true
+ }
+]
