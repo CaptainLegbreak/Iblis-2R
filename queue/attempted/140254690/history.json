@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 06:36:11",
+  "released": "2026-12-17 06:39:35",
+  "reason": "Actual full-minus-base stat bonus;235raw/228normalized vs222, C++17 inert. Positive scope206normalized worse. Native retains separate statShiftEDI/layerR15 and recomputes two LEAs; ours caches packed key and swaps roles. Three probes.",
+  "compiles": 3,
+  "distance": 1009,
+  "last_problem": "sub_0000000140254690: ours is 213 bytes, the original is 222",
+  "best": true
+ }
+]
