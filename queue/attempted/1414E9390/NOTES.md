@@ -1,0 +1,6 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-17 08:38:45
+
+5 scratch probes. Best357/native359 is NOT2 actual differing bytes: only output result and insertion-slot roles RSI/R14 are interchanged, with consequent REX-byte length and restore ordering differences. Actual search, allocation, copying, atomic try-increment, sentinel links and rebalancing operational sequence now matches. Initial350 retained reload of control during CAS; snapshot plus natural bool-return TryIncrement helper recovers exact native CAS success/failure loop and alignment. Physical out-pointer, actual member Result return, iterator wrapper, std::pair<iterator,bool> all retain same357 role outcome; later wrappers removed, simplest best restored. No padding, aliases, arbitrary uses, flags or qualifiers.
+Marked private complete rebalance456B and predecessor93B freshly EQUAL on every scratch receipt, exposing actual R11/R8 clobbers; no speculative callee preservation. No shared helper definition edits/claims. Private14E9390-atomic357.cpp is the clean packet. Shared/control type names are observed physical semantics, not claimed standard shared_ptr identity. No exact primary.
+Original-image guarded runner/pinned compiler; checksum88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered/missing pages excluded.
