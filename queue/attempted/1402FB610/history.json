@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 01:51:15",
+  "released": "2026-12-17 01:53:28",
+  "reason": "Four probes252B best8 differing operand bytes solely inner-column/RUNNING-X R9/R10 swap; ordinary Contains helper and explicit positive-width do-loop source preserved",
+  "compiles": 4,
+  "distance": 8,
+  "last_problem": "sub_00000001402FB610: 16 byte(s) differ, first at +0x60: ours 48 85 ed 7e 70 45 8b cd / original 45 33 c9 48 85 ed 7e 6d",
+  "best": true
+ }
+]
