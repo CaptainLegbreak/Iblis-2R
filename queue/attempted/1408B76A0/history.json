@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 11:13:14",
+  "released": "2026-12-17 11:18:25",
+  "reason": "logic matches; retail keeps this in r10 and nBegin in r11 across the call to 0x1408B7750 (IPRA: callee known not to touch them), needs matcher IPRA stub support like the ByteSize family",
+  "compiles": 3,
+  "distance": 1127,
+  "last_problem": "sub_00000001408B76A0+0x93: sub_00000001408B7750 is marked 0x1408b7750 but the original uses 0x1408b901f",
+  "best": true
+ }
+]
