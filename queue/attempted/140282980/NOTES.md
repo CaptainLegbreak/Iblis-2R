@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 01:10:18
+
+Holder.object0 points to animation-like Object295E20. Nullable Alternate helper returns flag128bit26; if alternate orslots40 useposition4C>>8,else target5C>>8. Both source accessors assertobject. Alternate returnspositionbit0; otherwise position>=nextusedslot295E20(object,position). Retail retains initial nullableflag branch, fullSHR/ANDflag value and2separate nullasserts despite earlier object->pSlots read. Current compiler infers objectnonnull fromthatread and removes bothasserts plusnullflag case:87B vs173. Labelled integer-address slotsview andcompilerbarriers insideaccessors were inert and removed; finalclean source freshly87B.4compiles including cleanup verification. Real late-inlining/source-proof boundary remains unknown; no artificial branches orflags introduced.
