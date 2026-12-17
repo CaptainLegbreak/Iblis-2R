@@ -1,0 +1,1 @@
+Authenticated original-image runner; recovered pages excluded. Firstsource160B EQUAL with3unwind entries. Genuine reverse member destructors and weak-reference final ExchangeAdd/Delete tailcall model; no special barrier, volatile only real atomic counter.
