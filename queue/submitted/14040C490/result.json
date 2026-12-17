@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014040C490",
+ "target": "sub_000000014040C490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Test"
+ ],
+ "functions_verified": [
+  "0x000000014040C490"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa2",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "495b8eebaef8d23a8cdabf766a9665d4c6eb40ac3ff0e73f8970ea41894be254",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 03:18:56",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
