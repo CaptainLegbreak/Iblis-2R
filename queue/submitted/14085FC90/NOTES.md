@@ -1,0 +1,3 @@
+Original-image compatibility: mandatory iblis_original_image.py with original dump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered/missing pages excluded. No game execution or flag changes.
+
+First candidate EQUAL203 B and3 unwind entries. Inferred four32-byte buffer prefixes at20/60/80/A0 use signed capacity>=0 ownership test and allocator Free slot20, publish null only after Free. Cleanup reverse orderA0/80/60/20 then optional virtual Destroy(0), clear active10 unconditionally. Canonical allocator getter retained; class prefix and inline Clear explicitly inferred/non-original. Each offset matches BRIEF; no fabricated tail uses.

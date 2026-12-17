@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014085FC90",
+ "target": "sub_000000014085FC90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_85FC90::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014085FC90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "57a854125a1c8961032ed5a781e17724ce6b794a713d04a0c512f8967328faf8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 01:46:32",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
