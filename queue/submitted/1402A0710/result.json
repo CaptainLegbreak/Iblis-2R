@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402A0710",
+ "target": "sub_00000001402A0710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyPath, min"
+ ],
+ "functions_verified": [
+  "0x00000001402A0710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "aac374b49230454fd8e38a1e375e32ad437ce519a8b08a910342fcb49a555e81",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 22:40:32",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
