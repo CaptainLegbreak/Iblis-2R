@@ -18,3 +18,8 @@ store as in the original): 36 bytes differ, all of them the rsi/rdi swap (origin
 class in edi; ours the other way). Tried with that order: stone variable at function scope or first declared,
 nRand at function scope, short/unsigned stone, szMessage declared first, C++17, unsigned or int modulo,
 64-bit counter. None moves the allocation; likely LTCG's own register allocator.
+
+## 2r-root-esk (esk), 2026-12-16 17:32:56
+
+Root retry (2026-12-16): began from actual queue best, explicitly cached QUESTS_GetGlobalSeed before loop (the saved best lacked cache despite old notes). Reproduced normalized 407B/36diff baseline. Additional grounded tests: memset zeroing worsens to72diff; uint64 stone with32bit print cast unchanged36diff; union int/short stone representation moves quest pointer into correct RSI but swaps stone/counter into RBX/RDI and changes save/assert block ordering (55diff;50diff with count zero after order). Signed64 counter and unsigned-short union member do not help. Best remains preexisting36diff baseline. No EQUAL. A union field makes register allocator choose RSI, so the remaining choice is sensitive to representation, not fixed by ABI.
+Compatibility source uses authenticated documented original image; recovered code ranges are excluded, target resident and available. Full Codex reference checkout restored; codex_convert attempted but produces undeclared gbQuestDebug error; body already based on credited Codex source.

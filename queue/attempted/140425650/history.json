@@ -20,5 +20,15 @@
   "distance": 1010,
   "last_problem": "ACT1Q4_SetMonolithOrder: ours is 421 bytes, the original is 407",
   "best": true
+ },
+ {
+  "chat": "2r-root-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:28:39",
+  "released": "2026-12-16 17:32:56",
+  "reason": "407B normalized baseline36diff RSI/RDI swap; new union stone representation fixes RSI but swaps counter/stone and save order50diff; memset72diff,64bit scalar unchanged. Details in notes.",
+  "compiles": 8,
+  "distance": 1010,
+  "last_problem": "ACT1Q4_SetMonolithOrder: ours is 421 bytes, the original is 407"
  }
 ]
