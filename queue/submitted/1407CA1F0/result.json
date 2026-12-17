@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407CA1F0",
+ "target": "Shared_7CA1F0::Shared_7CA1F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, std::_Load_barrier, std::J$03::?$_Atomic_storage::?$_Atomic_storage, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_storage::compare_exchange_strong, std::J$03::?$_Atomic_integral::fetch_add, std::J$03::?$_Atomic_integral::?$_Atomic_integral, std::J::?$_Atomic_integral_facade::_Negate, std::J::?$_Atomic_integral_facade::fetch_sub, std::J::?$_Atomic_integral_facade::?$_Atomic_integral_facade, std::J::?$atomic::?$atomic, GetAllocator_7CA1F0, Ref_7CA1F0::Ref_7CA1F0, Block_7CA1F0::Block_7CA1F0, IncrementIfLive_7CA1F0, Release_7CA1F0, X::?$Pointer_7CA1F0::?$Pointer_7CA1F0, X::?$Pointer_7CA1F0::operator=, ??B?$Pointer_7CA1F0@X@@QEBAPEAXXZ, URef_7CA1F0::?$Pointer_7CA1F0::?$Pointer_7CA1F0, URef_7CA1F0::?$Pointer_7CA1F0::operator=, ??B?$Pointer_7CA1F0@URef_7CA1F0@@@@QEBAPEAURef_7CA1F0@@XZ, Shared_7CA1F0::Assign, DecrementWeak_7CA1F0, PublishWeak_7CA1F0, _Atomic_address_as, _Atomic_reinterpret_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407CA1F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c4c605ac66c49460a6c51c8e64828f9e04cbafb677384ee53340d900eaf0bd26",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 06:52:22",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
