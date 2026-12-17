@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 11:53:43",
+  "released": "2026-12-17 12:03:32",
+  "reason": "Six grounded key/container variants:346 raw325 normalized/native315. BucketRCX+ADD4 vsnativeRAX/LEARCX, hashindexEAX vsECX and strlen alignment/longbranches. Fixed8-byte key/strlen asserts retained; helper return/Begin/arg order inert.",
+  "compiles": 6,
+  "distance": 1031,
+  "last_problem": "sub_00000001402ECC50: ours is 346 bytes, the original is 315",
+  "best": true
+ }
+]
