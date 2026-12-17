@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:43:33",
+  "released": "2026-12-17 04:52:20",
+  "reason": "Normalized373/360 B (raw397): real seed math/guard/assert retained; actual memset4 removes spare RDI, return-phase EDX/EAX and global load colors remain; seven grounded probes",
+  "compiles": 7,
+  "distance": 1013,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x11; moved the static guard's initialiser inline at +0x29 (58 bytes)): sub_00000001401ABF70: ours is 373 bytes, the original is 360",
+  "best": true
+ }
+]
