@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D37D60",
+ "target": "sub_0000000140D37D60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ChildArray_140D37D60::begin, ChildArray_140D37D60::end, IsA_140D37D60"
+ ],
+ "functions_verified": [
+  "0x0000000140D37D60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "dcd99240133a454bd61b3e625fab6e5060ec85b8c99009cc1b4782222d59fc9d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 01:03:23",
+ "contributor": "claude",
+ "chat": "2r-l1m2",
+ "attempts": 1,
+ "history": []
+}
