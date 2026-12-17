@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413B3150",
+ "target": "Owner_1413B3150::Owner_1413B3150",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, Group_1413B3150::Group_1413B3150"
+ ],
+ "functions_verified": [
+  "0x00000001413B3150"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "64a2c9b82e4f010b0cbbfebe6c0fc7db76794c2ab0e4b77a986a2ae4fc545c67",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 21:15:04",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
