@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:05:44",
+  "released": "2026-12-17 04:08:48",
+  "reason": "166/163B same faithfulopaque preserved-register gate as12014F0 twin: nativeR11owner/R10total through118E530/A6BCC0/A6CFB0. Full118E530 unknown and known673UnknownSize31diff blocksprivatechain. One baseline; globals/defaultfields retained; no fakeclobbers or inertsearch.",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_00000001412020B0: ours is 166 bytes, the original is 163",
+  "best": true
+ }
+]
