@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140286C40",
+ "target": "sub_0000000140286C40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetSlot"
+ ],
+ "functions_verified": [
+  "0x0000000140286C40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fc121d476d86f552b6e969b2fefe6e1d715b17e65ff74723a529da44d62b746e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 08:18:32",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
