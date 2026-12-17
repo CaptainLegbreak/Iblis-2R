@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 03:17:56",
+  "released": "2026-12-17 03:20:22",
+  "reason": "149/162B materialized nullable-count Empty predicate absent, plus second D59830 unused-first-formal RCX setup. Boundary153 folds too and removed. Two compiles; ordinary faithful field/timeunit/mask40 source and notes retained, no fakeABI.",
+  "compiles": 2,
+  "distance": 1009,
+  "last_problem": "sub_0000000140D5C360: ours is 153 bytes, the original is 162",
+  "best": true
+ }
+]
