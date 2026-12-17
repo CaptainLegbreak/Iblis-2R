@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014040D530",
+ "target": "sub_000000014040D530",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014040D530"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x83",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c3452ed079b17ee4421ce59ad766cffa154457e67716901adf3cb28a7b246a22",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 17:43:58",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
