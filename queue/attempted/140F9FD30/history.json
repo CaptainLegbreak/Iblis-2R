@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 19:21:52",
+  "released": "2026-12-16 19:24:57",
+  "reason": "155B relocation mismatch: unused7EEF60 firstarg XOR ECX remains even copiedstaticcallee142B EQUAL; fields8/C also combineqword;2probes",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000140F9FD30+0x5a: sub_00000001407EEF60 is marked 0x1407eef60 but the original uses 0xcc42fd12"
+ }
+]
