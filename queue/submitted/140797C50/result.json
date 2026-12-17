@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140797C50",
+ "target": "sub_0000000140797C50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Swap_140797C50"
+ ],
+ "functions_verified": [
+  "0x0000000140797C50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "546fe50e644be689534ca4a6b4e5418e338ad039ae8f22131a571e8720bb6127",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 22:10:14",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
