@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 22:37:25",
+  "released": "2026-12-16 22:42:11",
+  "reason": "158B32diff: original baseEAX copiedR11afterguard, ours directR11; write/indexIV RAX/R8 swapped. Pointer+guardedcountdown fixes112to158;7 bounded helper/type/loop probes.",
+  "compiles": 7,
+  "distance": 32,
+  "last_problem": "Table_140F19180::Expand: 32 byte(s) differ, first at +0x40: ours 44 0f b7 1b 48 8d 5b 08 / original 0f b7 03 48 8d 5b 08 85",
+  "best": true
+ }
+]
