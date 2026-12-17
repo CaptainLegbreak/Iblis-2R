@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 21:29:18",
+  "released": "2026-12-16 21:33:45",
+  "reason": "Normalizer gap raw250 norm222 vs218: finalindex JGE+41 near6B target+D4; deleting21B earlierassertLEAs yields120Bshort but no contraction. Hotbody roles/logic align. Minimal source and displacement evidence NOTES, no workaround.",
+  "compiles": 1,
+  "distance": 1032,
+  "last_problem": "sub_00000001403332D0: ours is 250 bytes, the original is 218",
+  "best": true
+ }
+]
