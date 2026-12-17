@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:55:31",
+  "released": "2026-12-16 18:02:37",
+  "reason": "154B/2diff: temporary string rsp30 vs retailrsp40; byvalue/member copy+dtor,unused formals,volatile,size16,c++17 no fix.",
+  "compiles": 9,
+  "distance": 2,
+  "last_problem": "sub_00000001407E3130: 2 byte(s) differ, first at +0x29: ours 30 48 89 5c 24 38 e8 00 / original 40 48 89 5c 24 38 e8 1c",
+  "best": true
+ }
+]
