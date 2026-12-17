@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 00:16:25",
+  "released": "2026-12-17 00:21:24",
+  "reason": "165B/38diff: exact loop70..tail; native allocation MOVR8,RDI+SHL2(7B), ours LEAR8,[RDI*4](8B) shifts prefix untilalignment. Seven probes, count64 low32comparisons and forward bytecountdown solveotherresidue.",
+  "compiles": 7,
+  "distance": 38,
+  "last_problem": "sub_0000000140B2A000: 38 byte(s) differ, first at +0x28: ours 33 48 83 79 08 00 89 79 / original 32 48 83 79 08 00 89 79",
+  "best": true
+ }
+]
