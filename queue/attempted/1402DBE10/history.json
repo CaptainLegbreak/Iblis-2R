@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 08:02:33",
+  "released": "2026-12-17 08:05:54",
+  "reason": "Three probes229/native248: native retains zero/stateEBX through versioned lookup; ours lateECX state avoidsNV save. Accessor/out-state lifetime variants inert. See NOTES.",
+  "compiles": 3,
+  "distance": 1019,
+  "last_problem": "sub_00000001402DBE10: ours is 227 bytes, the original is 248",
+  "best": true
+ }
+]
