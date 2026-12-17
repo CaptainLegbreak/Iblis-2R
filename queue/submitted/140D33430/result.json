@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D33430",
+ "target": "sub_0000000140D33430",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Node::~Node, ??_GNode@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140D33430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a4a787ed3ec1f05fb2676645eff398268bcd92d6d85c56ac1b52392269acd355",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 09:10:52",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 08:23:20",
+   "released": "2026-12-17 08:33:32",
+   "reason": "Bounded grounded lifetime/helper/SIMD probes exhausted this mechanism; exact remaining register/publication copies and actual marked helper parity documented in NOTES",
+   "compiles": 5,
+   "distance": 1022,
+   "last_problem": "sub_0000000140D33430: ours is 145 bytes, the original is 167",
+   "best": true
+  }
+ ]
+}
