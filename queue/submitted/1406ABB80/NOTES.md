@@ -1,0 +1,1 @@
+Guarded authenticated original image; recovered pages excluded. First source160B EQUAL with ordinary static initializer-token construction, existing observed atexit thunk, canonical SRW import. PGO guard transformation handled by official verifier. Registry layout inferred, labelled token adaptation.
