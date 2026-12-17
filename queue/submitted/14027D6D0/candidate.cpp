@@ -1,18 +1,17 @@
+#include <atomic>
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-extern "C" long _InterlockedDecrement(long volatile* pAddend);
 #pragma intrinsic(_InterlockedCompareExchange)
-#pragma intrinsic(_InterlockedExchangeAdd)
-#pragma intrinsic(_InterlockedDecrement)
 
+// Reconstructed game control block: two reserved slots precede destroy/delete.
+// Atomic counters retain the observed increment-if-live and acq_rel release behavior.
 struct RefCount_14027D6D0
 {
     virtual void Unknown00() = 0;
     virtual void Unknown08() = 0;
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
-    volatile long nUses;                        // 0x08
-    volatile long nWeaks;                       // 0x0C
+    std::atomic<long> nUses;                        // 0x08
+    std::atomic<long> nWeaks;                       // 0x0C
 };
 
 struct Unit_14027D6D0
@@ -28,19 +27,19 @@ inline bool IncrementIfNonZero_14027D6D0(RefCount_14027D6D0* pRep)
     long nCount;
     do
     {
-        nCount = pRep->nUses;
+        nCount = pRep->nUses.load(std::memory_order_relaxed);
         if (nCount == 0)
             return false;
-    } while (_InterlockedCompareExchange(&pRep->nUses, nCount + 1, nCount) != nCount);
+    } while (_InterlockedCompareExchange(reinterpret_cast<volatile long*>(&pRep->nUses), nCount + 1, nCount) != nCount);
     return true;
 }
 
 inline void Release_14027D6D0(RefCount_14027D6D0* pRep)
 {
-    if (_InterlockedExchangeAdd(&pRep->nUses, -1) == 1)
+    if (pRep->nUses.fetch_sub(1, std::memory_order_acq_rel) == 1)
     {
         pRep->Destroy();
-        long nWeaks = _InterlockedExchangeAdd(&pRep->nWeaks, -1);
+        long nWeaks = pRep->nWeaks.fetch_sub(1, std::memory_order_acq_rel);
         if (nWeaks - 1 == 0)
             pRep->DeleteThis();
     }
