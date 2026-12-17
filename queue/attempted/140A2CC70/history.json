@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 22:14:53",
+  "released": "2026-12-16 22:18:06",
+  "reason": "156/158B UTF16 chain full comparator needs original equal-prefix XOR/test and register context. Plain equality121B; labelled sign predicates156, captured lengths160/ternary166;8probes.",
+  "compiles": 8,
+  "distance": 1002,
+  "last_problem": "sub_0000000140A2CC70: ours is 156 bytes, the original is 158",
+  "best": true
+ }
+]
