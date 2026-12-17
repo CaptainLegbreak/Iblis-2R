@@ -1,0 +1,1 @@
+Compatibility: documented original image through authenticated guarded runner; recovered pages excluded. Validated locked-slot38B reserve8 family, current index1E8/lock1F0/active1F8. Labelled compiler read phase before active publication matches native164B.
