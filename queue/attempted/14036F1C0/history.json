@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:19:32",
+  "released": "2026-12-17 04:28:36",
+  "reason": "268normalized5opcodeoperandbytes onlysecondseedpointerRCX vsnativeRDX; Limitedhelper276worse, Seed&flat. First/simpleRandom%100 and&7 source restored.",
+  "compiles": 3,
+  "distance": 1014,
+  "last_problem": "sub_000000014036F1C0: ours is 282 bytes, the original is 268",
+  "best": true
+ }
+]
