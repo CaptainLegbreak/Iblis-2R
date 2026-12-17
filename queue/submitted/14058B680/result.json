@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014058B680",
+ "target": "sub_000000014058B680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Control_14058B680::Lock, Weak_14058B680::Weak_14058B680"
+ ],
+ "functions_verified": [
+  "0x000000014058B680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1ac91ff659972d1c0fb2424edad62da1d9233df0de7af999c34f3d3cf7c939f3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 23:46:27",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
