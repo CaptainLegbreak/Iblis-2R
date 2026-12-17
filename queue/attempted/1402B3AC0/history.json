@@ -19,5 +19,15 @@
   "compiles": 8,
   "distance": 1011,
   "last_problem": "DATATBLS_InitChestTreasureClasses: ours is 581 bytes, the original is 568"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 12:52:39",
+  "released": "2026-12-17 12:57:13",
+  "reason": "Supported gameplay Codex and prior notes read; historical baseline579/565normalized vs568. New64 countdown/head boundary and C++17 foreach_n each585/571; act-loop rotation/vector alias/version RA remain, no old grammar grind.",
+  "compiles": 3,
+  "distance": 1011,
+  "last_problem": "DATATBLS_InitChestTreasureClasses: ours is 585 bytes, the original is 568"
  }
 ]

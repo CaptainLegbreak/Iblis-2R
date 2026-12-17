@@ -20,3 +20,10 @@ a second vector pointer (c6) and index-based vectors with a separate store point
 Still different: the act loop is rotated (guard `jle` + `jl` back) where the original tests at the top and jumps
 back; the original keeps two copies of the vector pointer (rdi spilled to [rsp+0x38] for the resize call, r14 for the
 stores) and nVersion in rsi (push rsi), pDataTables in [rsp+0x48]. szName sits at rsp+0x50 in the original (0x40 ours).
+
+## 2r-mkh0 (esk), 2026-12-17 12:57:13
+
+# Resumed gameplay matching notes
+Compatibility: authenticated documented original image;105 recovered pages excluded. Existing Codex MonsterTbls.cpp body and both prior attempts fully read. No new external refs, protection or process-memory work.
+
+Guarded brief wrote a starter despite available queue attempted best, so copied historical best.cpp explicitly into owned baseline.cpp before compile. Baseline579 raw/565 after two supported dropped-assert setups, versus568 native. New64-bit difficulty countdown plus labelled loop-head observation boundary585/571: countdown lives in stack38, native40; act loop remains rotated and one vector pointer versus native two. A genuine C++17 std::for_each_n vector-reference lambda traversal also585/571, no gain; retains normal source constructor/format/linker APIs and no barrier. Native still tests act bound at head/jumps back, stores vector cursor separately, versionRSI versus sourceRBX. Three compiles only, avoid prior repeatedly exhausted loop spellings. Current algorithm candidate and original baseline preserved; no EQUAL claim. Future retry needs true per-difficulty vector/member lifetime boundary, not fake uses, compiler flags or repeated arithmetic grammar.
