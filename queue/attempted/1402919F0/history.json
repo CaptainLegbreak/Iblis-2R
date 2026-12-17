@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 09:58:30",
+  "released": "2026-12-17 10:02:39",
+  "reason": "Raw280/normalized273/native272, manyregisterbytes: versionDIL/unitRBX vsnativeBL/RDI andlaterstatroles. SignedDWORDcount view saves1B, shortstatlocal inerttotal; complete semantics retained.",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_00000001402919F0: ours is 280 bytes, the original is 272",
+  "best": true
+ }
+]
