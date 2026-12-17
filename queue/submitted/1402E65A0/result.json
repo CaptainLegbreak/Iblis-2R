@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402E65A0",
+ "target": "sub_00000001402E65A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free"
+ ],
+ "functions_verified": [
+  "0x00000001402E65A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7f50823ad802d2daa94bd6571f675999c1afb74b035134f393eb7c87e3a5414e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 00:27:10",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
