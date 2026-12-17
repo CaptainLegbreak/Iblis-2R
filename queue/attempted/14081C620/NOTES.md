@@ -1,0 +1,6 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-17 00:49:15
+
+Four grounded sourcecompiles. Address24B =16addressbytes,kind10,padding14. Kinds0clear;kind1preservesnonzeroIPv4orclearszero;kind2converts first10zero andmarker0000/FFFF only, IPv6::1 maps127.0.0.1, otherlow4bytesassemblehostinteger thenhtonl. Otherkind/unconvertibleleaveunchanged. Importhtonl inferred fromhostnumeric→storednetworkbyteorder (stillunnameduntilfutureEQUAL), no bindingwrittenonDIFF.
+Baseline218B: markerbuiltbeforeaddress causesextraTEST andlongbranchnopalignment; movingmarkeraftervalue makesfirst6Dbytesexact. SharedSetV4helper with explicitloopback branch gives203B/26schedulingdiff. Native testsvalue1/selectsloopbackBEFOREclearingdestination; sourcehoistsXOREAX/XORPS/zeroingstores andkind1storebeforeCMP/branch. Allremainingfunctionincludingcase1and0exact. Compilersequencingbarrier inSetV4inert; removedfromretainedbestifpresentnoeffect. AggregateAddress{} assignment227B anddifferentzeroIR, discarded. NeedrealAddressconstructor/assignment boundary toretainvalueguardbeforezeroing ratherthanadditionalconditionals. No equivalentextraaccessesor vendoridentityinvented.
+Original-image compatibility: mandatory iblis_original_image.py authorizedoriginalSHA25688ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered/missingpages excluded. No gameexecution/flagschanges.
