@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 10:24:02",
+  "released": "2026-12-17 10:29:43",
+  "reason": "169B stream30RAbytes or171/169B tagged-key kind-read merge/registerroles; bounded3/5probes, inertbarrier/unusedhelperremoved",
+  "compiles": 3,
+  "distance": 30,
+  "last_problem": "Stream::Read: 30 byte(s) differ, first at +0x7: ours 74 24 18 57 48 83 ec 20 / original 6c 24 18 57 48 83 ec 20",
+  "best": true
+ }
+]
