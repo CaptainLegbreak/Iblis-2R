@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 01:01:04
+
+Level dimension/position initializer. Table2A06A0 record haswidthsC[3],heights18[3],x24,y28,parent2C. Contextdifficulty830, outputlevel id1F8,size2C/30,position24/28. Optional258DD0(version,context,parent) returnsparentleveloffset24/28. Canonical258DD0 firstvoid* opaque type forces wideningversion and inserts redundant4B zeroextend beforefirstcall, latercalloneBshorter; baseline163vs160. Explicit labelled callerABIbyte view changes onlyknown0..255 slot value, recovers160B,4differing operands onlysecond difficulty index EDX/loadvalueECX vsnativeindexECX/valueEDX. Local difficulty andunsigneddimensionwords inert.3compiles. The canonical firstopaque argument is not claimed originally pointer or byte withoutowner review; this caller concretelypassesversionbyte, notnewcontextdata. No flags modified.
