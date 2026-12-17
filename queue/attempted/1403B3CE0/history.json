@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 23:01:02",
+  "released": "2026-12-16 23:05:01",
+  "reason": "167normvs162: metadata flag bool conversion SHR/AND/signedCMP versus nativeTEST/CMOV; DWORD view inert, earlyreturn153",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001403B3CE0: ours is 160 bytes, the original is 162",
+  "best": true
+ }
+]
