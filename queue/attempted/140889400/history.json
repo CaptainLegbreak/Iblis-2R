@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 09:15:27",
+  "released": "2026-12-17 09:22:31",
+  "reason": "PGO241B exactly3 XMM operand bytes differ; physical24B hidden-result initialization fixes frame, zero-group separation/ordering bounded; no exact/unwind claim.",
+  "compiles": 7,
+  "distance": 3,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xf; moved the static guard's initialiser inline at +0x27 (181 bytes)): sub_0000000140889400: ours is 237 bytes, the original is 241",
+  "best": true
+ }
+]
