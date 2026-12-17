@@ -1,0 +1,1 @@
+Tree erasure, right recursion and left iteration, owns a String40 atA0. Genuine string destructor frees owned storage and resets its pointer, then node storage freed. Reused exact113ACC0 source shape with proper field offset and pointer reset. EQUAL157B/three unwind entries first candidate. Compatibility: guarded documented original image; recovered pages excluded.
