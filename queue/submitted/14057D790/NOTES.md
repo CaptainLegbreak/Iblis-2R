@@ -1,0 +1,3 @@
+Observed memberwise copy, exact on the first source probe (443 bytes). The explicitly labelled physical record view copies only observed byte/DWORD/QWORD members through D4, preserving unwritten alignment gaps. Its D8 extent is the minimum observed view, not an asserted original class identity. Plain ordinary assignments; no qualifiers, barriers or padding copies.
+
+Original-image compatibility: guarded runner, pinned compiler, original dump SHA256 88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered/missing pages excluded. Scratch EQUAL then fresh logged match required before submission.
