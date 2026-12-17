@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:27:49",
+  "released": "2026-12-16 17:30:08",
+  "reason": "Callback adapter21 B: callee load original first into r11, unit compiler schedules it late. C++17 and explicit locals unchanged; unproved pointer-return hypothesis14-byte residue, not adopted.",
+  "compiles": 5,
+  "distance": 14,
+  "last_problem": "sub_0000000140257040: 14 byte(s) differ, first at +0x0: ours 48 8b 41 08 4d 8b d0 4d / original 4c 8b 59 08 49 8b c0 4d",
+  "best": true
  }
 ]
