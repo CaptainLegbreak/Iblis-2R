@@ -1,0 +1,3 @@
+First source EQUAL404 bytes. Actual D2MOO SMALL-size five-point cross/ResetCollisionMask algorithm, copied from newly exact2ACB80 setter and using the actual16-bit complemented mask AND. Formal mask remains32-bit as observed; narrowing occurs only at cell operation. Reuses actual verified room helper type and consistency explanation, with observed collision-grid field38 inside its opaque interval. Row and column extend separately before64-bit address addition. No extra guards/qualifiers/barriers/uses.
+
+Original-image guarded runner/pinned compiler; checksum88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered/missing pages excluded. Scratch EQUAL then logged match.
