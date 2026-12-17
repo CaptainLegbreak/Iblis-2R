@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:53:00",
+  "released": "2026-12-17 05:06:07",
+  "reason": "350/365 B tool-best;365 B countdown mechanism fails early relocation check, self/cursor/table-selection roles differ; six grounded probes, no verifier change",
+  "compiles": 6,
+  "distance": 1015,
+  "last_problem": "sub_00000001410CC2F0+0x2f: g_00000001416D28E0 is marked 0x1416d28e0 but the original uses 0x172984297",
+  "best": true
+ }
+]
