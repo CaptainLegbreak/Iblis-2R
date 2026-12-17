@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141047DD0",
+ "target": "sub_0000000141047DD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Valid_1047DD0, Valid_1047DD0, Valid_1047DD0, Valid_1047DD0"
+ ],
+ "functions_verified": [
+  "0x0000000141047DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "af488e049cc56deaba8092171ed4f706264c89808ea9a9f065f22d381764f2bb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 08:01:21",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
