@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014083B200",
+ "target": "Mover_14083B200::Move",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Object_1405B6F60::Object_1405B6F60, make_move_iterator, PEAUObject_1405B6F60::?$move_iterator::?$move_iterator, PEAUObject_1405B6F60::?$move_iterator::base, PEAUObject_1405B6F60::?$move_iterator::operator*, PEAUObject_1405B6F60::?$move_iterator::operator++, uninitialized_copy, move, _Adl_verify_range, _Get_unwrapped, _Idl_distance, ?GPEAUObject_1405B6F60, _Get_unwrapped_n, PEAUObject_1405B6F60::?$_Uninitialized_backout::?$_Uninitialized_backout, PEAUObject_1405B6F60::?$_Uninitialized_backout::~?$_Uninitialized_backout, PEAUObject_1405B6F60::?$_Uninitialized_backout::_Release, ?9PEAUObject_1405B6F60, _Emplace_back, _Seek_wrapped, _Destroy_range, ?8PEAUObject_1405B6F60, forward, _Construct_in_place, forward, addressof, _Voidify_iter"
+ ],
+ "functions_verified": [
+  "0x000000014083B200"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3eb543cd9d71cd84e4d0978996f271d44f2a4fd0cec74b61ab141a6857cfb7ad",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 11:25:19",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
