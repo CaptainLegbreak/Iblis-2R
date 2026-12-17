@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 21:34:55",
+  "released": "2026-12-16 21:38:30",
+  "reason": "163/157B extra attributeRBX preserve/frame. Original packedR8/attributeECX; scalar/input-ID reuse flat, packed bitfield165B diagnostic rejected. Need true handle/column accessor context.",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "sub_0000000141031CD0: ours is 165 bytes, the original is 157",
+  "best": true
+ }
+]
