@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 10:16:36",
+  "released": "2026-12-17 10:32:08",
+  "reason": "Monster chain474raw/467 normalized vs476; GP/control/null-check differences,5 grounded probes plus restored-best receipt.",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_00000001402991F0: ours is 474 bytes, the original is 476",
+  "best": true
+ }
+]
