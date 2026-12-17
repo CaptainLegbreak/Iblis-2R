@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 20:22:40",
+  "released": "2026-12-16 20:44:24",
+  "reason": "Bounded copy helper lifetime/register allocation unresolved after 12 grounded variants; full baseline and source evidence in NOTES",
+  "compiles": 12,
+  "distance": 1001,
+  "last_problem": "sub_0000000140BC70F0: ours is 229 bytes, the original is 230",
+  "best": true
+ }
+]
