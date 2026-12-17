@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 19:15:08",
+  "released": "2026-12-16 19:21:06",
+  "reason": "155B26diff only XMM allocation;6 helper/staged/output forms flat; actual constant/wrapper types needed",
+  "compiles": 6,
+  "distance": 26,
+  "last_problem": "sub_0000000140F16BD0: 26 byte(s) differ, first at +0x2: ours 09 0f 58 0d 00 00 00 00 / original 01 0f 58 05 96 81 7b 00",
+  "best": true
+ }
+]
