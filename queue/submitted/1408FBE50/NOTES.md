@@ -1,0 +1,1 @@
+Authenticated original compatibility runner, recovered pages excluded. First source EQUAL159B. Native flags cache before owner/self writes retained; reload flags after helper calls and finalbyte bit16 test. Inferred ownercontext+3448, sharedlast3830 and nodefield layout labelled non-original. Helpers remain unknown opaque calls with observed scalar/byte argument ABI.
