@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 06:15:59",
+  "released": "2026-12-17 06:24:51",
+  "reason": "Actual QUESTS_CreateChainRecord. Faithful357raw/336normalized vs326: compiler emits third null-unit assert tail instead of sharing native second tail; class/link helper boundaries inert, memset-next fixes zero phase. Minimal317 omits logically redundant inner assertion but loses native topology; full faithful source retained.",
+  "compiles": 6,
+  "distance": 1009,
+  "last_problem": "sub_0000000140365E40: ours is 357 bytes, the original is 326",
+  "best": true
+ }
+]
