@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 12:03:52",
+  "released": "2026-12-17 12:08:54",
+  "reason": "Wind-down after4 compiles, best309/native348. Actual full BE20 equality helper independently138B EQUAL; main cached count/tagged pointer, end recomputation and epilogue/register roles differ. Owner Find/Erase boundaries and snapshots tested; sources/receipts preserved.",
+  "compiles": 4,
+  "distance": 1039,
+  "last_problem": "sub_0000000140069310: ours is 309 bytes, the original is 348",
+  "best": true
+ }
+]
