@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 08:34:20",
+  "released": "2026-12-17 08:40:14",
+  "reason": "Actual source contracts reconstructed; remaining capacity/header or proven unused-first-argument phase documented precisely; saturated helper/member variants not repeated",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140F70430+0x5a: sub_00000001407EEF60 is marked 0x1407eef60 but the original uses 0xcc400415"
+ }
+]
