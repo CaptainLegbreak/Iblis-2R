@@ -1,0 +1,1 @@
+Compatibility provenance: guarded documented original dump;105 recovered code pages excluded. Natural unsigned64 index loop over adjacent rooms, unsignedbyte act/type, decrement16 count, indexedcallback and recursive next type. First candidate EQUAL154B with all three unwind entries.
