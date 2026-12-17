@@ -9,5 +9,16 @@
   "distance": 1012,
   "last_problem": "sub_00000001404E56B0: ours is 175 bytes, the original is 187",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 01:07:06",
+  "released": "2026-12-17 01:14:23",
+  "reason": "newmemset phase175\u2192183/185 correctowner/nullsplit; typedpartition187B30diff best, immediate zero scheduling remains; honesthybrid saved",
+  "compiles": 9,
+  "distance": 30,
+  "last_problem": "sub_00000001404E56B0: ours is 185 bytes, the original is 187",
+  "best": true
  }
 ]
