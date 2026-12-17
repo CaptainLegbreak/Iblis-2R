@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:57:41",
+  "released": "2026-12-16 18:07:54",
+  "reason": "Virtual-base deleting destructor needs genuine class hierarchy. Labelled explicit model141 vs147 B: removed nullhead test and different base addressing; inline operator delete same. No opaque/volatile workaround.",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "sub_0000000140326A50: ours is 141 bytes, the original is 147",
+  "best": true
  }
 ]
