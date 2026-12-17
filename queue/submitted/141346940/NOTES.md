@@ -1,0 +1,5 @@
+Exact376-byte stamped queue pop on second source probe. Actual canonical C0C2C0 declaration and snapshot logic reused. Distinguishing the naturally aligned atomic head fields from the ordinary, unaligned value snapshots of next/check recovers the observed MOVUPS stores and ordering. Snapshot locals are not cmpxchg16b destinations: intrinsic accesses point at the actual aligned queue/node fields and writes the comparand result through its documented long-long pointer. No artificial padding, qualifiers or barriers. Queue opaque20..2F interval reflects observed free-head30, not an invented accessed field. The payload is observed+10; full original node identity remains unknown.
+
+Preserved output write before successful head CAS and ignored tail-CAS result; no extra null guard. No vendor identity established from generic algorithm alone.
+
+Original-image provenance: guarded runner, pinned compiler, SHA25688ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c. Missing/recovered pages excluded. Scratch EQUAL followed by logged match.
