@@ -1,0 +1,6 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-17 07:59:22
+
+5 scratch probes. Non-original literal/intrinsic approximation log2/exp2 model; no identity recovered. Models IEEE mantissa/exponent extraction, clamp, actual magic-round floor adjustment and cubic exp coefficient table. Private CoveredImage inspector validated actual RIP constant references/coverage. Flat vector model hoists coefficient load; helper split creates scalar spill/late IR differences; integer-bit intrinsic avoids stack bitcast but237B vs243. Scalar helper restored zero CVTSI phase but reassociates polynomial and still wrong constant/read scheduling; Exp compiler memoryboundary changed schedules without exact. Last phase source archived outside repo; restored simplest flat intrinsic source with MOVD bit transfer (fresh compile pending). No exact or sole-normalizer-blocker claim; diagnostics at relocation offsets arise because earlier instructions differ. No vendor identity established.
+Original-image guarded runner, pinned compiler, checksum88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; missing/recovered pages excluded.
+Final restored flat intrinsic source freshly compiles237 bytes versus native243. Six actual scratch compiles total. No compiler barrier remains in retained source.
