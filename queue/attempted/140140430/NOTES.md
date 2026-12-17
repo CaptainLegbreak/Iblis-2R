@@ -1,0 +1,5 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-17 08:49:41
+
+6 scratch probes, best369/native376 is NOT7 actual differing bytes. Physical output350, real member Result construction361, combined const-reference key node constructor plus actual24B iterator subobject369. The latter recovers native node-next zero before key read and separate result stores; new-node/bucket R15/R14 roles remain reversed from nativeR14/R15, missing duplicate bucket-base register phase, differing hash operand roles and iterator end/bucket store schedule. End computed inside iterator range constructor, selected real output-node volatile store, and proven sibling Locate forceinline boundary all inert369; qualifier/forceinline probe removed in retained simplest best. No padding or guessed callee preservation. Canonical rehash/load-threshold ABI prefixes retained; key-only16B node leaves natural final padding unwritten. Known actual Blz chained hash container from verified rehash provenance; no new vendor attribution.
+Original-image guarded runner/pinned compiler; checksum88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; missing/recovered pages fail closed. No exact.
