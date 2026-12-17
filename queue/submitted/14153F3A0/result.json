@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014153F3A0",
+ "target": "sub_000000014153F3A0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014153F3A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {
+  "timeGetTime": "0x00000001415DCFA8"
+ },
+ "source_sha256": "031e15c5fd0dfb8bfc44b2df4305725fa627ac80788a5f82c6be13433cdb80e5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:31:42",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:43:44",
+   "released": "2026-12-12 05:45:44",
+   "reason": "EQUAL with a placeholder name for unnamed import slot 0x1415DCFA8 (no args, returns a 32-bit count that the caller widens and multiplies by 1000). Not submitted: could not prove which API it is (GetTickCount vs timeGetTime etc.)",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ]
+}
