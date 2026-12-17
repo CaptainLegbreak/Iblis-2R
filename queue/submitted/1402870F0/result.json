@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402870F0",
+ "target": "sub_00000001402870F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Next, Quantity"
+ ],
+ "functions_verified": [
+  "0x00000001402870F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9709c639dae93a9bfd964f94c8a26c8916501f8145d56907bcdda22b17784107",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 08:26:02",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
