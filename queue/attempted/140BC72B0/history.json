@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 19:07:31",
+  "released": "2026-12-16 19:11:06",
+  "reason": "All155B EQUAL; INCONSISTENT runtime1415AAA30 canonical __intrinsic_setjmpex vs actualMSVC _setjmpex. Need owner alias/name fix; directcanonicalcall144B not equivalent",
+  "compiles": 7,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
+ }
+]
