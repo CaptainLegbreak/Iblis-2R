@@ -1,0 +1,1 @@
+Authenticated documented original image, recovered pages excluded. First source160 B EQUAL. Actual verified B3DC00 file member/handle/taggedbuffer cleanup plus existing process allocator fallback for scalar deleting flags; no inline speculative helper body.
