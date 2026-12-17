@@ -1,0 +1,3 @@
+Pointer-array reserve, first source bytesEQUAL244B plus3 unwind. A declaration-parser inconsistency from forward declaration and accessor on same line was corrected by ordinary newline; second probe fullyEQUAL. Real63-bit capacity/ownership bitfields produce native growth rawshift/mask and capacity tag merge. Scalar placement copy preserves loop instruction grouping. Actual allocator accessor canonical declaration retained, explicit physical virtual-slot ABI view labelled. No qualifiers/barriers or invented storage.
+
+Original-image guarded runner, pinned compiler, SHA25688ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered/missing pages excluded. Scratch EQUAL then logged match.
