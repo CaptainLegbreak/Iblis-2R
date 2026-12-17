@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l1m2",
+  "contributor": "claude",
+  "claimed": "2026-12-17 01:45:37",
+  "released": "2026-12-17 02:00:32",
+  "reason": "19 bytes, registers only: same size and code shape (member with hidden handle return, zero-size growth branch, placement ctor). Original holds index in esi, this in rdi, new size in ebp; ours ebp/rsi/edi. Tried this vs alias, decl order, ptr forms, C++17.",
+  "compiles": 24,
+  "distance": 19,
+  "last_problem": "EntryArray_14093F9D0::sub_000000014093F9D0: 19 byte(s) differ, first at +0x15: ours 69 08 48 8b da 48 8b f1 / original 71 08 48 8b da 48 8b f9",
+  "best": true
+ }
+]
