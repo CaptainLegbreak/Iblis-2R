@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140519BA0",
+ "target": "Buffer_140519BA0::Buffer_140519BA0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140519BA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d16e50da4c14a3f2dca51d821c651fc4199ca9db45a37f3690e48a08b1095b6a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 17:47:17",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
