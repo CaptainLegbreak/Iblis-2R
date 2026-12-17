@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 22:10:58",
+  "released": "2026-12-16 22:14:30",
+  "reason": "159/158B alias-safe append: owner/source/index roles RDI/RBX/RSI vsoriginalRBX/RSI/RDI; explicit conditional constructor improves169to159; pointer/ref/member/count/helper variants flat.",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "Array_1408FEED0::Push: ours is 159 bytes, the original is 158",
+  "best": true
+ }
+]
