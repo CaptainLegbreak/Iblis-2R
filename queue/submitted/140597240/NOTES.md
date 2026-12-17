@@ -1,0 +1,2 @@
+Documented original image via guarded runner; recovered pages excluded. First source167 bytes exact after correcting concrete weak-control member offset318→320. Actual0x328-byte record holds192B nested element array with signed ownership capacity and weak ref. Canonical range destruction and default allocator retained; plain loop naturally reproduces deferred saves/unwind. No byte-scheduling constructs.
+
