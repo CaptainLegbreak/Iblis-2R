@@ -1,0 +1,1 @@
+Original documented image via guarded compatibility runner; recovered pages excluded. First-source 167-byte EQUAL: nullable unit version helper, canonical record lookup, score/coordinate/value checks and eight-argument dispatch. Physical output homes and duplicated x argument follow observed ABI. No source-only matching adjustments.
