@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 19:09:16",
+  "released": "2026-12-16 19:17:23",
+  "reason": "Recovered411 B and frame;18 register bytes RSI/RDI differ after real viewport/scissor constructor and lifetime tests.",
+  "compiles": 11,
+  "distance": 18,
+  "last_problem": "sub_00000001408DA4E0: 18 byte(s) differ, first at +0x38: ours fa 4c 8b 02 48 83 c1 20 / original f2 4c 8b 02 48 83 c1 20",
+  "best": true
+ }
+]
