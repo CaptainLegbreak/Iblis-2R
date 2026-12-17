@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140689120",
+ "target": "sub_0000000140689120",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsPanel_689120"
+ ],
+ "functions_verified": [
+  "0x0000000140689120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "039635f0c1de3088ee0985954228e8ee55b6a672357cae0e3d8a7dc142c09721",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 00:41:12",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
