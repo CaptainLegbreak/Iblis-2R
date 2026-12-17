@@ -13,3 +13,7 @@ locals for byte/mask, pointer-first, C++17, `!x` instead of `!= 1`.
 ## 2r-6yyw (claude), 2026-12-12 05:11:58
 
 2r-6yyw: same register choice in the 2nd inlined GetQuestState (ours `inc rdx`, original `lea rax,[rdx+1]` keeping the base). Also tried: the mask read into a named uint32 local first, mask index as an int local plus the byte as a local, a pointer to the byte, `nBit = nQuest*16; nBit += nState;` with the table operand first (those last two are 2 bytes shorter, further off). Likely LTCG register allocation.
+
+## 2r-lanes0709-esk (esk), 2026-12-16 17:27:24
+
+Brief generation fails closed when probing missing callee140378CE0; retained all old attempt notes and used existing source. Baseline415 B/408 B after LTCG versus411 original. Separate immutable bit index, pointer-to-byte indexing and C++17 all unchanged. No artificial lifetime or no-op constructs used.

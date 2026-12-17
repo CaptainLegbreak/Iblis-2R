@@ -20,5 +20,15 @@
   "distance": 1004,
   "last_problem": "ACT1Q6_Callback03_ChangedLevel: ours is 415 bytes, the original is 411",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:24:14",
+  "released": "2026-12-16 17:27:24",
+  "reason": "Explicit immutable bit index, byte pointer and C++17 leave408-vs411 normalized body. Brief blocked by missing callee page; original guard preserved.",
+  "compiles": 4,
+  "distance": 1004,
+  "last_problem": "ACT1Q6_Callback03_ChangedLevel: ours is 415 bytes, the original is 411"
  }
 ]
