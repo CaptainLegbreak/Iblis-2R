@@ -1,0 +1,7 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-17 13:11:25
+
+Original-image compatibility: mandatory guarded runner original88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c;105 missing/recovered pages excluded. Already-installed fixed compiler/settings. Ordinary offline gameplay/source references only; no process/protection/third-party work, game or direct compiler.
+
+Two compiled baselines592/native638, no exact. Actual D2MOO Quests.cpp QUESTS_GetFreePosition fully read; subsequently actual verified Iblis-Codex Source/D2Game/Quests/Quests.cpp00545340 fully read. Codex uses signed Point tCenter/tPos and preserves documented historical nY in the X upper-bound test; retail does too. Retail adds unused Game slot, hardcodes100 radius, final room lookup uses found room2. Actual collision size helper inlined, typed box initialized horizontally then vertically. Switching unsigned centers to real signed Point structs inert592. Native keeps independent X-loop counterR12 and positionRBX, pushes all8NVs and homes all4formals/frame78; source strength-reduces counter to nX-centerX, pushes7NVs/frame60, omits unusedGamehome. RoomCoords snapshot/branch ordering and bounds register lifetimes differ. Potential source-grounded next lever: actual separate loop-index/value accessor boundary and negative-null GetCoords source, no invented unused formal/padding. No exact or sole-tool-blocker claim.
+PARK handoff2 instructed by root: no new claims, all work preserved and normal release.
