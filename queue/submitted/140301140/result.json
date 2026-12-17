@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140301140",
+ "target": "sub_0000000140301140",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Container::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000140301140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f556413e51c48a2a722c2dbc07f3a7eed335b06aa2b68575689eae4192849f2b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 09:31:58",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
