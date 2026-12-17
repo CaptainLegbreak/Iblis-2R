@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 22:02:27",
+  "released": "2026-12-16 22:22:55",
+  "reason": "310/309 B; native allocator RCX setup frees RAX for vtable; ours R9 adds REX. Virtual/table/helper/Set/conditional probes bounded; NOTES has exact remaining mechanism.",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "Callable_14008B000::operator=: ours is 310 bytes, the original is 309",
+  "best": true
+ }
+]
