@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 05:30:50",
+  "released": "2026-12-17 05:37:21",
+  "reason": "183/native164 blocked actual runtime Var64/UnknownSize register preservation. Reviewed UnknownSize673/31 remains unresolved; no marker/clobber bypass. Onebaseline avoids exhausted helper family.",
+  "compiles": 1,
+  "distance": 1019,
+  "last_problem": "sub_000000014117C2E0: ours is 183 bytes, the original is 164",
+  "best": true
+ }
+]
