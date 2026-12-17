@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BC1380",
+ "target": "sub_0000000140BC1380",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140BC1380::MaxSize, String_140BC1380::Ptr, String_140BC1380::CalculateGrowth, String_140BC1380::Append, <lambda_dbb390725522dfce3584025c99b60064>::operator(), ReallocateGrowBy"
+ ],
+ "functions_verified": [
+  "0x0000000140BC1380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "37a0b59465f224bd97fb9cdb0290f389b44cb4876cb8a9bf3e0ab12a6fba41fd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 11:49:06",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
+ "history": []
+}
