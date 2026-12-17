@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D035F0",
+ "target": "sub_0000000140D035F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Child::Update"
+ ],
+ "functions_verified": [
+  "0x0000000140D035F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "67518f6a801e625884c295e4e92dbebf61b47e99c454d2426972e649c3d49d8f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 05:18:20",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
