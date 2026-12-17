@@ -1,0 +1,3 @@
+Compatibility provenance: guarded documented original dump; the 105 recovered code pages remain excluded.
+
+EQUAL 155 B. Reconstructed deleting-destructor wrapper resets both component vtables, destroys the second then first component, clears the active flag and calls the base destructor. Flags1/4 select global allocator Free versus the observed sized-free stub. The negative flags4 test must place allocator Free first; the positive form reordered tail blocks. Real component/base/global names are preserved. The sized-free declaration is annotated because the no-op stub ignores the two arguments this wrapper supplies.
