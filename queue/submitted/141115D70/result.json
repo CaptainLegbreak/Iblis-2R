@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141115D70",
+ "target": "sub_0000000141115D70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Capture_1115D70::Capture_1115D70, Capture_1115D70::Capture_1115D70, Target_1115D70"
+ ],
+ "functions_verified": [
+  "0x0000000141115D70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "640a3b94d50fc614c4a7b5093f0658bab4265376e252d779f894b39d62875860",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 03:12:57",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
