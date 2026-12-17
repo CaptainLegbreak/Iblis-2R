@@ -1,0 +1,1 @@
+Guarded original-image compatibility; recovered pages excluded. Native160B optional-byte assignment distinguishes assign, construct, reset. Standard C++17 trivial optional assignment collapsed to75B. Explicit labelled optional storage/case model yields exact160B; temp is read only when initialized under present condition. Member offsets B0/B1/B2 preserved.
