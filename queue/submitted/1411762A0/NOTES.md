@@ -1,0 +1,1 @@
+Generated serializer with two signed32 fields via runtime writer and third raw varint32(tag24 thenvalue), optional unknown fields forwarded. Canonical141177FA0 sibling plus HasBit accessor and field3 local produces EQUAL157B/five unwind entries first candidate. Guarded documented original image; recovered pages excluded.
