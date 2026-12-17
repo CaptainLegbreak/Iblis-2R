@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 21:17:14",
+  "released": "2026-12-16 21:30:29",
+  "reason": "284 B/10-byte ushort-tail scheduling residue; value constructor fixes bulk;30-try fair share, uncompiled source-advance-before-store draft ready",
+  "compiles": 30,
+  "distance": 10,
+  "last_problem": "sub_00000001407E7E40: 10 byte(s) differ, first at +0xee: ours 66 41 89 03 49 83 c3 02 / original 48 83 c2 02 66 41 89 03",
+  "best": true
+ }
+]

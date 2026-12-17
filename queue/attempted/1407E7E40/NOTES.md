@@ -1,0 +1,6 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-16 21:30:29
+
+Original-image compatibility: authenticated original88ea guarded runner; recovered and absent image ranges excluded. Reviewed full brief and canonical callees.
+
+30-compile fair share reached. Boolean compound |= predicates give exact guard, unlike short-circuit235 B or promoted-int114 differences. Flat load ordering:14 audited permutations,6 distinct target bodies, stopped8 consecutive duplicate target bodies; best36-byte SIMD scheduling residue. Packed value views100/102 differences. Actual four-vector value constructor then fixed every guard and SIMD bulk instruction; eight constructor-order variants all report identical10-byte tail difference signatures. Their saved hash mistakenly included unused helper .text definitions, so no target-diversity claim is made for those8. Best284 B/10 differences solely ushort tail at+EE: native load16,source+=2,store16,dest+=2; current load16,store16,dest+=2,source+=2. Strong uncompiled source-preserving next hypothesis: capture ushort value, advance source, store value, advance dest. Private draft at codex-campaign-20261216/lanes0406-copy-constructor/1407E7E40-tail-draft.cpp. No source/library identity proved beyond engine block-copy helper. All SSE loads are before stores; alignment and overlap predicate retained.
