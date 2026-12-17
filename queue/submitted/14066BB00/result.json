@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014066BB00",
+ "target": "sub_000000014066BB00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SpriteMode_14066BB00, FirstBitOrdinal_14066BB00, SpriteHolder_14066BB00::IsPresent, SpriteHolder_14066BB00::GetDimensions"
+ ],
+ "functions_verified": [
+  "0x000000014066BB00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8bfae2542f94566b5a0befa5df3092c388f88cd78b0aadf4a0a80628f440bd94",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:20:44",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
