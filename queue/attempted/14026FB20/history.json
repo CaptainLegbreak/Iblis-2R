@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 22:33:57",
+  "released": "2026-12-16 22:37:59",
+  "reason": "best185 vs187: suffix equality shape/zero lifetime and lazyRSI save differ; real Codex itemdata/suffix inline bodies176/207, bounded control-flow probes",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_000000014026FB20: ours is 176 bytes, the original is 187",
+  "best": true
+ }
+]
