@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 07:19:48
+
+Four successful scratch compiles plus one immediately corrected helper identifier compile error. Plain memset160/native167: compiler DSE shrinks whole48-byte zeroing into scalar holes and removes explicit null-next clear. Non-original full48-byte unaligned vector value initialization preserves original complete zero snapshot; integer vector stores170 due threeMOVDQU prefixes, floatvectorstores167/native167 with six differences solely temporary ECX vsnativeEAX for threeincoming-stack scalar loads/stores. Source label explicitly describes non-original vector valueview; semantics same full48-byte zeroing and assignments, no added padding. Meaningful Node::Initialize boundary retains exact same167/6diff. Native field offsets0/4/8, next10, unused18, d20,e24, zeroTail28. Truepool15610/lock156A8 references. Best6 is fulltarget count, no fragmented data comparison issue. Prior owner-link structure correct.
