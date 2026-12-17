@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 12:05:16",
+  "released": "2026-12-17 12:05:54",
+  "reason": "type-descriptor singleton (same family as 0x1405450C0): retail builds a 16-byte zero temp on the stack and uses movdqa stores into aligned statics; not reproduced, see notes on 1405450C0",
+  "compiles": 1,
+  "distance": 1267,
+  "last_problem": "sub_0000000140578D40: ours is 3 bytes, the original is 270",
+  "best": true
+ }
+]
