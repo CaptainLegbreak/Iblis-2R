@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409E2C30",
+ "target": "sub_00000001409E2C30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_Get_Module_1409E2C30"
+ ],
+ "functions_verified": [
+  "0x00000001409E2C30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f57fba44bee15762d82207a55ab39f11f50c4c0968707bf0c6d4ba36c5f90cab",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 11:05:59",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
+ "history": []
+}
