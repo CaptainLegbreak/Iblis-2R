@@ -1,0 +1,8 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-17 02:19:13
+
+Original-image compatibility: mandatory original-image runner dump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c only; no game/flags/recovered pages.
+
+207 B target. Native resets type19 payload DWORDs for each virtual metadata object, high-bit arrayflag selects array-of8Brecords (onlyfirstDWORD zero, secondpreserved), scalarotherwise. First207 B/43diff; explicit bitfields type31/array1 equivalent. Captured `(unsigned char)isArray!=0` matches native SHR ECX31/TEST CL insteadbranch-sign, reduces24diff. Native count loop uses32-bit count guard then64-bit remainingcounter. U64countalone22diff; separateu32count ifguard/u64remaininginside recovers native copy/loopphase,9diff. Remaining only metadata/context/fields register preference (native RAXcontext/RCXfields/EAXcount/R9iterator/R10remaining versus ours RCXcontext/RAXfields/ECXcount/R10iterator/R9remaining). Restbody includingallinnerloop/flags/epilogues exact. Actualinline Context::Fields accessor inert; container Fields::Reset member inert; removedunused helper inbestsource. One trial compile failed because methoddeclaration stringrename didnotapply, immediatelyfixed; no evidencefromthaterror. Retainedminimal9diff best.
+
+Original type19 predicate masks highbit exactly BTR; non-arraywritesoneDWORD, arraywritesstridedDWORDs and reloads livecount/data eachiteration. Fieldslistpointer30/count38, descriptorflags8/offset10. Virtualslot20 returnsMeta context10→fields0. No new callee body, invented flagwidth/range, deadfield access or padding. Typed prefixes/inferred bitfields labellednon-original. Missing true metadata getter/container declaration may drive remaining registerallocation; no broad grammar searches suggested.
