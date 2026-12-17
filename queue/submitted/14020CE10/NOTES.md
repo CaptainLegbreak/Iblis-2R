@@ -1,0 +1,1 @@
+Authenticated documented original image, recovered pages excluded. Firstsource162B EQUAL skill-description wrapper. Codex SkillDesc source reviewed, direct counterpart unproved; native nullskill/nullrecord/recordlookup gating and version forwarding all recovered, ninecallee arguments unchanged. No speculative body imports or guessed source name.
