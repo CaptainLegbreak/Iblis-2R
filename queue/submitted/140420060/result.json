@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140420060",
+ "target": "sub_0000000140420060",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value::operator<, move"
+ ],
+ "functions_verified": [
+  "0x0000000140420060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f1a0b2c0a3592113603dab410c5ceee07f8370a84ddf4c1342b02b857dbc489f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 01:56:12",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
