@@ -1,0 +1,5 @@
+struct View_FE3500{char*data;unsigned int count,stride;View_FE3500(const View_FE3500&source,unsigned int first,unsigned int last):data(source.data+(unsigned int)(source.stride*first)),count(last-first),stride(source.stride){}View_FE3500(char*p,unsigned int n,unsigned int s):data(p),count(n),stride(s){}};
+struct Visitor_FE3500{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Invoke(View_FE3500*,View_FE3500*,View_FE3500*,View_FE3500*,unsigned int);};
+// Non-original inferred three sliced strided views plus zero-stride scalar view and callback ABI. FourthR9 formal is observed unused.
+// 0x0000000140FE3500
+bool sub_0000000140FE3500(const View_FE3500*a,const View_FE3500*b,const View_FE3500*c,void*unused,unsigned int mode,unsigned int first,unsigned int last,Visitor_FE3500*visitor){unsigned int zero=0;View_FE3500 sa(*a,first,last);View_FE3500 sb(*b,first,last);View_FE3500 sc(*c,first,last);View_FE3500 sd((char*)&zero,last-first,0);visitor->Invoke(&sa,&sb,&sc,&sd,mode);return true;}
