@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 01:43:45",
+  "released": "2026-12-17 01:47:21",
+  "reason": "144/160 B: Resizeprefix exact, second count guard eliminated and loop register/source load order differs. Inline copyhelper directassignment samebody; actual array Resize/source boundary needed.",
+  "compiles": 2,
+  "distance": 1016,
+  "last_problem": "sub_0000000140F5BDB0: ours is 144 bytes, the original is 160",
+  "best": true
+ }
+]
