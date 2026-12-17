@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-7iaq",
+  "contributor": "claude",
+  "claimed": "2026-12-17 10:02:45",
+  "released": "2026-12-17 10:14:08",
+  "reason": "1 instruction pair off (517/518 B): after the call to ReadVarint32Slow 0x140A6B230 the original normalises the bool with je/mov al,1, ours setne (likely LTCG inlining of ReadVarint32Fallback). Everything else (protobuf 2.6 inline set) matches; see NOTES.md.",
+  "compiles": 17,
+  "distance": 1001,
+  "last_problem": "sub_000000014118E940: ours is 517 bytes, the original is 518",
+  "best": true
+ }
+]
