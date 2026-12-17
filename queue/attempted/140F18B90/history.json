@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 19:15:08",
+  "released": "2026-12-16 19:21:14",
+  "reason": "155B87diff stdgenerate_n rowadd; original RBPend/R14stride and unusedR15save, ours reversed end/stride, noR15;8 loop/STL probes",
+  "compiles": 8,
+  "distance": 87,
+  "last_problem": "sub_0000000140F18B90: ours is 112 bytes, the original is 155",
+  "best": true
+ }
+]
