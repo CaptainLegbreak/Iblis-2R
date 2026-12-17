@@ -1,0 +1,1 @@
+EQUAL158B first source: exactF673E0 registry lookup sibling with different registry globalE0EEF8. Retained labelled volatile snapshot views and truthful pointer-storage refinement annotation; canonical strlen/memcmp. Guarded documented original image; recovered pages excluded.
