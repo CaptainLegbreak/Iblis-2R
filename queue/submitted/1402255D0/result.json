@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402255D0",
+ "target": "sub_00000001402255D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Hash, FindLink, GetNode"
+ ],
+ "functions_verified": [
+  "0x00000001402255D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5b657ba8ab8c4ad11203027874961a2223867e50faf71cd30261ba62d076376c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 04:18:26",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
