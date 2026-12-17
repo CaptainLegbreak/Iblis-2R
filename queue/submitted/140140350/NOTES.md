@@ -1,0 +1,3 @@
+Original-image compatibility: mandatory original-image runner dump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c only; no game/flags/recovered pages.
+
+Firstsource EQUAL216 B/3unwind. Hash chain erase with32bit pointed key zeroextended64, no initialxor needed, Murmur finalizer body exact. Explicit node cursor/slot loop carries predecessorlink, foundnode savednext beforedefaultallocatorFree, re-links afterward then decrements live size10, returns1 or0. Bucketcount0/data8, key8. No destructor/refcount assumedfornode; native onlyfree. Canonical allocatorgetter retained; allprefixes labelledinferred/non-original.
