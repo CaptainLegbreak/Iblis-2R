@@ -1,0 +1,1 @@
+Authenticated original compatibility runner, recovered pages excluded. First source EQUAL159B. Individual zero-initialized members plus vtable install, opaque copy helperD7D160, final fieldA8 copy. Declaration offsets preserve observed noncontiguous40/42/48/44 initialization order; inferred class/field identities explicitly labelled. No memset/padding/compiler forcing.
