@@ -1,0 +1,3 @@
+Compatibility provenance: guarded documented original dump;105 recovered code pages excluded.
+
+EQUAL154B. Cursor accessor must have two separate early null returns: if inventory null, returnnullptr; if signature invalid, returnnullptr; returncursor. Positive combined condition/ternary compiles156B with two extra branches and wrong cold-block placement. A named inline accessor with explicit early guards yields original null block after tailcall. Labelled helper non-original since actual source name unknown. Extracting initial item-unlink block as a helper wasn't necessary and removed. Existing Unit,ItemData,Inventory member names and callee prototypes preserved from verified siblings.
