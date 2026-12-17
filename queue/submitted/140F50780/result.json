@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F50780",
+ "target": "sub_0000000140F50780",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreePointer_140F50780"
+ ],
+ "functions_verified": [
+  "0x0000000140F50780"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6324604e8b7e98ab2fb96eb4fb28596e608c9db1e5b55fd2c478a5edb4cbb87f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 19:20:02",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
