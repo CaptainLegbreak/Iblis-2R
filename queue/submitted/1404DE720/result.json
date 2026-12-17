@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404DE720",
+ "target": "sub_00000001404DE720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Selection_1404DE720::Current"
+ ],
+ "functions_verified": [
+  "0x00000001404DE720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9243bdd1696a4740ca689b3cf4b4832ac2b1539556f5191f3b43763748b1ea2c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 12:52:13",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
