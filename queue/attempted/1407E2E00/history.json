@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-root-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:24:22",
+  "released": "2026-12-16 17:28:22",
+  "reason": "312B reconstructed aligned realloc; callback1407E2F40 ignores RDX but caller setup retained at+0x6D, call shifted+4; known callee body equal33B; register allocation residual. Needs reviewed dropped-argument evidence from both callers.",
+  "compiles": 5,
+  "distance": 1016,
+  "last_problem": "sub_00000001407E2E00+0x76: sub_00000001407E2F40 is marked 0x1407e2f40 but the original uses 0x1b0a2aafa",
+  "best": true
+ }
+]
