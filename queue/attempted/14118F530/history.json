@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 07:09:56",
+  "released": "2026-12-17 07:18:08",
+  "reason": "protobuf ByteSize + VarintSize32 prefix (four optional fixed32 fields, 5 bytes each). Retail keeps the size in r8d and this in r9 across the call to 0x140A6CFB0 (LTCG register allocation), so it needs the IPRA stub support proposed in docs/notes/claude.md (2026-12-16); bit tests are the (nBits >> n) & 1 form.",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_000000014118F530: ours is 191 bytes, the original is 193",
+  "best": true
+ }
+]
