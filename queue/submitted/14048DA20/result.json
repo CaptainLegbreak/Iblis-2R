@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014048DA20",
+ "target": "sub_000000014048DA20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAI"
+ ],
+ "functions_verified": [
+  "0x000000014048DA20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xaf",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xd5",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "711a5e86063d78ef2d3b6bc64bf22d7db61bf91ef3cf0ec2fe31cc89e1b51914",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 11:19:02",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
