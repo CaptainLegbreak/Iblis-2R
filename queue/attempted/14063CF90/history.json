@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:35:20",
+  "released": "2026-12-17 04:40:26",
+  "reason": "Corrected packed reset173/native164: extra unused RBX save/RDI base and scheduling. Ignore older176B source with wrong inlineData68; final corrected inlineData70 and native reset extent retained.",
+  "compiles": 7,
+  "distance": 1009,
+  "last_problem": "sub_000000014063CF90: ours is 173 bytes, the original is 164",
+  "best": true
+ }
+]
