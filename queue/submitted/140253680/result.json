@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140253680",
+ "target": "Owner::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140253680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2215c64e1a3f441c6dceac09d072ac6c519a0eb20eeffe34deea7a604bde009d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 10:01:03",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
