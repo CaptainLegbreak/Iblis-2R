@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014024FDC0",
+ "target": "sub_000000014024FDC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Erase_14024BE10, Resize"
+ ],
+ "functions_verified": [
+  "0x000000014024FDC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1cc884c3ccf92b3f4f03b9ea4275396d852ad99ec8ae081dcc41ea36c85bc4da",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 04:08:12",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:33:18",
+   "released": "2026-12-17 03:36:15",
+   "reason": "221B allbytes except JNEbackedge displacement+AE:F4 skips XORzero vsnativeF2 includes it. Labelled2BValue ctor +inlineResize boundary recoversbody; plainushort REPSTOSW201, constructorbytewrites5diff.",
+   "compiles": 6,
+   "distance": 1,
+   "last_problem": "sub_000000014024FDC0: 1 byte(s) differ, first at +0xae: ours f4 48 89 5f 08 48 8b 46 / original f2 48 89 5f 08 48 8b 46",
+   "best": true
+  }
+ ]
+}
