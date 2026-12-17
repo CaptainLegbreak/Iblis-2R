@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 22:41:58",
+  "released": "2026-12-16 22:44:40",
+  "reason": "bit iterator221vs218 wrong induction/counter; questindex/countdown known42 unroll884/892; lateinline loop phase required",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_00000001402CAA80: ours is 892 bytes, the original is 218",
+  "best": true
+ }
+]
