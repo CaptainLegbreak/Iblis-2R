@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140216800",
+ "target": "sub_0000000140216800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyBound, min"
+ ],
+ "functions_verified": [
+  "0x0000000140216800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "95e8c3f09042b4f05ec2bf7182a57c0eec1b97a233a5748b5a4f87cb40e0fd4f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 11:22:46",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
