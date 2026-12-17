@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 10:23:16",
+  "released": "2026-12-17 10:29:36",
+  "reason": "Ownernormalizer-only:300raw minus7Bmessage=293native; sole8diffbytes NOP74..7F regenerateddespiteunchangedposition/length. RawobjectNOP4+8 alreadyoriginal. No sourceworkaround.",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_0000000140295330: ours is 300 bytes, the original is 293",
+  "best": true
+ }
+]
