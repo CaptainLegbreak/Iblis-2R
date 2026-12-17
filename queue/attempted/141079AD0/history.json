@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-7iaq",
+  "contributor": "claude",
+  "claimed": "2026-12-17 10:02:45",
+  "released": "2026-12-17 10:25:43",
+  "reason": "Meaning worked out (see NOTES.md), bytes far off (557 vs 2279 B): the 1-4 step loops are SSE2 with no alias checks and interleaved stores, likely hand-written intrinsics (pmuludq/shufps mullo emulation); scalar source does not vectorize. Start with the 1-step block in intrinsics.",
+  "compiles": 2,
+  "distance": 2722,
+  "last_problem": "sub_0000000141079AD0: ours is 557 bytes, the original is 2279",
+  "best": true
+ }
+]
