@@ -1,0 +1,3 @@
+Compatibility: documented original image through guarded runner;105 recovered pages excluded.
+
+EQUAL155 bytes after2 fresh compiles. Clears1024-byte globalbuffer, calls FormatMessageA(FROM_SYSTEM|IGNORE_INSERTS,error,neutral/defaultlanguage,buffer1024), trims trailingisspace bytes, returnsbuffer. Seventhargsnull. Proves unnamed import1415DCAE0 isFormatMessageA from exact API layout and flags. First candidate explicitly duplicated a bounds guard and163B; known-array write at64-bit index already makes fixed compiler emit __report_rangecheckfailure, so retaining only actual indexedstore gives original single guard/155B. No hand-added range helper or compiler flag changes retained.
