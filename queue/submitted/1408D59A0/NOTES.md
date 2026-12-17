@@ -1,0 +1,1 @@
+EQUAL158B first candidate: destroys104B array elements via verified8D77E0, frees owned backing through canonical global allocator, lazily installs canonical default allocator then frees container and returns its address. Guarded documented original image; recovered pages excluded.
