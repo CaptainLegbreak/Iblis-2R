@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 03:26:06",
+  "released": "2026-12-17 03:47:12",
+  "reason": "673A30 speculative352 source REJECTED after fidelity review of unproved full virtual out write; faithful357 source embedded NOTES, no best export.107D230 half/vector wrapper raw408vs411 with different schedule.118E2B0 safe448vs450 read-status phase. Six grounded probes each; precise NOTES.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_0000000140673A30: ours is 357 bytes, the original is 353"
+ }
+]
