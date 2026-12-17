@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014126D6F0",
+ "target": "Message_14126D6F0::~Message_14126D6F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator, ProtoString_1413B9650::~ProtoString_1413B9650, ProtoString_1413B9650::operator delete, ??_GProtoString_1413B9650@@QEAAPEAXI@Z, RepeatedPtrField_14126D6F0::~RepeatedPtrField_14126D6F0, RepeatedStringField_14126D6F0::~RepeatedStringField_14126D6F0, Metadata_14126D6F0::~Metadata_14126D6F0, Base_14126D6F0::~Base_14126D6F0, Message_14126D6F0::SharedDtor"
+ ],
+ "functions_verified": [
+  "0x000000014126D6F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c682a749930874711d58853f7eb586e955091f79576fa9a2f2fdbd64e792a7cf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 21:39:00",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": []
+}
