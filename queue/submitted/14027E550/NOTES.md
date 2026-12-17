@@ -1,0 +1,2 @@
+Original-image compatibility provenance: guarded runner authenticates documented original95032 dump SHA25688ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c and excludes105 recoveredpages/residualmissingcoderanges. Compiler pin and setup self-test EQUAL established before attempts.
+Codex Units.cpp 0x00620510/0x006205A0 includes explicit UNIT_TILE case5 return0 despite same default; D2MOO omits this case. This can select a six-entry jump table during frontend lowering.
