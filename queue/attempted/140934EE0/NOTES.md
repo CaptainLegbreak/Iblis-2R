@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-17 07:58:26
+
+Guarded original documented image; recovered pages excluded. Five grounded probes. Firstsource167B/21 differing bytes: initial independent children loads move before state30 zero versus native state store before loads, old count loadedECX then copiedEAX versus native EAX thenECX, LEA summands swapped, final count40/aux50 zeros reversed. Actual child virtualReset38 and104-byte zero-arg virtualDestroy loop all exact. Generic whole-range Erase helper152 changes count update semantics under opaque calls, discarded; publication compiler boundaries173; selected readonly publication stores inert167/21; actual memset4 resets145. Restored plain firstsource, all qualifiers/barriers removed. Previous93847 exact pair listed but no retained source file exists locally.
