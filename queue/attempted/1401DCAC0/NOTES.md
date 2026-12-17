@@ -38,3 +38,7 @@ bool sub_00000001401DCAC0(Widget* pWidget,Point point)
 }
 
 ```
+
+## 2r-lanes0709-esk (esk), 2026-12-16 22:26:31
+
+Read complete two prior attempts. New grounded probe copied actual independently verified 1891A0 GetSize with private class/noinline GetRect and recursive Scale bodies, preserving their real member linkage. This yields137B, not improvement: compiler forwards known output homes and reads DWORD fields directly, still not retail packed return-RAX loads and early high-half extraction. User-provided Point default constructor did not change137B. Earlier154B best retained automatically. New actual-callee availability does not by itself restore the opaque return-buffer alias contract. No casts/reference aliases added to force return-RAX. Three new own probes including inherited baseline.

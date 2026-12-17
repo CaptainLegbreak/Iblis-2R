@@ -20,5 +20,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001401DCAC0: ours is 154 bytes, the original is 155",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 22:15:25",
+  "released": "2026-12-16 22:26:31",
+  "reason": "actual verified GetSize/private noinline getter bodies137B, still direct output homes not retail packed return-RAX/early highhalf; prior154B best retained",
+  "compiles": 12,
+  "distance": 1001,
+  "last_problem": "?A0x31c7c5a6::sub_00000001401DCAC0: ours is 137 bytes, the original is 155"
  }
 ]
