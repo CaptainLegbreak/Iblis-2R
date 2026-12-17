@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415BB180",
+ "target": "sub_00000001415BB180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TaggedCallable_1415BB180::~TaggedCallable_1415BB180, Buffer_1415BB180::~Buffer_1415BB180, State_1415BB180::~State_1415BB180, ??_GState_1415BB180@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001415BB180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f0ffcfa0da7621bf13d537384370c58fc7d433c8bfd4c4f8fd849b10de72e9ea",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 21:50:06",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
