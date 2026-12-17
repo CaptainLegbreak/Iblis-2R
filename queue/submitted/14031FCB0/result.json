@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014031FCB0",
+ "target": "sub_000000014031FCB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Dimensions"
+ ],
+ "functions_verified": [
+  "0x000000014031FCB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4c432c174cfe1951d48b35c343954a82bd46550c469d4b002ba4032abaeb7b7d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 01:57:19",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
