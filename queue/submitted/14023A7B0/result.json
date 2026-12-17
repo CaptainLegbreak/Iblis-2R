@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014023A7B0",
+ "target": "sub_000000014023A7B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, IAllocator_415AEB00::IAllocator_415AEB00, DefaultAllocator_140BB4BD0::DefaultAllocator_140BB4BD0, sub_0000000140BB4BD0"
+ ],
+ "functions_verified": [
+  "0x000000014023A7B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x3a",
+  "moved the static guard's initialiser inline at +0x52 (61 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "2ae342b192f29931a8887f22ac76a198d13b3eb8cfaa7c9ea1a786cc247e1fa5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 01:04:14",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
