@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 11:20:20",
+  "released": "2026-12-17 11:20:52",
+  "reason": "image bytes are all zero here (zeroed page the survey missed)",
+  "compiles": 1,
+  "distance": 1227,
+  "last_problem": "sub_0000000140378760: ours is 3 bytes, the original is 230",
+  "best": true
+ }
+]
