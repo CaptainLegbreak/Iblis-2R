@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-17 05:15:33
+
+Compatibility: original authenticated image through guarded runner, recovered pages excluded. Variant-key ordered tree find has physical RCXthis/RDXhidden result/R8key. Genuine8B non-POD Iterator member return recovers native ECXkind/ALless and removes free-function CL temporary;167/168 to165/native164. Native caches left key lengthR15 and reads right length for low32 subtraction; source retains right length and reloads left, reversed min setup (remaining scheduling/GPR phase). Actual key kind3/4 skip comparison; unsigned64 length difference narrowed toint preserves native low32 semantics. Free/member comparator, ordinary stdmin orientations, scalar helper and meaningful16B View snapshots bounded9 probes; no fake clobbers/padding. Partial helper C6A3D0 remains opaque, actual four inputs from call setup.
