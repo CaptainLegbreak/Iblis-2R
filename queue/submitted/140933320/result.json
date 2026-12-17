@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140933320",
+ "target": "sub_0000000140933320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ResetFlags_933320"
+ ],
+ "functions_verified": [
+  "0x0000000140933320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8eec5b11108bf37e255ae38449225d362bc51b0d2fbc27f8d9a0d342bc32312a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 00:33:43",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
