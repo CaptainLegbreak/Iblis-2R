@@ -1,0 +1,3 @@
+Three scratches EQUAL366B/3unwind. Full verified BlzIntHashTable16B node/header layout and canonical097090 rehash prototype; folded-address0086D30 prior erased Hash prefix discrepancy explicitly explained. Ordinary Find(link,key) boundary yields actual link address while caching signed key value, restoring nativeRAX node/RCX link/RDX key allocation. Initial direct expression loop370B had different roles. Placement constructs genuine16B node, publishes bucket then count; exact unsigned64 float load-factor conversion. Physical allocator-slot view labelled, no qualifiers/barriers/artificial storage.
+
+Original-image guarded runner checksum88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c, missing/recovered pages excluded, compiler/SDK pinned.

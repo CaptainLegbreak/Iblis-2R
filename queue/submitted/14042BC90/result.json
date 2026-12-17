@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014042BC90",
+ "target": "sub_000000014042BC90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Hash, Find"
+ ],
+ "functions_verified": [
+  "0x000000014042BC90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0df95e615d410e8bc51ab4b9dca770cdaa49c7d65076d10082cbc31805deed2f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 09:34:29",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
