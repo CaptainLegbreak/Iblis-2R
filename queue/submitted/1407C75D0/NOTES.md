@@ -1,0 +1,5 @@
+Compatibility: documented original image through guarded runner;105 recovered pages excluded.
+
+EQUAL156 bytes. Builds two16-byte tagged formatting arguments: input data/length and signed64-bit integer, flags record sign and32/31-bit fit. Packed pointer/type union has actual pointer alternative; integral-only representation incorrectly triggered GS cookie, while real pointer-bearing variant removescookie without flags changes. Initial third-party scratch layout error was corrected to two proper8-byte unions before candidate adoption; final source has no overlapping/out-of-bounds access.
+
+Fourth opaque input is forwarded unchanged throughR9 to6A040. Three-argument hypothesis leftR9free and compiled otherwise exact with2 mask-register differences; actual fourth-argument liveness moves mask toR10 and all bytes match. This is an inferred ABI argument, not an invented computation; retail leavesR9unchanged throughout and usesR10 for scratch. Opaque role/type remains void* pending callee proof. Actual stringpointer and integer fields expressed as tagged unions, no raw opcode data or constraints.
