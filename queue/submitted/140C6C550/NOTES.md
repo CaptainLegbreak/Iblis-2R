@@ -1,0 +1,1 @@
+EQUAL158B first candidate reusing actual verifiedC60810 string/deleting-dtor source with observed member offsets. Two40B strings, process allocator member frees, lazy default allocator object delete. Named delete helper labelled non-original parser adaptation. Guarded documented original image; recovered pages excluded.
