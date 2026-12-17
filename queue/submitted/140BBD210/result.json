@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BBD210",
+ "target": "sub_0000000140BBD210",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TlsfFls, TlsfFlsSizet, MappingInsert, InsertFreeBlock"
+ ],
+ "functions_verified": [
+  "0x0000000140BBD210"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "38e81e80dd442180e22b2a9dc80ad6c38368522ef5b5a7a966dc1513457f72ec",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 07:00:10",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
+ "history": []
+}
