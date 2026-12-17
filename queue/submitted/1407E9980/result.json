@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407E9980",
+ "target": "sub_00000001407E9980",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Ensure_1407E9980"
+ ],
+ "functions_verified": [
+  "0x00000001407E9980"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a6367d086e2ff4b186546fcde8c4e01c5960511a7b6b0a23a06bfbc86da94751",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 19:55:56",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
