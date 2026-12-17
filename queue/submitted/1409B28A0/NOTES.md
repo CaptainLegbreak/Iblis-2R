@@ -1,0 +1,1 @@
+Copy constructor for pointer array with local storage/capacity15 and shared intrusive references. Real verified reserve9ABCE0 reused. Iterator span (last-first) preserves observed shift/signed extent calculation, copy increments referenced count. EQUAL157B first candidate. Compatibility: guarded documented original image; recovered pages excluded.
