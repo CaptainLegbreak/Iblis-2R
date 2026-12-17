@@ -1,0 +1,3 @@
+Original-image compatibility: all brief/match/submit operations use iblis_original_image.py; original dump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c, uncovered/recovered pages excluded.
+
+EQUAL202 B. Default allocator declarations and lazy setup copied140064EF0. Allocator clamp1 performed after obtaining allocator but before loading virtual slot; this produces sizeR9 and CMOVE orientation. Positive overflow arm enclosing allocation orders invalid-parameter cold path before bad-alloc path, matching target. Align result via (raw+39)&~31 and save raw at preceding pointer. Three scratch variants.
