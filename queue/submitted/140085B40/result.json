@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140085B40",
+ "target": "sub_0000000140085B40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner_140085B40::Current"
+ ],
+ "functions_verified": [
+  "0x0000000140085B40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8a95a53eb71dd92d0b24cfa6c6d1cee076eb66049d819360a1b6c9d267e1ae5c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 04:14:47",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
