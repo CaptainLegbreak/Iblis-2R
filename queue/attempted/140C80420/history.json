@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-16 20:45:52",
+  "released": "2026-12-17 02:13:16",
+  "reason": "stores scheduled differently at the start (+0x78/+0x70/+0x80 vs vbtable) and in the buffer's zeroing (+0x38 early); the vbase writes in the middle match with a volatile vbtable pointer; see NOTES",
+  "compiles": 7,
+  "distance": null,
+  "last_problem": "sub_0000000140C80420+0xe: g_0000000141732028 is marked 0x141732028 but the original uses 0x188c8af4d"
+ }
+]
