@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014029D970",
+ "target": "sub_000000014029D970",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnitTables, Record"
+ ],
+ "functions_verified": [
+  "0x000000014029D970"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xda",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x100",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1d5ad4d252da0c46add80278be1e46077f185ece89612f04ba9d2d7616c60076",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 21:49:28",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
