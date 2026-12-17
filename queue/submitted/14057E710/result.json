@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014057E710",
+ "target": "sub_000000014057E710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Allocate, Free, Grow_57E710"
+ ],
+ "functions_verified": [
+  "0x000000014057E710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e4987f1cdff22ebc9b7a2458d5583b5d46f8c7bea6a4ee83a0a8c85e40effa1c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 08:47:25",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
