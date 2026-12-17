@@ -1,0 +1,1 @@
+Compatibility provenance: guarded documented original dump;105 recovered code pages excluded. Reused verified140037770 string registration/free shape with this target name/help/flags/global. Source matches154B and all three unwind entries; preserves established string and allocator types.
