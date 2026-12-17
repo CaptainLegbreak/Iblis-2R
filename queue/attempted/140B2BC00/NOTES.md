@@ -1,0 +1,10 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-17 05:55:16
+
+Six runner compiles including one compile error; best normalized439 versus427, raw456. Source actual canonical BB4BD0 guarded allocator body force-inlined at the two observed Reallocate/Free sites, fallback Allocate remains actual external getter. Native growth factor read as semantic float1.600000023841858 from own direct RIP reference under CoveredImage. Original-image SHA25688ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c, no recovered pages.
+
+Inferred unsigned32 array reserve-additional helper: required wraps32, growfloat cap*1.6f converts via64 then low32, required clamp, actual observed guard newcapacity!=used, publish cap, attempt reallocate, fallback allocate/copy min(oldused,newcap), free old. No invented size update or overflow guard. Physical callable allocator view explicitly labelled; actual full default allocator vtable declarations and global object retained. Real pointer initialization guard shared by both inline sites.
+
+PGO normalizer moves both51-byte initializers and repads loops, but does not fold the hoisted TLS index load/shared indexed TLS-base read in this code shape. Native TLS baseR14/R13offset18; generated hoists MOVECX,_tls_index then R14=[RAX+RCX*8]. This is not the sole blocker: native ownerRDI/newcapacityRBX versus generated ownerRBX/requiredEDI, native deferred RBX save and copy-min destinationEBX vs generated R9D. No normalizer fix, hardcoded TLS state or bypass attempted.
+
+Parameter accumulation, true Array member entry and actual Size/Capacity accessors inert439. Real std::min/max reference boundaries regress457; initial algorithm header conflicts with copied placement-new definition (compile error), corrected with pinned standard placement new before final regression receipt. Discarded. Original439 source restored, complete privateB2BC00-pgo439.cpp. No byte parity/helper exactness claim. Need actual growth/resize source phase plus supported multi-guard TLS normalization; no source flags or manual static guards.
