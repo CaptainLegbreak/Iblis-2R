@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403ACF10",
+ "target": "sub_00000001403ACF10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PeriodDelay, SetPeriod"
+ ],
+ "functions_verified": [
+  "0x00000001403ACF10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xad",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "73319764f630441c5977d1bbd8543af141b9e524aa0fd735bb0b2e23d85b508f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 19:45:08",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
