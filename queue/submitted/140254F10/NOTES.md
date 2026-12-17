@@ -1,0 +1,1 @@
+Compatibility provenance: guarded documented original dump;105 recovered code pages excluded. First candidate EQUAL154B with five chained unwind entries. Negative stat-list flags gate uses key nStat<<16, checks excluded sorted ids, finds value in stat array, forwards value to notification callback with ushort layer0. Established IntArray lower-bound declaration preserved.
