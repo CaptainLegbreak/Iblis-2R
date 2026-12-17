@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:50:39",
+  "released": "2026-12-16 17:57:28",
+  "reason": "Reconstructed input deadzone147 B exactshape;12 bytes differ only X/Y float-load ordering. Negated-mode accessors fixedfirstbranch; Dot/scalaraccumulation/reversedterms unchanged.",
+  "compiles": 5,
+  "distance": 12,
+  "last_problem": "sub_0000000140161EE0: 12 byte(s) differ, first at +0x32: ours 50 04 f3 0f 10 00 f3 0f / original 10 f3 0f 10 40 04 f3 0f",
+  "best": true
  }
 ]
