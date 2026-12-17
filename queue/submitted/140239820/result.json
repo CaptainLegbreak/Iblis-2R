@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140239820",
+ "target": "sub_0000000140239820",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Allocate, Link::Link, Link::Unlink, Previous, Node::operator new, Node::Node"
+ ],
+ "functions_verified": [
+  "0x0000000140239820"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "50fe215775f9ad5853d58039b79be7564ce2961d6daa27e0c0b279367875eb0f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 04:35:40",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
