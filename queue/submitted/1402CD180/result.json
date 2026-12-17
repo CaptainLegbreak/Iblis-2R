@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402CD180",
+ "target": "sub_00000001402CD180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetItemSeed, Roll, Limited"
+ ],
+ "functions_verified": [
+  "0x00000001402CD180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b085318149cb878878f935b67fa3b68385ccc8c83f564333742d172c83756000",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:11:44",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
