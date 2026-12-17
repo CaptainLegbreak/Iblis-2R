@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C1B5F0",
+ "target": "sub_0000000140C1B5F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value::Destroy"
+ ],
+ "functions_verified": [
+  "0x0000000140C1B5F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "66cea9cd60551e3bbcb25820086ea829f604d87120aba8b29a14311cdb1e1803",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 09:19:27",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
