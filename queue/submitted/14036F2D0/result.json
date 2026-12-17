@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014036F2D0",
+ "target": "OBJECTS_InitFunction27_GooPile",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ITEMS_RollRandomNumberForceInline"
+ ],
+ "functions_verified": [
+  "0x000000014036F2D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x91",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "37063d158536da147710e92e7535a15b664c4ecfbe6b747bde38a706696061c6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 19:14:49",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
