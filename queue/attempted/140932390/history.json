@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:49:17",
+  "released": "2026-12-17 04:51:24",
+  "reason": "150/native164 solely save/restore contract: native unused RDI push plus RBX home, source pushesRBX. All operational sequence equal; freeflags helper and real Owner destructor inert.",
+  "compiles": 3,
+  "distance": 1014,
+  "last_problem": "sub_0000000140932390: ours is 150 bytes, the original is 164",
+  "best": true
+ }
+]
