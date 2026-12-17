@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 00:47:40",
+  "released": "2026-12-17 00:51:34",
+  "reason": "159B optional-string predicate SHR+TEST vs native twoSETNE shiftscallreloc; repeated-child tail has prior home-slot residue; HasBit/armswap flat",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "Message_1411E4170::ByteSize+0x2d: sub_0000000140A6BCC0 is marked 0x140a6bcc0 but the original uses 0x1bc3c29d1"
+ }
+]
