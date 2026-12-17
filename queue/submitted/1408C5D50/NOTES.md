@@ -1,0 +1,1 @@
+Compatibility: authenticated original image via guarded runner; recovered pages excluded. Canonical Array300-int inline snapshot proves exact540 frame and cookie. Signed full ownership-word view at array+10 replaces bitfield mask test and preserves returnedAL across destructor paths; exact164B. Uses actual verified8B5800 external copy constructor.
