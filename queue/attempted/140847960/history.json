@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 11:22:35",
+  "released": "2026-12-17 11:26:31",
+  "reason": "Actual member-copy ctor recovers170B sequentialzero/copy; remaining sourcecursor firstArray10 vsnative second28 and increment schedule. Nestedpair172/STL198 wrong. Five bounded probes, correct170 source restored.",
+  "compiles": 5,
+  "distance": 1006,
+  "last_problem": "sub_0000000140847960: ours is 198 bytes, the original is 170",
+  "best": true
+ }
+]
