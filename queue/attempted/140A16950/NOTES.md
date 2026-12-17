@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-17 08:06:15
+
+Guarded original documented image; recovered pages excluded. Seven bounded probes. Proven8-byte result fields bool0/bool1/int4, RCX context/RDX returned result slot, sourceR8/countR9/output fiftharg. Baseline168 kept initial false AL live and swapped native countEBX/outputR11. Assigning false only on null-output branch restores main body/frame167, leaving22 bytes solely final result stores versus saved-register restoration phase: native publishes status then restores, compiler restores then publishes. Early per-branch returns189; const-lvalue result copy179; explicit physical output model assignment193/directscalar167/22; publication barrier167/24 shifts RAX-return timing, discarded. Restored high-level member result167/22 with no qualifiers/barriers/extra output parameters. Actual data130/count138/kind58=148, min-bound copy, returned truncation and no-op context retained. No original class/vendor identity asserted.
