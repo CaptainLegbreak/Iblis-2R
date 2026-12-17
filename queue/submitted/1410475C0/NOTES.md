@@ -1,0 +1,1 @@
+Authenticated documented original-image runner; recovered pages excluded. Exact160B sibling10472A0 body adapted only target marker and operation callee1049E10. Same explicitly labelled48B partial record extent, final word unknown/untouched; source does not assert recovered class identity.
