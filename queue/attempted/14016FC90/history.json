@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 23:23:36",
+  "released": "2026-12-16 23:42:50",
+  "reason": "159B/7 register operand bytes: vtable RAX vs RDX, counter RCX/EAX vs RDX/ECX; chrono restores arithmetic, callable views/operator boundary flat",
+  "compiles": 9,
+  "distance": 7,
+  "last_problem": "sub_000000014016FC90: 7 byte(s) differ, first at +0x63: ours 01 ff 50 08 84 c0 75 27 / original 11 ff 52 08 84 c0 75 27",
+  "best": true
+ }
+]

@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-16 23:42:50
+
+Authenticated documented original image compatibility runner used; recovered pages excluded. Best159B/7 register operand bytes. Genuine chrono nanosecond duration addition restores original quotient/remainder scheduling (plain integer form156B). Delaying counter write until after time addition preserves native ADD instead of LEA. Remaining native vtable RDX vs ours RAX and counter pointer RDX/valueECX vs oursRCX/valueEAX. Virtual/table views, operator() boundary, byte/bool return, virtual destructor and result-local variants did not improve. No source counterpart known. Typed callback table and32B inline storage inferred from deadline+30; non-original views labelled. Further flat probes stopped; a new callable implementation/type mechanism is needed.
