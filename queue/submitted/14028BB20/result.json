@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014028BB20",
+ "target": "sub_000000014028BB20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Callable::Get, Callable::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014028BB20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "dccc4eba216eae3f4eee61c72b3388436a8c8cf8bb40b41a4a11b89037a2d7e3",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-17 01:32:38",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
