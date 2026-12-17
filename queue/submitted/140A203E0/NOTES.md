@@ -1,0 +1,3 @@
+Compatibility: tested against the documented original image through the guarded runner; all 105 recovered pages remain excluded.
+
+EQUAL: 156 bytes. Performs derived library cleanup, releases any remaining module handle, erases the member trees, destroys three base-interface members, and resets the final base vtable. Canonical verified cleanup/tree signatures are retained, with root storage at the offsets this caller proves. Explicit member destructor calls reproduce the original ordering; manual vtable assignments allowed early root loads and differed in 22 bytes. Redundant method qualification is labelled and only disambiguates two Erase markers for the checker.
