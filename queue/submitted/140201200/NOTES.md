@@ -1,0 +1,1 @@
+Guarded original-image compatibility; recovered pages excluded. EQUAL 160 B. Short flag local and explicit retail assert preserve signed field register phase; int return declaration follows canonical caller prototypes. No helper or forcing constructs.
