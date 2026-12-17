@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 20:33:08",
+  "released": "2026-12-16 20:39:07",
+  "reason": "156 bytes / 20 differing: initial size RAX vs RCX, LEA/copy/test versus decrement/reload. Eight loop/helper/barrier probes; actual element destruction context missing.",
+  "compiles": 8,
+  "distance": 20,
+  "last_problem": "sub_000000014136BB50: 36 byte(s) differ, first at +0x11: ours 41 20 33 f6 48 8b d9 48 / original d9 33 f6 48 8b 49 20 48",
+  "best": true
+ }
+]
