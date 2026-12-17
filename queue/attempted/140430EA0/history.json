@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 09:10:03",
+  "released": "2026-12-17 09:17:26",
+  "reason": "207/native206; actual430A30 fifth formal unused (overwritten before read), LTCG map missing; kept ordinary source argument, owner review needed.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_0000000140430EA0: ours is 207 bytes, the original is 206",
+  "best": true
+ }
+]
