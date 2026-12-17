@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 19:03:06",
+  "released": "2026-12-16 19:07:03",
+  "reason": "155B45diff: invariant span-baseLEA before header vs original aftercounttest;5 BEdecoder/cursor/loop probes",
+  "compiles": 5,
+  "distance": 45,
+  "last_problem": "sub_00000001409EB530: ours is 156 bytes, the original is 155",
+  "best": true
+ }
+]
