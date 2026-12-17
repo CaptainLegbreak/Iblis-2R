@@ -1,0 +1,1 @@
+Generic Resize/Erase specialization, same matched family as250410. Observed324B data-element stride and canonical grower/element identities retained. Opaque element storage and reconstructed generic helpers labelled; actual placement value-initialization plus signed pointer differences preserve the native per-element memset and reciprocal size recomputation.
