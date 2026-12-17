@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 06:16:48",
+  "released": "2026-12-17 06:19:15",
+  "reason": "Four bounded variants; best165/native165 eleven epilogue scheduling bytes, MOVZX return versus RDI/RSI/RBP restore order. Operational prefix/strings/calls exact.",
+  "compiles": 4,
+  "distance": 11,
+  "last_problem": "sub_0000000140B2D9A0: 11 byte(s) differ, first at +0x8c: ours 48 8b 7c 24 50 40 0f b6 / original 40 0f b6 c6 48 8b 74 24",
+  "best": true
+ }
+]
