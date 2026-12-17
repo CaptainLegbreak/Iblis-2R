@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-17 10:50:00
+
+Compatibility: mandatory authenticated original-image runner; recovered pages excluded. Two sourcecompiles. BaselineknownF7constructor gate: canonical7EEF60 ignoresfirstformal butsourceexplicitnullptr setup shiftscall; adjacent8/C DWORDzeros merge. Completeverified7EEF60 copiedasprivate staticnoinline (all142B independentlyEQUAL atownVA), callerstillsetupsignoredfirstarg andfails sameoffset. Nofakeclobbermodel/normalizerannotationbypass, no furtherconstructorgrind. Private source/hashreceipt outsideGit: C:/Users/Esk/Documents/Codex/2026-11-06/are/work/iblis-F73FA0-private-helper.cpp and iblis-F73FA0-private-helper-receipt.json. Actualhelper/owner/global signaturespreserved. ToolbestNone due shiftedcallreloc, worksource retained. Rotate untilowner-LTCG contract/tool evidencechanges.
