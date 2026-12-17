@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 22:00:20",
+  "released": "2026-12-16 22:14:03",
+  "reason": "ActualCodex PARTYSCREEN005A5690 best284B32prefixdiff only: native eventAL storebeforeDEC vsoursR8B later. All switchblocks/sendtail/jumptable equal. Textclear/ctor/intbyte variants bounded; no volatile. Clearedtext sender specialization documentedinNOTES.",
+  "compiles": 6,
+  "distance": 32,
+  "last_problem": "sub_0000000140415D50: ours is 288 bytes, the original is 284",
+  "best": true
+ }
+]
