@@ -1,0 +1,3 @@
+Original-image compatibility: guarded runner/original88ea dump; missing/recovered ranges excluded.
+
+EQUAL246 B after two proven dropped FOG argument-address setups. StatList/Unit layouts copied canonical header; real constant-flag2 linked-list scan from D2MOO D2StatList.cpp00625760 and state54 predicate from D2States.cpp. Initial OR-chain unit-type test generated maskedtype shortcut; switch cases0/1/3 reproduces original sequential chain. Explicit constant54 inlining (labelled non-original) removes boolean-helper early SHR/AND normalization and reproduces direct state-bit memory TEST. Canonical global renamedg_aDataTables per registry. All asserts use D2_ASSERT, no hidden branch/padding changes.
