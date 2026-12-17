@@ -1,0 +1,1 @@
+Compatibility: documented original image via authenticated guarded runner; recovered pages excluded. Console c_font_spacing integer default0 formatted by actualBC5040, range0..10 and real help string. Temporary canonical40B String frees through actual allocator before returned setting publication. First corrected complete source165B equal plus3 unwind entries.
