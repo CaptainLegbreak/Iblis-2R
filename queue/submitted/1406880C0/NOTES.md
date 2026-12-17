@@ -1,0 +1,3 @@
+Compatibility provenance: guarded documented original dump, all105 recovered code pages excluded.
+
+153B EQUAL with a constructor comprising base initialization followed by a member small-buffer string constructor and scalar member initializers. Explicit flat stores hoisted the b5A8 flag ahead of the vtable; volatile view reached156B but was discarded. Nested true constructor lifetimes reproduce original scheduling naturally. The base function has established three-pointer signature and forwards the incoming two additional constructor parameters without setup. String has16-byte inline storage and tagged capacity0x800000000000000F. Adjacent byte flags naturally merge to original immediate word store. No volatile/steering used in final source.
