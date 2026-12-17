@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402C7300",
+ "target": "Array::sub_00000001402C7300",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Record::Record, Assign, Construct"
+ ],
+ "functions_verified": [
+  "0x00000001402C7300"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a5f99c8eee9b054b35afc57351d1c5b600dd881f4af3596e3c79bfb3884d7fb0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 10:28:34",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
