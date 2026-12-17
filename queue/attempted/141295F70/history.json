@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 06:48:39",
+  "released": "2026-12-17 06:51:31",
+  "reason": "protobuf ByteSize: body is right, but retail keeps the total/this in r8/r9 across 0x140A6CFB0 (LTCG IPRA); needs the 673-byte helper in-unit or the not-compared stub match.py lacks (see docs/notes/claude.md)",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "sub_0000000141295F70: ours is 177 bytes, the original is 174",
+  "best": true
+ }
+]
