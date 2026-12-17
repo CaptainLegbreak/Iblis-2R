@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 06:36:30",
+  "released": "2026-12-17 07:12:11",
+  "reason": "301/native302B after genuine Node return/common control joins; actual predecessor93B and rebalance456B freshly EQUAL. Existing-node return MOV+ADD vs combinedLEA/control offsets remain, not a one-byte diff. Iterator/const-key pair/byte accessor inert; no padding or fake uses.",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "sub_000000014134D510: ours is 301 bytes, the original is 302",
+  "best": true
+ }
+]
