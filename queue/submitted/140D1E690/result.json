@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D1E690",
+ "target": "sub_0000000140D1E690",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Hash_140D1E690, Message_140D1E690::~Message_140D1E690"
+ ],
+ "functions_verified": [
+  "0x0000000140D1E690"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8eb68108f1079325a2c64945712bb725056450dfde1d4333e964c06ddfc10ed8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 21:21:48",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
