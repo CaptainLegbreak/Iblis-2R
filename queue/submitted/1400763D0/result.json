@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400763D0",
+ "target": "sub_00000001400763D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MonsterFlags_1400763D0"
+ ],
+ "functions_verified": [
+  "0x00000001400763D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bb89cd6e6bfb911c014bdd4d54a01b3edfbdeb6911f183bcf67261076f791034",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 03:27:02",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
