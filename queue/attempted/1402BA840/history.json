@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 1762,
   "last_problem": "DATATBLS_LoadMonSeqTxt: ours is 3 bytes, the original is 765"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 13:04:22",
+  "released": "2026-12-17 13:07:17",
+  "reason": "Complete gameplay sequence table lifecycle/postprocess replaces empty starter;3compiles normalized749/765. Selected scalar/rowctor boundary inert. No callback padding. NOTES/fullsource preserved.",
+  "compiles": 3,
+  "distance": 1009,
+  "last_problem": "DATATBLS_LoadMonSeqTxt: ours is 756 bytes, the original is 765",
+  "best": true
  }
 ]
