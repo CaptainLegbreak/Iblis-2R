@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 12:03:52",
+  "released": "2026-12-17 12:09:26",
+  "reason": "Wind-down after3 compiles: best378/native385, current363. Actual D2MOO UMod callback source plus retail selected-id callback2; unsigned range and negative Mods guards tested. Native redundant selected revalidation and independent callback-index save remain source/compiler-boundary gaps. Preserved.",
+  "compiles": 3,
+  "distance": 1007,
+  "last_problem": "sub_00000001403DB810: ours is 363 bytes, the original is 385",
+  "best": true
+ }
+]
