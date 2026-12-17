@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:55:31",
+  "released": "2026-12-16 18:02:58",
+  "reason": "156/154B solely firstRCX setup before140710190, original drops unused unknownfirstarg; no tableentry. Emptytag hypothesis discarded, real prototype grounding needed.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001408AE8F0: ours is 156 bytes, the original is 154",
+  "best": true
+ }
+]
