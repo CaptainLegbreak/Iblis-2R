@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D641B0",
+ "target": "sub_0000000140D641B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MoveVector_140D641B0, MoveShared_140D641B0, MoveBound_140D641B0"
+ ],
+ "functions_verified": [
+  "0x0000000140D641B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bb53288987cd49c9ed634c6af885e93aa66c36e26108d8103bcd7881051213be",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 06:42:25",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
+ "history": []
+}
