@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 00:14:39
+
+12B element SBO3 copy ctor, count8/tag10/data0/inline18. Initial count0/tag800..003. Computes sourceend from unsigned count12 then signed pointerdifference/12; n unsigned>3 alloc(n*12,16), tag n&max. Trivial float3 Record gives MOVSD+DWORD native copy; explicit3float ctor260B, packed double/int ctor229 but integerMOV notMOVSD, true std::uninitialized_copy248. C++17 worsens virtual slot loaded/callR9 order. Labelled integer iterator displacement avoids unrelatedpointer subtraction and recovers native source-relative indexedcopy. Cached dest initialized inline beforeallocation fixes reloads. Current/localdest232.cpp exact232B but68 differing bytes: destR8 vsnativeR9; countbytesRDX vsnativeR8; sourceendLEA before signedMUL vsnativeafter. Allocation uses later RCX=RAX and vtableR9 vsnativeearlyRCX/RAXvtable. Fourargument inline rangehelper inert.8 compiles. No flags changed, no code bytes embedded.
