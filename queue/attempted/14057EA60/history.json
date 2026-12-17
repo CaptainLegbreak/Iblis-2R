@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 22:37:39",
+  "released": "2026-12-16 22:48:37",
+  "reason": "258 B; native zeroRBP hoisted atentry, ours zeroRSI perpath with dest/end swapped. Member/std move-construction/common zero/source capture all inert; nativecall+93 ours+96. Precise notes/source retained.",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "sub_000000014057EA60+0x97: sub_0000000140BB4BD0 is marked 0x140bb4bd0 but the original uses 0x154e534fb"
+ }
+]
