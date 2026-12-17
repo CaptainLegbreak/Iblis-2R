@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 00:33:24",
+  "released": "2026-12-17 00:36:39",
+  "reason": "256/266 normalized packet body; allpush frame58 vsnativeRBXhome+3push frame50 and first/flags RSI/RBP roles reversed.17/locals inert.",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_000000014035E450: ours is 270 bytes, the original is 266",
+  "best": true
+ }
+]
