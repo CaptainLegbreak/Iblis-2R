@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 08:05:42",
+  "released": "2026-12-17 08:11:53",
+  "reason": "Three probes,normalized270code region passes then unwind1entry vs3retail fails. PGO moves initializer/TLS but does not split deferredRBX chained pdata. Not fullEQUAL; no verifier edits. Exact-code source and private reviewpacket retained, root notified. See NOTES.",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (218 bytes)): sub_00000001406E7B90: 1 unwind entries on our side, 3 on the original",
+  "best": true
+ }
+]
