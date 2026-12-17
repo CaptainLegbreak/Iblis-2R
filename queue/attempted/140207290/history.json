@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 02:12:53",
+  "released": "2026-12-17 02:21:37",
+  "reason": "160/162B after meaningfulqualifiedparameter reread removescache; native4saved R14/RBP/RSI/RDI vsoursRBP/RSI/RDI/RBX. Plain170B; member/valueview same160. Observedstacktailargforwarding retained, needoriginaltemplatephase.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_0000000140207290: ours is 160 bytes, the original is 162",
+  "best": true
+ }
+]
