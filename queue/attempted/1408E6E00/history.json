@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 12:31:39",
+  "released": "2026-12-17 12:32:18",
+  "reason": "type-descriptor singleton (thread-safe static init with _Init_thread_header, two id-counter calls to sub_1408F4470, SSE stores into the static); the static's layout and store scheduling aren't reproducible from source here",
+  "compiles": 1,
+  "distance": 1267,
+  "last_problem": "sub_00000001408E6E00: ours is 3 bytes, the original is 270",
+  "best": true
+ }
+]
