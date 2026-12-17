@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414F1F50",
+ "target": "sub_00000001414F1F50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator_1414F1F50, String_140035890::String_140035890, Base_1414F1F50::Base_1414F1F50, Message_1414F1F50::Message_1414F1F50"
+ ],
+ "functions_verified": [
+  "0x00000001414F1F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5e110bfef46187abace3507bb0df8d131d179f8471d5369d0bf34cdb184e2e2e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 23:35:46",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
