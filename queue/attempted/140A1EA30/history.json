@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 18:10:47",
+  "released": "2026-12-16 18:21:15",
+  "reason": "Queue266B; closest265B differs bit-index narrowing and allocation lifetime: original R8 word index/common post-free RDI null test, ours MOVZX/byte mask and duplicated assignment/failure block. Grounded variants; 0.5 growth factor unverified; notes.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_0000000140A1EA30: ours is 265 bytes, the original is 266",
+  "best": true
+ }
+]

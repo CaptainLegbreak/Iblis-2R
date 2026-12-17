@@ -1,0 +1,10 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-16 18:21:15
+
+Original-image compatibility provenance: guarded runner authenticates documented original 95032 dump SHA256 88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; excludes 105 recovered pages/residual missing code. Pinned compiler and setup self-test EQUAL established before attempts.
+
+6 compiles. Recipient registration queue: header id selects a bit in recipient bitmap at+0x28; plain read then discarded _InterlockedOr64 sets it. Pointer vector at+8, signed capacity+0x10/count+0x14, error byte+0x19, allocator+0x28; initial capacity4096, float growth capacity + capacity*factor. 0.5f is a hypothesis (plausible1.5x growth), not yet independently image-verified because layout mismatches stop comparison at the constant relocation. Float instruction sequence itself matches.
+
+Main remaining source differences: original uses MOV ECX,R8D; SHR R8,6; AND ECX,63 for index/mask; a64-bit mutable index causes ours MOVZX ECX,R8B and AND CL,63 (one extra byte);32-bit index causes extra MOV EAX,R8D and shifts RAX instead of R8. Explicit split nWord/nBit, signed/unsigned index/bit/mask variants did not solve physical-register choice. Nonvolatile bitmap permits original TEST memory operand; volatile bitmap added a MOV and wrong shape. Positive absent-bit outer block gets the late false-return path. Explicit if capacity==0/else float gets original growth layout; ternary placed zero-capacity block after float.
+
+Allocation body original stores ppData once after both copy/free paths then tests RDI for null, with error return before append. Our direct source and inline GrowArray helper propagate nonnull through copy/free branch, duplicate ppData assignment into other branch and move failure block after append. Pointer-return helper also omits XOR AL,AL on error because RAX is known null. Void helper plus pThis->ppData read still folds similarly. Useful next pivot is actual container Reserve implementation / source lifetime, rather than repeated index arithmetic spellings. Sizes varied265/267/269 versus266; no exact result. GrowArray extraction is labelled non-original.
