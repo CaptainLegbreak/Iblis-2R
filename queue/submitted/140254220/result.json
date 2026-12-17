@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140254220",
+ "target": "sub_0000000140254220",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ShiftStats, Remove"
+ ],
+ "functions_verified": [
+  "0x0000000140254220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ff53e62736a71b0fb454e86da5efd1e0b8377f0f17fcc037625829169ee0fec2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:17:07",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
