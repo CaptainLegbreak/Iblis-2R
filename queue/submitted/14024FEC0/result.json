@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014024FEC0",
+ "target": "sub_000000014024FEC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Erase_14024BE10, Resize"
+ ],
+ "functions_verified": [
+  "0x000000014024FEC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "714642204734e5f926a39952a6a8711168bb5f43faba0cb169661d2d48a5a921",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 03:48:49",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
