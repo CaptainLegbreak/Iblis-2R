@@ -1,0 +1,2 @@
+Original-image compatibility: authenticated original88ea guarded runner; recovered and absent image ranges excluded. Reviewed full brief and canonical callees.
+Two grounded source shapes: early failure return249 B; positive pending-mode scope with final false return exactly255 B and three unwind entries. Reader acquire/release and writer semaphore helpers retain actual Windows API behavior. No non-original scheduling qualifiers needed. Both existing owned locks release before replacement fields are assigned.
