@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014113D630",
+ "target": "sub_000000014113D630",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Destroy, Storage::Storage, Storage::~Storage, Tail::Tail, Tail::~Tail, Capture::~Capture, Callable::Callable"
+ ],
+ "functions_verified": [
+  "0x000000014113D630"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b36e096291d720f663a777c6be816c2548ba7e559acfb29ff76ef622ca294030",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-17 11:57:52",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}

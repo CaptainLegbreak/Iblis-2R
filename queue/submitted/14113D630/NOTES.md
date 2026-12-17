@@ -1,0 +1,4 @@
+# Matching notes
+Compatibility: authenticated documented original image; recovered pages excluded by guarded runner.
+
+170 B EQUAL. Physical source capture extent64 follows owner0, tagged storage8..37 and code38; output allocation72/alignment16 puts owner8, storage10..3F, code40. Move helper threshold40 proves inline payload bound; last8 B in48 B storage region explicitly unknown and untouched. Initial explicit capture-pointer cleanup191; nested Tail move/destruction189; C++17 alone192. Genuine nontrivial Capture BY VALUE (indirect Win64 RDX) with automatic destructor restores original three pushes, unused RBX home and all constructor/cleanup scheduling,171 B. C++17 virtual receiver-before-arguments evaluation then chooses native allocator slot RAX rather than R9, removes sole extra call byte and EQUAL170. Canonical Payload_14113D830(void*,constvoid*) identity reconciled. No qualifiers/barriers, padded frame, invented capacity or helper clobber body.
