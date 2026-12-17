@@ -6,6 +6,8 @@
 Reads refs/d2r93847/<VA>.cpp (brief.py says when there is one) and writes work/<VA>/port93847_draft.cpp:
   - every address marker naming a 93847 function paired with one of this build's, or a function or global whose
     address same-code pairs map (build/d2r93847.json "addresses"), gets this build's address;
+  - a callee 93847 verified but that has no pair here is listed as INLINE?: LTCG may have inlined it, and its
+    93847 body is in refs/d2r93847/inline/;
   - a marker with no pair here (a callee nobody paired yet, or a global: data moved between the builds) becomes
     `0xUNPAIRED_<93847 address>`, which match.py --dry refuses until you put this build's address there (the brief's
     References and Call graph list them);
@@ -28,6 +30,7 @@ pairs = json.load(open(os.path.join(ROOT, 'build', 'd2r93847.json')))['pairs']
 db = json.load(open(os.path.join(ROOT, 'build', 'd2r93847.json')))
 here = dict(db.get('addresses', {}))
 here.update({r['va93847']: r['va'] for r in pairs})
+
 mine = next(r for r in pairs if r['va'] == vk)
 text = open(src_p, errors='replace').read()
 
@@ -78,8 +81,12 @@ if re.search(r'D2DetailedAssertSite|D2_Report\w+\(', body):
                 'build calls FOG_DisplayHalt instead (D2_ASSERT).')
 head = ['// Ported from D2R 93847 %s by tools/port93847.py (pair: %s, %s). The 93847 comments below are kept.'
         % (mine['va93847'], mine['method'], mine['confidence'])]
+bodies = db.get('inline_bodies', {})
 if unpaired:
     head.append('// UNPAIRED markers (put this build\'s address there): ' + ', '.join(sorted(set(unpaired))))
+    for u in sorted(set(unpaired) & set(bodies)):
+        head.append('// INLINE? %s has no pair here, and 93847 verified it: %s. If the original has no call where this one '
+                    'is called, LTCG inlined it: define it `inline` (no marker) with that body.' % (u, bodies[u]))
 head += ['// WARNING: ' + w for w in warn]
 d = os.path.join(ROOT, 'work', short(vk))
 os.makedirs(d, exist_ok=True)

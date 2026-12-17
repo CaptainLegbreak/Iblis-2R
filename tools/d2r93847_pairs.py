@@ -21,7 +21,10 @@ Methods (each a pair only when it is the clear best on both sides; x64 size rati
                   callers, so it is kept only when the callees agree)
   anchored order  between two paired calls inside a pair, equally many unpaired calls pair up in order (medium)
   constants       rare immediates (in at most 8 functions per build) whose weight points at one function (medium)
-Measured by hiding half of the same-code pairs: anchored order 97% right, shared callees and constants 100%.
+  caller vote     a 93847 function called by three or more paired functions pairs with the function their 3.4 sides
+                  call in at least 70% of them (medium)
+Measured by hiding half of the same-code pairs: anchored order 97% right, shared callees and constants 100%; caller
+vote 90% (28 of 31) on a fifth of all pairs hidden.
 Asserts compile differently in the two builds (93847 calls a per-site lambda, retail calls FOG_DisplayHalt), so the
 assert machinery is left out of every comparison. The json holds addresses, names, paths and notes; no bytes.
 """
@@ -218,6 +221,29 @@ for _ in range(12):
     if not g:
         break
 
+# caller vote: a 93847 function called from three or more paired functions pairs with the unpaired function that
+# the 3.4 sides call in at least 70% of those pairs, twice as often as any other (held out: 28 of 31 right)
+for _ in range(10):
+    callers = collections.defaultdict(list)
+    for b, a in pair.items():
+        for c in set(A[a]['calls']):
+            callers[c].append(b)
+    found = {}
+    for c, bs in callers.items():
+        if c in rpair or len(bs) < 3 or c not in A:
+            continue
+        sc = collections.Counter(t for b in bs for t in set(B[b]['calls']) if t not in pair)
+        if not sc:
+            continue
+        best = sc.most_common(2)
+        t, k = best[0]
+        if k >= 3 and k >= 0.7 * len(bs) and (len(best) == 1 or k >= 2 * best[1][1]) \
+                and 0.4 <= B[t]['size'] / max(A[c]['size'], 1) <= 2.5:
+            found.setdefault(t, []).append(c)
+    g = sum(1 for t, cs in found.items() if len(cs) == 1 and add(t, cs[0], 'caller vote', 0.4, 2.5))
+    if not g:
+        break
+
 # addresses: in a same-code pair both builds have the same instructions, so every call target and rip-relative
 # reference lines up; a 93847 address that always lands on the same address here is mapped (globals and callees)
 def targets(img, va, size):
@@ -311,11 +337,27 @@ for b, a in sorted(pair.items()):
         q = irc[va]
         rec['codex'] = dict(va=q['codex'], name=q.get('codex_name', ''), file=q.get('codex_file', ''), method=q['method'])
     records.append(rec)
+# helpers a ported source calls that have no function here (LTCG inlined them, or they are not paired yet) but that
+# 93847 verified: their source, so a port can define them inline
+inline_dir = os.path.join(refs, 'inline')
+os.makedirs(inline_dir)
+inline = {}
+known_here = set(addr_map) | {va_key(a) for a in rpair}
+for rec in records:
+    if not rec.get('source93847'):
+        continue
+    for h in re.findall(r'//\s*0x([0-9A-Fa-f]{9,16})\b', open(os.path.join(ROOT, rec['source93847'])).read()):
+        v = va_key(h)
+        if v not in known_here and v in verified and v not in inline:
+            shutil.copy(verified[v], os.path.join(inline_dir, short(v) + '.cpp'))
+            inline[v] = 'refs/d2r93847/inline/%s.cpp' % short(v)
+print('93847 bodies of unpaired helpers that ported sources call: %d (refs/d2r93847/inline/)' % len(inline))
 json.dump(dict(note='Functions of this build paired with D2R build 93847 (patch 3.3, Iblis-Resurrected), and what that '
                     'project knew about each: name, source file, notes, its Iblis-Codex pair, and its verified source '
                     '(refs/d2r93847/, for functions still open here). Made by tools/d2r93847_pairs.py; confidence: '
                     'exact (same code), high (callee order, shared callees), medium (string, anchored order, constants).',
                addresses=addr_map,
+               inline_bodies=inline,
                image93847_sha256=SHA93847, resurrected_commit=os.popen('git -C "%s" rev-parse --short HEAD' % IR).read().strip(),
                pairs=records), open(os.path.join(ROOT, 'build', 'd2r93847.json'), 'w'), indent=0)
 c = collections.Counter(r['method'] for r in records)

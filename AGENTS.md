@@ -93,15 +93,19 @@ LTCG inlined from other functions whose bodies nobody had matched yet. So the qu
 Build 93847 (patch 3.3) was reconstructed in an earlier project. Everything useful from it is in this repository,
 so never go looking for that project: it is not public and you don't need it.
 
-- `build/d2r93847.json` pairs 6,193 of this build's functions with their 93847 versions, with what was known there:
+- `build/d2r93847.json` pairs 6,289 of this build's functions with their 93847 versions, with what was known there:
   name, source file, notes, its Iblis-Codex pair. Confidence: **exact** (the same code once addresses are masked),
-  **high** (the call graph pins it), **medium** (strings, constants or call order: a hint). Exact and high names and
+  **high** (the call graph pins it), **medium** (strings, constants, call order or caller vote: a hint). Its
+  `addresses` map 9,266 93847 function and global addresses to this build's. Exact and high names and
   files are already in `names.csv` (evidence `d2r93847-<method>`); the brief shows every pair.
 - `refs/d2r93847/<VA>.cpp` is 93847's verified source of a function still open here. `python tools/port93847.py
   <VA>` writes `work/<VA>/port93847_draft.cpp`: addresses moved to this build, `#line` removed (D2Assert.h here
   makes `D2_ASSERT` retail), and `0xUNPAIRED_<address>` where a callee or global has no pair yet (find it in the
   brief's References). For an **exact** pair the draft should match as soon as every marker is this build's: try it
   before anything else. Rename callees to this build's names where match.py reports INCONSISTENT.
+- A callee the draft lists as `INLINE?` has no function here but was verified in 93847: LTCG most likely inlined it.
+  Its 93847 body is in `refs/d2r93847/inline/<93847 VA>.cpp`; where the original has no call for it, define it
+  `inline` in your unit with that body (asserts become retail through D2Assert.h).
 - 93847 was built without LTCG and with file/line asserts, so a non-exact pair's source shows what the function
   does, not how this build's bytes are laid out.
 

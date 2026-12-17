@@ -9217,7 +9217,119 @@
 "0x00000001407FCF10": "0x0000000140620CE0",
 "0x000000014081F800": "0x0000000140638C10",
 "0x00000001407FD420": "0x0000000140620F50",
-"0x00000001407FCF90": "0x00000001406210E0"
+"0x00000001407FCF90": "0x00000001406210E0",
+"0x000000014007BA60": "0x0000000140069470",
+"0x0000000141226740": "0x0000000140BC5240",
+"0x00000001400976E0": "0x000000014006CAE0",
+"0x00000001401FDC20": "0x00000001401ABE90",
+"0x0000000140A00EC0": "0x00000001407C3200",
+"0x0000000140A07670": "0x00000001407CC450",
+"0x00000001401FDA20": "0x00000001401ABF70",
+"0x000000014030B5F0": "0x000000014024C0F0",
+"0x0000000140A121F0": "0x00000001407D3200",
+"0x0000000140518720": "0x0000000140366FF0",
+"0x0000000140518D00": "0x000000014036B620",
+"0x000000014038DFB0": "0x000000014029DA80",
+"0x0000000140685750": "0x0000000140544FD0",
+"0x0000000140ED77A0": "0x00000001408DD2D0",
+"0x00000001400EDC40": "0x000000014014C620",
+"0x0000000140144640": "0x00000001400D4F90",
+"0x000000014082BD80": "0x000000014064A880",
+"0x00000001406D9110": "0x000000014058C790",
+"0x000000014096ADB0": "0x000000014057C680",
+"0x0000000140FCC060": "0x0000000140985FF0",
+"0x00000001406DC1F0": "0x000000014058C040",
+"0x00000001410EA700": "0x0000000140A204E0",
+"0x000000014122B920": "0x0000000140BC66E0",
+"0x000000014122B050": "0x0000000140BC7200",
+"0x00000001411DF800": "0x0000000140B81300",
+"0x00000001413BBB90": "0x0000000140152CC0",
+"0x00000001413DA4D0": "0x00000001411765B0",
+"0x00000001400EBEE0": "0x00000001400BD230",
+"0x00000001402F5940": "0x000000014006CD90",
+"0x0000000141234210": "0x0000000140BCCFF0",
+"0x0000000140108990": "0x0000000140140F20",
+"0x000000014030AA00": "0x000000014024BD10",
+"0x00000001403B2570": "0x00000001402DFEC0",
+"0x00000001407E65A0": "0x00000001406156B0",
+"0x00000001406AA070": "0x00000001405306E0",
+"0x0000000141231110": "0x0000000140BC9980",
+"0x000000014067E9C0": "0x0000000140538240",
+"0x000000014076B300": "0x0000000140559CD0",
+"0x0000000140C45370": "0x0000000140F15F70",
+"0x00000001401DB730": "0x00000001401AE050",
+"0x00000001403886D0": "0x0000000140285100",
+"0x000000014033A1F0": "0x0000000140293F90",
+"0x0000000140375FA0": "0x000000014026DAD0",
+"0x00000001400975B0": "0x000000014006CB50",
+"0x000000014047C110": "0x000000014035FA10",
+"0x0000000140662610": "0x000000014051A070",
+"0x0000000140387690": "0x0000000140286B70",
+"0x0000000140B85F30": "0x0000000140FD3C00",
+"0x0000000140348510": "0x0000000140284320"
+},
+"inline_bodies": {
+"0x000000014049B8A0": "refs/d2r93847/inline/14049B8A0.cpp",
+"0x00000001409FFE50": "refs/d2r93847/inline/1409FFE50.cpp",
+"0x000000014008B2D0": "refs/d2r93847/inline/14008B2D0.cpp",
+"0x000000014013ABC0": "refs/d2r93847/inline/14013ABC0.cpp",
+"0x00000001401E6560": "refs/d2r93847/inline/1401E6560.cpp",
+"0x0000000140388A70": "refs/d2r93847/inline/140388A70.cpp",
+"0x000000014034A0E0": "refs/d2r93847/inline/14034A0E0.cpp",
+"0x000000014034B870": "refs/d2r93847/inline/14034B870.cpp",
+"0x00000001402D9730": "refs/d2r93847/inline/1402D9730.cpp",
+"0x000000014036A6F0": "refs/d2r93847/inline/14036A6F0.cpp",
+"0x000000014034B9D0": "refs/d2r93847/inline/14034B9D0.cpp",
+"0x0000000140349860": "refs/d2r93847/inline/140349860.cpp",
+"0x0000000140075FF0": "refs/d2r93847/inline/140075FF0.cpp",
+"0x0000000140313EF0": "refs/d2r93847/inline/140313EF0.cpp",
+"0x000000014033E080": "refs/d2r93847/inline/14033E080.cpp",
+"0x0000000140325930": "refs/d2r93847/inline/140325930.cpp",
+"0x0000000140325C00": "refs/d2r93847/inline/140325C00.cpp",
+"0x0000000140325C50": "refs/d2r93847/inline/140325C50.cpp",
+"0x000000014034A330": "refs/d2r93847/inline/14034A330.cpp",
+"0x0000000140325990": "refs/d2r93847/inline/140325990.cpp",
+"0x000000014048FDE0": "refs/d2r93847/inline/14048FDE0.cpp",
+"0x0000000140518220": "refs/d2r93847/inline/140518220.cpp",
+"0x00000001402EFDE0": "refs/d2r93847/inline/1402EFDE0.cpp",
+"0x000000014034AB60": "refs/d2r93847/inline/14034AB60.cpp",
+"0x000000014034A040": "refs/d2r93847/inline/14034A040.cpp",
+"0x000000014054F160": "refs/d2r93847/inline/14054F160.cpp",
+"0x0000000140341A20": "refs/d2r93847/inline/140341A20.cpp",
+"0x0000000140341A30": "refs/d2r93847/inline/140341A30.cpp",
+"0x000000014054F030": "refs/d2r93847/inline/14054F030.cpp",
+"0x000000014033DCD0": "refs/d2r93847/inline/14033DCD0.cpp",
+"0x000000014033D900": "refs/d2r93847/inline/14033D900.cpp",
+"0x0000000140490300": "refs/d2r93847/inline/140490300.cpp",
+"0x0000000140166040": "refs/d2r93847/inline/140166040.cpp",
+"0x000000014034A1E0": "refs/d2r93847/inline/14034A1E0.cpp",
+"0x000000014044B930": "refs/d2r93847/inline/14044B930.cpp",
+"0x00000001403BB260": "refs/d2r93847/inline/1403BB260.cpp",
+"0x00000001403BB080": "refs/d2r93847/inline/1403BB080.cpp",
+"0x0000000140436FE0": "refs/d2r93847/inline/140436FE0.cpp",
+"0x00000001405181C0": "refs/d2r93847/inline/1405181C0.cpp",
+"0x000000014043FBF0": "refs/d2r93847/inline/14043FBF0.cpp",
+"0x00000001405A2F80": "refs/d2r93847/inline/1405A2F80.cpp",
+"0x00000001402EFC10": "refs/d2r93847/inline/1402EFC10.cpp",
+"0x000000014048E480": "refs/d2r93847/inline/14048E480.cpp",
+"0x0000000140506ED0": "refs/d2r93847/inline/140506ED0.cpp",
+"0x00000001405A6500": "refs/d2r93847/inline/1405A6500.cpp",
+"0x0000000140491960": "refs/d2r93847/inline/140491960.cpp",
+"0x0000000140518620": "refs/d2r93847/inline/140518620.cpp",
+"0x000000014048FE20": "refs/d2r93847/inline/14048FE20.cpp",
+"0x000000014034E790": "refs/d2r93847/inline/14034E790.cpp",
+"0x000000014034BA40": "refs/d2r93847/inline/14034BA40.cpp",
+"0x0000000140362F90": "refs/d2r93847/inline/140362F90.cpp",
+"0x00000001402F0750": "refs/d2r93847/inline/1402F0750.cpp",
+"0x0000000140341870": "refs/d2r93847/inline/140341870.cpp",
+"0x00000001403354C0": "refs/d2r93847/inline/1403354C0.cpp",
+"0x000000014034AE80": "refs/d2r93847/inline/14034AE80.cpp",
+"0x000000014033EC20": "refs/d2r93847/inline/14033EC20.cpp",
+"0x000000014034DB10": "refs/d2r93847/inline/14034DB10.cpp",
+"0x00000001412277A0": "refs/d2r93847/inline/1412277A0.cpp",
+"0x00000001412A5A20": "refs/d2r93847/inline/1412A5A20.cpp",
+"0x00000001412A5D30": "refs/d2r93847/inline/1412A5D30.cpp",
+"0x0000000140A21BE0": "refs/d2r93847/inline/140A21BE0.cpp"
 },
 "image93847_sha256": "63bb8e773f617f1432ebc7a24abea1fd61a4f5453bbb0ab82e0d38729ea602f4",
 "resurrected_commit": "982f0d67",
@@ -9516,6 +9628,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x000000014005CCC0",
+"va93847": "0x0000000140076320",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x000000014005CDA0",
 "va93847": "0x0000000140076190",
 "method": "same code",
@@ -9702,6 +9820,12 @@
 "confidence": "medium"
 },
 {
+"va": "0x0000000140069470",
+"va93847": "0x000000014007BA60",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140069D50",
 "va93847": "0x00000001400BF810",
 "method": "same code",
@@ -9754,6 +9878,53 @@
 "verified93847": true
 },
 {
+"va": "0x000000014006CAE0",
+"va93847": "0x00000001400976E0",
+"method": "caller vote",
+"confidence": "medium",
+"verified93847": true,
+"name": "DATATBLS_GetMonStatsTxtRecord",
+"name_source": "d2moo",
+"name_evidence": "verified",
+"module": "D2Client",
+"file": "Source/D2Client/Unit/CUnit.cpp",
+"note": "monstats lookup (written 0x5702068)",
+"codex": {
+"va": "0x00451F80",
+"name": "DATATBLS_GetMonStatsTxtRecord",
+"file": "Source/D2Client/GAME/Game.cpp",
+"method": "name"
+}
+},
+{
+"va": "0x000000014006CB50",
+"va93847": "0x00000001400975B0",
+"method": "caller vote",
+"confidence": "medium",
+"verified93847": true,
+"name": "DATATBLS_GetMonStats2TxtRecord",
+"name_source": "inferred",
+"name_evidence": "verified",
+"module": "D2Client",
+"file": "Source/D2Client/Unit/CUnit.cpp"
+},
+{
+"va": "0x000000014006CD90",
+"va93847": "0x00000001402F5940",
+"method": "caller vote",
+"confidence": "medium",
+"verified93847": true,
+"name": "STATLIST_GetStatListFromUnitAndState",
+"name_source": "d2moo",
+"name_evidence": "codex-name",
+"codex": {
+"va": "0x006256B0",
+"name": "STATLIST_GetStatListFromUnitAndState",
+"file": "Source/D2Common/Stats/StatsEx.cpp",
+"method": "name"
+}
+},
+{
 "va": "0x00000001400765A0",
 "va93847": "0x000000014009A1B0",
 "method": "constants",
@@ -9788,6 +9959,14 @@
 "va93847": "0x00000001419DFA00",
 "method": "anchored order",
 "confidence": "medium"
+},
+{
+"va": "0x0000000140078600",
+"va93847": "0x0000000140088850",
+"method": "caller vote",
+"confidence": "medium",
+"module": "D2Client",
+"file": "Source/D2Client/Game/Game.cpp"
 },
 {
 "va": "0x000000014007C010",
@@ -10372,6 +10551,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x00000001400BD230",
+"va93847": "0x00000001400EBEE0",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x00000001400BDE10",
 "va93847": "0x00000001401C8050",
 "method": "shared callees",
@@ -10447,6 +10632,12 @@
 "va93847": "0x0000000140D7AC40",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x00000001400D4F90",
+"va93847": "0x0000000140144640",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x00000001400D54B0",
@@ -10870,6 +11061,20 @@
 "file": "Source/D2Client/Unit/UnitSnd.cpp"
 },
 {
+"va": "0x0000000140140F20",
+"va93847": "0x0000000140108990",
+"method": "caller vote",
+"confidence": "medium",
+"module": "D2Client",
+"file": "Source/D2Client/Unit/UnitSnd.cpp",
+"codex": {
+"va": "0x004CA410",
+"name": "UNITSND_GetMonSoundsRecord",
+"file": "Source/D2Client/UNIT/UnitSnd.cpp",
+"method": "shared callees"
+}
+},
+{
 "va": "0x00000001401411C0",
 "va93847": "0x0000000140108560",
 "method": "constants",
@@ -10931,6 +11136,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x000000014014C620",
+"va93847": "0x00000001400EDC40",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x000000014014D2D0",
 "va93847": "0x00000001400F0740",
 "method": "string",
@@ -10972,6 +11183,12 @@
 }
 },
 {
+"va": "0x0000000140152CC0",
+"va93847": "0x00000001413BBB90",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140156B60",
 "va93847": "0x0000000140119F00",
 "method": "same code",
@@ -11001,6 +11218,12 @@
 "va": "0x0000000140159890",
 "va93847": "0x0000000140122070",
 "method": "string",
+"confidence": "medium"
+},
+{
+"va": "0x000000014015A330",
+"va93847": "0x000000014011EC30",
+"method": "caller vote",
 "confidence": "medium"
 },
 {
@@ -11419,6 +11642,19 @@
 "file": "Source/D2Client/Unit/MonUnique.cpp"
 },
 {
+"va": "0x00000001401ABE90",
+"va93847": "0x00000001401FDC20",
+"method": "caller vote",
+"confidence": "medium",
+"verified93847": true
+},
+{
+"va": "0x00000001401ABF70",
+"va93847": "0x00000001401FDA20",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x00000001401ACAB0",
 "va93847": "0x00000001401FE590",
 "method": "string",
@@ -11440,6 +11676,12 @@
 "va": "0x00000001401ADFB0",
 "va93847": "0x0000000140672360",
 "method": "anchored order",
+"confidence": "medium"
+},
+{
+"va": "0x00000001401AE050",
+"va93847": "0x00000001401DB730",
+"method": "caller vote",
 "confidence": "medium"
 },
 {
@@ -12262,7 +12504,6 @@
 "va93847": "0x000000014028D130",
 "method": "same code",
 "confidence": "exact",
-"source93847": "refs/d2r93847/140206470.cpp",
 "verified93847": true,
 "module": "D2Client",
 "file": "Source/D2Client/UI/SkillDesc.cpp"
@@ -12729,6 +12970,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x000000014023A3B0",
+"va93847": "0x00000001402ECC10",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x000000014023A430",
 "va93847": "0x00000001402EBDF0",
 "method": "anchored order",
@@ -12885,9 +13132,21 @@
 "note": "called by Catch_All@c0de5295910"
 },
 {
+"va": "0x000000014024BD10",
+"va93847": "0x000000014030AA00",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x000000014024BEB0",
 "va93847": "0x000000014030B7A0",
 "method": "anchored order",
+"confidence": "medium"
+},
+{
+"va": "0x000000014024C0F0",
+"va93847": "0x000000014030B5F0",
+"method": "caller vote",
 "confidence": "medium"
 },
 {
@@ -13045,6 +13304,18 @@
 "file": "Source/D2Common/Stats/StatsEx.cpp",
 "method": "name"
 }
+},
+{
+"va": "0x0000000140254410",
+"va93847": "0x00000001402F7D10",
+"method": "caller vote",
+"confidence": "medium",
+"verified93847": true,
+"name": "STATLIST_SetUnitStat",
+"name_source": "d2moo",
+"name_evidence": "codex-name",
+"module": "D2Common",
+"file": "Source/D2Common/Stats/Stats.cpp"
 },
 {
 "va": "0x0000000140256520",
@@ -13535,6 +13806,14 @@
 "file": "Source/D2Common/Path/Path.cpp"
 },
 {
+"va": "0x000000014026DAD0",
+"va93847": "0x0000000140375FA0",
+"method": "caller vote",
+"confidence": "medium",
+"module": "D2Common",
+"file": "Source/D2Common/Items/Items.cpp"
+},
+{
 "va": "0x000000014026DB40",
 "va93847": "0x00000001403763E0",
 "method": "same code",
@@ -13798,6 +14077,14 @@
 "name_evidence": "verified"
 },
 {
+"va": "0x00000001402826C0",
+"va93847": "0x000000014034B000",
+"method": "caller vote",
+"confidence": "medium",
+"module": "D2Common",
+"file": "Source/D2Common/Units/Units.cpp"
+},
+{
 "va": "0x0000000140282CA0",
 "va93847": "0x0000000140351720",
 "method": "same code",
@@ -13826,12 +14113,44 @@
 }
 },
 {
+"va": "0x0000000140284320",
+"va93847": "0x0000000140348510",
+"method": "caller vote",
+"confidence": "medium",
+"note": "not no-equip `0x4000`); neither is two-handed (record `+0x12b`); the class passes `0x348510` (Barbarian 4 or",
+"codex": {
+"va": "0x006235A0",
+"name": "UNITS_CanDualWield",
+"file": "Source/D2Common/UNITS/Units.cpp",
+"method": "callee order"
+}
+},
+{
 "va": "0x0000000140284A50",
 "va93847": "0x000000014038B210",
 "method": "same code",
 "confidence": "exact",
 "module": "D2Common",
 "file": "Source/D2Common/Inventory/Inventory.cpp"
+},
+{
+"va": "0x0000000140285100",
+"va93847": "0x00000001403886D0",
+"method": "caller vote",
+"confidence": "medium",
+"source93847": "refs/d2r93847/140285100.cpp",
+"verified93847": true,
+"name": "INVENTORY_GetItemFromBodyLoc",
+"name_source": "d2moo",
+"name_evidence": "codex-name",
+"module": "D2Common",
+"file": "Source/D2Common/Inventory/Inventory.cpp",
+"codex": {
+"va": "0x0063BDE0",
+"name": "INVENTORY_GetItemFromBodyLoc",
+"file": "Source/D2Common/INVENTORY/Inventory.cpp",
+"method": "name"
+}
 },
 {
 "va": "0x00000001402858E0",
@@ -13862,6 +14181,25 @@
 "va93847": "0x000000014038DE40",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x0000000140286B70",
+"va93847": "0x0000000140387690",
+"method": "caller vote",
+"confidence": "medium",
+"verified93847": true,
+"name": "INVENTORY_GetLeftHandWeapon",
+"name_source": "inferred",
+"name_evidence": "verified",
+"module": "D2Common",
+"file": "Source/D2Common/Inventory/Inventory.cpp",
+"note": "**Main weapon** (`0x387690`): the arm weapon whose id equals the inventory's weapon guid (`+0x38`), left arm checked",
+"codex": {
+"va": "0x0063BEF0",
+"name": "INVENTORY_GetLeftHandWeapon",
+"file": "Source/D2Common/INVENTORY/Inventory.cpp",
+"method": "callee order"
+}
 },
 {
 "va": "0x000000014028B840",
@@ -13907,6 +14245,14 @@
 "va93847": "0x0000000140337DA0",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x0000000140293F90",
+"va93847": "0x000000014033A1F0",
+"method": "caller vote",
+"confidence": "medium",
+"module": "D2Common",
+"file": "Source/D2Common/Skills/Skills.cpp"
 },
 {
 "va": "0x0000000140294980",
@@ -14011,6 +14357,23 @@
 "confidence": "exact"
 },
 {
+"va": "0x000000014029DA80",
+"va93847": "0x000000014038DFB0",
+"method": "caller vote",
+"confidence": "medium",
+"verified93847": true,
+"name": "COLLISION_GetRoomBySubTileCoordinates",
+"name_source": "inferred",
+"name_evidence": "verified",
+"note": "(room, x, y) -> room | room holding x/y near the given one",
+"codex": {
+"va": "0x00463740",
+"name": "COLLISION_GetRoomBySubTileCoordinates",
+"file": "Source/D2Client/UNIT/CUnit.cpp",
+"method": "callee order"
+}
+},
+{
 "va": "0x000000014029DB70",
 "va93847": "0x0000000140330610",
 "method": "string",
@@ -14042,6 +14405,12 @@
 "file": "Source/D2Common/DATATBLS/LvlTbls.cpp",
 "method": "string"
 }
+},
+{
+"va": "0x00000001402A06A0",
+"va93847": "0x000000014032C200",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x00000001402A07E0",
@@ -14276,6 +14645,13 @@
 "va93847": "0x000000014034EEE0",
 "method": "anchored order",
 "confidence": "medium"
+},
+{
+"va": "0x00000001402ABEC0",
+"va93847": "0x0000000140364C70",
+"method": "caller vote",
+"confidence": "medium",
+"note": "- Pattern dispatcher `0x364c70`: 0 one word, 1/3/5 the plus (`0x366d40`), 2/4 the box (`0x366050`); any other"
 },
 {
 "va": "0x00000001402ABF60",
@@ -14562,6 +14938,14 @@
 "verified93847": true
 },
 {
+"va": "0x00000001402C1610",
+"va93847": "0x00000001403B5160",
+"method": "caller vote",
+"confidence": "medium",
+"verified93847": true,
+"note": "(dataFlag, unit, calc, skillId, level) -> i32 | evaluate a skill formula"
+},
+{
 "va": "0x00000001402C1AA0",
 "va93847": "0x00000001403B4760",
 "method": "same code",
@@ -14727,6 +15111,13 @@
 "confidence": "medium"
 },
 {
+"va": "0x00000001402CADB0",
+"va93847": "0x0000000140324FC0",
+"method": "caller vote",
+"confidence": "medium",
+"note": "unit distance with sizes"
+},
+{
 "va": "0x00000001402CBEB0",
 "va93847": "0x00000001403B0CA0",
 "method": "shared callees",
@@ -14827,6 +15218,14 @@
 "va93847": "0x000000014052E200",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x00000001402DFEC0",
+"va93847": "0x00000001403B2570",
+"method": "caller vote",
+"confidence": "medium",
+"module": "D2Common",
+"file": "Source/D2Common/Units/UnitFinds.cpp"
 },
 {
 "va": "0x00000001402E0C30",
@@ -15382,6 +15781,14 @@
 "confidence": "medium"
 },
 {
+"va": "0x000000014033EE50",
+"va93847": "0x00000001404F8B50",
+"method": "caller vote",
+"confidence": "medium",
+"module": "D2Game",
+"file": "Source/D2Game/Player/PlrMsg.cpp"
+},
+{
 "va": "0x000000014033EF50",
 "va93847": "0x00000001404AD100",
 "method": "same code",
@@ -15450,11 +15857,18 @@
 "file": "Source/D2Game/Player/PlrMsg.cpp"
 },
 {
+"va": "0x000000014035FA10",
+"va93847": "0x000000014047C110",
+"method": "caller vote",
+"confidence": "medium",
+"module": "D2Game",
+"file": "Source/D2Game/Game/SCmd.cpp"
+},
+{
 "va": "0x0000000140362C30",
 "va93847": "0x0000000140501BC0",
 "method": "same code",
 "confidence": "exact",
-"source93847": "refs/d2r93847/140362C30.cpp",
 "verified93847": true
 },
 {
@@ -15473,6 +15887,15 @@
 "module": "D2Game",
 "file": "Source/D2Game/Quests/Quests.cpp",
 "note": "**Quest timers** (`0x518680` makes one, the quest update `0x516e40` runs them every 20 frames; medium): they count"
+},
+{
+"va": "0x0000000140366FF0",
+"va93847": "0x0000000140518720",
+"method": "caller vote",
+"confidence": "medium",
+"module": "D2Game",
+"file": "Source/D2Game/Quests/Quests.cpp",
+"note": "flags `0x518620`, log update `0x5178b0`, refresh NPC speech icons `0x518d00`, delete a quest item `0x518720`,"
 },
 {
 "va": "0x0000000140367AF0",
@@ -15535,6 +15958,21 @@
 "confidence": "medium",
 "module": "D2Game",
 "file": "Source/D2Game/Quests/Quests.cpp"
+},
+{
+"va": "0x000000014036B620",
+"va93847": "0x0000000140518D00",
+"method": "caller vote",
+"confidence": "medium",
+"module": "D2Game",
+"file": "Source/D2Game/Quests/Quests.cpp",
+"note": "flags `0x518620`, log update `0x5178b0`, refresh NPC speech icons `0x518d00`, delete a quest item `0x518720`,",
+"codex": {
+"va": "0x00545780",
+"name": "QUESTS_NPCActivateSpeeches",
+"file": "Source/D2Game/Quests/QUESTS.CPP",
+"method": "callee order"
+}
 },
 {
 "va": "0x00000001403740E0",
@@ -15618,6 +16056,12 @@
 "file": "Source/D2Game/PLAYER/PlrModes.cpp",
 "method": "string"
 }
+},
+{
+"va": "0x0000000140386030",
+"va93847": "0x0000000140545FE0",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x0000000140386100",
@@ -16062,7 +16506,6 @@
 "va93847": "0x0000000140594FD0",
 "method": "same code",
 "confidence": "exact",
-"source93847": "refs/d2r93847/1403EA9D0.cpp",
 "verified93847": true,
 "module": "D2Game",
 "file": "Source/D2Game/Objects/ObjMode.cpp"
@@ -16271,6 +16714,15 @@
 "method": "same code",
 "confidence": "exact",
 "verified93847": true
+},
+{
+"va": "0x00000001404130C0",
+"va93847": "0x0000000140596720",
+"method": "caller vote",
+"confidence": "medium",
+"module": "D2Game",
+"file": "Source/D2Game/Ai/AiUtil.cpp",
+"note": "(unit, other) -> distance | (max + min/2) of the coordinate differences minus both radii; used by pet leash tests"
 },
 {
 "va": "0x00000001404134B0",
@@ -16825,7 +17277,6 @@
 "va93847": "0x000000014056E590",
 "method": "same code",
 "confidence": "exact",
-"source93847": "refs/d2r93847/1404500E0.cpp",
 "verified93847": true,
 "name": "SKILLS_AuraCallback_MindBlast",
 "name_source": "d2moo",
@@ -16912,6 +17363,23 @@
 "va": "0x005D9D50",
 "name": "SKILLS_SrvSt40_Leap",
 "file": "Source/D2Game/SKILLS/SkillBar.cpp",
+"method": "shared callees"
+}
+},
+{
+"va": "0x00000001404831A0",
+"va93847": "0x0000000140560D90",
+"method": "caller vote",
+"confidence": "medium",
+"source93847": "refs/d2r93847/1404831A0.cpp",
+"verified93847": true,
+"name": "SKILLS_ApplyRedemptionEffect",
+"name_source": "inferred",
+"name_evidence": "verified",
+"codex": {
+"va": "0x005D0C40",
+"name": "SKILLS_ApplyRedemptionEffect",
+"file": "Source/D2Game/SKILLS/SkilPal.cpp",
 "method": "shared callees"
 }
 },
@@ -17540,6 +18008,14 @@
 "confidence": "exact"
 },
 {
+"va": "0x000000014051A070",
+"va93847": "0x0000000140662610",
+"method": "caller vote",
+"confidence": "medium",
+"module": "D2Prism",
+"file": "Source/D2Prism/Translation/unit_translation_mapping.cpp"
+},
+{
 "va": "0x000000014051A180",
 "va93847": "0x00000001406618C0",
 "method": "shared callees",
@@ -17812,6 +18288,14 @@
 "confidence": "exact"
 },
 {
+"va": "0x00000001405306E0",
+"va93847": "0x00000001406AA070",
+"method": "caller vote",
+"confidence": "medium",
+"module": "D2Prism",
+"file": "Source/D2Prism/Translation/level_translation.cpp"
+},
+{
 "va": "0x00000001405307C0",
 "va93847": "0x00000001406A9A20",
 "method": "string",
@@ -17996,6 +18480,12 @@
 "va93847": "0x000000014067EB10",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x0000000140538240",
+"va93847": "0x000000014067E9C0",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x00000001405382C0",
@@ -18328,6 +18818,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x0000000140544FD0",
+"va93847": "0x0000000140685750",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x00000001405455B0",
 "va93847": "0x0000000140683110",
 "method": "same code",
@@ -18496,6 +18992,14 @@
 "va93847": "0x0000000140723C30",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x0000000140559CD0",
+"va93847": "0x000000014076B300",
+"method": "caller vote",
+"confidence": "medium",
+"module": "D2Prism",
+"file": "Source/D2Prism/Translation/unit_translation.cpp"
 },
 {
 "va": "0x000000014055A050",
@@ -18802,10 +19306,22 @@
 "confidence": "exact"
 },
 {
+"va": "0x000000014057BEF0",
+"va93847": "0x000000014078E400",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x000000014057C5C0",
 "va93847": "0x0000000140FA58E0",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x000000014057C680",
+"va93847": "0x000000014096ADB0",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x000000014057C9C0",
@@ -18946,6 +19462,18 @@
 "va93847": "0x0000000140729F70",
 "method": "shared callees",
 "confidence": "high"
+},
+{
+"va": "0x000000014058C040",
+"va93847": "0x00000001406DC1F0",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
+"va": "0x000000014058C790",
+"va93847": "0x00000001406D9110",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x000000014058C9C0",
@@ -21119,6 +21647,12 @@
 "verified93847": true
 },
 {
+"va": "0x00000001406156B0",
+"va93847": "0x00000001407E65A0",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140616010",
 "va93847": "0x00000001407EA660",
 "method": "shared callees",
@@ -21597,6 +22131,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x000000014064A880",
+"va93847": "0x000000014082BD80",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x000000014064B310",
 "va93847": "0x000000014082E7E0",
 "method": "same code",
@@ -21908,6 +22448,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x0000000140666FD0",
+"va93847": "0x00000001408547A0",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140667550",
 "va93847": "0x0000000140856220",
 "method": "anchored order",
@@ -22117,6 +22663,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x00000001406736F0",
+"va93847": "0x0000000140875610",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140674730",
 "va93847": "0x000000014085A7E0",
 "method": "anchored order",
@@ -22126,6 +22678,12 @@
 "va": "0x0000000140674CD0",
 "va93847": "0x0000000140859FD0",
 "method": "anchored order",
+"confidence": "medium"
+},
+{
+"va": "0x0000000140675870",
+"va93847": "0x000000014087CF30",
+"method": "caller vote",
 "confidence": "medium"
 },
 {
@@ -22451,6 +23009,17 @@
 "confidence": "medium",
 "module": "D2UI",
 "file": "Source/D2UI/PanelManager.cpp"
+},
+{
+"va": "0x000000014068FC60",
+"va93847": "0x000000014089F760",
+"method": "caller vote",
+"confidence": "medium",
+"source93847": "refs/d2r93847/14068FC60.cpp",
+"verified93847": true,
+"module": "D2UI",
+"file": "Source/D2UI/PanelManager.cpp",
+"note": "find top-level panel (root, name)"
 },
 {
 "va": "0x000000014068FDA0",
@@ -23711,6 +24280,12 @@
 "verified93847": true
 },
 {
+"va": "0x0000000140711FE0",
+"va93847": "0x000000014133BBD0",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140712BB0",
 "va93847": "0x0000000141B36AE0",
 "method": "same code",
@@ -23722,6 +24297,12 @@
 "method": "same code",
 "confidence": "exact",
 "verified93847": true
+},
+{
+"va": "0x0000000140713C40",
+"va93847": "0x00000001413407D0",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x00000001407150E0",
@@ -23746,6 +24327,12 @@
 "va93847": "0x000000014178D340",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x0000000140753F60",
+"va93847": "0x0000000141B0A700",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x00000001407547E0",
@@ -24122,6 +24709,13 @@
 "confidence": "medium"
 },
 {
+"va": "0x00000001407C3200",
+"va93847": "0x0000000140A00EC0",
+"method": "caller vote",
+"confidence": "medium",
+"note": "called by ReloadTextRenderResourcesAndFonts"
+},
+{
 "va": "0x00000001407C3320",
 "va93847": "0x00000001409FFFB0",
 "method": "same code",
@@ -24141,6 +24735,12 @@
 "verified93847": true,
 "module": "D2Client",
 "file": "Source/D2Client/Debug/DebugPanel.cpp"
+},
+{
+"va": "0x00000001407C3660",
+"va93847": "0x00000001402A6390",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x00000001407C3D10",
@@ -24193,6 +24793,14 @@
 "file": "Source/Fog/SaveSystem/SaveContainer.cpp"
 },
 {
+"va": "0x00000001407CC450",
+"va93847": "0x0000000140A07670",
+"method": "caller vote",
+"confidence": "medium",
+"module": "Fog",
+"file": "Source/Fog/GlobalSettings.cpp"
+},
+{
 "va": "0x00000001407CC970",
 "va93847": "0x0000000140A07280",
 "method": "callee order",
@@ -24207,6 +24815,13 @@
 "confidence": "medium",
 "module": "Fog",
 "file": "Source/Fog/GlobalSettings.cpp"
+},
+{
+"va": "0x00000001407CD3B0",
+"va93847": "0x0000000140A1B710",
+"method": "caller vote",
+"confidence": "medium",
+"note": "bit writer init / write / bytes used"
 },
 {
 "va": "0x00000001407CEAA0",
@@ -24240,6 +24855,12 @@
 "va": "0x00000001407D0100",
 "va93847": "0x0000000140A12000",
 "method": "anchored order",
+"confidence": "medium"
+},
+{
+"va": "0x00000001407D0360",
+"va93847": "0x0000000140A21B90",
+"method": "caller vote",
 "confidence": "medium"
 },
 {
@@ -24318,6 +24939,12 @@
 "va": "0x00000001407D2F30",
 "va93847": "0x0000000140A12150",
 "method": "anchored order",
+"confidence": "medium"
+},
+{
+"va": "0x00000001407D3200",
+"va93847": "0x0000000140A121F0",
+"method": "caller vote",
 "confidence": "medium"
 },
 {
@@ -24602,6 +25229,12 @@
 "va93847": "0x0000000140A34DD0",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x00000001407E6720",
+"va93847": "0x0000000140A3E4B0",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x00000001407E7E40",
@@ -25103,6 +25736,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x0000000140817440",
+"va93847": "0x0000000140C47F60",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x00000001408174B0",
 "va93847": "0x0000000140C47E60",
 "method": "same code",
@@ -25215,6 +25854,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x0000000140823E40",
+"va93847": "0x0000000140D2E490",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140824370",
 "va93847": "0x0000000140D4D380",
 "method": "shared callees",
@@ -25291,6 +25936,12 @@
 "va93847": "0x0000000140D59090",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x000000014082D4B0",
+"va93847": "0x0000000140D57030",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x000000014082D5C0",
@@ -26863,6 +27514,12 @@
 "confidence": "medium"
 },
 {
+"va": "0x00000001408DD2D0",
+"va93847": "0x0000000140ED77A0",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x00000001408DD990",
 "va93847": "0x0000000141208A70",
 "method": "constants",
@@ -27725,6 +28382,14 @@
 "confidence": "exact"
 },
 {
+"va": "0x0000000140985FF0",
+"va93847": "0x0000000140FCC060",
+"method": "caller vote",
+"confidence": "medium",
+"module": "D2Render",
+"file": "Source/D2Render/compute_task.cpp"
+},
+{
 "va": "0x0000000140986F80",
 "va93847": "0x0000000140FCE110",
 "method": "anchored order",
@@ -28086,6 +28751,12 @@
 "va93847": "0x0000000141046B10",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x00000001409D5880",
+"va93847": "0x0000000141048350",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x00000001409D5AC0",
@@ -29500,6 +30171,12 @@
 "confidence": "medium"
 },
 {
+"va": "0x0000000140A204E0",
+"va93847": "0x00000001410EA700",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140A20AC0",
 "va93847": "0x00000001410DC450",
 "method": "same code",
@@ -30752,6 +31429,12 @@
 "confidence": "medium"
 },
 {
+"va": "0x0000000140A60560",
+"va93847": "0x00000001410F9160",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140A60900",
 "va93847": "0x00000001410F6490",
 "method": "same code",
@@ -31252,6 +31935,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x0000000140B18FB0",
+"va93847": "0x00000001412ACBD0",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140B190D0",
 "va93847": "0x000000014114E2C0",
 "method": "same code",
@@ -31749,6 +32438,18 @@
 "va93847": "0x000000014116E450",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x0000000140B2F040",
+"va93847": "0x0000000141171680",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
+"va": "0x0000000140B2F0D0",
+"va93847": "0x00000001411715F0",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x0000000140B2F1A0",
@@ -32539,6 +33240,12 @@
 "va": "0x0000000140B80FF0",
 "va93847": "0x00000001411DE9B0",
 "method": "string",
+"confidence": "medium"
+},
+{
+"va": "0x0000000140B81300",
+"va93847": "0x00000001411DF800",
+"method": "caller vote",
 "confidence": "medium"
 },
 {
@@ -33860,6 +34567,12 @@
 "confidence": "medium"
 },
 {
+"va": "0x0000000140BC5240",
+"va93847": "0x0000000141226740",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140BC5440",
 "va93847": "0x0000000141226B60",
 "method": "anchored order",
@@ -33933,6 +34646,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x0000000140BC66E0",
+"va93847": "0x000000014122B920",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140BC68B0",
 "va93847": "0x000000014122BE00",
 "method": "same code",
@@ -33980,6 +34699,12 @@
 "va93847": "0x000000014122B030",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x0000000140BC7200",
+"va93847": "0x000000014122B050",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x0000000140BC72B0",
@@ -34093,6 +34818,12 @@
 "confidence": "high"
 },
 {
+"va": "0x0000000140BC9980",
+"va93847": "0x0000000141231110",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140BC9E40",
 "va93847": "0x0000000141231630",
 "method": "same code",
@@ -34144,6 +34875,12 @@
 "va": "0x0000000140BCCD20",
 "va93847": "0x000000014122E690",
 "method": "anchored order",
+"confidence": "medium"
+},
+{
+"va": "0x0000000140BCCFF0",
+"va93847": "0x0000000141234210",
+"method": "caller vote",
 "confidence": "medium"
 },
 {
@@ -34686,6 +35423,12 @@
 "verified93847": true
 },
 {
+"va": "0x0000000140BEA190",
+"va93847": "0x00000001412579F0",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140BEA420",
 "va93847": "0x0000000141257CB0",
 "method": "same code",
@@ -35120,6 +35863,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x0000000140C0AF10",
+"va93847": "0x0000000140079890",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140C0B070",
 "va93847": "0x0000000141398B40",
 "method": "same code",
@@ -35138,6 +35887,12 @@
 "va93847": "0x00000001413D9700",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x0000000140C0B2C0",
+"va93847": "0x00000001413C40F0",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x0000000140C0B380",
@@ -37437,6 +38192,12 @@
 "va": "0x0000000140D008B0",
 "va93847": "0x00000001414CEFA0",
 "method": "anchored order",
+"confidence": "medium"
+},
+{
+"va": "0x0000000140D00D80",
+"va93847": "0x00000001414DEFA0",
+"method": "caller vote",
 "confidence": "medium"
 },
 {
@@ -40271,6 +41032,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x0000000140F15F70",
+"va93847": "0x0000000140C45370",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140F16120",
 "va93847": "0x0000000140C451C0",
 "method": "same code",
@@ -40937,6 +41704,12 @@
 "confidence": "medium"
 },
 {
+"va": "0x0000000140FBD1F0",
+"va93847": "0x0000000140AE1080",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140FBD770",
 "va93847": "0x0000000140AE0DA0",
 "method": "same code",
@@ -41008,6 +41781,12 @@
 "method": "same code",
 "confidence": "exact",
 "verified93847": true
+},
+{
+"va": "0x0000000140FC9CC0",
+"va93847": "0x0000000140B8B6B0",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x0000000140FCA000",
@@ -41118,6 +41897,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x0000000140FCB590",
+"va93847": "0x0000000140B88940",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140FCB970",
 "va93847": "0x0000000140B88CC0",
 "method": "same code",
@@ -41128,6 +41913,12 @@
 "va93847": "0x0000000140B88F00",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x0000000140FCC920",
+"va93847": "0x0000000140B89D30",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x0000000140FCCC60",
@@ -41922,10 +42713,22 @@
 "confidence": "exact"
 },
 {
+"va": "0x0000000140FD3C00",
+"va93847": "0x0000000140B85F30",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000140FD3CB0",
 "va93847": "0x0000000140B866B0",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x0000000140FD4610",
+"va93847": "0x0000000140BAC280",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x0000000140FD52A0",
@@ -44052,6 +44855,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x00000001411765B0",
+"va93847": "0x00000001413DA4D0",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x0000000141177E90",
 "va93847": "0x000000014182E920",
 "method": "same code",
@@ -44261,6 +45070,12 @@
 "va93847": "0x0000000141861D70",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x00000001411B76C0",
+"va93847": "0x0000000141856F80",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x00000001411C5730",
@@ -45496,6 +46311,12 @@
 "confidence": "exact"
 },
 {
+"va": "0x000000014131F280",
+"va93847": "0x00000001419B4CF0",
+"method": "caller vote",
+"confidence": "medium"
+},
+{
 "va": "0x000000014131F7A0",
 "va93847": "0x00000001419B4980",
 "method": "callee order",
@@ -45780,7 +46601,6 @@
 "va93847": "0x00000001419FE1D0",
 "method": "same code",
 "confidence": "exact",
-"source93847": "refs/d2r93847/141340D80.cpp",
 "verified93847": true
 },
 {
@@ -47488,6 +48308,13 @@
 "confidence": "exact"
 },
 {
+"va": "0x00000001414475A0",
+"va93847": "0x0000000141BBC6F0",
+"method": "caller vote",
+"confidence": "medium",
+"verified93847": true
+},
+{
 "va": "0x000000014144F4E0",
 "va93847": "0x00000001412631D0",
 "method": "same code",
@@ -48090,6 +48917,12 @@
 "va93847": "0x0000000141C6F500",
 "method": "same code",
 "confidence": "exact"
+},
+{
+"va": "0x0000000141536450",
+"va93847": "0x0000000141C6FEB0",
+"method": "caller vote",
+"confidence": "medium"
 },
 {
 "va": "0x00000001415364B0",
@@ -49156,7 +49989,6 @@
 "va93847": "0x0000000141C91330",
 "method": "same code",
 "confidence": "exact",
-"source93847": "refs/d2r93847/1415BE610.cpp",
 "verified93847": true
 },
 {
