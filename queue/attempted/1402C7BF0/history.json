@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 11:14:27",
+  "released": "2026-12-17 11:17:48",
+  "reason": "Five scratch calls incl1 compile error; constructor/customnew245,realnew241,STL274,directassignment241 vs225. Native paired affine cursors+20/separateout, sourcecursor+8/base stores. Need actual record/copy boundary.",
+  "compiles": 5,
+  "distance": 1016,
+  "last_problem": "sub_00000001402C7BF0: ours is 241 bytes, the original is 225",
+  "best": true
+ }
+]
