@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 11:46:25",
+  "released": "2026-12-17 11:50:06",
+  "reason": "Known canonical 7EEF60 dropped first-formal setup blocks baseline; prior F73FA0 complete142B helper parity did not omit setup, no repeated historical search or verifier bypass.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140F8CD20+0x5a: sub_00000001407EEF60 is marked 0x1407eef60 but the original uses 0xcc41cd04"
+ }
+]
