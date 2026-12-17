@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 19:32:04",
+  "released": "2026-12-16 19:49:03",
+  "reason": "Packed constructor243 B,53 ordering bytes differ. Adjacentbytes0,2 produce requiredword200; wholewordtype246 B. Nested zero/constant grouping remains.",
+  "compiles": 7,
+  "distance": 53,
+  "last_problem": "sub_0000000140874670: 53 byte(s) differ, first at +0x40: ours 66 c7 43 4c 00 02 48 89 / original 48 89 6b 50 89 6b 58 40",
+  "best": true
+ }
+]
