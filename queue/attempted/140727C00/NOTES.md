@@ -25,3 +25,7 @@ struct Owner_140727C00 {char unknown[16];unsigned flags;char unknown14[0x48-0x14
 Message_140727C00* sub_0000000140727C00(Owner_140727C00* p){p->flags|=16;if(!p->message){auto allocator=GetAllocator_140727C00();auto memory=allocator->Allocate(56,16);p->message=new(memory)Message_140727C00;}return p->message;}
 
 ```
+
+## 2r-mkh0 (esk), 2026-12-17 01:14:31
+
+Authenticated documented original compatibility runner, recovered pages excluded. Read full peer ATTEMPTS; reproduced honest175/187B baseline. New ordinary memset mechanism (proven by exact139F520/1432530) gives183/185B variants with correct ownerRDI and native split allocation-null epilogues. Metadata scalar plus phase-separated cache/group and two-byte memset retain zero-register/immediate-store scheduling residue. Typed pointer metadata/32bit hasbits-cache/two-bool partition gives exact187B length but30 register bytes (persistent zeroEDI/ownerRSI); tool-best retained honestly. Strong hybrid185 source saved locally alongside baseline and partition source; no exact claim. Putting vtable source initialization before metadata restores native LEA/store ordering under new phase. No repeated old atomic/volatile/early-return families; no invented padding/ABI/flags. Field partitions remain explicitly inferred; do not assert CachedSize/atomic identity. Credit peer full reconstruction, new campaign bounded by body evidence.
