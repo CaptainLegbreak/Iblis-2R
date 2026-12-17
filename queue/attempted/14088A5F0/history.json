@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 08:05:42",
+  "released": "2026-12-17 08:12:10",
+  "reason": "Three probes,normalized270code passes then unwind1entry vs3retail. PGO missing split deferredRBX pdata; not fullEQUAL. Final270 source private campaign/88A5F0-pgo-codeequal-unwind-blocker.cpp because numeric best mayretain269. No verifier edits; owner packet and NOTES.",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (218 bytes)): sub_000000014088A5F0: 1 unwind entries on our side, 3 on the original",
+  "best": true
+ }
+]
