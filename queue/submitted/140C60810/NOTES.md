@@ -1,0 +1,1 @@
+EQUAL158B deleting destructor. Two40B string members at10/40 use real process allocator; default allocator delete helper checks null after lazy allocator initialization. Named Delete helper explicitly labelled non-original because literal operator delete confuses source marker parser. Guarded documented original image; recovered pages excluded.
