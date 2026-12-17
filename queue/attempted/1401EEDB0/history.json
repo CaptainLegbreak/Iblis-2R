@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 06:38:01",
+  "released": "2026-12-17 06:40:42",
+  "reason": "Three166B source/member boundary probes16 register operand differences, native selfRBX/indexRDI versus ours reverse. Exact custom block8/element312 semantics retained.",
+  "compiles": 3,
+  "distance": 16,
+  "last_problem": "sub_00000001401EEDB0: 16 byte(s) differ, first at +0x11: ours 59 10 48 8b f9 48 8b 71 / original 79 10 48 8b d9 48 8b 71",
+  "best": true
+ }
+]
