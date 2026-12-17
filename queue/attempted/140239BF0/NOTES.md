@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 04:37:01
+
+Node48 allocation/list insertion271B same length, now20operand/schedulingbytes. Exactsibling239820 Node56 is full272B EQUAL with same intrusive Unlink/Previous logic. Actualdefaultallocator globals and no-throw classallocation, threeLink defaultctorszero6qwords. Ordinaryoffsetsource33diff, eageroffsetdecl/Previoushelperinert; labelledvolatileoffset snapshot25diff, captureheadprevious beforevolatileoffsetread20diff. RemainingzeroR9/nodeR8 vsnativezeroR8/nodeR9 (and resultingoffsetregisterrole). Nodevalueinit/newNode()/three-Linkarray forms20flat, restoredthreeseparatemembers/defaultnew to avoid unusedarrayinitializerhelper. Sixcompiles. Noinventeddata/padding/flags, initializedprefixmodelexplicitlynon-original. Sibling exactsource is strongest starting point.
