@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-17 06:27:39
+
+Six grounded scratch probes, correct AdvancedStash behavior recovered. Initial290B/22diff target-length source has positive item-null branch orientation, XOR CL vs native ECX, reversed compare operands in intrusive loop. Negative-null branches fold sentinel MOV EDI,-1 to LEA EDI,[RDX-1] and shorten3 bytes; call relocation then appears at wrong native offset, not a bad callee address. Default-initialized captures same issue. Separate real null-safe Index/Version inline accessors same. Labelled full pointer memcmp boundary stops sentinel fold but splits two null tests291B; combined pointer memcmp restores fold, not useful. No fake bytes or flags. Candidate best selected automatically may favor exact length not best control flow. Canonical27D6D0 now GetPlayerData(Unit*); initial brief source used old name. Full downstream list/coordinate/page update remains structurally recovered.
