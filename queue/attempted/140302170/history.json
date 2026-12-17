@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:46:25",
+  "released": "2026-12-16 17:50:11",
+  "reason": "Listclear133 B vs145; allocator-getter form130 B. Original circular-tail/head alias path has additional initializer/control flow. No speculative duplicate free introduced.",
+  "compiles": 2,
+  "distance": 1012,
+  "last_problem": "sub_0000000140302170: ours is 130 bytes, the original is 145",
+  "best": true
  }
 ]
