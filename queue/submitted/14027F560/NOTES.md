@@ -1,0 +1,1 @@
+Original-image compatibility provenance: guarded runner authenticates documented original95032 dump SHA25688ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c and excludes105 recoveredpages/residualmissingcoderanges. Compiler pin and setup self-test EQUAL established before attempts.
