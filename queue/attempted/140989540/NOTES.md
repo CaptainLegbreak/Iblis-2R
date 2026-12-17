@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-16 21:14:19
+
+80B aligned upload plus virtual context call. Six compiles: ordinary direct output Block24 prototype157B/78diff; caching allocation handle/packed range before copy154B (three missing bytes);64-bit fourth virtual formal157B/73diff with R11 packed temporary; explicit first-vector staging72diff, hidden member aggregate-return Allocate ABI same72diff; restoring32-bit fourth formal154B. Original loads source XMM0 then packed rangeRDX/memoryRAX/handleR8 before five-vector copy; ours schedules integer temporaries first and keeps packed rangeR9 (32-bit callback) orR11 (64-bit diagnostic). Need actual allocation-span/accessor and virtual prototype context. Retain last compiled ordinary32-bit callback/hidden member result154B, rather than numerically selected72diff64-bit-formal diagnostic. No exact claim. Guarded documented original image; recovered pages excluded.
