@@ -1,0 +1,1 @@
+EQUAL158B first candidate using verifiedA03020 sibling Writer/Part layout and actualA02890 declaration. This variant writes first part offset0 then second offset-firstCount, flags0; same sticky error semantics. Guarded documented original image; recovered pages excluded.
