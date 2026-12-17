@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140363180",
+ "target": "sub_0000000140363180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UpdateMaximum"
+ ],
+ "functions_verified": [
+  "0x0000000140363180"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xcc",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xf2",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x118",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "72a7f51b9f88cab7494c6175cf77644b91335a9025a00cd355684b53342a7917",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 22:59:23",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
