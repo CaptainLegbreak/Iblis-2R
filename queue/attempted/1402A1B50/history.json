@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 1656,
   "last_problem": "DATATBLS_LoadLvlMazeTxt: ours is 3 bytes, the original is 659"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 13:02:08",
+  "released": "2026-12-17 13:04:08",
+  "reason": "Reconstructed full gameplay loader from Codex and existing93847 source (priorbest empty). Three compiles,652raw/645normalized vs659. Scalar view worse, constructor/C++17 inert. No callback padding. Full source and NOTES preserved.",
+  "compiles": 3,
+  "distance": 1007,
+  "last_problem": "DATATBLS_LoadLvlMazeTxt: ours is 652 bytes, the original is 659",
+  "best": true
  }
 ]
