@@ -1,0 +1,6 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-17 09:15:01
+
+8 scratch compiles. Retained best240B vs237, not3 actual differences: native base/tail register roles, scalar zero placement before two8B member constructors, restore homes and initial base store scheduling differ. Actual Base40/Tail98 layouts grounded by full observed stores; tail data points final-group offset88, four final qwords78/80/88/90, and owner88 resets tail48. Natural aggregate init229B vectorizes zeros; scalar selected volatile fields240B restore scalar accesses but move zeros after member construction. Scalar-cell array constructors242B loop; named scalar-cell groups248B. Explicit physical placement279B null-check path rejected; actual target now ordinary Owner constructor with Base initializer and real member-array constructors. Derived vtable publication in Tail argument explicitly labelled non-original; no added fields/padding/accesses. Best has labelled selected scalar qualifiers. Current last candidate248B is not retained. No exact or sole verifier-gate claim.
+
+Original-image guarded runner checksum88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; missing/recovered pages excluded. Canonical7E3970 genuine8B ctor used.

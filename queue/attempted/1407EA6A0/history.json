@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 09:09:25",
+  "released": "2026-12-17 09:15:01",
+  "reason": "240/native237: real inherited Base/Tail constructor phases grounded, scalar zero and base/tail register/home roles differ;9 bounded probes, explicit notes and best retained.",
+  "compiles": 8,
+  "distance": 1003,
+  "last_problem": "Owner::Owner: ours is 248 bytes, the original is 237",
+  "best": true
+ }
+]
