@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 02:05:04",
+  "released": "2026-12-17 02:08:33",
+  "reason": "173/161B splitGrow branches/strlenloop exact, eachcapacity127 uses10B MOVABS vsnative4B ORRCX7F (12extraB). Common147B mergedcalls; realctorinert. Need originalstaticcapacityhelperphase.",
+  "compiles": 3,
+  "distance": 1012,
+  "last_problem": "String_1404D4970::String_1404D4970: ours is 173 bytes, the original is 161",
+  "best": true
+ }
+]
