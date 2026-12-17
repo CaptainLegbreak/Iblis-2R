@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404D4050",
+ "target": "sub_00000001404D4050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message::Message, Message::Finish, Message::SendTo"
+ ],
+ "functions_verified": [
+  "0x00000001404D4050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6fb53b5f40a9d514d467713740afb3e2339286cd77b44b087dbd4ed38d120874",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 11:47:43",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
