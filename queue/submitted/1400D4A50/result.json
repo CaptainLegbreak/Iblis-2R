@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400D4A50",
+ "target": "sub_00000001400D4A50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner_1400D4A50::Current"
+ ],
+ "functions_verified": [
+  "0x00000001400D4A50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "69427e5956d4073140946022a18ad16778d8ee4449b4df5a4964515bbe5439fb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 04:19:55",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
