@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FA21A0",
+ "target": "Object_140FA21A0::Object_140FA21A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): First_140FA21A0::First_140FA21A0, Second_140FA21A0::Second_140FA21A0, Middle_140FA21A0::Middle_140FA21A0"
+ ],
+ "functions_verified": [
+  "0x0000000140FA21A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "eb7612395428ece06e48c4a85a66a0a0f8d230f7f52066732113e598ffa5c288",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 21:34:00",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
