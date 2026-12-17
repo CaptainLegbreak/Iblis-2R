@@ -8,7 +8,8 @@ project knew about each one into this repository, so no agent ever needs Iblis-R
                         queue/matched/*/candidate.cpp)
   PATH (--image93847)   its image, game93847_d2rloader_image.pe (sha256 63bb8e77...)
 
-Writes build/d2r93847.json (one record per pair) and refs/d2r93847/<VA>.cpp: the 93847 verified source of every
+Writes build/d2r93847.json (one record per pair, and "addresses": every 93847 function or global address that
+same-code pairs map to one address here) and refs/d2r93847/<VA>.cpp: the 93847 verified source of every
 paired function that is still open here, named by this build's VA. survey.py reads the names from the json,
 brief.py shows the record, and port93847.py turns the source into a draft for this build.
 
@@ -217,6 +218,38 @@ for _ in range(12):
     if not g:
         break
 
+# addresses: in a same-code pair both builds have the same instructions, so every call target and rip-relative
+# reference lines up; a 93847 address that always lands on the same address here is mapped (globals and callees)
+def targets(img, va, size):
+    out = []
+    for ins in md.disasm(img.read(va - BASE, size), va):
+        if ins.mnemonic.startswith(('call', 'j')) and ins.op_str.startswith('0x'):
+            t = int(ins.op_str, 16)
+            out.append(t if not va <= t < va + size else None)
+        elif ins.disp_offset and any(op.type == x86.X86_OP_MEM and op.mem.base == x86.X86_REG_RIP for op in ins.operands):
+            out.append(ins.address + ins.size + ins.disp)
+        else:
+            out.append(None)
+    return out
+
+
+img_a, img_b = Image(a_.image93847), Image(settings()['image'])
+seen = collections.defaultdict(set)
+for b, a in pair.items():
+    if how[b] != 'same code':
+        continue
+    ta, tb = targets(img_a, a, A[a]['size']), targets(img_b, b, B[b]['size'])
+    if len(ta) != len(tb):
+        continue
+    for x, y in zip(ta, tb):
+        if x is not None and y is not None:
+            seen[x].add(y)
+for b, a in pair.items():
+    seen[a].add(b)
+addr_map = {va_key(x): va_key(next(iter(ys))) for x, ys in seen.items() if len(ys) == 1}
+print('addresses mapped through same-code pairs: %d (%d conflicting dropped)'
+      % (len(addr_map), sum(1 for ys in seen.values() if len(ys) > 1)))
+
 # what Iblis-Resurrected knew about each paired function
 def defined_name(src, va):
     """The name of the function defined under this VA's marker: the marker sits directly above the definition (the
@@ -282,6 +315,7 @@ json.dump(dict(note='Functions of this build paired with D2R build 93847 (patch 
                     'project knew about each: name, source file, notes, its Iblis-Codex pair, and its verified source '
                     '(refs/d2r93847/, for functions still open here). Made by tools/d2r93847_pairs.py; confidence: '
                     'exact (same code), high (callee order, shared callees), medium (string, anchored order, constants).',
+               addresses=addr_map,
                image93847_sha256=SHA93847, resurrected_commit=os.popen('git -C "%s" rev-parse --short HEAD' % IR).read().strip(),
                pairs=records), open(os.path.join(ROOT, 'build', 'd2r93847.json'), 'w'), indent=0)
 c = collections.Counter(r['method'] for r in records)
