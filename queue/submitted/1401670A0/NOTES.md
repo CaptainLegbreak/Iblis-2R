@@ -1,0 +1,3 @@
+# 1401670A0
+EQUAL240 B,5 unwind entries after two scratch probes. Reconstructed hash-key lookup followed by pointer-identity erase traversal, actual payload cleanup then allocator Free and relink/count decrement. Canonical pointer-to-Object cleanup declaration retained. Initial compile240 B/107 byte differences delayed count read across hash and changed loop alignment. Explicit labelled non-original const-volatile READ of count keeps native pre-null-guard snapshot inR10 and is sole exact lever. No volatile writes or dead uses. Actual Murmur3 finalizer hashes the full64-bit key.
+Original-image compatibility: mandatory covered runner; originaldump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered pages excluded. Fixed pins/flags, compiled only.

@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014099CA90",
+ "target": "sub_000000014099CA90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Callable_99CA90::Target"
+ ],
+ "functions_verified": [
+  "0x000000014099CA90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6d640220801cfc520bbf09adf137596c47644044cb99d9e98e1e5078361acb6e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 03:10:55",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
