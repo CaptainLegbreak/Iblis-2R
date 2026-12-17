@@ -9,5 +9,15 @@
   "distance": 1012,
   "last_problem": "sub_00000001403772D0: ours is 116 bytes, the original is 104",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 20:49:42",
+  "released": "2026-12-16 20:52:45",
+  "reason": "Corrected stale two-arg decl: verified377260 takes type/game/GUID; GUID forwarded inR8D. Still normalized109 vs104 due LTCG GUID preservation. No false ABI omission or clobber steering. NOTES retain canonical audit.",
+  "compiles": 1,
+  "distance": 1012,
+  "last_problem": "sub_00000001403772D0: ours is 116 bytes, the original is 104"
  }
 ]
