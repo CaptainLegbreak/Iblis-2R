@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014028AD00",
+ "target": "sub_000000014028AD00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClassId, Special, find, _Adl_verify_range, _Get_unwrapped, _Get_unwrapped, _Find_unchecked, _Seek_wrapped, _Find_unchecked1, forward"
+ ],
+ "functions_verified": [
+  "0x000000014028AD00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e0a6ad1d91a325f147338834eb4463778774675386ff11aae4b1e61abd285904",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 21:28:05",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
