@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 10:33:04",
+  "released": "2026-12-17 10:42:16",
+  "reason": "330B player-state setter: correct packed6B packet restores GPRs,326 normalized still default constant-store phase.8 scratches; best339raw/325 normalized setter also retained.",
+  "compiles": 8,
+  "distance": 1009,
+  "last_problem": "sub_00000001403752D0: ours is 340 bytes, the original is 330",
+  "best": true
+ }
+]
