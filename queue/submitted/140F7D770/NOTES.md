@@ -1,0 +1,1 @@
+EQUAL158B first-source registry lookup sibling of exactF673E0/F7A0E0, different registry global. Actual strcmp length/byte comparison via canonical strlen intrinsic/memcmp, labelled volatile snapshot views and truthful pointer-storage refinement preserved. Guarded documented original image; recovered pages excluded.
