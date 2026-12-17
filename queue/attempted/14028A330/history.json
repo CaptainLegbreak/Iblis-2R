@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 09:37:01",
+  "released": "2026-12-17 09:48:23",
+  "reason": "434/native440: actual helper/record and nullable cursor reconstruction retained; loop zero/type/output GPR phases differ, seven bounded probes with rejected-null-arithmetic cleanup documented.",
+  "compiles": 7,
+  "distance": 1006,
+  "last_problem": "sub_000000014028A330: ours is 434 bytes, the original is 440",
+  "best": true
+ }
+]
