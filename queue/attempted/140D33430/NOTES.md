@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-17 08:33:32
+
+Guarded documented original image; recovered pages excluded. Five bounded source probes including final minimization. Native bucket destroy167B; source145B. Plain source used RBX bucket base and unconditional reload; explicit nonempty if/do and selected read-only post-chain bucket refresh restore native RDI bucket/next and RBX node roles plus actual conditional reload. Ordinary ClearNodes-return-base helper inert, removed. Remaining native RAX shadow copies of bucket base before null-node branch, after chain reload and before final free add instructions and loop alignment; source keeps base directlyRDI. All node flags24/18 reset, allocator frees, count reloads and final data null exact semantically. No fake spare values or padding to force shadow copies.
