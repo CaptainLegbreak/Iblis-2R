@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 00:37:09",
+  "released": "2026-12-17 00:40:47",
+  "reason": "283/267, same geometry logic; swapped data/input RSI/RDI plus loopstride/count roles and16B loop alignment. const/ref and dimensionhelpers inert.",
+  "compiles": 3,
+  "distance": 1016,
+  "last_problem": "sub_00000001402B2560: ours is 283 bytes, the original is 267",
+  "best": true
+ }
+]
