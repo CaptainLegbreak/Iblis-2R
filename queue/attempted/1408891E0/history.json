@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 19:09:16",
+  "released": "2026-12-16 19:17:46",
+  "reason": "All270 PGO-normalized code bytes and relocations equal; rejects unwind1 vs3, owner PGO shrinkwrapped-scope normalization needed.",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (218 bytes)): sub_00000001408891E0: 1 unwind entries on our side, 3 on the original"
+ }
+]
