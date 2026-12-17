@@ -1,0 +1,4 @@
+# Matching notes
+Compatibility: authenticated documented original image; recovered pages excluded by guarded runner.
+
+170 B EQUAL after four real construction probes plus canonical declaration reconciliation. Actual allocation is64 B/alignment16, proven by call inputs. Callable holds owner8 then nested weak/shared capture at10/20 and code38; intervening observed unknown bytes30..37 are never read/written, not invented frame padding. Flat field move171 B wrong zero/RCX phase. Real combined refs move ctor170 B still moved zeros late. Separate Weak/Shared member move constructors recover native zero and transfer schedule, leaving two code-load operand bytes. Nesting observed refs+code in Tail move ctor preserves source+8 RCX base, producing native code[RCX+28] rather than [RDI+30], full parity. Actual D60D20 cleanup ABI retained. No qualifiers/barriers, dummy uses or fake clobber bodies. Placement construction begins real Callable lifetime.
