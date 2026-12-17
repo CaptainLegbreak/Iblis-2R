@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-16 20:51:40",
+  "released": "2026-12-17 01:21:29",
+  "reason": "Shape twin of an already matched function; the source ported from that twin compiles but does not match yet (byte differences or tree declaration names to fix). Handed back because matching was stopped.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "Message_1403ECB10::Clear: ours is 386 bytes, the original is 387",
+  "best": true
+ }
+]
