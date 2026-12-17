@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140330AB0",
+ "target": "sub_0000000140330AB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Record::Record"
+ ],
+ "functions_verified": [
+  "0x0000000140330AB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6d39303a2a11e5393cfcf89139e4ca83cb62c8ac7442b22ec413e29e5e841d22",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-16 22:46:22",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
