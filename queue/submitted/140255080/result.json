@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140255080",
+ "target": "sub_0000000140255080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindState, UnitState, GetUnitType"
+ ],
+ "functions_verified": [
+  "0x0000000140255080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c482dd9fc19e9049c6da082ed83f904f6aac9c3db3bf40063a5ccfd151eebfa9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 19:23:43",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 2,
+ "history": []
+}
