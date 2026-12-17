@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:05:52",
+  "released": "2026-12-17 04:18:30",
+  "reason": "3 boundedID lists244/238vs263: source uses onlyvolatileGP; native duplicatesRegionR9/RDI andIDR11/R10 withRBX/RDI saved. Regionboundary/keyref flat; actual offsets/removal recovered.",
+  "compiles": 3,
+  "distance": 1019,
+  "last_problem": "sub_0000000140428B10: ours is 238 bytes, the original is 263",
+  "best": true
+ }
+]
