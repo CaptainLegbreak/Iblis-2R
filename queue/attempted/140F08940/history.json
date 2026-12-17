@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:53:00",
+  "released": "2026-12-17 05:05:54",
+  "reason": "414/411 B: individual table/reference conversion recovered; index stack-address hoisting, bool and row register roles differ, six bounded probes, clean free entry retained",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "Vector_F08940::Vector_F08940: ours is 414 bytes, the original is 411",
+  "best": true
+ }
+]
