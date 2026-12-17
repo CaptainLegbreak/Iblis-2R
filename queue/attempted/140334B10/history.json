@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 20:57:04",
+  "released": "2026-12-16 21:00:40",
+  "reason": "Helpers recover208B7diff: Contains CL vs AL; CMOVE selectingzero vs originalCMOVNE selectingcontains. bool/uchar/searchbreak/equalityorientation tested. Value index/default helpers needed exactsavedroles. NOTES.",
+  "compiles": 6,
+  "distance": 7,
+  "last_problem": "sub_0000000140334B10: ours is 209 bytes, the original is 208",
+  "best": true
+ }
+]
