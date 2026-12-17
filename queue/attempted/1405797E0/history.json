@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:56:58",
+  "released": "2026-12-16 18:10:18",
+  "reason": "PGO singleton270B; closest reported271B but initializer range-copy and zero-store schedule differ. Two-ID ctor args fix EBX lifetime; pair temporary elides or volatile stores bloat. Scalar/byte-array/SIMD and Pair-copy families documented.",
+  "compiles": 10,
+  "distance": 1001,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (203 bytes)): sub_00000001405797E0: ours is 255 bytes, the original is 270",
+  "best": true
+ }
+]
