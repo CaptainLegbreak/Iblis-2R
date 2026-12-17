@@ -1,0 +1,2 @@
+Original-image compatibility: authenticated original88ea via guarded runner; recovered and absent image pages excluded. Fresh batch source review in progress.
+Canonical String_140035890 layout and grow declaration retained. Reading source length before updating destination capacity reproduces store/load order exactly. Owned source pointer/capacity transfer preserves the observed not-owned source reset; borrowed source copied with null terminator.
