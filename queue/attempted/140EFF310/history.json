@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 07:07:52",
+  "released": "2026-12-17 07:12:18",
+  "reason": "Two166B append/value helper sources; native ownerR14/idEBX/nextESI vs source rotated roles and eagercapacity8 setup shifts reserve call+1. Canonical helpers retained.",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000140EFF310+0x46: sub_00000001407E47E0 is marked 0x1407e47e0 but the original uses 0xc5ef81ae"
+ }
+]
