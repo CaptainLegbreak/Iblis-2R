@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400D4D60",
+ "target": "sub_00000001400D4D60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector3_1400D4D60::Vector3_1400D4D60, Vector3_1400D4D60::Vector3_1400D4D60, Vector3_1400D4D60::operator+, Vector3_1400D4D60::operator*, Cross_1400D4D60"
+ ],
+ "functions_verified": [
+  "0x00000001400D4D60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d387e87bee5f6c083ec767311a4d82bf3a3d2499bec8f7819e0c7f9e5ed10739",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 12:26:58",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
+ "history": []
+}
