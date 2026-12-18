@@ -1,6 +1,6 @@
 // ACT2Q6_Callback08_MonsterKilled (a2q6.cpp). Shape from Iblis-Codex's 1.14d body (0x0059D050, credit Codex). In D2R
 // QUESTS_DebugOutput, the QUESTRECORD bit helpers, SUNIT_GetPartyId, QUESTS_TriggerFX and SUNIT_GetServerUnit are
-// inlined across files (LTCG); the quest's extra data is part of D2QuestDataStrc, and D2Game_10034_Return is gone.
+// inlined across files (LTCG); the quest's extra data is part of D2QuestDataStrc, and D2Game_10034_Return has its actual empty Codex QUESTS.CPP2075 body (no call).
 #include "D2Assert.h"
 
 typedef unsigned char uint8_t;
@@ -40,6 +40,8 @@ struct D2GameStrc
     uint32_t dwGameFrame;                   // 0x170
     char unk0x174[0x21D8 - 0x174];
     D2QuestControlStrc* pQuestControl;      // 0x21D8
+    char pad21E0[0x50];
+    D2UnitStrc* pPlayerList[128];D2UnitStrc* pMonsterList[128];D2UnitStrc* pObjectList[128];D2UnitStrc* pItemList[128];D2UnitStrc* pMissileList[128];
 };
 
 struct D2ObjectsTxt
@@ -90,7 +92,29 @@ uint16_t sub_000000014037E960(D2PlayerDataStrc* pPlayerData);   // 0x00000001403
 void sub_000000014037E200(D2GameStrc* pGame, int nPartyId, PartyCallbackFunction pfCallback, void* pData);   // 0x000000014037E200
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140378CE0
-D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, uint32_t nUnitId);   // 0x0000000140377260
+static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int,D2GameStrc*,unsigned);
+// 0x0000000140377260
+static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+{
+    switch (nUnitType)
+    {
+    case 0:
+        return &pGame->pPlayerList[nUnitGUID & 0x7F];
+    case 1:
+        return &pGame->pMonsterList[nUnitGUID & 0x7F];
+    case 2:
+        return &pGame->pObjectList[nUnitGUID & 0x7F];
+    case 3:
+        return &pGame->pMissileList[nUnitGUID & 0x7F];
+    case 4:
+        return &pGame->pItemList[nUnitGUID & 0x7F];
+    }
+    return nullptr;
+}
+
+
+
+
 void sub_000000014027F320(D2UnitStrc* pUnit, int nMode);   // 0x000000014027F320
 D2ObjectsTxt* sub_000000014029C050(uint8_t nVersion, int nClassId);   // 0x000000014029C050
 void sub_0000000140336310(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, uint32_t dwFrame, void* pArg5, int nArg6, int nArg7, int nArg8);   // 0x0000000140336310

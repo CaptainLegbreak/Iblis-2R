@@ -29,5 +29,16 @@
   "compiles": 1,
   "distance": 1017,
   "last_problem": "ACT2Q6_Callback08_MonsterKilled: ours is 560 bytes, the original is 543"
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 16:32:55",
+  "released": "2026-12-18 16:36:30",
+  "reason": "TrueDurielsource+actualgeneric112B fixesR8; actualbithelpersrecover543normalized. Remainingroom-store/game-load/callbackLEA phase causesrefcheck+FC.6boundedprobes, fullsource/evidence preserved; no EQUAL",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "ACT2Q6_Callback08_MonsterKilled: ours is 557 bytes, the original is 543",
+  "best": true
  }
 ]
