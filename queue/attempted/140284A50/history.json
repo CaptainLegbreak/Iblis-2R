@@ -19,5 +19,15 @@
   "distance": 39,
   "last_problem": "sub_0000000140284A50: 42 byte(s) differ, first at +0xd: ours 54 24 28 45 03 d0 45 3b / original 5c 24 28 45 03 d8 45 3b",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 22:35:32",
+  "released": "2026-12-17 22:36:59",
+  "reason": "Four bounded gameplay leaf probes: baseline135B39diff, fresh rectangle47,row-view48,guardedgridview141/135. No improvement; source/NOTES retained, no RA grammar replay. Parking.",
+  "compiles": 9,
+  "distance": 39,
+  "last_problem": "sub_0000000140284A50: ours is 141 bytes, the original is 135"
  }
 ]
