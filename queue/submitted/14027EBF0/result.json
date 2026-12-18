@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014027EBF0",
+ "target": "UNITS_GetRoom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetRoom"
+ ],
+ "functions_verified": [
+  "0x000000014027EBF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1c1e950480e76bc66d688958a883aa4dd8ced671d723af75461e56a49a51af49",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 17:22:40",
+ "contributor": "esk",
+ "chat": "rook-worker-known-rematch",
+ "attempts": 1,
+ "history": []
+}
