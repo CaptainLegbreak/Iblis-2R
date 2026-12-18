@@ -1258,14 +1258,15 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
   read before the allocator call:
   `if (g_cap & 0x8000000000000000ull) return; void* p = g_ptr; GetAllocator()->Free(p);` (Free is vtable slot 4).
   Written as a guarded block, the allocator call comes first.
-- Open: the sibling family that tests the flag with `cmp qword [cap], 0; jl` (684 functions, e.g. 0x1415AD430). Every
-  form tried (plain or member early return, guarded block, inline member, destructor, inline `Deallocate(p)` helper,
-  C++14 and C++17) gives either the call before the load (45 B) or the right order plus an unreachable
-  `mov rbx,[rsp+20h]` before the shared `add rsp,28h; ret` (63 B, the original is 58 B). claim.py skips them (tools/skip_list.txt).
-  The dead restore comes from the void function's two exits sharing one epilogue: a `void*` function whose early
-  return is `return nullptr;` has no dead block (60 B, with an added `xor eax,eax`), and a real global object whose
-  inline destructor becomes the compiler's `??__F` gives the same 63 B. It may only come out of link-time code
-  generation (/GL), which the tools do not use (0x1415B10E0).
+- **Solved: the sibling family that tests the flag with `cmp qword [cap], 0; jl`** (686 functions, e.g. 0x1415AD430).
+  The 58-byte body is the compiler's atexit destructor of a global buffer. Write it with a local RAII guard inside
+  the outer function:
+  `struct Guard { ~Guard() { if (g_cap >= 0) { void* pData = g_ptr; sub_0000000140BB4BD0()->Free(pData); } } } tGuard;`
+  The guard's destructor becomes a separate compiler body (not compared), and the outer function loads the pointer,
+  tests the capacity and calls the allocator's `Free` slot in the original order (58 B). Every form without the local
+  guard (plain or member early return, guarded block, inline member, destructor, real global object) gives 45 B or
+  the 63-byte dead `mov rbx,[rsp+20h]`. `contrib/families/global_buffer_free.py` generates the source; all 686 entries
+  were taken off tools/skip_list.txt.
 - **A virtual call on a global object** (`mov rax,[g]; lea rcx,[g]; jmp [rax+N]`): declare the object by value and call
   through its address, `(&g_obj)->Free(p)`; `g_obj.Free(p)` is devirtualized and a reference global loads a pointer (0x1415B6610).
 - **A 20-byte key record built on the stack and passed by address with no /GS cookie**: give it an empty inline
