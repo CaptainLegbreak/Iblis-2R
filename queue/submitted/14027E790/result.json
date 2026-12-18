@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014027E790",
+ "target": "sub_000000014027E790",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, GetLocalCoords"
+ ],
+ "functions_verified": [
+  "0x000000014027E790"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x73",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fffd2cb0962f1e2c4f520f53112b8418e4d9d3e2d051509ffaf1b7d6aab221ce",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 15:48:17",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 16:47:47",
+   "released": "2026-12-14 16:52:24",
+   "reason": "struct copy vs word read of Y: one shape matches each half",
+   "compiles": 12,
+   "distance": 1008,
+   "last_problem": "sub_000000014027E790: ours is 146 bytes, the original is 138",
+   "best": true
+  }
+ ]
+}
