@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 15:16:11",
+  "released": "2026-12-18 15:21:49",
+  "reason": "Full known Leap source and mapped gameplay deps; actual CLIENTS/States source resolves old-port assert differences.1801normalized/native1792, six expected assertion normalizations; GPR/frame lifetimes remain.9bounded launches, full notes/source retained.",
+  "compiles": 8,
+  "distance": 1051,
+  "last_problem": "SKILLS_SrvSt40_Leap: ours is 1843 bytes, the original is 1792",
+  "best": true
+ }
+]
