@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 04:05:14
-
-Packedboundedstat update: optionalInput5tharg, stat16 seventh, state/flags tenth/eleventh; existenceF94C0 check, chanceclamp0..3/min+256/max+256clamp0..1023, packedchance+4*(min+(max<<10)), set254220layer0, returnsmax. Actualcanonicalcallees copied. stdmin/max insidebyvalueClamp288B with reference/stackescapes; manualbyvalueClamp253vs258 (allNVroles rotate), upperchance/minclamps defer untilafter2CD720 insteadnativebeforecall/commonzeroR13live. Directstdmin/max302B; snapshotallthreebeforemanualclampstill253. Fourcompiles/threebodies; restoredmanualsnapshot253. Native firstloadschanceEDX/minECX/maxR8 thenallclamps; genuine scheduling/helpershape needed beforemore probes. IgnoredopaqueABIarguments reflect observed highstackargumentpositions, full originalsignature unknown.
