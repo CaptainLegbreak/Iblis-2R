@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.join(os.getcwd(), 'tools'))
 from common import compile_unit, Obj
 import capstone
 
-HEAD = '''
+ALLOC = '''
 struct IAllocator
 {
     virtual void Slot0();
@@ -14,14 +14,15 @@ struct IAllocator
     virtual void Free(void* pMemory);
 };
 IAllocator* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+'''
+GLOBALS = '''
 extern void* g_00000001419D4278;   // 0x00000001419D4278
 extern long long g_00000001419D4288;   // 0x00000001419D4288
 '''
+MARK = '// 0x00000001415AD430\n'
 
 VARIANTS = {
-    'baseline_early_return': HEAD + '''
-// 0x00000001415AD430
-void sub_00000001415AD430()
+    'baseline_early_return': ALLOC + GLOBALS + MARK + '''void sub_00000001415AD430()
 {
     if (g_00000001419D4288 < 0)
         return;
@@ -29,9 +30,40 @@ void sub_00000001415AD430()
     sub_0000000140BB4BD0()->Free(pData);
 }
 ''',
-    'guarded_block': HEAD + '''
-// 0x00000001415AD430
-void sub_00000001415AD430()
+    'explicit_return_after_free': ALLOC + GLOBALS + MARK + '''void sub_00000001415AD430()
+{
+    if (g_00000001419D4288 < 0)
+        return;
+    void* pData = g_00000001419D4278;
+    sub_0000000140BB4BD0()->Free(pData);
+    return;
+}
+''',
+    'guarded_with_return': ALLOC + GLOBALS + MARK + '''void sub_00000001415AD430()
+{
+    if (g_00000001419D4288 >= 0)
+    {
+        void* pData = g_00000001419D4278;
+        sub_0000000140BB4BD0()->Free(pData);
+        return;
+    }
+}
+''',
+    'inline_helper_globals': ALLOC + GLOBALS + '''
+inline void FreeGlobal()
+{
+    if (g_00000001419D4288 < 0)
+        return;
+    void* pData = g_00000001419D4278;
+    sub_0000000140BB4BD0()->Free(pData);
+}
+''' + MARK + '''void sub_00000001415AD430()
+{
+    FreeGlobal();
+}
+''',
+    'inline_helper_no_args_guarded': ALLOC + GLOBALS + '''
+inline void FreeGlobal()
 {
     if (g_00000001419D4288 >= 0)
     {
@@ -39,27 +71,63 @@ void sub_00000001415AD430()
         sub_0000000140BB4BD0()->Free(pData);
     }
 }
-''',
-    'load_before_if': HEAD + '''
-// 0x00000001415AD430
-void sub_00000001415AD430()
+''' + MARK + '''void sub_00000001415AD430()
 {
-    void* pData = g_00000001419D4278;
-    if (g_00000001419D4288 >= 0)
-        sub_0000000140BB4BD0()->Free(pData);
+    FreeGlobal();
 }
 ''',
-    'load_before_if_early_return': HEAD + '''
-// 0x00000001415AD430
-void sub_00000001415AD430()
+    'inline_free_pointer_param': ALLOC + GLOBALS + '''
+inline void FreeIt(void* pMemory)
 {
-    void* pData = g_00000001419D4278;
+    sub_0000000140BB4BD0()->Free(pMemory);
+}
+''' + MARK + '''void sub_00000001415AD430()
+{
     if (g_00000001419D4288 < 0)
         return;
+    void* pData = g_00000001419D4278;
+    FreeIt(pData);
+}
+''',
+    'getallocator_reference': ALLOC + GLOBALS + '''
+IAllocator& GetAllocator();
+''' + MARK + '''void sub_00000001415AD430()
+{
+    if (g_00000001419D4288 < 0)
+        return;
+    void* pData = g_00000001419D4278;
+    GetAllocator().Free(pData);
+}
+''',
+    'noreturn_free': '''
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void __declspec(noreturn) Free(void* pMemory);
+};
+IAllocator* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+extern void* g_00000001419D4278;   // 0x00000001419D4278
+extern long long g_00000001419D4288;   // 0x00000001419D4288
+''' + MARK + '''void sub_00000001415AD430()
+{
+    if (g_00000001419D4288 < 0)
+        return;
+    void* pData = g_00000001419D4278;
     sub_0000000140BB4BD0()->Free(pData);
 }
 ''',
-    'global_object_inline_dtor': HEAD + '''
+    'volatile_locals': ALLOC + GLOBALS + MARK + '''void sub_00000001415AD430()
+{
+    if (g_00000001419D4288 < 0)
+        return;
+    volatile void* pData = g_00000001419D4278;
+    sub_0000000140BB4BD0()->Free(const_cast<void*>(pData));
+}
+''',
+    'global_object_inline_dtor': ALLOC + '''
 struct Buffer
 {
     void* pData;
@@ -75,9 +143,9 @@ struct Buffer
         }
     }
 };
-Buffer g_00000001419D4278;
+Buffer g_buffer;
 ''',
-    'global_object_dtor_early_return': HEAD + '''
+    'global_object_dtor_early_return': ALLOC + '''
 struct Buffer
 {
     void* pData;
@@ -92,9 +160,28 @@ struct Buffer
         sub_0000000140BB4BD0()->Free(pMemory);
     }
 };
-Buffer g_00000001419D4278;
+Buffer g_buffer;
 ''',
-    'global_object_no_dtor_member_call': HEAD + '''
+    'global_object_dtor_out_of_line': ALLOC + '''
+struct Buffer
+{
+    void* pData;
+    unsigned long long nCount;
+    long long nCapacity;
+
+    ~Buffer();
+};
+Buffer g_buffer;
+Buffer::~Buffer()
+{
+    if (nCapacity >= 0)
+    {
+        void* pMemory = pData;
+        sub_0000000140BB4BD0()->Free(pMemory);
+    }
+}
+''',
+    'global_object_member_no_dtor': ALLOC + '''
 struct Buffer
 {
     void* pData;
@@ -110,9 +197,9 @@ struct Buffer
         }
     }
 };
-Buffer g_00000001419D4278;
+Buffer g_buffer;
 ''',
-    'member_function_global': HEAD + '''
+    'member_function_global': ALLOC + '''
 struct Buffer
 {
     void* pData;
@@ -121,10 +208,8 @@ struct Buffer
 
     void Release();
 };
-Buffer g_00000001419D4278;
-
-// 0x00000001415AD430
-void Buffer::Release()
+extern Buffer g_00000001419D4278;
+''' + MARK + '''void Buffer::Release()
 {
     if (g_00000001419D4288 >= 0)
     {
@@ -133,26 +218,7 @@ void Buffer::Release()
     }
 }
 ''',
-    'atexit_marked_helper': HEAD + '''
-struct Buffer
-{
-    void* pData;
-    unsigned long long nCount;
-    long long nCapacity;
-
-    ~Buffer();
-};
-Buffer g_00000001419D4278;
-Buffer::~Buffer()
-{
-    if (nCapacity >= 0)
-    {
-        void* pMemory = pData;
-        sub_0000000140BB4BD0()->Free(pMemory);
-    }
-}
-''',
-    'struct_dtor_call_helper': HEAD + '''
+    'struct_dtor_call_helper': ALLOC + '''
 struct Buffer
 {
     void* pData;
@@ -167,35 +233,56 @@ inline void FreeBuffer(Buffer* pBuffer)
         sub_0000000140BB4BD0()->Free(pMemory);
     }
 }
-Buffer g_00000001419D4278;
-
-// 0x00000001415AD430
-void sub_00000001415AD430()
+extern Buffer g_00000001419D4278;
+''' + MARK + '''void sub_00000001415AD430()
 {
     FreeBuffer(&g_00000001419D4278);
 }
 ''',
-    'reference_param_helper': HEAD + '''
-struct Buffer
+    'local_raii_guard': ALLOC + GLOBALS + MARK + '''void sub_00000001415AD430()
 {
-    void* pData;
-    unsigned long long nCount;
-    long long nCapacity;
-};
-inline void FreeBuffer(Buffer& rBuffer)
-{
-    if (rBuffer.nCapacity >= 0)
+    struct Guard
     {
-        void* pMemory = rBuffer.pData;
-        sub_0000000140BB4BD0()->Free(pMemory);
+        ~Guard()
+        {
+            if (g_00000001419D4288 >= 0)
+            {
+                void* pData = g_00000001419D4278;
+                sub_0000000140BB4BD0()->Free(pData);
+            }
+        }
+    } tGuard;
+}
+''',
+    'do_while': ALLOC + GLOBALS + MARK + '''void sub_00000001415AD430()
+{
+    do
+    {
+        if (g_00000001419D4288 < 0)
+            break;
+        void* pData = g_00000001419D4278;
+        sub_0000000140BB4BD0()->Free(pData);
+    } while (0);
+}
+''',
+    'if_else_empty': ALLOC + GLOBALS + MARK + '''void sub_00000001415AD430()
+{
+    if (g_00000001419D4288 >= 0)
+    {
+        void* pData = g_00000001419D4278;
+        sub_0000000140BB4BD0()->Free(pData);
+    }
+    else
+    {
     }
 }
-extern Buffer g_00000001419D4278;
-
-// 0x00000001415AD430
-void sub_00000001415AD430()
+''',
+    'cxx17_early_return': '// iblis: std:c++17\n' + ALLOC + GLOBALS + MARK + '''void sub_00000001415AD430()
 {
-    FreeBuffer(g_00000001419D4278);
+    if (g_00000001419D4288 < 0)
+        return;
+    void* pData = g_00000001419D4278;
+    sub_0000000140BB4BD0()->Free(pData);
 }
 ''',
 }
