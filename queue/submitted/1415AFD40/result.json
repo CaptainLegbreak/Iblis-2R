@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415AFD40",
+ "target": "sub_00000001415AFD40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_00000001415AFD40::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001415AFD40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a2b3a1918b0465a8c4cdb20aca4a5d98190010bcef8ddf4c53fa14262d4ceb6e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 23:42:17",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb10",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-y25v",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:39:05",
+   "released": "2026-12-12 22:44:23",
+   "reason": "open cmp/jl string-buffer family: early-return form is 63 B vs 58 B (dead mov rbx restore before the shared exit); see NOTES.md and MATCHING_LESSONS",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_00000001415AFD40: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ]
+}
