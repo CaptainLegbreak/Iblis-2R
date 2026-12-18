@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140280E20",
+ "target": "sub_0000000140280E20",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140280E20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x23",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x49",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8c6b3b39c16fc58fad14744e6a32ee5403101628ee77d3f90056a41ee729f869",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 15:41:00",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 01:37:09",
+   "released": "2026-12-13 06:37:43",
+   "reason": "assert block order: original lays out the type assert's block before the null assert's; tried nested if, inline getter, else-if, C++17",
+   "compiles": 6,
+   "distance": 1014,
+   "last_problem": "sub_0000000140280E20: ours is 103 bytes, the original is 89",
+   "best": true
+  }
+ ]
+}

@@ -17,6 +17,8 @@ struct D2UnitStrc
 void* sub_0000000140280E20(D2UnitStrc* pUnit)
 {
     D2_ASSERT(pUnit);
-    D2_ASSERT(pUnit->dwUnitType == 2);
-    return pUnit->pObjectData->p10;
+    if (pUnit->dwUnitType == 2)
+        return pUnit->pObjectData->p10;
+    // Actual Codex Units.cpp1875 has unconditional fatal else after valid object return.
+    D2_ASSERT(false);
 }
