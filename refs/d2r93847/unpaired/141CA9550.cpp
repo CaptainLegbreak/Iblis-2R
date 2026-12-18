@@ -1,0 +1,19 @@
+// Exit-time teardown of three globals: 0x141459070 on 0x1429E32E0, 0x14007C160 on 0x1429E32C0, then the log lock 0x1429E32B8. Written
+// from the disassembly.
+
+struct D2LogLockStrc;
+
+void sub_0000000141459070(void* pObject);   // 0x0000000141459070
+void sub_000000014007C160(void* pObject);   // 0x000000014007C160
+void sub_0000000140078D20_DeleteLock(D2LogLockStrc* pLock);   // 0x0000000140078D20
+extern void* g_00000001429E32E0;   // 0x00000001429E32E0
+extern void* g_00000001429E32C0;   // 0x00000001429E32C0
+extern D2LogLockStrc g_00000001429E32B8;   // 0x00000001429E32B8
+
+// 0x0000000141CA9550
+void sub_0000000141CA9550()
+{
+    sub_0000000141459070(&g_00000001429E32E0);
+    sub_000000014007C160(&g_00000001429E32C0);
+    sub_0000000140078D20_DeleteLock(&g_00000001429E32B8);
+}

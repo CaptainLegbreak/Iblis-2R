@@ -1,0 +1,17 @@
+// True when the setting 0x142A457EC is above 8 and 0x140A197A0 accepts the object 0x140A19730 returns. Written from
+// the disassembly.
+
+extern int g_0000000142A457EC;   // 0x0000000142A457EC
+void* sub_0000000140A19730();   // 0x0000000140A19730
+bool sub_0000000140A197A0(void* pObject);   // 0x0000000140A197A0
+
+// 0x00000001400F8530
+bool sub_00000001400F8530()
+{
+    if (g_0000000142A457EC > 8 && sub_0000000140A197A0(sub_0000000140A19730()))
+    {
+        return true;
+    }
+
+    return false;
+}

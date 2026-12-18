@@ -1,0 +1,21 @@
+// Constructor: sets the vtable 0x1420BE1B0, initialises the member at +0x08 (0x141234800), then runs 0x141B37320 on the object.
+// Written from the disassembly as a plain function.
+
+struct sub_0000000141B282E0_Object
+{
+    const void* pVtable;                             // +0x00
+    unsigned char aMember[0x8];                      // +0x08
+};
+
+extern const void* const g_00000001420BE1B0;   // 0x00000001420BE1B0
+void sub_0000000141234800(void* pMember);   // 0x0000000141234800
+void sub_0000000141B37320(void* pObject);   // 0x0000000141B37320
+
+// 0x0000000141B282E0
+sub_0000000141B282E0_Object* sub_0000000141B282E0(sub_0000000141B282E0_Object* pObject)
+{
+    pObject->pVtable = &g_00000001420BE1B0;
+    sub_0000000141234800(pObject->aMember);
+    sub_0000000141B37320(pObject);
+    return pObject;
+}

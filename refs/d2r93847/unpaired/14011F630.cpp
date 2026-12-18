@@ -1,0 +1,11 @@
+extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, size_t nSize);   // 0x00000001412D3660
+void* sub_00000001401219C0();   // 0x00000001401219C0
+void sub_0000000140121FB0();   // 0x0000000140121FB0
+extern char g_00000001422A8630[0x564];   // 0x00000001422A8630
+
+// 0x000000014011F630
+void sub_000000014011F630()
+{
+    memcpy(g_00000001422A8630, sub_00000001401219C0(), 0x564);
+    sub_0000000140121FB0();
+}

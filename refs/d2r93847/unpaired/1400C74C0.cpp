@@ -1,0 +1,14 @@
+// ui.cpp: when 0x14008AF90 allows it, runs 0x14009ADC0 with the callback 0x1400D0BE0.
+
+int sub_000000014008AF90();   // 0x000000014008AF90
+void sub_00000001400D0BE0();   // 0x00000001400D0BE0
+void sub_000000014009ADC0(void (*pfCallback)());   // 0x000000014009ADC0
+
+// 0x00000001400C74C0
+void sub_00000001400C74C0()
+{
+    if (sub_000000014008AF90())
+    {
+        sub_000000014009ADC0(sub_00000001400D0BE0);
+    }
+}

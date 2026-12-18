@@ -244,6 +244,33 @@ for _ in range(10):
     if not g:
         break
 
+# compiled, last so the methods above give the same pairs with or without it: 93847's verified source compiled with
+# this build's compiler gives this function's code, exactly or by a clear margin (tools/d2r93847_compiled.py; both
+# 100% right on the 411 verified functions already paired). Where it contradicts a fuzzy pair, it wins.
+cj = os.path.join(ROOT, 'build', 'd2r93847_compiled.json')
+replaced = 0
+verified_ints = None
+if os.path.exists(cj):
+    res = {k: r for k, r in json.load(open(cj))['results'].items() if r['status'] in ('pair', 'similar')}
+    claims = collections.Counter(r['va'] for r in res.values())
+    mverified = {int(d, 16) for d in os.listdir(os.path.join(IR, 'queue', 'matched'))}
+    for va93, r in sorted(res.items()):
+        if claims[r['va']] > 1:         # twins in 93847 (the same code twice): which one this is cannot be told
+            continue
+        b, a = int(r['va'], 16), int(va93, 16)
+        if b not in B or a not in A or pair.get(b) == a:
+            continue
+        old = [x for x in (b if b in pair else None, rpair.get(a)) if x is not None]
+        # an exact pair, or one whose 93847 side is verified too (then the two 93847 functions are twins), stays
+        if any(how[x] == 'same code' or pair[x] in mverified for x in old):
+            continue
+        for x in set(old):
+            del rpair[pair[x]], pair[x], how[x]
+            replaced += 1
+        add(b, a, 'compiled' if r['status'] == 'pair' else 'compiled-similar', 0.3, 3.0)
+    print('compiled pairs: %d (%d fuzzy pairs they contradicted replaced)'
+          % (sum(1 for h in how.values() if h.startswith('compiled')), replaced))
+
 # addresses: in a same-code pair both builds have the same instructions, so every call target and rip-relative
 # reference lines up; a 93847 address that always lands on the same address here is mapped (globals and callees)
 def targets(img, va, size):
@@ -262,7 +289,7 @@ def targets(img, va, size):
 img_a, img_b = Image(a_.image93847), Image(settings()['image'])
 seen = collections.defaultdict(set)
 for b, a in pair.items():
-    if how[b] != 'same code':
+    if how[b] not in ('same code', 'compiled'):
         continue
     ta, tb = targets(img_a, a, A[a]['size']), targets(img_b, b, B[b]['size'])
     if len(ta) != len(tb):
@@ -298,7 +325,8 @@ def defined_name(src, va):
     return None
 
 
-CONF = {'same code': 'exact', 'callee order': 'high', 'shared callees': 'high'}
+CONF = {'same code': 'exact', 'compiled': 'exact', 'callee order': 'high', 'shared callees': 'high',
+        'compiled-similar': 'high'}
 irn = {r['address']: r for r in csv.DictReader(open(os.path.join(IR, 'names.csv')))}
 irc = {}
 cp = json.load(open(os.path.join(IR, 'build', 'codex_pairs.json')))
@@ -352,12 +380,48 @@ for rec in records:
             shutil.copy(verified[v], os.path.join(inline_dir, short(v) + '.cpp'))
             inline[v] = 'refs/d2r93847/inline/%s.cpp' % short(v)
 print('93847 bodies of unpaired helpers that ported sources call: %d (refs/d2r93847/inline/)' % len(inline))
+# every other verified 93847 source: no function here is known to be it (inlined everywhere, changed beyond the
+# methods above, or gone), but it is verified work, so it is kept here with what helps recognise it: its name, file,
+# string literals, and the addresses here of the functions and globals it uses (a candidate calls the same ones)
+unp_dir = os.path.join(refs, 'unpaired')
+os.makedirs(unp_dir)
+exported = {r['va93847'] for r in records if r.get('verified93847')} | set(inline)
+known_all = dict(addr_map)
+known_all.update({va_key(a): va_key(b) for a, b in rpair.items()})
+unpaired = []
+for v, path in sorted(verified.items()):
+    if v in exported:
+        continue
+    src = open(path, errors='replace').read()
+    shutil.copy(path, os.path.join(unp_dir, short(v) + '.cpp'))
+    r = irn.get(v, {})
+    rec = dict(va93847=v, source='refs/d2r93847/unpaired/%s.cpp' % short(v))
+    fname = defined_name(src, v)
+    name = r.get('name') if r.get('source') not in (None, '', 'placeholder') else None
+    if not name and fname and 'sub_' not in fname and not re.search(r'[0-9A-Fa-f]{9}', fname):
+        name = fname
+    if name:
+        rec['name'] = name
+    for k in ('module', 'file'):
+        if r.get(k):
+            rec[k] = r[k]
+    strs = sorted(set(re.findall(r'"((?:[^"\\\n]|\\.){4,80})"', src)))[:6]
+    if strs:
+        rec['strings'] = strs
+    uses = sorted({known_all[va_key(h)] for h in re.findall(r'//\s*0x([0-9A-Fa-f]{9,16})\b', src)
+                   if va_key(h) in known_all and va_key(h) != v})
+    if uses:
+        rec['uses_here'] = uses
+    unpaired.append(rec)
+print('other verified 93847 sources, kept in refs/d2r93847/unpaired/: %d (%d named, %d using known addresses)'
+      % (len(unpaired), sum('name' in u for u in unpaired), sum('uses_here' in u for u in unpaired)))
 json.dump(dict(note='Functions of this build paired with D2R build 93847 (patch 3.3, Iblis-Resurrected), and what that '
                     'project knew about each: name, source file, notes, its Iblis-Codex pair, and its verified source '
                     '(refs/d2r93847/, for functions still open here). Made by tools/d2r93847_pairs.py; confidence: '
                     'exact (same code), high (callee order, shared callees), medium (string, anchored order, constants).',
                addresses=addr_map,
                inline_bodies=inline,
+               unpaired=unpaired,
                image93847_sha256=SHA93847, resurrected_commit=os.popen('git -C "%s" rev-parse --short HEAD' % IR).read().strip(),
                pairs=records), open(os.path.join(ROOT, 'build', 'd2r93847.json'), 'w'), indent=0)
 c = collections.Counter(r['method'] for r in records)

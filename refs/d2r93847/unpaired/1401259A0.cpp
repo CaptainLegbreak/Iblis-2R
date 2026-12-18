@@ -1,0 +1,10 @@
+// Passes whether 0x1400B9900 returned 0 to 0x1400B9CC0 (tail call).
+
+int sub_00000001400B9900();   // 0x00000001400B9900
+void sub_00000001400B9CC0(int bValue);   // 0x00000001400B9CC0
+
+// 0x00000001401259A0
+void sub_00000001401259A0()
+{
+    sub_00000001400B9CC0(sub_00000001400B9900() == 0);
+}

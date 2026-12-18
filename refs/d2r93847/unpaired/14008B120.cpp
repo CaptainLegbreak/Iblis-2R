@@ -1,0 +1,10 @@
+// D2Client game: passes what 0x1409FBEC0 returns to 0x1409ED0E0 (tail call).
+
+int sub_00000001409FBEC0();   // 0x00000001409FBEC0
+void sub_00000001409ED0E0(int nValue);   // 0x00000001409ED0E0
+
+// 0x000000014008B120
+void sub_000000014008B120()
+{
+    sub_00000001409ED0E0(sub_00000001409FBEC0());
+}

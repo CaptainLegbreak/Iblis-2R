@@ -1,0 +1,9 @@
+// Toggles the flag 0x142A23444 (0 becomes 1, anything else 0).
+
+extern int g_0000000142A23444;   // 0x0000000142A23444
+
+// 0x000000014008EC00
+void sub_000000014008EC00()
+{
+    g_0000000142A23444 = !g_0000000142A23444;
+}

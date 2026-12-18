@@ -1,0 +1,18 @@
+// Unless 0x14008D3D0 reports a state or the local player is flagged by 0x140099B60, runs 0x14011F5D0 and then
+// 0x140118810 with 1.
+
+int sub_000000014008D3D0();   // 0x000000014008D3D0
+int sub_000000014008B2D0();   // 0x000000014008B2D0
+bool sub_0000000140099B60(int nPlayerId);   // 0x0000000140099B60
+bool sub_000000014011F5D0();   // 0x000000014011F5D0
+void sub_0000000140118810(int nValue);   // 0x0000000140118810
+
+// 0x000000014011BEC0
+void sub_000000014011BEC0()
+{
+    if (!sub_000000014008D3D0() && !sub_0000000140099B60(sub_000000014008B2D0()))
+    {
+        sub_000000014011F5D0();
+        sub_0000000140118810(1);
+    }
+}

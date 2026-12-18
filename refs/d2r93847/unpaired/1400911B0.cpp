@@ -1,0 +1,13 @@
+// Runs 0x140080B00 with true, clears 0x140080AF0's global with 0, then runs 0x14008AB50 (tail call).
+
+void sub_0000000140080B00(bool bValue);   // 0x0000000140080B00
+void sub_0000000140080AF0(int nValue);   // 0x0000000140080AF0
+void sub_000000014008AB50();   // 0x000000014008AB50
+
+// 0x00000001400911B0
+void sub_00000001400911B0()
+{
+    sub_0000000140080B00(true);
+    sub_0000000140080AF0(0);
+    sub_000000014008AB50();
+}

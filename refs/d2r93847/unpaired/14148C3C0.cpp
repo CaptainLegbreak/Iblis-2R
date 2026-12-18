@@ -1,0 +1,10 @@
+// True when 0x140D2E490 returns 0 for what 0x1400DFDB0 returns.
+
+void* sub_00000001400DFDB0();   // 0x00000001400DFDB0
+int sub_0000000140D2E490(void* pValue);   // 0x0000000140D2E490
+
+// 0x000000014148C3C0
+bool sub_000000014148C3C0()
+{
+    return sub_0000000140D2E490(sub_00000001400DFDB0()) == 0;
+}

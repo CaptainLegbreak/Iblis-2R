@@ -1,0 +1,15 @@
+// D2R-only: an exit-time cleanup: releases the global object and clears it. Written from the disassembly.
+
+extern void* g_00000001434CB670;   // 0x00000001434CB670
+
+void sub_0000000140A3BEB0(void* pObject, int nValue, unsigned int nFlags);   // 0x0000000140A3BEB0
+
+// 0x0000000141C8A6C0
+void sub_0000000141C8A6C0()
+{
+    if (g_00000001434CB670)
+    {
+        sub_0000000140A3BEB0(g_00000001434CB670, 0, 0);
+        g_00000001434CB670 = nullptr;
+    }
+}

@@ -1,0 +1,11 @@
+struct sub_000000014139DC70_Record;
+
+sub_000000014139DC70_Record* sub_000000014139DC70();   // 0x000000014139DC70
+const char* sub_00000001413BEBD0(void* pService);   // 0x00000001413BEBD0
+void sub_0000000140CDD4B0_Text(const char* szFormat, ...);   // 0x0000000140CDD4B0
+
+// 0x000000014140A5D0
+void sub_000000014140A5D0()
+{
+    sub_0000000140CDD4B0_Text("BGS Login Status: %s", sub_00000001413BEBD0((char*)sub_000000014139DC70() + 0x50D060));
+}

@@ -1,0 +1,22 @@
+// Scalar deleting destructor of a 0x28-byte class, written as a plain function (the compiler's ??_G cannot
+// carry an address marker): resets the vtable to 0x141DF50B8 and frees the object when bit 0 of the flags is set.
+
+struct sub_0000000140E13700_Object
+{
+    const void* pVtable;
+};
+
+void operator delete(void* pMemory, size_t nSize) noexcept;   // 0x00000001407E63C0
+extern const void* const g_0000000141DF50B8;   // 0x0000000141DF50B8
+
+// 0x0000000140E13700
+sub_0000000140E13700_Object* sub_0000000140E13700(sub_0000000140E13700_Object* pObject, unsigned int nFlags)
+{
+    pObject->pVtable = &g_0000000141DF50B8;
+    if (nFlags & 1)
+    {
+        operator delete(pObject, 0x28);
+    }
+
+    return pObject;
+}

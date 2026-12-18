@@ -1,0 +1,15 @@
+struct D2UIWidgetStrc;
+
+void sub_0000000140857C00(D2UIWidgetStrc* pWidget);   // 0x0000000140857C00
+void sub_00000001408569A0(void* pObject);   // 0x00000001408569A0
+void sub_000000014137FBA0();   // 0x000000014137FBA0
+void sub_0000000141568850(void* pObject);   // 0x0000000141568850
+
+// 0x0000000141567220
+void sub_0000000141567220(D2UIWidgetStrc* pWidget)
+{
+    sub_0000000140857C00(pWidget);
+    sub_00000001408569A0(pWidget);
+    sub_000000014137FBA0();
+    sub_0000000141568850(pWidget);
+}

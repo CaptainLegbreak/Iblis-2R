@@ -1,0 +1,19 @@
+// D2R quest NPC filter (a2q4): true for the NPC 0xC9 while the quest's reward-granted flag (quest 8, flag 0) is
+// clear. Written from the disassembly in the shape of the Codex ActiveFilterCallbacks.
+
+struct D2QuestDataStrc;
+struct D2UnitStrc;
+struct D2BitBufferStrc;
+
+int QUESTRECORD_GetQuestState(D2BitBufferStrc* hQuestRecord, int nQuest, int nState);   // 0x0000000140325C50
+
+// 0x000000014059EDF0
+bool sub_000000014059EDF0(D2QuestDataStrc* pQuest, unsigned short nNpcId, D2UnitStrc* pPlayer, D2BitBufferStrc* pQuestFlags)
+{
+    if (nNpcId == 0xC9 && !QUESTRECORD_GetQuestState(pQuestFlags, 8, 0))
+    {
+        return true;
+    }
+
+    return false;
+}

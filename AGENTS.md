@@ -93,10 +93,12 @@ LTCG inlined from other functions whose bodies nobody had matched yet. So the qu
 Build 93847 (patch 3.3) was reconstructed in an earlier project. Everything useful from it is in this repository,
 so never go looking for that project: it is not public and you don't need it.
 
-- `build/d2r93847.json` pairs 6,289 of this build's functions with their 93847 versions, with what was known there:
+- `build/d2r93847.json` pairs 6,374 of this build's functions with their 93847 versions, with what was known there:
   name, source file, notes, its Iblis-Codex pair. Confidence: **exact** (the same code once addresses are masked),
-  **high** (the call graph pins it), **medium** (strings, constants, call order or caller vote: a hint). Its
-  `addresses` map 9,266 93847 function and global addresses to this build's. Exact and high names and
+  **high** (the call graph pins it, or 93847's source compiled here comes out clearly closest to it), **medium**
+  (strings, constants, call order or caller vote: a hint). **exact** includes `compiled`: 93847's verified source,
+  compiled with this build's compiler, gives this function's code. Its
+  `addresses` map 9,370 93847 function and global addresses to this build's. Exact and high names and
   files are already in `names.csv` (evidence `d2r93847-<method>`); the brief shows every pair.
 - `refs/d2r93847/<VA>.cpp` is 93847's verified source of a function still open here. `python tools/port93847.py
   <VA>` writes `work/<VA>/port93847_draft.cpp`: addresses moved to this build, `#line` removed (D2Assert.h here
@@ -106,6 +108,11 @@ so never go looking for that project: it is not public and you don't need it.
 - A callee the draft lists as `INLINE?` has no function here but was verified in 93847: LTCG most likely inlined it.
   Its 93847 body is in `refs/d2r93847/inline/<93847 VA>.cpp`; where the original has no call for it, define it
   `inline` in your unit with that body (asserts become retail through D2Assert.h).
+- `refs/d2r93847/unpaired/` holds every other source 93847 verified, 6,868 functions that no function here is
+  paired with yet (inlined everywhere by LTCG, changed, or not found). `build/d2r93847.json` "unpaired" lists each
+  with its name, file, string literals and the addresses here of what it calls. When a function has no pair, the
+  brief's D2R 93847 section lists unpaired sources that call mostly the same functions: check one against the
+  disassembly; if it is the same function, port it by hand (its markers are 93847 addresses).
 - 93847 was built without LTCG and with file/line asserts, so a non-exact pair's source shows what the function
   does, not how this build's bytes are laid out.
 

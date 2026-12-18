@@ -1,0 +1,11 @@
+void* sub_00000001400E04B0();   // 0x00000001400E04B0
+void sub_0000000140D2F020(void* pObject, int nValue);   // 0x0000000140D2F020
+void sub_00000001400CD7C0(int nId, int nValue);   // 0x00000001400CD7C0
+
+// 0x000000014024B170
+void sub_000000014024B170()
+{
+    void* pObject = sub_00000001400E04B0();
+    sub_0000000140D2F020(pObject, 0);
+    sub_00000001400CD7C0(10, 0);
+}

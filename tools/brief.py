@@ -186,14 +186,42 @@ def codex_reference(va, row, size):
                   'is not identified yet). Work from the disassembly and D2MOO.', '']
 
 
+def unpaired_candidates(vk, db):
+    """Verified 93847 sources no function here is paired with (refs/d2r93847/unpaired/) that call mostly the same
+    functions this one calls: one of them may be this function's 93847 version."""
+    from workqueue import callgraph
+    mine = set(callgraph().get(vk, []))
+    if len(mine) < 2:
+        return []
+    funcs = functions()
+    hits = []
+    for u in db.get('unpaired', []):
+        theirs = {v for v in u.get('uses_here', []) if v in funcs}
+        shared = len(mine & theirs)
+        if shared >= 3 and shared >= 0.6 * len(theirs) and shared >= 0.4 * len(mine):
+            hits.append((shared / len(mine | theirs), shared, len(theirs), u))
+    if not hits:
+        return []
+    hits.sort(key=lambda h: -h[0])
+    out = ['## D2R 93847 (patch 3.3)', '',
+           'No 93847 function is paired with this one, but these verified 93847 sources call mostly the same functions '
+           '(a hint, not a pair: read one against the disassembly before using it):', '']
+    for score, shared, n, u in hits[:3]:
+        out.append('- `%s`%s%s: calls %d of the %d functions this one calls (of its %d known here)'
+                   % (u['source'], ' `%s`' % u['name'] if u.get('name') else '', ' (%s)' % u['file'] if u.get('file') else '',
+                      shared, len(mine), n))
+    return out + ['']
+
+
 def d2r93847_section(vk):
     """What D2R build 93847 (patch 3.3) shows of this function, from build/d2r93847.json (tools/d2r93847_pairs.py)."""
     p = os.path.join(ROOT, 'build', 'd2r93847.json')
     if not os.path.exists(p):
         return []
-    q = next((r for r in json.load(open(p))['pairs'] if r['va'] == vk), None)
+    db = json.load(open(p))
+    q = next((r for r in db['pairs'] if r['va'] == vk), None)
     if not q:
-        return []
+        return unpaired_candidates(vk, db)
     trust = {'exact': 'exact: the two builds have the same code here, so a source that matched 93847 should match this '
                       'build once its addresses are this build\'s',
              'high': 'high: the call graph pins it',

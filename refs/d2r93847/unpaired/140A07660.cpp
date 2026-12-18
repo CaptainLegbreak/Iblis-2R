@@ -1,0 +1,9 @@
+// Returns the global 0x1434C53C0.
+
+extern bool g_00000001434C53C0;   // 0x00000001434C53C0
+
+// 0x0000000140A07660
+bool sub_0000000140A07660()
+{
+    return g_00000001434C53C0;
+}

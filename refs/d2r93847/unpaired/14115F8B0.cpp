@@ -1,0 +1,11 @@
+// Releases the object at 0x143559970 through 0x1411C9410 and clears the pointer.
+
+void sub_00000001411C9410(void* pObject);   // 0x00000001411C9410
+extern void* g_0000000143559970;   // 0x0000000143559970
+
+// 0x000000014115F8B0
+void sub_000000014115F8B0()
+{
+    sub_00000001411C9410(g_0000000143559970);
+    g_0000000143559970 = nullptr;
+}

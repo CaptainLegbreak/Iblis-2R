@@ -1,0 +1,10 @@
+// Forwarding: passes what 0x14085E5C0 returns to 0x14085DCD0 (tail call).
+
+void* sub_000000014085E5C0();   // 0x000000014085E5C0
+void sub_000000014085DCD0(void* pObject);   // 0x000000014085DCD0
+
+// 0x000000014011BFC0
+void sub_000000014011BFC0()
+{
+    sub_000000014085DCD0(sub_000000014085E5C0());
+}

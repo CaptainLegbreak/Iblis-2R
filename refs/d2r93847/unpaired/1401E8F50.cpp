@@ -1,0 +1,16 @@
+// Passes the global block 0x141CDE160 and what 0x14008B2E0 returns to 0x140A07D10 (tail call).
+
+struct sub_00000001401E8F50_Block
+{
+    char _unk0x00[0x08];
+};
+
+extern sub_00000001401E8F50_Block g_0000000141CDE160;   // 0x0000000141CDE160
+int sub_000000014008B2E0();   // 0x000000014008B2E0
+void sub_0000000140A07D10(sub_00000001401E8F50_Block* pBlock, int nValue);   // 0x0000000140A07D10
+
+// 0x00000001401E8F50
+void sub_00000001401E8F50()
+{
+    sub_0000000140A07D10(&g_0000000141CDE160, sub_000000014008B2E0());
+}

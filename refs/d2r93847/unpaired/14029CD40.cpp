@@ -1,0 +1,9 @@
+// Calls 0x140428CA0 with 0 (tail call).
+
+void sub_0000000140428CA0(int nValue);   // 0x0000000140428CA0
+
+// 0x000000014029CD40
+void sub_000000014029CD40()
+{
+    sub_0000000140428CA0(0);
+}

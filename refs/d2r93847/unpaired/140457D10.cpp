@@ -1,0 +1,42 @@
+// 0x0000000140457D10  Source/D2Game/Missiles/MissMode.cpp
+// A unit-find callback D2R added: accepts a player or a monster when the search's own test (0x140467AA0) does.
+#include "D2Assert.h"
+
+struct D2GameStrc;
+struct D2UnitStrc;
+
+struct D2MissileFindArgStrc
+{
+    void* p00;                                       // +0x00
+    void* p08;                                       // +0x08
+    void* p10;                                       // +0x10
+    void* p18;                                       // +0x18
+};
+
+int UNITS_GetUnitType(D2UnitStrc* pUnit);   // 0x000000014034B9D0
+int sub_0000000140467AA0(void* p00, void* p08, void* p10, D2UnitStrc* pUnit, void* p18);   // 0x0000000140467AA0
+
+inline int IsPlayerOrMonster(D2UnitStrc* pUnit)
+{
+    switch (UNITS_GetUnitType(pUnit))
+    {
+    case 0:
+    case 1:
+        return 1;
+    }
+
+    return 0;
+}
+
+// 0x0000000140457D10
+int sub_0000000140457D10(D2GameStrc* pGame, D2UnitStrc* pUnit, D2MissileFindArgStrc* pArgs)
+{
+#line 332 "D2Game\\src\\Missiles\\MissMode.cpp"
+    D2_ASSERT(pArgs && pArgs->p18);
+    if (pArgs && pArgs->p18 && IsPlayerOrMonster(pUnit) && sub_0000000140467AA0(pArgs->p00, pArgs->p08, pArgs->p10, pUnit, pArgs->p18))
+    {
+        return 1;
+    }
+
+    return 0;
+}

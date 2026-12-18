@@ -1,0 +1,12 @@
+struct sub_0000000141218350_Result;
+
+void sub_0000000141218190(sub_0000000141218350_Result* pResult, int nValue, unsigned char nFlag);   // 0x0000000141218190
+extern int g_0000000141E9A4E0;   // 0x0000000141E9A4E0
+extern unsigned char g_0000000141E9A4D7;   // 0x0000000141E9A4D7
+
+// 0x0000000141218350
+sub_0000000141218350_Result* sub_0000000141218350(sub_0000000141218350_Result* pResult)
+{
+    sub_0000000141218190(pResult, g_0000000141E9A4E0, g_0000000141E9A4D7);
+    return pResult;
+}

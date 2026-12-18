@@ -1,0 +1,16 @@
+// WinMain.cpp: 0x1406545D0's value when 0x140846210 says so, else the stored value at 0x1422A0D68.
+
+bool sub_0000000140846210();   // 0x0000000140846210
+int sub_00000001406545D0();   // 0x00000001406545D0
+extern int g_00000001422A0D68;   // 0x00000001422A0D68
+
+// 0x000000014007F510
+int sub_000000014007F510()
+{
+    if (sub_0000000140846210())
+    {
+        return sub_00000001406545D0();
+    }
+
+    return g_00000001422A0D68;
+}

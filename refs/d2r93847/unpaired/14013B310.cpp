@@ -1,0 +1,9 @@
+// Returns the global 0x142A4DC18.
+
+extern int g_0000000142A4DC18;   // 0x0000000142A4DC18
+
+// 0x000000014013B310
+int sub_000000014013B310()
+{
+    return g_0000000142A4DC18;
+}

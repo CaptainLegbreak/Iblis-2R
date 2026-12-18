@@ -1,0 +1,8 @@
+int* sub_00000001401ECC40(void* pMap, int* pKey);   // 0x00000001401ECC40
+extern char g_000000014235C2B0[];   // 0x000000014235C2B0
+
+// 0x00000001401EF4D0
+void sub_00000001401EF4D0(int nKey, int nValue)
+{
+    *sub_00000001401ECC40(g_000000014235C2B0, &nKey) = nValue;
+}

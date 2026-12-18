@@ -1,0 +1,10 @@
+// True when 0x141208710 returns 0 for what 0x141209EA0 returns.
+
+void* sub_0000000141209EA0();   // 0x0000000141209EA0
+int sub_0000000141208710(void* pValue);   // 0x0000000141208710
+
+// 0x00000001400DC9E0
+bool sub_00000001400DC9E0()
+{
+    return sub_0000000141208710(sub_0000000141209EA0()) == 0;
+}

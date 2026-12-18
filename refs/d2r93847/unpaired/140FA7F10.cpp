@@ -1,0 +1,14 @@
+// Runs 0x141616A80 with 0, then 0x14122AD90 on the pool lock 0x143545F20 (tail call).
+
+struct D2PoolLock;
+
+void sub_0000000141616A80(int nValue);   // 0x0000000141616A80
+void sub_000000014122AD90(D2PoolLock* pLock);   // 0x000000014122AD90
+extern D2PoolLock g_0000000143545F20;   // 0x0000000143545F20
+
+// 0x0000000140FA7F10
+void sub_0000000140FA7F10()
+{
+    sub_0000000141616A80(0);
+    sub_000000014122AD90(&g_0000000143545F20);
+}

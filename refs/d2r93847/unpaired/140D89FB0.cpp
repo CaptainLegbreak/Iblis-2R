@@ -1,0 +1,10 @@
+// Passes what 0x1407E65A0 returns to 0x1407E84E0 (tail call).
+
+void* sub_00000001407E65A0();   // 0x00000001407E65A0
+void sub_00000001407E84E0(void* pObject);   // 0x00000001407E84E0
+
+// 0x0000000140D89FB0
+void sub_0000000140D89FB0()
+{
+    sub_00000001407E84E0(sub_00000001407E65A0());
+}

@@ -1,0 +1,16 @@
+// npcmenu.cpp: clears UI var 11, resets 0x142A486A4, runs 0x14010DE80 for 0x142A4875C, clears UI var 8. Written
+// from the disassembly.
+
+void sub_00000001400C7D30(int nUIVar, int nState);   // 0x00000001400C7D30
+void sub_000000014010DE80(int nValue);   // 0x000000014010DE80
+extern int g_0000000142A4875C;   // 0x0000000142A4875C
+extern int g_0000000142A486A4;   // 0x0000000142A486A4
+
+// 0x000000014010CF80
+void sub_000000014010CF80()
+{
+    sub_00000001400C7D30(11, 0);
+    g_0000000142A486A4 = 0;
+    sub_000000014010DE80(g_0000000142A4875C);
+    sub_00000001400C7D30(8, 0);
+}

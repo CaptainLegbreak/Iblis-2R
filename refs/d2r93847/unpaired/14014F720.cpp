@@ -1,0 +1,17 @@
+// True when either flag 0x142A886E6 or 0x142A886FC is set, 0x142A886E7 is not, and 0x1400CC1E0 says no.
+
+extern bool g_0000000142A886E6;   // 0x0000000142A886E6
+extern bool g_0000000142A886E7;   // 0x0000000142A886E7
+extern bool g_0000000142A886FC;   // 0x0000000142A886FC
+bool sub_00000001400CC1E0();   // 0x00000001400CC1E0
+
+// 0x000000014014F720
+bool sub_000000014014F720()
+{
+    if ((g_0000000142A886E6 || g_0000000142A886FC) && !g_0000000142A886E7 && !sub_00000001400CC1E0())
+    {
+        return true;
+    }
+
+    return false;
+}
