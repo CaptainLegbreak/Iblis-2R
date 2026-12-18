@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 16:33:25",
+  "released": "2026-12-18 16:34:14",
+  "reason": "True propertytable10/Codex PropertyFunc10, faithful220/native218. Reservedsecond nullptr AddProperty setup absentnative; preserve canonical ABI, no argument omission or arbitrary value. Actual helper/drop evidence needed before repeatedfamily.",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_00000001402D2540: ours is 220 bytes, the original is 218",
+  "best": true
+ }
+]
