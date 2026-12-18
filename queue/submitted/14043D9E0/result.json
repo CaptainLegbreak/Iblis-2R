@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014043D9E0",
+ "target": "ACT3Q5_UnitIterate_UpdateQuestStateAfterMonsterKill",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DUNGEON_GetLevelIdFromRoom, QUESTS_GetQuestData, QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, DUNGEON_GetAdjacentRoomsListFromRoom, SUNIT_GetServerUnit"
+ ],
+ "functions_verified": [
+  "0x0000000140377260",
+  "0x000000014043D9E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x160",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x186",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3725f5f7973062e5be75aa9f44d56045301a4b679ec874f4b6f6b59423f0697f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 16:45:23",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
