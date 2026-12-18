@@ -19,11 +19,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
-      IMAGE_URL: 'https://sporting-features-jews-baby.trycloudflare.com/d2r95032.pe'
+      IMAGE_URL: 'https://kkwis-75-164-68-142.run.pinggy-free.link/d2r95032-filled.pe'
       IMAGE_SHA: '67053568747a927b8e3faa43eecbe535965e6ff4a7d74f243a0278c34f25d377'
-      CHAT_ID: '2r-fb02'
+      CHAT_ID: '2r-fb03'
       CONTRIBUTOR: 'freebuff-cloud'
-      FAMILY: 'setting_static'
+      FAMILY: 'global_buffer_free'
+      SLICE_VAS: '0x1415B66C0 0x1415B6700 0x1415B6740 0x1415B67C0 0x1415B6A00 0x1415B6A40 0x1415B6A80'
     steps:
       - name: Check out the contributor tree
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -78,27 +79,11 @@ jobs:
           cd matching
           mkdir -p work
           git pull -q --rebase origin main || true
-          python3 - <<'PY'
-          p = 'contrib/families/setting_static.py'
-          s = open(p).read()
-          reps = [
-              ("'struct Setting_%s' % V", "'struct Setting_00000001400A4060'"),
-              ("'    Setting_%s(const char* szName, Function_%s tOnChange);   // 0x00000001400A3CB0' % (V, V)",
-               "'    Setting_00000001400A4060(const char* szName, Function_%s tOnChange);   // 0x00000001400A3CB0' % V"),
-              ("'    ~Setting_%s();   // 0x00000001400A3DB0' % V",
-               "'    ~Setting_00000001400A4060();   // 0x00000001400A3DB0'"),
-              ("'Setting_%s* sub_%s()' % (V, V)", "'Setting_00000001400A4060* sub_%s()' % V"),
-              ("'    static Setting_%s s_tSetting(%s, Function_%s(g_%s));' % (V, literal(p['name']), V, O)",
-               "'    static Setting_00000001400A4060 s_tSetting(%s, Function_%s(g_%s));' % (literal(p['name']), V, O)"),
-          ]
-          for old, new in reps:
-              assert old in s, old
-              s = s.replace(old, new)
-          open(p, 'w').write(s)
-          print('patched setting_static generator to use the established Setting type name')
-          PY
+          git fetch -q origin cloud/first-match-chat
+          git show FETCH_HEAD:contrib/families/global_buffer_free.py > contrib/families/global_buffer_free.py
+          printf '%s\n' $SLICE_VAS > work/slice_global_buffer_free.txt
           export IBLIS_CHAT="$CHAT_ID"
-          bash contrib/families/run.sh "$FAMILY" "$CHAT_ID"
+          bash contrib/families/run.sh "$FAMILY" "$CHAT_ID" work/slice_global_buffer_free.txt
 
       - name: Release any functions left held
         if: always()
