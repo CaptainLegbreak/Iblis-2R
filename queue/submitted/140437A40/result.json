@@ -1,0 +1,45 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140437A40",
+ "target": "sub_0000000140437A40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState"
+ ],
+ "functions_verified": [
+  "0x000000014036AF00",
+  "0x0000000140437A40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xbc",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "796b59195e20bfe391cf27715dfc54d5279b98309f1de62565d94f6b6b755be8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 16:30:15",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 11:51:14",
+   "released": "2026-12-13 11:57:54",
+   "reason": "Same family as 0x14043AF20: retail keeps pQuestArg in r10 across the call to sub_000000014036AF00 (LTCG register knowledge), not reproducible standalone; park. Logic draft in work/140437A40/candidate.cpp (callbacks 0x140437580 / 0x140437600).",
+   "compiles": 1,
+   "distance": 1007,
+   "last_problem": "sub_0000000140437A40: ours is 218 bytes, the original is 211",
+   "best": true
+  }
+ ]
+}
