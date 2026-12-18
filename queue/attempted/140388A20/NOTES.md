@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-18 15:14:57
+
+Source-led Dec18 campaign: complete paired 93847 and Codex a5q2.cpp source, all known gameplay dependencies. Two scratch probes plus logged comparison. Baseline1459raw/1438normalized versus1467; genuine signed result-variable GUID source gives1460raw/1439normalized. Current strongest candidate retained. Native frame90 versus ours80. Group lookup loop and actual coordinate/questflag helpers reconstructed faithfully. Important unresolved ABI/source issue: actual old FreePosition source has eight formals; native does not set game RCX or stack args7/8 (17,100), whereas stock normalizer does not recognize those. Full observed source args retained, no omission/table/flag change. Null GUID branch orientation remains different. Need actual current callee source or genuine new lifetime mechanism, not grammar sweeps. Normal retail assertions unchanged and downstream opaque.
