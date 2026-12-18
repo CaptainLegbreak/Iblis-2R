@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415B1CE0",
+ "target": "sub_00000001415B1CE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_00000001415B1CE0::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001415B1CE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3096126dc4261fc73104b81a5e69cadeb471b06a7b882dcaa39858f3ec5eb152",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 23:58:50",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb11",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:41:48",
+   "released": "2026-12-12 22:43:10",
+   "reason": "dead rbx restore before the shared epilogue; original has none",
+   "compiles": 2,
+   "distance": 1005,
+   "last_problem": "sub_00000001415B1CE0: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ]
+}
