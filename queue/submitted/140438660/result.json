@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140438660",
+ "target": "ACT3Q1_StatusFilterCallback",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DUNGEON_GetLevelIdFromRoom, BITMANIP_GetBitState, QUESTRECORD_GetQuestState, ITEMS_FindQuestItem, SUNIT_GetPartyId, QUESTS_GetActNoFromLevelId"
+ ],
+ "functions_verified": [
+  "0x0000000140438660"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1a2",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b52d462b2aa66c9f84725bfe4b96fab5f8fe85227758f32939f85befb1ab1e8c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 15:41:15",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
