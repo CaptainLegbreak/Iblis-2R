@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140250EA0: ours is 110 bytes, the original is 109",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 22:00:03",
+  "released": "2026-12-17 22:00:57",
+  "reason": "Fresh actual113B EQUAL250C10 private helper independently validated; caller110/native109 unchanged, prior two-memory-CMP versus range/CSE mode gate remains. Actual Codex00624ED0 GetBaseStat source confirmed; no repeated old grammar. One compile, supported exact pin stock tools.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_0000000140250EA0: ours is 110 bytes, the original is 109"
  }
 ]
