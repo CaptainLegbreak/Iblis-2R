@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 14:26:19",
+  "released": "2026-12-18 14:27:32",
+  "reason": "Source-adapted Hellforge callback baseline609normalized/native608, second610; ordinary bitflag/GUID helper expansion and actual mappedquestcalls. No exact; notes preserve corrected accessor/iterator/count fields and source evidence.",
+  "compiles": 2,
+  "distance": 1008,
+  "last_problem": "ACT4Q3_Callback11_ScrollMessage: ours is 617 bytes, the original is 608",
+  "best": true
+ }
+]
