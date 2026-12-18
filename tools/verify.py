@@ -102,6 +102,29 @@ else:
         results[va] = r
         print('%s %s %s' % (va, r['status'], (r['problems'] or [''])[0][:120]), flush=True)
 
+def merge_rework(d, dst, prev):
+    if os.path.isdir(dst) and os.path.exists(os.path.join(dst, 'result.json')):
+        # a verified rework: the new source replaces the old one, but the match keeps its first contributor, chat
+        # and verification; the rework is credited in `reworks`, and the source it replaced is kept beside it
+        old = json.load(open(os.path.join(dst, 'result.json')))
+        entry = {k: prev.get(k) for k in ('contributor', 'chat', 'verified', 'verifier', 'cl', 'functions_verified')}
+        n = len(old.get('reworks', [])) + 1
+        if os.path.exists(os.path.join(dst, 'candidate.cpp')):
+            shutil.copy(os.path.join(dst, 'candidate.cpp'), os.path.join(d, 'previous%d.cpp' % n))
+            entry['replaced'] = 'previous%d.cpp' % n
+        for f in os.listdir(dst):                       # earlier reworks' replaced sources
+            if f.startswith('previous') and f.endswith('.cpp') and not os.path.exists(os.path.join(d, f)):
+                shutil.copy(os.path.join(dst, f), os.path.join(d, f))
+        merged = dict(old)
+        for k in ('functions_verified', 'restored', 'cl', 'imports'):   # what describes the source now in place
+            if k in prev:
+                merged[k] = prev[k]
+        merged['status'] = 'MATCHED'
+        merged['reworks'] = old.get('reworks', []) + [entry]
+        prev = merged
+    return prev
+
+
 def apply():
     ij = os.path.join(ROOT, 'build', 'imports.json')
     imports = json.load(open(ij)) if os.path.exists(ij) else None
@@ -147,6 +170,7 @@ def apply():
             continue
         if r.get('imports'):
             prev['imports'] = r['imports']
+        prev = merge_rework(d, dst, prev)
         json.dump(prev, open(os.path.join(d, 'result.json'), 'w'), indent=1)
         if os.path.isdir(dst):
             shutil.rmtree(dst)
