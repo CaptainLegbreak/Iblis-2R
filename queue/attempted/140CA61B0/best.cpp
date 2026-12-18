@@ -17,7 +17,7 @@ struct Function_0000000140CA61B0
 {
     unsigned long long nWord;
     unsigned long long nCapture;
-    unsigned long long n10, n18, n20, n28;
+    unsigned long long n10, n18, n20;
     explicit Function_0000000140CA61B0(const void* pVtbl) { nWord = (unsigned long long)pVtbl; }
     Function_0000000140CA61B0(const void* pVtbl, unsigned long long nCaptured)
     {
