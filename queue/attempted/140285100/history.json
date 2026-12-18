@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 22:00:27",
+  "released": "2026-12-17 22:04:31",
+  "reason": "Supported D2MOO INVENTORY_GetGrid identified;93847 pair wrong. Best371/native369: cached items load/controlflow +second allocator slotR9 vsnativeRAX. Genuine placement-arraynew recovers overflow/memset. Bounded probes, NOTES/sources retained.",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_0000000140285100: ours is 375 bytes, the original is 369",
+  "best": true
+ }
+]
