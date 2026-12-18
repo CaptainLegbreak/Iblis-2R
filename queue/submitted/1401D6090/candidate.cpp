@@ -17,7 +17,7 @@ struct Function_00000001401D6090
 {
     unsigned long long nWord;
     unsigned long long nCapture;
-    unsigned long long n10, n18, n20, n28;
+    unsigned long long n10, n18, n20;
     explicit Function_00000001401D6090(const void* pVtbl) { nWord = (unsigned long long)pVtbl; }
     Function_00000001401D6090(const void* pVtbl, unsigned long long nCaptured)
     {
@@ -65,10 +65,10 @@ struct Range_00000001401D6090
     int nMax;
 };
 
-struct Setting_00000001401D6090
+struct Setting_00000001400A4060
 {
-    Setting_00000001401D6090(const char* szName, Function_00000001401D6090 tOnChange);   // 0x00000001400A3CB0
-    ~Setting_00000001401D6090();   // 0x00000001400A3DB0
+    Setting_00000001400A4060(const char* szName, Function_00000001401D6090 tOnChange);   // 0x00000001400A3CB0
+    ~Setting_00000001400A4060();   // 0x00000001400A3DB0
     char pad00[0x30];
     int nFlags;                       // +0x30
     OptionalInt_00000001401D6090 tMin;              // +0x34
@@ -83,9 +83,9 @@ extern const char g_00000001417193F0[];
 extern const char g_0000000141758948[];
 
 // 0x00000001401D6090
-Setting_00000001401D6090* sub_00000001401D6090()
+Setting_00000001400A4060* sub_00000001401D6090()
 {
-    static Setting_00000001401D6090 s_tSetting("Max Difference", Function_00000001401D6090(g_00000001417193F0));
+    static Setting_00000001400A4060 s_tSetting("Max Difference", Function_00000001401D6090(g_00000001417193F0));
     s_tSetting.nFlags = 10;
     s_tSetting.tMin = 0;
     s_tSetting.tMax = 99;
