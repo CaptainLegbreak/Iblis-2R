@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 15:54:48",
+  "released": "2026-12-18 15:57:29",
+  "reason": "Full supported GoldenBirdquest source2probes1147normalized/native1160; C++17inert. Actualflags/party/GUID/item helpers adapted, known35E2F0 keptopaque only no networkingbody. Remaining phase/register/control alignment, noexact.",
+  "compiles": 2,
+  "distance": 1010,
+  "last_problem": "ACT3Q4_Callback11_ScrollMessage: ours is 1170 bytes, the original is 1160",
+  "best": true
+ }
+]
