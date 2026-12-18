@@ -87,11 +87,7 @@ jobs:
             python3 exp_cmp_dtor.py
           else
             git show FETCH_HEAD:contrib/families/global_buffer_free.py > contrib/families/global_buffer_free.py
-            python3 - <<'PY'
-            p = 'tools/skip_list.txt'
-            lines = [l for l in open(p) if not l.rstrip().endswith(' cmp-dtor')]
-            open(p, 'w').writelines(lines)
-            PY
+            sed -i '/ cmp-dtor$/d' tools/skip_list.txt
             printf '%s\n' $SLICE_VAS > work/slice_global_buffer_free.txt
             export IBLIS_CHAT="$CHAT_ID"
             bash contrib/families/run.sh "$FAMILY" "$CHAT_ID" work/slice_global_buffer_free.txt
