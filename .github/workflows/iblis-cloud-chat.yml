@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
-      IMAGE_URL: 'https://meets-file-python-settings.trycloudflare.com/d2r95032.pe'
+      IMAGE_URL: 'https://evaluation-reproduced-racks-radar.trycloudflare.com/d2r95032.pe'
       IMAGE_SHA: '67053568747a927b8e3faa43eecbe535965e6ff4a7d74f243a0278c34f25d377'
       CHAT_ID: '2r-fb01'
       CONTRIBUTOR: 'freebuff-cloud'
@@ -43,6 +43,8 @@ jobs:
         run: |
           sudo apt-get -qq update
           sudo apt-get install -y -qq --no-install-recommends wine64 msitools
+          python3 -m pip install --user --break-system-packages -q capstone
+          python3 -c "import capstone; print('capstone', capstone.__version__)"
 
       - name: Stage the filled image for this job only
         run: |
