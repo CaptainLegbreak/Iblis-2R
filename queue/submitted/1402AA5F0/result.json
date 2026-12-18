@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402AA5F0",
+ "target": "UNITROOM_RemoveUnitFromUpdateQueue",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402AA5F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xa5",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "178ac8c3ff1b6caf10aa65c9cd44e9ad0f74d20e358680b27298fb54097bfe96",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 14:21:37",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 23:14:32",
+   "released": "2026-12-16 23:20:44",
+   "reason": "actual Codex UpdateQueue removal192normvs181; nextvalue vs native nextfield address and branch/save layout; early unlink205/197",
+   "compiles": 3,
+   "distance": 1025,
+   "last_problem": "sub_00000001402AA5F0: ours is 206 bytes, the original is 181",
+   "best": true
+  }
+ ]
+}

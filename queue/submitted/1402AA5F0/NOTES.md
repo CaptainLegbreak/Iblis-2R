@@ -1,0 +1,3 @@
+Stock official exact-pin67053568747a927b8e3faa43eecbe535965e6ff4a7d74f243a0278c34f25d377, no legacy overrides.
+Actual ordinary Codex UNITROOM_RemoveUnitFromUpdateQueue0064C1B0 plus newly supplied high-confidence93847 source14038F1A0. Sole fresh change clears removed next pointer ONCE after if/else, exactly new verified source, rather than duplicated branch-local clearing in prior best. First fresh compile EQUAL181B, two stock dropped assert-message setup normalizations. UNITS_GetRoom27EBF0 used only as canonical opaque callee; no rework. Existing retail asserts unchanged.
+SHA256 b846dd6d2e5717af4bd0770156f541c88be30277f5106162d24f3cd70d641c83
