@@ -1,0 +1,80 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140426A40",
+ "target": "OBJECTS_OperateFunction12_InifussTree",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_UnitIterate, QUESTS_GetQuestData, UNITS_GetUnitMode, UNITS_GetUnitId, SUNIT_AttachSound, ITEMS_FindQuestItem, UNITS_SetDropItemCode, ACT1Q4_DebugStartedQuest, GetQuestState, GetQuestState"
+ ],
+ "functions_verified": [
+  "0x0000000140426A40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x126",
+   "callee": "0x000000014032CE10",
+   "name": "D2GAME_DropItemAtUnit",
+   "argument": 5,
+   "removed": "mov qword ptr [rsp + 0x20], 0",
+   "bytes": "48c744242000000000"
+  },
+  {
+   "at": "+0x11e",
+   "callee": "0x000000014032CE10",
+   "name": "D2GAME_DropItemAtUnit",
+   "argument": 6,
+   "removed": "mov dword ptr [rsp + 0x28], 0xffffffff",
+   "bytes": "c7442428ffffffff"
+  },
+  {
+   "at": "+0x287",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2ad",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2d3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2f9",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x31f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1f4f9758084fbe829578df43b86210770eeab9780decbc06f327e252b8db22db",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 14:53:59",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
