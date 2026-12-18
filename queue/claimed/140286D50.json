@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000140286D50",
+ "chat": "2r-mkh0",
+ "contributor": "esk",
+ "claimed": "2026-12-18 14:21:32",
+ "batch": "2r-mkh0-20261218142132",
+ "size": 302,
+ "name": "INVENTORY_GetCompositItem",
+ "file": "Source/D2Common/Inventory/Inventory.cpp",
+ "via": "va"
+}
