@@ -65,10 +65,10 @@ struct Range_0000000140CA61B0
     int nMax;
 };
 
-struct Setting_0000000140CA61B0
+struct Setting_00000001400A4060
 {
-    Setting_0000000140CA61B0(const char* szName, Function_0000000140CA61B0 tOnChange);   // 0x00000001400A3CB0
-    ~Setting_0000000140CA61B0();   // 0x00000001400A3DB0
+    Setting_00000001400A4060(const char* szName, Function_0000000140CA61B0 tOnChange);   // 0x00000001400A3CB0
+    ~Setting_00000001400A4060();   // 0x00000001400A3DB0
     char pad00[0x30];
     int nFlags;                       // +0x30
     OptionalInt_0000000140CA61B0 tMin;              // +0x34
@@ -83,9 +83,9 @@ extern const char g_00000001417193F0[];
 extern const char g_0000000141758948[];
 
 // 0x0000000140CA61B0
-Setting_0000000140CA61B0* sub_0000000140CA61B0()
+Setting_00000001400A4060* sub_0000000140CA61B0()
 {
-    static Setting_0000000140CA61B0 s_tSetting("Lobby Max Players", Function_0000000140CA61B0(g_00000001417193F0));
+    static Setting_00000001400A4060 s_tSetting("Lobby Max Players", Function_0000000140CA61B0(g_00000001417193F0));
     s_tSetting.nFlags = 8;
     s_tSetting.tMin = 1;
     s_tSetting.tMax = 8;
