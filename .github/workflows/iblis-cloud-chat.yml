@@ -25,6 +25,7 @@ jobs:
       CONTRIBUTOR: 'freebuff-cloud'
       FAMILY: 'global_buffer_free'
       SLICE_VAS: '0x1415B66C0 0x1415B6700 0x1415B6740 0x1415B67C0 0x1415B6A00 0x1415B6A40 0x1415B6A80'
+      MODE: 'experiment'
     steps:
       - name: Check out the contributor tree
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -80,10 +81,15 @@ jobs:
           mkdir -p work
           git pull -q --rebase origin main || true
           git fetch -q origin cloud/first-match-chat
-          git show FETCH_HEAD:contrib/families/global_buffer_free.py > contrib/families/global_buffer_free.py
-          printf '%s\n' $SLICE_VAS > work/slice_global_buffer_free.txt
-          export IBLIS_CHAT="$CHAT_ID"
-          bash contrib/families/run.sh "$FAMILY" "$CHAT_ID" work/slice_global_buffer_free.txt
+          if [ "$MODE" = experiment ]; then
+            git show FETCH_HEAD:contrib/families/exp_cmp_dtor.py > exp_cmp_dtor.py
+            python3 exp_cmp_dtor.py
+          else
+            git show FETCH_HEAD:contrib/families/global_buffer_free.py > contrib/families/global_buffer_free.py
+            printf '%s\n' $SLICE_VAS > work/slice_global_buffer_free.txt
+            export IBLIS_CHAT="$CHAT_ID"
+            bash contrib/families/run.sh "$FAMILY" "$CHAT_ID" work/slice_global_buffer_free.txt
+          fi
 
       - name: Release any functions left held
         if: always()
