@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014028B320",
+ "target": "sub_000000014028B320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Erase, Reserve"
+ ],
+ "functions_verified": [
+  "0x000000014028B320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a24055806740cbded617b88ec0d4b85cc6509004cdb0b8536c616b13dd23f16b",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-18 14:20:28",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
