@@ -1,0 +1,6 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-18 16:45:48
+
+Positive true primary: Codex a1q1.cpp596/00590470 ACT1Q1_Callback03_ChangedLevel, DenOfEvil8/Town1; actual bEnteredDenA5, state1/2=>3, laststate<2=>2, NPCDeact280clear and exact quest flags0/1 corroborate. False BloodRaven/Anya brief similarity ignored. Known ordinary helpers used; opaque StateDebug unchanged. Complete actual privateGUID36AF00 body independently108B EQUAL all3 probes (source from exact43AF20).
+
+Three correct bounded caller probes all371raw/364standardnormalized/native367. First fullprimary source, second split primary QUESTRECORD_GetQuestState into actual BitManip helper preserving assertion, third physical embedded QuestEx member + local ex pointer (original primary source boundary). All inert target body. Differences: native stores enteredDen before testing laststate, source hoists CMP ahead of enteredDen store; main shape otherwise matches until quest-flag tests. Native loads bufferR8 before bitindex shift, uses LEA nextindex and index/mask register scheduling; source bufferRCX after shift and INC RDX for second bit. Not simply3 operand differences. Complete primary retained; no invented arg/clobber/guard/qualifier/barrier/padding. Current embedded-ex source physically correct and allcanonicaldecls remain. Needs genuinely new source/helper boundary before more variants.
