@@ -17,7 +17,7 @@ struct Function_0000000140170370
 {
     unsigned long long nWord;
     unsigned long long nCapture;
-    unsigned long long n10, n18, n20, n28;
+    unsigned long long n10, n18, n20;
     explicit Function_0000000140170370(const void* pVtbl) { nWord = (unsigned long long)pVtbl; }
     Function_0000000140170370(const void* pVtbl, unsigned long long nCaptured)
     {
@@ -53,7 +53,7 @@ struct Function2_0000000140170370
 {
     unsigned long long nWord;
     unsigned long long nCapture;
-    unsigned long long n10, n18, n20, n28;
+    unsigned long long n10, n18, n20;
     Function2_0000000140170370(const void* pVtbl, unsigned long long nCaptured)
     {
         nCapture = nCaptured;
@@ -110,7 +110,7 @@ struct Setting_0000000140170370
     OptionalInt_0000000140170370 tMax;              // +0x3C
     char pad44[0xC8 - 0x44];
     Function_0000000140170370 tValidator;           // +0xC8
-    char padF8[0x140 - 0xF8];
+    char padF0[0x140 - 0xF0];
     Function2_0000000140170370 tOnApply;            // +0x140
 };
 
