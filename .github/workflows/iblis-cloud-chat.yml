@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
-      IMAGE_URL: 'https://evaluation-reproduced-racks-radar.trycloudflare.com/d2r95032.pe'
+      IMAGE_URL: 'https://sporting-features-jews-baby.trycloudflare.com/d2r95032.pe'
       IMAGE_SHA: '67053568747a927b8e3faa43eecbe535965e6ff4a7d74f243a0278c34f25d377'
       CHAT_ID: '2r-fb01'
       CONTRIBUTOR: 'freebuff-cloud'
@@ -76,6 +76,7 @@ jobs:
           set -euo pipefail
           unset TMPDIR
           cd matching
+          mkdir -p work
           export IBLIS_CHAT="$CHAT_ID"
           bash contrib/families/run.sh "$FAMILY" "$CHAT_ID"
 
