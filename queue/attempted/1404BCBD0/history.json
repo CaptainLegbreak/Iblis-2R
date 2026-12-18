@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 15:39:51",
+  "released": "2026-12-18 15:42:44",
+  "reason": "Two stock compiles447raw440normalized/native440, exactly8 differences first+114 longNOP encoding versusnative4+8NOP sequence. Full actual93847 PickAction/control/seed/RunAction roles recovered; pure selection helper boundary inert. No artificialpadding/flags/checkchanges. Near source preserved, not exact.",
+  "compiles": 2,
+  "distance": 1007,
+  "last_problem": "sub_00000001404BCBD0_PickAction: ours is 447 bytes, the original is 440",
+  "best": true
+ }
+]
