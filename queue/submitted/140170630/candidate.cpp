@@ -17,7 +17,7 @@ struct Function_0000000140170630
 {
     unsigned long long nWord;
     unsigned long long nCapture;
-    unsigned long long n10, n18, n20, n28;
+    unsigned long long n10, n18, n20;
     explicit Function_0000000140170630(const void* pVtbl) { nWord = (unsigned long long)pVtbl; }
     Function_0000000140170630(const void* pVtbl, unsigned long long nCaptured)
     {
@@ -53,7 +53,7 @@ struct Function2_0000000140170630
 {
     unsigned long long nWord;
     unsigned long long nCapture;
-    unsigned long long n10, n18, n20, n28;
+    unsigned long long n10, n18, n20;
     Function2_0000000140170630(const void* pVtbl, unsigned long long nCaptured)
     {
         nCapture = nCaptured;
@@ -100,17 +100,17 @@ struct Range_0000000140170630
     int nMax;
 };
 
-struct Setting_0000000140170630
+struct Setting_00000001400A4060
 {
-    Setting_0000000140170630(const char* szName, Function_0000000140170630 tOnChange);   // 0x00000001400A3CB0
-    ~Setting_0000000140170630();   // 0x00000001400A3DB0
+    Setting_00000001400A4060(const char* szName, Function_0000000140170630 tOnChange);   // 0x00000001400A3CB0
+    ~Setting_00000001400A4060();   // 0x00000001400A3DB0
     char pad00[0x30];
     int nFlags;                       // +0x30
     OptionalInt_0000000140170630 tMin;              // +0x34
     OptionalInt_0000000140170630 tMax;              // +0x3C
     char pad44[0xC8 - 0x44];
     Function_0000000140170630 tValidator;           // +0xC8
-    char padF8[0x140 - 0xF8];
+    char padF0[0x140 - 0xF0];
     Function2_0000000140170630 tOnApply;            // +0x140
 };
 
@@ -123,9 +123,9 @@ int sub_00000001401AD8E0();   // 0x00000001401AD8E0
 extern const char g_000000014171A3E8[];
 
 // 0x0000000140170630
-Setting_0000000140170630* sub_0000000140170630()
+Setting_00000001400A4060* sub_0000000140170630()
 {
-    static Setting_0000000140170630 s_tSetting("NPC Speech", Function_0000000140170630(g_000000014171D738));
+    static Setting_00000001400A4060 s_tSetting("NPC Speech", Function_0000000140170630(g_000000014171D738));
     s_tSetting.nFlags = 2;
     s_tSetting.tMin = 0;
     s_tSetting.tMax = 2;
