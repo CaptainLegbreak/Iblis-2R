@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415B1120",
+ "target": "sub_00000001415B1120",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_00000001415B1120::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001415B1120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4d245095154d96e05635fb01146c1a75c59ef305657929982467fad3c645dfe9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 23:50:40",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb10",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:40:26",
+   "released": "2026-12-12 22:44:16",
+   "reason": "right order but 63 B vs 58: unreachable mov rbx,[rsp+20h] before the shared add rsp,28h;ret after the tail jmp; tried early return, guarded block, while/goto/switch/?:, real global with inline dtor (??__F), void* return (60 B, no dead block but xor eax); likely needs /GL",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_00000001415B1120: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ]
+}
