@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 16:56:25",
+  "released": "2026-12-18 16:58:08",
+  "reason": "True ACT1Q6_CreatePortalToTown source245raw/238normalized vs249native. Staticcoords nativeQWORD->home->DWORD reload but dynamiccoords staysregisters. Primaryscalar skipscopy; current27E790 aggregate andmemcpy make263 withcommonreload/dynamicstores. Three grounded probes2bodies; newtemporaryboundary evidence needed.",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_000000014042AFC0: ours is 270 bytes, the original is 249",
+  "best": true
+ }
+]

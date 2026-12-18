@@ -1,0 +1,6 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-18 16:58:08
+
+True primary identity discovered: compiled .742 StoreTargetPosition hint is FALSE. Complete current flow matches Codex a1q6.cpp674/00596490 ACT1Q6_UnitIterate_CreatePortalToTown: UNITS_GetRoom, level37 Catacombs4, true source GetCoords, Portal RogueTown1/object59. All ordinary dependencies known. Full current ten-slot Portal declared, no argument omitted; base3B4430 source ABI from prior full ordinary source.
+
+Three grounded source probes/two target-body shapes: primary Units.cpp846 two scalar coordinate copies245raw/238normalized vs249native. Actual current supported27E790 GetLocalCoords whole-Coord copy270raw/263normalized; equivalent genuine std::memcpy8 same263, no new body. First source restored baseline238.cpp. Native static branch readsQWORDcoords then stores into local coord home and reloads each DWORD; dynamic branch keeps X/Y purely registers. Primary scalar source suppresses static QWORD/home copy; aggregate/memcpy forces common QWORD reload/shift and dynamic stackwrites. Need a real source/temporary boundary explaining branch-specific packedcopy; no qualifiers/barriers/aliastricks/padding used. Expected one retailassert message normalization unchanged. Do not present239-ish raw proximity as operand near-hit.
