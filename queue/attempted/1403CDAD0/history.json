@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 16:56:35",
+  "released": "2026-12-18 16:59:55",
+  "reason": "Full supported LegacyLowQuality source:1119normalized/native1099 after forceinline realLimitedRandom (initial1040 lackedinlining). FiveNV vsnativefour, dataset/maxdurability/one roles. Result0snapshot/canonicalnames inert. Whole primary flow/knownordinarydeps/source preserved.",
+  "compiles": 5,
+  "distance": 1027,
+  "last_problem": "sub_00000001403CDAD0: ours is 1126 bytes, the original is 1099",
+  "best": true
+ }
+]
