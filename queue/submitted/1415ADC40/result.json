@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415ADC40",
+ "target": "sub_00000001415ADC40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_00000001415ADC40::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001415ADC40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "aa121e61745d00ebeeeffc943f15a657ab3e3a4e746002ad9a871b30753fdfff",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 23:31:49",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb10",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:36:42",
+   "released": "2026-12-12 22:38:44",
+   "reason": "open cmp [cap],0; jl buffer-destructor family: right order plus dead mov rbx,[rsp+20h] (63 vs 58 B); tried signed cast, unsigned >, shifts, 63:1 bitfield",
+   "compiles": 2,
+   "distance": 1014,
+   "last_problem": "sub_00000001415ADC40: ours is 72 bytes, the original is 58",
+   "best": true
+  }
+ ]
+}
