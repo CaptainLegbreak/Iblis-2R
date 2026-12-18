@@ -1,6 +1,6 @@
 """Cloud experiment: compile cmp-dtor source shapes and print their exact assembly."""
 import os, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
+sys.path.insert(0, os.path.join(os.getcwd(), 'tools'))
 from common import compile_unit, Obj
 import capstone
 

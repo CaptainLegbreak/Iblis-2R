@@ -1,6 +1,7 @@
 name: Iblis 2R cloud matching chat
 
 on:
+  workflow_dispatch:
   push:
     branches: ['cloud/first-match-chat']
     paths:
