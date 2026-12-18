@@ -9,5 +9,16 @@
   "distance": 1100,
   "last_problem": "ACT3Q1_Callback11_ScrollMessage: ours is 597 bytes, the original is 697",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 14:28:11",
+  "released": "2026-12-18 14:29:59",
+  "reason": "New grounded3.4Tome source normalized701 then691/native697; shared playerID sentinel recovers native lifetime, null-first inert. Replaced old guessedcallee source with positively mappedhelpers; remaining frame/temp/control alignment, noexact.",
+  "compiles": 3,
+  "distance": 1015,
+  "last_problem": "ACT3Q1_Callback11_ScrollMessage: ours is 712 bytes, the original is 697",
+  "best": true
  }
 ]

@@ -1,173 +1,29 @@
-// Ported from D2R 93847 0x00000001405ED8C0 by tools/port93847.py (pair: shared callees, high). The 93847 comments below are kept.
-// GUESSED by the order each build first uses them (check against the brief if it does not match): 0x0000000140325C50 -> 0x0000000140367AF0, 0x000000014034A330 -> 0x00000001404377F0, 0x00000001405181C0 -> 0x00000001415765C8, 0x0000000140518E80 -> 0x00000001407C0350, 0x00000001405ED210 -> 0x0000000140437910, 0x00000001405ED640 -> 0x000000014036B620, 0x00000001405ED6D0 -> 0x0000000140367870, 0x00000001405ED750 -> 0x00000001404379F0, 0x00000001405ED860 -> 0x00000001407C0760, 0x00000001405F1E50 -> 0x0000000140378CE0
-// UNPAIRED markers (put this build's address there): 0x0000000140325990, 0x0000000140325C00
-// INLINE? 0x0000000140325990 has no pair here, and 93847 verified it: refs/d2r93847/inline/140325990.cpp. If the original has no call where this one is called, LTCG inlined it: define it `inline` (no marker) with that body.
-// INLINE? 0x0000000140325C00 has no pair here, and 93847 verified it: refs/d2r93847/inline/140325C00.cpp. If the original has no call where this one is called, LTCG inlined it: define it `inline` (no marker) with that body.
-// 0x0000000140437BD0  Source/D2Game/Quests/a3q1.cpp
-// Adapted from Iblis-Codex ACT3Q1_Callback11_ScrollMessage (1.14d, Source/D2Game/Quests/a3q1.cpp) and D2MOO (MIT):
-// Lam Esen's Tome messages from Alkor: 549 starts the quest, 564 takes the tome and gives the reward.
-struct D2UnitStrc;
-struct D2BitBufferStrc;
-struct D2QuestDataStrc;
-
-struct D2GameStrc
-{
-    char _unk0x000[0x104];
-    unsigned char nDifficulty;                       // +0x104
-};
-
-struct D2PlayerDataStrc
-{
-    char _unk0x00[0x40];
-    D2BitBufferStrc* pQuestData[3];                  // +0x40
-};
-
-struct D2QuestArgStrc
-{
-    D2GameStrc* pGame;                               // +0x00
-    void* _unk0x08;
-    D2UnitStrc* pTarget;                             // +0x10
-    D2UnitStrc* pPlayer;                             // +0x18
-    void* _unk0x20;
-    unsigned short nNPCNo;                           // +0x28
-    char _unk0x2A[0x6];
-    unsigned short nMessageIndex;                    // +0x30
-};
-
-struct D2QuestGUIDStrc
-{
-    int nPlayerGUIDs[32];
-};
-
-struct D2Act3Quest1Strc
-{
-    unsigned char bCanGetReward;                     // +0x00
-    char _unk0x01[0xB];
-    unsigned char bTomeBroughtToAlkor;               // +0x0C
-    char _unk0x0D[0x3];
-    int nPlayerWithTomeGUID;                         // +0x10
-    char _unk0x14[0x4];
-};
-
-struct D2OptionalBoolStrc
-{
-    bool bValue;                                     // +0x00
-    bool bHasValue;                                  // +0x01
-
-    D2OptionalBoolStrc() : bHasValue(false) {}
-};
-
-typedef void(*QUESTSEQFILTER)(D2QuestDataStrc* pQuestData);
-typedef void(*QUESTCALLBACK)(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);
-
-struct D2QuestDataStrc
-{
-    int nQuestId;                                    // +0x00
-    int _unk0x04;
-    D2GameStrc* pGame;                               // +0x08
-    unsigned char nActNo;                            // +0x10
-    unsigned char bNotIntro;                         // +0x11
-    unsigned char bActive;                           // +0x12
-    unsigned char fLastState;                        // +0x13
-    unsigned char fState;                            // +0x14
-    char _unk0x15[0x3];
-    int nSeqId;                                      // +0x18
-    unsigned char nStatusFlags;                      // +0x1C
-    char _unk0x1D[0x3];
-    D2Act3Quest1Strc tQuestDataEx;                   // +0x20
-    char _unk0x38[0x1B0];
-    D2QuestGUIDStrc tQuestPlayerGUIDs;               // +0x1E8
-    char _unk0x268[0x8];
-    QUESTCALLBACK pfCallback[15];                    // +0x270
-    char _unk0x2E8[0x8];
-    int nQuestFilter;                                // +0x2F0
-    char _unk0x2F4[0x14];
-    QUESTSEQFILTER pfSeqFilter;                      // +0x308
-};
-
-typedef int(*QUESTUNITITERATE)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
-
-void QUESTRECORD_ClearQuestState(D2BitBufferStrc* hQuestRecord, int nQuest, int nState);   // 0xUNPAIRED_0000000140325990
-void QUESTRECORD_SetQuestState(D2BitBufferStrc* hQuestRecord, int nQuest, int nState);   // 0xUNPAIRED_0000000140325C00
-int QUESTRECORD_GetQuestState(D2BitBufferStrc* hQuestRecord, int nQuest, int nState);   // 0x0000000140367AF0
-int UNITS_GetUnitId(D2UnitStrc* pUnit, const char* szFile, int nLine);   // 0x00000001404377F0
-D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit);   // 0x000000014030DF30
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nType, void* pArg, QUESTUNITITERATE pfIterate);   // 0x0000000140378CE0
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState, const char* szFile, int nLine);   // 0x0000000140367AF0
-void QUESTS_UnitIterate(D2QuestDataStrc* pQuest, int nIterateState, D2UnitStrc* pUnit, QUESTUNITITERATE pfIterate, bool bIterate);   // 0x0000000140378CE0
-void sub_000000014036B620(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pTarget);   // 0x000000014036B620
-void QUESTS_AddPlayerGUID(D2QuestGUIDStrc* pQuestGUID, int nPlayerGUID);   // 0x00000001407C0350
-
-void QUESTS_SetGlobalState(D2GameStrc* pGame, int nQuestId, int nState);   // 0x00000001415765C8
-D2UnitStrc* ITEMS_FindQuestItem(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwItemCode);   // 0x000000014032D450
-void sub_0000000140366FF0(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nTag, const D2OptionalBoolStrc& tFlag);   // 0x0000000140366FF0
-int ACT3Q1_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x0000000140378CE0
-int sub_00000001405ED640(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x000000014036B620
-void sub_00000001405ED210(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);   // 0x0000000140437910
-int sub_00000001405ED750(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x00000001404379F0
-int sub_00000001405ED6D0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x0000000140367870
-int sub_00000001405ED860(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x00000001407C0760
-
+#include "D2Assert.h"
+struct Unit{int type;int cls;int id;};
+struct Flags{unsigned char* data;};struct Control{char p[0xC];int valid;Flags* flags;};
+struct Game{char p[0x104];unsigned char difficulty;char p2[0x20D3];Control* control;};
+struct Quest;struct Arg;
+typedef int(*Iter)(Game*,Unit*,void*);
+struct Quest{int id,pad;Game* game;unsigned char act,notIntro,active,last,state;char p15[7];unsigned char status;char p1D[3];unsigned char reward;char p21[0xB];unsigned char tome;char p2D[3];int player;char p34[0x1B4];int ids[32];unsigned short count;char p26A[0x16];void(*callback)(Quest*,Arg*);char p288[0x80];void(*sequence)(Quest*);};
+struct Arg{Game* game;void* pad8;Unit* target;Unit* player;void* pad20;unsigned short npc;char p2A[6];unsigned short message;};
+struct Owner_14030DF30;struct Unit_14030DF30;
+void* sub_000000014030DF30(Owner_14030DF30*,Unit_14030DF30*); // 0x000000014030DF30
+void* GetPlayerData(Unit*); // 0x000000014027D6D0
+Unit* FindQuestItem(void*,unsigned,unsigned char); // 0x000000014032D450
+struct Optional{bool value;bool present;Optional():present(false){}};
+void ItemAction(Game*,Unit*,unsigned,const Optional&); // 0x0000000140366FF0
+void QUESTS_StateDebug(Quest*,int); // 0x0000000140367AF0
+void IteratePlayers(Quest*,int,int,Iter,bool); // 0x0000000140367870
+void Talk(Game*,Unit*,Unit*); // 0x000000014036B620
+Unit* SUNIT_IterateUnitsOfType(Game*,int,void*,Iter); // 0x0000000140378CE0
+int Status(Game*,Unit*,void*); // 0x0000000140437580
+int Update(Game*,Unit*,void*); // 0x0000000140437600
+int Reward(Game*,Unit*,void*); // 0x00000001404377F0
+int Complete(Game*,Unit*,void*); // 0x0000000140437910
+int Notify(Game*,Unit*,void*); // 0x00000001404379F0
+void OnTome(Quest*,Arg*); // 0x0000000140437B20
+inline int Id(Unit* u){return u?u->id:-1;}
+inline void Add(Quest* q,int id){unsigned count=q->count;if(count>=32)return;for(int i=0;i<(int)count;++i)if(q->ids[i]==id)return;q->ids[count]=id;++q->count;}
+// Based on permitted local93847/Codex A3Q1 callback, changed retail quest fields and direct source helpers. Minimal physical fields are non-original inferred views.
 // 0x0000000140437BD0
-void ACT3Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
-{
-    D2Act3Quest1Strc* pQuestDataEx = &pQuestData->tQuestDataEx;
-    const unsigned short nNpcNo = pQuestArg->nNPCNo;
-    const unsigned short nMessageIndex = pQuestArg->nMessageIndex;
-    D2GameStrc* pGame = pQuestArg->pGame;
-    D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pGame->nDifficulty];
-    if (QUESTRECORD_GetQuestState(pQuestFlags, 17, 0) == 1 || nNpcNo != 254)
-    {
-        return;
-    }
-
-    if (nMessageIndex == 549)
-    {
-        QUESTS_StateDebug(pQuestData, 2, "D2Game\\src\\Quests\\a3q1.cpp", 373);
-        pQuestData->nStatusFlags = 0;
-        QUESTS_UnitIterate(pQuestData, 1, nullptr, ACT3Q1_UnitIterate_StatusCyclerEx, true);
-        SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_00000001405ED640);
-        sub_000000014036B620(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
-    }
-    else if (nMessageIndex == 564)
-    {
-        sub_000000014036B620(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
-        if (QUESTRECORD_GetQuestState(pQuestFlags, 17, 0))
-        {
-            return;
-        }
-
-        if (ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, 0x20626262))
-        {
-            sub_0000000140366FF0(pQuestArg->pGame, pQuestArg->pPlayer, 0x20626262, D2OptionalBoolStrc());
-            pQuestDataEx->bTomeBroughtToAlkor = 1;
-            pQuestDataEx->nPlayerWithTomeGUID = UNITS_GetUnitId(pQuestArg->pPlayer, "D2Game\\src\\Quests\\a3q1.cpp", 391);
-            pQuestData->pfCallback[2] = sub_00000001405ED210;
-        }
-
-        if (pQuestDataEx->bCanGetReward == 1)
-        {
-            SUNIT_IterateUnitsOfType(pQuestArg->pGame, 0, pQuestArg->pTarget, sub_00000001405ED750);
-            pQuestDataEx->bCanGetReward = 0;
-            SUNIT_IterateUnitsOfType(pQuestArg->pGame, 0, pQuestArg->pTarget, sub_00000001405ED6D0);
-            SUNIT_IterateUnitsOfType(pQuestArg->pGame, 0, pQuestArg->pTarget, sub_00000001405ED860);
-        }
-
-        pQuestData->nStatusFlags = 0;
-        QUESTS_UnitIterate(pQuestData, 13, nullptr, ACT3Q1_UnitIterate_StatusCyclerEx, false);
-        QUESTS_AddPlayerGUID(&pQuestData->tQuestPlayerGUIDs, UNITS_GetUnitId(pQuestArg->pPlayer, "D2Game\\src\\Quests\\a3q1.cpp", 404));
-        if (!QUESTRECORD_GetQuestState(pQuestFlags, 17, 13) || !pQuestData->bNotIntro)
-        {
-            return;
-        }
-
-        QUESTS_SetGlobalState(pQuestArg->pGame, 17, 13);
-        if (pQuestData->fState == 5)
-        {
-            return;
-        }
-
-        QUESTS_StateDebug(pQuestData, 5, "D2Game\\src\\Quests\\a3q1.cpp", 412);
-        pQuestData->pfSeqFilter(pQuestData);
-    }
-}
+void ACT3Q1_Callback11_ScrollMessage(Quest* q,Arg* arg){auto npc=arg->npc;auto message=arg->message;auto flags=(Flags*)sub_000000014030DF30((Owner_14030DF30*)arg->game,(Unit_14030DF30*)arg->player);D2_ASSERT(flags);if((flags->data[0x22]&1)||npc!=254)return;if(message==549){QUESTS_StateDebug(q,2);q->status=0;q->last=1;SUNIT_IterateUnitsOfType(q->game,0,nullptr,Status);SUNIT_IterateUnitsOfType(q->game,0,nullptr,Update);Talk(arg->game,arg->player,arg->target);}else if(message==564){Talk(arg->game,arg->player,arg->target);if(flags->data[0x22]&1)return;auto difficulty=arg->game->difficulty;auto inventory=GetPlayerData(arg->player);auto item=FindQuestItem(inventory,0x20626262,difficulty);int playerId=-1;if(item){ItemAction(arg->game,arg->player,0x20626262,Optional());q->tome=1;int id;if(!arg->player)id=playerId;else id=arg->player->id;q->player=id;q->callback=OnTome;}if(q->reward==1){SUNIT_IterateUnitsOfType(arg->game,0,arg->target,Reward);q->reward=0;SUNIT_IterateUnitsOfType(arg->game,0,arg->target,Complete);SUNIT_IterateUnitsOfType(arg->game,0,arg->target,Notify);}q->status=0;IteratePlayers(q,13,0,Status,false);if(arg->player)playerId=arg->player->id;Add(q,playerId);if(!(flags->data[0x23]&0x20)||!q->notIntro)return;auto control=arg->game->control;D2_ASSERT(control->valid);auto global=control->flags;D2_ASSERT(global);global->data[0x23]|=0x20;if(q->state==5)return;QUESTS_StateDebug(q,5);q->sequence(q);}}
