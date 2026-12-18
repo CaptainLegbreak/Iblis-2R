@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_000000014044A940: ours is 156 bytes, the original is 158",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 15:29:35",
+  "released": "2026-12-18 15:40:13",
+  "reason": "One new source-grounded targetY/X snapshot probe from imported56E190 RoyalStrike source inert:156/native158 sameold2B missile/castID roles. No oldfamilyrepeats; sourceevidence saved.",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "sub_000000014044A940: ours is 156 bytes, the original is 158"
  }
 ]
