@@ -1,0 +1,136 @@
+name: Iblis 2R cloud matching chat
+
+on:
+  push:
+    branches: ['cloud/first-match-chat']
+    paths:
+      - '.github/workflows/iblis-cloud-chat.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iblis-2r-cloud-chat-first
+  cancel-in-progress: false
+
+jobs:
+  chat:
+    if: github.repository == 'CaptainLegbreak/Iblis-2R' && github.actor == 'CaptainLegbreak'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      IMAGE_URL: 'https://meets-file-python-settings.trycloudflare.com/d2r95032.pe'
+      IMAGE_SHA: '67053568747a927b8e3faa43eecbe535965e6ff4a7d74f243a0278c34f25d377'
+      CHAT_ID: '2r-fb01'
+      CONTRIBUTOR: 'freebuff-cloud'
+      FAMILY: 'setting_static'
+    steps:
+      - name: Check out the contributor tree
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          path: matching
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Cache the downloaded MSVC 14.28 toolset
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/iblis-2r
+          key: iblis-msvc1428-${{ hashFiles('matching/build/toolchain.sha256') }}-v1
+
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq --no-install-recommends wine64 msitools
+
+      - name: Stage the filled image for this job only
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/image"
+          curl --fail --silent --show-error --location --retry 3 --max-time 600 \
+            --output "$HOME/image/d2r95032.pe" "$IMAGE_URL"
+          python3 - "$HOME/image/d2r95032.pe" <<'PY'
+          import hashlib, os, sys
+          got = hashlib.sha256(open(sys.argv[1], 'rb').read()).hexdigest()
+          want = os.environ['IMAGE_SHA']
+          if got != want:
+              sys.exit('filled image SHA-256 mismatch: ' + got)
+          print('filled image SHA-256 verified')
+          PY
+
+      - name: Bootstrap Wine compiler and run the self-test
+        run: |
+          set -euo pipefail
+          unset TMPDIR
+          cd matching
+          python3 tools/setup.py --yes --image "$HOME/image/d2r95032.pe" \
+            --name "$CONTRIBUTOR" --fetch-compiler --accept-msvc-license
+          git config user.name "$CONTRIBUTOR"
+          git config user.email "$CONTRIBUTOR@users.noreply.github.com"
+
+      - name: Run one matching chat under Wine
+        run: |
+          set -euo pipefail
+          unset TMPDIR
+          cd matching
+          export IBLIS_CHAT="$CHAT_ID"
+          bash contrib/families/run.sh "$FAMILY" "$CHAT_ID"
+
+      - name: Release any functions left held
+        if: always()
+        run: |
+          set -euo pipefail
+          unset TMPDIR
+          cd matching
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          chat = os.environ['CHAT_ID']
+          sys.path.insert(0, 'tools')
+          from common import settings, short, va_key, WORK
+          from workqueue import my_claims
+          for c in my_claims(chat, settings()['name']):
+              va = va_key(c['va'])
+              wd = os.path.join(WORK, short(va))
+              tries = os.path.join(wd, 'tries.json')
+              if os.path.exists(tries) and json.load(open(tries)):
+                  detail = 'not EQUAL'
+                  last = os.path.join(wd, 'last_compare.json')
+                  if os.path.exists(last):
+                      lc = json.load(open(last))
+                      problem = (lc.get('problems') or [''])[0]
+                      detail = lc.get('status', 'UNKNOWN') + (': ' + problem[:180] if problem else '')
+                  subprocess.run([sys.executable, 'tools/release.py', va,
+                                  'cloud family run left it held after compile: ' + detail,
+                                  '--chat', chat], check=False)
+              else:
+                  subprocess.run([sys.executable, 'tools/release.py', va, '--untried',
+                                  'cloud family run did not compile it', '--chat', chat], check=False)
+          PY
+
+      - name: Summarize this chat
+        if: always()
+        run: |
+          set -euo pipefail
+          cd matching
+          python3 - <<'PY'
+          import glob, json, os
+          chat = os.environ['CHAT_ID']
+          rows = {}
+          for sub in ('submitted', 'matched'):
+              for p in glob.glob('queue/%s/*/result.json' % sub):
+                  try:
+                      d = json.load(open(p))
+                  except Exception:
+                      continue
+                  if d.get('chat') == chat:
+                      key = p.split(os.sep)[-2]
+                      rows[key] = (d.get('status', ''), d.get('target', ''))
+          print('chat %s: %d recorded function(s)' % (chat, len(rows)))
+          for va, (status, target) in sorted(rows.items()):
+              print('  %s %s %s' % (va, status, target))
+          PY
+
+      - name: Remove the ephemeral image
+        if: always()
+        run: rm -rf -- "$HOME/image"
