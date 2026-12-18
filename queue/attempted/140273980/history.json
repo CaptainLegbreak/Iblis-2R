@@ -9,5 +9,15 @@
   "distance": 1023,
   "last_problem": "sub_0000000140273980: ours is 458 bytes, the original is 435",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 14:23:21",
+  "released": "2026-12-18 14:24:11",
+  "reason": "Three fresh probes baseline437normalized vs435; meaningful rawbit-row accessor and fixedtyped maskview inert. No oldwidth/local replay; same scaledaddress CSE residue. Source/NOTES preserved.",
+  "compiles": 3,
+  "distance": 1023,
+  "last_problem": "sub_0000000140273980: ours is 458 bytes, the original is 435"
  }
 ]
