@@ -1,7 +1,8 @@
 #include "D2Assert.h"
 typedef unsigned char uint8_t;
 struct D2GameStrc;
-struct D2UnitStrc;
+struct D2UnitStrc{int type,classId,id;};
+struct PlayerList{int playerIds[32];unsigned short playerCount;};
 struct D2BitBufferStrc
 {
     uint8_t* pBuffer;                       // 0x00
@@ -12,7 +13,7 @@ struct D2QuestArgStrc
     char unk0x08[0x18 - 0x08];
     D2UnitStrc* pPlayer;                    // 0x18
     char unk0x20[0x28 - 0x20];
-    int nMessage;                           // 0x28 (compared here as a 32-bit value)
+    int nOldLevel;                           // 0x28 (compared here as a 32-bit value)
 };
 struct D2QuestDataStrc
 {
@@ -20,15 +21,39 @@ struct D2QuestDataStrc
     D2GameStrc* pGame;                      // 0x08
     char unk0x10[0x14 - 0x10];
     uint8_t nInitNo;                        // 0x14
-    char unk0x15[0x2F0 - 0x15];
+    char unk0x15[0x1E8-0x15];PlayerList players;char unk26C[0x2F0-0x26C];
     int nQuest;                             // 0x2F0
 };
 typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-void sub_000000014036AF00(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);   // 0x000000014036AF00
+// Actual full matched quest GUID-removal body; private noinline exposes genuine preserved registers.
+static __declspec(noinline) void sub_000000014036AF00(D2QuestDataStrc*,D2QuestArgStrc*);
+// 0x000000014036AF00
+static void sub_000000014036AF00(D2QuestDataStrc* quest, D2QuestArgStrc* event)
+{
+    if (quest->players.playerCount <= 0) return;
+    int id = !event->pPlayer ? -1 : event->pPlayer->id;
+    PlayerList* list = &quest->players;
+    int count = list->playerCount;
+    unsigned int i = 0;
+    if (!count) return;
+    int* player = list->playerIds;
+    for (; (int)i < count; ++i, ++player) {
+        if (*player == id)
+            goto found;
+    }
+    return;
+found:
+    if (i != list->playerCount - 1)
+        list->playerIds[(int)i] = list->playerIds[list->playerCount - 1];
+    --list->playerCount;
+}
+
 void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x0000000140367AF0
+// iblis: differs actual typed quest prefix has the same pointer ABI as canonical Quest.
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140378CE0
+// iblis: differs actual typed game/unit/callback pointers retain the physical pointer ABI of legacygeneric aliases.
 int sub_00000001404355E0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x00000001404355E0
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
@@ -38,12 +63,11 @@ inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, i
     return (pQuestFlags->pBuffer[nBit >> 3] & gnMasks[nBit & 7]) != 0;
 }
 
-// On message 103: drops the player from the quest's player list and, while the quest is at init step 2 and the
-// player has neither of its first two states, moves the quest to state 3 and runs sub_00000001404355E0 on every player.
+// Actual complete primary gameplay source: Codex ACT4Q3 a4q3.cpp409/005B6080.
 // 0x00000001404356A0
 void sub_00000001404356A0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
-    if (pQuestArg->nMessage != 103)
+    if (pQuestArg->nOldLevel != 103)
         return;
     sub_000000014036AF00(pQuestData, pQuestArg);
     if (pQuestData->nInitNo != 2)

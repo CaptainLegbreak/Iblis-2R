@@ -1,0 +1,45 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404356A0",
+ "target": "sub_00000001404356A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState"
+ ],
+ "functions_verified": [
+  "0x000000014036AF00",
+  "0x00000001404356A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2c5e9a73c5a0598ffbd763703970002211ad179507bb70a941b66cf125dbf43f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 16:30:15",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 10:12:57",
+   "released": "2026-12-13 10:18:56",
+   "reason": "keeps the quest arg in r10 across sub_14036AF00 (LTCG knows it leaves r10 alone) and tail-calls the iterate; source otherwise matches byte for byte. Park per MATCHING_LESSONS r10/r11 rule.",
+   "compiles": 1,
+   "distance": 1011,
+   "last_problem": "sub_00000001404356A0: ours is 190 bytes, the original is 179",
+   "best": true
+  }
+ ]
+}
