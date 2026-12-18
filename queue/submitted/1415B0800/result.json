@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415B0800",
+ "target": "sub_00000001415B0800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_00000001415B0800::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001415B0800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "587bd6e48acd4acfb1862d258f399927f05f09ab82ee1e38c2623338c64b9178",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 23:47:58",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb10",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:40:17",
+   "released": "2026-12-12 22:43:05",
+   "reason": "Global text teardown, open 'cmp [cap],0; jl' family (see MATCHING_LESSONS 0x1415AD430 note). Even a real global with a destructor (compiler-made ??__F) compiles to the same 63 B with an unreachable rbx restore, so this looks like a link-time codegen difference, not a source shape.",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_00000001415B0800: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ]
+}
