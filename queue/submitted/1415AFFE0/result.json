@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415AFFE0",
+ "target": "sub_00000001415AFFE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_00000001415AFFE0::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001415AFFE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4ea01e110ffd22766c414dc07fdbf503fbb37a2a5d1db52b80be175977332778",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 23:44:27",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb10",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:39:44",
+   "released": "2026-12-12 22:40:42",
+   "reason": "same cmp [cap],0 / jl buffer-destructor shape as 0x1415AD6F0: our build keeps an unreachable rbx restore (63 vs 58 bytes); 8 source forms tried there, see NOTES.md. Likely LTCG.",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_00000001415AFFE0: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ]
+}
