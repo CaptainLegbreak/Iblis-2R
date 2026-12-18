@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415B11E0",
+ "target": "sub_00000001415B11E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_00000001415B11E0::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001415B11E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d328c26a1ed11713ab04e76f1014ea5df34d10119b766d95446b369b3ca57c19",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 23:51:37",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb10",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-hhbb",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:43:23",
+   "released": "2026-12-12 22:44:53",
+   "reason": "open cmp/jl string-free family (lessons); 5 more forms tried on 0x1415AD430 incl. helper, early load, member pointer: all 52-63 B vs 58",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_00000001415B11E0: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ]
+}
