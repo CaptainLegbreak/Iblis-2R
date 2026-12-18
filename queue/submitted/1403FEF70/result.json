@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403FEF70",
+ "target": "sub_00000001403FEF70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_ApplyRatio, UnitClass"
+ ],
+ "functions_verified": [
+  "0x00000001403FEF70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a41ab4f3815ba10bb3356726c0a28ffb4e0263ada51c8292067d66d5e2e0135e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 15:27:18",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
