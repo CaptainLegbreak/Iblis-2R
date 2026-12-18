@@ -1,0 +1,61 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140365500",
+ "target": "sub_0000000140365500",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Count, GetPlayerData, Monster, GetList"
+ ],
+ "functions_verified": [
+  "0x0000000140365500",
+  "0x0000000140377260"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xcf",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xf5",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x11b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ebe84abb603ff9389d1b2ee5300fbbabbdc9614701cc9f2ed3e2be41a9023903",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 16:30:15",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 21:51:57",
+   "released": "2026-12-16 21:59:53",
+   "reason": "ActualCodex PLAYERPETS_GetFirstPetByType00574EC0 raw321/norm300 vs292. Canonical3arg377260 preserves R8GUID inretail, TU savesnonvolatile. SameIPRAbarrier3772D0. Onefaithfulbaseline, no fakeABI/clobbersteering. NOTES.",
+   "compiles": 1,
+   "distance": 1029,
+   "last_problem": "sub_0000000140365500: ours is 321 bytes, the original is 292",
+   "best": true
+  }
+ ]
+}
