@@ -1,0 +1,6 @@
+Stock official tools, configured exact-pin67053568747a927b8e3faa43eecbe535965e6ff4a7d74f243a0278c34f25d377.
+
+828B EQUAL and4 unwind entries; generic private377260 helper independently112B EQUAL in same receipt. Actual local93847 ACT3Q6 source+Codex quest flag/global routines adapted to retail fields. Peer1_3 supplied mapping/source audit for genuinely empty Codex00545990 D2Game_10034_Return and ACT4Q3_OnSoulstonesDropped (actual empty bodies, no invented stubs). Existing opaque debug/assert/gameplay calls retained, no downstream body inspected. Callback declarations retain canonical smaller signatures and explicitly adapt function pointers to generic iterator ABI, never invent unused callee formals.
+Baseline888raw833normalized; genuine GUID snapshot before server-game assertion follows parameter evaluation phase. Bounded itemLevel lexical lifetime plus actual TriggerFX game snapshot recovers tailcall and avoids second q->game reload after control publication; final828 normalized. Item drop seven-argument pointer-result ABI comes from complete existing93847 source and retail RAX test; normal tools remove unused5/6 setup. Six real retail assert sites retained. No qualifiers/barriers/padding/flags or settings changes.
+
+Source SHA256 de3cc824881f4a07a5757263eda156aadbd0da90acfb25364ded988c9e4ea0f5
