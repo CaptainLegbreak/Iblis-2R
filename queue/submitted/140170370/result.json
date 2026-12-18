@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140170370",
+ "target": "sub_0000000140170370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_0000000140170370::Function_0000000140170370, Function_0000000140170370::Function_0000000140170370, Function_0000000140170370::~Function_0000000140170370, operator new, Function2_0000000140170370::Function2_0000000140170370, Function2_0000000140170370::~Function2_0000000140170370, Function2_0000000140170370::operator=, ??_GFunction2_0000000140170370@@QEAAPEAXI@Z, OptionalInt_0000000140170370::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140170370",
+  "0x00000001415B0E10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x16",
+  "gave the index register to the guard read at +0x1c",
+  "moved the static guard's initialiser inline at +0x30 (81 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "b58e23a964a7f545f694932a23c68d270fb9b00212443152f5a53b90fde84e5f",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-18 11:57:59",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb02",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-st71",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-13 13:03:47",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-fb01",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-18 11:26:59",
+   "released": "2026-12-18 11:28:55",
+   "reason": "cloud family run left it held after compile: INCONSISTENT: the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}

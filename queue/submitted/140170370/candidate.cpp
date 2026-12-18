@@ -100,10 +100,10 @@ struct Range_0000000140170370
     int nMax;
 };
 
-struct Setting_0000000140170370
+struct Setting_00000001400A4060
 {
-    Setting_0000000140170370(const char* szName, Function_0000000140170370 tOnChange);   // 0x00000001400A3CB0
-    ~Setting_0000000140170370();   // 0x00000001400A3DB0
+    Setting_00000001400A4060(const char* szName, Function_0000000140170370 tOnChange);   // 0x00000001400A3CB0
+    ~Setting_00000001400A4060();   // 0x00000001400A3DB0
     char pad00[0x30];
     int nFlags;                       // +0x30
     OptionalInt_0000000140170370 tMin;              // +0x34
@@ -123,9 +123,9 @@ int sub_00000001401AD8E0();   // 0x00000001401AD8E0
 extern const char g_000000014171A3E8[];
 
 // 0x0000000140170370
-Setting_0000000140170370* sub_0000000140170370()
+Setting_00000001400A4060* sub_0000000140170370()
 {
-    static Setting_0000000140170370 s_tSetting("Music Volume", Function_0000000140170370(g_000000014171D6A8));
+    static Setting_00000001400A4060 s_tSetting("Music Volume", Function_0000000140170370(g_000000014171D6A8));
     s_tSetting.nFlags = 100;
     s_tSetting.tMin = 0;
     s_tSetting.tMax = 100;
