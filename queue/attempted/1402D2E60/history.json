@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 16:29:56",
+  "released": "2026-12-18 16:31:25",
+  "reason": "Source-identified PropertyFunc16: faithful241/native239, sole extra XOR EDX,EDX at+CB for canonical reserved second nullptr argument of AddProperty2D1180. All other body instructions match. Need actual verified helper/drop evidence, no formal omission or arbitrary argument.",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_00000001402D2E60: ours is 241 bytes, the original is 239",
+  "best": true
+ }
+]
