@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 15:40:57",
+  "released": "2026-12-18 15:46:27",
+  "reason": "New full PrisonOfIce source470normalized/native472; actual immutable masktable folds firstbit, dynamic index buffer/table lifetimes remain. Readonly buffer snapshot/maskcommute/member view inert; six bounded scratch probes, no padding/flags. Source/notes preserved.",
+  "compiles": 6,
+  "distance": 1005,
+  "last_problem": "ACT5Q3_Callback03_ChangedLevel: ours is 477 bytes, the original is 472",
+  "best": true
+ }
+]
