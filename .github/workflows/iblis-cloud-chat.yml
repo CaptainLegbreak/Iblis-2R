@@ -23,7 +23,7 @@ jobs:
       IMAGE_SHA: '67053568747a927b8e3faa43eecbe535965e6ff4a7d74f243a0278c34f25d377'
       CHAT_ID: '2r-fb01'
       CONTRIBUTOR: 'freebuff-cloud'
-      FAMILY: 'setting_static'
+      FAMILY: 'callable_copy'
     steps:
       - name: Check out the contributor tree
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
