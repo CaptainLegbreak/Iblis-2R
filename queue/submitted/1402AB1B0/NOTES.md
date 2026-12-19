@@ -1,0 +1,7 @@
+# Fresh-owner exact full primary source
+
+COLLISION_AdaptBoundingBoxToGrid complete primary Collisn.cpp546. Positively anchored by exact Set/ResetSize callers through source-known recursive bounding-box helpers; current whole252B validity/split/publication flow matches literal source. Only real GetCollisionGrid(room) inline assert remains; reporters opaque. No protected dependencies.
+
+Read all earlier0709 three probes. Their minimal reconstruction substituted input/bound coordinates for later output[0] field publications/reloads. New hypothesis was full literal source, including output[0].right+1, output[0].bottom/top copies into second rectangle and output[0].left/top+1 into final rectangle. These preserve alias/publication structure and restore exact eager bottom/top/left caches and native savedRBX/RDI without invented snapshots. FIRST fresh source body EQUAL252B +four unwind entries/8B unwind data. No flags, qualifiers, barriers, artificial aliases/padding/fakeuses. Entire original algorithm and real assertion unchanged; normal matcher removes one known-dropped assert-message setup.
+
+This is genuine full-source recovery, not another register-order grammar probe. Local Box order is actual left,bottom,right,top physical offsets0/4/8/C (earlier best's human names top/bottom reversed physical convention). Grid is actual x/y/width/height prefix, Room.grid38. All existing canonical physical ABIs retained. No other bodies/parity claims.
