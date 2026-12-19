@@ -7779,6 +7779,7 @@ struct Pipeline_140A2F170;
 struct Pipeline_140A32460;
 struct Pipeline_140A345D0;
 struct PkmmFile_1410D9600;
+struct Playback_140D982C0;
 struct PlayerData;
 struct PlayerData_1400FF7F0;
 struct PlayerData_140283FB0;
@@ -9077,6 +9078,7 @@ struct Span_1415DAC00;
 struct Span_1415DAEB0;
 struct Sparse_140534A50;
 struct SpawnArgs_140430680;
+struct SpeedChannel_140D99460;
 struct Spot_140336E40;
 struct Spot_140336EA0;
 struct SrvHolder14064DD50;
@@ -65863,6 +65865,12 @@ struct PkmmFile_1410D9600
     int nVersion;                                    // +0x10  0x00000001410D9600
 };
 
+struct Playback_140D982C0
+{
+    char _unk0x00[0x128];
+    SyncPoint_140D982C0* pCurrent;                   // +0x128  0x0000000140D99460
+};
+
 struct PlayerData
 {
     char _unk0x00[0x1C0];
@@ -73759,6 +73767,13 @@ struct SpawnArgs_140430680
     short n30;                                       // +0x30  0x0000000140430680
     char _unk0x32[0x6];
     void* p38;                                       // +0x38  0x0000000140430680
+};
+
+struct SpeedChannel_140D99460
+{
+    char _unk0x00[0x6C];
+    float fMaxSpeed;                                 // +0x6C  0x0000000140D99460
+    float fMinSpeed;                                 // +0x70  0x0000000140D99460
 };
 
 struct SrvHolder14064DD50

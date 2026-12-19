@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140D99460",
  "target": "SpeedPlayback_140D99460::SetSpeed",
  "problems": [],
@@ -17,5 +17,7 @@
  "contributor": "claude",
  "chat": "2r-uct3",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:53:29"
 }

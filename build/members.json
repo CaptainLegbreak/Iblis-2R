@@ -108163,6 +108163,14 @@
 "0x00000001410D9600"
 ]
 },
+"Playback_140D982C0": {
+"pCurrent": [
+296,
+8,
+"SyncPoint_140D982C0* pCurrent;",
+"0x0000000140D99460"
+]
+},
 "PlayerData": {
 "duration": [
 452,
@@ -127035,6 +127043,20 @@
 8,
 "D2ActiveRoomStrc* pRoom;",
 "0x0000000140430680"
+]
+},
+"SpeedChannel_140D99460": {
+"fMaxSpeed": [
+108,
+4,
+"float fMaxSpeed;",
+"0x0000000140D99460"
+],
+"fMinSpeed": [
+112,
+4,
+"float fMinSpeed;",
+"0x0000000140D99460"
 ]
 },
 "Spot_140336E40": {
