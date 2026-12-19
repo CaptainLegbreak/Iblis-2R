@@ -1,4 +1,5 @@
-extern "C" int __cdecl memcmp(const void* pFirst, const void* pSecond, unsigned long long nSize);
+
+#include <cstring>
 
 struct Hash_140A5DE20
 {

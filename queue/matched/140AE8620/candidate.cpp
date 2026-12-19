@@ -1,5 +1,5 @@
-extern "C" unsigned long long strlen(const char* szString);
-#pragma intrinsic(strlen)
+
+#include <cstring>
 
 struct StringList_140AE8620
 {

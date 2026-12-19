@@ -1,6 +1,6 @@
+#include <cstring>
+
 typedef unsigned long long size_t;
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, size_t nSize);
-extern "C" size_t __cdecl strlen(const char* pString);
 #pragma intrinsic(memcpy, strlen)
 
 // Copies the string *ppSource into pBuffer (always terminated, cut to fit) and returns the full source length.

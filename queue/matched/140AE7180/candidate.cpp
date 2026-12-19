@@ -1,9 +1,9 @@
-extern "C" unsigned long long __cdecl strlen(const char* pString);
-#pragma intrinsic(strlen)
 
 // Shortest run of characters between '_' or '-' separators (the last run is not counted); the whole length when
 // there is no separator.
 // 0x0000000140AE7180
+#include <cstring>
+
 int sub_0000000140AE7180(const char* pName)
 {
     int nLength = (int)strlen(pName);

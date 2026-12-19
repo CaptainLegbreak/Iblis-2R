@@ -19,7 +19,7 @@ struct Owner_140A34630
     void* pPending;              // 0x40
 };
 
-void sub_0000000140A38BA0(Owner_140A34630* pOwner);   // 0x0000000140A38BA0
+void sub_0000000140A38BA0(void* pLink);   // 0x0000000140A38BA0
 
 // 0x0000000140A34630
 void sub_0000000140A34630(Owner_140A34630* pOwner, int nValue, Source_140A34630* pSource)

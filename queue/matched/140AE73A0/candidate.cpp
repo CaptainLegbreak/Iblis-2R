@@ -1,5 +1,5 @@
-extern "C" int __cdecl strcmp(const char* a, const char* b);
-#pragma intrinsic(strcmp)
+
+#include <cstring>
 
 struct Less_140AE73A0
 {

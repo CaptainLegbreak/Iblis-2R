@@ -1,6 +1,6 @@
-extern "C" int __cdecl memcmp(const void* a, const void* b, unsigned long long n);
-#pragma intrinsic(memcmp)
 // Finds the entry with a 16-byte key in one bucket of a chained hash table; -1 when absent or never allocated.
+#include <cstring>
+
 struct Key_0000000140B2FF70
 {
     unsigned long long nLow;

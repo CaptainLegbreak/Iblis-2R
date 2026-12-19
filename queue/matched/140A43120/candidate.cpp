@@ -7,7 +7,7 @@ struct Value_140A43120
 
 struct Context_140A43120
 {
-    Value_140A43120 sub_0000000140A18630(int nId, void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140A18630
+    Value_140A43120 Query(int nId, void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140A18630
 };
 
 struct Device_140A43120
@@ -29,5 +29,5 @@ struct Owner_140A43120
 // 0x0000000140A43120
 Value_140A43120 Owner_140A43120::sub_0000000140A43120(void* pArg1, void* pArg2, void* pArg3)
 {
-    return pDevice->pContext->sub_0000000140A18630(nId, pArg1, pArg2, pArg3);
+    return pDevice->pContext->Query(nId, pArg1, pArg2, pArg3);
 }

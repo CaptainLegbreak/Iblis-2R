@@ -1,5 +1,5 @@
-extern "C" void* memset(void* pDst, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+
+#include <cstring>
 
 struct Vector_140B2B1C0
 {

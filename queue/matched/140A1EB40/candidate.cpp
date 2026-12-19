@@ -1,7 +1,7 @@
 // Takes a free slot from the owner's mask under its lock: fails with E_INVALIDARG when the handle already holds one
 // and E_OUTOFMEMORY when every slot is taken; otherwise keeps the slot number, marks it used and starts the handle.
-extern "C" unsigned char _BitScanForward64(unsigned long* pIndex, unsigned long long nMask);
-#pragma intrinsic(_BitScanForward64)
+
+#include <intrin.h>
 
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* pSection);

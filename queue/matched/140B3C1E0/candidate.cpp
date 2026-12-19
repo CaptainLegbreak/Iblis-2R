@@ -1,10 +1,8 @@
 // 0x0000000140B3C1E0  lane 2r-djd1
 // Formats a bool as text into a fixed buffer: copies as much of the text as fits, always terminates it, and returns
 // the text's full length.
-extern "C" unsigned long long strlen(const char* pText);
-#pragma intrinsic(strlen)
-extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
-#pragma intrinsic(memcpy)
+
+#include <cstring>
 
 extern const char* const g_00000001416A6E30;   // 0x00000001416A6E30
 extern const char* const g_00000001416A6E70;   // 0x00000001416A6E70

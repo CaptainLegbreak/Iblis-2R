@@ -19,5 +19,17 @@
  "attempts": 6,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 22:49:45"
+ "verified": "2026-12-15 22:49:45",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:42:18Z",
+   "verifier": "claude",
+   "what": [
+    "type Owner_140A38590 -> View_140A2BD10"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

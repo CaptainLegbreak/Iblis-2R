@@ -1,5 +1,5 @@
-extern "C" unsigned long long __cdecl strlen(const char* sz);
-#pragma intrinsic(strlen)
+
+#include <cstring>
 
 struct StringView_140AB22B0
 {

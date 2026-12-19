@@ -1,5 +1,5 @@
-extern "C" __int64 _InterlockedCompareExchange64(__int64 volatile* pDest, __int64 nExchange, __int64 nComparand);
-#pragma intrinsic(_InterlockedCompareExchange64)
+
+#include <intrin.h>
 
 struct Node_140A20F40;
 

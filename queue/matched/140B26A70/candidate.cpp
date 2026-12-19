@@ -1,4 +1,5 @@
-extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
+
+#include <cstring>
 
 struct Buffer_140B26A70
 {

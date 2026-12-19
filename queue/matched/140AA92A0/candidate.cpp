@@ -16,7 +16,7 @@ struct DefaultAllocator
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
 
-void sub_0000000140085E30(char* pThis);   // 0x0000000140085E30
+void Member_140079D20(char* pThis);   // 0x0000000140085E30
 // iblis: differs only the object is passed here; the other arguments are unused on this path
 extern char* g_0000000141F25D10;   // 0x0000000141F25D10
 
@@ -26,7 +26,7 @@ void sub_0000000140AA92A0()
     char* pObject = g_0000000141F25D10;
     if (pObject)
     {
-        sub_0000000140085E30(pObject);
+        Member_140079D20(pObject);
         IAllocator* pAllocator = g_0000000141F2E780;
         if (!pAllocator)
         {

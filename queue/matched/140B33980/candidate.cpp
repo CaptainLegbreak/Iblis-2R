@@ -1,7 +1,8 @@
-extern "C" int __cdecl memcmp(const void* pBuf1, const void* pBuf2, unsigned long long nSize);
 
 // Returns whether a 16-byte key is in a chained hash set: the bucket heads (+0x00), the keys (+0x08) and the
 // chain links (+0x10) are index arrays ending in -1; the bucket count (+0x20) is a power of two.
+#include <cstring>
+
 struct Key140B33980
 {
     unsigned int nData[4];       // 0x00

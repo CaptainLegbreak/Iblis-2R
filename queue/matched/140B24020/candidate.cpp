@@ -1,6 +1,5 @@
-extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+
+#include <cstring>
 
 struct String_140035890
 {

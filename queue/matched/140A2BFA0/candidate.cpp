@@ -41,15 +41,15 @@ struct Object_140A2BFA0
     void* pTracker;                         // 0x58
 };
 
-struct Owner_140A38590;
-void sub_0000000140A38590(Owner_140A38590* pOwner);   // 0x0000000140A38590
+struct View_140A2BD10;
+void sub_0000000140A38590(View_140A2BD10* pOwner);   // 0x0000000140A38590
 void sub_0000000140A1EA30(void* pTracker, Resource_140A2F2A0* pRef);   // 0x0000000140A1EA30
 
 // 0x0000000140A2BFA0
 void sub_0000000140A2BFA0(void* pBase, Item_140A2BFA0* pItem, unsigned int nValue)
 {
     Object_140A2BFA0* pThis = (Object_140A2BFA0*)((char*)pBase - 0x20);
-    sub_0000000140A38590((Owner_140A38590*)pThis);
+    sub_0000000140A38590((View_140A2BD10*)pThis);
     pThis->pDevice->Bind(pThis->pOwner->pSlot, 1, pItem->pAddress, nValue, 0, 0);
     Resource_140A2F2A0* pRef = pItem->pRef;
     if (pRef && pRef->pData)

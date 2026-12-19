@@ -3,8 +3,8 @@
 // (an original of 0x80 is never touched); otherwise the change is appended (push_back with blz's self-insertion
 // guard and 1.5x growth, inlined).
 
-extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
-#pragma intrinsic(memcpy)
+
+#include <cstring>
 
 struct IAllocator_415AEB00
 {
@@ -37,7 +37,7 @@ inline void MoveRange(const OverrideRecord_140A60560* pFirst, const OverrideReco
     memcpy(pDest, pFirst, (pLast - pFirst) * sizeof(OverrideRecord_140A60560));
 }
 
-struct OverrideVector_140A60560
+struct Queue_140A30A60
 {
     OverrideRecord_140A60560* pData;                 // 0x00
     unsigned long long nSize;                        // 0x08
@@ -81,7 +81,7 @@ struct OverrideVector_140A60560
 };
 
 // 0x0000000140A60560
-void sub_0000000140A60560(OverrideVector_140A60560* pVector, const OverrideRecord_140A60560* pChange)
+void sub_0000000140A60560(Queue_140A30A60* pVector, const OverrideRecord_140A60560* pChange)
 {
     for (OverrideRecord_140A60560* pRecord = pVector->pData; pRecord != pVector->pData + pVector->nSize; ++pRecord)
     {

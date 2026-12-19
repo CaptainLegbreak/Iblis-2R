@@ -1,9 +1,8 @@
 // Allocates a 32-byte node from the owner's allocator, gives it the next id from the global counter and the key and
 // value from the source, hands it back through ppNode and reports success.
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+#include <cstring>
+#include <intrin.h>
+
 extern long volatile g_0000000141D0B0CC;   // 0x0000000141D0B0CC
 
 struct IAllocator_140A3DD30

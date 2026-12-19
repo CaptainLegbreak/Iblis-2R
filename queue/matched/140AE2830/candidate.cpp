@@ -1,5 +1,5 @@
-extern "C" long _InterlockedCompareExchange(long volatile* pDestination, long nExchange, long nComparand);
-#pragma intrinsic(_InterlockedCompareExchange)
+#include <intrin.h>
+
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 // Spin lock acquire: takes the lock (0 to 1), or sleeps 1 ms while it is held (1) and retries; returns false when the

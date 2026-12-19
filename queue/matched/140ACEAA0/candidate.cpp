@@ -1,4 +1,4 @@
-void sub_0000000140AE3F60(void* a1, void* a2, int a3);   // 0x0000000140AE3F60
+void sub_0000000140AE3F60(void* a1, void* a2, bool a3);   // 0x0000000140AE3F60
 
 // 0x0000000140ACEAA0
 void sub_0000000140ACEAA0(char* p1, void* p2)

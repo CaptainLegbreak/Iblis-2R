@@ -1,6 +1,6 @@
 // Clears the table: marks every bucket empty (-1) and drops the reference held by every entry.
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 struct Shared_140B33880
 {

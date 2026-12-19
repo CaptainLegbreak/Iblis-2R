@@ -1,5 +1,5 @@
-extern "C" long long _InterlockedCompareExchange64(long long volatile* pDest, long long nExchange, long long nComparand);
-#pragma intrinsic(_InterlockedCompareExchange64)
+
+#include <intrin.h>
 
 struct IAllocator
 {

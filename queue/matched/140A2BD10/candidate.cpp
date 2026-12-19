@@ -1,4 +1,4 @@
-struct Rect
+struct D2BoundingBoxStrc
 {
     int nLeft;                              // 0x00
     int nTop;                               // 0x04
@@ -25,7 +25,7 @@ struct IRenderer
 
 struct IRectListener
 {
-    virtual void OnRect(const Rect& rect) = 0;
+    virtual void OnRect(const D2BoundingBoxStrc& rect) = 0;
 };
 
 struct View_140A2BD10;
@@ -33,7 +33,7 @@ struct View_140A2BD10;
 // The view's listener member: it finds the view that holds it from its own address.
 struct ViewRectSink : IRectListener
 {
-    void OnRect(const Rect& rect) override;
+    void OnRect(const D2BoundingBoxStrc& rect) override;
 };
 
 struct View_140A2BD10
@@ -48,7 +48,7 @@ struct View_140A2BD10
 void sub_0000000140A38590(View_140A2BD10* pView);   // 0x0000000140A38590
 
 // 0x0000000140A2BD10
-void ViewRectSink::OnRect(const Rect& rect)
+void ViewRectSink::OnRect(const D2BoundingBoxStrc& rect)
 {
     View_140A2BD10* pView = reinterpret_cast<View_140A2BD10*>(reinterpret_cast<char*>(this) - 0x20);
     sub_0000000140A38590(pView);

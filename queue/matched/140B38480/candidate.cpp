@@ -1,5 +1,5 @@
-extern "C" long _InterlockedExchangeAdd(long volatile* pnValue, long nAdd);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 struct Shared_140B38480
 {

@@ -1,6 +1,6 @@
 // Ported by tools/clone_port.py from the verified 0x0000000140B38480 (sub_0000000140B38480): the same code once relocations are masked.
-extern "C" long _InterlockedExchangeAdd(long volatile* pnValue, long nAdd);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 struct Shared_140B38480
 {

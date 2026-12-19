@@ -21,5 +21,18 @@
  "attempts": 1,
  "history": [],
  "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40"
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:42:18Z",
+   "verifier": "claude",
+   "what": [
+    "type OverrideVector_140A60560 -> Queue_140A30A60",
+    "cstring"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

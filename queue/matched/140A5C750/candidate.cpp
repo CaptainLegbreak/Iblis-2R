@@ -1,4 +1,5 @@
-inline void* operator new(size_t, void* pWhere) noexcept { return pWhere; }
+#include <new>
+
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_0000000141769378[];   // 0x0000000141769378
 struct Capture_140A5C750 { unsigned long long aValues[9]; };
