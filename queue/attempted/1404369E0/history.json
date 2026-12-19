@@ -9,5 +9,15 @@
   "distance": 2,
   "last_problem": "sub_00000001404369E0: ours is 259 bytes, the original is 244",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 00:24:40",
+  "released": "2026-12-19 00:37:45",
+  "reason": "Sourceidentityproven TARGETS_RemoveUnitNode via2controls;244B2operand baseline; new savedhead uintptr identity inert; threecompiles inclstale259baseline,244baseline,onenew.",
+  "compiles": 7,
+  "distance": 2,
+  "last_problem": "sub_00000001404369E0: 2 byte(s) differ, first at +0x75: ours c3 48 39 3b 74 0b 48 8b / original cb 48 39 3b 74 0b 48 8b"
  }
 ]

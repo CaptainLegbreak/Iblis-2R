@@ -43,3 +43,11 @@ void sub_00000001404369E0(Game* game,Unit* unit) {
 }
 
 ```
+
+## 2r-mkh0 (esk), 2026-12-19 00:37:45
+
+Fresh-owner source identity audit: exact TARGETS_RemoveUnitNode primary Targets.cpp116 established independently by source-known CleanupDeath3E0A20 call position (MonsterMode585) and already MATCHED EndAttract45B500 full three-call sequence (SkillNec1076: alignment, state toggle, game/target removal). Whole244B current flow exactly corroborates11node sentinel, index<8 skipped head vs>=8 removablehead and doubly linked stores. Only direct dependency7D0100 already submitted; ordinary allocator virtualfree20 known.
+
+All earlier0709 notes read fully. Work candidate was their discarded259B RemoveAny shape because brief preserves an existing work candidate; first compile reproduced259, then explicit queue/attempted/best.cpp copied and baseline244B/2 operand bytes reproduced. New hypothesis ONLY validated uintptr identity view of saved head comparison (same pointer bits, no memory/call/flags changes) was inert: still2 head-copy/CMP operand bytes RAX/nativeRCX. Three compiles total, one genuinely new probe; stopped rather than grammar churn. Baseline restored, no exact claim, no repeated old helper families.
+
+Official pinned image and unchanged stock tools. No binary/diagnostic artifacts in Git.
