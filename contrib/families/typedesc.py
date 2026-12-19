@@ -193,7 +193,7 @@ def main():
                 continue
             a = analyse(img, int(v, 16), s)
             if a:
-                print('%s %d %s' % (v, s, a['form']))
+                print(v)
     elif sys.argv[1] == 'gen':
         va = int(sys.argv[2], 16)
         a = analyse(img, va, sizes[va])

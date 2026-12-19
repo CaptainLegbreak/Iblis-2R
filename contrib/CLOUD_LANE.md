@@ -76,3 +76,13 @@ address into one slice per matching lane, so lanes don't collide: `contrib/famil
 A chat never gets back a function it attempted, so claim those with `claim.py --va` and generate them with
 `python contrib/families/alloc_null.py gen <VA> <form>` (`forms <VA>` lists the forms to try). The non-zero-immediate
 members named in the lessons are open for anyone who can stop MSVC hoisting that store.
+
+## The type-descriptor accessor family (owner-approved 2026-12-19)
+
+`static Object s; return &s;` accessors whose object starts with a type info and points back at the accessor
+(0x1405450C0 verified). They need the split-unwind acceptance in match.py (docs/MATCHING_LESSONS.md). Slices:
+`contrib/families/typedesc_slices/lane<N>.txt` for lanes 1, 2, 4 and 7. Run
+
+    contrib/families/run.sh typedesc <chat id> contrib/families/typedesc_slices/lane<N>.txt
+
+after finishing or releasing what the chat holds. Every member tried so far is EQUAL on the first compile.
