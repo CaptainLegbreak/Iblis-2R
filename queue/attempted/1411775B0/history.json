@@ -30,5 +30,15 @@
   "distance": 0,
   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\1411775B0\\candidate.cpp(81): error C2660: 'Message_141251750::Clear': function does not take 1 arguments",
   "best": true
+ },
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 20:47:37",
+  "released": "2026-12-19 20:48:26",
+  "reason": "Ported from its shape twin 0x14118D600 (same instructions); result INCONSISTENT:",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
  }
 ]
