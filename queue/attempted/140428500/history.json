@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 18:07:03",
+  "released": "2026-12-18 18:12:52",
+  "reason": "True fullprimaryCainPortal. Complete privategeneric112EQUAL. Baseline645; labelled packedcoord/MSVCunion+volatilelocalsnapshot636/native638, all remaininginstructions align solelyQWORDloadRDI/storeRDI vsnativeRDX thenMOV EDI,EDX(2B). Typedcopy692,volatileCoord643,cachedaggregate650. Fulltenformalalloc/ordinarydeps retained; no ABI change/padding. Need actual coordinate copy lifetime boundary.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "ACT1Q4_SpawnCainPortalInTown: ours is 636 bytes, the original is 638",
+  "best": true
+ }
+]
