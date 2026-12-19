@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415B4750",
+ "target": "sub_00000001415B4750",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_00000001415B4750::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001415B4750"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "732b3382f5984d8226d4f0f82a507d8f43e51787b5288c2d326cba5a19b2b1b6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 00:25:09",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb12",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:21:07",
+   "released": "2026-12-12 23:23:51",
+   "reason": "test-dtor family: same source as verified 0x1415B39A0 gives 72 B with an unreachable rbx restore after the tail call; original is 67 B without it. Tried early return, single if, signed >= 0 (63 B), bool local, allocator local. Same open problem as cmp-dtor.",
+   "compiles": 2,
+   "distance": 1005,
+   "last_problem": "sub_00000001415B4750: ours is 72 bytes, the original is 67",
+   "best": true
+  }
+ ]
+}
