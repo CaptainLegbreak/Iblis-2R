@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 04:44:51",
+  "released": "2026-12-19 04:51:11",
+  "reason": "FIRST complete source States loader75fields/43maskkinds/eightlists; baseline5229/native5232 but broadGPR/rows-result homes/flagwidth andmaskcached-value phase. Five bounded grounded variants; full honest source retained, no EQUAL.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "DATATBLS_LoadStatesTxt: ours is 5245 bytes, the original is 5232",
+  "best": true
  }
 ]
