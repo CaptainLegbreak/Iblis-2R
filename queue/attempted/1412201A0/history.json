@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-19 21:36:22",
+  "released": "2026-12-19 21:40:42",
+  "reason": "has-bit load width and rbx home slot not reproduced; body identical",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001412201A0+0x1f: g_0000000141E0FF60 is marked 0x141e0ff60 but the original uses 0x1001f9dc8"
+ }
+]
