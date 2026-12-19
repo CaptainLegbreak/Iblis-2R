@@ -1,4 +1,5 @@
-// 0x0000000141213CF0  Writes every element of the message's repeated sub-message field 1, then any unknown fields it carries.
+// Ported by tools/clone_port.py from the verified 0x00000001411C3FA0 (Message_1411C3FA0::Serialize): the same code once relocations are masked.
+// 0x00000001411C3FA0  Writes every element of the message's repeated sub-message field 1, then any unknown fields it carries.
 struct LogMessage
 {
     LogMessage(int nLevel, const char* szFile, int nLine);
@@ -16,17 +17,17 @@ struct LogFinisher
 #define GOOGLE_DCHECK(EXPRESSION) \
     while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
-struct Sub_141213CF0;
+struct Sub_1411C3FA0;
 
-struct Node_141213CF0
+struct Node_1411C3FA0
 {
     void* p0;
     void* p8;
 };
 
-struct Metadata_141213CF0
+struct Metadata_1411C3FA0
 {
-    Node_141213CF0* pNode;
+    Node_1411C3FA0* pNode;
     bool HasFields() const
     {
         return pNode && pNode->p8;
@@ -65,15 +66,16 @@ struct RepeatedPtrField : RepeatedPtrFieldBase
     }
 };
 
-unsigned char* sub_000000014118FB90(int nField, const Sub_141213CF0& tMessage, unsigned char* pTarget);   // 0x000000014118FB90
+unsigned char* sub_000000014118FB90(int nField, const Sub_1411C3FA0& tMessage, unsigned char* pTarget);   // 0x000000014118FB90
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
-struct Message_141213CF0
+struct Message_1411C3FA0
 {
     void* pVtbl;
-    Metadata_141213CF0 tMetadata;       // 0x08
-    RepeatedPtrField<Sub_141213CF0> tItems;  // 0x10
+    Metadata_1411C3FA0 tMetadata;       // 0x08
+    RepeatedPtrField<Sub_1411C3FA0> tItems;  // 0x10
 
-    const Metadata_141213CF0& unknown_fields() const
+    const Metadata_1411C3FA0& unknown_fields() const
     {
         return tMetadata;
     }
@@ -83,16 +85,16 @@ struct Message_141213CF0
         return tItems.size();
     }
 
-    const Sub_141213CF0& items(int nIndex) const
+    const Sub_1411C3FA0& items(int nIndex) const
     {
         return tItems.Get(nIndex);
     }
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* sub_0000000141213CF0(unsigned char* pTarget);
 };
 
 // 0x0000000141213CF0
-unsigned char* Message_141213CF0::Serialize(unsigned char* pTarget)
+unsigned char* Message_1411C3FA0::sub_0000000141213CF0(unsigned char* pTarget)
 {
     for (int i = 0; i < items_size(); i++)
         pTarget = sub_000000014118FB90(1, items(i), pTarget);
