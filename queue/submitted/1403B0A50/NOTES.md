@@ -1,0 +1,1 @@
+Source anchoredSrvSt02 table14164C710; complete actual Skills.cpp1957. Direct GetSkill/validation/AllocCombat ordinary roles fully established from complete primary/current argument flow, real allocator/cleanup previously verified. Full Damage180 lifetime from exactCold12/3991D0. No settings/flags/ABI omission.
