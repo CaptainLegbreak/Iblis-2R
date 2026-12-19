@@ -1,5 +1,5 @@
-extern "C" unsigned long long __cdecl strlen(const char* szText);
-#pragma intrinsic(strlen)
+
+#include <cstring>
 
 static int CompareN_140BC5DE0(const char* szFirst, const char* szSecond, unsigned long long nCount)
 {

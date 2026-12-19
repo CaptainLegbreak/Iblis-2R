@@ -1,6 +1,6 @@
-extern "C" int __cdecl memcmp(const void* a, const void* b, unsigned long long n);
-#pragma intrinsic(memcmp)
 // Checks a patch configuration: a patch size without its manifest key is logged and rejected.
+#include <cstring>
+
 struct Key_0000000140B4FF00
 {
     unsigned long long nLow;

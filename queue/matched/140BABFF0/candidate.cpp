@@ -1,6 +1,7 @@
 // Unloads the global module if it is loaded and clears its handle and the function pointer taken from it.
 extern "C" __declspec(dllimport) int FreeLibrary(void* hLibModule);
-extern void* g_0000000141DEB0E8;   // 0x0000000141DEB0E8
+struct sub_140BABC10_Funcs;
+extern sub_140BABC10_Funcs* g_0000000141DEB0E8;   // 0x0000000141DEB0E8
 extern void* g_0000000141DEB0F0;   // 0x0000000141DEB0F0
 
 // 0x0000000140BABFF0

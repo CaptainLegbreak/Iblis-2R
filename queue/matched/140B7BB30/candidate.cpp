@@ -1,5 +1,5 @@
-extern "C" unsigned long long strlen(const char* szString);
-#pragma intrinsic(strlen)
+
+#include <cstring>
 
 typedef void (*FreeFunc)(void* pMemory);
 extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548

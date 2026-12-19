@@ -1,6 +1,6 @@
 // The engine string (MSVC basic_string layout with the engine allocator): appends, growing by half when full.
-extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
-#pragma intrinsic(memcpy)
+#include <cstring>
+
 void* sub_00000001407C3B00(unsigned long long);   // 0x00000001407C3B00
 void sub_00000001407C3A90(void*, unsigned long long);   // 0x00000001407C3A90
 namespace std {

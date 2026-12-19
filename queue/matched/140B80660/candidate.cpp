@@ -1,5 +1,5 @@
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
-#pragma intrinsic(memcpy)
+
+#include <cstring>
 
 typedef void (*FreeFunc)(void* pMemory);
 extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548

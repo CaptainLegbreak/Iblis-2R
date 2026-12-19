@@ -1,6 +1,6 @@
 // Enable callback: clears the current value, and when enabled with the expected id, takes the value stored with that id.
-extern "C" int memcmp(const void* pFirst, const void* pSecond, unsigned long long nSize);
-#pragma intrinsic(memcmp)
+
+#include <cstring>
 
 struct Guid_140BBEA20
 {

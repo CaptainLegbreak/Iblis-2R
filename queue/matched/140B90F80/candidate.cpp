@@ -1,5 +1,5 @@
-extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
-#pragma intrinsic(memcpy)
+
+#include <cstring>
 
 struct Stream_140B90F80
 {

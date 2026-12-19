@@ -1,5 +1,5 @@
-extern "C" void* memcpy(void* pDst, const void* pSrc, unsigned long long nSize);
-#pragma intrinsic(memcpy)
+
+#include <cstring>
 
 struct sub_0000000140BC7BB0_Allocator;
 struct sub_0000000140BC7BB0_Object

@@ -1,8 +1,6 @@
+#include <cstring>
+
 extern "C" int* __cdecl _errno();
-extern "C" unsigned long long __cdecl strlen(const char* sz);
-#pragma intrinsic(strlen)
-extern "C" char* __cdecl strcpy(char* szDest, const char* szSrc);
-#pragma intrinsic(strcpy)
 
 int sub_0000000140B966C0(char* pBuffer, unsigned long long nCapacity, const char* szFormat, ...);   // 0x0000000140B966C0
 

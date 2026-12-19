@@ -1,9 +1,9 @@
+#include <cstring>
+
 extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int CodePage, unsigned long dwFlags, const char* lpMultiByteStr, int cbMultiByte, wchar_t* lpWideCharStr, int cchWideChar);
 extern "C" __declspec(dllimport) void* __stdcall FindFirstFileW(const wchar_t* lpFileName, void* lpFindFileData);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 extern "C" int __cdecl wcscat_s(wchar_t* pszDest, unsigned long long nSize, const wchar_t* pszSrc);
-extern "C" unsigned long long __cdecl strlen(const char* psz);
-#pragma intrinsic(strlen)
 
 extern const int g_000000014165C98C;   // 0x000000014165C98C
 

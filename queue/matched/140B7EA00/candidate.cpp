@@ -1,4 +1,5 @@
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned long long nSize);
+
+#include <cstring>
 
 struct sub_0000000140B7EA00_Stream
 {

@@ -1,5 +1,5 @@
 typedef void (*FreeFunc)(void* pMemory);
-extern FreeFunc g_0000000141997548;   // 0x0000000141997548
+extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
 
 struct Callbacks_140B93B90
 {
@@ -25,5 +25,5 @@ void sub_0000000140B93B90(Callbacks_140B93B90* pCallbacks, Node_140B93B90* pNode
         pNode->pData = nullptr;
     }
     pNode->pNext = nullptr;
-    g_0000000141997548(pNode);
+    gpfn_0000000141997548(pNode);
 }

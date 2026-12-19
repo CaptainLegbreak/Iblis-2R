@@ -1,8 +1,8 @@
+#include <cstring>
+
 typedef void* (*AllocFunc_140B7A880)(unsigned long long nSize);
 extern AllocFunc_140B7A880 gpfn_0000000141998558;   // 0x0000000141998558
 
-extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
-#pragma intrinsic(memcpy)
 
 struct Object_140BA4350
 {

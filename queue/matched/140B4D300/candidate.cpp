@@ -10,7 +10,7 @@ struct Owner_140B4D300
 };
 
 int sub_0000000140B5E210(void* pTable, Key_140B4D300* pKey);   // 0x0000000140B5E210
-void sub_0000000140B31BB0(int nValue);   // 0x0000000140B31BB0
+unsigned char sub_0000000140B31BB0(unsigned int nGroup);   // 0x0000000140B31BB0
 
 // 0x0000000140B4D300
 void sub_0000000140B4D300(Owner_140B4D300* pOwner, const Key_140B4D300* pKey)

@@ -1,7 +1,7 @@
+#include <intrin.h>
+
 typedef unsigned long long size_t;
 
-extern "C" unsigned char _BitScanReverse(unsigned long* pIndex, unsigned long nMask);
-#pragma intrinsic(_BitScanReverse)
 
 // The TLSF (two-level segregated fit) allocator's free block header and control structure.
 struct BlockHeader_140BBD210

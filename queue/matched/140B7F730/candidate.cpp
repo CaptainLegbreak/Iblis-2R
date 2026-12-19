@@ -1,5 +1,5 @@
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
+
+#include <cstring>
 
 typedef void* (*AllocFunc_140B7A880)(unsigned long long nSize);
 extern AllocFunc_140B7A880 gpfn_0000000141998558;   // 0x0000000141998558

@@ -1,4 +1,5 @@
-extern "C" int __cdecl memcmp(const void* pBuf1, const void* pBuf2, unsigned long long nSize);
+
+#include <cstring>
 
 struct Key_140B3CC50
 {

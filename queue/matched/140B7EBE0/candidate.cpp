@@ -3,7 +3,7 @@ typedef _iobuf FILE;
 extern "C" int __cdecl fclose(FILE* pFile);
 
 typedef void (*FreeFunc)(void* pMemory);
-extern FreeFunc g_0000000141997548;   // 0x0000000141997548
+extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
 
 struct Stream_140B7EBE0
 {
@@ -21,6 +21,6 @@ void sub_0000000140B7EBE0(Stream_140B7EBE0* pStream)
         fclose(pStream->pFile);
         pStream->pFile = nullptr;
     }
-    g_0000000141997548(pStream->pBuffer);
+    gpfn_0000000141997548(pStream->pBuffer);
     pStream->pBuffer = nullptr;
 }

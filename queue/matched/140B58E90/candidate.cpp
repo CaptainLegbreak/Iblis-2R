@@ -1,3 +1,5 @@
+#include <cstring>
+
 struct Registry_140B36D20
 {
     void* p0;
@@ -9,7 +11,6 @@ Registry_140B36D20* sub_0000000140B2F040();   // 0x0000000140B2F040
 
 extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
 
 // Allocates a zeroed array of nCount elements of nSize bytes.
 // 0x0000000140B58E90

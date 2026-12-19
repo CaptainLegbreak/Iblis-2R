@@ -1,7 +1,8 @@
 // 0x0000000140BEF360  reads nSize bytes from a buffered stream: serves what the buffer holds and, when a
 // refill callback exists and the buffer is short, reads the rest through it.
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
+#include <cstring>
+
 #pragma function(memcpy)
 
 typedef int (*ReadFn_140BEF360)(void* pContext, void* pDest, int nSize);

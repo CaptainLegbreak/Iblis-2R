@@ -1,7 +1,7 @@
 // 0x0000000140B3CCE0  looks up a 16-byte key in a chained hash table; writes the entry's value and returns 0, or returns 6 when absent
 
-extern "C" int memcmp(const void* pLeft, const void* pRight, unsigned long long nSize);
-#pragma intrinsic(memcmp)
+
+#include <cstring>
 
 struct Key_140B3CCE0
 {

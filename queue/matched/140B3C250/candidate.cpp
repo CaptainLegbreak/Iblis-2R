@@ -1,5 +1,5 @@
-extern "C" void* memcpy(void*, const void*, unsigned long long);
-#pragma intrinsic(memcpy)
+
+#include <cstring>
 
 struct IAllocator_140B3C250
 {

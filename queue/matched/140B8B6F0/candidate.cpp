@@ -1,5 +1,5 @@
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
+
+#include <cstring>
 
 struct Table140B8C3A0
 {

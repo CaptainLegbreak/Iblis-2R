@@ -1,7 +1,7 @@
+#include <cstring>
+
 extern "C" void* _alloca(unsigned __int64 nSize);
 #pragma intrinsic(_alloca)
-extern "C" unsigned long long __cdecl strlen(const char* pText);
-#pragma intrinsic(strlen)
 
 extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int CodePage, unsigned long dwFlags, const char* lpMultiByteStr, int cbMultiByte, wchar_t* lpWideCharStr, int cchWideChar);
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringW(const wchar_t* lpOutputString);

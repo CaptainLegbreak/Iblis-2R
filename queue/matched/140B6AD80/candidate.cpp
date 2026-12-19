@@ -1,6 +1,6 @@
-extern "C" unsigned long long strlen(const char* pString);
-#pragma intrinsic(strlen)
 
+
+#include <cstring>
 
 int sub_0000000140BC5FB0(void* pFirst, void* pSecond);   // 0x0000000140BC5FB0
 

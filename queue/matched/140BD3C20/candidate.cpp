@@ -3,7 +3,7 @@
 // flags were propagated into it at link time (build/ltcg_dropped_args.json).
 int SRegLoadValue(const char* szKeyName, const char* szValueName, unsigned int dwFlags, unsigned int* pValue);   // 0x0000000140BD4180
 int SStrPrintf(char* szBuffer, unsigned __int64 nBufferSize, const char* szFormat, ...);   // 0x0000000140BD20D0
-void sub_000000014005D0E0(const char* szText);   // 0x000000014005D0E0
+void* sub_000000014005D0E0(const char* pszFormat, ...);   // 0x000000014005D0E0
 
 extern int gbDebugMemoryLoaded;   // 0x0000000141F704C8
 extern unsigned int gdwDebugMemory;   // 0x0000000141F70DE0

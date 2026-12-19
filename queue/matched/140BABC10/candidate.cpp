@@ -12,7 +12,7 @@ struct sub_140BABC10_Funcs
 
 extern sub_140BABC10_Funcs* g_0000000141DEB0E8;   // 0x0000000141DEB0E8
 typedef void (*sub_140BABC10_FreeFunc)(void* pMemory);
-extern sub_140BABC10_FreeFunc g_0000000141997548;   // 0x0000000141997548
+extern sub_140BABC10_FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
 
 // 0x0000000140BABC10
 void sub_0000000140BABC10(sub_140BABC10_Object* pObject)
@@ -20,6 +20,6 @@ void sub_0000000140BABC10(sub_140BABC10_Object* pObject)
     if (--pObject->nRefCount == 0)
     {
         g_0000000141DEB0E8->pfnRelease(pObject);
-        g_0000000141997548(pObject);
+        gpfn_0000000141997548(pObject);
     }
 }

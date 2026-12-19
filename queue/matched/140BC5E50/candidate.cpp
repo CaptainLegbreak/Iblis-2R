@@ -1,7 +1,5 @@
-extern "C" unsigned long long __cdecl strlen(const char* szText);
-#pragma intrinsic(strlen)
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned long long nSize);
-#pragma intrinsic(memcpy)
+
+#include <cstring>
 
 class IAllocator_140BC5E50
 {

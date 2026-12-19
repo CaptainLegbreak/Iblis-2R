@@ -1,5 +1,6 @@
 // zlib's flush_pending (deflate.c), with the z_stream and deflate_state fields it touches.
-extern "C" void* memcpy(void* pDestination, const void* pSource, unsigned long long nSize);
+
+#include <cstring>
 
 struct DeflateState_140BDA050
 {

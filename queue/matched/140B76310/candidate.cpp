@@ -1,6 +1,7 @@
 // Resets a connection: runs its three reset helpers, clears its 0x928-byte and 0x188-byte blocks, sets flag 0x10,
 // marks two fields as unset and resets both of its states.
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+
+#include <cstring>
 
 struct State_140BA1FB0;
 
