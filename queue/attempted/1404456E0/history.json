@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:13:42",
+  "released": "2026-12-18 20:17:19",
+  "reason": "Current canonical unconditional Gfx setter fixes legacy extra third slot;666norm/native666 but87 target/curse publication bytes. Explicit path664norm changes CFG;3source probes, full APIs/asserts retained.",
+  "compiles": 3,
+  "distance": 1026,
+  "last_problem": "SKILLS_SrvDo025_Enchant: ours is 692 bytes, the original is 666",
+  "best": true
+ }
+]
