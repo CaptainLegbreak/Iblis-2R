@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014028FD60",
  "target": "sub_000000014028FD60",
  "problems": [
@@ -19,5 +19,7 @@
  "contributor": "esk",
  "chat": "2r-mkh0",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 14:22:00"
 }

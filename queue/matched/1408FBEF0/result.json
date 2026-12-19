@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001408FBEF0",
  "target": "Manager_1408FBEF0::Unregister",
  "problems": [
@@ -19,5 +19,7 @@
  "contributor": "claude-cloud-l2",
  "chat": "2r-s48u",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 14:22:00"
 }

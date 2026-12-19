@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140F0E5F0",
  "target": "Object_140F0E5F0::Close",
  "problems": [
@@ -19,5 +19,7 @@
  "contributor": "claude",
  "chat": "2r-uct3",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 14:22:00"
 }
