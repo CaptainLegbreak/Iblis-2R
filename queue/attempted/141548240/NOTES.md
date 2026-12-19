@@ -12,3 +12,8 @@ Ported from the verified twin 0x0000000140CC9C00 by tools/clone_port.py (same co
 
 ## 2r-l7c7, 2026-12-19
 Runtime-range import thunk; clone_port from its twin still points at the wrong import (the twin's import differs). Needs the right import marker, which earlier lanes could not settle either.
+
+## 2r-l7c7, 2026-12-19 (hint)
+The clone_port draft is byte-EQUAL; it is only INCONSISTENT because candidate.cpp:2 names 0x141548088 differently.
+Declare that callee under its verified-tree name (??_G?$shared_ptr@$$CBU_EXCEPTION_RECORD@@@std@@QEAAPEAXI@Z) and it
+should submit as is. I released it by mistake before seeing this.
