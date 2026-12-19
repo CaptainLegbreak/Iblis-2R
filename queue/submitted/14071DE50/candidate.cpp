@@ -62,19 +62,24 @@ struct ProtoString_ProtoMerge
 {
     char* pData;
     unsigned long long nSize;
-    long long nCapacity;
+    unsigned long long nCapacity;
     char aBuffer[16];
 
     ProtoString_ProtoMerge()
-        : pData(aBuffer), nSize(0), nCapacity((long long)0x800000000000000full)
     {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0x800000000000000full;
         *pData = 0;
     }
 
     ~ProtoString_ProtoMerge()
     {
-        if (nCapacity >= 0)
-            sub_0000000140BB4BD0()->Free(pData);
+        if ((long long)nCapacity >= 0)
+        {
+            char* pDataCopy = pData;
+            sub_0000000140BB4BD0()->Free(pDataCopy);
+        }
     }
 };
 
