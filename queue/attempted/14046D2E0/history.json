@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "SKILLS_SrvDo011_ChargedStrike: ours is 844 bytes, the original is 839",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:35:24",
+  "released": "2026-12-18 20:41:14",
+  "reason": "Fresh uintptr target +complete progressive helper tests;860raw/main839norm but stock full-unit blockedhelper364/native357 retailmessage7B. No check/marker bypass or EQUAL; diagnostics only and fullpacket saved.",
+  "compiles": 6,
+  "distance": 1005,
+  "last_problem": "SKILLS_SrvDo011_ChargedStrike: ours is 860 bytes, the original is 839"
  }
 ]
