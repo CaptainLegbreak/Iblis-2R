@@ -1,5 +1,5 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+
+#include <cstring>
 
 void sub_0000000140919F20(void* pDevice, int nFormat, void* pFirst, void* pSecond, int nCount);   // 0x0000000140919F20
 

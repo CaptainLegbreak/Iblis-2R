@@ -1,4 +1,5 @@
-extern "C" int __cdecl strcmp(const char* pLeft, const char* pRight);
+
+#include <cstring>
 
 struct Object_140A03CD0
 {

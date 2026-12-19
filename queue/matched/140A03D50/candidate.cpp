@@ -1,4 +1,5 @@
-extern "C" int __cdecl strcmp(const char* pszLeft, const char* pszRight);
+
+#include <cstring>
 
 struct sub_0000000140A03D50_Interpreter
 {

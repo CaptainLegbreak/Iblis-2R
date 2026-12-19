@@ -18,5 +18,17 @@
  "attempts": 4,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 01:38:29"
+ "verified": "2026-12-13 01:38:29",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:38:26Z",
+   "verifier": "claude",
+   "what": [
+    "intrin.h"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

@@ -1,5 +1,5 @@
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 void sub_000000014090D6F0(void* pItem);   // 0x000000014090D6F0
 // iblis: differs this caller passes the item pointer in rcx, which the release path reads

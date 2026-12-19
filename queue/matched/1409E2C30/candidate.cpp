@@ -1,4 +1,5 @@
-extern "C" int __cdecl strcmp(const char* pLeft, const char* pRight);
+
+#include <cstring>
 
 struct FT_Module_Class_1409E2C30
 {

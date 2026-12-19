@@ -1,5 +1,5 @@
-extern "C" void* memcpy(void* dst, const void* src, unsigned __int64 n);
-#pragma intrinsic(memcpy)
+#include <cstring>
+
 struct E { char b[0x20]; };
 struct Src { E* data; unsigned __int64 count; };
 struct A { void* v; Src* src; };

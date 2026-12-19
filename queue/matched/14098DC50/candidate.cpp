@@ -1,5 +1,5 @@
-extern "C" void* __cdecl memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
+
+#include <cstring>
 
 struct Side_98DC50
 {

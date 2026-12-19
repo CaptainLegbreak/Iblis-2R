@@ -1,3 +1,5 @@
+#include <new>
+
 struct sub_0000000140BC7BB0_Allocator
 {
     virtual void Unknown00() = 0;
@@ -50,11 +52,6 @@ struct Node_140980DB0
     int nUnk160;                            // 0x160
 };
 
-inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
-{
-    (void)nSize;
-    return pWhere;
-}
 
 void* sub_0000000140BC8000(sub_0000000140BC7BB0_Object* pPool);   // 0x0000000140BC8000
 extern sub_0000000140BC7BB0_Object g_0000000141E4F810;   // 0x0000000141E4F810

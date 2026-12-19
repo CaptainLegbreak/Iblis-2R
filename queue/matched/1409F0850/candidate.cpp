@@ -1,4 +1,5 @@
-extern "C" int __cdecl strncmp(const char* szLeft, const char* szRight, unsigned long long nCount);
+
+#include <cstring>
 
 extern const char* const g_00000001416603D0[0x4A];   // 0x00000001416603D0
 

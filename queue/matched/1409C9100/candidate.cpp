@@ -1,5 +1,5 @@
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 typedef void (*Free_1415D8670)(void* pMemory, int nFlags);
 extern Free_1415D8670 g_0000000141DE7278;   // 0x0000000141DE7278

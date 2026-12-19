@@ -1,7 +1,7 @@
 // 0x00000001409E49D0  returns the index of the entry whose name equals pszName (0 when none matches)
 
-extern "C" int __cdecl strcmp(const char* pszA, const char* pszB);
-#pragma intrinsic(strcmp)
+
+#include <cstring>
 
 struct Table_1409E49D0
 {

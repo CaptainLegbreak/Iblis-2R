@@ -1,4 +1,5 @@
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned long long nSize);
+
+#include <cstring>
 
 struct Stream_1409D9670;
 typedef unsigned int (*ReadFn1409D9670)(Stream_1409D9670* pStream, unsigned int nPos, void* pDest, unsigned int nSize);

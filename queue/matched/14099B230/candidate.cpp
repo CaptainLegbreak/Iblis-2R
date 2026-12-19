@@ -1,4 +1,5 @@
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
+
+#include <cstring>
 
 struct Unk14099B230Buffer
 {

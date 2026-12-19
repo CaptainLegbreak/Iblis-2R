@@ -1,10 +1,8 @@
 // 0x0000000140953100  holds a reference to the owner's object at +0x18, refreshes it, passes its index on as a
 // one-element list when it has a target and the index is valid, then drops the reference
 
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-extern "C" long _InterlockedIncrement(long volatile* pAddend);
-#pragma intrinsic(_InterlockedExchangeAdd)
-#pragma intrinsic(_InterlockedIncrement)
+
+#include <intrin.h>
 
 typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
 extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278

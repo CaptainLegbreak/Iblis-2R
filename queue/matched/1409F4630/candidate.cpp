@@ -1,5 +1,5 @@
-extern "C" int __cdecl strcmp(const char* szLeft, const char* szRight);
-#pragma intrinsic(strcmp)
+
+#include <cstring>
 
 struct Names_1409F4630
 {

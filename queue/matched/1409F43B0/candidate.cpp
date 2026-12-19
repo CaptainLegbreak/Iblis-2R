@@ -1,8 +1,8 @@
 // 0x00000001409F43B0  steps a 256-entry id table past *pIndex, looking up each id's name and
 // returning the position of the first name found in the object's name list.
 
-extern "C" int __cdecl strcmp(const char* pLeft, const char* pRight);
-#pragma intrinsic(strcmp)
+
+#include <cstring>
 
 typedef const char* (*GetNameFn_1409F43B0)(unsigned short nId);
 

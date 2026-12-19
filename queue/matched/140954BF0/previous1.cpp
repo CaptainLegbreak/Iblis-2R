@@ -1,0 +1,42 @@
+struct Payload_1402A5F00
+{
+    void* aData[0xB8 / 8];
+
+    Payload_1402A5F00(Payload_1402A5F00&& other);   // 0x00000001402A5050
+};
+typedef unsigned long long size_t;
+inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
+{
+    (void)nSize;
+    return pWhere;
+}
+extern void* g_0000000141717548[];   // 0x0000000141717548
+extern void* g_000000014175E340[];   // 0x000000014175E340
+
+struct Bound_140954BF0
+{
+    Payload_1402A5F00 tPayload0;            // 0x00
+    void* pB8;                              // 0xB8
+};
+struct Event140954BF0
+{
+    void** pVTable;                         // 0x00
+    Bound_140954BF0 tBound;                     // 0x08
+};
+
+__forceinline void MoveBound_140954BF0(Bound_140954BF0* pTo, Bound_140954BF0* pFrom)
+{
+    new (&pTo->tPayload0) Payload_1402A5F00(static_cast<Payload_1402A5F00&&>(pFrom->tPayload0));
+    pTo->pB8 = pFrom->pB8;
+    pFrom->pB8 = nullptr;
+}
+
+// Constructor that moves from the source: the payload through its move constructor and an owned pointer (the source is cleared), then sets the final vtable.
+// 0x0000000140954BF0
+Event140954BF0* sub_0000000140954BF0(Event140954BF0* pEvent, Bound_140954BF0* pSource)
+{
+    pEvent->pVTable = g_0000000141717548;
+    MoveBound_140954BF0(&pEvent->tBound, pSource);
+    pEvent->pVTable = g_000000014175E340;
+    return pEvent;
+}

@@ -1,6 +1,6 @@
 // Copies the string into a new zeroed buffer from the given allocator, turning anything outside printable ASCII into '?'.
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+
+#include <cstring>
 
 struct IAllocator_1409E5C00
 {

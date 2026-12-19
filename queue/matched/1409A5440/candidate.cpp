@@ -1,4 +1,5 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+
+#include <cstring>
 
 struct D2Inner1409A5440Strc
 {

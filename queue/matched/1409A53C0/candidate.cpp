@@ -1,4 +1,5 @@
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, size_t nSize);
+
+#include <cstring>
 
 extern unsigned char g_0000000141F17F70[0xDC10];   // 0x0000000141F17F70
 

@@ -1,6 +1,6 @@
 // Drops the shared string buffer of each 32-byte entry in [pBegin, pEnd); the last reference frees the buffer.
-extern "C" long _InterlockedDecrement(long volatile* pAddend);
-#pragma intrinsic(_InterlockedDecrement)
+
+#include <intrin.h>
 
 struct IAllocator_415AEB00
 {

@@ -1,5 +1,5 @@
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned long long nSize);
-#pragma intrinsic(memcpy)
+
+#include <cstring>
 
 struct Element_14099B280
 {

@@ -1,4 +1,5 @@
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
+#include <cstring>
+
 #pragma function(memcpy)
 
 struct MemoryBlock_1409B5640
