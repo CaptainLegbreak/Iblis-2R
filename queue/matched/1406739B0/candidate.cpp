@@ -3,7 +3,7 @@ struct WidgetType {
     unsigned char reserved[16];
     WidgetType* parent;
 };
-struct Widget_1406739B0 {
+struct sub_00000001401F3A40_Object {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
     virtual void slot2() = 0;
@@ -20,22 +20,22 @@ struct Widget_1406739B0 {
     virtual void slot13() = 0;
     virtual void slot14() = 0;
     virtual void slot15() = 0;
-    virtual void notify(Widget_1406739B0*) = 0;
+    virtual void notify(sub_00000001401F3A40_Object*) = 0;
     unsigned char padding[40];
-    Widget_1406739B0* parent;
+    sub_00000001401F3A40_Object* parent;
     unsigned char gap[32];
-    Widget_1406739B0** children;
+    sub_00000001401F3A40_Object** children;
     unsigned long long count;
     unsigned char tail[1328];
-    Widget_1406739B0* owner;
+    sub_00000001401F3A40_Object* owner;
 };
 WidgetType* sub_00000001406B1EA0(); // 0x1406B1EA0
 // iblis: differs This caller compares the returned type pointer against widget ancestors. The void wrapper ignores the return value.
 
 // 0x1406739B0
-void sub_00000001406739B0(Widget_1406739B0* root)
+void sub_00000001406739B0(sub_00000001401F3A40_Object* root)
 {
-    for (Widget_1406739B0* panel = root->parent; panel; panel = panel->parent) {
+    for (sub_00000001401F3A40_Object* panel = root->parent; panel; panel = panel->parent) {
         WidgetType* expected = sub_00000001406B1EA0();
         for (WidgetType* type = panel->type(); type; type = type->parent) {
             if (type == expected) {

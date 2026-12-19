@@ -19,7 +19,7 @@ struct SpriteHolder_14066BB00 {FirstSprite_14066BB00* pFirst;SecondSprite_14066B
    unsigned int offset=pSecond->aOffsets[frame];const Frame_14066BB00* p=(const Frame_14066BB00*)((const char*)pSecond+offset);width=p->nWidth;height=p->nHeight;}
  }
 };
-struct Object_14066BB00 {char padding[0x78];int nWidth,nHeight;char gap80[8];SpriteHolder_14066BB00* pSprite;};
+struct sub_000000014066C040_Panel {char padding[0x78];int nWidth,nHeight;char gap80[8];SpriteHolder_14066BB00* pSprite;};
 // Updates cached dimensions only when the selected sprite representation is present.
 // 0x000000014066BB00
-void sub_000000014066BB00(Object_14066BB00* p) {if(p->pSprite && p->pSprite->IsPresent()){int width=0,height=0;p->pSprite->GetDimensions(width,height);p->nWidth=width;p->nHeight=height;}}
+void sub_000000014066BB00(sub_000000014066C040_Panel* p) {if(p->pSprite && p->pSprite->IsPresent()){int width=0,height=0;p->pSprite->GetDimensions(width,height);p->nWidth=width;p->nHeight=height;}}

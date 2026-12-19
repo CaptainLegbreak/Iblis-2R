@@ -1,5 +1,6 @@
+#include <cstring>
+
 typedef unsigned long long size_t;
-extern "C" void* __cdecl memset(void* pDest, int nValue, size_t nCount);
 
 struct Pair_14068A980
 {
