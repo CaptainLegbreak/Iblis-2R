@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-19 23:29:04",
+  "released": "2026-12-19 23:40:45",
+  "reason": "one byte off (jump threading of the first-bucket search exit); see NOTES.md",
+  "compiles": 23,
+  "distance": 1,
+  "last_problem": "Owner_14136C930::Visit: 1 byte(s) differ, first at +0x55: ours 50 48 8b 3b 48 85 ff 75 / original 11 48 8b 3b 48 85 ff 75",
+  "best": true
+ }
+]
