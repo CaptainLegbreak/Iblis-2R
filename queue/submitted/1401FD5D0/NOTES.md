@@ -1,0 +1,1 @@
+# ClientStart22 target room2`r`nComplete primaryClientSkillsMon1553 +validatedprefix22 corroborates same four APIs/flagsTown25 as exactStart17 with recordlookup first. FIRST substantivebody194B EQUAL; freshloggedEQUAL. Originalthreeformals and sourceVersion/Town helper boundaries retained. No unknown/protectedbody work.
