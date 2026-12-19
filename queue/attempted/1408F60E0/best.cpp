@@ -1,29 +1,43 @@
-// Constructs the object from a payload it takes over: the base part copies the payload, then the pointer at the
-// payload's +0xB8 moves into +0xC0 and is cleared in the payload.
-extern const char g_0000000141717B20[];   // 0x0000000141717B20
-extern const char g_000000014175BE10[];   // 0x000000014175BE10
-void sub_00000001402A5050(void* pTo, void* pFrom);   // 0x00000001402A5050
-
-struct Payload_1408F60E0
+// Ported by tools/clone_port.py from the verified 0x0000000140954BF0 (sub_0000000140954BF0): the same code once relocations are masked.
+struct Payload_1402A5F00
 {
-    char pad0[0xB8];
-    void* pOwned;                 // 0xB8
+    void* aData[0xB8 / 8];
+
+    Payload_1402A5F00(Payload_1402A5F00&& other);   // 0x00000001402A5050
+};
+typedef unsigned long long size_t;
+inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
+{
+    (void)nSize;
+    return pWhere;
+}
+extern void* g_0000000141717B20[];   // 0x0000000141717B20
+extern void* g_000000014175BE10[];   // 0x000000014175BE10
+
+struct Bound_140954BF0
+{
+    Payload_1402A5F00 tPayload0;            // 0x00
+    void* pB8;                              // 0xB8
+};
+struct Event140954BF0
+{
+    void** pVTable;                         // 0x00
+    Bound_140954BF0 tBound;                     // 0x08
 };
 
-struct Object_1408F60E0
+__forceinline void MoveBound_140954BF0(Bound_140954BF0* pTo, Bound_140954BF0* pFrom)
 {
-    const void* pVtbl;            // 0x00
-    char tBase[0xB8];             // 0x08
-    void* pOwned;                 // 0xC0
-};
+    new (&pTo->tPayload0) Payload_1402A5F00(static_cast<Payload_1402A5F00&&>(pFrom->tPayload0));
+    pTo->pB8 = pFrom->pB8;
+    pFrom->pB8 = nullptr;
+}
 
+// Constructor that moves from the source: the payload through its move constructor and an owned pointer (the source is cleared), then sets the final vtable.
 // 0x00000001408F60E0
-Object_1408F60E0* sub_00000001408F60E0(Object_1408F60E0* pThis, Payload_1408F60E0* pFrom)
+Event140954BF0* sub_00000001408F60E0(Event140954BF0* pEvent, Bound_140954BF0* pSource)
 {
-    pThis->pVtbl = g_0000000141717B20;
-    sub_00000001402A5050(pThis->tBase, pFrom);
-    pThis->pOwned = pFrom->pOwned;
-    pFrom->pOwned = 0;
-    pThis->pVtbl = g_000000014175BE10;
-    return pThis;
+    pEvent->pVTable = g_0000000141717B20;
+    MoveBound_140954BF0(&pEvent->tBound, pSource);
+    pEvent->pVTable = g_000000014175BE10;
+    return pEvent;
 }
