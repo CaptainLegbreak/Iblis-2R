@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140478660",
+ "target": "SKILLS_SrvDo095_MonInferno",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, CLIENTS_GetUnitX, CLIENTS_GetUnitY, sub_00000001401B89A0_GetMissilesTxtCount, UNITS_GetUsedSkill, STATES_CheckState, EVENT_DeleteEvent, Max"
+ ],
+ "functions_verified": [
+  "0x0000000140478660"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x369",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x38f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3b5",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fbb9bfea6b0f5dc1ea251d7b8ba19a41d019229087c38d836835bf84fd92b2ed",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 20:07:33",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
