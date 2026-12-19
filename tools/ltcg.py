@@ -18,6 +18,13 @@ Only an instruction whose sole effect is to set that register is removed (lea/mo
 from the call inside its basic block, and only when nothing between it and the call reads the register. The removal
 is tried only after a plain compare has failed, so a non-LTCG call site that does set the argument (FOG_DisplayHalt
 has 6) still matches as it is.
+
+One more shape is undone for those calls: our compiler zeroes the dropped argument's register and then builds other
+arguments' constants from it (`xor r8d, r8d` then `lea edx, [r8 + 5]`), where the image, with no zero to build on,
+loads the constant directly (`mov edx, 5`). When the only readers of that zeroed register before the call are such
+32-bit `lea reg, [zeroed + disp]`, the zeroing is removed and each lea becomes `mov reg, disp`, which is the same value.
+With no dependency left, the image's scheduler may put that load where the zeroing was rather than where the lea was;
+when there is one such lea and the image has the load at the zeroing's place, it is laid out there.
 """
 import argparse, bisect, collections, copy, json, os, re, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -116,6 +123,64 @@ def setups_before(insns, k, p, starts):
     return None
 
 
+_R32 = {x86.X86_REG_EAX: 0, x86.X86_REG_ECX: 1, x86.X86_REG_EDX: 2, x86.X86_REG_EBX: 3, x86.X86_REG_ESP: 4,
+        x86.X86_REG_EBP: 5, x86.X86_REG_ESI: 6, x86.X86_REG_EDI: 7, x86.X86_REG_R8D: 8, x86.X86_REG_R9D: 9,
+        x86.X86_REG_R10D: 10, x86.X86_REG_R11D: 11, x86.X86_REG_R12D: 12, x86.X86_REG_R13D: 13, x86.X86_REG_R14D: 14,
+        x86.X86_REG_R15D: 15}
+
+
+def _lea_from(ins, regs):
+    """`mov reg32, disp` bytes if `ins` is `lea reg32, [R + disp]` with R in `regs` (no index), else None."""
+    if ins.mnemonic != 'lea' or len(ins.operands) != 2 or ins.operands[0].type != x86.X86_OP_REG:
+        return None
+    d, m = ins.operands[0].reg, ins.operands[1].mem
+    if d not in _R32 or d in regs or m.base not in regs or m.index != 0 or m.segment != 0:
+        return None
+    n = _R32[d]
+    return (b'\x41' if n >= 8 else b'') + bytes([0xB8 + (n & 7)]) + struct.pack('<I', m.disp & 0xFFFFFFFF)
+
+
+_IMG = []
+
+
+def _image_bytes(va, n):
+    """`n` bytes of the image at `va`, or None."""
+    try:
+        if not _IMG:
+            _IMG.append(Image(settings()['image']))
+        return _IMG[0].read(va - BASE, n)
+    except Exception:
+        return None
+
+
+def zeroed_setup_before(insns, k, p, starts):
+    """For the call at insns[k], argument register p (< 4) zeroed by `xor R, R` whose only readers before the call are
+    32-bit `lea reg, [R + disp]`: (index of the xor, {index of each lea: its `mov reg, disp` bytes}), else None.
+    Walks back within the basic block like setups_before."""
+    if p >= 4:
+        return None
+    regs = ARG_REGS[p]
+    leas = {}
+    j = k - 1
+    while j >= 0 and k - j <= 16:
+        ins = insns[j]
+        if ins.group(capstone.CS_GRP_JUMP) or ins.group(capstone.CS_GRP_CALL) or ins.group(capstone.CS_GRP_RET):
+            return None
+        if _writes(ins, regs):
+            if leas and ins.mnemonic == 'xor' and _writes_only(ins, regs):
+                return j, leas
+            return None
+        if _reads(ins, regs):
+            b = _lea_from(ins, regs)
+            if b is None:
+                return None
+            leas[j] = b
+        if ins.address in starts:
+            return None
+        j -= 1
+    return None
+
+
 def written_in_block(insns, k, p):
     """True if anything writes argument register p between the previous call/branch and the call at insns[k]."""
     j = k - 1
@@ -170,7 +235,7 @@ def strip(obj, fsym, marker_for, drops):
                 and (ins.address + ins.size - (ins.imm_offset and 0)) not in rel_at:
             if not any(o in rel_at for o in range(ins.address, ins.address + ins.size)):
                 targets.add(ins.operands[0].imm)
-    cut, recs = [], []
+    cut, recs, repl, zsites = [], [], {}, {}
     for k, ins in enumerate(insns):
         if ins.mnemonic != 'call' or ins.size != 5:
             continue
@@ -187,6 +252,23 @@ def strip(obj, fsym, marker_for, drops):
                 recs.append(dict(at='+%#x' % (insns[j].address - fsym['value']), callee=va_key(callee),
                                  name=drops[callee].get('name', ''), argument=p + 1,
                                  removed='%s %s' % (insns[j].mnemonic, insns[j].op_str), bytes=bytes(insns[j].bytes).hex()))
+                continue
+            if j is not None:
+                continue
+            z = zeroed_setup_before(insns, k, p, targets)
+            if z is None or z[0] in cut or any(i in cut or insns[i].address in repl for i in z[1]):
+                continue
+            j, leas = z
+            cut.append(j)
+            for i, b in leas.items():
+                repl[insns[i].address] = b
+            if len(leas) == 1:
+                zsites[insns[j].address] = insns[next(iter(leas))].address
+            recs.append(dict(at='+%#x' % (insns[j].address - fsym['value']), callee=va_key(callee),
+                             name=drops[callee].get('name', ''), argument=p + 1,
+                             removed='%s %s' % (insns[j].mnemonic, insns[j].op_str), bytes=bytes(insns[j].bytes).hex(),
+                             loads=['%s %s -> mov %s' % (insns[i].mnemonic, insns[i].op_str, insns[i].op_str.split(',')[0])
+                                    for i in sorted(leas)]))
     if not cut:
         return None, []
     gone = set(insns[j].address for j in cut)
@@ -207,9 +289,27 @@ def strip(obj, fsym, marker_for, drops):
     pos, at = {}, fsym['value']
     out = bytearray(data[:fsym['value']])
     layout = []
+    want, moved = None, set()
+    if zsites:
+        try:
+            v = marker_for(fsym)
+        except Exception:
+            v = None
+        if isinstance(v, int):
+            want = _image_bytes(v, end - fsym['value'] + 16)
     for ins in insns:
         pos[ins.address] = at
         if ins.address in gone:
+            la = zsites.get(ins.address)
+            if la is not None and want is not None:
+                b = repl[la]
+                o = at - fsym['value']
+                if want[o:o + len(b)] == b:
+                    layout.append((None, b))
+                    at += len(b)
+                    moved.add(la)
+            continue
+        if ins.address in moved:
             continue
         if ins.address in pad:
             n = -at % 16
@@ -219,6 +319,10 @@ def strip(obj, fsym, marker_for, drops):
                 pos[a] = pos[ins.address]
             continue
         if ins.address in padded:
+            continue
+        if ins.address in repl:
+            layout.append((None, repl[ins.address]))
+            at += len(repl[ins.address])
             continue
         layout.append((ins, None))
         at += ins.size
