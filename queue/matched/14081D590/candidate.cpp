@@ -1,18 +1,14 @@
+// A compiler-made scalar deleting destructor over an out-of-line destructor: the class, a constructor the
+// compiler emits its vtable from, and the deleting destructor the judge compares (tools/vdtor_port.py).
 #include "D2R/Allocator.h"
-// Re-addressed by port/twin.py from a hand-written source; the bytes decide.
 
-void sub_000000014081D7C0(void* pObject);   // 0x000000014081D7C0
-
-// Scalar deleting destructor (compiler-made in the original): destroys, then frees when bit 0 of the flags is set.
-// 0x000000014081D590
-void* sub_000000014081D590(void* pObject, unsigned int nFlags)
+struct Object_14081D590
 {
-    sub_000000014081D7C0(pObject);
-    if (nFlags & 1)
-    {
-        IAllocator* pAllocator = GetAllocator();
-        if (pObject)
-            pAllocator->Free(pObject);
-    }
-    return pObject;
-}
+    Object_14081D590();
+    virtual ~Object_14081D590();   // 0x000000014081D7C0
+};
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Object_14081D590::Object_14081D590() {}
+
+// 0x000000014081D590 thunk vdtor:Object_14081D590
