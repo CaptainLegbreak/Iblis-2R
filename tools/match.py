@@ -300,9 +300,26 @@ def run(va, src, img, log=True):
     obj = Obj(obj_path)
     c = Comparer(img, obj, defs, refs)
     funcs = obj.functions()
-    # an exact name first: two classes' operator= (or two Get methods) share a tail
-    tsym = [s for s in funcs if undecorate_base(s['name']) == target] or \
-        [s for s in funcs if undecorate_base(s['name']).split('::')[-1] == target.split('::')[-1]]
+    if target.startswith('thunk:'):
+        # a compiler-made thunk, named by its kind and source class/method
+        _, kind, spec = target.split(':', 2)
+        if kind == 'vcall':
+            prefix = '??_9' + spec + '@@'
+            tsym = [s for s in funcs if s['name'].startswith(prefix)]
+        else:
+            def is_adjustor(name):
+                if '@@' not in name:
+                    return False
+                tail = name.split('@@', 1)[1]
+                return len(tail) >= 2 and tail[0] in 'WOG'
+            tsym = [s for s in funcs if is_adjustor(s['name']) and undecorate_base(s['name']) == spec]
+        if len(tsym) != 1:
+            return dict(status='REJECTED', problems=['thunk target %s matched %d compiler thunk symbol(s) in the object'
+                                                     % (spec, len(tsym))])
+    else:
+        # an exact name first: two classes' operator= (or two Get methods) share a tail
+        tsym = [s for s in funcs if undecorate_base(s['name']) == target] or \
+            [s for s in funcs if undecorate_base(s['name']).split('::')[-1] == target.split('::')[-1]]
     if not tsym:
         return dict(status='REJECTED', problems=['%s is not defined in the object (inlined away? make it non-static)' % target])
     status, problems = 'EQUAL', []
@@ -369,6 +386,10 @@ def run(va, src, img, log=True):
                         'Park it with that reason.' % (masked, tsize))
     compared = {i for i, _ in c.done}
     extra = [undecorate_base(f['name']) for f in funcs if f['idx'] not in compared]
+    if extra and target.startswith('thunk:'):
+        # a compiler-made thunk unit needs a class, a constructor and a vtable: its other bodies are helpers
+        c.notes.append('  helper bodies in the thunk unit (not compared): ' + ', '.join(extra))
+        extra = []
     if extra:
         problems.append('bodies not compared (no marker and not used by the target): ' + ', '.join(extra))
     if status == 'EQUAL':
