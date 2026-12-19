@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 19:07:17",
+  "released": "2026-12-18 19:11:26",
+  "reason": "Full true primary+supported source; actual X/Y LTCG inline810\u2192883, unsigned ClassId885/native885 with57 operand/range-phase bytes. Seven bounded actual max/getter probes; no exact, read NOTES.",
+  "compiles": 7,
+  "distance": 57,
+  "last_problem": "MISSMODE_SrvHit12_ChainLightning_LightningStrike: ours is 878 bytes, the original is 885",
+  "best": true
+ }
+]
