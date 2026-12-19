@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-19 20:53:57",
+  "released": "2026-12-19 20:58:20",
+  "reason": "scheduling: shared CheckMask tail sets edx before r9d, so case 334 keeps lea instead of in-place add; 6-byte miss",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "sub_00000001404935D0: ours is 418 bytes, the original is 417",
+  "best": true
+ }
+]
