@@ -1,3 +1,4 @@
+// Ported by tools/clone_port.py from the verified 0x000000014122E820 (sub_000000014122E820): the same code once relocations are masked.
 // Writes the message as length-prefixed field 1: tag, cached size, its repeated sub-message field 1, then any unknown fields.
 struct LogMessage
 {
@@ -16,17 +17,17 @@ struct LogFinisher
 #define GOOGLE_DCHECK(EXPRESSION) \
     while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
-struct Sub_1412619B0;
+struct Sub_14122E820;
 
-struct Node_1412619B0
+struct Node_14122E820
 {
     void* p0;
     void* p8;
 };
 
-struct Metadata_1412619B0
+struct Metadata_14122E820
 {
-    Node_1412619B0* pNode;
+    Node_14122E820* pNode;
     bool HasFields() const
     {
         return pNode && pNode->p8;
@@ -65,7 +66,8 @@ struct RepeatedPtrField : RepeatedPtrFieldBase
     }
 };
 
-unsigned char* sub_00000001411DC110(int nField, const Sub_1412619B0& tMessage, unsigned char* pTarget);   // 0x00000001411DC110
+unsigned char* sub_00000001411DC110(int nField, const Sub_14122E820& tMessage, unsigned char* pTarget);   // 0x00000001411DC110
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 // The varint fallback (middleware), defined here as LTCG saw it: callers keep values in r8-r10 across it.
 static __declspec(noinline) unsigned char* sub_0000000140A6B9B0(unsigned int nValue, unsigned char* pTarget)
@@ -108,15 +110,15 @@ inline unsigned char* WriteVarint32ToArray(unsigned int nValue, unsigned char* p
     return sub_0000000140A6B9B0(nValue, pTarget);
 }
 
-struct Message_1412619B0
+struct Message_14122E820
 {
     void* pVtbl;
-    Metadata_1412619B0 tMetadata;              // 0x08
+    Metadata_14122E820 tMetadata;              // 0x08
     unsigned int nHasBits;                  // 0x10
     int nCachedSize;                        // 0x14
-    RepeatedPtrField<Sub_1412619B0> tItems;    // 0x18
+    RepeatedPtrField<Sub_14122E820> tItems;    // 0x18
 
-    const Metadata_1412619B0& unknown_fields() const
+    const Metadata_14122E820& unknown_fields() const
     {
         return tMetadata;
     }
@@ -131,7 +133,7 @@ struct Message_1412619B0
         return tItems.size();
     }
 
-    const Sub_1412619B0& items(int nIndex) const
+    const Sub_14122E820& items(int nIndex) const
     {
         return tItems.Get(nIndex);
     }
@@ -147,7 +149,7 @@ struct Message_1412619B0
 };
 
 // 0x00000001412619B0
-unsigned char* sub_00000001412619B0(int nField, const Message_1412619B0& tMessage, unsigned char* pTarget)
+unsigned char* sub_00000001412619B0(int nField, const Message_14122E820& tMessage, unsigned char* pTarget)
 {
     *pTarget++ = 0x0A;
     pTarget = WriteVarint32ToArray(tMessage.GetCachedSize(), pTarget);
