@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BC7800",
+ "target": "sub_0000000140BC7800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ComparePrefix"
+ ],
+ "functions_verified": [
+  "0x0000000140BC7800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {
+  "CreateDirectoryW": "0x00000001415DCA40"
+ },
+ "source_sha256": "23b7141c06ab9319aec7d888beaf53d75288a2ea7e76ef9fa2e0474548aed0d6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 20:43:13",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 3,
+ "history": []
+}
