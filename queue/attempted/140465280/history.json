@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:19:17",
+  "released": "2026-12-18 20:40:40",
+  "reason": "Full source valid main932/native931 with R14/R15/home phases, not isolatedbyte. Complete actual helper raw304 identicaltoverifiedraw304 but stock included-helper length304/290 retains2assertmessageLEAs; allmarkers/checks retained. Firstwrong range48 disqualified, corrected5C;7bounded probes.",
+  "compiles": 7,
+  "distance": 1015,
+  "last_problem": "PerpendicularLine: ours is 946 bytes, the original is 931",
+  "best": true
+ }
+]
