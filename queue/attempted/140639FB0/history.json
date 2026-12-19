@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-19 22:02:40",
+  "released": "2026-12-19 22:06:13",
+  "reason": "2 bytes short: descriptor register swap and movdqu/movaps vs movups; best.cpp and notes kept",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_0000000140639FB0: ours is 205 bytes, the original is 219",
+  "best": true
+ }
+]
