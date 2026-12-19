@@ -9,5 +9,16 @@
   "distance": 1008,
   "last_problem": "sub_0000000140BD1C10: ours is 103 bytes, the original is 95",
   "best": true
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:28:50",
+  "released": "2026-12-19 23:31:19",
+  "reason": "log formatter: 97 vs 95, only the thread-local buffer address differs; needs a __declspec(thread) buffer (SECREL), parked with the other thread-locals until match.py compares SECREL",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_0000000140BD1C10: ours is 97 bytes, the original is 95",
+  "best": true
  }
 ]
