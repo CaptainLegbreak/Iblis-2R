@@ -6029,6 +6029,14 @@
 "0x00000001407E7C40"
 ]
 },
+"Base_00000001411B9AC0": {
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x00000001411B9AC0"
+]
+},
 "Base_000000014140A850": {
 "pVtbl": [
 0,
@@ -76301,6 +76309,32 @@
 "0x00000001409D50B0"
 ]
 },
+"Node_1409D9C90": {
+"nFirst": [
+8,
+4,
+"int nFirst;",
+"0x00000001409D9C90"
+],
+"nKey": [
+0,
+4,
+"int nKey;",
+"0x00000001409D9C90"
+],
+"nSecond": [
+4,
+4,
+"int nSecond;",
+"0x00000001409D9C90"
+],
+"pNext": [
+16,
+8,
+"Node_1409D9C90* pNext;",
+"0x00000001409D9C90"
+]
+},
 "Node_1409DAF40": {
 "pMemory": [
 0,
@@ -140027,6 +140061,62 @@
 8,
 "Entry_1409D6340** ppSlots;",
 "0x00000001409D6340"
+]
+},
+"Table_1409D9C90": {
+"nBase": [
+272,
+4,
+"int nBase;",
+"0x00000001409D9C90"
+],
+"nFirst": [
+280,
+4,
+"int nFirst;",
+"0x00000001409D9C90"
+],
+"nIndex": [
+260,
+4,
+"int nIndex;",
+"0x00000001409D9C90"
+],
+"nKey": [
+256,
+4,
+"int nKey;",
+"0x00000001409D9C90"
+],
+"nPoolSize": [
+312,
+8,
+"long long nPoolSize;",
+"0x00000001409D9C90"
+],
+"nPoolUsed": [
+320,
+8,
+"long long nPoolUsed;",
+"0x00000001409D9C90"
+],
+"nSecond": [
+284,
+4,
+"int nSecond;",
+"0x00000001409D9C90"
+],
+"pPool": [
+304,
+8,
+"Node_1409D9C90* pPool;",
+"0x00000001409D9C90"
+],
+"ppBuckets": [
+296,
+8,
+"Node_1409D9C90** ppBuckets;",
+"0x00000001409D9C90"
 ]
 },
 "Table_1409E49D0": {

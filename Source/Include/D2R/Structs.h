@@ -587,6 +587,7 @@ struct Attached_0000000140A428C0;
 struct B;
 struct BackInserter_140C2AD30;
 struct Backend_1407E7C40;
+struct Base_00000001411B9AC0;
 struct Base_000000014140A850;
 struct Base_140688160;
 struct Base_1407150E0;
@@ -5692,6 +5693,7 @@ struct Node_1409C0F80;
 struct Node_1409C4BF0;
 struct Node_1409CEF10;
 struct Node_1409D50B0;
+struct Node_1409D9C90;
 struct Node_1409DAF40;
 struct Node_140A0AC50;
 struct Node_140A15FD0;
@@ -10014,6 +10016,7 @@ struct Table_1409059F0;
 struct Table_140999020;
 struct Table_1409AE5C0;
 struct Table_1409D6340;
+struct Table_1409D9C90;
 struct Table_1409E49D0;
 struct Table_140A2F1D0;
 struct Table_140A42C20;
@@ -15970,6 +15973,11 @@ struct Backend_1407E7C40
     void* pA;                                        // +0x28  0x00000001407E7C40
     void* pB;                                        // +0x30  0x00000001407E7C40
     int nC;                                          // +0x38  0x00000001407E7C40
+};
+
+struct Base_00000001411B9AC0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411B9AC0
 };
 
 struct Base_000000014140A850
@@ -50272,6 +50280,15 @@ struct Node_1409D50B0
     int nRefs;                                       // +0x168  0x00000001409D50B0
 };
 
+struct Node_1409D9C90
+{
+    int nKey;                                        // +0x00  0x00000001409D9C90
+    int nSecond;                                     // +0x04  0x00000001409D9C90
+    int nFirst;                                      // +0x08  0x00000001409D9C90
+    char _unk0x0C[0x4];
+    Node_1409D9C90* pNext;                           // +0x10  0x00000001409D9C90
+};
+
 struct Node_1409DAF40
 {
     Memory_1409DAF40* pMemory;                       // +0x00  0x00000001409DAF40
@@ -79246,6 +79263,23 @@ struct Table_1409D6340
     unsigned int nSlots;                             // +0x04  0x00000001409D6340
     char _unk0x08[0x18];
     Entry_1409D6340** ppSlots;                       // +0x20  0x00000001409D6340
+};
+
+struct Table_1409D9C90
+{
+    char _unk0x00[0x100];
+    int nKey;                                        // +0x100  0x00000001409D9C90
+    int nIndex;                                      // +0x104  0x00000001409D9C90
+    char _unk0x108[0x8];
+    int nBase;                                       // +0x110  0x00000001409D9C90
+    char _unk0x114[0x4];
+    int nFirst;                                      // +0x118  0x00000001409D9C90
+    int nSecond;                                     // +0x11C  0x00000001409D9C90
+    char _unk0x120[0x8];
+    Node_1409D9C90** ppBuckets;                      // +0x128  0x00000001409D9C90
+    Node_1409D9C90* pPool;                           // +0x130  0x00000001409D9C90
+    long long nPoolSize;                             // +0x138  0x00000001409D9C90
+    long long nPoolUsed;                             // +0x140  0x00000001409D9C90
 };
 
 struct Table_1409E49D0
