@@ -1,0 +1,6 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-18 23:05:21
+
+Source primary ObjMode3674/3750 + anchored shrine table21/22. Complete known ordinary potion drop+missile gameplay. Actual Units coords/client getters, ItemMode641 FreeSpace+Collisn fullnine inputs, real seed+data table selection. Opaque CreateItem3inputs, ItemLevel2, CreateMissile2 positively established by full primary caller. No downstream bodies inspected/reconstructed, no checks/settings changes. ItemDrop full200-byte cleared object extent from actual initialized value, not invented frame storage; unknown fields cleared by real memset. Current missile CastId addition uses known unsigned identity.
+
+Three bounded full-source compiles: initial primary1364raw/1336normalized; actual expansion-size snapshot before FindRoom1366/1338; actual switch-based Units/CLIENTS path getters1379/1351 vsnative1383. All four real retail assertions retained, no omitted item/missile/collision arguments. Native receives additional contextCastId as actualknown context counter, retained. Correct Poison missile enum48 from primaryD2MissileIds.h (initial draft46 corrected); accuratequantityOverride64 typed field. Final switchsource strongeststructural source, no exact/near-isolated-byte claim. Remaining at least32bytes of source/RA/loopphase, no exhaustive grammar. No helper parity claim.
