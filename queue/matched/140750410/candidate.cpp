@@ -1,4 +1,6 @@
 // Writes two string fields, a uint64 field and two int32 fields, then any unknown fields.
+#include <cstring>
+
 struct Node_140750410
 {
     void* p0;
@@ -149,7 +151,6 @@ static unsigned char* sub_0000000140719C70(int nField, int nValue, unsigned char
     return WriteVarint32ToArray(nValue, WriteTagToArray(static_cast<unsigned int>(nField << 3), pTarget));
 }
 
-extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
 
 struct LogMessage
 {

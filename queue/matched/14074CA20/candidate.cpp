@@ -21,7 +21,7 @@ struct Message_14074CA20
 };
 
 void sub_0000000140A7C730(int nField, const String_14074CA20* pValue, void* pOutput);   // 0x0000000140A7C730
-void sub_0000000140A6CB10(Unknown_14074CA20** ppUnknown, void* pOutput);   // 0x0000000140A6CB10
+void Forward(Unknown_14074CA20** ppUnknown, void* pOutput);   // 0x0000000140A6CB10
 
 // 0x000000014074CA20
 void sub_000000014074CA20(Message_14074CA20* pThis, void* pOutput)
@@ -29,5 +29,5 @@ void sub_000000014074CA20(Message_14074CA20* pThis, void* pOutput)
     if (pThis->nHasBits & 1)
         sub_0000000140A7C730(1, pThis->pName, pOutput);
     if (pThis->pUnknown && pThis->pUnknown->p8)
-        sub_0000000140A6CB10(&pThis->pUnknown, pOutput);
+        Forward(&pThis->pUnknown, pOutput);
 }

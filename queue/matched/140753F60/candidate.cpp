@@ -1,5 +1,5 @@
-extern "C" void* memcpy(void*,const void*,unsigned long long);
-#pragma intrinsic(memcpy)
+#include <cstring>
+
 struct Stream_140753F60 { void* pVtbl; unsigned char* pNext; unsigned char* pEnd; };
 bool sub_0000000140A6B400(Stream_140753F60*); // 0x0000000140A6B400
 // Reads a little-endian 32-bit value, buffering across stream refills.
