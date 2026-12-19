@@ -1,0 +1,5 @@
+
+## 2r-mkh0 (esk), 2026-12-18 18:31:00
+
+Source-led known ordinary gameplay: missile table14164D980 slot14, complete Codex005AEF70/Skills.cpp3185. All directcallee roles established (0DD730 table, exact401AE0 namedround-up entry15A72F8 float(float), collision3F17D0 full93847source). SkillDo read-only table14164C9F0 ordinary callbackdispatch role and fourargflow; no callbackbodies inspected/reconstructed. Current castcontext field12C captures/restores realvalue, no inventedformals/clobbers.
+Seven recorded scratch compiles, six distinct conceptual probes (one unchanged compile followed a private generator quoting error).369→373→366/native367. Real cached callback pointer and genuine signedrangefn<0||fn>190 fixes3B; builtinceilf renamed actualnames.csv placeholder sameVA/samefloatABI doesnotchange14. Consttable/unsignedgettersinert; classicLevelworse373. Closest366 has gameRBP/periodRBX/zeroESI vsnativegameRSI/periodRBP/zeroEBX, Skill→R8/Level→ESI vsnativeSkillEBX/LevelR9. No broad grammar/flags/padding/qualifiers or callbackbodywork. Source shape of ordinary getter composition/contextscope needs freshmechanism. Toolselected366 best retained.
