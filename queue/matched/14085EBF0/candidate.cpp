@@ -1,5 +1,5 @@
-extern "C" long _InterlockedExchangeAdd(long volatile* Addend, long Value);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 struct Object_00000001409A2FA0;
 struct sub_000000014098C520Strc;

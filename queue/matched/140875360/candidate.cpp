@@ -1,6 +1,6 @@
 // Resets the shared pointer held at +0x25F90: clears it, then drops one use and, on the last, one weak reference.
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 struct RefCount_140875360
 {

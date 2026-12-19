@@ -1,3 +1,5 @@
+#include <intrin.h>
+
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -8,8 +10,6 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
 
 struct RefCount_14084E1F0
 {

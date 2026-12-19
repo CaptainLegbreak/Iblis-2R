@@ -51,7 +51,7 @@ inline void ReleaseRepeated(Repeated_140855A40* pRepeated)
     }
 }
 
-struct Object_140855A40
+struct Object_00000001409A2FA0
 {
     char aPad00[0x30];
     Repeated_140855A40 tRepeated30;   // 0x30
@@ -62,7 +62,7 @@ struct Object_140855A40
 
 // Destroys the message's fields: the held object in each tagged slot and the storage of each repeated field.
 // 0x0000000140855A40
-void sub_0000000140855A40(Object_140855A40* pThis)
+void sub_0000000140855A40(Object_00000001409A2FA0* pThis)
 {
     DestroyHeld(&pThis->tTagged80);
     ReleaseRepeated(&pThis->tRepeated48);

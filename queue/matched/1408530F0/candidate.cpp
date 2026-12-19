@@ -11,7 +11,7 @@ struct sub_0000000140069E80_Slot
 void sub_000000014005F1C0(sub_0000000140069E80_Slot* pSlot);   // 0x000000014005F1C0
 void sub_000000014084CCB0(void* pData);   // 0x000000014084CCB0
 
-struct Element_00000001408530F0
+struct Element_1415BAEA0
 {
     void* pData;                            // 0x000
     sub_0000000140069E80_Slot tCallback;    // 0x008
@@ -19,7 +19,7 @@ struct Element_00000001408530F0
 };
 
 // 0x00000001408530F0
-void sub_00000001408530F0(Element_00000001408530F0* pFirst, Element_00000001408530F0* pLast)
+void sub_00000001408530F0(Element_1415BAEA0* pFirst, Element_1415BAEA0* pLast)
 {
     for (; pFirst != pLast; ++pFirst)
     {

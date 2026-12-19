@@ -1,6 +1,6 @@
 // Accessor shape read from the disassembly.
 
-void sub_0000000140905640(void*, int);   // 0x0000000140905640
+void sub_0000000140905640(void* pContext, unsigned int nId);   // 0x0000000140905640
 
 // 0x00000001408B8730
 void sub_00000001408B8730(void* pArg0, void* pArg1, int nArg2)

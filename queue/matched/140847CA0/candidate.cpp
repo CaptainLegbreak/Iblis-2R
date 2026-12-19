@@ -1,10 +1,7 @@
+#include <new>
+
 typedef unsigned long long size_t;
 
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept
-{
-    (void)_Size;
-    return _Where;
-}
 
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_0000000141758EA0[];   // 0x0000000141758EA0

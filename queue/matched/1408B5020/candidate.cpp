@@ -1,3 +1,5 @@
+#include <intrin.h>
+
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -25,8 +27,6 @@ struct Buffer_1408B5020
     }
 };
 
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
 
 // A shared control block: strong and weak counts; slot 2 destroys the object, slot 3 frees the block.
 struct RefCount_1408B5020

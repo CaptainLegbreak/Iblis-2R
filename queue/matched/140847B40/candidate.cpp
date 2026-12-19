@@ -1,6 +1,6 @@
 // The virtual copy of a callable: base vtable, a value, a weakly held object locked if still alive, derived vtable.
-extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
-#pragma intrinsic(_InterlockedCompareExchange)
+
+#include <intrin.h>
 
 struct RefCount_0000000140847B40
 {
