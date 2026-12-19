@@ -1,21 +1,21 @@
-// DATATBLS_LoadLowQualityItemsTxt (ItemTbls.cpp). Shape from Iblis-Codex's 1.14d body (0x00637500, credit Codex). In
+// DATATBLS_LoadMonSeqTxt (MonsterTbls.cpp). Shape from Iblis-Codex's 1.14d body (0x00637500, credit Codex). In
 // D2R the compiler fills an engine vector through a callback object (a functor whose vtable is in .rdata), the vector
 // is moved into the version's data tables, and each record's name is looked up in the string table by string view.
 #include "D2Assert.h"
-#include <intrin.h>
+
 
 typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
 
-// Non-original row-construction compiler boundary; no additional accesses or storage.
+// Non-original qualified schema initialization view; same32B fields, actual one write per offset/link.
 struct D2BinFieldStrc
 {
- D2BinFieldStrc(const char* n,int t,int len,__int64 o,void* l) : szFieldName(n),nFieldType(t),nFieldLength(len),nFieldOffset(o),pLinkField(l) { _ReadWriteBarrier(); }
+
     const char* szFieldName;                // 0x00
     int nFieldType;                         // 0x08
     int nFieldLength;                       // 0x0C
     __int64 nFieldOffset;                   // 0x10
-    void* pLinkField;                       // 0x18
+    void* volatile pLinkField;                       // 0x18
 };
 
 #pragma pack(push, 1)
@@ -34,12 +34,12 @@ struct D2VectorStrc
     size_t nCapacity;                       // 0x10 (top bit: the memory is not owned)
 };
 
-struct D2TxtCallbackStrc
-{
-    const void* pVtbl;                      // 0x00
-    D2VectorStrc* pVector;                  // 0x08
+// Actual40B inline storage,16B active functor from supported2FB1D0/2FB2D0 loader templates.
+struct D2TxtCallbackStrc {
+ struct Functor { const void* pVtbl; D2VectorStrc* pVector; Functor(){} };
+ union { Functor object; void* aInlineData[5]; };
+ D2TxtCallbackStrc(const void*v,D2VectorStrc*r):object(){object.pVector=r;object.pVtbl=v;}
 };
-
 struct D2StringViewStrc
 {
     const char* szString;                   // 0x00
@@ -92,7 +92,9 @@ inline void VECTOR_Free(D2VectorStrc* pVector)
 {
     if (!(pVector->nCapacity & 0x8000000000000000ull))
     {
-        sub_0000000140BB4BD0()->Free(pVector->pData);
+        void* const allocation=pVector->pData;
+        auto* allocator=sub_0000000140BB4BD0();
+        allocator->Free(allocation);
         pVector->pData = nullptr;
     }
 }
@@ -139,3 +141,6 @@ void DATATBLS_LoadMonSeqTxt(uint8_t nVersion) {
  }
  }
 }
+
+
+

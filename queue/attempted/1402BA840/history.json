@@ -30,5 +30,16 @@
   "distance": 1009,
   "last_problem": "DATATBLS_LoadMonSeqTxt: ours is 756 bytes, the original is 765",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 04:02:27",
+  "released": "2026-12-19 04:07:18",
+  "reason": "Fresh actual40B callback and allocation snapshot lifetime restores exact frame; clean772raw/765normalized, schema SIMD offset/link merges and count reload phase differ. Qualified schema/row barrier bounded probes, no EQUAL; full notes/source preserved.",
+  "compiles": 9,
+  "distance": 1007,
+  "last_problem": "DATATBLS_LoadMonSeqTxt: ours is 788 bytes, the original is 765",
+  "best": true
  }
 ]
