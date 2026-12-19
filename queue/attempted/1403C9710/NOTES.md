@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-18 18:01:03
+
+True SkillItem.cpp1276/005C09E0 Event31 and full SUnitEvent.cpp277 Register source. Baseline381/native384 lacks cached packed DWORD across ownership walk and saves one fewer NV. Single labelled volatile own incoming parameter read forces cache but393, packedSI/ownerRBX instead of native packedEBX/ownerRDI. Placement-new creates a null constructor guard absent in retail allocation. Direct value assignment removes guard but381; explicit11-byte packed-header memset then real owner6/-1 and link initialization gives388. OwnerId/key argument snapshots inert. No alternate allocator/ABI/flags. Original baseline381 restored; variants preserved locally. Full semantic event layout model is explicitly non-original, not recovered hierarchy. Need real modern event constructor/packed handle source boundary, rather than further grammar.
