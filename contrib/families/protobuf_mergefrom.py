@@ -67,7 +67,19 @@ def parse(img, va, ln):
 
 
 PROTO_CONST = '0x800000000000000full'
-PROTO_DTOR = '''
+TOKENS = {
+    'P': 'pData = aBuffer;',
+    'S': 'nSize = 0;',
+    'Z': '*pData = 0;',
+    'V': '*(volatile unsigned long long*)&nCapacity = %s;' % PROTO_CONST,
+    'C': 'nCapacity = %s;' % PROTO_CONST,
+    'D': '*(unsigned long long*)((char*)&nSize + 8) = %s;' % PROTO_CONST,
+}
+
+
+def proto_block(ctor_tokens, out_of_class=False):
+    body = chr(10).join('        ' + TOKENS[t] for t in ctor_tokens)
+    dtor = '''
     ~ProtoString_ProtoMerge()
     {
         if ((long long)nCapacity >= 0)
@@ -77,81 +89,42 @@ PROTO_DTOR = '''
         }
     }
 };'''
-
-
-def proto_block(pvar):
-    fields = '''struct ProtoString_ProtoMerge
+    if not out_of_class:
+        ctor = '    ProtoString_ProtoMerge()' + chr(10) + '    {' + chr(10) + body + chr(10) + '    }' + chr(10)
+        tail = ''
+    else:
+        ctor = '    ProtoString_ProtoMerge();' + chr(10)
+        tail = chr(10) + 'ProtoString_ProtoMerge::ProtoString_ProtoMerge()' + chr(10) + '{' + chr(10) + body + chr(10) + '}' + chr(10)
+    head = '''struct ProtoString_ProtoMerge
 {
     char* pData;
     unsigned long long nSize;
     unsigned long long nCapacity;
     char aBuffer[16];
 '''
-    if pvar == 0:
-        ctor = '''    ProtoString_ProtoMerge()
-    {
-        pData = aBuffer;
-        nSize = 0;
-        *(volatile unsigned long long*)&nCapacity = %s;
-        *pData = 0;
-    }
-''' % PROTO_CONST
-        tail = ''
-    elif pvar == 4:
-        ctor = '''    ProtoString_ProtoMerge()
-    {
-        nSize = 0;
-        pData = aBuffer;
-        *(volatile unsigned long long*)&nCapacity = %s;
-        *pData = 0;
-    }
-''' % PROTO_CONST
-        tail = ''
-    elif pvar == 5:
-        ctor = '''    ProtoString_ProtoMerge()
-    {
-        pData = aBuffer;
-        *(volatile unsigned long long*)&nCapacity = %s;
-        nSize = 0;
-        *pData = 0;
-    }
-''' % PROTO_CONST
-        tail = ''
-    elif pvar in (1, 2):
-        ctor = '    ProtoString_ProtoMerge();\n'
-        qual = '__forceinline ' if pvar == 2 else ''
-        tail = '''
-%sProtoString_ProtoMerge::ProtoString_ProtoMerge()
-{
-    pData = aBuffer;
-    nSize = 0;
-    *(volatile unsigned long long*)&nCapacity = %s;
-    *pData = 0;
-}
-''' % (qual, PROTO_CONST)
-    elif pvar == 3:
-        ctor = '    ProtoString_ProtoMerge();\n'
-        tail = '''
-ProtoString_ProtoMerge::ProtoString_ProtoMerge()
-    : pData(aBuffer), nSize(0)
-{
-    *(volatile unsigned long long*)&nCapacity = %s;
-    *pData = 0;
-}
-''' % PROTO_CONST
-    else:
-        ctor = '    ProtoString_ProtoMerge();\n'
-        tail = '''
-ProtoString_ProtoMerge::ProtoString_ProtoMerge()
-    : pData(aBuffer), nSize(0), nCapacity(%s)
-{
-    *pData = 0;
-}
-''' % PROTO_CONST
-    return fields + ctor + PROTO_DTOR + tail
+    return head + ctor + dtor + tail
 
 
-def gen(va, file_str, line, pvar=0, sched=0):
+LOG_INLINE = '''    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
+        : level_(nLevel), filename_(szFile), line_(nLine)
+    {
+    }'''
+
+OP_TEMPLATE = '''    template <unsigned int N>
+    LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
+    {
+        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        return *this;
+    }'''
+
+OP_CPTR = '''    LogMessage_ProtoMerge& operator<<(const char* szText)
+    {
+        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)33);
+        return *this;
+    }'''
+
+
+def gen(va, file_str, line, ctor_tokens='SPVZ', lm_extra='', sched=0, op=0):
     V = full(va)
     M = 'Message_%s' % V
     text = '''// Written by contrib/families/protobuf_mergefrom.py from the disassembly.
@@ -223,21 +196,13 @@ struct LogMessage_ProtoMerge
     int line_;
     ProtoString_ProtoMerge message_;
 
-    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
-        : level_(nLevel), filename_(szFile), line_(nLine)
-    {
-    }
+@@LOGMESSAGE_CTOR@@
 
     ~LogMessage_ProtoMerge()
     {
     }
 
-    template <unsigned int N>
-    LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
-    {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
-        return *this;
-    }
+@@OPERATOR@@
 
     void Finish();
 };
@@ -293,28 +258,43 @@ void %s::MergeFrom(const ProtobufMessage_ProtoMerge& from)
     sub_0000000140A70290(from, this);
 }
 ''' % (M, V, M, line, json.dumps(file_str))
-    text = text.replace('@@PROTO@@', proto_block(pvar))
-    LOG_INLINE = '''    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
+    out_of_class = sched in (1, 5)
+    text = text.replace('@@PROTO@@', proto_block(ctor_tokens, out_of_class))
+    if op == 1:
+        text = text.replace('@@OPERATOR@@', OP_CPTR)
+    else:
+        text = text.replace('@@OPERATOR@@', OP_TEMPLATE)
+    extra = ('' if not lm_extra else chr(10) + '        ' + lm_extra)
+    if sched == 0:
+        ctor_text = '''    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
         : level_(nLevel), filename_(szFile), line_(nLine)
-    {
-    }'''
-    if sched == 1:
-        text = text.replace(LOG_INLINE, '    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine);')
-        text = text.replace('inline void LogMessage_ProtoMerge::Finish()',
-                            '''LogMessage_ProtoMerge::LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
+    {''' + extra + chr(10) + '    }'
+    elif sched in (1, 5):
+        ctor_text = '    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine);'
+        defn = '''LogMessage_ProtoMerge::LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
     : level_(nLevel), filename_(szFile), line_(nLine)
-{
-}
-
-inline void LogMessage_ProtoMerge::Finish()''')
+{''' + extra + chr(10) + '}' + chr(10) + chr(10) + 'inline void LogMessage_ProtoMerge::Finish()'
+        text = text.replace('inline void LogMessage_ProtoMerge::Finish()', defn)
     elif sched == 2:
-        text = text.replace(LOG_INLINE, '''    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
+        ctor_text = '''    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
     {
         level_ = nLevel;
         filename_ = szFile;
-        line_ = nLine;
-    }''')
+        line_ = nLine;''' + extra + chr(10) + '    }'
     elif sched == 3:
+        ctor_text = '''    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
+    {
+        level_ = nLevel;
+        filename_ = szFile;''' + extra + chr(10) + '''        line_ = nLine;
+    }'''
+    else:
+        ctor_text = '''    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
+    {
+        level_ = nLevel;''' + extra + chr(10) + '''        filename_ = szFile;
+        line_ = nLine;
+    }'''
+    text = text.replace('@@LOGMESSAGE_CTOR@@', ctor_text)
+    if sched == 4:
         text = text.replace('''#define GOOGLE_CHECK_NE(A, B) GOOGLE_CHECK((A) != (B))
 #define GOOGLE_CHECK(EXPRESSION) \\
     (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "''',
@@ -326,7 +306,27 @@ inline void LogMessage_ProtoMerge::Finish()''')
 
 DIAG = True
 DIAG_VA = 0x14071EA00
-DIAG_TESTS = ((0, 0), (1, 0), (2, 0), (3, 0), (6, 0), (0, 1), (1, 1), (0, 2), (0, 3), (1, 3), (4, 0), (5, 0))
+CONST = PROTO_CONST
+DIAG_TESTS = [
+    ('SPVZ', '', 0, 0),
+    ('SPVZ', '', 1, 0),
+    ('SPVZ', '', 2, 0),
+    ('SPVZ', '', 0, 1),
+    ('SPZ', 'message_.nCapacity = %s;' % CONST, 0, 0),
+    ('PSZ', 'message_.nCapacity = %s;' % CONST, 0, 0),
+    ('SPZ', 'message_.nCapacity = %s;' % CONST, 1, 0),
+    ('SPZ', 'message_.nCapacity = %s;' % CONST, 2, 0),
+    ('SPZ', 'message_.nCapacity = %s;' % CONST, 0, 1),
+    ('PSZ', 'message_.nCapacity = %s;' % CONST, 1, 0),
+    ('SPDZ', '', 0, 0),
+    ('SPCZ', '', 0, 0),
+    ('PSVZ', '', 0, 0),
+    ('SPVZ', '', 4, 0),
+    ('SPZ', 'message_.nCapacity = %s;' % CONST, 3, 0),
+    ('SPZ', 'message_.nCapacity = %s;' % CONST, 4, 0),
+    ('SPVZ', '', 5, 0),
+    ('SPVZ', '', 0, 1),
+]
 
 
 def diag():
@@ -341,12 +341,12 @@ def diag():
     wd = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'work')
     os.makedirs(wd, exist_ok=True)
     md2 = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
-    for n, (pvar, sched) in enumerate(DIAG_TESTS):
+    for n, (toks, extra, sched, op) in enumerate(DIAG_TESTS):
         src = os.path.join(wd, 'proto_diag_%d.cpp' % n)
         objp = os.path.join(wd, 'proto_diag_%d.obj' % n)
-        open(src, 'w').write(gen(va, file_str, line, pvar, sched))
+        open(src, 'w').write(gen(va, file_str, line, toks, extra, sched, op))
         ok, out = compile_unit(src, objp)
-        sys.stderr.write('DIAG V%d p%d s%d compile ok=%s' % (n, pvar, sched, ok) + chr(10))
+        sys.stderr.write('DIAG V%d %s/%s/%d/%d compile ok=%s' % (n, toks, extra, sched, op, ok) + chr(10))
         if not ok:
             sys.stderr.write('DIAG V%d %s' % (n, out[-500:]) + chr(10))
             continue
@@ -359,12 +359,12 @@ def diag():
             continue
         try:
             c.reference(tsym[0], va, 0, 'target')
-            sys.stderr.write('DIAG V%d p%d s%d MATCH EQUAL' % (n, pvar, sched) + chr(10))
+            sys.stderr.write('DIAG V%d MATCH EQUAL' % n + chr(10))
         except Mismatch as m:
-            sys.stderr.write('DIAG V%d p%d s%d MISMATCH %s' % (n, pvar, sched, m) + chr(10))
+            sys.stderr.write('DIAG V%d MISMATCH %s' % (n, m) + chr(10))
         sec, start, end = obj.extent(tsym[0])
         code = sec['data'][start:end]
-        sys.stderr.write('DIAG V%d p%d s%d OURS %d bytes %s' % (n, pvar, sched, len(code), code.hex()) + chr(10))
+        sys.stderr.write('DIAG V%d OURS %d bytes %s' % (n, len(code), code.hex()) + chr(10))
         if len(code) == 0x13D:
             for i in md2.disasm(code, va):
                 sys.stderr.write('DIAG V%d %016X %-8s %s' % (n, i.address, i.mnemonic, i.op_str) + chr(10))
