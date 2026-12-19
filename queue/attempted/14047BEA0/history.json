@@ -9,5 +9,15 @@
   "distance": 1010,
   "last_problem": "sub_000000014047BEA0: ours is 750 bytes, the original is 727",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:55:17",
+  "released": "2026-12-18 20:56:47",
+  "reason": "New verifiedTargetWord + actualSUNIT_GetTarget boundaries inert;727normalized/7same PathTarget RAX/RCX operandbytes. Two bounded genuine fresh-source probes; full source retained.",
+  "compiles": 8,
+  "distance": 1010,
+  "last_problem": "sub_000000014047BEA0: ours is 748 bytes, the original is 727"
  }
 ]
