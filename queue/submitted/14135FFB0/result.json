@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014135FFB0",
+ "target": "thunk:adjustor:CD_14135FFB0::sub_000000014135F560",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014135FFB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e8e1f7597fa30cd75b09ddcdd5f1829db92807ef9b44bd14391d517214f6cd6a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:26:46",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb26",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:16:32",
+   "released": "2026-12-12 05:17:16",
+   "reason": "adjustor thunk (this-adjust then jmp to the override): compiler-made, no source definition",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014135FFB0: ours ends after 3 bytes, but the original continues (next byte 08)"
+  }
+ ]
+}
