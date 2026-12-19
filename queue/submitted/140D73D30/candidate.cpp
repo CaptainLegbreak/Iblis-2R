@@ -52,7 +52,8 @@ struct UnknownFieldSet
 };
 
 struct SubMessage_14119CD90;
-void sub_0000000140748E70(SubMessage_14119CD90* pMessage);   // 0x0000000140748E70
+void Clear(SubMessage_14119CD90* pMessage);   // 0x0000000140748E70
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 struct Message_14126B540
 {
@@ -72,7 +73,7 @@ void Message_14126B540::sub_0000000140D73D30()
     if (aHasBits[0] & 3)
     {
         if ((aHasBits[0] & 1) && pSub)
-            sub_0000000140748E70(pSub);
+            Clear(pSub);
         nValue = 0;
     }
     memset(aHasBits, 0, sizeof(aHasBits));
