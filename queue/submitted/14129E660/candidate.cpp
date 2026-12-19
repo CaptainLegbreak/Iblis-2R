@@ -17,10 +17,11 @@ struct Metadata_14129E660
 };
 
 struct IMessage;
+struct Message_1411AC7D0;
 
 unsigned char* sub_000000014118E480(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x000000014118E480
 unsigned char* sub_000000014118E0E0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x000000014118E0E0
-unsigned char* sub_00000001411AC7D0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x00000001411AC7D0
+unsigned char* sub_00000001411AC7D0(int nField, const Message_1411AC7D0& tMessage, unsigned char* pTarget);   // 0x00000001411AC7D0
 
 struct Message_14129E660;
 extern Message_14129E660* g_0000000141E10448;   // 0x0000000141E10448
@@ -52,7 +53,7 @@ unsigned char* Message_14129E660::Serialize(unsigned char* pTarget)
     if (HasBit(1))
         pTarget = sub_000000014118E0E0(2, pSecond ? pSecond : g_0000000141E10448->pSecond, pTarget);
     if (HasBit(2))
-        pTarget = sub_00000001411AC7D0(3, pThird ? pThird : g_0000000141E10448->pThird, pTarget);
+        pTarget = sub_00000001411AC7D0(3, *(const Message_1411AC7D0*)(pThird ? pThird : g_0000000141E10448->pThird), pTarget);
     if (tMetadata.HasFields())
         return tMetadata.Get(pTarget);
     return pTarget;
