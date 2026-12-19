@@ -1,0 +1,8 @@
+
+## 2r-mkh0 (esk), 2026-12-19 00:17:12
+
+Positively identified MONSTERMODE_StartDead primary MonsterMode.cpp1641, validated core table mode12. Actual modern Game,Unit,direction CleanupDeath opaque ABI inferred from complete identified caller; no body inspection or clobber assumptions. Timer deletion is actual Event.cpp280 traversal, type8 and9, saved next38, actual matched335020 free-timer declaration retains canonical typed node.
+
+Two stock probes. Faithful combined nullable-unit+mode source195/native190. Explicit semantic null arm (CombatMode12, return1; the two Delete traversals are empty) gives190B but pointer/argument setup phase differs: ours XOR EDX vsnative MOV RDX,RSI null carrier, game RCX reload deferred to Combat call rather than directly after CleanupDeath; loop NOP encoding consequently differs. No exact claim. source195.cpp retains initial source; candidate is190 semantic null-arm form. No padding/flags/fake uses added.
+
+Official pinned image/stocktools, no legacy wrapper.
