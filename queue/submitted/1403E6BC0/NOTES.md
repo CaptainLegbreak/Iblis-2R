@@ -1,0 +1,1 @@
+Complete full modern unpaired140590160 Stair and primary ObjMode.cpp47 + anchoredtable47. Known ordinary room/mode/record/event/warp roles; actual adjacent and first/type assertaccessors retained, selective original room inline body only at observed innerloop. Official exactpin stocktools only.

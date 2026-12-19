@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403E6BC0",
+ "target": "sub_00000001403E6BC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mode, First, Type, InnerRoom, Adjacent"
+ ],
+ "functions_verified": [
+  "0x00000001403E6BC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1c0",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1e6",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x20c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e828341929d024f884eaeba27be88f85b5e10c81e83fe916fc4b5fe1f3d358f3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 22:01:53",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
