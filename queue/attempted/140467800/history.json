@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 19:49:12",
+  "released": "2026-12-18 19:58:46",
+  "reason": "Complete real PetCount force-inlined:590 normalized/native584; full GetSummon fourth-level and UpdateAI zero argument setups differ plus R12/R15 roles. Private complete GetSkill body inert, no parity claim; full source formals retained.",
+  "compiles": 3,
+  "distance": 1020,
+  "last_problem": "SKILLS_SrvDo119_DruidSummon: ours is 604 bytes, the original is 584",
+  "best": true
+ }
+]
