@@ -1,5 +1,5 @@
 // iblis: differs D2VectorStrc scalar layout view of canonical24-byte Array argument.
-// DATATBLS_LoadLowQualityItemsTxt (ItemTbls.cpp). Shape from Iblis-Codex's 1.14d body (0x00637500, credit Codex). In
+// DATATBLS_LoadMonUModTxt (MonsterTbls.cpp). Shape from Iblis-Codex's 1.14d body (0x00637500, credit Codex). In
 // D2R the compiler fills an engine vector through a callback object (a functor whose vtable is in .rdata), the vector
 // is moved into the version's data tables, and each record's name is looked up in the string table by string view.
 #include "D2Assert.h"
@@ -10,7 +10,7 @@ typedef unsigned short uint16_t;
 struct D2BinFieldStrc
 {
     const char* szFieldName;                // 0x00
-    unsigned long long nFieldType;          // Combined type/length view, all lengths zero here.
+    int nFieldType; int nFieldLength; // Actual supported32B schema.
     __int64 nFieldOffset;                   // 0x10
     void* pLinkField;                       // 0x18
 };
@@ -31,10 +31,11 @@ struct D2VectorStrc
     size_t nCapacity;                       // 0x10 (top bit: the memory is not owned)
 };
 
-struct D2TxtCallbackStrc
-{
-    const void* pVtbl;                      // 0x00
-    D2VectorStrc* pVector;                  // 0x08
+// Actual40B inline capacity/16B active functor, supported paired93847 and loader templates.
+struct D2TxtCallbackStrc {
+ struct Functor {const void* pVtbl;D2VectorStrc*pVector;Functor(){}};
+ union {Functor object;void* aInlineData[5];};
+ D2TxtCallbackStrc(const void*v,D2VectorStrc*r):object(){object.pVector=r;object.pVtbl=v;}
 };
 
 struct D2StringViewStrc
@@ -80,7 +81,9 @@ inline void VECTOR_Free(D2VectorStrc* pVector)
 {
     if (!(pVector->nCapacity & 0x8000000000000000ull))
     {
-        sub_0000000140BB4BD0()->Free(pVector->pData);
+        void* const allocation=pVector->pData;
+        auto* allocator=sub_0000000140BB4BD0();
+        allocator->Free(allocation);
         pVector->pData = nullptr;
     }
 }
@@ -101,25 +104,25 @@ void sub_00000001402BCD80(D2VectorStrc*,size_t); // 0x00000001402BCD80
 void DATATBLS_LoadMonUModTxt(uint8_t nVersion) {
  D2_ASSERT(nVersion>=1&&nVersion<=3);
  auto* tables=g_0000000141E14C40[nVersion].pDataTables;
- // Non-original volatile initialization view preserves each observed scalar schema store.
- D2BinFieldStrc pTbl[16];
- volatile D2BinFieldStrc* schema=pTbl;
- schema[0].szFieldName="uniquemod"; schema[0].nFieldType=17; schema[0].nFieldOffset=0; schema[0].pLinkField=&tables->modLink;
- schema[1].szFieldName="version"; schema[1].nFieldType=3; schema[1].nFieldOffset=4; schema[1].pLinkField=nullptr;
- schema[2].szFieldName="enabled"; schema[2].nFieldType=4; schema[2].nFieldOffset=6; schema[2].pLinkField=nullptr;
- schema[3].szFieldName="xfer"; schema[3].nFieldType=4; schema[3].nFieldOffset=7; schema[3].pLinkField=nullptr;
- schema[4].szFieldName="champion"; schema[4].nFieldType=4; schema[4].nFieldOffset=8; schema[4].pLinkField=nullptr;
- schema[5].szFieldName="fpick"; schema[5].nFieldType=4; schema[5].nFieldOffset=9; schema[5].pLinkField=nullptr;
- schema[6].szFieldName="exclude1"; schema[6].nFieldType=22; schema[6].nFieldOffset=10; schema[6].pLinkField=&tables->typeLink;
- schema[7].szFieldName="exclude2"; schema[7].nFieldType=22; schema[7].nFieldOffset=12; schema[7].pLinkField=&tables->typeLink;
- schema[8].szFieldName="cpick"; schema[8].nFieldType=3; schema[8].nFieldOffset=14; schema[8].pLinkField=nullptr;
- schema[9].szFieldName="cpick (N)"; schema[9].nFieldType=3; schema[9].nFieldOffset=16; schema[9].pLinkField=nullptr;
- schema[10].szFieldName="cpick (H)"; schema[10].nFieldType=3; schema[10].nFieldOffset=18; schema[10].pLinkField=nullptr;
- schema[11].szFieldName="upick"; schema[11].nFieldType=3; schema[11].nFieldOffset=20; schema[11].pLinkField=nullptr;
- schema[12].szFieldName="upick (N)"; schema[12].nFieldType=3; schema[12].nFieldOffset=22; schema[12].pLinkField=nullptr;
- schema[13].szFieldName="upick (H)"; schema[13].nFieldType=3; schema[13].nFieldOffset=24; schema[13].pLinkField=nullptr;
- schema[14].szFieldName="constants"; schema[14].nFieldType=2; schema[14].nFieldOffset=28; schema[14].pLinkField=nullptr;
- schema[15].szFieldName="end"; schema[15].nFieldType=0; schema[15].nFieldOffset=0; schema[15].pLinkField=nullptr;
+    D2BinFieldStrc pTbl[] =
+    {
+        { "uniquemod", 17, 0, 0x00, &tables->modLink },
+        { "version", 3, 0, 0x04, nullptr },
+        { "enabled", 4, 0, 0x06, nullptr },
+        { "xfer", 4, 0, 0x07, nullptr },
+        { "champion", 4, 0, 0x08, nullptr },
+        { "fpick", 4, 0, 0x09, nullptr },
+        { "exclude1", 22, 0, 0x0A, &tables->typeLink },
+        { "exclude2", 22, 0, 0x0C, &tables->typeLink },
+        { "cpick", 3, 0, 0x0E, nullptr },
+        { "cpick (N)", 3, 0, 0x10, nullptr },
+        { "cpick (H)", 3, 0, 0x12, nullptr },
+        { "upick", 3, 0, 0x14, nullptr },
+        { "upick (N)", 3, 0, 0x16, nullptr },
+        { "upick (H)", 3, 0, 0x18, nullptr },
+        { "constants", 2, 0, 0x1C, nullptr },
+        { "end", 0, 0, 0x00, nullptr },
+    };
 
 tables->modLink=sub_00000001407D2ED0();
  D2VectorStrc rows; D2TxtCallbackStrc callback={g_000000014172A400,&rows};
