@@ -1,15 +1,26 @@
-extern const void* const g_0000000141717B20; // 0x0000000141717B20
-extern const void* const g_000000014173BDA0; // 0x000000014173BDA0
+// Ported by tools/clone_port.py from the verified 0x00000001403917B0 (sub_00000001403917B0): the same code once relocations are masked.
+// The virtual copy of a three-value callable: base vtable, captured values, derived vtable.
+extern void* g_0000000141717B20[];   // 0x0000000141717B20
+extern void* g_000000014173BDA0[];   // 0x000000014173BDA0
 
-struct Data_14061F300 { void* a; void* b; void* c; };
-struct Obj_14061F300 { const void* pVtbl; Data_14061F300 tData; };
+struct Capture1403917B0
+{
+    void* p00;
+    void* p08;
+    void* p10;
+};
+
+struct Callable1403917B0
+{
+    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    Capture1403917B0 tCapture;
+};
 
 // 0x000000014061F300
-Obj_14061F300* sub_000000014061F300(const Obj_14061F300* pSrc, Obj_14061F300* pDst)
+Callable1403917B0* sub_000000014061F300(const Callable1403917B0* pThis, Callable1403917B0* pWhere)
 {
-    // non-original: the two vtable stores stand in for the base and derived copy constructors
-    pDst->pVtbl = &g_0000000141717B20;
-    pDst->tData = pSrc->tData;
-    pDst->pVtbl = &g_000000014173BDA0;
-    return pDst;
+    pWhere->pVtbl = g_0000000141717B20;
+    pWhere->tCapture = pThis->tCapture;
+    pWhere->pVtbl = g_000000014173BDA0;
+    return pWhere;
 }
