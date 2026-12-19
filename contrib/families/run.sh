@@ -32,6 +32,8 @@ PY
 )
         # a generator with a `forms` command offers more than one source form: try each until one is EQUAL
         FORMS=$($GEN forms "$VA" 2>/dev/null) || FORMS=-
+        [ -n "$FORMS" ] || FORMS=-   # a generator that ignores `forms` prints nothing: one default form
+        R=; OUT=
         for FORM in $FORMS; do
         [ "$FORM" = - ] && FORM=
         $GEN gen "$VA" $FORM > "work/$S/candidate.cpp" || { echo "$VA: shape not handled"; R=; break; }
