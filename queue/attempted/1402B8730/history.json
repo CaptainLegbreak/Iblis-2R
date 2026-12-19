@@ -30,5 +30,16 @@
   "distance": 1023,
   "last_problem": "DATATBLS_LoadMonTypeTxt: ours is 1018 bytes, the original is 1041",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 03:34:39",
+  "released": "2026-12-19 03:42:13",
+  "reason": "Alloperational1041+unwind align; stockDIFF8 onlynormalizerNOP12 rewrite(11+1) vs rawObj/native4+8 at+2E4, soleassertdropincoldtail. Full40Bcallback/128signedDFS/sourceGetTablesphasefixed; no verifier/assert/source workaround.",
+  "compiles": 12,
+  "distance": 1007,
+  "last_problem": "DATATBLS_LoadMonTypeTxt: ours is 1048 bytes, the original is 1041",
+  "best": true
  }
 ]
