@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fs02",
+  "contributor": "freebuff-cloud",
+  "claimed": "2026-12-19 10:04:35",
+  "released": "2026-12-19 10:06:03",
+  "reason": "cloud family run left it held after compile: DIFF: Message_000000014152C900::MergeFrom: ours is 365 bytes, the original is 367",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "Message_000000014152C900::MergeFrom: ours is 365 bytes, the original is 367",
+  "best": true
+ }
+]
