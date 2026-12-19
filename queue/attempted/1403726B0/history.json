@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 22:40:34",
+  "released": "2026-12-18 22:43:59",
+  "reason": "Complete source422normalized/native439;4 source boundaries body-inert; broader RNG/returned pointer and deferred saved-home phase, no honest new mechanism.",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "OBJECTS_PopulateFn6_RogueGuardCorpse: ours is 436 bytes, the original is 439",
+  "best": true
+ }
+]
