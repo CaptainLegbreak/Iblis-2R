@@ -30,5 +30,17 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-13 13:51:23"
+ "verified": "2026-12-13 13:51:23",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:37:48Z",
+   "verifier": "claude",
+   "what": [
+    "real class: compiler-made deleting destructor (thunk vdtor)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }
