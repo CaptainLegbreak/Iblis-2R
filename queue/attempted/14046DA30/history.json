@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:42:43",
+  "released": "2026-12-18 20:49:15",
+  "reason": "Full current damage source996/1004; actual reach short-circuit997. DeferredNV/frame and nullable-ID phase remain, not isolated7B. Initialmissing scalar initialization corrected; use latestfullsource/aggregate996.",
+  "compiles": 5,
+  "distance": 1006,
+  "last_problem": "SKILLS_SrvDo013_Fend_Zeal_Fury: ours is 1011 bytes, the original is 1004",
+  "best": true
+ }
+]
