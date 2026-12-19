@@ -102,7 +102,11 @@ def main():
         for m in re.finditer(r'^\s*(using\s+(\w+)\s*=[^;]+;|typedef\s+[^;{]+;)', src, re.M):
             t = m.group(1).strip()
             fp = re.search(r'\(\s*(?:__\w+\s*)?(?:\w+::)?\*\s*(\w+)\s*\)\s*\(', t)      # typedef R (*Name)(...), R (C::*Name)(...)
-            name = m.group(2) or (fp.group(1) if fp else re.findall(r'(\w+)\s*(?:\[[^\]]*\])?\s*;$', t)[0])
+            ft = re.search(r'^typedef\s+.+?(\w+)\s*\(', t) if t.startswith('typedef') and not fp else None      # typedef R Name(...)
+            tail = re.findall(r'(\w+)\s*(?:\[[^\]]*\])?\s*;$', t)
+            name = m.group(2) or (fp.group(1) if fp else ft.group(1) if ft else tail[0] if tail else '')
+            if not name:
+                continue
             bare = re.match(r'^typedef\s+(\w+)\s+(\w+)\s*;$', t)          # typedef _iobuf FILE; needs the struct keyword
             if bare and bare.group(1) not in BUILTIN:                       # in the header, which declares no _iobuf
                 t = 'typedef struct %s %s;' % (bare.group(1), bare.group(2))
