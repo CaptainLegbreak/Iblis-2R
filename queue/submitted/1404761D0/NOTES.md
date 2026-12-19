@@ -1,0 +1,1 @@
+Full primary SkillMonst577 +anchoredStart46, no other unknown dependency. Actual validation SUnit718 remains full2argopaque; GetTarget source754 identity view whole-targetvalidated3B4750. Real UsedSkill/SetParam assertions and coordinate getters preserved. No settings/flags/check changes.
