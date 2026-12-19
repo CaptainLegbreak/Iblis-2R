@@ -21,7 +21,11 @@ inline IAllocator* GetAllocator()
 }
 
 extern const char g_00000001417320F0[];   // 0x00000001417320F0
-void* sub_00000001413D5A30(void* pMemory);   // 0x00000001413D5A30
+struct Object_1413DF010
+{
+    unsigned char aBytes[0x68];
+    Object_1413DF010();   // 0x00000001413D5A30
+};
 
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
@@ -31,14 +35,14 @@ struct RefCountObj_1413E3DB0
     const void* pVtbl;            // 0x00
     volatile long nUses;          // 0x08
     volatile long nWeaks;         // 0x0C
-    unsigned char aStorage[0x68]; // 0x10
+    union { Object_1413DF010 tObject; };   // 0x10
 
     RefCountObj_1413E3DB0()
     {
         nUses = 1;
         nWeaks = 1;
         pVtbl = g_00000001417320F0;
-        sub_00000001413D5A30(aStorage);
+        tObject.Object_1413DF010::Object_1413DF010();
     }
 };
 
@@ -61,6 +65,6 @@ SharedPtr_1413E3DB0 Factory_1413E3DB0::Create()
     RefCountObj_1413E3DB0* pRep = new (pMemory) RefCountObj_1413E3DB0;
     SharedPtr_1413E3DB0 tResult;
     tResult.pRep = pRep;
-    tResult.pObject = pRep->aStorage;
+    tResult.pObject = &pRep->tObject;
     return tResult;
 }
