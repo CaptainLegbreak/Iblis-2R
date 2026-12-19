@@ -9,5 +9,16 @@
   "distance": 4552,
   "last_problem": "DATATBLS_LoadItemStatCostTxt: ours is 3 bytes, the original is 3555",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 05:00:45",
+  "released": "2026-12-19 05:17:02",
+  "reason": "FIRST complete ItemStatCost3555normalized/native3555; schema/frame/postprocess largelymatch, affected64 fillcursor/unroll +3opstatindex/GPRphase andassertcoldtargets remain234bytes. Bounded grounded probes archived, clean source restored, no EQUAL.",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "DATATBLS_LoadItemStatCostTxt: ours is 3569 bytes, the original is 3555",
+  "best": true
  }
 ]
