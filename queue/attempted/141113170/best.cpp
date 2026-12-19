@@ -1,0 +1,63 @@
+
+union Tagged14005F1C0
+{
+    unsigned char bHeap : 1;
+    unsigned long long nValue;
+};
+void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
+unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
+
+// The object a tagged slot holds, inline or on the heap.
+struct Held_141113170
+{
+    virtual void Destroy(unsigned int nFlags);
+};
+
+inline Held_141113170* GetHeld_141113170(Tagged14005F1C0* pTagged)
+{
+    return pTagged->bHeap ? (Held_141113170*)(pTagged->nValue & ~1ull) : (Held_141113170*)pTagged;
+}
+
+// An optional 64-bit value (value and has-value flag), a small-buffer slot holding a polymorphic object, and a trailing value.
+struct Record_141113170
+{
+    long long nValue;                  // 0x00
+    bool bHasValue;                    // 0x08
+    Tagged14005F1C0 tSlot;             // 0x10
+    char aSlotBuffer[0x20];            // 0x18
+    unsigned long long nTail;          // 0x38
+
+    Record_141113170& operator=(const Record_141113170& other);
+};
+
+// Copy-assigns the record: the optional value, the slot (destroying what it held first) and the trailing value.
+// 0x0000000141113170
+Record_141113170& Record_141113170::operator=(const Record_141113170& other)
+{
+    long long nOther;
+    if (other.bHasValue)
+    {
+        nOther = other.nValue;
+        if (bHasValue)
+        {
+            nValue = nOther;
+            goto Copied;
+        }
+    }
+    if (other.bHasValue)
+    {
+        nValue = nOther;
+        bHasValue = true;
+    }
+    else if (bHasValue)
+        bHasValue = false;
+Copied:
+    if (Held_141113170* pHeld = GetHeld_141113170(&tSlot))
+    {
+        pHeld->Destroy(0);
+        sub_000000014005F1C0(&tSlot);
+    }
+    sub_000000014008F8C0(&tSlot.nValue, &other.tSlot.nValue);
+    nTail = other.nTail;
+    return *this;
+}
