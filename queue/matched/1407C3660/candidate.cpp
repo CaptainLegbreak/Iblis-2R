@@ -1,7 +1,7 @@
-extern "C" void* memcpy(void*,const void*,unsigned long long);
 void* sub_00000001407C3B00(unsigned long long); // 0x00000001407C3B00
 void sub_00000001407C3A90(void*,unsigned long long); // 0x00000001407C3A90
 #include <string>
+#include <cstring>
 template<class T> struct EngineAllocator_1407C3660 {
  using value_type=T;
  EngineAllocator_1407C3660() noexcept=default;

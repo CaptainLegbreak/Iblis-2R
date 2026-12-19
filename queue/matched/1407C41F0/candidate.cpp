@@ -1,8 +1,6 @@
 // The engine string: appends a run of one character, growing by half when full.
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
-#pragma intrinsic(memcpy)
+#include <cstring>
+
 void* sub_00000001407C3B00(unsigned long long);   // 0x00000001407C3B00
 void sub_00000001407C3A90(void*, unsigned long long);   // 0x00000001407C3A90
 namespace std {

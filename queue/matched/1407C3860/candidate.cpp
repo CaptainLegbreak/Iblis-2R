@@ -1,6 +1,7 @@
-extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
 
 // 0x00000001407C3860
+#include <cstring>
+
 void sub_00000001407C3860(char* pDest, const char* pPath)
 {
     const char* pSeparator = 0;

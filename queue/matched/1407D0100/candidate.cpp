@@ -1,20 +1,20 @@
-struct sub_000000014002CC70_Allocator;
-typedef void* (*sub_000000014002CC70_AllocFn)(sub_000000014002CC70_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+struct IAllocator_415AEB00;
+typedef void* (*sub_000000014002CC70_AllocFn)(IAllocator_415AEB00* pThis, unsigned long long nSize, unsigned long long nAlign);
 struct sub_000000014002CC70_AllocatorVtbl
 {
     void* pfnSlot0;
     sub_000000014002CC70_AllocFn pfnAlloc;   // 0x08
 };
-struct sub_000000014002CC70_Allocator
+struct IAllocator_415AEB00
 {
     sub_000000014002CC70_AllocatorVtbl* pVtbl;
 };
 
-sub_000000014002CC70_Allocator* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 // iblis: differs the allocator's slot is read into a register before the call, which a C++ virtual call does not give
 void* sub_0000000140BBD790(void* pMemory, unsigned long long nSize);   // 0x0000000140BBD790
 
-extern sub_000000014002CC70_Allocator* g_0000000141D0B108;        // 0x0000000141D0B108
+extern IAllocator_415AEB00* g_0000000141D0B108;        // 0x0000000141D0B108
 extern void* g_0000000141D0B110;                                  // 0x0000000141D0B110
 extern unsigned long long g_0000000141D0B118;                     // 0x0000000141D0B118
 extern void* g_0000000141D0B120;                                  // 0x0000000141D0B120
@@ -24,7 +24,7 @@ struct HeapInit_1407D0100
 {
     HeapInit_1407D0100()
     {
-        sub_000000014002CC70_Allocator* pAllocator = sub_0000000140BB4BD0();
+        IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
         g_0000000141D0B108 = pAllocator;
         sub_000000014002CC70_AllocFn pfnAlloc = pAllocator->pVtbl->pfnAlloc;
         void* pMemory = pfnAlloc(pAllocator, 0x3200000, 0x10);

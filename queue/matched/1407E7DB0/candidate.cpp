@@ -1,6 +1,6 @@
 // Compares two records for equality: both name strings (equal when they are the same pointer), then the two ints.
-extern "C" int __cdecl strcmp(const char* pLeft, const char* pRight);
-#pragma intrinsic(strcmp)
+
+#include <cstring>
 
 inline bool SameString_1407E7DB0(const char* const& rpLeft, const char* const& rpRight)
 {

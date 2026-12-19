@@ -1,7 +1,7 @@
-extern "C" unsigned long long __cdecl strlen(const char* sz);
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
 
 // 0x00000001407C0800
+#include <cstring>
+
 unsigned long long sub_00000001407C0800(char* pDest, const char* pSource)
 {
 	unsigned long long nLength = strlen(pSource);

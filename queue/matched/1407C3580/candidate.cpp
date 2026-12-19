@@ -1,6 +1,6 @@
 // Small-buffer string constructor from a C string.
-extern "C" unsigned long long strlen(const char* sz);
-#pragma intrinsic(strlen)
+
+#include <cstring>
 
 class String_00000001407C3580
 {

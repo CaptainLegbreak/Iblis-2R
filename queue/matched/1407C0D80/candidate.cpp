@@ -1,6 +1,6 @@
 // Builds the full path of an entry's file name into the shared buffer, then hands the path to the owner.
 void sub_0000000140BC6E70(char* szBuffer, int nBufferSize, const char* szDirectory, const char* szFileName);   // 0x0000000140BC6E70
-void sub_0000000140BEA190(void* pOwner, const char* szPath, bool bFlag);   // 0x0000000140BEA190
+void sub_0000000140BEA190(void* pQueue, void* pTarget, char bFlush);   // 0x0000000140BEA190
 
 struct PathEntry_1407C0D80
 {

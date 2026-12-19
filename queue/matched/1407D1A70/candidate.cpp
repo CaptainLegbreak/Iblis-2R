@@ -52,7 +52,7 @@ typedef void (*D2GetSystemTimeFn)(D2FileTimeStrc* pFileTime);
 extern D2GetSystemTimeFn g_0000000141D1CA40;   // 0x0000000141D1CA40
 int sub_00000001400A3C50(const char* szBuffer, const char* szFormat, ...);   // 0x00000001400A3C50
 uint64_t sub_0000000140BC86A0(D2LogDateStrc* pDate);   // 0x0000000140BC86A0
-void sub_0000000140BC6340(const char* szPath);   // 0x0000000140BC6340
+unsigned long sub_0000000140BC6340(const char*path);   // 0x0000000140BC6340
 
 inline const char* LOGMANAGER_GetFileName(const char* szPath)
 {
