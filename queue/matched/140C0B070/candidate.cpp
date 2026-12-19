@@ -34,7 +34,7 @@ inline void FreeBuffer(Buffer& buffer)
     }
 }
 
-struct Element_0000000140C0B070
+struct sub_0000000140C2DEF0_Entry
 {
     Buffer tFirst;                    // 0x00
     char unk0x18[0x58 - 0x18];
@@ -44,7 +44,7 @@ struct Element_0000000140C0B070
 
 // Frees the buffers of every element in [pFirst, pLast).
 // 0x0000000140C0B070
-void sub_0000000140C0B070(Element_0000000140C0B070* pFirst, Element_0000000140C0B070* pLast)
+void sub_0000000140C0B070(sub_0000000140C2DEF0_Entry* pFirst, sub_0000000140C2DEF0_Entry* pLast)
 {
     for (; pFirst != pLast; ++pFirst)
     {

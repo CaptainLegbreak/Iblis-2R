@@ -19,5 +19,17 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:35:11"
+ "verified": "2026-12-13 13:35:11",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:43:57Z",
+   "verifier": "claude",
+   "what": [
+    "type Element_140C279E0 -> Owner_C06F40"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

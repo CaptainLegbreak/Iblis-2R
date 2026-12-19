@@ -5,13 +5,10 @@
 // allocates), keeps the count as its capacity, and copy-constructs each child (the recursive call). The copy loop
 // keeps one induction variable (dest = src + (data - first)): written as a byte offset from the first source element.
 
+#include <new>
+
 typedef unsigned long long size_t;
 #define __PLACEMENT_NEW_INLINE
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept
-{
-    (void)_Size;
-    return _Where;
-}
 
 struct DamageAllocator;
 

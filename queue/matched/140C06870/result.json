@@ -29,5 +29,17 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-15 22:49:45"
+ "verified": "2026-12-15 22:49:45",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:43:57Z",
+   "verifier": "claude",
+   "what": [
+    "intrin.h"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

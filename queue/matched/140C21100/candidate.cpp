@@ -1,3 +1,5 @@
+#include <new>
+
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_000000014178D3D8[];   // 0x000000014178D3D8
 
@@ -44,11 +46,6 @@ struct Callable_140C21100
 
 typedef unsigned long long size_t;
 
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept
-{
-    (void)_Size;
-    return _Where;
-}
 
 // Copies the callable into the given storage.
 // 0x0000000140C21100

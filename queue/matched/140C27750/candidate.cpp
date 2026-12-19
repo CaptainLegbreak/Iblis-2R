@@ -1,7 +1,7 @@
 // The control block of a make_shared object destroys the object it holds: its shared member, then the member at
 // 0x58, then the base part.
-extern "C" long _InterlockedExchangeAdd(long volatile* pTarget, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 struct RefCount_140C27750
 {
@@ -34,8 +34,8 @@ struct SharedPtr_140C27750
     }
 };
 
-struct Element_140C279E0 { char _unk0x00[0xF0]; };
-void sub_0000000140C06F40(Element_140C279E0* pElement);   // 0x0000000140C06F40
+struct Owner_C06F40 { char _unk0x00[0xF0]; };
+void sub_0000000140C06F40(Owner_C06F40* pElement);   // 0x0000000140C06F40
 struct Object_140C27750;
 void sub_0000000140C278A0(Object_140C27750* pThis);   // 0x0000000140C278A0
 // iblis: differs the majority declares (char* pThis, void* p2, void* p3, void* p4)
@@ -43,7 +43,7 @@ void sub_0000000140C278A0(Object_140C27750* pThis);   // 0x0000000140C278A0
 struct Object_140C27750
 {
     char aBase[0x58];               // 0x00
-    Element_140C279E0 tMember;                 // 0x58
+    Owner_C06F40 tMember;                 // 0x58
     SharedPtr_140C27750 tShared;          // 0x148
 
     void Destroy()

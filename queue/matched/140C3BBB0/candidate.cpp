@@ -1,14 +1,11 @@
 // Moves this object into the storage at pWhere (a virtual relocate of a type-erased callable): the base part
 // first, then the derived part, which takes ownership of the pointer at +0x10.
+#include <new>
+
 extern void* const g_0000000141717548[];   // 0x0000000141717548
 extern void* const g_000000014178F058[];   // 0x000000014178F058
 
 typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept
-{
-    (void)_Size;
-    return _Where;
-}
 
 struct Owned_C3BBB0
 {

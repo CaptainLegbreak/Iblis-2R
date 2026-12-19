@@ -1,7 +1,5 @@
-inline void* operator new(unsigned long long, void* pWhere) noexcept
-{
-    return pWhere;
-}
+
+#include <new>
 
 struct IAllocator_415AEB00
 {

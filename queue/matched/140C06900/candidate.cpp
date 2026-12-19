@@ -1,5 +1,5 @@
-extern "C" short _InterlockedExchangeAdd16(short volatile* pAddend, short nValue);
-#pragma intrinsic(_InterlockedExchangeAdd16)
+
+#include <intrin.h>
 
 struct SharedObject
 {
@@ -25,12 +25,12 @@ struct Pools
 
 Pools* sub_00000001407C14D0();   // 0x00000001407C14D0
 
-struct Element_140C279E0;
-void sub_0000000140C06F40(Element_140C279E0* pElement);   // 0x0000000140C06F40
-struct Element_140C279E0
+struct Owner_C06F40;
+void sub_0000000140C06F40(Owner_C06F40* pElement);   // 0x0000000140C06F40
+struct Owner_C06F40
 {
     char _unk0x00[0xF0];
-    ~Element_140C279E0() { sub_0000000140C06F40(this); }
+    ~Owner_C06F40() { sub_0000000140C06F40(this); }
 };
 
 struct Flag_140C06900
@@ -63,7 +63,7 @@ struct Object_140C06900
     char pad00[0x38];
     Flag_140C06900 tReady;                      // 0x38
     OptionalShared_140C06900 tShared;           // 0x40
-    Element_140C279E0 aElements[0x78];          // 0x50
+    Owner_C06F40 aElements[0x78];          // 0x50
 
     ~Object_140C06900();
 };

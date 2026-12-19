@@ -1,5 +1,5 @@
-extern "C" long _InterlockedExchangeAdd(long volatile* Addend, long Value);
-extern "C" long _InterlockedDecrement(long volatile* Addend);
+#include <intrin.h>
+
 #pragma intrinsic(_InterlockedExchangeAdd, _InterlockedDecrement)
 
 struct RefCount_0000000140C2E500

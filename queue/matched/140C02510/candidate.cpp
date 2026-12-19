@@ -1,7 +1,7 @@
-extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
-#pragma intrinsic(memcpy)
 
 // String with a 16-byte inline buffer; the capacity's top bit marks storage it does not own.
+#include <cstring>
+
 struct String_140035890
 {
     char* pData;                            // 0x00

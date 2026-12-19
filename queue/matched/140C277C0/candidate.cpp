@@ -1,7 +1,7 @@
 // The control block of a make_shared object destroys the object it holds: its shared member, then the member at
 // 0x58, then the base part.
-extern "C" long _InterlockedExchangeAdd(long volatile* pTarget, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 struct RefCount_140C277C0
 {
@@ -34,11 +34,11 @@ struct SharedPtr_140C277C0
     }
 };
 
-struct Element_140C279E0 { char _unk0x00[0xF0]; };
+struct Owner_C06F40 { char _unk0x00[0xF0]; };
 
 struct Array_140C279E0
 {
-    Element_140C279E0* pData;               // 0x00
+    Owner_C06F40* pData;               // 0x00
     unsigned long long nCount;              // 0x08
     long long nCapacity;                    // 0x10, negative: storage not owned
 };

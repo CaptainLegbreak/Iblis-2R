@@ -21,5 +21,17 @@
  "attempts": 3,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 22:49:45"
+ "verified": "2026-12-15 22:49:45",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:43:57Z",
+   "verifier": "claude",
+   "what": [
+    "type Element_0000000140C0B070 -> sub_0000000140C2DEF0_Entry"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

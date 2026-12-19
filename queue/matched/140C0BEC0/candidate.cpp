@@ -1,6 +1,5 @@
-extern "C" unsigned char _InterlockedCompareExchange128(long long volatile* pDestination, long long nExchangeHigh,
-                                                        long long nExchangeLow, long long* pComparandResult);
-#pragma intrinsic(_InterlockedCompareExchange128)
+
+#include <intrin.h>
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* pCriticalSection);
 
