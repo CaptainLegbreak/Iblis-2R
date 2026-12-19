@@ -163,13 +163,21 @@ struct Message_000000014117A7B0
     unsigned char f_1d;
     unsigned char f_1e;
     unsigned char f_1f;
+    bool has_18() const { return (has_bits & 1u) != 0; }
     void set_18(unsigned char v) { has_bits |= 1u; f_18 = v; }
+    bool has_19() const { return (has_bits & 2u) != 0; }
     void set_19(unsigned char v) { has_bits |= 2u; f_19 = v; }
+    bool has_1a() const { return (has_bits & 4u) != 0; }
     void set_1a(unsigned char v) { has_bits |= 4u; f_1a = v; }
+    bool has_1b() const { return (has_bits & 8u) != 0; }
     void set_1b(unsigned char v) { has_bits |= 8u; f_1b = v; }
+    bool has_1c() const { return (has_bits & 16u) != 0; }
     void set_1c(unsigned char v) { has_bits |= 16u; f_1c = v; }
+    bool has_1d() const { return (has_bits & 32u) != 0; }
     void set_1d(unsigned char v) { has_bits |= 32u; f_1d = v; }
+    bool has_1e() const { return (has_bits & 64u) != 0; }
     void set_1e(unsigned char v) { has_bits |= 64u; f_1e = v; }
+    bool has_1f() const { return (has_bits & 128u) != 0; }
     void set_1f(unsigned char v) { has_bits |= 128u; f_1f = v; }
     void MergeFrom(const Message_000000014117A7B0& from);
 };
@@ -181,35 +189,35 @@ void Message_000000014117A7B0::MergeFrom(const Message_000000014117A7B0& from)
     GOOGLE_CHECK_NE(&from, this);
     if (from.has_bits & 0xffu)
     {
-        if (from.has_bits & 1u)
+        if (from.has_18())
         {
             set_18(from.f_18);
         }
-        if ((from.has_bits >> 1) & 1u)
+        if (from.has_19())
         {
             set_19(from.f_19);
         }
-        if ((from.has_bits >> 2) & 1u)
+        if (from.has_1a())
         {
             set_1a(from.f_1a);
         }
-        if ((from.has_bits >> 3) & 1u)
+        if (from.has_1b())
         {
             set_1b(from.f_1b);
         }
-        if ((from.has_bits >> 4) & 1u)
+        if (from.has_1c())
         {
             set_1c(from.f_1c);
         }
-        if ((from.has_bits >> 5) & 1u)
+        if (from.has_1d())
         {
             set_1d(from.f_1d);
         }
-        if ((from.has_bits >> 6) & 1u)
+        if (from.has_1e())
         {
             set_1e(from.f_1e);
         }
-        if ((from.has_bits >> 7) & 1u)
+        if (from.has_1f())
         {
             set_1f(from.f_1f);
         }
