@@ -2682,6 +2682,7 @@ struct Device_140B49830;
 struct Device_140B4C4F0;
 struct Device_140D99620;
 struct Device_140E385D0;
+struct DirectoryEntry_140BBA660;
 struct DirtyMask_140A377A0;
 struct Dispatcher_1408017A0;
 struct Dispatcher_140D269C0;
@@ -3870,6 +3871,7 @@ struct IAllocator1413861A0;
 struct IAllocatorVtbl;
 struct IAllocatorVtbl_85FD60;
 struct IAllocator_1400E40E0;
+struct IAllocator_1409D7150;
 struct IAllocator_1409EB080;
 struct IAllocator_140A3AA20;
 struct IAllocator_140A46700;
@@ -4173,6 +4175,7 @@ struct Item_14083A1C0;
 struct Item_14092FA30;
 struct Item_14094FBB0;
 struct Item_1409D70E0;
+struct Item_1409D7150;
 struct Item_140A29E40;
 struct Item_140A2A270;
 struct Item_140A2BFA0;
@@ -4418,6 +4421,7 @@ struct List_14088B500;
 struct List_1409A23D0;
 struct List_1409CBAD0;
 struct List_1409D3820;
+struct List_1409D7150;
 struct List_1409D8D60;
 struct List_140A1D110;
 struct List_140A7A9B0;
@@ -4577,6 +4581,7 @@ struct Map_1414DEE00;
 struct MappedView_141435960;
 struct Mask2_1407FACA0;
 struct Mask2_1407FAF80;
+struct Mask2_140F14120;
 struct Mask3_1407FB030;
 struct Mat4_140B49830;
 struct Mat4_14100CFD0;
@@ -7832,6 +7837,7 @@ struct Pool_1406B8900;
 struct Pool_140763F80;
 struct Pool_140781930;
 struct Pool_1408FDF90;
+struct Pool_1409D7150;
 struct Pool_140A1F350;
 struct Pool_140A20A20;
 struct Pool_140A566E0;
@@ -10337,6 +10343,7 @@ struct TypeQuery_14083B5B0;
 struct TypeQuery_1408C6E80;
 struct TypeQuery_1408C8B50;
 struct TypeQuery_14090AC90;
+struct Type_1409D7150;
 struct Type_140D37D60;
 struct UI;
 struct UIVtbl_140D1E690;
@@ -10754,6 +10761,7 @@ struct Vec140638AB0;
 struct Vec140704D90;
 struct Vec14070EC50;
 struct Vec2_14099BB90;
+struct Vec2_140F14120;
 struct Vec3;
 struct Vec3_0000000140308010;
 struct Vec3_0000000141066B30;
@@ -10982,6 +10990,7 @@ struct _RTL_SRW141E53358;
 struct _RTL_SRW142091C58;
 struct _RTL_SRWLOCK;
 struct _SERVICE_STATUS;
+struct _WIN32_FIND_DATAW;
 struct __m128;
 struct __std_exception_data;
 struct _iobuf;
@@ -12896,6 +12905,7 @@ typedef void (*Callback_1411437F0)(void* pContext, unsigned int nKey, void* pArg
 typedef struct Compiler_1412EC4A0 Compiler_1412EC4A0;
 typedef unsigned long DWORD;
 typedef unsigned long long DWORDLONG;
+typedef void (*Destructor_1409D7150)(Item_1409D7150* pItem);
 typedef Element_140CA9F90* ElementPtr_140CA9F90;
 typedef struct _iobuf FILE;
 typedef unsigned char FT_Bool;
@@ -12915,6 +12925,7 @@ typedef bool (*FileCallback_140D5AAB0)(void** ppFile);
 typedef void (*Fn140B2F200)(void* pContext, void* pZero, void* pArg1, void* pArg2, bool bOn, void* pNull, int nZero);
 typedef void (*Fn141122740)(void* pContext, void* pArg1, void* pArg2, void* pMember38, void* pMember10);
 typedef void (*Fn141122960)(void* pContext, void* pArg1, void* pArg2, void* pMember38, void* pMember10);
+typedef void (*FreeFn_1409D7150)(IAllocator_1409D7150* pAllocator, void* pMemory);
 typedef void (*FreeFn_140A044A0)(Memory_140A044A0* pMemory, void* pBlock);
 typedef void (*Free_14082DFB0)(void* pMemory, unsigned long long nSize);
 typedef const char* (*GetNameFn_1409F43B0)(unsigned short nId);
@@ -31909,6 +31920,13 @@ struct Device_140E385D0
     Inner_140E385D0* pInner;                         // +0x1C0  0x0000000140E385D0
 };
 
+struct DirectoryEntry_140BBA660
+{
+    unsigned long long nSize;                        // +0x00  0x0000000140BBA660
+    unsigned int nAttributes;                        // +0x08  0x0000000140BBA660
+    char szName[260];                                // +0x0C  0x0000000140BBA660
+};
+
 struct DirtyMask_140A377A0
 {
     unsigned long long nApplied;                     // +0x00  0x0000000140A377A0
@@ -38214,6 +38232,12 @@ struct IAllocatorVtbl_85FD60
     void* pSlots[4];                                 // +0x00  0x000000014005CEC0
 };
 
+struct IAllocator_1409D7150
+{
+    char _unk0x00[0x10];
+    FreeFn_1409D7150 pfnFree;                        // +0x10  0x00000001409D7150
+};
+
 struct IAllocator_415AEB00
 {
     IAllocatorVtbl_85FD60* pVtbl;                    // +0x00  0x000000014005CEC0
@@ -39371,6 +39395,13 @@ struct Item_1409D70E0
 {
     char _unk0x00[0x38];
     void* pBuffer;                                   // +0x38  0x00000001409D70E0
+};
+
+struct Item_1409D7150
+{
+    Pool_1409D7150* pPool;                           // +0x00  0x00000001409D7150
+    char _unk0x08[0x8];
+    Type_1409D7150* pType;                           // +0x10  0x00000001409D7150
 };
 
 struct Item_140A29E40
@@ -40944,6 +40975,14 @@ struct List_1409D3820
     unsigned long long nCount;                       // +0x08  0x00000001409D3820
 };
 
+struct List_1409D7150
+{
+    char _unk0x00[0x38];
+    int nCount;                                      // +0x38  0x00000001409D7150
+    char _unk0x3C[0x4];
+    Item_1409D7150** ppItems;                        // +0x40  0x00000001409D7150
+};
+
 struct List_1409D8D60
 {
     char _unk0x00[0x14];
@@ -41810,6 +41849,11 @@ struct Mask2_1407FACA0
 struct Mask2_1407FAF80
 {
     int a[2];                                        // +0x00  0x00000001407FAF80
+};
+
+struct Mask2_140F14120
+{
+    int n[2];                                        // +0x00  0x0000000140F14120
 };
 
 struct Mask3_1407FB030
@@ -66133,6 +66177,12 @@ struct Pool_1408FDF90
     unsigned int nNext;                              // +0x28  0x00000001408FDF90
 };
 
+struct Pool_1409D7150
+{
+    char _unk0x00[0x98];
+    IAllocator_1409D7150* pAllocator;                // +0x98  0x00000001409D7150
+};
+
 struct Pool_140A1F350
 {
     char _unk0x00[0x110];
@@ -81051,6 +81101,12 @@ struct TypeQuery_14090AC90
     int nTypeId;                                     // +0x04  0x000000014090AC90
 };
 
+struct Type_1409D7150
+{
+    char _unk0x00[0x10];
+    Destructor_1409D7150 pfnDestroy;                 // +0x10  0x00000001409D7150
+};
+
 struct Type_140D37D60
 {
     char _unk0x00[0x10];
@@ -83146,6 +83202,12 @@ struct Vec2_14099BB90
     float y;                                         // +0x04  0x000000014099BB90
 };
 
+struct Vec2_140F14120
+{
+    float x;                                         // +0x00  0x0000000140F14120
+    float y;                                         // +0x04  0x0000000140F14120
+};
+
 struct Vec3_0000000141066B30
 {
     float a[3];                                      // +0x00  0x0000000141066B30
@@ -84444,6 +84506,16 @@ struct _SERVICE_STATUS
 {
     char _unk0x00[0x4];
     unsigned long dwCurrentState;                    // +0x04  0x0000000140064110
+};
+
+struct _WIN32_FIND_DATAW
+{
+    unsigned long dwFileAttributes;                  // +0x00  0x0000000140BBA660
+    char _unk0x04[0x18];
+    unsigned long nFileSizeHigh;                     // +0x1C  0x0000000140BBA660
+    unsigned long nFileSizeLow;                      // +0x20  0x0000000140BBA660
+    char _unk0x24[0x8];
+    wchar_t cFileName[260];                          // +0x2C  0x0000000140BBA660
 };
 
 struct __std_exception_data

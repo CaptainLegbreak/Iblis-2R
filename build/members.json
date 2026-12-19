@@ -37607,6 +37607,26 @@
 "0x0000000140E385D0"
 ]
 },
+"DirectoryEntry_140BBA660": {
+"nAttributes": [
+8,
+4,
+"unsigned int nAttributes;",
+"0x0000000140BBA660"
+],
+"nSize": [
+0,
+8,
+"unsigned long long nSize;",
+"0x0000000140BBA660"
+],
+"szName": [
+12,
+260,
+"char szName[260];",
+"0x0000000140BBA660"
+]
+},
 "DirtyMask_140A377A0": {
 "nApplied": [
 0,
@@ -49307,6 +49327,14 @@
 "0x000000014005CEC0"
 ]
 },
+"IAllocator_1409D7150": {
+"pfnFree": [
+16,
+8,
+"FreeFn_1409D7150 pfnFree;",
+"0x00000001409D7150"
+]
+},
 "IAllocator_415AEB00": {
 "pVtbl": [
 0,
@@ -52451,6 +52479,20 @@
 "0x00000001409D70E0"
 ]
 },
+"Item_1409D7150": {
+"pPool": [
+0,
+8,
+"Pool_1409D7150* pPool;",
+"0x00000001409D7150"
+],
+"pType": [
+16,
+8,
+"Type_1409D7150* pType;",
+"0x00000001409D7150"
+]
+},
 "Item_140A29E40": {
 "pKey": [
 16,
@@ -55553,6 +55595,20 @@
 "0x00000001409D3820"
 ]
 },
+"List_1409D7150": {
+"nCount": [
+56,
+4,
+"int nCount;",
+"0x00000001409D7150"
+],
+"ppItems": [
+64,
+8,
+"Item_1409D7150** ppItems;",
+"0x00000001409D7150"
+]
+},
 "List_1409D8D60": {
 "aItems": [
 24,
@@ -57209,6 +57265,14 @@
 8,
 "int a[2];",
 "0x00000001407FAF80"
+]
+},
+"Mask2_140F14120": {
+"n": [
+0,
+8,
+"int n[2];",
+"0x0000000140F14120"
 ]
 },
 "Mask3_1407FB030": {
@@ -108915,6 +108979,14 @@
 "0x00000001408FDF90"
 ]
 },
+"Pool_1409D7150": {
+"pAllocator": [
+152,
+8,
+"IAllocator_1409D7150* pAllocator;",
+"0x00000001409D7150"
+]
+},
 "Pool_140A1F350": {
 "nFreeBlocks": [
 272,
@@ -144255,6 +144327,14 @@
 "0x000000014090AC90"
 ]
 },
+"Type_1409D7150": {
+"pfnDestroy": [
+16,
+8,
+"Destructor_1409D7150 pfnDestroy;",
+"0x00000001409D7150"
+]
+},
 "Type_140D37D60": {
 "pBase": [
 16,
@@ -150411,6 +150491,20 @@
 "0x000000014099BB90"
 ]
 },
+"Vec2_140F14120": {
+"x": [
+0,
+4,
+"float x;",
+"0x0000000140F14120"
+],
+"y": [
+4,
+4,
+"float y;",
+"0x0000000140F14120"
+]
+},
 "Vec3": {
 "x": [
 0,
@@ -153797,6 +153891,32 @@
 4,
 "unsigned long dwCurrentState;",
 "0x0000000140064110"
+]
+},
+"_WIN32_FIND_DATAW": {
+"cFileName": [
+44,
+520,
+"wchar_t cFileName[260];",
+"0x0000000140BBA660"
+],
+"dwFileAttributes": [
+0,
+4,
+"unsigned long dwFileAttributes;",
+"0x0000000140BBA660"
+],
+"nFileSizeHigh": [
+28,
+4,
+"unsigned long nFileSizeHigh;",
+"0x0000000140BBA660"
+],
+"nFileSizeLow": [
+32,
+4,
+"unsigned long nFileSizeLow;",
+"0x0000000140BBA660"
 ]
 },
 "connectdata": {

@@ -137919,10 +137919,10 @@
 "text": "void sub_000000014097C7C0(const sub_000000014097C7C0_Object* pObject, sub_000000014097C7C0_Value* const& rpOut);"
 },
 "0x000000014097C860": {
-"name": "sub_000000014097C860",
-"proto": "void(char*,void*,void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_000000014097C860(char* pThis, void* p2, void* p3, void* p4);"
+"name": "Entry_14097C860::~Entry_14097C860",
+"proto": "()",
+"source": "definition in 0x000000014097C860",
+"text": "Entry_14097C860::~Entry_14097C860();"
 },
 "0x000000014097E650": {
 "name": "sub_000000014097E650",
@@ -139789,6 +139789,12 @@
 "proto": "void(Context_1409D70E0*,Item_1409D70E0*,Owner_1409D70E0*)",
 "source": "definition in 0x00000001409D70E0",
 "text": "void sub_00000001409D70E0(Context_1409D70E0* pContext, Item_1409D70E0* pItem, Owner_1409D70E0* pOwner);"
+},
+"0x00000001409D7150": {
+"name": "sub_00000001409D7150",
+"proto": "void(List_1409D7150*,IAllocator_1409D7150*)",
+"source": "definition in 0x00000001409D7150",
+"text": "void sub_00000001409D7150(List_1409D7150* pList, IAllocator_1409D7150* pAllocator);"
 },
 "0x00000001409D73D0": {
 "name": "sub_00000001409D73D0",
@@ -150121,6 +150127,12 @@
 "proto": "int(char const*)",
 "source": "declarations in 1 unit(s)",
 "text": "int sub_0000000140BBA570(const char*);"
+},
+"0x0000000140BBA660": {
+"name": "sub_0000000140BBA660",
+"proto": "bool(char const*,char const*,DirectoryCallback_140BBA660)",
+"source": "definition in 0x0000000140BBA660",
+"text": "bool sub_0000000140BBA660(const char* szFolder, const char* szPattern, DirectoryCallback_140BBA660 tCallback);"
 },
 "0x0000000140BBD100": {
 "name": "sub_0000000140BBD100",
@@ -165187,6 +165199,12 @@
 "proto": "sub_0000000140931FE0Res(void*,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "sub_0000000140931FE0Res D2HandleStrc(void* p1, void* p2);"
+},
+"0x0000000140F14120": {
+"name": "sub_0000000140F14120",
+"proto": "bool(Vec2_140F14120 const*)",
+"source": "definition in 0x0000000140F14120",
+"text": "bool sub_0000000140F14120(const Vec2_140F14120* pVec);"
 },
 "0x0000000140F14320": {
 "name": "sub_0000000140F14320",
