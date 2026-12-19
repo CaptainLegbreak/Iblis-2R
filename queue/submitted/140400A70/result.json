@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140400A70",
+ "target": "BlessedHammerEx",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner, Total"
+ ],
+ "functions_verified": [
+  "0x0000000140400A70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ebe2b731b55d41aee8acd1f385fb00970bd0af095293aefb2be8f67c7d65fadc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 19:36:25",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
