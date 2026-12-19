@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403C84D0",
+ "target": "SKILLITEM_EventFunc28_HealAfterKill",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTotal, UnitStat"
+ ],
+ "functions_verified": [
+  "0x00000001403C84D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c609d901913e7973d346cf96e0f4a5471ed17b421e9a5929062e947e41afbba0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 17:31:39",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
