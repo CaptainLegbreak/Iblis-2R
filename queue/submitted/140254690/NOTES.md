@@ -1,0 +1,5 @@
+# Actual nested stat bonus boundaries: EQUAL222B
+
+Source identity: supported Codex StatsEx.cpp787 STATLIST_GetStatBonus returns GetTotalStatValue-GetBaseStatValue, each helper's full source727/686 checks nullable list then itemstat-cost record. Current Unit wrapper has actual retail nonnull contract and stats88/dataset1BD view established by exact254600/LowQuality callers. Only ordinary opaque F94C0 record,250F10 totalstat,250EA0 basestat dependencies.
+
+Fresh-owner mechanism after exact254600: preserve all three actual inline helper boundaries and their real null-stat checks, pass current dataset from unit wrapper. Prior reconstruction Full/Base omitted their own null checks and flattened Bonus into Unit wrapper with cached packed key. First faithful nested-source probe EQUAL222B+5unwind, fresh owned logged run EQUAL. Native now naturally retains separate statShift/layer and recomputes key rather than CSE packing. No register steering, profiles, flags, qualifiers, padding or clobber guesses. Canonical record tags use labelled same-object opaque view casts, as exact254600. Official pinned image and unchanged stock matcher.
