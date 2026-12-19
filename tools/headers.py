@@ -34,11 +34,25 @@ def members(block):
 CACHE = os.path.join(ROOT, 'build', '.member_probes.json')     # source sha -> probe results (git-ignored)
 
 
+_CACHE_DATA = None
+_CACHE_DIRTY = 0
+
+
 def _cache():
-    try:
-        return json.load(open(CACHE))
-    except (OSError, ValueError):
-        return {}
+    global _CACHE_DATA
+    if _CACHE_DATA is None:
+        try:
+            _CACHE_DATA = json.load(open(CACHE))
+        except (OSError, ValueError):
+            _CACHE_DATA = {}
+    return _CACHE_DATA
+
+
+def _flush_cache():
+    global _CACHE_DIRTY
+    if _CACHE_DATA is not None and _CACHE_DIRTY:
+        json.dump(_CACHE_DATA, open(CACHE, 'w'))
+        _CACHE_DIRTY = 0
 
 
 def probe(src, tag='probe'):
@@ -80,7 +94,10 @@ def probe(src, tag='probe'):
                     result.append((n, f, val[('off', k)], val.get(('size', k)), decl))
     cache = _cache()
     cache[key] = result
-    json.dump(cache, open(CACHE, 'w'))
+    global _CACHE_DIRTY
+    _CACHE_DIRTY += 1
+    if _CACHE_DIRTY >= 100:
+        _flush_cache()
     return result
 
 
@@ -123,6 +140,7 @@ def main():
                 conflicts.append('%s::%s at 0x%X (%s) and 0x%X (0x%s)' % (n, f, old[0], old[3], off, d))
                 continue
             proved[n].setdefault(f, (off, size, decl, '0x%016X' % int(d, 16)))
+    _flush_cache()
     json.dump({n: {f: [o, sz, decl, va] for f, (o, sz, decl, va) in mem.items()} for n, mem in proved.items()},
               open(os.path.join(ROOT, 'build', 'members.json'), 'w'), indent=0, sort_keys=True)
     for c in conflicts:
