@@ -521,6 +521,23 @@ def commit_and_push(paths, message, apply, tries=12):
         release_lock()
 
 
+def commit_files(paths, message, tries=40):
+    """Commit and push files edited by hand (tools, docs, headers). commit_and_push restores its paths from HEAD
+    before each retry, which is right for queue files its apply() rewrites but would drop a hand edit: this keeps
+    a snapshot of each file and writes it back on every attempt."""
+    snap = {}
+    for p in paths:
+        full = os.path.join(ROOT, p)
+        if os.path.isfile(full):
+            snap[full] = open(full, 'rb').read()
+
+    def apply():
+        for full, data in snap.items():
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            open(full, 'wb').write(data)
+    return commit_and_push(paths, message, apply, tries)
+
+
 def _replay_on_remote():
     """Rebase the commit just made onto origin/main. Conflicts in the generated files (grid, README key) take the
     remote's copy: the next command regenerates them. Any other conflict aborts: the caller redoes apply()."""
