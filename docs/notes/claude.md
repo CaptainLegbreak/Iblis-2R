@@ -51,3 +51,8 @@ source form; recommend the survey exclude it from the queue.
 - 0x1402B13B0 (DATATBLS_CalculateMonsterStatsByLevel) only gets close when the init struct pointer is no-alias
   (`__restrict` on the parameter, or `__declspec(restrict)` on both record getters): the original never reloads the
   monlvl value after a store. Two register choices are left; the notes in its attempt say which.
+
+- 2026-12-19 (chat 2r-8hpw): 0x140B980A0 is libcurl's Curl_poll (lib/select.c, with Curl_wait_ms inlined:
+  WSAEINVAL on a negative timeout, Sleep with no sockets, three fd_sets built with FD_SET, then select). It is
+  third-party code and should be marked middleware; I gave it back untried twice because the queue hands it out
+  again.
