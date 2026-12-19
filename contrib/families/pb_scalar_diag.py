@@ -100,7 +100,7 @@ def main():
                 print('DIAG V%d %X compile failed %s' % (vi, va, out[-200:]))
                 continue
             obj = Obj(objp)
-            defs, refs = markers(src)
+            defs, refs = markers(srcp)
             c = Comparer(img, obj, defs, refs)
             tsym = [s for s in obj.functions() if 'MergeFrom' in s['name']]
             sec, start, end = obj.extent(tsym[0])
