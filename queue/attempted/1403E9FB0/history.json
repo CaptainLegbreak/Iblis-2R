@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 23:03:31",
+  "released": "2026-12-18 23:05:41",
+  "reason": "Complete primary poison-potion/missile shrine; 3 grounded probes, final1351normalized/native1383 after actualswitch+expansionsizephase; full3CreateItem/9collision/2missile args and4asserts retained",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "Shrine: ours is 1379 bytes, the original is 1383",
+  "best": true
+ }
+]
