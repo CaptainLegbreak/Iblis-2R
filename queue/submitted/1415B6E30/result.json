@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415B6E30",
+ "target": "sub_00000001415B6E30",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415B6E30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "71e13925803c59af77c312a01389326b4cfdda14bda3103c97080e04997195a2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 01:17:10",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb18",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-16 00:11:02",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-fb15",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 00:47:17",
+   "released": "2026-12-19 00:48:50",
+   "reason": "cloud family run left it held after compile: INCONSISTENT: the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}
