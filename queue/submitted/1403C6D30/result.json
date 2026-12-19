@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403C6D30",
+ "target": "SKILLITEM_EventFunc06_AttackerTakesDamage",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::Reset, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::D2DamageStrc, D2DamageStrc::~D2DamageStrc, NextContext, HitContextScope::HitContextScope, HitContextScope::~HitContextScope"
+ ],
+ "functions_verified": [
+  "0x00000001403C6D30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "331281994a14d7129cc72b6e880e2c56b7ae7f9ce0e9568c81f44d05f12a63ce",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 17:37:03",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 2,
+ "history": []
+}
