@@ -1,3 +1,4 @@
+// Ported by tools/clone_port.py from the verified 0x00000001411B9C10 (Message_1411B9C10::Clear): the same code once relocations are masked.
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
@@ -43,7 +44,7 @@ struct UnknownFieldSet
         pFields->nSize = 0;
     }
 
-    void Clear()
+    void sub_00000001412052E0()
     {
         if (pFields != 0)
             ClearFallback();
@@ -55,7 +56,7 @@ struct ProtoString_1413B9650
     char* pData;                // 0x00
     unsigned long long nSize;   // 0x08
 
-    void Clear()
+    void sub_00000001412052E0()
     {
         pData[0] = 0;
         nSize = 0;
@@ -64,41 +65,37 @@ struct ProtoString_1413B9650
 
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 
-void sub_0000000140754770(void* pMessage);   // 0x0000000140754770
+struct Message_140754770;
+void Clear(Message_140754770* pMessage);   // 0x0000000140754770
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
-struct Message_1412052E0
+struct Message_1411B9C10
 {
-    void* pVtbl;                // 0x00
-    UnknownFieldSet tUnknown;   // 0x08
-    unsigned int aHasBits[1];   // 0x10
-    int nCachedSize;            // 0x14
-    void* pSub;                 // 0x18
-    ProtoString_1413B9650* pName;         // 0x20
+    void* pVtbl;
+    UnknownFieldSet tUnknown;
+    unsigned int nHasBits;
+    int nCachedSize;
+    Message_140754770* pSub;
+    ProtoString_1413B9650* pName;
 
-    bool HasBit(int nBit) const
+    static bool HasBit(unsigned int nBits, int nBit)
     {
-        return (aHasBits[0] >> nBit) & 1;
+        return (nBits >> nBit) & 1;
     }
 
-    void Clear();
+    void sub_00000001412052E0();
 };
 
 // 0x00000001412052E0
-void Message_1412052E0::Clear()
+void Message_1411B9C10::sub_00000001412052E0()
 {
-    if (aHasBits[0] & 3)
+    if (nHasBits & 3)
     {
-        if (HasBit(0))
-        {
-            if (pSub)
-                sub_0000000140754770(pSub);
-        }
-        if (HasBit(1))
-        {
-            if (pName != g_0000000141DEAF58)
-                pName->Clear();
-        }
+        if ((nHasBits & 1) && pSub)
+            Clear(pSub);
+        if (HasBit(nHasBits, 1) && pName != g_0000000141DEAF58)
+            pName->sub_00000001412052E0();
     }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    memset(&nHasBits, 0, sizeof(nHasBits));
+    tUnknown.sub_00000001412052E0();
 }
