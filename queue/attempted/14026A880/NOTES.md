@@ -1,0 +1,7 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-19 01:57:52
+
+# Source-led collision footprint
+Full primary Path1582/1606 +independent source-controlled CalcPath ordinary unit calls. Whole current body/direct dependencies positively ordinary collision/room/dimensions/pattern APIs. Complete mask DWORD values retained (no narrowing), actual object collision byte bymode and force/mode guards intact. No protected/network/unknown helper bodies inspected or reconstructed.
+Five bounded probes: literal source had CachedX outlined (verified own object relocation, not assumed from helper listing); forceinline actual dimension body removes local call. Explicit argument snapshots preserve actual mask→size→Y→X→room phases, only same real getters/no added calls. Labelled real16B dimension-cache subobject over fields178..184 improves final685/native686; separate Matches method inert. Final cache-subobject source retained; all variants and receipts preserved.
+This is NOT an isolated 1byte residue: native loads cachedType intoR8 then retains addresses of cachedClass/currentClass inRDI/RSI across the two size-cache refreshes; ours uses direct memory compares and fewer class-address bases, plus different call setup phases. Frame30/outer saved-register family aligns but many downstream operand/phase bytes differ. No arbitrary reference aliases, barriers, volatile fields, fake uses/padding, extra formals or flags. Sourceknown 26CF30 pattern opaque, SizeY27E600 opaque; no helper parity claim. No exact.
