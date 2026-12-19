@@ -9,5 +9,15 @@
   "distance": 1019,
   "last_problem": "sub_0000000140711F50: ours is 153 bytes, the original is 134",
   "best": true
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:28:50",
+  "released": "2026-12-19 23:34:09",
+  "reason": "varint read: r11 kept across the leaf call 0x140A6AFF0 (callee register knowledge), not reproducible from source",
+  "compiles": 1,
+  "distance": 1019,
+  "last_problem": "sub_0000000140711F50: ours is 153 bytes, the original is 134"
  }
 ]
