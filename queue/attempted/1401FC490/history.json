@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 16:27:02",
+  "released": "2026-12-19 16:31:06",
+  "reason": "Full light source+natural64B/currentlockedpool.706/native704 but9 byte-width/fieldpublication/clamp/stream-role groups. SourceMin/Type helpers708, boolserver inert.3boundedprobes, no tinyhit.",
+  "compiles": 3,
+  "distance": 1009,
+  "last_problem": "SKILLSMON_LightAtTarget: ours is 715 bytes, the original is 704",
+  "best": true
+ }
+]
