@@ -6,7 +6,7 @@ from familylib import image, functions
 import protobuf_mergefrom_scalar as S
 
 NL = chr(10)
-VAS = (0x1411C5AE0, 0x1411765B0, 0x141224340, 0x14074F2A0)
+VAS = (0x1411C5AE0, 0x1411765B0, 0x14074F2A0)
 
 
 def replace_body(src, body):
@@ -27,6 +27,10 @@ def make_body(fields, variant):
             groups.append([g, []])
         groups[-1][1].append(f)
     def cond(f):
+        if variant in (7, 8):
+            return 'from.HasBit(%d)' % f['bit']
+        if variant == 9:
+            return '((from.has_bits >> %d) & 1u) != 0' % f['bit']
         if variant in (1, 4, 5):
             return 'from.has_bits & %du' % f['mask']
         if variant == 0:
@@ -71,6 +75,9 @@ VARIANTS = (
     (4, 'nested-shift-direct2'),
     (5, 'flat-shift-setter'),
     (6, 'flat-mask-setter'),
+    (7, 'nested-HasBit-setter'),
+    (8, 'nested-HasBit-direct'),
+    (9, 'nested-neq-setter'),
 )
 
 
@@ -88,6 +95,7 @@ def main():
         ln = funcs[va]
         parsed = S.parse(img, va, ln)
         base = S.gen(va, parsed)
+        base = base.replace('    void MergeFrom(', '    bool HasBit(int nIndex) const { return (has_bits >> nIndex) & 1; }\n    void MergeFrom(', 1)
         print('DIAG TARGET %X len=%d fields=%d' % (va, ln, len(parsed['fields'])))
         for vi, vname in VARIANTS:
             body = make_body(parsed['fields'], vi)
