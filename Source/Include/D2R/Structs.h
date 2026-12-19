@@ -1679,6 +1679,7 @@ struct Chain_140763F80;
 struct Channel_00000001401643F0;
 struct Channel_14064DC60;
 struct Channel_140BABB90;
+struct Channel_140D982C0;
 struct Channel_140D99F20;
 struct CharBuffer;
 struct CharIterator_0000000140B0E790;
@@ -3944,6 +3945,7 @@ struct IMessage_1413CDD30;
 struct IMessage_1413CE480;
 struct IMessage_1413DE820;
 struct IMessage_1413EAA70;
+struct IObject_0000000140A49240;
 struct IObject_14065D120;
 struct IOwned_140AEBCC0;
 struct IOwner_140C2AFF0;
@@ -4281,6 +4283,7 @@ struct Key140264100;
 struct KeyEntry;
 struct KeySlot_0000000140FC2980;
 struct KeySlot_0000000140FC2A40;
+struct Key_0000000140A49240;
 struct Key_0000000140B2FF70;
 struct Key_0000000140B4FF00;
 struct Key_0000000140B67310;
@@ -8689,6 +8692,7 @@ struct SkillRecord;
 struct SkillRecord_1400FD5D0;
 struct SkillRecord_1401D5920;
 struct SkillRecord_140295CA0;
+struct SkillRow;
 struct Skill_1400BD550;
 struct Skill_1401D5920;
 struct Skills;
@@ -8820,6 +8824,7 @@ struct SmallVector_140980DB0;
 struct Snapshot_140077BB0;
 struct SockAddr_14081BED0;
 struct Sound3D_140D99F20;
+struct Sound_140D982C0;
 struct Sound_140DD6830;
 struct Sounds_1405EC3C0;
 struct Source140C60730;
@@ -9939,6 +9944,7 @@ struct SurfaceDesc_140FCE960;
 struct Surface_140F6B630;
 struct Surface_140FCE960;
 struct Swapper_141078A80;
+struct SyncPoint_140D982C0;
 struct SystemError_140BC11A0;
 struct System_140A4DE10;
 struct System_140D7F820;
@@ -24443,6 +24449,12 @@ struct Channel_140BABB90
     int nCount;                                      // +0x00  0x0000000140BABB90
     char _unk0x04[0xC];
     bool bOpen;                                      // +0x10  0x0000000140BABB90
+};
+
+struct Channel_140D982C0
+{
+    char _unk0x00[0x38];
+    Sound_140D982C0* pSound;                         // +0x38  0x0000000140D982C0
 };
 
 struct Channel_140D99F20
@@ -40085,6 +40097,13 @@ struct KeySlot_0000000140FC2A40
 {
     char _unk0x00[0x10];
     Key_0000000140FC2980 tKey;                       // +0x10  0x0000000140FC2A40
+};
+
+struct Key_0000000140A49240
+{
+    IObject_0000000140A49240* pObject;               // +0x00  0x0000000140A49240
+    unsigned int nHash;                              // +0x08  0x0000000140A49240
+    unsigned int nPacked;                            // +0x0C  0x0000000140A49240
 };
 
 struct Key_0000000140B4FF00
@@ -71571,6 +71590,11 @@ struct SkillRecord_140295CA0
     short nDamagePerLevel;                           // +0x22C  0x0000000140295CA0
 };
 
+struct SkillRow
+{
+    short id;                                        // +0x00  0x00000001401D2900
+};
+
 struct Skill_1400BD550
 {
     SkillsTxt_1400BD550* pSkillsTxt;                 // +0x00  0x00000001400BD550
@@ -71578,7 +71602,7 @@ struct Skill_1400BD550
 
 struct Skills
 {
-    Skill* first;                                    // +0x00  0x00000001404AE670
+    Skill*first;                                     // +0x00  0x00000001401D2900
 };
 
 struct Skills28FCA0
@@ -72098,6 +72122,21 @@ struct Sound3D_140D99F20
 {
     char _unk0x00[0x114];
     unsigned int nFlags;                             // +0x114  0x0000000140D99F20
+};
+
+struct Sound_140D982C0
+{
+    char _unk0x00[0xB0];
+    void* pSubSounds;                                // +0xB0  0x0000000140D982C0
+    char _unk0xB8[0x10];
+    int nSubSound;                                   // +0xC8  0x0000000140D982C0
+    char _unk0xCC[0x14];
+    Sound_140D982C0* pParent;                        // +0xE0  0x0000000140D982C0
+    char _unk0xE8[0xAC];
+    int nSyncPoints;                                 // +0x194  0x0000000140D982C0
+    char _unk0x198[0x8];
+    SyncPoint_140D982C0* pHead;                      // +0x1A0  0x0000000140D982C0
+    SyncPoint_140D982C0* pTail;                      // +0x1A8  0x0000000140D982C0
 };
 
 struct Sound_140DD6830
@@ -78737,6 +78776,16 @@ struct Swapper_141078A80
     void* pTarget;                                   // +0x20  0x0000000141078A80
     IBuffer_141078A80* pFront;                       // +0x28  0x0000000141078A80
     IBuffer_141078A80* pBack;                        // +0x30  0x0000000141078A80
+};
+
+struct SyncPoint_140D982C0
+{
+    SyncPoint_140D982C0* pNext;                      // +0x00  0x0000000140D982C0
+    SyncPoint_140D982C0* pPrev;                      // +0x08  0x0000000140D982C0
+    char _unk0x10[0x20];
+    unsigned int nOffset;                            // +0x30  0x0000000140D982C0
+    unsigned short wSubSound;                        // +0x34  0x0000000140D982C0
+    unsigned short wIndex;                           // +0x36  0x0000000140D982C0
 };
 
 struct SystemError_140BC11A0
