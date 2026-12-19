@@ -1,8 +1,9 @@
+// From the Codex lane's local work (Iblis-2R-contributor, 2026-12-12): equal then, resubmitted with today's names.
 struct WidgetType {
     unsigned char reserved[16];
     WidgetType* parent;
 };
-struct Widget {
+struct Widget_1406C62C0 {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
     virtual void slot2() = 0;
@@ -21,17 +22,19 @@ struct Widget {
 extern const char g_00000001417465A0[]; // 0x1417465A0
 struct UI;
 extern UI* g_0000000141EF6910; // 0x141EF6910
-extern Widget* g_0000000141EF6E18; // 0x141EF6E18
-Widget* sub_000000014068FC60(UI*, const char*); // 0x14068FC60
+extern Widget_1406C62C0* g_0000000141EF6E18; // 0x141EF6E18
+// iblis: differs matched before the verified tree settled this declaration
+Widget_1406C62C0* sub_000000014068FC60(UI*, const char*); // 0x14068FC60
+// iblis: differs matched before the verified tree settled this declaration
 WidgetType* sub_00000001406C55A0(); // 0x1406C55A0
 // iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
 
 // 0x1406C62C0
-Widget* sub_00000001406C62C0(Widget* root)
+Widget_1406C62C0* sub_00000001406C62C0(Widget_1406C62C0* root)
 {
     if (!g_0000000141EF6910)
         return nullptr;
-    Widget* child = sub_000000014068FC60(g_0000000141EF6910, g_00000001417465A0);
+    Widget_1406C62C0* child = sub_000000014068FC60(g_0000000141EF6910, g_00000001417465A0);
     if (!child)
         return nullptr;
     WidgetType* expected = sub_00000001406C55A0();
