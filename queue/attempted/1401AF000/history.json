@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-19 23:45:45",
+  "released": "2026-12-19 23:53:59",
+  "reason": "LTCG register use across a call; notes in NOTES.md",
+  "compiles": 1,
+  "distance": 1184,
+  "last_problem": "sub_00000001401AF000: ours is 3 bytes, the original is 187",
+  "best": true
+ }
+]
