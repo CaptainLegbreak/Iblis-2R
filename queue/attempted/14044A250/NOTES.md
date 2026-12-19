@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-18 20:34:05
+
+Source-positive curving ring SkillAss.cpp005D4870, independently corroborated modern nine-slot ABI by exact44A800. Modern mode3 initializer replaces callback, no old conditional post-create setter in current body. Unlike charged ring current loop is unconditional (no step-positive guard). Eight bounded scratch compiles: initial754/native776, exploratory positive-step guard781 (removed), whole-seed union764, direct inline union inert, scalar low/high754, full64 state767, high-first scalar754, widened high/low769. Best length769 is NOT seven-byte nearhit: five NV saves/params placement/seed loop differ. Native low RSI/high RDI and shift after creator; model loses native seed register roles. No omitted args, flags, padding, fabricated source uses. Source/diagnostics private, automatic best retained.
