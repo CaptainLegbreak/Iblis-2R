@@ -16,6 +16,7 @@ struct Notifier_140554A70
 };
 
 Notifier_140554A70* sub_0000000140705D00(void* pSource);   // 0x0000000140705D00
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 void sub_00000001405394F0(Notifier_140554A70* pNotifier, int nValue);   // 0x00000001405394F0
 
 // 0x0000000140898910
