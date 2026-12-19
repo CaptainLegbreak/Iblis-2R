@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-19 20:58:52",
+  "released": "2026-12-19 21:06:01",
+  "reason": "close: needs dropped-arg entry for 0x140090F10 arg 1, then register allocation; see NOTES",
+  "compiles": 8,
+  "distance": 1004,
+  "last_problem": "Table_7CB6D0::Find: ours is 472 bytes, the original is 480",
+  "best": true
+ }
+]
