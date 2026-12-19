@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140477310",
+ "target": "SwarmMove",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Used, Flags, SetFlags, Evaluate, Frame"
+ ],
+ "functions_verified": [
+  "0x0000000140477310"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xb9",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "aedac55da96e121fa4b09b318973b5c2f020c02b17c19c9a1d75f74bf2421dd3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 19:42:51",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
