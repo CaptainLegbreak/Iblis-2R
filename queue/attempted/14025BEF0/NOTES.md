@@ -1,0 +1,8 @@
+
+## 2r-mkh0 (esk), 2026-12-19 06:28:52
+
+First complete primary source port for this previously unnamed/unattempted loader. Full ItemTbls.cpp739 MagicSuffix/Prefix/Automagic schema and all three table names, merge copies, and name-ID postpass independently establish identity beyond the medium filename hint. Current140B row removes divide, otherwise all39 primary fields remain (40 with end). Property/parameter parsers are the existing source-known25BE40/25BD40 address bindings; no callback body work. All direct ordinary row-move/resize/name-table/linker/allocator roles are proven by complete parent flow and existing supported source.
+
+Three source probes: actual typed32B plain schema/40B callback/nontrivial value-return/input-before vs output-after destruction2624normalized/native2632, frame5E8 matches but field base/cookie and expired NameFind32 result homes differ16B, plus broad schema/GPR phase. Explicit unsigned high-bit ownership view2641, faithful primary-style caller frees using actual captured prefix/auto copy pointers2640. Neither fixes broad lifetime/roles; no grammar search. Closest signed-capacity body restored, equivalent ownership truth set. Full returned-storage and input-storage views share a real24B base (no cast aliases); the separate destructor views are labelled non-original. Name lookup uses actual16B key/32B result and current fallback ushort, not guessed8B output. No deliberate indeterminate reads, fake padding/uses, flags, qualifiers, barriers, or checker change. No EQUAL claim.
+
+Exact official pinned image and stock tools only. All source variants, tries and semantic40-field audit retained in private campaign archive. No bytes/objects/disassembly committed.
