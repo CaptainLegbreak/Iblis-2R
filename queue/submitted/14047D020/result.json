@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014047D020",
+ "target": "SKILLS_SrvSt29_Sacrifice",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, SKILLS_GetTargetUnit, UNITS_GetUsedSkill"
+ ],
+ "functions_verified": [
+  "0x000000014047D020"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2ce",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2f4",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7552b0cf932d5ba6ca59ef333818b9e7aa666946e3541b90b1b1db3df6274fd0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 21:21:58",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
