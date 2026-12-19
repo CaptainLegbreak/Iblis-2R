@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:51:49",
+  "released": "2026-12-18 21:03:28",
+  "reason": "Whole moderncounter/ToHit source1243->1247norm/native1256. Gamehome48/level lifetime split and teleportoutput phase differ; qualifiedgame1257 wrongframe discarded, intDead inert.5boundedprobes,no raw1Bclaim.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "SKILLS_SrvDo052_DragonFlight: ours is 1261 bytes, the original is 1256",
+  "best": true
+ }
+]
