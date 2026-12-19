@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 21:36:58",
+  "released": "2026-12-18 21:43:40",
+  "reason": "Fullsource primary+modern+currentPath342AE0;1747normalized/native1731,2target-sourceprobes. All known bodies genuinelyinline checkedrelocs; broadphase16B, nohelperparity/EQUAL.",
+  "compiles": 2,
+  "distance": 1079,
+  "last_problem": "SKILLS_SrvSt31_Charge: ours is 1823 bytes, the original is 1731",
+  "best": true
+ }
+]
