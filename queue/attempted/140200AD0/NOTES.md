@@ -15,3 +15,7 @@ unsigned type/level fields, the unit passed by `const&`, and UNITS_GetRoom defin
 An `==` chain instead of the switch compiles to a bit test (wrong).
 
 Hunch, unproved: in ours rcx is already reserved for the second UNITS_GetRoom's argument during the first block.
+
+## 2r-lanes0406-esk (esk), 2026-12-19 15:50:40
+
+New fullsource/table identity proves actual THREE incoming arguments(Unit*,skill,level), fixing oldotherchatone-formal source. This genuine fresh hypothesis yielded202/native201 INERT, unlike33whichsolved. Second fidelity-only correction076480opaque canonicalRoom* return +source-proved targetUnit view alsoinert202. Allordinarysource callerroles fromSkillDesc581; CUNIT GetTarget/IsHostile remainopaque perrootcorrectedscope, no protectedbodywork. All3actualHostile inputs retained(-1third), all3target inputsretained. No replay of old16helper/type/switch/C++grammar variants. Existing firsttown tempR8 vsnativeRCX oneREXbyte remains, no honest new mechanism. All oldnotesread and preserved; currentcorrectthreearg source retained. No fakeformals/qualifiers/barriers/padding/uses/flags/settings/check changes. Officialpinnedimage stocktools.
