@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001411877B0",
  "target": "Message_141251750::sub_00000001411877B0",
  "problems": [
@@ -52,5 +52,7 @@
    "last_problem": "Message_141251750::sub_00000001411877B0+0x1e: Clear is marked 0x1411788a0 but the original uses 0x141185ce0",
    "best": true
   }
- ]
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 12:53:06"
 }
