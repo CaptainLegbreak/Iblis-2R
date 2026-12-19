@@ -1,27 +1,23 @@
-struct Descriptor_140D6B540
-{
-    virtual ~Descriptor_140D6B540();
-};
-
-extern Descriptor_140D6B540* g_0000000141DEB890;   // 0x0000000141DEB890
-extern void* g_0000000141F64CB0;   // 0x0000000141F64CB0
-
+// Ported by tools/clone_port.py from the verified 0x0000000140754F80 (sub_0000000140754F80): the same code once relocations are masked.
 void sub_0000000140D6B4B0(void* p1, void* p2);   // 0x0000000140D6B4B0
 void sub_0000000140D6B5D0();   // 0x0000000140D6B5D0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
-void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Descriptor_140D6B540* pDescriptor);   // 0x0000000140A6A0B0
+struct Owned_140718EE0;
+void* sub_0000000140A6A0B0(void* pManager, void* pKey, Owned_140718EE0* pValue);   // 0x0000000140A6A0B0
+extern void* g_0000000141DEB890;   // 0x0000000141DEB890
+extern void* g_0000000141F64CB0;   // 0x0000000141F64CB0
 
 // 0x0000000140D6B540
-void* sub_0000000140D6B540(void* p1, void* p2)
+void sub_0000000140D6B540(void* p1, void* p2)
 {
     sub_0000000140D6B4B0(p1, p2);
-    Descriptor_140D6B540* pDescriptor = g_0000000141DEB890;
-    if (!pDescriptor)
+    void* pValue = g_0000000141DEB890;
+    if (!pValue)
     {
         sub_0000000140D6B5D0();
-        pDescriptor = g_0000000141DEB890;
+        pValue = g_0000000141DEB890;
     }
-    void* pName = g_0000000141F64CB0;
-    void* pRegistry = sub_0000000140A69D80();
-    return sub_0000000140A6A0B0(pRegistry, pName, pDescriptor);
+    void* pKey = g_0000000141F64CB0;
+    void* pManager = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pManager, pKey, (Owned_140718EE0*)pValue);
 }
