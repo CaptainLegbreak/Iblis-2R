@@ -1,21 +1,19 @@
+// A compiler-made scalar deleting destructor: the class, a constructor the compiler emits its vtable from,
+// and its deleting destructor, which the judge compares with the image (tools/vdtor_port.py).
 #include "D2R/Allocator.h"
-// Re-addressed by port/twin.py from a hand-written source; the bytes decide.
 
-struct Object
+struct Object_1406657F0
 {
-    const void* pVtbl;
+    virtual ~Object_1406657F0();   // 0x00000001406657F0
 };
-extern const char g_000000014173F4E8[];   // 0x000000014173F4E8
-void EnumType_000000014014D5A0(void* pObject);   // 0x00000001406657F0
 
-// Scalar deleting destructor (compiler-made in the original): sets the vtable, destroys the members or base, then
-// frees when bit 0 of the flags is set.
-// 0x0000000140679380
-Object* sub_0000000140679380(Object* pObject, unsigned int nFlags)
+struct Object_140679380 : Object_1406657F0
 {
-    pObject->pVtbl = g_000000014173F4E8;
-    EnumType_000000014014D5A0(pObject);
-    if (nFlags & 1)
-        GetAllocator()->Free(pObject);
-    return pObject;
-}
+    Object_140679380();
+    ~Object_140679380() override {}
+};
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Object_140679380::Object_140679380() {}
+
+// 0x0000000140679380 thunk vdtor:Object_140679380
