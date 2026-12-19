@@ -94111,6 +94111,32 @@
 "0x000000014151FFF0"
 ]
 },
+"Object_141522020": {
+"nCapacity": [
+24,
+8,
+"long long nCapacity;",
+"0x0000000141522020"
+],
+"pBuffer": [
+8,
+8,
+"void* pBuffer;",
+"0x0000000141522020"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000141522020"
+],
+"tChildren": [
+120,
+16,
+"Array_140724520 tChildren;",
+"0x0000000141522020"
+]
+},
 "Object_141526690": {
 "pVtbl": [
 0,

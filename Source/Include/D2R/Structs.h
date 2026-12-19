@@ -6757,6 +6757,7 @@ struct Object_14151C260;
 struct Object_14151D110;
 struct Object_14151F9F0;
 struct Object_14151FFF0;
+struct Object_141522020;
 struct Object_141526690;
 struct Object_141528930;
 struct Object_141528F00;
@@ -58397,6 +58398,16 @@ struct Object_14151FFF0
 {
     const void* pVtbl;                               // +0x00  0x000000014151FFF0
     Buffer_14142B700 tBuffer;                        // +0x08  0x000000014151FFF0
+};
+
+struct Object_141522020
+{
+    const void* pVtbl;                               // +0x00  0x0000000141522020
+    void* pBuffer;                                   // +0x08  0x0000000141522020
+    char _unk0x10[0x8];
+    long long nCapacity;                             // +0x18  0x0000000141522020
+    char _unk0x20[0x58];
+    Array_140724520 tChildren;                       // +0x78  0x0000000141522020
 };
 
 struct Object_141526690
