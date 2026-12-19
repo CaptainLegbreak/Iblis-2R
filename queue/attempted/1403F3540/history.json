@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 18:14:03",
+  "released": "2026-12-18 18:25:36",
+  "reason": "Full actual BoneWall source1098/native1056; private hash helper112EQUAL. Native omits summon slot4 and InsertTarget slot3; full source args retained, no stock dropped-arg entries. Detailed ABI evidence/other residue in NOTES",
+  "compiles": 2,
+  "distance": 1049,
+  "last_problem": "MISSMODE_SrvDo13_BoneWallMaker: ours is 1105 bytes, the original is 1056",
+  "best": true
+ }
+]
