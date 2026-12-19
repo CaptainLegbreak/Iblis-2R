@@ -1,3 +1,4 @@
+// Ported by tools/clone_port.py from the verified 0x0000000140C440B0 (sub_0000000140C440B0): the same code once relocations are masked.
 void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
 
 struct Payload_1413832F0
@@ -13,7 +14,7 @@ inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
     return pWhere;
 }
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_000000014178FA00[];   // 0x000000014178FFE8
+extern void* g_000000014178FFE8[];   // 0x000000014178FFE8
 
 struct Bound_140C440B0
 {
@@ -38,6 +39,6 @@ Event140C440B0* sub_0000000140C56CC0(const Event140C440B0* pThis, Event140C440B0
 {
     pWhere->pVTable = g_0000000141717548;
     CopyBound_140C440B0(&pWhere->tBound, &pThis->tBound);
-    pWhere->pVTable = g_000000014178FA00;
+    pWhere->pVTable = g_000000014178FFE8;
     return pWhere;
 }
