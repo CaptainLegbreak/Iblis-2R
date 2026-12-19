@@ -1,0 +1,4 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-18 20:17:47
+
+Whole source-positive table108 ConsumeCorpse complete SkillMonst2338. Known ordinary retail extension detaches owner via actual AiGeneral509/68 lookup and submitted339DC0/339C50; roomdelete23CB20/opaqueRemove3757F0 fullsource roles, no removal/network/protection body work. HirelingInfo2B5C00 positive role from whole primary hireling guard/current recordC read; true uchar/int/int canonical forwarding. All stat/MaxLife/SetStat ushort helpers known. First701normalized/native713 with signed32 Ratio. One grounded early signed64 MaxLife snapshot/explicit32 predicates matches intended signextension phase but700; not isolated13byte or exacthelper claim. Signed64 originates int result, narrowed predicates/fallback maintain original32 domain; no unproved truncation/extrauses. Original exact pinned reference; no settings/check modifications.

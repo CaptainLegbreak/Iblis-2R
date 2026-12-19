@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:06:04",
+  "released": "2026-12-18 20:17:47",
+  "reason": "Full ConsumeCorpse source701/native713, early signed64 snapshot700. All actual detach/stat/remove inputs retained; no sourceunknown bodies/normalizer changes. Two grounded width-phase probes.",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "ConsumeCorpse: ours is 714 bytes, the original is 713",
+  "best": true
+ }
+]
