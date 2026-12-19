@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-19 21:18:28",
+  "released": "2026-12-19 21:19:04",
+  "reason": "zero-filled page in the image; nothing to match (see NOTES.md)",
+  "compiles": 1,
+  "distance": 1179,
+  "last_problem": "sub_0000000140A50A90: ours is 3 bytes, the original is 182",
+  "best": true
+ }
+]
