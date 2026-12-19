@@ -1,0 +1,2 @@
+# Init29 ArcaneSanctuaryPortal
+Unique source-anchored init table141647EF0 with independent27/16/54 controls, full primarya2q4.cpp1174 +complete supportedunpaired5A0550. Known Quest linkedlookup, actualRoom->ex->level,id, two portalmodes66/68, ObjectRecord frames98, fullmodern8eventslots unchanged. First sourcebody280B stockEQUAL. No source steers, image/settings/flags/check edits; original pinned image official stocktools.
