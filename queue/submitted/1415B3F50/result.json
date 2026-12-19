@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415B3F50",
+ "target": "sub_00000001415B3F50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_00000001415B3F50::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001415B3F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7e84d95db767448187a46ff98f4e1d0c9e4a206c6042871b9081e1c3371124ed",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 00:04:17",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb11",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:45:40",
+   "released": "2026-12-12 22:48:01",
+   "reason": "open string-buffer destructor family (cmp cap,0; jl): 45/63 B vs 58 B",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "no \"// 0x00000001415B3F50\" line directly above the definition of the function"
+  }
+ ]
+}
