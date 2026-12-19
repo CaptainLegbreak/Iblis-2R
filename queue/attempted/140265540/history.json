@@ -31,5 +31,16 @@
   "distance": 1005,
   "last_problem": "DATATBLS_LoadRunesTxt: ours is 2699 bytes, the original is 2694",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 13:50:05",
+  "released": "2026-12-19 13:54:53",
+  "reason": "Four fresh source-boundary probes: actual32B result/single const-ref Key plus published-vector lifetime2692normalized vs2694; broad schema/zero/table/result register phase, not isolated2B. Explicit table/fallback snapshot2701 worse. Full notes and variants retained; no grammar repeat.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "DATATBLS_LoadRunesTxt: ours is 2701 bytes, the original is 2694",
+  "best": true
  }
 ]

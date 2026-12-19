@@ -65,6 +65,7 @@ struct D2StringView
 
 struct sub_00000001404C3BF0_Key
 {
+    sub_00000001404C3BF0_Key(const char*text){pFirst=(void*)text;pSecond=(void*)StringLength(text);}
     void* pFirst;    // 0x00
     void* pSecond;   // 0x08
 };
@@ -85,7 +86,7 @@ struct sub_00000001404C3BF0_Result
 struct sub_00000001404C3BF0_Table
 {
     char aUnk00[0x20];
-    sub_00000001404C3BF0_Result Find(sub_00000001404C3BF0_Key tKey);   // 0x00000001404C4480
+    sub_00000001404C3BF0_Result Find(const sub_00000001404C3BF0_Key& tKey);   // 0x00000001404C4480
 };
 
 extern bool g_0000000141EDB11E;   // 0x0000000141EDB11E
@@ -93,17 +94,17 @@ extern sub_00000001404C3BF0_Table g_00000001419F95B0;   // 0x00000001419F95B0
 extern sub_00000001404C3BF0_Table g_00000001419F95D0;   // 0x00000001419F95D0
 extern unsigned short g_000000014198E774;   // 0x000000014198E774
 
+// iblis: differs same16B key ABI passed by readonly-reference physicalpointer, actual32B Result retained; key unusedafterFind, no purity/clobber/callee-body claim. New validated23D9F0 StringView constructor boundary.
 // Looks the key up in one of two tables and returns the entry's value, or the default.
-__forceinline unsigned short StringId(sub_00000001404C3BF0_Key* pKey)
+__forceinline unsigned short StringId(const sub_00000001404C3BF0_Key& key)
 {
     sub_00000001404C3BF0_Table* pTable = g_0000000141EDB11E ? &g_00000001419F95B0 : &g_00000001419F95D0;
-    sub_00000001404C3BF0_Result tResult = pTable->Find({ pKey->pFirst, pKey->pSecond });
+    sub_00000001404C3BF0_Result tResult = pTable->Find(key);
     if (tResult.pEntry)
         return tResult.pEntry->nValue;
     return g_000000014198E774;
 }
 
-__forceinline unsigned short sub_000000014031C0DB_Unknown(D2StringView* string){sub_00000001404C3BF0_Key key{const_cast<char*>(string->pData),reinterpret_cast<void*>(string->nLength)};return StringId(&key);}
 
 struct D2RunesTxt
 {
@@ -202,6 +203,7 @@ void DATATBLS_LoadRunesTxt(unsigned char nDataSet, bool bServer)
     };
 
     pDataTables->pRunesLinker = sub_00000001407D2ED0();
+    D2TxtRowVector* pRunes; // actual published vector pointer lifetime, assigned at real publication phase.
 
     {
         // Current full caller contains only runes, no server-mode branch or incoming-DL read.
@@ -220,7 +222,7 @@ void DATATBLS_LoadRunesTxt(unsigned char nDataSet, bool bServer)
             tRows.pData = nullptr;
         }
 
-        D2TxtRowVector* pRunes = &pDataTables->runes;
+        pRunes = &pDataTables->runes;
         if (pRunes != &tResult)
         {
             if (pRunes->nCapacity >= 0)
@@ -240,12 +242,12 @@ void DATATBLS_LoadRunesTxt(unsigned char nDataSet, bool bServer)
         }
     }
 
-    D2TxtRowVector* pRunes = &pDataTables->runes;
     D2RunesTxt* pRecord = (D2RunesTxt*)pRunes->pData;
     D2RunesTxt* pEnd = pRecord + pRunes->nSize;
     for (; pRecord != pEnd; ++pRecord)
     {
-        D2StringView tName(pRecord->szName);
-        pRecord->wStringId = sub_000000014031C0DB_Unknown(&tName);
+        sub_00000001404C3BF0_Key tName(pRecord->szName);
+        pRecord->wStringId = StringId(tName);
     }
 }
+
