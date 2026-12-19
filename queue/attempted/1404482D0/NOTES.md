@@ -1,0 +1,5 @@
+
+## 2r-mkh0 (esk), 2026-12-18 19:48:49
+
+Positive actual SkillSrvDo35 via source-anchored14164C9F0. Complete verified modern93847 unpaired140570650.cpp proves used-skill hit counter24/parity, not classic seqframe. Full primary CanEquip flags100/4000 and exact286B70 Body helper. Ordinary opaque itemtype273980/TigerCharge447F90 unchanged; Unit assertion retained.
+Three source probes: original460raw453norm/native469. Real two-level Used/FromList +early bool even=(hits&1)==0 +full actual Flag40 setter +ItemDataByType yields477raw470norm, best. Actual ternary ItemDataByType +forceinlineFlag40 gives509raw502norm worse, discarded. The second probe recovers whole prefix/count increment/byte parity and inventory branch sequence. Remaining ItemFlag caches dataRCX/retests before4000 vs native reloadRAX thenECX/EDXmask; Flag40 CMOVmerged vsnativebranch/commonEAXstore.470vs469 is NOT one differing byte, many operand/CFG differences. Best477 restored. No padding/flags/volatile/barriers/dead uses, no metrics edits. Private exact modern source retained; require fresh source mechanism before repeating.
