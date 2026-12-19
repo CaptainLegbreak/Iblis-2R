@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 04:14:18",
+  "released": "2026-12-19 04:15:15",
+  "reason": "NEW LoadMonLvlTxt source identity31columns/120Brecord established; first1615/native1658, qualifiedlink1658length but schema scheduling differs. Two bounded probes; complete clean source preserved.",
+  "compiles": 2,
+  "distance": 1007,
+  "last_problem": "sub_00000001402B9D70: ours is 1665 bytes, the original is 1658",
+  "best": true
+ }
+]
