@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 22:49:17",
+  "released": "2026-12-18 22:50:52",
+  "reason": "Full source405B;10 differing bytes only alternate loop NOP encoding +63..6F. Actual control+8 ShrineData and signed index accessor restore every operational instruction. Six bounded source probes; no padding/flags/check changes.",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "OBJECTS_GetShrineId: ours is 426 bytes, the original is 405",
+  "best": true
+ }
+]
