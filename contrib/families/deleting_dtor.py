@@ -95,16 +95,23 @@ def gen(va, vt, call, off, base):
         if g:
             lines.append('extern const char g_%s[];   // 0x%s' % (full(g), full(g)))
     C = full(call)
-    proto = registry().get('0x' + C, {}).get('text')
+    entry = registry().get('0x' + C, {})
+    proto = entry.get('text')
     ptype = 'void*'
+    callee = 'sub_%s' % C
     if proto:
         m = re.fullmatch(r'void sub_%s\((\w+)\* (?:__restrict )?(\w+)\);' % C, proto)
-        if not m:
-            raise SystemExit('callee prototype not handled: ' + proto)
-        ptype = m.group(1) + '*'
-        if m.group(1) not in ('void', 'char'):
-            lines.append('struct %s;' % m.group(1))
-        lines.append(proto[:-1] + ';   // 0x%s' % C)
+        if m:
+            ptype = m.group(1) + '*'
+            if m.group(1) not in ('void', 'char'):
+                lines.append('struct %s;' % m.group(1))
+            lines.append(proto[:-1] + ';   // 0x%s' % C)
+        else:
+            cname = entry.get('name', '')
+            if re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', cname or '') and not cname.startswith('sub_'):
+                callee = cname
+            lines.append('void %s(void* pObject);   // 0x%s' % (callee, C))
+            lines.append('// iblis: differs only the object in rcx is passed here; the other unit gives it four parameters')
     else:
         lines.append('void sub_%s(void* pObject);   // 0x%s' % (C, C))
     arg = 'pObject' if not off else '(char*)pObject + 0x%X' % off
@@ -113,7 +120,7 @@ def gen(va, vt, call, off, base):
     lines += ['', '// 0x%s' % V, '%s* sub_%s(%s* pObject, unsigned int nFlags)' % (T, V, T), '{']
     if vt:
         lines.append('    pObject->pVtbl = g_%s;' % full(vt))
-    lines.append('    sub_%s(%s);' % (C, arg))
+    lines.append('    %s(%s);' % (callee, arg))
     if base:
         lines.append('    pObject->pVtbl = g_%s;' % full(base))
     lines += ['    if (nFlags & 1)', '    {', '        IAllocator* pAllocator = g_0000000141F2E780;',
