@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 23:49:38",
+  "released": "2026-12-18 23:54:25",
+  "reason": "Full modernsource432/native430 after8bounded launches; outline traps fixed byfullforceinline. Typepair defaults/GPRs, redundantnative type!=-1 check and count/words roles differ;not2Bhit. See direct432;no checker/flags/unusedslot edits.",
+  "compiles": 8,
+  "distance": 1002,
+  "last_problem": "UNITS_CanDualWield: ours is 439 bytes, the original is 430",
+  "best": true
+ }
+]
