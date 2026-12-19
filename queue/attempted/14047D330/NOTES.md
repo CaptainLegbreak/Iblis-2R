@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-18 21:00:59
+
+Full positive source identity SkillPal280 Sacrifice; current new minimum-life reserve is actualparam1C4<<8; uncapped physical18 and cappedtotal134 distinct. Actual repeated D2_MIN/MAX macros preserve2target+4self HP getter paths (no invented caching). Complete verifiedDamage180RAII, TotalStat254600 getters, combatlinkedlist and fullExecuteEvents/ExecuteDamage/Drain APIs retained. Baseline1301raw/1287norm/native1240 is broad constructor/HP-getter scheduling +Game/unitroles. Explicitdefaultmembersworse1317; primitive-region-only zero ctor same1301; bothdiscarded. Faithful actualprimaryDamage lexicaldeclaration BEFORE nullablecombat branch improves1290raw/1276norm/native1240, preserved best. Not smallbytehit; no fakeclobbers/omittedcalls. Four grounded probes.
