@@ -6435,7 +6435,7 @@
 "0x0000000141788AB8": {
 "name": "g_0000000141788AB8",
 "proto": "char[]",
-"source": "declarations in 1619 unit(s)",
+"source": "declarations in 1620 unit(s)",
 "text": "extern const char g_0000000141788AB8[];"
 },
 "0x0000000141788BB8": {
@@ -54309,13 +54309,13 @@
 "0x0000000141F2E6B8": {
 "name": "g_0000000141F2E6B8",
 "proto": "DefaultAllocator",
-"source": "declarations in 1619 unit(s)",
+"source": "declarations in 1620 unit(s)",
 "text": "extern DefaultAllocator g_0000000141F2E6B8;"
 },
 "0x0000000141F2E780": {
 "name": "g_0000000141F2E780",
 "proto": "IAllocator*",
-"source": "declarations in 1619 unit(s)",
+"source": "declarations in 1620 unit(s)",
 "text": "extern IAllocator* g_0000000141F2E780;"
 },
 "0x0000000141F2E790": {
@@ -175711,6 +175711,12 @@
 "proto": "void(D2Object141101C00Strc*)",
 "source": "definition in 0x0000000141101C00",
 "text": "void sub_0000000141101C00(D2Object141101C00Strc* pObject);"
+},
+"0x0000000141101D00": {
+"name": "sub_0000000141101D00",
+"proto": "Owner_141101D00()",
+"source": "definition in 0x0000000141101D00",
+"text": "Owner_141101D00 sub_0000000141101D00();"
 },
 "0x0000000141101DC0": {
 "name": "sub_0000000141101DC0",
