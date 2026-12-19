@@ -154,7 +154,10 @@ struct ProtoString_Typed
     unsigned long long nSize;
     unsigned long long nCapacity;
     char aBuffer[16];
-    
+    void Append(const ProtoString_Typed& from)
+    {
+        sub_000000014005F130(this, from.pData, from.nSize);
+    }
 };
 struct Message_00000001413C7520
 {
@@ -166,6 +169,10 @@ struct Message_00000001413C7520
     unsigned long long f_40;
     unsigned long long f_48;
     unsigned long long f_50;
+    bool has_38() const { return (has_bits & 1u) != 0; }
+    bool has_40() const { return (has_bits & 2u) != 0; }
+    bool has_48() const { return (has_bits & 4u) != 0; }
+    bool has_50() const { return (has_bits & 8u) != 0; }
     void set_38(unsigned long long v) { has_bits |= 1u; f_38 = v; }
     void set_40(unsigned long long v) { has_bits |= 2u; f_40 = v; }
     void set_48(unsigned long long v) { has_bits |= 4u; f_48 = v; }
@@ -180,22 +187,22 @@ void Message_00000001413C7520::MergeFrom(const Message_00000001413C7520& from)
     GOOGLE_CHECK_NE(&from, this);
     if (from.has_bits & 0xffu)
     {
-        if (from.has_bits & 1u)
+        if (from.has_38())
         {
             set_38(from.f_38);
         }
-        if ((from.has_bits >> 1) & 1u)
+        if (from.has_40())
         {
             set_40(from.f_40);
         }
-        if ((from.has_bits >> 2) & 1u)
+        if (from.has_48())
         {
             set_48(from.f_48);
         }
-        if ((from.has_bits >> 3) & 1u)
+        if (from.has_50())
         {
             set_50(from.f_50);
         }
     }
-    sub_000000014005F130(&this->field_8, from.field_8.pData, from.field_8.nSize);
+    field_8.Append(from.field_8);
 }
