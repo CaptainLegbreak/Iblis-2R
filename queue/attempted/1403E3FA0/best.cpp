@@ -3,7 +3,7 @@ struct Skill;struct Skills{char p[0x18];Skill* used;};struct Path{char p[0x48];u
 struct Unit{int type,cls,id,mode;char p10[0x28];Path* path;char p40[0xC0];Skills* skills;char p108[0xB5];unsigned char version;};
 struct Game{char p[0x106];unsigned char version;};
 struct ModeChange{int mode;char p04[4];Unit* unit;char p10[0x19];unsigned char fail;};
-struct Linked_14006CB50{char p[0xF0];unsigned char modes[4];};
+struct Linked_14006CB50{char p[0xF0];unsigned char mode0,mode1,mode2,mode3;};
 Linked_14006CB50* sub_000000014006CB50(unsigned char,int); // 0x000000014006CB50
 struct MonRecord{char p[0x32];short base;};
 struct Tables{char p[0xF98];int monsters;};struct Slot{Tables* data;void* unused;};extern Slot g_aDataTables[4]; // 0x0000000141E14C40
@@ -20,7 +20,9 @@ inline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].
 inline short ValidBase(unsigned char v,int id){if(id>=0&&id<Count(v))return(short)id;return -1;}
 
 inline int ClassId(Unit*u){if(u)return u->cls;return -1;}
-inline unsigned ModeFlag(unsigned char v,int id,int bit){auto record=sub_000000014006CB50(v,id);return record?(record->modes[bit>>3]&(1u<<(bit&7))):0;}
+// non-original scalar field view of the same four actualmode bytes; preserves generic byte-value/mask boundary, no extra reads or uses.
+inline unsigned ModeByte(const Linked_14006CB50*r,int index){switch(index){case 0:return r->mode0;case 1:return r->mode1;case 2:return r->mode2;default:return r->mode3;}}
+inline unsigned ModeFlag(unsigned char v,int id,int bit){auto record=sub_000000014006CB50(v,id);if(record)return ModeByte(record,bit>>3)&(1u<<(bit&7));return 0;}
 // Complete actual PATH_SetType primaryPath1896, constant type8 flags and direction from primary tables2110/2108.
 inline void SetType8(Path*p){const unsigned flags=0x1E600;if(!(p->flags&0x4000))p->previousType=p->type;if(!(p->flags&0x10000))p->previousVelocity=p->velocity;p->type=8;p->flags=flags|(p->flags&0xFFF800FFu);p->direction=0;D2_ASSERT(p->previousType!=11);D2_ASSERT(p->previousType!=8);}
 // Complete primary MonsterMode.cpp1738; modern version-aware tables and four-slot CalculatePath retained.

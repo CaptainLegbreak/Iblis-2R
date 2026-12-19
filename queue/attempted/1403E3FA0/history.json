@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "sub_00000001403E3FA0: ours is 576 bytes, the original is 573",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 00:41:48",
+  "released": "2026-12-19 00:43:26",
+  "reason": "Fresh scalar byte-return boundary; corrected primary int-range model554/native573, broad mask/sentinel/deferred-save phases. Unrelated short declaration not adopted; full4Path inputs/asserts retained.",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_00000001403E3FA0: ours is 582 bytes, the original is 573",
+  "best": true
  }
 ]
