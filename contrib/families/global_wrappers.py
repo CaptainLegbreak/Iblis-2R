@@ -11,7 +11,7 @@
 """
 import re, sys
 import capstone
-from familylib import image, functions, taken, short, full, BASE
+from familylib import image, functions, taken, short, full, fn_name, data_name, BASE
 
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 
@@ -41,30 +41,38 @@ def parse(img, va, ln):
 def gen(va, form, x, y):
     V = full(va)
     if form == 'call':
-        F, G = full(x), full(y)
+        Fn, G = fn_name(x), data_name(y)
+        if not Fn or not G:
+            raise SystemExit('no usable established symbol name')
         return '\n'.join([
             '// Written by port/autogen.py from the disassembly.',
             '',
-            'void sub_%s(void* pObject);   // 0x%s' % (F, F),
-            'extern char g_%s[];   // 0x%s' % (G, G),
+            'void %s(void* pObject);   // 0x%s' % (Fn, full(x)),
+            '// iblis: differs the callee only receives this object\'s address here',
+            'extern char %s[];   // 0x%s' % (G, full(y)),
+            '// iblis: differs used here only by address',
             '',
             '// 0x%s' % V,
             'void sub_%s()' % V,
             '{',
-            '    sub_%s(g_%s);' % (F, G),
+            '    %s(%s);' % (Fn, G),
             '}'])
-    F, G = full(x), full(y)
+    Src, Dst = data_name(x), data_name(y)
+    if not Src or not Dst:
+        raise SystemExit('no usable established symbol name')
     return '\n'.join([
-        'void sub_%s();   // 0x%s' % (F, F),
+        'extern const char %s[];   // 0x%s' % (Src, full(x)),
+        '// iblis: differs used here only by address',
         '',
         'typedef void (*sub_%s_Fn)();' % V,
-        'extern sub_%s_Fn g_%s;   // 0x%s' % (V, G, G),
+        'extern char %s[];   // 0x%s' % (Dst, full(y)),
+        '// iblis: differs this storage holds a code pointer, written as raw pointer storage here',
         '',
         '// A dynamic initializer (the compiler\'s ??__E symbol): a function-pointer global set to a function\'s address.',
         '// 0x%s' % V,
         'void sub_%s()' % V,
         '{',
-        '    g_%s = sub_%s;' % (G, F),
+        '    *reinterpret_cast<const void**>(%s) = %s;' % (Dst, Src),
         '}'])
 
 
@@ -74,8 +82,14 @@ if __name__ == '__main__':
         busy = taken()
         for va, ln, *_ in functions():
             v = int(va, 16)
-            if short(v) not in busy and parse(img, v, ln):
-                print('0x%X' % v)
+            if short(v) not in busy:
+                r = parse(img, v, ln)
+                if r:
+                    try:
+                        gen(v, *r)
+                    except SystemExit:
+                        continue
+                    print('0x%X' % v)
     elif sys.argv[1:2] == ['gen']:
         v = int(sys.argv[2], 16)
         ln = next(f[1] for f in functions() if int(f[0], 16) == v)

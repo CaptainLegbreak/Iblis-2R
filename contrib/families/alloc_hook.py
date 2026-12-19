@@ -60,6 +60,7 @@ def gen(va, size, ctor):
         'extern AllocHook_1407E3940 g_0000000141DE7268; // 0x0000000141DE7268',
         'void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, int nFlags); // 0x00000001407E2F70',
         'void* sub_%s(void* pObject);   // 0x%s' % (C, C),
+        '// iblis: differs the constructor is called here only through this pointer-argument ABI',
         '',
         '// 0x%s' % V,
         'void* sub_%s()' % V,
