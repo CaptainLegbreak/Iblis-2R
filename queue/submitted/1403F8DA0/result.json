@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403F8DA0",
+ "target": "MISSMODE_SrvHit09_ImmolationArrow",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClassId, SkillId, Level, Owner, X, Y, DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, OptionalArea::OptionalArea, CastId, SetCastId"
+ ],
+ "functions_verified": [
+  "0x00000001403F8DA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "513e85cee776c7aa007dc0586167e6e53e2209977b8ee94d06e9d843f9dd9ac8",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-18 19:02:20",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
