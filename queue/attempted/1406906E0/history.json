@@ -19,5 +19,15 @@
   "distance": 0,
   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
   "best": true
+ },
+ {
+  "chat": "2r-7iaq",
+  "contributor": "claude",
+  "claimed": "2026-12-19 03:07:57",
+  "released": "2026-12-19 03:08:08",
+  "reason": "clone_port from twin 0x00000001404E97A0: INCONSISTENT:   the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):     candidate.cpp:10: global g_0000000141DDCE38 is declared void* here but Deletable_0000000140744FA0* by its declarations in",
+  "compiles": 1,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
  }
 ]
