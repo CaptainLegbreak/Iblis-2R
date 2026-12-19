@@ -9,5 +9,15 @@
   "distance": 2,
   "last_problem": "sub_000000014094E6B0: 2 byte(s) differ, first at +0x2: ours c1 f8 e9 00 00 00 00 / original e9 08 e9 b7 df fe ff",
   "best": true
+ },
+ {
+  "chat": "2r-fb21",
+  "contributor": "freebuff-cloud",
+  "claimed": "2026-12-19 01:43:08",
+  "released": "2026-12-19 01:44:24",
+  "reason": "cloud family run left it held after compile: DIFF: sub_000000014094E6B0: 2 byte(s) differ, first at +0x2: ours c1 f8 e9 00 00 00 00 / original e9 08 e9 b7 df fe ff",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "sub_000000014094E6B0: 2 byte(s) differ, first at +0x2: ours c1 f8 e9 00 00 00 00 / original e9 08 e9 b7 df fe ff"
  }
 ]
