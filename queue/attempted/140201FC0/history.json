@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 16:21:06",
+  "released": "2026-12-19 16:24:13",
+  "reason": "Full private actual StartUnitEffect351+both256B tables freshlyEQUAL; all8inputs retained. ActualVelocity first gives194/native188, sole6B MOVR9D,-1 unusedAlt setup remains. No fakecarrier/drop.",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "SKILLDESC_CltDoUnitEffect: ours is 194 bytes, the original is 188",
+  "best": true
+ }
+]
