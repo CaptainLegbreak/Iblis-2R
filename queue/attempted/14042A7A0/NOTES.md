@@ -17,3 +17,8 @@ locals for byte/mask, pointer-first, C++17, `!x` instead of `!= 1`.
 ## 2r-lanes0709-esk (esk), 2026-12-16 17:27:24
 
 Brief generation fails closed when probing missing callee140378CE0; retained all old attempt notes and used existing source. Baseline415 B/408 B after LTCG versus411 original. Separate immutable bit index, pointer-to-byte indexing and C++17 all unchanged. No artificial lifetime or no-op constructs used.
+
+## 2r-lanes0406-esk (esk), 2026-12-18 17:19:53
+
+Fresh hypothesis only: actual complete private108B QuickRemove body independently EQUAL, genuine interprocedural preservation. Main remains408 normalized vs411, same exhausted second bit-helper LEA/INC register residue as prior three agents. No repeated mask grammar. One fresh compile; source helper retained.
+Official pinned image/tools; no compatibility runner, image/settings/flag modifications. All experiments offline.
