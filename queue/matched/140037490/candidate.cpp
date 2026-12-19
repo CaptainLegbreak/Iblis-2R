@@ -1,13 +1,10 @@
 // The dynamic initializer of a large global: constructs its array of 150 text records and its array of 65 entries,
 // sets up an empty small vector with in-place room for two items, and registers its destructor with atexit.
+#include <new>
+
 extern "C" int __cdecl atexit(void (__cdecl* pfnExit)());
 
 typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept
-{
-    (void)_Size;
-    return _Where;
-}
 
 struct Text_1405F1F90
 {

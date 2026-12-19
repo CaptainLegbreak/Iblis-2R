@@ -1,5 +1,5 @@
-extern "C" unsigned long long __cdecl _rotl64(unsigned long long nValue, int nShift);
-extern "C" unsigned long long __cdecl _rotr64(unsigned long long nValue, int nShift);
+#include <intrin.h>
+
 #pragma intrinsic(_rotl64, _rotr64)
 
 extern unsigned long long g_0000000141E11468;   // 0x0000000141E11468

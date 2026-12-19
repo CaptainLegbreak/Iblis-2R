@@ -1,8 +1,8 @@
 // 0x0000000140036E70  dynamic initializer: a global string "SkillParam1" built in memory from the default allocator
 // (a reference-counted buffer: count, length, capacity, then the characters), released at exit.
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
-#pragma intrinsic(memcpy)
+#include <cstring>
+
 extern "C" int __cdecl atexit(void (__cdecl* pfnFunc)());
 
 struct sub_0000000140036E70_Allocator;

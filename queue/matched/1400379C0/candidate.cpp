@@ -1,7 +1,8 @@
 // 0x00000001400379C0  dynamic initializer: a global array of 3 int values
 // copied from an initializer list into memory from the default allocator, freed at exit.
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
+#include <cstring>
+
 #pragma function(memcpy)
 extern "C" int __cdecl atexit(void (__cdecl* pfnFunc)());
 

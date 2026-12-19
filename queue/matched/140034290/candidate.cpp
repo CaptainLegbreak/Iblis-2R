@@ -1,8 +1,8 @@
 // 0x0000000140034290  dynamic initializer of a global block pool: the default allocator, block sizes, two empty lists,
 // cleared slots and a lock; torn down at exit by 0x00000001415B3860.
 
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+#include <cstring>
+
 extern "C" int __cdecl atexit(void (__cdecl* pfn)(void));
 
 struct _RTL_SRWLOCK { void* Ptr; };

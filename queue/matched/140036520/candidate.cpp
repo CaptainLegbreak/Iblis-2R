@@ -1,7 +1,7 @@
 // Dynamic initializer of a reference-counted global string: a block from the default allocator holding the count,
 // the length and capacity and a 16-character text, released at exit.
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
-#pragma intrinsic(memcpy)
+#include <cstring>
+
 extern "C" int __cdecl atexit(void (__cdecl* pfnFunc)());
 
 struct sub_000000014002CC70_Allocator;
