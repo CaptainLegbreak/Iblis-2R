@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-18 22:44:14
+
+Complete ordinary source/table identity via OBJECT_POPULATE_TABLE_DISCOVERY.json. PrimaryObjects1510 Common,00551690 RogueGuard,1403 TrappedSoul; CreateObject3705B0 source1550; Flies371E30 source role uniquely6/7. Firstfaithfulsource, targetable helper boundary, actual Seed union source representation, and result-publication/roll snapshot four probes ALL same target body, no broad grammar. 403normalized/native403 but86 phase/operand bytes; Random seedRCX/nativeR9, low remainderR8/nativeECX, epilogue homes and result-publication phase. All assertions, probability typeushort, densitybyte<=128, genuine high-first vs low-first source seeds, ordinary APIs retained. RoomCoords has complete32B actualstructure and source memcpy/memset; actual usedfirst16 optimized naturally. No padding/qualifiers/fake clobbers/check or flags changes. Baseline restored; no EQUAL claimed. Genuine new mechanism needed before further probes.
