@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415DB550",
+ "target": "sub_00000001415DB550",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_00000001415DB550::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001415DB550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d159649684d45658564f6dd278f094f9e00c766876dc6dd8872a9c59feaa0192",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 00:41:34",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb13",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:19:08",
+   "released": "2026-12-13 23:23:21",
+   "reason": "inline string at-exit destructor: right instructions, but MSVC adds a dead 5-byte restore block after the tail jump (63 vs 58); see NOTES.md",
+   "compiles": 4,
+   "distance": 1005,
+   "last_problem": "sub_00000001415DB550: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ]
+}
