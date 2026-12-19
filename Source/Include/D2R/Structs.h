@@ -583,6 +583,7 @@ struct Attached_0000000140A428C0;
 struct B;
 struct BackInserter_140C2AD30;
 struct Backend_1407E7C40;
+struct Base_000000014140A850;
 struct Base_140688160;
 struct Base_1407150E0;
 struct Base_14071AD10;
@@ -7340,6 +7341,7 @@ struct Owner_140F7EC30;
 struct Owner_140F7EDF0;
 struct Owner_140F80660;
 struct Owner_140F80DF0;
+struct Owner_140F82470;
 struct Owner_140F9B9C0;
 struct Owner_140FA7000;
 struct Owner_140FBCB10;
@@ -8810,6 +8812,7 @@ struct Source_140F07A50;
 struct Source_140F699F0;
 struct Source_140F69A60;
 struct Source_140F80DF0;
+struct Source_140F82470;
 struct Source_140FB5CD0;
 struct Source_140FCA2D0;
 struct Source_140FCEB30;
@@ -15827,6 +15830,11 @@ struct Backend_1407E7C40
     void* pA;                                        // +0x28  0x00000001407E7C40
     void* pB;                                        // +0x30  0x00000001407E7C40
     int nC;                                          // +0x38  0x00000001407E7C40
+};
+
+struct Base_000000014140A850
+{
+    const void* pVtbl;                               // +0x00  0x000000014140A850
 };
 
 struct Base_140688160
@@ -62725,6 +62733,14 @@ struct Owner_140F80DF0
     char aFourth[0x08];                              // +0x80  0x0000000140F80DF0
 };
 
+struct Owner_140F82470
+{
+    char _unk0x00[0x60];
+    Source_140F82470* pSource;                       // +0x60  0x0000000140F82470
+    void* pFirst;                                    // +0x68  0x0000000140F82470
+    char aSecond[8];                                 // +0x70  0x0000000140F82470
+};
+
 struct Owner_140F9B9C0
 {
     char _unk0x00[0x12C];
@@ -71864,6 +71880,20 @@ struct Source_140F80DF0
 {
     char _unk0x00[0x10];
     void* pData;                                     // +0x10  0x0000000140F80DF0
+};
+
+struct Source_140F82470
+{
+    char _unk0x00[0x10];
+    void* pData;                                     // +0x10  0x0000000140F82470
+    char _unk0x18[0x8];
+    CRITICAL_SECTION tLock;                          // +0x20  0x0000000140F82470
+    char _unk0x48[0x8];
+    int nPending;                                    // +0x50  0x0000000140F82470
+    char _unk0x54[0xC];
+    int nCountA;                                     // +0x60  0x0000000140F82470
+    char _unk0x64[0xC];
+    int nCountB;                                     // +0x70  0x0000000140F82470
 };
 
 struct Source_140FB5CD0

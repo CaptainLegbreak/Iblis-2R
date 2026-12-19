@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014140A850",
  "target": "sub_000000014140A850",
  "problems": [
@@ -19,5 +19,7 @@
  "contributor": "claude-cloud7",
  "chat": "2r-l7c7",
  "attempts": 10,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:12:45"
 }
