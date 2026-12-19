@@ -30,5 +30,16 @@
   "distance": 1002,
   "last_problem": "DATATBLS_LoadGambleTxt: ours is 1427 bytes, the original is 1380",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 06:08:43",
+  "released": "2026-12-19 06:24:09",
+  "reason": "New plain32Field/typed40callback1368norm/native1380. Input/returned destructionviews1365(1379RAW) stillF8/D8frame, not1Bnear. Actual noinline ctorvisibilitynotparity discarded; C++17/prvalueinert. Comparator264100 remains17B EQUAL, caller notexact.",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "DATATBLS_LoadGambleTxt: ours is 1379 bytes, the original is 1380",
+  "best": true
  }
 ]

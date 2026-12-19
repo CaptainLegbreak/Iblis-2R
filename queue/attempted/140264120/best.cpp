@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include "D2Assert.h"
 // Source: complete ItemTbls1669, modern32B schema/40B callable/24B rows from supported2FB1D0.
 using Size=unsigned long long;
@@ -6,19 +7,31 @@ struct AllocatorVTable {void* slots[4];void(*Free)(IAllocator_415AEB00*,void*);}
 struct IAllocator_415AEB00 {AllocatorVTable* vtable;};
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 struct Gamble {unsigned code,level;int id;};
-struct Rows {
- Gamble* data;Size size;long long capacity;
- __forceinline Rows():data(nullptr),size(0),capacity(0){}
- Rows(Rows&&); // 0x0000000140268570
- __forceinline ~Rows(){if(!(capacity&0x8000000000000000)){void* memory=data;auto a=sub_0000000140BB4BD0();a->vtable->Free(a,memory);data=nullptr;}}
+struct RowsStorage{Gamble*data;Size size;long long capacity;__forceinline RowsStorage(){data=nullptr;size=0;capacity=0;}};
+// Non-original separate destruction views over the identical actual24B vector
+// prefix. Internal parse storage snapshots before GetAllocator; returned value
+// destroys after obtaining it, as independently exact LoadSomeTxts23DC40.
+struct Rows:RowsStorage{
+ Rows(RowsStorage&&); // 0x0000000140268570
+ // iblis: differs source-storage base view, same real two-pointer move-constructor ABI and24B prefix; complete ordinary ctor audited, no body/clobber claim.
+ __forceinline Rows(Rows&&other):Rows(static_cast<RowsStorage&&>(other)){}
+ __forceinline ~Rows(){if(!(capacity&0x8000000000000000ULL)){auto a=sub_0000000140BB4BD0();a->vtable->Free(a,data);}}
 };
-struct Callback {union{void* storage[5];Size tag;};};
+__forceinline void FreeInput(RowsStorage&rows){if(!(rows.capacity&0x8000000000000000ULL)){void*memory=rows.data;auto a=sub_0000000140BB4BD0();a->vtable->Free(a,memory);rows.data=nullptr;}}
+
+// Actual direct value-return shape: local input owns its snapshot-first cleanup.
+struct RowsInput:RowsStorage{__forceinline ~RowsInput(){FreeInput(*this);}};
+struct Callback {
+ struct Functor {void*vtable;void*rows;Functor(){}};
+ union {Functor object;void*storage[5];};
+ // Actual active16B functor within40B callable, proven by supported93847 and exact loaders.
+ __forceinline Callback(void*v,void*r):object(){object.rows=r;object.vtable=v;}
+};
 extern void* g_0000000141728298[]; // 0x0000000141728298
 struct Field {
  const char* name;
- // non-original: packed adjacent type/length physical representation; lengths are zero in this schema.
- volatile Size kind;
- volatile Size offset;void* volatile link;
+ int type,length;
+ Size offset;void* link;
 };
 void sub_00000001402492B0(unsigned char,const char*,const char*,const char*,Field*,Size,Callback*); // 0x00000001402492B0
 // iblis: differs typed current32B schema/40B callable, physical seven-slot CompileTxt API unchanged.
@@ -33,12 +46,10 @@ extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
 // iblis: differs typed current item/gamble table fields, identical16B dataset slots.
 __forceinline DataTables* GetTables(unsigned char version){D2_ASSERT(version>=1&&version<=3);return g_aDataTables[version].table;}
 __forceinline Rows LoadRows(unsigned char version,Field* fields){
- Rows rows;{Callback callback;callback.tag=1;
- // non-original: fixed16B functor proven to fit the actual40B inline callback storage.
- void** f=callback.storage;f[1]=&rows;f[0]=g_0000000141728298;
+ RowsInput rows;{Callback callback(g_0000000141728298,&rows);
  sub_00000001402492B0(version,"gamble","gamble","gamble",fields,12,&callback);}
  // non-original: callback lifetime ends after CompileTxt, before moving the completed rows.
- return static_cast<Rows&&>(rows);
+ return Rows(static_cast<RowsStorage&&>(rows));
 }
 extern "C" void qsort(void*,Size,Size,int(*)(const void*,const void*));
 // 0x0000000140264100
@@ -50,7 +61,7 @@ int DATATBLS_CompareGambleTxtRecords(const void* a,const void* b){
 }
 // 0x0000000140264120
 void DATATBLS_LoadGambleTxt(unsigned char version){
- Field fields[]={{"code",9,0,nullptr},{"end",0,0,nullptr}};
+ Field fields[]={{"code",9,0,0,nullptr},{"end",0,0,0,nullptr}};
  DataTables* table=GetTables(version);
  Rows rows=LoadRows(version,fields);
  Size count=rows.size;
