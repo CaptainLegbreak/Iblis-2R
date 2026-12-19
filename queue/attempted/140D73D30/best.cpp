@@ -1,3 +1,4 @@
+// Ported by tools/clone_port.py from the verified 0x000000014126B540 (Message_14126B540::Clear): the same code once relocations are masked.
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
@@ -27,8 +28,8 @@ struct UnknownField
 
 struct UnknownFields
 {
-    UnknownField* pData;
-    unsigned long long nSize;
+    UnknownField* pData;        // 0x00
+    unsigned long long nSize;   // 0x08
 };
 
 struct UnknownFieldSet
@@ -43,37 +44,37 @@ struct UnknownFieldSet
         pFields->nSize = 0;
     }
 
-    void Clear()
+    void sub_0000000140D73D30()
     {
         if (pFields != 0)
             ClearFallback();
     }
 };
 
-struct SubMessage_140D73D30;
-void sub_0000000140748E70(SubMessage_140D73D30* pMessage);   // 0x0000000140748E70
+struct SubMessage_14119CD90;
+void sub_0000000140748E70(SubMessage_14119CD90* pMessage);   // 0x0000000140748E70
 
-struct Message_140D73D30
+struct Message_14126B540
 {
     void* pVtbl;
     UnknownFieldSet tUnknown;
     unsigned int aHasBits[1];
     int nCachedSize;
-    SubMessage_140D73D30* pSub;
-    long long nField20;
+    SubMessage_14119CD90* pSub;
+    long long nValue;
 
-    void Clear();
+    void sub_0000000140D73D30();
 };
 
 // 0x0000000140D73D30
-void Message_140D73D30::Clear()
+void Message_14126B540::sub_0000000140D73D30()
 {
     if (aHasBits[0] & 3)
     {
         if ((aHasBits[0] & 1) && pSub)
             sub_0000000140748E70(pSub);
-        nField20 = 0;
+        nValue = 0;
     }
     memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    tUnknown.sub_0000000140D73D30();
 }
