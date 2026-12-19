@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403FA7D0",
+ "target": "sub_00000001403FA7D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClassId, SUNIT_GetOwner, MISSILE_GetSkill, MISSILE_GetLevel, Context"
+ ],
+ "functions_verified": [
+  "0x00000001403FA7D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b0bf0f504ab46516a4ca7c801d5bf55a73ffe2b06037f6ad8ab56329143c6062",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 18:58:57",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
