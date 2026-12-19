@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 17:28:30",
+  "released": "2026-12-18 17:30:43",
+  "reason": "Full actualSlow source426/native428; commoncap restores6GPs, remaining capLEA3B/nativeMOV5B and owner/value/target allocator roles;4groundedprobes.",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "SKILLITEM_EventFunc19_Slow: ours is 426 bytes, the original is 428",
+  "best": true
+ }
+]
