@@ -22,8 +22,10 @@ struct Message_1411A2150
 };
 
 extern Message_1411A2150* g_0000000141DEB8C8;   // 0x0000000141DEB8C8
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 unsigned char* sub_000000014075AB50(int nField, Sub_1411A2150* pMessage, unsigned char* pTarget);   // 0x000000014075AB50
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 // 0x0000000140D71D80
 unsigned char* sub_0000000140D71D80(Message_1411A2150* pThis, unsigned char* pTarget)
