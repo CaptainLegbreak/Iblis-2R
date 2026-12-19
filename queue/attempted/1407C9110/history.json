@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:17:30",
+  "released": "2026-12-19 23:30:36",
+  "reason": "needs whole-program register knowledge of the peek helper (r8-r10 kept across calls); logic complete",
+  "compiles": 1,
+  "distance": 1016,
+  "last_problem": "Reader_1407C9110::SkipWhitespaceAndComments: ours is 364 bytes, the original is 348",
+  "best": true
+ }
+]
