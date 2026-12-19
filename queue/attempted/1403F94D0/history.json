@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 18:52:32",
+  "released": "2026-12-18 19:05:30",
+  "reason": "Full true source + FindGuided six probes; explicit branch returns and nullable PathTarget reduce raw786 to770/normalized749/native746, but multiple register-role swaps and CMOVE vs native CMOVNE; not3-byte operand hit. Full notes/source retained.",
+  "compiles": 6,
+  "distance": 1024,
+  "last_problem": "MISSMODE_SrvHit10_GuidedArrow_BoneSpirit: ours is 770 bytes, the original is 746",
+  "best": true
+ }
+]
