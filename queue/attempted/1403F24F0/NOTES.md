@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-18 18:32:27
+
+Actualanchoredsrvdo7 fullprimaryMissMode4501/005AE780 +supported458560. Runtimeceilf15A72F8 sourceproven by matched401AE0 andactualFramesLeft3BB1E0; no mathbodyinspection. Baseline667raw/653normalized/native661. Fullnested3BC0A0 Step getter666/652; actualpositive Target!=self return665/651; sourceexact Dead caseifbranches andconstFramesinert. Same-address realplaceholder mathsymbol alsoinert here. Matcherbest is raw-distance4, but afterlegitimate2x7B assertdrops it is651/native661 plusmanyregister operands, NOTa4byte exactnearhit. Native retainsownerRAX/typeEDX, targetR8/localRBP; ours savesownerR14/typeEAX,targetRDI. Fullfourformal hostility booltrue andpathCalculate final0,1 retained. No inventedcallee/clobbers/flags. Allsourcevariants known ordinary gameplay, notesratherthan broadgrammar.
