@@ -1,0 +1,4 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-18 18:07:42
+
+NEW positive primary ACT1Q2MonsterKilled a1q2.cpp506, constantsstate4/timer15/global13 andwhole rare currentflow corroborated. All directordinary ABI known; debug33F500 OPAQUE unchanged. Actual32masktable +64bitbyteindex from ordinaryQuestRecord.cpp27/FogBitManip.cpp132. Six boundedsource probes: initial372normalized wrongsetterreloc/phase; trueQuestSetwrapper inert; explicitbytepointeradvance371/native372; selectedfilterread inertremoved; compilerpublicationboundary afteractualcompletionstores fixes filter-read ordering butstill371. Sourceindexexpression372 stillwrongphase; retained371 boundary/pointervariant labelled. Native filterEDX/controlRCX/bitRDX/offsetRAX andlatemaskLEA RAX; oursfilterR8/controlRDX/bitRAX/offsetRCX/maskRDX. Prefix/operations faithful. No fakeuses/storage/formals/flags/settings/tools/imagechange. Allvariants+receipts retained privately; no broadgrammar.

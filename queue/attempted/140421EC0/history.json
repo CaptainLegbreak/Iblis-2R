@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 18:02:16",
+  "released": "2026-12-18 18:07:42",
+  "reason": "FullBloodRavenKilled371/native372; dynamicsetterfilter/control/indexGPR+tableLEAphase afterexactprefix.6bounded actualhelper/publication probes; nofakeuses.",
+  "compiles": 6,
+  "distance": 1013,
+  "last_problem": "ACT1Q2_Callback08_MonsterKilled: ours is 386 bytes, the original is 372",
+  "best": true
+ }
+]
