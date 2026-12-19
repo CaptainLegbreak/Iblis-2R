@@ -9,5 +9,16 @@
   "distance": 1227,
   "last_problem": "sub_0000000140378760: ours is 3 bytes, the original is 230",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:46:22",
+  "released": "2026-12-18 20:54:43",
+  "reason": "Full primary ordinary body234/native230; stock removal4 reporter setupLEAs retains raw near game-null JZ6B vsnative short2B, exact operational flow. All4 asserts retained; no workaround.",
+  "compiles": 1,
+  "distance": 1032,
+  "last_problem": "sub_0000000140378760: ours is 262 bytes, the original is 230",
+  "best": true
  }
 ]
