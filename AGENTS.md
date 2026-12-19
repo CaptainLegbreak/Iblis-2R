@@ -180,7 +180,10 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   virtual function with its slot's marker (`_purecall` for a pure slot); the compiler-made deleting destructor behind
   a virtual destructor's slot is compared like any body the compiler makes. The game's allocator is in
   `Source/Include/D2R/Allocator.h` (`IAllocator`, `DefaultAllocator`, `GetAllocator()`, the inlined sized delete):
-  include it rather than writing allocator stubs.
+  include it rather than writing allocator stubs. A function that is itself a compiler-made deleting destructor
+  (sets the vtable, destroys, frees when bit 0 of its flags is set) is marked `// 0x<VA> thunk vdtor:<Class>` on
+  a line of its own, in a unit with the class, its base and a constructor the compiler can emit the vtable from:
+  0x140B6A040 is the example (a class over a polymorphic base, with its own empty destructor).
 - Put `// 0x<16-digit VA>` on its own line directly above the function's definition.
 - Declare every callee and global yourself with a trailing marker, the address the original uses:
   `void FOG_DisplayHalt(int nCategory, const char* szMessage, const char* pReturnAddress, int nLine);   // 0x00000001407C0350`

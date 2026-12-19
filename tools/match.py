@@ -381,6 +381,11 @@ def run(va, src, img, log=True):
         if kind == 'vcall':
             prefix = '??_9' + spec + '@@'
             tsym = [s for s in funcs if s['name'].startswith(prefix)]
+        elif kind == 'vdtor':
+            # the scalar deleting destructor the compiler makes for a class with a virtual destructor
+            # (Class or A::B, or a mangled class name for a template: ?$_Ref_count_obj2@H@std)
+            prefix = '??_G' + (spec if spec.startswith('?') else '@'.join(reversed(spec.split('::')))) + '@@'
+            tsym = [s for s in funcs if s['name'].startswith(prefix)]
         else:
             def is_adjustor(name):
                 if '@@' not in name:

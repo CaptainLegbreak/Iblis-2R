@@ -318,6 +318,7 @@ ap.add_argument('--jobs', type=int, default=2)
 ap.add_argument('--only', choices=('alloc', 'types', 'stl', 'names', 'protos'))
 ap.add_argument('--start', default='', help='only units at or after this VA (resume)')
 ap.add_argument('--commit', action='store_true')
+ap.add_argument('--batch', type=int, default=50, help='commit after this many changed units')
 A = ap.parse_args()
 IMG = Image(settings()['image'])
 
@@ -337,7 +338,7 @@ if __name__ == '__main__':
                 batch.append((v, info))
             else:
                 print('  kept as is: %s %s: %s' % (v, st, info), flush=True)
-            if A.commit and len(batch) >= 200:
+            if A.commit and len(batch) >= A.batch:
                 b = list(batch)
                 commit_and_push(['queue/matched'], 'modernize: %d verified sources to the current standard' % len(b),
                                 lambda b=b: apply(b), tries=40)
