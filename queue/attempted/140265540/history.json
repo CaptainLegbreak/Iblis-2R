@@ -9,5 +9,16 @@
   "distance": 3691,
   "last_problem": "DATATBLS_LoadRunesTxt: ours is 3 bytes, the original is 2694",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 03:46:24",
+  "released": "2026-12-19 03:49:29",
+  "reason": "First full modern source2705normalized/2694;718vs6F8 frame,32B string result/key not reusing expired vector/callback slots. Full source/40Bcallback/actualschema in NOTES; no forced overlap or omitted allocator inputs.",
+  "compiles": 1,
+  "distance": 1018,
+  "last_problem": "DATATBLS_LoadRunesTxt: ours is 2712 bytes, the original is 2694",
+  "best": true
  }
 ]
