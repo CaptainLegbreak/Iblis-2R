@@ -24,6 +24,10 @@ ap = argparse.ArgumentParser()
 ap.add_argument('va', nargs='?')
 ap.add_argument('--accept-shared-changes', action='store_true', help='you reviewed the listed changes to shared files')
 ap.add_argument('--limit', type=int, help='verify at most this many submissions this run (oldest VA first), then commit')
+ap.add_argument('--newest', action='store_true', help='newest VA first (a second verifier works the other end of the queue '
+                'from one going oldest first, so the two do not collide)')
+ap.add_argument('--skip-headers', action='store_true', help='leave Structs.h and build/members.json as they are (regenerating them '
+                'reprobes every verified unit, slow on a machine without the probe cache); another verifier run regenerates them')
 ap.add_argument('--jobs', type=int, default=1, help='compile this many submissions at once')
 a = ap.parse_args()
 
@@ -71,6 +75,8 @@ if not todo:
     print('nothing submitted')
     sys.exit(0)
 
+if a.newest:
+    todo = todo[::-1]
 if a.limit:
     todo = todo[:a.limit]
 
@@ -183,7 +189,8 @@ def apply():
     # clashes with contributors' pushes on a busy queue
     if ok_any():
         # the tree the next candidates are checked against: members, then names and prototypes
-        subprocess.call([sys.executable, '-I', os.path.join(ROOT, 'tools', 'headers.py')])
+        if not a.skip_headers:
+            subprocess.call([sys.executable, '-I', os.path.join(ROOT, 'tools', 'headers.py')])
         import consistency
         consistency.build()
     json.dump(dict(verifier=s['name'], time=time.strftime('%Y-%m-%d %H:%M:%S'), files=guarded_hashes()),
