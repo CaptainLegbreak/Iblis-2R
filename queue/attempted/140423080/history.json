@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 22:01:22",
+  "released": "2026-12-18 22:11:34",
+  "reason": "Fullprimary762/native709: duplicated noIntro soundtail vsnative sharedtail and fullDrop7unused stacksetup retained, broaderNV/homephase. Three grounded body/return/getId probes, no exact.",
+  "compiles": 3,
+  "distance": 1112,
+  "last_problem": "OBJECTS_OperateFunction21_HoradrimMalus: ours is 821 bytes, the original is 709",
+  "best": true
+ }
+]
