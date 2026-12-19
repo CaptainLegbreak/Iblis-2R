@@ -687,6 +687,7 @@ struct Batch_140887A70;
 struct Batch_140EF7F90;
 struct Best_00000001401B8EC0;
 struct BigInt_1414D2AB0;
+struct BigInt_1414D2BE0;
 struct BigInt_1414D4DC0;
 struct Binding;
 struct BindingList_14092F600;
@@ -1952,6 +1953,7 @@ struct Control_140BBD210;
 struct Control_140CE8EF0;
 struct Control_14133F750;
 struct Controller;
+struct Converter_140F79F60;
 struct CookieInfo_140B83370;
 struct Cookie_140B83370;
 struct Cookie_140B85130;
@@ -5329,6 +5331,7 @@ struct Message_1413F5450;
 struct Message_1413F5900;
 struct Message_1413F64E0;
 struct Message_1413FEEA0;
+struct Message_141406840;
 struct Message_141407550;
 struct Message_14140A500;
 struct Message_14140B4F0;
@@ -7564,6 +7567,7 @@ struct Owner_1413BE550;
 struct Owner_1413C4F50;
 struct Owner_1413C5000;
 struct Owner_1413E3F80;
+struct Owner_141406840;
 struct Owner_141408A50;
 struct Owner_14141BF50;
 struct Owner_1414858B0;
@@ -8396,6 +8400,7 @@ struct Result_140A3DD30;
 struct Result_140B1A580;
 struct Result_140B86710;
 struct Result_140C6E640;
+struct Result_140F79F60;
 struct Result_141395600;
 struct Result_98DC50;
 struct Ret_140989600;
@@ -9720,6 +9725,7 @@ struct StringList_140AE8620;
 struct StringOutput_1413D2BF0;
 struct StringPair_141454CB0;
 struct StringRef_14113AE30;
+struct StringRep_14057B2E0;
 struct StringView_0000000140086090;
 struct StringView_0000000140C02510;
 struct StringView_14008DAA0;
@@ -16445,6 +16451,15 @@ struct BigInt_1414D2AB0
     int nUsed;                                       // +0x00  0x00000001414D2AB0
     char _unk0x04[0x4];
     int nSign;                                       // +0x08  0x00000001414D2AB0
+};
+
+struct BigInt_1414D2BE0
+{
+    int nDigits;                                     // +0x00  0x00000001414D2BE0
+    char _unk0x04[0x4];
+    int nSign;                                       // +0x08  0x00000001414D2BE0
+    char _unk0x0C[0x4];
+    unsigned int* pDigits;                           // +0x10  0x00000001414D2BE0
 };
 
 struct BigInt_1414D4DC0
@@ -26294,6 +26309,14 @@ struct Control_14133F750
 {
     char _unk0x00[0x8];
     char nStrong[0x4];                               // +0x08  0x000000014133F750: std::atomic<long> nStrong;
+};
+
+struct Converter_140F79F60
+{
+    char _unk0x00[0x8];
+    int aValues[2];                                  // +0x08  0x0000000140F79F60
+    char _unk0x10[0x4];
+    int nKind;                                       // +0x14  0x0000000140F79F60
 };
 
 struct CookieInfo_140B83370
@@ -47715,6 +47738,11 @@ struct Message_1413FEEA0
     const void* pVtbl;                               // +0x00  0x00000001413FEEA0
 };
 
+struct Message_141406840
+{
+    const void* pVtbl;                               // +0x00  0x0000000141406840
+};
+
 struct Message_141407550
 {
     const void* pVtbl;                               // +0x00  0x0000000141407550
@@ -64482,6 +64510,14 @@ struct Owner_1413E3F80
     Msg_1413E3F80* pChild;                           // +0x38  0x00000001413E3F80
 };
 
+struct Owner_141406840
+{
+    char _unk0x00[0x30];
+    unsigned int nHasBits;                           // +0x30  0x0000000141406840
+    char _unk0x34[0xC];
+    Message_141406840* pSub;                         // +0x40  0x0000000141406840
+};
+
 struct Owner_141408A50
 {
     char _unk0x00[0x8];
@@ -69805,6 +69841,12 @@ struct Result_140C6E640
 {
     unsigned int nHigh;                              // +0x00  0x0000000140C6E640
     unsigned int nLow;                               // +0x04  0x0000000140C6E640
+};
+
+struct Result_140F79F60
+{
+    unsigned long long a;                            // +0x00  0x0000000140F79F60
+    unsigned long long b;                            // +0x08  0x0000000140F79F60
 };
 
 struct Result_141395600
@@ -77769,6 +77811,15 @@ struct StringRef_14113AE30
 {
     const char* pData;                               // +0x00  0x000000014113AE30
     long long nLength;                               // +0x08  0x000000014113AE30
+};
+
+struct StringRep_14057B2E0
+{
+    volatile long nRefs;                             // +0x00  0x000000014057B2E0
+    char _unk0x04[0x4];
+    unsigned long long nLength;                      // +0x08  0x000000014057B2E0
+    unsigned long long nCapacity;                    // +0x10  0x000000014057B2E0
+    char aText[1];                                   // +0x18  0x000000014057B2E0
 };
 
 struct StringView_0000000140C02510
