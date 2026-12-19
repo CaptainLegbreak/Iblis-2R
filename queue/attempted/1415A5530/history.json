@@ -30,5 +30,15 @@
   "distance": 2,
   "last_problem": "data ??_C@_04HIGFGEHP@logf@: 2 byte(s) differ, first at +0x3: ours 66 00 / original 00 6c",
   "best": true
+ },
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 20:49:21",
+  "released": "2026-12-19 20:51:15",
+  "reason": "Ported from its shape twin 0x1415A55E8 (same instructions); result DIFF:",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "data ??_C@_04HIGFGEHP@logf@: 2 byte(s) differ, first at +0x3: ours 66 00 / original 00 6c"
  }
 ]
