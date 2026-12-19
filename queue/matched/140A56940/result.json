@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140A56940",
  "target": "SlotTable_140A56940::SetValues",
  "problems": [],
@@ -17,5 +17,7 @@
  "contributor": "claude",
  "chat": "2r-uct3",
  "attempts": 2,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:54:47"
 }

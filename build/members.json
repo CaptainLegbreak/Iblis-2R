@@ -7572,19 +7572,19 @@
 8,
 8,
 "size_t nSize;",
-"0x0000000140BBD210"
+"0x0000000140BBD150"
 ],
 "pNextFree": [
 16,
 8,
 "BlockHeader_140BBD210* pNextFree;",
-"0x0000000140BBD210"
+"0x0000000140BBD150"
 ],
 "pPrevFree": [
 24,
 8,
 "BlockHeader_140BBD210* pPrevFree;",
-"0x0000000140BBD210"
+"0x0000000140BBD150"
 ],
 "pPrevPhys": [
 0,
@@ -21983,6 +21983,14 @@
 "0x0000000140763F80"
 ]
 },
+"Change_140A56940": {
+"nSlot": [
+16,
+4,
+"unsigned int nSlot;",
+"0x0000000140A56940"
+]
+},
 "Channel_00000001401643F0": {
 "bActive": [
 0,
@@ -25984,19 +25992,19 @@
 36,
 108,
 "unsigned int aSlBitmap[27];",
-"0x0000000140BBD210"
+"0x0000000140BBD150"
 ],
 "nFlBitmap": [
 32,
 4,
 "unsigned int nFlBitmap;",
-"0x0000000140BBD210"
+"0x0000000140BBD150"
 ],
 "tBlockNull": [
 0,
 32,
 "BlockHeader_140BBD210 tBlockNull;",
-"0x0000000140BBD210"
+"0x0000000140BBD150"
 ]
 },
 "Control_14133F750": {
@@ -148345,6 +148353,26 @@
 4,
 "unsigned int nValue;",
 "0x00000001409EB040"
+]
+},
+"Value_140A56940": {
+"nFirst": [
+8,
+4,
+"unsigned int nFirst;",
+"0x0000000140A56940"
+],
+"nId": [
+0,
+8,
+"unsigned long long nId;",
+"0x0000000140A56940"
+],
+"nSecond": [
+12,
+4,
+"unsigned int nSecond;",
+"0x0000000140A56940"
 ]
 },
 "Value_140F48300": {

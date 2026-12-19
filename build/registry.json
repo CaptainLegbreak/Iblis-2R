@@ -990,6 +990,12 @@
 "source": "declarations in 20 unit(s)",
 "text": "extern const char g_00000001416EC0E8[];"
 },
+"0x00000001416FA0B0": {
+"name": "g_00000001416FA0B0",
+"proto": "unsigned short[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const uint16_t g_00000001416FA0B0[];"
+},
 "0x0000000141704320": {
 "name": "g_0000000141704320",
 "proto": "unsigned short[]",
@@ -22341,7 +22347,7 @@
 "0x0000000141D1CA40": {
 "name": "g_0000000141D1CA40",
 "proto": "void(*)(D2FileTimeStrc*)",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "extern D2GetSystemTimeFn g_0000000141D1CA40;"
 },
 "0x0000000141D1CA50": {
@@ -143990,6 +143996,12 @@
 "source": "definition in 0x0000000140A56750",
 "text": "void sub_0000000140A56750(Map_140A56750* pMap);"
 },
+"0x0000000140A56940": {
+"name": "SlotTable_140A56940::SetValues",
+"proto": "void(unsigned int,unsigned int,Value_140A56940 const*)",
+"source": "definition in 0x0000000140A56940",
+"text": "void SlotTable_140A56940::SetValues(unsigned int nFirst, unsigned int nCount, const Value_140A56940* pValues);"
+},
 "0x0000000140A57230": {
 "name": "CmdQueue_140A57230::Upload",
 "proto": "ID3D11Buffer_140A57230*(UploadBuffer_140A57230*,unsigned int,unsigned int,unsigned int)",
@@ -150217,6 +150229,12 @@
 "proto": "unsigned long long(void*,char*)",
 "source": "definition in 0x0000000140BBD110",
 "text": "unsigned long long sub_0000000140BBD110(void* pUnused, char* pMemory);"
+},
+"0x0000000140BBD150": {
+"name": "sub_0000000140BBD150",
+"proto": "void(Control_140BBD210*,BlockHeader_140BBD210*)",
+"source": "definition in 0x0000000140BBD150",
+"text": "void sub_0000000140BBD150(Control_140BBD210* pControl, BlockHeader_140BBD210* pBlock);"
 },
 "0x0000000140BBD210": {
 "name": "sub_0000000140BBD210",
@@ -199940,6 +199958,12 @@
 "source": "definition in 0x000000014137A0B0",
 "text": "void sub_000000014137A0B0(sub_000000014137A0B0_Object* pObject);"
 },
+"0x000000014137A280": {
+"name": "Entry_14137A280::Entry_14137A280",
+"proto": "(n00,n30,n34,n38,n68,)",
+"source": "definition in 0x000000014137A280",
+"text": "Entry_14137A280::Entry_14137A280() : n00(0), n30(0), n34(0), n38(0), n68(0), n6C(0);"
+},
 "0x000000014137AE80": {
 "name": "sub_000000014137AE80",
 "proto": "Object*(Object*,unsigned int)",
@@ -211660,9 +211684,9 @@
 },
 "0x00000001414341B0": {
 "name": "sub_00000001414341B0",
-"proto": "char(int)",
-"source": "declarations in 1 unit(s)",
-"text": "char sub_00000001414341B0(int nValue);"
+"proto": "signed char(int)",
+"source": "definition in 0x00000001414341B0",
+"text": "int8_t sub_00000001414341B0(UChar32 c);"
 },
 "0x0000000141434360": {
 "name": "sub_0000000141434360",

@@ -1680,6 +1680,7 @@ struct Cell_140304C30;
 struct CertArray_14143BA40;
 struct Chain_1402859A0;
 struct Chain_140763F80;
+struct Change_140A56940;
 struct Channel_00000001401643F0;
 struct Channel_14064DC60;
 struct Channel_140BABB90;
@@ -10655,6 +10656,7 @@ struct Value_140A3DD30;
 struct Value_140A4B7F0;
 struct Value_140A4D1B0;
 struct Value_140A4DBE0;
+struct Value_140A56940;
 struct Value_140C0A360;
 struct Value_140C17E10;
 struct Value_140C17F60;
@@ -16807,9 +16809,9 @@ struct BlockAllocator_140791D30
 struct BlockHeader_140BBD210
 {
     BlockHeader_140BBD210* pPrevPhys;                // +0x00  0x0000000140BBD430
-    size_t nSize;                                    // +0x08  0x0000000140BBD210
-    BlockHeader_140BBD210* pNextFree;                // +0x10  0x0000000140BBD210
-    BlockHeader_140BBD210* pPrevFree;                // +0x18  0x0000000140BBD210
+    size_t nSize;                                    // +0x08  0x0000000140BBD150
+    BlockHeader_140BBD210* pNextFree;                // +0x10  0x0000000140BBD150
+    BlockHeader_140BBD210* pPrevFree;                // +0x18  0x0000000140BBD150
 };
 
 struct BlockPool_140A3AA20
@@ -24458,6 +24460,12 @@ struct Chain_140763F80
     int nHead;                                       // +0x30  0x0000000140763F80
 };
 
+struct Change_140A56940
+{
+    char _unk0x00[0x10];
+    unsigned int nSlot;                              // +0x10  0x0000000140A56940
+};
+
 struct Channel_00000001401643F0
 {
     bool bActive;                                    // +0x00  0x00000001401643F0
@@ -26419,9 +26427,9 @@ struct Control_1403BB730
 
 struct Control_140BBD210
 {
-    BlockHeader_140BBD210 tBlockNull;                // +0x00  0x0000000140BBD210
-    unsigned int nFlBitmap;                          // +0x20  0x0000000140BBD210
-    unsigned int aSlBitmap[27];                      // +0x24  0x0000000140BBD210
+    BlockHeader_140BBD210 tBlockNull;                // +0x00  0x0000000140BBD150
+    unsigned int nFlBitmap;                          // +0x20  0x0000000140BBD150
+    unsigned int aSlBitmap[27];                      // +0x24  0x0000000140BBD150
 };
 
 struct Control_14133F750
@@ -83062,6 +83070,13 @@ struct Value_1409EB040
 {
     unsigned int nValue;                             // +0x00  0x00000001409EB040
     int nType;                                       // +0x04  0x00000001409EB040
+};
+
+struct Value_140A56940
+{
+    unsigned long long nId;                          // +0x00  0x0000000140A56940
+    unsigned int nFirst;                             // +0x08  0x0000000140A56940
+    unsigned int nSecond;                            // +0x0C  0x0000000140A56940
 };
 
 struct Vector3_140F6BF30
