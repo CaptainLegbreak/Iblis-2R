@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 16:33:52",
+  "released": "2026-12-19 16:40:38",
+  "reason": "Complete primary/current1022 line source. Both1036/frame108vs118,49 NV/locals/descriptor/loopgroups; real eventpointer parameter vslocalpayloadinert.2bounded, no claimed14Bhit.",
+  "compiles": 2,
+  "distance": 1028,
+  "last_problem": "SKILLDESC_CltDoMissileLine: ours is 1050 bytes, the original is 1022",
+  "best": true
+ }
+]
