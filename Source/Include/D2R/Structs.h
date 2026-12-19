@@ -757,6 +757,7 @@ struct Blocks_140B2DDA0;
 struct BlzIntHashNode;
 struct BlzIntHashTable;
 struct Body_1406B2570;
+struct Body_140784D90;
 struct Body_14093C530;
 struct Body_14093C730;
 struct Body_14093C8D0;
@@ -1826,12 +1827,14 @@ struct Config_1409A0670;
 struct Config_140AE23C0;
 struct Config_140C36E90;
 struct ConnCache;
+struct ConnCache_140B8F1A0;
 struct ConnectBundle;
 struct ConnectData;
 struct ConnectionNode_140822BE0;
 struct ConnectionSet_140822BE0;
 struct Connection_140822BE0;
 struct Connection_140B88000;
+struct Connection_140B8F1A0;
 struct ConstIterator_140518380;
 struct Container;
 struct Container_0000000140B2D210;
@@ -2680,6 +2683,8 @@ struct DynamicPath_1401093C0;
 struct DynamicPath_1402CAF80;
 struct EState_140BE2EA0;
 struct Easy;
+struct Easy_140B8F1A0;
+struct Edge_140784D90;
 struct Effect;
 struct EffectContext;
 struct Elem140576520;
@@ -3482,8 +3487,10 @@ struct Found_14131C5A0;
 struct Found_14131C650;
 struct FrameBuffer;
 struct Frame_1408C0370;
+struct FreeList_140784D90;
 struct FreeList_140EDF150;
 struct FreeList_140F47190;
+struct FreeNode_140784D90;
 struct FreeTable_1409F0970;
 struct FreeUnits_140335020;
 struct FullEntry_1405BB550;
@@ -3686,6 +3693,7 @@ struct Handler_14104F2C0;
 struct Handler_141340170;
 struct Handles_1409809B0;
 struct HashBucket_140B764E0;
+struct HashElement_140B8F1A0;
 struct HashElement_140B93D30;
 struct HashEntry_140B764E0;
 struct HashIterator;
@@ -3706,6 +3714,7 @@ struct Hash_14057E9E0;
 struct Hash_1405BBDA0;
 struct Hash_140A43CD0;
 struct Hash_140A5DE20;
+struct Hash_140B8F1A0;
 struct Hash_140B93D30;
 struct HashedString_0000000140542630;
 struct Hasher_140BB41A0;
@@ -4328,6 +4337,7 @@ struct Link_140D95FF0;
 struct Linked_0000000140D09AC0;
 struct Linked_14006CB50;
 struct List;
+struct ListElement_140B8F1A0;
 struct ListHead_1407C1440;
 struct ListNode;
 struct ListNode_0000000140B3DD80;
@@ -4387,6 +4397,7 @@ struct List_140A7A9B0;
 struct List_140AF0C90;
 struct List_140B45470;
 struct List_140B454E0;
+struct List_140B8F1A0;
 struct List_140B93760;
 struct List_140B937E0;
 struct List_140BEA710;
@@ -8473,6 +8484,7 @@ struct Shape_14101CF60;
 struct Shape_14102A400;
 struct Shape_1410E1440;
 struct Share;
+struct Share_140B8F1A0;
 struct SharedBase_1413403D0;
 struct SharedBlock;
 struct SharedBuffer_140953FE0;
@@ -8625,6 +8637,7 @@ struct SkillsTxt_1400BD550;
 struct Skills_1401D5920;
 struct Slot;
 struct Slot140C22830;
+struct SlotA_140784D90;
 struct SlotArray_000000014113C9B0;
 struct SlotArray_140C86B60;
 struct SlotArray_140C86C80;
@@ -8643,6 +8656,7 @@ struct SlotArray_140C8AE90;
 struct SlotArray_140C8B180;
 struct SlotArray_140C8B3F0;
 struct SlotArray_140C8B660;
+struct SlotB_140784D90;
 struct SlotFlag_0000000141E12221;
 struct SlotRule_1403E5120;
 struct SlotState_1403E5120;
@@ -12858,6 +12872,7 @@ typedef void (*Handler_14111D580)(void* pTarget, Value_14111D580* pValue);
 typedef struct Jump_1412EC4A0 Jump_1412EC4A0;
 typedef void (*LockFn_140B96CF0)(Curl_easy_140B96CF0* pData, int nType, int nAccess, void* pClient);
 typedef void (*LockFn_140B974B0)(Curl_easy_140B974B0* pData, int nType, int nAccess, void* pClient);
+typedef void (*LockFunc_140B8F1A0)(Easy_140B8F1A0* pData, int nType, int nAccess, void* pUser);
 typedef void* (*Manage_14082DFB0)(int nOp, Holder_14082DFB0* pHolder, void* pArg);
 typedef void (*Manager_1401AE050)(int nOp, Callable_1401AE050* pSource, Callable_1401AE050* pDest);
 typedef void* (*Manager_1401B5120)(int nOp, Any_1401B5120* pAny, TypeQuery_1401B5120* pQuery);
@@ -16903,6 +16918,13 @@ struct Body_1406B2570
 {
     char _unk0x00[0x5C8];
     unsigned char b5C8;                              // +0x5C8  0x00000001406B2570
+};
+
+struct Body_140784D90
+{
+    char _unk0x00[0x30];
+    int nHeadKey;                                    // +0x30  0x0000000140784D90
+    int nRecordCount;                                // +0x34  0x0000000140784D90
 };
 
 struct Body_14093C530
@@ -25314,6 +25336,18 @@ struct ConnCache
     unsigned long long nConnections;                 // +0x30  0x0000000140B8F4F0
 };
 
+struct Hash_140B8F1A0
+{
+    List_140B8F1A0* pTable;                          // +0x00  0x0000000140B8F1A0
+    char _unk0x08[0x18];
+    int nSlots;                                      // +0x20  0x0000000140B8F1A0
+};
+
+struct ConnCache_140B8F1A0
+{
+    Hash_140B8F1A0 tHash;                            // +0x00  0x0000000140B8F1A0
+};
+
 struct List_140B937E0
 {
     Link_140B937E0* pHead;                           // +0x00  0x0000000140B8F4F0
@@ -25389,6 +25423,25 @@ struct Connection_140B88000
     char aStateDC8[0xDF0 - 0xDC8];                   // +0xDC8  0x0000000140B76310
     char aStateDF0[0xE18 - 0xDF0];                   // +0xDF0  0x0000000140B76310
     Range_140B76310 tE18;                            // +0xE18  0x0000000140B76310
+};
+
+struct Connection_140B8F1A0
+{
+    char _unk0x00[0xA8];
+    const char* szHostName;                          // +0xA8  0x0000000140B8F1A0
+    char _unk0xB0[0x28];
+    const char* szConnToHostName;                    // +0xD8  0x0000000140B8F1A0
+    char _unk0xE0[0x50];
+    const char* szHttpProxyName;                     // +0x130  0x0000000140B8F1A0
+    char _unk0x138[0x20];
+    int nPort;                                       // +0x158  0x0000000140B8F1A0
+    int nRemotePort;                                 // +0x15C  0x0000000140B8F1A0
+    char _unk0x160[0x244];
+    bool bHttpProxy;                                 // +0x3A4  0x0000000140B8F1A0
+    char _unk0x3A5[0x2];
+    bool bTunnelProxy;                               // +0x3A7  0x0000000140B8F1A0
+    char _unk0x3A8[0x4];
+    bool bConnToHost;                                // +0x3AC  0x0000000140B8F1A0
 };
 
 struct ConstIterator_140518380
@@ -31806,6 +31859,19 @@ struct Easy
     ConnCache* pConnCache;                           // +0xCC0  0x0000000140B8F4F0
 };
 
+struct Easy_140B8F1A0
+{
+    char _unk0x00[0xE8];
+    Share_140B8F1A0* pShare;                         // +0xE8  0x0000000140B8F1A0
+};
+
+struct Edge_140784D90
+{
+    int nBody;                                       // +0x00  0x0000000140784D90
+    int nPrev;                                       // +0x04  0x0000000140784D90
+    int nNext;                                       // +0x08  0x0000000140784D90
+};
+
 struct Effect
 {
     int id;                                          // +0x00  0x00000001404834E0
@@ -35811,6 +35877,11 @@ struct Frame_1408C0370
     int bPending;                                    // +0x58  0x00000001408C0370
 };
 
+struct FreeList_140784D90
+{
+    FreeNode_140784D90* pHead;                       // +0x00  0x0000000140784D90
+};
+
 struct FreeList_140EDF150
 {
     char _unk0x00[0x4];
@@ -35821,6 +35892,11 @@ struct FreeList_140F47190
 {
     char _unk0x00[0x4];
     unsigned char aFree[32];                         // +0x04  0x0000000140F47190
+};
+
+struct FreeNode_140784D90
+{
+    FreeNode_140784D90* pNext;                       // +0x00  0x0000000140784D90
 };
 
 struct FreeUnits_140335020
@@ -36905,6 +36981,14 @@ struct Handles_1409809B0
 struct HashBucket_140B764E0
 {
     HashNode_140B764E0* pHead;                       // +0x00  0x0000000140B764E0
+};
+
+struct HashElement_140B8F1A0
+{
+    char _unk0x00[0x18];
+    void* pValue;                                    // +0x18  0x0000000140B8F1A0
+    unsigned long long nKeyLength;                   // +0x20  0x0000000140B8F1A0
+    char aKey[1];                                    // +0x28  0x0000000140B8F1A0
 };
 
 struct Link_140B937E0
@@ -40247,6 +40331,13 @@ struct List
     int selected;                                    // +0x148  0x000000014067E930
 };
 
+struct ListElement_140B8F1A0
+{
+    void* pPtr;                                      // +0x00  0x0000000140B8F1A0
+    char _unk0x08[0x8];
+    ListElement_140B8F1A0* pNext;                    // +0x10  0x0000000140B8F1A0
+};
+
 struct TSLink
 {
     char _unk0x00[0x8];
@@ -40647,6 +40738,11 @@ struct List_140B454E0
     char _unk0x20[0x50];
     Entry_140B454E0** ppEntries;                     // +0x70  0x0000000140B454E0
     unsigned int nCount;                             // +0x78  0x0000000140B454E0
+};
+
+struct List_140B8F1A0
+{
+    ListElement_140B8F1A0* pHead;                    // +0x00  0x0000000140B8F1A0
 };
 
 struct List_140B93760
@@ -65587,11 +65683,25 @@ struct Pool_1406B8900
 
 struct Pool_140763F80
 {
-    char _unk0x00[0x6B8];
+    char _unk0x00[0xC0];
+    FreeList_140784D90 aPointLists[3];               // +0xC0  0x0000000140784D90
+    char _unk0x120[0x508];
+    Body_140784D90* pBodies;                         // +0x628  0x0000000140784D90
+    char _unk0x630[0x88];
     Record_140763F80* pRecords;                      // +0x6B8  0x0000000140763F80
     int nUsed;                                       // +0x6C0  0x0000000140763F80
     char _unk0x6C4[0x8];
     int nFreeHead;                                   // +0x6CC  0x0000000140763F80
+    SlotA_140784D90* pSlotsA;                        // +0x6D0  0x0000000140784D90
+    int nUsedA;                                      // +0x6D8  0x0000000140784D90
+    char _unk0x6DC[0x8];
+    int nFreeA;                                      // +0x6E4  0x0000000140784D90
+    SlotB_140784D90* pSlotsB;                        // +0x6E8  0x0000000140784D90
+    int nUsedB;                                      // +0x6F0  0x0000000140784D90
+    char _unk0x6F4[0x8];
+    int nFreeB;                                      // +0x6FC  0x0000000140784D90
+    char _unk0x700[0x100];
+    int* pIndexMap;                                  // +0x800  0x0000000140784D90
 };
 
 struct Pool_140781930
@@ -67056,8 +67166,16 @@ struct Record_140763F80
 {
     char _unk0x00[0xC];
     int nNextFree;                                   // +0x0C  0x0000000140763F80
-    char _unk0x10[0xC];
-    Link_140763F80 aLinks[2];                        // +0x1C  0x0000000140763F80
+    char _unk0x10[0x4];
+    Edge_140784D90 aEdges[2];                        // +0x14  0x0000000140784D90
+    // overlapping member at 0x1C: Link_140763F80 aLinks[2]; (from 0x0000000140763F80)
+    char _unk0x2C[0x4];
+    void* pPoints;                                   // +0x30  0x0000000140784D90
+    int nPointCount;                                 // +0x38  0x0000000140784D90
+    int nSlot;                                       // +0x3C  0x0000000140784D90
+    char _unk0x40[0xC];
+    int nIndex;                                      // +0x4C  0x0000000140784D90
+    bool bOwned;                                     // +0x50  0x0000000140784D90
 };
 
 struct Record_140784FA0
@@ -70211,6 +70329,16 @@ struct Share
     void* pClient;                                   // +0x20  0x0000000140B8F4F0
 };
 
+struct Share_140B8F1A0
+{
+    char _unk0x00[0x4];
+    unsigned int nSpecifier;                         // +0x04  0x0000000140B8F1A0
+    char _unk0x08[0x8];
+    LockFunc_140B8F1A0 pfnLock;                      // +0x10  0x0000000140B8F1A0
+    char _unk0x18[0x8];
+    void* pClientData;                               // +0x20  0x0000000140B8F1A0
+};
+
 struct SharedBase_1413403D0
 {
     const void* pVtbl;                               // +0x00  0x00000001413403D0
@@ -70973,10 +71101,20 @@ struct Slot
     int nId;                                         // +0x00  0x000000014153EDF0
 };
 
+struct SlotA_140784D90
+{
+    int nNextFree;                                   // +0x00  0x0000000140784D90
+};
+
 struct SlotArray_000000014113C9B0
 {
     Slot_000000014113C9B0* pData;                    // +0x00  0x000000014113C9B0
     unsigned long long nCount;                       // +0x08  0x000000014113C9B0
+};
+
+struct SlotB_140784D90
+{
+    int nNextFree;                                   // +0x00  0x0000000140784D90
 };
 
 struct SlotFlag_0000000141E12221
