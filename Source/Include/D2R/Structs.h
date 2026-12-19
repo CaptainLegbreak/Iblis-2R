@@ -335,6 +335,7 @@ struct Array_0000000140843D80;
 struct Array_0000000140888CE0;
 struct Array_000000014088CAD0;
 struct Array_00000001408D6C90;
+struct Array_0000000140928E50;
 struct Array_0000000140979A90;
 struct Array_0000000140C0ACC0;
 struct Array_0000000140C50B90;
@@ -2474,6 +2475,7 @@ struct D2TxtRowVector;
 struct D2TypeNameStrc;
 struct D2UIPointStrc;
 struct D2UIRectStrc;
+struct D2UIWidgetStrc;
 struct D2UnitStrc;
 struct D2UnitStrc_1401CDD80;
 struct D2UnitStrc_14027D9A0;
@@ -2721,6 +2723,7 @@ struct Element_0000000140086CC0;
 struct Element_000000014009A570;
 struct Element_0000000140548120;
 struct Element_00000001408D6C90;
+struct Element_0000000140928E50;
 struct Element_0000000140B2D210;
 struct Element_0000000140C17D80;
 struct Element_0000000140C60330;
@@ -4576,6 +4579,7 @@ struct Mask2_1407FACA0;
 struct Mask2_1407FAF80;
 struct Mask3_1407FB030;
 struct Mat4_140B49830;
+struct Mat4_14100CFD0;
 struct Matrix3_140EFEFE0;
 struct Matrix4_14100CF10;
 struct Matrix_140528D70;
@@ -5397,7 +5401,9 @@ struct Message_14151EAC0;
 struct Message_141521840;
 struct Message_141521C10;
 struct Message_141521CB0;
+struct Message_141526260;
 struct Message_1415269F0;
+struct Message_141528270;
 struct Message_141528CA0;
 struct Message_14152C800;
 struct Message_17BEC0;
@@ -7590,6 +7596,8 @@ struct Owner_1415017A0;
 struct Owner_141511470;
 struct Owner_1415114F0;
 struct Owner_141511570;
+struct Owner_141526260;
+struct Owner_141528270;
 struct Owner_141528330;
 struct Owner_1415284B0;
 struct Owner_17BEC0;
@@ -10586,6 +10594,7 @@ struct UploadBuffer_140A57630;
 struct Upnp141383680;
 struct Utf16Reader140B0E890;
 struct Utf8Rule_141128550;
+struct Uuid_1415071E0;
 struct V3;
 struct VTable_000000014092F870;
 struct VTable_140FCB970;
@@ -10755,6 +10764,7 @@ struct Vec3_141057450;
 struct Vec4_140644A30;
 struct Vec4_140B49830;
 struct Vec4_140F14380;
+struct Vec4_14100CFD0;
 struct Vec4_14102A3E0;
 struct Vec4_1410449D0;
 struct Vec_140269BB0;
@@ -14259,6 +14269,12 @@ struct Array_00000001408D6C90
 {
     Element_00000001408D6C90* pData;                 // +0x00  0x00000001408D6C90
     unsigned long long nCount;                       // +0x08  0x00000001408D6C90
+};
+
+struct Array_0000000140928E50
+{
+    Element_0000000140928E50* pData;                 // +0x00  0x0000000140928E50
+    unsigned long long nSize;                        // +0x08  0x0000000140928E50
 };
 
 struct Array_0000000140979A90
@@ -30350,6 +30366,16 @@ struct D2UIRectStrc
     D2UIPointStrc tSize;                             // +0x08  0x0000000140667940
 };
 
+struct D2UIWidgetStrc
+{
+    char _unk0x00[0x30];
+    D2UIWidgetStrc* pParent;                         // +0x30  0x0000000140D4FC70
+    char _unk0x38[0x1A];
+    bool bFitToParent;                               // +0x52  0x0000000140D4FC70
+    char _unk0x53[0x1D];
+    D2UIRectStrc tRect;                              // +0x70  0x0000000140D4FC70
+};
+
 struct D2UnitStrc
 {
     int dwUnitType;                                  // +0x00  0x0000000140077BB0
@@ -41791,6 +41817,16 @@ struct Mask3_1407FB030
     int a[3];                                        // +0x00  0x00000001407FB030
 };
 
+struct Vec4_14100CFD0
+{
+    float f[4];                                      // +0x00  0x000000014100CFD0
+};
+
+struct Mat4_14100CFD0
+{
+    Vec4_14100CFD0 r[4];                             // +0x00  0x000000014100CFD0
+};
+
 struct Vector3_140EFEFE0
 {
     float x;                                         // +0x00  0x0000000140EFEFE0
@@ -48373,6 +48409,11 @@ struct Message_141521CB0
     SubMessage_141521CB0* pSub;                      // +0x38  0x0000000141521CB0
 };
 
+struct Message_141526260
+{
+    const void* pVtbl;                               // +0x00  0x0000000141526260
+};
+
 struct Message_1415269F0
 {
     char _unk0x00[0x8];
@@ -48383,6 +48424,11 @@ struct Message_1415269F0
     float fY;                                        // +0x3C  0x00000001415269F0
     float fZ;                                        // +0x40  0x00000001415269F0
     float fW;                                        // +0x44  0x00000001415269F0
+};
+
+struct Message_141528270
+{
+    const void* pVtbl;                               // +0x00  0x0000000141528270
 };
 
 struct Message_141528CA0
@@ -64713,6 +64759,22 @@ struct Owner_141511570
     unsigned int dwFlags;                            // +0x30  0x0000000141511570
     char _unk0x34[0x64];
     Object_141519A40* pObject;                       // +0x98  0x0000000141511570
+};
+
+struct Owner_141526260
+{
+    char _unk0x00[0x30];
+    unsigned int nHasBits;                           // +0x30  0x0000000141526260
+    char _unk0x34[0x4C];
+    Message_141526260* pSub;                         // +0x80  0x0000000141526260
+};
+
+struct Owner_141528270
+{
+    char _unk0x00[0x30];
+    unsigned int nHasBits;                           // +0x30  0x0000000141528270
+    char _unk0x34[0x5C];
+    Message_141528270* pSub;                         // +0x90  0x0000000141528270
 };
 
 struct Owner_141528330
@@ -82644,6 +82706,11 @@ struct Utf8Rule_141128550
 {
     unsigned int nLength;                            // +0x00  0x0000000141128550
     ByteRange_141128550 aRanges[4];                  // +0x04  0x0000000141128550
+};
+
+struct Uuid_1415071E0
+{
+    unsigned char aBytes[16];                        // +0x00  0x00000001415071E0
 };
 
 struct V3
