@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-19 23:36:24",
+  "released": "2026-12-19 23:52:36",
+  "reason": "store order matched; weight int copy, shared zero register and end-offset form still differ",
+  "compiles": 11,
+  "distance": null,
+  "last_problem": "data __real@3f800000 would sit at 0x12700c726, outside the image: the original's instruction there is not ours"
+ }
+]
