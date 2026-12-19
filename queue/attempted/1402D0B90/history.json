@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 17:21:29",
+  "released": "2026-12-18 17:23:25",
+  "reason": "True full MagicAffix source578norm/native594; source-known accessors preserve wrong item/loop roles and nullable getter phase;3bounded probes, no repeated Rare grammar.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "ITEMMODS_CanItemHaveMagicAffix: ours is 592 bytes, the original is 594",
+  "best": true
+ }
+]
