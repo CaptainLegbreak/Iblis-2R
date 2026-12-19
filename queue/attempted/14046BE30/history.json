@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 21:46:53",
+  "released": "2026-12-18 21:48:40",
+  "reason": "Full primary521/native532: preserves full6 CountAura args (native dropsR8/R9 setup) and8 iteratorargs; missing16B realorigin snapshot sourceclass unproved. Two bounded probes, moderntargetslots corrected2C/30.",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "SKILLS_SrvSt09_Fend: ours is 535 bytes, the original is 532",
+  "best": true
+ }
+]
