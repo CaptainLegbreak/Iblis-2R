@@ -168,18 +168,31 @@ struct Message_000000014075EB40
     unsigned char f_22;
     unsigned char f_23;
     unsigned char f_24;
+    bool has_18() const { return (has_bits & 1u) != 0; }
     void set_18(unsigned char v) { has_bits |= 1u; f_18 = v; }
+    bool has_19() const { return (has_bits & 2u) != 0; }
     void set_19(unsigned char v) { has_bits |= 2u; f_19 = v; }
+    bool has_1a() const { return (has_bits & 4u) != 0; }
     void set_1a(unsigned char v) { has_bits |= 4u; f_1a = v; }
+    bool has_1b() const { return (has_bits & 8u) != 0; }
     void set_1b(unsigned char v) { has_bits |= 8u; f_1b = v; }
+    bool has_1c() const { return (has_bits & 16u) != 0; }
     void set_1c(unsigned char v) { has_bits |= 16u; f_1c = v; }
+    bool has_1d() const { return (has_bits & 32u) != 0; }
     void set_1d(unsigned char v) { has_bits |= 32u; f_1d = v; }
+    bool has_1e() const { return (has_bits & 64u) != 0; }
     void set_1e(unsigned char v) { has_bits |= 64u; f_1e = v; }
+    bool has_1f() const { return (has_bits & 128u) != 0; }
     void set_1f(unsigned char v) { has_bits |= 128u; f_1f = v; }
+    bool has_20() const { return (has_bits & 256u) != 0; }
     void set_20(unsigned char v) { has_bits |= 256u; f_20 = v; }
+    bool has_21() const { return (has_bits & 512u) != 0; }
     void set_21(unsigned char v) { has_bits |= 512u; f_21 = v; }
+    bool has_22() const { return (has_bits & 1024u) != 0; }
     void set_22(unsigned char v) { has_bits |= 1024u; f_22 = v; }
+    bool has_23() const { return (has_bits & 2048u) != 0; }
     void set_23(unsigned char v) { has_bits |= 2048u; f_23 = v; }
+    bool has_24() const { return (has_bits & 4096u) != 0; }
     void set_24(unsigned char v) { has_bits |= 4096u; f_24 = v; }
     void MergeFrom(const Message_000000014075EB40& from);
 };
@@ -191,58 +204,58 @@ void Message_000000014075EB40::MergeFrom(const Message_000000014075EB40& from)
     GOOGLE_CHECK_NE(&from, this);
     if (from.has_bits & 0xffu)
     {
-        if (from.has_bits & 1u)
+        if (from.has_18())
         {
             set_18(from.f_18);
         }
-        if ((from.has_bits >> 1) & 1u)
+        if (from.has_19())
         {
             set_19(from.f_19);
         }
-        if ((from.has_bits >> 2) & 1u)
+        if (from.has_1a())
         {
             set_1a(from.f_1a);
         }
-        if ((from.has_bits >> 3) & 1u)
+        if (from.has_1b())
         {
             set_1b(from.f_1b);
         }
-        if ((from.has_bits >> 4) & 1u)
+        if (from.has_1c())
         {
             set_1c(from.f_1c);
         }
-        if ((from.has_bits >> 5) & 1u)
+        if (from.has_1d())
         {
             set_1d(from.f_1d);
         }
-        if ((from.has_bits >> 6) & 1u)
+        if (from.has_1e())
         {
             set_1e(from.f_1e);
         }
-        if ((from.has_bits >> 7) & 1u)
+        if (from.has_1f())
         {
             set_1f(from.f_1f);
         }
     }
     if (from.has_bits & 0xff00u)
     {
-        if ((from.has_bits >> 8) & 1u)
+        if (from.has_20())
         {
             set_20(from.f_20);
         }
-        if ((from.has_bits >> 9) & 1u)
+        if (from.has_21())
         {
             set_21(from.f_21);
         }
-        if ((from.has_bits >> 10) & 1u)
+        if (from.has_22())
         {
             set_22(from.f_22);
         }
-        if ((from.has_bits >> 11) & 1u)
+        if (from.has_23())
         {
             set_23(from.f_23);
         }
-        if ((from.has_bits >> 12) & 1u)
+        if (from.has_24())
         {
             set_24(from.f_24);
         }
