@@ -9,5 +9,16 @@
   "distance": 1108,
   "last_problem": "sub_0000000140E0A710: ours is 3 bytes, the original is 111",
   "best": true
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-19 22:53:43",
+  "released": "2026-12-19 22:56:26",
+  "reason": "10 bytes after the dropped-args fix: rsi/rdi swapped between the object and the info pointer. See NOTES.md",
+  "compiles": 8,
+  "distance": 1009,
+  "last_problem": "sub_0000000140E0A710: ours is 120 bytes, the original is 111",
+  "best": true
  }
 ]
