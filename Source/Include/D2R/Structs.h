@@ -1096,6 +1096,7 @@ struct Buffers_140F76C60;
 struct Buffers_140F84040;
 struct Buffers_141079900;
 struct Builder_00000001409F3560;
+struct Builder_00000001409F3750;
 struct Builder_00000001409F3970;
 struct Builder_1407E9B80;
 struct Builder_1409F3440;
@@ -3400,9 +3401,11 @@ struct FT_LibraryRec_1409E2C30;
 struct FT_Matrix_1409D9380;
 struct FT_ModuleRec_1409E2C30;
 struct FT_Module_Class_1409E2C30;
+struct FT_Outline_00000001409F3750;
 struct FT_SizeRec;
 struct FT_Size_Metrics;
 struct FT_StreamRec;
+struct FT_Vector_00000001409F3750;
 struct FT_Vector_1409D9380;
 struct FaceData_1409E2C30;
 struct Face_0000000140A04410;
@@ -4519,6 +4522,7 @@ struct Map_1413A2EA0;
 struct Map_1413A81D0;
 struct Map_1413A8500;
 struct Map_1414392D0;
+struct Map_1414DEE00;
 struct MappedView_141435960;
 struct Mask2_1407FACA0;
 struct Mask2_1407FAF80;
@@ -8201,6 +8205,7 @@ struct Registry_140EFB5A0;
 struct Registry_141361150;
 struct Registry_1413729A0;
 struct Registry_141372A10;
+struct Registry_1414DEE00;
 struct Registry_1414FB570;
 struct Registry_1414FB720;
 struct Registry_1414FB7B0;
@@ -20054,6 +20059,12 @@ struct Builder_00000001409F3560
     Outline_00000001409F3560* pOutline;              // +0x28  0x00000001409F3560
     char _unk0x30[0x2C];
     bool bLoad;                                      // +0x5C  0x00000001409F3560
+};
+
+struct Builder_00000001409F3750
+{
+    char _unk0x00[0x28];
+    FT_Outline_00000001409F3750* current;            // +0x28  0x00000001409F3750
 };
 
 struct Builder_00000001409F3970
@@ -35233,6 +35244,16 @@ struct FT_Module_Class_1409E2C30
     const char* pszModuleName;                       // +0x08  0x00000001409E2C30
 };
 
+struct FT_Outline_00000001409F3750
+{
+    FT_Short n_contours;                             // +0x00  0x00000001409F3750
+    FT_Short n_points;                               // +0x02  0x00000001409F3750
+    char _unk0x04[0x4];
+    FT_Vector_00000001409F3750* points;              // +0x08  0x00000001409F3750
+    char* tags;                                      // +0x10  0x00000001409F3750
+    FT_Short* contours;                              // +0x18  0x00000001409F3750
+};
+
 struct FT_Size_Metrics
 {
     FT_UShort x_ppem;                                // +0x00  0x00000001409D7DC0
@@ -35261,6 +35282,12 @@ struct FT_StreamRec
     char _unk0x28[0x10];
     unsigned char* cursor;                           // +0x38  0x00000001409ED600
     unsigned char* limit;                            // +0x40  0x00000001409ED600
+};
+
+struct FT_Vector_00000001409F3750
+{
+    FT_Pos x;                                        // +0x00  0x00000001409F3750
+    FT_Pos y;                                        // +0x04  0x00000001409F3750
 };
 
 struct FT_Vector_1409D9380
@@ -41334,6 +41361,11 @@ struct Map_1414392D0
     char _unk0x00[0x8];
     void* pFallback;                                 // +0x08  0x00000001414392D0
     Table_1414392D0* pTable;                         // +0x10  0x00000001414392D0
+};
+
+struct Map_1414DEE00
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001414DEE00
 };
 
 struct MappedView_141435960
@@ -68459,6 +68491,14 @@ struct Registry_141361150
     ILock_141361150* pLock;                          // +0x20  0x0000000141361150
     char _unk0x28[0x50];
     HashTable_141361150 tTable;                      // +0x78  0x0000000141361150
+};
+
+struct Registry_1414DEE00
+{
+    char _unk0x00[0x8];
+    CRITICAL_SECTION tLock;                          // +0x08  0x00000001414DEE00
+    unsigned long long nNextId;                      // +0x30  0x00000001414DEE00
+    Map_1414DEE00 tCallbacks;                        // +0x38  0x00000001414DEE00
 };
 
 struct Registry_1414FB570

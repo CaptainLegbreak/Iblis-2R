@@ -13347,6 +13347,14 @@
 "0x00000001409F3560"
 ]
 },
+"Builder_00000001409F3750": {
+"current": [
+40,
+8,
+"FT_Outline_00000001409F3750* current;",
+"0x00000001409F3750"
+]
+},
 "Builder_00000001409F3970": {
 "bLoad": [
 89,
@@ -44243,6 +44251,38 @@
 "0x00000001409E2C30"
 ]
 },
+"FT_Outline_00000001409F3750": {
+"contours": [
+24,
+8,
+"FT_Short* contours;",
+"0x00000001409F3750"
+],
+"n_contours": [
+0,
+2,
+"FT_Short n_contours;",
+"0x00000001409F3750"
+],
+"n_points": [
+2,
+2,
+"FT_Short n_points;",
+"0x00000001409F3750"
+],
+"points": [
+8,
+8,
+"FT_Vector_00000001409F3750* points;",
+"0x00000001409F3750"
+],
+"tags": [
+16,
+8,
+"char* tags;",
+"0x00000001409F3750"
+]
+},
 "FT_SizeRec": {
 "metrics": [
 24,
@@ -44331,6 +44371,20 @@
 4,
 "unsigned long size;",
 "0x0000000140A04410"
+]
+},
+"FT_Vector_00000001409F3750": {
+"x": [
+0,
+4,
+"FT_Pos x;",
+"0x00000001409F3750"
+],
+"y": [
+4,
+4,
+"FT_Pos y;",
+"0x00000001409F3750"
 ]
 },
 "FT_Vector_1409D9380": {
@@ -114897,6 +114951,26 @@
 24,
 "HashTable_141361150 tTable;",
 "0x0000000141361150"
+]
+},
+"Registry_1414DEE00": {
+"nNextId": [
+48,
+8,
+"unsigned long long nNextId;",
+"0x00000001414DEE00"
+],
+"tCallbacks": [
+56,
+8,
+"Map_1414DEE00 tCallbacks;",
+"0x00000001414DEE00"
+],
+"tLock": [
+8,
+40,
+"CRITICAL_SECTION tLock;",
+"0x00000001414DEE00"
 ]
 },
 "Registry_1414FB570": {
