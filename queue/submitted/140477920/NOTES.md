@@ -1,0 +1,1 @@
+Full primary SkillMonst1030, anchoredStart50; unchanged known ordinary validation/combat helper roles. Actual modern Damage180 class from exactCold12 and ourfreshStart2, correct constructors/RAII. No new unknown/protected deps or settings/check changes.
