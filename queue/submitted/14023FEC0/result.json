@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014023FEC0",
+ "target": "sub_000000014023FEC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2TxtRowVector::D2TxtRowVector, D2TxtRowCallback::Functor::Functor, D2TxtRowCallback::D2TxtRowCallback, DATATBLS_GetDataTables"
+ ],
+ "functions_verified": [
+  "0x000000014023FEC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xfb4",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3be34c1f98b3b064199e72f1ec11fb18fae35eea809f4e69e901be09bda025c5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 05:07:43",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
