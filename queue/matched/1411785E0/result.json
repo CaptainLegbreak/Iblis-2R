@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001411785E0",
  "target": "Message_00000001411785E0::MergeFrom",
  "problems": [
@@ -41,5 +41,7 @@
    "distance": 1002,
    "last_problem": "Message_00000001411785E0::MergeFrom: ours is 357 bytes, the original is 359"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:39:24"
 }
