@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140400880",
+ "target": "sub_0000000140400880",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClassId, SkillId, Level, Owner, TwisterStun"
+ ],
+ "functions_verified": [
+  "0x0000000140400880"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "26bbe5bf1573d35f75f9036e0d104ab6298499535acf5d671f5501237318a133",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-18 20:11:44",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 04:56:39",
+   "released": "2026-12-17 05:01:15",
+   "reason": "292/293B after real negative-null GetLevel branch; targetR14/skillRBP versus targetRBP/skillR14, bounded three source probes.",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_0000000140400880: ours is 292 bytes, the original is 293",
+   "best": true
+  }
+ ]
+}
