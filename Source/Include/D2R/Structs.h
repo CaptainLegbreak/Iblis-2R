@@ -16275,7 +16275,7 @@ struct Base_141411CB0
 
 struct Base_141417930
 {
-    const void* pVtbl;                               // +0x00  0x0000000141417930
+    const void* pVtbl;                               // +0x00  0x00000001413D0590
 };
 
 struct Base_14141AB60
