@@ -198,16 +198,7 @@ struct ProtoString_Typed
         if hb > cur:
             lines.append('    unsigned char pad_%x[%d];' % (cur, hb - cur))
             cur = hb
-        maxbit = max(f['bit'] for f in fields)
-        lines.append('    union')
-        lines.append('    {')
-        lines.append('        unsigned int has_bits;')
-        lines.append('        struct')
-        lines.append('        {')
-        for bit in range(maxbit + 1):
-            lines.append('            unsigned int b%d : 1;' % bit)
-        lines.append('        } bits;')
-        lines.append('    };')
+        lines.append('    unsigned int has_bits;')
         cur += 4
         for f in sorted(fields, key=lambda x: x['off']):
             if f['off'] < cur:
@@ -218,6 +209,8 @@ struct ProtoString_Typed
             ty = TYPES[f['kind']]
             lines.append('    %s f_%x;' % (ty, f['off']))
             cur += {'u8': 1, 'u16': 2, 'u32': 4, 'u64': 8, 'f32': 4, 'f64': 8}[f['kind']]
+        for f in fields:
+            lines.append('    bool has_%x() const { return (has_bits & %du) != 0; }' % (f['off'], f['mask']))
         for f in sorted(fields, key=lambda x: x['off']):
             ty = TYPES[f['kind']]
             lines.append('    void set_%x(%s v) { has_bits |= %du; f_%x = v; }' % (f['off'], ty, f['mask'], f['off']))
@@ -233,9 +226,7 @@ struct ProtoString_Typed
         lines.append('    if (from.has_bits & 0xffu)')
         lines.append('    {')
         for f in fields:
-            bit = f['bit']
-            cond = 'from.has_bits & 1u' if bit == 0 else 'from.bits.b%d' % bit
-            lines.append('        if (%s)' % cond)
+            lines.append('        if (from.has_%x())' % f['off'])
             lines.append('        {')
             lines.append('            set_%x(from.f_%x);' % (f['off'], f['off']))
             lines.append('        }')
