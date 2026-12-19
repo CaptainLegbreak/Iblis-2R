@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 14:31:38",
+  "released": "2026-12-19 14:35:47",
+  "reason": "Fullprimary GroundRemovalTime417norm/native416 butnotisolated1B: canonicalbyteQuestTESTALvsEAX +frame snapshot acrossstatquery. Actualframe helper ternary457,if/zerojoin421;4boundedbodies,firstfaithful417restored. No fakeclobbers/padding/checkchanges.",
+  "compiles": 4,
+  "distance": 1008,
+  "last_problem": "sub_00000001403305A0: ours is 428 bytes, the original is 416",
+  "best": true
+ }
+]
