@@ -32,6 +32,7 @@ struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern const char g_000000014174E958[];   // 0x000000014174E958
 void sub_0000000140713320();   // 0x0000000140713320
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 // A protobuf message with a string and an int field.
 struct Msg_000000014118A5D0
