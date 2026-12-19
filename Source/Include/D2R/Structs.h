@@ -1048,6 +1048,7 @@ struct Buffer_140C5D980;
 struct Buffer_140C71C50;
 struct Buffer_140C77C70;
 struct Buffer_140C9FAF0;
+struct Buffer_140CA6880;
 struct Buffer_140D334E0;
 struct Buffer_140EE37D0;
 struct Buffer_140F0A5F0;
@@ -3678,6 +3679,7 @@ struct Handle_14099E1F0;
 struct Handle_1409B2840;
 struct Handle_140B46930;
 struct Handle_140BBE9E0;
+struct Handle_140CA6880;
 struct Handle_140CA7240;
 struct Handle_140D56D90;
 struct Handle_140D5C8A0;
@@ -19823,6 +19825,12 @@ struct Buffer_140C9FAF0
     void* pData;                                     // +0x10  0x0000000140C9FAF0
     char _unk0x18[0x8];
     long long nCapacity;                             // +0x20  0x0000000140C9FAF0
+};
+
+struct Buffer_140CA6880
+{
+    void* pData;                                     // +0x00  0x0000000140CA6880
+    unsigned long long nSize;                        // +0x08  0x0000000140CA6880
 };
 
 struct Buffer_140D334E0
@@ -37037,6 +37045,11 @@ struct Handle_140BBE9E0
     int nId;                                         // +0x10  0x0000000140BBE9E0
 };
 
+struct Handle_140CA6880
+{
+    void* p0;                                        // +0x00  0x0000000140CA6880
+};
+
 struct Handle_140D56D90
 {
     bool bValid;                                     // +0x00  0x0000000140D56D90
@@ -49261,7 +49274,7 @@ struct Network_140822D10
 
 struct Node
 {
-    Node*next;                                       // +0x00  0x0000000141101790
+    Node* next;                                      // +0x00  0x000000014019B2F0
 };
 
 struct Node140A16E50

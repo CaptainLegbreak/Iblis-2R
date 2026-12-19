@@ -5430,6 +5430,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern const char g_0000000141759EC0[];"
 },
+"0x0000000141759F80": {
+"name": "g_0000000141759F80",
+"proto": "char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const char g_0000000141759F80[];"
+},
 "0x0000000141759FD0": {
 "name": "g_0000000141759FD0",
 "proto": "char[]",
@@ -19371,19 +19377,19 @@
 "0x00000001419EB808": {
 "name": "g_00000001419EB808",
 "proto": "unsigned long long",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern unsigned long long g_00000001419EB808;"
 },
 "0x00000001419EB810": {
 "name": "g_00000001419EB810",
 "proto": "Node**",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern Node** g_00000001419EB810;"
 },
 "0x00000001419EB818": {
 "name": "g_00000001419EB818",
 "proto": "unsigned long long",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern unsigned long long g_00000001419EB818;"
 },
 "0x00000001419EB828": {
@@ -90632,6 +90638,12 @@
 "source": "definition in 0x0000000140198FA0",
 "text": "int sub_0000000140198FA0();"
 },
+"0x000000014019B2F0": {
+"name": "sub_000000014019B2F0",
+"proto": "void()",
+"source": "definition in 0x000000014019B2F0",
+"text": "void sub_000000014019B2F0();"
+},
 "0x000000014019B5B0": {
 "name": "sub_000000014019B5B0",
 "proto": "void(Array*,unsigned long long)",
@@ -132585,10 +132597,10 @@
 "text": "unsigned long long sub_0000000140855E50();"
 },
 "0x0000000140855F20": {
-"name": "~Object_140855FF0",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "sub_0000000140855F20",
+"proto": "void(Object_0000000140855F20*)",
+"source": "definition in 0x0000000140855F20",
+"text": "void sub_0000000140855F20(Object_0000000140855F20* pThis);"
 },
 "0x0000000140855FE0": {
 "name": "sub_0000000140855FE0",
@@ -156351,10 +156363,10 @@
 "text": "Setting_00000001400A4060* sub_0000000140CA6760();"
 },
 "0x0000000140CA6880": {
-"name": "sub_0000000140CA6880",
-"proto": "void(void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000140CA6880(void* pMember);"
+"name": "Owner_140CA6880::Shutdown",
+"proto": "void()",
+"source": "definition in 0x0000000140CA6880",
+"text": "void Owner_140CA6880::Shutdown();"
 },
 "0x0000000140CA6C30": {
 "name": "sub_0000000140CA6C30",
