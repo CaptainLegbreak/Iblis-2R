@@ -8,6 +8,7 @@ struct Array_00000001400AD110
 };
 
 void sub_00000001400AD4E0(Array_00000001400AD110* pArray, unsigned long long nCapacity);   // 0x00000001400AD4E0
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 // Appends a value, growing by one slot when full; a value that lives inside the array itself is re-read from its
 // new place after the grow.
