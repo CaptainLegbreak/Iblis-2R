@@ -188,6 +188,10 @@ class Obj:
             else:
                 name, value, sec, typ, cls, naux = struct.unpack_from('<8sIiHBB', d, o)
             self.symbols[i] = dict(idx=i, name=self._name(name), value=value, sec=sec, type=typ, cls=cls)
+            if cls == 105 and naux:
+                # a weak external (the vtable's ??_E vector deleting destructor): its aux record names the symbol
+                # the linker takes when nothing else defines it (the ??_G scalar one)
+                self.symbols[i]['weak_default'] = struct.unpack_from('<I', d, o + symsz)[0]
             i += 1 + naux
 
     def _name(self, raw):

@@ -10,6 +10,7 @@ For every verified unit (queue/matched/<VA>/candidate.cpp):
          _ReadWriteBarrier, __debugbreak, ...) become `#include <intrin.h>`.
   names  callees and globals the verified tree has since named take that name (consistency.check's "is NAME in the
          verified tree; declare it under that name").
+  alloc  the default allocator as the classes in Source/Include/D2R/Allocator.h, not a unit's own stubs
   types  structs renamed to the name their type cluster takes (build/type_unify.json, tools/typeunify.py)
   protos declarations whose prototype the tree has since settled take the tree's declaration (from build/registry.json,
          with a forward declaration of each struct it names that the unit lacks).
@@ -167,6 +168,96 @@ def types(text):
     return text, did
 
 
+ALLOC_SLOTS = ['~', 'Allocate', 'Reallocate', 'Slot3', 'Free', 'GetSize']
+
+
+def _block(text, start):
+    """The end of the brace block that opens at or after start (index after its closing brace and any ';')."""
+    i = text.index('{', start)
+    depth = 0
+    for j in range(i, len(text)):
+        depth += text[j] == '{'
+        depth -= text[j] == '}'
+        if not depth:
+            j += 1
+            while j < len(text) and text[j] in ' \t;':
+                j += 1
+            return j
+    raise ValueError
+
+
+def alloc(text):
+    """The default allocator as Blizzard's classes (Source/Include/D2R/Allocator.h) instead of a unit's own stubs:
+    IAllocator's numbered slots take their names, and the hand-written vtable store becomes placement new."""
+    if 'D2R/Allocator.h' in text or not re.search(r'=\s*g_0000000141788AB8\s*;', text) \
+            or '0x0000000141F2E780' not in text:
+        return text, []
+    text, pre = stl(text)     # a unit's own placement new would collide with <new>
+    m = re.search(r'^.*\b(\w+)\s*\*\s*g_0000000141F2E780\s*;.*$', text, re.M)
+    d = re.search(r'^.*\b(\w+)\s+g_0000000141F2E6B8\s*;.*$', text, re.M)
+    if not m or not d:
+        return text, []
+    itype, dtype = m.group(1), d.group(1)
+    # the unit's interface: slot names in declaration order
+    si = re.search(r'^(?:struct|class)\s+' + re.escape(itype) + r'\b[^;{]*\{', text, re.M)
+    if not si:
+        return text, []
+    end = _block(text, si.start())
+    body = text[si.start():end]
+    slots = re.findall(r'virtual\s+[^;(]*?(~?\w+)\s*\(', body)
+    if len(slots) > 6 or any(n.startswith('~') for n in slots):
+        return text, []
+    ren = {n: ALLOC_SLOTS[i] for i, n in enumerate(slots) if i and n != ALLOC_SLOTS[i]}
+    if slots and re.search(r'(->|\.)\s*' + re.escape(slots[0]) + r'\s*\(', text):
+        return text, []     # a call through slot 0 is the virtual destructor: leave it to a person
+    cut = [(si.start(), end)]
+    sd = re.search(r'^(?:struct|class)\s+' + re.escape(dtype) + r'\b[^;{]*\{', text, re.M)
+    if sd:
+        cut.append((sd.start(), _block(text, sd.start())))
+    # the install helper: the inline function whose body stores the vtable
+    st = re.search(r'=\s*g_0000000141788AB8\s*;', text)
+    helper = None
+    for f in re.finditer(r'^(?:static\s+)?(?:__forceinline|inline)\s+[\w:]+\s*\*\s*(\w+)\s*\(\s*(?:void)?\s*\)\s*\{',
+                         text, re.M):
+        e = _block(text, f.start())
+        if f.start() < st.start() < e:
+            helper = f.group(1)
+            # its comment lines just above go with it
+            b = f.start()
+            while True:
+                prev = text.rfind('\n', 0, b - 1)
+                line = text[prev + 1:b].strip()
+                if line.startswith('//'):
+                    b = prev + 1
+                else:
+                    break
+            cut.append((b, e))
+    if not helper:
+        return text, []
+    for g in ('g_0000000141788AB8', 'g_0000000141F2E6B8', 'g_0000000141F2E780'):
+        for x in re.finditer(r'^.*\b' + g + r'\b[^\n]*;\s*//\s*0x[0-9A-Fa-f]{16}[^\n]*\n', text, re.M):
+            cut.append((x.start(), x.end()))
+    out, last = [], 0
+    for a, b in sorted(cut):
+        if a < last:
+            continue
+        out.append(text[last:a])
+        last = b
+    out.append(text[last:])
+    t = ''.join(out)
+    if re.search(r'\bg_0000000141(788AB8|F2E6B8|F2E780)\b', t):
+        return text, []     # used outside the install helper: leave it
+    t = re.sub(r'\b' + re.escape(helper) + r'\s*\(\s*\)', 'GetAllocator()', t)
+    for old, new in ren.items():
+        t = re.sub(r'(->|\.)(\s*)' + re.escape(old) + r'(\s*\()', r'\1\2' + new + r'\3', t)
+    if itype != 'IAllocator':
+        t = re.sub(r'\b' + re.escape(itype) + r'\b', 'IAllocator', t)
+    if dtype != 'DefaultAllocator':
+        t = re.sub(r'\b' + re.escape(dtype) + r'\b', 'DefaultAllocator', t)
+    t = re.sub(r'\n{3,}', '\n\n', '#include "D2R/Allocator.h"\n' + t.lstrip('\n'))
+    return t, pre + ['allocator classes (D2R/Allocator.h)']
+
+
 def work(v):
     src = os.path.join(Q, 'matched', v, 'candidate.cpp')
     try:
@@ -177,8 +268,11 @@ def work(v):
     os.makedirs(d, exist_ok=True)
     path = os.path.join(d, 'candidate.cpp')
     text, did = text0, []
+    if A.only in (None, 'alloc'):
+        text, did = alloc(text)
     if A.only in (None, 'types'):
-        text, did = types(text)
+        text, d_ = types(text)
+        did += d_
     if A.only in (None, 'stl'):
         text, d0 = stl(text)
         did += d0
@@ -221,7 +315,7 @@ def apply(results):
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('--limit', type=int, default=0)
 ap.add_argument('--jobs', type=int, default=2)
-ap.add_argument('--only', choices=('types', 'stl', 'names', 'protos'))
+ap.add_argument('--only', choices=('alloc', 'types', 'stl', 'names', 'protos'))
 ap.add_argument('--start', default='', help='only units at or after this VA (resume)')
 ap.add_argument('--commit', action='store_true')
 A = ap.parse_args()

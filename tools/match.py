@@ -171,6 +171,10 @@ class Comparer:
                 raise Mismatch('%s: import %s, but the original uses %s' % (where, want, got or hex(S)))
             return
         mark = self.marker_for(sym)
+        if not self.obj.defined(sym) and mark is None and sym.get('weak_default') in self.obj.symbols:
+            # a weak external with no marker resolves, as at link time, to its default: the compiler-made scalar
+            # deleting destructor behind a vtable's ??_E slot, compared like any body the compiler makes
+            return self.reference(self.obj.symbols[sym['weak_default']], S, addend, where)
         if not self.obj.defined(sym):
             if mark is None:
                 raise Mismatch('%s: %s has no address marker; the original uses %#x. Declare it with a trailing '

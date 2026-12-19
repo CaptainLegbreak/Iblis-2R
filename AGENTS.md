@@ -175,6 +175,12 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   `build/type_unify.json` (`tools/typeunify.py`) lists the names proved to be one type, from verified prototypes and
   agreeing member offsets, and the name each such type takes: use that name, not a new `<Noun>_<VA>`. The consistency
   check treats a cluster's names as the same type.
+- Classes with virtual functions: write them as C++ classes, not as a `pVtbl` member stored from a `g_` array.
+  The judge follows the compiler's vtable (`??_7Class@@6B@`) to the image's and compares every slot, so declare each
+  virtual function with its slot's marker (`_purecall` for a pure slot); the compiler-made deleting destructor behind
+  a virtual destructor's slot is compared like any body the compiler makes. The game's allocator is in
+  `Source/Include/D2R/Allocator.h` (`IAllocator`, `DefaultAllocator`, `GetAllocator()`, the inlined sized delete):
+  include it rather than writing allocator stubs.
 - Put `// 0x<16-digit VA>` on its own line directly above the function's definition.
 - Declare every callee and global yourself with a trailing marker, the address the original uses:
   `void FOG_DisplayHalt(int nCategory, const char* szMessage, const char* pReturnAddress, int nLine);   // 0x00000001407C0350`
