@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403FE100",
+ "target": "MISSMODE_SrvHit45_LightningTrailingJavelin",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClassId, SkillId, Level, Owner, X, Y"
+ ],
+ "functions_verified": [
+  "0x00000001403FE100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "33d31b942ba52464035bbe5a920687831d8b118e112a436338ba148e6fe97958",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-18 19:28:04",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
