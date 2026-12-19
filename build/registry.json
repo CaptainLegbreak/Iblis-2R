@@ -111476,6 +111476,12 @@
 "source": "definition in 0x00000001405C02D0",
 "text": "void sub_00000001405C02D0(Element_1405C02D0* pFirst, Element_1405C02D0* pLast);"
 },
+"0x00000001405C0A00": {
+"name": "sub_00000001405C0A00",
+"proto": "Record_1405C0A00*(Record_1405C0A00 const*,Record_1405C0A00 const*,Record_1405C0A00*)",
+"source": "definition in 0x00000001405C0A00",
+"text": "Record_1405C0A00* sub_00000001405C0A00(const Record_1405C0A00* pFirst, const Record_1405C0A00* pLast, Record_1405C0A00* pDest);"
+},
 "0x00000001405C0DB0": {
 "name": "sub_00000001405C0DB0",
 "proto": "Callable*(Callable const*,Callable*)",
@@ -129416,6 +129422,12 @@
 "source": "definition in 0x00000001407D9910",
 "text": "long long sub_00000001407D9910(Reader_1407D9910* pReader,long long nOffset,long long nBytes);"
 },
+"0x00000001407D9AE0": {
+"name": "sub_00000001407D9AE0",
+"proto": "int(IReader_00000001407D9AE0*,long long,long long,long long*)",
+"source": "definition in 0x00000001407D9AE0",
+"text": "int sub_00000001407D9AE0(IReader_00000001407D9AE0* pReader, long long nOffset, long long nSize, long long* pValue);"
+},
 "0x00000001407DBA90": {
 "name": "sub_00000001407DBA90",
 "proto": "D2Object1407DBA90Strc*(D2Object1407DBA90Strc*)",
@@ -136165,6 +136177,12 @@
 "proto": "bool(Slots_14092A230 const*)",
 "source": "definition in 0x000000014092A230",
 "text": "bool sub_000000014092A230(const Slots_14092A230* pThis);"
+},
+"0x000000014092A410": {
+"name": "Object_14092A410::sub_000000014092A410",
+"proto": "bool() const",
+"source": "definition in 0x000000014092A410",
+"text": "bool Object_14092A410::sub_000000014092A410() const;"
 },
 "0x000000014092A620": {
 "name": "sub_000000014092A620",
@@ -151111,6 +151129,12 @@
 "proto": "int(ImageContext_140BEF550*)",
 "source": "definition in 0x0000000140BEF550",
 "text": "int sub_0000000140BEF550(ImageContext_140BEF550* s);"
+},
+"0x0000000140BEFC90": {
+"name": "sub_0000000140BEFC90",
+"proto": "void(JpegDecoder_140BEFC90*)",
+"source": "definition in 0x0000000140BEFC90",
+"text": "void sub_0000000140BEFC90(JpegDecoder_140BEFC90* pDecoder);"
 },
 "0x0000000140BF0BF0": {
 "name": "sub_0000000140BF0BF0",

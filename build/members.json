@@ -49441,6 +49441,44 @@
 "0x0000000140F280A0"
 ]
 },
+"ImageStream_140BEFC90": {
+"aBuffer": [
+56,
+128,
+"unsigned char aBuffer[0x80];",
+"0x0000000140BEFC90"
+],
+"bReadFromCallbacks": [
+48,
+4,
+"int bReadFromCallbacks;",
+"0x0000000140BEFC90"
+],
+"nBufferLength": [
+52,
+4,
+"int nBufferLength;",
+"0x0000000140BEFC90"
+],
+"pCursor": [
+184,
+8,
+"unsigned char* pCursor;",
+"0x0000000140BEFC90"
+],
+"pEnd": [
+192,
+8,
+"unsigned char* pEnd;",
+"0x0000000140BEFC90"
+],
+"pUser": [
+40,
+8,
+"void* pUser;",
+"0x0000000140BEFC90"
+]
+},
 "Image_140D7EBF0": {
 "nFormat": [
 1988,
@@ -52985,6 +53023,38 @@
 8,
 "Owner_14135EEB0* pOwner;",
 "0x000000014135EEB0"
+]
+},
+"JpegDecoder_140BEFC90": {
+"bNoMore": [
+18476,
+4,
+"int bNoMore;",
+"0x0000000140BEFC90"
+],
+"nCodeBits": [
+18468,
+4,
+"int nCodeBits;",
+"0x0000000140BEFC90"
+],
+"nCodeBuffer": [
+18464,
+4,
+"unsigned int nCodeBuffer;",
+"0x0000000140BEFC90"
+],
+"nMarker": [
+18472,
+1,
+"unsigned char nMarker;",
+"0x0000000140BEFC90"
+],
+"pStream": [
+0,
+8,
+"ImageStream_140BEFC90* pStream;",
+"0x0000000140BEFC90"
 ]
 },
 "JsonLoad6730": {
@@ -122261,6 +122331,14 @@
 4,
 "int nCount;",
 "0x000000014092A230"
+]
+},
+"Slot_14092A410": {
+"nCount": [
+8,
+4,
+"int nCount;",
+"0x000000014092A410"
 ]
 },
 "Slot_140933120": {

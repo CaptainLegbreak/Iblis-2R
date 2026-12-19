@@ -3972,6 +3972,7 @@ struct ImageContext_140BEF430;
 struct ImageContext_140BEF550;
 struct ImageFormatPlane_140F280A0;
 struct ImagePlane_140F280A0;
+struct ImageStream_140BEFC90;
 struct Image_140D7EBF0;
 struct Image_140F280A0;
 struct IndexView_0000000140A2F790;
@@ -4226,6 +4227,7 @@ struct Job_1408542D0;
 struct Job_140B49830;
 struct Job_140B4C4F0;
 struct Job_14135EEB0;
+struct JpegDecoder_140BEFC90;
 struct JsonLoad6730;
 struct JsonMember;
 struct JsonObject;
@@ -8734,6 +8736,7 @@ struct Slot_1405F92A0;
 struct Slot_140674620;
 struct Slot_1406DBD70;
 struct Slot_14092A230;
+struct Slot_14092A410;
 struct Slot_140933120;
 struct Slot_140988A90;
 struct Slot_140A15E80;
@@ -38312,6 +38315,17 @@ struct ImagePlane_140F280A0
     unsigned int nPitch;                             // +0x0C  0x0000000140F280A0
 };
 
+struct ImageStream_140BEFC90
+{
+    char _unk0x00[0x28];
+    void* pUser;                                     // +0x28  0x0000000140BEFC90
+    int bReadFromCallbacks;                          // +0x30  0x0000000140BEFC90
+    int nBufferLength;                               // +0x34  0x0000000140BEFC90
+    unsigned char aBuffer[0x80];                     // +0x38  0x0000000140BEFC90
+    unsigned char* pCursor;                          // +0xB8  0x0000000140BEFC90
+    unsigned char* pEnd;                             // +0xC0  0x0000000140BEFC90
+};
+
 struct Image_140D7EBF0
 {
     char _unk0x00[0x7C4];
@@ -39689,6 +39703,17 @@ struct Job_14135EEB0
     char _unk0x10[0x8];
     void* pData;                                     // +0x18  0x000000014135EEB0
     void* pContext;                                  // +0x20  0x000000014135EEB0
+};
+
+struct JpegDecoder_140BEFC90
+{
+    ImageStream_140BEFC90* pStream;                  // +0x00  0x0000000140BEFC90
+    char _unk0x08[0x4818];
+    unsigned int nCodeBuffer;                        // +0x4820  0x0000000140BEFC90
+    int nCodeBits;                                   // +0x4824  0x0000000140BEFC90
+    unsigned char nMarker;                           // +0x4828  0x0000000140BEFC90
+    char _unk0x4829[0x3];
+    int bNoMore;                                     // +0x482C  0x0000000140BEFC90
 };
 
 struct JsonLoad6730
@@ -71714,6 +71739,12 @@ struct Slot_14092A230
 {
     char _unk0x00[0x8];
     int nCount;                                      // +0x08  0x000000014092A230
+};
+
+struct Slot_14092A410
+{
+    char _unk0x00[0x8];
+    int nCount;                                      // +0x08  0x000000014092A410
 };
 
 struct Slot_140933120
