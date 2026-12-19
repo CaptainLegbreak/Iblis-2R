@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 16:06:07",
+  "released": "2026-12-19 16:11:58",
+  "reason": "Faithful full8slotStartEffect320normalized/native310: legacyAltMissile R9=-1 setup absentnatively; oldfullbodyusesit, no unusedformalproof/checkerentry. Retainedallslots, callee-first1BB980 sourcelead.",
+  "compiles": 1,
+  "distance": 1017,
+  "last_problem": "sub_00000001401C0400: ours is 327 bytes, the original is 310",
+  "best": true
+ }
+]
