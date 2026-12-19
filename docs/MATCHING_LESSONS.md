@@ -49,6 +49,15 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   family (0x1406F5680, 402 of 402), on 0x14065C2E0 (a static object with a constructor and destructor) and on
   0x140D560D0 (`static Panel s; return &s;`, where the initialiser returns through `mov rax, rbx`: the compiler
   makes that itself).
+- **Open family: type-erased value casts** (50 open, 219 bytes each; 0x1408B9D40 tried by lane 1, best 1 byte short
+  in a 0x60 frame). `if (!v->pInfo) return 0;` then the target type's descriptor (0x140889E90 and kin), and if the held
+  type's id equals the target's: zero a {int, int, {ptr, size}} info, `v->pfnManager(8, v, &info)`, compare its id with
+  the type id function's second call, and return `v->pfnManager(4, v, 0)` or 0; otherwise copy the target info by
+  value into 0x140548C50, and tail-call the found link's converter (+0x18) on `v->pfnManager(4, v, 0)`. The original
+  reads the descriptor's first qword and shifts it for the id, stores only the info's last qword early, shares one
+  stack slot between the early copy, the zeroed info and the by-value copy, and loads the manager into rax before the
+  op-4 calls. Tried: separate locals, one reused local, a by-value inline helper for the search, a split TypeId
+  member, user copy constructors (these drop the early store entirely).
 - **Split unwind data from PGO shrink-wrapping** (owner-approved matcher change, 2026-12-19): where the profile moved a
   static's initialiser inline and the initialiser saves a register (`mov [rsp+0x30], rbx` inside the block), the
   retail build gives the function a root `.pdata` entry plus chained ones (the save's block, then a code-less tail);
