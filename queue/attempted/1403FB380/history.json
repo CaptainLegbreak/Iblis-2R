@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 18:46:12",
+  "released": "2026-12-18 18:53:52",
+  "reason": "Twoactualsource probes604/native599; genuine full AIUTIL_Terror primary body ignores skillId/range entries while current call omits setups. Full6args preserved, no stockdrop entry or invented body; fresh callee-first evidence in NOTES",
+  "compiles": 2,
+  "distance": 1012,
+  "last_problem": "MISSMODE_SrvHit17_Howl: ours is 611 bytes, the original is 599",
+  "best": true
+ }
+]
