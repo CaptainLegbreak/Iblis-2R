@@ -1,0 +1,5 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-18 21:15:24
+
+Complete primary SkillMonst2241 and anchoredStart55, whole current flow independently corroborated. Source-only RNG helpers Init/InitLow from Unknown_00650D70.cpp82, noncryptographic gameplay Roll/Limited ObjMode1914-1937; no cryptographic work. Known ordinary direct GetSkill/Evaluate/validation only, actual current Skillvalue24/type2C/id30. Both real retail assertions retained.
+Four bounded source probes: first426normalized/native42623bytes; independent final type-before-id publication +commutative target-firstseed input reduces16 bytes, ONLY skillRBP vsnativeRSI and zero/RNGresultRSI vsnativeRBP. Canonical D2Seed64Roll +Items32Limited wrapper regresses420normalized (not adopted). Real asserted SKILLS_SetParam boundary inert426/16. All exact gameplay inputs/outputvalues preserved, no fake register uses or clobbers. Current best honest426/16 source privately retained; raw-size automaticbest may instead prefer invalid-nearer-size420normalized (do not call it6bytesdiffonly).
