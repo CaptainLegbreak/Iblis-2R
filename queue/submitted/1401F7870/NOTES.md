@@ -1,0 +1,2 @@
+# ClientDo16 SkillSound186B/4unwind
+Validated classicClientDo prefix16 and full primary Unknown004F4590.cpp19; complete currentflow actionFrame3 then Skills row, playerSoundA/monsterSoundB. Actual current unit byte6A/Version1BD, sound shorts158/15A. Modern leading Unit assertion observed and retained; all3originalcallback inputs retained. Ordinary sound API opaque full5inputs/lastbool. No protected implementation/unknown/network body, flags/settings/checker changes. FIRSTBODY scratchEQUAL186B/4unwind.
