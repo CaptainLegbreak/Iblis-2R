@@ -1,18 +1,14 @@
-struct sub_00000001405533A0_Object;
-void Payload_1402A5F60(sub_00000001405533A0_Object* pObject, const sub_00000001405533A0_Object* pSource);   // 0x0000000140111C30
+// Ported by tools/clone_port.py from the verified 0x0000000140642FB0 (sub_0000000140642FB0): the same code once relocations are masked.
+// The virtual copy of a callable: base vtable, the capture's copy constructor, derived vtable.
+void Payload_1402A5F00(void* pTo, void* pFrom);   // 0x0000000140111C30
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_000000014173C730[];   // 0x000000014173C730
-
-struct sub_0000000140642FF0_Callable
-{
-    void** volatile pVtbl;   // Preserve both compiler-generated vtable stores.
-};
+extern char g_0000000141761718[];   // 0x000000014173C730
 
 // 0x0000000140642FF0
-sub_0000000140642FF0_Callable* sub_0000000140642FF0(const sub_0000000140642FF0_Callable* pThis, sub_0000000140642FF0_Callable* pWhere)
+void** sub_0000000140642FF0(void** pThis, void** pWhere)
 {
-    pWhere->pVtbl = g_0000000141717548;
-    Payload_1402A5F60(reinterpret_cast<sub_00000001405533A0_Object*>(pWhere + 1), reinterpret_cast<const sub_00000001405533A0_Object*>(pThis + 1));
-    pWhere->pVtbl = g_000000014173C730;
+    pWhere[0] = g_0000000141717548;
+    Payload_1402A5F00(&pWhere[1], &pThis[1]);
+    pWhere[0] = g_0000000141761718;
     return pWhere;
 }
