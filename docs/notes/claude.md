@@ -43,3 +43,11 @@ source form; recommend the survey exclude it from the queue.
   (sljit is C, where `!` is an int; there is no C mode in match.py).
 - The queue handed out 0x1400A01D0 again (released untried yesterday as Arxan) and 0x14033F500, which has Arxan's
   ror/xor/rol byte scrambling through image-base tables at +0x79..+0x141. Both should be state `protected`.
+
+## 2026-12-19 — six zeroed bytes at 0x140A57000; no-alias in the monster stats function
+- 0x140A56E30 (CmdQueueImpl<CopyCmdQueueTraits>::Upload) matches its submitted twin 0x140A57230 except six bytes
+  at 0x140A57000..0x140A57005, which are 00 in the image where its epilogue (`c4 70 5e 5d 5b c3`) belongs. The
+  zero-page survey misses runs this short. Masking them (or adding the range to build/missing.json) would verify it.
+- 0x1402B13B0 (DATATBLS_CalculateMonsterStatsByLevel) only gets close when the init struct pointer is no-alias
+  (`__restrict` on the parameter, or `__declspec(restrict)` on both record getters): the original never reloads the
+  monlvl value after a store. Two register choices are left; the notes in its attempt say which.
