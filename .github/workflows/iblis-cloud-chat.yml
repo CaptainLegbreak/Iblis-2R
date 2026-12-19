@@ -159,6 +159,8 @@ jobs:
         run: |
           set -uo pipefail
           cd matching
+          git fetch -q origin cloud/first-match-chat
+          git show FETCH_HEAD:contrib/families/pb_scalar_diag.py > contrib/families/pb_scalar_diag.py
           export PYTHONPATH="$PWD/contrib/families:$PWD/tools"
           python3 contrib/families/pb_scalar_diag.py
 
