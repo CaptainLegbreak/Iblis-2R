@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-19 20:50:49",
+  "released": "2026-12-19 21:17:55",
+  "reason": "Codex body + D2R exp bonus and version arg; pMonStatsInit needs no-alias (__restrict on the param or __declspec(restrict) on both getters) to stop the monlvl reloads, then only register choice is left: in each pair the original loads the second multiplier early into rcx and keeps the value in r9 (index r8); ours copies the value into rcx and swaps r8/r9. Tried product operand order, forceinline, C++17, value locals. See NOTES.md",
+  "compiles": 16,
+  "distance": 1001,
+  "last_problem": "DATATBLS_CalculateMonsterStatsByLevel: ours is 3148 bytes, the original is 3085",
+  "best": true
+ }
+]
