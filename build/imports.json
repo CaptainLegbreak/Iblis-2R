@@ -35,6 +35,7 @@
   "0x00000001415DC5C8": "GetThreadContext",
   "0x00000001415DC5D0": "OpenThread",
   "0x00000001415DC5D8": "CreateSemaphoreExW",
+  "0x00000001415DC638": "ExitProcess",
   "0x00000001415DC668": "SetUnhandledExceptionFilter",
   "0x00000001415DC670": "Module32FirstW",
   "0x00000001415DC678": "Module32NextW",
