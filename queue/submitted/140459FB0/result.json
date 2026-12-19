@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140459FB0",
+ "target": "SKILLS_SrvSt16_PoisonDagger",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, SKILLS_GetTargetUnit, Town"
+ ],
+ "functions_verified": [
+  "0x0000000140459FB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2b2",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2d8",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "062cd756f1a7ab5ba9d6134e4f47ed94dbfd08122c5b18d52f4d192d35f3354b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 21:16:36",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
