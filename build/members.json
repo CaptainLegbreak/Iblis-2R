@@ -55063,6 +55063,20 @@
 "0x00000001410F9220"
 ]
 },
+"List_14132A4D0": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x000000014132A4D0"
+],
+"pData": [
+0,
+8,
+"void** pData;",
+"0x000000014132A4D0"
+]
+},
 "List_141436A60": {
 "pHead": [
 0,
@@ -55359,6 +55373,14 @@
 8,
 "void* hMutex;",
 "0x0000000140B658C0"
+]
+},
+"Lock_141329650": {
+"tSection": [
+0,
+40,
+"CRITICAL_SECTION tSection;",
+"0x000000014132A4D0"
 ]
 },
 "Locked14003F8E0": {

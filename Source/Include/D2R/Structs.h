@@ -4381,6 +4381,7 @@ struct List_141019F60;
 struct List_1410F26C0;
 struct List_1410F91A0;
 struct List_1410F9220;
+struct List_14132A4D0;
 struct List_141394770;
 struct List_141436A60;
 struct List_1415B9DE0;
@@ -4425,6 +4426,7 @@ struct LockGuard_141368C40;
 struct LockGuard_14136CEF0;
 struct LockGuard_14136F8D0;
 struct Lock_140B658C0;
+struct Lock_141329650;
 struct Lock_141332300;
 struct Lock_1413337B0;
 struct Lock_141360FB0;
@@ -40597,6 +40599,12 @@ struct List_1410F9220
     int nCount;                                      // +0x28  0x00000001410F9220
 };
 
+struct List_14132A4D0
+{
+    void** pData;                                    // +0x00  0x000000014132A4D0
+    unsigned long long nCount;                       // +0x08  0x000000014132A4D0
+};
+
 struct List_141394770
 {
     char _unk0x00[0x1];                           // size only, from 0x0000000141394770
@@ -40758,6 +40766,11 @@ struct LockGuard_14136F8D0
 struct Lock_140B658C0
 {
     void* hMutex;                                    // +0x00  0x0000000140B658C0
+};
+
+struct Lock_141329650
+{
+    CRITICAL_SECTION tSection;                       // +0x00  0x000000014132A4D0
 };
 
 struct Locked14003F8E0
