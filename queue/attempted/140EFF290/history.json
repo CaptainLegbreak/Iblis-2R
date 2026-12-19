@@ -9,5 +9,16 @@
   "distance": 6,
   "last_problem": "sub_0000000140EFF290: 6 byte(s) differ, first at +0x36: ours 48 8b cb 89 7b 2c 89 7b / original 89 7b 2c 48 8b cb 89 7b",
   "best": true
+ },
+ {
+  "chat": "2r-7iaq",
+  "contributor": "claude",
+  "claimed": "2026-12-19 03:20:33",
+  "released": "2026-12-19 03:20:47",
+  "reason": "clone_port from twin 0x00000001410793C0: INCONSISTENT:   the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):     candidate.cpp:14: function sub_0000000140EFF3C0 is declared void(Buffers_140F006C0*) here but void(Object_140F006C0*) by i",
+  "compiles": 1,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
  }
 ]
