@@ -19,5 +19,16 @@
   "compiles": 2,
   "distance": 2302,
   "last_problem": "DATATBLS_LoadMonEquipTxt: ours is 3 bytes, the original is 1305"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 05:08:59",
+  "released": "2026-12-19 05:11:15",
+  "reason": "FIRST completeMonEquip typed40/plain32 source; countedloop1548normalized/native1305 unrolled; genuinepointerend range1335rolled butpostpassphase differs. Fourboundedprobes, allhelper roles known, notesretained.",
+  "compiles": 4,
+  "distance": 1044,
+  "last_problem": "DATATBLS_LoadMonEquipTxt: ours is 1562 bytes, the original is 1305",
+  "best": true
  }
 ]
