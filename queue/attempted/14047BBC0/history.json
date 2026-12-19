@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:09:05",
+  "released": "2026-12-18 20:16:06",
+  "reason": "6 source probes: completeCountforceinline; actualclosest typed-scalar727-7diff.cpp is748raw/727norm with7PathTarget operandbytes only. Auto metricbest737raw716norm honest; full closestretained privately/notes. No flags/padding/argsomission.",
+  "compiles": 6,
+  "distance": 1010,
+  "last_problem": "sub_000000014047BBC0: ours is 750 bytes, the original is 727",
+  "best": true
+ }
+]
