@@ -1,4 +1,4 @@
-"""Cloud experiment: compile compiler-thunk source shapes and print their symbols and bytes."""
+"""Cloud experiment: compile adjustor-thunk source shapes and print their symbols and bytes."""
 import os, sys
 sys.path.insert(0, os.path.join(os.getcwd(), 'tools'))
 from common import compile_unit, Obj, undecorate_base
@@ -7,28 +7,26 @@ import capstone
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 
 VARIANTS = {
-    'vcall_global': '''struct VCx
+    'adj_new': '''struct AdjA
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void SlotA();
 };
-void (VCx::*volatile gpVcall)(void) = &VCx::Slot2;
-''',
-    'vcall_call': '''struct VCy
+struct AdjB
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void SlotB();
 };
-void useVy(Vcy* pObj, void (Vcy::*pMethod)());
-void callVy(Vcy* pObj)
+struct AdjD : AdjA, AdjB
 {
-    useVy(pObj, &Vcy::Slot2);
+    void SlotB() override;
+};
+void* operator new(unsigned long long nSize);
+void AdjD::SlotB() {}
+AdjD* makeAdjD()
+{
+    return new AdjD;
 }
 ''',
-    'adjustor_basic': '''struct AdjA
+    'adj_callbase': '''struct AdjA
 {
     virtual void SlotA();
 };
@@ -41,42 +39,69 @@ struct AdjD : AdjA, AdjB
     void SlotB() override;
 };
 void AdjD::SlotB() {}
-''',
-    'adjustor_three': '''struct AdjA2
+void callAdjB(AdjB* pB)
 {
-    virtual void F0();
-    virtual void F1();
-};
-struct AdjB2
-{
-    virtual void G0();
-    virtual void G1();
-};
-struct AdjD2 : AdjA2, AdjB2
-{
-    void G1() override;
-};
-void AdjD2::G1() {}
-''',
-    'adjustor_used': '''struct AdjA3
-{
-    virtual void SlotA3();
-    virtual void SlotA3b();
-};
-struct AdjB3
-{
-    virtual void SlotB3();
-};
-struct AdjD3 : AdjA3, AdjB3
-{
-    void SlotB3() override;
-};
-void AdjD3::SlotB3() {}
-void useAdjD3(AdjD3* pObj)
-{
-    AdjB3* pB = pObj;
-    pB->SlotB3();
+    pB->SlotB();
 }
+''',
+    'adj_global': '''struct AdjA
+{
+    virtual void SlotA();
+};
+struct AdjB
+{
+    virtual void SlotB();
+};
+struct AdjD : AdjA, AdjB
+{
+    void SlotB() override;
+    AdjD() {}
+};
+void AdjD::SlotB() {}
+AdjD g_adjD;
+''',
+    'adj_pad16': '''struct AdjA16
+{
+    virtual void SlotA();
+    void* pPad0;
+};
+struct AdjB16
+{
+    virtual void SlotB();
+};
+struct AdjD16 : AdjA16, AdjB16
+{
+    void SlotB() override;
+};
+void AdjD16::SlotB() {}
+void callAdjB16(AdjB16* pB)
+{
+    pB->SlotB();
+}
+''',
+    'adj_vcall_slots': '''struct VCx
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+};
+void (VCx::*volatile gp0)(void) = &VCx::Slot0;
+void (VCx::*volatile gp1)(void) = &VCx::Slot1;
+void (VCx::*volatile gp2)(void) = &VCx::Slot2;
+void (VCx::*volatile gp3)(void) = &VCx::Slot3;
+void (VCx::*volatile gp4)(void) = &VCx::Slot4;
+void (VCx::*volatile gp5)(void) = &VCx::Slot5;
+void (VCx::*volatile gp6)(void) = &VCx::Slot6;
+void (VCx::*volatile gp7)(void) = &VCx::Slot7;
+void (VCx::*volatile gp8)(void) = &VCx::Slot8;
+void (VCx::*volatile gp9)(void) = &VCx::Slot9;
 ''',
 }
 
@@ -88,7 +113,7 @@ def dump_symbols(obj_path):
         if s['sec'] <= 0 or s['cls'] not in (2, 3, 6):
             continue
         sec = obj.sections[s['sec'] - 1]
-        if not sec['name'].startswith('.text') or 'ch' not in sec:
+        if not sec['name'].startswith('.text'):
             continue
         later = [x['value'] for x in obj.symbols.values()
                  if x['sec'] == s['sec'] and x['value'] > s['value'] and x['cls'] in (2, 3, 6)]
@@ -117,10 +142,6 @@ def main():
             print('      bytes %s' % data.hex(' '), flush=True)
             for ins in md.disasm(data, 0):
                 print('      %04x: %-8s %s' % (ins.address, ins.mnemonic, ins.op_str), flush=True)
-            rel = [r for r in relocs if 0 <= r[0] - 0 < len(data)]
-            for off, idx, kind in rel:
-                sym = None
-                print('      reloc +%#x %s idx=%s' % (off, kind, idx), flush=True)
             print('', flush=True)
     print('=== DONE ===', flush=True)
 
