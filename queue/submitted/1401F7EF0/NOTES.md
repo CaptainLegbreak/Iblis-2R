@@ -1,0 +1,4 @@
+# ClientDo19 MirrorMissiles724B/3unwind exact
+Validated new Do prefix19 plus complete primary SkillDesc_004E1FF0.cpp1095. Full ordinary row/target/newexactMissileId/formula/factory APIs remain opaque. Source real coordinates+mirror/count,152B descriptor and all3callbackinputs/factorysecondzero retained. Modern descriptor initializer is observed DWORD mode1 at70 and counter74 (classic callback pointer replaced); no factory/body/initializer implementation reconstructed or original-name claim for localmode.
+
+Two substantive source bodies: baseline724normalized/25store-orderbytes; publish independent descriptor x,y,targetX,targetY before flags/owner restores exact724B/3unwind. All source values/read counts same; no dummy uses/qualifiers/barriers/padding/flags/checker changes. Actual source field publication order explains exact register retirement and SIMD/scalar store phases. No protected/network body work.
