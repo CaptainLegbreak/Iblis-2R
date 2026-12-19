@@ -19,5 +19,15 @@
   "distance": 1001,
   "last_problem": "DATATBLS_LoadStatesTxt: ours is 5245 bytes, the original is 5232",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 05:01:51",
+  "released": "2026-12-19 05:03:34",
+  "reason": "Fresh verified C++value-return interfaces tested3 ways; actualArray ctor5261/native5232, opaque/private chain identical. Prior physical-output5229 remainscloser; includedhelpers7Bnormalizergate, no parityclaim. See notes.",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "DATATBLS_LoadStatesTxt: ours is 5275 bytes, the original is 5232"
  }
 ]
