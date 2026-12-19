@@ -20,5 +20,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140475CC0: ours is 154 bytes, the original is 157",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 21:46:53",
+  "released": "2026-12-18 21:48:53",
+  "reason": "Fresh exactStart47 actualUnitType accessor mechanism: OR154/native157, switch152/native157, no gain;2bounded probes. Prior positivePATH/getter families not repeated.",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_0000000140475CC0: ours is 152 bytes, the original is 157"
  }
 ]
