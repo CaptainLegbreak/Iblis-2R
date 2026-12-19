@@ -8,5 +8,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-7iaq",
+  "contributor": "claude",
+  "claimed": "2026-12-19 03:14:35",
+  "released": "2026-12-19 03:14:46",
+  "reason": "clone_port from twin 0x00000001407C68F0: DIFF:   with the PGO layout (folded _tls_index to 0 at +0xf; moved the static guard's initialiser inline at +0x27 (68 bytes)): sub_0000000140C84210+0x42: Object_00000001407C68F0::Object_00000001407C68F0 is marked 0x140069180 b",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xf; moved the static guard's initialiser inline at +0x27 (68 bytes)): sub_0000000140C84210+0x42: Object_00000001407C68F0::Object_00000001407C68F0 is marked 0x140069180 but the original uses 0x140c857a0"
  }
 ]
