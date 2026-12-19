@@ -327,6 +327,26 @@ def _owners(reg):
     return _OWNERS[1]
 
 
+_UNIFY = None
+
+
+def unified(proto):
+    """A prototype with every struct name replaced by its type cluster's name (build/type_unify.json,
+    tools/typeunify.py), so names proved to be one type compare equal."""
+    global _UNIFY
+    if _UNIFY is None:
+        _UNIFY = {}
+        try:
+            for c in json.load(open(os.path.join(ROOT, 'build', 'type_unify.json')))['clusters']:
+                for n in c['names']:
+                    _UNIFY[n] = c['name']
+        except (OSError, ValueError, KeyError):
+            pass
+    if not _UNIFY or not proto:
+        return proto
+    return re.sub(r'[A-Za-z_]\w*', lambda m: _UNIFY.get(m.group(0), m.group(0)), proto)
+
+
 def check(src_path, target_va=None, reg=None, probed=None):
     """Problems (strings) that keep a candidate from joining the verified tree. probed: headers.probe() output."""
     reg = reg or registry()
@@ -355,7 +375,7 @@ def check(src_path, target_va=None, reg=None, probed=None):
             problems.append('%s: %s is %s in the verified tree; declare it under that name' % (where, va, want))
         if x['member'] or not e or not e.get('proto') or x['differs']:
             continue
-        if x['proto'] != e['proto']:
+        if x['proto'] != e['proto'] and unified(x['proto']) != unified(e['proto']):
             problems.append('%s: %s %s is declared %s here but %s by its %s; use that prototype, or say why it must differ '
                             'with `// iblis: differs <reason>` on the next line' % (
                                 where, 'global' if x['kind'] == 'data' else 'function', want or name, x['proto'],

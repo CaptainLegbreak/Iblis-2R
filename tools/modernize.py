@@ -10,6 +10,7 @@ For every verified unit (queue/matched/<VA>/candidate.cpp):
          _ReadWriteBarrier, __debugbreak, ...) become `#include <intrin.h>`.
   names  callees and globals the verified tree has since named take that name (consistency.check's "is NAME in the
          verified tree; declare it under that name").
+  types  structs renamed to the name their type cluster takes (build/type_unify.json, tools/typeunify.py)
   protos declarations whose prototype the tree has since settled take the tree's declaration (from build/registry.json,
          with a forward declaration of each struct it names that the unit lacks).
 A changed unit is recompiled by match.py's judge: it is kept only if it is still EQUAL (the same bytes) and agrees
@@ -141,6 +142,31 @@ def protos(path, text):
     return '\n'.join(lines), (['protos'] if changed else [])
 
 
+_TYPES = None
+
+
+def types(text):
+    """Rename a unit's structs to the name their type cluster takes (build/type_unify.json, tools/typeunify.py)."""
+    global _TYPES
+    if _TYPES is None:
+        _TYPES = {}
+        try:
+            for c in json.load(open(os.path.join(ROOT, 'build', 'type_unify.json')))['clusters']:
+                for n in c['names']:
+                    if n != c['name']:
+                        _TYPES[n] = c['name']
+        except OSError:
+            pass
+    did = []
+    for old in sorted(set(re.findall(r'\b(?:struct|class)\s+([A-Za-z_]\w*)', text))):
+        new = _TYPES.get(old)
+        if not new or re.search(r'\b' + re.escape(new) + r'\b', text):
+            continue
+        text = re.sub(r'\b' + re.escape(old) + r'\b', new, text)
+        did.append(f'type {old} -> {new}')
+    return text, did
+
+
 def work(v):
     src = os.path.join(Q, 'matched', v, 'candidate.cpp')
     try:
@@ -151,8 +177,11 @@ def work(v):
     os.makedirs(d, exist_ok=True)
     path = os.path.join(d, 'candidate.cpp')
     text, did = text0, []
+    if A.only in (None, 'types'):
+        text, did = types(text)
     if A.only in (None, 'stl'):
-        text, did = stl(text)
+        text, d0 = stl(text)
+        did += d0
     if A.only in (None, 'names'):
         text, d2 = names(path, text)
         did += d2
@@ -192,7 +221,7 @@ def apply(results):
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('--limit', type=int, default=0)
 ap.add_argument('--jobs', type=int, default=2)
-ap.add_argument('--only', choices=('stl', 'names', 'protos'))
+ap.add_argument('--only', choices=('types', 'stl', 'names', 'protos'))
 ap.add_argument('--start', default='', help='only units at or after this VA (resume)')
 ap.add_argument('--commit', action='store_true')
 A = ap.parse_args()
