@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 21:16:46",
+  "released": "2026-12-18 21:18:39",
+  "reason": "Full modern55FFF0 source; actual plain PATHtarget accessor correctedno-unitself-filter yields501normalized/native499;2boundedprobes, no tinyhitclaim. All4realasserts/item legality preserved.",
+  "compiles": 2,
+  "distance": 1030,
+  "last_problem": "SKILLS_SrvSt20_IronGolem: ours is 529 bytes, the original is 499",
+  "best": true
+ }
+]
