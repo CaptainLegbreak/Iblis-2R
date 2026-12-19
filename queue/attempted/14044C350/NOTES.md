@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-18 21:03:03
+
+Complete supported570420/count-first modernTalon +fullprimarySkillAss42. Actual all seven AllocKick args, four ReleaseCharges args, combat linked-list value view, source-known Hireling/Boss/type8 helpers and full stat/seed wrappers retained. Three bounded scratch probes: initial846normalized/native845 has MANY global NV roles/deferred-save and boolean lifetime differences (not1B). Explicit complete knockback PHI assigned botharms reduces829, moves chance toNV and frame40/native50. Selected qualified finalchance read inert829; discarded as no gain (latest still labelled but no exact adoption). Native GameR12/rowR13/levelR15 plus chancehome90 versus source GameR13/rowR15/levelR14/knockbackR12. Baseline846 retained baseline846.cpp; auto best raw843 likely selects normalized829, not isolated2B. No flags/padding/omittedarguments/protected bodies. New actual lifetime mechanism needed; no grammar repeats.
