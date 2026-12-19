@@ -1,81 +1,160 @@
-"""Cloud experiment: pointer-to-member adjustor thunk source shapes."""
+"""Cloud experiment: W7 adjustor thunks (colliding overrides, undefined) and plain sub forms."""
 import os, sys
 sys.path.insert(0, os.path.join(os.getcwd(), 'tools'))
 from common import compile_unit, Obj, undecorate_base
+import capstone
+
+md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 
 VARIANTS = {
-    'pmf_defined': '''struct AdjA
-{
-    virtual void SlotA();
-};
-struct AdjB
-{
-    virtual void SlotB();
-};
-struct AdjD : AdjA, AdjB
-{
-    void SlotB() override;
-};
-void AdjD::SlotB() {}
-void (AdjD::*volatile gpD)(void) = &AdjD::SlotB;
-''',
-    'pmf_undefined': '''struct AdjA2
-{
-    virtual void SlotA();
-};
-struct AdjB2
-{
-    virtual void SlotB();
-};
-struct AdjD2 : AdjA2, AdjB2
-{
-    void SlotB() override;
-};
-void (AdjD2::*volatile gpD2)(void) = &AdjD2::SlotB;
-''',
-    'pmf_pad16': '''struct AdjA3
-{
-    virtual void SlotA();
-    void* pPad;
-};
-struct AdjB3
-{
-    virtual void SlotB();
-};
-struct AdjD3 : AdjA3, AdjB3
-{
-    void SlotB() override;
-};
-void (AdjD3::*volatile gpD3)(void) = &AdjD3::SlotB;
-''',
-    'pmf_undef_pad': '''struct AdjA4
-{
-    virtual void SlotA();
-    char aPad[16];
-};
-struct AdjB4
-{
-    virtual void SlotB();
-};
-struct AdjD4 : AdjA4, AdjB4
-{
-    void SlotB() override;
-};
-void (AdjD4::*volatile gpD4)(void) = &AdjD4::SlotB;
-''',
-    'nonvirt_pmf': '''struct A5
-{
-    void F();
-};
-struct B5
+    'collide_undef': '''struct ColA
 {
     virtual void G();
 };
-struct D5 : A5, B5
+struct ColB
 {
-    void H();
+    virtual void G();
 };
-void (D5::*volatile gpD5)(void) = &D5::H;
+struct ColD : ColA, ColB
+{
+    void G() override;
+    ColD();
+};
+void* operator new(unsigned long long nSize);
+ColD* makeColD()
+{
+    return new ColD;
+}
+''',
+    'collide_defined': '''struct ColA2
+{
+    virtual void G();
+};
+struct ColB2
+{
+    virtual void G();
+};
+struct ColD2 : ColA2, ColB2
+{
+    void G() override;
+};
+void ColD2::G() {}
+ColD2* makeColD2();
+void* operator new(unsigned long long nSize);
+ColD2* makeColD2()
+{
+    return new ColD2;
+}
+''',
+    'collide_pad24': '''struct ColA3
+{
+    virtual void G();
+    char pad[16];
+};
+struct ColB3
+{
+    virtual void G();
+};
+struct ColD3 : ColA3, ColB3
+{
+    void G() override;
+};
+void ColD3::G() {}
+ColD3* makeColD3();
+void* operator new(unsigned long long nSize);
+ColD3* makeColD3()
+{
+    return new ColD3;
+}
+''',
+    'collide_dtor_undef': '''struct ColA4
+{
+    virtual ~ColA4();
+    virtual void G();
+};
+struct ColB4
+{
+    virtual ~ColB4();
+    virtual void G();
+};
+struct ColD4 : ColA4, ColB4
+{
+    ~ColD4() override;
+    void G() override;
+    ColD4();
+};
+void* operator new(unsigned long long nSize);
+ColD4* makeColD4()
+{
+    return new ColD4;
+}
+''',
+    'collide_dtor_defined': '''struct ColA5
+{
+    virtual ~ColA5();
+    virtual void G();
+};
+struct ColB5
+{
+    virtual ~ColB5();
+    virtual void G();
+};
+struct ColD5 : ColA5, ColB5
+{
+    ~ColD5() override;
+    void G() override;
+};
+ColA5::~ColA5() {}
+ColB5::~ColB5() {}
+ColD5::~ColD5() {}
+void* operator new(unsigned long long nSize);
+ColD5* makeColD5()
+{
+    return new ColD5;
+}
+''',
+    'minus_eq': '''void callee(char* pThis, void* p2, void* p3, void* p4);   // 0x00000001409328C0
+// 0x00000001409327F0
+void sub_00000001409327F0(char* pThis, void* p2, void* p3, void* p4)
+{
+    pThis -= 8;
+    callee(pThis, p2, p3, p4);
+}
+''',
+    'minus_eq_ull': '''void callee(char* pThis, void* p2, void* p3, void* p4);   // 0x00000001409328C0
+// 0x00000001409327F0
+void sub_00000001409327F0(char* pThis, void* p2, void* p3, void* p4)
+{
+    unsigned long long n = (unsigned long long)pThis;
+    n -= 8;
+    callee((char*)n, p2, p3, p4);
+}
+''',
+    'intptr_sub': '''void callee(char* pThis, void* p2, void* p3, void* p4);   // 0x00000001409328C0
+// 0x00000001409327F0
+void sub_00000001409327F0(char* pThis, void* p2, void* p3, void* p4)
+{
+    long long n = (long long)pThis - 8;
+    callee((char*)n, p2, p3, p4);
+}
+''',
+    'local_ptr': '''void callee(char* pThis, void* p2, void* p3, void* p4);   // 0x00000001409328C0
+// 0x00000001409327F0
+void sub_00000001409327F0(char* pThis, void* p2, void* p3, void* p4)
+{
+    char* p = pThis - 8;
+    callee(p, p2, p3, p4);
+}
+''',
+    'mi_cast': '''struct MiA { void F(char* p2, void* p3, void* p4); };
+struct MiB { char pad[16]; };
+struct MiD : MiA, MiB {};
+// 0x00000001409327F0
+void sub_00000001409327F0(char* pThis, void* p2, void* p3, void* p4)
+{
+    MiB* pB = (MiB*)pThis;
+    ((MiD*)pB)->F(p2, p3, p4);
+}
 ''',
 }
 
@@ -90,7 +169,7 @@ def main():
         open(sp, 'w').write(src)
         ok, out = compile_unit(sp, op)
         if not ok:
-            print('COMPILE FAIL:', out[-1200:], flush=True)
+            print('COMPILE FAIL:', out[-600:], flush=True)
             continue
         obj = Obj(op)
         for s in obj.symbols.values():
@@ -101,11 +180,16 @@ def main():
                      if x['sec'] == s['sec'] and x['value'] > s['value'] and x['cls'] in (2, 3, 6)]
             end = min(later) if later else len(sec['data'])
             data = sec['data'][s['value']:end]
+            show = ('sub_' in s['name'] or 'W7' in s['name'] or 'G@' in s['name'] or 'ColD' in s['name'])
+            if not show:
+                continue
             print('  fn %-56s base=%-24s len=%d bytes %s' % (s['name'], undecorate_base(s['name']), len(data), data.hex(' ')), flush=True)
+            for ins in md.disasm(data, 0):
+                print('      %04x: %-8s %s' % (ins.address, ins.mnemonic, ins.op_str), flush=True)
         for sec in obj.sections:
             for off, idx, kind in sec['relocs']:
                 t = obj.symbols.get(idx)
-                if t and ('W7' in t['name'] or 'W8' in t['name'] or 'SlotB' in t['name']):
+                if t and ('W7' in t['name'] or '??_E' in t['name']):
                     print('  reloc %s+%#x %s -> %s' % (sec['name'], off, kind, t['name']), flush=True)
     print('=== DONE ===', flush=True)
 
