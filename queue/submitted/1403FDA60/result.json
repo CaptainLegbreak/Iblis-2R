@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403FDA60",
+ "target": "MISSMODE_SrvHit40_CatapultSpikeBall",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClassId, SkillId, Level, Owner, max"
+ ],
+ "functions_verified": [
+  "0x00000001403FDA60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6f64bbca79ed6b8ddd53aa52e23effa3cb9573869d170d8dbc3965c63923f193",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-18 19:22:45",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
