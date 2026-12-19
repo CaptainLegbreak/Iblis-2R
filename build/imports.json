@@ -13,6 +13,8 @@
   "0x00000001415DC390": "SetFilePointer",
   "0x00000001415DC398": "SetEndOfFile",
   "0x00000001415DC3F8": "SetLastError",
+  "0x00000001415DC400": "VerifyVersionInfoA",
+  "0x00000001415DC410": "VerSetConditionMask",
   "0x00000001415DC420": "GetTickCount",
   "0x00000001415DC430": "GetEnvironmentVariableA",
   "0x00000001415DC448": "GetTickCount64",
@@ -108,6 +110,7 @@
   "0x00000001415DD098": "setsockopt",
   "0x00000001415DD0B8": "WSACleanup",
   "0x00000001415DD0E0": "closesocket",
+  "0x00000001415DD0F0": "send",
   "0x00000001415DD128": "WSAGetLastError",
   "0x00000001415DD208": "CoInitializeEx",
   "0x00000001415DD210": "CoUninitialize"
