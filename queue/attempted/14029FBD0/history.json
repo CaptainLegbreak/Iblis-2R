@@ -9,5 +9,16 @@
   "distance": 3403,
   "last_problem": "DATATBLS_LoadLevelDefsBin: ours is 3 bytes, the original is 2406",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 05:00:45",
+  "released": "2026-12-19 05:17:57",
+  "reason": "FIRST complete LevelDefs156B row/43schema fields; actualInitPortalLevels/countgetter +correctunsignedAppend temporary recovers2406normalized andallopsoutsideportal-countloop. RemainingfirstcountloopGPR/CMOV phase, bounded probes/inertaccessors archived. No EQUAL.",
+  "compiles": 7,
+  "distance": 1007,
+  "last_problem": "DATATBLS_LoadLevelDefsBin: ours is 2413 bytes, the original is 2406",
+  "best": true
  }
 ]
