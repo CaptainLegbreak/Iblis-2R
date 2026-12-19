@@ -13,7 +13,7 @@ object or of a member at +N) and stores the base vtable. The allocator globals a
 """
 import json, os, re, sys
 import capstone
-from familylib import image, functions, taken, short, full, BASE, ROOT
+from familylib import image, functions, taken, short, full, BASE, ROOT, names_csv_map
 
 ALLOC, DEFAULT, DEFVTBL = 0x141F2E780, 0x141F2E6B8, 0x141788AB8
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
@@ -99,21 +99,21 @@ def gen(va, vt, call, off, base):
     proto = entry.get('text')
     ptype = 'void*'
     callee = 'sub_%s' % C
+    cname = (entry.get('name') or names_csv_map().get('%016X' % call, '')).split('::')[-1]
+    if re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', cname or '') and not cname.startswith('sub_'):
+        callee = cname
     if proto:
         m = re.fullmatch(r'void sub_%s\((\w+)\* (?:__restrict )?(\w+)\);' % C, proto)
         if m:
             ptype = m.group(1) + '*'
             if m.group(1) not in ('void', 'char'):
                 lines.append('struct %s;' % m.group(1))
-            lines.append(proto[:-1] + ';   // 0x%s' % C)
+            lines.append(proto[:-1].replace('sub_%s' % C, callee, 1) + ';   // 0x%s' % C)
         else:
-            cname = entry.get('name', '')
-            if re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', cname or '') and not cname.startswith('sub_'):
-                callee = cname
             lines.append('void %s(void* pObject);   // 0x%s' % (callee, C))
             lines.append('// iblis: differs only the object in rcx is passed here; the other unit gives it four parameters')
     else:
-        lines.append('void sub_%s(void* pObject);   // 0x%s' % (C, C))
+        lines.append('void %s(void* pObject);   // 0x%s' % (callee, C))
     arg = 'pObject' if not off else '(char*)pObject + 0x%X' % off
     if ptype != 'void*':
         arg = 'reinterpret_cast<%s>(%s)' % (ptype, arg)
