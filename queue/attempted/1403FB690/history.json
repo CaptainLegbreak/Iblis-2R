@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 18:57:07",
+  "released": "2026-12-18 19:10:53",
+  "reason": "Full primary/unpaired state-aura source606/native617 after2probes; actual allocation helper grouping inert, same owner stack-vs-NV/timeout roles as priorHit16, full8arg Event and original lookup-list semantics retained",
+  "compiles": 2,
+  "distance": 1004,
+  "last_problem": "MISSMODE_SrvHit19_FingerMageSpider: ours is 613 bytes, the original is 617",
+  "best": true
+ }
+]
