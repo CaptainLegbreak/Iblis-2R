@@ -126,6 +126,7 @@ jobs:
         if: inputs.debug_va != ''
         run: |
           set -uo pipefail
+          set +e
           unset TMPDIR
           cd matching
           mkdir -p work
