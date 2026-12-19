@@ -9,5 +9,15 @@
   "distance": 43,
   "last_problem": "sub_00000001409F08F0: ours is 112 bytes, the original is 114",
   "best": true
+ },
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 20:39:59",
+  "released": "2026-12-19 20:40:29",
+  "reason": "Ported from its shape twin 0x14127FD10 (same instructions); result DIFF: sub_00000001409F08F0+0x7: g_0000000141F2E780 is marked 0x141f2e780 but the original uses 0x1409f08fb",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001409F08F0+0x7: g_0000000141F2E780 is marked 0x141f2e780 but the original uses 0x1409f08fb"
  }
 ]
