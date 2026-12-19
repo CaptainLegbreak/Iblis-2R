@@ -14,10 +14,10 @@ struct StringView_140069FB0
     unsigned long long nLength;             // 0x08
 };
 
-inline int Compare_140069FB0(const char* pData, unsigned long long nKeyLength, const Node_140069FB0* pNode)
+inline int Compare_140069FB0(unsigned long long nKeyLength, const char* pData, const Node_140069FB0* pNode)
 {
     unsigned long long nLength = pNode->nKeyLength;
-    unsigned long long nCompare = nLength < nKeyLength ? nLength : nKeyLength;
+    unsigned long long nCompare = nLength >= nKeyLength ? nKeyLength : nLength;
     int nResult = nCompare ? memcmp(pData, pNode->pKey, nCompare) : 0;
     if (!nResult)
         nResult = static_cast<int>(nKeyLength) - static_cast<int>(nLength);
@@ -35,7 +35,7 @@ Node_140069FB0** sub_0000000140069FB0(void* pThis, Node_140069FB0** ppLink, Stri
         const char* pData = tKey.pData;
         do
         {
-            if (!Compare_140069FB0(pData, nKeyLength, pNode))
+            if (!Compare_140069FB0(nKeyLength, pData, pNode))
                 break;
             ppLink = &pNode->pNext;
             pNode = pNode->pNext;
