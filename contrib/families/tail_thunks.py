@@ -91,11 +91,13 @@ def declg(va, typ='char[]'):
     return 'extern %s %s;   // 0x%s\n%s' % (typ, G, full(va), DIFF), G
 
 
-def decl_fnptr(va, params=''):
+def decl_fnptr(va, typedef_name, params=''):
     G = data_name(va)
-    if not G:
+    if not G or not typedef_name:
         raise SystemExit('no usable established symbol name for 0x%X' % va)
-    return 'extern void (*%s)(%s);   // 0x%s\n%s' % (G, params, full(va), DIFF), G
+    return ('typedef void (*%s)(%s);\n'
+            'extern %s %s;   // 0x%s\n%s'
+            % (typedef_name, params, typedef_name, G, full(va), DIFF)), G
 
 
 def gen(va, kind, *a):
@@ -116,9 +118,9 @@ def gen(va, kind, *a):
             '    (*(PFN_sub_%s*)(*(char**)pObject + %d))(pObject, p2, p3, p4);' % (V, disp),
             '}'])
     if kind == 'ifunc':
-        d, G = decl_fnptr(a[0])
+        d, G = decl_fnptr(a[0], 'D2Callback%s' % V)
         return '\n'.join([
-            'typedef void (*D2Callback%s)();' % V, d, '',
+            d, '',
             '// Calls the function in the global pointer at 0x%s with the caller\'s arguments.' % full(a[0]),
             '// 0x%s' % V, 'void sub_%s()' % V, '{',
             '    %s();' % G, '}'])
@@ -184,15 +186,15 @@ def gen(va, kind, *a):
             '    %s(p1, p2, *p2);' % T, '}'])
     if kind == 'addrcx_ifunc':
         off = a[1]
-        d, G = decl_fnptr(a[0], 'void*, void*, void*, void*')
+        d, G = decl_fnptr(a[0], 'PFN_sub_%s' % V, 'void*, void*, void*, void*')
         return '\n'.join([
-            'typedef void (*PFN_sub_%s)(void*, void*, void*, void*);' % V, d, '',
+            d, '',
             '// 0x%s' % V, 'void sub_%s(char* pThis, void* p2, void* p3, void* p4)' % V, '{',
             '    %s(pThis + %d, p2, p3, p4);' % (G, off), '}'])
     if kind == 'movrcx_ifunc':
-        d, G = decl_fnptr(a[0], 'void*, void*, void*, void*')
+        d, G = decl_fnptr(a[0], 'PFN_sub_%s' % V, 'void*, void*, void*, void*')
         return '\n'.join([
-            'typedef void (*PFN_sub_%s)(void*, void*, void*, void*);' % V, d, '',
+            d, '',
             '// 0x%s' % V, 'void sub_%s(void** p1, void* p2, void* p3, void* p4)' % V, '{',
             '    %s(*p1, p2, p3, p4);' % G, '}'])
     raise SystemExit('unhandled kind %s' % kind)
