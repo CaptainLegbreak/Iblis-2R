@@ -21,6 +21,10 @@ on:
         description: 'Contributor name recorded in claims and submissions'
         required: false
         default: 'freebuff-cloud'
+      release_chats:
+        description: 'Optional space-separated chat ids whose held claims are released before this run'
+        required: false
+        default: ''
   push:
     branches: ['cloud/first-match-chat']
     paths:
@@ -93,6 +97,26 @@ jobs:
             --name "$CONTRIBUTOR" --fetch-compiler --accept-msvc-license
           git config user.name "$CONTRIBUTOR"
           git config user.email "$CONTRIBUTOR@users.noreply.github.com"
+
+      - name: Release claims of cancelled chats
+        if: inputs.release_chats != ''
+        run: |
+          set -euo pipefail
+          unset TMPDIR
+          cd matching
+          for c in ${{ inputs.release_chats }}; do
+            python3 - "$c" <<'PY'
+          import subprocess, sys
+          sys.path.insert(0, 'tools')
+          from common import settings
+          from workqueue import my_claims
+          chat = sys.argv[1]
+          if my_claims(chat, settings()['name']):
+              reason = 'cloud chat was cancelled while holding a claim'
+              subprocess.run([sys.executable, 'tools/release.py', '--chat', chat,
+                              '--all', reason, '--untried', reason], check=True)
+          PY
+          done
 
       - name: Run one matching chat under Wine
         run: |
