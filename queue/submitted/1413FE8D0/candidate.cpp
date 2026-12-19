@@ -1,3 +1,4 @@
+// Ported by tools/clone_port.py from the verified 0x00000001413EFEE0 (Factory_1413EFEE0::Create): the same code once relocations are masked.
 struct IAllocator
 {
     virtual void Slot0();
@@ -22,18 +23,19 @@ inline IAllocator* GetAllocator()
 
 extern const char g_00000001417320F0[];   // 0x00000001417320F0
 void* sub_00000001413CD780(void* pMemory);   // 0x00000001413CD780
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 // The make_shared control block: counts, then the object in place.
-struct RefCountObj_1413FE8D0
+struct RefCountObj_1413EFEE0
 {
     const void* pVtbl;            // 0x00
     volatile long nUses;          // 0x08
     volatile long nWeaks;         // 0x0C
     unsigned char aStorage[0x48]; // 0x10
 
-    RefCountObj_1413FE8D0()
+    RefCountObj_1413EFEE0()
     {
         nUses = 1;
         nWeaks = 1;
@@ -42,24 +44,24 @@ struct RefCountObj_1413FE8D0
     }
 };
 
-struct SharedPtr_1413FE8D0
+struct SharedPtr_1413EFEE0
 {
     void* pObject;
-    RefCountObj_1413FE8D0* pRep;
+    RefCountObj_1413EFEE0* pRep;
 };
 
-struct Factory_1413FE8D0
+struct Factory_1413EFEE0
 {
-    SharedPtr_1413FE8D0 Create();
+    SharedPtr_1413EFEE0 sub_00000001413FE8D0();
 };
 
 // make_shared: allocates the control block with the object inside it and returns the shared pointer.
 // 0x00000001413FE8D0
-SharedPtr_1413FE8D0 Factory_1413FE8D0::Create()
+SharedPtr_1413EFEE0 Factory_1413EFEE0::sub_00000001413FE8D0()
 {
     void* pMemory = GetAllocator()->Alloc(0x58, 0x10);
-    RefCountObj_1413FE8D0* pRep = new (pMemory) RefCountObj_1413FE8D0;
-    SharedPtr_1413FE8D0 tResult;
+    RefCountObj_1413EFEE0* pRep = new (pMemory) RefCountObj_1413EFEE0;
+    SharedPtr_1413EFEE0 tResult;
     tResult.pRep = pRep;
     tResult.pObject = pRep->aStorage;
     return tResult;
