@@ -11303,6 +11303,20 @@
 "0x0000000140A32D30"
 ]
 },
+"BoxList_140766990": {
+"nCount": [
+8,
+4,
+"int nCount;",
+"0x0000000140766990"
+],
+"pData": [
+0,
+8,
+"Box_140766990* pData;",
+"0x0000000140766990"
+]
+},
 "Box_1406B4EB0": {
 "nBottom": [
 116,
@@ -11351,6 +11365,28 @@
 4,
 "int nY;",
 "0x00000001406B4EB0"
+]
+},
+"Box_140766990": {
+"vMax": [
+16,
+16,
+"__m128 vMax;",
+"0x0000000140766990"
+],
+"vMin": [
+0,
+16,
+"__m128 vMin;",
+"0x0000000140766990"
+]
+},
+"Boxes_140766990": {
+"aLists": [
+48,
+160,
+"BoxList_140766990 aLists[4];",
+"0x0000000140766990"
 ]
 },
 "BucketArray_140239AE0": {
@@ -38589,6 +38625,20 @@
 8,
 "sub_0000000140069E80_Slot tCallback;",
 "0x00000001408530F0"
+]
+},
+"EmptyBox_140766990": {
+"vMax": [
+16,
+16,
+"__m128 vMax;",
+"0x0000000140766990"
+],
+"vMin": [
+0,
+16,
+"__m128 vMin;",
+"0x0000000140766990"
 ]
 },
 "Encoder_140B7E760": {
@@ -106477,6 +106527,14 @@
 "0x0000000140C88820"
 ]
 },
+"Pending_140A49D20": {
+"nIndex": [
+16,
+4,
+"unsigned int nIndex;",
+"0x0000000140A49D20"
+]
+},
 "Pipeline_140A2F170": {
 "nRootDataSize": [
 32,
@@ -117993,6 +118051,32 @@
 "0x0000000140823DA0"
 ]
 },
+"Setting_141127990": {
+"nCurrent": [
+88,
+4,
+"int nCurrent;",
+"0x0000000141127990"
+],
+"nPrevious": [
+84,
+4,
+"int nPrevious;",
+"0x0000000141127990"
+],
+"nValue": [
+32,
+4,
+"int nValue;",
+"0x0000000141127990"
+],
+"tCallback": [
+40,
+8,
+"Callback_141127990 tCallback;",
+"0x0000000141127990"
+]
+},
 "Settings_077F30": {
 "f18": [
 24,
@@ -120293,6 +120377,56 @@
 "0x0000000140BB9140"
 ]
 },
+"SlotTable_140A49D20": {
+"aSlots": [
+6168,
+2048,
+"Slot_140A49D20 aSlots[128];",
+"0x0000000140A49D20"
+],
+"nCount": [
+8228,
+4,
+"unsigned int nCount;",
+"0x0000000140A49D20"
+],
+"nFirst": [
+8224,
+4,
+"unsigned int nFirst;",
+"0x0000000140A49D20"
+],
+"nLiveMask": [
+8216,
+8,
+"unsigned long long nLiveMask;",
+"0x0000000140A49D20"
+],
+"nPending": [
+6160,
+4,
+"unsigned int nPending;",
+"0x0000000140A49D20"
+],
+"nRetired": [
+6164,
+4,
+"unsigned int nRetired;",
+"0x0000000140A49D20"
+],
+"pPending": [
+6144,
+8,
+"Pending_140A49D20* pPending;",
+"0x0000000140A49D20"
+],
+"pRetired": [
+6152,
+8,
+"Pending_140A49D20* pRetired;",
+"0x0000000140A49D20"
+]
+},
 "SlotTable_140EDAA70": {
 "nCount": [
 16,
@@ -120535,6 +120669,14 @@
 8,
 "Desc_140A34400* pDesc;",
 "0x0000000140A34400"
+]
+},
+"Slot_140A49D20": {
+"pObject": [
+0,
+8,
+"void* pObject;",
+"0x0000000140A49D20"
 ]
 },
 "Slot_140C0AB40": {

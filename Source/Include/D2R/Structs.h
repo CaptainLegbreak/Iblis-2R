@@ -926,8 +926,11 @@ struct Bounds_1407FACA0;
 struct Bounds_141064900;
 struct Box140A2FA40;
 struct Box140A32D30;
+struct BoxList_140766990;
 struct Box_1406B4EB0;
+struct Box_140766990;
 struct Box_140D4F390;
+struct Boxes_140766990;
 struct BucketArray_140239AE0;
 struct Bucket_140239AE0;
 struct Bucket_1409C15A0;
@@ -1505,6 +1508,7 @@ struct Callback_140FD3880;
 struct Callback_140FD3960;
 struct Callback_140FD3A40;
 struct Callback_140FD3B20;
+struct Callback_141127990;
 struct Callbacks_1409CCAB0;
 struct Callbacks_141337F50;
 struct Caller_14099EBA0;
@@ -2930,6 +2934,7 @@ struct Element_1415BAEA0;
 struct Element_1415BB7B0;
 struct Element_1415BB930;
 struct Element_1415BDD70;
+struct EmptyBox_140766990;
 struct Encoder_140B7E760;
 struct Entries_0000000140A0D7E0;
 struct Entries_140086300;
@@ -7650,6 +7655,7 @@ struct Payload_1413832F0;
 struct Pending_0000000140C569F0;
 struct Pending_0000000140C56B00;
 struct Pending_0000000140C88820;
+struct Pending_140A49D20;
 struct PetList;
 struct PipeVtbl;
 struct Pipeline_140A2F170;
@@ -8393,6 +8399,7 @@ struct SettingState_141329400;
 struct Setting_00000001400A4060;
 struct Setting_00000001407D0010;
 struct Setting_0000000140823DA0;
+struct Setting_141127990;
 struct Settings141383680;
 struct Settings_077F30;
 struct Settings_1404DBAA0;
@@ -8598,6 +8605,7 @@ struct SlotFlag_0000000141E12221;
 struct SlotRule_1403E5120;
 struct SlotState_1403E5120;
 struct SlotTable;
+struct SlotTable_140A49D20;
 struct SlotTable_140EDAA70;
 struct SlotVector_140568800;
 struct Slot_0000000140079DA0;
@@ -8631,6 +8639,7 @@ struct Slot_140A15E80;
 struct Slot_140A2EFA0;
 struct Slot_140A32290;
 struct Slot_140A34400;
+struct Slot_140A49D20;
 struct Slot_140C0AB40;
 struct Slot_140C16910;
 struct Slot_140C16980;
@@ -18860,6 +18869,12 @@ struct Box140A32D30
     float fY;                                        // +0x14  0x0000000140A32D30
 };
 
+struct BoxList_140766990
+{
+    Box_140766990* pData;                            // +0x00  0x0000000140766990
+    int nCount;                                      // +0x08  0x0000000140766990
+};
+
 struct Box_1406B4EB0
 {
     char _unk0x00[0x60];
@@ -18873,9 +18888,26 @@ struct Box_1406B4EB0
     int nMarginBottom;                               // +0x7C  0x00000001406B4EB0
 };
 
+struct __m128
+{
+    char _unk0x00[0x10];                           // size only, from 0x0000000140056C60
+};
+
+struct Box_140766990
+{
+    __m128 vMin;                                     // +0x00  0x0000000140766990
+    __m128 vMax;                                     // +0x10  0x0000000140766990
+};
+
 struct Box_140D4F390
 {
     char _unk0x00[0x10];                           // size only, from 0x0000000140D4F390
+};
+
+struct Boxes_140766990
+{
+    char _unk0x00[0x30];
+    BoxList_140766990 aLists[4];                     // +0x30  0x0000000140766990
 };
 
 struct BucketArray_140239AE0
@@ -23947,6 +23979,11 @@ struct Callback_140FD3B20
 {
     char _unk0x00[0x8];
     int nAdjust;                                     // +0x08  0x0000000140FD3B20
+};
+
+struct Callback_141127990
+{
+    char _unk0x00[0x8];                           // size only, from 0x0000000141127990
 };
 
 struct Callbacks_1409CCAB0
@@ -32382,6 +32419,12 @@ struct Element_1415BAEA0
 {
     void* pData;                                     // +0x00  0x00000001408530F0
     sub_0000000140069E80_Slot tCallback;             // +0x08  0x00000001408530F0
+};
+
+struct EmptyBox_140766990
+{
+    __m128 vMin;                                     // +0x00  0x0000000140766990
+    __m128 vMax;                                     // +0x10  0x0000000140766990
 };
 
 struct Encoder_140B7E760
@@ -40900,11 +40943,6 @@ struct ObjectPool_140615710
     HashMap_140615710 tMap;                          // +0x08  0x0000000140615710
     unsigned long long nCapacity;                    // +0x28  0x0000000140615710
     sub_0000000140BC7BB0_Object tPool;               // +0x30  0x0000000140615710
-};
-
-struct __m128
-{
-    char _unk0x00[0x10];                           // size only, from 0x0000000140056C60
 };
 
 struct Manager_140615710
@@ -64836,6 +64874,12 @@ struct Pending_0000000140C56B00
     CallbackSlot_0000000140C56B00 done;              // +0x28  0x0000000140C56B00
 };
 
+struct Pending_140A49D20
+{
+    char _unk0x00[0x10];
+    unsigned int nIndex;                             // +0x10  0x0000000140A49D20
+};
+
 struct Pipeline_140A2F170
 {
     char _unk0x00[0x8];
@@ -69592,6 +69636,17 @@ struct Setting_0000000140823DA0
     Function_0000000140823DA0 tValidator;            // +0xC8  0x0000000140823DA0
 };
 
+struct Setting_141127990
+{
+    char _unk0x00[0x20];
+    int nValue;                                      // +0x20  0x0000000141127990
+    char _unk0x24[0x4];
+    Callback_141127990 tCallback;                    // +0x28  0x0000000141127990
+    char _unk0x30[0x24];
+    int nPrevious;                                   // +0x54  0x0000000141127990
+    int nCurrent;                                    // +0x58  0x0000000141127990
+};
+
 struct Settings_077F30
 {
     char _unk0x00[0xC];
@@ -70655,6 +70710,24 @@ struct TableSlot
 struct SlotTable
 {
     TableSlot slots[8];                              // +0x00  0x0000000140BB9140
+};
+
+struct Slot_140A49D20
+{
+    void* pObject;                                   // +0x00  0x0000000140A49D20
+};
+
+struct SlotTable_140A49D20
+{
+    char _unk0x00[0x1800];
+    Pending_140A49D20* pPending;                     // +0x1800  0x0000000140A49D20
+    Pending_140A49D20* pRetired;                     // +0x1808  0x0000000140A49D20
+    unsigned int nPending;                           // +0x1810  0x0000000140A49D20
+    unsigned int nRetired;                           // +0x1814  0x0000000140A49D20
+    Slot_140A49D20 aSlots[128];                      // +0x1818  0x0000000140A49D20
+    unsigned long long nLiveMask;                    // +0x2018  0x0000000140A49D20
+    unsigned int nFirst;                             // +0x2020  0x0000000140A49D20
+    unsigned int nCount;                             // +0x2024  0x0000000140A49D20
 };
 
 struct SlotTable_140EDAA70
