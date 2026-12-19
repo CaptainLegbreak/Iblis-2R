@@ -1,0 +1,7 @@
+# Skill event20 SkillOnAttackHitKill: EQUAL471B
+
+Positive identity: fixed actual skill-event callback table14164C5B0 ordinal20, complete supported Codex SkillItem.cpp1509 plus ordinary cast API sources SkillItem_005FD850.cpp314/359. Whole packedskill/chance/damageflag20/record-itemtarget flag/cast-target-or-position flow corroborated. Direct dependencies6CD90 skillrecord, exact254600 statvalue,27DA70/27DAD0 firstpoint coordinates,46AEC0/46B0D0 ordinary casts. Cast/notification bodies remain opaque, no networking body implementation/work.
+
+Current retail version adds scoped item-trigger flag128/10000000 around casts; labelled semantic wrappers preserve set, coordinate snapshot/call, unconditional clear. Game dataset106 selects encodedskill shift14F0/mask14F4 and record lookup; actual unit actor owns RNG28. Partial skill-record byte27/20 item-target flag view source-correlated.
+
+First source474normalized/native471. Non-original ordering validates actual table before extracting low16 packed layer; no observable behavior changes. This preserves chanceR8 and layerEAX instead of prehoisted R8layer/extra MOV operands, gives471B EQUAL. Canonical DataTablesSlot/Unit tags adopted; typed6CD90 return explicitly justified against older opaque void declarations by complete supported source. Fresh owned logged EQUAL, one standard dropped assert message setup handled unchanged. No flags/qualifiers/barriers/padding/clobber guesses.
