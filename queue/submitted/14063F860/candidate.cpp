@@ -1,5 +1,5 @@
-struct Storage_000000014063F940;
-void* sub_000000014063F940(int nOp, Storage_000000014063F940* pSrc, void* pDst);   // 0x000000014063F940
+struct Storage_14063F940;
+void* sub_000000014063F940(int nOp, Storage_14063F940* pSrc, void* pDst);   // 0x000000014063F940
 
 int sub_0000000140638310();   // 0x0000000140638310
 
