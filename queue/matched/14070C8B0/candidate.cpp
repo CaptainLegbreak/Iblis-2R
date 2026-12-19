@@ -1,5 +1,5 @@
-extern "C" unsigned long long strlen(const char* szText);
-#pragma intrinsic(strlen)
+
+#include <cstring>
 
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 void sub_000000014070C900(void* pString);   // 0x000000014070C900
