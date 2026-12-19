@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415B3F10",
+ "target": "sub_00000001415B3F10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_00000001415B3F10::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001415B3F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "90b436913230d7d4e301e74a99b39e526ed4d93948f4691d72cdf545b5584470",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 00:04:00",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb11",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lym7",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:45:20",
+   "released": "2026-12-12 22:48:01",
+   "reason": "open cmp/jl free family: unreachable rbx restore (63 B vs 58 B), same as 0x1415AF860",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_00000001415B3F10: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ]
+}
