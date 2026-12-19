@@ -29,5 +29,15 @@
   "compiles": 4,
   "distance": 1002,
   "last_problem": "DATATBLS_LoadLowQualityItemsTxt: ours is 584 bytes, the original is 582"
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 04:37:31",
+  "released": "2026-12-19 04:42:33",
+  "reason": "Fresh actual40B typedcallback/plain schema561/native582; actual StringView/lookup boundaries579.100frame vsnativeF0 and row/result/string homes do not reuse. Seven bounded compiles; cleanup-order-invalid dtorvariant discarded; all source notes retained.",
+  "compiles": 11,
+  "distance": 1002,
+  "last_problem": "DATATBLS_LoadLowQualityItemsTxt: ours is 586 bytes, the original is 582"
  }
 ]
