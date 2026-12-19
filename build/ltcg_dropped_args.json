@@ -490,6 +490,42 @@
    ],
    "manual": true,
    "evidence": "its one call site does not set rcx; lane 9 found it, user approved 2026-12-13; frees 0x1411BB770"
+  },
+  "0x00000001412EC570": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 53,
+   "manual": true,
+   "evidence": "all 53 call sites (sljit emit_op_flags) set rcx, rdx, r8 and the 5th argument ([rsp+20h]) but never r9: the callee never reads dstw, so LTCG dropped its setup"
+  },
+  "0x00000001412EC750": {
+   "name": "",
+   "dropped": [
+    4
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "none of its 3 call sites (sljit emit_cmov; 0x1412F373F, 0x1412F398A, 0x1412F39BE) stores the 5th argument ([rsp+20h]): the callee never reads srcw"
+  },
+  "0x00000001412E92D0": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 11,
+   "manual": true,
+   "evidence": "all 11 call sites (sljit emit_fast_enter) set rcx and rdx but never r8: the callee writes r8 before reading it, so dstw is unused"
+  },
+  "0x00000001412EC870": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "all 6 call sites (sljit get_local_base; 0x1412EF114, 0x1412EF47D, 0x1412EF5C0, 0x1412F527E, 0x1412FE040, 0x141308F30) set rcx, rdx and r9 but never r8: the callee never reads dstw"
   }
  }
 }
