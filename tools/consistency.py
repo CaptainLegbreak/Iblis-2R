@@ -371,7 +371,8 @@ def check(src_path, target_va=None, reg=None, probed=None):
         if va in defined_here:
             continue
         want = e['name'] if e else (csv_name if csv_name and not placeholder(csv_name) else None)
-        if want and not placeholder(want) and name.split('::')[-1] != want.split('::')[-1]:
+        if want and not placeholder(want) and name.split('::')[-1] != want.split('::')[-1] \
+                and '~' not in (x.get('text') or '').split('(')[0]:     # a destructor is named by its class
             problems.append('%s: %s is %s in the verified tree; declare it under that name' % (where, va, want))
         if x['member'] or not e or not e.get('proto') or x['differs']:
             continue

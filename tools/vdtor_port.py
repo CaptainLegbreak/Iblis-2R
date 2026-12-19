@@ -127,14 +127,17 @@ def main():
         d = os.path.join(WORK, '_modernize', v)
         os.makedirs(d, exist_ok=True)
         path = os.path.join(d, 'candidate.cpp')
-        st = None
+        tried = []
         for explicit in (True, False):
             open(path, 'w').write(unit(v, vt, base, name, slots, explicit))
             r = match.run(va_key(int(v, 16)), path, img, log=False)
-            st = r['status']
-            if st == 'EQUAL':
+            tried.append((r['status'], (r.get('problems') or [''])[-1 if r['status'] == 'INCONSISTENT' else 0]))
+            if r['status'] == 'EQUAL':
                 done.append((v, ['real class: compiler-made deleting destructor (thunk vdtor)']))
                 break
+        order = ['EQUAL', 'INCONSISTENT', 'DIFF', 'COMPILE_ERROR', 'REJECTED']
+        st, why = min(tried, key=lambda t: order.index(t[0]) if t[0] in order else 9)
+        r = dict(problems=[why])
         stats[st] = stats.get(st, 0) + 1
         print(v, st, '' if st == 'EQUAL' else (r.get('problems') or [''])[0][:150], flush=True)
     print(stats, len(done), 'to apply')
