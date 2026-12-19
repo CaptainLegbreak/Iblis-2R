@@ -1,0 +1,5 @@
+
+## 2r-mkh0 (esk), 2026-12-18 19:08:08
+
+Source-led exact ordinary missile hit table14164DB40 slot36MissileInAir, full primary005ABF70. Actual0DD730table,3772D0owner,3AF9F0completeknown8argCreateMissile(contextfifthslot). No protecteddeps/bodywork. D2Ractualtargetcopy differsolddefaultzero getter: current copies onlywhenboth optionalfieldviews30 exist, otherwiseleavesdstuntouched; labelledsamephysicalsource/dst pointer-viewmodel (definedunsignedaddressarith).
+Six bounded scratchprobes435→436→430→430→432→432/native433. ExplicitrealhitSubID/context/level/skill argument snapshots restoreactualcallphase; initialintID livesR12 tooearly vsnativeR9, shortIDworse436. Delaying actualIDcacheafterY/X/context restoresearlyprologue/saves and430. UintContexthelperinert. True nestedLevel fromotherexacts432; nestedSkillinert432. Native Y/R15 vsoursRBP, contextslotvsIDlivehome andSkill/LevelGPRcompositionremain. Currentcandidate432toolbestdistance1001 savedautomatically, notEQUAL. No volatileformalhome, padding/deaduses/ABIomissions/clobberguesses/flags or blindgettergrammar. Needgenuinenewcallee/source-evaluation boundary; do not replaymatrix.
