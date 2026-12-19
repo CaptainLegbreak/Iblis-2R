@@ -1,0 +1,5 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-18 23:32:08
+
+WholeprimaryObjMode787 SpikeTraps +validatedOBJECT_EVENT_TABLE_DISCOVERY index3, independentobjectcontrols5/7/10. All directordinarydeps sourceknown: EdgeDrlg409, TrapDamage4944D0 sameexact3E5970, object/event/room/update unchanged. All7actual retailassertsites retained via actualCoords/First/SetInteract, no protecteddownstreambodywork. Full8eventargs. Stockexactpinnedimage/no flags/settingschanges.
+Two grounded own baselines: completeprimary776raw727normalized/native763; meaningful explicit initial mode=0 then conditional member snapshot774raw725normalized. All7 actualassertsites and8eventargs retained. Substantial RA/lifetime phase: native R12 sharedzero/R14Roomthenwarning/EBParmed vs sourceR13zero/RBPRoom/R14armed; source eagerly saves R12/R15 at entry vs native lexical saves inside0/1arm, large phasegap not isolatedlength. Original fullsource baseline retained first-source776.cpp; explicitmode source equally valid. No broadgrammar/flags/extrauses.
