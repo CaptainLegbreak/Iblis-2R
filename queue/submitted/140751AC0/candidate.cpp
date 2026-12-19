@@ -162,12 +162,19 @@ struct Message_0000000140751AC0
     unsigned char f_28;
     unsigned char f_29;
     unsigned char f_2a;
+    bool has_18() const { return (has_bits & 1u) != 0; }
     void set_18(unsigned int v) { has_bits |= 1u; f_18 = v; }
+    bool has_1c() const { return (has_bits & 2u) != 0; }
     void set_1c(unsigned int v) { has_bits |= 2u; f_1c = v; }
+    bool has_20() const { return (has_bits & 4u) != 0; }
     void set_20(unsigned int v) { has_bits |= 4u; f_20 = v; }
+    bool has_24() const { return (has_bits & 8u) != 0; }
     void set_24(unsigned int v) { has_bits |= 8u; f_24 = v; }
+    bool has_28() const { return (has_bits & 16u) != 0; }
     void set_28(unsigned char v) { has_bits |= 16u; f_28 = v; }
+    bool has_29() const { return (has_bits & 32u) != 0; }
     void set_29(unsigned char v) { has_bits |= 32u; f_29 = v; }
+    bool has_2a() const { return (has_bits & 64u) != 0; }
     void set_2a(unsigned char v) { has_bits |= 64u; f_2a = v; }
     void MergeFrom(const Message_0000000140751AC0& from);
 };
@@ -179,31 +186,31 @@ void Message_0000000140751AC0::MergeFrom(const Message_0000000140751AC0& from)
     GOOGLE_CHECK_NE(&from, this);
     if (from.has_bits & 0xffu)
     {
-        if (from.has_bits & 1u)
+        if (from.has_18())
         {
             set_18(from.f_18);
         }
-        if ((from.has_bits >> 1) & 1u)
+        if (from.has_1c())
         {
             set_1c(from.f_1c);
         }
-        if ((from.has_bits >> 2) & 1u)
+        if (from.has_20())
         {
             set_20(from.f_20);
         }
-        if ((from.has_bits >> 3) & 1u)
+        if (from.has_24())
         {
             set_24(from.f_24);
         }
-        if ((from.has_bits >> 4) & 1u)
+        if (from.has_28())
         {
             set_28(from.f_28);
         }
-        if ((from.has_bits >> 5) & 1u)
+        if (from.has_29())
         {
             set_29(from.f_29);
         }
-        if ((from.has_bits >> 6) & 1u)
+        if (from.has_2a())
         {
             set_2a(from.f_2a);
         }
