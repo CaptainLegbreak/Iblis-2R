@@ -24,18 +24,22 @@ def rip_target(ins):
 
 
 def parse(img, va, ln):
-    if ln not in (196, 212):
+    if ln not in (196, 212, 216):
         return None
     data = img.read(va - BASE, ln)
     ins = list(md.disasm(data[:64], va))
     mn = [i.mnemonic for i in ins]
-    if ln == 196:
-        prefix = ['push', 'sub', 'mov', 'cmp', 'ja', 'movsxd', 'lea', 'mov',
-                  'add', 'jmp']
+    if mn[:10] == ['push', 'sub', 'mov', 'cmp', 'ja', 'movsxd', 'lea',
+                   'mov', 'add', 'jmp']:
+        wrapper = False
+        if ln != 196:
+            return None
+    elif mn[:10] == ['push', 'sub', 'mov', 'cmp', 'ja', 'lea', 'movsxd',
+                     'mov', 'add', 'jmp']:
+        wrapper = True
+        if ln not in (212, 216):
+            return None
     else:
-        prefix = ['push', 'sub', 'mov', 'cmp', 'ja', 'lea', 'movsxd', 'mov',
-                  'add', 'jmp']
-    if mn[:10] != prefix:
         return None
     # Jump table entries are the last 0x24 bytes, relative to the image base.
     table = struct.unpack('<9i', data[-0x24:])
@@ -50,8 +54,22 @@ def parse(img, va, ln):
     if len(helpers) != 1 or len(calls) != 2:
         return None
     helper = helpers[0]
-    if ln == 212:
-        # Case 6 block chooses the paired 196 manager by the operation.
+    # Case 3 compares the held value with the argument; pointer, int or char.
+    block3 = target(3)
+    ins3 = list(md.disasm(img.read(block3 - BASE, 48), block3))
+    text3 = ' '.join('%s %s' % (i.mnemonic, i.op_str) for i in ins3[:7])
+    if 'cmp qword ptr [rdx + 8], rbx' in text3:
+        cmp = 'ptr'
+    elif 'movzx' in text3 and 'cmp byte ptr [rdx], cl' in text3:
+        cmp = 'char'
+    elif 'mov ecx, dword ptr [rbx]' in text3 and 'cmp dword ptr [rdx], ecx' in text3:
+        cmp = 'int'
+    elif 'mov rcx, qword ptr [rbx]' in text3 and 'cmp qword ptr [rdx], rcx' in text3:
+        cmp = 'qword'
+    else:
+        return None
+    if wrapper:
+        # Case 6 block chooses the paired manager by the operation.
         block = target(6)
         ins6 = list(md.disasm(img.read(block - BASE, 48), block))
         leas = [rip_target(i) for i in ins6 if i.mnemonic == 'lea']
@@ -61,8 +79,9 @@ def parse(img, va, ln):
         other = leas[0]
         if other == va:
             return None
-        return dict(kind=212, helper=helper, other=other)
-    return dict(kind=196, helper=helper)
+        kind = 212 if ln == 212 else 216
+        return dict(kind=kind, helper=helper, other=other, cmp=cmp)
+    return dict(kind=196, helper=helper, cmp=cmp)
 
 
 def gen_source(va, info):
@@ -70,7 +89,16 @@ def gen_source(va, info):
     H = full(info['helper'])
     fn = 'sub_%s' % V
     body_cases = []
-    if info['kind'] == 212:
+    cmp = info['cmp']
+    if cmp == 'ptr':
+        compare = 'pSrc->pFunctor == pDst ? pDst : nullptr'
+    elif cmp == 'char':
+        compare = '*static_cast<char*>(pSrc->pFunctor) == *static_cast<char*>(pDst) ? pDst : nullptr'
+    elif cmp == 'qword':
+        compare = '*static_cast<long long*>(pSrc->pFunctor) == *static_cast<long long*>(pDst) ? pDst : nullptr'
+    else:
+        compare = '*static_cast<int*>(pSrc->pFunctor) == *static_cast<int*>(pDst) ? pDst : nullptr'
+    if info['kind'] in (212, 216):
         other = 'sub_%s' % full(info['other'])
         cases = '''    case 6:
     case 7:
@@ -81,7 +109,7 @@ def gen_source(va, info):
         static_cast<Storage_%s*>(pDst)->pFunctor = pSrc->pFunctor;
         return nullptr;
     case 3:
-        return pSrc->pFunctor == pDst ? pDst : nullptr;
+        return %s;
     case 4:
     case 5:
         return pSrc->pFunctor;
@@ -89,7 +117,7 @@ def gen_source(va, info):
     {
         *static_cast<Info_%s*>(pDst) = Info_%s(sub_%s(), sub_%s(), Name_%s());
         return nullptr;
-    }''' % (S, fn, other, S, S, S, H, H, S)
+    }''' % (S, fn, other, S, compare, S, S, H, H, S)
     else:
         cases = '''    case 6:
     case 7:
@@ -100,14 +128,14 @@ def gen_source(va, info):
         static_cast<Storage_%s*>(pDst)->pFunctor = pSrc->pFunctor;
         return nullptr;
     case 3:
-        return pSrc->pFunctor == pDst ? pDst : nullptr;
+        return %s;
     case 5:
         return pSrc->pFunctor;
     case 8:
     {
         *static_cast<Info_%s*>(pDst) = Info_%s(sub_%s(), sub_%s(), Name_%s());
         return nullptr;
-    }''' % (S, fn, S, S, S, H, H, S)
+    }''' % (S, fn, S, compare, S, S, H, H, S)
     return '''int sub_%s();   // 0x%s
 
 struct Name_%s
