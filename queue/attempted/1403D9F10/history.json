@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 13:37:52",
+  "released": "2026-12-19 13:39:50",
+  "reason": "FullsourceMultiShot841normalized/native837, target/ownerpathRDX/R8 +flagmaterialization/contextphase differences;3grounded mask/context/getter probes845/843nogain. Allreal11args/asserts/recursionflag preserved,no fakeclobbers.",
+  "compiles": 3,
+  "distance": 1018,
+  "last_problem": "sub_00000001403D9F10: ours is 857 bytes, the original is 837",
+  "best": true
+ }
+]
