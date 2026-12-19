@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-7iaq",
+  "contributor": "claude",
+  "claimed": "2026-12-19 04:09:31",
+  "released": "2026-12-19 04:09:45",
+  "reason": "clone_port from twin 0x0000000140742E00: DIFF:   Message_140742E00::sub_000000014129E280+0x20: Clear is marked 0x140752410 but the original uses 0x140754770   bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet:",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "Message_140742E00::sub_000000014129E280+0x20: Clear is marked 0x140752410 but the original uses 0x140754770",
+  "best": true
  }
 ]
