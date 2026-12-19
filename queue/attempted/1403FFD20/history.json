@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 19:27:05",
+  "released": "2026-12-18 19:30:16",
+  "reason": "Actual full AddDamageValue helper296 freshlyEQUAL but unused targetR8 still preserved/passed unlike native;410/native390. No omittedformal workaround. Full primary+helper/source notes retained.",
+  "compiles": 3,
+  "distance": 1020,
+  "last_problem": "sub_00000001403FFD20: ours is 410 bytes, the original is 390",
+  "best": true
+ }
+]
