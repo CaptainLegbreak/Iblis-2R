@@ -1,7 +1,7 @@
-extern "C" unsigned long long __cdecl strlen(const char* sz);
-#pragma intrinsic(strlen)
 
 // Assigns a C string to the object's string member at +0xC0 (same shape as 0x1406DC490).
+
+#include <cstring>
 
 struct Member_1406DC4C0 { char c; };
 struct Obj_1406DC4C0 { unsigned char pad0[0xC0]; Member_1406DC4C0 tMember; };

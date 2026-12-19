@@ -21,5 +21,17 @@
  "attempts": 1,
  "history": [],
  "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40"
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:19:28Z",
+   "verifier": "claude",
+   "what": [
+    "type Array_1406F5FD0 -> Element_1406F5AA0"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

@@ -4,7 +4,7 @@ struct NameEntry {
     const char* name;
     unsigned char reserved[32];
 };
-struct Panel {
+struct Widget {
     unsigned char reserved[1368];
     void* children[4];
     unsigned char padding[40];
@@ -12,7 +12,7 @@ struct Panel {
 };
 
 // 0x1406CCAA0
-void sub_00000001406CCAA0(Panel* panel)
+void sub_00000001406CCAA0(Widget* panel)
 {
     auto root = reinterpret_cast<D2Object140D33A80Strc*>(panel);
     panel->children[0] = sub_0000000140667550(root, panel->entries[0].name);

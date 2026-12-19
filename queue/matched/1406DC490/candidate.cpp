@@ -1,9 +1,9 @@
-extern "C" unsigned long long __cdecl strlen(const char* sz);
-#pragma intrinsic(strlen)
+
+#include <cstring>
 
 struct Member_1406DC490 { char c; };
 struct Obj_1406DC490 { void* p0; Member_1406DC490 tMember; };
-void sub_0000000140069E00(Member_1406DC490* p, const char* sz, unsigned long long nLength); // 0x0000000140069E00
+void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 
 // 0x00000001406DC490
 void sub_00000001406DC490(Obj_1406DC490* pObj, const char* sz)

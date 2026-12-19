@@ -1,3 +1,4 @@
+#include "D2R/Allocator.h"
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -10,33 +11,6 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 void sub_0000000140663DD0(char* pThis);   // 0x0000000140663DD0
 // iblis: differs only the object is passed here; other units guess three more parameters
-
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-
-// The inlined operator delete: installs the default allocator on first use.
-inline IAllocator* GetAllocator_1406D4E10()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
-}
 
 // The object a node owns; its destructor is out of line.
 struct Owned_1406D4E10
@@ -60,7 +34,7 @@ struct OwnedPtr_1406D4E10
         if (pOwned)
         {
             pOwned->~Owned_1406D4E10();
-            GetAllocator_1406D4E10()->Free(pOwned);
+            GetAllocator()->Free(pOwned);
         }
     }
 };
