@@ -27,6 +27,7 @@ struct Buffer_140C0A870
 };
 
 void sub_0000000140069CC0(void* pObject);   // 0x0000000140069CC0
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 // An entry member with its own out-of-line destructor.
 struct Member140069CC0_140C0A870
