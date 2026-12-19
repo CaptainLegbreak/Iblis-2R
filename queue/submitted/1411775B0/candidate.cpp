@@ -1,4 +1,4 @@
-// Ported by tools/clone_port.py from the verified 0x0000000141251750 (Message_141251750::Clear): the same code once relocations are masked.
+// Ported by tools/clone_port.py from the verified 0x0000000141251750 (Message_1411775B0::Clear): the same code once relocations are masked.
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
@@ -53,10 +53,18 @@ struct UnknownFieldSet
 
 struct SubA_141251750;
 struct SubB_141251750;
-void sub_0000000140754770(SubA_141251750* pMessage);   // 0x0000000140754770
-void sub_0000000140752410(SubB_141251750* pMessage);   // 0x0000000140752410
+struct Message_140754770;
+struct Message_140754770
+{
+    void Message_140754770::Clear();   // 0x0000000140754770
+};
+struct Message_140752410;
+struct Message_140752410
+{
+    void Message_140752410::Clear();   // 0x0000000140752410
+};
 
-struct Message_141251750
+struct Message_1411775B0
 {
     void* pVtable;                           // 0x00
     UnknownFieldSet tUnknown;                // 0x08
@@ -69,20 +77,20 @@ struct Message_141251750
 };
 
 // 0x00000001411775B0
-void Message_141251750::Clear()
+void Message_1411775B0::Clear()
 {
     if (nHasBits & 3)
     {
         if ((nHasBits & 1) != 0)
         {
             if (pA)
-                sub_0000000140754770(pA);
+                ((Message_140754770*)(pA))->Clear();
         }
         const bool bHasB = ((nHasBits >> 1) & 1) != 0;
         if (bHasB)
         {
             if (pB)
-                sub_0000000140752410(pB);
+                ((Message_140752410*)(pB))->Clear();
         }
     }
     memset(&nHasBits, 0, sizeof(nHasBits));
