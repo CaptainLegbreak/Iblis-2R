@@ -185,6 +185,7 @@ def gen(va, parsed):
     setters = []
     for f in fields:
         ty, width = TYPES[f['kind']]
+        setters.append('    bool has_%x() const { return (has_bits & %du) != 0; }' % (f['off'], f['mask']))
         setters.append('    void set_%x(%s v) { has_bits |= %du; f_%x = v; }'
                        % (f['off'], ty, f['mask'], f['off']))
     lines = []
@@ -216,11 +217,7 @@ def gen(va, parsed):
         lines.append('    {')
         for bit in gbits:
             f = next(x for x in fields if x['bit'] == bit)
-            if bit == 0:
-                cond = 'from.has_bits & 1u'
-            else:
-                cond = '(from.has_bits >> %d) & 1u' % bit
-            lines.append('        if (%s)' % cond)
+            lines.append('        if (from.has_%x())' % f['off'])
             lines.append('        {')
             lines.append('            set_%x(from.f_%x);' % (f['off'], f['off']))
             lines.append('        }')
