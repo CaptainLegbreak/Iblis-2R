@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 22:01:22",
+  "released": "2026-12-18 22:11:59",
+  "reason": "Fullprimary1367/1363/1371native1381 after3probes; multipleNV/lazy-save/X-Y/nullserver phases. GenericactualHash112 independentlyEQUAL each. Complete source retained, no fakeclobber/args/flags changes.",
+  "compiles": 3,
+  "distance": 1038,
+  "last_problem": "OBJECTS_OperateFunction09_Monolith: ours is 1427 bytes, the original is 1381",
+  "best": true
+ }
+]

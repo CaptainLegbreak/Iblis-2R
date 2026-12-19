@@ -1,0 +1,6 @@
+
+## 2r-mkh0 (esk), 2026-12-18 22:11:59
+
+# ObjectOperate9 Monolith
+Complete primarya1q4.cpp1426, source-anchored table9 and full rarebranch current-flow corroboration. 93847 metadata pairs old5D9D50 high but actual sourceartifact absent: normal port93847 reported no source, so primary/current source-led port used. Known quest flags/inventory scroll search/order/stone GUIDs/invisibleobject/serverhash/adjacent-room scan/portal/party/status/FX flow retained. No unknown downstream bodies; Debug33F500 and FXcallback remain unchanged opaque. Full generic Hash377260 copied from independentlyverified ordinary source, freshly compares112B EQUAL in each probe; not specialized/fabricated.
+Three sourceprobes:1367normalized/native1381 firstbody; mutable nullable server cursor +party-owner order +actual cached FXgame1363; full actual Type/PATH assertgetter boundaries1371. All multiple NV roles/op-RSI vsnativeR14/flagsR14 vsnativeR15, lazy-home/save and null-server/X-Y evaluation phases differ; no14/10byte-nearclaim. Main not EQUAL. Latestfullactualsource retained, first/second baselines preserved. No arguments dropped, network/protected body work, flags/check/normalizer/settings changes. Official pinned original image, stocktools only.
