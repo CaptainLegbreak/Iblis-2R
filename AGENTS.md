@@ -183,6 +183,8 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   for your file (statics, jump tables, `__real@` constants) need no marker.
 - Language standard: C++14 unless the unit declares `// iblis: std:c++17` on a line of its own (game code reproduced
   only under C++17 in Iblis-Resurrected; try the other standard when the order of a virtual call's loads differs).
+  Code from a C library (sljit/PCRE and the like) declares `// iblis: lang:c` instead and is compiled as C: write it
+  as the library publishes it (C's `!` is an int, so no `(int)!` workarounds).
 - Names: keep the name in `names.csv` when the address has one (an Iblis-Codex pair gives Codex's name); otherwise a
   name in Blizzard's format for the file (docs/STYLE.md), D2MOO's, or `sub_<VA>_<Verb>`. Struct offsets come from the
   disassembly (x64 pointers are 8 bytes).

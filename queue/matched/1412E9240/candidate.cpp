@@ -1,4 +1,9 @@
 // sljit's x86-64 compiler state (the error code, the code size).
+// iblis: lang:c
+#include <stddef.h>
+
+typedef struct Compiler_1412E8730 Compiler_1412E8730;
+
 struct Compiler_1412E8730
 {
     int nError;                             // 0x00
@@ -6,7 +11,8 @@ struct Compiler_1412E8730
     unsigned long long nSize;               // 0x68
 };
 
-unsigned char* sub_00000001412E8080(Compiler_1412E8730* pCompiler, unsigned long long nSize);   // 0x00000001412E8080
+struct Pool_1412E8080;
+void* sub_00000001412E8080(struct Pool_1412E8080* pPool, unsigned long long nSize);   // 0x00000001412E8080
 
 // Emits `mov rcx, rax`, preceded by `mov r8, rcx` for ops from 0x1D on, into the compiler's buffer.
 // 0x00000001412E9240

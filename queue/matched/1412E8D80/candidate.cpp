@@ -1,8 +1,10 @@
 // sljit's x86-64 emit_x86_instruction (sljitNativeX86_64.c as bundled with PCRE 8.38-8.44, before freg_map; BSD licence): computes the
 // size of an instruction with a register/immediate operand a and a general operand b, reserves it in the compiler's
 // buffer (ensure_buf, 0x1412E8080), writes the prefixes, REX byte, mod/rm, SIB, displacement and immediate, and
-// returns where the caller writes the opcode. Written as sljit has it, macros expanded. Not original form: sljit is C,
-// and its `!` (an int there) is written `(int)!` so the C++ front end keeps the same shape.
+// returns where the caller writes the opcode. Written as sljit has it (C, compiled as C), macros expanded.
+// iblis: lang:c
+
+#include <stddef.h>
 
 typedef int sljit_si;
 typedef long long sljit_sw;
@@ -19,8 +21,8 @@ struct Compiler_1412E8730
 };
 
 struct Pool_1412E8080;
-void* sub_00000001412E8080(Pool_1412E8080* pPool, unsigned long long nSize);   // 0x00000001412E8080
-int sub_00000001412E8730(Compiler_1412E8730* pCompiler, int nReg, long long nImm);   // 0x00000001412E8730
+void* sub_00000001412E8080(struct Pool_1412E8080* pPool, unsigned long long nSize);   // 0x00000001412E8080
+int sub_00000001412E8730(struct Compiler_1412E8730* pCompiler, int nReg, long long nImm);   // 0x00000001412E8730
 
 
 #define SLJIT_UNUSED        0
@@ -71,10 +73,10 @@ static const sljit_ub reg_lmap[SLJIT_NUMBER_OF_REGISTERS + 4] = {
 #define MOD_REG             0xc0
 
 #define INC_SIZE(s)         (*inst++ = (s), compiler->nSize += (s))
-#define PTR_FAIL_IF(expr)   do { if (expr) return nullptr; } while (0)
+#define PTR_FAIL_IF(expr)   do { if (expr) return NULL; } while (0)
 
 // 0x00000001412E8D80
-sljit_ub* sub_00000001412E8D80(Compiler_1412E8730* compiler, sljit_si size,
+sljit_ub* sub_00000001412E8D80(struct Compiler_1412E8730* compiler, sljit_si size,
     /* The register or immediate operand. */
     sljit_si a, sljit_sw imma,
     /* The general operand (not immediate). */
@@ -105,7 +107,7 @@ sljit_ub* sub_00000001412E8D80(Compiler_1412E8730* compiler, sljit_si size,
         if (!(b & OFFS_REG_MASK)) {
             if (NOT_HALFWORD(immb)) {
                 if (sub_00000001412E8730(compiler, TMP_REG2, immb))
-                    return nullptr;
+                    return NULL;
                 immb = 0;
                 if (b & REG_MASK)
                     b |= TO_OFFS_REG(TMP_REG2);
@@ -172,7 +174,7 @@ sljit_ub* sub_00000001412E8D80(Compiler_1412E8730* compiler, sljit_si size,
     if (rex)
         inst_size++;
 
-    inst = (sljit_ub*)sub_00000001412E8080(reinterpret_cast<Pool_1412E8080*>(compiler), 1 + inst_size);
+    inst = (sljit_ub*)sub_00000001412E8080((struct Pool_1412E8080*)compiler, 1 + inst_size);
     PTR_FAIL_IF(!inst);
 
     /* Encoding the byte. */
@@ -211,7 +213,7 @@ sljit_ub* sub_00000001412E8D80(Compiler_1412E8730* compiler, sljit_si size,
     }
 
     if (!(b & SLJIT_MEM))
-        *buf_ptr++ |= MOD_REG + (((int)!(flags & EX86_SSE2_OP2)) ? reg_lmap[b] : b);
+        *buf_ptr++ |= MOD_REG + ((!(flags & EX86_SSE2_OP2)) ? reg_lmap[b] : b);
     else if ((b & REG_MASK) != SLJIT_UNUSED) {
         if ((b & OFFS_REG_MASK) == SLJIT_UNUSED || (b & OFFS_REG_MASK) == TO_OFFS_REG(SLJIT_SP)) {
             if (immb != 0 || reg_lmap[b & REG_MASK] == 5) {
@@ -262,5 +264,5 @@ sljit_ub* sub_00000001412E8D80(Compiler_1412E8730* compiler, sljit_si size,
             *(sljit_si*)buf_ptr = imma;
     }
 
-    return ((int)!(flags & EX86_SHIFT_INS)) ? inst : (inst + 1);
+    return (!(flags & EX86_SHIFT_INS)) ? inst : (inst + 1);
 }
