@@ -9,5 +9,16 @@
   "distance": 1014,
   "last_problem": "sub_000000014036F1C0: ours is 282 bytes, the original is 268",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 22:36:57",
+  "released": "2026-12-18 22:41:50",
+  "reason": "FreshactualClient004BC500 Range mechanism276/native268; unionpublicSeed249worse discarded. Two bounded fullsource probes, no repeatold pointergrammar; scalarfullsource retained.",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "OBJECTS_InitFunction02_Urn: ours is 263 bytes, the original is 268",
+  "best": true
  }
 ]
