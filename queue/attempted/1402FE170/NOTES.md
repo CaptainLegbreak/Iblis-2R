@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-19 01:57:35
+
+Positive complete primary PATH_IdaStar IDAStar.cpp390 corroborates whole current250B flow; sole callee2FDDF0 positively ComputePathWithRooms299. Natural Win64 PathInfo D2DrlgPresets111 and actual Coords32 D2Drlg54, full Dungeon303 nullable coordinate copy. Four launches: one missing string.h compile error, then baseline282B, forceinline282B, object inspection (not compile). Two compiled bodies identical. COFF shows realGS cookie frame90 vs native80 with no cookie; same scalar instruction order broadly, but copied room/temporary stack placement differs and tail add vs lea. No fake pointer members, padding, flags, security-cookie suppression, removed assertions, or helper parity claim. Future original-build source/type or GS proof needed. Complete source preserved.
