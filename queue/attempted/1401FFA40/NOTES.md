@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-19 15:36:53
-
-# ClientStart45 AuraStateOverlay`r`nFullprimary Unknown004F1430.cpp145 and validatedprefix corroborate state/overlaybounds/optionalstatecheck/visualoverlay. Actualtablecounts2D0/1268, recordstateA0/overlays166/168. All APIs opaque. Full Gfx3405 AddUnitOverlay source hasEIGHTinputs and USED eighth speed-randomization input; currentcaller onlysetsthroughslot7. We retain full8sourceinputs, do NOT claimunusedarg or silentlyomit it.`r`nTwo scratchbodies309normalized then278 after trueGetTables helper forcedinline (native hasno localhelper calls). Native274: remainingfourinstruction groups are extra8thstackzero setup/call scheduling. NoEQUAL or helperclobber claim, no checker/flagchange. Currentfullsource278 preferred. Safefuture callee-first ordinary0E2380 fullbody audit may establishmodernAPI, not allowedto infer omissionfromsizealone.

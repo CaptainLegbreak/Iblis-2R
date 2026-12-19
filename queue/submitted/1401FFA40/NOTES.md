@@ -1,0 +1,8 @@
+# AuraStateOverlay — modern overlay API proof,274B EQUAL
+Fresh owner after prior0709 correctly held classical eight-input API because eighth was USED in original Gfx.cpp3405. Read full prior NOTES/ATTEMPTS before experiment; no replay of count/helper families.
+
+New positive evidence: complete ordinary source-identified target GFX_AddUnitOverlay0E2380 (1349B) audited through normal stock brief against full primary Gfx3405. Five pushes plus0x120 allocation make frame delta0x148. Only incoming stack slots5/6/7 are read, at currentRSP170/178/180. Eighth would be188: no such read, no incoming-stack address escape, no dynamic stack indexing. Full current speed publication is recordC4<<4 directly; entire classic speed-randomization conditional/seed work using argument8 is absent. Remaining conditional random frame uses actual FOURTH register input retained. Current caller supplies seven physical inputs. This establishes a labelled modern seven-input API view, not merely inferred from caller distance and not an invented unused/dead carrier. External callee remains opaque, body never reconstructed/compiled/modified/executed. Public CUNIT/protected implementations were not inspected.
+
+Changed only inherited eight-input overlay prototype/call to source-evidence modern seven-input view, explicit differs explanation. All current caller logic/counts/retail assert/three callback inputs and seven actual overlay inputs retained. FIRST scratch EQUAL274. Old source8 baseline retained privately for provenance. No verifier/flags/settings/image/compiler changes; no source padding/barriers/extra reads.
+
+Normal brief initial ATTEMPTS encoding failed under default cp1252 on prior arrow character; process-only PYTHONUTF8=1 rerun succeeded, no repo tool changes.
