@@ -1,8 +1,6 @@
-// Calls virtual slot 31 (vtable +0xF8) of the object.
-
-class sub_0000000140A3A680_Class
+// 0x0000000140A3A680 thunk vcall:C_140A3A680
+struct C_140A3A680
 {
-public:
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -34,11 +32,8 @@ public:
     virtual void Slot28();
     virtual void Slot29();
     virtual void Slot30();
-    virtual void Slot31();   // +0xF8
+    virtual void Slot31();
 };
 
-// 0x0000000140A3A680
-void sub_0000000140A3A680(sub_0000000140A3A680_Class* pObject)
-{
-    pObject->Slot31();
-}
+void (C_140A3A680::*volatile gp_140A3A680)() = &C_140A3A680::Slot31;
+
