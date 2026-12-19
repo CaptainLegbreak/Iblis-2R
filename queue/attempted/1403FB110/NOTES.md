@@ -1,0 +1,6 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-18 18:53:37
+
+Identity: anchored srvhit16, full primary MissMode.cpp1745 and verified93847unpaired45E610, entire state allocation/callback/merge/toggle/aura/expiry/event flow corroborated. All direct callee roles known from full source+current ABI; direct protected none. Ordinary inlined expiry comes from actual StatsEx.cpp1592 (float24 retail representation), NOT a protected out-of-line expiry call/body.
+Four probes: nestedSkill599 normalized/native623; literal primary combinedSkill618; actual nullable UnitId/UnitType accessor boundaries623 normalized; true primary int Id vs uint variant inert623. Equal length does not mean byte equal: GetSkills call sits at wrong prefix offset and nonvolatile homes/roles differ. Native keeps owner in actual stack70+R10 through formula then reloads for allocation, ours retains ownerR13 and spills level in70; native skillEBP/recordR14/lengthR13 vs ours skillR14/recordRBP/lengthR12. No artificial storage/clobber/padding tried.
+Full actual eightformal Event retained, matched twoformal Gfx setter retained. Original lookup-list remains separate from newly allocated list (even when lookup was null), exactly as real source; no source bug silently fixed. Callback3AEE60 positive role from full caller source and current function-pointer reference, kept opaque.
