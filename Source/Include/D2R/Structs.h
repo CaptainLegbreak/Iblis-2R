@@ -1907,6 +1907,7 @@ struct Context_140A4BDA0;
 struct Context_140A4C650;
 struct Context_140B374D0;
 struct Context_140BABB90;
+struct Context_140BD5EC0;
 struct Context_140BF47A0;
 struct Context_140D07B20;
 struct Context_140D81A40;
@@ -4243,6 +4244,7 @@ struct KeySlot_0000000140FC2980;
 struct KeySlot_0000000140FC2A40;
 struct Key_0000000140B2FF70;
 struct Key_0000000140B4FF00;
+struct Key_0000000140B67310;
 struct Key_0000000140B713A0;
 struct Key_0000000140FC2980;
 struct Key_100AE0;
@@ -4268,6 +4270,7 @@ struct Key_140F044E0;
 struct Key_1413729A0;
 struct Key_141372A10;
 struct Key_141372A80;
+struct Keys_0000000140B67310;
 struct KindInfo;
 struct Label;
 struct Label_14013B620;
@@ -4285,6 +4288,7 @@ struct Layout_140E13AB0;
 struct Layout_140E13C40;
 struct Layout_140FCFE50;
 struct LazyLock_0000000140AE28B0;
+struct Less_0000000140B67310;
 struct Level;
 struct Level_1402C9080;
 struct Level_140336E40;
@@ -7515,6 +7519,7 @@ struct Owner_14138C2B0;
 struct Owner_141395510;
 struct Owner_1413A35C0;
 struct Owner_1413A3610;
+struct Owner_1413A9360;
 struct Owner_1413AC750;
 struct Owner_1413ACEF0;
 struct Owner_1413C5000;
@@ -10109,6 +10114,7 @@ struct Timer_14067A890;
 struct Timer_140A2B220;
 struct Timer_140C31650;
 struct Timer_1414FA760;
+struct Timers_1413A9360;
 struct Timestamp_1414F8850;
 struct Timing_1401B94F0;
 struct Tlv_140BB13E0;
@@ -25909,6 +25915,14 @@ struct Context_140BABB90
     Channel_140BABB90 aChannels[2];                  // +0x278  0x0000000140BABB90
 };
 
+struct Context_140BD5EC0
+{
+    char _unk0x00[0x98];
+    unsigned long long Rsp;                          // +0x98  0x0000000140BD5EC0
+    char _unk0xA0[0x58];
+    unsigned long long Rip;                          // +0xF8  0x0000000140BD5EC0
+};
+
 struct Context_140BF47A0
 {
     char _unk0x00[0x4870];
@@ -39717,6 +39731,11 @@ struct Key_0000000140B4FF00
     char _unk0x00[0x10];                           // size only, from 0x0000000140B4FF00
 };
 
+struct Key_0000000140B67310
+{
+    unsigned char aBytes[16];                        // +0x00  0x0000000140B67310
+};
+
 struct Key_0000000140B713A0
 {
     unsigned char aHigh[5];                          // +0x00  0x0000000140B713A0
@@ -39843,6 +39862,11 @@ struct Key_141372A80
 {
     unsigned int nHigh;                              // +0x00  0x0000000141372A80
     unsigned int nLow;                               // +0x04  0x0000000141372A80
+};
+
+struct Keys_0000000140B67310
+{
+    Key_0000000140B67310* pData;                     // +0x00  0x0000000140B67310
 };
 
 struct KindInfo
@@ -39976,6 +40000,11 @@ struct LazyLock_0000000140AE28B0
     volatile long nState;                            // +0x00  0x0000000140AE28B0
     char _unk0x04[0x4];
     CRITICAL_SECTION tSection;                       // +0x08  0x0000000140AE28B0
+};
+
+struct Less_0000000140B67310
+{
+    Keys_0000000140B67310* pKeys;                    // +0x00  0x0000000140B67310
 };
 
 struct Level
@@ -64079,6 +64108,12 @@ struct Owner_1413A3610
     Function_1413A3610 onEvent;                      // +0x40  0x00000001413A3610
 };
 
+struct Owner_1413A9360
+{
+    char _unk0x00[0x8];
+    Timers_1413A9360* pTimers;                       // +0x08  0x00000001413A9360
+};
+
 struct Owner_1413AC750
 {
     char _unk0x00[0x8];
@@ -79459,6 +79494,14 @@ struct Timer_1414FA760
     unsigned long long nNextTick;                    // +0x50  0x00000001414FA760
     char _unk0x58[0x18];
     int nPeriodSeconds;                              // +0x70  0x00000001414FA760
+};
+
+struct Timers_1413A9360
+{
+    char _unk0x00[0x1B8];
+    void* pNext;                                     // +0x1B8  0x00000001413A9360
+    char aList[0x10];                                // +0x1C0  0x00000001413A9360
+    void* pFirst;                                    // +0x1D0  0x00000001413A9360
 };
 
 struct Timestamp_1414F8850

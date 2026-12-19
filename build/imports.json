@@ -31,6 +31,8 @@
   "0x00000001415DC588": "InitializeConditionVariable",
   "0x00000001415DC590": "SleepConditionVariableSRW",
   "0x00000001415DC5A8": "RtlCaptureContext",
+  "0x00000001415DC5B0": "RtlVirtualUnwind",
+  "0x00000001415DC5B8": "RtlLookupFunctionEntry",
   "0x00000001415DC5C0": "SuspendThread",
   "0x00000001415DC5C8": "GetThreadContext",
   "0x00000001415DC5D0": "OpenThread",
