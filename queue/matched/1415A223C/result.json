@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001415A223C",
  "target": "sub_00000001415A223C",
  "problems": [],
@@ -29,5 +29,7 @@
    "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
    "best": true
   }
- ]
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 04:30:28"
 }

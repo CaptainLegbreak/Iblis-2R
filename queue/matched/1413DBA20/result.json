@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001413DBA20",
  "target": "Message_00000001413DBA20::MergeFrom",
  "problems": [
@@ -19,5 +19,7 @@
  "contributor": "freebuff-cloud",
  "chat": "2r-fc30",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 04:30:28"
 }

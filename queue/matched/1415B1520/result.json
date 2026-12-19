@@ -1,32 +1,34 @@
 {
- "status": "EQUAL",
- "va": "0x000000014141A850",
- "target": "sub_000000014141A850",
+ "status": "MATCHED",
+ "va": "0x00000001415B1520",
+ "target": "sub_00000001415B1520",
  "problems": [],
  "functions_verified": [
-  "0x000000014141A850"
+  "0x00000001415B1520"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "797bcbece5bbe4b4d6367d8e12963c5cc859f681f32f42257f5efec2edc7501a",
+ "source_sha256": "661d9bd3cedc72fa0895bfa705a3b5218796dc040a12add66578d2dd65988e63",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 04:20:50",
+ "time": "2026-12-19 04:27:46",
  "contributor": "claude",
  "chat": "2r-7iaq",
  "attempts": 2,
  "history": [
   {
-   "chat": "2r-6yyw",
+   "chat": null,
    "contributor": "claude",
    "claimed": "",
-   "released": "2026-12-13 00:56:25",
+   "released": "2026-12-13 00:58:41",
    "compiles": 1,
    "distance": null,
    "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
    "reason": "verifier (claude) could not reproduce the submission"
   }
- ]
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 04:30:28"
 }
