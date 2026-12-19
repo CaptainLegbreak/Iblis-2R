@@ -12,6 +12,12 @@
 "source": "declarations in 0 unit(s)",
 "text": null
 },
+"0x00000001402EE140": {
+"name": "CubeParam",
+"proto": "char",
+"source": "declarations in 1 unit(s)",
+"text": "extern char CubeParam;"
+},
 "0x0000000140423138": {
 "name": "tIds",
 "proto": null,
@@ -2085,7 +2091,7 @@
 "0x0000000141725EC0": {
 "name": "g_0000000141725EC0",
 "proto": "void*[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern void* g_0000000141725EC0[];"
 },
 "0x0000000141725EF0": {
@@ -2467,10 +2473,10 @@
 "text": "extern void* g_000000014172EE08[];"
 },
 "0x000000014172F448": {
-"name": "g_000000014172F448",
+"name": "gpRowFunctorVTable",
 "proto": "void*[]",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014172F448[];"
+"source": "declarations in 2 unit(s)",
+"text": "extern void* gpRowFunctorVTable[];"
 },
 "0x0000000141731280": {
 "name": "g_0000000141731280",
@@ -35283,7 +35289,7 @@
 "0x0000000141E14C40": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 123 unit(s)",
+"source": "declarations in 125 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_0000000141E14C40[4];"
 },
 "0x0000000141E14C70": {
@@ -93584,6 +93590,12 @@
 "source": "definition in 0x000000014023DC40",
 "text": "void DATATBLS_LoadSomeTxts(unsigned char version);"
 },
+"0x000000014023F9E0": {
+"name": "sub_000000014023F9E0",
+"proto": "void(unsigned char)",
+"source": "definition in 0x000000014023F9E0",
+"text": "void sub_000000014023F9E0(unsigned char version);"
+},
 "0x000000014023FEC0": {
 "name": "sub_000000014023FEC0",
 "proto": "void(unsigned char)",
@@ -93629,7 +93641,7 @@
 "0x00000001402492B0": {
 "name": "DATATBLS_CompileTxt",
 "proto": "void(unsigned char,char const*,char const*,char const*,D2BinFieldStrc*,unsigned long long,D2TxtRowCallback*)",
-"source": "declarations in 22 unit(s)",
+"source": "declarations in 24 unit(s)",
 "text": "void DATATBLS_CompileTxt(unsigned char nDataSet, const char* szName, const char* szFile, const char* szTable, D2BinFieldStrc* pFields, Size nRecordSize, D2TxtRowCallback* pCallback);"
 },
 "0x000000014024BD10": {
@@ -93727,6 +93739,12 @@
 "proto": "void(Array_14024D2F0*,Element_14024D2F0*)",
 "source": "definition in 0x000000014024D2F0",
 "text": "void sub_000000014024D2F0(Array_14024D2F0* pArray, Element_14024D2F0* pDest);"
+},
+"0x000000014024D3B0": {
+"name": "sub_000000014024D3B0",
+"proto": "void(D2VectorStrc*,D2VectorStrc*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_000000014024D3B0(D2VectorStrc*,D2VectorStrc*);"
 },
 "0x000000014024D530": {
 "name": "sub_000000014024D530",
@@ -98354,11 +98372,23 @@
 "source": "definition in 0x00000001402EE110",
 "text": "void sub_00000001402EE110(void* pContext, const char* szText, Table_1402EE110* pTable, int nIndex, int nUnused, int nFlags);"
 },
+"0x00000001402EE1D0": {
+"name": "DATATBLS_LoadCubeMainTxt",
+"proto": "void(unsigned char)",
+"source": "definition in 0x00000001402EE1D0",
+"text": "void DATATBLS_LoadCubeMainTxt(unsigned char version);"
+},
 "0x00000001402EF4D0": {
 "name": "sub_00000001402EF4D0",
 "proto": "void(Array_1402EF4D0*,Element_1402EF4D0*)",
 "source": "definition in 0x00000001402EF4D0",
 "text": "void sub_00000001402EF4D0(Array_1402EF4D0* pArray, Element_1402EF4D0* pDest);"
+},
+"0x00000001402EF5D0": {
+"name": "D2TxtRowVector_MoveFrom",
+"proto": "void(D2TxtRowVector*,D2TxtRowVector*)",
+"source": "declarations in 1 unit(s)",
+"text": "void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther);"
 },
 "0x00000001402EF790": {
 "name": "sub_00000001402EF790",

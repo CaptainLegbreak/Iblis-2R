@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001402EE1D0",
  "target": "DATATBLS_LoadCubeMainTxt",
  "problems": [
@@ -39,5 +39,7 @@
    "distance": null,
    "last_problem": ""
   }
- ]
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 05:44:56"
 }
