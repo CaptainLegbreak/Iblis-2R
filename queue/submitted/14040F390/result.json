@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014040F390",
+ "target": "OBJECTS_OperateFunction42_SanctuaryTome",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mode, GetQuest"
+ ],
+ "functions_verified": [
+  "0x000000014040F390"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x94",
+   "callee": "0x000000014036B470",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, qword ptr [rdi]",
+   "bytes": "488b0f"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c0e85e21b0e5fde4d3fb8b82f5dc6ceab7bd3618f9450a0086cb6dd6ffe76e08",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 18:05:59",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 2,
+ "history": []
+}
