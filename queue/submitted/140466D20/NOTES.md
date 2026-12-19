@@ -1,1 +1,0 @@
-Full primary SkillDruid.cpp462 and complete current flow. Known ordinary stat/skill/evaluator dependencies. UpdateAnimRateAndVel retains all three real arguments per D2CommonApi.h401 and exact1BCBA0/3B6710. Official pinned reference, no changes to checks/settings.

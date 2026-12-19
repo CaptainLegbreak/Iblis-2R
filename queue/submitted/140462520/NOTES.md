@@ -1,2 +1,0 @@
-# Start60 SuckBlood
-Fresh source-identified primary SkillDruid_005D1080.cpp409, supported unpaired1405877E0, complete expanded Result Skills.cpp4118 and Roll SUnitDmg.cpp3324. Game dataset supplied to each real expanded skill/Min/Max lookup as current caller shows. All opaque gameplay dependencies retain observed actual formals. Exact existing180B damage RAII kit reused. First-body stock EQUAL1072B/3 unwind entries. No image/settings/flags changes. Original exact pinned image is official setup reference, no compatibility wrapper.

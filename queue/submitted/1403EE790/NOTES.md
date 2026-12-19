@@ -1,3 +1,0 @@
-Positive anchored objecttable22 + complete modern58FD00 Well source and primaryObjMode1938. Actual RegenerateMax returns unsignedchar2*parm2 (Objects.cpp2316); no truncation invented. Actual object record and charge setter assert unit/type. Full opaque WellHeal3EE530 ordinary source role old5949A0, all direct ABI flows corroborated. Official pin stocktools, no protected/network body work.
-
-Second probe EQUAL403B/6unwind: literal primary Units.cpp1862 object record accessor returns in type==2 arm, then its existing actual type-failure halt/assert tail. Sequential D2_ASSERT unit/type baseline had only three cold-tail branch displacements different. Actual source if/return shape fixes all; no check removed/manufactured.
