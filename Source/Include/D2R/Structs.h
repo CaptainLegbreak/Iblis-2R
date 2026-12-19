@@ -7645,6 +7645,7 @@ struct Pair_1402F4F10;
 struct Pair_140358BA0;
 struct Pair_14057E040;
 struct Pair_1405A25B0;
+struct Pair_14061DC10;
 struct Pair_1406627A0;
 struct Pair_140662810;
 struct Pair_140662880;
@@ -10589,6 +10590,7 @@ struct VTable_140FCB970;
 struct Value1407FFFA0;
 struct Value16_1401F2220;
 struct ValueList_1400EBDF0;
+struct ValueNode_1404C3B50;
 struct Value_000000014010AE30;
 struct Value_00000001411459C0;
 struct Value_0000000141145A50;
@@ -65045,6 +65047,12 @@ struct Pair_1405A25B0
     Array_1405A25B0 tSecond;                         // +0x18  0x00000001405A25B0
 };
 
+struct Pair_14061DC10
+{
+    void* pFirst;                                    // +0x00  0x000000014061DC10
+    void* pSecond;                                   // +0x08  0x000000014061DC10
+};
+
 struct Pair_1406627A0
 {
     void* pFirst;                                    // +0x00  0x00000001406627A0
@@ -82642,6 +82650,12 @@ struct ValueList_1400EBDF0
     char _unk0x00[0xB40];
     int* values;                                     // +0xB40  0x00000001400EBDF0
     unsigned __int64 count;                          // +0xB48  0x00000001400EBDF0
+};
+
+struct ValueNode_1404C3B50
+{
+    char _unk0x00[0x18];
+    void* pValue;                                    // +0x18  0x00000001404C3B50
 };
 
 struct Value_000000014010AE30

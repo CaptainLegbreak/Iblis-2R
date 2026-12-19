@@ -18237,7 +18237,7 @@
 "0x00000001419D4C30": {
 "name": "g_00000001419D4C30",
 "proto": "HashTable_1400ACF00",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern HashTable_1400ACF00 g_00000001419D4C30;"
 },
 "0x00000001419D4C78": {
@@ -20403,13 +20403,13 @@
 "0x00000001419F95F0": {
 "name": "g_00000001419F95F0",
 "proto": "HashTable_1404C3AB0",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern HashTable_1404C3AB0 g_00000001419F95F0;"
 },
 "0x00000001419F9610": {
 "name": "g_00000001419F9610",
 "proto": "HashTable_1404C3AB0",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern HashTable_1404C3AB0 g_00000001419F9610;"
 },
 "0x00000001419F9630": {
@@ -52491,7 +52491,7 @@
 "0x0000000141EDB11E": {
 "name": "g_0000000141EDB11E",
 "proto": "bool",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern bool g_0000000141EDB11E;"
 },
 "0x0000000141EDB204": {
@@ -87602,6 +87602,12 @@
 "source": "definition in 0x00000001400AD110",
 "text": "void sub_00000001400AD110(Array_00000001400AD110* pArray, const int& nValue);"
 },
+"0x00000001400AD190": {
+"name": "sub_00000001400AD190",
+"proto": "void()",
+"source": "definition in 0x00000001400AD190",
+"text": "void sub_00000001400AD190();"
+},
 "0x00000001400AD4E0": {
 "name": "sub_00000001400AD4E0",
 "proto": "void(Array_1400AD4E0*,unsigned long long)",
@@ -105670,9 +105676,9 @@
 },
 "0x00000001404C3B50": {
 "name": "sub_00000001404C3B50",
-"proto": "char const*(unsigned short,void*)",
-"source": "declarations in 11 unit(s)",
-"text": "const char* sub_00000001404C3B50(unsigned short,void*);"
+"proto": "void*(unsigned short,void*)",
+"source": "definition in 0x00000001404C3B50",
+"text": "void* sub_00000001404C3B50(unsigned short wKey, void* pDefault);"
 },
 "0x00000001404C3BF0": {
 "name": "sub_00000001404C3BF0",
@@ -116995,6 +117001,12 @@
 "proto": "void(Args_14061D950*,void*,void(*)(void*,void*,void*,void*,void*))",
 "source": "definition in 0x000000014061D950",
 "text": "void sub_000000014061D950(Args_14061D950* pArgs, void* pUnused, Callback_14061D950 pfnCallback);"
+},
+"0x000000014061DC10": {
+"name": "Array_14061DC10::Array_14061DC10",
+"proto": "(Range_14061DC10 const&tRange pData nullptr,nCount,)",
+"source": "definition in 0x000000014061DC10",
+"text": "Array_14061DC10::Array_14061DC10(const Range_14061DC10& tRange) : pData(nullptr), nCount(0), nCapacity(0);"
 },
 "0x000000014061E9C0": {
 "name": "sub_000000014061E9C0",
