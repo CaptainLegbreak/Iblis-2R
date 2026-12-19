@@ -1,0 +1,1 @@
+Complete primary D2Common/Items/ItemMods.cpp1846 PropertyFunc04 +known anchored propertytable163D760 indices6/17 controls; exact new source Func03 provides same complete12incoming/11outgoing ABI, source04 omits source03 type==1 check as actualfullbody. All ordinary BaseStats/Roll/General roles positivelysourceknown; no privateclobbers/unknownbody/flags. Stock exactpinnedimage.
