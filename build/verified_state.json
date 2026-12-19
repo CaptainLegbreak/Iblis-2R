@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-19 23:23:19",
+ "time": "2026-12-19 23:24:40",
  "files": {
   "tools/board.py": "9aff559a7993be7dc6b0b845c40892b1bc28727caa64e846bccb0d3685b457b9",
   "tools/brief.py": "b7724e7de0795aad90cfa09a4bd3c07722956414e200a9b16425ad4b1db76f78",
@@ -35,7 +35,7 @@
   "tools/workqueue.py": "d0f525834c1a1288527bebfabe52e9e81a77507a1a9e65df99631fedf9820f61",
   "Source/Include/D2Assert.h": "e66dc82ba78135fc2751e51fc229594b09fae0adc083744ba203894447d57712",
   "Source/Include/D2R/Allocator.h": "19e6c585cc8d6b11234576f578536e99ea36051e350cce5688264ffded7834a9",
-  "Source/Include/D2R/Structs.h": "bcff38042cd1e165ef7b2a7db345db80121e4ff695564588784949554c2f940f",
+  "Source/Include/D2R/Structs.h": "205861ba2391397cd3e54f6bde1bb0b5ea75f2e9fd9ba2d23c4747035ee8b327",
   "build/config.json": "9693f22298fcc968a51209d37e3616a20af84249e48ebd909ff913fe5bc4a1a5",
   "build/toolchain.sha256": "36ea89f7185017cee44aafbb844327cef98630972034218bd2381b94892f9a19",
   "build/library_functions.json": "9cbdc54ed11df8a156385162ebc4587e389a2ea30fbb8c90e71505b94319f073"

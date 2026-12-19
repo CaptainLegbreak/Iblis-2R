@@ -3872,6 +3872,7 @@ struct ID3D11DeviceContext_140A57230;
 struct ID3D11DeviceContext_140A57630;
 struct ID3D11Device_140A57230;
 struct ID3D11Device_140A57630;
+struct ID3D11UnorderedAccessView;
 struct ID3D12GraphicsCommandList;
 struct ID3D12PipelineState;
 struct IDeletable_00000001411FEE30;
@@ -7502,6 +7503,7 @@ struct Owner_14131C650;
 struct Owner_141328730;
 struct Owner_141334470;
 struct Owner_14133E420;
+struct Owner_14133E9B0;
 struct Owner_141340170;
 struct Owner_141340A50;
 struct Owner_14134C2F0;
@@ -7995,6 +7997,7 @@ struct Record_140A4D1B0;
 struct Record_140A4D590;
 struct Record_140A5DE20;
 struct Record_140C12750;
+struct Record_140C2E450;
 struct Record_140C34240;
 struct Record_140C375E0;
 struct Record_140C38AC0;
@@ -8479,6 +8482,7 @@ struct Settings_141328730;
 struct Settings_1413288E0;
 struct Settings_141328C40;
 struct Settings_14133E420;
+struct Settings_14133E9B0;
 struct Settings_141340170;
 struct Sha256_0000000140BB4140;
 struct Shape_14101CF60;
@@ -10283,6 +10287,8 @@ struct UIVtbl_140D1E690;
 struct UIntArray_1410CDA80;
 struct UVec2_1407FAF80;
 struct UVec3_1407FB030;
+struct UavPending_140A495E0;
+struct UavSlot_140A495E0;
 struct UcdRecord_1416D5900;
 struct UniquePtr_00000001408B6D60;
 struct UniquePtr_14057C9C0;
@@ -63980,6 +63986,16 @@ struct Owner_14133E420
     void* pHandler;                                  // +0x1E8  0x000000014133E420
 };
 
+struct Owner_14133E9B0
+{
+    char _unk0x00[0xE8];
+    Settings_14133E9B0* pSettings;                   // +0xE8  0x000000014133E9B0
+    char _unk0xF0[0x8];
+    Settings_14133E9B0* pLocalSettings;              // +0xF8  0x000000014133E9B0
+    char _unk0x100[0x168];
+    char tQueue[8];                                  // +0x268  0x000000014133E9B0
+};
+
 struct Owner_141340170
 {
     char _unk0x00[0xE8];
@@ -67308,6 +67324,23 @@ struct Record_140C12750
     Optional_140C12750 aOptions[4];                  // +0x80  0x0000000140C12750
 };
 
+struct Record_140C2E450
+{
+    char tFirst[0x58];                               // +0x00  0x0000000140C2E450
+    char tSecond[0x98];                              // +0x58  0x0000000140C2E450
+    unsigned long long nF0;                          // +0xF0  0x0000000140C2E450
+    unsigned int nF8;                                // +0xF8  0x0000000140C2E450
+    char _unk0xFC[0x4];
+    unsigned long long n100;                         // +0x100  0x0000000140C2E450
+    unsigned int n108;                               // +0x108  0x0000000140C2E450
+    unsigned int n10C;                               // +0x10C  0x0000000140C2E450
+    unsigned int n110;                               // +0x110  0x0000000140C2E450
+    unsigned int n114;                               // +0x114  0x0000000140C2E450
+    unsigned int n118;                               // +0x118  0x0000000140C2E450
+    unsigned int n11C;                               // +0x11C  0x0000000140C2E450
+    unsigned char b120;                              // +0x120  0x0000000140C2E450
+};
+
 struct Record_140C34240
 {
     char _unk0x00[0x68];
@@ -70284,6 +70317,14 @@ struct Settings_14133E420
     unsigned int nFlags;                             // +0xA8  0x000000014133E420
     char _unk0xAC[0xCD];
     bool bEnabled;                                   // +0x179  0x000000014133E420
+};
+
+struct Settings_14133E9B0
+{
+    char _unk0x00[0xA8];
+    unsigned int nFlags;                             // +0xA8  0x000000014133E9B0
+    char _unk0xAC[0xCD];
+    bool bEnabled;                                   // +0x179  0x000000014133E9B0
 };
 
 struct Settings_141340170
@@ -80589,6 +80630,17 @@ struct UIntArray_1410CDA80
 {
     unsigned int* pData;                             // +0x00  0x00000001410CDA80
     unsigned int nCount;                             // +0x08  0x00000001410CDA80
+};
+
+struct UavPending_140A495E0
+{
+    char _unk0x00[0x10];
+    unsigned int nSlot;                              // +0x10  0x0000000140A495E0
+};
+
+struct UavSlot_140A495E0
+{
+    ID3D11UnorderedAccessView* pView;                // +0x00  0x0000000140A495E0
 };
 
 struct UcdRecord_1416D5900
