@@ -1,0 +1,1 @@
+Positive complete primary D2Common/Items/ItemMods2569 PropertyFunc13 +anchored propertytable13 +exactFunc01/03/04 kit. All directdeps ordinarysourceknown; MaxDurability matched256330 and actualSetStat254410 fourthushort. Complete12incoming/11outgoing retained, nativeexplicitreservedzero supportsrealABI. No unknownbody/clobber/check/flags changes, stock exactpinnedimage.
