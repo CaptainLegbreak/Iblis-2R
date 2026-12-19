@@ -1,6 +1,3 @@
-
-## 2r-5d28 (claude), 2026-12-19 21:08:39
-
 # 0x14071CA30 ReadMessageNoVirtual<T> for a one-uint64 message (protobuf 2.6)
 
 Same inline set as 0x14118E940 (see its NOTES), with field 1 a uint64 varint
