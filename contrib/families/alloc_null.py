@@ -20,10 +20,11 @@ Forms, tried in order by `try` (a store is a zeroing `mov [rax+off],reg`):
   e  only the lowest dword as unsigned chars, the other dwords and unaligned qwords as unsigned ints, so the bytes do
      not merge with a neighbouring word store (0x140751140)
   d  every store a qword: the last one is four unsigned chars and an unsigned int (0x1411BCAC0, a 0x20-byte object)
+  h  qword stores as two unsigned ints, dword stores as unsigned char members (0x1412904B0)
 Word and byte stores keep their own width (a real byte member already gives the tail: 0x14120EA30).
 
   python contrib/families/alloc_null.py scan              open VAs, one per line (for grind.py --list)
-  python contrib/families/alloc_null.py gen VA [a|b|c|d|e]    the candidate source on stdout (default: first form that fits)
+  python contrib/families/alloc_null.py gen VA [a|b|c|d|e|f|g|h]    the candidate source on stdout (default: first form that fits)
   python contrib/families/alloc_null.py forms VA          the forms that fit, in the order to try them
 """
 import os, re, subprocess, sys
@@ -93,7 +94,7 @@ def forms(p):
             f.append('b')
         if sum(1 for o, w in p['stores'] if w == 4) > 1:
             f.append('e')
-        f += ['f', 'g']
+        f += ['f', 'g', 'h']
         return f
     if all(w == 8 for o, w in p['stores']):
         return ['c', 'd']
@@ -102,9 +103,13 @@ def forms(p):
 
 def vtbl_decl(T):
     """The verified tree's own declaration of the vtable global, when it has one (else char[])."""
-    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'queue', 'matched')
-    out = subprocess.run(['grep', '-rhE', r'^extern [A-Za-z_][A-Za-z0-9_ ]*\*? ?g_%s\[\];' % T, root],
-                         capture_output=True, text=True).stdout.split('\n')
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    pat = r'^extern [A-Za-z_][A-Za-z0-9_ ]*\*? ?g_%s\[\];' % T
+    try:
+        out = subprocess.run(['git', '-C', root, 'grep', '-hE', pat, '--', 'queue/matched'],
+                             capture_output=True, text=True).stdout.split('\n')
+    except OSError:
+        out = []
     for line in out:
         m = re.match(r'extern (const )?(void\*|char) ?g_%s\[\];' % T, line)
         if m:
@@ -119,6 +124,15 @@ def gen(va, p, form):
     first_store = min(p['stores'])
     members, body = {}, []
     for o, w in p['stores']:
+        if form == 'h' and w == 8:
+            members[o] = (w, '    unsigned int n%02X, n%02X;   // 0x%02X' % (o, o + 4, o))
+            body += ['        n%02X = 0;' % o, '        n%02X = 0;' % (o + 4)]
+            continue
+        if form == 'h' and w == 4:
+            names = ['n%02X' % (o + k) for k in range(w)]
+            members[o] = (w, '    unsigned char %s;   // 0x%02X' % (', '.join(names), o))
+            body += ['        %s = 0;' % n for n in names]
+            continue
         if form == 'g' and (o, w) == first_store and w > 1:
             names = ['n%02X' % (o + k) for k in range(w)]
             members[o] = (w, '    unsigned char %s;   // 0x%02X' % (', '.join(names), o))
