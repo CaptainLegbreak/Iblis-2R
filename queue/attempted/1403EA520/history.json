@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 23:06:48",
+  "released": "2026-12-18 23:11:34",
+  "reason": "Full corrected fiveformal source909/native929; automatic913 source rejected as wrong branch and replaced withcorrect909; all3correct sourceboundaries inert.",
+  "compiles": 5,
+  "distance": 1016,
+  "last_problem": "OBJMODE_CalculateShrineStatBonus: ours is 909 bytes, the original is 929",
+  "best": true
+ }
+]
