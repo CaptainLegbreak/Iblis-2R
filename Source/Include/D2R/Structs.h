@@ -1759,6 +1759,7 @@ struct CodedInput_14122C5C0;
 struct Collate_1407C3D10;
 struct CollisionGrid_1402AB0A0;
 struct Color_1401F23D0;
+struct Color_14099B430;
 struct CommandContext_140A2E310;
 struct CommandContext_140A315F0;
 struct CommandHeader;
@@ -1870,6 +1871,7 @@ struct Context_1408ADAC0;
 struct Context_1408AE660;
 struct Context_1408C0370;
 struct Context_140902A70;
+struct Context_14099B430;
 struct Context_1409A23D0;
 struct Context_1409AA6A0;
 struct Context_1409B72E0;
@@ -3634,6 +3636,7 @@ struct Handle_1408B51B0;
 struct Handle_1408FD400;
 struct Handle_14090FB40;
 struct Handle_14097E700;
+struct Handle_14099B430;
 struct Handle_14099B9F0;
 struct Handle_14099E1F0;
 struct Handle_1409B2840;
@@ -3852,6 +3855,7 @@ struct ID3D12PipelineState;
 struct IDeletable_00000001411FEE30;
 struct IDeletable_0000000141252C90;
 struct IDevice140A34900;
+struct IDevice_14099B430;
 struct IField;
 struct IHandler_141299BA0;
 struct IHandler_141372A80;
@@ -3903,6 +3907,7 @@ struct IOwner_1414012D0;
 struct IReady_1411A7AA0;
 struct IRefCounted_141395600;
 struct IRenderer;
+struct ISink_14099B430;
 struct ISource_1413578A0;
 struct ITarget_1414EC3D0;
 struct IdHolder;
@@ -8202,6 +8207,7 @@ struct Releasable_140A37B10;
 struct Renderer;
 struct Renderer_140527F00;
 struct Renderer_140887A70;
+struct Renderer_14099B430;
 struct Renderer_1409F86D0;
 struct Renderer_140A2C390;
 struct Renderer_140A2C400;
@@ -8970,6 +8976,7 @@ struct Stack_140B0E860;
 struct Stage_140CD5290;
 struct StatList;
 struct Stat_1414E4680;
+struct StateDesc_14099B430;
 struct StateListParams;
 struct StateObject;
 struct State_00000001401643F0;
@@ -16239,7 +16246,7 @@ struct Base_1413DA500
 
 struct Base_1413E5AB0
 {
-    const void* pVtbl;                               // +0x00  0x00000001413DAC10
+    const void* pVtbl;                               // +0x00  0x00000001413D32B0
 };
 
 struct Base_1413E83C0
@@ -24732,6 +24739,11 @@ struct Color_1401F23D0
     char _unk0x00[0x10];                           // size only, from 0x00000001401F23D0
 };
 
+struct Color_14099B430
+{
+    char _unk0x00[0x10];                           // size only, from 0x000000014099B430
+};
+
 struct CommandContext_140A2E310
 {
     char _unk0x00[0x30];
@@ -25650,6 +25662,12 @@ struct Context_140902A70
     void* pObject;                                   // +0x00  0x0000000140902A70
     char _unk0x08[0x8];
     void* pValue;                                    // +0x10  0x0000000140902A70
+};
+
+struct Context_14099B430
+{
+    char _unk0x00[0x10];
+    IDevice_14099B430* pDevice;                      // +0x10  0x000000014099B430
 };
 
 struct Context_1409A23D0
@@ -36632,6 +36650,11 @@ struct Handle_14097E700
 {
     void* pObject;                                   // +0x00  0x000000014097E700
     void* pExtra;                                    // +0x08  0x000000014097E700
+};
+
+struct Handle_14099B430
+{
+    void* pNative;                                   // +0x00  0x000000014099B430
 };
 
 struct Handle_14099B9F0
@@ -68470,6 +68493,16 @@ struct Renderer_140887A70
     Device_140887A70* pDevice;                       // +0x08  0x0000000140887A70
 };
 
+struct Renderer_14099B430
+{
+    char _unk0x00[0x8];
+    char aFirst[0x48];                               // +0x08  0x000000014099B430
+    char aSecond[0xE0];                              // +0x50  0x000000014099B430
+    ISink_14099B430* pSink;                          // +0x130  0x000000014099B430
+    char _unk0x138[0x20];
+    Handle_14099B430* pState;                        // +0x158  0x000000014099B430
+};
+
 struct Renderer_1409F86D0
 {
     char _unk0x00[0x10];
@@ -72869,6 +72902,27 @@ struct Stat_1414E4680
     _RTL_SRWLOCK tLock;                              // +0x00  0x00000001414E4680
     double dMean;                                    // +0x08  0x00000001414E4680
     unsigned long long nCount;                       // +0x10  0x00000001414E4680
+};
+
+struct StateDesc_14099B430
+{
+    unsigned char nKind;                             // +0x00  0x000000014099B430
+    char _unk0x01[0x3];
+    int nFilter;                                     // +0x04  0x000000014099B430
+    unsigned char nMask;                             // +0x08  0x000000014099B430
+    unsigned char b09;                               // +0x09  0x000000014099B430
+    unsigned char bFlag0A;                           // +0x0A  0x000000014099B430
+    char _unk0x0B[0x9];
+    int n14;                                         // +0x14  0x000000014099B430
+    int n18;                                         // +0x18  0x000000014099B430
+    int nAddressU;                                   // +0x1C  0x000000014099B430
+    int nAddressV;                                   // +0x20  0x000000014099B430
+    int nAddressW;                                   // +0x24  0x000000014099B430
+    unsigned char bFlag28;                           // +0x28  0x000000014099B430
+    char _unk0x29[0x3];
+    Color_14099B430 tBorder;                         // +0x2C  0x000000014099B430
+    unsigned short n3C;                              // +0x3C  0x000000014099B430
+    unsigned char b3E;                               // +0x3E  0x000000014099B430
 };
 
 struct StateListParams

@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001401C2B20",
  "target": "MISSILE_SkillDoClearTarget",
  "problems": [
@@ -28,5 +28,7 @@
  "contributor": "esk",
  "chat": "2r-lanes0709-esk",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:11:24"
 }

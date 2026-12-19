@@ -6662,7 +6662,7 @@
 0,
 8,
 "const void* pVtbl;",
-"0x00000001413DAC10"
+"0x00000001413D32B0"
 ]
 },
 "Base_1413E83C0": {
@@ -24799,6 +24799,14 @@
 8,
 "void* pValue;",
 "0x0000000140902A70"
+]
+},
+"Context_14099B430": {
+"pDevice": [
+16,
+8,
+"IDevice_14099B430* pDevice;",
+"0x000000014099B430"
 ]
 },
 "Context_1409A23D0": {
@@ -46605,6 +46613,14 @@
 8,
 "void* pObject;",
 "0x000000014097E700"
+]
+},
+"Handle_14099B430": {
+"pNative": [
+0,
+8,
+"void* pNative;",
+"0x000000014099B430"
 ]
 },
 "Handle_14099B9F0": {
@@ -114945,6 +114961,32 @@
 "0x0000000140887A70"
 ]
 },
+"Renderer_14099B430": {
+"aFirst": [
+8,
+72,
+"char aFirst[0x48];",
+"0x000000014099B430"
+],
+"aSecond": [
+80,
+224,
+"char aSecond[0xE0];",
+"0x000000014099B430"
+],
+"pSink": [
+304,
+8,
+"ISink_14099B430* pSink;",
+"0x000000014099B430"
+],
+"pState": [
+344,
+8,
+"Handle_14099B430* pState;",
+"0x000000014099B430"
+]
+},
 "Renderer_1409F86D0": {
 "aPending": [
 18712,
@@ -125487,6 +125529,92 @@
 8,
 "_RTL_SRWLOCK tLock;",
 "0x00000001414E4680"
+]
+},
+"StateDesc_14099B430": {
+"b09": [
+9,
+1,
+"unsigned char b09;",
+"0x000000014099B430"
+],
+"b3E": [
+62,
+1,
+"unsigned char b3E;",
+"0x000000014099B430"
+],
+"bFlag0A": [
+10,
+1,
+"unsigned char bFlag0A;",
+"0x000000014099B430"
+],
+"bFlag28": [
+40,
+1,
+"unsigned char bFlag28;",
+"0x000000014099B430"
+],
+"n14": [
+20,
+4,
+"int n14;",
+"0x000000014099B430"
+],
+"n18": [
+24,
+4,
+"int n18;",
+"0x000000014099B430"
+],
+"n3C": [
+60,
+2,
+"unsigned short n3C;",
+"0x000000014099B430"
+],
+"nAddressU": [
+28,
+4,
+"int nAddressU;",
+"0x000000014099B430"
+],
+"nAddressV": [
+32,
+4,
+"int nAddressV;",
+"0x000000014099B430"
+],
+"nAddressW": [
+36,
+4,
+"int nAddressW;",
+"0x000000014099B430"
+],
+"nFilter": [
+4,
+4,
+"int nFilter;",
+"0x000000014099B430"
+],
+"nKind": [
+0,
+1,
+"unsigned char nKind;",
+"0x000000014099B430"
+],
+"nMask": [
+8,
+1,
+"unsigned char nMask;",
+"0x000000014099B430"
+],
+"tBorder": [
+44,
+16,
+"Color_14099B430 tBorder;",
+"0x000000014099B430"
 ]
 },
 "StateListParams": {
