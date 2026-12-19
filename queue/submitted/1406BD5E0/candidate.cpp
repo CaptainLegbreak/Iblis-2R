@@ -1,8 +1,9 @@
+// From the Codex lane's local work (Iblis-2R-contributor, 2026-12-12): equal then, resubmitted with today's names.
 struct WidgetType {
     unsigned char reserved[16];
     WidgetType* parent;
 };
-struct Widget {
+struct Widget_1406BD5E0 {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
     virtual void slot2() = 0;
@@ -16,21 +17,21 @@ struct Widget {
     virtual void slot10() = 0;
     virtual WidgetType* type() = 0;
     unsigned char padding[40];
-    Widget* parent;
+    Widget_1406BD5E0* parent;
     unsigned char gap[32];
-    Widget** children;
+    Widget_1406BD5E0** children;
     unsigned long long count;
     unsigned char tail[1328];
-    Widget* owner;
+    Widget_1406BD5E0* owner;
 };
 WidgetType* sub_00000001406CC870(); // 0x1406CC870
 // iblis: differs This caller compares the returned type pointer against widget ancestors. The void wrapper ignores the return value.
-void sub_00000001406CCB10(Widget*, Widget*); // 0x1406CCB10
+void sub_00000001406CCB10(Widget_1406BD5E0*, Widget_1406BD5E0*); // 0x1406CCB10
 
 // 0x1406BD5E0
-void sub_00000001406BD5E0(Widget* root)
+void sub_00000001406BD5E0(Widget_1406BD5E0* root)
 {
-    Widget* child = root->parent;
+    Widget_1406BD5E0* child = root->parent;
     if (!child)
         return;
     WidgetType* expected = sub_00000001406CC870();
