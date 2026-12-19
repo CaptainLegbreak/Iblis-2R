@@ -101,6 +101,7 @@
   "0x00000001415DCED8": "DestroyCursor",
   "0x00000001415DCEF0": "GetWindowLongPtrW",
   "0x00000001415DCF20": "LoadStringW",
+  "0x00000001415DCFA8": "timeGetTime",
   "0x00000001415DD030": "socket",
   "0x00000001415DD098": "setsockopt",
   "0x00000001415DD0B8": "WSACleanup",
