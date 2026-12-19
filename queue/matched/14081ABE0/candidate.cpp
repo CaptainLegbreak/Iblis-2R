@@ -1,4 +1,6 @@
 // Writes the message's optional string field 1 and bool field 2, then any unknown fields.
+#include <cstring>
+
 struct Node_14081ABE0
 {
     void* p0;
@@ -73,7 +75,6 @@ inline unsigned char* WriteTagToArray(unsigned int nTag, unsigned char* pTarget)
     return sub_0000000140A6B9B0(nTag, pTarget);
 }
 
-extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
 
 struct LogMessage
 {

@@ -1,6 +1,6 @@
 // Reads a block from the object's file and returns the byte count; a failed read fetches the last error as a shared error object and drops it.
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 struct _OVERLAPPED;
 extern "C" __declspec(dllimport) int __stdcall ReadFile(void* hFile, void* lpBuffer, unsigned long nNumberOfBytesToRead,

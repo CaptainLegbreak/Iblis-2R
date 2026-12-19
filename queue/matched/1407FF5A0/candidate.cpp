@@ -1,6 +1,6 @@
+#include <intrin.h>
+
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore, long lReleaseCount, long* lpPreviousCount);
-extern "C" long _InterlockedCompareExchange(long volatile* pDestination, long nExchange, long nComparand);
-#pragma intrinsic(_InterlockedCompareExchange)
 
 struct sub_00000001407FF5A0_Object
 {

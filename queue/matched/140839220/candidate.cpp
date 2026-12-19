@@ -1,5 +1,7 @@
 // Copy-constructs a range of small arrays (three inline 8-byte slots each) into uninitialized storage and returns
 // the end of the copies.
+#include <new>
+
 struct SmallArray_140839220
 {
     void** pData;                           // 0x00
@@ -20,11 +22,6 @@ struct SmallArray_140839220
 void sub_000000014057EA60(SmallArray_140839220* pThis, const SmallArray_140839220* pOther);   // 0x000000014057EA60
 
 typedef unsigned long long size_t;
-inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
-{
-    (void)nSize;
-    return pWhere;
-}
 
 // 0x0000000140839220
 SmallArray_140839220* sub_0000000140839220(void* pAllocator, const SmallArray_140839220* pFirst, const SmallArray_140839220* pLast, SmallArray_140839220* pDest)

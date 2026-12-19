@@ -1,7 +1,7 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
 
 // protobuf's release GOOGLE_DCHECK (stubs/common.h): its dead LogFinisher/LogMessage temporaries keep rcx's home slot.
+#include <cstring>
+
 struct LogMessage
 {
     LogMessage(int nLevel, const char* szFile, int nLine);

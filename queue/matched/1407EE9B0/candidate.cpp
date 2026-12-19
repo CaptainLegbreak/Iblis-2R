@@ -7,7 +7,7 @@ typedef void* (*Realloc_0000000141041C90)(void* pMemory, unsigned long long nSiz
 extern Realloc_0000000141041C90 g_0000000141DE7260;   // 0x0000000141DE7260
 void* sub_00000001407E2E00(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2E00
 
-struct Buffer_00000001407EE9B0
+struct ByteBuffer_1407ED840
 {
     void* pData;
     unsigned int nSize;
@@ -15,7 +15,7 @@ struct Buffer_00000001407EE9B0
 };
 
 // 0x00000001407EE9B0
-bool sub_00000001407EE9B0(Buffer_00000001407EE9B0* pBuffer, unsigned int nCapacity)
+bool sub_00000001407EE9B0(ByteBuffer_1407ED840* pBuffer, unsigned int nCapacity)
 {
     void* pData = pBuffer->pData;
     unsigned long long nBytes = nCapacity;

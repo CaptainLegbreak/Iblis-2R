@@ -1,5 +1,5 @@
-extern "C" long _InterlockedExchangeAdd(long volatile* pTarget, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+#include <intrin.h>
+
 struct sub_00000001407EA300_Shared;
 struct sub_00000001407EA300_VTable
 {
