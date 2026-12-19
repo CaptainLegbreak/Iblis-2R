@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014043F0B0",
+ "target": "sub_000000014043F0B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindQuest, SpawnArgs_140430680::SpawnArgs_140430680, Spawn"
+ ],
+ "functions_verified": [
+  "0x000000014043F0B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3ea326e306e10b8954a94ba0b4908a2cfa526d8e4d14e8d3b51cfe1e0014d1b4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 22:22:05",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
