@@ -14,12 +14,13 @@ struct DefaultAllocator
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
 extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-void sub_000000014054B4E0(void* pBody);   // 0x000000014054B4E0
+struct Object_000000014054B4E0;
+void sub_000000014054B4E0(Object_000000014054B4E0* pObject);   // 0x000000014054B4E0
 
 // 0x00000001405D9350
 void* sub_00000001405D9350(void* pObject, unsigned int nFlags)
 {
-    sub_000000014054B4E0((char*)pObject + 0x8);
+    sub_000000014054B4E0(reinterpret_cast<Object_000000014054B4E0*>((char*)pObject + 0x8));
     if (nFlags & 1)
     {
         IAllocator* pAllocator = g_0000000141F2E780;
