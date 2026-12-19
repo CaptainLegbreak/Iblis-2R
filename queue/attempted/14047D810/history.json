@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:51:49",
+  "released": "2026-12-18 21:03:42",
+  "reason": "Full Smiteprimary1487->1495norm/native1525. RealItemFlag/integerStateCheck layers, corrected actualBodyLoc13slot/StateBits4minimum extents, manyGPR/lifetime phases remain.3boundedprobes,noflags/padding/checkbypass.",
+  "compiles": 3,
+  "distance": 1009,
+  "last_problem": "SKILLS_SrvDo150_Smite: ours is 1516 bytes, the original is 1525",
+  "best": true
+ }
+]
