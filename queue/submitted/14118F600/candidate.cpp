@@ -67,10 +67,10 @@ public:
 using google::protobuf::io::CodedInputStream;
 using google::protobuf::RepeatedField;
 
-const uint8* sub_0000000140A6AFF0(const uint8* buffer, uint32* value);   // ReadVarint32FromArray (middleware)
-bool sub_0000000140A6B230(CodedInputStream* input, uint64* value);   // ReadVarint64Fallback (middleware)
-int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);   // PushLimit (middleware)
-void sub_0000000140A7B6B0(RepeatedField<uint64>* field, int new_size);   // RepeatedField<uint64>::Reserve (middleware)
+const uint8* sub_0000000140A6AFF0(const uint8* buffer, uint32* value);   // 0x0000000140A6AFF0
+bool sub_0000000140A6B230(void* input, uint64* value);   // 0x0000000140A6B230
+int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);   // 0x0000000140A6AE90
+void sub_0000000140A7B6B0(RepeatedField<uint64>* field, int new_size);   // 0x0000000140A7B6B0
 
 struct sub_0000000140A6AF40_Object;
 int sub_0000000140A6AF40(sub_0000000140A6AF40_Object* pObject);   // 0x0000000140A6AF40
@@ -89,19 +89,30 @@ inline bool CodedInputStream::ReadVarint32Slow(uint32* value)
     return true;
 }
 
+static inline bool ReadVarint32SlowInto(CodedInputStream* input, uint32* value, uint64* result)
+{
+    if (!sub_0000000140A6B230(input, result))
+        return false;
+    *value = (uint32)*result;
+    return true;
+}
+
 inline bool CodedInputStream::ReadVarint32Fallback(uint32* value)
 {
+    uint64 temp;
     if (BufferSize() >= kMaxVarintBytes || (buffer_end_ > buffer_ && !(buffer_end_[-1] & 0x80)))
     {
-        uint32 temp;
-        const uint8* end = sub_0000000140A6AFF0(buffer_, &temp);
+        const uint8* end = sub_0000000140A6AFF0(buffer_, (uint32*)&temp);
         if (end == nullptr)
             return false;
-        *value = temp;
+        *value = (uint32)temp;
         buffer_ = end;
         return true;
     }
-    return ReadVarint32Slow(value);
+    uint32 temp32;
+    bool result = ReadVarint32SlowInto(this, &temp32, &temp);
+    *value = temp32;
+    return result;
 }
 
 inline bool CodedInputStream::ReadVarint32(uint32* value)
@@ -162,7 +173,8 @@ bool sub_000000014118F600(CodedInputStream* input, RepeatedField<uint64>* values
         uint64 value;
         if (!input->ReadVarint64(&value))
             return false;
-        values->Add(value);
+        const uint64 nValue = value;
+        values->Add(nValue);
     }
     input->PopLimit(limit);
     return true;
