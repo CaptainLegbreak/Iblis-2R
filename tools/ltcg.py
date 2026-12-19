@@ -23,8 +23,10 @@ One more shape is undone for those calls: our compiler zeroes the dropped argume
 arguments' constants from it (`xor r8d, r8d` then `lea edx, [r8 + 5]`), where the image, with no zero to build on,
 loads the constant directly (`mov edx, 5`). When the only readers of that zeroed register before the call are such
 32-bit `lea reg, [zeroed + disp]`, the zeroing is removed and each lea becomes `mov reg, disp`, which is the same value.
-With no dependency left, the image's scheduler may put that load where the zeroing was rather than where the lea was;
-when there is one such lea and the image has the load at the zeroing's place, it is laid out there.
+With several such leas the image loads the first constant and builds the others from it (`mov edx, 0x20` then
+`lea r8d, [rdx - 0x1d]`), so the later ones become leas from the first. With no dependency left, the image's scheduler
+may put the first load where the zeroing was rather than where its lea was; when the image has it at the zeroing's
+place, it is laid out there.
 """
 import argparse, bisect, collections, copy, json, os, re, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -129,15 +131,49 @@ _R32 = {x86.X86_REG_EAX: 0, x86.X86_REG_ECX: 1, x86.X86_REG_EDX: 2, x86.X86_REG_
         x86.X86_REG_R15D: 15}
 
 
+_R64 = [x86.X86_REG_RAX, x86.X86_REG_RCX, x86.X86_REG_RDX, x86.X86_REG_RBX, x86.X86_REG_RSP, x86.X86_REG_RBP,
+        x86.X86_REG_RSI, x86.X86_REG_RDI, x86.X86_REG_R8, x86.X86_REG_R9, x86.X86_REG_R10, x86.X86_REG_R11,
+        x86.X86_REG_R12, x86.X86_REG_R13, x86.X86_REG_R14, x86.X86_REG_R15]
+
+
 def _lea_from(ins, regs):
-    """`mov reg32, disp` bytes if `ins` is `lea reg32, [R + disp]` with R in `regs` (no index), else None."""
+    """(destination register number, disp) if `ins` is `lea reg32, [R + disp]` with R in `regs` (no index), else None."""
     if ins.mnemonic != 'lea' or len(ins.operands) != 2 or ins.operands[0].type != x86.X86_OP_REG:
         return None
     d, m = ins.operands[0].reg, ins.operands[1].mem
     if d not in _R32 or d in regs or m.base not in regs or m.index != 0 or m.segment != 0:
         return None
-    n = _R32[d]
-    return (b'\x41' if n >= 8 else b'') + bytes([0xB8 + (n & 7)]) + struct.pack('<I', m.disp & 0xFFFFFFFF)
+    return _R32[d], m.disp
+
+
+def _mov_imm(n, v):
+    """`mov reg32, v` for register number n."""
+    return (b'\x41' if n >= 8 else b'') + bytes([0xB8 + (n & 7)]) + struct.pack('<I', v & 0xFFFFFFFF)
+
+
+def _lea_rel(n, b, disp):
+    """`lea reg32, [reg64 b + disp]` for register numbers n and b."""
+    rex = (4 if n >= 8 else 0) | (1 if b >= 8 else 0)
+    short = -128 <= disp < 128
+    out = (bytes([0x40 | rex]) if rex else b'') + b'\x8d' + bytes([(0x40 if short else 0x80) | ((n & 7) << 3) | (b & 7)])
+    if b & 7 == 4:
+        out += b'\x24'
+    return out + (struct.pack('<b', disp) if short else struct.pack('<i', disp))
+
+
+def _loads(insns, leas):
+    """The direct loads for the leas of one zeroed register ({index: (n, disp)}): the first becomes `mov reg, disp`,
+    and, as the compiler does when it has a constant in a register already, each later one is built from it by a lea
+    when nothing between them changes that register. {index: bytes}."""
+    order = sorted(leas)
+    n0, d0 = leas[order[0]]
+    out = {order[0]: _mov_imm(n0, d0)}
+    fam = {_R64[n0]} | {r for r, i in _R32.items() if i == n0}
+    for i in order[1:]:
+        n, d = leas[i]
+        kept = not any(_writes(insns[t], fam) for t in range(order[0] + 1, i))
+        out[i] = _lea_rel(n, n0, d - d0) if kept else _mov_imm(n, d)
+    return out
 
 
 _IMG = []
@@ -155,7 +191,7 @@ def _image_bytes(va, n):
 
 def zeroed_setup_before(insns, k, p, starts):
     """For the call at insns[k], argument register p (< 4) zeroed by `xor R, R` whose only readers before the call are
-    32-bit `lea reg, [R + disp]`: (index of the xor, {index of each lea: its `mov reg, disp` bytes}), else None.
+    32-bit `lea reg, [R + disp]`: (index of the xor, {index of each lea: (its register number, disp)}), else None.
     Walks back within the basic block like setups_before."""
     if p >= 4:
         return None
@@ -171,10 +207,10 @@ def zeroed_setup_before(insns, k, p, starts):
                 return j, leas
             return None
         if _reads(ins, regs):
-            b = _lea_from(ins, regs)
-            if b is None:
+            x = _lea_from(ins, regs)
+            if x is None:
                 return None
-            leas[j] = b
+            leas[j] = x
         if ins.address in starts:
             return None
         j -= 1
@@ -260,14 +296,13 @@ def strip(obj, fsym, marker_for, drops):
                 continue
             j, leas = z
             cut.append(j)
-            for i, b in leas.items():
+            for i, b in _loads(insns, leas).items():
                 repl[insns[i].address] = b
-            if len(leas) == 1:
-                zsites[insns[j].address] = insns[next(iter(leas))].address
+            zsites[insns[j].address] = insns[min(leas)].address
             recs.append(dict(at='+%#x' % (insns[j].address - fsym['value']), callee=va_key(callee),
                              name=drops[callee].get('name', ''), argument=p + 1,
                              removed='%s %s' % (insns[j].mnemonic, insns[j].op_str), bytes=bytes(insns[j].bytes).hex(),
-                             loads=['%s %s -> mov %s' % (insns[i].mnemonic, insns[i].op_str, insns[i].op_str.split(',')[0])
+                             loads=['%s %s -> %s' % (insns[i].mnemonic, insns[i].op_str, repl[insns[i].address].hex())
                                     for i in sorted(leas)]))
     if not cut:
         return None, []
