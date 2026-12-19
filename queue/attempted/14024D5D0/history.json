@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "Array::AssignMove: ours is 255 bytes, the original is 256",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 05:58:04",
+  "released": "2026-12-19 06:01:34",
+  "reason": "Fresh actual CodeTxt POD+pack1 header proof: two valid260/native256 bodies; inheritedopaqueCtor255 stillcloser butnotverifiedtype. OneSDK crtdbg.h error handledwithstandardplacementnew source, noflagchanges. NoRAgrammar.",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "Array::AssignMove: ours is 260 bytes, the original is 256"
  }
 ]
