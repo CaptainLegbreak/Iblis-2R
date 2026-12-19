@@ -16,3 +16,7 @@ Still open: frame layout. 0x1402619B0 (ItemRatio) is 0x20 short (0x340 vs 0x320 
 keeps a 0x10 hole between the functor (rsp+0x70) and pTbl (rsp+0xA0) and saves rdi/r14 inside the frame (r11-0x10,
 r11-0x18), holding 0x8000000000000000 in r14 for the three inline frees. The loop loaders also reuse the
 tRecords/tMoved slots for the string view and pEntry (ours gives them their own slots).
+
+## 2r-mkh0 (esk), 2026-12-19 03:44:11
+
+NEW supported40B callable plus24B row-vector source resolves prior frame blocker: actual340 frame, row/result homes40/58 and callback70 correct. Full current schema20 fields68B, tables+16C0, vtable1725F70. Clean baseline1192raw/1185normalized vs1185. Main free/move tail and frame correct; scalar schema-store scheduling remains. Plain type/length hoists types; packed volatile64 type/length representation keeps scalar stores but changes name/kind initialization order. Explicit per-row assignment same body. Constructor produces temporary copies1642raw; discarded. Single labelled compiler boundary changes schedule but not equality; removed. Do not replay broad schema init/flags families; no compiler flags or checker changes. Retained barrier-free packed aggregate is source-complete baseline.

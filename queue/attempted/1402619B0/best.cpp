@@ -1,139 +1,201 @@
-// DATATBLS_LoadItemRatioTxt (ItemTbls.cpp). Fields from D2MOO's D2ItemRatioTxt. In D2R the table is read into an
-// engine vector through a callback object, then moved into the version's data tables.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #include "D2Assert.h"
+using Size = unsigned long long;
+extern "C" Size strlen(const char* szString);
 
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
+struct IAllocator_415AEB00;
+struct IAllocator_415AEB00VTable
+{
+    void (*pReserved[4])();
+    void (*pfFree)(IAllocator_415AEB00*, void*);
+};
+struct IAllocator_415AEB00
+{
+    const IAllocator_415AEB00VTable* pVTable;
+};
+IAllocator_415AEB00* FOG_GetAllocator();   // 0x0000000140BB4BD0
 
-// The original stores every offset and link of the field table separately; volatile keeps them from merging.
 struct D2BinFieldStrc
 {
-    const char* szFieldName;                // 0x00
-    int nFieldType;                         // 0x08
-    int nFieldLength;                       // 0x0C
-    volatile __int64 nFieldOffset;          // 0x10
-    void* volatile pLinkField;              // 0x18
+    const char* szFieldName;
+    // non-original: adjacent type/length represented as their 64-bit packed value (all lengths zero here).
+    volatile Size nTypeAndLength;
+    // non-original: selected volatile schema stores preserve the observed scalar initialization.
+    volatile Size nFieldOffset;
+    void* volatile pLinkField;
 };
 
-struct D2ItemRatioTxt
+struct D2TxtRowVector
 {
-    int dwUnique;                           // 0x00
-    int dwUniqueDivisor;                    // 0x04
-    int dwUniqueMin;                        // 0x08
-    int dwRare;                             // 0x0C
-    int dwRareDivisor;                      // 0x10
-    int dwRareMin;                          // 0x14
-    int dwSet;                              // 0x18
-    int dwSetDivisor;                       // 0x1C
-    int dwSetMin;                           // 0x20
-    int dwMagic;                            // 0x24
-    int dwMagicDivisor;                     // 0x28
-    int dwMagicMin;                         // 0x2C
-    int dwHiQuality;                        // 0x30
-    int dwHiQualityDivisor;                 // 0x34
-    int dwNormal;                           // 0x38
-    int dwNormalDivisor;                    // 0x3C
-    uint16_t wVersion;                      // 0x40
-    uint8_t nUber;                          // 0x42
-    uint8_t nClassSpecific;                 // 0x43
-};
+    void* pData;
+    Size nSize;
+    long long nCapacity;
 
-struct D2VectorStrc
-{
-    void* pData;                            // 0x00
-    size_t nSize;                           // 0x08
-    size_t nCapacity;                       // 0x10 (top bit: the memory is not owned)
-
-    D2VectorStrc() : pData(nullptr), nSize(0), nCapacity(0) {}
-};
-
-struct D2TxtCallbackStrc
-{
-    const void* pVtbl;                      // 0x00
-    D2VectorStrc* pVector;                  // 0x08
-    void* pUnused0x10;                      // 0x10
-    void* pUnused0x18;                      // 0x18
-};
-
-struct D2DataTablesStrc
-{
-    char unk0x00[0x16C0];
-    D2VectorStrc tItemRatio;                // 0x16C0
-};
-
-struct D2DataTablesSlotStrc
-{
-    D2DataTablesStrc* pDataTables;          // 0x00
-    void* pUnused;                          // 0x08
-};
-
-struct D2AllocatorStrc
-{
-    virtual void Slot0();
-    virtual void* Alloc(size_t nSize, size_t nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-
-D2AllocatorStrc* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_00000001402492B0(uint8_t nVersion, const char* szFile, const char* szName, const char* szTable, D2BinFieldStrc* pTbl, size_t nRecordSize, D2TxtCallbackStrc* pCallback);   // 0x00000001402492B0
-void sub_000000014024D1A0(D2VectorStrc* pDest, D2VectorStrc* pSource);   // 0x000000014024D1A0
-extern D2DataTablesSlotStrc g_0000000141E14C40[];   // 0x0000000141E14C40
-extern const void* const g_0000000141725F70[];   // 0x0000000141725F70
-
-inline void VECTOR_Free(D2VectorStrc* pVector)
-{
-    if (!(pVector->nCapacity & 0x8000000000000000ull))
+    __forceinline D2TxtRowVector()
     {
-        sub_0000000140BB4BD0()->Free(pVector->pData);
-        pVector->pData = nullptr;
+        pData = nullptr;
+        nSize = 0;
+        nCapacity = 0;
     }
+};
+
+void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther);   // 0x000000014024D1A0
+
+struct D2TxtRowCallback
+{
+    union
+    {
+        void* aInlineData[5];
+        unsigned long long nTaggedObject;
+    };
+};
+
+extern void* gpRowFunctorVTable[];   // 0x0000000141725F70
+
+void DATATBLS_CompileTxt(unsigned char nDataSet, const char* szName, const char* szFile, const char* szTable,
+                         D2BinFieldStrc* pFields, Size nRecordSize, D2TxtRowCallback* pCallback); // 0x00000001402492B0
+
+struct D2DataTables
+{
+    unsigned char pad0x0[0x16C0];
+    D2TxtRowVector tTable;   // +0x16C0
+};
+
+struct D2DataTablesSlotStrc { D2DataTables* tables; void* other; };
+extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
+__forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char version) {
+ D2_ASSERT(version >= 1 && version <= 3);
+ return g_aDataTables[version].tables;
 }
 
+
 // 0x00000001402619B0
-void DATATBLS_LoadItemRatioTxt(uint8_t nVersion)
+void DATATBLS_LoadItemRatioTxt(unsigned char nDataSet)
 {
-    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    D2DataTablesStrc* pDataTables = g_0000000141E14C40[nVersion].pDataTables;
+    D2DataTables* pDataTables = DATATBLS_GetDataTables(nDataSet);
+    D2BinFieldStrc pTbl[20];
+    // non-original: explicit initialization of the same schema fields; no additional accesses.
+    pTbl[0].nTypeAndLength=3;
+    pTbl[0].nFieldOffset=0x40;
+    pTbl[0].pLinkField=nullptr;
+    // non-original: boundary between scalar metadata initialization and the string-name assignment.
+    _ReadWriteBarrier();
+    pTbl[0].szFieldName="Version";
+    pTbl[1].nTypeAndLength=4;
+    pTbl[1].nFieldOffset=0x42;
+    pTbl[1].pLinkField=nullptr;
+    pTbl[1].szFieldName="Uber";
+    pTbl[2].nTypeAndLength=4;
+    pTbl[2].nFieldOffset=0x43;
+    pTbl[2].pLinkField=nullptr;
+    pTbl[2].szFieldName="Class Specific";
+    pTbl[3].nTypeAndLength=2;
+    pTbl[3].nFieldOffset=0x00;
+    pTbl[3].pLinkField=nullptr;
+    pTbl[3].szFieldName="Unique";
+    pTbl[4].nTypeAndLength=2;
+    pTbl[4].nFieldOffset=0x04;
+    pTbl[4].pLinkField=nullptr;
+    pTbl[4].szFieldName="UniqueDivisor";
+    pTbl[5].nTypeAndLength=2;
+    pTbl[5].nFieldOffset=0x08;
+    pTbl[5].pLinkField=nullptr;
+    pTbl[5].szFieldName="UniqueMin";
+    pTbl[6].nTypeAndLength=2;
+    pTbl[6].nFieldOffset=0x0C;
+    pTbl[6].pLinkField=nullptr;
+    pTbl[6].szFieldName="Rare";
+    pTbl[7].nTypeAndLength=2;
+    pTbl[7].nFieldOffset=0x10;
+    pTbl[7].pLinkField=nullptr;
+    pTbl[7].szFieldName="RareDivisor";
+    pTbl[8].nTypeAndLength=2;
+    pTbl[8].nFieldOffset=0x14;
+    pTbl[8].pLinkField=nullptr;
+    pTbl[8].szFieldName="RareMin";
+    pTbl[9].nTypeAndLength=2;
+    pTbl[9].nFieldOffset=0x18;
+    pTbl[9].pLinkField=nullptr;
+    pTbl[9].szFieldName="Set";
+    pTbl[10].nTypeAndLength=2;
+    pTbl[10].nFieldOffset=0x1C;
+    pTbl[10].pLinkField=nullptr;
+    pTbl[10].szFieldName="SetDivisor";
+    pTbl[11].nTypeAndLength=2;
+    pTbl[11].nFieldOffset=0x20;
+    pTbl[11].pLinkField=nullptr;
+    pTbl[11].szFieldName="SetMin";
+    pTbl[12].nTypeAndLength=2;
+    pTbl[12].nFieldOffset=0x24;
+    pTbl[12].pLinkField=nullptr;
+    pTbl[12].szFieldName="Magic";
+    pTbl[13].nTypeAndLength=2;
+    pTbl[13].nFieldOffset=0x28;
+    pTbl[13].pLinkField=nullptr;
+    pTbl[13].szFieldName="MagicDivisor";
+    pTbl[14].nTypeAndLength=2;
+    pTbl[14].nFieldOffset=0x2C;
+    pTbl[14].pLinkField=nullptr;
+    pTbl[14].szFieldName="MagicMin";
+    pTbl[15].nTypeAndLength=2;
+    pTbl[15].nFieldOffset=0x30;
+    pTbl[15].pLinkField=nullptr;
+    pTbl[15].szFieldName="HiQuality";
+    pTbl[16].nTypeAndLength=2;
+    pTbl[16].nFieldOffset=0x34;
+    pTbl[16].pLinkField=nullptr;
+    pTbl[16].szFieldName="HiQualityDivisor";
+    pTbl[17].nTypeAndLength=2;
+    pTbl[17].nFieldOffset=0x38;
+    pTbl[17].pLinkField=nullptr;
+    pTbl[17].szFieldName="Normal";
+    pTbl[18].nTypeAndLength=2;
+    pTbl[18].nFieldOffset=0x3C;
+    pTbl[18].pLinkField=nullptr;
+    pTbl[18].szFieldName="NormalDivisor";
+    pTbl[19].nTypeAndLength=0;
+    pTbl[19].nFieldOffset=0x00;
+    pTbl[19].pLinkField=nullptr;
+    pTbl[19].szFieldName="end";
 
-    D2BinFieldStrc pTbl[] =
     {
-        { "Version", 3, 0, 0x40, nullptr },
-        { "Uber", 4, 0, 0x42, nullptr },
-        { "Class Specific", 4, 0, 0x43, nullptr },
-        { "Unique", 2, 0, 0x00, nullptr },
-        { "UniqueDivisor", 2, 0, 0x04, nullptr },
-        { "UniqueMin", 2, 0, 0x08, nullptr },
-        { "Rare", 2, 0, 0x0C, nullptr },
-        { "RareDivisor", 2, 0, 0x10, nullptr },
-        { "RareMin", 2, 0, 0x14, nullptr },
-        { "Set", 2, 0, 0x18, nullptr },
-        { "SetDivisor", 2, 0, 0x1C, nullptr },
-        { "SetMin", 2, 0, 0x20, nullptr },
-        { "Magic", 2, 0, 0x24, nullptr },
-        { "MagicDivisor", 2, 0, 0x28, nullptr },
-        { "MagicMin", 2, 0, 0x2C, nullptr },
-        { "HiQuality", 2, 0, 0x30, nullptr },
-        { "HiQualityDivisor", 2, 0, 0x34, nullptr },
-        { "Normal", 2, 0, 0x38, nullptr },
-        { "NormalDivisor", 2, 0, 0x3C, nullptr },
-        { "end", 0, 0, 0, nullptr },
-    };
+        D2TxtRowVector tRows;
+        D2TxtRowCallback tCallback;
+        tCallback.nTaggedObject = 1;
+        // non-original: fixed 16-byte functor uses the proven 40-byte blz::function inline-storage path.
+        void** pFunctor = tCallback.aInlineData;
+        pFunctor[1] = &tRows;
+        pFunctor[0] = const_cast<void**>(gpRowFunctorVTable);
+        DATATBLS_CompileTxt(nDataSet, "itemratio", "itemratio", "itemratio", pTbl, 0x44, &tCallback);
 
-    D2VectorStrc tRecords;
-    D2TxtCallbackStrc tCallback;
-    tCallback.pVtbl = g_0000000141725F70;
-    tCallback.pVector = &tRecords;
-    sub_00000001402492B0(nVersion, "itemratio", "itemratio", "itemratio", pTbl, sizeof(D2ItemRatioTxt), &tCallback);
+        D2TxtRowVector tResult;
+        D2TxtRowVector_MoveFrom(&tResult, &tRows);
+        if (!(tRows.nCapacity & 0x8000000000000000))
+        {
+            void* pMemory = tRows.pData;
+            IAllocator_415AEB00* pAllocator = FOG_GetAllocator();
+            pAllocator->pVTable->pfFree(pAllocator, pMemory);
+            tRows.pData = nullptr;
+        }
 
-    D2VectorStrc tMoved;
-    sub_000000014024D1A0(&tMoved, &tRecords);
-    VECTOR_Free(&tRecords);
-    if (&pDataTables->tItemRatio != &tMoved)
-    {
-        VECTOR_Free(&pDataTables->tItemRatio);
-        sub_000000014024D1A0(&pDataTables->tItemRatio, &tMoved);
+        D2TxtRowVector* pTarget = &pDataTables->tTable;
+        if (pTarget != &tResult)
+        {
+            if (pTarget->nCapacity >= 0)
+            {
+                void* pMemory = pTarget->pData;
+                IAllocator_415AEB00* pAllocator = FOG_GetAllocator();
+                pAllocator->pVTable->pfFree(pAllocator, pMemory);
+                pTarget->pData = nullptr;
+            }
+            D2TxtRowVector_MoveFrom(pTarget, &tResult);
+        }
+
+        if (!(tResult.nCapacity & 0x8000000000000000))
+        {
+            IAllocator_415AEB00* pAllocator = FOG_GetAllocator();
+            pAllocator->pVTable->pfFree(pAllocator, tResult.pData);
+        }
     }
-    VECTOR_Free(&tMoved);
 }

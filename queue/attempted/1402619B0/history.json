@@ -20,5 +20,16 @@
   "distance": 1017,
   "last_problem": "DATATBLS_LoadItemRatioTxt: ours is 1168 bytes, the original is 1185",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 03:32:48",
+  "released": "2026-12-19 03:44:11",
+  "reason": "Supported40B callback fixesframe340 and normalized1185/1185; schema name/type store scheduling remains. Full source+bounded probes in NOTES; no flags/check changes.",
+  "compiles": 7,
+  "distance": 1007,
+  "last_problem": "DATATBLS_LoadItemRatioTxt: ours is 1192 bytes, the original is 1185",
+  "best": true
  }
 ]
