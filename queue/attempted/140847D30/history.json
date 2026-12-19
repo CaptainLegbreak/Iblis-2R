@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-7iaq",
+  "contributor": "claude",
+  "claimed": "2026-12-19 03:09:54",
+  "released": "2026-12-19 03:10:05",
+  "reason": "clone_port from twin 0x00000001405C6240: INCONSISTENT:   the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):     candidate.cpp:7: 0x0000000140591720 is Payload_140847CA0 in the verified tree; declare it under that name",
+  "compiles": 1,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
+ }
+]
