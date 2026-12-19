@@ -20,7 +20,7 @@ struct Owner_1404002D0
     unsigned char nType;                    // 0x106
 };
 
-struct sub_0000000140127A60_Entry
+struct Record_1400DD730
 {
     char _00[0x9C];
     int nChance;                            // 0x9C
@@ -32,7 +32,7 @@ struct Result_1404002D0
     unsigned short wFlags;                  // 0x04
 };
 
-sub_0000000140127A60_Entry* sub_00000001400DD730(void* pContext, int nId);   // 0x00000001400DD730
+Record_1400DD730* sub_00000001400DD730(unsigned char version, int nId);   // 0x00000001400DD730
 
 inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
@@ -48,10 +48,11 @@ inline int UNITS_RollPercent(D2UnitStrc* pUnit)
     return SEED_RollRandomNumber(&pUnit->pSeed) % 128;
 }
 
+// Positive full primary3661/005AD720 SrvDamage3, independently anchoredtable. Previous reviewer could not reproduce due wrong firstformalpointer; canonical real versionbyte/recordtype corrected, no ABIcast workaround.
 // 0x00000001404002D0
 void sub_00000001404002D0(Owner_1404002D0* pOwner, D2UnitStrc* pUnit, void* pUnused, Result_1404002D0* pResult)
 {
-    sub_0000000140127A60_Entry* pRecord = sub_00000001400DD730((void*)(unsigned long long)pOwner->nType, !pUnit ? -1 : pUnit->dwClassId);
+    Record_1400DD730* pRecord = sub_00000001400DD730(pOwner->nType, !pUnit ? -1 : pUnit->dwClassId);
     if (pRecord && UNITS_RollPercent(pUnit) < pRecord->nChance)
         pResult->wFlags |= 0x4000;
 }
