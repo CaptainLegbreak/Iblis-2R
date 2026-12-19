@@ -250,7 +250,7 @@ def diag():
     if not ok:
         return
     obj = Obj(objp)
-    defs, refs = markers(open(src).read())
+    defs, refs = markers(src)
     c = Comparer(img, obj, defs, refs)
     tsym = [s for s in obj.functions() if 'MergeFrom' in s['name']]
     sys.stderr.write('DIAG symbols %s\n' % [(s['name'], s['value']) for s in tsym])
