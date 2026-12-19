@@ -16,7 +16,7 @@ on:
       family:
         description: 'Family generator in contrib/families (for example global_buffer_free)'
         required: false
-        default: 'global_buffer_free'
+        default: 'tail_thunks'
       contributor:
         description: 'Contributor name recorded in claims and submissions'
         required: false
@@ -44,7 +44,7 @@ jobs:
       IMAGE_SHA: '67053568747a927b8e3faa43eecbe535965e6ff4a7d74f243a0278c34f25d377'
       CHAT_ID: ${{ github.event.inputs.chat_id || '2r-fb28' }}
       CONTRIBUTOR: ${{ github.event.inputs.contributor || 'freebuff-cloud' }}
-      FAMILY: ${{ github.event.inputs.family || 'global_buffer_free' }}
+      FAMILY: ${{ github.event.inputs.family || 'tail_thunks' }}
     steps:
       - name: Check out the contributor tree
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
