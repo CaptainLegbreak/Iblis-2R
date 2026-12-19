@@ -1,4 +1,5 @@
-// 0x0000000141205620: writes optional field 1 (the default instance's value when unset) and field 2, then the unknown fields.
+// Ported by tools/clone_port.py from the verified 0x00000001411B9F50 (sub_00000001411B9F50): the same code once relocations are masked.
+// 0x00000001411B9F50: writes optional field 1 (the default instance's value when unset) and field 2, then the unknown fields.
 
 struct sub_000000014122C650Node
 {
@@ -18,7 +19,7 @@ struct sub_000000014122C650Inner
     sub_000000014122C650Res* Get(sub_000000014122C650Res* pOut);   // 0x0000000140A6CCA0
 };
 
-struct Value_141205620;
+struct Value_1411B9F50;
 
 struct Message
 {
@@ -26,13 +27,14 @@ struct Message
     sub_000000014122C650Inner tInner;       // 0x08
     union { unsigned char nFirstByte; unsigned int nHasBits; };   // 0x10
     char unk0x14[4];
-    Value_141205620* pFirst;                // 0x18
+    Value_1411B9F50* pFirst;                // 0x18
     void* pSecond;                          // 0x20
 };
 
 extern Message* g_0000000141E0FE30;   // 0x0000000141E0FE30
-// iblis: differs the default instance of this message, read for its field 1 value when the object has none
-sub_000000014122C650Res* sub_000000014118E480(int nField, Value_141205620* pValue, sub_000000014122C650Res* pOut);   // 0x000000014118E480
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
+sub_000000014122C650Res* sub_000000014118E480(int nField, Value_1411B9F50* pValue, sub_000000014122C650Res* pOut);   // 0x000000014118E480
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 sub_000000014122C650Res* sub_0000000140713C40(int nField, void* pValue, sub_000000014122C650Res* pOut);   // 0x0000000140713C40
 
 // 0x0000000141205620
