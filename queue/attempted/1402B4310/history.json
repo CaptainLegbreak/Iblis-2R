@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 2747,
   "last_problem": "DATATBLS_LoadSuperUniquesTxt: ours is 3 bytes, the original is 1750"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 05:22:00",
+  "released": "2026-12-19 05:23:53",
+  "reason": "FIRSTfullsource raw1764\u2192normalized1750/native1750 ONLY8alignmentNOPbytes differ; rawobjectnative12Bidentical butstockNOPS_FOR12rewrites4+8\u219211+1. Ownerreviewgate,noEQUAL/checker/sourceworkaround; evidenceprivate.",
+  "compiles": 1,
+  "distance": 1014,
+  "last_problem": "DATATBLS_LoadSuperUniquesTxt: ours is 1764 bytes, the original is 1750",
+  "best": true
  }
 ]
