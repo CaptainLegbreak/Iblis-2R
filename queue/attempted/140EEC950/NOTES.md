@@ -11,3 +11,8 @@ Needs a decision from the tree owner: allow a folded alias name for 0x1417AE598,
 
 Ported from the verified twin 0x0000000140FBD990 by tools/clone_port.py (same code once relocations are masked): INCONSISTENT
   the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):     candidate.cpp:5: 0x00000001417AE598 is vt_DerivedSecond_140FBD990 in the verified tree; declare it under that name
+
+## 2r-7iaq (claude), 2026-12-19 03:35:53
+
+Ported from the verified twin 0x0000000140FBD990 by tools/clone_port.py (same code once relocations are masked): DIFF
+DIFF   Slot_140EEC830: ours ends after 113 bytes, but the original continues (next byte c3)
