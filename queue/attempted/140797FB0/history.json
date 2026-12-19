@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-19 22:32:49",
+  "released": "2026-12-19 23:01:34",
+  "reason": "everything matches but the last block: original hoists the pBuffer(+0xC78) load into rax before the field stores and orders stores ca4,c80,cac,cb4,c90,ca0; ours keeps pBuffer in rdi and a different store order. See NOTES.",
+  "compiles": 8,
+  "distance": 1007,
+  "last_problem": "sub_0000000140797FB0: ours is 1637 bytes, the original is 1629",
+  "best": true
+ }
+]
