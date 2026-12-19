@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140447430",
+ "target": "sub_0000000140447430",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DataTables, OverlayCount, DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc"
+ ],
+ "functions_verified": [
+  "0x0000000140447430"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x226",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "94366dc7aab4170e3a7dc2477b11fef00fa2ff9d6b5259e2b4ab3eb589f02bf0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 17:35:17",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
