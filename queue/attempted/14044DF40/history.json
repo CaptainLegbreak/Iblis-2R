@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:13:42",
+  "released": "2026-12-18 20:17:55",
+  "reason": "543norm/native543 but77 initial operand/phase bytes; real independent field publication +reverse equivalentMax improves to34, UnitR14/MissileR15 swapped. Constref snapshot inert;3boundedsource probes.",
+  "compiles": 3,
+  "distance": 1007,
+  "last_problem": "SKILLS_SrvDo048_BladeFury: ours is 550 bytes, the original is 543",
+  "best": true
+ }
+]
