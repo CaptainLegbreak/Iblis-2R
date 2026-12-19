@@ -2,6 +2,7 @@
 // std::_Func_impl_no_alloc::_Copy/_Move of a small callable (two 16-byte captures): writes the
 // _Func_base vtable, copies the callable, then the derived vtable.
 extern void* g_0000000141717B20[];   // 0x0000000141717B20
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 extern void* g_000000014173B338[];   // 0x000000014173B338
 
 struct Capture_140405E50
