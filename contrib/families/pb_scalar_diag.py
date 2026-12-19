@@ -12,7 +12,7 @@ VAS = (0x1411C5AE0, 0x1411765B0, 0x141224340, 0x14074F2A0)
 def replace_body(src, body):
     lines = src.splitlines()
     a = next(i for i, l in enumerate(lines) if 'GOOGLE_CHECK_NE(&from, this);' in l) + 1
-    b = next(i for i, l in enumerate(lines) if 'sub_0000000140A7CDE0' in l)
+    b = next(i for i in range(a, len(lines)) if 'sub_0000000140A7CDE0' in lines[i])
     out = lines[:a] + body.splitlines() + lines[b:]
     return NL.join(out) + NL
 
