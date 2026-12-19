@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415BBF20",
+ "target": "sub_00000001415BBF20",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415BBF20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4fe1fd587727b6cf3c624901f59b0feda4b93008c0e1c6410e70f7d537f2873e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 01:15:21",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb18",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-11 19:32:26",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
