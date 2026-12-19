@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 13:56:18",
+  "released": "2026-12-19 13:57:50",
+  "reason": "Complete ordinary772B row-vector move constructor:374/native374 with70 self/source/end operand/home differences; actual range-copy member inert, tagged-storage358 worse. Three bounded fullsource probes, no fakeclobbers/padding/flags.",
+  "compiles": 3,
+  "distance": 70,
+  "last_problem": "Array::Array: ours is 358 bytes, the original is 374",
+  "best": true
+ }
+]
