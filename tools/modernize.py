@@ -295,18 +295,20 @@ def work(v):
     return v, 'EQUAL', did
 
 
-def apply(results):
+def apply(results, folder='_modernize'):
+    """Move each EQUAL unit from work/<folder>/<VA>/ into the verified tree (each tool keeps its own folder, so two
+    running at once never take each other's files)."""
     now = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     s = settings()
     for v, did in results:
         dst = os.path.join(Q, 'matched', v)
-        new = open(os.path.join(WORK, '_modernize', v, 'candidate.cpp')).read()
+        new = open(os.path.join(WORK, folder, v, 'candidate.cpp')).read()
         if not os.path.exists(os.path.join(dst, 'candidate.cpp')) or open(os.path.join(dst, 'candidate.cpp')).read() == new:
             continue                                  # gone, or already applied (apply may run twice)
         res = json.load(open(os.path.join(dst, 'result.json')))
         n = len(res.get('reworks', [])) + 1
         shutil.copy(os.path.join(dst, 'candidate.cpp'), os.path.join(dst, 'previous%d.cpp' % n))
-        shutil.copy(os.path.join(WORK, '_modernize', v, 'candidate.cpp'), os.path.join(dst, 'candidate.cpp'))
+        open(os.path.join(dst, 'candidate.cpp'), 'w').write(new)
         res.setdefault('reworks', []).append(dict(contributor='modernize', chat=None, verified=now,
                                                   verifier=s.get('name'), what=did, replaced='previous%d.cpp' % n))
         json.dump(res, open(os.path.join(dst, 'result.json'), 'w'), indent=1)

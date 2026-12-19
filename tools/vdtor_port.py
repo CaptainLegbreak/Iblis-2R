@@ -35,7 +35,7 @@ def vtable_slots(img, va, upto):
 def parse(v):
     """(vtable VA, base destructor VA or None, class name) for a simple hand-written deleting destructor, or None."""
     text = open(os.path.join(Q, 'matched', v, 'candidate.cpp'), errors='replace').read()
-    if 'thunk vdtor' in text or 'nFlags & 4' in text:
+    if 'thunk vdtor' in text or 'nFlags & 4' in text or 'nFlags' not in text:
         return None
     marks = {m.group(1): int(m.group(2), 16) for m in MARK.finditer(text)}
     funcs = {m.group(1): int(m.group(3), 16) for m in FUNC.finditer(text)}
@@ -97,6 +97,7 @@ def main():
     ap.add_argument('--list', action='store_true')
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--commit', action='store_true')
+    ap.add_argument('--only', nargs='*', help='these VAs only')
     a = ap.parse_args()
     img = Image(settings()['image'])
     todo = []
@@ -119,12 +120,17 @@ def main():
             print(t[0], hex(t[1]), hex(t[2]) if t[2] else '-', t[3], 'slot', len(t[4]) - 1)
         print(len(todo), 'units')
         return
+    if a.only:
+        todo = [t for t in todo if t[0] in a.only]
     if a.limit:
         todo = todo[:a.limit]
-    import match, modernize
+    import match
+    argv, sys.argv = sys.argv, sys.argv[:1]      # modernize parses its own command line on import
+    import modernize
+    sys.argv = argv
     done, stats = [], {}
     for v, vt, base, name, slots in todo:
-        d = os.path.join(WORK, '_modernize', v)
+        d = os.path.join(WORK, '_vdtor', v)
         os.makedirs(d, exist_ok=True)
         path = os.path.join(d, 'candidate.cpp')
         tried = []
@@ -147,7 +153,7 @@ def main():
             commit_and_push(['queue/matched'], 'vdtor_port: %d deleting destructors as real classes\n\n'
                             'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n'
                             'Claude-Session: https://claude.ai/code/session_01KanVaf5hfjJtQFaTxBztTZ' % len(b),
-                            lambda b=b: modernize.apply(b), tries=40)
+                            lambda b=b: modernize.apply(b, '_vdtor'), tries=40)
 
 
 if __name__ == '__main__':
