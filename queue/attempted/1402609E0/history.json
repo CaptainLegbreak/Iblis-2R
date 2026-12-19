@@ -20,5 +20,16 @@
   "distance": 1072,
   "last_problem": "DATATBLS_LoadGemsTxt: ours is 2628 bytes, the original is 2556",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 14:11:48",
+  "released": "2026-12-19 14:15:19",
+  "reason": "Fresh actualplain32/typed40 framework2605, real32BResult/singleconstrefKey2589, outerpublishedvector2578/native2556 with exact5F0frame. Remaining roles/codeCMOV+safe initialized invalid-code fallback;3substantivebodies, no UB/shrunkenresult/overlays.",
+  "compiles": 5,
+  "distance": 1029,
+  "last_problem": "DATATBLS_LoadGemsTxt: ours is 2585 bytes, the original is 2556",
+  "best": true
  }
 ]

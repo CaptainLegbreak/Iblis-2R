@@ -18,38 +18,28 @@ struct D2BinFieldStrc
 {
     const char* szFieldName;
     int nFieldType; int nFieldLength;
-    // non-original: selected volatile schema stores preserve the observed scalar initialization.
-    volatile Size nFieldOffset;
-    void* volatile pLinkField;
+    // Actual plain32B schema; earlier selected qualifiers removed.
+    Size nFieldOffset;
+    void* pLinkField;
 };
 
-struct D2TxtRowVector;
-void D2TxtRowVector_MoveFrom(D2TxtRowVector*, D2TxtRowVector*); // 0x0000000140267A20
-struct D2TxtRowVector {
- void* pData; Size nSize; long long nCapacity;
- __forceinline D2TxtRowVector():pData(nullptr),nSize(0),nCapacity(0){}
- __forceinline D2TxtRowVector(D2TxtRowVector&& other):pData(nullptr),nSize(0),nCapacity(0){D2TxtRowVector_MoveFrom(this,&other);}
- __forceinline ~D2TxtRowVector(){
-  if(!(nCapacity&0x8000000000000000)) {
-   void* memory=pData; auto allocator=FOG_GetAllocator(); allocator->pVTable->pfFree(allocator,memory);pData=nullptr;
-  }
- }
- __forceinline D2TxtRowVector& operator=(D2TxtRowVector&& other){
-  if(this!=&other){
-   if(nCapacity>=0){void* memory=pData;auto allocator=FOG_GetAllocator();allocator->pVTable->pfFree(allocator,memory);pData=nullptr;}
-   D2TxtRowVector_MoveFrom(this,&other);
-  }return *this;
- }
-};
-
-struct D2TxtRowCallback
+struct D2TxtRowVector
 {
-    union
+    void* pData;
+    Size nSize;
+    long long nCapacity;
+
+    __forceinline D2TxtRowVector()
     {
-        void* aInlineData[5];
-        unsigned long long nTaggedObject;
-    };
+        pData = nullptr;
+        nSize = 0;
+        nCapacity = 0;
+    }
 };
+
+void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther);   // 0x0000000140267A20
+
+struct D2TxtRowCallback{struct Functor{void*vtable;D2TxtRowVector*rows;Functor(){}};union{Functor object;void*words[5];};__forceinline D2TxtRowCallback(void*v,D2TxtRowVector*r):object(){object.rows=r;object.vtable=v;}};
 
 extern void* gpRowFunctorVTable[];   // 0x0000000141728148
 
@@ -65,10 +55,11 @@ struct D2DataTables {
  char gap2[0x15C0-0x260]; Item* items;
  char gap3[0x1678-0x15C8]; D2TxtRowVector tTable;
 };
-struct sub_00000001404C3BF0_Key { void* pFirst; void* pSecond; };
+// iblis: differs known16B Key readonly physical-reference ABI; actual32B Result remains complete.
+struct sub_00000001404C3BF0_Key{void*pFirst;void*pSecond;__forceinline sub_00000001404C3BF0_Key(const char*p){Size length=*p?strlen(p):0;pFirst=(void*)p;pSecond=(void*)length;}};
 struct sub_00000001404C3BF0_Entry { char gap[0x18]; unsigned short nValue; };
 struct sub_00000001404C3BF0_Result { sub_00000001404C3BF0_Entry* pEntry; void* pNode; void* gap[2]; };
-struct sub_00000001404C3BF0_Table { char gap[0x20]; sub_00000001404C3BF0_Result Find(sub_00000001404C3BF0_Key key); // 0x00000001404C4480
+struct sub_00000001404C3BF0_Table { char gap[0x20]; sub_00000001404C3BF0_Result Find(const sub_00000001404C3BF0_Key& key); // 0x00000001404C4480
 };
 extern bool g_0000000141EDB11E; // 0x0000000141EDB11E
 extern sub_00000001404C3BF0_Table g_00000001419F95B0; // 0x00000001419F95B0
@@ -83,19 +74,6 @@ __forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char version) {
 void sub_000000014025BE40(unsigned char version,const char* text,void* out,int row); // 0x000000014025BE40
 void sub_000000014025BD40(unsigned char version,const char* text,void* out,int row); // 0x000000014025BD40
 // iblis: differs source-known schema callback physical signature; implementation remains opaque.
-
-// Actual modern row-template lifetime from supported unpaired1402FB1D0, inlined here.
-__forceinline D2TxtRowVector LoadRows(unsigned char version,D2BinFieldStrc* fields){
- D2TxtRowVector rows;
- D2TxtRowCallback callback;
- callback.nTaggedObject=1;
- // non-original: explicit proven fixed-size inline allocation path of the actual callback.
- void** functor=callback.aInlineData;
- functor[1]=&rows; functor[0]=gpRowFunctorVTable;
- DATATBLS_CompileTxt(version,"gems","gems","gems",fields,0xC0,&callback);
- return static_cast<D2TxtRowVector&&>(rows);
-}
-
 
 // 0x00000001402609E0
 void DATATBLS_LoadGemsTxt(unsigned char nDataSet)
@@ -145,10 +123,43 @@ void DATATBLS_LoadGemsTxt(unsigned char nDataSet)
       { "end",0,0,0,nullptr }
     };
 
-    pDataTables->tTable=LoadRows(nDataSet,pTbl);
+    D2TxtRowVector* pTarget; // actual published vector pointer persists through both postpasses.
+    {
+        D2TxtRowVector tRows;
+        D2TxtRowCallback tCallback(gpRowFunctorVTable,&tRows);
+        DATATBLS_CompileTxt(nDataSet, "gems", "gems", "gems", pTbl, 0xC0, &tCallback);
 
-    Gem* first=static_cast<Gem*>(pDataTables->tTable.pData);
-    Gem* last=first+pDataTables->tTable.nSize;
+        D2TxtRowVector tResult;
+        D2TxtRowVector_MoveFrom(&tResult, &tRows);
+        if (!(tRows.nCapacity & 0x8000000000000000))
+        {
+            void* pMemory = tRows.pData;
+            IAllocator_415AEB00* pAllocator = FOG_GetAllocator();
+            pAllocator->pVTable->pfFree(pAllocator, pMemory);
+            tRows.pData = nullptr;
+        }
+
+        pTarget = &pDataTables->tTable;
+        if (pTarget != &tResult)
+        {
+            if (pTarget->nCapacity >= 0)
+            {
+                void* pMemory = pTarget->pData;
+                IAllocator_415AEB00* pAllocator = FOG_GetAllocator();
+                pAllocator->pVTable->pfFree(pAllocator, pMemory);
+                pTarget->pData = nullptr;
+            }
+            D2TxtRowVector_MoveFrom(pTarget, &tResult);
+        }
+
+        if (!(tResult.nCapacity & 0x8000000000000000))
+        {
+            IAllocator_415AEB00* pAllocator = FOG_GetAllocator();
+            pAllocator->pVTable->pfFree(pAllocator, tResult.pData);
+        }
+    }
+    Gem* first=static_cast<Gem*>(pTarget->pData);
+    Gem* last=first+pTarget->nSize;
     // non-original: initialized fallback buffer avoids an indeterminate read for invalid item references.
     char reference[5]={};
     if(first!=last) {
@@ -165,15 +176,18 @@ void DATATBLS_LoadGemsTxt(unsigned char nDataSet)
             reference[4]=0;
           }
         }
-        Size length=reference[0]?strlen(reference):0;
-        auto result=table->Find({reference,reinterpret_cast<void*>(length)});
+        sub_00000001404C3BF0_Key key(reference);
+        auto result=table->Find(key);
         gem->string=result.pEntry?result.pEntry->nValue:fallback;
       }
     }
-    for(Size i=0;i<pDataTables->tTable.nSize;++i) {
+    for(Size i=0;i<pTarget->nSize;++i) {
       pDataTables->items[i].gem=-1;
-      int id=static_cast<Gem*>(pDataTables->tTable.pData)[i].item;
+      int id=static_cast<Gem*>(pTarget->pData)[i].item;
       if(id>=0)pDataTables->items[id].gem=static_cast<int>(i);
     }
 
 }
+
+
+
