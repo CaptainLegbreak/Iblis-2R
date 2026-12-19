@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 20:38:07",
+  "released": "2026-12-19 20:39:29",
+  "reason": "Ported from its shape twin 0x14117F320 (same instructions); result DIFF: Message_00000001403BB820::MergeFrom: ours is 317 bytes, the original is 316",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "Message_00000001403BB820::MergeFrom: ours is 317 bytes, the original is 316",
+  "best": true
+ }
+]
