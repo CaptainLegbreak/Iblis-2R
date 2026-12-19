@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 21:56:22",
+  "released": "2026-12-18 21:59:34",
+  "reason": "Fullprimary293/native284 after2probes. Fullsix DropWeapon formals retained vsnativeunusedR9/stack20setup; broadzero/homephase, no argument omission or checkchanges.",
+  "compiles": 2,
+  "distance": 1023,
+  "last_problem": "OBJECTS_OperateFunction_WeaponRack: ours is 307 bytes, the original is 284",
+  "best": true
+ }
+]
