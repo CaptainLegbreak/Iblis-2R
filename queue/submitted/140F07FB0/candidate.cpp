@@ -1,0 +1,55 @@
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+#pragma intrinsic(_InterlockedExchangeAdd)
+
+typedef void (*Free_140F07FB0)(void* pMemory, int nFlags);
+extern Free_140F07FB0 g_0000000141DE7278;   // 0x0000000141DE7278
+void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+// iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
+
+inline void FreeMemory_140F07FB0(void* pMemory)
+{
+    if (g_0000000141DE7278)
+        g_0000000141DE7278(pMemory, 0);
+    else
+        sub_00000001407E3030(pMemory, 0);
+}
+
+// An intrusively counted object; the last release destroys it in place and frees its memory.
+struct Counted_140F07FB0
+{
+    virtual void Destroy(int nFlags);
+    long volatile nRefs;                    // 0x08
+};
+
+struct Holder_140F07FB0
+{
+    Counted_140F07FB0* pShared;             // 0x00
+    void* pBuffer;                          // 0x08
+    char pad10[8];
+    void* pExtra;                           // 0x18
+
+    Holder_140F07FB0* Reset();
+};
+
+// Frees the two buffers and drops the shared reference.
+// 0x0000000140F07FB0
+Holder_140F07FB0* Holder_140F07FB0::Reset()
+{
+    if (pExtra)
+    {
+        FreeMemory_140F07FB0(pExtra);
+        pExtra = nullptr;
+    }
+    if (pBuffer)
+    {
+        FreeMemory_140F07FB0(pBuffer);
+        pBuffer = nullptr;
+    }
+    Counted_140F07FB0* pOld = pShared;
+    if (pOld && _InterlockedExchangeAdd(&pOld->nRefs, -1) == 1)
+    {
+        pOld->Destroy(0);
+        FreeMemory_140F07FB0(pOld);
+    }
+    return this;
+}
