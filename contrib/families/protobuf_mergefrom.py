@@ -66,14 +66,8 @@ def parse(img, va, ln):
     return file_va, file_str, line
 
 
-PROTO_HEAD = '''struct ProtoString_ProtoMerge
-{
-    char* pData;
-    unsigned long long nSize;
-    %sunsigned long long nCapacity;
-    char aBuffer[16];
-
-%s
+PROTO_CONST = '0x800000000000000full'
+PROTO_DTOR = '''
     ~ProtoString_ProtoMerge()
     {
         if ((long long)nCapacity >= 0)
@@ -84,79 +78,80 @@ PROTO_HEAD = '''struct ProtoString_ProtoMerge
     }
 };'''
 
-PROTO_CONST = '0x800000000000000full'
 
-
-def proto_block(variant):
-    if variant == 0:
-        cap = ''
-        ctor = '''    ProtoString_ProtoMerge()
-        : pData(aBuffer), nSize(0), nCapacity(%s)
-    {
-        *pData = 0;
-    }''' % PROTO_CONST
-    elif variant == 1:
-        cap = 'volatile '
-        ctor = '''    ProtoString_ProtoMerge()
-        : pData(aBuffer), nSize(0), nCapacity(%s)
-    {
-        *pData = 0;
-    }''' % PROTO_CONST
-    elif variant == 2:
-        cap = ''
-        ctor = '''    ProtoString_ProtoMerge()
-        : pData(aBuffer), nSize(0)
-    {
-        *pData = 0;
-        *(volatile unsigned long long*)&nCapacity = %s;
-    }''' % PROTO_CONST
-    elif variant == 3:
-        cap = ''
+def proto_block(pvar):
+    fields = '''struct ProtoString_ProtoMerge
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aBuffer[16];
+'''
+    if pvar == 0:
         ctor = '''    ProtoString_ProtoMerge()
     {
         pData = aBuffer;
         nSize = 0;
         *(volatile unsigned long long*)&nCapacity = %s;
         *pData = 0;
-    }''' % PROTO_CONST
-    elif variant == 4:
-        cap = ''
+    }
+''' % PROTO_CONST
+        tail = ''
+    elif pvar == 4:
         ctor = '''    ProtoString_ProtoMerge()
     {
-        pData = aBuffer;
         nSize = 0;
-        *pData = 0;
+        pData = aBuffer;
         *(volatile unsigned long long*)&nCapacity = %s;
-    }''' % PROTO_CONST
-    elif variant == 5:
-        cap = 'volatile '
+        *pData = 0;
+    }
+''' % PROTO_CONST
+        tail = ''
+    elif pvar == 5:
         ctor = '''    ProtoString_ProtoMerge()
     {
         pData = aBuffer;
+        *(volatile unsigned long long*)&nCapacity = %s;
         nSize = 0;
-        nCapacity = %s;
         *pData = 0;
-    }''' % PROTO_CONST
-    elif variant == 6:
-        cap = ''
-        ctor = '''    ProtoString_ProtoMerge()
-        : pData(aBuffer), nSize(0)
-    {
-        *(volatile unsigned long long*)&nCapacity = pData - aBuffer + %s;
-        *pData = 0;
-    }''' % PROTO_CONST
+    }
+''' % PROTO_CONST
+        tail = ''
+    elif pvar in (1, 2):
+        ctor = '    ProtoString_ProtoMerge();\n'
+        qual = '__forceinline ' if pvar == 2 else ''
+        tail = '''
+%sProtoString_ProtoMerge::ProtoString_ProtoMerge()
+{
+    pData = aBuffer;
+    nSize = 0;
+    *(volatile unsigned long long*)&nCapacity = %s;
+    *pData = 0;
+}
+''' % (qual, PROTO_CONST)
+    elif pvar == 3:
+        ctor = '    ProtoString_ProtoMerge();\n'
+        tail = '''
+ProtoString_ProtoMerge::ProtoString_ProtoMerge()
+    : pData(aBuffer), nSize(0)
+{
+    *(volatile unsigned long long*)&nCapacity = %s;
+    *pData = 0;
+}
+''' % PROTO_CONST
     else:
-        cap = ''
-        ctor = '''    ProtoString_ProtoMerge()
-        : pData(aBuffer), nSize(0)
-    {
-        *pData = 0;
-        nCapacity = %s;
-    }''' % PROTO_CONST
-    return PROTO_HEAD % (cap, ctor)
+        ctor = '    ProtoString_ProtoMerge();\n'
+        tail = '''
+ProtoString_ProtoMerge::ProtoString_ProtoMerge()
+    : pData(aBuffer), nSize(0), nCapacity(%s)
+{
+    *pData = 0;
+}
+''' % PROTO_CONST
+    return fields + ctor + PROTO_DTOR + tail
 
 
-def gen(va, file_str, line, variant=0):
+def gen(va, file_str, line, pvar=0, sched=0):
     V = full(va)
     M = 'Message_%s' % V
     text = '''// Written by contrib/families/protobuf_mergefrom.py from the disassembly.
@@ -298,12 +293,40 @@ void %s::MergeFrom(const ProtobufMessage_ProtoMerge& from)
     sub_0000000140A70290(from, this);
 }
 ''' % (M, V, M, line, json.dumps(file_str))
-    return text.replace('@@PROTO@@', proto_block(variant))
+    text = text.replace('@@PROTO@@', proto_block(pvar))
+    LOG_INLINE = '''    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
+        : level_(nLevel), filename_(szFile), line_(nLine)
+    {
+    }'''
+    if sched == 1:
+        text = text.replace(LOG_INLINE, '    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine);')
+        text = text.replace('inline void LogMessage_ProtoMerge::Finish()',
+                            '''LogMessage_ProtoMerge::LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
+    : level_(nLevel), filename_(szFile), line_(nLine)
+{
+}
+
+inline void LogMessage_ProtoMerge::Finish()''')
+    elif sched == 2:
+        text = text.replace(LOG_INLINE, '''    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
+    {
+        level_ = nLevel;
+        filename_ = szFile;
+        line_ = nLine;
+    }''')
+    elif sched == 3:
+        text = text.replace('''#define GOOGLE_CHECK_NE(A, B) GOOGLE_CHECK((A) != (B))
+#define GOOGLE_CHECK(EXPRESSION) \\
+    (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "''',
+                            '''#define GOOGLE_CHECK_NE(A, B) GOOGLE_CHECK((A) != (B))
+#define GOOGLE_CHECK(EXPRESSION) \\
+    if (EXPRESSION) {} else LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "''')
+    return text
 
 
 DIAG = True
 DIAG_VA = 0x14071EA00
-DIAG_VARIANTS = (0, 1, 2, 3, 4, 5, 6, 7)
+DIAG_TESTS = ((0, 0), (1, 0), (2, 0), (3, 0), (6, 0), (0, 1), (1, 1), (0, 2), (0, 3), (1, 3), (4, 0), (5, 0))
 
 
 def diag():
@@ -318,32 +341,33 @@ def diag():
     wd = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'work')
     os.makedirs(wd, exist_ok=True)
     md2 = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
-    for variant in DIAG_VARIANTS:
-        src = os.path.join(wd, 'proto_diag_%d.cpp' % variant)
-        objp = os.path.join(wd, 'proto_diag_%d.obj' % variant)
-        open(src, 'w').write(gen(va, file_str, line, variant))
+    for n, (pvar, sched) in enumerate(DIAG_TESTS):
+        src = os.path.join(wd, 'proto_diag_%d.cpp' % n)
+        objp = os.path.join(wd, 'proto_diag_%d.obj' % n)
+        open(src, 'w').write(gen(va, file_str, line, pvar, sched))
         ok, out = compile_unit(src, objp)
-        sys.stderr.write('DIAG V%d compile ok=%s\\n' % (variant, ok))
+        sys.stderr.write('DIAG V%d p%d s%d compile ok=%s' % (n, pvar, sched, ok) + chr(10))
         if not ok:
-            sys.stderr.write('DIAG V%d %s\\n' % (variant, out[-500:]))
+            sys.stderr.write('DIAG V%d %s' % (n, out[-500:]) + chr(10))
             continue
         obj = Obj(objp)
         defs, refs = markers(src)
         c = Comparer(img, obj, defs, refs)
         tsym = [s for s in obj.functions() if 'MergeFrom' in s['name']]
         if not tsym:
-            sys.stderr.write('DIAG V%d no function\\n' % variant)
+            sys.stderr.write('DIAG V%d no function' % n + chr(10))
             continue
         try:
             c.reference(tsym[0], va, 0, 'target')
-            sys.stderr.write('DIAG V%d MATCH EQUAL\\n' % variant)
+            sys.stderr.write('DIAG V%d p%d s%d MATCH EQUAL' % (n, pvar, sched) + chr(10))
         except Mismatch as m:
-            sys.stderr.write('DIAG V%d MISMATCH %s\\n' % (variant, m))
+            sys.stderr.write('DIAG V%d p%d s%d MISMATCH %s' % (n, pvar, sched, m) + chr(10))
         sec, start, end = obj.extent(tsym[0])
         code = sec['data'][start:end]
-        sys.stderr.write('DIAG V%d OURS %d bytes %s\\n' % (variant, len(code), code.hex()))
-        for i in md2.disasm(code, va):
-            sys.stderr.write('DIAG V%d %016X %-8s %s\\n' % (variant, i.address, i.mnemonic, i.op_str))
+        sys.stderr.write('DIAG V%d p%d s%d OURS %d bytes %s' % (n, pvar, sched, len(code), code.hex()) + chr(10))
+        if len(code) == 0x13D:
+            for i in md2.disasm(code, va):
+                sys.stderr.write('DIAG V%d %016X %-8s %s' % (n, i.address, i.mnemonic, i.op_str) + chr(10))
 
 
 if __name__ == '__main__':
