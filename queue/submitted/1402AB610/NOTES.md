@@ -1,0 +1,7 @@
+# Exact full recursive set source
+
+COLLISION_SetCollisionMaskForBoundingBoxRecursively complete primary Collisn.cpp680 with full inlined scalar cell-range Set523. Positively anchored by exact SetSize2AC3F0/SetXY2ACD00, whole footprint source and newly exact AdaptBBox2AB1B0. All direct ordinary source roles known; standardGS intact. No protected/network routes.
+
+Five compiler launches: two mechanical errors from ambiguous duplicated old address comment matching a prototype and a failed patch retry (fixed by selecting complete exact definition signature, unrelated source removed); three valid bodies. Literal primary474/native458; genuine x64 pointer traversal `cells + row*width + column` still474; actual supported D2MOO D2Collision.cpp1169 private cell-range Set kernel has uint16_t mask (Codex sketch had int). Narrowing ONLY this real kernel to ushort, preserving full32 recursive entry/call mask, eliminates four vector mask-copy instructions naturally and yields EQUAL458B +seven unwind entries/20B primary +two20B chained unwind records. No manual SIMD, flags, fakeuses, qualifiers/barriers/padding. Every actual input, recursive call, source-loop andGS retained.
+
+FullScalar primary OR loop auto-vectorizes to native POR data-destination XMM0 using maskXMM1. Wider int kernel made equivalent word operations but XMM2 mask +four redundant MOVDQA copies; exact source API width fixes all16 bytes without opcode steering. Pointer-width change separately preserves row-product/column sign extensions; both are legitimate modern/source API corrections.
