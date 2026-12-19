@@ -158,8 +158,11 @@ struct Message_000000014127B2B0
     unsigned long long f_18;
     unsigned int f_20;
     unsigned int f_24;
+    bool has_18() const { return (has_bits & 1u) != 0; }
     void set_18(unsigned long long v) { has_bits |= 1u; f_18 = v; }
+    bool has_20() const { return (has_bits & 2u) != 0; }
     void set_20(unsigned int v) { has_bits |= 2u; f_20 = v; }
+    bool has_24() const { return (has_bits & 4u) != 0; }
     void set_24(unsigned int v) { has_bits |= 4u; f_24 = v; }
     void MergeFrom(const Message_000000014127B2B0& from);
 };
@@ -171,15 +174,15 @@ void Message_000000014127B2B0::MergeFrom(const Message_000000014127B2B0& from)
     GOOGLE_CHECK_NE(&from, this);
     if (from.has_bits & 0xffu)
     {
-        if (from.has_bits & 1u)
+        if (from.has_18())
         {
             set_18(from.f_18);
         }
-        if ((from.has_bits >> 1) & 1u)
+        if (from.has_20())
         {
             set_20(from.f_20);
         }
-        if ((from.has_bits >> 2) & 1u)
+        if (from.has_24())
         {
             set_24(from.f_24);
         }
