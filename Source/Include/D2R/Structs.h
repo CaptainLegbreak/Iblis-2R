@@ -1136,6 +1136,7 @@ struct Bytes;
 struct C;
 struct CONDITION_VARIABLE;
 struct CRITICAL_SECTION;
+struct CRITICAL_SECTION_14081DCB0;
 struct CRITICAL_SECTION_140822BE0;
 struct CacheVtbl_140A43480;
 struct Cache_140A43480;
@@ -1845,6 +1846,7 @@ struct ConnectBundle;
 struct ConnectData;
 struct ConnectionNode_140822BE0;
 struct ConnectionSet_140822BE0;
+struct Connection_14081DCB0;
 struct Connection_140822BE0;
 struct Connection_140B88000;
 struct Connection_140B8F1A0;
@@ -4464,6 +4466,7 @@ struct Listener_140554A70;
 struct Listener_1406C5B80;
 struct Listener_1407FBD00;
 struct Listener_1408017A0;
+struct Listener_14081DCB0;
 struct Listener_140907D60;
 struct Listener_140C95A90;
 struct Listener_140D120C0;
@@ -4836,6 +4839,7 @@ struct Message_000000014151FB20;
 struct Message_0000000141520F20;
 struct Message_00000001415218F0;
 struct Message_0000000141526AF0;
+struct Message_00000001415283F0;
 struct Message_0000000141528A60;
 struct Message_000000014152C900;
 struct Message_140064D90;
@@ -6474,6 +6478,7 @@ struct Object_14111ECB0;
 struct Object_141142F20;
 struct Object_141145B90;
 struct Object_141145BF0;
+struct Object_14116FF30;
 struct Object_1411712F0;
 struct Object_1411754E0;
 struct Object_141175A10;
@@ -9909,6 +9914,7 @@ struct Sub_00000001411200A0;
 struct Sub_0000000141122FC0;
 struct Sub_000000014123AEA0;
 struct Sub_000000014124BF90;
+struct Sub_00000001415283F0;
 struct Sub_140078720;
 struct Sub_1407136B0;
 struct Sub_14072B5C0;
@@ -20446,6 +20452,11 @@ struct CRITICAL_SECTION
     char aData[0x28];                                // +0x00  0x0000000140F0A5F0
 };
 
+struct CRITICAL_SECTION_14081DCB0
+{
+    char _unk0x00[0x28];                           // size only, from 0x000000014081DCB0
+};
+
 struct CRITICAL_SECTION_140822BE0
 {
     char _unk0x00[0x28];                           // size only, from 0x0000000140822BE0
@@ -25561,6 +25572,26 @@ struct ConnectionSet_140822BE0
     char _unk0x00[0x728];
     CRITICAL_SECTION_140822BE0 tLock;                // +0x728  0x0000000140822BE0
     RBTree_140820740 tConnections;                   // +0x750  0x0000000140822BE0
+};
+
+struct Connection_14081DCB0
+{
+    char _unk0x00[0x8];
+    long volatile nRefCount;                         // +0x08  0x000000014081DCB0
+    char _unk0x0C[0xC];
+    long long nSocket;                               // +0x18  0x000000014081DCB0
+    long volatile nState;                            // +0x20  0x000000014081DCB0
+    char _unk0x24[0xC];
+    Listener_14081DCB0* pListener;                   // +0x30  0x000000014081DCB0
+    char _unk0x38[0x48];
+    char aAddress[0x40];                             // +0x80  0x000000014081DCB0
+    CRITICAL_SECTION_14081DCB0 tListenerLock;        // +0xC0  0x000000014081DCB0
+    int nListenerDepth;                              // +0xE8  0x000000014081DCB0
+    char _unk0xEC[0x4];
+    unsigned long long nListenerThread;              // +0xF0  0x000000014081DCB0
+    Listener_14081DCB0* pPendingListener;            // +0xF8  0x000000014081DCB0
+    char _unk0x100[0x148];
+    CRITICAL_SECTION_14081DCB0 tLock;                // +0x248  0x000000014081DCB0
 };
 
 struct Connection_140822BE0
@@ -44070,6 +44101,14 @@ struct Message_0000000141526AF0
     float f_44;                                      // +0x44  0x0000000141526AF0
 };
 
+struct Message_00000001415283F0
+{
+    char _unk0x00[0x30];
+    unsigned aHasBits[1];                            // +0x30  0x00000001415283F0
+    char _unk0x34[0x74];
+    Sub_00000001415283F0* pSub;                      // +0xA8  0x00000001415283F0
+};
+
 struct Message_0000000141528A60
 {
     char _unk0x00[0x8];
@@ -56912,6 +56951,12 @@ struct Object_141145B90
 struct Object_141145BF0
 {
     Child_141145BF0* child;                          // +0x00  0x0000000141145BF0
+};
+
+struct Object_14116FF30
+{
+    char _unk0x00[0x28];
+    int nValue;                                      // +0x28  0x000000014116FF30
 };
 
 struct Object_1411712F0
@@ -70971,8 +71016,8 @@ struct SharedPtr_0000000140308010
 
 struct SharedPtr_00000001411702B0
 {
-    void* pObject;                                   // +0x00  0x00000001411702B0
-    RefCount_00000001411702B0* pRefCount;            // +0x08  0x00000001411702B0
+    void* pObject;                                   // +0x00  0x000000014116FF30
+    RefCount_00000001411702B0* pRefCount;            // +0x08  0x000000014116FF30
 };
 
 struct SharedPtr_140548190
@@ -78620,6 +78665,12 @@ struct Sub_000000014124BF90
     const void* pVtbl;                               // +0x00  0x000000014124BF90
     char _unk0x08[0x8];
     unsigned aHasBits[1];                            // +0x10  0x000000014124BF90
+};
+
+struct Sub_00000001415283F0
+{
+    char _unk0x00[0x30];
+    unsigned aHasBits[1];                            // +0x30  0x00000001415283F0
 };
 
 struct Sub_140078720

@@ -24327,6 +24327,68 @@
 "0x0000000140822BE0"
 ]
 },
+"Connection_14081DCB0": {
+"aAddress": [
+128,
+64,
+"char aAddress[0x40];",
+"0x000000014081DCB0"
+],
+"nListenerDepth": [
+232,
+4,
+"int nListenerDepth;",
+"0x000000014081DCB0"
+],
+"nListenerThread": [
+240,
+8,
+"unsigned long long nListenerThread;",
+"0x000000014081DCB0"
+],
+"nRefCount": [
+8,
+4,
+"long volatile nRefCount;",
+"0x000000014081DCB0"
+],
+"nSocket": [
+24,
+8,
+"long long nSocket;",
+"0x000000014081DCB0"
+],
+"nState": [
+32,
+4,
+"long volatile nState;",
+"0x000000014081DCB0"
+],
+"pListener": [
+48,
+8,
+"Listener_14081DCB0* pListener;",
+"0x000000014081DCB0"
+],
+"pPendingListener": [
+248,
+8,
+"Listener_14081DCB0* pPendingListener;",
+"0x000000014081DCB0"
+],
+"tListenerLock": [
+192,
+40,
+"CRITICAL_SECTION_14081DCB0 tListenerLock;",
+"0x000000014081DCB0"
+],
+"tLock": [
+584,
+40,
+"CRITICAL_SECTION_14081DCB0 tLock;",
+"0x000000014081DCB0"
+]
+},
 "Connection_140822BE0": {
 "bInSet": [
 666,
@@ -62515,6 +62577,20 @@
 "0x0000000141526AF0"
 ]
 },
+"Message_00000001415283F0": {
+"aHasBits": [
+48,
+4,
+"unsigned aHasBits[1];",
+"0x00000001415283F0"
+],
+"pSub": [
+168,
+8,
+"Sub_00000001415283F0* pSub;",
+"0x00000001415283F0"
+]
+},
 "Message_0000000141528A60": {
 "f_38": [
 56,
@@ -91343,6 +91419,14 @@
 8,
 "Child_141145BF0* child;",
 "0x0000000141145BF0"
+]
+},
+"Object_14116FF30": {
+"nValue": [
+40,
+4,
+"int nValue;",
+"0x000000014116FF30"
 ]
 },
 "Object_1411712F0": {
@@ -120512,13 +120596,13 @@
 0,
 8,
 "void* pObject;",
-"0x00000001411702B0"
+"0x000000014116FF30"
 ],
 "pRefCount": [
 8,
 8,
 "RefCount_00000001411702B0* pRefCount;",
-"0x00000001411702B0"
+"0x000000014116FF30"
 ]
 },
 "SharedPtr_140548190": {
@@ -138637,6 +138721,14 @@
 8,
 "const void* pVtbl;",
 "0x000000014124BF90"
+]
+},
+"Sub_00000001415283F0": {
+"aHasBits": [
+48,
+4,
+"unsigned aHasBits[1];",
+"0x00000001415283F0"
 ]
 },
 "Sub_140078720": {
