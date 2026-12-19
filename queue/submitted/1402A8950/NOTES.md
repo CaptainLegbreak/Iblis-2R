@@ -1,0 +1,5 @@
+Identity PATH_Straight_Compute, complete primary PathMisc511 +tableordinal7 source validation. Towards2A7610 actualintreturn proven by complete source/calltable andmatchedRestart control (older voidopaque declaration ignoredreturn). AStar2FC770 sameknownordinarysingleInfo input. Heuristic sourcePathMisc105 complete8x8table64, no data bytes copied.
+
+Two scratch source bodies: literalif(dx<0) heuristic302/native270, C2 selectsCMOVNS/cross-condition coordinates. Standard abs intrinsic (same exact bounded16-bit coordinate difference semantics) restores originalCDQ/XOR/SUB and all270 bytes. Explicitly labelled non-original spelling, no extra reads/uses or compilerflag changes. Main squared-distance absolute ternaries unchanged. Correct Info thresholdbyte1C/path38, actual78point capacity fromD2Path.h119, native pointer widening validated by matchedLeap. No guessedtailpadding.
+
+Metadata33-node transitiveclosure hasNOprotected; pureordinarygameplaypathfinding only. Official exactpinnedimage/stocktools; no network/protection/loader/processmemory work. Source-guided discovery usesfixed17 table, currentnewtype17 excluded. Not cryptographic work.
