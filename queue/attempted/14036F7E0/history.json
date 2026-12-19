@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 22:36:57",
+  "released": "2026-12-18 22:42:28",
+  "reason": "Fullprimary2455/native2223 oneprobe; objectembedded switchtable stopslinear decode andstockmatch no droppedarg normalization. No parityclaim/check/flags workaround; complete knownsource retained.",
+  "compiles": 1,
+  "distance": 1232,
+  "last_problem": "OBJECTS_InitFunction12_PermanentPortal: ours is 2455 bytes, the original is 2223",
+  "best": true
+ }
+]
