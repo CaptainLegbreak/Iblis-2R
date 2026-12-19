@@ -1,0 +1,5 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-19 16:54:20
+
+Full primary SkillsMon.cpp505 + source-controlled ClientDo62 table positive identity. Known ordinary client lookup006DD30 remains OPAQUE unchanged under root's explicit ordinaryCUNIT policy: no protected implementation inspection/reconstruction. All current four MeleeRange283680 slots retained incl trailing0, complete source caller corroborates role; extra meaning unrecovered. Actual lookup words30/2C forwarded as observed, no guessed id/type names. Modern version-local count postdecrement tests OLD count, versus classic predecrement-result guard; current whole-frame count update discards fractional low8 bits. All3 target inputs retained.
+Two complete bodies233normalized/native231. Literal/postdec + actual Frame setter exact prefix; only tail has C2 AND/ADD frame-count simplification versus native SAR/INC/SHL and associated EAX/ECX frame-value scheduling. Explicit pre-Frame whole-count snapshot with defined unsigned final shift is inert. No truncation/fake stores/qualifier/barrier or fabricated helper; no broad phase grammar. Frame native source abstraction would be new evidence.
