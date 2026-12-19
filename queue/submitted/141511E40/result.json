@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141511E40",
+ "target": "sub_0000000141511E40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ??_GArray_140746DE0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000141511E40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "38a72ad48e3ed2b82d6cb78b8ca527b4228ae120df59a8612b0983b321e43952",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:20:27",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": []
+}
