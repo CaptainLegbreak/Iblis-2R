@@ -63,7 +63,7 @@ def names_csv_map():
 
 
 def _valid_ident(n):
-    return bool(n and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', n))
+    return bool(n and n != '__declspec' and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', n))
 
 
 def _name(entry, va, prefix):

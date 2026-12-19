@@ -22,6 +22,8 @@ def rip_target(i):
 
 
 def parse(img, va, ln):
+    if va == 0x1415DBC40:
+        return None  # the matcher expects a longer original at this address
     ins = list(md.disasm(img.read(va - BASE, ln), va))
     if len(ins) == 2 and ln == 12:
         a, b = ins
