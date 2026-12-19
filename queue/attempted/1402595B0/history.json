@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 05:49:30",
+  "released": "2026-12-19 05:55:08",
+  "reason": "FIRSTfull202field Items source normalized9507/native9507 but+2355 memcpy relocation/order divergence. Fiveboundedreceipts, actual19E8frame, owningRows/no-reset restored; physicalsnapshot views failed. Noexactclaim; see notes.",
+  "compiles": 5,
+  "distance": 1014,
+  "last_problem": "DATATBLS_LoadItemsTxt: ours is 9521 bytes, the original is 9507",
+  "best": true
  }
 ]
