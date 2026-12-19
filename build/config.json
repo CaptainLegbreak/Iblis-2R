@@ -53,7 +53,12 @@
    "/GS",
    "/Zl"
   ],
-  "ltcg": true
+  "ltcg": true,
+  "system_headers": {
+   "msvc": "14.28.29910",
+   "windows_sdk": "10.0.19041.0",
+   "note": "Units may #include the toolset's own headers (<new>, <utility>, <intrin.h>, <cstring>, ...): tools/common.py system_includes() finds MSVC <msvc>/include next to cl.exe and the Windows SDK <windows_sdk> (ucrt, shared, um) beside the toolset or in Program Files, and compile_unit passes them as INCLUDE. Every machine compiles against these exact versions; setup.py checks they are there."
+  }
  },
  "known_symbols": {
   "__security_cookie": "0x000000014198B178",

@@ -341,6 +341,35 @@ def unit_standard(src):
     return m[0]
 
 
+def system_includes():
+    """The toolset's own header folders, pinned in build/config.json toolchain.system_headers: MSVC's include folder
+    beside cl.exe (<MSVC>/bin/HostX64/x64/cl.exe) and the Windows SDK's ucrt, shared and um, beside the toolset (the
+    cloud bootstrap's layout) or in Program Files (a Visual Studio install). [] if not found (setup.py says so)."""
+    pin = CFG['toolchain'].get('system_headers')
+    if not pin:
+        return []
+    s = settings()
+    cl = s.get('cl', '')
+    if re.match(r'^[A-Za-z]:[\\/]', cl):           # a Windows path (native, or wine with a drive letter)
+        import ntpath as P
+    else:
+        P = os.path
+    msvc = P.normpath(P.join(P.dirname(cl), '..', '..', '..'))
+    out = []
+    if P.basename(msvc) == pin['msvc']:
+        out.append(P.join(msvc, 'include'))
+    root = P.normpath(P.join(msvc, '..', '..', '..', '..'))
+    bases = [P.join(root, 'Windows Kits', '10', 'Include'),
+             'C:\\Program Files (x86)\\Windows Kits\\10\\Include', 'C:\\Program Files\\Windows Kits\\10\\Include']
+    checkable = P is os.path                       # a path of this machine's own kind can be looked at
+    for base in bases:
+        d = P.join(base, pin['windows_sdk'])
+        if not checkable or os.path.isdir(d):
+            out += [P.join(d, sub) for sub in ('ucrt', 'shared', 'um')]
+            break
+    return out
+
+
 def compile_unit(src, out_obj, extra=()):
     """Compile one candidate with the project flags (plus /std:<x> if the unit declares one). Returns (ok, compiler output)."""
     std = unit_standard(src)
@@ -360,8 +389,10 @@ def compile_unit(src, out_obj, extra=()):
     else:
         env = dict(os.environ)
         cmd = [s['cl']] + args
-    if s.get('include'):
-        env['INCLUDE'] = ';'.join(s['include'])
+    inc_dirs = [(p(d) if wine and d.startswith('/') else d) for d in system_includes()]
+    inc_dirs += s.get('include', [])
+    if inc_dirs:
+        env['INCLUDE'] = ';'.join(inc_dirs)
     r = subprocess.run(cmd, cwd=srcdir, env=env, capture_output=True, text=True, errors='replace')
     out = (r.stdout + r.stderr).strip()
     return r.returncode == 0 and os.path.exists(out_obj), out

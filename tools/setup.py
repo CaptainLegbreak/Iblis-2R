@@ -235,9 +235,22 @@ json.dump(settings, open(SETTINGS, 'w'), indent=1)
 ok('%s (name: %s)' % (SETTINGS, settings['name']))
 
 # 6 ---------------------------------------------------------------------------------------------------------------
-step('self-test: recompile a verified function')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import common   # noqa: E402  (reads the settings just written)
+step('the toolset\'s headers (<new>, <utility>, <intrin.h>, <cstring>, ...)')
+pin = CFG['toolchain'].get('system_headers', {})
+dirs = common.system_includes()
+need = {'include': 'new', 'ucrt': 'string.h', 'shared': 'sal.h', 'um': 'winnt.h'}
+found = {os.path.basename(d): d for d in dirs}
+missing = [k for k in need if k not in found or (os.path.isabs(found[k]) and os.path.isdir(os.path.dirname(found[k]))
+                                                 and not os.path.exists(os.path.join(found[k], need[k])))]
+if pin and missing:
+    fail('the toolset\'s headers were not found (%s): units may #include them, so every machine compiles against MSVC '
+         '%s/include and Windows SDK %s (ucrt, shared, um). Install the SDK beside the toolset (the cloud bootstrap '
+         'does) or in Program Files.' % (', '.join(missing), pin.get('msvc'), pin.get('windows_sdk')))
+ok('MSVC %s and Windows SDK %s headers' % (pin.get('msvc'), pin.get('windows_sdk')) if pin else 'not used')
+
+step('self-test: recompile a verified function')
 import match    # noqa: E402
 matched = os.path.join(ROOT, 'queue', 'matched')
 tests = sorted(d for d in (os.listdir(matched) if os.path.isdir(matched) else []) if os.path.isdir(os.path.join(matched, d)))
