@@ -1,3 +1,4 @@
+// Ported by tools/clone_port.py from the verified 0x00000001415AEBB0 (sub_00000001415AEBB0): the same code once relocations are masked.
 struct sub_0000000140BC7BB0_Allocator
 {
     virtual void Unknown00() = 0;
@@ -20,6 +21,7 @@ struct sub_0000000140BC7BB0_Object
 
 void sub_0000000140BC7C80(sub_0000000140BC7BB0_Object* pObject);   // 0x0000000140BC7C80
 extern sub_0000000140BC7BB0_Object g_0000000141E53040;   // 0x0000000141E53040
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 // 0x00000001415BD900
 void sub_00000001415BD900()
