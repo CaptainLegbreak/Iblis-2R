@@ -16,7 +16,8 @@ struct Panel_1405FA020
     bool bStale;                                     // +0x161
 };
 
-void sub_000000014085BA30();   // 0x000000014085BA30
+struct Instance_1415BB0D0;
+Instance_1415BB0D0* sub_000000014085BA30();   // 0x000000014085BA30
 Panel_1405FA020* sub_0000000140872460();   // 0x0000000140872460
 void sub_00000001408D89C0(Panel_1405FA020* pCamera);   // 0x00000001408D89C0
 extern const float g_000000014165BD20[4];   // 0x000000014165BD20

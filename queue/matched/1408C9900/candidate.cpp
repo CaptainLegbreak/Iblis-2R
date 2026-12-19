@@ -1,5 +1,6 @@
 struct Storage_00000001408CC150;
-void* sub_00000001408CC150(int nOp, Storage_00000001408CC150* pSrc, void* pDst);   // 0x00000001408CC150
+struct Storage_1408CC150;
+void* sub_00000001408CC150(int nOp, Storage_1408CC150* pSrc, void* pDst);   // 0x00000001408CC150
 
 int sub_00000001408CCBA0();   // 0x00000001408CCBA0
 
