@@ -8,5 +8,15 @@
   "compiles": 4,
   "distance": null,
   "last_problem": "sub_00000001415DBC40: ours ends after 12 bytes, but the original continues (next byte 48)"
+ },
+ {
+  "chat": "2r-fb15",
+  "contributor": "freebuff-cloud",
+  "claimed": "2026-12-19 00:47:17",
+  "released": "2026-12-19 00:48:33",
+  "reason": "cloud family run left it held after compile: DIFF: sub_00000001415DBC40: ours ends after 12 bytes, but the original continues (next byte 48)",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001415DBC40: ours ends after 12 bytes, but the original continues (next byte 48)"
  }
 ]
