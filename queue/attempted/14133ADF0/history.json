@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:18:47",
+  "released": "2026-12-19 23:24:37",
+  "reason": "2 bytes: rbx saved in r8's home instead of rdx's (home-slot order family); five forms tried",
+  "compiles": 7,
+  "distance": 2,
+  "last_problem": "sub_000000014133ADF0: 2 byte(s) differ, first at +0x4: ours 10 57 48 83 ec 50 48 8b / original 18 57 48 83 ec 50 48 8b",
+  "best": true
+ }
+]
