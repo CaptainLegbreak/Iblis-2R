@@ -15,9 +15,9 @@ cell to see the function, search by address, name or file, filter by module, hid
 <!-- key:start -->
 | Colour | State | Meaning | Functions | Share of code |
 |---|---|---|---:|---:|
-| ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 23,550 | 8.8 % |
-| ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 617 | 0.8 % |
-| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 1 | 0.0 % |
+| ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 23,659 | 8.9 % |
+| ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 498 | 0.6 % |
+| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 11 | 0.0 % |
 | ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 4,517 | 4.3 % |
 | ![#58a6ff](docs/key/58a6ff.svg) | Named | Source file known and function named | 0 | 0.0 % |
 | ![#39c5cf](docs/key/39c5cf.svg) | Named, no file | Function named (Iblis-Codex pair or curated), source file not identified yet | 1 | 0.0 % |

@@ -161,11 +161,17 @@ struct Message_0000000140723090
     unsigned int f_24;
     unsigned long long f_28;
     unsigned char f_30;
+    bool has_18() const { return (has_bits & 1u) != 0; }
     void set_18(unsigned int v) { has_bits |= 1u; f_18 = v; }
+    bool has_1c() const { return (has_bits & 2u) != 0; }
     void set_1c(unsigned int v) { has_bits |= 2u; f_1c = v; }
+    bool has_20() const { return (has_bits & 4u) != 0; }
     void set_20(unsigned int v) { has_bits |= 4u; f_20 = v; }
+    bool has_24() const { return (has_bits & 8u) != 0; }
     void set_24(unsigned int v) { has_bits |= 8u; f_24 = v; }
+    bool has_28() const { return (has_bits & 16u) != 0; }
     void set_28(unsigned long long v) { has_bits |= 16u; f_28 = v; }
+    bool has_30() const { return (has_bits & 32u) != 0; }
     void set_30(unsigned char v) { has_bits |= 32u; f_30 = v; }
     void MergeFrom(const Message_0000000140723090& from);
 };
@@ -177,27 +183,27 @@ void Message_0000000140723090::MergeFrom(const Message_0000000140723090& from)
     GOOGLE_CHECK_NE(&from, this);
     if (from.has_bits & 0xffu)
     {
-        if (from.has_bits & 1u)
+        if (from.has_18())
         {
             set_18(from.f_18);
         }
-        if ((from.has_bits >> 1) & 1u)
+        if (from.has_1c())
         {
             set_1c(from.f_1c);
         }
-        if ((from.has_bits >> 2) & 1u)
+        if (from.has_20())
         {
             set_20(from.f_20);
         }
-        if ((from.has_bits >> 3) & 1u)
+        if (from.has_24())
         {
             set_24(from.f_24);
         }
-        if ((from.has_bits >> 4) & 1u)
+        if (from.has_28())
         {
             set_28(from.f_28);
         }
-        if ((from.has_bits >> 5) & 1u)
+        if (from.has_30())
         {
             set_30(from.f_30);
         }
