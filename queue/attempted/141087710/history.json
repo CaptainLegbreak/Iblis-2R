@@ -20,5 +20,15 @@
   "distance": 1005,
   "last_problem": "sub_0000000141087710: ours is 69 bytes, the original is 64",
   "best": true
+ },
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 20:47:37",
+  "released": "2026-12-19 20:48:13",
+  "reason": "Ported from its shape twin 0x141087510 (same instructions); result DIFF: sub_0000000141087710: ours is 69 bytes, the original is 64",
+  "compiles": 1,
+  "distance": 1005,
+  "last_problem": "sub_0000000141087710: ours is 69 bytes, the original is 64"
  }
 ]
