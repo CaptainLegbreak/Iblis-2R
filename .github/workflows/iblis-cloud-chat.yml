@@ -154,6 +154,14 @@ jobs:
           objdump -d "work/$S/candidate.obj" 2>/dev/null | sed -n '/MergeFrom.*>:/,/^$/p' | head -160 || true
           ls -la "work/$S" || true
 
+      - name: Diagnose scalar merge variants
+        if: inputs.debug_va == 'diag'
+        run: |
+          set -uo pipefail
+          cd matching
+          export PYTHONPATH="$PWD/contrib/families:$PWD/tools"
+          python3 contrib/families/pb_scalar_diag.py
+
       - name: Run one matching chat under Wine
         if: inputs.debug_va == ''
         run: |
