@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:19:17",
+  "released": "2026-12-18 20:41:06",
+  "reason": "Full OverseerWhip source630\u2192825\u2192820 normalized/native840 via actual arm merge/inlining/Base boundaries. Five probes, no unsupported16bit narrowing. Rawbest8 is not byte-near: normalized20short, actual source fiveargument wrappers kept.",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "OverseerWhip: ours is 848 bytes, the original is 840",
+  "best": true
+ }
+]
