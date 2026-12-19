@@ -12,7 +12,9 @@ struct Buffers_140F006C0
     void* pSecond;   // 0x08
 };
 void sub_0000000140EFF3C0(Buffers_140F006C0* pThis);   // 0x0000000140EFF3C0
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 void sub_0000000140F006C0(Buffers_140F006C0* pThis);   // 0x0000000140F006C0
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 inline void FreeMemory_1410793C0(void* pMemory)
 {
