@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:18:51",
+  "released": "2026-12-18 20:21:46",
+  "reason": "First faithful fullsource823norm/native839, no localcalls remain; target CMOV/pointer-zero facts, missile EAX/EDX and actual parameter publication phase differ. All sourcecount/init APIs/asserts retained; no repeated grammar.",
+  "compiles": 1,
+  "distance": 1005,
+  "last_problem": "SKILLS_SrvDo011_ChargedStrike: ours is 844 bytes, the original is 839",
+  "best": true
+ }
+]
