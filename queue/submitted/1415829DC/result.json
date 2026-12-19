@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415829DC",
+ "target": "sub_00000001415829DC",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415829DC"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ca9bbeaede04c8421afd39215c6de60707cc98b91816187f2f3e3d4e706bf721",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 01:55:10",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb22",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 19:31:56",
+   "released": "2026-12-11 19:33:04",
+   "reason": "jmp thunk in runtime area: bytes EQUAL but target has a library name in the verified tree; likely runtime",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  },
+  {
+   "chat": "2r-si60",
+   "contributor": "claude",
+   "claimed": "2026-12-14 09:58:22",
+   "released": "2026-12-14 17:59:12",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
