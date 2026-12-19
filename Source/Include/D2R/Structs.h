@@ -9596,6 +9596,7 @@ struct Str140AC1240;
 struct Str140ACF160;
 struct StreamBase_1410E8510;
 struct StreamBuf_1410E8510;
+struct StreamBuf_1413577B0;
 struct StreamBuf_14139CE30;
 struct StreamBuffer_00000001410E84C0;
 struct StreamBuffer_141142990;
@@ -76851,6 +76852,12 @@ struct StreamBuf_1410E8510
     char _unk0x08[0x20];
     char* pPut;                                      // +0x28  0x00000001410E8510
     char* pPutEnd;                                   // +0x30  0x00000001410E8510
+};
+
+struct StreamBuf_1413577B0
+{
+    char _unk0x00[0x38];
+    char** ppGetNext;                                // +0x38  0x00000001413577B0
 };
 
 struct StreamBuffer_141142990
