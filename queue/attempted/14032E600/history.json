@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 14:07:09",
+  "released": "2026-12-19 14:11:26",
+  "reason": "New source-positive ear flow653normalized/native622 with all11 CreateItem inputs preserved. TypedC8 descriptor evidence newly supports separate279B CreateItemUnit callee-first; no ignoredslot guesses or downstream work.",
+  "compiles": 1,
+  "distance": 1038,
+  "last_problem": "sub_000000014032E600: ours is 660 bytes, the original is 622",
+  "best": true
+ }
+]
