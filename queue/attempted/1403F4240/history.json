@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 18:34:15",
+  "released": "2026-12-18 18:51:17",
+  "reason": "Full18TowerChestprimary+supported459850/FreeSpace641. ForceinlineLimited1230\u21921315norm/native1355; genericCoords retainedvia labelledDWORDvaluepredicate yields1355lengthbutmanyoperands. ActualLimitedbranchcalls1353/native1355, NOT2byteexactnearhit. Fullprivategeneric112EQUAL. ActualSEEDunion/64viewworse, getterguardearlyreturninert. Allfullmodernfree/itemargs, noflags/tools/bodybypass.",
+  "compiles": 10,
+  "distance": 1005,
+  "last_problem": "MISSMODE_SrvDo18_TowerChestSpawner: ours is 1360 bytes, the original is 1355",
+  "best": true
+ }
+]
