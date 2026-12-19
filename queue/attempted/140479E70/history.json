@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 19:56:23",
+  "released": "2026-12-18 20:03:34",
+  "reason": "Full FingerMageSpider source694 then1004/native986 via genuine coordinate inlining request. Float direction conversion/frame/coordinate phases remain. Full known source dependency validation preserved, no fakeuses/flags.",
+  "compiles": 2,
+  "distance": 1032,
+  "last_problem": "FingerMageSpider: ours is 1018 bytes, the original is 986",
+  "best": true
+ }
+]
