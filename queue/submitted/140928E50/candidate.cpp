@@ -32,8 +32,12 @@ struct Ref_0000000140928E50
     __forceinline ~Ref_0000000140928E50()
     {
         RefCount_0000000140928E50* p = pCount;
-        if (p && _InterlockedDecrement(&p->nRefs) == 0)
-            p->Destroy();
+        if (p)
+        {
+            long nRefs = _InterlockedExchangeAdd(&p->nRefs, -1);
+            if (nRefs - 1 == 0)
+                p->Destroy();
+        }
     }
 };
 

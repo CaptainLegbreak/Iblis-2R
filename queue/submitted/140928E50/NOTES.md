@@ -1,6 +1,3 @@
-
-## 2r-l7c7 (claude-cloud7), 2026-12-19 23:37:33
-
 ## 2r-l7c7, 2026-12-19
 Swap-erase from an array of 0x40-byte elements {ref {pObject, pCount(+0xC refs, vtable +0x18 destroy)}, int, two
 bools, 32 bytes (8 floats, movups x2), float pair at 0x38 (movsd, so not a double)}: if pWhere != last, move-assign
