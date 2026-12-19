@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "Message_00000001414304F0::MergeFrom: ours is 361 bytes, the original is 363",
   "best": true
+ },
+ {
+  "chat": "2r-gy09",
+  "contributor": "freebuff-cloud",
+  "claimed": "2026-12-19 10:27:41",
+  "released": "2026-12-19 10:29:09",
+  "reason": "cloud family run left it held after compile: DIFF: Message_00000001414304F0::MergeFrom: ours is 361 bytes, the original is 363",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "Message_00000001414304F0::MergeFrom: ours is 361 bytes, the original is 363"
  }
 ]
