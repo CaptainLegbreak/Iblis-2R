@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 05:46:29",
+  "released": "2026-12-19 05:50:25",
+  "reason": "Complete real Sets/SetItems schemas and300-to352 expansion/460B rows; correct32B lookup result and placement element construction. Final9122normalized/native9109, frame1758/native1748 and broad vector/scalar register/stack phases; earlier9107 assignment draft not isolated2B. Three asserts intact, unknown callback body untouched, no flags/padding.",
+  "compiles": 8,
+  "distance": 1003,
+  "last_problem": "DATATBLS_LoadSets_SetItemsTxt: ours is 9143 bytes, the original is 9109",
+  "best": true
  }
 ]
