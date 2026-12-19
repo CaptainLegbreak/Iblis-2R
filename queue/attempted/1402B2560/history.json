@@ -9,5 +9,15 @@
   "distance": 1016,
   "last_problem": "sub_00000001402B2560: ours is 283 bytes, the original is 267",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 14:09:15",
+  "released": "2026-12-19 14:10:13",
+  "reason": "New fullprimary identity UpdateTreasureClassProbabilities (not oldgeometry); truthfulTC80/Info28 complete typed source283/native267, real vectorref accessor inert. Two fresh bodies, same saved-data/input/count roles. Portable fullsource corrected, no fakeuses/flags.",
+  "compiles": 5,
+  "distance": 1016,
+  "last_problem": "sub_00000001402B2560: ours is 283 bytes, the original is 267"
  }
 ]
