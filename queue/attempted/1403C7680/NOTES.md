@@ -1,0 +1,6 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-18 17:26:27
+
+Actual positive gameplay identity: exact skill-eventtable14164C5B0 index8, full primary Codex SkillItem.cpp458/005BFA10 Howl. Current chancepackedstat, targetmonster/nonunique flags1A&0C, maskednoncryptoseed128 and ordinary Terror effect all corroborate. Direct stat254600 known freshlyexact; AIUTIL_ApplyTerrorCurseState4156A0 role proven full primary Ai/AiUtil.cpp1884/005DDD00.
+
+One faithful203B/native181 compile. Entire source prefix/RNG/allocations identical until final call setup. Source emits MOV R9D,130 (6bytes) +MOV DWORD[RSP20],20 (8bytes) for actual skillId fourth and param1 fifth arguments. Native omits both, but retains sixth nDuration20 at[RSP28], so no compressed signature allowed. Those14 extra bytes additionally force two guard conditional branches from short tolong (+8), total22. Primary actual AiUtil full body proves nSkillId and nParam1 unused; nDuration used forcurse. This is concrete unused-formal LTCG issue, not random codegap. Current official droppedargs config has no4156A0 entry. No args deleted, no alternateflags/verifier/transport. Needs full real currentcallee compile/contract or authorized upstream normalizer owner evidence; do not invent shorter ABI. Final complete six-slot source retained.
