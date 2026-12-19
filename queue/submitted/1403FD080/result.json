@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403FD080",
+ "target": "sub_00000001403FD080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClassId, SUNIT_GetOwner, DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::Reset, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, Stat"
+ ],
+ "functions_verified": [
+  "0x00000001403FD080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "cb59ee6dfd20747260f6036cd22462ca8d3a0803b83ebb23f02fd960068f9e99",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 19:06:17",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
