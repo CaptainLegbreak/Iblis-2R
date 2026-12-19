@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412C3370",
+ "target": "Message_00000001412C3370::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x00000001412C3370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "889386a754d6251dc9a294730c50d626072fd815b8a0e5367883d9385d7d7f75",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 09:08:05",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fx19",
+ "attempts": 1,
+ "history": []
+}
