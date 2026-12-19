@@ -154,30 +154,27 @@ struct ProtoString_Typed
     unsigned long long nSize;
     unsigned long long nCapacity;
     char aBuffer[16];
-    
+    void Append(const ProtoString_Typed& from)
+    {
+        sub_000000014005F130(this, from.pData, from.nSize);
+    }
 };
 struct Message_0000000141413390
 {
     unsigned char head[8];
     ProtoString_Typed field_8;
-    union
-    {
-        unsigned int has_bits;
-        struct
-        {
-            unsigned int b0 : 1;
-            unsigned int b1 : 1;
-            unsigned int b2 : 1;
-            unsigned int b3 : 1;
-            unsigned int b4 : 1;
-        } bits;
-    };
+    unsigned int has_bits;
     unsigned char pad_34[4];
     unsigned long long f_38;
     unsigned int f_40;
     unsigned int f_44;
     unsigned int f_48;
     unsigned int f_4c;
+    bool has_38() const { return (has_bits & 1u) != 0; }
+    bool has_40() const { return (has_bits & 2u) != 0; }
+    bool has_44() const { return (has_bits & 4u) != 0; }
+    bool has_48() const { return (has_bits & 8u) != 0; }
+    bool has_4c() const { return (has_bits & 16u) != 0; }
     void set_38(unsigned long long v) { has_bits |= 1u; f_38 = v; }
     void set_40(unsigned int v) { has_bits |= 2u; f_40 = v; }
     void set_44(unsigned int v) { has_bits |= 4u; f_44 = v; }
@@ -193,26 +190,26 @@ void Message_0000000141413390::MergeFrom(const Message_0000000141413390& from)
     GOOGLE_CHECK_NE(&from, this);
     if (from.has_bits & 0xffu)
     {
-        if (from.has_bits & 1u)
+        if (from.has_38())
         {
             set_38(from.f_38);
         }
-        if (from.bits.b1)
+        if (from.has_40())
         {
             set_40(from.f_40);
         }
-        if (from.bits.b2)
+        if (from.has_44())
         {
             set_44(from.f_44);
         }
-        if (from.bits.b3)
+        if (from.has_48())
         {
             set_48(from.f_48);
         }
-        if (from.bits.b4)
+        if (from.has_4c())
         {
             set_4c(from.f_4c);
         }
     }
-    sub_000000014005F130(&this->field_8, from.field_8.pData, from.field_8.nSize);
+    field_8.Append(from.field_8);
 }
