@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403C7110",
+ "target": "SKILLITEM_EventFunc11_ApplyFireDamage",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::Reset, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::D2DamageStrc, D2DamageStrc::~D2DamageStrc, NextContext, HitContextScope::HitContextScope, HitContextScope::~HitContextScope"
+ ],
+ "functions_verified": [
+  "0x00000001403C7110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3ac847f96e36e59372ba726dcc17a27f15369682800279d57bf66041667ebe26",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 17:44:38",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 17:15:58",
+   "released": "2026-12-18 17:19:34",
+   "reason": "True SkillItem Event11 fire callback491B/164diff; fire-first489/native491. Known residues publicationorder and nullgame sentinelLEA3B vsnativeMOV5B. Fivegroundedprobes, complete actualdamage cleanup/API preserved, pointermemcmp inertdiscarded. Need newsourcephase evidence; no broadgrammar.",
+   "compiles": 5,
+   "distance": 164,
+   "last_problem": "sub_00000001403C7110: ours is 489 bytes, the original is 491",
+   "best": true
+  }
+ ]
+}
