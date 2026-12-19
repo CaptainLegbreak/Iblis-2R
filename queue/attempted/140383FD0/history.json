@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 01:05:48",
+  "released": "2026-12-19 01:10:29",
+  "reason": "True sourceStaminaRegen306, fiveboundedprobes299/291/288; native separatebonusR14copy/unit register phases remain. Completeactual privateMaxStamina92+3unwind EQUAL, callerinert; no padding/flags.",
+  "compiles": 5,
+  "distance": 1007,
+  "last_problem": "sub_0000000140383FD0: ours is 291 bytes, the original is 306",
+  "best": true
+ }
+]
