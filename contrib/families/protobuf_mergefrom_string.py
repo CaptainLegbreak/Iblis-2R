@@ -87,43 +87,85 @@ def parse(img, va, ln):
     tail_calls = [j for j in range(ai + 1, len(ins)) if ins[j].mnemonic == 'call']
     if any(ins[j].op_str.startswith('0x') and int(ins[j].op_str, 16) not in SKIP for j in tail_calls):
         return None
-    # find the scalar copy block (optional)
-    ors = [j for j, i in enumerate(ins[:ai]) if i.mnemonic == 'or'
-           and re.match(r'dword ptr \[(%s) \+ (0x[0-9a-f]+)\], ([0-9]+|0x[0-9a-f]+)$' % dst, i.op_str)]
+    # body starts after the last log-message release call; the append pattern is the tail
+    fi = None
+    for j, i in enumerate(ins[:ai]):
+        if i.mnemonic == 'call' and i.op_str == 'qword ptr [r8 + 0x20]':
+            fi = j
+    if fi is None:
+        return None
+    body = ins[fi + 1:ai - 3]
+    allowed = {'mov', 'movzx', 'test', 'je', 'shr', 'or', 'movss', 'movsd'}
+    if any(i.mnemonic not in allowed for i in body):
+        return None
     fields = []
-    if ors:
-        if len(ors) != 1:
+    if body:
+        ors = [j for j, i in enumerate(body) if i.mnemonic == 'or']
+        if not ors:
             return None
-        j = ors[0]
-        mo = re.match(r'dword ptr \[(%s) \+ (0x[0-9a-f]+)\], ([0-9]+|0x[0-9a-f]+)$' % dst, ins[j].op_str)
-        hb = int(mo.group(2), 16)
-        mask = int(mo.group(3), 0)
-        if mask != 1 or hb % 4:
+        hbs = set()
+        bits = set()
+        offs = set()
+        for j in ors:
+            mo = re.fullmatch(r'dword ptr \[(%s) \+ (0x[0-9a-f]+)\], ([0-9]+|0x[0-9a-f]+)$' % dst, body[j].op_str)
+            if not mo or j < 1 or j + 1 >= len(body):
+                return None
+            hb = int(mo.group(2), 16)
+            mask = int(mo.group(3), 0)
+            if mask == 0 or mask & (mask - 1):
+                return None
+            bit = mask.bit_length() - 1
+            if bit >= 8:
+                return None
+            hbs.add(hb)
+            if bit in bits:
+                return None
+            bits.add(bit)
+            load, store = body[j - 1], body[j + 1]
+            kind = None
+            fo = None
+            if load.mnemonic == 'mov':
+                mm = re.fullmatch(r'(eax|ecx|edx|rax|rcx|rdx), (dword|qword) ptr \[(%s) \+ (0x[0-9a-f]+)\]$' % src, load.op_str)
+                if mm:
+                    reg, width, fo = mm.group(1), mm.group(2), int(mm.group(4), 16)
+                    kind = 'u32' if width == 'dword' else 'u64'
+                    if store.mnemonic != 'mov' or store.op_str != '%s ptr [%s + 0x%x], %s' % (width, dst, fo, reg):
+                        return None
+            elif load.mnemonic == 'movzx':
+                mm = re.fullmatch(r'(eax|ecx), (byte|word) ptr \[(%s) \+ (0x[0-9a-f]+)\]$' % src, load.op_str)
+                if mm:
+                    reg, width, fo = mm.group(1), mm.group(2), int(mm.group(4), 16)
+                    kind = 'u8' if width == 'byte' else 'u16'
+                    low = {'eax': 'al', 'ecx': 'cl'}[reg]
+                    if store.mnemonic != 'mov' or store.op_str != '%s ptr [%s + 0x%x], %s' % (width, dst, fo, low):
+                        return None
+            elif load.mnemonic in ('movss', 'movsd'):
+                width = 'dword' if load.mnemonic == 'movss' else 'qword'
+                mm = re.fullmatch(r'xmm0, %s ptr \[(%s) \+ (0x[0-9a-f]+)\]$' % (width, src), load.op_str)
+                if mm:
+                    fo = int(mm.group(2), 16)
+                    kind = 'f32' if width == 'dword' else 'f64'
+                    if store.mnemonic != load.mnemonic or store.op_str != '%s ptr [%s + 0x%x], xmm0' % (width, dst, fo):
+                        return None
+            if kind is None or fo is None or fo in offs:
+                return None
+            width_n = {'u8': 1, 'u16': 2, 'u32': 4, 'u64': 8, 'f32': 4, 'f64': 8}[kind]
+            if fo % width_n:
+                return None
+            offs.add(fo)
+            fields.append({'hb': hb, 'mask': mask, 'bit': bit, 'off': fo, 'kind': kind})
+        if len(hbs) != 1:
             return None
-        if j < 6 or j + 2 > ai:
+        hb = next(iter(hbs))
+        if hb % 4 or body[0].mnemonic != 'mov':
             return None
-        load, store = ins[j - 1], ins[j + 1]
-        # before the field load: test byte, je, test bit 0, je, has-bit load
-        if not (load.mnemonic == 'mov' and store.mnemonic == 'mov' and
-                ins[j - 2].mnemonic == 'je' and ins[j - 4].mnemonic == 'je' and
-                ins[j - 3].mnemonic == 'test' and ins[j - 5].mnemonic == 'test'):
+        if not re.fullmatch(r'(eax|ecx), dword ptr \[(%s) \+ (0x%x)\]$' % (src, hb), body[0].op_str):
             return None
-        mm = re.fullmatch(r'([er]\w+), (dword|qword) ptr \[(%s) \+ (0x[0-9a-f]+)\]$' % src, load.op_str)
-        if not mm:
-            return None
-        reg, width, fo = mm.group(1), mm.group(2), int(mm.group(4), 16)
-        if (width == 'dword') != (reg.startswith('e')) or (width == 'qword') != (reg.startswith('r')):
-            return None
-        if store.op_str != '%s ptr [%s + 0x%x], %s' % (width, dst, fo, reg):
-            return None
-        hload = ins[j - 6]
-        mh = re.fullmatch(r'([er]\w+), dword ptr \[(%s) \+ (0x[0-9a-f]+)\]$' % src, hload.op_str) if hload.mnemonic == 'mov' else None
-        if not mh or int(mh.group(3), 16) != hb:
-            return None
-        fields.append({'hb': hb, 'mask': mask, 'off': fo, 'kind': 'u32' if width == 'dword' else 'u64'})
-    else:
-        # scalar shape must not contain any has-bit OR to a dword (already checked) or field copies
-        pass
+        for f in fields:
+            f['hb'] = hb
+            if f['off'] < hb + 4:
+                return None
+        fields.sort(key=lambda f: f['bit'])
     return {'file': file_str, 'line': line, 'src': src, 'dst': dst, 'fields': fields}
 
 
@@ -145,29 +187,31 @@ struct ProtoString_Typed
 ''' % ('void Append(const ProtoString_Typed& from)\n    {\n        sub_000000014005F130(this, from.pData, from.nSize);\n    }' if form == 'method' else '')
     prefix = prefix + extra
     fields = parsed['fields']
+    TYPES = {'u8': 'unsigned char', 'u16': 'unsigned short', 'u32': 'unsigned int',
+             'u64': 'unsigned long long', 'f32': 'float', 'f64': 'double'}
     lines = ['struct %s' % M, '{', '    unsigned char head[8];', '    ProtoString_Typed field_8;']
     cur = 0x30
     if fields:
-        f = fields[0]
-        if f['hb'] < cur:
+        hb = fields[0]['hb']
+        if hb < cur:
             return None
-        if f['hb'] > cur:
-            lines.append('    unsigned char pad_%x[%d];' % (cur, f['hb'] - cur))
-            cur = f['hb']
+        if hb > cur:
+            lines.append('    unsigned char pad_%x[%d];' % (cur, hb - cur))
+            cur = hb
         lines.append('    unsigned int has_bits;')
         cur += 4
-        if f['off'] < cur:
-            return None
-        if f['off'] > cur:
-            lines.append('    unsigned char pad_%x[%d];' % (cur, f['off'] - cur))
-            cur = f['off']
-        ty = 'unsigned int' if f['kind'] == 'u32' else 'unsigned long long'
-        if f['kind'] == 'u32' and cur % 4:
-            return None
-        if f['kind'] == 'u64' and cur % 8:
-            return None
-        lines.append('    %s f_%x;' % (ty, f['off']))
-        lines.append('    void set_%x(%s v) { has_bits |= 1u; f_%x = v; }' % (f['off'], ty, f['off']))
+        for f in sorted(fields, key=lambda x: x['off']):
+            if f['off'] < cur:
+                return None
+            if f['off'] > cur:
+                lines.append('    unsigned char pad_%x[%d];' % (cur, f['off'] - cur))
+                cur = f['off']
+            ty = TYPES[f['kind']]
+            lines.append('    %s f_%x;' % (ty, f['off']))
+            cur += {'u8': 1, 'u16': 2, 'u32': 4, 'u64': 8, 'f32': 4, 'f64': 8}[f['kind']]
+        for f in sorted(fields, key=lambda x: x['off']):
+            ty = TYPES[f['kind']]
+            lines.append('    void set_%x(%s v) { has_bits |= %du; f_%x = v; }' % (f['off'], ty, f['mask'], f['off']))
     lines.append('    void MergeFrom(const %s& from);' % M)
     lines.append('};')
     lines.append('')
@@ -177,13 +221,15 @@ struct ProtoString_Typed
     lines.append('#line %d %s' % (parsed['line'], json.dumps(parsed['file'])))
     lines.append('    GOOGLE_CHECK_NE(&from, this);')
     if fields:
-        f = fields[0]
         lines.append('    if (from.has_bits & 0xffu)')
         lines.append('    {')
-        lines.append('        if (from.has_bits & 1u)')
-        lines.append('        {')
-        lines.append('            set_%x(from.f_%x);' % (f['off'], f['off']))
-        lines.append('        }')
+        for f in fields:
+            bit = f['bit']
+            cond = 'from.has_bits & 1u' if bit == 0 else '(from.has_bits >> %d) & 1u' % bit
+            lines.append('        if (%s)' % cond)
+            lines.append('        {')
+            lines.append('            set_%x(from.f_%x);' % (f['off'], f['off']))
+            lines.append('        }')
         lines.append('    }')
     if form == 'method':
         lines.append('    field_8.Append(from.field_8);')
