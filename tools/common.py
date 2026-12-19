@@ -341,6 +341,23 @@ def unit_standard(src):
     return m[0]
 
 
+LANG_LINE = re.compile(r'^\s*//\s*iblis:\s*lang:(\S+)\s*$', re.M)
+
+
+def unit_language(src):
+    """'c' when the unit declares a line  // iblis: lang:c  : it is compiled as C (/TC), as the C libraries in the image
+    were (sljit/PCRE and the like). Otherwise None (C++). Only languages in toolchain.languages are accepted."""
+    m = LANG_LINE.findall(open(src, encoding='utf-8', errors='replace').read())
+    if not m:
+        return None
+    allowed = CFG['toolchain'].get('languages', [])
+    if len(set(m)) > 1 or m[0] not in allowed:
+        die('%s: "// iblis: lang:%s" is not one of the accepted languages (%s)' % (src, '/'.join(sorted(set(m))), ', '.join(allowed) or 'none'))
+    if unit_standard(src):
+        die('%s: a C unit takes no C++ standard ("// iblis: std:...")' % src)
+    return m[0]
+
+
 def system_includes():
     """The toolset's own header folders, pinned in build/config.json toolchain.system_headers: MSVC's include folder
     beside cl.exe (<MSVC>/bin/HostX64/x64/cl.exe) and the Windows SDK's ucrt, shared and um, beside the toolset (the
@@ -375,6 +392,8 @@ def compile_unit(src, out_obj, extra=()):
     std = unit_standard(src)
     if std:
         extra = list(extra) + ['/std:' + std]
+    if unit_language(src) == 'c':
+        extra = list(extra) + ['/TC']
     s = settings()
     wine = s.get('runner') == 'wine'
     # under wine, cl reads '/home/...' as a switch: pass absolute paths through wine's Z: drive

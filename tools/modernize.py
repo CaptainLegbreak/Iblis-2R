@@ -10,6 +10,8 @@ For every verified unit (queue/matched/<VA>/candidate.cpp):
          _ReadWriteBarrier, __debugbreak, ...) become `#include <intrin.h>`.
   names  callees and globals the verified tree has since named take that name (consistency.check's "is NAME in the
          verified tree; declare it under that name").
+  protos declarations whose prototype the tree has since settled take the tree's declaration (from build/registry.json,
+         with a forward declaration of each struct it names that the unit lacks).
 A changed unit is recompiled by match.py's judge: it is kept only if it is still EQUAL (the same bytes) and agrees
 with the verified tree; otherwise the verified source stays as it is. A kept change replaces candidate.cpp, keeps the
 source it replaced as previous<n>.cpp, and is recorded in result.json "reworks" (contributor "modernize"); the
@@ -96,6 +98,49 @@ def names(path, text):
     return text, (['names'] if renames else [])
 
 
+BUILTIN = {'void', 'char', 'short', 'int', 'long', 'float', 'double', 'bool', 'unsigned', 'signed', 'const', 'volatile',
+           'struct', 'class', 'enum', 'size_t', 'wchar_t', '__int64', '__int8', '__int16', '__int32', 'int8_t', 'int16_t',
+           'int32_t', 'int64_t', 'uint8_t', 'uint16_t', 'uint32_t', 'uint64_t', 'auto', 'std', 'noexcept', '__cdecl',
+           '__stdcall', '__fastcall', 'operator'}
+
+
+def protos(path, text):
+    """Declarations whose prototype the verified tree has settled differently take the tree's declaration (with a
+    forward declaration of each struct it names that the unit does not have); the judge then says whether every use
+    in the unit still compiles to the same bytes."""
+    import consistency
+    open(path, 'w').write(text)
+    reg = consistency.registry()
+    lines = text.split('\n')
+    changed = False
+    for p in sorted(consistency.check(path), key=lambda p: -int((re.match(r'.*?:(\d+):', p) or [0, 0])[1] or 0)):
+        m = re.match(r'.*?:(\d+): (function|global) (\S+) is declared .* here but .* by its (definition|declarations)', p)
+        if not m:
+            continue
+        ln = int(m.group(1)) - 1
+        line = lines[ln]
+        mk = re.search(r'//\s*(0x[0-9A-Fa-f]{9,16})', line)
+        if not mk or '::' in m.group(3):
+            continue
+        va = va_key(mk.group(1))
+        e = (reg['functions'] if m.group(2) == 'function' else reg['data']).get(va)
+        if not e or not e.get('text'):
+            continue
+        new = e['text'].strip()
+        if m.group(2) == 'global' and not new.startswith('extern'):
+            new = 'extern ' + new
+        indent = re.match(r'\s*', line).group(0)
+        lines[ln] = indent + new + '   // ' + va
+        have = set(re.findall(r'\b(?:struct|class|union|enum)\s+(\w+)', '\n'.join(lines))) | \
+               set(re.findall(r'\btypedef\b[^;]*\b(\w+)\s*;', '\n'.join(lines))) | set(re.findall(r'\busing\s+(\w+)\s*=', '\n'.join(lines)))
+        fwd = [t for t in dict.fromkeys(re.findall(r'\b([A-Za-z_]\w*)\s*[\*&]', e['text']))
+               if t not in BUILTIN and t not in have]
+        for t in reversed(fwd):
+            lines.insert(ln, indent + 'struct %s;' % t)
+        changed = True
+    return '\n'.join(lines), (['protos'] if changed else [])
+
+
 def work(v):
     src = os.path.join(Q, 'matched', v, 'candidate.cpp')
     try:
@@ -111,6 +156,9 @@ def work(v):
     if A.only in (None, 'names'):
         text, d2 = names(path, text)
         did += d2
+    if A.only in (None, 'protos'):
+        text, d3 = protos(path, text)
+        did += d3
     if not did or text == text0:
         return v, None, None
     open(path, 'w').write(text)
@@ -144,7 +192,7 @@ def apply(results):
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('--limit', type=int, default=0)
 ap.add_argument('--jobs', type=int, default=2)
-ap.add_argument('--only', choices=('stl', 'names'))
+ap.add_argument('--only', choices=('stl', 'names', 'protos'))
 ap.add_argument('--start', default='', help='only units at or after this VA (resume)')
 ap.add_argument('--commit', action='store_true')
 A = ap.parse_args()
