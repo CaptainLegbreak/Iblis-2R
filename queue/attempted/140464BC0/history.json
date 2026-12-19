@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:32:29",
+  "released": "2026-12-18 20:36:13",
+  "reason": "Full CreateMissile helper restored actual2ndCoords/range/create;717norm/native730 has118-vs108 frame, context/coordinate lifetimes and clamp CMOV16/32. Contextsnapshot and constrefMinimum inert;3groundedsourceprobes.",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "SKILLS_SrvDo136_DeathMaul: ours is 724 bytes, the original is 730",
+  "best": true
+ }
+]

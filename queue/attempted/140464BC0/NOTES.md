@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-18 20:36:13
+
+Complete primarySkillAss578 DeathMaul+supported586040 plus trueSkills.cpp1687 CreateMissile fullyinlined. Currentcontext and DWORDmissilecount, real secondCoords/distance<=100/create98B request, animation speed in-process event, totalframe signedshortclamp and actual40msfloat currentframe retained. Baseline724raw/717norm/native730 not13Bmissing operation: native0x118frame vsours108; caller unit/skill/row/context/coordinate register/stack lifetime differs, plus animation clamp CMOV16 vsnative32 and parameter field publication. Explicit context snapshot before independent flag write inert; const-reference minimum Speed boundary inert, bothdiscarded. Restored plain baseline. Three bounded sourceprobes; no padding/fakeclobbers/omittedcalls.140untried separate ownerdependency conservativegate.
