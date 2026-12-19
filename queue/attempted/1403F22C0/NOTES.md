@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-18 18:21:55
+
+AnchoredMissileSrvDo6 actualprimaryMissMode4465/005AE680 plus supportedfullunpaired458360, latter confirms modern castId and sub-missile directioninheritance. Currenttargetallflow/directordinarydeps confirmed. Baseline556normalized/native555: unitkindEDX/pathR8 vsnativekindR8/pathRDX, separate Skill/Levelbranches. Actual nullableMissileData earlyreturn getter boundary (peer1_3 trueprimary source packet2) mergesSkill/Level andgets552/native555. Unsignedkind553worse; actual93847 C++17directive inert552. Complete98B valueinitializedCreateparameters, realowner/type/pathguard+submissile/castId and inheriteddirection retained; transparentpartialdirection-value pointermodel preserves native nullablememberaddress access. No runtime/protection/networkbody, no flags/frameforcing. Best552 source retained; remainingbodydiff onlykind/path registerroles, document rather than broadgrammar.
