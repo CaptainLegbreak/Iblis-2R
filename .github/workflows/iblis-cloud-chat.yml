@@ -25,6 +25,10 @@ on:
         description: 'Optional space-separated chat ids whose held claims are released before this run'
         required: false
         default: ''
+      debug_va:
+        description: 'Optional function VA to diagnose with timeouts; skips the normal chat when set'
+        required: false
+        default: ''
   push:
     branches: ['cloud/first-match-chat']
     paths:
@@ -118,7 +122,33 @@ jobs:
           PY
           done
 
+      - name: Diagnose one function
+        if: inputs.debug_va != ''
+        run: |
+          set -uo pipefail
+          unset TMPDIR
+          cd matching
+          git fetch -q origin cloud/first-match-chat
+          git show FETCH_HEAD:contrib/families/typeid_manager.py > contrib/families/typeid_manager.py
+          VA="${{ inputs.debug_va }}"
+          S=$(python3 - "$VA" <<'PY'
+          import sys
+          print('%X' % int(sys.argv[1], 16))
+          PY
+          )
+          mkdir -p "work/$S"
+          echo "== brief"
+          timeout 20s python3 tools/brief.py "0x$S"; echo "brief exit $?"
+          echo "== gen"
+          timeout 20s python3 contrib/families/typeid_manager.py gen "0x$S" > "work/$S/candidate.cpp"; echo "gen exit $?"
+          echo "== dry"
+          timeout 20s python3 tools/match.py "0x$S" --dry; echo "dry exit $?"
+          echo "== match"
+          timeout 90s python3 tools/match.py "0x$S"; echo "match exit $?"
+          ls -la "work/$S" || true
+
       - name: Run one matching chat under Wine
+        if: inputs.debug_va == ''
         run: |
           set -euo pipefail
           unset TMPDIR
