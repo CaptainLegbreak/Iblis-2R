@@ -136,7 +136,11 @@ def gen_source(va, info):
         *static_cast<Info_%s*>(pDst) = Info_%s(sub_%s(), sub_%s(), Name_%s());
         return nullptr;
     }''' % (S, fn, S, compare, S, S, H, H, S)
-    return '''int sub_%s();   // 0x%s
+    decl = ''
+    if info['kind'] in (212, 216):
+        O = full(info['other'])
+        decl = 'struct Storage_%s;\nvoid* sub_%s(int nOp, Storage_%s* pSrc, void* pDst);   // 0x%s\n\n' % (O, O, O, O)
+    return decl + '''int sub_%s();   // 0x%s
 
 struct Name_%s
 {
