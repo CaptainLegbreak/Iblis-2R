@@ -1,0 +1,7 @@
+# Skill event23 life-return wrapper: EQUAL415B
+
+Positive identity: exact fixed skill-event table14164C5B0 ordinal23 and complete supported SkillNec.cpp2637 ordinary life-return effect. Retail factors full old effect into an opaque shared healing-on-damage core4605D0; this target's seven explicit slots are game,actor,target,physicaldamage,formula194,formula198,targetHP. No core body/clobber knowledge asserted or reconstructed. Physical low-byte result normalized explicitly, without claiming the original core's full return type. All dependencies knownordinary source roles:6CD90 skillrecord, actual5-formal2C1610 skill formula,3772D0 unit lookup, F94/F10 nullable HP read. Typed canonical owner-view casts labelled.
+
+Real AIGENERAL_GetMinionOwner/AiControl access from AiGeneral.cpp60/68/509: nullable UnitType boundary, forceinline negative-first AiControl getter, outer nType conditional. Current source-backed fields Unit10/AI38/control game60/id68/type6C used. Whole caller/argument flow establishes ordinary opaque core role; no invented ABI holes or helper bodies.
+
+First source418/native415 only AiControl pointer RAX/RCX rotation and extra MOVRCX,RAX. Exact negative-first Ai alone inert418. Keeping complete actual nullable UnitType accessor +outer nType conditional recovers415B EQUAL+3unwind. Fresh owned logged EQUAL. No qualifiers/barriers/flags/padding/profile or normalizer changes. Official pinned image and stock tooling only.
