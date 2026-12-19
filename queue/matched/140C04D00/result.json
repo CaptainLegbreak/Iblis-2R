@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140C04D00",
  "target": "sub_0000000140C04D00",
  "problems": [
@@ -19,5 +19,7 @@
  "contributor": "freebuff-cloud",
  "chat": "2r-fc47",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 15:21:03"
 }

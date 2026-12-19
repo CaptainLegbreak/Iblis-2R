@@ -1,12 +1,12 @@
 {
- "status": "EQUAL",
- "va": "0x00000001401FFF20",
- "target": "SKILLDESC_CltDoMissileFanB",
+ "status": "MATCHED",
+ "va": "0x0000000140200040",
+ "target": "SKILLDESC_CltDoMissileFanC",
  "problems": [
   "bodies not compared (no marker and not used by the target): Version, GetTables"
  ],
  "functions_verified": [
-  "0x00000001401FFF20"
+  "0x0000000140200040"
  ],
  "restored": [],
  "ltcg": [
@@ -21,12 +21,14 @@
  ],
  "pgo": [],
  "imports": {},
- "source_sha256": "d4549df67782cc7284375c5b80f72384484bf6527ce3b9a4426efa78b56e202b",
+ "source_sha256": "8ba44aefc26115ccbe4dc03063bfacd6bb36c06bf9ae0c36cca657f7df5636f2",
  "cl": "19.28.29924",
  "std": "c++14",
  "time": "2026-12-19 16:18:52",
  "contributor": "esk",
  "chat": "2r-lanes0709-esk",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 15:21:03"
 }
