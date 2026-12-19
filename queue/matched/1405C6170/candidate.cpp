@@ -4,7 +4,7 @@ extern void* g_00000001417398B8[];   // 0x00000001417398B8
 
 struct Capture_1405C6170
 {
-	void sub_00000001405ACAC0(Capture_1405C6170* pSource);   // 0x00000001405ACAC0
+	void Object_1405ACAC0(Capture_1405C6170* pSource);   // 0x00000001405ACAC0
 };
 
 struct Callable_1405C6170
@@ -20,7 +20,7 @@ Callable_1405C6170* sub_00000001405C6170(Callable_1405C6170* pThis, Callable_140
 {
 	pWhere->pVtbl = g_0000000141717548;
 	pWhere->nId = pThis->nId;
-	pWhere->tCapture.sub_00000001405ACAC0(&pThis->tCapture);
+	pWhere->tCapture.Object_1405ACAC0(&pThis->tCapture);
 	pWhere->pVtbl = g_00000001417398B8;
 	return pWhere;
 }
