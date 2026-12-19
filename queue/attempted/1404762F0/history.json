@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 19:47:04",
+  "released": "2026-12-18 19:51:00",
+  "reason": "Full AndarielSpray current frame-advance source775/native774 but extensive frame/RA differences. Distinct target/running coordinate lifetimes783; lexicalscope inert. Three probes, no fake padding/flags or incomplete missile ABI.",
+  "compiles": 3,
+  "distance": 1015,
+  "last_problem": "AndarielSpray: ours is 797 bytes, the original is 774",
+  "best": true
+ }
+]
