@@ -1,8 +1,8 @@
-struct Payload_140C2D9A0
+struct String_000000014005D060
 {
     void* aData[2];
 
-    Payload_140C2D9A0(const Payload_140C2D9A0& other);   // 0x000000014005D060
+    String_000000014005D060(const String_000000014005D060& other);   // 0x000000014005D060
 };
 struct OptionalByte_1406AEBB0
 {
@@ -16,7 +16,7 @@ struct OptionalByte_1406AEBB0
 };
 struct Record_1406AEBB0
 {
-    Payload_140C2D9A0 tName;   // 0x00
+    String_000000014005D060 tName;   // 0x00
     char unk0x10[0x18];
     int nValue;   // 0x28
     unsigned char nKind;   // 0x2C
@@ -24,7 +24,7 @@ struct Record_1406AEBB0
     unsigned short nFlags;   // 0x2E
     OptionalByte_1406AEBB0 tOptional;   // 0x30
     char unk0x32[6];
-    Payload_140C2D9A0 tText;   // 0x38
+    String_000000014005D060 tText;   // 0x38
     char unk0x48[0x18];
     void* pFirst;   // 0x60
     void* pSecond;   // 0x68

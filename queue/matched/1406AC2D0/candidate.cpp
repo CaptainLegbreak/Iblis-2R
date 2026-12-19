@@ -25,7 +25,7 @@ struct Callback {
 };
 extern const char g_000000014173CE40[]; // 0x14173CE40
 extern void* g_0000000141744580[]; // 0x141744580
-Widget* sub_0000000140667600(Widget*, const char*); // 0x140667600
+Widget* UI_FindDescendantByName(Widget*, const char*); // 0x140667600
 WidgetType* sub_00000001406AEE40(); // 0x1406AEE40
 // iblis: differs This caller compares the returned type pointer against each ancestor. The void caller discards it.
 void sub_0000000140657BF0(Widget*, Callback*); // 0x140657BF0
@@ -33,7 +33,7 @@ void sub_0000000140657BF0(Widget*, Callback*); // 0x140657BF0
 // 0x1406AC2D0
 void sub_00000001406AC2D0(Widget* root)
 {
-    Widget* child = sub_0000000140667600(root, g_000000014173CE40);
+    Widget* child = UI_FindDescendantByName(root, g_000000014173CE40);
     if (child) {
         WidgetType* expected = sub_00000001406AEE40();
         for (WidgetType* type = child->type(); type; type = type->parent) {
