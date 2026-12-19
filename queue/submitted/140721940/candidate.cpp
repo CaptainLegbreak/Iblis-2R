@@ -66,8 +66,10 @@ struct ProtoString_ProtoMerge
     char aBuffer[16];
 
     ProtoString_ProtoMerge()
-        : pData(aBuffer), nSize(0), nCapacity(0x800000000000000full)
     {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0x800000000000000full;
         *pData = 0;
     }
 
