@@ -56,3 +56,9 @@ source form; recommend the survey exclude it from the queue.
   WSAEINVAL on a negative timeout, Sleep with no sockets, three fd_sets built with FD_SET, then select). It is
   third-party code and should be marked middleware; I gave it back untried twice because the queue hands it out
   again.
+
+- 2026-12-19 (chat 2r-8hpw): the 219-byte type-erased holder casts (calls sub_140548C50 or sub_1405EDE80 after a
+  manager op 8 compare, e.g. 0x1405A4790, 0x140836350, 0x1408BB100) all stop 2 bytes short with the same gap:
+  register choice after the descriptor call and movups vs movdqu/movaps. Several chats have released them; the
+  queue keeps handing them out. One fix (perhaps in how match.py models LTCG code generation) would cover the
+  family. Notes and best source are in queue/attempted/1405A4790/.
