@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "sub_000000014043DDD0: ours is 340 bytes, the original is 335",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 17:12:30",
+  "released": "2026-12-18 17:20:02",
+  "reason": "Corrected actual two-arg GUID ABI+full108B helper exact; caller331/335 SETNE+ADD vs native4/5 branch, boundary probes discarded.",
+  "compiles": 3,
+  "distance": 1010,
+  "last_problem": "sub_000000014043DDD0: ours is 349 bytes, the original is 335"
  }
 ]
