@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B96770",
+ "target": "sub_0000000140B96770",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Init_140B96770"
+ ],
+ "functions_verified": [
+  "0x0000000140B96770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "169715772a7e0173871ea2f93d2d4eb616a0c54b53c70523b2116e2b1ef74b0a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:15:50",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": []
+}
