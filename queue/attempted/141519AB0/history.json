@@ -19,5 +19,15 @@
   "compiles": 2,
   "distance": 6,
   "last_problem": "Message_0000000141519AB0::MergeFrom: 6 byte(s) differ, first at +0xe: ours 57 48 81 ec 80 00 00 00 / original 54 48 81 ec 80 00 00 00"
+ },
+ {
+  "chat": "2r-loc04",
+  "contributor": "claude",
+  "claimed": "2026-12-19 04:56:00",
+  "released": "2026-12-19 04:59:26",
+  "reason": "protobuf_mergefrom_string_arena: 612 B, 6 bytes differ at +0xe; target uses r12 for the hoisted 0x800000000000000f constant, compiler picks r15",
+  "compiles": 1,
+  "distance": 6,
+  "last_problem": "Message_0000000141519AB0::MergeFrom: 6 byte(s) differ, first at +0xe: ours 57 48 81 ec 80 00 00 00 / original 54 48 81 ec 80 00 00 00"
  }
 ]
