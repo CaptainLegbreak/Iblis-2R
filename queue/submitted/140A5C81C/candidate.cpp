@@ -1,8 +1,6 @@
-// Calls virtual slot 71 (vtable +0x238) of the object.
-
-class sub_0000000140A5C81C_Class
+// 0x0000000140A5C81C thunk vcall:C_140A5C81C
+struct C_140A5C81C
 {
-public:
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -74,11 +72,8 @@ public:
     virtual void Slot68();
     virtual void Slot69();
     virtual void Slot70();
-    virtual void Slot71();   // +0x238
+    virtual void Slot71();
 };
 
-// 0x0000000140A5C81C
-void sub_0000000140A5C81C(sub_0000000140A5C81C_Class* pObject)
-{
-    pObject->Slot71();
-}
+void (C_140A5C81C::*volatile gp_140A5C81C)() = &C_140A5C81C::Slot71;
+
