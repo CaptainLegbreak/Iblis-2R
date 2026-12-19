@@ -1,4 +1,6 @@
 // Writes the message's optional int32 field 1 and string field 2, then any unknown fields.
+#include <cstring>
+
 struct Node_14073F220
 {
     void* p0;
@@ -82,7 +84,6 @@ static unsigned char* sub_0000000140719C70(int nField, int nValue, unsigned char
     return WriteVarint32ToArray(nValue, WriteTagToArray(static_cast<unsigned int>(nField << 3), pTarget));
 }
 
-extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
 
 struct LogMessage
 {
