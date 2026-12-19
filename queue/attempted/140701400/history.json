@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fb51",
+  "contributor": "freebuff-cloud",
+  "claimed": "2026-12-19 07:31:26",
+  "released": "2026-12-19 07:33:24",
+  "reason": "cloud family run left it held after compile: INCONSISTENT: the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
+ }
+]
