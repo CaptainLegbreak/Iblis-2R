@@ -157,6 +157,7 @@ jobs:
           git pull -q --rebase origin main || true
           git fetch -q origin cloud/first-match-chat
           git show FETCH_HEAD:contrib/families/$FAMILY.py > contrib/families/$FAMILY.py
+          git show FETCH_HEAD:tools/brief.py > tools/brief.py
           sed -i '/ cmp-dtor$/d; / test-dtor$/d' tools/skip_list.txt
           export IBLIS_CHAT="$CHAT_ID"
           bash contrib/families/run.sh "$FAMILY" "$CHAT_ID"

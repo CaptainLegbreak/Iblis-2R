@@ -34,7 +34,10 @@ def load_names():
 
 def assert_site(img, lam):
     """If lam is a D2_ASSERT lambda, return (file, line)."""
-    if img.read(lam - BASE, 15) != ASSERT_LAMBDA:
+    try:
+        if img.read(lam - BASE, 15) != ASSERT_LAMBDA:
+            return None
+    except ValueError:
         return None
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     for i in md.disasm(img.read(lam - BASE, 40), lam):
