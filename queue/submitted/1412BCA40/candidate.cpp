@@ -44,7 +44,7 @@ struct UnknownFieldSet
         pFields->nSize = 0;
     }
 
-    void sub_00000001411E1A40()
+    void sub_00000001412BCA40()
     {
         if (pFields != 0)
             ClearFallback();
@@ -53,8 +53,14 @@ struct UnknownFieldSet
 
 struct SubA_141251750;
 struct SubB_141251750;
-void sub_0000000140752410(SubA_141251750* pMessage);   // 0x0000000140752410
-void sub_000000014119CD90(SubB_141251750* pMessage);   // 0x000000014119CD90
+struct Message_14073EF30
+{
+    void Message_14073EF30::Clear();   // 0x000000014073EF30
+};
+struct Message_14119CD90
+{
+    void Message_14119CD90::Clear();   // 0x000000014119CD90
+};
 
 struct Message_141251750
 {
@@ -65,26 +71,26 @@ struct Message_141251750
     SubA_141251750* pA;                      // 0x18
     SubB_141251750* pB;                      // 0x20
 
-    void sub_00000001411E1A40();
+    void sub_00000001412BCA40();
 };
 
-// 0x00000001411E1A40
-void Message_141251750::sub_00000001411E1A40()
+// 0x00000001412BCA40
+void Message_141251750::sub_00000001412BCA40()
 {
     if (nHasBits & 3)
     {
         if ((nHasBits & 1) != 0)
         {
             if (pA)
-                sub_0000000140752410(pA);
+                ((Message_14073EF30*)(pA))->Clear();
         }
         const bool bHasB = ((nHasBits >> 1) & 1) != 0;
         if (bHasB)
         {
             if (pB)
-                sub_000000014119CD90(pB);
+                ((Message_14119CD90*)(pB))->Clear();
         }
     }
     memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.sub_00000001411E1A40();
+    tUnknown.sub_00000001412BCA40();
 }

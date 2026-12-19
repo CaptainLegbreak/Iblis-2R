@@ -1,4 +1,3 @@
-// Ported by tools/clone_port.py from the verified 0x0000000140742E00 (Message_140742E00::Clear): the same code once relocations are masked.
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
@@ -44,7 +43,7 @@ struct UnknownFieldSet
         pFields->nSize = 0;
     }
 
-    void sub_0000000140D65950()
+    void Clear()
     {
         if (pFields != 0)
             ClearFallback();
@@ -52,22 +51,31 @@ struct UnknownFieldSet
 };
 
 struct Message_140748E70;
-void sub_0000000140748E70(Message_140748E70* pMessage);   // 0x0000000140748E70
+struct Message_140748E70
+{
+    void Message_140748E70::Clear();   // 0x0000000140748E70
+};
 
-struct Message_14075B830;
-void sub_000000014075B830(Message_14075B830* pMessage);   // 0x000000014075B830
+struct Message_14073D910;
+struct Message_14075B830
+{
+    void Message_14075B830::Clear();   // 0x000000014075B830
+};
 
 struct Message_14073F9D0;
-void sub_000000014073F9D0(Message_14073F9D0* pMessage);   // 0x000000014073F9D0
+struct Message_14073F9D0
+{
+    void Message_14073F9D0::Clear();   // 0x000000014073F9D0
+};
 
-struct Message_140742E00
+struct Message_140D65950
 {
     void* pVtbl;
     UnknownFieldSet tUnknown;
     unsigned int nHasBits;
     int nCachedSize;
     Message_140748E70* pChild0;
-    Message_14075B830* pChild1;
+    Message_14073D910* pChild1;
     Message_14073F9D0* pChild2;
 
     bool HasBit(int nBit) const
@@ -75,21 +83,21 @@ struct Message_140742E00
         return (nHasBits >> nBit) & 1;
     }
 
-    void sub_0000000140D65950();
+    void Clear();
 };
 
 // 0x0000000140D65950
-void Message_140742E00::sub_0000000140D65950()
+void Message_140D65950::Clear()
 {
     if (nHasBits & 7)
     {
         if (HasBit(0) && pChild0)
-            sub_0000000140748E70(pChild0);
+            ((Message_140748E70*)(pChild0))->Clear();
         if (HasBit(1) && pChild1)
-            sub_000000014075B830(pChild1);
+            ((Message_14075B830*)(pChild1))->Clear();
         if (HasBit(2) && pChild2)
-            sub_000000014073F9D0(pChild2);
+            ((Message_14073F9D0*)(pChild2))->Clear();
     }
     memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.sub_0000000140D65950();
+    tUnknown.Clear();
 }
