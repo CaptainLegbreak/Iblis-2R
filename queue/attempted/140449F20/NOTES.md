@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-18 20:33:51
+
+Source-positive charged-bolt ring SkillAss.cpp005D4150, independently corroborated modern nine-slot ABI by exact44A6C0. Modern observed mode2 initializer replaces old callback; no post-create SetTargetX remains in current body. Step<=0 skips loop in current target. Eight bounded scratch compiles. Initial754, actual positive-step guard781, whole-seed union793, inline union inert, split low/high781, whole64 seed797/native805, high-first source inert, widened low/high782. Closest797 is NOT an eight-byte nearhit: full GPR/frame/params/array initialization phase differs. Native keeps low RSI/high RDI, shifts high after creator; whole64 model shifts before next multiply and has different allocation. Canonical creator/98B params retained. No flags/padding/extra accesses/unused arguments. Source only; no raw bytes/objects in Git. All artifacts retained locally; best.cpp is automatic comparator selection.
