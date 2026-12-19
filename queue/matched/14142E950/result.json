@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014142E950",
  "target": "Message_14142E950::~Message_14142E950",
  "problems": [
@@ -29,5 +29,7 @@
    "distance": null,
    "last_problem": ""
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:16:43"
 }

@@ -160,6 +160,7 @@ struct Allocator;
 struct Allocator140B6AF00;
 struct AllocatorFuncs_14088C930;
 struct AllocatorObject_1400EDA80;
+struct AllocatorObject_14061CD50;
 struct AllocatorObject_1409994F0;
 struct AllocatorTable;
 struct AllocatorTable_88ABB0;
@@ -174,6 +175,7 @@ struct AllocatorVtbl_140534FB0;
 struct AllocatorVtbl_140535020;
 struct AllocatorVtbl_140539C10;
 struct AllocatorVtbl_14053E0A0;
+struct AllocatorVtbl_14061CD50;
 struct AllocatorVtbl_1406C8B70;
 struct AllocatorVtbl_1408B6F00;
 struct AllocatorVtbl_1408D7470;
@@ -716,6 +718,8 @@ struct Blob_140FCA000;
 struct Blob_140FCA0F0;
 struct Block14028A4F0;
 struct Block16_14091AF90;
+struct Block50_140620250;
+struct BlockA0_140620250;
 struct BlockHeader_140BBD210;
 struct BlockPool_140A3AA20;
 struct Block_0000000140359220_28;
@@ -2809,6 +2813,7 @@ struct Element_1405D0FA0;
 struct Element_1405F79D0;
 struct Element_1405FD380;
 struct Element_1406045A0;
+struct Element_14061CD50;
 struct Element_14061F0F0;
 struct Element_14062AA60;
 struct Element_140638980;
@@ -3355,6 +3360,7 @@ struct EventArg;
 struct EventCondition_1407F0980;
 struct EventData;
 struct EventHolder;
+struct EventRef_1407BC5B0;
 struct EventSink;
 struct EventSinkHolder;
 struct Event_0000000140688DE0;
@@ -3368,6 +3374,7 @@ struct Event_1403EACC0;
 struct Event_140429F40;
 struct Event_140565CD0;
 struct Event_140565E00;
+struct Event_1407BC5B0;
 struct Event_140A21350;
 struct Event_140B3EBB0;
 struct Event_140C2F910;
@@ -3561,6 +3568,7 @@ struct Group_140904190;
 struct Group_140B2E1E0;
 struct Group_140D99620;
 struct GrowArray_1400EDA80;
+struct GrowArray_14061CD50;
 struct Grow_000000014008DE20;
 struct Grow_000000014024D530;
 struct Grow_000000014024F800;
@@ -7947,6 +7955,7 @@ struct Record_1405B6EA0;
 struct Record_1405B6F00;
 struct Record_1405B7150;
 struct Record_140605B00;
+struct Record_140620250;
 struct Record_1406393A0;
 struct Record_140644A30;
 struct Record_1406531F0;
@@ -8105,6 +8114,7 @@ struct RefCount_1405B7480;
 struct RefCount_1405F2A60;
 struct RefCount_14064B770;
 struct RefCount_1406FC7C0;
+struct RefCount_1407BC5B0;
 struct RefCount_14084BD50;
 struct RefCount_14084E1F0;
 struct RefCount_14084F730;
@@ -8771,6 +8781,7 @@ struct Source_1404AA380;
 struct Source_140565CD0;
 struct Source_140565E00;
 struct Source_1407752B0;
+struct Source_1407BC5B0;
 struct Source_1407E1530;
 struct Source_140823FC0;
 struct Source_140904190;
@@ -9642,6 +9653,7 @@ struct String1407C45F0;
 struct StringBuf_140326BD0;
 struct StringBuf_141357650;
 struct StringBuffer_140B80740;
+struct StringBuffer_140B96770;
 struct StringData_0000000140F88AF0;
 struct StringData_0000000140F88B50;
 struct StringData_0000000140F88BB0;
@@ -13231,6 +13243,11 @@ struct AllocatorObject_1400EDA80
     AllocatorVtbl_1400EDA80* pVtbl;                  // +0x00  0x00000001400ED9D0
 };
 
+struct AllocatorObject_14061CD50
+{
+    AllocatorVtbl_14061CD50* pVtbl;                  // +0x00  0x000000014061CD50
+};
+
 struct AllocatorObject_1409994F0
 {
     AllocatorVtbl_1409994F0* pVtbl;                  // +0x00  0x00000001409994F0
@@ -16609,6 +16626,16 @@ struct Block14028A4F0
 struct Block16_14091AF90
 {
     char _unk0x00[0x10];                           // size only, from 0x000000014091AF90
+};
+
+struct Block50_140620250
+{
+    char _unk0x00[0x50];                           // size only, from 0x0000000140620250
+};
+
+struct BlockA0_140620250
+{
+    char _unk0x00[0xA0];                           // size only, from 0x0000000140620250
 };
 
 struct BlockHeader_140BBD210
@@ -34900,6 +34927,11 @@ struct EventHolder
     void* hEvent;                                    // +0x00  0x00000001407F0930
 };
 
+struct EventRef_1407BC5B0
+{
+    Event_1407BC5B0* pEvent;                         // +0x00  0x00000001407BC5B0
+};
+
 struct EventSinkHolder
 {
     EventSink* pSink;                                // +0x00  0x00000001412ACE10
@@ -34993,6 +35025,15 @@ struct Event_140565E00
     int n0C;                                         // +0x0C  0x0000000140565E00
     int n10;                                         // +0x10  0x0000000140565E00
     char b14;                                        // +0x14  0x0000000140565E00
+};
+
+struct Event_1407BC5B0
+{
+    void* pTarget;                                   // +0x00  0x00000001407BC5B0
+    RefCount_1407BC5B0* pTargetRep;                  // +0x08  0x00000001407BC5B0
+    int nKind;                                       // +0x10  0x00000001407BC5B0
+    char _unk0x14[0x4];
+    String_140035890 tName;                          // +0x18  0x00000001407BC5B0
 };
 
 struct Event_140A21350
@@ -36265,6 +36306,12 @@ struct GrowArray_1400EDA80
 {
     unsigned int* pData;                             // +0x00  0x00000001400ED9D0
     unsigned long long nCount;                       // +0x08  0x00000001400ED9D0
+};
+
+struct GrowArray_14061CD50
+{
+    Element_14061CD50* pData;                        // +0x00  0x000000014061CD50
+    unsigned long long nCount;                       // +0x08  0x000000014061CD50
 };
 
 struct Grow_000000014008DE20
@@ -66853,6 +66900,16 @@ struct Record_1405B7150
     long long nCapacity;                             // +0x60  0x00000001405A2960
 };
 
+struct Record_140620250
+{
+    Block50_140620250 tHead;                         // +0x00  0x0000000140620250
+    void* pData;                                     // +0x50  0x0000000140620250
+    unsigned short wFirst;                           // +0x58  0x0000000140620250
+    unsigned short wSecond;                          // +0x5A  0x0000000140620250
+    char _unk0x5C[0x4];
+    BlockA0_140620250 tBody;                         // +0x60  0x0000000140620250
+};
+
 struct Vector_1406393A0
 {
     void* pData;                                     // +0x00  0x00000001406393A0
@@ -71616,6 +71673,22 @@ struct Source_1407752B0
     int n20;                                         // +0x20  0x00000001407752B0
     int n24;                                         // +0x24  0x00000001407752B0
     short nIndex;                                    // +0x28  0x00000001407752B0
+};
+
+struct View_140111C30
+{
+    const char* pText;                               // +0x00  0x0000000140111C30
+    unsigned long long nLength;                      // +0x08  0x0000000140111C30
+};
+
+struct Source_1407BC5B0
+{
+    char _unk0x00[0x8];
+    void* pTarget;                                   // +0x08  0x00000001407BC5B0
+    RefCount_1407BC5B0* pTargetRep;                  // +0x10  0x00000001407BC5B0
+    int nKind;                                       // +0x18  0x00000001407BC5B0
+    char _unk0x1C[0x4];
+    View_140111C30 tName;                            // +0x20  0x00000001407BC5B0
 };
 
 struct Source_1407E1530
@@ -77155,6 +77228,14 @@ struct StringBuffer_140B80740
     char* pData;                                     // +0x00  0x0000000140B80740
     unsigned long long nLength;                      // +0x08  0x0000000140B80740
     unsigned long long nCapacity;                    // +0x10  0x0000000140B80740
+};
+
+struct StringBuffer_140B96770
+{
+    char* pData;                                     // +0x00  0x0000000140B96770
+    unsigned long long nLength;                      // +0x08  0x0000000140B96770
+    unsigned long long nCapacity;                    // +0x10  0x0000000140B96770
+    unsigned long long nLimit;                       // +0x18  0x0000000140B96770
 };
 
 struct StringData_0000000140F88AF0
@@ -83004,12 +83085,6 @@ struct View_14008D810
 {
     const char* pText;                               // +0x00  0x000000014008D810
     unsigned long long nLength;                      // +0x08  0x000000014008D810
-};
-
-struct View_140111C30
-{
-    const char* pText;                               // +0x00  0x0000000140111C30
-    unsigned long long nLength;                      // +0x08  0x0000000140111C30
 };
 
 struct View_1404D54C0

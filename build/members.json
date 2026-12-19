@@ -101,6 +101,14 @@
 "0x00000001400ED9D0"
 ]
 },
+"AllocatorObject_14061CD50": {
+"pVtbl": [
+0,
+8,
+"AllocatorVtbl_14061CD50* pVtbl;",
+"0x000000014061CD50"
+]
+},
 "AllocatorObject_1409994F0": {
 "pVtbl": [
 0,
@@ -43487,6 +43495,14 @@
 "0x00000001407F0930"
 ]
 },
+"EventRef_1407BC5B0": {
+"pEvent": [
+0,
+8,
+"Event_1407BC5B0* pEvent;",
+"0x00000001407BC5B0"
+]
+},
 "EventSinkHolder": {
 "pSink": [
 0,
@@ -43737,6 +43753,32 @@
 8,
 "Source_140565E00* pSource;",
 "0x0000000140565E00"
+]
+},
+"Event_1407BC5B0": {
+"nKind": [
+16,
+4,
+"int nKind;",
+"0x00000001407BC5B0"
+],
+"pTarget": [
+0,
+8,
+"void* pTarget;",
+"0x00000001407BC5B0"
+],
+"pTargetRep": [
+8,
+8,
+"RefCount_1407BC5B0* pTargetRep;",
+"0x00000001407BC5B0"
+],
+"tName": [
+24,
+40,
+"String_140035890 tName;",
+"0x00000001407BC5B0"
 ]
 },
 "Event_140A21350": {
@@ -45941,6 +45983,20 @@
 8,
 "unsigned int* pData;",
 "0x00000001400ED9D0"
+]
+},
+"GrowArray_14061CD50": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x000000014061CD50"
+],
+"pData": [
+0,
+8,
+"Element_14061CD50* pData;",
+"0x000000014061CD50"
 ]
 },
 "Grow_000000014008DE20": {
@@ -111233,6 +111289,38 @@
 "0x00000001405B7150"
 ]
 },
+"Record_140620250": {
+"pData": [
+80,
+8,
+"void* pData;",
+"0x0000000140620250"
+],
+"tBody": [
+96,
+160,
+"BlockA0_140620250 tBody;",
+"0x0000000140620250"
+],
+"tHead": [
+0,
+80,
+"Block50_140620250 tHead;",
+"0x0000000140620250"
+],
+"wFirst": [
+88,
+2,
+"unsigned short wFirst;",
+"0x0000000140620250"
+],
+"wSecond": [
+90,
+2,
+"unsigned short wSecond;",
+"0x0000000140620250"
+]
+},
 "Record_1406393A0": {
 "n04": [
 4,
@@ -122259,6 +122347,32 @@
 32,
 "Block_1407752B0 tBlock;",
 "0x00000001407752B0"
+]
+},
+"Source_1407BC5B0": {
+"nKind": [
+24,
+4,
+"int nKind;",
+"0x00000001407BC5B0"
+],
+"pTarget": [
+8,
+8,
+"void* pTarget;",
+"0x00000001407BC5B0"
+],
+"pTargetRep": [
+16,
+8,
+"RefCount_1407BC5B0* pTargetRep;",
+"0x00000001407BC5B0"
+],
+"tName": [
+32,
+16,
+"View_140111C30 tName;",
+"0x00000001407BC5B0"
 ]
 },
 "Source_1407E1530": {
@@ -135481,6 +135595,32 @@
 8,
 "char* pData;",
 "0x0000000140B80740"
+]
+},
+"StringBuffer_140B96770": {
+"nCapacity": [
+16,
+8,
+"unsigned long long nCapacity;",
+"0x0000000140B96770"
+],
+"nLength": [
+8,
+8,
+"unsigned long long nLength;",
+"0x0000000140B96770"
+],
+"nLimit": [
+24,
+8,
+"unsigned long long nLimit;",
+"0x0000000140B96770"
+],
+"pData": [
+0,
+8,
+"char* pData;",
+"0x0000000140B96770"
 ]
 },
 "StringData_0000000140F88AF0": {
