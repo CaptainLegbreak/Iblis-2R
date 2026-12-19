@@ -9,7 +9,8 @@ struct IAllocator_14053D7B0
 };
 IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 struct Element_1406F5AA0 { char _unk0x00[0x20]; };
-void sub_0000000140085E30(Element_1406F5AA0* pElement);   // 0x0000000140085E30
+void Member_140079D20(Element_1406F5AA0* pElement);   // 0x0000000140085E30
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 struct Vector_1406F95D0
 {
@@ -21,7 +22,7 @@ struct Vector_1406F95D0
 inline void DestroyRange_1407100F0(Element_1406F5AA0* pFirst, Element_1406F5AA0* pLast)
 {
     for (; pFirst != pLast; ++pFirst)
-        sub_0000000140085E30(pFirst);
+        Member_140079D20(pFirst);
 }
 inline void Deallocate_1407100F0(Element_1406F5AA0* pMemory)
 {
