@@ -154,7 +154,10 @@ struct ProtoString_Typed
     unsigned long long nSize;
     unsigned long long nCapacity;
     char aBuffer[16];
-    
+    void Append(const ProtoString_Typed& from)
+    {
+        sub_000000014005F130(this, from.pData, from.nSize);
+    }
 };
 struct Message_00000001414304F0
 {
@@ -164,6 +167,8 @@ struct Message_00000001414304F0
     unsigned char pad_34[4];
     unsigned int f_38;
     unsigned int f_3c;
+    bool has_38() const { return (has_bits & 1u) != 0; }
+    bool has_3c() const { return (has_bits & 2u) != 0; }
     void set_38(unsigned int v) { has_bits |= 1u; f_38 = v; }
     void set_3c(unsigned int v) { has_bits |= 2u; f_3c = v; }
     void MergeFrom(const Message_00000001414304F0& from);
@@ -176,14 +181,14 @@ void Message_00000001414304F0::MergeFrom(const Message_00000001414304F0& from)
     GOOGLE_CHECK_NE(&from, this);
     if (from.has_bits & 0xffu)
     {
-        if (from.has_bits & 1u)
+        if (from.has_38())
         {
             set_38(from.f_38);
         }
-        if ((from.has_bits >> 1) & 1u)
+        if (from.has_3c())
         {
             set_3c(from.f_3c);
         }
     }
-    sub_000000014005F130(&this->field_8, from.field_8.pData, from.field_8.nSize);
+    field_8.Append(from.field_8);
 }
