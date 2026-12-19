@@ -10449,7 +10449,7 @@
 "0x00000001417CBF80": {
 "name": "g_00000001417CBF80",
 "proto": "void*[]",
-"source": "declarations in 39 unit(s)",
+"source": "declarations in 40 unit(s)",
 "text": "extern void* g_00000001417CBF80[];"
 },
 "0x00000001417CC018": {
@@ -152891,8 +152891,8 @@
 "0x0000000140C51C60": {
 "name": "sub_0000000140C51C60",
 "proto": "void(Array_0000000140C50B90*,unsigned long long)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000140C51C60(Array_0000000140C50B90* pArray, unsigned long long nCapacity);"
+"source": "definition in 0x0000000140C51C60",
+"text": "void sub_0000000140C51C60(Array_0000000140C50B90* pArray, unsigned long long nCount);"
 },
 "0x0000000140C53180": {
 "name": "sub_0000000140C53180",
