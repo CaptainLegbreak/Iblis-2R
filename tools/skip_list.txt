@@ -7,19 +7,6 @@
 0x0000000140AE8660 icu
 0x0000000140AF0CE0 icu
 
-# test-dtor: global buffer frees that test the capacity's sign bit (movabs/test/jne) and tail-call the allocator's
-# slot 4 (67 bytes). The verified 0x1415B39A0 source compiles to 72 bytes here (an unreachable rbx restore), the
-# same dead-restore shape that the cmp-dtor family solved with a local RAII guard.
-0x00000001415B0670 test-dtor
-0x00000001415B4150 test-dtor
-0x00000001415B4700 test-dtor
-0x00000001415B4750 test-dtor
-0x00000001415B47A0 test-dtor
-0x00000001415B47F0 test-dtor
-0x00000001415D4870 test-dtor
-0x00000001415D7AD0 test-dtor
-0x00000001415D7E10 test-dtor
-#
 # ltcg-list-move: move a 32-byte list at +0xB8 into the result, then call a reset helper. The original keeps the
 # result pointer in r9/r10 across the call (link-time register knowledge); per-unit compiles must save it in rbx.
 0x000000014131F500 ltcg-list-move

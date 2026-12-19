@@ -1258,6 +1258,11 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
   read before the allocator call:
   `if (g_cap & 0x8000000000000000ull) return; void* p = g_ptr; GetAllocator()->Free(p);` (Free is vtable slot 4).
   Written as a guarded block, the allocator call comes first.
+- Global buffer destructors whose capacity sign bit marks not owned (`movabs rax,0x8000000000000000; test [cap],rax;
+  jne`, then the allocator's Free slot): the 72-byte form contains an unreachable `mov rbx,[rsp+20h]` in the image and
+  matches the early-return form above (0x1415B39A0). The 67-byte form has no restore and matches the local RAII guard
+  with `if (!(g_cap & 0x8000000000000000ull))` inside the guard's destructor (0x1415B0670 and 8 siblings).
+  `contrib/families/test_dtor.py` handles both sizes.
 - **Solved: the sibling family that tests the flag with `cmp qword [cap], 0; jl`** (686 functions, e.g. 0x1415AD430).
   The 58-byte body is the compiler's atexit destructor of a global buffer. Write it with a local RAII guard inside
   the outer function:
