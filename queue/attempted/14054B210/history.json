@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-fb48",
+  "contributor": "freebuff-cloud",
+  "claimed": "2026-12-19 07:07:41",
+  "released": "2026-12-19 07:08:44",
+  "reason": "cloud family run left it held after compile: not EQUAL",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\14054B210\\candidate.cpp(33): error C2065: 'sub_000000014054B2F0': undeclared identifier"
+ }
+]
