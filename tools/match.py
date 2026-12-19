@@ -53,7 +53,13 @@ class Comparer:
 
     # -- names and markers
     def marker_for(self, sym):
-        base = undecorate_base(sym['name'])
+        raw = sym['name']
+        # a compiler-made thunk shares its method's undecorated name: it is never marked by that method's marker
+        if raw.startswith('??_9'):
+            return self.known.get(raw)
+        if '@@' in raw and len(raw.split('@@', 1)[1]) >= 2 and raw.split('@@', 1)[1][0] in 'WOG':
+            return self.known.get(raw)
+        base = undecorate_base(raw)
         for table in (self.defs, self.refs):
             if base in table:
                 return table[base]
