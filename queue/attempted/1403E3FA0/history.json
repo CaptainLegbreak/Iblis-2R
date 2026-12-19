@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 00:14:15",
+  "released": "2026-12-19 00:17:57",
+  "reason": "Full primary MODE+PATH_SetType source560normalized/native573; actual early-null mask/ClassId539, primaryint-range548. Three grounded bodies, broad maskTEST vsMOVZX-AND/sentinelNV/deferredsave phases; realchecks/full4PathAPI retained, no steering.",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_00000001403E3FA0: ours is 576 bytes, the original is 573",
+  "best": true
+ }
+]
