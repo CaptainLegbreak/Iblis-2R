@@ -1,3 +1,4 @@
+// Ported by tools/clone_port.py from the verified 0x0000000140742E00 (Message_140742E00::Clear): the same code once relocations are masked.
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
@@ -43,7 +44,7 @@ struct UnknownFieldSet
         pFields->nSize = 0;
     }
 
-    void Clear()
+    void sub_0000000140D65950()
     {
         if (pFields != 0)
             ClearFallback();
@@ -59,7 +60,7 @@ void sub_000000014075B830(Message_14075B830* pMessage);   // 0x000000014075B830
 struct Message_14073F9D0;
 void sub_000000014073F9D0(Message_14073F9D0* pMessage);   // 0x000000014073F9D0
 
-struct Message_140D65950
+struct Message_140742E00
 {
     void* pVtbl;
     UnknownFieldSet tUnknown;
@@ -74,11 +75,11 @@ struct Message_140D65950
         return (nHasBits >> nBit) & 1;
     }
 
-    void Clear();
+    void sub_0000000140D65950();
 };
 
 // 0x0000000140D65950
-void Message_140D65950::Clear()
+void Message_140742E00::sub_0000000140D65950()
 {
     if (nHasBits & 7)
     {
@@ -90,5 +91,5 @@ void Message_140D65950::Clear()
             sub_000000014073F9D0(pChild2);
     }
     memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+    tUnknown.sub_0000000140D65950();
 }
