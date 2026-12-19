@@ -1,4 +1,5 @@
-struct sub_0000000140A5C884_Object
+// 0x0000000140A5C884 thunk vcall:C_140A5C884
+struct C_140A5C884
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -19,8 +20,5 @@ struct sub_0000000140A5C884_Object
     virtual void Slot16();
 };
 
-// 0x0000000140A5C884
-void sub_0000000140A5C884(sub_0000000140A5C884_Object* pObject)
-{
-    pObject->Slot16();
-}
+void (C_140A5C884::*volatile gp_140A5C884)() = &C_140A5C884::Slot16;
+
