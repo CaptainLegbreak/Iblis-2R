@@ -22707,6 +22707,26 @@
 "0x000000014140A980"
 ]
 },
+"Child_14140BCB0": {
+"n38": [
+56,
+8,
+"unsigned long long n38;",
+"0x000000014140BCB0"
+],
+"nHasBits": [
+48,
+4,
+"unsigned int nHasBits;",
+"0x000000014140BCB0"
+],
+"tUnknown": [
+8,
+16,
+"UnknownBytes_14140BCB0 tUnknown;",
+"0x000000014140BCB0"
+]
+},
 "Choice": {
 "index": [
 1372,
@@ -22944,19 +22964,19 @@
 36,
 1,
 "bool bLegitimateEnd;",
-"0x00000001413D2BF0"
+"0x00000001407130C0"
 ],
 "nBufferSizeAfterLimit": [
 44,
 4,
 "int nBufferSizeAfterLimit;",
-"0x00000001413D2BF0"
+"0x00000001407130C0"
 ],
 "nCurrentLimit": [
 40,
 4,
 "int nCurrentLimit;",
-"0x00000001413D2BF0"
+"0x00000001407130C0"
 ],
 "nLastTag": [
 32,
@@ -22968,37 +22988,37 @@
 24,
 4,
 "int nTotalBytesRead;",
-"0x00000001413D2BF0"
+"0x00000001407130C0"
 ],
 "pCur": [
 8,
 8,
-"unsigned char* pCur;",
-"0x00000001413D2BF0"
+"const uint8* pCur;",
+"0x00000001407130C0"
 ],
 "pEnd": [
 16,
 8,
-"unsigned char* pEnd;",
-"0x00000001413D2BF0"
+"const uint8* pEnd;",
+"0x00000001407130C0"
 ],
 "recursion_depth_": [
 56,
 4,
 "int recursion_depth_;",
-"0x00000001413F6D60"
+"0x00000001407130C0"
 ],
 "recursion_limit_": [
 60,
 4,
 "int recursion_limit_;",
-"0x00000001413F6D60"
+"0x00000001407130C0"
 ],
 "total_bytes_limit_": [
 48,
 4,
 "int total_bytes_limit_;",
-"0x00000001413F6D60"
+"0x00000001407130C0"
 ]
 },
 "Collate_1407C3D10": {
@@ -71085,6 +71105,38 @@
 16,
 "String_14140B4F0 tUnknownFields;",
 "0x000000014140B4F0"
+]
+},
+"Message_14140BCB0": {
+"n38": [
+56,
+8,
+"unsigned long long n38;",
+"0x000000014140BCB0"
+],
+"n48": [
+72,
+4,
+"int n48;",
+"0x000000014140BCB0"
+],
+"nHasBits": [
+48,
+4,
+"unsigned int nHasBits;",
+"0x000000014140BCB0"
+],
+"pChild": [
+64,
+8,
+"Child_14140BCB0* pChild;",
+"0x000000014140BCB0"
+],
+"tUnknown": [
+8,
+16,
+"UnknownBytes_14140BCB0 tUnknown;",
+"0x000000014140BCB0"
 ]
 },
 "Message_14140C540": {

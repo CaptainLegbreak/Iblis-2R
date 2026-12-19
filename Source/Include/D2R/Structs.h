@@ -1749,6 +1749,7 @@ struct Child_141260D70;
 struct Child_141296E00;
 struct Child_1413C02D0;
 struct Child_14140A980;
+struct Child_14140BCB0;
 struct Child_1414FB9F0;
 struct Child_4E9200;
 struct Children_0000000140687870;
@@ -5364,6 +5365,7 @@ struct Message_141406840;
 struct Message_141407550;
 struct Message_14140A500;
 struct Message_14140B4F0;
+struct Message_14140BCB0;
 struct Message_14140C540;
 struct Message_14140CFE0;
 struct Message_14140D5F0;
@@ -10588,6 +10590,7 @@ struct Unk141368420Sink;
 struct Unk141451E00;
 struct Unk141451E00Inner;
 struct Unk14153F140;
+struct UnknownBytes_14140BCB0;
 struct UnknownField;
 struct UnknownFieldSet;
 struct UnknownField_14129B4B0;
@@ -13313,6 +13316,7 @@ typedef void (*sub_0000000141103400Fn)(void* pContext, void* pArg1, void* pArg2,
 typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
+typedef unsigned char uint8;
 
 struct AdjacentSearch
 {
@@ -24810,6 +24814,21 @@ struct Child_14140A980
     unsigned nHasBits;                               // +0x30  0x000000014140A980
 };
 
+struct UnknownBytes_14140BCB0
+{
+    char _unk0x00[0x10];                           // size only, from 0x000000014140BCB0
+};
+
+struct Child_14140BCB0
+{
+    char _unk0x00[0x8];
+    UnknownBytes_14140BCB0 tUnknown;                 // +0x08  0x000000014140BCB0
+    char _unk0x18[0x18];
+    unsigned int nHasBits;                           // +0x30  0x000000014140BCB0
+    char _unk0x34[0x4];
+    unsigned long long n38;                          // +0x38  0x000000014140BCB0
+};
+
 struct Children_0000000140687870
 {
     char _unk0x00[0x10];                           // size only, from 0x0000000140687870
@@ -24979,19 +24998,19 @@ struct CodedInput_14071CC20
 struct CodedInput_14122C5C0
 {
     char _unk0x00[0x8];
-    unsigned char* pCur;                             // +0x08  0x00000001413D2BF0
-    unsigned char* pEnd;                             // +0x10  0x00000001413D2BF0
-    int nTotalBytesRead;                             // +0x18  0x00000001413D2BF0
+    const uint8* pCur;                               // +0x08  0x00000001407130C0
+    const uint8* pEnd;                               // +0x10  0x00000001407130C0
+    int nTotalBytesRead;                             // +0x18  0x00000001407130C0
     char _unk0x1C[0x4];
     unsigned int nLastTag;                           // +0x20  0x00000001413D2BF0
-    bool bLegitimateEnd;                             // +0x24  0x00000001413D2BF0
+    bool bLegitimateEnd;                             // +0x24  0x00000001407130C0
     char _unk0x25[0x3];
-    int nCurrentLimit;                               // +0x28  0x00000001413D2BF0
-    int nBufferSizeAfterLimit;                       // +0x2C  0x00000001413D2BF0
-    int total_bytes_limit_;                          // +0x30  0x00000001413F6D60
+    int nCurrentLimit;                               // +0x28  0x00000001407130C0
+    int nBufferSizeAfterLimit;                       // +0x2C  0x00000001407130C0
+    int total_bytes_limit_;                          // +0x30  0x00000001407130C0
     char _unk0x34[0x4];
-    int recursion_depth_;                            // +0x38  0x00000001413F6D60
-    int recursion_limit_;                            // +0x3C  0x00000001413F6D60
+    int recursion_depth_;                            // +0x38  0x00000001407130C0
+    int recursion_limit_;                            // +0x3C  0x00000001407130C0
 };
 
 struct Collate_1407C3D10
@@ -48021,6 +48040,18 @@ struct Message_14140B4F0
     char _unk0x34[0x4];
     String_14140B4F0* pName;                         // +0x38  0x000000014140B4F0
     char aFields[9];                                 // +0x40  0x000000014140B4F0
+};
+
+struct Message_14140BCB0
+{
+    char _unk0x00[0x8];
+    UnknownBytes_14140BCB0 tUnknown;                 // +0x08  0x000000014140BCB0
+    char _unk0x18[0x18];
+    unsigned int nHasBits;                           // +0x30  0x000000014140BCB0
+    char _unk0x34[0x4];
+    unsigned long long n38;                          // +0x38  0x000000014140BCB0
+    Child_14140BCB0* pChild;                         // +0x40  0x000000014140BCB0
+    int n48;                                         // +0x48  0x000000014140BCB0
 };
 
 struct Message_14140C540
