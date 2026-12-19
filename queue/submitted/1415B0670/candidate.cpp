@@ -1,5 +1,4 @@
-
-
+// The compiler's atexit destructor of a global buffer: frees the owned memory unless its capacity is marked not owned.
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -15,9 +14,15 @@ extern void* g_0000000141F89260;   // 0x0000000141F89260
 // 0x00000001415B0670
 void sub_00000001415B0670()
 {
-    if (!(g_0000000141F89270 & 0x8000000000000000ull))
+    struct Guard
     {
-        void* pMemory = g_0000000141F89260;
-        sub_0000000140BB4BD0()->Free(pMemory);
-    }
+        ~Guard()
+        {
+            if (!(g_0000000141F89270 & 0x8000000000000000ull))
+            {
+                void* pData = g_0000000141F89260;
+                sub_0000000140BB4BD0()->Free(pData);
+            }
+        }
+    } tGuard;
 }
