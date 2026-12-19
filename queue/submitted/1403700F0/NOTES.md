@@ -1,0 +1,2 @@
+# Init11 Portal
+Source-anchored InitTable11 from independently controls27/16/54. Full primaryObjects.cpp1077: source-known bank act townrecord100/stride8C, typedObjectData getter, rangecheck255, collisionBlock4slots and full8event scheduler. First faithful body387B stockEQUAL with all4real retailasserts. No fakeuses/unused-formal omission/flags/check/settings/image changes. Exact original pinned reference officialstocktools.
