@@ -10,7 +10,7 @@ struct IAllocator_415AEB00VTable
 };
 struct IAllocator_415AEB00
 {
-    const IAllocator_415AEB00VTable* pVTable;
+    const IAllocator_415AEB00VTable* pVtbl;
 };
 IAllocator_415AEB00* FOG_GetAllocator();   // 0x0000000140BB4BD0
 
@@ -19,8 +19,8 @@ struct D2BinFieldStrc
     const char* szFieldName;
     int nFieldType;
     int nFieldLength;
-    volatile Size nFieldOffset;
-    void* volatile pLinkField;
+    Size nFieldOffset;
+    void* pLinkField;
 };
 
 struct D2TxtRowVector
@@ -39,19 +39,15 @@ struct D2TxtRowVector
 
 void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther);   // 0x0000000140266EE0
 
-struct D2TxtRowCallback
-{
-    union
-    {
-        void* aInlineData[5];
-        unsigned long long nTaggedObject;
-    };
+struct D2TxtRowCallback {
+ struct Functor {void*vtable;D2TxtRowVector*rows;Functor(){}};
+ union{Functor object;void*words[5];};
+ __forceinline D2TxtRowCallback(void*v,D2TxtRowVector*r):object(){object.rows=r;object.vtable=v;}
 };
 
 extern void* gpRunesRowFunctorVTable[]; // 0x00000001417281D8
 
-void DATATBLS_CompileTxt(unsigned char nDataSet, const char* szName, const char* szFile, const char* szTable,
-                         D2BinFieldStrc* pFields, Size nRecordSize, D2TxtRowCallback* pCallback); // 0x00000001402492B0
+void DATATBLS_CompileTxt(unsigned char nDataSet, const char* szName, const char* szFile, const char* szTable, D2BinFieldStrc* pFields, Size nRecordSize, D2TxtRowCallback* pCallback); // 0x00000001402492B0
 
 static __forceinline Size StringLength(const char* szString);
 
@@ -126,7 +122,7 @@ struct D2DataTables {
 struct D2DataTablesSlotStrc {D2DataTables* tables;void* other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
 __forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char version){D2_ASSERT(version>=1&&version<=3);return g_aDataTables[version].tables;}
-void* sub_00000001407D2ED0(const char*,int); // 0x00000001407D2ED0
+void* sub_00000001407D2ED0(); // 0x00000001407D2ED0
 void sub_000000014025BE40(unsigned char,const char*,void*,int); // 0x000000014025BE40
 void sub_000000014025BD40(unsigned char,const char*,void*,int); // 0x000000014025BD40
 // iblis: differs supported schema callback physical parameter view, actual body opaque.
@@ -144,6 +140,8 @@ static __forceinline Size StringLength(const char* szString)
     return nLength;
 }
 
+// Actual current no-argument linker creation proven by full supporteddata loader counterparts; no file/line setups.
+// Plain actual32B schema and typedactive16BFunctor inside40Bcallback; all original data operations retained.
 // 0x0000000140265540
 void DATATBLS_LoadRunesTxt(unsigned char nDataSet, bool bServer)
 {
@@ -203,18 +201,13 @@ void DATATBLS_LoadRunesTxt(unsigned char nDataSet, bool bServer)
         { "end", 0, 0, 0x00, nullptr },
     };
 
-    pDataTables->pRunesLinker = sub_00000001407D2ED0(__FILE__, __LINE__);
+    pDataTables->pRunesLinker = sub_00000001407D2ED0();
 
     {
         // Current full caller contains only runes, no server-mode branch or incoming-DL read.
         const char* szName="runes";
         D2TxtRowVector tRows;
-        D2TxtRowCallback tCallback;
-        tCallback.nTaggedObject = 1;
-        // non-original: proven fixed16-byte inline functor within actual40-byte callback storage.
-        void** pFunctor=tCallback.aInlineData;
-        pFunctor[1] = &tRows;
-        pFunctor[0] = gpRunesRowFunctorVTable;
+        D2TxtRowCallback tCallback(gpRunesRowFunctorVTable,&tRows);
         DATATBLS_CompileTxt(nDataSet, szName, szName, szName, pTbl, 0xE8, &tCallback);
 
         D2TxtRowVector tResult;
@@ -223,7 +216,7 @@ void DATATBLS_LoadRunesTxt(unsigned char nDataSet, bool bServer)
         {
             void* pMemory = tRows.pData;
             IAllocator_415AEB00* pAllocator = FOG_GetAllocator();
-            pAllocator->pVTable->pfFree(pAllocator, pMemory);
+            pAllocator->pVtbl->pfFree(pAllocator, pMemory);
             tRows.pData = nullptr;
         }
 
@@ -234,7 +227,7 @@ void DATATBLS_LoadRunesTxt(unsigned char nDataSet, bool bServer)
             {
                 void* pMemory = pRunes->pData;
                 IAllocator_415AEB00* pAllocator = FOG_GetAllocator();
-                pAllocator->pVTable->pfFree(pAllocator, pMemory);
+                pAllocator->pVtbl->pfFree(pAllocator, pMemory);
                 pRunes->pData = nullptr;
             }
             D2TxtRowVector_MoveFrom(pRunes, &tResult);
@@ -243,7 +236,7 @@ void DATATBLS_LoadRunesTxt(unsigned char nDataSet, bool bServer)
         if (!(tResult.nCapacity & 0x8000000000000000))
         {
             IAllocator_415AEB00* pAllocator = FOG_GetAllocator();
-            pAllocator->pVTable->pfFree(pAllocator, tResult.pData);
+            pAllocator->pVtbl->pfFree(pAllocator, tResult.pData);
         }
     }
 
