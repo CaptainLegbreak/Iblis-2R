@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001402E3370",
  "target": "DATATBLS_LoadMissilesTxt",
  "problems": [
@@ -28,5 +28,7 @@
  "contributor": "esk",
  "chat": "2r-lanes0709-esk",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 05:40:07"
 }

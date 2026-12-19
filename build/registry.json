@@ -2307,8 +2307,8 @@
 "0x000000014172A1A8": {
 "name": "g_000000014172A1A8",
 "proto": "void*[]",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014172A1A8[];"
+"source": "declarations in 2 unit(s)",
+"text": "extern void*g_000000014172A1A8[];"
 },
 "0x000000014172A1D8": {
 "name": "g_000000014172A1D8",
@@ -2449,10 +2449,10 @@
 "text": "extern void* g_000000014172E388[];"
 },
 "0x000000014172EA18": {
-"name": "g_000000014172EA18",
+"name": "gpMissileFunctorVTable",
 "proto": "void*[]",
-"source": "declarations in 1 unit(s)",
-"text": "extern void* g_000000014172EA18[];"
+"source": "declarations in 2 unit(s)",
+"text": "extern void* gpMissileFunctorVTable[];"
 },
 "0x000000014172EAF0": {
 "name": "g_000000014172EAF0",
@@ -35283,7 +35283,7 @@
 "0x0000000141E14C40": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 121 unit(s)",
+"source": "declarations in 123 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_0000000141E14C40[4];"
 },
 "0x0000000141E14C70": {
@@ -93602,6 +93602,12 @@
 "source": "definition in 0x0000000140241200",
 "text": "int sub_0000000140241200(unsigned char nVersion, unsigned int nColumn, unsigned int nValue);"
 },
+"0x00000001402413D0": {
+"name": "ReadCodeBuffer",
+"proto": "void(unsigned char,char const*,D2TxtRowVector*)",
+"source": "declarations in 1 unit(s)",
+"text": "void ReadCodeBuffer(unsigned char,const char*,D2TxtRowVector*);"
+},
 "0x0000000140246960": {
 "name": "DATATBLS_LoadDifficultyLevelsTxt",
 "proto": "void(unsigned char)",
@@ -93623,7 +93629,7 @@
 "0x00000001402492B0": {
 "name": "DATATBLS_CompileTxt",
 "proto": "void(unsigned char,char const*,char const*,char const*,D2BinFieldStrc*,unsigned long long,D2TxtRowCallback*)",
-"source": "declarations in 20 unit(s)",
+"source": "declarations in 22 unit(s)",
 "text": "void DATATBLS_CompileTxt(unsigned char nDataSet, const char* szName, const char* szFile, const char* szTable, D2BinFieldStrc* pFields, Size nRecordSize, D2TxtRowCallback* pCallback);"
 },
 "0x000000014024BD10": {
@@ -94423,6 +94429,12 @@
 "proto": "void(Array_140266850*,Element_140266850*)",
 "source": "definition in 0x0000000140266850",
 "text": "void sub_0000000140266850(Array_140266850* pArray, Element_140266850* pDest);"
+},
+"0x0000000140266950": {
+"name": "MoveMissileRows",
+"proto": "void(D2TxtRowVector*,D2TxtRowVector*)",
+"source": "declarations in 1 unit(s)",
+"text": "void MoveMissileRows(D2TxtRowVector*,D2TxtRowVector*);"
 },
 "0x0000000140266B10": {
 "name": "sub_0000000140266B10",
@@ -96362,6 +96374,12 @@
 "source": "definition in 0x000000014029DB50",
 "text": "D2Object14029DB50Strc::D2Object14029DB50Strc();"
 },
+"0x000000014029DB70": {
+"name": "sub_000000014029DB70",
+"proto": "void(unsigned char)",
+"source": "definition in 0x000000014029DB70",
+"text": "void sub_000000014029DB70(unsigned char version);"
+},
 "0x000000014029FB60": {
 "name": "sub_000000014029FB60",
 "proto": "Record14029FB60*(unsigned char,int)",
@@ -96457,6 +96475,12 @@
 "proto": "void(Array_1402A4920*,Element_1402A4920*)",
 "source": "definition in 0x00000001402A4920",
 "text": "void sub_00000001402A4920(Array_1402A4920* pArray, Element_1402A4920* pDest);"
+},
+"0x00000001402A4B80": {
+"name": "sub_00000001402A4B80",
+"proto": "void(Rows*,Rows*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_00000001402A4B80(Rows*,Rows*);"
 },
 "0x00000001402A4CB0": {
 "name": "sub_00000001402A4CB0",
@@ -97340,6 +97364,12 @@
 "source": "definition in 0x00000001402C1810",
 "text": "int sub_00000001402C1810(unsigned char version,const char* text,int* out);"
 },
+"0x00000001402C1A40": {
+"name": "MissileCalcLinker",
+"proto": "void(unsigned char,char const*,void*,int,int,int,int)",
+"source": "declarations in 1 unit(s)",
+"text": "void MissileCalcLinker(unsigned char,const char*,void*,int,int,int,int);"
+},
 "0x00000001402C1AA0": {
 "name": "sub_00000001402C1AA0",
 "proto": "void(Object_00000001402C1AA0*,bool,bool)",
@@ -98131,6 +98161,12 @@
 "proto": "void(unsigned short*,unsigned short)",
 "source": "definition in 0x00000001402E32F0",
 "text": "void sub_00000001402E32F0(unsigned short* pFlags, unsigned short nFlag);"
+},
+"0x00000001402E3370": {
+"name": "DATATBLS_LoadMissilesTxt",
+"proto": "void(unsigned char)",
+"source": "definition in 0x00000001402E3370",
+"text": "void DATATBLS_LoadMissilesTxt(unsigned char version);"
 },
 "0x00000001402E4EE0": {
 "name": "sub_00000001402E4EE0",
@@ -129063,9 +129099,9 @@
 "text": "void sub_00000001407D1EB0(Buffer* pBuffer);"
 },
 "0x00000001407D2ED0": {
-"name": "sub_00000001407D2ED0",
+"name": "CreateLinker",
 "proto": "void*()",
-"source": "declarations in 8 unit(s)",
+"source": "declarations in 10 unit(s)",
 "text": "void* sub_00000001407D2ED0();"
 },
 "0x00000001407D2F30": {
