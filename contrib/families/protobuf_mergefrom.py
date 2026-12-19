@@ -8,7 +8,7 @@ which are inlined from common.cc), followed by ReflectionOps::Merge.
   python contrib/families/protobuf_mergefrom.py scan
   python contrib/families/protobuf_mergefrom.py gen VA
 """
-import json, re, sys
+import json, os, re, sys
 import capstone
 from familylib import image, functions, taken, short, full, BASE
 
@@ -228,9 +228,55 @@ void %s::MergeFrom(const ProtobufMessage_ProtoMerge& from)
 ''' % (M, V, M, line, json.dumps(file_str))
 
 
+DIAG = True
+DIAG_VA = 0x140712D50
+
+
+def diag():
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools'))
+    from common import compile_unit, Obj, markers
+    from match import Comparer, Mismatch
+    img = image()
+    va = DIAG_VA
+    ln = next(e[1] for e in functions() if int(e[0], 16) == va)
+    file_va, file_str, line = parse(img, va, ln)
+    wd = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'work')
+    os.makedirs(wd, exist_ok=True)
+    src = os.path.join(wd, 'proto_diag.cpp')
+    objp = os.path.join(wd, 'proto_diag.obj')
+    open(src, 'w').write(gen(va, file_str, line))
+    ok, out = compile_unit(src, objp)
+    sys.stderr.write('DIAG compile ok=%s\n%s\n' % (ok, out[-800:]))
+    if not ok:
+        return
+    obj = Obj(objp)
+    defs, refs = markers(open(src).read())
+    c = Comparer(img, obj, defs, refs)
+    tsym = [s for s in obj.functions() if 'MergeFrom' in s['name']]
+    sys.stderr.write('DIAG symbols %s\n' % [(s['name'], s['value']) for s in tsym])
+    if not tsym:
+        return
+    try:
+        c.reference(tsym[0], va, 0, 'target')
+        sys.stderr.write('DIAG MATCH EQUAL\n')
+    except Mismatch as m:
+        sys.stderr.write('DIAG MISMATCH %s\n' % m)
+    sec, start, end = obj.extent(tsym[0])
+    code = sec['data'][start:end]
+    sys.stderr.write('DIAG OURS %d bytes %s\n' % (len(code), code.hex()))
+    md2 = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    for i in md2.disasm(code, va):
+        sys.stderr.write('DIAG OUR %016X %-8s %s\n' % (i.address, i.mnemonic, i.op_str))
+    for i in md2.disasm(img.read(va - BASE, ln), va):
+        sys.stderr.write('DIAG TGT %016X %-8s %s\n' % (i.address, i.mnemonic, i.op_str))
+
+
 if __name__ == '__main__':
     img = image()
     if sys.argv[1:2] == ['scan']:
+        if DIAG:
+            diag()
+            sys.exit(0)
         busy = taken()
         for e in functions():
             v = int(e[0], 16)
