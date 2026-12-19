@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-18 18:50:47
+
+Fullsource28Volcano: primaryMissMode5162/005AFB80 +fullsupported45A670 allread/corroborated. Baseline947/native1060 hadLOCALCALLS Limited. __forceinline complete actualoperation restores1057/native1060 (many RA/SSA operands differ, NOTa3byteexactnearhit). Canonicalceilf pragmacall939worse discarded; forcedFramesinert. ActualD2Seed.h packedunion64return+branchcallsource1038; scalarwordpublication1079; primarymutablefrequency/rangereuseinert1079. Constrecordinert. Best1057 has non-originallow32Randomresult/scalar-statepublication/hoistedpositive-roll view; semanticallysameoneLCGadvance perpositivemax andsame32-bit result, labelledcommentcorrected. Need source-lifetime/seedwordpublication phase, not broadspelling. No crypto/protected/networkbody, allordinarymissile andnoncryptographicgameRNG sourceidentified.
