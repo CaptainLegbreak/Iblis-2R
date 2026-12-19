@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 01:53:52",
+  "released": "2026-12-19 01:58:34",
+  "reason": "Fullprimary5bounded probes; actual16B cache subobject759/native762, same cache register/address +phase gate, full object/mode/force guards retained. No helper-body/clobber claims.",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "PATH_RemoveCollisionFootprintForUnit: ours is 759 bytes, the original is 762",
+  "best": true
+ }
+]
