@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 05:13:11",
+  "released": "2026-12-19 05:17:46",
+  "reason": "FIRST fullProperties+Groups source normalized4399/native4399 butB18vsB08frame and+9Breloc/order differ. Sixboundedreceipts, correctedforwardref predicate retained; diagnosticinitial3NOTadopted. See fullsource notes.",
+  "compiles": 6,
+  "distance": 1007,
+  "last_problem": "DATATBLS_LoadPropertiesTxt: ours is 4406 bytes, the original is 4399",
+  "best": true
  }
 ]
