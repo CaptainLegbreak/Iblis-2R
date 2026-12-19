@@ -58,6 +58,11 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   stack slot between the early copy, the zeroed info and the by-value copy, and loads the manager into rax before the
   op-4 calls. Tried: separate locals, one reused local, a by-value inline helper for the search, a split TypeId
   member, user copy constructors (these drop the early store entirely).
+- **A callee-saved register saved but never used** (0x14150D470, the map node copy): the original saves rbx and
+  restores it without touching it, and the other values sit one register later (rsi, rdi, r14). An inlined member
+  call made the difference: copying the node's key and value through `pNode->tPair.CopyFrom(pSource->tPair)`
+  (a `__forceinline` member) gives that this-pointer its own register, which is folded away after allocation. Plain
+  statements, or placement new (which adds a null test), do not.
 - **Split unwind data from PGO shrink-wrapping** (owner-approved matcher change, 2026-12-19): where the profile moved a
   static's initialiser inline and the initialiser saves a register (`mov [rsp+0x30], rbx` inside the block), the
   retail build gives the function a root `.pdata` entry plus chained ones (the save's block, then a code-less tail);
