@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 03:49:49",
+  "released": "2026-12-19 03:56:05",
+  "reason": "Fullprimary5probes773normalized/native788 (raw787); correctactualGetTablesinline/3rdcached-only guard. Broadversion spill/NV/sharedStatephase, no isolated1B. Allclass/stat paths preserved, opaque recordlookup no bodymodel.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "SKILLS_GetBonusSkillLevel: ours is 784 bytes, the original is 788",
+  "best": true
+ }
+]
