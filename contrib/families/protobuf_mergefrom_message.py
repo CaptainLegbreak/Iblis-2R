@@ -333,8 +333,7 @@ def gen(va, parsed):
                         casts[t] = ('member', cls)
                         if cls not in member_classes:
                             member_classes.add(cls)
-                            sig = e['text'].rstrip().rstrip(';')
-                            decls.append('struct %s\n{\n    void MergeFrom(const %s& from);\n};\n__declspec(noinline)\n%s   // 0x%016X\n{\n}' % (cls, cls, sig, t))
+                            decls.append('struct %s\n{\n    void MergeFrom(const %s& from);\n};\nstatic const char* const s_marker_%016X = "%s::MergeFrom(";   // 0x%016X' % (cls, cls, t, cls, t))
                     else:
                         casts[t] = None
                         sv = 'SubMerge_%X' % t
