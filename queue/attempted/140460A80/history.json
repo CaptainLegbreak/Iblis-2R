@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 17:33:47",
+  "released": "2026-12-18 17:41:45",
+  "reason": "True Reflect source1202native;1218/1179/1188 knowncurrentcalc3/context/typedpredicate phase probes, full actualDamage class;3boundedtests.",
+  "compiles": 3,
+  "distance": 1007,
+  "last_problem": "SKILLS_EventFunc04_ReflectPhysicalDamage: ours is 1195 bytes, the original is 1202",
+  "best": true
+ }
+]
