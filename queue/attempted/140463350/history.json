@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:19:17",
+  "released": "2026-12-18 20:43:18",
+  "reason": "Full ImpTeleport source925 then920 normalized/native933; preserves full source fifth Detach level despite genuineunused slot, sixthAttach context and real inline236B MonTeleport. No ABI omission/check edits; two source probes, not byte-near.",
+  "compiles": 2,
+  "distance": 1008,
+  "last_problem": "ImpTeleport: ours is 941 bytes, the original is 933",
+  "best": true
+ }
+]
