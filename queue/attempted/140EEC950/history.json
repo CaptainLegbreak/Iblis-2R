@@ -29,5 +29,15 @@
   "compiles": 3,
   "distance": 0,
   "last_problem": "Slot_140EEC830: ours ends after 113 bytes, but the original continues (next byte c3)"
+ },
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 20:49:21",
+  "released": "2026-12-19 20:50:08",
+  "reason": "Ported from its shape twin 0x140FBD990 (same instructions); result INCONSISTENT:",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
  }
 ]
