@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-18 20:40:59
+
+Full primary SkillAma005DB6A0 GuidedArrow/BoneSpirit, source-positive actual table slot10. WeaponClass full ordinary weapon2826C0+matched item-type273EC0 source role retained, mode4 replaces callback and all creator98B semantics. Six bounded fresh probes: faithful847normalized/native840; uintptr earlyreturn841 (many target/level/row GPR roles/home differences, NOT one-byte hit); positive nullable word+reversed outputs843; output-value snapshots immediately after exact GetXY869; snapshots immediately before params845; uintptr ternary plus late snapshots848. All three original assertion sites kept. Best metric841 source has different frame/GPR/output-home phases. Full GetXY exact body proves outputs do not escape, motivating snapshots; no forcedpadding/flags/extrauses. No simple opcode family exhaustion; next owner needs a new actual helper/lifetime mechanism. Latest fullsource and best automatic retained privately.
