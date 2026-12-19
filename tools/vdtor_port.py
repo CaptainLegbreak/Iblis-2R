@@ -64,6 +64,16 @@ def parse(v):
         return None
     vt = marks[st.group(1)]
     rest = lines[1:]
+    # a member with an out-of-line destructor, then the base's vtable: class over a polymorphic base
+    mc = re.match(r'^(\w+)\(\s*&' + p + r'->\w+\[(0x[0-9A-Fa-f]+|\d+)\]\s*\)\s*;$', rest[0]) if rest else None
+    if mc and mc.group(1) in funcs and len(rest) > 1:
+        sb = re.match(r'^' + p + r'->\w+\s*=\s*(\w+)\s*;$', rest[1])
+        mdef = re.search(r'\b(\w+)\s*\[\s*(0x[0-9A-Fa-f]+|\d+)\s*\]\s*;', text[:i])
+        if sb and sb.group(1) in marks and [re.sub(r'\w+', 'X', l) for l in rest[2:]] == ['X (X & X)', 'X()->X(X);', 'X X;']:
+            off = int(mc.group(2), 0)
+            # the member array's own offset in the struct: the line before it is the vtable pointer
+            return vt, ('member', funcs[mc.group(1)], 8 + off, marks[sb.group(1)]), name_for(ctype, v)
+        return None
     base = None
     b = re.match(r'^(\w+)\(\s*(?:\([^)]*\))?\s*' + p + r'\s*\)\s*;$', rest[0]) if rest else None
     if b and b.group(1) in funcs:
@@ -92,9 +102,37 @@ def unit_outofline(v, dtor, name):
         '%s::%s() {}' % (name, name), '', '// %s thunk vdtor:%s' % (va_key(int(v, 16)), name), ''])
 
 
-def unit(v, vt, base, name, slots, explicit):
+def unit_member(v, vt, member, name, slots, bslots, explicit):
+    """A class over a polymorphic base, with a member whose destructor is out of line."""
+    _, mdtor, moff, bvt = member
+    bname, mname = 'Base_%X' % bvt, 'Member_%X' % mdtor
+    idx = len(slots) - 1
+    out = ['// A compiler-made scalar deleting destructor: the class over its polymorphic base, with a member whose',
+           '// destructor is out of line; the compiler makes both vtables and deleting destructors, which the judge',
+           '// compares with the image (tools/vdtor_port.py).', '#include "D2R/Allocator.h"', '',
+           'struct %s' % mname, '{', '    ~%s();   // %s' % (mname, va_key(mdtor)), '};', '', 'struct %s' % bname, '{']
+    for k in range(idx):
+        out.append('    virtual void Slot%d() = 0;' % k if bslots[k] == PURECALL else
+                   '    virtual void Slot%d();   // %s' % (k, va_key(bslots[k])))
+    out += ['    virtual ~%s() {}' % bname, '};', '', 'struct %s : %s' % (name, bname), '{']
+    for k in range(idx):
+        if slots[k] != bslots[k]:
+            out.append('    void Slot%d() override;   // %s' % (k, va_key(slots[k])))
+    if moff > 8:
+        out.append('    char unk0x08[0x%X];' % (moff - 8))
+    out += ['    %s tMember;   // 0x%X' % (mname, moff), '    %s();' % name]
+    if explicit:
+        out.append('    ~%s() override {}' % name)
+    out += ['};', '', '// the constructor makes the compiler emit the vtables and deleting destructors (a helper: not compared)',
+            '%s::%s() {}' % (name, name), '', '// %s thunk vdtor:%s' % (va_key(int(v, 16)), name), '']
+    return '\n'.join(out)
+
+
+def unit(v, vt, base, name, slots, explicit, bslots=None):
     if vt is None:
         return unit_outofline(v, base, name)
+    if isinstance(base, tuple):
+        return unit_member(v, vt, base, name, slots, bslots, explicit)
     out = ['// A compiler-made scalar deleting destructor: the class, a constructor the compiler emits its vtable from,',
            '// and its deleting destructor, which the judge compares with the image (tools/vdtor_port.py).',
            '#include "D2R/Allocator.h"', '']
@@ -140,11 +178,21 @@ def main():
             slots = vtable_slots(img, vt, int(v, 16)) if vt else [int(v, 16)]
         except ValueError:
             continue
+        if slots and isinstance(base, tuple):
+            # the base's slots up to the same index; its own deleting destructor sits where the class's does
+            try:
+                b = [struct.unpack('<Q', img.read(base[3] - BASE + 8 * k, 8))[0] - DUMP_BASE for k in range(len(slots))]
+            except ValueError:
+                continue
+            if not all(BASE <= x < BASE + 0x10000000 for x in b):
+                continue
+            base = base + (b,)
         if slots:
             todo.append((v, vt, base, name, slots))
     if a.list:
         for t in todo:
-            print(t[0], hex(t[1]) if t[1] else 'out-of-line', hex(t[2]) if t[2] else '-', t[3], 'slot', len(t[4]) - 1)
+            kind = 'out-of-line' if not t[1] else 'member' if isinstance(t[2], tuple) else 'inline'
+            print(t[0], kind, t[3], 'slot', len(t[4]) - 1)
         print(len(todo), 'units')
         return
     if a.only:
@@ -162,7 +210,8 @@ def main():
         path = os.path.join(d, 'candidate.cpp')
         tried = []
         for explicit in ((True,) if vt is None else (True, False)):
-            open(path, 'w').write(unit(v, vt, base, name, slots, explicit))
+            open(path, 'w').write(unit(v, vt, base[:4] if isinstance(base, tuple) else base, name, slots, explicit,
+                                       base[4] if isinstance(base, tuple) else None))
             r = match.run(va_key(int(v, 16)), path, img, log=False)
             tried.append((r['status'], (r.get('problems') or [''])[-1 if r['status'] == 'INCONSISTENT' else 0]))
             if r['status'] == 'EQUAL':
