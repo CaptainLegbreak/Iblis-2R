@@ -68,5 +68,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "sub_00000001415AAAD0: 0 unwind entries on our side, 1 on the original"
+ },
+ {
+  "chat": "2r-fc32",
+  "contributor": "freebuff-cloud",
+  "claimed": "2026-12-19 05:15:29",
+  "released": "2026-12-19 05:16:53",
+  "reason": "cloud family tail_thunks: DIFF -   sub_00000001415AAAD0: 0 unwind entries on our side, 1 on the original",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001415AAAD0: 0 unwind entries on our side, 1 on the original"
  }
 ]
