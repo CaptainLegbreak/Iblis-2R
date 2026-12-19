@@ -1,0 +1,6 @@
+
+## 2r-mkh0 (esk), 2026-12-18 22:33:07
+
+# Init3 Chest: full primary / newly recovered shared Range source
+Complete primaryObjects.cpp915 +Urn891 +source-anchored InitTable. Canonical27D9A0 is BYTE InteractType getter (verified definition), NOT ObjectRecord pointer; exact levelstable29FB60 has signed monster-level20, current lockable byte12F, objectseed28/2C InitLow high666. Full simpletypedData objectgetter/SetSeed guard paths. No unknownhelper bodies.
+Five scratch probes: first667normalized/native643; actual branch-local SeedLimited/ItemsLimited/OBJECTS int return layers andhigh-first RNG/GetSeed pointer accessor667; opposite lockpredicate667inert. New full actual OBJECTS_RollRandomNumber shared body foundby0406 at D2Client/Unknown_004BC500.cpp (max<=min earlyreturn, branch-local low32mod+min versus full64masked+min)673; earlyactual Urn zero init +explicitlowseed snapshot670. None exact. Native Urn initialzeroDIL/latertrapRDI vsours volatileR10 byte and lazyRDI frame; locked-bit branch vsCMOV; seedmod-versus-assert evaluation phase differ. Wholecode mismatch, notrawbyte-nearclaim. Full latest actualsharedRange source preferred to oldnestedLimited family despite length. No artificialuses/formals/flags/check/image/settings edits, exact pinned original and stocktools.
