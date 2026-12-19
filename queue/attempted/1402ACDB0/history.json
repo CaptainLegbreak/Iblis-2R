@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "COLLISION_GetFreeCoordinatesImpl: ours is 1541 bytes, the original is 1540",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 02:18:34",
+  "released": "2026-12-19 02:21:59",
+  "reason": "Fresh complete privateCross808 actualbody+3unwind+jumpblocks EQUAL, but main1527normalized/native1540 unchanged. Two launches including canonical alias/name fix; no real IPRA gain. Preserve private-cross1527.cpp, avoidrepeat.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "COLLISION_GetFreeCoordinatesImpl: ours is 1541 bytes, the original is 1540"
  }
 ]
