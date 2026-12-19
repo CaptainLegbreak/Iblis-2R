@@ -8,7 +8,7 @@ import sys
 import tail_thunks
 from familylib import image, functions, taken, short, full, BASE
 
-SAFE = {'jmp', 'vcall', 'ifunc', 'this', 'xoredx'}
+SAFE = {'jmp', 'ifunc', 'this', 'xoredx'}
 
 if __name__ == '__main__':
     img = image()
