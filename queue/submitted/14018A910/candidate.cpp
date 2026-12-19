@@ -1,3 +1,4 @@
+// From the Codex lane's local work (Iblis-2R-contributor, 2026-12-12): equal then, resubmitted with today's names.
 struct Widget {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
@@ -13,7 +14,7 @@ struct Widget {
     unsigned char pad[73];
     bool visible;
 };
-struct Panel {
+struct Panel_14018A910 {
     unsigned char pad[1096];
     Widget* first;
     Widget* second;
@@ -24,7 +25,7 @@ extern const char g_0000000141719518[]; // 0x141719518
 Widget* sub_000000014068FC60(UI*, const char*); // 0x14068FC60
 
 // 0x14018A910
-void sub_000000014018A910(Panel* panel)
+void sub_000000014018A910(Panel_14018A910* panel)
 {
     if (panel->first) {
         panel->first->setVisible(false);
