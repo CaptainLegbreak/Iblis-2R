@@ -217,6 +217,7 @@ struct Allocator_88ABB0;
 struct AlternateFrames;
 struct AnchoredPanel_140CC5A10;
 struct AnchoredPanel_140D058C0;
+struct AnyValue_1414E4720;
 struct Any_1401B5120;
 struct Any_1401B5220;
 struct Any_1401B55B0;
@@ -588,6 +589,7 @@ struct B;
 struct BackInserter_140C2AD30;
 struct Backend_1407E7C40;
 struct Base_00000001411B9AC0;
+struct Base_00000001411C7CC0;
 struct Base_000000014140A850;
 struct Base_140688160;
 struct Base_1407150E0;
@@ -3845,6 +3847,7 @@ struct Holder_141399380;
 struct Holder_1413A35C0;
 struct Holder_141485850;
 struct Holder_1414B7270;
+struct Holder_1414E4720;
 struct Hook_140064A40;
 struct Hook_140A19620;
 struct Hook_140DE9DF0;
@@ -7636,6 +7639,7 @@ struct Packet_1400FF510;
 struct Packet_1400FF7F0;
 struct Packet_140101280;
 struct Packet_1401017B0;
+struct Packet_140146020;
 struct Packet_14035E3C0;
 struct Packet_14035FA10;
 struct Packet_1403C69A0;
@@ -8551,6 +8555,8 @@ struct Share;
 struct Share_140B8F1A0;
 struct SharedBase_1413403D0;
 struct SharedBlock;
+struct SharedBlockVtbl_1414E4720;
+struct SharedBlock_1414E4720;
 struct SharedBuffer_140953FE0;
 struct SharedObject;
 struct SharedPayload_140CBBA50;
@@ -13553,6 +13559,11 @@ struct AnchoredPanel_140D058C0
     Widget tAnchor;                                  // +0xA8  0x0000000140D058C0
 };
 
+struct AnyValue_1414E4720
+{
+    char _unk0x00[0x28];                           // size only, from 0x00000001414E4720
+};
+
 struct Any_1401B5120
 {
     Manager_1401B5120 pfnManager;                    // +0x00  0x00000001401B5120
@@ -15978,6 +15989,11 @@ struct Backend_1407E7C40
 struct Base_00000001411B9AC0
 {
     const void* pVtbl;                               // +0x00  0x00000001411B9AC0
+};
+
+struct Base_00000001411C7CC0
+{
+    const void* pVtbl;                               // +0x00  0x00000001411C7CC0
 };
 
 struct Base_000000014140A850
@@ -38059,6 +38075,13 @@ struct Holder_1414B7270
     void* pVtbl;                                     // +0x00  0x00000001414B7270
     Owned_1414B7270* pFirst;                         // +0x08  0x00000001414B7270
     Owned_1414B7270* pSecond;                        // +0x10  0x00000001414B7270
+};
+
+struct Holder_1414E4720
+{
+    char _unk0x00[0x28];
+    AnyValue_1414E4720* pValue;                      // +0x28  0x00000001414E4720
+    SharedBlock_1414E4720* pBlock;                   // +0x30  0x00000001414E4720
 };
 
 struct Hook_140064A40
@@ -65058,6 +65081,14 @@ struct Packet_1401017B0
     int nValue;                                      // +0x03  0x00000001401017B0
 };
 
+struct Packet_140146020
+{
+    unsigned char nType;                             // +0x00  0x0000000140146020
+    unsigned char nLength;                           // +0x01  0x0000000140146020
+    unsigned char bFirst;                            // +0x02  0x0000000140146020
+    unsigned char aData[0xFF];                       // +0x03  0x0000000140146020
+};
+
 struct Packet_14035E3C0
 {
     unsigned char nCommand;                          // +0x00  0x000000014035E3C0
@@ -70886,6 +70917,14 @@ struct SharedBlock
     unsigned long long nLength;                      // +0x08  0x00000001400364A0
     unsigned long long nCapacity;                    // +0x10  0x00000001400364A0
     char szText[1];                                  // +0x18  0x00000001400364A0
+};
+
+struct SharedBlock_1414E4720
+{
+    const SharedBlockVtbl_1414E4720* pVtbl;          // +0x00  0x00000001414E4720
+    long nUses;                                      // +0x08  0x00000001414E4720
+    long nWeaks;                                     // +0x0C  0x00000001414E4720
+    AnyValue_1414E4720 tValue;                       // +0x10  0x00000001414E4720
 };
 
 struct SharedBuffer_140953FE0

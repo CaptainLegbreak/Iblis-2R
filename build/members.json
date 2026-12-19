@@ -6037,6 +6037,14 @@
 "0x00000001411B9AC0"
 ]
 },
+"Base_00000001411C7CC0": {
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x00000001411C7CC0"
+]
+},
 "Base_000000014140A850": {
 "pVtbl": [
 0,
@@ -49123,6 +49131,20 @@
 8,
 "void* pVtbl;",
 "0x00000001414B7270"
+]
+},
+"Holder_1414E4720": {
+"pBlock": [
+48,
+8,
+"SharedBlock_1414E4720* pBlock;",
+"0x00000001414E4720"
+],
+"pValue": [
+40,
+8,
+"AnyValue_1414E4720* pValue;",
+"0x00000001414E4720"
 ]
 },
 "Hook_140A19620": {
@@ -106389,6 +106411,32 @@
 "0x00000001401017B0"
 ]
 },
+"Packet_140146020": {
+"aData": [
+3,
+255,
+"unsigned char aData[0xFF];",
+"0x0000000140146020"
+],
+"bFirst": [
+2,
+1,
+"unsigned char bFirst;",
+"0x0000000140146020"
+],
+"nLength": [
+1,
+1,
+"unsigned char nLength;",
+"0x0000000140146020"
+],
+"nType": [
+0,
+1,
+"unsigned char nType;",
+"0x0000000140146020"
+]
+},
 "Packet_14035E3C0": {
 "nCommand": [
 0,
@@ -120361,6 +120409,32 @@
 1,
 "char szText[1];",
 "0x00000001400364A0"
+]
+},
+"SharedBlock_1414E4720": {
+"nUses": [
+8,
+4,
+"long nUses;",
+"0x00000001414E4720"
+],
+"nWeaks": [
+12,
+4,
+"long nWeaks;",
+"0x00000001414E4720"
+],
+"pVtbl": [
+0,
+8,
+"const SharedBlockVtbl_1414E4720* pVtbl;",
+"0x00000001414E4720"
+],
+"tValue": [
+16,
+40,
+"AnyValue_1414E4720 tValue;",
+"0x00000001414E4720"
 ]
 },
 "SharedBuffer_140953FE0": {
