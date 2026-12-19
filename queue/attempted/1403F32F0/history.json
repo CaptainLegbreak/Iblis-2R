@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 18:14:03",
+  "released": "2026-12-18 18:25:11",
+  "reason": "Bounded actual source probes best578/native579 but register/Skill-Level CFG residue; true unsigned ClassId580; real HasFlagEx/Data getter boundaries regress/inert; notes distinguish length from byte distance",
+  "compiles": 5,
+  "distance": 1006,
+  "last_problem": "MISSMODE_SrvDo12_DiabWallMaker: ours is 587 bytes, the original is 579",
+  "best": true
+ }
+]
