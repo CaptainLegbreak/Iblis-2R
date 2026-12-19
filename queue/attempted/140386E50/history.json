@@ -9,5 +9,16 @@
   "distance": 1011,
   "last_problem": "sub_0000000140386E50: ours is 287 bytes, the original is 276",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 16:52:09",
+  "released": "2026-12-18 17:10:37",
+  "reason": "ActualprivateGUID108EQUAL; main276/276exact2opcodebytes nativeADDnegative vsSUBpositive.6boundedsourceprobes, clean2diffrestored,nofakepadding/flags; noEQUAL",
+  "compiles": 6,
+  "distance": 1007,
+  "last_problem": "sub_0000000140386E50: ours is 301 bytes, the original is 276",
+  "best": true
  }
 ]
