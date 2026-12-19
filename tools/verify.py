@@ -205,5 +205,5 @@ ok = sum(r['status'] == 'EQUAL' for r in results.values())
 commit_and_push(['queue', 'docs/CONSISTENCY.md', 'build/verified_state.json', 'build/registry.json', 'build/members.json',
                  'build/imports.json',
                  'Source/Include/D2R/Structs.h'],
-                'verify: %d matched, %d rejected' % (ok, len(results) - ok), apply)
+                'verify: %d matched, %d rejected' % (ok, len(results) - ok), apply, tries=40)
 print('%d matched, %d rejected' % (ok, len(results) - ok))
