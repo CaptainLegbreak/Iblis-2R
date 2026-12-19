@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-19 21:18:14",
+  "released": "2026-12-19 21:46:53",
+  "reason": "Codex COLLISION_RayTrace body (0x0064E260) ported, 1473 vs 1505: same blocks; left are spill slots (original keeps nEndX in rcx's home slot, nEndY in rdx's; ours swapped) and the start's load order (original loads begin X,Y then end X,Y). Mask address must be pointer arithmetic (see NOTES).",
+  "compiles": 6,
+  "distance": 1032,
+  "last_problem": "COLLISION_RayTrace: ours is 1473 bytes, the original is 1505",
+  "best": true
+ }
+]
