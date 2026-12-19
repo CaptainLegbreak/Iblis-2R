@@ -1,3 +1,4 @@
+// Ported by tools/clone_port.py from the verified 0x0000000140C57F30 (sub_0000000140C57F30): the same code once relocations are masked.
 struct IAllocator
 {
     virtual void Slot0();
@@ -28,19 +29,20 @@ struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 // GetEmptyString(): makes sure the shared empty string exists.
 void sub_0000000140713320();   // 0x0000000140713320
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 
-struct UnknownFieldSet_1412BD010
+struct UnknownFieldSet_140C57F30
 {
     void* pFields;
-    UnknownFieldSet_1412BD010() : pFields(nullptr) {}
+    UnknownFieldSet_140C57F30() : pFields(nullptr) {}
 };
 
 // A generated protobuf (2.x) message, 0x38 bytes.
-struct Message_1412BD010
+struct Message_140C57F30
 {
     const void* pVtbl;                         // 0x00
-    UnknownFieldSet_1412BD010 tUnknownFields;  // 0x08
+    UnknownFieldSet_140C57F30 tUnknownFields;  // 0x08
     unsigned int aHasBits[1];                  // 0x10
     int nCachedSize;                           // 0x14
     void* n18;
@@ -49,7 +51,7 @@ struct Message_1412BD010
     unsigned int n30;
     unsigned char pad34[0x4];
 
-    Message_1412BD010()
+    Message_140C57F30()
         : pVtbl(g_00000001417CE928)
     {
         SharedCtor();
@@ -69,9 +71,9 @@ struct Message_1412BD010
     }
 };
 
-struct RepeatedPtrField_1412BD010
+struct RepeatedPtrField_140C57F30
 {
-    Message_1412BD010** ppElements;   // 0x00
+    Message_140C57F30** ppElements;   // 0x00
     int nSize;                 // 0x08
     int nAllocated;            // 0x0C
     int nCapacity;             // 0x10
@@ -83,13 +85,13 @@ void sub_0000000140A692E0(RepeatedPtrField_14015C740* pField, int nCapacity);   
 
 // Add(): reuses a cleared element when one is left, otherwise appends a new message.
 // 0x00000001412BD010
-Message_1412BD010* sub_00000001412BD010(RepeatedPtrField_1412BD010* pField)
+Message_140C57F30* sub_00000001412BD010(RepeatedPtrField_140C57F30* pField)
 {
     if (pField->nSize < pField->nAllocated)
         return pField->ppElements[pField->nSize++];
     if (pField->nAllocated == pField->nCapacity)
         sub_0000000140A692E0(reinterpret_cast<RepeatedPtrField_14015C740*>(pField), pField->nCapacity + 1);
-    Message_1412BD010* pMessage = new Message_1412BD010;
+    Message_140C57F30* pMessage = new Message_140C57F30;
     ++pField->nAllocated;
     pField->ppElements[pField->nSize++] = pMessage;
     return pMessage;
