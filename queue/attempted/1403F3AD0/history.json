@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 18:24:42",
+  "released": "2026-12-18 18:31:17",
+  "reason": "Actualfullsource581/native582 after real opaque15A72F8 name avoids builtinceilf purity (593\u2192581). Owner/frame recovered; remainingSkill/Level/typephase. Cachedkind584 andgroup574discarded.6recordedcompiles incl1unchanged.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_00000001403F3AD0: ours is 574 bytes, the original is 582",
+  "best": true
+ }
+]
