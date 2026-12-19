@@ -83,4 +83,13 @@ def fn_name(va):
 
 
 def data_name(va):
-    return _name(registry().get('data', {}).get('0x%016X' % va), va, 'g_')
+    key = '0x%016X' % va
+    for table in ('data', 'functions'):
+        n = (registry().get(table, {}).get(key) or {}).get('name', '')
+        if n:
+            if n == '__declspec':
+                return None
+            if _valid_ident(n):
+                return n
+            return None
+    return _name(None, va, 'g_')
