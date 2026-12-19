@@ -1,5 +1,5 @@
 // google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual<T> (protobuf 2.6, wire_format_lite_inl.h) for a
-// message of two optional doubles (fields 1 and 2), with T::MergePartialFromCodedStream (protoc 2.6, optimize_for
+// message of one optional uint64 (field 1), with T::MergePartialFromCodedStream (protoc 2.6, optimize_for
 // SPEED) inlined into it. LTCG also inlined CodedInputStream::ReadVarint32Fallback and PopLimit from
 // coded_stream.cc; they are written below as protobuf 2.6 has them. Not original form: the CodedInputStream
 // members are free functions taking the stream, and std::pair is a local struct.
@@ -8,25 +8,25 @@ typedef unsigned char uint8;
 typedef signed char int8;
 typedef unsigned int uint32;
 
-struct CodedInputStream_14118E940
+struct CodedInput_14122C5C0
 {
-    void* input_;                           // 0x00
-    const uint8* buffer_;                   // 0x08
-    const uint8* buffer_end_;               // 0x10
-    int total_bytes_read_;                  // 0x18
+    void* pUnk00;                           // 0x00
+    const uint8* pCur;                   // 0x08
+    const uint8* pEnd;               // 0x10
+    int nTotalBytesRead;                  // 0x18
     int overflow_bytes_;                    // 0x1C
-    uint32 last_tag_;                       // 0x20
-    bool legitimate_message_end_;           // 0x24
+    uint32 nLastTag;                       // 0x20
+    bool bLegitimateEnd;           // 0x24
     bool aliasing_enabled_;                 // 0x25
-    int current_limit_;                     // 0x28
-    int buffer_size_after_limit_;           // 0x2C
+    int nCurrentLimit;                     // 0x28
+    int nBufferSizeAfterLimit;           // 0x2C
     int total_bytes_limit_;                 // 0x30
     int total_bytes_warning_threshold_;     // 0x34
     int recursion_depth_;                   // 0x38
     int recursion_limit_;                   // 0x3C
 };
 
-struct UnknownFieldSet_14118E940
+struct UnknownFieldSet_14071CA30
 {
     void* fields_;
 };
@@ -34,81 +34,114 @@ struct UnknownFieldSet_14118E940
 struct Message_14118E940
 {
     void* vftable;                          // 0x00
-    UnknownFieldSet_14118E940 _unknown_fields_; // 0x08
+    UnknownFieldSet_14071CA30 _unknown_fields_; // 0x08
     uint32 _has_bits_[1];                   // 0x10
     int _cached_size_;                      // 0x14
     double x_;                              // 0x18
     double y_;                              // 0x20
 };
 
-typedef CodedInputStream_14118E940 CodedInputStream;
+typedef CodedInput_14122C5C0 CodedInputStream;
 
-const uint8* sub_0000000140A6AFF0(const uint8* buffer, uint32* value);                   // 0x0000000140A6AFF0
-unsigned char sub_0000000140A6B230(CodedInputStream* input, uint32* value);                        // 0x0000000140A6B230
+const uint8* sub_0000000140A6AFF0(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
+bool sub_0000000140A6B230(void* input, unsigned long long* value);                        // 0x0000000140A6B230
 int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);                        // 0x0000000140A6AE90
 uint32 sub_0000000140A6B080(CodedInputStream* input);                                     // 0x0000000140A6B080
 bool sub_0000000140A6C3F0(CodedInputStream* input, double* value);                        // 0x0000000140A6C3F0
-bool sub_0000000140A6C870(CodedInputStream* input, uint32 tag, UnknownFieldSet_14118E940* unknown_fields); // 0x0000000140A6C870
+bool sub_0000000140A6C870(CodedInputStream* input, uint32 tag, UnknownFieldSet_14071CA30* unknown_fields); // 0x0000000140A6C870
+// iblis: differs the skip result is tested here, so it is declared to return bool
 
 // std::pair, std::make_pair and std::min as the STL has them (units here take no STL headers)
 template <class T1, class T2>
-struct Pair_14118E940
+struct Pair_14071CA30
 {
     T1 first;
     T2 second;
-    Pair_14118E940(const T1& a, const T2& b) : first(a), second(b) {}
+    Pair_14071CA30(const T1& a, const T2& b) : first(a), second(b) {}
 };
 
 template <class T1, class T2>
-inline Pair_14118E940<T1, T2> MakePair_14118E940(T1 a, T2 b)
+inline Pair_14071CA30<T1, T2> MakePair_14071CA30(T1 a, T2 b)
 {
-    return Pair_14118E940<T1, T2>(a, b);
+    return Pair_14071CA30<T1, T2>(a, b);
 }
 
 template <class T>
-inline const T& Min_14118E940(const T& a, const T& b)
+inline const T& Min_14071CA30(const T& a, const T& b)
 {
     return (b < a) ? b : a;
 }
 
 static inline int BufferSize(CodedInputStream* input)
 {
-    return (int)(input->buffer_end_ - input->buffer_);
+    return (int)(input->pEnd - input->pCur);
 }
 
 static inline void Advance(CodedInputStream* input, int amount)
 {
-    input->buffer_ += amount;
+    input->pCur += amount;
+}
+
+static inline bool ReadVarint64(CodedInputStream* input, unsigned long long* value)
+{
+    if (input->pCur < input->pEnd && *input->pCur < 0x80)
+    {
+        *value = *input->pCur;
+        Advance(input, 1);
+        return true;
+    }
+    else
+    {
+        return sub_0000000140A6B230(input, value);
+    }
+}
+
+static inline bool ReadVarint32Slow(CodedInputStream* input, uint32* value)
+{
+    unsigned long long result;
+    if (!sub_0000000140A6B230(input, &result))
+        return false;
+    *value = (uint32)result;
+    return true;
+}
+
+static inline bool ReadVarint32SlowInto(CodedInputStream* input, uint32* value, unsigned long long* result)
+{
+    if (!sub_0000000140A6B230(input, result))
+        return false;
+    *value = (uint32)*result;
+    return true;
 }
 
 static inline bool ReadVarint32Fallback(CodedInputStream* input, uint32* value)
 {
     // LTCG inlined this from coded_stream.cc after the caller was optimised: the result comes back through a
     // temporary, so the caller keeps its own copy in a register (not original form)
-    uint32 temp;
+    unsigned long long temp;
     if (BufferSize(input) >= 10 ||
-        (input->buffer_end_ > input->buffer_ && !(input->buffer_end_[-1] & 0x80)))
+        (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
     {
-        const uint8* end = sub_0000000140A6AFF0(input->buffer_, &temp);
+        const uint8* end = sub_0000000140A6AFF0(input->pCur, &temp);
         if (end == nullptr)
             return false;
-        *value = temp;
-        input->buffer_ = end;
+        *value = (uint32)temp;
+        input->pCur = end;
         return true;
     }
     else
     {
-        bool result = sub_0000000140A6B230(input, &temp) != 0;
-        *value = temp;
+        uint32 temp32;
+        bool result = ReadVarint32SlowInto(input, &temp32, &temp);
+        *value = temp32;
         return result;
     }
 }
 
 static inline bool ReadVarint32(CodedInputStream* input, uint32* value)
 {
-    if (input->buffer_ < input->buffer_end_ && *input->buffer_ < 0x80)
+    if (input->pCur < input->pEnd && *input->pCur < 0x80)
     {
-        *value = *input->buffer_;
+        *value = *input->pCur;
         Advance(input, 1);
         return true;
     }
@@ -118,25 +151,25 @@ static inline bool ReadVarint32(CodedInputStream* input, uint32* value)
     }
 }
 
-static inline Pair_14118E940<uint32, bool> ReadTagWithCutoff(CodedInputStream* input, uint32 cutoff)
+static inline Pair_14071CA30<uint32, bool> ReadTagWithCutoff(CodedInputStream* input, uint32 cutoff)
 {
-    if (input->buffer_ < input->buffer_end_)
+    if (input->pCur < input->pEnd)
     {
-        if (static_cast<int8>(input->buffer_[0]) > 0)
+        if (static_cast<int8>(input->pCur[0]) > 0)
         {
             const uint32 kMax1ByteVarint = 0x7f;
-            uint32 tag = input->last_tag_ = input->buffer_[0];
+            uint32 tag = input->nLastTag = input->pCur[0];
             Advance(input, 1);
-            return MakePair_14118E940(tag, cutoff >= kMax1ByteVarint || tag <= cutoff);
+            return MakePair_14071CA30(tag, cutoff >= kMax1ByteVarint || tag <= cutoff);
         }
     }
-    input->last_tag_ = sub_0000000140A6B080(input);
-    return MakePair_14118E940(input->last_tag_, static_cast<uint32>(input->last_tag_ - 1) < cutoff);
+    input->nLastTag = sub_0000000140A6B080(input);
+    return MakePair_14071CA30(input->nLastTag, static_cast<uint32>(input->nLastTag - 1) < cutoff);
 }
 
 static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
 {
-    if (input->buffer_ < input->buffer_end_ && input->buffer_[0] == expected)
+    if (input->pCur < input->pEnd && input->pCur[0] == expected)
     {
         Advance(input, 1);
         return true;
@@ -146,11 +179,11 @@ static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
 
 static inline bool ExpectAtEnd(CodedInputStream* input)
 {
-    if (input->buffer_ == input->buffer_end_ &&
-        ((input->buffer_size_after_limit_ != 0) || (input->total_bytes_read_ == input->current_limit_)))
+    if (input->pCur == input->pEnd &&
+        ((input->nBufferSizeAfterLimit != 0) || (input->nTotalBytesRead == input->nCurrentLimit)))
     {
-        input->last_tag_ = 0;
-        input->legitimate_message_end_ = true;
+        input->nLastTag = 0;
+        input->bLegitimateEnd = true;
         return true;
     }
     else
@@ -173,29 +206,29 @@ static inline void DecrementRecursionDepth(CodedInputStream* input)
 
 static inline bool ConsumedEntireMessage(CodedInputStream* input)
 {
-    return input->legitimate_message_end_;
+    return input->bLegitimateEnd;
 }
 
 static inline void RecomputeBufferLimits(CodedInputStream* input)
 {
-    input->buffer_end_ += input->buffer_size_after_limit_;
-    int closest_limit = Min_14118E940(input->current_limit_, input->total_bytes_limit_);
-    if (closest_limit < input->total_bytes_read_)
+    input->pEnd += input->nBufferSizeAfterLimit;
+    int closest_limit = Min_14071CA30(input->nCurrentLimit, input->total_bytes_limit_);
+    if (closest_limit < input->nTotalBytesRead)
     {
-        input->buffer_size_after_limit_ = input->total_bytes_read_ - closest_limit;
-        input->buffer_end_ -= input->buffer_size_after_limit_;
+        input->nBufferSizeAfterLimit = input->nTotalBytesRead - closest_limit;
+        input->pEnd -= input->nBufferSizeAfterLimit;
     }
     else
     {
-        input->buffer_size_after_limit_ = 0;
+        input->nBufferSizeAfterLimit = 0;
     }
 }
 
 static inline void PopLimit(CodedInputStream* input, int limit)
 {
-    input->current_limit_ = limit;
+    input->nCurrentLimit = limit;
     RecomputeBufferLimits(input);
-    input->legitimate_message_end_ = false;
+    input->bLegitimateEnd = false;
 }
 
 static inline int GetTagFieldNumber(uint32 tag)
@@ -213,7 +246,7 @@ static inline bool MergePartialFromCodedStream(Message_14118E940* value, CodedIn
     uint32 tag;
     for (;;)
     {
-        Pair_14118E940<uint32, bool> p = ReadTagWithCutoff(input, 127);
+        Pair_14071CA30<uint32, bool> p = ReadTagWithCutoff(input, 127);
         tag = p.first;
         if (!p.second)
             goto handle_unusual;
