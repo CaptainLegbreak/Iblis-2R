@@ -128,6 +128,7 @@ jobs:
           set -uo pipefail
           unset TMPDIR
           cd matching
+          mkdir -p work
           git fetch -q origin cloud/first-match-chat
           git show FETCH_HEAD:contrib/families/$FAMILY.py > work/debug_family.py
           export PYTHONPATH="$PWD/contrib/families:$PWD/tools${PYTHONPATH:+:$PYTHONPATH}"
