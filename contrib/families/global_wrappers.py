@@ -1,0 +1,87 @@
+"""Two tiny global-wrapper forms, both already verified in the matched queue:
+
+1) lea rcx, [rip+global]; jmp target       -> void sub_VA() { sub_TARGET(g_GLOBAL); }
+   (the autogen form used by e.g. 0x1415DADC0)
+
+2) lea rax, [rip+target]; mov [rip+global], rax; ret
+   -> function-pointer dynamic initializer (the ??__E form used by e.g. 0x1415B5E60)
+
+  python contrib/families/global_wrappers.py scan
+  python contrib/families/global_wrappers.py gen VA
+"""
+import re, sys
+import capstone
+from familylib import image, functions, taken, short, full, BASE
+
+md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+
+def rip_target(i):
+    m = re.search(r'rip ([+-]) (0x[0-9a-f]+)', i.op_str)
+    d = int(m.group(2), 16)
+    return i.address + i.size + (d if m.group(1) == '+' else -d)
+
+
+def parse(img, va, ln):
+    ins = list(md.disasm(img.read(va - BASE, ln), va))
+    if len(ins) == 2 and ln == 12:
+        a, b = ins
+        if a.mnemonic == 'lea' and a.op_str.startswith('rcx, [rip') and b.mnemonic == 'jmp':
+            g = rip_target(a)
+            f = int(b.op_str, 16)
+            return ('call', f, g)
+    if len(ins) ==3 and ln == 15:
+        a, b, c = ins
+        if (a.mnemonic == 'lea' and a.op_str.startswith('rax, [rip') and
+                b.mnemonic == 'mov' and b.op_str.startswith('qword ptr [rip') and
+                c.mnemonic == 'ret'):
+            return ('init', rip_target(a), rip_target(b))
+    return None
+
+
+def gen(va, form, x, y):
+    V = full(va)
+    if form == 'call':
+        F, G = full(x), full(y)
+        return '\n'.join([
+            '// Written by port/autogen.py from the disassembly.',
+            '',
+            'void sub_%s(void* pObject);   // 0x%s' % (F, F),
+            'extern char g_%s[];   // 0x%s' % (G, G),
+            '',
+            '// 0x%s' % V,
+            'void sub_%s()' % V,
+            '{',
+            '    sub_%s(g_%s);' % (F, G),
+            '}'])
+    F, G = full(x), full(y)
+    return '\n'.join([
+        'void sub_%s();   // 0x%s' % (F, F),
+        '',
+        'typedef void (*sub_%s_Fn)();' % V,
+        'extern sub_%s_Fn g_%s;   // 0x%s' % (V, G, G),
+        '',
+        '// A dynamic initializer (the compiler\'s ??__E symbol): a function-pointer global set to a function\'s address.',
+        '// 0x%s' % V,
+        'void sub_%s()' % V,
+        '{',
+        '    g_%s = sub_%s;' % (G, F),
+        '}'])
+
+
+if __name__ == '__main__':
+    img = image()
+    if sys.argv[1:2] == ['scan']:
+        busy = taken()
+        for va, ln, *_ in functions():
+            v = int(va, 16)
+            if short(v) not in busy and parse(img, v, ln):
+                print('0x%X' % v)
+    elif sys.argv[1:2] == ['gen']:
+        v = int(sys.argv[2], 16)
+        ln = next(f[1] for f in functions() if int(f[0], 16) == v)
+        r = parse(img, v, ln)
+        if not r:
+            sys.exit('0x%X is not a global wrapper of the handled shape' % v)
+        print(gen(v, *r))
+    else:
+        sys.exit(__doc__)
