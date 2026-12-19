@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014046ED70",
+ "target": "SKILLS_SrvSt32_Conversion_Bash_Stun_Concentrate_BearSmite",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetTargetUnit, Target"
+ ],
+ "functions_verified": [
+  "0x000000014046ED70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xc9",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xef",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d05f9a103240e0dc10124dcc5fded65a8744724250d8e97dbea41793c9eca8a7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 21:25:43",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
