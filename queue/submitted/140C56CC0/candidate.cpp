@@ -1,5 +1,6 @@
 // Ported by tools/clone_port.py from the verified 0x0000000140C440B0 (sub_0000000140C440B0): the same code once relocations are masked.
 void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 struct Payload_1413832F0
 {
