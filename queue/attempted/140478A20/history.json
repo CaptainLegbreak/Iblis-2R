@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:28:55",
+  "released": "2026-12-18 20:30:25",
+  "reason": "Native currentHP getter precedes pureRatio; real explicitHPsnapshot fixes evaluation phase,707norm/native704. Remaining self-targetCMOV and HP/target register allocation, not isolated3B;2groundedprobes/fullAPIs retained.",
+  "compiles": 2,
+  "distance": 1017,
+  "last_problem": "SKILLS_SrvDo096_ZakarumHeal_Bestow: ours is 721 bytes, the original is 704",
+  "best": true
+ }
+]
