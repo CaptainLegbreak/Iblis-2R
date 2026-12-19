@@ -19,5 +19,15 @@
   "distance": 14,
   "last_problem": "data ??_C@_0P@BMLBPJFI@Working?5in?3?5?$CFs@: 14 byte(s) differ, first at +0x0: ours 57 6f 72 6b 69 6e 67 20 / original fc 2f a5 6d f7 7f 00 00",
   "best": true
+ },
+ {
+  "chat": "2r-fc41",
+  "contributor": "freebuff-cloud",
+  "claimed": "2026-12-19 13:07:38",
+  "released": "2026-12-19 21:08:14",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

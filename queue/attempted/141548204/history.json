@@ -29,5 +29,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\141548204\\candidate.cpp(4): error C2801: 'operator =' must be a non-static member"
+ },
+ {
+  "chat": "2r-fc41",
+  "contributor": "freebuff-cloud",
+  "claimed": "2026-12-19 13:07:38",
+  "released": "2026-12-19 21:08:14",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

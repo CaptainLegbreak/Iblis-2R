@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "sub_000000014158A538+0x5: abort is marked 0x14157aa18 but the original uses 0x14158a2c4"
+ },
+ {
+  "chat": "2r-fc41",
+  "contributor": "freebuff-cloud",
+  "claimed": "2026-12-19 13:07:38",
+  "released": "2026-12-19 21:08:14",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
