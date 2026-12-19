@@ -1,4 +1,5 @@
-// 0x00000001412A3D10: allocates and default-constructs a small generated message (0x28 bytes).
+// Ported by tools/clone_port.py from the verified 0x0000000141280C10 (sub_0000000141280C10): the same code once relocations are masked.
+// 0x0000000141280C10: allocates and default-constructs a small generated message (0x28 bytes).
 
 extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
@@ -32,9 +33,11 @@ inline IAllocator* GetAllocator()
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 extern void* g_00000001417F0CD0[];   // 0x00000001417F0CD0
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 void sub_0000000140713320();   // 0x0000000140713320
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
-struct Message_1412A3D10
+struct Message_141280C10
 {
     void** pVtbl;                           // 0x00
     void* pMetadata;                        // 0x08
@@ -43,7 +46,7 @@ struct Message_1412A3D10
     void* pOneof;                           // 0x18
     int nOneofCase;                         // 0x20
 
-    Message_1412A3D10() : pVtbl(g_00000001417F0CD0), pMetadata(0)
+    Message_141280C10() : pVtbl(g_00000001417F0CD0), pMetadata(0)
     {
         sub_0000000140713320();
         nCachedSize = 0;
@@ -53,7 +56,7 @@ struct Message_1412A3D10
 };
 
 // 0x00000001412A3D10
-Message_1412A3D10* sub_00000001412A3D10()
+Message_141280C10* sub_00000001412A3D10()
 {
-    return new (GetAllocator()->Alloc(0x28, 0x10)) Message_1412A3D10();
+    return new (GetAllocator()->Alloc(0x28, 0x10)) Message_141280C10();
 }
