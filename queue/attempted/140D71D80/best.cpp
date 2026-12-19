@@ -1,50 +1,40 @@
-// Writes the message's optional sub-message field 1, then any unknown fields it carries.
-struct IMessage;
-
-struct Node_140D71D80
+// Ported by tools/clone_port.py from the verified 0x00000001411A2150 (sub_00000001411A2150): the same code once relocations are masked.
+// Writes the message's one sub-message field when it is set, then any unknown fields it carries.
+struct Sub_1411A2150;
+struct Node_1411A2150
 {
     void* p0;
     void* p8;
 };
 
-struct Metadata_140D71D80
+struct Metadata_1411A2150
 {
-    Node_140D71D80* pNode;
-    bool HasFields() const
-    {
-        return pNode && pNode->p8;
-    }
-
-    unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
+    Node_1411A2150* pNode;
+    unsigned char* Get(unsigned char* pTarget);   // 0x0000000140A6CCA0
 };
 
-unsigned char* sub_000000014075AB50(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x000000014075AB50
-
-struct Message_140D71D80;
-extern Message_140D71D80* g_0000000141DEB8C8;   // 0x0000000141DEB8C8
-// iblis: differs this is the message's default instance; the field reads need its type
-
-struct Message_140D71D80
+struct Message_1411A2150
 {
-    void* pVtbl;                        // 0x00
-    Metadata_140D71D80 tMetadata;      // 0x08
-    unsigned int nHasBits;              // 0x10
-    IMessage* pSub;                     // 0x18
-
-    IMessage* sub() const
-    {
-        return pSub ? pSub : g_0000000141DEB8C8->pSub;
-    }
-
-    unsigned char* Serialize(unsigned char* pTarget);
+    void* pVtbl;
+    Metadata_1411A2150 tMetadata;   // 0x08
+    unsigned char nHasBits;   // 0x10
+    Sub_1411A2150* pSub;                // 0x18
 };
+
+extern Message_1411A2150* g_0000000141DEB8C8;   // 0x0000000141DEB8C8
+
+unsigned char* sub_000000014075AB50(int nField, Sub_1411A2150* pMessage, unsigned char* pTarget);   // 0x000000014075AB50
 
 // 0x0000000140D71D80
-unsigned char* Message_140D71D80::Serialize(unsigned char* pTarget)
+unsigned char* sub_0000000140D71D80(Message_1411A2150* pThis, unsigned char* pTarget)
 {
-    if (nHasBits & 1)
-        pTarget = sub_000000014075AB50(1, sub(), pTarget);
-    if (tMetadata.HasFields())
-        pTarget = tMetadata.Get(pTarget);
-    return pTarget;
+    unsigned char* pOut = pTarget;
+    if (pThis->nHasBits & 1)
+    {
+        Sub_1411A2150* pMessage = pThis->pSub ? pThis->pSub : g_0000000141DEB8C8->pSub;
+        pOut = sub_000000014075AB50(1, pMessage, pOut);
+    }
+    if (pThis->tMetadata.pNode && pThis->tMetadata.pNode->p8)
+        pOut = pThis->tMetadata.Get(pOut);
+    return pOut;
 }
