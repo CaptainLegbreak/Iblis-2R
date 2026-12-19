@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 18:18:16",
+  "released": "2026-12-18 18:23:13",
+  "reason": "Actualfullsource669normalized/native670, raw683 with2retailassertsetups. IntIsDead source fixes10B. FirstCarrier RCXsetup and CreateMissile argumentphase remain; privatepathhelper307raw/293notyetindependentlyEQUAL.5boundedprobes.",
+  "compiles": 5,
+  "distance": 1013,
+  "last_problem": "sub_00000001403F49C0: ours is 683 bytes, the original is 670",
+  "best": true
+ }
+]
