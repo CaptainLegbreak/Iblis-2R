@@ -666,6 +666,7 @@ struct Base_1412C1F50;
 struct Base_14132FC90;
 struct Base_14136E1E0;
 struct Base_14139D140;
+struct Base_1413AE9B0;
 struct Base_1413BAAE0;
 struct Base_1413BBC60;
 struct Base_1413C3D60;
@@ -9789,6 +9790,7 @@ struct String_00000001413CB220;
 struct String_00000001413D3410;
 struct String_00000001413DAFE0;
 struct String_00000001415218F0;
+struct String_00000001415304F0;
 struct String_0000000141530D30;
 struct String_140035890;
 struct String_14005CEC0;
@@ -16384,6 +16386,11 @@ struct Base_14136E1E0
 struct Base_14139D140
 {
     void** pVtbl;                                    // +0x00  0x000000014139D140
+};
+
+struct Base_1413AE9B0
+{
+    const void* pVtbl;                               // +0x00  0x00000001413AE9B0
 };
 
 struct Base_1413BAAE0
@@ -78224,6 +78231,13 @@ struct String_00000001413DAFE0
 {
     char _unk0x00[0x8];
     unsigned long long nSize;                        // +0x08  0x00000001413DAFE0
+};
+
+struct String_00000001415304F0
+{
+    char aBuffer[16];                                // +0x00  0x00000001415304F0
+    unsigned long long nSize;                        // +0x10  0x00000001415304F0
+    unsigned long long nCapacity;                    // +0x18  0x00000001415304F0
 };
 
 struct String_14005CEC0

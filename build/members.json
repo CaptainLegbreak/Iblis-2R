@@ -6653,6 +6653,14 @@
 "0x000000014139D140"
 ]
 },
+"Base_1413AE9B0": {
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x00000001413AE9B0"
+]
+},
 "Base_1413BAAE0": {
 "pVtbl": [
 0,
@@ -137585,6 +137593,26 @@
 8,
 "unsigned long long nSize;",
 "0x00000001413DAFE0"
+]
+},
+"String_00000001415304F0": {
+"aBuffer": [
+0,
+16,
+"char aBuffer[16];",
+"0x00000001415304F0"
+],
+"nCapacity": [
+24,
+8,
+"unsigned long long nCapacity;",
+"0x00000001415304F0"
+],
+"nSize": [
+16,
+8,
+"unsigned long long nSize;",
+"0x00000001415304F0"
 ]
 },
 "String_140035890": {
