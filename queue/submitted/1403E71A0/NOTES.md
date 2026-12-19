@@ -1,0 +1,1 @@
+Positive ordinary source primaryObjMode2095/2115 +exact submitted3E7510 tableD7B0 andall3duplicatepairs/NULL0. Full source/dependency/BRIEF audit beforeclaim. Opaque knownordinary TrapId/SpawnTrap/Alloc/Room, no callee body/clobber guesses. Exact official pinned image stocktools.
