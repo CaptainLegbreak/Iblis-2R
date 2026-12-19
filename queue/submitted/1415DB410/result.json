@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415DB410",
+ "target": "sub_00000001415DB410",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_00000001415DB410::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001415DB410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7a06d44e4f5f2c17e0558485a3de8a6a69a3788a7ad201d4104040408d313090",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 00:40:24",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb13",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:14:31",
+   "released": "2026-12-13 23:18:26",
+   "reason": "Close but block layout differs; see NOTES.md",
+   "compiles": 6,
+   "distance": 1005,
+   "last_problem": "sub_00000001415DB410: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ]
+}
