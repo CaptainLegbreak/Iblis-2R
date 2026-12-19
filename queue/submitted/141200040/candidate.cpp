@@ -1,3 +1,4 @@
+// Ported by tools/clone_port.py from the verified 0x0000000141251750 (Message_141251750::Clear): the same code once relocations are masked.
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
@@ -27,8 +28,8 @@ struct UnknownField
 
 struct UnknownFields
 {
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
+    UnknownField* pData;                     // 0x00
+    unsigned long long nSize;                // 0x08
 };
 
 struct UnknownFieldSet
@@ -43,39 +44,41 @@ struct UnknownFieldSet
         pFields->nSize = 0;
     }
 
-    void Clear()
+    void sub_0000000141200040()
     {
         if (pFields != 0)
             ClearFallback();
     }
 };
 
-struct Message_140754770;
-struct Message_141203200;
-void sub_0000000140754770(Message_140754770* pMessage);   // 0x0000000140754770
-void sub_0000000141203200(Message_141203200* pMessage);   // 0x0000000141203200
+struct SubA_141251750;
+struct SubB_141251750;
+void Clear(SubA_141251750* pMessage);   // 0x0000000140754770
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
+void sub_0000000141203200(SubB_141251750* pMessage);   // 0x0000000141203200
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
-struct Message_141200040
+struct Message_141251750
 {
     void* pVtable;                           // 0x00
-    UnknownFieldSet tUnknown;            // 0x08
+    UnknownFieldSet tUnknown;                // 0x08
     unsigned int nHasBits;                   // 0x10
     int nCachedSize;                         // 0x14
-    Message_140754770* pA;                      // 0x18
-    Message_141203200* pB;                      // 0x20
+    SubA_141251750* pA;                      // 0x18
+    SubB_141251750* pB;                      // 0x20
 
-    void Clear();
+    void sub_0000000141200040();
 };
 
 // 0x0000000141200040
-void Message_141200040::Clear()
+void Message_141251750::sub_0000000141200040()
 {
     if (nHasBits & 3)
     {
         if ((nHasBits & 1) != 0)
         {
             if (pA)
-                sub_0000000140754770(pA);
+                Clear(pA);
         }
         const bool bHasB = ((nHasBits >> 1) & 1) != 0;
         if (bHasB)
@@ -85,5 +88,5 @@ void Message_141200040::Clear()
         }
     }
     memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+    tUnknown.sub_0000000141200040();
 }
