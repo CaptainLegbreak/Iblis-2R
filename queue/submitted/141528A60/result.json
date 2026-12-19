@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141528A60",
+ "target": "Message_0000000141528A60::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ProtoString_Typed::Append, Message_0000000141528A60::has_38, Message_0000000141528A60::has_3c, Message_0000000141528A60::has_40, Message_0000000141528A60::has_44, Message_0000000141528A60::set_38, Message_0000000141528A60::set_3c, Message_0000000141528A60::set_40, Message_0000000141528A60::set_44, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x0000000141528A60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8e140ad718ba360050f99802aa8c8a479c946321cc6fea81e62c6258c1d6f874",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 10:38:16",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fs03",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gy08",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 10:16:18",
+   "released": "2026-12-19 10:18:20",
+   "reason": "cloud family run left it held after compile: DIFF: Message_0000000141528A60::MergeFrom: ours is 415 bytes, the original is 429",
+   "compiles": 2,
+   "distance": 1014,
+   "last_problem": "Message_0000000141528A60::MergeFrom: ours is 415 bytes, the original is 429",
+   "best": true
+  }
+ ]
+}
