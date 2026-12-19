@@ -1,0 +1,5 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-19 16:12:06
+
+# Source-led ClientDo48 GfxUtil.cpp1072
+Full primary callback and validated source table establish identity. Modern target catches up frames previous60>>8+1 through current5C>>8, ignoring frames outside4..12, rather than classic clamping one frame. All actual owner-request nine slots retained. Coordinate pair caches in Skill24/28 and output x/y stack addresses are distinct from origin/cumulative locals. First source701 normalized (initial current/count offset typo corrected before ranking); separate actual origin/output lifetimes679/native682. Real PATH_GetX/Y assertion helper boundaries inert679. Four scratch launches, three valid structural bodies including corrected offset baseline. Last679 differs in18 instruction groups: direction/index/type coordinate register roles, image-relative global addressing and first x/y homestore ordering; NOT isolated3 bytes. No helper parity asserted. Full source retained, no padding/qualifiers/fake inputs.
