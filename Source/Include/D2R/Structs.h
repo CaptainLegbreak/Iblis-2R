@@ -720,6 +720,7 @@ struct Block14028A4F0;
 struct Block16_14091AF90;
 struct Block50_140620250;
 struct BlockA0_140620250;
+struct BlockAllocator_140791D30;
 struct BlockHeader_140BBD210;
 struct BlockPool_140A3AA20;
 struct Block_0000000140359220_28;
@@ -735,6 +736,8 @@ struct Block_1405ADE80;
 struct Block_140679030;
 struct Block_14068A980;
 struct Block_1407752B0;
+struct Block_140791D30;
+struct Block_140797F00;
 struct Block_14093C0B0;
 struct Block_140959A30;
 struct Block_140A1F350;
@@ -1743,6 +1746,7 @@ struct Children_0000000140CDDEA0;
 struct Children_0000000140D09AC0;
 struct Choice;
 struct ChunkStore_1407CF900;
+struct Chunk_140791870;
 struct ClassRecord_0000000140130B20;
 struct Class_1409D70E0;
 struct ClearedRecord;
@@ -2629,6 +2633,8 @@ struct Descriptor_140FE0F70;
 struct Descriptor_140FE0FE0;
 struct Descriptor_140FE1050;
 struct Device;
+struct DeviceDesc_140A2A930;
+struct DeviceSizes_140A2A930;
 struct DeviceVtbl;
 struct DeviceVtbl_140A2F1D0;
 struct DeviceVtbl_140A33640;
@@ -6159,6 +6165,7 @@ struct Object_140754700;
 struct Object_140755350;
 struct Object_1407575A0;
 struct Object_1407752B0;
+struct Object_140797F00;
 struct Object_1407B8470;
 struct Object_1407BAE50;
 struct Object_1407BBEB0;
@@ -7938,6 +7945,7 @@ struct RecordArray_140538160;
 struct RecordOwner;
 struct Record_00000001402A44B0;
 struct Record_00000001404D9CA0;
+struct Record_00000001406DA460;
 struct Record_0000000140D266F0;
 struct Record_0000000140D326D0;
 struct Record_0000000140FC2980;
@@ -8644,6 +8652,7 @@ struct Size_0000000140689080;
 struct Size_1402202F0;
 struct Size_140655C60;
 struct Size_14095B9F0;
+struct Sizes_140A2A930;
 struct Skill;
 struct SkillList;
 struct SkillList_1400BD550;
@@ -8836,6 +8845,7 @@ struct Source_14099E1F0;
 struct Source_14099EBA0;
 struct Source_1409BADD0;
 struct Source_140A0D710;
+struct Source_140A2A930;
 struct Source_140A2C390;
 struct Source_140A2C640;
 struct Source_140A2DF40;
@@ -16689,6 +16699,14 @@ struct BlockA0_140620250
     char _unk0x00[0xA0];                           // size only, from 0x0000000140620250
 };
 
+struct BlockAllocator_140791D30
+{
+    Chunk_140791870* pChunks;                        // +0x00  0x0000000140791870
+    int nChunkCount;                                 // +0x08  0x0000000140791870
+    int nChunkSpace;                                 // +0x0C  0x0000000140791870
+    Block_140791D30* apFreeLists[1];                 // +0x10  0x0000000140791870
+};
+
 struct BlockHeader_140BBD210
 {
     BlockHeader_140BBD210* pPrevPhys;                // +0x00  0x0000000140BBD430
@@ -16785,6 +16803,16 @@ struct Block_14068A980
 struct Block_1407752B0
 {
     char _unk0x00[0x20];                           // size only, from 0x00000001407752B0
+};
+
+struct Block_140791D30
+{
+    Block_140791D30* pNext;                          // +0x00  0x0000000140791870
+};
+
+struct Block_140797F00
+{
+    void* pData;                                     // +0x00  0x0000000140797F00
 };
 
 struct Block_14093C0B0
@@ -24682,6 +24710,13 @@ struct Choice
     OptionalSelection* selection;                    // +0x5A0  0x000000014067E930
 };
 
+struct Chunk_140791870
+{
+    Block_140791D30* pBlocks;                        // +0x00  0x0000000140791870
+    int nBlockSize;                                  // +0x08  0x0000000140791870
+    int nBlockCount;                                 // +0x0C  0x0000000140791870
+};
+
 struct ClassRecord_0000000140130B20
 {
     char _unk0x00[0x32];
@@ -31629,6 +31664,22 @@ struct Device
     char _unk0x50818C[0x4];
     volatile long long nHandle;                      // +0x508190  0x0000000140C2F990
     volatile long nPending;                          // +0x508198  0x0000000140C2F990
+};
+
+struct DeviceDesc_140A2A930
+{
+    int nZero00;                                     // +0x00  0x0000000140A2A930
+    unsigned int nFlags;                             // +0x04  0x0000000140A2A930
+    int nCount;                                      // +0x08  0x0000000140A2A930
+    int nKind;                                       // +0x0C  0x0000000140A2A930
+    unsigned long long nZero10;                      // +0x10  0x0000000140A2A930
+};
+
+struct DeviceSizes_140A2A930
+{
+    unsigned long long nFirst;                       // +0x00  0x0000000140A2A930
+    unsigned long long nSecond;                      // +0x08  0x0000000140A2A930
+    unsigned long long nThird;                       // +0x10  0x0000000140A2A930
 };
 
 struct DeviceVtbl
@@ -53969,6 +54020,13 @@ struct Object_1407752B0
     short n88;                                       // +0x88  0x00000001407752B0
 };
 
+struct Object_140797F00
+{
+    void* pBuffer;                                   // +0x00  0x0000000140797F00
+    char _unk0x08[0xC70];
+    Block_140797F00* pBlock;                         // +0xC78  0x0000000140797F00
+};
+
 struct Object_1407B8470
 {
     char _unk0x00[0x10];
@@ -66859,6 +66917,13 @@ struct Record_00000001404D9CA0
     unsigned int nFlags;                             // +0x18  0x00000001404D9CA0
 };
 
+struct Record_00000001406DA460
+{
+    char _unk0x00[0x4];
+    short nChild0;                                   // +0x04  0x00000001406DA460
+    short nChild1;                                   // +0x06  0x00000001406DA460
+};
+
 struct Record_0000000140D266F0
 {
     char _unk0x00[0xFC];
@@ -71216,6 +71281,13 @@ struct Size_14095B9F0
     int nHeight;                                     // +0x04  0x000000014095B9F0
 };
 
+struct Sizes_140A2A930
+{
+    int nFirst;                                      // +0x00  0x0000000140A2A930
+    int nSecond;                                     // +0x04  0x0000000140A2A930
+    int nThird;                                      // +0x08  0x0000000140A2A930
+};
+
 struct Skill
 {
     short id;                                        // +0x00  0x000000014027FCF0
@@ -72139,6 +72211,14 @@ struct Source_140A0D710
     short nSecond;                                   // +0x1D0  0x0000000140A0D710
     char _unk0x1D2[0x146];
     int nLevel;                                      // +0x318  0x0000000140A0D710
+};
+
+struct Source_140A2A930
+{
+    unsigned int nFlags;                             // +0x00  0x0000000140A2A930
+    unsigned char nKind;                             // +0x04  0x0000000140A2A930
+    char _unk0x05[0xF];
+    int nCount;                                      // +0x14  0x0000000140A2A930
 };
 
 struct Source_140A2C390
