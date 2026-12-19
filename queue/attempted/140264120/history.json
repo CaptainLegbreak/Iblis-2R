@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 2377,
   "last_problem": "DATATBLS_LoadGambleTxt: ours is 3 bytes, the original is 1380"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 03:50:06",
+  "released": "2026-12-19 03:58:41",
+  "reason": "Full modern source5probes; best raw1382 is1368normalized vs1380, NOT2diff. FrameF8vsD8 callback/result lifetime gate; actual CompareGamble264100 independently17B EQUAL throughout. Detailed source/snapshots retained.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "DATATBLS_LoadGambleTxt: ours is 1427 bytes, the original is 1380",
+  "best": true
  }
 ]
