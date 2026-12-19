@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 22:21:08",
+  "released": "2026-12-18 22:24:56",
+  "reason": "Full source faithful221B/24phase bytes after4 source probes; context boundary worse; preserved ordinary opaque spawn API.",
+  "compiles": 5,
+  "distance": 24,
+  "last_problem": "OBJECTS_InitFunction43_DarkWanderer: 24 byte(s) differ, first at +0x6f: ours c7 44 24 3c 01 00 00 00 / original 89 74 24 58 48 c7 44 24",
+  "best": true
+ }
+]
