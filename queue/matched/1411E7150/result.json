@@ -40,5 +40,17 @@
   }
  ],
  "verifier": "legbreak",
- "verified": "2026-12-19 10:37:17"
+ "verified": "2026-12-19 10:37:17",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:37:52Z",
+   "verifier": "claude",
+   "what": [
+    "real class: compiler-made deleting destructor (thunk vdtor)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }
