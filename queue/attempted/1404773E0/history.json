@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 21:31:09",
+  "released": "2026-12-18 21:32:59",
+  "reason": "Wholeprimary+modern source/GetSummon exactStart62 boundary;601normalized/native581 after genuineprimary noassert negative-id return.3probes; fullSpawn7args preservesknown fourthlevelsetup, broaderRAphase; noEQUAL.",
+  "compiles": 3,
+  "distance": 1041,
+  "last_problem": "SKILLS_SrvSt49_Nest_EvilHutSpawner: ours is 622 bytes, the original is 581",
+  "best": true
+ }
+]
