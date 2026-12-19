@@ -1,4 +1,5 @@
-void sub_000000014085BA30(); // 0x000000014085BA30
+struct Instance_1415BB0D0;
+Instance_1415BB0D0* sub_000000014085BA30();   // 0x000000014085BA30
 // non-original: the multiplier is a marked external constant because the brief exposes its MUL operand address.
 extern const float g_0000000141822520; // 0x0000000141822520
 // 0x0000000140648BE0

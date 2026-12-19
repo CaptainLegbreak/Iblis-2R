@@ -21,5 +21,17 @@
  "attempts": 1,
  "history": [],
  "verifier": "legbreak",
- "verified": "2026-12-19 09:52:16"
+ "verified": "2026-12-19 09:52:16",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:14:39Z",
+   "verifier": "claude",
+   "what": [
+    "protos"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

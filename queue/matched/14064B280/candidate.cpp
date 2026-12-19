@@ -1,7 +1,5 @@
-extern "C" char _InterlockedExchange8(char volatile* pTarget, char nValue);
-#pragma intrinsic(_InterlockedExchange8)
-extern "C" long _InterlockedExchangeAdd(long volatile* Addend, long Value);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);

@@ -1,7 +1,5 @@
-extern "C" long _InterlockedExchangeAdd(long volatile* pValue, long nAdd);
-extern "C" long _InterlockedCompareExchange(long volatile* pValue, long nExchange, long nComparand);
-#pragma intrinsic(_InterlockedExchangeAdd)
-#pragma intrinsic(_InterlockedCompareExchange)
+
+#include <intrin.h>
 
 struct RefCount_140613B80
 {

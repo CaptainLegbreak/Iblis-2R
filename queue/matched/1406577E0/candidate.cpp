@@ -1,5 +1,5 @@
-extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
-#pragma intrinsic(memcpy)
+
+#include <cstring>
 
 class IAllocator_1406577E0
 {

@@ -18,8 +18,10 @@ struct Result_140648F20
 	void* p0;   // 0x00
 };
 
-void sub_000000014085BA30();   // 0x000000014085BA30
-void* sub_0000000140872F80();   // 0x0000000140872F80
+struct Instance_1415BB0D0;
+Instance_1415BB0D0* sub_000000014085BA30();   // 0x000000014085BA30
+struct Camera_1405F9FB0;
+Camera_1405F9FB0* sub_0000000140872F80();   // 0x0000000140872F80
 void sub_00000001408D8F60(void* pThis, const Vector_140648F20* pVector, Result_140648F20* pResult);   // 0x00000001408D8F60
 
 static inline Vector_140648F20 ToVector_140648F20(__m128 tValue)
