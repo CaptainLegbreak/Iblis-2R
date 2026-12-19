@@ -93,6 +93,7 @@ def forms(p):
             f.append('b')
         if sum(1 for o, w in p['stores'] if w == 4) > 1:
             f.append('e')
+        f += ['f', 'g']
         return f
     if all(w == 8 for o, w in p['stores']):
         return ['c', 'd']
@@ -115,9 +116,14 @@ def gen(va, p, form):
     V, S = full(va), short(va)
     T = full(p['vtbl'])
     last = max(p['stores'], key=lambda s: s[0])
+    first_store = min(p['stores'])
     members, body = {}, []
     for o, w in p['stores']:
-        if form == 'c' and (o, w) == last:
+        if form == 'g' and (o, w) == first_store and w > 1:
+            names = ['n%02X' % (o + k) for k in range(w)]
+            members[o] = (w, '    unsigned char %s;   // 0x%02X' % (', '.join(names), o))
+            body += ['        %s = 0;' % n for n in names]
+        elif form == 'c' and (o, w) == last:
             members[o] = (w, '    unsigned char n%02X[8];   // 0x%02X' % (o, o))
             body += ['        for (int i = 0; i < 8; ++i)', '            n%02X[i] = 0;' % o]
         elif form == 'd' and (o, w) == last:
