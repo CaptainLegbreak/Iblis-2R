@@ -5,6 +5,7 @@ void* sub_0000000140A69D80();   // 0x0000000140A69D80
 struct Owned_140718EE0;
 void* sub_0000000140A6A0B0(void* pManager, void* pKey, Owned_140718EE0* pValue);   // 0x0000000140A6A0B0
 extern void* g_0000000141DEB868;   // 0x0000000141DEB868
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 extern void* g_0000000141F64C58;   // 0x0000000141F64C58
 
 // 0x0000000140D665C0
