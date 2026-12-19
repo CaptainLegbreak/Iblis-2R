@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408CA220",
+ "target": "sub_00000001408CA220",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Name_1408CA220::Name_1408CA220, Info_1408CA220::Info_1408CA220"
+ ],
+ "functions_verified": [
+  "0x00000001408CA220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e0c679f1baca731e1b1d7b7e9f11f00dbd2f13f24824cc6a82604778fd6d747d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 07:30:38",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb61",
+ "attempts": 1,
+ "history": []
+}
