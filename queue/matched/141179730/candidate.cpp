@@ -1,49 +1,26 @@
-// Re-addressed by port/twin.py from a hand-written source; the bytes decide.
+// A compiler-made scalar deleting destructor: the class over its polymorphic base, with a member whose
+// destructor is out of line; the compiler makes both vtables and deleting destructors, which the judge
+// compares with the image (tools/vdtor_port.py).
+#include "D2R/Allocator.h"
 
-struct IAllocator
+struct Member_140A7CCF0
 {
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    ~Member_140A7CCF0();   // 0x0000000140A7CCF0
 };
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
 
-// The inlined global allocator getter: installs the default allocator on first use.
-inline IAllocator* GetAllocator()
+struct Base_14176C5F0
 {
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
-}
-struct Object
-{
-    const void* pVtbl;
-    char aMembers[0x40];
+    virtual ~Base_14176C5F0() {}
 };
-extern const char g_00000001417CBAB8[];   // 0x00000001417CBAB8
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
-// Scalar deleting destructor (compiler-made in the original): destroys the members, then frees the object when bit 0
-// of the flags is set.
-// 0x0000000141179730
-Object* sub_0000000141179730(Object* pObject, unsigned int nFlags)
+struct Object_141179730 : Base_14176C5F0
 {
-    pObject->pVtbl = g_00000001417CBAB8;
-    sub_0000000140A7CCF0(&pObject->aMembers[0x0]);
-    pObject->pVtbl = g_000000014176C5F0;
-    if (nFlags & 1)
-        GetAllocator()->Free(pObject);
-    return pObject;
-}
+    Member_140A7CCF0 tMember;   // 0x8
+    Object_141179730();
+    ~Object_141179730() override {}
+};
+
+// the constructor makes the compiler emit the vtables and deleting destructors (a helper: not compared)
+Object_141179730::Object_141179730() {}
+
+// 0x0000000141179730 thunk vdtor:Object_141179730

@@ -1,24 +1,26 @@
+// A compiler-made scalar deleting destructor: the class over its polymorphic base, with a member whose
+// destructor is out of line; the compiler makes both vtables and deleting destructors, which the judge
+// compares with the image (tools/vdtor_port.py).
 #include "D2R/Allocator.h"
-// Re-addressed by port/twin.py from a hand-written source; the bytes decide.
 
-struct Object
+struct Member_140A7CCF0
 {
-    const void* pVtbl;
-    char aMembers[0x40];
+    ~Member_140A7CCF0();   // 0x0000000140A7CCF0
 };
-extern const char g_0000000141750D68[];   // 0x0000000141750D68
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
-// Scalar deleting destructor (compiler-made in the original): destroys the members, then frees the object when bit 0
-// of the flags is set.
-// 0x0000000140752330
-Object* sub_0000000140752330(Object* pObject, unsigned int nFlags)
+struct Base_14176C5F0
 {
-    pObject->pVtbl = g_0000000141750D68;
-    sub_0000000140A7CCF0(&pObject->aMembers[0x0]);
-    pObject->pVtbl = g_000000014176C5F0;
-    if (nFlags & 1)
-        GetAllocator()->Free(pObject);
-    return pObject;
-}
+    virtual ~Base_14176C5F0() {}
+};
+
+struct Object_140752330 : Base_14176C5F0
+{
+    Member_140A7CCF0 tMember;   // 0x8
+    Object_140752330();
+    ~Object_140752330() override {}
+};
+
+// the constructor makes the compiler emit the vtables and deleting destructors (a helper: not compared)
+Object_140752330::Object_140752330() {}
+
+// 0x0000000140752330 thunk vdtor:Object_140752330
