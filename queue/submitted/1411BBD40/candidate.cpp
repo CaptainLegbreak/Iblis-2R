@@ -1,3 +1,4 @@
+// Ported by tools/clone_port.py from the verified 0x000000014120EAA0 (Message_14120EAA0::Clear): the same code once relocations are masked.
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
@@ -43,7 +44,7 @@ struct UnknownFieldSet
         pFields->nSize = 0;
     }
 
-    void Clear()
+    void sub_00000001411BBD40()
     {
         if (pFields != 0)
             ClearFallback();
@@ -52,9 +53,10 @@ struct UnknownFieldSet
 
 struct Message_140752410;
 
-void sub_0000000140752410(Message_140752410* pMessage);   // 0x0000000140752410
+void Clear(Message_140752410* pMessage);   // 0x0000000140752410
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
-struct Message_1411BBD40
+struct Message_14120EAA0
 {
     void* pVtbl;
     UnknownFieldSet tUnknown;
@@ -63,18 +65,18 @@ struct Message_1411BBD40
     Message_140752410* pChild;
     bool bValue20;
 
-    void Clear();
+    void sub_00000001411BBD40();
 };
 
 // 0x00000001411BBD40
-void Message_1411BBD40::Clear()
+void Message_14120EAA0::sub_00000001411BBD40()
 {
     if (nHasBits & 3)
     {
         if ((nHasBits & 1) && pChild)
-            sub_0000000140752410(pChild);
+            Clear(pChild);
         bValue20 = false;
     }
     memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+    tUnknown.sub_00000001411BBD40();
 }
