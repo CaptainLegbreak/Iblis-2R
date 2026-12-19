@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 21:06:48",
+  "released": "2026-12-18 21:08:17",
+  "reason": "Full primary source; best799 normalized/native799,171 operand/scheduling bytes from+A2 target-type ECX/EDX and coordinate/loop registers. Actual forced inline CLIENTS bodies restore size; direct-pointer target model worse. No EQUAL.",
+  "compiles": 3,
+  "distance": 1021,
+  "last_problem": "SKILLS_SrvDo093_GargoyleTrap: ours is 844 bytes, the original is 799",
+  "best": true
+ }
+]
