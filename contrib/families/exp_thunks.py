@@ -1,81 +1,89 @@
-"""Cloud experiment: pointer-to-member adjustor thunk source shapes."""
+"""Cloud experiment: vtable-emission variants for adjustor thunks with undefined override."""
 import os, sys
 sys.path.insert(0, os.path.join(os.getcwd(), 'tools'))
 from common import compile_unit, Obj, undecorate_base
+import capstone
+
+md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 
 VARIANTS = {
-    'pmf_defined': '''struct AdjA
-{
-    virtual void SlotA();
-};
-struct AdjB
-{
-    virtual void SlotB();
-};
-struct AdjD : AdjA, AdjB
-{
-    void SlotB() override;
-};
-void AdjD::SlotB() {}
-void (AdjD::*volatile gpD)(void) = &AdjD::SlotB;
-''',
-    'pmf_undefined': '''struct AdjA2
-{
-    virtual void SlotA();
-};
-struct AdjB2
-{
-    virtual void SlotB();
-};
-struct AdjD2 : AdjA2, AdjB2
-{
-    void SlotB() override;
-};
-void (AdjD2::*volatile gpD2)(void) = &AdjD2::SlotB;
-''',
-    'pmf_pad16': '''struct AdjA3
-{
-    virtual void SlotA();
-    void* pPad;
-};
-struct AdjB3
-{
-    virtual void SlotB();
-};
-struct AdjD3 : AdjA3, AdjB3
-{
-    void SlotB() override;
-};
-void (AdjD3::*volatile gpD3)(void) = &AdjD3::SlotB;
-''',
-    'pmf_undef_pad': '''struct AdjA4
-{
-    virtual void SlotA();
-    char aPad[16];
-};
-struct AdjB4
-{
-    virtual void SlotB();
-};
-struct AdjD4 : AdjA4, AdjB4
-{
-    void SlotB() override;
-};
-void (AdjD4::*volatile gpD4)(void) = &AdjD4::SlotB;
-''',
-    'nonvirt_pmf': '''struct A5
-{
-    void F();
-};
-struct B5
+    'ctor_defined': '''struct ColA
 {
     virtual void G();
 };
-struct D5 : A5, B5
+struct ColB
 {
-    void H();
+    virtual void G();
 };
-void (D5::*volatile gpD5)(void) = &D5::H;
+struct ColD : ColA, ColB
+{
+    void G() override;
+    ColD();
+};
+ColD::ColD() {}
+''',
+    'anchor_defined': '''struct ColA2
+{
+    virtual void G();
+};
+struct ColB2
+{
+    virtual void G();
+};
+struct ColD2 : ColA2, ColB2
+{
+    void G() override;
+    virtual void Anchor();
+};
+void ColD2::Anchor() {}
+''',
+    'pad8': '''struct ColA3
+{
+    virtual void G();
+    char pad[8];
+};
+struct ColB3
+{
+    virtual void G();
+};
+struct ColD3 : ColA3, ColB3
+{
+    void G() override;
+    ColD3();
+};
+ColD3::ColD3() {}
+''',
+    'pad24': '''struct ColA4
+{
+    virtual void G();
+    char pad[16];
+};
+struct ColB4
+{
+    virtual void G();
+};
+struct ColD4 : ColA4, ColB4
+{
+    void G() override;
+    ColD4();
+};
+ColD4::ColD4() {}
+''',
+    'pad320': '''struct ColA5
+{
+    virtual void G();
+    char pad[312];
+};
+struct ColB5
+{
+    virtual void G();
+};
+struct ColD5 : ColA5, ColB5
+{
+    void G() override;
+    ColD5();
+};
+ColD5::ColD5() {}
 ''',
 }
 
@@ -90,7 +98,7 @@ def main():
         open(sp, 'w').write(src)
         ok, out = compile_unit(sp, op)
         if not ok:
-            print('COMPILE FAIL:', out[-1200:], flush=True)
+            print('COMPILE FAIL:', out[-600:], flush=True)
             continue
         obj = Obj(op)
         for s in obj.symbols.values():
@@ -101,11 +109,11 @@ def main():
                      if x['sec'] == s['sec'] and x['value'] > s['value'] and x['cls'] in (2, 3, 6)]
             end = min(later) if later else len(sec['data'])
             data = sec['data'][s['value']:end]
-            print('  fn %-56s base=%-24s len=%d bytes %s' % (s['name'], undecorate_base(s['name']), len(data), data.hex(' ')), flush=True)
+            print('  fn %-50s base=%-22s len=%d bytes %s' % (s['name'], undecorate_base(s['name']), len(data), data.hex(' ')), flush=True)
         for sec in obj.sections:
             for off, idx, kind in sec['relocs']:
                 t = obj.symbols.get(idx)
-                if t and ('W7' in t['name'] or 'W8' in t['name'] or 'SlotB' in t['name']):
+                if t and ('W7' in t['name'] or 'WB' in t['name']):
                     print('  reloc %s+%#x %s -> %s' % (sec['name'], off, kind, t['name']), flush=True)
     print('=== DONE ===', flush=True)
 

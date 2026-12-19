@@ -252,6 +252,7 @@ def undecorate_base(name):
 # ---------------------------------------------------------------- markers in a candidate source
 
 MARK_DEF = re.compile(r'^\s*//\s*(0x[0-9A-Fa-f]+)\s*$')
+MARK_THUNK = re.compile(r'^\s*//\s*(0x[0-9A-Fa-f]+)\s+thunk\s+(vcall|adjustor):([A-Za-z_?][\w@$?:]*)\s*$')
 MARK_TRAIL = re.compile(r'//\s*(0x[0-9A-Fa-f]{6,16})\s*$')
 IDENT = re.compile(r'([A-Za-z_~][\w:~<>]*)\s*(?:\(|\[|;|=|$)')
 
@@ -280,7 +281,8 @@ INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"')
 
 def markers(src_path, _seen=None):
     """(definitions, references): name -> address, following #include "..." into Source/Include and the file's folder.
-    A '// 0xVA' line alone marks the next definition; a trailing '// 0xVA' marks a declaration of a callee/global."""
+    A '// 0xVA' line alone marks the next definition; a trailing '// 0xVA' marks a declaration of a callee/global.
+    '// 0xVA thunk vcall:<Class>' or '// 0xVA thunk adjustor:<Class::Method>' marks a compiler-made thunk."""
     _seen = _seen if _seen is not None else set()
     _seen.add(os.path.abspath(src_path))
     lines = open(src_path, errors='replace').read().splitlines()
@@ -297,6 +299,10 @@ def markers(src_path, _seen=None):
                 refs.update(hd)   # a definition in a header is a reference from this file's point of view
                 break
     for i, line in enumerate(lines):
+        m = MARK_THUNK.match(line)
+        if m:
+            defs['thunk:%s:%s' % (m.group(2), m.group(3))] = int(m.group(1), 16)
+            continue
         m = MARK_DEF.match(line)
         if m:
             for nxt in lines[i + 1:i + 6]:
