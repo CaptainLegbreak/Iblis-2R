@@ -47,7 +47,18 @@ def parse(v):
     if not m:
         return None
     ctype, p, flags, inner = m.group(1), m.group(2), m.group(3), m.group(4)
-    lines = [l.strip() for l in inner.splitlines() if l.strip() not in ('', '{', '}')]
+    lines = [l.strip() for l in inner.splitlines() if l.strip() not in ('', '{', '}') and not l.strip().startswith('//')]
+    # an out-of-line destructor, then the free: X's destructor is not inline, so ??_G only calls it
+    d = re.match(r'^(\w+)\(\s*(?:(?:static|reinterpret)_cast<[\w\s*]+>\(\s*)?' + p + r'\s*\)?\s*\)\s*;$',
+                 lines[0] if lines else '')
+    if d and d.group(1) in funcs:
+        tail = ' '.join(lines[1:])
+        calls = set(re.findall(r'(\w+)\s*\(', tail)) - {'if', 'Free', 'reinterpret_cast', 'static_cast', 'GetAllocator'}
+        helpers = {f.group(1) for f in re.finditer(r'inline\s+[\w:]+\s*\*\s*(\w+)\s*\(\s*\)', text)}
+        if not lines[1].startswith('if (' + flags + ' & 1)') or calls - helpers \
+                or not re.search(r'->\s*Free\s*\(\s*(?:\w+_cast<[\w\s*]+>\()?\s*' + p + r'\s*\)?\s*\)', tail):
+            return None
+        return None, funcs[d.group(1)], name_for(ctype, v)
     st = re.match(r'^' + p + r'->\w+\s*=\s*(\w+)\s*;$', lines[0] if lines else '')
     if not st or st.group(1) not in marks:
         return None
@@ -63,11 +74,27 @@ def parse(v):
         return None
     if not re.search(r'->\s*Free\s*\(\s*' + p + r'\s*\)', inner):
         return None
-    name = ctype if re.search(r'_[0-9A-F]{9}$', ctype) else 'Object_%s' % v
-    return vt, base, name
+    return vt, base, name_for(ctype, v)
+
+
+def name_for(ctype, v):
+    return ctype if re.search(r'_[0-9A-F]{9}$', ctype) else 'Object_%s' % v
+
+
+def unit_outofline(v, dtor, name):
+    """A class whose destructor is out of line: its deleting destructor calls it, then frees."""
+    return '\n'.join([
+        '// A compiler-made scalar deleting destructor over an out-of-line destructor: the class, a constructor the',
+        '// compiler emits its vtable from, and the deleting destructor the judge compares (tools/vdtor_port.py).',
+        '#include "D2R/Allocator.h"', '',
+        'struct %s' % name, '{', '    %s();' % name, '    virtual ~%s();   // %s' % (name, va_key(dtor)), '};', '',
+        '// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)',
+        '%s::%s() {}' % (name, name), '', '// %s thunk vdtor:%s' % (va_key(int(v, 16)), name), ''])
 
 
 def unit(v, vt, base, name, slots, explicit):
+    if vt is None:
+        return unit_outofline(v, base, name)
     out = ['// A compiler-made scalar deleting destructor: the class, a constructor the compiler emits its vtable from,',
            '// and its deleting destructor, which the judge compares with the image (tools/vdtor_port.py).',
            '#include "D2R/Allocator.h"', '']
@@ -110,14 +137,14 @@ def main():
             continue
         vt, base, name = p
         try:
-            slots = vtable_slots(img, vt, int(v, 16))
+            slots = vtable_slots(img, vt, int(v, 16)) if vt else [int(v, 16)]
         except ValueError:
             continue
         if slots:
             todo.append((v, vt, base, name, slots))
     if a.list:
         for t in todo:
-            print(t[0], hex(t[1]), hex(t[2]) if t[2] else '-', t[3], 'slot', len(t[4]) - 1)
+            print(t[0], hex(t[1]) if t[1] else 'out-of-line', hex(t[2]) if t[2] else '-', t[3], 'slot', len(t[4]) - 1)
         print(len(todo), 'units')
         return
     if a.only:
@@ -134,7 +161,7 @@ def main():
         os.makedirs(d, exist_ok=True)
         path = os.path.join(d, 'candidate.cpp')
         tried = []
-        for explicit in (True, False):
+        for explicit in ((True,) if vt is None else (True, False)):
             open(path, 'w').write(unit(v, vt, base, name, slots, explicit))
             r = match.run(va_key(int(v, 16)), path, img, log=False)
             tried.append((r['status'], (r.get('problems') or [''])[-1 if r['status'] == 'INCONSISTENT' else 0]))

@@ -179,6 +179,8 @@ def prototype(text, typedefs):
     if not m:
         return None
     ret, name, params = m.group(1), m.group(2), m.group(3)
+    if ret.rstrip().endswith('~'):        # a destructor: the word boundary left its ~ in the return type
+        ret, name = ret.rstrip()[:-1], '~' + name
     args = [x for x in (_param(p, typedefs) for p in _split_params(params)) if x]
     return name, '%s(%s)%s' % (_type(ret, typedefs), ','.join(args), ' const' if m.group(4) else '')
 
@@ -372,7 +374,8 @@ def check(src_path, target_va=None, reg=None, probed=None):
             continue
         want = e['name'] if e else (csv_name if csv_name and not placeholder(csv_name) else None)
         if want and not placeholder(want) and name.split('::')[-1] != want.split('::')[-1] \
-                and '~' not in (x.get('text') or '').split('(')[0]:     # a destructor is named by its class
+                and '~' not in (x.get('text') or '').split('(')[0] and not want.split('::')[-1].startswith('~'):
+            # a destructor is named by its class, whatever another unit called its address
             problems.append('%s: %s is %s in the verified tree; declare it under that name' % (where, va, want))
         if x['member'] or not e or not e.get('proto') or x['differs']:
             continue

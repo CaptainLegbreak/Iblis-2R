@@ -37,8 +37,12 @@ inline IAllocator* GetAllocator()
 }
 
 // Sized delete, which the compiler calls from deleting destructors. The image has no out-of-line copy: LTCG
-// inlined it everywhere, so a unit's copy is never compared.
+// inlined it everywhere, so a unit's copy is never compared. It checks for null like the unsized one
+// (0x1405B4DA0): the check shows where a deleting destructor calls an out-of-line destructor (0x14006BA10), and
+// folds away where an inline destructor has stored through the pointer first.
 void operator delete(void* pMemory, size_t nSize) noexcept
 {
-    GetAllocator()->Free(pMemory);
+    IAllocator* pAllocator = GetAllocator();
+    if (pMemory)
+        pAllocator->Free(pMemory);
 }
