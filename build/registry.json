@@ -267,7 +267,7 @@
 "0x00000001415F6C40": {
 "name": "g_00000001415F6C40",
 "proto": "char[]",
-"source": "declarations in 217 unit(s)",
+"source": "declarations in 218 unit(s)",
 "text": "extern const char g_00000001415F6C40[];"
 },
 "0x00000001415FED30": {
@@ -2061,7 +2061,7 @@
 "0x0000000141725DC0": {
 "name": "g_0000000141725DC0",
 "proto": "void*[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern void* g_0000000141725DC0[];"
 },
 "0x0000000141725DF0": {
@@ -2073,7 +2073,7 @@
 "0x0000000141725E40": {
 "name": "g_0000000141725E40",
 "proto": "void*[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern void* g_0000000141725E40[];"
 },
 "0x0000000141725E70": {
@@ -2097,7 +2097,7 @@
 "0x0000000141725F20": {
 "name": "g_0000000141725F20",
 "proto": "void*[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern void* g_0000000141725F20[];"
 },
 "0x0000000141725F70": {
@@ -2205,7 +2205,7 @@
 "0x00000001417282C8": {
 "name": "g_00000001417282C8",
 "proto": "void*[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern void* g_00000001417282C8[];"
 },
 "0x00000001417282F8": {
@@ -35283,7 +35283,7 @@
 "0x0000000141E14C40": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 120 unit(s)",
+"source": "declarations in 121 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_0000000141E14C40[4];"
 },
 "0x0000000141E14C70": {
@@ -87758,6 +87758,12 @@
 "source": "definition in 0x00000001400BCA90",
 "text": "void sub_00000001400BCA90(void* pTree, TreeNode* pNode);"
 },
+"0x00000001400BCAF0": {
+"name": "sub_00000001400BCAF0",
+"proto": null,
+"source": "declarations in 1 unit(s)",
+"text": null
+},
 "0x00000001400BCC00": {
 "name": "sub_00000001400BCC00",
 "proto": "int(char*,char const*,...)",
@@ -93572,6 +93578,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "void sub_000000014023DA60(D2CharStatsRecord*,Size);"
 },
+"0x000000014023DC40": {
+"name": "DATATBLS_LoadSomeTxts",
+"proto": "void(unsigned char)",
+"source": "definition in 0x000000014023DC40",
+"text": "void DATATBLS_LoadSomeTxts(unsigned char version);"
+},
 "0x000000014023FEC0": {
 "name": "sub_000000014023FEC0",
 "proto": "void(unsigned char)",
@@ -93611,7 +93623,7 @@
 "0x00000001402492B0": {
 "name": "DATATBLS_CompileTxt",
 "proto": "void(unsigned char,char const*,char const*,char const*,D2BinFieldStrc*,unsigned long long,D2TxtRowCallback*)",
-"source": "declarations in 18 unit(s)",
+"source": "declarations in 20 unit(s)",
 "text": "void DATATBLS_CompileTxt(unsigned char nDataSet, const char* szName, const char* szFile, const char* szTable, D2BinFieldStrc* pFields, Size nRecordSize, D2TxtRowCallback* pCallback);"
 },
 "0x000000014024BD10": {
@@ -93719,7 +93731,7 @@
 "0x000000014024D5D0": {
 "name": "sub_000000014024D5D0",
 "proto": "void(Array_140956050*,Array_140956050*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void sub_000000014024D5D0(Array_140956050* pThis, Array_140956050* pOther);"
 },
 "0x000000014024D6D0": {
@@ -93727,6 +93739,12 @@
 "proto": "void(Vector_14024D6D0*,Element_14024D6D0*)",
 "source": "definition in 0x000000014024D6D0",
 "text": "void sub_000000014024D6D0(Vector_14024D6D0* pThis, Element_14024D6D0* pDest);"
+},
+"0x000000014024D750": {
+"name": "sub_000000014024D750",
+"proto": "void(D2VectorStrc*,D2VectorStrc*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_000000014024D750(D2VectorStrc*,D2VectorStrc*);"
 },
 "0x000000014024D890": {
 "name": "sub_000000014024D890",
@@ -94502,6 +94520,12 @@
 "source": "definition in 0x00000001402680B0",
 "text": "void sub_00000001402680B0(Grow_00000001402680B0* pThis, unsigned long long nCount);"
 },
+"0x0000000140268150": {
+"name": "sub_0000000140268150",
+"proto": "void*(void*,unsigned char,char const*,D2BinFieldStrc*,char const*,char const*)",
+"source": "definition in 0x0000000140268150",
+"text": "void* sub_0000000140268150(void*out,unsigned char version,const char*name,D2BinFieldStrc*fields,const char*file,const char*table);"
+},
 "0x0000000140268210": {
 "name": "sub_0000000140268210",
 "proto": "void(Unk14026A0C0Node*,void*)",
@@ -94567,6 +94591,12 @@
 "proto": "void(Grow_0000000140268CD0*,unsigned long long)",
 "source": "definition in 0x0000000140268CD0",
 "text": "void sub_0000000140268CD0(Grow_0000000140268CD0* pThis, unsigned long long nCount);"
+},
+"0x0000000140269010": {
+"name": "sub_0000000140269010",
+"proto": "void(void*,Buffer268150*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_0000000140269010(void*,Buffer268150*);"
 },
 "0x00000001402691B0": {
 "name": "sub_00000001402691B0",
@@ -129035,7 +129065,7 @@
 "0x00000001407D2ED0": {
 "name": "sub_00000001407D2ED0",
 "proto": "void*()",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "void* sub_00000001407D2ED0();"
 },
 "0x00000001407D2F30": {
