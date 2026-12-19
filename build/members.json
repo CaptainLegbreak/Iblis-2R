@@ -62691,6 +62691,14 @@
 "0x0000000140C0C330"
 ]
 },
+"Message_140C0FA00": {
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000140C0FA00"
+]
+},
 "Message_140C2B580": {
 "aHasBits": [
 48,
@@ -167163,6 +167171,18 @@
 1,
 "bool bEnabled;",
 "0x0000000140D58220"
+],
+"pfnFirst": [
+272,
+8,
+"FileCallback_140D5AAB0 pfnFirst;",
+"0x0000000140D5AAB0"
+],
+"pfnSecond": [
+320,
+8,
+"FileCallback_140D5AAB0 pfnSecond;",
+"0x0000000140D5AAB0"
 ]
 },
 "sub_0000000140D598A0_Object": {

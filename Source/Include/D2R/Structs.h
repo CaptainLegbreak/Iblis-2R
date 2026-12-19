@@ -4832,6 +4832,7 @@ struct Message_14075D320;
 struct Message_14081A840;
 struct Message_14081AE50;
 struct Message_140C0C330;
+struct Message_140C0FA00;
 struct Message_140C2B580;
 struct Message_140C302D0;
 struct Message_140C32A00;
@@ -12789,6 +12790,7 @@ typedef unsigned int FT_UInt;
 typedef unsigned int FT_UInt32;
 typedef unsigned long FT_ULong;
 typedef unsigned short FT_UShort;
+typedef bool (*FileCallback_140D5AAB0)(void** ppFile);
 typedef void (*Fn140B2F200)(void* pContext, void* pZero, void* pArg1, void* pArg2, bool bOn, void* pNull, int nZero);
 typedef void (*Fn141122740)(void* pContext, void* pArg1, void* pArg2, void* pMember38, void* pMember10);
 typedef void (*Fn141122960)(void* pContext, void* pArg1, void* pArg2, void* pMember38, void* pMember10);
@@ -43923,6 +43925,11 @@ struct Message_140C0C330
     unsigned int aHasBits[1];                        // +0x10  0x0000000140C0C330
     char _unk0x14[0x24];
     ProtoString_1413B9650* pString;                  // +0x38  0x0000000140C0C330
+};
+
+struct Message_140C0FA00
+{
+    const void* pVtbl;                               // +0x00  0x0000000140C0FA00
 };
 
 struct Message_140C2B580
@@ -91547,6 +91554,10 @@ struct sub_0000000140D58220_Hooks
 {
     char _unk0x00[0x20];
     bool bEnabled;                                   // +0x20  0x0000000140D58220
+    char _unk0x21[0xEF];
+    FileCallback_140D5AAB0 pfnFirst;                 // +0x110  0x0000000140D5AAB0
+    char _unk0x118[0x28];
+    FileCallback_140D5AAB0 pfnSecond;                // +0x140  0x0000000140D5AAB0
 };
 
 struct sub_0000000140D598A0_Object
