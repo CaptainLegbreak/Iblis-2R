@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-19 21:01:52",
+  "released": "2026-12-19 21:08:33",
+  "reason": "register allocation only, same as twin 1411CF260: this/string in rdi/rsi swapped",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Message_141208F80::~Message_141208F80+0x91: g_000000014176C5F0 is marked 0x14176c5f0 but the original uses 0xcc68969e"
+ }
+]
