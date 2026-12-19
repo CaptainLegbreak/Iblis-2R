@@ -16,6 +16,7 @@ inline void FreeMemory_14084BAD0(void* pMemory)
 
 struct Owner_14088C9A0;
 void sub_000000014088C9A0(Owner_14088C9A0* pThis);   // 0x000000014088C9A0
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 struct Node_14084BAD0
 {
