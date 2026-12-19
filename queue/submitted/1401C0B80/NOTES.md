@@ -1,0 +1,4 @@
+# ClientDo29 FirstMissile218B exact
+Full primary SkillDesc_004E1FF0.cpp544 and validated Do29 pointer, same current address atDo27. ClassicDo27 has additional formula/setter absent current body; this port explicitly uses wholly corroborated Do29 algorithm, does NOT silently omit source27 work or invent original equivalence.
+
+Known ordinary record/newexactMissileId/count/castId/RequestAtTarget APIs. All3callbackinputs/all5actualRequest slots retained. Modern fifth Unit12C/-1 bits via labelled unsigned32 value accessor; actual observed flags124. Full primary RequestAtTarget returnsUnit pointer, native TEST RAX confirms, so corrected old void caller-only declarations truthfully with differs note; no callee body/parity claim. Two source bodies: literal pointer!=null225raw/native218; explicit failure/success result guards restoreEQUAL218 after stock realassert-message removal. No fake slot/clobber/flags/checker/unknown/protection work.
