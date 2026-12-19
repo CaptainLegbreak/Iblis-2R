@@ -12,6 +12,7 @@ struct Owner_1401AF670
 };
 
 void sub_00000001408B7390(Element_1401AF670* pElement);   // 0x00000001408B7390
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 // Destroys every element of the vector and empties it.
 // 0x00000001408B66E0
