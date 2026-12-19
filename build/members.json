@@ -4547,6 +4547,20 @@
 "0x0000000140C0ADD0"
 ]
 },
+"Array_140C1A680": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x0000000140C1A680"
+],
+"pData": [
+0,
+8,
+"Entry_140C1A680* pData;",
+"0x0000000140C1A680"
+]
+},
 "Array_140C279E0": {
 "nCapacity": [
 16,
@@ -41331,6 +41345,20 @@
 8,
 "void* pVtable;",
 "0x0000000140C1A010"
+]
+},
+"Entry_140C1A680": {
+"nId": [
+0,
+4,
+"int nId;",
+"0x0000000140C1A680"
+],
+"sName": [
+8,
+40,
+"String_000000014005D060 sName;",
+"0x0000000140C1A680"
 ]
 },
 "Entry_140C2ACC0": {

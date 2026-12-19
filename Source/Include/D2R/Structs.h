@@ -496,6 +496,7 @@ struct Array_140C0AB40;
 struct Array_140C0AC50;
 struct Array_140C0AD50;
 struct Array_140C0ADD0;
+struct Array_140C1A680;
 struct Array_140C279E0;
 struct Array_140C2ACC0;
 struct Array_140C50070;
@@ -3171,6 +3172,7 @@ struct Entry_140B87890;
 struct Entry_140BEA710;
 struct Entry_140C0AAA0;
 struct Entry_140C1A010;
+struct Entry_140C1A680;
 struct Entry_140C2ACC0;
 struct Entry_140C86890;
 struct Entry_140C87130;
@@ -15336,6 +15338,12 @@ struct Array_140C0ADD0
     void* pData;                                     // +0x00  0x0000000140C0ADD0
     char _unk0x08[0x8];
     long long nCapacity;                             // +0x10  0x0000000140C0ADD0
+};
+
+struct Array_140C1A680
+{
+    Entry_140C1A680* pData;                          // +0x00  0x0000000140C1A680
+    unsigned long long nCount;                       // +0x08  0x0000000140C1A680
 };
 
 struct Array_140C279E0
@@ -33999,6 +34007,13 @@ struct Entry_140C1A010
     void* pBuffer;                                   // +0x28  0x0000000140C1A010
     char _unk0x30[0x8];
     long long nCapacity;                             // +0x38  0x0000000140C1A010
+};
+
+struct Entry_140C1A680
+{
+    int nId;                                         // +0x00  0x0000000140C1A680
+    char _unk0x04[0x4];
+    String_000000014005D060 sName;                   // +0x08  0x0000000140C1A680
 };
 
 struct Entry_140C2ACC0
