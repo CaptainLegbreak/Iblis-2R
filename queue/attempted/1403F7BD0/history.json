@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 19:13:20",
+  "released": "2026-12-18 19:17:20",
+  "reason": "True full source800/native797: instruction LCS proves sole extra MOV RDX,RBX owner setup for real5formal3EFEE0; fullABI retained,no map/checker omission. Two probes, read NOTES for legitimate callee-first gate.",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "MISSMODE_SrvHit24_PantherPotOrange: ours is 800 bytes, the original is 797",
+  "best": true
+ }
+]
