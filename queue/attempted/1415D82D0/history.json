@@ -19,5 +19,15 @@
   "distance": 1,
   "last_problem": "sub_00000001415D82D0: 1 byte(s) differ, first at +0xf: ours 25 48 8b 05 00 00 00 00 / original 30 48 8b 05 91 ef 80 00",
   "best": true
+ },
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 20:41:43",
+  "released": "2026-12-19 20:43:41",
+  "reason": "Ported from its shape twin 0x1407EC470 (same instructions); result DIFF: sub_00000001415D82D0: 1 byte(s) differ, first at +0xf: ours 25 48 8b 05 00 00 00 00 / original 30 48 8b 05 91 ef 80 00",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "sub_00000001415D82D0: 1 byte(s) differ, first at +0xf: ours 25 48 8b 05 00 00 00 00 / original 30 48 8b 05 91 ef 80 00"
  }
 ]
