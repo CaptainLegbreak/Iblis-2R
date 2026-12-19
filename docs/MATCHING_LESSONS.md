@@ -58,6 +58,15 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   stack slot between the early copy, the zeroed info and the by-value copy, and loads the manager into rax before the
   op-4 calls. Tried: separate locals, one reused local, a by-value inline helper for the search, a split TypeId
   member, user copy constructors (these drop the early store entirely).
+- **A construct loop's pointer bias follows the element constructor's second store** (0x140C0FA00): the loop keeps
+  `rcx = element + B` and stores at `[rcx - B]`, `[rcx - B + 8]`... MSVC picks B from the member written right
+  after the vtable. `lea rcx,[rax+0x14]` came from `{q08; int n10; int n14; ...}` with the constructor writing
+  `n08`, then `n14`, then `n10` (the two ints still merge into one qword store).
+- **A tagged callable's "on the heap" bit tested as `test byte ptr [rcx], 1`** (0x141127990): a one-bit bitfield in
+  a union with the tagged word (`unsigned char bOnHeap : 1`), and `p = this; if (bOnHeap) p = word & ~1`. Testing
+  the word itself loads it first and gives `and al,1; cmove`.
+- **A comparison helper returning a small struct copies it once more** (`mov rax,[rsp]; mov [rsp],rax`) unless the
+  struct has a constructor and the helper returns `Mask(x, y)` (0x1407FAF80).
 - **A callee-saved register saved but never used** (0x14150D470, the map node copy): the original saves rbx and
   restores it without touching it, and the other values sit one register later (rsi, rdi, r14). An inlined member
   call made the difference: copying the node's key and value through `pNode->tPair.CopyFrom(pSource->tPair)`
