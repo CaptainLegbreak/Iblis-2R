@@ -35,7 +35,9 @@ struct Owner_140C889A0
 };
 
 void sub_0000000140690300(Pool140C88A60* pData, long long nCapacity);   // 0x0000000140690300
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 void sub_0000000140C792A0(void* pPool, Slot_140C889A0* pSlot);   // 0x0000000140C792A0
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 // Under the lock: creates the slots on first use, hands the current slot back to the manager's pool, resets it, then
 // moves the current index on (around the ring) unless it has caught up with the next one.
