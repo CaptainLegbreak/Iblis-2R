@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403FEDE0",
+ "target": "sub_00000001403FEDE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SUNIT_GetOwner, MISSILE_GetSkill, GetX, GetY, Highest, Param1"
+ ],
+ "functions_verified": [
+  "0x00000001403FEDE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "14983d3c905516dda8a4679275ca8043266fc450b6312419b635bff386c7d759",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 19:23:53",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
