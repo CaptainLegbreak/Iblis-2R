@@ -1,3 +1,4 @@
+// Ported by tools/clone_port.py from the verified 0x000000014015C740 (sub_000000014015C740): the same code once relocations are masked.
 struct IAllocator
 {
     virtual void Slot0();
@@ -28,26 +29,27 @@ struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 // GetEmptyString(): makes sure the shared empty string exists.
 void sub_0000000140713320();   // 0x0000000140713320
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 
-struct UnknownFieldSet_141270460
+struct UnknownFieldSet_14015C740
 {
     void* pFields;
-    UnknownFieldSet_141270460() : pFields(nullptr) {}
+    UnknownFieldSet_14015C740() : pFields(nullptr) {}
 };
 
 // A generated protobuf (2.x) message, 0x30 bytes.
-struct Message_141270460
+struct Message_14015C740
 {
     const void* pVtbl;                         // 0x00
-    UnknownFieldSet_141270460 tUnknownFields;  // 0x08
+    UnknownFieldSet_14015C740 tUnknownFields;  // 0x08
     unsigned int aHasBits[1];                  // 0x10
     int nCachedSize;                           // 0x14
     ProtoString_1413B9650* p18;
     ProtoString_1413B9650* p20;
     void* n28;
 
-    Message_141270460()
+    Message_14015C740()
         : pVtbl(g_00000001417EA2B0)
     {
         SharedCtor();
@@ -68,26 +70,26 @@ struct Message_141270460
     }
 };
 
-struct RepeatedPtrField_141270460
+struct RepeatedPtrField_14015C740
 {
-    Message_141270460** ppElements;   // 0x00
+    Message_14015C740** ppElements;   // 0x00
     int nSize;                 // 0x08
     int nAllocated;            // 0x0C
     int nCapacity;             // 0x10
 };
 
 // RepeatedPtrFieldBase::Reserve(): grows the element array.
-void sub_0000000140A692E0(RepeatedPtrField_141270460* pField, int nCapacity);   // 0x0000000140A692E0
+void sub_0000000140A692E0(RepeatedPtrField_14015C740* pField, int nCapacity);   // 0x0000000140A692E0
 
 // Add(): reuses a cleared element when one is left, otherwise appends a new message.
 // 0x0000000141270460
-Message_141270460* sub_0000000141270460(RepeatedPtrField_141270460* pField)
+Message_14015C740* sub_0000000141270460(RepeatedPtrField_14015C740* pField)
 {
     if (pField->nSize < pField->nAllocated)
         return pField->ppElements[pField->nSize++];
     if (pField->nAllocated == pField->nCapacity)
         sub_0000000140A692E0(pField, pField->nCapacity + 1);
-    Message_141270460* pMessage = new Message_141270460;
+    Message_14015C740* pMessage = new Message_14015C740;
     ++pField->nAllocated;
     pField->ppElements[pField->nSize++] = pMessage;
     return pMessage;
