@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 2146,
   "last_problem": "DATATBLS_LoadQualityItemsTxt: ours is 3 bytes, the original is 1149"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 03:32:48",
+  "released": "2026-12-19 03:43:55",
+  "reason": "Supported40B callback fixesframe320 and normalized1149/1149; scalar schema name/type scheduling remains. Complete source+bounded probes in NOTES; no check/flags changes.",
+  "compiles": 8,
+  "distance": 1007,
+  "last_problem": "DATATBLS_LoadQualityItemsTxt: ours is 1159 bytes, the original is 1149",
+  "best": true
  }
 ]
