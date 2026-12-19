@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "sub_000000014158A538: ours is 3 bytes, the original is 10",
   "best": true
+ },
+ {
+  "chat": "2r-7iaq",
+  "contributor": "claude",
+  "claimed": "2026-12-19 04:24:44",
+  "released": "2026-12-19 04:24:54",
+  "reason": "clone_port from twin 0x0000000140BBEC40: DIFF: DIFF   sub_000000014158A538+0x5: abort is marked 0x14157aa18 but the original uses 0x14158a2c4",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_000000014158A538+0x5: abort is marked 0x14157aa18 but the original uses 0x14158a2c4"
  }
 ]
