@@ -1,0 +1,7 @@
+
+## 2r-mkh0 (esk), 2026-12-18 20:01:55
+
+Positiveactual SkillSrvDo39 anchored14164C9F0; complete SkillAss1686 with true local seed, two draws, circle test, room check, real98B missile params. Full primary/dependencies known ordinary. Stock pinned source compiler/checks only.
+Five bounded probes: first actualbody701raw/694normalized vs701 native; copy complete actual room lookup29DA80 into private static noinline namespace independently gives193B EQUAL but main unchanged; actual full-width SeedRoll64 inLimited inert; true primary high-first stores inert; exact primary high+low*constant expression inert. All five have same target body phase. Full helper source/parity snapshot retained separately as real-room/fullsource file, not an omitted helper check.
+Matcher first prints __security_cookie relocation diagnostic at+12 because candidate/native prologue instruction starts differ by2; it then reports normal assert-normalized694/native701. This is a DIFF, not a checksum/image problem and was not bypassed or patched. Actual cookie remains canonical original. Native range-mask uses preheaderR13 and looproomR10+stack reload; compiler rematerializes mask and keeps roomR13, shifting range/skill/NVroles and earlyprologue/savehomes. Source mask caching speculation not tried; no arbitrary third helper args/cache tricks/padding/flags/barriers used.
+Preserve raw-vs-normalized distinction. Automaticbest restored; all counts/receipts local. Fresh source mechanism needed, do not repeat these five families.
