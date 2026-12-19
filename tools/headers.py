@@ -27,7 +27,12 @@ def members(block):
         code = re.sub(r'//.*', '', line).strip()
         m = re.match(r'^([\w\s\*:<>,]+?[\s\*]+)(\w+)\s*(\[[^\]]*\])?\s*;$', code)
         if m and not code.startswith(('struct ', 'union ', 'enum ')) or (m and '*' in code):
-            out.append((m.group(2), code))
+            decl = code
+            if ',' in decl and '<' not in decl.split(',', 1)[0]:
+                mm = re.match(r'^(.+?[\s\*])\w+\s*,', decl)
+                if mm:
+                    decl = mm.group(1) + m.group(2) + ';'
+            out.append((m.group(2), decl))
     return out
 
 
@@ -119,7 +124,7 @@ def main():
         for m in re.finditer(r'^\s*(using\s+(\w+)\s*=[^;]+;|typedef\s+[^;{]+;)', src, re.M):
             t = m.group(1).strip()
             fp = re.search(r'\(\s*(?:__\w+\s*)?(?:\w+::)?\*\s*(\w+)\s*\)\s*\(', t)      # typedef R (*Name)(...), R (C::*Name)(...)
-            ft = re.search(r'^typedef\s+.+?(\w+)\s*\(', t) if t.startswith('typedef') and not fp else None      # typedef R Name(...)
+            ft = re.search(r'^typedef\s+.+?\b(\w+)\s*\(', t) if t.startswith('typedef') and not fp else None      # typedef R Name(...)
             tail = re.findall(r'(\w+)\s*(?:\[[^\]]*\])?\s*;$', t)
             name = m.group(2) or (fp.group(1) if fp else ft.group(1) if ft else tail[0] if tail else '')
             if not name:
@@ -135,6 +140,10 @@ def main():
             print('%s: probe did not compile, skipped' % d)
             continue
         for n, f, off, size, decl in found:
+            if ',' in decl and '<' not in decl.split(',', 1)[0]:
+                mm = re.match(r'^(.+?[\s\*])\w+\s*,', decl)
+                if mm:
+                    decl = mm.group(1) + f + ';'
             old = proved[n].get(f)
             if old and old[0] != off:
                 conflicts.append('%s::%s at 0x%X (%s) and 0x%X (0x%s)' % (n, f, old[0], old[3], off, d))
@@ -209,7 +218,7 @@ def main():
                 else:
                     lines.append('    %-48s // +0x%02X  %s' % (decl, o, va))
             for f, (o, sz, decl, va) in group:
-                refs |= set(re.findall(r'\b(\w+)\s*\*', decl)) - BUILTIN - {'const', 'struct', 'union'}
+                refs |= set(re.findall(r'\b(\w+)\s*\*', decl)) - BUILTIN - {'const', 'struct', 'union', 'volatile'}
             pos = off + max(sz for _, (o, sz, _, _) in group)
         lines.append('};')
         defs.append('\n'.join(lines))
@@ -217,14 +226,32 @@ def main():
         body += ['// Name conflicts: two verified functions call different offsets by the same member name, so one of',
                  '// the names is wrong. The first one seen is kept below; rename the other candidate\'s member.'] + \
                 ['//   ' + c for c in conflicts] + ['']
-    used_alias = sorted(a for a in aliases if any(re.search(r'\b%s\b' % a, d) for d in defs))
+    name_set = set(names)
+    alias_roots = sorted(a for a in aliases if a not in name_set and any(re.search(r'\b%s\b' % a, d) for d in defs))
+
+    def alias_deps(a):
+        t = aliases[a]
+        return [b for b in aliases if b != a and b not in name_set and re.search(r'\b%s\b' % re.escape(b), t)]
+    used_alias, alias_seen = [], set()
+
+    def visit_alias(a):
+        if a in alias_seen:
+            return
+        alias_seen.add(a)
+        for b in sorted(alias_deps(a)):
+            visit_alias(b)
+        used_alias.append(a)
+    for a in alias_roots:
+        visit_alias(a)
     # a struct an alias names (a function pointer's by-value or pointer parameter) needs at least a declaration
     # (0x1407D8720's callback takes sub_00000001407D8720_Argument by value, a struct with no proven members)
     WORDS = {'const', 'struct', 'union', 'enum', 'void', 'unsigned', 'signed', 'long', 'short', 'int', 'char', 'float',
              'double', 'bool', 'typedef', 'volatile', 'wchar_t'}
     for a in used_alias:
         t = aliases[a]
-        refs |= (set(re.findall(r'\b([A-Za-z_]\w*)\s*\*', t)) |
+        refs |= (set(re.findall(r'\b([A-Za-z_]\w*)\s*(?:\*|&)', t)) |
+                 set(re.findall(r'\b([A-Za-z_]\w*)\s*::\s*\*', t)) |
+                 set(re.findall(r'^typedef\s+([A-Za-z_]\w*)\s+\(\s*\*', t)) |
                  set(re.findall(r'[(,]\s*(?:const\s+)?([A-Za-z_]\w*)\s+[A-Za-z_]\w*\s*(?=[,)])', t))) - BUILTIN - WORDS - set(aliases)
     refs -= set(used_alias)
     body += ['struct %s;' % r for r in sorted(refs | set(names))] + [''] + [aliases[a] for a in used_alias] + [''] + ['\n\n'.join(defs), '']
