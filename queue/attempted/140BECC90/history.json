@@ -20,5 +20,15 @@
   "distance": 1009,
   "last_problem": "sub_0000000140BECC90: ours is 53 bytes, the original is 44",
   "best": true
+ },
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 20:41:43",
+  "released": "2026-12-19 20:42:00",
+  "reason": "Ported from its shape twin 0x14117F460 (same instructions); result DIFF: sub_0000000140BECC90+0xa: sub_0000000141173000 is marked 0x141173000 but the original uses 0x140becc9e",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140BECC90+0xa: sub_0000000141173000 is marked 0x141173000 but the original uses 0x140becc9e"
  }
 ]
