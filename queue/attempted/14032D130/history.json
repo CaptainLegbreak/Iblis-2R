@@ -9,5 +9,16 @@
   "distance": 1005,
   "last_problem": "sub_000000014032D130: ours is 271 bytes, the original is 279",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 14:12:08",
+  "released": "2026-12-19 14:17:12",
+  "reason": "Fresh complete typedC8 semantic tail:285/273/303/276best versusnative279; valid actualfield constructor groups, no padding/fakeuses. Canonical11 slots retained, downstreamCreateItem opaque. Native mixed zero phase/NV colors remain.",
+  "compiles": 11,
+  "distance": 1003,
+  "last_problem": "sub_000000014032D130: ours is 275 bytes, the original is 279",
+  "best": true
  }
 ]
