@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 21:08:51",
+  "released": "2026-12-18 21:10:41",
+  "reason": "Full primary SkillBar/Items/StatsEx source baseline718normalized/native790; generic CheckState type/count branch folds after monster predicate,4assertsites vs5. Direct pointer and DWORD equality source probes inert; baseline restored, no EQUAL.",
+  "compiles": 3,
+  "distance": 1044,
+  "last_problem": "SKILLS_SrvDo069_FindPotion: ours is 746 bytes, the original is 790",
+  "best": true
+ }
+]
