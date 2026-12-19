@@ -9,5 +9,16 @@
   "distance": 1112,
   "last_problem": "sub_0000000141181BF0: ours is 3 bytes, the original is 115",
   "best": true
+ },
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 20:39:59",
+  "released": "2026-12-19 20:40:43",
+  "reason": "Ported from its shape twin 0x14127FD10 (same instructions); result DIFF: sub_0000000141181BF0: ours is 114 bytes, the original is 115",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_0000000141181BF0: ours is 114 bytes, the original is 115",
+  "best": true
  }
 ]
