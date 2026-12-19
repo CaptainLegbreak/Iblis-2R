@@ -1,3 +1,4 @@
+// From the Codex lane's local work (Iblis-2R-contributor, 2026-12-12): equal then, resubmitted with today's names.
 struct Unit {
     int type;
     int classId;
@@ -8,15 +9,15 @@ struct ObjectRecord {
     unsigned char reserved[156];
     unsigned int duration;
 };
-struct Quest {
+struct Quest23 {
     int id;
     unsigned char reserved[108];
     int mode70;
     unsigned char tail[668];
-    Quest* next;
+    Quest23* next;
 };
 struct QuestList {
-    Quest* first;
+    Quest23* first;
 };
 struct Game {
     unsigned char reserved[262];
@@ -40,7 +41,7 @@ ObjectRecord* sub_000000014029C050(unsigned char, int); // 0x14029C050
 void sub_00000001404349A0(Event* event)
 {
     QuestList* list = event->game->quests;
-    Quest* quest;
+    Quest23* quest;
     if (list) {
         for (quest = list->first; quest; quest = quest->next) {
             if (quest->id == 23)
