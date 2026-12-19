@@ -6736,6 +6736,7 @@ struct Object_14155136C;
 struct Object_141567F78;
 struct Object_141568040;
 struct Object_1415BB6F0;
+struct Offset_140A38170;
 struct Oid_141477BC0;
 struct Oid_141477C40;
 struct Oid_141477CC0;
@@ -7524,6 +7525,8 @@ struct Owner_C81040;
 struct Owner_F5B7C0;
 struct Owner_F5B800;
 struct Owner_F7C350;
+struct PS_MaskRec;
+struct PS_Mask_TableRec;
 struct Packed_140534A50;
 struct Packed_140A2AC00;
 struct Packed_140A431E0;
@@ -10056,6 +10059,7 @@ struct Text_1413773F0;
 struct Text_BD3D70;
 struct TextureView_140A2E310;
 struct TextureView_140A315F0;
+struct Texture_140A38170;
 struct ThreadState_14005A580;
 struct Thresholds_140241200;
 struct Tick_14007A5E0;
@@ -12914,6 +12918,7 @@ typedef void (*PFN140D33840)(void* pContext, void* pArg, void* p10);
 typedef void (*PFN1410ECFE0)(void* pContext, void* p38, void* p10);
 typedef void (*PFN1410F5300)(void* pContext, void* pArg, void* p38, void* p10);
 typedef void (*PFN141102900)(void* pContext, void* p38, void* p10);
+typedef PS_MaskRec* PS_Mask;
 typedef bool (*QUESTUPDATE)(D2GameStrc* pGame, D2QuestDataStrc* pQuestData);
 typedef int (*QueryContextAttributesFn)(SecHandle_14143AC00* phContext, unsigned long ulAttribute, void* pBuffer);
 typedef void (*QuestCallback)(D2QuestDataStrc*, D2QuestArgStrc*);
@@ -58264,6 +58269,13 @@ struct Object_1415BB6F0
     volatile long nRefs;                             // +0x4688  0x00000001415BB6F0
 };
 
+struct Offset_140A38170
+{
+    unsigned int nX;                                 // +0x00  0x0000000140A38170
+    unsigned int nY;                                 // +0x04  0x0000000140A38170
+    unsigned int nZ;                                 // +0x08  0x0000000140A38170
+};
+
 struct Oid_141477BC0
 {
     char _unk0x00[0x8];
@@ -64171,6 +64183,20 @@ struct Owner_F7C350
 {
     char _unk0x00[0x160];
     char tPart160[1];                                // +0x160  0x0000000140F7C350
+};
+
+struct PS_MaskRec
+{
+    FT_UInt num_bits;                                // +0x00  0x0000000140A025D0
+    char _unk0x04[0xC];
+    FT_UInt end_point;                               // +0x10  0x0000000140A025D0
+};
+
+struct PS_Mask_TableRec
+{
+    FT_UInt num_masks;                               // +0x00  0x0000000140A025D0
+    FT_UInt max_masks;                               // +0x04  0x0000000140A025D0
+    PS_Mask masks;                                   // +0x08  0x0000000140A025D0
 };
 
 struct Packed_140534A50
@@ -79074,6 +79100,14 @@ struct TextureView_140A315F0
     char _unk0x28[0x4];
     unsigned int nSubresource;                       // +0x2C  0x0000000140A315F0
     Resource_140A2F2A0* pTrack;                      // +0x30  0x0000000140A315F0
+};
+
+struct Texture_140A38170
+{
+    char _unk0x00[0x8];
+    void* pHandle;                                   // +0x08  0x0000000140A38170
+    char _unk0x10[0x50];
+    Resource_140A2F2A0* pResource;                   // +0x60  0x0000000140A38170
 };
 
 struct ThreadState_14005A580

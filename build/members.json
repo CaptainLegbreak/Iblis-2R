@@ -94001,6 +94001,26 @@
 "0x00000001415BB6F0"
 ]
 },
+"Offset_140A38170": {
+"nX": [
+0,
+4,
+"unsigned int nX;",
+"0x0000000140A38170"
+],
+"nY": [
+4,
+4,
+"unsigned int nY;",
+"0x0000000140A38170"
+],
+"nZ": [
+8,
+4,
+"unsigned int nZ;",
+"0x0000000140A38170"
+]
+},
 "Oid_141477BC0": {
 "vId": [
 8,
@@ -104823,6 +104843,40 @@
 1,
 "char tPart160[1];",
 "0x0000000140F7C350"
+]
+},
+"PS_MaskRec": {
+"end_point": [
+16,
+4,
+"FT_UInt end_point;",
+"0x0000000140A025D0"
+],
+"num_bits": [
+0,
+4,
+"FT_UInt num_bits;",
+"0x0000000140A025D0"
+]
+},
+"PS_Mask_TableRec": {
+"masks": [
+8,
+8,
+"PS_Mask masks;",
+"0x0000000140A025D0"
+],
+"max_masks": [
+4,
+4,
+"FT_UInt max_masks;",
+"0x0000000140A025D0"
+],
+"num_masks": [
+0,
+4,
+"FT_UInt num_masks;",
+"0x0000000140A025D0"
 ]
 },
 "Packed_140534A50": {
@@ -140159,6 +140213,20 @@
 8,
 "Resource_140A2F2A0* pTrack;",
 "0x0000000140A315F0"
+]
+},
+"Texture_140A38170": {
+"pHandle": [
+8,
+8,
+"void* pHandle;",
+"0x0000000140A38170"
+],
+"pResource": [
+96,
+8,
+"Resource_140A2F2A0* pResource;",
+"0x0000000140A38170"
 ]
 },
 "ThreadState_14005A580": {
