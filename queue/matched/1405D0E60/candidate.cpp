@@ -1,9 +1,6 @@
+#include <new>
+
 typedef unsigned long long size_t;
-inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
-{
-    (void)nSize;
-    return pWhere;
-}
 
 struct Element_1405D0E60;
 void sub_000000014057F4B0(Element_1405D0E60* pThis, const Element_1405D0E60* pOther);   // 0x000000014057F4B0
