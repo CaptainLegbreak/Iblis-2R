@@ -18,5 +18,19 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 10:40:24"
+ "verified": "2026-12-11 10:40:24",
+ "imports": {},
+ "reworks": [
+  {
+   "contributor": "esk",
+   "chat": "rook-worker-known-rematch",
+   "verified": "2026-12-19 09:37:37",
+   "verifier": "legbreak",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x000000014027EBF0"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

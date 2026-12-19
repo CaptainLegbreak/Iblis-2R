@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-16 20:28:33",
+  "released": "2026-12-16 20:32:35",
+  "reason": "2 bytes at +0x72: original keeps the decremented weak count in edx (lea edx,[rsi-1]), ours ecx; rest matches with a local strong-ref struct with destructor (see NOTES)",
+  "compiles": 21,
+  "distance": 2,
+  "last_problem": "sub_000000014027D6D0: 2 byte(s) differ, first at +0x72: ours 4e ff 85 c9 75 09 48 8b / original 56 ff 85 d2 75 09 48 8b",
+  "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "",
+  "released": "2026-12-19 09:37:37",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\14027D6D0\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'atomic': No such file or directory",
+  "reason": "verifier (legbreak) could not reproduce the submission"
+ }
+]
