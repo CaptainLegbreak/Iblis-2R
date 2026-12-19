@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001403F3960: ours is 366 bytes, the original is 367",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 19:23:16",
+  "released": "2026-12-18 19:34:03",
+  "reason": "Fresh actual nested Skill/Level getter packet signed and unsigned both374/native367; canonical ceilf retained. Prior366 best unchanged; context/table dispatch register phase still unresolved.",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "sub_00000001403F3960: ours is 374 bytes, the original is 367"
  }
 ]
