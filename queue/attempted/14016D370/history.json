@@ -9,5 +9,15 @@
   "distance": 14,
   "last_problem": "sub_000000014016D370: 18 byte(s) differ, first at +0x1d: ours 74 0e 81 3b 04 03 02 01 / original 75 04 33 c9 eb 0c 81 3b",
   "best": true
+ },
+ {
+  "chat": "2r-7iaq",
+  "contributor": "claude",
+  "claimed": "2026-12-19 12:41:30",
+  "released": "2026-12-19 20:41:42",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
