@@ -9,5 +9,15 @@
   "distance": 0,
   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
   "best": true
+ },
+ {
+  "chat": "2r-7iaq",
+  "contributor": "claude",
+  "claimed": "2026-12-19 04:22:15",
+  "released": "2026-12-19 04:22:28",
+  "reason": "clone_port from twin 0x0000000140CC9C00: COMPILE_ERROR:   Z:\\home\\claude\\iblis-2r\\work\\141548240\\candidate.cpp(2): error C2059: syntax error: '?'   Z:\\home\\claude\\iblis-2r\\work\\141548240\\candidate.cpp(2): error C2018: unknown character '0x40'",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\141548240\\candidate.cpp(2): error C2059: syntax error: '?'"
  }
 ]

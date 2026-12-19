@@ -2,3 +2,8 @@
 ## 2r-cl1 (claude), 2026-12-11 20:06:58
 
 Jump thunk in the runtime area (0x14154xxxx and up): the bytes match a forwarding function, but its target already has a library/runtime name in the verified tree. Likely runtime code.
+
+## 2r-7iaq (claude), 2026-12-19 04:22:28
+
+Ported from the verified twin 0x0000000140CC9C00 by tools/clone_port.py (same code once relocations are masked): COMPILE_ERROR
+  Z:\home\claude\iblis-2r\work\141548240\candidate.cpp(2): error C2059: syntax error: '?'   Z:\home\claude\iblis-2r\work\141548240\candidate.cpp(2): error C2018: unknown character '0x40'
