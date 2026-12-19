@@ -1,0 +1,6 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-18 17:46:42
+
+Actual positive source ChillingArmor eventtable14164C5B0 ordinal1, fullprimary SkillSor.cpp1402/005CAB40: actualsourceowner getter/hostility, skillrecord/missilecount/returnfire, full152B params/canonical CreateMissile, actualCLIENTS no-unitassert coords, eighth currentcontext atparams68. Allordinary roles known, no unknownhelperbody/productionrework.
+
+Four grounded compiles: primary565raw/558normalized vs559native; explicitdefault1 then nonnegativelevelassignment560raw/553normalized (worse); same labelled post-guard volatile skillparameter read that solvedtwins inert565/558; labelled levelparameter read beforemissilerecord call587raw/580normalized worse. Primary restored baseline558.cpp. Not an operand-only one-byte hit: nativekeepsclampedlevelR12 acrossMissileRecord and7NV; primarysource deferslevelclamp untilafterrecord call,6NV, rotates attacker/missile/level andstackhomes. Need real source/clamp boundary beforemore. Inert/nonoriginal models discardedfinalsource. Toolrawbest mayretain default1 variant560/553 because rawlength; primary558normalized closer, both packets preserved and actualsizes explicit. No registergrammar/padding/ABI omissions.
