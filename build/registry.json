@@ -171932,6 +171932,12 @@
 "source": "definition in 0x000000014100CEF0",
 "text": "void sub_000000014100CEF0(D2Args14100CEF0Strc* pArgs, void* pUnused, PFN14100CEF0 pfn);"
 },
+"0x000000014100CF10": {
+"name": "Matrix4_14100CF10::operator*",
+"proto": "Matrix4_14100CF10(float) const",
+"source": "definition in 0x000000014100CF10",
+"text": "Matrix4_14100CF10 Matrix4_14100CF10::operator*(float fScale) const;"
+},
 "0x000000014100D090": {
 "name": "Quat_14100D090::Inverse",
 "proto": "Quat_14100D090() const",

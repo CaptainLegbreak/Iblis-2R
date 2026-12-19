@@ -4575,6 +4575,7 @@ struct Mask2_1407FAF80;
 struct Mask3_1407FB030;
 struct Mat4_140B49830;
 struct Matrix3_140EFEFE0;
+struct Matrix4_14100CF10;
 struct Matrix_140528D70;
 struct Matrix_1407752B0;
 struct Matrix_140EDB480;
@@ -10762,6 +10763,7 @@ struct Vector3_140E13B60;
 struct Vector3_140EDB450;
 struct Vector3_140EFEFE0;
 struct Vector3_140F6BF30;
+struct Vector4_14100CF10;
 struct VectorU32;
 struct Vector_000000014051D3E0;
 struct Vector_0000000140C17BE0;
@@ -41782,6 +41784,17 @@ struct Vector3_140EFEFE0
 struct Matrix3_140EFEFE0
 {
     Vector3_140EFEFE0 aRows[3];                      // +0x00  0x0000000140EFEFE0
+};
+
+struct Vector4_14100CF10
+{
+    char _unk0x00[0xC];
+    float w;                                         // +0x0C  0x000000014100CF10
+};
+
+struct Matrix4_14100CF10
+{
+    Vector4_14100CF10 aRows[4];                      // +0x00  0x000000014100CF10
 };
 
 struct Matrix_140528D70
