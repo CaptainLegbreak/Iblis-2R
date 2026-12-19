@@ -45,7 +45,11 @@ Do it, and run grind again. It claims the next batch when you hold nothing.
    source anyone reached. Read both in full; don't repeat what they tried. Its **Call graph** section lists every
    direct callee with its state and, for verified ones, the path to their source. Its **D2R 93847** section shows
    what the previous build (patch 3.3) knew about the function, and whether a verified 93847 source exists.
-3. Iblis-Codex (`~/refs/Iblis-Codex`) is the 1.14d game rebuilt byte for byte: when the brief shows a Codex body,
+3. **A verified twin.** Many functions are copies of another (template instantiations, one accessor per class): the
+   same code once relocations are masked. `python tools/clone_port.py <VA>` finds a verified twin and writes
+   `work/<VA>/clone_draft.cpp`: its source with every callee and global moved to what this function uses (read from
+   the image at the same offsets). It usually matches as it stands; `clone_port.py --list` lists the open functions
+   that have one. Iblis-Codex (`~/refs/Iblis-Codex`) is the 1.14d game rebuilt byte for byte: when the brief shows a Codex body,
    `python tools/codex_convert.py <VA>` converts it and tries it (`work/<VA>/codex_draft.cpp`). It writes a draft and
    nothing else; you still read it, copy it to `candidate.cpp`, match and submit it. Otherwise look the function up in
    D2MOO (github.com/ThePhrozenKeep/D2MOO, MIT) for names and shapes.

@@ -311,7 +311,7 @@ for b0 in range(0, len(pending), a_.batch):
             ok, bad = agreement(obj, f[0], h, marker_for)
             done[va93] = dict(status='pair' if bad == 0 else 'conflict', va=h, refs_agree=ok, refs_disagree=bad)
         elif hits:
-            done[va93] = dict(status='ambiguous', candidates=sorted(hits)[:8])
+            done[va93] = dict(status='ambiguous', candidates=sorted(hits))
         else:
             fz = fuzzy(obj, f[0], set(refs.values()))
             n0 = len(DIAG)
