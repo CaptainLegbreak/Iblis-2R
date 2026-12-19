@@ -526,6 +526,51 @@
    "sites": 6,
    "manual": true,
    "evidence": "all 6 call sites (sljit get_local_base; 0x1412EF114, 0x1412EF47D, 0x1412EF5C0, 0x1412F527E, 0x1412FE040, 0x141308F30) set rcx, rdx and r9 but never r8: the callee never reads dstw"
+  },
+  "0x0000000140155510": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 5,
+   "manual": true,
+   "evidence": "none of its 5 call sites sets the second argument (rdx); lane 1 found it, the verifier checked every call site, user approved 2026-12-19"
+  },
+  "0x00000001401553B0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "none of its 6 call sites sets the second argument (rdx); lane 1 found it, the verifier checked every call site, user approved 2026-12-19"
+  },
+  "0x0000000140E0A780": {
+   "name": "",
+   "dropped": [
+    6
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "its one call site does not set the seventh argument's stack slot (rsp+0x30); lane 1 found it, the verifier checked every call site, user approved 2026-12-19"
+  },
+  "0x0000000140932C60": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 5,
+   "manual": true,
+   "evidence": "none of its 5 call sites sets the first argument (rcx); lane 1 found it, the verifier checked every call site, user approved 2026-12-19"
+  },
+  "0x00000001409CCB20": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "none of its 4 call sites sets the first argument (rcx); lane 1 found it, the verifier checked every call site, user approved 2026-12-19"
   }
  }
 }
