@@ -11,9 +11,17 @@ cd "$(dirname "$0")/../.."
 LIST=work/family_$FAM.txt
 while true; do
     git pull -q --rebase origin main || true
-    $GEN scan > "$LIST"
-    # an optional third argument keeps only the VAs in that file (one per line, as scan prints them)
-    [ -n "$SLICE" ] && { grep -Fxf "$SLICE" "$LIST" > "$LIST.slice"; mv "$LIST.slice" "$LIST"; }
+    if [ -n "$SLICE" ]; then
+        # an optional third argument names a slice file (one VA per line, as scan prints them): work its members
+        # that are not matched or submitted yet, without a full scan (a scan can take minutes)
+        : > "$LIST"
+        for V in $(cat "$SLICE"); do
+            K=$(python3 -c "import sys; print('%X' % int(sys.argv[1], 16))" "$V")
+            [ -e "queue/matched/$K" ] || [ -e "queue/submitted/$K" ] || echo "$V" >> "$LIST"
+        done
+    else
+        $GEN scan > "$LIST"
+    fi
     [ -s "$LIST" ] || { echo "no open $FAM functions left"; break; }
     G=$(python3 tools/grind.py --chat "$CHAT" --list "$LIST" 2>&1); echo "$G" | grep -q BRIEF || { echo "nothing claimed (a chat never gets back what it attempted)"; break; }
     for VA in $(python3 tools/claim.py --mine --chat "$CHAT" | grep -oE '0x0*1[0-9A-F]{8}' | sort -u); do
