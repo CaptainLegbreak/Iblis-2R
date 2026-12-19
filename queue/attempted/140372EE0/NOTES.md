@@ -1,0 +1,6 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-18 22:47:39
+
+Positive table141648180 source-led populate4; full primaryObjects.cpp2022/1271/1793 +D2MOO completeinitializer arrays998, 2/3/5 staticcounts. All directgameplay deps ordinarysource: ObjectsRecord29C050 exact, collision2AB0A0/2AB2B0 exact, realClearance3702D0 submitted, realSUNIT_AllocUnitData3767C0 fullcurrent10args (actualushortmode7/NULLextra10) acrossallthree completecallers, no body reconstructed. Recordsize90/94,spacing122/123 currentactualfields. ActualsourceSeed low/highstorephase and cluster loops retained; no networking/protected/unknownbody work. Officialpin stocktools only.
+
+4 bounded ownprobes: fullprimary baseline; actual exactFlies371E30 full64 RNG+explicitlow32 caller narrowing and trueunionSeed/unsignedshortmode retained (inert bodies); BarrelPE-relative directionbinding inert and removed; CaskettypedDeferredRoomCoords removes falseGSclassification (no flags) and changes1735→1706normalized/native1892, still substantial IR/registerphase gap. Barrel1616/native1593, Crate1725/native1646 flat despite actual RNG family. Native source uses privatehelper arraybinding/image-relative sourcephase and separately late storage/lifetimes; no isolated nearbyte claim. No further syntaxvolume; allfullactual10Alloc args/assertsites/collision/sourceclusters retained.
