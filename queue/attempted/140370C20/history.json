@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 22:31:53",
+  "released": "2026-12-18 22:34:58",
+  "reason": "Complete primary1491/native1496; actual room helper and packed structs inert; GS/frame/RA residue broad despite5B length. No honest further mechanism.",
+  "compiles": 7,
+  "distance": 1005,
+  "last_problem": "OBJECTS_InitFunction46_TrappedSoulPlaceHolder: ours is 1491 bytes, the original is 1496",
+  "best": true
+ }
+]
