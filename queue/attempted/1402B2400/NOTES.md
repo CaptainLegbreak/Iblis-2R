@@ -1,0 +1,6 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-19 14:00:21
+
+# NewTreasureClassEx ordinary callee-first,2r-lanes0406-esk
+Whole primary MonsterTbls.cpp1418+full current parser2B3170 call corroborate ordinary role. All current direct roles established: noarg allocatorBB4BD0 matched, AddRecordToLinkingTable7D3330(linker,text,zero), vector relocation2BE6D0(Array*,newdata) from complete current growth caller. Opaque dependencies retained, no helper-body/clobber reconstruction. Only retail dataset assertion kept unchanged.
+Two complete current bodies: actual24B tagged vector growth with classic new-record initialization340normalized/native343 (347raw minus7 retailassert setup). Actual typed scalar member-initializer ctor363normalized worse. Full actual80B current extent and initialized fields retained, Condition=-1 (modern extension), no fake padding/used gaps. Record geometry packed unaligned quality26 and tail38 independently current default stores; metadata fields currently inferred local modern ports, honestly labelled by comments. Native default ctor store grouping/scalar zero phase differs. No genuine exact source definition of this modern80B constructor, so stopped before arbitrary storage-width grammar. All current APIs/args retained. Best340 restored, source/variant saved. No helper parity/exact claim.
