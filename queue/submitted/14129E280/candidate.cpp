@@ -52,13 +52,25 @@ struct UnknownFieldSet
 };
 
 struct Message_140754770;
-void sub_0000000140754770(Message_140754770* pMessage);   // 0x0000000140754770
+struct Message_140754770;
+struct Message_140754770
+{
+    void Message_140754770::Clear();   // 0x0000000140754770
+};
 
 struct Message_140752410;
-void sub_0000000140752410(Message_140752410* pMessage);   // 0x0000000140752410
+struct Message_140752410;
+struct Message_140752410
+{
+    void Message_140752410::Clear();   // 0x0000000140752410
+};
 
 struct Message_140A98A80;
-void sub_0000000140A98A80(Message_140A98A80* pMessage);   // 0x0000000140A98A80
+struct Message_140A98A80;
+struct Message_140A98A80
+{
+    void Message_140A98A80::Clear();   // 0x0000000140A98A80
+};
 
 struct Message_140742E00
 {
@@ -84,11 +96,11 @@ void Message_140742E00::sub_000000014129E280()
     if (nHasBits & 7)
     {
         if (HasBit(0) && pChild0)
-            sub_0000000140754770(pChild0);
+            ((Message_140754770*)(pChild0))->Clear();
         if (HasBit(1) && pChild1)
-            sub_0000000140752410(pChild1);
+            ((Message_140752410*)(pChild1))->Clear();
         if (HasBit(2) && pChild2)
-            sub_0000000140A98A80(pChild2);
+            ((Message_140A98A80*)(pChild2))->Clear();
     }
     memset(&nHasBits, 0, sizeof(nHasBits));
     tUnknown.sub_000000014129E280();
