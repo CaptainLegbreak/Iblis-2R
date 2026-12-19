@@ -1,0 +1,6 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-18 22:30:26
+
+Positive anchored OBJECT_INIT table62/79 + complete primarya5q2.cpp783 and fullSpawnCaged400 /a5q6.cpp598Zoo. All directordinary deps knownsource/canonical actualParams42FF30, QuestCreateChainRecord365E40 actualprimaryQUESTS.CPP424; existingStateDebug opaque unchanged knownruntimewrapper (no downstream33F500 work); iterator full4args +trueprimary callbackroles keptopaque, no callback/networkbodywork. ZooMonStats06CAE0 exact, datasetcountF98actualfield, ordinarygameSeed helpers. Retail Zoo signed16 chosenID conversion explicitly retained from actual current instruction, no unproved semantic equivalence to classic int claimed. Officialpin stocktools, no unknown/protected/networkimplementation.
+
+Four bounded probes: sourcehelperchain420normalized/native419; retailshort-return+pre-rangeguard413; actualcomplete D2Client/Unknown_004BC500.cpp branch-local range returns423; count-limit initialization insidebreak417. Gaps are notisolated1/2bytes: opRSI/countRBP vsnativeopR14/countRSI; earlyincDX vsnative32branchlocalincrement and cachedALinitializedphi vsnative directmemorypredicate. Realretail signed16 conversion retained; actualfullrange423 source saved. No flags/checkchange/networkcallbackbodywork; avoid widthgrammar without newsourceevidence.
