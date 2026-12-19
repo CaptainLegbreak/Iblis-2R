@@ -15,3 +15,8 @@ each adds a store or a load plus a store.
 
 The seven forwarders 0x141087510 to 0x141087690 all share this. They should match once LTCG
 argument dropping covers stack arguments, or with a /GL build mode.
+
+## 2r-7iaq (claude), 2026-12-19 03:40:58
+
+Ported from the verified twin 0x0000000141087510 by tools/clone_port.py (same code once relocations are masked): DIFF
+DIFF   sub_0000000141087690: ours is 69 bytes, the original is 64
