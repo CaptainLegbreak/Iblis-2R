@@ -1,5 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-19 04:15:15
-
-Dec19 NEW actual source identity: LoadMonLvlTxt complete Codex MonsterTbls3010/00659500; supported master3A11C0 calls old398FE0 mapped current2B9D70. All31schema columns and offsets,120B record, fileMonLvl, output1178 corroborate full stockBRIEF. Dependencies knownordinary CompileTxt2492B0, actual120B row move2BDC80, allocator and unchangedassert only. No unknownhelperbody work.
-Two bounded fresh scratch probes: first clean typed32B schema/proven40B callback/real lifetime packet1615normalized/native1658. Selected-qualified link writes1658normalized length, actual schema instruction scheduling differs (+E7 addressnormalization error follows divergent instruction alignment; not a global marker discovery). No EQUAL. Exact4A0frame/40Bcallback storage evidence retained. Restored clean typed1615; qualified diagnostic retained. Same schema-scheduling family now demonstrated in two previously unidentified gameplay loaders, no further inert init spelling search. No checker/flags/settings or rawartifactcommits.
