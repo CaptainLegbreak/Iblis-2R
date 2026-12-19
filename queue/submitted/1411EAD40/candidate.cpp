@@ -1,4 +1,3 @@
-// Ported by tools/clone_port.py from the verified 0x0000000140742E00 (Message_140742E00::Clear): the same code once relocations are masked.
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
@@ -44,52 +43,58 @@ struct UnknownFieldSet
         pFields->nSize = 0;
     }
 
-    void sub_00000001411E8900()
+    void Clear()
     {
         if (pFields != 0)
             ClearFallback();
     }
 };
 
-struct Message_140752410;
-void sub_0000000140752410(Message_140752410* pMessage);   // 0x0000000140752410
+struct Message_140748E70;
+struct Message_140752410
+{
+    void Message_140752410::Clear();   // 0x0000000140752410
+};
 
-struct Message_14119CD90;
-void sub_000000014119CD90(Message_14119CD90* pMessage);   // 0x000000014119CD90
+struct Message_14073D910;
+struct Message_14119CD90
+{
+    void Message_14119CD90::Clear();   // 0x000000014119CD90
+};
 
-struct Message_14119E720;
-void sub_000000014119E720(Message_14119E720* pMessage);   // 0x000000014119E720
+struct Message_14073F9D0;
+void sub_000000014119DE30(Message_14073F9D0* pMessage);   // 0x000000014119DE30
 
-struct Message_140742E00
+struct Message_1411EAD40
 {
     void* pVtbl;
     UnknownFieldSet tUnknown;
     unsigned int nHasBits;
     int nCachedSize;
-    Message_140752410* pChild0;
-    Message_14119CD90* pChild1;
-    Message_14119E720* pChild2;
+    Message_140748E70* pChild0;
+    Message_14073D910* pChild1;
+    Message_14073F9D0* pChild2;
 
     bool HasBit(int nBit) const
     {
         return (nHasBits >> nBit) & 1;
     }
 
-    void sub_00000001411E8900();
+    void Clear();
 };
 
-// 0x00000001411E8900
-void Message_140742E00::sub_00000001411E8900()
+// 0x00000001411EAD40
+void Message_1411EAD40::Clear()
 {
     if (nHasBits & 7)
     {
         if (HasBit(0) && pChild0)
-            sub_0000000140752410(pChild0);
+            ((Message_140752410*)(pChild0))->Clear();
         if (HasBit(1) && pChild1)
-            sub_000000014119CD90(pChild1);
+            ((Message_14119CD90*)(pChild1))->Clear();
         if (HasBit(2) && pChild2)
-            sub_000000014119E720(pChild2);
+            sub_000000014119DE30(pChild2);
     }
     memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.sub_00000001411E8900();
+    tUnknown.Clear();
 }
