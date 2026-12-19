@@ -1,8 +1,10 @@
+// Ported by tools/clone_port.py from the verified 0x00000001407ED9C0 (sub_00000001407ED9C0): the same code once relocations are masked.
 extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001415714E0
 
 struct Buffer_1407ED9C0;
 
-bool sub_00000001407EA3C0(Buffer_1407ED9C0* pThis, unsigned int nCapacity);   // 0x00000001407E47E0
+bool sub_00000001407E47E0(Buffer_1407ED9C0* pThis, unsigned int nCapacity);   // 0x00000001407E47E0
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 struct Buffer_1407ED9C0
 {
@@ -27,7 +29,7 @@ Buffer_1407ED9C0* sub_0000000140F50E70(Buffer_1407ED9C0* pThis, const Buffer_140
             {
                 if (nSize > pThis->nCapacity)
                 {
-                    if (!sub_00000001407EA3C0(pThis, nSize))
+                    if (!sub_00000001407E47E0(pThis, nSize))
                         return pThis;
                     pDest = pThis->pData;
                 }
