@@ -1,0 +1,1 @@
+Complete modern unpaired14058EAD0 TeleportPad + primary ObjMode.cpp27 + anchoredtable27. Actual current extracts existing OBJMODE_TeleportToUnit helper3E6290(player,target,targetRoom); retain opaque ordinary gameplay role, do not reconstruct inlined teleport/client sender body. All room/unit accessors from actual source, real assert sites retained. Official exactpin stocktools.
