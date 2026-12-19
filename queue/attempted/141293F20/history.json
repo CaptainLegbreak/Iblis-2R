@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 1007,
   "last_problem": "sub_0000000141293F20: ours is 111 bytes, the original is 104"
+ },
+ {
+  "chat": "2r-fb30",
+  "contributor": "freebuff-cloud",
+  "claimed": "2026-12-19 05:16:24",
+  "released": "2026-12-19 05:17:55",
+  "reason": "cloud family run left it held after compile: DIFF: sub_0000000141293F20: ours is 111 bytes, the original is 104",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_0000000141293F20: ours is 111 bytes, the original is 104"
  }
 ]
