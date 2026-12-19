@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 2324,
   "last_problem": "DATATBLS_LoadRareSuffix_PrefixTxt: ours is 3 bytes, the original is 1327"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 03:50:06",
+  "released": "2026-12-19 03:58:02",
+  "reason": "First complete modern two-stage source1349normalized/1327; actual40B callbacks and72B matched Resize, string result/key homes not reused like retail. Two source probes; precise layout+fullsource retained.",
+  "compiles": 2,
+  "distance": 1029,
+  "last_problem": "DATATBLS_LoadRareSuffix_PrefixTxt: ours is 1356 bytes, the original is 1327",
+  "best": true
  }
 ]
