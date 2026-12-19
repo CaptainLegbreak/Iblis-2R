@@ -19,5 +19,15 @@
   "distance": 0,
   "last_problem": "Message_140742E00::sub_00000001411FCEF0+0x20: Clear is marked 0x1411aa1c0 but the original uses 0x140752410",
   "best": true
+ },
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 20:44:29",
+  "released": "2026-12-19 20:45:49",
+  "reason": "Ported from its shape twin 0x140742E00 (same instructions); result INCONSISTENT:",
+  "compiles": 1,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
  }
 ]
