@@ -138,8 +138,8 @@ def gen_source(va, info):
     }''' % (S, fn, S, compare, S, S, H, H, S)
     decl = ''
     if info['kind'] in (212, 216):
-        O = full(info['other'])
-        decl = 'struct Storage_%s;\nvoid* sub_%s(int nOp, Storage_%s* pSrc, void* pDst);   // 0x%s\n\n' % (O, O, O, O)
+        O, SO = full(info['other']), short(info['other'])
+        decl = 'struct Storage_%s;\nvoid* sub_%s(int nOp, Storage_%s* pSrc, void* pDst);   // 0x%s\n\n' % (SO, O, SO, O)
     return decl + '''int sub_%s();   // 0x%s
 
 struct Name_%s
