@@ -1,3 +1,4 @@
+// Ported by tools/clone_port.py from the verified 0x000000014118B330 (sub_000000014118B330): the same code once relocations are masked.
 struct IAllocator
 {
     virtual void Slot0();
@@ -26,7 +27,9 @@ inline IAllocator* GetAllocator()
 }
 
 extern const char g_00000001417D1BC0[];   // 0x00000001417D1BC0
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 void sub_00000001411B7740(void* p0);   // 0x00000001411B7740
+// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 void sub_0000000140A7CCF0(void* p0);   // 0x0000000140A7CCF0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
