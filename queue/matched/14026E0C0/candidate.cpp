@@ -1,5 +1,5 @@
-extern "C" unsigned long long __cdecl strlen(const char* szString);
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
+
+#include <cstring>
 
 struct D2ItemDataStrc
 {

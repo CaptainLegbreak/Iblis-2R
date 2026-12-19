@@ -1,5 +1,5 @@
-extern "C" unsigned int __cdecl _rotl(unsigned int, int);
-extern "C" unsigned int __cdecl _rotr(unsigned int, int);
+#include <intrin.h>
+
 #pragma intrinsic(_rotl, _rotr)
 
 // 0x0000000140078460

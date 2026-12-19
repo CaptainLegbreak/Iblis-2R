@@ -65,10 +65,10 @@ struct Range_00000001400A5020
     int nMax;
 };
 
-struct Setting_00000001400A5020
+struct Setting_00000001400A4060
 {
-    Setting_00000001400A5020(const char* szName, Function_00000001400A5020 tOnChange);   // 0x00000001400A3CB0
-    ~Setting_00000001400A5020();   // 0x00000001400A3DB0
+    Setting_00000001400A4060(const char* szName, Function_00000001400A5020 tOnChange);   // 0x00000001400A3CB0
+    ~Setting_00000001400A4060();   // 0x00000001400A3DB0
     char pad00[0x30];
     int nFlags;                       // +0x30
     OptionalInt_00000001400A5020 tMin;              // +0x34
@@ -81,9 +81,9 @@ struct Setting_00000001400A5020
 extern const char g_000000014171A6E0[];
 
 // 0x00000001400A5020
-Setting_00000001400A5020* sub_00000001400A5020()
+Setting_00000001400A4060* sub_00000001400A5020()
 {
-    static Setting_00000001400A5020 s_tSetting("VSync", Function_00000001400A5020(g_000000014171A6E0));
+    static Setting_00000001400A4060 s_tSetting("VSync", Function_00000001400A5020(g_000000014171A6E0));
     s_tSetting.nFlags = 1;
     return &s_tSetting;
 }

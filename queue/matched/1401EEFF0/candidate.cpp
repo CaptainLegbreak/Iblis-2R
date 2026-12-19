@@ -7,7 +7,7 @@ struct Entry_1401EEFF0
 
 struct Source_1401EEFF0
 {
-	Entry_1401EEFF0 sub_0000000140667940();   // 0x0000000140667940
+	Entry_1401EEFF0 GetRect();   // 0x0000000140667940
 };
 
 struct Widget_1401EEFF0
@@ -25,7 +25,7 @@ int sub_00000001401EEFF0(Widget_1401EEFF0* pWidget)
 {
 	if (pWidget->bUseSource)
 	{
-		Entry_1401EEFF0 tEntry = pWidget->pSource->sub_0000000140667940();
+		Entry_1401EEFF0 tEntry = pWidget->pSource->GetRect();
 		return tEntry.nValue;
 	}
 	Entry_1401EEFF0 tEntry = pWidget->tEntry;

@@ -1,7 +1,7 @@
 // 0x00000001401AC2B0  releases the shared handle of every entry in the global table
 
-extern "C" long _InterlockedDecrement(long volatile* pValue);
-#pragma intrinsic(_InterlockedDecrement)
+
+#include <intrin.h>
 
 struct RefCount_1401AC2B0
 {

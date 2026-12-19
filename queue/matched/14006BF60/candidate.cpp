@@ -1,6 +1,6 @@
 // Registers the "popcorn_liquid_v" shader with the shader table and drops the handle it hands back.
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 class RefCount_000000014006BF60
 {

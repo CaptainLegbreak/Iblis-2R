@@ -1,7 +1,7 @@
 // Move assignment: takes the source's shared pointer (leaving it empty), drops the reference this one held, then copies the 0x18-byte payload.
 
-extern "C" long _InterlockedExchangeAdd(long volatile* pTarget, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 struct RefCount_1401B1C30
 {

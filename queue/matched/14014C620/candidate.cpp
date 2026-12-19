@@ -1,7 +1,7 @@
 // 0x000000014014C620  resizes a byte array, zero-filling what it adds
 
-extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+
+#include <cstring>
 
 struct Array_1401048D0
 {

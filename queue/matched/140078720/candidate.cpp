@@ -1,5 +1,7 @@
 // Returns the message's sub-message at 0x20, creating an empty one on the default heap first when it has none;
 // marks the field present.
+#include <new>
+
 struct IAllocator
 {
     virtual void Slot0();
@@ -23,7 +25,6 @@ inline IAllocator* GetAllocator()
     return g_0000000141F2E780;
 }
 
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
 
 extern const char g_000000014174B068[];   // 0x000000014174B068
 

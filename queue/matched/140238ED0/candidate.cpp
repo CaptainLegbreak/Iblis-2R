@@ -1,7 +1,5 @@
-extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
-#pragma intrinsic(memcpy)
-extern "C" unsigned long long strlen(const char* szText);
-#pragma intrinsic(strlen)
+
+#include <cstring>
 
 struct Entry_140238ED0
 {

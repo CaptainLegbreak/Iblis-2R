@@ -1,13 +1,13 @@
 // 0x00000001401A3B00  looks up the title string of the open item-service panel
 
+#include <cstring>
+
 struct StringView_1401EB9D0
 {
     const char* pData;          // 0x00
     unsigned long long nSize;   // 0x08
 };
 
-extern "C" unsigned long long __cdecl strlen(const char* psz);
-#pragma intrinsic(strlen)
 
 extern int g_0000000141EDB0C8;              // 0x0000000141EDB0C8
 extern unsigned short g_0000000141EDAF64;   // 0x0000000141EDAF64

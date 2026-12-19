@@ -65,10 +65,10 @@ struct Range_00000001400A8E90
     int nMax;
 };
 
-struct Setting_00000001400A8E90
+struct Setting_00000001400A4060
 {
-    Setting_00000001400A8E90(const char* szName, Function_00000001400A8E90 tOnChange);   // 0x00000001400A3CB0
-    ~Setting_00000001400A8E90();   // 0x00000001400A3DB0
+    Setting_00000001400A4060(const char* szName, Function_00000001400A8E90 tOnChange);   // 0x00000001400A3CB0
+    ~Setting_00000001400A4060();   // 0x00000001400A3DB0
     char pad00[0x30];
     int nFlags;                       // +0x30
     OptionalInt_00000001400A8E90 tMin;              // +0x34
@@ -83,9 +83,9 @@ extern const char g_00000001417193F0[];
 extern const char g_0000000141758948[];
 
 // 0x00000001400A8E90
-Setting_00000001400A8E90* sub_00000001400A8E90()
+Setting_00000001400A4060* sub_00000001400A8E90()
 {
-    static Setting_00000001400A8E90 s_tSetting("Automap Room Name and Password", Function_00000001400A8E90(g_00000001417193F0));
+    static Setting_00000001400A4060 s_tSetting("Automap Room Name and Password", Function_00000001400A8E90(g_00000001417193F0));
     s_tSetting.nFlags = 1;
     s_tSetting.tMin = 0;
     s_tSetting.tMax = 1;

@@ -18,7 +18,7 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused;                          // 0x08
 };
-extern D2DataTablesSlotStrc g_0000000141E14C40[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
 // 0x00000001401B75D0
 Record_1401B75D0* sub_00000001401B75D0(unsigned char nVersion, int nIndex)
@@ -26,7 +26,7 @@ Record_1401B75D0* sub_00000001401B75D0(unsigned char nVersion, int nIndex)
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     if (nIndex < 0)
         return nullptr;
-    Table_1401B75D0* pTable = (Table_1401B75D0*)g_0000000141E14C40[nVersion].pDataTables;
+    Table_1401B75D0* pTable = (Table_1401B75D0*)g_aDataTables[nVersion].pDataTables;
     if ((unsigned long long)nIndex >= pTable->nRecords)
         return nullptr;
     return &pTable->pRecords[nIndex];

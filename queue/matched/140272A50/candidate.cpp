@@ -20,7 +20,7 @@ struct D2UnitStrc
 };
 
 Record_1400F94C0* sub_00000001400F94C0(uint8_t nVersion, int nId);   // 0x00000001400F94C0
-int sub_0000000140250F10(StatList*, int, StatRecord*);   // 0x0000000140250F10
+int GetTotal(StatList*, int, StatRecord*);   // 0x0000000140250F10
 
 inline int GetUnitStat_140272A50(D2UnitStrc* pUnit, int nStat, unsigned short nLayer)
 {
@@ -32,7 +32,7 @@ inline int GetUnitStat_140272A50(D2UnitStrc* pUnit, int nStat, unsigned short nL
     StatRecord* pRecord = (StatRecord*)sub_00000001400F94C0(pUnit->tableIndex, nStat);
     if (!pRecord)
         return 0;
-    return sub_0000000140250F10(pStats, (nStat << 16) | nLayer, pRecord);
+    return GetTotal(pStats, (nStat << 16) | nLayer, pRecord);
 }
 
 // 0x0000000140272A50

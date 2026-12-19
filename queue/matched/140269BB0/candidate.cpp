@@ -1,4 +1,5 @@
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned long long nSize);
+#include <cstring>
+
 #pragma function(memcpy)
 
 struct Elem_140269BB0

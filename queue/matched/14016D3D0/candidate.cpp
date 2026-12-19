@@ -7,7 +7,7 @@ extern int g_PlayerIndex; // 0x0000000141EBE5EC
 Unit* sub_0000000140073B10(int); // 0x0000000140073B10
 void sub_0000000140284D40(Unit*); // 0x0000000140284D40
 void sub_000000014015F290(Unit*); // 0x000000014015F290
-void sub_000000014027F320(Unit*,int); // 0x000000014027F320
+void UNITS_ChangeAnimMode(Unit*,int); // 0x000000014027F320
 void sub_00000001400BE470(Unit*); // 0x00000001400BE470
 // non-original: named inline cursor accessor keeps the two null-return guards explicit.
 static __forceinline Unit* GetCursor_14016D3D0(Inventory* pInventory) { if (!pInventory) return nullptr; if (pInventory->signature!=0x01020304) return nullptr; return pInventory->cursor; }
@@ -24,7 +24,7 @@ void sub_000000014016D3D0(Unit* pUnit,Inventory* pInventory,int nMode)
   }
  }
  sub_000000014015F290(GetCursor_14016D3D0(pInventory));
- sub_000000014027F320(pUnit,nMode);
+ UNITS_ChangeAnimMode(pUnit,nMode);
  Unit* pPlayer=sub_0000000140073B10(g_PlayerIndex);
  sub_00000001400BE470(pPlayer);
 }

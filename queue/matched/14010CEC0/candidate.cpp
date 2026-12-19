@@ -18,8 +18,8 @@ extern int g_0000000141ED9FF4;                      // 0x0000000141ED9FF4
 extern int g_0000000141EDA028;                      // 0x0000000141EDA028
 extern int g_0000000141EDA440;                      // 0x0000000141EDA440
 
-char* sub_000000014028B4C0();                       // 0x000000014028B4C0
-void sub_00000001400780C0(char* pSignal, const bool* pArg); // 0x00000001400780C0
+char* Events();                       // 0x000000014028B4C0
+void Notify(char* pSignal, const bool* pArg); // 0x00000001400780C0
 
 // 0x000000014010CEC0
 void sub_000000014010CEC0()
@@ -47,9 +47,9 @@ void sub_000000014010CEC0()
         g_0000000141ED4980.fVal = fRem < 0.0f ? 0.0f : fRem;
     }
 
-    char* pMgr = sub_000000014028B4C0();
+    char* pMgr = Events();
     EventArg tArg;
     tArg.b0 = false;
     tArg.b1 = false;
-    sub_00000001400780C0(pMgr + 0x4C8, &tArg.b0);
+    Notify(pMgr + 0x4C8, &tArg.b0);
 }

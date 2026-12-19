@@ -1,5 +1,5 @@
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
-#pragma intrinsic(memcpy)
+
+#include <cstring>
 
 struct IAllocator_415AEB00;
 struct IAllocatorVtbl_85FD60

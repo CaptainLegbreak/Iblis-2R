@@ -65,10 +65,10 @@ struct Range_00000001400A9C10
     int nMax;
 };
 
-struct Setting_00000001400A9C10
+struct Setting_00000001400A4060
 {
-    Setting_00000001400A9C10(const char* szName, Function_00000001400A9C10 tOnChange);   // 0x00000001400A3CB0
-    ~Setting_00000001400A9C10();   // 0x00000001400A3DB0
+    Setting_00000001400A4060(const char* szName, Function_00000001400A9C10 tOnChange);   // 0x00000001400A3CB0
+    ~Setting_00000001400A4060();   // 0x00000001400A3DB0
     char pad00[0x30];
     int nFlags;                       // +0x30
     OptionalInt_00000001400A9C10 tMin;              // +0x34
@@ -81,9 +81,9 @@ struct Setting_00000001400A9C10
 extern const char g_000000014171AC68[];
 
 // 0x00000001400A9C10
-Setting_00000001400A9C10* sub_00000001400A9C10()
+Setting_00000001400A4060* sub_00000001400A9C10()
 {
-    static Setting_00000001400A9C10 s_tSetting("Controller Rumble Enabled", Function_00000001400A9C10(g_000000014171AC68));
+    static Setting_00000001400A4060 s_tSetting("Controller Rumble Enabled", Function_00000001400A9C10(g_000000014171AC68));
     s_tSetting.nFlags = 1;
     return &s_tSetting;
 }

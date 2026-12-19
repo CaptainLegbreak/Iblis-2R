@@ -1,3 +1,5 @@
+#include <cstring>
+
 inline unsigned long long Length_14023D9F0(const char*);
 struct sub_00000001404C3BF0_Key
 {
@@ -30,7 +32,6 @@ struct sub_00000001404C3BF0_Table
 extern bool g_0000000141EDB11E;   // 0x0000000141EDB11E
 extern sub_00000001404C3BF0_Table g_00000001419F95B0;   // 0x00000001419F95B0
 extern sub_00000001404C3BF0_Table g_00000001419F95D0;   // 0x00000001419F95D0
-extern "C" unsigned long long strlen(const char*);
 // Actual supported93847 StringLength helper shape from completeRunes/CharStats source: zero only in the empty arm, standardstrlen otherwise.
 inline unsigned long long Length_14023D9F0(const char* text){unsigned long long n;if(*text)n=strlen(text);else n=0;return n;}
 

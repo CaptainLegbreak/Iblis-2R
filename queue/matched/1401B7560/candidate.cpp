@@ -22,12 +22,12 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 
-extern D2DataTablesSlotStrc g_0000000141E14C40[];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
 
 inline D2DataTablesStrc* DATATBLS_GetDataTables(uint8_t nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    return g_0000000141E14C40[nVersion].pDataTables;
+    return g_aDataTables[nVersion].pDataTables;
 }
 
 // Returns the positive 16-bit value at 0x184 of record nIndex in the data version's 0x2EC-byte table at 0x11E8

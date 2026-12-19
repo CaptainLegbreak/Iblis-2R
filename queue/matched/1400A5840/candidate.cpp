@@ -65,10 +65,10 @@ struct Range_00000001400A5840
     int nMax;
 };
 
-struct Setting_00000001400A5840
+struct Setting_00000001400A4060
 {
-    Setting_00000001400A5840(const char* szName, Function_00000001400A5840 tOnChange);   // 0x00000001400A3CB0
-    ~Setting_00000001400A5840();   // 0x00000001400A3DB0
+    Setting_00000001400A4060(const char* szName, Function_00000001400A5840 tOnChange);   // 0x00000001400A3CB0
+    ~Setting_00000001400A4060();   // 0x00000001400A3DB0
     char pad00[0x30];
     int nFlags;                       // +0x30
     OptionalInt_00000001400A5840 tMin;              // +0x34
@@ -94,9 +94,9 @@ extern const char g_0000000141719F08[];
 extern const char g_000000014171A088[];
 
 // 0x00000001400A5840
-Setting_00000001400A5840* sub_00000001400A5840()
+Setting_00000001400A4060* sub_00000001400A5840()
 {
-    static Setting_00000001400A5840 s_tSetting("Texture Quality", Function_00000001400A5840(g_000000014171A148));
+    static Setting_00000001400A4060 s_tSetting("Texture Quality", Function_00000001400A5840(g_000000014171A148));
     s_tSetting.nFlags = 4;
     s_tSetting.tMin = 2;
     s_tSetting.tMax = 5;

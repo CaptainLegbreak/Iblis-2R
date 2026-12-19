@@ -65,10 +65,10 @@ struct Range_00000001400A9B80
     int nMax;
 };
 
-struct Setting_00000001400A9B80
+struct Setting_00000001400A4060
 {
-    Setting_00000001400A9B80(const char* szName, Function_00000001400A9B80 tOnChange);   // 0x00000001400A3CB0
-    ~Setting_00000001400A9B80();   // 0x00000001400A3DB0
+    Setting_00000001400A4060(const char* szName, Function_00000001400A9B80 tOnChange);   // 0x00000001400A3CB0
+    ~Setting_00000001400A4060();   // 0x00000001400A3DB0
     char pad00[0x30];
     int nFlags;                       // +0x30
     OptionalInt_00000001400A9B80 tMin;              // +0x34
@@ -81,9 +81,9 @@ struct Setting_00000001400A9B80
 extern const char g_00000001417193F0[];
 
 // 0x00000001400A9B80
-Setting_00000001400A9B80* sub_00000001400A9B80()
+Setting_00000001400A4060* sub_00000001400A9B80()
 {
-    static Setting_00000001400A9B80 s_tSetting("Controller Weapon Swap Separate Bindings", Function_00000001400A9B80(g_00000001417193F0));
+    static Setting_00000001400A4060 s_tSetting("Controller Weapon Swap Separate Bindings", Function_00000001400A9B80(g_00000001417193F0));
     s_tSetting.nFlags = 0;
     return &s_tSetting;
 }

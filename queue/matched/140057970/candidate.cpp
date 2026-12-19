@@ -1,7 +1,7 @@
 // The dynamic initializer of a two-element global array: each element is constructed, the array is then
 // zero-initialized, and its destructor is registered with atexit.
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+#include <cstring>
+
 extern "C" int __cdecl atexit(void (__cdecl* pfnExit)());
 
 struct Slot_140057970

@@ -20,7 +20,7 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 
-extern D2DataTablesSlotStrc g_0000000141E14C40[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
 // Returns the record for an id in the version's table, or null when the id is out of range.
 // 0x0000000140213090
@@ -29,7 +29,7 @@ Record_140213090* sub_0000000140213090(uint8_t nVersion, int nId)
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     if (nId >= 0)
     {
-        D2DataTablesStrc* pDataTables = g_0000000141E14C40[nVersion].pDataTables;
+        D2DataTablesStrc* pDataTables = g_aDataTables[nVersion].pDataTables;
         if ((unsigned long long)nId < pDataTables->nRecords_13A8)
             return &pDataTables->pRecords_13A8[nId];
     }

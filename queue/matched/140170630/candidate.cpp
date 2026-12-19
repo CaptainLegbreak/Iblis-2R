@@ -1,3 +1,5 @@
+#include <new>
+
 // iblis: std:c++17
 // The "NPC Speech" setting: built on first use, then its range (0 to 2) and range validator set on every call.
 struct Callable_0000000140170630
@@ -42,7 +44,6 @@ struct Function_0000000140170630
     }
 };
 
-inline void* operator new(unsigned long long, void* pPlace) { return pPlace; }
 
 // A second callable kind, move-constructed in place (0x1400781C0) when assigned.
 struct Callable2_0000000140170630

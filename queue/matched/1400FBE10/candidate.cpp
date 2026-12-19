@@ -22,7 +22,7 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 
-extern D2DataTablesSlotStrc g_0000000141E14C40[];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
 
 Unit* sub_000000014006DD30(int nUnitId, int nUnitType);   // 0x000000014006DD30
 void sub_0000000140076C00(Unit* pUnit, int nIndex);   // 0x0000000140076C00
@@ -30,7 +30,7 @@ void sub_0000000140076C00(Unit* pUnit, int nIndex);   // 0x0000000140076C00
 inline D2DataTablesStrc* DATATBLS_GetDataTables(uint8_t nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    return g_0000000141E14C40[nVersion].pDataTables;
+    return g_aDataTables[nVersion].pDataTables;
 }
 
 #pragma pack(push, 1)

@@ -1,7 +1,7 @@
-extern "C" unsigned int __cdecl _rotl(unsigned int nValue, int nShift);
-#pragma intrinsic(_rotl)
 
 // 0x0000000140259590
+#include <intrin.h>
+
 void sub_0000000140259590(unsigned int* pValue)
 {
     unsigned int n = *pValue;

@@ -25,7 +25,7 @@ struct Buffer_1400964F0
     }
 };
 
-void sub_0000000140085E30(char* pThis);   // 0x0000000140085E30
+void Member_140079D20(char* pThis);   // 0x0000000140085E30
 // iblis: differs only the object is passed here; other units guess three more parameters
 
 // An entry member with its own out-of-line destructor.
@@ -35,7 +35,7 @@ struct Member140085E30_1400964F0
 
     ~Member140085E30_1400964F0()
     {
-        sub_0000000140085E30((char*)this);
+        Member_140079D20((char*)this);
     }
 };
 

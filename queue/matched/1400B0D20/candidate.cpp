@@ -1,7 +1,7 @@
 // Replaces part of a string with other text, which may itself lie inside the string.
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
-#pragma intrinsic(memcpy)
 // The runtime copy routine, reached under a second name for copies that may overlap (the runtime one moves safely).
+#include <cstring>
+
 namespace Overlap_1400B0D20
 {
 void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001415714E0

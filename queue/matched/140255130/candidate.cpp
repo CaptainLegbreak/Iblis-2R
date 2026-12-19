@@ -6,7 +6,7 @@ struct D2DataTablesSlotStrc
     void* pUnused08;
 };
 // iblis: differs each slot is 0x10 bytes (the index is scaled by 16)
-extern D2DataTablesSlotStrc g_0000000141E14C40[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
 struct Tables140255130
 {
@@ -41,7 +41,7 @@ int* sub_0000000140255130(Unit140255130* pUnit)
         {
             unsigned char nSlot = pUnit->nSlot;
             D2_ASSERT(nSlot >= 1 && nSlot <= 3);
-            Tables140255130* pTables = (Tables140255130*)g_0000000141E14C40[nSlot].pDataTables;
+            Tables140255130* pTables = (Tables140255130*)g_aDataTables[nSlot].pDataTables;
             return &pData->aBits[(pTables->nCount + 31) / 32];
         }
     }

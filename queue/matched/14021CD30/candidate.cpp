@@ -1,5 +1,5 @@
-extern "C" unsigned long long __cdecl strlen(const char* sz);
-#pragma intrinsic(strlen)
+
+#include <cstring>
 
 struct sub_000000014021CD30String
 {

@@ -31,7 +31,7 @@ struct Object
     const void* pVtbl;
 };
 extern const char g_000000014171E2C0[];   // 0x000000014171E2C0
-void sub_00000001406657F0(void* pObject);   // 0x00000001406657F0
+void EnumType_000000014014D5A0(void* pObject);   // 0x00000001406657F0
 
 // Scalar deleting destructor (compiler-made in the original): sets the vtable, destroys the members or base, then
 // frees when bit 0 of the flags is set.
@@ -39,7 +39,7 @@ void sub_00000001406657F0(void* pObject);   // 0x00000001406657F0
 Object* sub_000000014018B900(Object* pObject, unsigned int nFlags)
 {
     pObject->pVtbl = g_000000014171E2C0;
-    sub_00000001406657F0(pObject);
+    EnumType_000000014014D5A0(pObject);
     if (nFlags & 1)
         GetAllocator()->Free(pObject);
     return pObject;

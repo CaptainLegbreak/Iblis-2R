@@ -1,5 +1,6 @@
 // iblis: std:c++17
 #include <cstring>
+#include <intrin.h>
 
 using Size=unsigned long long;
 struct Deferred_A46A0{};
@@ -28,8 +29,6 @@ void sub_00000001400A4640(const char*); // 0x00000001400A4640
 struct Function_A46A0:Storage_1400781C0{explicit Function_A46A0(Deferred_A46A0){}void InitEmpty(){memset(aWords,0,sizeof aWords);aWords[0]=reinterpret_cast<void*>(1);}void Init(const void*table){aWords[0]=const_cast<void*>(table);}void Init(const void*table,void(*fn)(const char*)){aWords[1]=reinterpret_cast<void*>(fn);aWords[0]=const_cast<void*>(table);}explicit Function_A46A0(const void*table){aWords[0]=const_cast<void*>(table);}~Function_A46A0(){Reset();}void Reset(){auto p=(reinterpret_cast<Size>(aWords[0])&1)?reinterpret_cast<Callable_A46A0*>(reinterpret_cast<Size>(aWords[0])&~1ull):reinterpret_cast<Callable_A46A0*>(this);if(p){p->Destroy(false);sub_000000014005F1C0(reinterpret_cast<Tagged14005F1C0*>(this));}}};
 struct Optional_A46A0{int value;bool present;explicit Optional_A46A0(Deferred_A46A0){}};
 // non-original compiler memory boundary at the Setting constructor entry retains its observed runtime initialization instead of folding prefix writes into static data. It adds no machine operation or fake field access.
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 struct ZeroGroup_A46A0{char value[40];ZeroGroup_A46A0(){}void Clear(){memset(value,0,sizeof value);}};
 // non-original observed initialization view; callback storage40 is independently established by the actual0781C0 clone called on member140. Only observed coefficient/flag groups are initialized, no unseen optional values or gaps.
 struct Setting_00000001400A4060{const void*table;bool active;char gap9[3];ZeroGroup_A46A0 zeroGroup;Optional_A46A0 minimum,maximum;String_140035890 name;bool flag70;Function_A46A0 payload,onChange,validator,onSet,onReset,onCompute;

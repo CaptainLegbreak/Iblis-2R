@@ -22,7 +22,7 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused;                          // 0x08
 };
-extern D2DataTablesSlotStrc g_0000000141E14C40[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
 inline int GetCount_140241200(Thresholds_140241200* pThresholds, unsigned int nColumn)
 {
@@ -34,7 +34,7 @@ int sub_0000000140241200(unsigned char nVersion, unsigned int nColumn, unsigned 
 {
     unsigned int nCol = nColumn > 7 ? 0 : nColumn;
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    Thresholds_140241200* pThresholds = ((Tables_140241200*)g_0000000141E14C40[nVersion].pDataTables)->pThresholds;
+    Thresholds_140241200* pThresholds = ((Tables_140241200*)g_aDataTables[nVersion].pDataTables)->pThresholds;
     int nCount = GetCount_140241200(pThresholds, nCol);
     int i = 0;
     Row_140241200* pRow = pThresholds->aRows;

@@ -1,4 +1,5 @@
-extern "C" int memcmp(const void* pLeft, const void* pRight, unsigned long long nSize);
+
+#include <cstring>
 
 struct String_14006BE20
 {

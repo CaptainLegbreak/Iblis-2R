@@ -1,5 +1,5 @@
-extern "C" unsigned long long __cdecl strlen(const char* sz);
-#pragma intrinsic(strlen)
+#include <cstring>
+
 extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001415714E0
 
 int sub_000000014013E1B0(const char* szSource, int nUnknown, char* szDest, int nDestSize, void* pUnknown, int nFlags);   // 0x000000014013E1B0

@@ -1,4 +1,5 @@
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
+
+#include <cstring>
 
 extern char g_00000001419E95F0[];   // 0x00000001419E95F0
 extern char g_00000001419E8F90[];   // 0x00000001419E8F90

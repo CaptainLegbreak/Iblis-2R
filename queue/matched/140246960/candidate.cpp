@@ -14,7 +14,7 @@ struct IAllocator_415AEB00;
 struct AllocatorVTable{void*slots[4];void(*Free)(IAllocator_415AEB00*,void*);};
 struct IAllocator_415AEB00{AllocatorVTable*pVtbl;};
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
-void sub_00000001402492B0(unsigned char,const char*,const char*,const char*,D2BinFieldStrc*,Size,Callback*); // 0x00000001402492B0
+void DATATBLS_CompileTxt(unsigned char,const char*,const char*,const char*,D2BinFieldStrc*,Size,Callback*); // 0x00000001402492B0
 // iblis: differs current typed32B schema/40B callback views, all seven actual CompileTxt slots.
 void sub_000000014024C310(D2VectorStrc*,D2VectorStrc*); // 0x000000014024C310
 struct Tables{char gap[0x1518];D2VectorStrc difficulties;};
@@ -65,7 +65,7 @@ void DATATBLS_LoadDifficultyLevelsTxt(unsigned char version){
  };
  {
   D2VectorStrc rows;Callback callback(g_0000000141725FD0,&rows);
-  sub_00000001402492B0(version,"difficultylevels","difficultylevels","difficultylevels",fields,132,&callback);
+  DATATBLS_CompileTxt(version,"difficultylevels","difficultylevels","difficultylevels",fields,132,&callback);
   D2VectorStrc result;sub_000000014024C310(&result,&rows);FreeVector(&rows);
   auto target=&table->difficulties;
   if(target!=&result){FreeVector(target);sub_000000014024C310(target,&result);}

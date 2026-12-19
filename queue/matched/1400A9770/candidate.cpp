@@ -65,10 +65,10 @@ struct Range_00000001400A9770
     int nMax;
 };
 
-struct Setting_00000001400A9770
+struct Setting_00000001400A4060
 {
-    Setting_00000001400A9770(const char* szName, Function_00000001400A9770 tOnChange);   // 0x00000001400A3CB0
-    ~Setting_00000001400A9770();   // 0x00000001400A3DB0
+    Setting_00000001400A4060(const char* szName, Function_00000001400A9770 tOnChange);   // 0x00000001400A3CB0
+    ~Setting_00000001400A4060();   // 0x00000001400A3DB0
     char pad00[0x30];
     int nFlags;                       // +0x30
     OptionalInt_00000001400A9770 tMin;              // +0x34
@@ -83,9 +83,9 @@ extern const char g_000000014171AB48[];
 extern const char g_0000000141758948[];
 
 // 0x00000001400A9770
-Setting_00000001400A9770* sub_00000001400A9770()
+Setting_00000001400A4060* sub_00000001400A9770()
 {
-    static Setting_00000001400A9770 s_tSetting("Color Blind Strength", Function_00000001400A9770(g_000000014171AB48));
+    static Setting_00000001400A4060 s_tSetting("Color Blind Strength", Function_00000001400A9770(g_000000014171AB48));
     s_tSetting.nFlags = 100;
     s_tSetting.tMin = 0;
     s_tSetting.tMax = 100;

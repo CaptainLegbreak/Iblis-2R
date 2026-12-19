@@ -1,5 +1,5 @@
-extern "C" unsigned long long __cdecl strlen(const char* pString);
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
+#include <cstring>
+
 unsigned long long sub_00000001415801E4(const char* pString, unsigned long long nMaximum);   // 0x00000001415801E4
 
 // Appends the text to the buffer, truncating so the result fits the buffer size with its terminator; returns the length the full result would have had.

@@ -4,7 +4,7 @@ struct Member_140161DA0
 };
 
 void sub_0000000140166900(Member_140161DA0* pMember);   // 0x0000000140166900
-void sub_0000000140085E30(char* pThis);   // 0x0000000140085E30
+void Member_140079D20(char* pThis);   // 0x0000000140085E30
 // iblis: differs base destructor, only this is passed
 
 struct Widget_140161DA0
@@ -26,5 +26,5 @@ void sub_0000000140161DA0(Widget_140161DA0* pWidget)
     sub_0000000140166900(&pWidget->tThird);
     sub_0000000140166900(&pWidget->tSecond);
     sub_0000000140166900(&pWidget->tFirst);
-    sub_0000000140085E30((char*)pWidget);
+    Member_140079D20((char*)pWidget);
 }

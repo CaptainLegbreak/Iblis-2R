@@ -19,7 +19,7 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused;                          // 0x08
 };
-extern D2DataTablesSlotStrc g_0000000141E14C40[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
 // The data tables as this file reads them: only the record count it checks.
 struct Tables_1400FCC00
@@ -53,7 +53,7 @@ inline unsigned char GetDataVersion_1400FCC00()
 inline Tables_1400FCC00* GetTables_1400FCC00(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    return (Tables_1400FCC00*)g_0000000141E14C40[nVersion].pDataTables;
+    return (Tables_1400FCC00*)g_aDataTables[nVersion].pDataTables;
 }
 
 // Hands the message's record index on to sub_00000001400E3B70 when it is inside the record table of the current data version.
@@ -63,7 +63,7 @@ void sub_00000001400FCC00(const Message_1400FCC00* pMessage)
     unsigned short nIndex = pMessage->nIndex;
     unsigned char nVersion = GetDataVersion_1400FCC00();
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    Tables_1400FCC00* pTables = (Tables_1400FCC00*)g_0000000141E14C40[nVersion].pDataTables;
+    Tables_1400FCC00* pTables = (Tables_1400FCC00*)g_aDataTables[nVersion].pDataTables;
     if (nIndex < pTables->nRecords)
         sub_00000001400E3B70(nVersion, nIndex, 0);
 }

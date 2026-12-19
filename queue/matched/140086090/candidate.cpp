@@ -1,6 +1,6 @@
 // Finds the node before the first entry whose key equals the given text in a singly-linked bucket; returns the last node when none matches.
-extern "C" int memcmp(const void* p1, const void* p2, unsigned long long nSize);
-#pragma intrinsic(memcmp)
+
+#include <cstring>
 
 struct StringView_0000000140086090
 {

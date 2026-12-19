@@ -1,3 +1,5 @@
+#include <intrin.h>
+
 struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
@@ -33,8 +35,6 @@ void sub_0000000140BC8180(void* pList, char* pObject);   // 0x0000000140BC8180
 extern sub_0000000140BC7BB0_Object g_0000000141E4EBB0;   // 0x0000000141E4EBB0
 extern _RTL_SRWLOCK g_0000000141E4EC48;                  // 0x0000000141E4EC48
 
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
 
 // Drops a reference; the last one cleans the object up and returns it to the free list.
 // 0x0000000140144890

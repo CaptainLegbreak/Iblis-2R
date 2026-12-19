@@ -15,7 +15,7 @@ struct List_140255A50
 };
 
 struct StatList;
-void sub_0000000140254130(unsigned char nKind, StatList* pTarget, int nSecond, int nValue, unsigned short nFirst);   // 0x0000000140254130
+void AddStat(unsigned char nKind, StatList* pTarget, int nSecond, int nValue, unsigned short nFirst);   // 0x0000000140254130
 
 // 0x0000000140255A50
 void sub_0000000140255A50(unsigned char nKind, StatList* pTarget, List_140255A50* pList)
@@ -23,5 +23,5 @@ void sub_0000000140255A50(unsigned char nKind, StatList* pTarget, List_140255A50
     if (!pTarget || !pList)
         return;
     for (Entry_140255A50* pEntry = pList->pEntries, *pEnd = pList->pEntries + pList->nCount; pEntry != pEnd; ++pEntry)
-        sub_0000000140254130(nKind, pTarget, pEntry->nSecond, pEntry->nValue, pEntry->nFirst);
+        AddStat(nKind, pTarget, pEntry->nSecond, pEntry->nValue, pEntry->nFirst);
 }

@@ -11,18 +11,18 @@ struct D2StatChangeEventStrc {
     int stat;
     int amount;
 };
-void sub_0000000140254130(unsigned char, StatList*, int, int, unsigned short); // 0x140254130
-char* sub_000000014028B4C0(); // 0x14028B4C0
-void sub_00000001400780C0(char*, const bool*); // 0x1400780C0
+void AddStat(unsigned char, StatList*, int, int, unsigned short); // 0x140254130
+char* Events(); // 0x14028B4C0
+void Notify(char*, const bool*); // 0x1400780C0
 
 // 0x1402544F0
 void sub_00000001402544F0(D2UnitStrc* unit, int stat, int amount)
 {
     if (!amount) return;
     D2_ASSERT(unit);
-    sub_0000000140254130(unit->tableIndex, unit->stats, stat, amount, 0);
+    AddStat(unit->tableIndex, unit->stats, stat, amount, 0);
     if (amount > 0) {
         D2StatChangeEventStrc change = { unit, stat, amount };
-        sub_00000001400780C0(sub_000000014028B4C0() + 0x5c8, reinterpret_cast<const bool*>(&change));
+        Notify(Events() + 0x5c8, reinterpret_cast<const bool*>(&change));
     }
 }

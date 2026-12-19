@@ -65,10 +65,10 @@ struct Range_00000001400A9A50
     int nMax;
 };
 
-struct Setting_00000001400A9A50
+struct Setting_00000001400A4060
 {
-    Setting_00000001400A9A50(const char* szName, Function_00000001400A9A50 tOnChange);   // 0x00000001400A3CB0
-    ~Setting_00000001400A9A50();   // 0x00000001400A3DB0
+    Setting_00000001400A4060(const char* szName, Function_00000001400A9A50 tOnChange);   // 0x00000001400A3CB0
+    ~Setting_00000001400A4060();   // 0x00000001400A3DB0
     char pad00[0x30];
     int nFlags;                       // +0x30
     OptionalInt_00000001400A9A50 tMin;              // +0x34
@@ -83,9 +83,9 @@ extern const char g_000000014171AB78[];
 extern const char g_0000000141758948[];
 
 // 0x00000001400A9A50
-Setting_00000001400A9A50* sub_00000001400A9A50()
+Setting_00000001400A4060* sub_00000001400A9A50()
 {
-    static Setting_00000001400A9A50 s_tSetting("Controller Cursor Speed", Function_00000001400A9A50(g_000000014171AB78));
+    static Setting_00000001400A4060 s_tSetting("Controller Cursor Speed", Function_00000001400A9A50(g_000000014171AB78));
     s_tSetting.nFlags = 2800;
     s_tSetting.tMin = 1000;
     s_tSetting.tMax = 5000;

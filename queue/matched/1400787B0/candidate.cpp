@@ -1,7 +1,7 @@
+#include <cstring>
+#include <new>
+
 typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
 
 struct IAllocator
 {

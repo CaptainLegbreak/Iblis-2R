@@ -1,6 +1,7 @@
 // 0x00000001402318F0  erases the characters [pFirst, pLast) of a string and returns pFirst
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
+
+#include <cstring>
 
 struct sub_00000001402318F0_String
 {

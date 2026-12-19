@@ -1,5 +1,5 @@
-extern "C" void* memcpy(void*,const void*,unsigned long long);
-extern "C" void* memset(void*,int,unsigned long long);
+#include <cstring>
+
 #pragma intrinsic(memcpy,memset)
 struct IAllocator_415AEB00;
 struct AllocatorVtbl_14009A6D0 { void* slot0; void* (*Allocate)(IAllocator_415AEB00*,unsigned long long,unsigned long long); void* slots10[2]; void (*Free)(IAllocator_415AEB00*,void*); };

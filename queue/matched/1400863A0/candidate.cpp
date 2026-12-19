@@ -7,7 +7,7 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_0000000140085E30(void* pObject);   // 0x0000000140085E30
+void Member_140079D20(void* pObject);   // 0x0000000140085E30
 // iblis: differs only the object in rcx is passed here; the other unit gives it four parameters
 
 struct Buffer_1400863A0
@@ -42,7 +42,7 @@ struct Object_1400863A0
 // 0x00000001400863A0
 void sub_00000001400863A0(Object_1400863A0* pThis)
 {
-    sub_0000000140085E30(pThis->member78);
+    Member_140079D20(pThis->member78);
     FreeBuffer_1400863A0(&pThis->buffer58);
     FreeBuffer_1400863A0(&pThis->buffer30);
 }

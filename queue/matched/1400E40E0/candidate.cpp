@@ -1,4 +1,5 @@
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned long long nSize);
+
+#include <cstring>
 
 struct IAllocator_1400E40E0
 {
