@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415B2590",
+ "target": "sub_00000001415B2590",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_00000001415B2590::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001415B2590"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d3503aafb448a7c123535c2ea51db8e2a5519830c0c16ffc3ade72242e086594",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 00:01:27",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb11",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:43:47",
+   "released": "2026-12-12 22:46:18",
+   "reason": "open cmp/jl free family",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_00000001415B2590: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ]
+}
