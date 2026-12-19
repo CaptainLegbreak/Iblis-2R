@@ -9,5 +9,15 @@
   "distance": 20,
   "last_problem": "ItemRows::ItemRows: 20 byte(s) differ, first at +0x5: ours 57 48 83 ec 20 48 8b f9 / original 56 48 83 ec 20 48 8b f1",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 14:19:14",
+  "released": "2026-12-19 14:19:57",
+  "reason": "ONE fresh actual standardplacement<vcruntime_new.h> +copyconstruction probe inert404/native404, same20 self/end operands. Supported448B row/source/allocation maintained; no RAgrammar/check changes. Hypothesis exhausted.",
+  "compiles": 3,
+  "distance": 20,
+  "last_problem": "ItemRows::ItemRows: 20 byte(s) differ, first at +0x5: ours 57 48 83 ec 20 48 8b f9 / original 56 48 83 ec 20 48 8b f1"
  }
 ]
