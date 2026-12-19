@@ -18,5 +18,16 @@
   "distance": null,
   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-7iaq",
+  "contributor": "claude",
+  "claimed": "2026-12-19 03:13:51",
+  "released": "2026-12-19 03:14:04",
+  "reason": "clone_port from twin 0x0000000140C0A870: INCONSISTENT:   the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):     candidate.cpp:29: function sub_0000000140069CC0 is declared void(void*) here but void(Array_140069CC0*) by its definition",
+  "compiles": 1,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
  }
 ]
