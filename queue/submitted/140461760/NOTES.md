@@ -1,0 +1,1 @@
+Full primary SkillNec.cpp2725 callback26. Baseline586/native585. Generic death mask raw int AND remained586; explicit generic flag if-return1/return0 restores native TEST and exact RSI home,585B EQUAL. Complete ordinary owner/stat/ratio source retained; no flags or ABI changes. Canonical MonsterRecord type renamed to actual Record_14006CAE0 before logged comparison.

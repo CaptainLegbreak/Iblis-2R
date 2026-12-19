@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140461760",
+ "target": "sub_0000000140461760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner, Stat, Dead, ClassId, Param5, ApplyRatio_293A70"
+ ],
+ "functions_verified": [
+  "0x0000000140461760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2dbdc76ab330c397f9d3aad22c47d64c14a8863e9e6c55f3b7adb64604efa335",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 17:54:46",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
