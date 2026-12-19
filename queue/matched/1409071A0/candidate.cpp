@@ -1,7 +1,7 @@
 // Clears a vector of 0x18-byte entries, dropping each entry's counted reference (the last one is released through
 // slot 3).
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 struct Counted_1409071A0
 {

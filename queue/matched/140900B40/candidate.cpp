@@ -1,11 +1,8 @@
 // The virtual copy of a callable holding 64 bytes of captures: base vtable, captures copied in place, derived vtable.
+#include <new>
+
 typedef unsigned long long size_t;
 
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept
-{
-    (void)_Size;
-    return _Where;
-}
 
 extern char g_0000000141717B20[];   // 0x0000000141717B20
 extern char g_000000014175C050[];   // 0x000000014175C050

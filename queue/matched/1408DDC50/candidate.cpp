@@ -1,4 +1,5 @@
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
+#include <cstring>
+
 struct Buffer_1408DDC50 { void* vtbl; void* pData; unsigned int nSize; };
 
 // 0x00000001408DDC50

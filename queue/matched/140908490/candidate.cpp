@@ -1,7 +1,7 @@
 // Frees a vector of 24-byte elements that each hold a weak reference: drops every weak count, frees the storage
 // and empties the vector.
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 struct IAllocator_14053D7B0
 {

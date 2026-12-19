@@ -17,7 +17,7 @@ struct sub_0000000140932B30_Node
     char tValue[8];                         // 0x28
 };
 
-void sub_00000001409B4C60(void* pValue);   // 0x00000001409B4C60
+void Base(void* pValue);   // 0x00000001409B4C60
 
 // Frees a subtree: the right branch recursively, the left one in the loop; each node's value is destroyed first.
 // 0x0000000140932B30
@@ -27,7 +27,7 @@ void sub_0000000140932B30(void* pTree, sub_0000000140932B30_Node* pNode)
     {
         sub_0000000140932B30(pTree, pNode->pRight);
         sub_0000000140932B30_Node* pNext = pNode->pLeft;
-        sub_00000001409B4C60(pNode->tValue);
+        Base(pNode->tValue);
         sub_0000000140BB4BD0()->Free(pNode);
         pNode = pNext;
     }

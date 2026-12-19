@@ -1,8 +1,8 @@
 // 0x000000014090FB40  assigns six 0x10-byte handles from a source array; if any source handle is empty,
 // releases the shared reference held at +0x140.
 
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-extern "C" long _InterlockedDecrement(long volatile* pAddend);
+#include <intrin.h>
+
 #pragma intrinsic(_InterlockedExchangeAdd, _InterlockedDecrement)
 
 struct RefCount_14090FB40

@@ -1,5 +1,7 @@
 // std::_Func_impl_no_alloc::_Copy/_Move of a small callable (a pointer and a 16-byte capture): writes the
 // _Func_base vtable, copies the callable, then the derived vtable.
+#include <new>
+
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_000000014175CD50[];   // 0x000000014175CD50
 
@@ -25,11 +27,6 @@ struct Callable_140929610
 
 typedef unsigned long long size_t;
 
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept
-{
-    (void)_Size;
-    return _Where;
-}
 
 // 0x0000000140929610
 Callable_140929610* sub_0000000140929610(const Callable_140929610* pThis, Callable_140929610* pWhere)

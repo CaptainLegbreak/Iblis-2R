@@ -4,7 +4,7 @@ struct Unk1409375C0
     int n4E4;                               // 0x4E4
 };
 
-void sub_0000000140EE8F80(char* pTarget, char* pSource, const int* pValue);   // 0x0000000140EE8F80
+void sub_0000000140EE8F80(void* pDst, void* pSrc, int* pValue);   // 0x0000000140EE8F80
 
 // 0x00000001409375C0
 void sub_00000001409375C0(Unk1409375C0* pThis, void* pUnused, char* pTarget, char* pSource)

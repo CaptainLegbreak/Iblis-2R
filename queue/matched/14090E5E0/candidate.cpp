@@ -1,3 +1,5 @@
+#include <new>
+
 struct Payload_1402A5F60
 {
     void* aData[0xB8 / 8];
@@ -5,11 +7,6 @@ struct Payload_1402A5F60
     Payload_1402A5F60(const Payload_1402A5F60& other);   // 0x0000000140111C30
 };
 typedef unsigned long long size_t;
-inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
-{
-    (void)nSize;
-    return pWhere;
-}
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_000000014175C778[];   // 0x000000014175C778
 

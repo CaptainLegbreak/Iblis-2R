@@ -1,7 +1,7 @@
 // Drops the shared reference held at +0x10 (std::shared_ptr control block: dispose on the last use, destroy on the
 // last weak reference), then destroys the object held at +0x00 when there is one.
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 struct RefCountBase_14090CA40
 {
