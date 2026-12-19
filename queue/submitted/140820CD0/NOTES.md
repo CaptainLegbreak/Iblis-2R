@@ -1,0 +1,1 @@
+Not attempted in this chat (time). Red-black tree erase fixup (MSVC _Tree extract rebalance): node parent +0, left +8, right +0x10, colour byte +0x18 (1 = black), head in the tree object; rotations inlined both ways.
