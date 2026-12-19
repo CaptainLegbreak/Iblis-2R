@@ -247,6 +247,9 @@ class Comparer:
         name = undecorate_base(sym['name'])
         if not ours and not chain:
             return   # leaf on both sides
+        if len(ours) == 1 and len(chain) > 1 and ours[0][0] == 0 and chain[0][0] == va - BASE:
+            self.split_unwind(ours[0], chain, va, name)
+            return
         if len(ours) != len(chain):
             raise Mismatch('%s: %d unwind entries on our side, %d on the original' % (name, len(ours), len(chain)))
         for (rel, sec, off), (b, e, u) in zip(ours, chain):
@@ -254,6 +257,51 @@ class Comparer:
                 raise Mismatch('%s: an unwind entry starts at +%#x on our side, +%#x on the original'
                                % (name, rel, b - (va - BASE)))
             self.xdata(sec, off, BASE + u, name if rel == 0 else '%s+%#x' % (name, rel))
+
+    def our_xdata(self, sec, off):
+        """The bytes of the unwind info our .pdata entry at off points at."""
+        rel = [r for r in sec['relocs'] if r[0] == off + 8][0]
+        xsym = self.obj.symbols[rel[1]]
+        a = struct.unpack_from('<i', sec['data'], off + 8)[0]
+        xsec = self.obj.sections[xsym['sec'] - 1]
+        start = xsym['value'] + a
+        return xsec['data'][start:]
+
+    def split_unwind(self, entry, chain, va, name):
+        """Profile-guided layout (owner-approved 2026-12-19): where the retail build shrink-wraps a register save into
+        a block of its own, it splits the function's unwind data into a root entry and entries chained to it (one
+        for the block with the save, one after it with no codes). A per-unit compile keeps one entry whose prolog
+        reaches the save. Accept that when the two say the same thing: no handlers on either side, the same frame
+        register, the root's codes equal to ours that lie inside the root's prolog (offsets included), every chained
+        entry chained to the root and free of a frame register, and the rest of our codes equal, as a multiset, to
+        the chained entries' codes. The code bytes themselves are compared as usual."""
+        rel, sec, off = entry
+        ov, oflags, oprolog, oframe, ocodes = parse_unwind(self.our_xdata(sec, off))
+        root_b, root_e, root_u = chain[0]
+        rv, rflags, rprolog, rframe, rcodes = parse_unwind(self.img.read(root_u, 260))
+        if oflags or rflags:
+            raise Mismatch('%s: split unwind data with a handler or chain flag on the root' % name)
+        if (ov, oframe) != (rv, rframe):
+            raise Mismatch('%s: unwind version or frame register differs from the original root' % name)
+        inside = [c for c in ocodes if c[0] <= rprolog]
+        rest = sorted(c[1:] for c in ocodes if c[0] > rprolog)
+        if inside != rcodes:
+            raise Mismatch('%s: our prolog unwind codes %s, the original root\'s %s' % (name, inside, rcodes))
+        chained = []
+        for b, e, u in chain[1:]:
+            cv, cflags, cprolog, cframe, ccodes = parse_unwind(self.img.read(u, 260))
+            if cflags != 4 or cframe != (0, 0):
+                raise Mismatch('%s: chained unwind entry at %#x is not a plain chain' % (name, BASE + b))
+            slots = sum(c[4] for c in ccodes)
+            n = 4 + ((slots + 1) & ~1) * 2   # the parent's RUNTIME_FUNCTION follows the codes
+            parent = struct.unpack_from('<I', self.img.read(u, n + 12), n)[0]
+            if parent != root_b:
+                raise Mismatch('%s: chained unwind entry at %#x does not chain to the root' % (name, BASE + b))
+            chained += [c[1:] for c in ccodes]
+        if rest != sorted(chained):
+            raise Mismatch('%s: our shrink-wrapped unwind codes %s, the original\'s chained entries %s'
+                           % (name, rest, sorted(chained)))
+        self.notes.append('  %s: split unwind accepted (%d chained entries)' % (name, len(chain) - 1))
 
     def xdata(self, sec, off, orig_u, what):
         rel = [r for r in sec['relocs'] if r[0] == off + 8][0]
@@ -276,6 +324,23 @@ class Comparer:
         elif flags & 4:   # chained: the parent's RUNTIME_FUNCTION follows the codes
             n += 12
         self.region(xsec, start, start + n, orig_u, 'unwind info of ' + what)
+
+
+UNWIND_SLOTS = {0: 1, 2: 1, 3: 1, 4: 2, 5: 3, 8: 2, 9: 3, 10: 1}
+
+
+def parse_unwind(b):
+    """UNWIND_INFO: (version, flags, prolog size, (frame register, frame offset), codes), each code
+    (prolog offset, operation, op info, extra slot bytes, slot count)."""
+    version, flags = b[0] & 7, b[0] >> 3
+    prolog, count, frame = b[1], b[2], (b[3] & 15, b[3] >> 4)
+    codes, i = [], 0
+    while i < count:
+        o, op, info = b[4 + 2 * i], b[5 + 2 * i] & 15, b[5 + 2 * i] >> 4
+        n = (2 if info == 0 else 3) if op == 1 else UNWIND_SLOTS.get(op, 1)
+        codes.append((o, op, info, bytes(b[6 + 2 * i:4 + 2 * (i + n)]), n))
+        i += n
+    return version, flags, prolog, frame, codes
 
 
 def dry_check(src, va):

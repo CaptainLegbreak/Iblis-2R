@@ -49,6 +49,13 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   family (0x1406F5680, 402 of 402), on 0x14065C2E0 (a static object with a constructor and destructor) and on
   0x140D560D0 (`static Panel s; return &s;`, where the initialiser returns through `mov rax, rbx`: the compiler
   makes that itself).
+- **Split unwind data from PGO shrink-wrapping** (owner-approved matcher change, 2026-12-19): where the profile moved a
+  static's initialiser inline and the initialiser saves a register (`mov [rsp+0x30], rbx` inside the block), the
+  retail build gives the function a root `.pdata` entry plus chained ones (the save's block, then a code-less tail);
+  our compile has one entry whose prolog reaches the save. `match.py` accepts that (`split unwind accepted`) when the
+  root's codes equal ours inside its prolog, the chained entries chain to the root, and the remaining codes agree.
+  First used on the type-descriptor accessors (0x1405450C0; `static Object s; return &s;` with an inline type-info
+  getter calling 0x1405483C0 twice).
 - **Leaf functions** (no `.pdata`) are in `build/functions.json` as found from call sites (1,521): their length is
   decoded, not recorded, so a leaf that ends in a jump table or padding may be measured short. Tell the owner.
 
