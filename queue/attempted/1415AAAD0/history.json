@@ -28,5 +28,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "sub_00000001415AAAD0: 0 unwind entries on our side, 1 on the original"
+ },
+ {
+  "chat": "2r-fc07",
+  "contributor": "freebuff-cloud",
+  "claimed": "2026-12-19 08:40:58",
+  "released": "2026-12-19 08:41:49",
+  "reason": "cloud family run left it held after compile: DIFF: sub_00000001415AAAD0: 0 unwind entries on our side, 1 on the original",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001415AAAD0: 0 unwind entries on our side, 1 on the original"
  }
 ]
