@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 21:20:43",
+  "released": "2026-12-18 21:23:18",
+  "reason": "Fullprimary+modern565520+verifiedDamageRAII baseline2375normalized/native2341. Actual ElementalLength fullfifthflagsetup retained(native4); broadphase residue, no inferred omission/privateparity.1meaningfulbaseline.",
+  "compiles": 1,
+  "distance": 1055,
+  "last_problem": "SKILLS_SrvSt35_Vengeance: ours is 2396 bytes, the original is 2341",
+  "best": true
+ }
+]
