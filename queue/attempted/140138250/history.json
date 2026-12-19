@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-19 21:15:18",
+  "released": "2026-12-19 21:17:41",
+  "reason": "IPRA: the anti-tamper guard keeps the image base in r9 across calls to 0x140078480/0x140078490 (ours needs rbx); guard byte lives in the 2nd param's home slot",
+  "compiles": 2,
+  "distance": 1021,
+  "last_problem": "sub_0000000140138250: ours is 214 bytes, the original is 235",
+  "best": true
+ }
+]
