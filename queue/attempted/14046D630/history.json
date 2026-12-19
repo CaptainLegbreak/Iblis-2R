@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:42:43",
+  "released": "2026-12-18 20:48:58",
+  "reason": "Corrected full source currentmap+realStat wrapper1029raw/1015norm/native1015 but Game/Skill roles/reloc phase differ. Earlier metricbest has old mapping error; use latest-fullsource perNOTES. No EQUAL/bypass.",
+  "compiles": 2,
+  "distance": 1014,
+  "last_problem": "SKILLS_SrvDo012_Strafe: ours is 1029 bytes, the original is 1015",
+  "best": true
+ }
+]
