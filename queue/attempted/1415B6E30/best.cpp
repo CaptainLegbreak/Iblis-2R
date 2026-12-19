@@ -1,4 +1,5 @@
-// Destroys the static object at 0x000000014205FEF8 at exit.
+// Written by port/autogen.py from the disassembly.
+
 void sub_0000000140069240(void* pObject);   // 0x0000000140069240
 extern char g_000000014205FEF8[];   // 0x000000014205FEF8
 
