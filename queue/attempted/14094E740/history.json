@@ -9,5 +9,15 @@
   "distance": 2,
   "last_problem": "sub_000000014094E740: 2 byte(s) differ, first at +0x2: ours c1 f8 e9 00 00 00 00 / original e9 08 e9 07 3b fe ff",
   "best": true
+ },
+ {
+  "chat": "2r-fb25",
+  "contributor": "freebuff-cloud",
+  "claimed": "2026-12-19 04:15:09",
+  "released": "2026-12-19 04:16:48",
+  "reason": "cloud family run left it held after compile: DIFF: target: CD_14094E740::sub_0000000140932250 is marked 0x140932250 but the original uses 0x14094e740",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "target: CD_14094E740::sub_0000000140932250 is marked 0x140932250 but the original uses 0x14094e740"
  }
 ]
