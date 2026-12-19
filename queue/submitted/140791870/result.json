@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140791870",
+ "target": "sub_0000000140791870",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocWithHook_140791870, FreeMemory_140791870, AllocMemory_140791870"
+ ],
+ "functions_verified": [
+  "0x0000000140791870"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8b4a1ed26e45c0ccdcef1181352de32b4fb1dd0a63d38ed0f816698f457a9a2a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:28:59",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": []
+}
