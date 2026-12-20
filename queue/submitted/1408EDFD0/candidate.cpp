@@ -50,7 +50,7 @@ struct MetaAny_140548580
 };
 
 // meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_1408EE2C0
+struct MetaHandle_1408EDFD0
 {
     MetaAny_140548580 tAny;
 };
@@ -62,20 +62,34 @@ bool sub_00000001406F82D0(MetaAny_1406F82D0* pAny);   // 0x00000001406F82D0
 struct Any_1406F65A0;
 const void* sub_00000001406F65A0(const Any_1406F65A0* pAny);   // 0x00000001406F65A0
 
-// The class as this setter sees it: the member at 0x4.
-struct Class_1408EE2C0
+// A two-float vector with a member-wise assignment.
+struct Vector2
 {
-    char aUnknown00[0x4];
-    float tMember;
+    float x, y;
+
+    Vector2& operator=(const Vector2& other)
+    {
+        x = other.x;
+        y = other.y;
+        return *this;
+    }
 };
 
-// 0x00000001408EE2C0
-bool sub_00000001408EE2C0(MetaHandle_1408EE2C0 tInstance, MetaAny_140548580 tValue)
+// The class as this setter sees it: the member at 0x18b4.
+struct Class_1408EDFD0
 {
-    Class_1408EE2C0* pClass = (Class_1408EE2C0*)sub_00000001408F5210(reinterpret_cast<const Any_1408F5210*>(&tInstance.tAny));
+    char aUnknown00[0x18b4];
+    Vector2 tMember;
+};
+
+// 0x00000001408EDFD0
+bool sub_00000001408EDFD0(MetaHandle_1408EDFD0 tInstance, MetaAny_140548580 tValue)
+{
+    Class_1408EDFD0* pClass = (Class_1408EDFD0*)sub_00000001408F5210(reinterpret_cast<const Any_1408F5210*>(&tInstance.tAny));
     if (pClass && sub_00000001406F82D0(reinterpret_cast<MetaAny_1406F82D0*>(&tValue)))
     {
-        pClass->tMember = *static_cast<const float*>(sub_00000001406F65A0(reinterpret_cast<const Any_1406F65A0*>(&tValue)));
+        const Vector2 tCast = *static_cast<const Vector2*>(sub_00000001406F65A0(reinterpret_cast<const Any_1406F65A0*>(&tValue)));
+        pClass->tMember = tCast;
         return true;
     }
     return false;

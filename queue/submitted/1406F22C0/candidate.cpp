@@ -50,32 +50,46 @@ struct MetaAny_140548580
 };
 
 // meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_1408EF760
+struct MetaHandle_1406F22C0
 {
     MetaAny_140548580 tAny;
 };
 
-struct Any_1408F5210;
-const void* sub_00000001408F5210(const Any_1408F5210* pAny);   // 0x00000001408F5210
-struct MetaAny_1405A44B0;
-bool sub_00000001405A44B0(MetaAny_1405A44B0* pAny);   // 0x00000001405A44B0
-struct Any_1405BCEB0;
-const void* sub_00000001405BCEB0(const Any_1405BCEB0* pAny);   // 0x00000001405BCEB0
+struct Any_1406F83D0;
+const void* sub_00000001406F83D0(const Any_1406F83D0* pAny);   // 0x00000001406F83D0
+struct MetaAny_1406F82D0;
+bool sub_00000001406F82D0(MetaAny_1406F82D0* pAny);   // 0x00000001406F82D0
+struct Any_1406F65A0;
+const void* sub_00000001406F65A0(const Any_1406F65A0* pAny);   // 0x00000001406F65A0
 
-// The class as this setter sees it: the member at 0x8.
-struct Class_1408EF760
+// A two-float vector with a member-wise assignment.
+struct Vector2
 {
-    char aUnknown00[0x8];
-    double tMember;
+    float x, y;
+
+    Vector2& operator=(const Vector2& other)
+    {
+        x = other.x;
+        y = other.y;
+        return *this;
+    }
 };
 
-// 0x00000001408EF760
-bool sub_00000001408EF760(MetaHandle_1408EF760 tInstance, MetaAny_140548580 tValue)
+// The class as this setter sees it: the member at 0x100.
+struct Class_1406F22C0
 {
-    Class_1408EF760* pClass = (Class_1408EF760*)sub_00000001408F5210(reinterpret_cast<const Any_1408F5210*>(&tInstance.tAny));
-    if (pClass && sub_00000001405A44B0(reinterpret_cast<MetaAny_1405A44B0*>(&tValue)))
+    char aUnknown00[0x100];
+    Vector2 tMember;
+};
+
+// 0x00000001406F22C0
+bool sub_00000001406F22C0(MetaHandle_1406F22C0 tInstance, MetaAny_140548580 tValue)
+{
+    Class_1406F22C0* pClass = (Class_1406F22C0*)sub_00000001406F83D0(reinterpret_cast<const Any_1406F83D0*>(&tInstance.tAny));
+    if (pClass && sub_00000001406F82D0(reinterpret_cast<MetaAny_1406F82D0*>(&tValue)))
     {
-        pClass->tMember = *static_cast<const double*>(sub_00000001405BCEB0(reinterpret_cast<const Any_1405BCEB0*>(&tValue)));
+        const Vector2 tCast = *static_cast<const Vector2*>(sub_00000001406F65A0(reinterpret_cast<const Any_1406F65A0*>(&tValue)));
+        pClass->tMember = tCast;
         return true;
     }
     return false;
