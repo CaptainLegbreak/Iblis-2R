@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:14:28",
+  "released": "2026-12-20 00:17:38",
+  "reason": "Protobuf nested-message writer: tag (field<<3|2), cached size, then the inlined body of a message with four optional fixed32 fields 2-5 (has-bits 0..3 at 0x10, values 0x18..0x24) and unknown fields. Built like matched 0x141175670/0x140717ED0 (in-unit static noinline 0x140A6B9B0 and 0x140A6C720). best.cpp differs only in register choice for the has-bits word: the original keeps it in edx (shift temps ecx, eax, then edx itself), ours in ecx (temps eax, eax, ecx). Tried has-bit spellings: byte cast plus shift (best), plain shift and != 0 (become test al,N), bool cast, 1u, a plain or byte-cast first test.",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "sub_000000014118F1C0: ours is 254 bytes, the original is 255",
+  "best": true
+ }
+]
