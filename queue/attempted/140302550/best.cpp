@@ -1,0 +1,46 @@
+#include "D2Assert.h"
+// FullprimaryOutDesr324 Act2Outdoor andcompleteinlinedhelpers PlaceVariants/TownTransition/Borders/3variantlists. WholeOutdoorGenerate Act2 branch independentlyproves2actualinputs.
+using U32=unsigned;using U64=unsigned long long;
+struct Seed{U32 low,high;};
+struct Level;struct Coord{int x,y,w,h;};
+struct Orth{Level*pLevel;int nDirection,bPreset,bInit;Coord*pBox;Orth*pNext;};
+struct Outdoor{char p[0xB0];int nGridWidth,nGridHeight;char q[0x280];Orth*pRoomData;};
+struct Level{char p[0x18];Outdoor*pOutdoors;char q[0x1C4];Seed pSeed;char r[0xC];int eLevelId;};
+struct Record{char p[0x3C];int dwFiles;char q[0x16C];};
+struct D2DataTablesStrc{char p[0x14D8];Record*records;U64 count;};
+struct D2DataTablesSlotStrc{D2DataTablesStrc*pDataTables;void*pUnused;};
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
+__forceinline D2DataTablesStrc* GetDataTables(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].pDataTables;}
+__forceinline Record* GetRecord(unsigned char v,int id){auto*t=GetDataTables(v);if(id>=0){if(U64(id)<t->count)return &t->records[id];}return nullptr;}
+int sub_00000001402F41E0(unsigned char,Level*,int,int,int); // 0x00000001402F41E0
+// iblis: differs actualwholebackend/currentcaller5slotSpawnPreset fixesflags15internally; datasetbytevsoldervoid*physicalview, allfiveinputs retained.
+inline U32 SEED_RollRandomNumber_Inline(Seed*s){U64 n=s->high+0x6AC690C5ull*s->low;s->high=U32(n>>32);s->low=U32(n);return U32(n);}
+inline U32 SEED_RollLimitedRandomNumber_Inline(Seed*s,int max){if(max<=0)return 0;if((max-1)&max)return SEED_RollRandomNumber_Inline(s)%max;return SEED_RollRandomNumber_Inline(s)&(max-1);}
+__forceinline void DRLGOUTDESR_PlacePresetVariants(const int* pLevelPrestIds, int nVariants, int bIterateFiles, unsigned char version,Level* pLevel)
+{
+    int nRand = SEED_RollLimitedRandomNumber_Inline(&pLevel->pSeed, nVariants);
+    GetRecord(version,pLevelPrestIds[nRand]);
+
+    for (int i = 0; i < nVariants; ++i)
+    {
+        if (bIterateFiles)
+        {
+            const int nFiles = GetRecord(version,pLevelPrestIds[nRand])->dwFiles;
+            for (int nFile = 0; nFile < nFiles; ++nFile)
+            {
+                sub_00000001402F41E0(version,pLevel,pLevelPrestIds[nRand],nFile,0);
+            }
+        }
+        else
+        {
+            sub_00000001402F41E0(version,pLevel,pLevelPrestIds[nRand],-1,0);
+        }
+
+        nRand = (nRand + 1) % nVariants;
+    }
+}
+
+// Complete primary OutDesr PlaceFillsInFarOasis; duplicate iterate-files pass is intentional source behavior.
+// 0x140302550
+void sub_0000000140302550(unsigned char version,Level*level){const int ids1[4]={0x19B,0x18F,0x18E,0x193};const int ids2[1]={0x18B};DRLGOUTDESR_PlacePresetVariants(ids1,4,0,version,level);DRLGOUTDESR_PlacePresetVariants(ids2,1,1,version,level);DRLGOUTDESR_PlacePresetVariants(ids2,1,1,version,level);}
+
