@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A18860",
+ "target": "Device_140A18860::GetMemoryBudget",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SetBudget_140A18860"
+ ],
+ "functions_verified": [
+  "0x0000000140A18860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8f2f2115ab11754bdefca63e1e8569caf266da227f99a2afebd535ac81d2344d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:09:41",
+ "contributor": "claude",
+ "chat": "2r-cz7q",
+ "attempts": 1,
+ "history": []
+}
