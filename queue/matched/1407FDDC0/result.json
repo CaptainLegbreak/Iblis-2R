@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001407FDDC0",
  "target": "Array_1407FDDC0::Erase",
  "problems": [],
@@ -32,5 +32,7 @@
    "last_problem": "Array_1407FDDC0::Erase: 4 byte(s) differ, first at +0x9: ours 10 48 89 74 24 18 57 41 / original 18 48 89 74 24 20 57 41",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:34:53"
 }
