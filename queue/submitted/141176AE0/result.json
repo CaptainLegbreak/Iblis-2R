@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141176AE0",
+ "target": "Object_141176780::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, String_140035890::data, String_140035890::size, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField, Object_141176780::mutable_unknown_fields, Object_141176780::field2, Object_141176780::mutable_field2, Object_141176780::field4, Object_141176780::mutable_field4, Object_141176780::field5, Object_141176780::mutable_field5, Object_141176780::set_has_field1, Object_141176780::set_has_field2, Object_141176780::set_has_field4, Object_141176780::set_has_field5, Object_141176780::set_has_field10, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000141176AE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "37c403ebd1497bb6a430a32ca07466238c93d6260c239117639ec89fb572080f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 10:46:54",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}
