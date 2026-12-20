@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:36:38",
+  "released": "2026-12-20 01:42:12",
+  "reason": "251/252 B: only the copy loop's register assignment differs (original pData in r8, size in rcx, temp rcx; ours rcx/rdx/rdx). Element is pack(4){u64;int} with memberwise copy; alloc via fn-pointer local. Variants tried in NOTES.md",
+  "compiles": 17,
+  "distance": 1001,
+  "last_problem": "sub_0000000140533D80: ours is 251 bytes, the original is 252",
+  "best": true
+ }
+]
