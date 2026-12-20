@@ -142240,15 +142240,21 @@
 },
 "0x0000000140A13D10": {
 "name": "sub_0000000140A13D10",
-"proto": "void(sub_0000000140A03F50_Request*,int)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000140A13D10(sub_0000000140A03F50_Request* pRequest, int nState);"
+"proto": "int(TT_SizeRec_0000000140A13D10*,unsigned char)",
+"source": "definition in 0x0000000140A13D10",
+"text": "FT_Error sub_0000000140A13D10(TT_SizeRec_0000000140A13D10* size, FT_Bool only_height);"
 },
 "0x0000000140A13F50": {
 "name": "sub_0000000140A13F50",
 "proto": "int(sub_0000000140A13F50_Object*)",
 "source": "definition in 0x0000000140A13F50",
 "text": "int sub_0000000140A13F50(sub_0000000140A13F50_Object* pObject);"
+},
+"0x0000000140A14230": {
+"name": "sub_0000000140A14230",
+"proto": "unsigned long(TT_FaceRec_140A14230*,unsigned int,unsigned int*)",
+"source": "definition in 0x0000000140A14230",
+"text": "FT_ULong sub_0000000140A14230(TT_FaceRec_140A14230* face, FT_UInt gindex, FT_UInt* asize);"
 },
 "0x0000000140A14C00": {
 "name": "Object_140A14C00::Object_140A14C00",
@@ -158497,6 +158503,12 @@
 "proto": "void()",
 "source": "definition in 0x0000000140CBDC80",
 "text": "void sub_0000000140CBDC80();"
+},
+"0x0000000140CBDCA0": {
+"name": "sub_0000000140CBDCA0",
+"proto": "Array_140CBDCA0*(Array_140CBDCA0*,Span_140CBDCA0 const*)",
+"source": "definition in 0x0000000140CBDCA0",
+"text": "Array_140CBDCA0* sub_0000000140CBDCA0(Array_140CBDCA0* pThis, const Span_140CBDCA0* pSpan);"
 },
 "0x0000000140CBDF60": {
 "name": "sub_0000000140CBDF60",

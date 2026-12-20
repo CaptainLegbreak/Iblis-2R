@@ -5137,6 +5137,26 @@
 "0x0000000140CA9F90"
 ]
 },
+"Array_140CBDCA0": {
+"nCapacity": [
+16,
+8,
+"unsigned long long nCapacity;",
+"0x0000000140CBDCA0"
+],
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x0000000140CBDCA0"
+],
+"pData": [
+0,
+8,
+"Record_CBDF60* pData;",
+"0x0000000140CBDCA0"
+]
+},
 "Array_140CF2B40": {
 "nCapacity": [
 16,
@@ -130205,6 +130225,20 @@
 "0x0000000140C80CD0"
 ]
 },
+"Span_140CBDCA0": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x0000000140CBDCA0"
+],
+"pData": [
+0,
+8,
+"const Record_CBDF60* pData;",
+"0x0000000140CBDCA0"
+]
+},
 "Span_140FCBAA0": {
 "nCount": [
 8,
@@ -143003,6 +143037,32 @@
 "0x00000001409ED600"
 ]
 },
+"TT_FaceRec_140A14230": {
+"Index_To_Loc_Format": [
+306,
+2,
+"short Index_To_Loc_Format;",
+"0x0000000140A14230"
+],
+"glyf_len": [
+960,
+4,
+"FT_ULong glyf_len;",
+"0x0000000140A14230"
+],
+"glyph_locations": [
+1016,
+8,
+"FT_Byte* glyph_locations;",
+"0x0000000140A14230"
+],
+"num_locations": [
+1012,
+4,
+"FT_UInt num_locations;",
+"0x0000000140A14230"
+]
+},
 "TT_FaceRec_FT": {
 "cmap_size": [
 664,
@@ -143021,6 +143081,120 @@
 20,
 "FT_FaceRec_FT root;",
 "0x00000001409E8D20"
+]
+},
+"TT_Face_0000000140A13D10": {
+"ascender": [
+106,
+2,
+"FT_Short ascender;",
+"0x0000000140A13D10"
+],
+"descender": [
+108,
+2,
+"FT_Short descender;",
+"0x0000000140A13D10"
+],
+"header_Flags": [
+272,
+2,
+"FT_UShort header_Flags;",
+"0x0000000140A13D10"
+],
+"height": [
+110,
+2,
+"FT_Short height;",
+"0x0000000140A13D10"
+],
+"is_cff2": [
+968,
+1,
+"FT_Bool is_cff2;",
+"0x0000000140A13D10"
+],
+"max_advance_width": [
+112,
+2,
+"FT_Short max_advance_width;",
+"0x0000000140A13D10"
+],
+"units_per_EM": [
+104,
+2,
+"FT_UShort units_per_EM;",
+"0x0000000140A13D10"
+]
+},
+"TT_SizeRec_0000000140A13D10": {
+"cvt_ready": [
+412,
+4,
+"FT_Long cvt_ready;",
+"0x0000000140A13D10"
+],
+"face": [
+0,
+8,
+"TT_Face_0000000140A13D10* face;",
+"0x0000000140A13D10"
+],
+"hinted_metrics": [
+72,
+28,
+"FT_Size_Metrics hinted_metrics;",
+"0x0000000140A13D10"
+],
+"metrics": [
+24,
+28,
+"FT_Size_Metrics metrics;",
+"0x0000000140A13D10"
+],
+"pmetrics": [
+64,
+8,
+"FT_Size_Metrics* pmetrics;",
+"0x0000000140A13D10"
+],
+"ttmetrics": [
+100,
+40,
+"TT_Size_Metrics ttmetrics;",
+"0x0000000140A13D10"
+]
+},
+"TT_Size_Metrics": {
+"ppem": [
+8,
+2,
+"FT_UShort ppem;",
+"0x0000000140A13D10"
+],
+"scale": [
+16,
+4,
+"FT_Fixed scale;",
+"0x0000000140A13D10"
+],
+"valid": [
+36,
+1,
+"FT_Bool valid;",
+"0x0000000140A13D10"
+],
+"x_ratio": [
+0,
+4,
+"FT_Long x_ratio;",
+"0x0000000140A13D10"
+],
+"y_ratio": [
+4,
+4,
+"FT_Long y_ratio;",
+"0x0000000140A13D10"
 ]
 },
 "TT_ValidatorRec_FT": {

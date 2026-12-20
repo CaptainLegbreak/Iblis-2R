@@ -539,6 +539,7 @@ struct Array_140C8CB40;
 struct Array_140C8CBB0;
 struct Array_140C8CFD0;
 struct Array_140CA9F90;
+struct Array_140CBDCA0;
 struct Array_140CF2B40;
 struct Array_140CF2DF0;
 struct Array_140D1B420;
@@ -8231,6 +8232,7 @@ struct Record_1413CE9F0;
 struct Record_1413DE820;
 struct Record_1413E84F0;
 struct Record_141409BB0;
+struct Record_CBDF60;
 struct Recorder_140A4BBD0;
 struct Recorder_140A4C540;
 struct Rect;
@@ -9252,6 +9254,7 @@ struct Span_1408B6F00;
 struct Span_140B29990;
 struct Span_140C80BD0;
 struct Span_140C80CD0;
+struct Span_140CBDCA0;
 struct Span_140FCBAA0;
 struct Span_140FD37A0;
 struct Span_140FD3880;
@@ -10171,7 +10174,11 @@ struct TT_CMap4Rec_FT;
 struct TT_CMapRec_1409EA480;
 struct TT_CMapRec_FT;
 struct TT_FaceRec;
+struct TT_FaceRec_140A14230;
 struct TT_FaceRec_FT;
+struct TT_Face_0000000140A13D10;
+struct TT_SizeRec_0000000140A13D10;
+struct TT_Size_Metrics;
 struct TT_ValidatorRec_FT;
 struct Table140B850D0;
 struct Table140B8C3A0;
@@ -15885,6 +15892,13 @@ struct Array_140CA9F90
     ElementPtr_140CA9F90* pData;                     // +0x00  0x0000000140CA9F90
     unsigned long long nCount;                       // +0x08  0x0000000140CA9F90
     long long nCapacity;                             // +0x10  0x0000000140CA9F90
+};
+
+struct Array_140CBDCA0
+{
+    Record_CBDF60* pData;                            // +0x00  0x0000000140CBDCA0
+    unsigned long long nSize;                        // +0x08  0x0000000140CBDCA0
+    unsigned long long nCapacity;                    // +0x10  0x0000000140CBDCA0
 };
 
 struct Array_140CF2B40
@@ -75374,6 +75388,12 @@ struct Span_140C80CD0
     unsigned long long nSize;                        // +0x08  0x0000000140C80CD0
 };
 
+struct Span_140CBDCA0
+{
+    const Record_CBDF60* pData;                      // +0x00  0x0000000140CBDCA0
+    unsigned long long nCount;                       // +0x08  0x0000000140CBDCA0
+};
+
 struct Span_140FCBAA0
 {
     char* pData;                                     // +0x00  0x0000000140FCBAA0
@@ -80704,12 +80724,61 @@ struct TT_FaceRec
     TT_Loader_GotoTableFunc goto_table;              // +0x2A0  0x00000001409ED600
 };
 
+struct TT_FaceRec_140A14230
+{
+    char _unk0x00[0x132];
+    short Index_To_Loc_Format;                       // +0x132  0x0000000140A14230
+    char _unk0x134[0x28C];
+    FT_ULong glyf_len;                               // +0x3C0  0x0000000140A14230
+    char _unk0x3C4[0x30];
+    FT_UInt num_locations;                           // +0x3F4  0x0000000140A14230
+    FT_Byte* glyph_locations;                        // +0x3F8  0x0000000140A14230
+};
+
 struct TT_FaceRec_FT
 {
     FT_FaceRec_FT root;                              // +0x00  0x00000001409E8D20
     char _unk0x14[0x27C];
     FT_Byte* cmap_table;                             // +0x290  0x00000001409E8BF0
     FT_ULong cmap_size;                              // +0x298  0x00000001409E8BF0
+};
+
+struct TT_Face_0000000140A13D10
+{
+    char _unk0x00[0x68];
+    FT_UShort units_per_EM;                          // +0x68  0x0000000140A13D10
+    FT_Short ascender;                               // +0x6A  0x0000000140A13D10
+    FT_Short descender;                              // +0x6C  0x0000000140A13D10
+    FT_Short height;                                 // +0x6E  0x0000000140A13D10
+    FT_Short max_advance_width;                      // +0x70  0x0000000140A13D10
+    char _unk0x72[0x9E];
+    FT_UShort header_Flags;                          // +0x110  0x0000000140A13D10
+    char _unk0x112[0x2B6];
+    FT_Bool is_cff2;                                 // +0x3C8  0x0000000140A13D10
+};
+
+struct TT_Size_Metrics
+{
+    FT_Long x_ratio;                                 // +0x00  0x0000000140A13D10
+    FT_Long y_ratio;                                 // +0x04  0x0000000140A13D10
+    FT_UShort ppem;                                  // +0x08  0x0000000140A13D10
+    char _unk0x0A[0x6];
+    FT_Fixed scale;                                  // +0x10  0x0000000140A13D10
+    char _unk0x14[0x10];
+    FT_Bool valid;                                   // +0x24  0x0000000140A13D10
+};
+
+struct TT_SizeRec_0000000140A13D10
+{
+    TT_Face_0000000140A13D10* face;                  // +0x00  0x0000000140A13D10
+    char _unk0x08[0x10];
+    FT_Size_Metrics metrics;                         // +0x18  0x0000000140A13D10
+    char _unk0x34[0xC];
+    FT_Size_Metrics* pmetrics;                       // +0x40  0x0000000140A13D10
+    FT_Size_Metrics hinted_metrics;                  // +0x48  0x0000000140A13D10
+    TT_Size_Metrics ttmetrics;                       // +0x64  0x0000000140A13D10
+    char _unk0x8C[0x110];
+    FT_Long cvt_ready;                               // +0x19C  0x0000000140A13D10
 };
 
 struct TT_ValidatorRec_FT
