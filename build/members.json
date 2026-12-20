@@ -7454,31 +7454,31 @@
 8,
 8,
 "long long nBitCount;",
-"0x00000001400FD2E0"
+"0x00000001400FD0B0"
 ],
 "nBitPos": [
 16,
 8,
 "long long nBitPos;",
-"0x00000001400FD2E0"
+"0x00000001400FD0B0"
 ],
 "nCache": [
 24,
 8,
 "long long nCache;",
-"0x00000001400FD2E0"
+"0x00000001400FD0B0"
 ],
 "nCacheBits": [
 32,
 4,
 "int nCacheBits;",
-"0x00000001400FD2E0"
+"0x00000001400FD0B0"
 ],
 "pData": [
 0,
 8,
 "const void* pData;",
-"0x00000001400FD2E0"
+"0x00000001400FD0B0"
 ]
 },
 "BitReader_140E07730": {
@@ -49909,6 +49909,62 @@
 2,
 "unsigned short nType;",
 "0x0000000141144E00"
+]
+},
+"Header_1400FD0B0": {
+"nA": [
+1,
+2,
+"unsigned short nA;",
+"0x00000001400FD0B0"
+],
+"nB": [
+3,
+2,
+"unsigned short nB;",
+"0x00000001400FD0B0"
+],
+"nC": [
+5,
+2,
+"unsigned short nC;",
+"0x00000001400FD0B0"
+],
+"nD": [
+7,
+2,
+"unsigned short nD;",
+"0x00000001400FD0B0"
+],
+"nE": [
+9,
+2,
+"unsigned short nE;",
+"0x00000001400FD0B0"
+],
+"nF": [
+11,
+1,
+"unsigned char nF;",
+"0x00000001400FD0B0"
+],
+"nG": [
+12,
+1,
+"unsigned char nG;",
+"0x00000001400FD0B0"
+],
+"nH": [
+13,
+4,
+"unsigned int nH;",
+"0x00000001400FD0B0"
+],
+"nVersion": [
+0,
+1,
+"unsigned char nVersion;",
+"0x00000001400FD0B0"
 ]
 },
 "Header_1400FD2E0": {

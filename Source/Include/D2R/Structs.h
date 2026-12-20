@@ -3862,6 +3862,7 @@ struct Header_0000000140AE6930;
 struct Header_00000001410EAD40;
 struct Header_0000000141144D70;
 struct Header_0000000141144E00;
+struct Header_1400FD0B0;
 struct Header_1400FD2E0;
 struct Header_14016FB60;
 struct Header_1404CCDF0;
@@ -17208,11 +17209,11 @@ struct BitBuffer_140CB8730
 
 struct BitReader_1400FD2E0
 {
-    const void* pData;                               // +0x00  0x00000001400FD2E0
-    long long nBitCount;                             // +0x08  0x00000001400FD2E0
-    long long nBitPos;                               // +0x10  0x00000001400FD2E0
-    long long nCache;                                // +0x18  0x00000001400FD2E0
-    int nCacheBits;                                  // +0x20  0x00000001400FD2E0
+    const void* pData;                               // +0x00  0x00000001400FD0B0
+    long long nBitCount;                             // +0x08  0x00000001400FD0B0
+    long long nBitPos;                               // +0x10  0x00000001400FD0B0
+    long long nCache;                                // +0x18  0x00000001400FD0B0
+    int nCacheBits;                                  // +0x20  0x00000001400FD0B0
 };
 
 struct BitReader_140E07730
@@ -38731,6 +38732,19 @@ struct Header_0000000141144E00
     unsigned int nCapacity;                          // +0x04  0x0000000141144E00
     unsigned long long nPacked;                      // +0x08  0x0000000141144E00
     // overlapping member at 0xE: unsigned short nType; (from 0x0000000141144E00)
+};
+
+struct Header_1400FD0B0
+{
+    unsigned char nVersion;                          // +0x00  0x00000001400FD0B0
+    unsigned short nA;                               // +0x01  0x00000001400FD0B0
+    unsigned short nB;                               // +0x03  0x00000001400FD0B0
+    unsigned short nC;                               // +0x05  0x00000001400FD0B0
+    unsigned short nD;                               // +0x07  0x00000001400FD0B0
+    unsigned short nE;                               // +0x09  0x00000001400FD0B0
+    unsigned char nF;                                // +0x0B  0x00000001400FD0B0
+    unsigned char nG;                                // +0x0C  0x00000001400FD0B0
+    unsigned int nH;                                 // +0x0D  0x00000001400FD0B0
 };
 
 struct Header_1400FD2E0

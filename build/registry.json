@@ -88886,6 +88886,12 @@
 "source": "definition in 0x00000001400FCDD0",
 "text": "void sub_00000001400FCDD0(Packet1400FCDD0* pPacket);"
 },
+"0x00000001400FD0B0": {
+"name": "sub_00000001400FD0B0",
+"proto": "void(void const*,Header_1400FD0B0*)",
+"source": "definition in 0x00000001400FD0B0",
+"text": "void sub_00000001400FD0B0(const void* pData, Header_1400FD0B0* pHeader);"
+},
 "0x00000001400FD2E0": {
 "name": "sub_00000001400FD2E0",
 "proto": "void(void const*,Header_1400FD2E0*)",
@@ -124022,6 +124028,12 @@
 "source": "definition in 0x00000001406F64B0",
 "text": "void sub_00000001406F64B0(void* pArg0, void* pArg1, int nArg2);"
 },
+"0x00000001406F64C0": {
+"name": "sub_00000001406F64C0",
+"proto": "void const*(Any_1406F64C0 const*)",
+"source": "definition in 0x00000001406F64C0",
+"text": "const void* sub_00000001406F64C0(const Any_1406F64C0* pAny);"
+},
 "0x00000001406F8C70": {
 "name": "sub_00000001406F8C70",
 "proto": "void(void*,void*,int)",
@@ -130397,7 +130409,7 @@
 "0x00000001407CD480": {
 "name": "sub_00000001407CD480",
 "proto": "unsigned int(BitReader_1400FD2E0*,int)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "unsigned int sub_00000001407CD480(BitReader_1400FD2E0* pReader, int nBits);"
 },
 "0x00000001407CDA10": {
