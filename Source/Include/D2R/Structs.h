@@ -531,6 +531,7 @@ struct Array_140C8CFD0;
 struct Array_140CA9F90;
 struct Array_140CF2B40;
 struct Array_140CF2DF0;
+struct Array_140D1B420;
 struct Array_140D2CB70;
 struct Array_140D334E0;
 struct Array_140EECC50;
@@ -5743,6 +5744,7 @@ struct Node_1409D50B0;
 struct Node_1409D9C90;
 struct Node_1409DAF40;
 struct Node_140A0AC50;
+struct Node_140A14E00;
 struct Node_140A15FD0;
 struct Node_140A1DA90;
 struct Node_140A1E2B0;
@@ -5782,6 +5784,7 @@ struct Node_140CA9E50;
 struct Node_140CC3890;
 struct Node_140D12470;
 struct Node_140D153F0;
+struct Node_140D1B420;
 struct Node_140D269C0;
 struct Node_140D37D60;
 struct Node_140D496A0;
@@ -7283,6 +7286,7 @@ struct Owner_1409D3820;
 struct Owner_1409D70E0;
 struct Owner_140A057E0;
 struct Owner_140A0D590;
+struct Owner_140A14E00;
 struct Owner_140A15FD0;
 struct Owner_140A168B0;
 struct Owner_140A1B3F0;
@@ -7912,6 +7916,7 @@ struct Pool_140763F80;
 struct Pool_140781930;
 struct Pool_1408FDF90;
 struct Pool_1409D7150;
+struct Pool_140A14E00;
 struct Pool_140A1F350;
 struct Pool_140A20A20;
 struct Pool_140A566E0;
@@ -8472,6 +8477,8 @@ struct Request_14123A930;
 struct Request_141379750;
 struct Request_1413797A0;
 struct ResolvedCall;
+struct ResolverHost_140821210;
+struct Resolver_140821210;
 struct ResourceDesc_140A20740;
 struct Resource_0000000140A47F50;
 struct Resource_140A2F2A0;
@@ -13397,7 +13404,7 @@ typedef void (*sub_000000014071FF70_InvokeFn)(sub_000000014071FF70_Callable* pTh
 typedef void (*sub_0000000140721190_InvokeFn)(sub_0000000140721190_Callable* pThis);
 typedef void (*sub_0000000140722210_InvokeFn)(sub_0000000140722210_Callable* pThis);
 typedef void (*sub_0000000140725B20_InvokeFn)(sub_0000000140725B20_Callable* pThis);
-typedef void (*sub_0000000140BC71E0_Function)(void* pContext, sub_0000000140BC71E0_Callback* pCallback);
+using sub_0000000140BC71E0_Function=void(*)(void*,sub_0000000140BC71E0_Callback*);
 typedef void (*sub_0000000140C39650_Callback)(void* pContext, int nKey, sub_0000000140C39650_Text* pText);
 typedef void (*sub_0000000140C60720_Callback)(void* pContext, void* pFirst, void* pSecond, void* pThird, void* pFourth);
 typedef void (*sub_00000001410E8D70_Callback)(void* pContext, void* pFirst, void* pSecond, void* pThird, void* pFourth, void* pFifth);
@@ -15718,6 +15725,11 @@ struct Array_140CF2DF0
     Element_140CF2DF0* pData;                        // +0x00  0x0000000140CF2DF0
     long long nCount;                                // +0x08  0x0000000140CF2DF0
     long long nCapacity;                             // +0x10  0x0000000140CF2DF0
+};
+
+struct Array_140D1B420
+{
+    char _unk0x00[0x18];                           // size only, from 0x0000000140D1B420
 };
 
 struct Array_140D2CB70
@@ -41714,9 +41726,15 @@ struct Listener_14138C2B0
 struct Lists_0000000140A14F20
 {
     _RTL_SRWLOCK tLock;                              // +0x00  0x0000000140A14F20
-    char _unk0x08[0x20];
-    Link_0000000140A14F20 aLists[3];                 // +0x28  0x0000000140A14F20
-    unsigned int nCurrent;                           // +0x58  0x0000000140A14F20
+    Owner_140A14E00* pOwner;                         // +0x08  0x0000000140A14E00
+    Link_0000000140A14F20 tRetired;                  // +0x10  0x0000000140A14E00
+    unsigned int nRetired;                           // +0x20  0x0000000140A14E00
+    char _unk0x24[0x4];
+    Link_0000000140A14F20 aLists[3];                 // +0x28  0x0000000140A14E00
+    unsigned int nCurrent;                           // +0x58  0x0000000140A14E00
+    unsigned int nListCount;                         // +0x5C  0x0000000140A14E00
+    char _unk0x60[0x4];
+    int nTotal;                                      // +0x64  0x0000000140A14E00
 };
 
 struct LiteString_1413D3950
@@ -50810,6 +50828,12 @@ struct Node_140A0AC50
     unsigned int nFlags;                             // +0x08  0x0000000140A0AC50
 };
 
+struct Node_140A14E00
+{
+    Link_0000000140A14F20 tLink;                     // +0x00  0x0000000140A14E00
+    void* pData;                                     // +0x10  0x0000000140A14E00
+};
+
 struct Node_140A15FD0
 {
     Node_140A15FD0* pNext;                           // +0x00  0x0000000140A15FD0
@@ -51090,6 +51114,15 @@ struct Node_140D12470
 struct Node_140D153F0
 {
     Node_140D153F0* pNext;                           // +0x00  0x0000000140D153F0
+};
+
+struct Node_140D1B420
+{
+    char _unk0x00[0x8];
+    Node_140D1B420* pLeft;                           // +0x08  0x0000000140D1B420
+    Node_140D1B420* pRight;                          // +0x10  0x0000000140D1B420
+    char _unk0x18[0x10];
+    Array_140D1B420 tValue;                          // +0x28  0x0000000140D1B420
 };
 
 struct Node_140D496A0
@@ -62235,6 +62268,12 @@ struct Owner_140A0D590
     FT_Long* pValues;                                // +0x228  0x0000000140A0D590
 };
 
+struct Owner_140A14E00
+{
+    char _unk0x00[0x10];
+    Pool_140A14E00* pPool;                           // +0x10  0x0000000140A14E00
+};
+
 struct Owner_140A15FD0
 {
     Context_140A15FD0* pContext;                     // +0x00  0x0000000140A15FD0
@@ -70621,6 +70660,25 @@ struct ResolvedCall
     unsigned char aParams[12];                       // +0x0C  0x0000000140BCD6E0
     void* pContext;                                  // +0x18  0x0000000140BCD6E0
     void* pTarget;                                   // +0x20  0x0000000140BCD6E0
+};
+
+struct ResolverHost_140821210
+{
+    char _unk0x00[0x70];
+    Resolver_140821210* pResolver;                   // +0x70  0x0000000140821210
+};
+
+struct sub_0000000140BC71E0_Callback
+{
+    char _unk0x00[0x8];
+    sub_0000000140BC71E0_Function pfnCall;           // +0x08  0x0000000140BC71E0
+    void* pContext;                                  // +0x10  0x0000000140BC71E0
+};
+
+struct Resolver_140821210
+{
+    char _unk0x00[0x38];
+    sub_0000000140BC71E0_Callback thread;            // +0x38  0x0000000140821210
 };
 
 struct ResourceDesc_140A20740
@@ -92540,13 +92598,6 @@ struct sub_0000000140BC18F0_Buffer
     char* pCursor;                                   // +0x10  0x0000000140BC18F0
     unsigned long long nCapacity;                    // +0x18  0x0000000140BC18F0
     unsigned long long nTotal;                       // +0x20  0x0000000140BC18F0
-};
-
-struct sub_0000000140BC71E0_Callback
-{
-    char _unk0x00[0x8];
-    sub_0000000140BC71E0_Function pfnCall;           // +0x08  0x0000000140BC71E0
-    void* pContext;                                  // +0x10  0x0000000140BC71E0
 };
 
 struct sub_0000000140BEA160Strc

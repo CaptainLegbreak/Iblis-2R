@@ -83,6 +83,7 @@
   "0x00000001415DCA30": "FindNextFileW",
   "0x00000001415DCA38": "FindFirstFileW",
   "0x00000001415DCA48": "GetCurrentProcessId",
+  "0x00000001415DCA50": "CreateEventA",
   "0x00000001415DCA58": "DeleteCriticalSection",
   "0x00000001415DCA68": "RaiseException",
   "0x00000001415DCA70": "GetLastError",
