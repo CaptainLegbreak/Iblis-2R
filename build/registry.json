@@ -52851,7 +52851,7 @@
 "0x0000000141EF6970": {
 "name": "g_0000000141EF6970",
 "proto": "char[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern char g_0000000141EF6970[];"
 },
 "0x0000000141EF6DA4": {
@@ -120662,11 +120662,23 @@
 "source": "declarations in 1 unit(s)",
 "text": "void sub_000000014067C240(Widget*, float);"
 },
+"0x000000014067C4A0": {
+"name": "sub_000000014067C4A0",
+"proto": "void(void*,void*,char const*,int,int)",
+"source": "definition in 0x000000014067C4A0",
+"text": "void sub_000000014067C4A0(void* pOut, void* pSize, const char* szFormat, int nFirst, int nSecond);"
+},
 "0x000000014067C840": {
 "name": "sub_000000014067C840",
 "proto": "void(void*,int,char const*,int,char const*)",
 "source": "definition in 0x000000014067C840",
 "text": "void sub_000000014067C840(void* pOut, int nUnused, const char* szFormat, int nValue, const char* szText);"
+},
+"0x000000014067CA20": {
+"name": "sub_000000014067CA20",
+"proto": "void(void*,void*,char const*,char const*,char const*)",
+"source": "definition in 0x000000014067CA20",
+"text": "void sub_000000014067CA20(void* pOut, void* pSize, const char* szFormat, const char* szFirst, const char* szSecond);"
 },
 "0x000000014067E100": {
 "name": "sub_000000014067E100",
@@ -145105,6 +145117,12 @@
 "proto": "void(sub_0000000140A57D10_Object*,sub_0000000140A57D10_Table const*,unsigned int,unsigned int,int,unsigned int,sub_0000000140A57D10_Item*const*)",
 "source": "definition in 0x0000000140A57D10",
 "text": "void sub_0000000140A57D10(sub_0000000140A57D10_Object* pObject, const sub_0000000140A57D10_Table* pTable, unsigned int nIndex, unsigned int nSlot, int nOffset, unsigned int nCount, sub_0000000140A57D10_Item* const* ppItems);"
+},
+"0x0000000140A594E0": {
+"name": "sub_0000000140A594E0",
+"proto": "void(SlotTable_140A594E0*,Context_140A594E0*,ResourceRef_140A594E0 const*,unsigned long long)",
+"source": "definition in 0x0000000140A594E0",
+"text": "void sub_0000000140A594E0(SlotTable_140A594E0* pTable, Context_140A594E0* pContext, const ResourceRef_140A594E0* pRef, unsigned long long nQueueMask);"
 },
 "0x0000000140A596F0": {
 "name": "sub_0000000140A596F0",

@@ -7882,6 +7882,7 @@ struct Pending_140A4A400;
 struct Pending_140A4A770;
 struct Pending_140A4AAE0;
 struct Pending_140A56B10;
+struct Pending_140A594E0;
 struct Pending_140A596F0;
 struct Pending_140A598E0;
 struct Pending_140A59AD0;
@@ -8544,6 +8545,7 @@ struct ResolvedCall;
 struct ResolverHost_140821210;
 struct Resolver_140821210;
 struct ResourceDesc_140A20740;
+struct ResourceRef_140A594E0;
 struct ResourceRef_140A596F0;
 struct ResourceRef_140A598E0;
 struct ResourceRef_140A59AD0;
@@ -8552,6 +8554,7 @@ struct Resource_140A2F2A0;
 struct Resource_140A2FE30;
 struct Resource_140A37B10;
 struct Resource_140A42C20;
+struct Resource_140A594E0;
 struct Resource_140A596F0;
 struct Resource_140A598E0;
 struct Resource_140A59AD0;
@@ -8892,6 +8895,7 @@ struct SlotTable_140A4A400;
 struct SlotTable_140A4A770;
 struct SlotTable_140A4AAE0;
 struct SlotTable_140A56B10;
+struct SlotTable_140A594E0;
 struct SlotTable_140A596F0;
 struct SlotTable_140A598E0;
 struct SlotTable_140A59AD0;
@@ -8940,6 +8944,7 @@ struct Slot_140A4A400;
 struct Slot_140A4A770;
 struct Slot_140A4AAE0;
 struct Slot_140A56B10;
+struct Slot_140A594E0;
 struct Slot_140A596F0;
 struct Slot_140A598E0;
 struct Slot_140A59AD0;
@@ -11114,6 +11119,7 @@ struct View_140A2C390;
 struct View_140A2C400;
 struct View_140A2C640;
 struct View_140A2E210;
+struct View_140A594E0;
 struct View_140A596F0;
 struct View_140A598E0;
 struct View_140A59AD0;
@@ -66915,6 +66921,12 @@ struct Pending_140A56B10
     unsigned int nIndex;                             // +0x10  0x0000000140A56B10
 };
 
+struct Pending_140A594E0
+{
+    char _unk0x00[0x10];
+    unsigned int nIndex;                             // +0x10  0x0000000140A594E0
+};
+
 struct Pending_140A596F0
 {
     char _unk0x00[0x10];
@@ -71251,6 +71263,12 @@ struct ResourceDesc_140A20740
     unsigned int Flags;                              // +0x30  0x0000000140A20740
 };
 
+struct ResourceRef_140A594E0
+{
+    Resource_140A594E0* pResource;                   // +0x00  0x0000000140A594E0
+    unsigned int nId;                                // +0x08  0x0000000140A594E0
+};
+
 struct ResourceRef_140A596F0
 {
     Resource_140A596F0* pResource;                   // +0x00  0x0000000140A596F0
@@ -73216,6 +73234,25 @@ struct SlotTable_140A56B10
     unsigned long long nLiveMask;                    // +0x2018  0x0000000140A56B10
     unsigned int nFirst;                             // +0x2020  0x0000000140A56B10
     unsigned int nCount;                             // +0x2024  0x0000000140A56B10
+};
+
+struct Slot_140A594E0
+{
+    View_140A594E0* pView;                           // +0x00  0x0000000140A594E0
+    unsigned int nId;                                // +0x08  0x0000000140A594E0
+};
+
+struct SlotTable_140A594E0
+{
+    char _unk0x00[0xC00];
+    Pending_140A594E0* pPending;                     // +0xC00  0x0000000140A594E0
+    Pending_140A594E0* pRetired;                     // +0xC08  0x0000000140A594E0
+    unsigned int nPending;                           // +0xC10  0x0000000140A594E0
+    unsigned int nRetired;                           // +0xC14  0x0000000140A594E0
+    Slot_140A594E0 aSlots[64];                       // +0xC18  0x0000000140A594E0
+    unsigned long long nLiveMask;                    // +0x1018  0x0000000140A594E0
+    unsigned int nFirst;                             // +0x1020  0x0000000140A594E0
+    unsigned int nCount;                             // +0x1024  0x0000000140A594E0
 };
 
 struct Slot_140A596F0
