@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 20:37:36",
+  "released": "2026-12-19 20:40:01",
+  "reason": "Full primary TransformSkillCombat+Damage180 actual lifetime; const-short state restores frame/loop,1013 normalized/native1009, remaining game/unit RSI/R14 roles and sourceDamage ECX/EAX phase. Five bounded source probes, all asserts/slots retained.",
+  "compiles": 5,
+  "distance": 1017,
+  "last_problem": "SKILLS_AllocTransformSkillCombat: ours is 1048 bytes, the original is 1009",
+  "best": true
+ }
+]
