@@ -1,0 +1,4 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-19 18:35:58
+
+Whole source known ClientMissileDo32 RateTable primary4927 +six12B rows7838. Three source bodies547/484/547 vs527: modern direct-nine-input exactSubmitRequest wrapper, primary Y/X/level/skill value locals (broadly collapsesnull-CFG), complete supported modern Current/Elapsed chain3BB0F0/3BB1E0 (inert versus first). All direct APIs matched/ordinaryknownopaque. Delegating owner-null to exact132740 is source-proved equivalent: that full verified callee immediatelyreturnsnullptr withno effects for nullowner; pure argument values alreadyreadbeforeowner guard inprimary. All nineinputs kept, real rates positive, exactsource3-fieldRate12+sixrows, no invented bounds. Defined Win64 adjusted-member setters preserve both data-null/wrap checks at30/34. Remaining main differences broad frame70vs60, NV/GPR argumentphase and elapsed-pointer reload, no new forcedalias/clobber/qualifier. Stopbounded; no EQUAL.

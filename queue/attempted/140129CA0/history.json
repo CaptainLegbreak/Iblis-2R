@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:20:20",
+  "released": "2026-12-19 18:35:58",
+  "reason": "Three full source bodies547/484/547 vs527; primary coordinate snapshots change null/getter GPR phase, full modern frame sourcechain inert. Actual nine-slot matched SubmitRequest handles nullable owner with proven no effects, all real rates/setters preserved.",
+  "compiles": 3,
+  "distance": 1020,
+  "last_problem": "sub_0000000140129CA0: ours is 547 bytes, the original is 527",
+  "best": true
+ }
+]
