@@ -1,0 +1,4 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-19 17:59:18
+
+Full primary Client/SKILLS/Skills.cpp1989, exact whole Hit46 caller proves two inputs count/Desc152. Untouched standalone318B source-positive callee, ONLY ordinary opaque Create1316E0 and standard retailassert. Three bodies all319raw/312normalized vs318. Literal source primary, commuting multiplication arms, meaningful scalar radius/axis inline scaling boundary (inert, removed). Native image-base R14, outercounterRSI, innercounterRBP; C2baseRBP/innerR14, swaps multiply load versus memory operand. RBP asaddressbase adds per-instruction displacement0 encoding, totalnormalized6B shorter despite same loop/control/creates. Private LCS unresolvedDATArelocs NOT authoritative global-address proof; officialstatusDIFF. No flags/verifier/assert/global changes, no fake storage. Literal source restored; no exactclaim.
