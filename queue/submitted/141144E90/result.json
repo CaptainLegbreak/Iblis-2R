@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141144E90",
+ "target": "Value_141144E90::Value_141144E90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CrtAllocator_141144E90::Malloc, StringRef_141144E90::StringRef_141144E90, Value_141144E90::SetStringPointer, Value_141144E90::SetStringRaw"
+ ],
+ "functions_verified": [
+  "0x0000000141144E90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ad6ce87a6766225b3b7fa41340b075414fdbdda563a41ac1da170432d32e8484",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:21:20",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
