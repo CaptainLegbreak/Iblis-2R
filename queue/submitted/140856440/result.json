@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140856440",
+ "target": "Object_140856440::~Object_140856440",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedRef_140856440::~SharedRef_140856440, Handle_140856440::~Handle_140856440"
+ ],
+ "functions_verified": [
+  "0x0000000140856440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b0aca2139d8c648049766b382f49a49e7033b91b80b829ede138f9d03db14ac9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:54:47",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 4,
+ "history": []
+}
