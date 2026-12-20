@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 20:57:28",
+  "released": "2026-12-19 20:59:19",
+  "reason": "Full caller393/native397, operations align except scratch type/version/game colors and BYTE-vs-DWORD canonical last sender arg. Actual full nested state helpers inert. Opaque sender declaration only; no networkbody or invented ABIview.",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "sub_000000014046B0D0: ours is 400 bytes, the original is 397",
+  "best": true
+ }
+]
