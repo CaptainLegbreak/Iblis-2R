@@ -1,0 +1,4 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-19 19:33:20
+
+CompleteprimaryMissile6520 +exactparent11A0204slots, onlyknownordinaryOwner/Room/Collision/Factory/ceil dependencies. Allactual1Unitassert/currentcontext/152desc, frequencyguard, two actual signedLimited<=0 semantics retained. Three fullbodies793normalized/native789: firstAdd-helper evaluatesRemainingbeforeX vsnativeXbeforeceil; explicitseedXsnapshot restoresnativeevaluationphase but806, nativekeep8GP/saveRBXhome vsours7GP/pushRBX and firstLimited+secondLimited seedCSE/mask paths differ. LiteralclientRandom high-before-low stores (actualMissile377) inert806. Currentcorrectsource806 kept, no EQUAL orisolated4B claim. ActualInitLowSeed helper from Unknown00650D70.cpp88, no bogusSeedassert. Definedwrapped32 range/coordinates allbits; no quals/falsealiases/padding/extrauses/flags.

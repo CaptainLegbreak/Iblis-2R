@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 19:31:43",
+  "released": "2026-12-19 19:33:20",
+  "reason": "FullRangeSpawn793/806/806 vs789; explicitactualX-beforeRemaining init restoresevaluationphase butNV/RNG-CSE paths remain. Literalhigh-before-low Randominert; full4inputs/1assert/152desc/frequency&collision retained,3boundedbodies.",
+  "compiles": 3,
+  "distance": 1011,
+  "last_problem": "sub_0000000140119010: ours is 813 bytes, the original is 789",
+  "best": true
+ }
+]
