@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001408B8A00",
  "target": "Components_1408B8A00::Get",
  "problems": [],
@@ -20,5 +20,7 @@
  "contributor": "claude-cloud-l2",
  "chat": "2r-s48u",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:11:57"
 }
