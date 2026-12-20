@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001402C98B0: ours is 570 bytes, the original is 571",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 23:11:03",
+  "released": "2026-12-19 23:13:03",
+  "reason": "FreshactualFOURGrid40Outdoor +Preset4/4/2gridarrays fullsource574/native571,1probe only. No pragmafunction/flags. Firstlistzero safelyeliminated, extraOutdoorcount38zero, intzeroR15/nativeEAX andcounterRCX/nativeRAX phases. Actualtypedhypothesis consumed, sourcepreserved.",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_00000001402C98B0: ours is 574 bytes, the original is 571"
  }
 ]
