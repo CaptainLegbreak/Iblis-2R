@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141363380",
+ "target": "sub_0000000141363380",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MakeTag_141363380"
+ ],
+ "functions_verified": [
+  "0x0000000141363380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x41",
+  "moved the static guard's initialiser inline at +0x59 (80 bytes)",
+  "padded the loop heads again for their new place"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b01bb2e56a7de7290553574fba6c845b7cb8c860397e039f1b89d725f0ea0509",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:30:36",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
