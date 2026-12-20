@@ -163,10 +163,17 @@ def owner_class(va):
 def fields(ins):
     """[dict(tag, off, word, bit, kind, ...)] in the order the code reads them."""
     out, tag = [], None
+    # the registers the prologue keeps this (rcx) and the stream (rdx) in
+    T = next((o.split(',')[0] for (_, n, o) in ins[:12] if n == 'mov' and o.endswith(', rcx')), 'rdi')
+    I = next((o.split(',')[0] for (_, n, o) in ins[:12] if n == 'mov' and o.endswith(', rdx')), 'rbx')
     for i, (a, mn, ops) in enumerate(ins):
         m = re.match(r'(?:edx|byte ptr \[rax\]), (0x[0-9a-f]+|\d+)$', ops) if mn == 'cmp' else None
         if m:
             tag = int(m.group(1), 0)
+        # ExpectTag of a two-byte tag tests its second byte next
+        m = re.match(r'byte ptr \[rax \+ 1\], (0x[0-9a-f]+|\d+)$', ops) if mn == 'cmp' else None
+        if m and tag is not None:
+            tag = (tag & 0x7F) | (int(m.group(1), 0) << 7)
         if mn != 'call' or not re.match(r'0x[0-9a-f]+$', ops):
             continue
         tgt = int(ops, 16)
@@ -175,11 +182,11 @@ def fields(ins):
         if any(f.get('reader') == tgt and f.get('at') == a for f in out):
             continue
         if tgt in KINDS:
-            lea = [o for (_, n, o) in ins[max(0, i - 3):i] if n == 'lea' and o.startswith('rdx, [rdi + ')]
+            lea = [o for (_, n, o) in ins[max(0, i - 3):i] if n == 'lea' and o.startswith('rdx, [%s + ' % T)]
             if not lea:
                 raise ValueError('reader at 0x%X: no lea rdx, [rdi + off] before it' % a)
             off = int(lea[-1].split('+')[1].rstrip(']').strip(), 0)
-            setbit = [o for (_, n, o) in ins[i + 1:i + 5] if n == 'or' and o.startswith('dword ptr [rdi + ')]
+            setbit = [o for (_, n, o) in ins[i + 1:i + 5] if n == 'or' and o.startswith('dword ptr [%s + ' % T)]
             if not setbit:
                 raise ValueError('reader at 0x%X: no has-bit set after it' % a)
             w = int(setbit[0].split('+')[1].split(']')[0].strip(), 0)
@@ -187,13 +194,13 @@ def fields(ins):
             out.append(dict(tag=tag, off=off, word=w, bit=bit, kind='scalar', reader=tgt))
             continue
         # an inlined varint: ReadPrimitive<uint64> (ReadVarint64: one byte stored here, else ReadVarint64Fallback)
-        if tgt == 0x140A6B230 and i and ins[i - 1][1:] == ('mov', 'rcx, rbx'):
+        if tgt == 0x140A6B230 and i and ins[i - 1][1:] == ('mov', 'rcx, ' + I):
             back = ins[max(0, i - 12):i]
-            lea = [o for (_, n, o) in back if n == 'lea' and o.startswith('rdx, [rdi + ')]
+            lea = [o for (_, n, o) in back if n == 'lea' and o.startswith('rdx, [%s + ' % T)]
             store = [o for (_, n, o) in back if n == 'mov' and o.startswith(('qword ptr [rdx], ', 'dword ptr [rdx], '))]
-            setbit = [o for (_, n, o) in ins[i + 1:i + 10] if n == 'or' and o.startswith('dword ptr [rdi + ')]
+            setbit = [o for (_, n, o) in ins[i + 1:i + 10] if n == 'or' and o.startswith('dword ptr [%s + ' % T)]
             after = ins[i + 1:i + 10]
-            bstore = [o for (_, n, o) in after if n == 'mov' and re.match(r'byte ptr \[rdi \+ 0x[0-9a-f]+\], al$', o)]
+            bstore = [o for (_, n, o) in after if n == 'mov' and re.match(r'byte ptr \[' + T + r' \+ 0x[0-9a-f]+\], al$', o)]
             tmp = [o for (_, n, o) in back if n == 'lea' and o.startswith('rdx, [rsp + ')]
             if tmp and bstore and setbit and any(n == 'setne' for (_, n, o) in after):
                 off = int(bstore[0].split('+')[1].split(']')[0].strip(), 0)
@@ -209,10 +216,10 @@ def fields(ins):
                 continue
         # a string field: mutable_x() inlined (has-bit, a new string for the empty one), WireFormatLite::ReadString
         # (0x140A7CB80), then the UTF-8 check (0x140A93B50) Blizzard's build fails the parse on
-        if tgt == 0x140A7CB80 and i and ins[i - 1][1:] == ('mov', 'rcx, rbx'):
+        if tgt == 0x140A7CB80 and i and ins[i - 1][1:] == ('mov', 'rcx, ' + I):
             back = ins[max(0, i - 30):i]
-            setbit = [o for (_, n, o) in back if n == 'or' and o.startswith('dword ptr [rdi + ')]
-            load = [o for (_, n, o) in back if n == 'mov' and re.match(r'rdx, qword ptr \[rdi \+ 0x[0-9a-f]+\]$', o)]
+            setbit = [o for (_, n, o) in back if n == 'or' and o.startswith('dword ptr [%s + ' % T)]
+            load = [o for (_, n, o) in back if n == 'mov' and re.match(r'rdx, qword ptr \[' + T + r' \+ 0x[0-9a-f]+\]$', o)]
             verify = any(n == 'call' and o == '0x140a93b50' for (_, n, o) in ins[i + 1:i + 8])
             if setbit and load:
                 off = int(load[-1].split('+')[1].rstrip(']').strip(), 0)
@@ -225,7 +232,7 @@ def fields(ins):
         # a message field: mutable_x() on this, then ReadMessageNoVirtual(input, that)
         nxt = ins[i + 1:i + 4]
         prev = ins[i - 1] if i else None
-        if prev and prev[1:] == ('mov', 'rcx, rdi') and [n[1:] for n in nxt[:2]] == [('mov', 'rdx, rax'), ('mov', 'rcx, rbx')] \
+        if prev and prev[1:] == ('mov', 'rcx, ' + T) and [n[1:] for n in nxt[:2]] == [('mov', 'rdx, rax'), ('mov', 'rcx, ' + I)] \
                 and nxt[2][1] == 'call':
             rd = int(nxt[2][2], 16)
             w, bit, off = accessor(tgt)
@@ -331,10 +338,13 @@ def generate(va):
     out = ['// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by',
            '// tools/pbgen.py from the fields the original reads).']
     out += list(dict.fromkeys(incs)) + [''] + list(dict.fromkeys(decls)) + [''] + [rest.strip(), '']
+    # protoc 2.6.1 (cpp_message.cc): the cutoff is 127 or 16383, whichever covers the largest tag
+    maxtag = max(f['tag'] for f in fs)
+    cutoff = 127 if maxtag <= 127 else 16383 if maxtag <= 16383 else maxtag
     out.append('// 0x%016X' % va)
     out.append('bool %s::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)' % cls)
     out += ['{', '#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure', '  ::google::protobuf::uint32 tag;',
-            '  for (;;) {', '    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);',
+            '  for (;;) {', '    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(%d);' % cutoff,
             '    tag = p.first;', '    if (!p.second) goto handle_unusual;',
             '    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {']
     for i, f in enumerate(byn):
