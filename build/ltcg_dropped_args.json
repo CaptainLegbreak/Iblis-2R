@@ -763,6 +763,36 @@
    "sites": 3,
    "manual": true,
    "evidence": "WireFormatLite::ReadRepeatedFixedSizePrimitive<uint32>(tag_size, tag, input, values), out of line: none of its 3 call sites sets rcx; every caller passes tag_size 1, which LTCG propagated into the callee (it divides by tag_size + 4 = 5)"
+  },
+  "0x0000000141133A10": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 4,
+   "set_counts": [
+    4,
+    0,
+    4,
+    0
+   ],
+   "manual": true,
+   "evidence": "no call site sets rdx: the calls from 0x1410E9350, 0x1410E9520, 0x1411276C0, 0x141139320 and 0x141139F40 (ltcg.py --scan: 4 sites decoded, rdx set at none) pass the source in rcx and the output string in r8"
+  },
+  "0x000000014112C270": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "set_counts": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "manual": true,
+   "evidence": "its one call site (0x1411276C0) sets rcx, r8 and r9 but not rdx"
   }
  }
 }
