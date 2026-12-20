@@ -87,6 +87,9 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   root's codes equal ours inside its prolog, the chained entries chain to the root, and the remaining codes agree.
   First used on the type-descriptor accessors (0x1405450C0; `static Object s; return &s;` with an inline type-info
   getter calling 0x1405483C0 twice).
+- **A handle built as `movsx eax,word [entry]; movzx ebp,ax; shl ebx,16; or ebp,ebx`** (a short serial and an index):
+  a union of two 16-bit bitfields (`unsigned nSerial:16; unsigned nIndex:16;` over an `int`), serial set first.
+  MAKELONG, masks, casts and inline helpers all give a single `movzx` (0x1407CF6F0, the entry-pool allocator).
 - **Leaf functions** (no `.pdata`) are in `build/functions.json` as found from call sites (1,521): their length is
   decoded, not recorded, so a leaf that ends in a jump table or padding may be measured short. Tell the owner.
 
