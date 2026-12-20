@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C1D7B0",
+ "target": "sub_0000000140C1D7B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String60_140C1D7B0::String60_140C1D7B0, String60_140C1D7B0::~String60_140C1D7B0, Result_140C1D7B0::Result_140C1D7B0, Result_140C1D7B0::~Result_140C1D7B0"
+ ],
+ "functions_verified": [
+  "0x0000000140C1D7B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0d559f11ec53adc1c9e4832ce64ee2e102dae480371c5ea2ee69a299fcbe1c89",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:20:24",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
