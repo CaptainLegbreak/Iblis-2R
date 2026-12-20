@@ -47191,6 +47191,14 @@
 "0x0000000140FC5950"
 ]
 },
+"FloatRect_14103D0B0": {
+"fBottom": [
+12,
+4,
+"float fBottom;",
+"0x000000014103D0B0"
+]
+},
 "FloatSpan_140F81150": {
 "nCount": [
 12,
@@ -54319,6 +54327,14 @@
 8,
 "int* pData;",
 "0x00000001414DB3A0"
+]
+},
+"IntRect_14103D0B0": {
+"nBottom": [
+12,
+4,
+"int nBottom;",
+"0x000000014103D0B0"
 ]
 },
 "IntVector_1405563B0": {
@@ -133237,6 +133253,14 @@
 4,
 "unsigned int nScale;",
 "0x000000014103CFA0"
+]
+},
+"Source_14103D0B0": {
+"nSize": [
+8,
+4,
+"unsigned int nSize;",
+"0x000000014103D0B0"
 ]
 },
 "Source_14103F5E0": {

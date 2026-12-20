@@ -176102,6 +176102,12 @@
 "source": "definition in 0x000000014103CFA0",
 "text": "Vec2_14103CFA0 sub_000000014103CFA0(const Source_14103CFA0* pSource);"
 },
+"0x000000014103D0B0": {
+"name": "sub_000000014103D0B0",
+"proto": "FloatRect_14103D0B0(Source_14103D0B0 const*)",
+"source": "definition in 0x000000014103D0B0",
+"text": "FloatRect_14103D0B0 sub_000000014103D0B0(const Source_14103D0B0* pSource);"
+},
 "0x000000014103F2C0": {
 "name": "sub_000000014103F2C0",
 "proto": "sub_000000014103F2C0_Value(sub_000000014103F2C0_Source const*)",
@@ -176239,6 +176245,12 @@
 "proto": "Size_14103CFA0*(Size_14103CFA0*)",
 "source": "declarations in 1 unit(s)",
 "text": "Size_14103CFA0* sub_000000014103F9A0(Size_14103CFA0* pSize);"
+},
+"0x000000014103FC20": {
+"name": "sub_000000014103FC20",
+"proto": "IntRect_14103D0B0(Source_14103D0B0 const*)",
+"source": "declarations in 1 unit(s)",
+"text": "IntRect_14103D0B0 sub_000000014103FC20(const Source_14103D0B0* pSource);"
 },
 "0x000000014103FD40": {
 "name": "sub_000000014103FD40",

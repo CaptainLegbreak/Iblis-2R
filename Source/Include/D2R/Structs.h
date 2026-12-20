@@ -3598,6 +3598,7 @@ struct Float4x4_1405AD6A0;
 struct FloatArray_00000001410553E0;
 struct FloatArray_140F1C1B0;
 struct FloatCursor_0000000140FC5950;
+struct FloatRect_14103D0B0;
 struct FloatSpan_140F81150;
 struct FocusState;
 struct FormatInfo_140F6B630;
@@ -4268,6 +4269,7 @@ struct IntArray_1414D0360;
 struct IntArray_1414D2B40;
 struct IntArray_1414D34A0;
 struct IntArray_1414DB3A0;
+struct IntRect_14103D0B0;
 struct IntVector_1405563B0;
 struct IntVector_141449FE0;
 struct IntVector_141454C40;
@@ -9489,6 +9491,7 @@ struct Source_140FE0FE0;
 struct Source_140FE1050;
 struct Source_141003260;
 struct Source_14103CFA0;
+struct Source_14103D0B0;
 struct Source_14103F5E0;
 struct Source_141055750;
 struct Source_1410651F0;
@@ -37388,6 +37391,12 @@ struct FloatCursor_0000000140FC5950
     unsigned int nIndex;                             // +0x18  0x0000000140FC5950
 };
 
+struct FloatRect_14103D0B0
+{
+    char _unk0x00[0xC];
+    float fBottom;                                   // +0x0C  0x000000014103D0B0
+};
+
 struct FloatSpan_140F81150
 {
     float* pData;                                    // +0x00  0x0000000140F81150
@@ -40779,6 +40788,12 @@ struct IntArray_1414DB3A0
     int nCapacity;                                   // +0x08  0x00000001414DB3A0
     char _unk0x0C[0x4];
     int* pData;                                      // +0x10  0x00000001414DB3A0
+};
+
+struct IntRect_14103D0B0
+{
+    char _unk0x00[0xC];
+    int nBottom;                                     // +0x0C  0x000000014103D0B0
 };
 
 struct IntVector_1405563B0
@@ -77362,6 +77377,12 @@ struct Source_14103CFA0
 {
     char _unk0x00[0x8];
     unsigned int nScale;                             // +0x08  0x000000014103CFA0
+};
+
+struct Source_14103D0B0
+{
+    char _unk0x00[0x8];
+    unsigned int nSize;                              // +0x08  0x000000014103D0B0
 };
 
 struct Source_14103F5E0
