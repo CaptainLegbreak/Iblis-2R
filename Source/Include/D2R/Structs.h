@@ -4551,6 +4551,7 @@ struct LiteString_1413D3950;
 struct LiteUnknown_1413C7960;
 struct Loader_0000000140642D70;
 struct LocInfo_141577570;
+struct LocalString_140C057D0;
 struct Locale_1410FAB30;
 struct Locale_141577570;
 struct Location_140B3F330;
@@ -5559,6 +5560,7 @@ struct Mover_1402A8A60;
 struct MpInt_1414D4CA0;
 struct Msg;
 struct Msg_000000014072D4E0;
+struct Msg_0000000140733420;
 struct Msg_00000001411200A0;
 struct Msg_0000000141122FC0;
 struct Msg_0000000141182E30;
@@ -7131,6 +7133,7 @@ struct Owner_1400E72B0;
 struct Owner_1400E8660;
 struct Owner_14013B620;
 struct Owner_14013F370;
+struct Owner_140140D30;
 struct Owner_140141550;
 struct Owner_1401AF670;
 struct Owner_1401AF9F0;
@@ -7906,6 +7909,7 @@ struct PlayerList;
 struct PlayerList_140437080;
 struct PlayerPets;
 struct PlayerUnit_1400FCC00;
+struct PlayerUnit_1401A5D10;
 struct Player_00000001401643F0;
 struct Point;
 struct Point_00000001409F3970;
@@ -8113,6 +8117,7 @@ struct Record_14006CB50;
 struct Record_1400754D0;
 struct Record_1400AB780;
 struct Record_1400DD730;
+struct Record_1401A5D10;
 struct Record_1401ABF00;
 struct Record_1401B7560;
 struct Record_1401B75D0;
@@ -9907,6 +9912,7 @@ struct Streambuf_14143F040;
 struct StridedArray_141023910;
 struct Strided_14101A640;
 struct String1407C45F0;
+struct StringArg_140C057D0;
 struct StringBuf_140326BD0;
 struct StringBuf_141357650;
 struct StringBuffer_140B80740;
@@ -10241,6 +10247,7 @@ struct Tables14029FB60;
 struct Tables1402A06A0;
 struct Tables_0000000140280D90;
 struct Tables_1400FCC00;
+struct Tables_1401A5D10;
 struct Tables_1401ABF00;
 struct Tables_140241200;
 struct Tables_14025D010;
@@ -42046,6 +42053,12 @@ struct LocInfo_141577570
     lconv_141577570* lconv;                          // +0xF8  0x0000000141577570
 };
 
+struct LocalString_140C057D0
+{
+    char* pData;                                     // +0x00  0x0000000140C057D0
+    unsigned long long nSize;                        // +0x08  0x0000000140C057D0
+};
+
 struct Locale_141577570
 {
     LocInfo_141577570* locinfo;                      // +0x00  0x0000000141577570
@@ -61125,6 +61138,14 @@ struct Owner_14013F370
     HashTable_1400ACF00 tTable;                      // +0x98  0x000000014013F370
 };
 
+struct Owner_140140D30
+{
+    char _unk0x00[0x10];
+    unsigned int nHasBits;                           // +0x10  0x0000000140140D30
+    char _unk0x14[0x2C];
+    Msg_0000000140733420* pSub;                      // +0x40  0x0000000140140D30
+};
+
 struct Owner_140141550
 {
     char _unk0x00[0xC0];
@@ -67039,6 +67060,12 @@ struct PlayerUnit_1400FCC00
     unsigned char nDataVersion;                      // +0x1BD  0x00000001400FCC00
 };
 
+struct PlayerUnit_1401A5D10
+{
+    char _unk0x00[0x1BD];
+    unsigned char nDataVersion;                      // +0x1BD  0x00000001401A5D10
+};
+
 struct Player_00000001401643F0
 {
     char _unk0x00[0xC];
@@ -68462,6 +68489,14 @@ struct Record_1400DD730
     // overlapping member at 0x94: int nB; (from 0x0000000140123110)
     // overlapping member at 0x98: int nC; (from 0x0000000140123110)
     // overlapping member at 0x9C: int nChance; (from 0x00000001404002D0)
+};
+
+struct Record_1401A5D10
+{
+    char _unk0x00[0x10];
+    unsigned short nDefault;                         // +0x10  0x00000001401A5D10
+    char _unk0x12[0xAE];
+    unsigned short aSlots[4];                        // +0xC0  0x00000001401A5D10
 };
 
 struct Record_1401ABF00
@@ -79414,6 +79449,12 @@ struct String1407C45F0
     unsigned long long nCapacity;                    // +0x18  0x00000001407C45F0
 };
 
+struct StringArg_140C057D0
+{
+    char* pData;                                     // +0x00  0x0000000140C057D0
+    unsigned long long nSize;                        // +0x08  0x0000000140C057D0
+};
+
 struct StringBuf_140326BD0
 {
     char _unk0x00[0x38];
@@ -81111,6 +81152,13 @@ struct Tables_1400FCC00
 {
     char _unk0x00[0xF98];
     int nRecords;                                    // +0xF98  0x00000001400FCC00
+};
+
+struct Tables_1401A5D10
+{
+    char _unk0x00[0x12F8];
+    Record_1401A5D10* pRecords;                      // +0x12F8  0x00000001401A5D10
+    unsigned long long nRecords;                     // +0x1300  0x00000001401A5D10
 };
 
 struct Tables_1401ABF00

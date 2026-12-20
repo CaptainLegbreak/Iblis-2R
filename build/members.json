@@ -57471,6 +57471,20 @@
 "0x0000000141577570"
 ]
 },
+"LocalString_140C057D0": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x0000000140C057D0"
+],
+"pData": [
+0,
+8,
+"char* pData;",
+"0x0000000140C057D0"
+]
+},
 "Locale_1410FAB30": {
 "n10": [
 16,
@@ -99187,6 +99201,20 @@
 "0x000000014013F370"
 ]
 },
+"Owner_140140D30": {
+"nHasBits": [
+16,
+4,
+"unsigned int nHasBits;",
+"0x0000000140140D30"
+],
+"pSub": [
+64,
+8,
+"Msg_0000000140733420* pSub;",
+"0x0000000140140D30"
+]
+},
 "Owner_140141550": {
 "pFirst": [
 192,
@@ -110373,6 +110401,14 @@
 "0x00000001400FCC00"
 ]
 },
+"PlayerUnit_1401A5D10": {
+"nDataVersion": [
+445,
+1,
+"unsigned char nDataVersion;",
+"0x00000001401A5D10"
+]
+},
 "Player_00000001401643F0": {
 "nBusy": [
 16,
@@ -114121,6 +114157,20 @@
 2,
 "short nIndex;",
 "0x0000000140123110"
+]
+},
+"Record_1401A5D10": {
+"aSlots": [
+192,
+8,
+"unsigned short aSlots[4];",
+"0x00000001401A5D10"
+],
+"nDefault": [
+16,
+2,
+"unsigned short nDefault;",
+"0x00000001401A5D10"
 ]
 },
 "Record_1401ABF00": {
@@ -139937,6 +139987,20 @@
 "0x00000001407C45F0"
 ]
 },
+"StringArg_140C057D0": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x0000000140C057D0"
+],
+"pData": [
+0,
+8,
+"char* pData;",
+"0x0000000140C057D0"
+]
+},
 "StringBuf_140326BD0": {
 "nCapacity": [
 72,
@@ -144153,6 +144217,20 @@
 4,
 "int nRecords;",
 "0x00000001400FCC00"
+]
+},
+"Tables_1401A5D10": {
+"nRecords": [
+4864,
+8,
+"unsigned long long nRecords;",
+"0x00000001401A5D10"
+],
+"pRecords": [
+4856,
+8,
+"Record_1401A5D10* pRecords;",
+"0x00000001401A5D10"
 ]
 },
 "Tables_1401ABF00": {
