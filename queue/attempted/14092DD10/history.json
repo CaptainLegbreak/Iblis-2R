@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-20 00:04:00",
+  "released": "2026-12-20 00:10:26",
+  "reason": "registers only: count/end/last held in different registers",
+  "compiles": 8,
+  "distance": 19,
+  "last_problem": "sub_000000014092DD10: ours is 229 bytes, the original is 197",
+  "best": true
+ }
+]
