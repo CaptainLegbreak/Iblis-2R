@@ -3521,6 +3521,7 @@ struct Forwarder_140ACEB20;
 struct Found_000000014131C6D0;
 struct Found_14131C5A0;
 struct Found_14131C650;
+struct Fpos_14139C130;
 struct FrameBuffer;
 struct Frame_1408C0370;
 struct FreeList_140784D90;
@@ -4368,6 +4369,7 @@ struct Library_140A3B310;
 struct LimitedObject_140B29AA0;
 struct Limits_1407FAF80;
 struct Limits_1407FB030;
+struct Limits_1407FB1F0;
 struct Link;
 struct Link_0000000140A14F20;
 struct Link_14010D650;
@@ -4612,6 +4614,7 @@ struct Map_1414DEE00;
 struct MappedView_141435960;
 struct Mask2_1407FACA0;
 struct Mask2_1407FAF80;
+struct Mask2_1407FB1F0;
 struct Mask2_140F14120;
 struct Mask3_1407FB030;
 struct Mat4_140B49830;
@@ -4625,6 +4628,7 @@ struct Matrix_140F86130;
 struct Matrix_140FA7060;
 struct Matrix_14104E650;
 struct MaxProfile_1409ECF70;
+struct MbState_14139CF80;
 struct MeasureOps_140F82650;
 struct Measure_140F82650;
 struct Member;
@@ -10848,6 +10852,7 @@ struct Vec1406386D0;
 struct Vec140638AB0;
 struct Vec140704D90;
 struct Vec14070EC50;
+struct Vec2_1407FB1F0;
 struct Vec2_14099BB90;
 struct Vec2_140F14120;
 struct Vec3;
@@ -36364,6 +36369,18 @@ struct Found_14131C650
     Entry_14131C650* pEntry;                         // +0x00  0x000000014131C650
 };
 
+struct MbState_14139CF80
+{
+    char _unk0x00[0x8];                           // size only, from 0x000000014139C130
+};
+
+struct Fpos_14139C130
+{
+    long long nOff;                                  // +0x00  0x000000014139C130
+    long long nFpos;                                 // +0x08  0x000000014139C130
+    MbState_14139CF80 tState;                        // +0x10  0x000000014139C130
+};
+
 struct FrameBuffer
 {
     PrimaryFrames* primary;                          // +0x00  0x000000014067BE90
@@ -40821,6 +40838,20 @@ struct Limits_1407FB030
     UVec3_1407FB030 tMax;                            // +0x74  0x00000001407FB030
 };
 
+struct Vec2_1407FB1F0
+{
+    float x;                                         // +0x00  0x00000001407FB1F0
+    float y;                                         // +0x04  0x00000001407FB1F0
+};
+
+struct Limits_1407FB1F0
+{
+    unsigned int nFlags;                             // +0x00  0x00000001407FB1F0
+    char _unk0x04[0x64];
+    Vec2_1407FB1F0 vMin;                             // +0x68  0x00000001407FB1F0
+    Vec2_1407FB1F0 vMax;                             // +0x70  0x00000001407FB1F0
+};
+
 struct Link
 {
     Link* pNext;                                     // +0x00  0x00000001407C1BD0
@@ -42224,6 +42255,11 @@ struct Mask2_1407FACA0
 struct Mask2_1407FAF80
 {
     int a[2];                                        // +0x00  0x00000001407FAF80
+};
+
+struct Mask2_1407FB1F0
+{
+    int n[2];                                        // +0x00  0x00000001407FB1F0
 };
 
 struct Mask2_140F14120

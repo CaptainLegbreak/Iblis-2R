@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014076E2A0",
  "target": "IntArray_14076E2A0::PushBack",
  "problems": [
@@ -19,5 +19,7 @@
  "contributor": "claude",
  "chat": "2r-w2zu",
  "attempts": 9,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:28:15"
 }
