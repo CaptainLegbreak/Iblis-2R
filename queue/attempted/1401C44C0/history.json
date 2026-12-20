@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:02:27",
+  "released": "2026-12-19 17:07:00",
+  "reason": "Complete primary modern local thresholds; forcedinline actual Signal fixes localCALL960\u21921016, source splitcompletion/eventdefault phases1026/native1028. Broad GPR/ratio/layout differs, no isolated2byte claim; all source checks/APIs unchanged.",
+  "compiles": 5,
+  "distance": 1013,
+  "last_problem": "sub_00000001401C44C0: ours is 1054 bytes, the original is 1028",
+  "best": true
+ }
+]
