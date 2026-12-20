@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140126BC0",
+ "target": "sub_0000000140126BC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Skill, Level, Extra, X, Y"
+ ],
+ "functions_verified": [
+  "0x0000000140126BC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4f940c62814bd786801b4fe3201ac4b21afc3ee5cb73dec56f455016e81408a5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 18:01:30",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
