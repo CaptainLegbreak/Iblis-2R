@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-20 11:25:27",
+ "time": "2026-12-20 11:44:25",
  "files": {
   "tools/board.py": "9aff559a7993be7dc6b0b845c40892b1bc28727caa64e846bccb0d3685b457b9",
   "tools/brief.py": "b7724e7de0795aad90cfa09a4bd3c07722956414e200a9b16425ad4b1db76f78",
@@ -35,10 +35,10 @@
   "tools/vdtor_port.py": "9ec2611a60f34f6557c9339b0c7f71ffb7e842e82e2a86b146d1c09af85f22f1",
   "tools/verify.py": "402bbfc3e2af3b36787197b33422b72eb052c93176bb1098ae1cad78cfe50cda",
   "tools/workqueue.py": "d0f525834c1a1288527bebfabe52e9e81a77507a1a9e65df99631fedf9820f61",
-  "Source/Include/D2Assert.h": "e66dc82ba78135fc2751e51fc229594b09fae0adc083744ba203894447d57712",
+  "Source/Include/D2Assert.h": "a42c9f9484c4512039397ca295b79bec442493b28289b415a179fde5852dcda6",
   "Source/Include/D2R/Allocator.h": "19e6c585cc8d6b11234576f578536e99ea36051e350cce5688264ffded7834a9",
   "Source/Include/D2R/BlzString.h": "005c25ab243a2cdf78ffd90dd3d7e90c476aa680b9c6c1071e32055cb0441184",
-  "Source/Include/D2R/Structs.h": "fabb4647d9021b06143ca9e7e9c9c1c97152565cd7348284bcad0ea4be502d88",
+  "Source/Include/D2R/Structs.h": "3094b72867df02ac1fb1e0ebdc1e62cf6cbd3b03c88c571a95ff630ad20f66cb",
   "Source/Include/google/protobuf/generated_message_util.h": "6e715d0900e9cee970802676624c88bd7e2c2ed0b8fa773149cf2698f37f1e42",
   "Source/Include/google/protobuf/io/coded_stream.h": "6d65ec37a09b8b64e11e0c8dc56bc9f6ddba980a611227ee5311afb1ccfdcfa7",
   "Source/Include/google/protobuf/io/coded_stream_ltcg.h": "b2be74f9efc7c66315976b5fcef260c6265aa9d190b12e6a49cb996d4d540937",
@@ -57,7 +57,7 @@
   "Source/Include/google/protobuf/wire_format_lite.h": "9d4872fa76ea43e439bfd4f8e22682c7800204a32b862e3d09d53e6ac82408ec",
   "Source/Include/google/protobuf/wire_format_lite_inl.h": "df16a3726497e9a234cb7f40a35ac9f1473ed0695a4515e6c5c96e62bb758e69",
   "build/config.json": "9693f22298fcc968a51209d37e3616a20af84249e48ebd909ff913fe5bc4a1a5",
-  "build/toolchain.sha256": "36ea89f7185017cee44aafbb844327cef98630972034218bd2381b94892f9a19",
-  "build/library_functions.json": "9cbdc54ed11df8a156385162ebc4587e389a2ea30fbb8c90e71505b94319f073"
+  "build/toolchain.sha256": "6fe53bef75d8e7156d814cd13cd4fcaa1b4d3eb41e6978fed3582c0b94a4e023",
+  "build/library_functions.json": "6adaac2c188979f63b51d5825f1ffff87d08c38f30ffd91662b7425355b59e40"
  }
 }
