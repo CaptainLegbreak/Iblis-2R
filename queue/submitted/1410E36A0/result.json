@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410E36A0",
+ "target": "sub_00000001410E36A0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001410E36A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rdi home +0x10 -> +0x18; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "e1053a171e94ef408ff8398bffe865a06e009a300bf2584c9dc338db7aea8e5a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:32:19",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 13:59:51",
+   "released": "2026-12-14 14:02:53",
+   "reason": "open home-slot family: equal except rdi saved at [rsp+0x38] where the original uses [rsp+0x40] (rbx at 0x30 in both; the original skips rdx's home)",
+   "compiles": 3,
+   "distance": 2,
+   "last_problem": "sub_00000001410E36A0: 2 byte(s) differ, first at +0x21: ours 38 48 8d 79 30 48 03 fa / original 40 48 8d 79 30 48 03 fa",
+   "best": true
+  }
+ ]
+}
