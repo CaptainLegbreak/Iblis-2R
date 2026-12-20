@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407806B0",
+ "target": "Mesh_00000001407806B0::sub_00000001407806B0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407806B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "72a68923f49be6f1b66d9fd4a67b7dcf7fab213e2e96a9cc8ef5dd672a4dd903",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:33:01",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 3,
+ "history": []
+}
