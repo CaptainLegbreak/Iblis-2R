@@ -8464,6 +8464,7 @@ struct Record_1413CE9F0;
 struct Record_1413DE820;
 struct Record_1413E84F0;
 struct Record_141409BB0;
+struct Record_1414EDE50;
 struct Record_CBDF60;
 struct Recorder_140A4BBD0;
 struct Recorder_140A4C540;
@@ -71547,6 +71548,24 @@ struct Record_141409BB0
     unsigned long long nSecond;                      // +0x40  0x0000000141409BB0
 };
 
+struct Tree_14057F7B0
+{
+    TreeNode* pRoot;                                 // +0x00  0x000000014057F7B0
+    void* pFirst;                                    // +0x08  0x000000014057F7B0
+    void* pLast;                                     // +0x10  0x000000014057F7B0
+    unsigned char nColor;                            // +0x18  0x00000001414EDB70
+    char _unk0x19[0x7];
+    unsigned long long nSize;                        // +0x20  0x000000014057F7B0
+};
+
+struct Record_1414EDE50
+{
+    String_140035890 tName;                          // +0x00  0x00000001414EDE50
+    U64 a28[5];                                      // +0x28  0x00000001414EDE50
+    Tree_14057F7B0 tTree;                            // +0x50  0x00000001414EDE50
+    U64 a78[7];                                      // +0x78  0x00000001414EDE50
+};
+
 struct Recorder_140A4BBD0
 {
     char _unk0x00[0x40];
@@ -84885,16 +84904,6 @@ struct Tree_140548DC0
     char _unk0x00[0x68];
     Link_140548DC0* pChildren;                       // +0x68  0x0000000140548DC0
     Link_140548DC0* pLinks;                          // +0x70  0x0000000140548DC0
-};
-
-struct Tree_14057F7B0
-{
-    TreeNode* pRoot;                                 // +0x00  0x000000014057F7B0
-    void* pFirst;                                    // +0x08  0x000000014057F7B0
-    void* pLast;                                     // +0x10  0x000000014057F7B0
-    unsigned char nColor;                            // +0x18  0x00000001414EDB70
-    char _unk0x19[0x7];
-    unsigned long long nSize;                        // +0x20  0x000000014057F7B0
 };
 
 struct Tree_14060B830

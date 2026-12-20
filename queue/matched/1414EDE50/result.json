@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001414EDE50",
  "target": "Record_1414EDE50::Record_1414EDE50",
  "problems": [
@@ -20,5 +20,7 @@
  "contributor": "claude-cloud",
  "chat": "2r-q7hd",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:56:37"
 }
