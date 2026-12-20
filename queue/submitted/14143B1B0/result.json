@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014143B1B0",
+ "target": "sub_000000014143B1B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Buffer_14143B1B0::FreeData, Buffer_14143B1B0::Release"
+ ],
+ "functions_verified": [
+  "0x000000014143B1B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6632964414c36686eb49e92eeb78a53c8ab8c21d64be06eefe1ef58f1fc20947",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:53:46",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": []
+}
