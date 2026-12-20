@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413BD700",
+ "target": "Message_1413BD700::~Message_1413BD700",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtoString_1413B9650::~ProtoString_1413B9650, ??_GProtoString_1413B9650@@QEAAPEAXI@Z, SmallString_1413BD700::~SmallString_1413BD700, Base_1413BD700::~Base_1413BD700"
+ ],
+ "functions_verified": [
+  "0x00000001413BD700"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "560daf9288b7cea09adca69e814f7fbb51828a35d873f335c997802a5f46e930",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:54:31",
+ "contributor": "claude-cloud",
+ "chat": "2r-lqct",
+ "attempts": 1,
+ "history": []
+}
