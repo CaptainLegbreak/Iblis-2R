@@ -1,0 +1,6 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-20 01:17:57
+
+Complete primary OutWild229..289 MarkVertexDirections plus all actual local helpers IsRectAdjacent85, IsSpecialVertex104, IsVertexBlocking119. Exact Act1Outdoor567 proves oneLevel argument and role; no external calls. Natural actual Vertex24 with byteDirection8, DWORDflagsC, next10, Outdoor.vertexB8 and flag0. Cyclic graph is the actual graph produced by source-backed Outdoor vertex construction; no assumed sentinel or extra guard inserted.
+
+Three bounded complete source bodies all359/native361, not a two-byte-only nearhit: private LCS27groups extra NV register, RBX/RBP/RSI head/current roles and predicate CSE/byte-result CFG differ. First uses defined same-field Vertex projection of OutRect prefix; equivalent bool-return boundaries for two pure0/1 predicates inert; final restores primary INT returns and uses legal unsigned-char object-representation access for actual OutRect.flags byte atC. This avoids unrelated pointer-object alias reads while retaining source byte semantics; also inert. No raw assembly, qualifiers, barriers, fakeclobbers or argument changes. All writes and full source loops unchanged. No helperparity/EQUAL claim. Rotate for genuinely new evidence, not repeated register or flag spelling.
