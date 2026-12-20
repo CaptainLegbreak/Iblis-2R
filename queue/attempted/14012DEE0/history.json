@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 19:34:42",
+  "released": "2026-12-19 19:39:15",
+  "reason": "FullEruption885/866/876 vs854; safe signed64fixedpoint conversion improves19B, vectorvalueviewworse/restored866. Bothrealprivategetter27B helpers independentlyEQUALallreceipts, mainentry/RNG/argphases remain. ActualCameraSettingreturn sourceproved, no falseclobber/flags.",
+  "compiles": 3,
+  "distance": 1012,
+  "last_problem": "sub_000000014012DEE0: ours is 876 bytes, the original is 854",
+  "best": true
+ }
+]
