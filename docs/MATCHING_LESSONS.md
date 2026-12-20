@@ -1399,3 +1399,10 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
 - **A tail-recursive heap sift-down** (0x140797CF0): write it recursive; MSVC turns it into the loop that re-reads
   the size each time, which a hand-written loop does not give.
 - **Virtual calls with a bool argument** (`sete bl; movzx edx, bl` per call, 0x140D548C0): declare the parameter bool.
+
+## Zero stores before a constructor call: value-initialisation (0x140104940)
+
+When a placement-new loop stores zero over every member and then runs a constructor that sets the same members
+again (around an opaque call), the source value-initialised a class with no user-provided default constructor:
+`struct Element : Message {}; new (p) Element();`. C++ zero-initialises the whole object first, then calls the
+implicit constructor; the zero stores the constructor overwrites before its first call are dropped, the rest stay.
