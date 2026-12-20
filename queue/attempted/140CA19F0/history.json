@@ -9,5 +9,16 @@
   "distance": 1251,
   "last_problem": "sub_0000000140CA19F0: ours is 3 bytes, the original is 254",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 01:55:13",
+  "released": "2026-12-20 01:59:06",
+  "reason": "Fullfirstparty fixed40/fiveinputspecialization proven; fullgenericasserts retained gives344norm/native254, no checkremoval. ModernABIproof and fullsources preserved.",
+  "compiles": 2,
+  "distance": 1104,
+  "last_problem": "sub_0000000140CA19F0: ours is 358 bytes, the original is 254",
+  "best": true
  }
 ]
