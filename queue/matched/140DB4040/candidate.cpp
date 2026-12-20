@@ -1,6 +1,7 @@
 // Reads up to nBytes from a memory stream at its position: copies what is left when the request runs past the end
 // (and reports 0x16 then), advances the position and returns the count read through pRead.
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
+#include <cstring>
+
 #pragma function(memcpy)
 
 struct sub_0000000140DB4040_Stream

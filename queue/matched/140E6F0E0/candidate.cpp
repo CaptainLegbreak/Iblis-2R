@@ -1,5 +1,6 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 // 0x0000000140E6F0E0
+#include <cstring>
+
 void sub_0000000140E6F0E0(unsigned char* pDst, long long nStride, const unsigned char* pAbove, const unsigned char* pLeft)
 {
     int nSum = 0;

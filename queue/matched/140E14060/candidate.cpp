@@ -1,5 +1,6 @@
 // Copies both int arrays of the other object's table into this one's (counts taken from this one).
-extern "C" void* memcpy(void* pDst, const void* pSrc, unsigned long long nSize);
+
+#include <cstring>
 
 #pragma pack(push, 4)
 struct Arrays_0000000140E14060

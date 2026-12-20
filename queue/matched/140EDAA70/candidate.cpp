@@ -1,5 +1,5 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+
+#include <cstring>
 
 struct Slot_140EDAA70
 {

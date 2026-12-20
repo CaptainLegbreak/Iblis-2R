@@ -1,5 +1,5 @@
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+
+#include <cstring>
 
 struct sub_0000000140E41560_Cell
 {

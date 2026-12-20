@@ -1,6 +1,6 @@
 // Copies the contents of one packed array pair into another of the same shape.
-extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
-#pragma intrinsic(memcpy)
+
+#include <cstring>
 
 #pragma pack(push, 4)
 struct Arrays_140E16260

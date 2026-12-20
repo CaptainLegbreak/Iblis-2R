@@ -1,6 +1,6 @@
 // Drops the held reference; the last owner destroys the object and frees it through the free hook if one is set.
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 typedef void (*Free_00000001407EC470)(void* pMemory, int nFlags);
 extern Free_00000001407EC470 g_0000000141DE7278;   // 0x0000000141DE7278

@@ -1,4 +1,5 @@
-extern "C" void* memcpy(void* pDst, const void* pSrc, unsigned long long nSize);
+
+#include <cstring>
 
 #pragma pack(push, 4)
 struct Buffers_140E13E50

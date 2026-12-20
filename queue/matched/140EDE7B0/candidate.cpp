@@ -8,7 +8,7 @@ void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
 extern void* g_00000001417AFCB8[];   // 0x00000001417AFCB8
-extern void* g_00000001417AE598[];   // 0x00000001417AE598
+extern void* vt_DerivedSecond_140FBD990[];   // 0x00000001417AE598
 extern const char g_00000001417320E0[];   // 0x00000001417320E0
 extern const char g_000000014171B3F0[];   // 0x000000014171B3F0
 
@@ -49,7 +49,7 @@ struct Middle_140EDE7B0 : BaseA_140EDE7B0, BaseB_140EDE7B0
     ~Middle_140EDE7B0()
     {
         BaseA_140EDE7B0::pVtbl = g_00000001417AFCB8;
-        BaseB_140EDE7B0::pVtbl = g_00000001417AE598;
+        BaseB_140EDE7B0::pVtbl = vt_DerivedSecond_140FBD990;
     }
 };
 

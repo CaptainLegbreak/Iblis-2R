@@ -1,7 +1,7 @@
 extern char g_000000014171B3F0[];   // 0x000000014171B3F0
 extern char g_00000001417320E0[];   // 0x00000001417320E0
 extern void* g_00000001417AFCB8[];   // 0x00000001417AFCB8
-extern void* g_00000001417AE598[];   // 0x00000001417AE598
+extern void* vt_DerivedSecond_140FBD990[];   // 0x00000001417AE598
 extern void* g_00000001417AE570[];   // 0x00000001417AE570
 extern void* g_00000001417AE550[];   // 0x00000001417AE550
 
@@ -38,7 +38,7 @@ Object_140EDE730* sub_0000000140EDE730(Object_140EDE730* pThis)
     pThis->n10 = 0;
     pThis->p20 = 0;
     pThis->pVtbl = g_00000001417AFCB8;
-    pThis->pSecondVtbl = g_00000001417AE598;
+    pThis->pSecondVtbl = vt_DerivedSecond_140FBD990;
     pThis->n30 = 0;
     pThis->b28 = false;
     pThis->n2C = 1;

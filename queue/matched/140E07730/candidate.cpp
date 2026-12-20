@@ -1,8 +1,7 @@
+#include <cstring>
+#include <intrin.h>
+
 typedef unsigned long long size_t;
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, size_t nSize);
-#pragma intrinsic(memcpy)
-extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long nValue);
-#pragma intrinsic(_byteswap_ulong)
 
 typedef int (*ReadFn_140E07730)(void* pDest, size_t* pSize, void* pUser);
 

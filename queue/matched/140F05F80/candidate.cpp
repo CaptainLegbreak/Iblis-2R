@@ -1,8 +1,8 @@
 // 0x0000000140F05F80  lane 2r-djd1
 // Resets an intrusive reference holder: clears it and, when that was the last reference, destructs the object and
 // frees it through the free hook (or the default free).
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
 extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278

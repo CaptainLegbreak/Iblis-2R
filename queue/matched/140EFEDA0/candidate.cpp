@@ -1,3 +1,5 @@
+#include <new>
+
 typedef struct _RTL_CRITICAL_SECTION
 {
     void* DebugInfo;
@@ -11,7 +13,6 @@ typedef struct _RTL_CRITICAL_SECTION
 extern "C" __declspec(dllimport) int __stdcall InitializeCriticalSectionAndSpinCount(CRITICAL_SECTION* lpCriticalSection, unsigned long dwSpinCount);
 
 typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
 
 struct Slot_140EFEDA0
 {

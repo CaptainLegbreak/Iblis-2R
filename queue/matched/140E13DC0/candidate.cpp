@@ -1,4 +1,5 @@
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
+
+#include <cstring>
 
 #pragma pack(push, 4)
 struct Data_0000000140E13DC0
