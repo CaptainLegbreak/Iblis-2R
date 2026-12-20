@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406A8820",
+ "target": "sub_00000001406A8820",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_1406A8820::~Buffer_1406A8820, Node_1406A8820::~Node_1406A8820, ??_GNode_1406A8820@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001406A8820"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "79283f3afe35fd64da1d047ff93d32aa6cf6bb3d542a91798251e761ceac6ac2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:28:43",
+ "contributor": "claude-cloud",
+ "chat": "2r-lqct",
+ "attempts": 1,
+ "history": []
+}
