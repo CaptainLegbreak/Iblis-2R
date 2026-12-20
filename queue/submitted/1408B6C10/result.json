@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408B6C10",
+ "target": "Vector_1408B6C10::PushBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_1408B6C10::Reserve"
+ ],
+ "functions_verified": [
+  "0x00000001408B6C10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "39c5aae2a8d4c5d58448ef50a0d4682e7ef53fee4796cad80595c347bc01aaa0",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 13:39:10",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}
