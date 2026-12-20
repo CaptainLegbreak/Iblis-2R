@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014132F1D0",
+ "target": "WString_14132F1D0::WString_14132F1D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_WG::?$_Char_traits::copy, WString_14132F1D0::Data, AllocateWide"
+ ],
+ "functions_verified": [
+  "0x000000014132F1D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4cbf48da875c0ff38a2d33340c67d8e79a3d1eaca5af8cc8cf8ba2cadcf8487e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:00:51",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 6,
+ "history": []
+}
