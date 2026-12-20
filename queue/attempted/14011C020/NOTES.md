@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-19 18:48:25
+
+Full primary Missile.cpp7048/7037 +validatedDo21. All known opaque Owner/Create/Default APIs, actual152descriptor/currentGUIDExtra/RNG draw order/timer tiers/floatdelta retained. IMPORTANT initial draft generalized elapsed publication onto owner-null path, rejected after branch audit; corrected frameprevious write ONLY inside owner-success branch, as retail. Correct baseline1019normalized/native1027; independentlyexactDo47 targetgetter view inert1019; meaningful firstRange capture BEFORE Extra then firstdraw only gives1025. Four compiles total including rejected first; all current sources/retained best have corrected elapsed gating. Private mnemonic audit shows broad NV/row-range/table/frame allocation, NOT isolated2/8bytes. Wrapped32 range/offset/timer arithmetic avoids invented positive-range assumption. No flags/padding/checker changes.
