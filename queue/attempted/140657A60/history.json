@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-20 22:30:25",
+  "released": "2026-12-20 23:11:33",
+  "reason": "same length; only order of the +0x11C byte store and lea rax,[rbx+0x158] after the 0x14005CDA0 call differs. See NOTES",
+  "compiles": 11,
+  "distance": 8,
+  "last_problem": "Object_140657A60::Object_140657A60+0x39: g_00000001415F6C40 is marked 0x1415f6c40 but the original uses 0x1192103e5",
+  "best": true
  }
 ]
