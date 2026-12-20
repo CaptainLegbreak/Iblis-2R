@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:20:20",
+  "released": "2026-12-19 18:35:14",
+  "reason": "Two actual source bodies396/396 vs419; full modern frame helper chain inert, native duplicates successful-data elapsed/Common block where C2 tailmerges it. All full Default/current guards/API slots retained, no branch forcing.",
+  "compiles": 2,
+  "distance": 1023,
+  "last_problem": "sub_0000000140120A40: ours is 396 bytes, the original is 419",
+  "best": true
+ }
+]
