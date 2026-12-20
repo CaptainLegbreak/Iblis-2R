@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413A3060",
+ "target": "Object_1413A3060::Object_1413A3060",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, Map_1413A3060::Map_1413A3060, Vector_1413A3060::Vector_1413A3060"
+ ],
+ "functions_verified": [
+  "0x00000001413A3060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9b3e2fea35bf8500604d3a7eb5e3cff6e41a47eceda6c297054a33336850c838",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:05:16",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": []
+}
