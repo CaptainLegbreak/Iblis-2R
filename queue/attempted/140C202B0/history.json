@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 02:32:52",
+  "released": "2026-12-20 02:35:01",
+  "reason": "2 bytes: shrink-wrapped rdi save lands in r8's home slot, original uses rdx's",
+  "compiles": 4,
+  "distance": 2,
+  "last_problem": "sub_0000000140C202B0: 2 byte(s) differ, first at +0x54: ours 60 48 8b 7c 24 20 48 85 / original 58 48 8b 7c 24 20 48 85",
+  "best": true
+ }
+]
