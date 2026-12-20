@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411F7A60",
+ "target": "sub_00000001411F7A60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BufferSize, Advance, ReadVarint32SlowInto, ReadVarint32Fallback, ReadVarint32, IncrementRecursionDepth, DecrementRecursionDepth, ConsumedEntireMessage, RecomputeBufferLimits, Min_14071CA30, PopLimit, ReadTagWithCutoff, I_N::?$Pair_14071CA30::?$Pair_14071CA30, MakePair_14071CA30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, ExpectTag, Message_1411F7A60::MergePartialFromCodedStream"
+ ],
+ "functions_verified": [
+  "0x00000001411F7A60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "04e11f1cdbed6d8206b8123e7086985806490f9151aa575fcfea913f624c4705",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:42:11",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:36:00",
+   "released": "2026-12-20 02:37:02",
+   "reason": "family generator spec [msg:1:140C60AA0:14118DE90 rmsg:2:140C31730:1411AC9B0@20] gives COMPILE_ERROR:   Z:\\home\\claude\\iblis-2r\\work\\1411F7A60\\candidate.cpp(277): error C3861: 'sub_00000001411F7A60': identifier not found",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\1411F7A60\\candidate.cpp(277): error C3861: 'sub_00000001411F7A60': identifier not found"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18"
+}

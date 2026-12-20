@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141314010",
+ "target": "sub_0000000141314010",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_141314010::Slot_141314010, Slot_141314010::Slot_141314010, Slot_141314010::Slot_141314010, Slot_141314010::~Slot_141314010, Slot_141314010::operator=, Slot_141314010::Get"
+ ],
+ "functions_verified": [
+  "0x0000000141314010"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "24ad4f1236d0b2c99874b9c00ee0bbe8b2d3eefa60399033ab39551efe5219b7",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 01:23:11",
+ "contributor": "claude",
+ "chat": "2r-cz7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:17"
+}

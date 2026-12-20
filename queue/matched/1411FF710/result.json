@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411FF710",
+ "target": "Message_141214DB0::sub_00000001411FF710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::sub_00000001411FF710, ProtoString_1413B9650::sub_00000001411FF710, Message_141214DB0::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001411FF710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7e39b1807c21d98b4aaae6c3741641200f0817a3144951e6c6d97f8947de19de",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:18:16",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c26q",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:21:45",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:54:59",
+   "released": "2026-12-19 03:55:09",
+   "reason": "clone_port from twin 0x0000000141214DB0: DIFF:   Message_141214DB0::sub_00000001411FF710+0x20: Message_141179810::sub_00000001411FF710 is marked 0x141179810 but the original uses 0x140754770   bodies not compared (no marker and not used by the target): UnknownFieldSe",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Message_141214DB0::sub_00000001411FF710+0x20: Message_141179810::sub_00000001411FF710 is marked 0x141179810 but the original uses 0x140754770"
+  },
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:47:37",
+   "released": "2026-12-19 20:49:07",
+   "reason": "Ported from its shape twin 0x1411B92F0 (same instructions); result INCONSISTENT:",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18"
+}

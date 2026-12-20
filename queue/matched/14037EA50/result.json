@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014037EA50",
+ "target": "sub_000000014037EA50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnitGUID"
+ ],
+ "functions_verified": [
+  "0x000000014037EA50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x51",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x77",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b055378a742a4ac91d96c03b49f0878f40b38f667b0afe4837fe1562e6972ea1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 20:53:03",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l2k7",
+   "contributor": "claude",
+   "claimed": "2026-12-14 15:11:01",
+   "released": "2026-12-14 15:16:08",
+   "reason": "Player list lookup by other unit's id (asserts player, type 0; list at pPlayerData+0x88, next +0x18). Best: 'int id=-1; if(pOther) id=pOther->dwUnitId; if(pPlayer!=pOther) for(...)' with pPlayerData local is 2 bytes short: we emit lea ecx,[rdx-1] where retail has mov ecx,-1 (compiler knows rdx==0). Likely an LTCG-inlined GetUnitId helper from another file.",
+   "compiles": 5,
+   "distance": 1012,
+   "last_problem": "sub_000000014037EA50: ours is 149 bytes, the original is 135",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18"
+}

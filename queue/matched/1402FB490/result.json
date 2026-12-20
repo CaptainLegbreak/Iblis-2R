@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402FB490",
+ "target": "DRLGROOMTILE_LoadInitRoomTiles",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Entry"
+ ],
+ "functions_verified": [
+  "0x00000001402FB490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a9ad5b1ed06b5bb8a7e18fdb8eeae1cfe259645e19aef6775c124f9aecf635b0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:34:03",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18"
+}

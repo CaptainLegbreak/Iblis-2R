@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014129ED90",
+ "target": "sub_000000014129ED90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BufferSize, Advance, ReadVarint32SlowInto, ReadVarint32Fallback, ReadVarint32, IncrementRecursionDepth, DecrementRecursionDepth, ConsumedEntireMessage, RecomputeBufferLimits, Min_14071CA30, PopLimit, ReadTagWithCutoff, I_N::?$Pair_14071CA30::?$Pair_14071CA30, MakePair_14071CA30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, ExpectTag, Message_14129ED90::MergePartialFromCodedStream"
+ ],
+ "functions_verified": [
+  "0x000000014129ED90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "95abb121cb739c232d4722b99435a9ddea2d55f117aac790b6f3840813021bf6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:24:59",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:17"
+}

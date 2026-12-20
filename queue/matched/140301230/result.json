@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140301230",
+ "target": "sub_0000000140301230",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Cell, Entry, CountWarp, Count, AllocTiles, LoadFloor"
+ ],
+ "functions_verified": [
+  "0x0000000140301230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5fa290de1025b3d2bca8d20819695f2a4b4bfd57dec264782638f2fd9e7ed5e6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:54:53",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18"
+}

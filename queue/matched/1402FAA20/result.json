@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402FAA20",
+ "target": "sub_00000001402FAA20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Link::Link, Inside, AllocLink, Floor"
+ ],
+ "functions_verified": [
+  "0x00000001402FAA20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b668cffc7dbb5da1697127c5cc261b2a07773be1602501958acfb5dcfcaed98e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:53:39",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18"
+}

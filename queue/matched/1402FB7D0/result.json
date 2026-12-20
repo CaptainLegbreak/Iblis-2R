@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402FB7D0",
+ "target": "DRLGROOMTILE_AllocTileGrid",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, UEntry_1402EC080::?$Array::?$Array, TileGrid::TileGrid"
+ ],
+ "functions_verified": [
+  "0x00000001402FB7D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "aa201b718b7d8e26efefea334f21c23a135c42850c03005d624f1a03d8ce5924",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:37:16",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 09:55:50",
+   "released": "2026-12-14 09:58:20",
+   "reason": "pointer re-zero stores after full zeroing kept only by LTCG-inlined ctor",
+   "compiles": 7,
+   "distance": 1004,
+   "last_problem": "sub_00000001402FB7D0: ours is 97 bytes, the original is 131",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18"
+}

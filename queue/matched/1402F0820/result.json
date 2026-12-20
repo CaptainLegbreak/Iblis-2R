@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402F0820",
+ "target": "sub_00000001402F0820",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Roll, Adjacent, Picked"
+ ],
+ "functions_verified": [
+  "0x00000001402F0820"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e8418a3107cc4f003bfff6fef01d9b8ceb7b2a0e066ec87f7eec5baa6b113f9d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:12:37",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18"
+}

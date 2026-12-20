@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411BB7F0",
+ "target": "Message_1411C4020::sub_00000001411BB7F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Repeated_1411C4020::size, Repeated_1411C4020::Get"
+ ],
+ "functions_verified": [
+  "0x00000001411BB7F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x8 -> +0x10, r14 home +0x10 -> +0x18; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "4ef5a3d09da77b35381f7bac1eef4ea07a966d2136e558c9e0815154886f0abd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:38:14",
+ "contributor": "claude",
+ "chat": "2r-n04a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 11:16:17",
+   "released": "2026-12-13 11:20:02",
+   "reason": "protobuf ByteSize (tag byte + item sizes + unknown fields, cached at +0x14): matches except the loop index register: ours rbp saved in rcx home [rsp+0x30], original r14 in r8 home [rsp+0x40] (1 byte longer). Same rcx-home avoidance as 14119DE30",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "sub_00000001411BB7F0: ours is 113 bytes, the original is 114",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18"
+}

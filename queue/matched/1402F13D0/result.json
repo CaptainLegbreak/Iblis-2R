@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402F13D0",
+ "target": "sub_00000001402F13D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HasMap, MayPlace"
+ ],
+ "functions_verified": [
+  "0x00000001402F13D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ef037cd74b45ece34b2fb359377164dbff561d6b9d6b033e013720ab142b43f8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:51:44",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 05:44:05",
+   "released": "2026-12-17 05:52:33",
+   "reason": "Audited165/native165 still shiftedcall/boolean materialization and reversed best/itemRSI/RDI roles. Native64eligibility recovered, boolsuccess retains extra inline predicate but phase wrong;7bounded Prepare/word-width probes, no false1byteclaim.",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_00000001402F13D0+0x74: sub_00000001402EFC30 is marked 0x1402efc30 but the original uses 0xc6d5fd17",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18"
+}

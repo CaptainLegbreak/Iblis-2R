@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404B85A0",
+ "target": "sub_00000001404B85A0_InitPetParams",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AiPetEntryVector::AiPetEntryVector, AiPetEntryVector::~AiPetEntryVector, AiPetParams::AiPetParams, AiPetParams::~AiPetParams"
+ ],
+ "functions_verified": [
+  "0x00000001404B85A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x142",
+   "callee": "0x0000000140365260",
+   "name": "PLAYERPETS_IteratePets",
+   "argument": 5,
+   "removed": "mov byte ptr [rsp + 0x20], 0",
+   "bytes": "c644242000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "954674c9b5ba539ede8b10e99b8ee90b924444306ec71acfa73c431763565317",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 02:35:57",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 14:23:49",
+   "released": "2026-12-18 14:24:58",
+   "reason": "Legacy source fifthbool retained gives365/native360 likely dropped5B stackflag with correct280frame; modern4arg gives361/frame270.3probes inclC++17inert. Need actual calleeABI/drop audit, no manual normalization.",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_00000001404B85A0_InitPetParams: ours is 365 bytes, the original is 360",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18"
+}

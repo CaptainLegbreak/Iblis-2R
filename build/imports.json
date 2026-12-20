@@ -117,6 +117,7 @@
   "0x00000001415DCE30": "PostMessageW",
   "0x00000001415DCE88": "GetKeyState",
   "0x00000001415DCED8": "DestroyCursor",
+  "0x00000001415DCEE0": "GetForegroundWindow",
   "0x00000001415DCEF0": "GetWindowLongPtrW",
   "0x00000001415DCF20": "LoadStringW",
   "0x00000001415DCFA8": "timeGetTime",

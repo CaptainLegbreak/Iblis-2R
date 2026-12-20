@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402FA400",
+ "target": "sub_00000001402FA400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SetPosition"
+ ],
+ "functions_verified": [
+  "0x00000001402FA400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7cf043da312662bad69d9d84785fb1dc7853e761e80f673be209fb8c391bb608",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:49:28",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 06:31:42",
+   "released": "2026-12-17 06:35:18",
+   "reason": "220B/31 tail scheduling diff after first157 exact: base-pointer load after scale vs native interleaved before SHL. Five probes; real row expression and byte shade stores fixed bulk. Caller proves byte version first arg, parent notified prior opaque callee prototype.",
+   "compiles": 5,
+   "distance": 31,
+   "last_problem": "sub_00000001402FA400: 43 byte(s) differ, first at +0x91: ours 48 8b 84 24 80 00 00 00 / original 42 8d 04 09 4c 8b 4c 24",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18"
+}
