@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:21:46",
+  "released": "2026-12-19 18:29:18",
+  "reason": "Fullsupported framechain+actual XY forcedinline+Y-before-X final coordinate captures give1095/native1095; only2 branch displacement bytes joining equivalent elapsed/typeguard paths. No branch/NOP/check forcing.",
+  "compiles": 5,
+  "distance": 1014,
+  "last_problem": "sub_000000014011A3A0: ours is 1109 bytes, the original is 1095",
+  "best": true
+ }
+]
