@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-20 13:29:21",
+  "released": "2026-12-20 13:56:09",
+  "reason": "two std::optional<pair<Vector3,Vector3>> assignments: same length, 84 bytes differ: vector copies' home slots, z-before-xy store order, engaged flag after the copy (NOTES)",
+  "compiles": 6,
+  "distance": 84,
+  "last_problem": "sub_00000001405F2220: 84 byte(s) differ, first at +0x13: ours 08 8b 5a 08 f2 0f 11 40 / original 10 8b 5a 08 f2 0f 11 40",
+  "best": true
+ }
+]
