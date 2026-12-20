@@ -44,6 +44,27 @@ and submitted on the first compile.
    never compiled), so nothing sits blocked for 8 hours.
 6. Never stage, commit or upload the image, its parts or anything extracted from it.
 
+## Lane checklist (2026-12-20, chat `2r-cx7a`): image from the owner's PC
+
+The owner's `d2r95032-filled.pe` (Downloads) has the sha256 in `build/config.json`, so it is the image to use. When
+the chat is linked to the owner's PC through the Claude desktop app, copy it into the sandbox with the device
+bridge (the owner approves read-only access to the Downloads folder once); nothing else runs on the PC:
+
+    mkdir -p ~/image && cp /mnt/user-data/uploads/Downloads/d2r95032-filled.pe ~/image/d2r95032.pe
+    sha256sum ~/image/d2r95032.pe
+    env -u TMPDIR contrib/bootstrap_cloud.sh ~/image/d2r95032.pe claude     # about 5 minutes; self-test must pass
+
+Then `export IBLIS_CHAT=<id>` and grind. Two things worth knowing:
+
+- **Twins first.** `clone_port.py --list > list.txt` then `claim.py --chat <id> --list list.txt --fresh` gave 7 of 7
+  EQUAL on the first compile. Most come back INCONSISTENT, not DIFF; the usual fixes: give the class its own name
+  when the twin's destructor name is already taken (`Message_<VA>`), declare a global with the type the tree uses
+  (an incomplete `struct HashTable_1400ACF00;` and a cast is enough), and call a callee verified as a member
+  function through that member (`Owner_<VA>::GetObject`) instead of a free-function marker.
+- **Reading our code.** `match.py` keeps `work/<VA>/candidate.obj`; `python3 contrib/objdis.py work/<VA>/candidate.obj
+  <name>` prints its disassembly for comparing with the brief. `submit.py` takes the chat from `IBLIS_CHAT`, not
+  `--chat`.
+
 ## 3. Work
 
 Pick a chat id (`2r-` and four characters), `export IBLIS_CHAT=<id>`, and follow AGENTS.md: `grind.py --chat <id>`,
