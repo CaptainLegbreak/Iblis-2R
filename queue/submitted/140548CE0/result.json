@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140548CE0",
+ "target": "sub_0000000140548CE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_140548CE0::TypeInfo_140548CE0, TypeInfo_140548CE0::TypeInfo_140548CE0, TypeInfo_140548CE0::operator==, GetTypeInfo_140548CE0, Any_140548CE0::Type, Any_140548CE0::Data, FindBase_140548CE0"
+ ],
+ "functions_verified": [
+  "0x0000000140548CE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f0c71d5e4f3de245f8b731cd6416d4f0916c096a230e67734e9bddd3bd999542",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:20:30",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c6q3",
+   "contributor": "claude-cloud-c6",
+   "claimed": "2026-12-14 22:22:47",
+   "released": "2026-12-14 22:28:53",
+   "reason": "16 bytes differ after the type_id call (+0x1D..+0x39), register choice only: original loads node into rdx first, moves type ptr to rcx, compares eax. Passing node as a 2nd (LTCG-dropped) arg of sub_140548C50 with the info by value gets rdx right but leaves the ptr in rax (216 B). Tried operator==, operand order, c++17/if-init, const/ref copies, aggregate init. See NOTES.md",
+   "compiles": 28,
+   "distance": 16,
+   "last_problem": "sub_0000000140548CE0: ours is 216 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
