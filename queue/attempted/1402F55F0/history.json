@@ -19,5 +19,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001402F55F0: ours is 144 bytes, the original is 145",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-20 01:36:47",
+  "released": "2026-12-20 01:40:46",
+  "reason": "NEWtrueCorner81@6A0+Cliff2240/style-4 fullsource correction141/native145;onefreshbodyonly, ordinaryrowfold/RA/basephase remains. All612Bsourceconstantsdefined, no oldindexgrammar/fakeprefix/imagebasecode.",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_00000001402F55F0: ours is 141 bytes, the original is 145"
  }
 ]
