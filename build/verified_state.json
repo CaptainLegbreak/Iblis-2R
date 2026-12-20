@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-20 02:59:38",
+ "time": "2026-12-20 03:01:22",
  "files": {
   "tools/board.py": "9aff559a7993be7dc6b0b845c40892b1bc28727caa64e846bccb0d3685b457b9",
   "tools/brief.py": "b7724e7de0795aad90cfa09a4bd3c07722956414e200a9b16425ad4b1db76f78",
@@ -36,7 +36,7 @@
   "tools/workqueue.py": "d0f525834c1a1288527bebfabe52e9e81a77507a1a9e65df99631fedf9820f61",
   "Source/Include/D2Assert.h": "e66dc82ba78135fc2751e51fc229594b09fae0adc083744ba203894447d57712",
   "Source/Include/D2R/Allocator.h": "19e6c585cc8d6b11234576f578536e99ea36051e350cce5688264ffded7834a9",
-  "Source/Include/D2R/Structs.h": "2f1cac1441e7090d40dea0d56f56ba081def49af8bcacc69e046e1a8d0faaac4",
+  "Source/Include/D2R/Structs.h": "8999db6968c70b0c402e1b0e0549794004f83948a3a0d707966a4a039a3cc945",
   "Source/Include/google/protobuf/message.h": "59e869011b11c02094c886f7de89895e0d7fe0a1009041eb0f1a5701f70e8593",
   "Source/Include/google/protobuf/message_lite.h": "53874e15009765c53d0855bd06263c0f5f618f81e5512ed82e175152252f6b59",
   "Source/Include/google/protobuf/unknown_field_set.h": "bcd987223d3e1ccf8d8d4223a1224a8ddc6179257d40e3584eb4321585b91a31",

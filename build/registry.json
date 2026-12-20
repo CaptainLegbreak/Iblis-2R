@@ -92116,9 +92116,9 @@
 },
 "0x00000001401B7840": {
 "name": "sub_00000001401B7840",
-"proto": "void(D2UnitStrc*,int,int,int,int)",
-"source": "declarations in 5 unit(s)",
-"text": "void sub_00000001401B7840(D2UnitStrc*,int,int,int,int);"
+"proto": "D2UnitStrc*(D2UnitStrc*,int,int,int,int)",
+"source": "definition in 0x00000001401B7840",
+"text": "D2UnitStrc*sub_00000001401B7840(D2UnitStrc*u,int missile,int skill,int level,int castId);"
 },
 "0x00000001401B7910": {
 "name": "sub_00000001401B7910",
@@ -99091,6 +99091,12 @@
 "proto": "int(void*,void*,void*,int,int,int)",
 "source": "declarations in 3 unit(s)",
 "text": "int sub_00000001402DBF10(void* pContext, void* pZero, void* pData, int nThird, int nSecond, int nValue);"
+},
+"0x00000001402DC430": {
+"name": "ResolveProjectileAim",
+"proto": "bool(D2UnitStrc*,D2UnitStrc*,int,int,int*,int*)",
+"source": "declarations in 1 unit(s)",
+"text": "bool ResolveProjectileAim(D2UnitStrc*,D2UnitStrc*,int,int,int*,int*);"
 },
 "0x00000001402DD3C0": {
 "name": "sub_00000001402DD3C0",
@@ -130304,6 +130310,12 @@
 "source": "definition in 0x0000000140791D30",
 "text": "void sub_0000000140791D30(Owner_140791D30* pThis, BlockAllocator_140791D30* pAllocator);"
 },
+"0x0000000140792CC0": {
+"name": "Owner_140792CC0::Release",
+"proto": "void(Pool_140792CC0*,Handle_140792CC0*,void*)",
+"source": "definition in 0x0000000140792CC0",
+"text": "void Owner_140792CC0::Release(Pool_140792CC0* pPool, Handle_140792CC0* pHandle, void* pLock);"
+},
 "0x00000001407956C0": {
 "name": "InlineBuffer_1407956C0::InlineBuffer_1407956C0",
 "proto": "()",
@@ -130503,10 +130515,10 @@
 "text": "void sub_00000001407B9250(Optional_1407B91B0* pLeft, Optional_1407B91B0* pRight);"
 },
 "0x00000001407B9370": {
-"name": "sub_00000001407B9370",
-"proto": "void(Optional_1407B91B0*,Optional_1407B91B0 const*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001407B9370(Optional_1407B91B0* pDest, const Optional_1407B91B0* pSrc);"
+"name": "String_1407B9370::String_1407B9370",
+"proto": "(String_1407B9370&&)",
+"source": "definition in 0x00000001407B9370",
+"text": "String_1407B9370::String_1407B9370(String_1407B9370&& other);"
 },
 "0x00000001407B9990": {
 "name": "sub_00000001407B9990",
@@ -132619,6 +132631,12 @@
 "proto": "bool(UVec3_1407FB030 const*,Limits_1407FB030 const*)",
 "source": "definition in 0x00000001407FB030",
 "text": "bool sub_00000001407FB030(const UVec3_1407FB030* pPoint, const Limits_1407FB030* pLimits);"
+},
+"0x00000001407FB100": {
+"name": "sub_00000001407FB100",
+"proto": "bool(UInt4_1407FB100 const*,Bounds_1407FB100 const*)",
+"source": "definition in 0x00000001407FB100",
+"text": "bool sub_00000001407FB100(const UInt4_1407FB100* pPoint, const Bounds_1407FB100* pBounds);"
 },
 "0x00000001407FB1F0": {
 "name": "sub_00000001407FB1F0",
@@ -137691,10 +137709,10 @@
 "text": "void sub_00000001408E7690(Array_1408E7690* pArray);"
 },
 "0x00000001408E7980": {
-"name": "sub_00000001408E7980",
-"proto": "String_140035890*(String_140035890*,View_1408E7980 const*)",
-"source": "declarations in 1 unit(s)",
-"text": "String_140035890* sub_00000001408E7980(String_140035890* pString, const View_1408E7980* pView);"
+"name": "String_1408E7980::String_1408E7980",
+"proto": "(String_1408E7980&&)",
+"source": "definition in 0x00000001408E7980",
+"text": "String_1408E7980::String_1408E7980(String_1408E7980&& other);"
 },
 "0x00000001408E7A70": {
 "name": "~Member_1408E7A70",

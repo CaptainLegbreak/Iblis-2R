@@ -764,6 +764,7 @@ struct Block_140679030;
 struct Block_14068A980;
 struct Block_1407752B0;
 struct Block_140791D30;
+struct Block_140792CC0;
 struct Block_140797F00;
 struct Block_1407E2A20;
 struct Block_14093C0B0;
@@ -963,6 +964,7 @@ struct Bound_1413B3BC0;
 struct Bounds_1406B2890;
 struct Bounds_1407FACA0;
 struct Bounds_1407FAD70;
+struct Bounds_1407FB100;
 struct Bounds_141064900;
 struct Box140A2FA40;
 struct Box140A32D30;
@@ -3622,6 +3624,7 @@ struct FrameHeader_1412CB640;
 struct Frame_1408C0370;
 struct Frame_140C9D480;
 struct FreeList_140784D90;
+struct FreeList_140792CC0;
 struct FreeList_140EDF150;
 struct FreeList_140F47190;
 struct FreeNode_140784D90;
@@ -3797,6 +3800,7 @@ struct Handle_14057EB70;
 struct Handle_14063C440;
 struct Handle_14064DC60;
 struct Handle_1406CE8B0;
+struct Handle_140792CC0;
 struct Handle_1408B51B0;
 struct Handle_1408FD400;
 struct Handle_14090FB40;
@@ -8214,6 +8218,7 @@ struct Pool_1406573A0;
 struct Pool_1406B8900;
 struct Pool_140763F80;
 struct Pool_140781930;
+struct Pool_140792CC0;
 struct Pool_1408FDF90;
 struct Pool_1409D7150;
 struct Pool_140A14E00;
@@ -10304,7 +10309,9 @@ struct String_14057C5C0;
 struct String_1406BD650;
 struct String_140713C40;
 struct String_14074CA20;
+struct String_1407B9370;
 struct String_1408C4930;
+struct String_1408E7980;
 struct String_1408FF8A0;
 struct String_1409E5C00;
 struct String_140AB0F30;
@@ -10948,6 +10955,7 @@ struct Type_1409D7150;
 struct Type_140D37D60;
 struct UI;
 struct UIVtbl_140D1E690;
+struct UInt4_1407FB100;
 struct UIntArray_1410CDA80;
 struct UVec2_1407FAF80;
 struct UVec3_1407FB030;
@@ -17624,6 +17632,11 @@ struct Block_140791D30
     Block_140791D30* pNext;                          // +0x00  0x0000000140791870
 };
 
+struct Block_140792CC0
+{
+    Block_140792CC0* pNext;                          // +0x00  0x0000000140792CC0
+};
+
 struct Block_140797F00
 {
     void* pData;                                     // +0x00  0x0000000140797F00
@@ -19848,6 +19861,19 @@ struct Bounds_1407FAD70
     char _unk0x01[0x67];
     Int3_1407FAD70 tMin;                             // +0x68  0x00000001407FAD70
     Int3_1407FAD70 tMax;                             // +0x74  0x00000001407FAD70
+};
+
+struct UInt4_1407FB100
+{
+    char _unk0x00[0x10];                           // size only, from 0x00000001407FB100
+};
+
+struct Bounds_1407FB100
+{
+    unsigned int nFlags;                             // +0x00  0x00000001407FB100
+    char _unk0x04[0x64];
+    UInt4_1407FB100 vMin;                            // +0x68  0x00000001407FB100
+    UInt4_1407FB100 vMax;                            // +0x78  0x00000001407FB100
 };
 
 struct Bounds_141064900
@@ -37586,6 +37612,11 @@ struct FreeList_140784D90
     FreeNode_140784D90* pHead;                       // +0x00  0x0000000140784D90
 };
 
+struct FreeList_140792CC0
+{
+    Block_140792CC0* pHead;                          // +0x00  0x0000000140792CC0
+};
+
 struct FreeList_140EDF150
 {
     char _unk0x00[0x4];
@@ -38587,6 +38618,13 @@ struct Handle_14064DC60
 struct Handle_1406CE8B0
 {
     int nId;                                         // +0x00  0x00000001406CE8B0
+};
+
+struct Handle_140792CC0
+{
+    char _unk0x00[0x30];
+    Block_140792CC0* pBlock;                         // +0x30  0x0000000140792CC0
+    int nClass;                                      // +0x38  0x0000000140792CC0
 };
 
 struct Handle_1408B51B0
@@ -69575,6 +69613,12 @@ struct Pool_140781930
     int nUsed;                                       // +0x18  0x0000000140781930
 };
 
+struct Pool_140792CC0
+{
+    char _unk0x00[0xC0];
+    FreeList_140792CC0 aLists[3];                    // +0xC0  0x0000000140792CC0
+};
+
 struct Pool_1408FDF90
 {
     char _unk0x00[0x10];
@@ -82432,10 +82476,22 @@ struct String_140713C40
     int nSize;                                       // +0x08  0x000000014071DC60
 };
 
+struct String_1407B9370
+{
+    char* pData;                                     // +0x00  0x00000001407B9370
+    unsigned long long nSize;                        // +0x08  0x00000001407B9370
+};
+
 struct String_1408C4930
 {
     char* pData;                                     // +0x00  0x00000001408C4930
     unsigned long long nSize;                        // +0x08  0x00000001408C4930
+};
+
+struct String_1408E7980
+{
+    char* pData;                                     // +0x00  0x00000001408E7980
+    unsigned long long nSize;                        // +0x08  0x00000001408E7980
 };
 
 struct String_1408FF8A0
