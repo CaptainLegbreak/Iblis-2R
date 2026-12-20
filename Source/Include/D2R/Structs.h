@@ -3321,6 +3321,7 @@ struct Entry_1410E6960;
 struct Entry_14113AF80;
 struct Entry_14113CA40;
 struct Entry_14113CD10;
+struct Entry_141181610;
 struct Entry_1411A7AA0;
 struct Entry_1412C7F40;
 struct Entry_14130D120;
@@ -4324,6 +4325,7 @@ struct Item_140EF93E0;
 struct Item_140F14A40;
 struct Item_140FBCB10;
 struct Item_1410F26C0;
+struct Item_1411A8340;
 struct Item_1411B2840;
 struct Item_1411B4610;
 struct Item_1411CCED0;
@@ -4584,6 +4586,7 @@ struct List_141019F60;
 struct List_1410F26C0;
 struct List_1410F91A0;
 struct List_1410F9220;
+struct List_141181610;
 struct List_14132A4D0;
 struct List_141394770;
 struct List_141436A60;
@@ -4900,6 +4903,7 @@ struct Message_000000014126B2A0;
 struct Message_00000001412767A0;
 struct Message_000000014127B2B0;
 struct Message_0000000141283760;
+struct Message_000000014129C700;
 struct Message_00000001412A0D20;
 struct Message_00000001412A2150;
 struct Message_00000001412A68A0;
@@ -5592,6 +5596,8 @@ struct Metadata_1411B0AF0;
 struct Metadata_1411B17F0;
 struct Metadata_1411BCD50;
 struct Metadata_1411BD720;
+struct Metadata_1411C4020;
+struct Metadata_1411C47F0;
 struct Metadata_1411C6090;
 struct Metadata_1411CD140;
 struct Metadata_1411E1D40;
@@ -5602,6 +5608,7 @@ struct Metadata_1411FA910;
 struct Metadata_1411FB740;
 struct Metadata_14120F460;
 struct Metadata_141211CB0;
+struct Metadata_141213D70;
 struct Metadata_1412163B0;
 struct Metadata_14122CC80;
 struct Metadata_141253E90;
@@ -5942,6 +5949,8 @@ struct Node_1411A2150;
 struct Node_1411B0AF0;
 struct Node_1411B17F0;
 struct Node_1411BCD50;
+struct Node_1411C4020;
+struct Node_1411C47F0;
 struct Node_1411C6090;
 struct Node_1411CD140;
 struct Node_1411E1D40;
@@ -5952,6 +5961,7 @@ struct Node_1411FA910;
 struct Node_1411FB740;
 struct Node_14120F460;
 struct Node_141211CB0;
+struct Node_141213D70;
 struct Node_1412163B0;
 struct Node_14122CC80;
 struct Node_141253E90;
@@ -6105,6 +6115,7 @@ struct Object_0000000140857420;
 struct Object_0000000140992440;
 struct Object_00000001409A2FA0;
 struct Object_00000001409B2E50;
+struct Object_00000001409D5030;
 struct Object_0000000140A2C020;
 struct Object_0000000140A2C070;
 struct Object_0000000140AD5AA0;
@@ -6145,6 +6156,8 @@ struct Object_0000000140E13DC0;
 struct Object_0000000140E38540;
 struct Object_0000000140E39600;
 struct Object_0000000140F3BAD0;
+struct Object_0000000140F70C60;
+struct Object_0000000140F71310;
 struct Object_0000000140F79ED0;
 struct Object_0000000140F969B0;
 struct Object_0000000140FA2F70;
@@ -6503,6 +6516,7 @@ struct Object_140C50620;
 struct Object_140C506E0;
 struct Object_140C507A0;
 struct Object_140C50AD0;
+struct Object_140C52D70;
 struct Object_140C689E0;
 struct Object_140C6EF60;
 struct Object_140C6F590;
@@ -6599,9 +6613,11 @@ struct Object_140F47840;
 struct Object_140F501B0;
 struct Object_140F52610;
 struct Object_140F5DF40;
+struct Object_140F65BF0;
 struct Object_140F718A0;
 struct Object_140F77D40;
 struct Object_140F7CD40;
+struct Object_140F7F220;
 struct Object_140F804E0;
 struct Object_140F805E0;
 struct Object_140F80BD0;
@@ -7057,6 +7073,7 @@ struct Optional_140C0A360;
 struct Optional_140C0AD50;
 struct Optional_140C0ADD0;
 struct Optional_140C12750;
+struct Optional_140C52D70;
 struct Optional_14110CFC0;
 struct Optional_14133F6A0;
 struct OptionsPanel_140D4F390;
@@ -8120,6 +8137,7 @@ struct Provider_140A16A80;
 struct PtrArray_140981BF0;
 struct PtrArray_140981C60;
 struct PtrVector_14091A840;
+struct Ptr_140905830;
 struct QuadTree_00000001410D63D0;
 struct Quad_14057E0B0;
 struct Quat_140528A30;
@@ -8579,6 +8597,7 @@ struct RepeatedPtrField_1410F4D70;
 struct RepeatedPtrField_14113D6E0;
 struct RepeatedPtrField_1411918C0;
 struct RepeatedPtrField_141191970;
+struct RepeatedPtr_000000014129C700;
 struct Repeated_00000001413C1870;
 struct Repeated_0000000141429180;
 struct Repeated_1400881D0;
@@ -8596,6 +8615,7 @@ struct Repeated_141103A70;
 struct Repeated_141103B00;
 struct Repeated_141120130;
 struct Repeated_1411A5270;
+struct Repeated_1411A8340;
 struct Repeated_1411CCED0;
 struct Repeated_141270010;
 struct Repeated_14127B5B0;
@@ -8760,6 +8780,7 @@ struct Seed_0000000140116E40;
 struct Selection;
 struct SelectionVtbl_14065D670;
 struct SelectionWidget_14065D670;
+struct SelfReleasing_140F65BF0;
 struct Self_14080B760;
 struct Sender_1413B3AB0;
 struct Sentry_14139CE30;
@@ -8881,6 +8902,7 @@ struct SharedPtr_141418EA0;
 struct SharedPtr_14141A7C0;
 struct SharedRef_0000000140532C30;
 struct SharedRef_0000000140614050;
+struct SharedRef_0000000140F70C60;
 struct SharedRef_0000000140FA8220;
 struct SharedRef_1414E9240;
 struct SharedVector_1402A3A60;
@@ -8890,6 +8912,7 @@ struct Shared_0000000140614050;
 struct Shared_000000014063F490;
 struct Shared_0000000140847EF0;
 struct Shared_00000001409296E0;
+struct Shared_00000001409D5030;
 struct Shared_0000000140F07420;
 struct Shared_0000000140F0E210;
 struct Shared_0000000140FA8220;
@@ -8911,6 +8934,7 @@ struct Shared_14081F8B0;
 struct Shared_1408437D0;
 struct Shared_140854580;
 struct Shared_1408548B0;
+struct Shared_140905830;
 struct Shared_140953080;
 struct Shared_1409549F0;
 struct Shared_1409C9100;
@@ -42517,6 +42541,13 @@ struct List_1410F9220
     int nCount;                                      // +0x28  0x00000001410F9220
 };
 
+struct List_141181610
+{
+    char _unk0x00[0x28];
+    Entry_141181610** ppEntries;                     // +0x28  0x0000000141181610
+    int nCount;                                      // +0x30  0x0000000141181610
+};
+
 struct List_14132A4D0
 {
     void** pData;                                    // +0x00  0x000000014132A4D0
@@ -44670,6 +44701,19 @@ struct Message_0000000141283760
     char _unk0x10[0x8];
     const String_14074CA20* pField1;                 // +0x18  0x0000000141283760
     const String_14074CA20* pField2;                 // +0x20  0x0000000141283760
+};
+
+struct RepeatedPtr_000000014129C700
+{
+    char _unk0x00[0x18];                           // size only, from 0x000000014129C700
+};
+
+struct Message_000000014129C700
+{
+    char _unk0x00[0x8];
+    char tExtensions[0x40];                          // +0x08  0x000000014129C700
+    RepeatedPtr_000000014129C700 tFirst;             // +0x48  0x000000014129C700
+    RepeatedPtr_000000014129C700 tSecond;            // +0x60  0x000000014129C700
 };
 
 struct Message_00000001412A0D20
@@ -50066,9 +50110,24 @@ struct Metadata_1411BD720
     Unknown_1411BD720* pUnknown;                     // +0x00  0x00000001411BD720
 };
 
+struct Metadata_1411C4020
+{
+    Node_1411C4020* pNode;                           // +0x00  0x00000001411C4020
+};
+
+struct Metadata_1411C47F0
+{
+    Node_1411C47F0* pNode;                           // +0x00  0x00000001411C47F0
+};
+
 struct Metadata_1411CD140
 {
     Node_1411CD140* pNode;                           // +0x00  0x00000001411CD140
+};
+
+struct Metadata_141213D70
+{
+    Node_141213D70* pNode;                           // +0x00  0x0000000141213D70
 };
 
 struct Metadata_1412778E0
@@ -52533,6 +52592,18 @@ struct Node_1411BCD50
     void* p8;                                        // +0x08  0x00000001411BCD50
 };
 
+struct Node_1411C4020
+{
+    char _unk0x00[0x8];
+    void* p8;                                        // +0x08  0x00000001411C4020
+};
+
+struct Node_1411C47F0
+{
+    char _unk0x00[0x8];
+    void* p8;                                        // +0x08  0x00000001411C47F0
+};
+
 struct Node_1411C6090
 {
     char _unk0x00[0x8];
@@ -52591,6 +52662,12 @@ struct Node_141211CB0
 {
     char _unk0x00[0x8];
     void* p8;                                        // +0x08  0x0000000141211CB0
+};
+
+struct Node_141213D70
+{
+    char _unk0x00[0x8];
+    void* p8;                                        // +0x08  0x0000000141213D70
 };
 
 struct Node_1412163B0
@@ -53863,6 +53940,15 @@ struct Object_00000001409B2E50
     Member_1409D5430 member;                         // +0xA0  0x00000001409B2E50
 };
 
+struct Object_00000001409D5030
+{
+    char _unk0x00[0x8];
+    void* pFirst;                                    // +0x08  0x00000001409D5030
+    void* pSecond;                                   // +0x10  0x00000001409D5030
+    Shared_00000001409D5030* pShared;                // +0x18  0x00000001409D5030
+    char aMember[8];                                 // +0x20  0x00000001409D5030
+};
+
 struct Object_0000000140A2C020
 {
     char _unk0x00[0x30];
@@ -54196,6 +54282,29 @@ struct Object_0000000140F3BAD0
     void* p48;                                       // +0x48  0x0000000140F3BAD0
     int n50;                                         // +0x50  0x0000000140F3BAD0
     int n54;                                         // +0x54  0x0000000140F3BAD0
+};
+
+struct SharedRef_0000000140F70C60
+{
+    char _unk0x00[0x8];                           // size only, from 0x0000000140F70C60
+};
+
+struct Object_0000000140F70C60
+{
+    const void* pVtbl;                               // +0x00  0x0000000140F70C60
+    char _unk0x08[0x10];
+    char aBase18[0x38];                              // +0x18  0x0000000140F70C60
+    SharedRef_0000000140F70C60 tShared;              // +0x50  0x0000000140F70C60
+};
+
+struct Object_0000000140F71310
+{
+    const void* pVtbl;                               // +0x00  0x0000000140F71310
+    char _unk0x08[0x10];
+    char tBase18[0x50 - 0x18];                       // +0x18  0x0000000140F71310
+    RefObject_00000001415BA1D0* pRef;                // +0x50  0x0000000140F71310
+    char _unk0x58[0x8];
+    char tMember60[0x08];                            // +0x60  0x0000000140F71310
 };
 
 struct Object_0000000140F79ED0
@@ -57158,6 +57267,19 @@ struct Object_140C50AD0
     Array_140855000 tIds;                            // +0x423138  0x0000000140C50AD0
 };
 
+struct Optional_140C52D70
+{
+    char _unk0x00[0xC];                           // size only, from 0x0000000140C52D70
+};
+
+struct Object_140C52D70
+{
+    unsigned long long nHead;                        // +0x00  0x0000000140C52D70
+    Inner_1405A26B0 tInner;                          // +0x08  0x0000000140C52D70
+    char _unk0x60[0xC0];
+    Optional_140C52D70 tOption;                      // +0x120  0x0000000140C52D70
+};
+
 struct Repeated_140C689E0
 {
     void* pData;                                     // +0x00  0x0000000140C689E0
@@ -58079,6 +58201,16 @@ struct Object_140F5DF40
     int nA8;                                         // +0xA8  0x0000000140F5DF40
 };
 
+struct Object_140F65BF0
+{
+    const void* pVtbl;                               // +0x00  0x0000000140F65BF0
+    char _unk0x08[0x10];
+    char aMember18[0x38];                            // +0x18  0x0000000140F65BF0
+    Shared_0000000140614050* pShared;                // +0x50  0x0000000140F65BF0
+    char _unk0x58[0x8];
+    SelfReleasing_140F65BF0* pSelfReleasing;         // +0x60  0x0000000140F65BF0
+};
+
 struct Object_140F718A0
 {
     const void* pVtbl;                               // +0x00  0x0000000140F718A0
@@ -58105,6 +58237,16 @@ struct Object_140F7CD40
     bool bFlag1;                                     // +0x20A  0x0000000140F7CD40
     char _unk0x20B[0x5D];
     char aTarget[8];                                 // +0x268  0x0000000140F7CD40
+};
+
+struct Object_140F7F220
+{
+    char _unk0x00[0x14];
+    unsigned short nFlags;                           // +0x14  0x0000000140F7F220
+    char _unk0x16[0x116];
+    bool bBusy;                                      // +0x12C  0x0000000140F7F220
+    char _unk0x12D[0x14B];
+    Shared_0000000140614050* pShared;                // +0x278  0x0000000140F7F220
 };
 
 struct Object_140F804E0
@@ -68591,6 +68733,11 @@ struct PtrVector_14091A840
     size_t nCount;                                   // +0x08  0x000000014091A840
 };
 
+struct Ptr_140905830
+{
+    Shared_140905830* p;                             // +0x00  0x0000000140905830
+};
+
 struct Vec2_00000001410D63D0
 {
     char _unk0x00[0x4];
@@ -71665,6 +71812,13 @@ struct Repeated_141120130
     void* p28;                                       // +0x28  0x0000000141120130
 };
 
+struct Repeated_1411A8340
+{
+    char _unk0x00[0x8];
+    Item_1411A8340** ppItems;                        // +0x08  0x00000001411A8340
+    int nSize;                                       // +0x10  0x00000001411A8340
+};
+
 struct Repeated_1411CCED0
 {
     Item_1411CCED0** ppItems;                        // +0x00  0x00000001411CCED0
@@ -72705,6 +72859,12 @@ struct SelectionWidget_14065D670
     SelectionVtbl_14065D670* pVtbl;                  // +0x00  0x000000014065D670
 };
 
+struct SelfReleasing_140F65BF0
+{
+    char _unk0x00[0x8];
+    long volatile nRefs;                             // +0x08  0x0000000140F65BF0
+};
+
 struct Self_14080B760
 {
     char _unk0x00[0x8];
@@ -73526,6 +73686,12 @@ struct Shared_00000001409296E0
 {
     char _unk0x00[0x8];
     long volatile nRefs;                             // +0x08  0x00000001409296E0
+};
+
+struct Shared_00000001409D5030
+{
+    char _unk0x00[0x8];
+    long volatile nRefs;                             // +0x08  0x00000001409D5030
 };
 
 struct Shared_0000000140F07420

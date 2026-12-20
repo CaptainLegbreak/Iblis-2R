@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FA3320",
+ "target": "Owner::DestroyAndDelete",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Ref::~Ref, Base::~Base, Owner::~Owner, ??_GOwner@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140FA3320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rsi home +0x10 -> +0x18; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "ecb0d2a3a56d20a59fe775ec9d1dd9c4243134989270449c482329ec18897800",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:39:15",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 05:24:12",
+   "released": "2026-12-17 05:29:52",
+   "reason": "164/1642 RSI home bytes only entry10 vsnative18. Genuine member/delete/ref/base models operationallyexact but slot unchanged; no invented formal/padding.",
+   "compiles": 2,
+   "distance": 2,
+   "last_problem": "Owner::DestroyAndDelete: 2 byte(s) differ, first at +0x9: ours 10 57 48 83 ec 20 48 8b / original 18 57 48 83 ec 20 48 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:41:09"
+}

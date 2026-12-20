@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F70C60",
+ "target": "sub_0000000140F70C60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedRef_0000000140F70C60::~SharedRef_0000000140F70C60, ??_GSharedRef_0000000140F70C60@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140F70C60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "379264149df5402d4f957aaac97bc6cecbb15cead4475ed1e67d8235837f13b7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:39:38",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 17:53:48",
+   "released": "2026-12-13 17:57:56",
+   "reason": "2 bytes: rbx saved in rcx's home slot instead of rdx's; best source in NOTES.md",
+   "compiles": 6,
+   "distance": 2,
+   "last_problem": "sub_0000000140F70C60: 2 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 48 8d / original 10 57 48 83 ec 20 48 8d",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:41:09"
+}

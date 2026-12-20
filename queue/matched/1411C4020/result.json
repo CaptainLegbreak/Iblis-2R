@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411C4020",
+ "target": "Message_1411C4020::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Repeated_1411C4020::size, Repeated_1411C4020::Get"
+ ],
+ "functions_verified": [
+  "0x00000001411C4020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x8 -> +0x10, r14 home +0x10 -> +0x18; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "04e327e6812dc3fde92c133663b436cfc4e10fe23077bb5be52015796195508b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:38:51",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:48:58",
+   "released": "2026-12-13 23:51:00",
+   "reason": "save slots shifted one home slot (rbx/rsi/r14); body identical",
+   "compiles": 5,
+   "distance": 6,
+   "last_problem": "Message_1411C4020::ByteSize: 6 byte(s) differ, first at +0x4: ours 18 57 48 83 ec 20 8b 59 / original 20 57 48 83 ec 20 8b 59",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:41:09"
+}

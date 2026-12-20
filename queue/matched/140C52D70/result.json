@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C52D70",
+ "target": "sub_0000000140C52D70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Optional_140C52D70::Optional_140C52D70, Optional_140C52D70::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140C52D70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x18; 4 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "8770ebef6608db679d8d598057227165190c5ea6473ad98665bf9c1d0e7764d5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:38:38",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2fd",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:37:42",
+   "released": "2026-12-16 15:41:48",
+   "reason": "4 bytes at +0x4: original saves rbx at [rsp+0x18], ours [rsp+0x8]; body/frame match with 8-byte struct value optional copied into local tOther(other) then assign/construct/reset. Tried u64 value, by-value operator=, scalar uninit local, member operator=, c++17",
+   "compiles": 17,
+   "distance": 4,
+   "last_problem": "sub_0000000140C52D70: 4 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 30 48 8b / original 18 57 48 83 ec 30 48 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:41:09"
+}
