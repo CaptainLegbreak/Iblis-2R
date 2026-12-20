@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FA22A0",
+ "target": "Object_140FA22A0::~Object_140FA22A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BaseA_140FA22A0::~BaseA_140FA22A0, BaseB_140FA22A0::~BaseB_140FA22A0, Middle_140FA22A0::~Middle_140FA22A0, OwnedRef_140FA22A0::~OwnedRef_140FA22A0"
+ ],
+ "functions_verified": [
+  "0x0000000140FA22A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "b07c373603ff7835d1507332ebf8db3979ccc1bd5ec6a43638de7252d7de26af",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:50:53",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 20:16:28",
+   "released": "2026-12-16 20:22:49",
+   "reason": "156B/2diff: same proven RBX home-slot family asFA1050/F80CD0; one strongest-source baseline, prior four-probe campaigns already negative",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "Object_140FA22A0::~Object_140FA22A0: 2 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 48 8d / original 10 57 48 83 ec 20 48 8d",
+   "best": true
+  }
+ ]
+}

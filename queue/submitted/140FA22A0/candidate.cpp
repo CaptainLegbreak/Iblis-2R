@@ -6,7 +6,9 @@ extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
 extern void* g_00000001417B6DA8[];   // 0x00000001417B6DA8
+// iblis: differs the same vtable in .rdata; this unit stores it as a table of slots, the other as raw bytes
 extern void* g_00000001417B6D78[];   // 0x00000001417B6D78
+// iblis: differs vtable declared as pointer array here
 extern void* g_00000001417AFCB8[];   // 0x00000001417AFCB8
 extern void* vt_DerivedSecond_140FBD990[];   // 0x00000001417AE598
 extern char g_00000001417320E0[];   // 0x00000001417320E0
