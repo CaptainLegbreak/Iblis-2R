@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406F6BC0",
+ "target": "sub_00000001406F6BC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1406F6BC0::TypeInfo_1406F6BC0, TypeInfo_1406F6BC0::TypeInfo_1406F6BC0, TypeInfo_1406F6BC0::operator==, GetTypeInfo_1406F6BC0, Any_1406F6BC0::Type, Any_1406F6BC0::Data, FindBase_1406F6BC0"
+ ],
+ "functions_verified": [
+  "0x00000001406F6BC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "97f9ff8cdb833f6db763421acfee65206f90cef9bab8ff51c28dc496b7e4678c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:24:53",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-19 22:10:41",
+   "released": "2026-12-19 22:17:21",
+   "reason": "not reworked; any-cast family, see 1408B8D90 notes",
+   "compiles": 1,
+   "distance": 1216,
+   "last_problem": "sub_00000001406F6BC0: ours is 3 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
