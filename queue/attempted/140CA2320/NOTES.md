@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-20 02:02:36
+
+Full primaryCodec581..643 DecodeCell and329 GetRunBits, realCell32 fromD2CmpCache126. ParentknownCA2B00 +ownfulltarget establishes actualmodernfiveinputorder(currentCell,mainCursor,previousCell,equalCursor,runPtr), allusedslotsretained.7CD480 role independentlyestablishedbyknownmain32/2/28reads+framefieldwidths andthissameequal1/code1..2usage; it staysOPAQUE, no bitreaderbody/clobber/protection work. Cursorforwarddeclonly, neverinstantiatedorlayoutinvented. RealabTemp5x5 andallcopy/zero/source loopsretained. SignedINT readindexview preservesactualbounded0..3. Firstfaithful573/native567 broad35NV/DI-SI/extraR13savegroups. Oneequivalentreal-pointerpredicatecommutationINERT573. Nofakearg/extrauses/qualifiers/asm/forcing, noEQUAL/helperparityclaim. baseline573 literalprimary retained.

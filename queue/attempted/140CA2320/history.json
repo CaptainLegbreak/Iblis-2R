@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 01:59:46",
+  "released": "2026-12-20 02:02:36",
+  "reason": "Complete pureDecodeCell source573/native567 broadNV/DI-SI/R13phase, two bounded equivalent bodies; actual5reorderedslots+opaque knownbitreader retained. NOTES.",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "sub_0000000140CA2320: ours is 573 bytes, the original is 567",
+  "best": true
+ }
+]
