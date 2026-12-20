@@ -127,3 +127,10 @@ substituted before generated parse/serialize code can match. Example: 0x1411AC9B
   marker: there the callee 0x140797C50 itself calls 0x140797CF0, so both verified bodies went in; with only the
   direct callee static, MSVC still parks the constant in xmm6. Both bodies are compared at their addresses.
   Also: a destructor of five shared_ptr members (0x1413A6840) matched first try with 0x1400872C0's SharedPtr dtor.
+- 2026-12-20 (chat 2r-c104): LTCG register knowledge (IPRA) shows up often: when the original keeps a value in a
+  volatile register (r8-r11, rdx, xmm0-5) across a call, define the callee (and everything it calls) in the unit as
+  `static __declspec(noinline)` with its verified body. Matched this way: 0x1407996D0, 0x140B93A60 (curl's
+  Curl_splayremove with Curl_splay 0x140B93870 static). 0x140D1B660 and 0x140F04560 got to one register swap with it.
+  blz::vector Reserve/PushBack (bitfield capacity: `nCapacity : 63, bFixed : 1`, growth `cap + cap / 2`, min n)
+  matches quickly: 0x14091F9A0, 0x1402C6F30 (C++17 for the allocator slot load; copy loop `++pOut, ++p`),
+  0x1405285C0 (push_back: `if (nIndex < nSize) *pDst = pData[nIndex]; else *pDst = nValue;`).
