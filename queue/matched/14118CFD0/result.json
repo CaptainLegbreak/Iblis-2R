@@ -32,6 +32,16 @@
     "real class: compiler-made deleting destructor (thunk vdtor)"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:06:10Z",
+   "verifier": "claude",
+   "what": [
+    "real class: compiler-made deleting destructor (thunk vdtor)"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }
