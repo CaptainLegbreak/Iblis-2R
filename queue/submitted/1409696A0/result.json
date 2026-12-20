@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409696A0",
+ "target": "Container_1409696A0::~Container_1409696A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPtr_1409696A0::Release, SharedPtr_1409696A0::reset, SharedPtr_1409696A0::~SharedPtr_1409696A0, PlainArray_1409696A0::~PlainArray_1409696A0, Array1409792A0Member_1409696A0::~Array1409792A0Member_1409696A0, Array140979230Member_1409696A0::~Array140979230Member_1409696A0, UElement_140979C10::?$ArenaArray_1409696A0::~?$ArenaArray_1409696A0, UElement_140979B70::?$ArenaArray_1409696A0::~?$ArenaArray_1409696A0"
+ ],
+ "functions_verified": [
+  "0x00000001409696A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2fb3f7b09f7fb5fb7983aed7ee6b21431224112d0dd94733ce67015db6a39e93",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 22:35:03",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 14:16:40",
+   "released": "2026-12-20 22:25:02",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
