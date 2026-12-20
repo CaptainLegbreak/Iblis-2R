@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 02:40:53",
+  "released": "2026-12-20 02:45:22",
+  "reason": "cookie and local layout not found yet; calls and data flow known",
+  "compiles": 2,
+  "distance": 1019,
+  "last_problem": "sub_000000014104E6B0: ours is 186 bytes, the original is 205",
+  "best": true
+ }
+]
