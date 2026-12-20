@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407B7D20",
+ "target": "sub_00000001407B7D20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetContext_1407B7D20"
+ ],
+ "functions_verified": [
+  "0x00000001407B7D20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f398d6520db25af8b54750ea58bdcb42647f733d870ea2b3d425dabc41dfd755",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:37:39",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": []
+}
