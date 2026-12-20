@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 19:30:23",
+  "released": "2026-12-19 19:31:58",
+  "reason": "Completeprimary2000+Gfxhierarchy;397/399/403native414 broadnullableMotion/division/framesphase. Threeboundedsourcebodies, nofakeclobbers/read/checkchanges; seeNOTES.",
+  "compiles": 3,
+  "distance": 1011,
+  "last_problem": "sub_0000000140119330: ours is 403 bytes, the original is 414",
+  "best": true
+ }
+]
