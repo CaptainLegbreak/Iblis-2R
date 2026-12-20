@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 23:07:10",
+  "released": "2026-12-19 23:09:19",
+  "reason": "FIRSTfullsource530raw/523normalized OPERATIONALLYEXACT, rawNOPsalsonativeidentical; stockrewrites4+9NOPgroupat+113 causing10byteDIFFaftercoldassertLEAremoval. Owner-reviewnormalizergate, no steering/bypass/falseEQUAL; onebody.",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_00000001402CA1D0: ours is 530 bytes, the original is 523",
+  "best": true
+ }
+]

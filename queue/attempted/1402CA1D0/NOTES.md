@@ -1,0 +1,6 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-19 23:09:19
+
+Full primary DrlgRoom760 LinkRoomToWarpDestination andDrlg1294 GetLevel. Ownexact2CA3E0 independentlyproves3actualinputs(v,Room*,ucharWarp); allnamedrolesknownsource, GetLevel fullactualfields/opaqueAlloc258560 andInit258FD0 independentexactown259190. Fullbytecountloops/twopasses/conditionalLinkNear6argscorrect, currentpeerownsactualcallee. SourcefifthLinkNearflag char retained, calleronly0..7.
+FIRSTFULLSOURCE OPERATIONALLY EXACT523B: raw530 includes ONLYgenuine7B retail-message LEA at+1F4, removedstockasrequired. StockstatusDIFF10bytes at+113 exclusivelyNOPrewrite (native groups4+9 vsrewrittencanonicalpadding). Read-only ownrawCOFF vsownBRIEF instructionLCS showsALLrawinstructionsANDNOPgroupsalreadyidentical; onlyextraFOGLEA. Thus normalizer altersanative-identicalNOPregionwhilehandlingcoldassertsetup. No algorithm/register difference. No secondsourcecompile, no alignmentpragma/branchforcing/falseEQUAL/tool/checkchange/manualnormalization. CompleteD2_ASSERT(room&&warp<8) unchanged.
+Technicalowner-review source preserved, normalrelease afteronefreshbody. Do not ownrepeat or submituntilnormalstockchecker canacceptnativeidenticalNOPpattern. No EQUAL/hashreceiptclaimed. APItype-view annotations reflectactualdatasetbyte/Drlgprefix+Warp/Visarrayrole; no helperimplementation/clobberclaim.
