@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400E4240",
+ "target": "sub_00000001400E4240",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400E4240"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "d6db6c19231ce5c538f2132bf03ae9008c240541dde223ccc20e7ed034f7a1c2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:37:02",
+ "contributor": "claude-cloud",
+ "chat": "2r-lqct",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 13:20:19",
+   "released": "2026-12-13 13:27:26",
+   "reason": "Slot writer (CAS 1->2, mode 3 resize + memcpy, xchg 3). Everything matches except rbx is saved in rdx's home (+0x10) in the original, rcx's home (+8) here. Tried free function, member, const-ref mode, closure invoker.",
+   "compiles": 9,
+   "distance": 2,
+   "last_problem": "sub_00000001400E4240: 2 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 48 8b / original 10 57 48 83 ec 20 48 8b",
+   "best": true
+  }
+ ]
+}
