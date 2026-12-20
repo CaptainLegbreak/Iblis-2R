@@ -19,5 +19,16 @@
   "distance": 2170,
   "last_problem": "PLRSAVE_ReadLegacyMerc: ours is 3 bytes, the original is 1173",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-20 02:17:23",
+  "released": "2026-12-20 02:19:29",
+  "reason": "First complete modern-layout legacy merc source1265raw/1244norm vs1173; all actual3asserts, known APIs opaque/full source slots retained. Broad homes and unused opaque specialization setup gates; no carrier/omission.",
+  "compiles": 1,
+  "distance": 1092,
+  "last_problem": "PLRSAVE_ReadLegacyMerc: ours is 1265 bytes, the original is 1173",
+  "best": true
  }
 ]
