@@ -146,3 +146,22 @@ substituted before generated parse/serialize code can match. Example: 0x1411AC9B
   C++17). 0x140644470 (all_of<A,B>) should fall to the same contains.
 - TLSF (0x140BBDxxx) block_locate_free = 0x140BBD2C0 matched from the 0x140BBD150 unit plus tlsf.c's
   mapping_search/search_suitable_block. curl_multi_setopt = 0x140B7A110 (option switch verbatim, bool multiplexing).
+
+### 2r-c104, 30-batch wrap-up (2026-12-20)
+- Protobuf ByteSize that pbsize/pbgen can't draft (a oneof, or a lite message): write it as protoc 2.6.1 does, on
+  the real headers. Full messages: include wire_format_ltcg.h (VarintSize64/ComputeUnknownFieldsSize keep r8-r11).
+  Lite messages (unknown fields are a `google::protobuf::string`, `total_size += unknown_fields().size()`): also
+  include io/coded_stream_ltcg.h, or VarintSize32Fallback stays a call. Both matched first try (0x14141DC00 oneof
+  with a uint64/sub-message, 0x1413E9C20 lite with strings + repeated string).
+- A bool computed as `p ? p->x < 8 : false` vs if/assign decides which of two long-lived values gets r14/r15
+  (0x140261E60). The record +0x16C0/+0x16C8 table is `pRecords_16C0`/`nRecords_16C0` in the tree.
+- `pUnit ? pUnit->tableIndex : 0` fed to DATATBLS_GetDataTables is how a null-unit check shares the version assert's
+  block (0x140210FC0).
+- Argv-to-UTF-8 (0x140064140): the result is a class with a destructor (hidden return pointer); `if (!n) n = 1;`
+  before Allocate(n, 16) matched where `n ? n : 1` did not.
+- Unwind handler __GSHandlerCheck_EH4 (jsoncpp writer 0x141531790): the `dword [rsp+0x20]` 0 -> 3 and the nops are
+  EH states for string temporaries; released (no /EH).
+- Pool clears (0x1405EAD40, sibling of 0x1405EAC00): a *named* default slot assigned in an index loop gives the
+  overlapping qword fill; the original also has a /GS cookie we can't reproduce yet.
+- Still open: the move-into-array family (0x140539C80, 0x14053A380, 0x14091A6D0 added) - original zero/mask
+  registers live from entry.
