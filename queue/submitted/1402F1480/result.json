@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402F1480",
+ "target": "sub_00000001402F1480",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HasMap, MayPlace"
+ ],
+ "functions_verified": [
+  "0x00000001402F1480"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6aa0969f4755e192ec21795619d1ceff85bf4aa561ab46982303c0618eb198cb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:51:45",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 07:41:18",
+   "released": "2026-12-17 07:42:59",
+   "reason": "Grounded source baseline and bounded probes preserve semantics; remaining cursor/GPR roles and source helper boundaries documented in NOTES; known sibling family not repeated",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001402F1480+0x76: sub_00000001402EFC30 is marked 0x1402efc30 but the original uses 0xc623fdc9"
+  }
+ ]
+}
