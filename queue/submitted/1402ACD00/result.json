@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402ACD00",
+ "target": "sub_00000001402ACD00",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402ACD00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c095e60673591d22fe5c7fdfa51160109196e533aea830b46f9c538e318c6f40",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 12:47:19",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fc51",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\1402ACD00\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'emmintrin.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-rv01",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 10:23:26",
+   "released": "2026-12-19 10:23:33",
+   "reason": "cloud recover: best.cpp recompile gave INCONSISTENT",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}
