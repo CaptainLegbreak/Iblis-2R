@@ -4525,8 +4525,10 @@ struct Limits_1407FAF80;
 struct Limits_1407FB030;
 struct Limits_1407FB1F0;
 struct Link;
+struct LinkList_140132EF0;
 struct Link_0000000140A14F20;
 struct Link_14010D650;
+struct Link_140132EF0;
 struct Link_140133F10;
 struct Link_14027EC60;
 struct Link_1402859A0;
@@ -27892,7 +27894,7 @@ struct D2ActiveRoomStrc
 {
     D2ActiveRoomStrc** ppRoomList;                   // +0x00  0x000000014038C820
     char _unk0x08[0x10];
-    RoomData* data;                                  // +0x18  0x0000000140100B50
+    RoomData* data;                                  // +0x18  0x00000001400EE9B0
     char _unk0x20[0x10];
     D2UnitStrc* updateHead;                          // +0x30  0x00000001402AA2B0
     char _unk0x38[0x8];
@@ -28177,8 +28179,8 @@ struct D2Context1409DB920Strc
 
 struct D2CoordStrc
 {
-    int nX;                                          // +0x00  0x000000014027E790
-    int nY;                                          // +0x04  0x000000014027E790
+    int nX;                                          // +0x00  0x00000001400EE9B0
+    int nY;                                          // +0x04  0x00000001400EE9B0
 };
 
 struct D2DamageStrc
@@ -31329,7 +31331,7 @@ struct D2StaticPathStrc
         int dwPosX;                                  // +0x10  0x000000014033AB30
         uint16_t nX;                                 // +0x10  0x000000014027DA00
         int nXPos;                                   // +0x10  0x00000001401678B0
-        D2CoordStrc tGameCoords;                     // +0x10  0x000000014027E790
+        D2CoordStrc tGameCoords;                     // +0x10  0x00000001400EE9B0
     };
     // overlapping member at 0x12: uint16_t nY; (from 0x000000014027DA00)
     // overlapping member at 0x14: int dwPosY; (from 0x000000014033AB30)
@@ -31464,8 +31466,8 @@ struct D2UnitStrc
     union
     {
         StaticPath* fixed;                           // +0x38  0x00000001404B4F60
-        D2DynamicPathStrc* pDynamicPath;             // +0x38  0x00000001401678B0
-        D2StaticPathStrc* pStaticPath;               // +0x38  0x00000001401678B0
+        D2DynamicPathStrc* pDynamicPath;             // +0x38  0x00000001400EE9B0
+        D2StaticPathStrc* pStaticPath;               // +0x38  0x00000001400EE9B0
         DynamicPath* path;                           // +0x38  0x00000001404B4F60
     };
     char _unk0x40[0xC];
@@ -42418,6 +42420,11 @@ struct Link
     Link* pPrev;                                     // +0x08  0x00000001407C1BD0
 };
 
+struct LinkList_140132EF0
+{
+    Link_140132EF0* pHead;                           // +0x00  0x0000000140132EF0
+};
+
 struct Link_0000000140A14F20
 {
     Link_0000000140A14F20* pNext;                    // +0x00  0x0000000140A14F20
@@ -42429,6 +42436,13 @@ struct Link_14010D650
     void* p00;                                       // +0x00  0x000000014010D650
     char _unk0x08[0xC];
     Unit_14010D650* pUnit;                           // +0x14  0x000000014010D650
+};
+
+struct Link_140132EF0
+{
+    int nId;                                         // +0x00  0x0000000140132EF0
+    char _unk0x04[0x4];
+    Link_140132EF0* pNext;                           // +0x08  0x0000000140132EF0
 };
 
 struct Link_140133F10

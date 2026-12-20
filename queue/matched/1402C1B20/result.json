@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001402C1B20",
  "target": "MISSILE_EvaluateMissileFormula",
  "problems": [
@@ -29,5 +29,7 @@
  "contributor": "esk",
  "chat": "2r-lanes0709-esk",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:40:06"
 }
