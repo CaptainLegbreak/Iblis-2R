@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lqct",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-20 01:18:47",
+  "released": "2026-12-20 01:27:51",
+  "reason": "capture load scheduled early, rbx/rdi swapped",
+  "compiles": 13,
+  "distance": 1012,
+  "last_problem": "Owner_1115E60::Collect+0x4a: g_00000001417BF6A0 is marked 0x1417bf6a0 but the original uses 0x16135a2d6",
+  "best": true
+ }
+]
