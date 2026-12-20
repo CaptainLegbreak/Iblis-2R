@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F9FE30",
+ "target": "sub_0000000140F9FE30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_00000001407FD010::Data, DestroyArray_140F9FE30"
+ ],
+ "functions_verified": [
+  "0x0000000140F9FE30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "44c3f902149ddcb2a6b3c6a1c1b73241a61e831a361f3591f73a034ae5c7700b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:42:24",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
