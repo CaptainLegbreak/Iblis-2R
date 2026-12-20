@@ -291,8 +291,25 @@ def fields(ins):
             w, bit, off = accessor(tgt)
             out.append(dict(tag=tag, off=off, word=w, bit=bit, kind='message', mutable=tgt, reader=rd, at=nxt[2][0]))
             continue
+        # a repeated message field: foo_.Add() (RepeatedPtrField<T>::Add, out of line) on the field, then
+        # ReadMessageNoVirtual(input, that)
+        m = re.match(r'rcx, \[%s \+ (0x[0-9a-f]+)\]$' % T, prev[2]) if prev and prev[1] == 'lea' else None
+        if m and [n[1:] for n in nxt[:2]] == [('mov', 'rdx, rax'), ('mov', 'rcx, ' + I)] and nxt[2][1] == 'call':
+            out.append(dict(tag=tag, off=int(m.group(1), 0), word=None, bit=None, kind='repeated', add=tgt,
+                            reader=int(nxt[2][2], 16), at=nxt[2][0]))
+            continue
         raise ValueError('call at 0x%X to 0x%X: a field kind pbgen does not know yet' % (a, tgt))
     return out
+
+
+REPEATED = '''// protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
+struct RepeatedPtrField_14015C740
+{
+    void** ppElements;   // 0x00
+    int nSize;           // 0x08
+    int nAllocated;      // 0x0C
+    int nCapacity;       // 0x10
+};'''
 
 
 def _ptype(text):
@@ -314,7 +331,7 @@ def generate(va):
     byn = sorted({f['tag'] >> 3: f for f in fs}.values(), key=lambda f: f['tag'] >> 3)
     if len(byn) != len(fs):
         raise ValueError('a field number read twice: repeated fields are not handled yet')
-    words = sorted({f['word'] for f in fs})
+    words = sorted({f['word'] for f in fs if f['word'] is not None}) or [0x10]
     if words[0] != 0x10:
         raise ValueError('has-bits are not at +0x10')
     nwords = (max(words) - 0x10) // 4 + 1
@@ -335,6 +352,30 @@ def generate(va):
                 incs_extra.add('#include "google/protobuf/wire_format_lite_inl.h"')
             methods.append('    inline void set_has_%s() { _has_bits_[%d] |= 0x%08xu; }'
                            % (f['name'], (f['word'] - 0x10) // 4, f['bit']))
+        elif f['kind'] == 'repeated':
+            rname, rtext = registry_decl(f['reader'])
+            vtype = re.search(r',\s*(?:const\s+)?(\w+)\s*\*\s*\w*\s*\)$', rtext).group(1)
+            f['ctype'], f['size'], f['align'], f['ptype'] = 'RepeatedPtrField_14015C740', 0x18, 8, vtype
+            decls.append('class %s;' % vtype)
+            decls.append(REPEATED)
+            rt = re.sub(r'\(\s*\w+\s*\*\s*(\w+)\s*,', r'(::google::protobuf::io::CodedInputStream* \1,', rtext, count=1)
+            decls.append('%s;   // 0x%016X' % (rt, f['reader']))
+            try:
+                aname, atext = registry_decl(f['add'])
+                atype = re.match(r'\s*(\w+)\s*\*', atext).group(1)
+            except ValueError:
+                aname, atype = 'sub_%016X' % f['add'], vtype
+            if atype != vtype:
+                decls.append('class %s;' % atype)
+            decls.append('%s* %s(RepeatedPtrField_14015C740* pField);   // 0x%016X' % (atype, aname, f['add']))
+            if atype != vtype:
+                decls.append('// iblis: differs %s and %s are one message: Add() makes what the reader reads'
+                             % (atype, vtype))
+            arg = '%s(&%s_)' % (aname, f['name'])
+            if atype != vtype:
+                arg = 'reinterpret_cast<%s*>(%s)' % (vtype, arg)
+            publics.append('    inline %s* add_%s() { return %s; }' % (vtype, f['name'], arg))
+            f['read'] = '%s(input, add_%s())' % (rname, f['name'])
         elif f['kind'] == 'enum':
             nm = f['name']
             et = '%s_%s' % (cls, nm.capitalize())
@@ -390,7 +431,7 @@ def generate(va):
     priv = methods + ['', '    ::google::protobuf::UnknownFieldSet _unknown_fields_;',
                       '    ::google::protobuf::uint32 _has_bits_[%d];' % nwords, '    mutable int _cached_size_;']
     for f in sorted(fs, key=lambda f: f['off']):
-        while off % f['size']:
+        while off % f.get('align', f['size']):
             off += 1
         if f['off'] != off:
             raise ValueError('field at +0x%X after +0x%X: a gap pbgen does not lay out yet' % (f['off'], off))
@@ -422,10 +463,11 @@ def generate(va):
             '    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {']
     for i, f in enumerate(byn):
         n, nm = f['tag'] >> 3, f['name']
-        out.append('      // optional %s %s = %d;' % (f['ptype'], nm, n))
+        rep = f['kind'] == 'repeated'
+        out.append('      // %s %s %s = %d;' % ('repeated' if rep else 'optional', f['ptype'], nm, n))
         out.append('      case %d: {' % n)
         out.append('        if (tag == %d) {' % f['tag'])
-        if i > 0:
+        if i > 0 or rep:
             out.append('         parse_%s:' % nm)
         if f['kind'] == 'enum':
             out += ['          int value;',
@@ -444,6 +486,8 @@ def generate(va):
         if f['kind'] == 'scalar':
             out.append('          set_has_%s();' % nm)
         out += ['        } else {', '          goto handle_unusual;', '        }']
+        if rep:
+            out.append('        if (input->ExpectTag(%d)) goto parse_%s;' % (f['tag'], nm))
         if i + 1 < len(byn):
             out.append('        if (input->ExpectTag(%d)) goto parse_%s;' % (byn[i + 1]['tag'], byn[i + 1]['name']))
         else:
