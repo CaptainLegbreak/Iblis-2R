@@ -71,6 +71,10 @@ def image_refs(va):
         if mn == 'call' and ops.startswith('0x'):
             t = int(ops, 16)
             if t not in LIBRARY_CALLS:
+                # MessageSizeNoVirtual: the varint size of the length follows; without it the callee is not a
+                # ByteSize (an out-of-line MessageSizeNoVirtual, 0x140D71DE0)
+                if not any(m2 == 'cmp' and o2.endswith(', 0x80') for _, m2, o2 in code[k + 1:k + 4]):
+                    t = -t
                 calls.append(t)
         m = re.match(r'\w+, qword ptr \[rip ([+-]) (0x[0-9a-f]+)\]$', ops)
         if mn == 'mov' and m and k + 1 < len(code):
@@ -129,9 +133,11 @@ def draft(va):
     messages = []
     for f in singular:
         if f['kind'] not in SIZEFN and f['kind'] not in FIXED:
-            if not re.match(r'\w+$', f['type']) or not re.search(r'\b%s\* %s_;' % (f['type'], f['name']), block):
+            if f['type'] == 'message' or not re.match(r'\w+$', f['type']) \
+                    or not re.search(r'\b(%s|void)\* %s_;' % (f['type'], f['name']), block):
                 raise ValueError('field %s: type %s not covered' % (f['name'], f['type']))
             f['kind'] = 'message'
+            f['void'] = bool(re.search(r'\bvoid\* %s_;' % f['name'], block))
             messages.append(f)
         f['index'] = bits[f['name']]
     for f in repeated:
@@ -166,6 +172,17 @@ def draft(va):
             if subs.setdefault(f['type'], c) != c:
                 raise ValueError('message type %s is sized by two functions' % f['type'])
         for t, c in subs.items():
+            if c < 0:
+                # an out-of-line MessageSizeNoVirtual<t> (its ByteSize inlined into it, 0x14075AC60): declare
+                # that specialization, so the call stays a call
+                fwd = re.search(r'^class %s;\n' % t, head, re.M)
+                if not fwd:
+                    raise ValueError('message type %s is not a forward declaration in the parser unit' % t)
+                spec = ('namespace google {\nnamespace protobuf {\nnamespace internal {\n'
+                        'template <>\nint WireFormatLite::MessageSizeNoVirtual<%s>(const %s& value);   // 0x%016X\n'
+                        '}  // namespace internal\n}  // namespace protobuf\n}  // namespace google\n' % (t, t, -c))
+                head = head[:fwd.end()] + spec + head[fwd.end():]
+                continue
             fwd = re.search(r'^class %s;\n' % t, head, re.M)
             if not fwd and re.search(r'^class %s\b[^;]*\{' % t, head, re.M):
                 if re.search(r'int ByteSize\(\) const;', head[re.search(r'^class %s\b' % t, head, re.M).start():]
@@ -188,7 +205,12 @@ def draft(va):
                 getters.append('    inline const ::google::protobuf::string& %s() const { return *%s_; }' % (nm, nm))
         elif f['kind'] == 'message':
             getters.append('    inline const %s& %s() const {' % (f['type'], nm))
-            getters.append('      return %s_ != NULL ? *%s_ : *default_instance_->%s_;' % (nm, nm, nm))
+            if f.get('void'):
+                # the parser's unit declares the member void*
+                getters.append('      return %s_ != NULL ? *static_cast<const %s*>(%s_) : *static_cast<const %s*>('
+                               'default_instance_->%s_);' % (nm, f['type'], nm, f['type'], nm))
+            else:
+                getters.append('      return %s_ != NULL ? *%s_ : *default_instance_->%s_;' % (nm, nm, nm))
             getters.append('    }')
         elif f['kind'] == 'enum':
             et = f['type'].split()[1]

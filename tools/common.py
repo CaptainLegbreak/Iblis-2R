@@ -270,6 +270,9 @@ def _ident(decl):
     Operators come back as written in undecorate_base: 'operator new', 'operator delete[]', 'CFoo::operator='."""
     decl = decl.split('//')[0]
     decl = re.sub(r'__declspec\s*\([^()]*\)', ' ', decl)   # __declspec(noinline) and the like are not the name
+    # an explicit specialization's template arguments, just before its parameters, are not the name either
+    # ('int WireFormatLite::MessageSizeNoVirtual<Foo>(const Foo& value)', which undecorates to the bare name)
+    decl = re.sub(r'<[\w\s:,*&]*>\s*\(', '(', decl)
     m = OPERATOR_DECL.search(decl)
     if m:
         op = re.sub(r'\s+', '', m.group(2))

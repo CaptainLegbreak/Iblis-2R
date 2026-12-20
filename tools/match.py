@@ -70,6 +70,15 @@ class Comparer:
                 cands = [k for k in table if k.split('::')[-1] == tail and not k.startswith('QUAL:')]
                 if len(cands) == 1:
                     return table[tail]
+        if self.known.get(sym['name']) is not None:
+            return self.known.get(sym['name'])
+        for table in (self.defs, self.refs):
+            # declared only under a qualified name ('WireFormatLite::MessageSizeNoVirtual<Foo>(...)', an explicit
+            # specialization): that one, when it is the only declaration of the name
+            tail = base.split('::')[-1]
+            cands = [k for k in table if not k.startswith('QUAL:') and '::' in k and k.split('::')[-1] == tail]
+            if len(cands) == 1:
+                return table[cands[0]]
         return self.known.get(sym['name'])
 
     # -- original-side arithmetic
