@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 00:46:18",
+  "released": "2026-12-20 00:50:39",
+  "reason": "Full primary799raw/792 normalized, same native792; stock22bytes NOP rewrite and shared R14 restore order. Whole current3input API fixedpicked-1 and modern fallbackreturn1 preserved. No alignment forcing or helperparity/dataEQUAL claim.",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_00000001402F43E0: ours is 799 bytes, the original is 792",
+  "best": true
+ }
+]
