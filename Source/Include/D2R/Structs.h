@@ -4128,6 +4128,7 @@ struct Inner_141409340;
 struct Inner_1414B68F0;
 struct Input_0000000140DD6AB0;
 struct Input_1414D1670;
+struct InsertResult_140B63E60;
 struct InsertResult_1414E6170;
 struct Instance_1405F4690;
 struct Instruction_140EDAA70;
@@ -10718,6 +10719,7 @@ struct Value_140A4DBE0;
 struct Value_140A56850;
 struct Value_140A56940;
 struct Value_140A56A20;
+struct Value_140B60050;
 struct Value_140C0A360;
 struct Value_140C17E10;
 struct Value_140C17F60;
@@ -31415,13 +31417,13 @@ struct DeflateState_140BDAA50
 struct DeflateState_140BDEB30
 {
     char _unk0x00[0x10];
-    unsigned char* pPendingBuf;                      // +0x10  0x0000000140BDEB30
+    unsigned char* pPendingBuf;                      // +0x10  0x0000000140BDE1D0
     char _unk0x18[0x10];
-    unsigned int nPending;                           // +0x28  0x0000000140BDEB30
+    unsigned int nPending;                           // +0x28  0x0000000140BDE1D0
     char _unk0x2C[0x16E4];
-    unsigned short nBitBuf;                          // +0x1710  0x0000000140BDEB30
+    unsigned short nBitBuf;                          // +0x1710  0x0000000140BDE1D0
     char _unk0x1712[0x2];
-    int nBitValid;                                   // +0x1714  0x0000000140BDEB30
+    int nBitValid;                                   // +0x1714  0x0000000140BDE1D0
 };
 
 struct DelayWidget
@@ -39325,6 +39327,12 @@ struct Input_0000000140DD6AB0
 struct Input_1414D1670
 {
     int nSize;                                       // +0x00  0x00000001414D1670
+};
+
+struct InsertResult_140B63E60
+{
+    Value_140B60050* pEntry;                         // +0x00  0x0000000140B63E60
+    bool bInserted;                                  // +0x08  0x0000000140B63E60
 };
 
 struct InsertResult_1414E6170
@@ -83644,6 +83652,12 @@ struct Value_140A56940
 struct Value_140A56A20
 {
     unsigned long long nId;                          // +0x00  0x0000000140A56A20
+};
+
+struct Value_140B60050
+{
+    U64 nFirst;                                      // +0x00  0x0000000140B63E60
+    U64 nSecond;                                     // +0x08  0x0000000140B63E60
 };
 
 struct Vector3_140F6BF30

@@ -36316,25 +36316,25 @@
 5904,
 2,
 "unsigned short nBitBuf;",
-"0x0000000140BDEB30"
+"0x0000000140BDE1D0"
 ],
 "nBitValid": [
 5908,
 4,
 "int nBitValid;",
-"0x0000000140BDEB30"
+"0x0000000140BDE1D0"
 ],
 "nPending": [
 40,
 4,
 "unsigned int nPending;",
-"0x0000000140BDEB30"
+"0x0000000140BDE1D0"
 ],
 "pPendingBuf": [
 16,
 8,
 "unsigned char* pPendingBuf;",
-"0x0000000140BDEB30"
+"0x0000000140BDE1D0"
 ]
 },
 "DelayWidget": {
@@ -52189,6 +52189,20 @@
 4,
 "int nSize;",
 "0x00000001414D1670"
+]
+},
+"InsertResult_140B63E60": {
+"bInserted": [
+8,
+1,
+"bool bInserted;",
+"0x0000000140B63E60"
+],
+"pEntry": [
+0,
+8,
+"Value_140B60050* pEntry;",
+"0x0000000140B63E60"
 ]
 },
 "InsertResult_1414E6170": {
@@ -149669,6 +149683,20 @@
 8,
 "unsigned long long nId;",
 "0x0000000140A56A20"
+]
+},
+"Value_140B60050": {
+"nFirst": [
+0,
+8,
+"U64 nFirst;",
+"0x0000000140B63E60"
+],
+"nSecond": [
+8,
+8,
+"U64 nSecond;",
+"0x0000000140B63E60"
 ]
 },
 "Value_140F48300": {
