@@ -1,0 +1,3 @@
+# BuildLowerKurast
+Full literal primary OutJung.cpp102..140 with all three loops and four corner presets. Source-identified full Kurast parent proves modern two-input dataset/Level API; current complete body corroborates all ordinary fields, dimensions2C/30, Drlg1C8 and actual DWORD jungleInterlink864. Only direct callee SpawnEx fullseven slots, opaque as known ordinary source API.
+FIRST full body EQUAL559, no structural edits or inferred clobbers. No qualifiers, unused padding lever, added uses, omitted source inputs, helper-private body, or fake type boundary. Exact93847 pair source not present locally, so actual complete permitted primary used. All7source arguments retained on every preset call.
