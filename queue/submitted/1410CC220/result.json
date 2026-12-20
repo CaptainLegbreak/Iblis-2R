@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410CC220",
+ "target": "Slots_00000001410CC220::sub_00000001410CC220",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Index_00000001410CC220::Index_00000001410CC220, List_00000001410CC220::Data, Slots_00000001410CC220::PackedIndex, Slots_00000001410CC220::OverflowIndex"
+ ],
+ "functions_verified": [
+  "0x00000001410CC220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8b8ae69fa4f145f8f4e1da0c326b1e71e584d8a709f1e752296aee112cb3b695",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:27:01",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 8,
+ "history": []
+}
