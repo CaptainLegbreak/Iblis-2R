@@ -5,9 +5,9 @@ struct Unit {
     int id;
 };
 struct Game;
-struct ObjectRecord {
+struct D2TxtRecord_000000014029C050 {
     unsigned char reserved[156];
-    unsigned int duration;
+    unsigned int dwFrameCnt1;
 };
 struct Quest23 {
     int id;
@@ -27,18 +27,18 @@ struct Game {
     unsigned char extra[8292];
     QuestList* quests;
 };
-struct Event {
+struct EventData {
     Game* game;
     Unit* unit;
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
-void sub_0000000140336310(Game*, Unit*, int, unsigned int, void*, int, int, int); // 0x140336310
+void Event(Game*, Unit*, int, unsigned int, void*, int, int, int); // 0x140336310
 
-ObjectRecord* sub_000000014029C050(unsigned char, int); // 0x14029C050
+D2TxtRecord_000000014029C050* sub_000000014029C050(unsigned char, unsigned int); // 0x14029C050
 
 // 0x1404349A0
-void sub_00000001404349A0(Event* event)
+void sub_00000001404349A0(EventData* event)
 {
     QuestList* list = event->game->quests;
     Quest23* quest;
@@ -52,14 +52,14 @@ void sub_00000001404349A0(Event* event)
 found:
     if (quest->mode70 != 2) {
         quest->mode70 = 2;
-        sub_000000014027F320(event->unit, 1);
+        UNITS_ChangeAnimMode(event->unit, 1);
         int classId = -1;
         if (event->unit)
             classId = event->unit->classId;
-        ObjectRecord* record = sub_000000014029C050(event->game->objectTableIndex, classId);
+        D2TxtRecord_000000014029C050* record = sub_000000014029C050(event->game->objectTableIndex, classId);
         Game* game = event->game;
-        sub_0000000140336310(game, event->unit, 1, game->frame + (record->duration >> 7), nullptr, 0, 0, 0);
+        Event(game, event->unit, 1, game->frame + (record->dwFrameCnt1 >> 7), nullptr, 0, 0, 0);
     } else {
-        sub_000000014027F320(event->unit, 2);
+        UNITS_ChangeAnimMode(event->unit, 2);
     }
 }
