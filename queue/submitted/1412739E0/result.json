@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412739E0",
+ "target": "Object_141273770::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::data, String_140035890::size, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField, Object_141273770::mutable_unknown_fields, Object_141273770::field1, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x00000001412739E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8a7f2a9203f029d6294fc88cd41d4145066482da50e63364814839d0c82431d3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 12:05:34",
+ "contributor": "claude",
+ "chat": "2r-bf20",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-20 11:16:45",
+   "released": "2026-12-20 11:16:52",
+   "reason": "pbgen draft (protoc 2.6.1 MergePartialFromCodedStream) DIFF: Object_141273770::MergePartialFromCodedStream: ours is 344 bytes, the original is 363 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAl",
+   "compiles": 1,
+   "distance": 1019,
+   "last_problem": "Object_141273770::MergePartialFromCodedStream: ours is 344 bytes, the original is 363",
+   "best": true
+  }
+ ]
+}
