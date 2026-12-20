@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 02:27:56",
+  "released": "2026-12-20 02:33:33",
+  "reason": "compare scheduling (ucomiss late) and cmpneq operand order; 3 bytes",
+  "compiles": 13,
+  "distance": 1003,
+  "last_problem": "sub_0000000140F17150: ours is 186 bytes, the original is 183",
+  "best": true
+ }
+]
