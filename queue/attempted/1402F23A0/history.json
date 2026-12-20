@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-20 00:03:17",
+  "released": "2026-12-20 00:04:51",
+  "reason": "Fullprimary1320 then actualReplaceRoomPreset pointer-return restores1328native size/tail; initialRNG source scheduling/GPRphase still differs and laterXMMreloc checks wrongposition. Full64Seed+callerU32cast inert. Three bounded bodies, no steers.",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "data __xmm@0000000b0000000a0000000900000008 would sit at 0x1647ba376, outside the image: the original's instruction there is not ours",
+  "best": true
+ }
+]
