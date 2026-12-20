@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 01:04:51",
+  "released": "2026-12-20 01:11:27",
+  "reason": "return-value register (ecx vs eax) in the final cmov",
+  "compiles": 14,
+  "distance": 1001,
+  "last_problem": "sub_0000000140BCE820+0x8d: g_000000014165C98C is marked 0x14165c98c but the original uses 0x12195edf6",
+  "best": true
+ }
+]
