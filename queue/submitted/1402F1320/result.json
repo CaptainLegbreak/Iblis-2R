@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402F1320",
+ "target": "sub_00000001402F1320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HasMap, MayPlace"
+ ],
+ "functions_verified": [
+  "0x00000001402F1320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b1f57530d75499c9f8bd2645d745d085b265a32d1caff9d67955eec5b1f42344",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:49:57",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 07:34:49",
+   "released": "2026-12-17 07:40:59",
+   "reason": "167B but eligibility width, best/current GPR roles and redundant null-path materialization differ; corrected concrete order offset64, explicit return variant155B discarded; sibling family saturated",
+   "compiles": 3,
+   "distance": 1012,
+   "last_problem": "sub_00000001402F1320: ours is 155 bytes, the original is 167",
+   "best": true
+  }
+ ]
+}

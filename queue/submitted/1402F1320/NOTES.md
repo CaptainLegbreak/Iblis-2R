@@ -1,0 +1,4 @@
+# GetFreeLocationForRoomSouth fresh complete source hierarchy
+Full literal primary Maze.cpp977 CheckIfMayPlaceAdjacentPresetRoom and1114 outer selection; exact new259 ScanReplace source proves complete HasMap hierarchy. Actual Room Coord60/next48/preset40 and full U64 flags, Orth direction8/next20. All three ordinary APIs positively known from full source: PlaceAdjacent3slots, Chamber1slot, FreeRoom1slot, no bodies fabricated.
+
+FIRST fresh full body EQUAL167/three unwind entries. The complete source's boolean snapshot AFTER optional Chamber and BEFORE optional Free plus explicit int result automatically restores native redundant null-path TEST/SETNE/TEST and all best/current registers. Actual full U64 HasMap source automatically restores native DWORDload/64shift. No narrowed field casts, fakeclobbers, qualifiers, omitted inputs, extra reads or branch forcing. Earlier other-owner anonymous/Prepare family was not reused.
