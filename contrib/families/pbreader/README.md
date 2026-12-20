@@ -2,7 +2,8 @@
 
 Generated protobuf 2.x readers: `ReadMessageNoVirtual(input, msg)` with the message's `MergePartialFromCodedStream`
 inlined, or `MergePartialFromCodedStream` itself (when a field's own ReadMessageNoVirtual was inlined into it).
-The unit template is the verified 0x1411AC9B0 (itself built on 0x140717040's CodedInputStream helpers).
+56 readers were matched with it on 2026-12-20 (55 of the 106 open ones that call PushLimit and SkipField, plus
+0x1411AC9B0). The unit template is the verified 0x1411AC9B0 (itself built on 0x140717040's CodedInputStream helpers).
 
     python3 contrib/families/pbreader/pbauto.py <VA>            # field spec from work/<VA>/BRIEF.md, or SKIP <why>
     python3 contrib/families/pbreader/pbfields.py <VA> <spec...> # writes work/<VA>/candidate.cpp, scratch-matches it
