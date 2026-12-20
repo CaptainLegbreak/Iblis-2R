@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014076E2A0",
+ "target": "IntArray_14076E2A0::PushBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_14076D540, Max_14076E2A0"
+ ],
+ "functions_verified": [
+  "0x000000014076E2A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2bef0c50461b07f305be4b234d31ea61cbd773321ab213ee764e1fe46065c8de",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:27:16",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 9,
+ "history": []
+}
