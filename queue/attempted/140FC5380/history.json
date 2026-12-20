@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:20:33",
+  "released": "2026-12-20 01:31:01",
+  "reason": "matches up to the slot loop with PGO layout; loop must be do{if(p) new(p)Slot;++p}while(--n) (for/while unroll fully). Left: original loop uses rcx=data/rdx=count with no head padding (ours rax/rcx + 6-byte nop), and saves rbx/rsi at rsp+0x10/0x18 (ours +8/+0x10). Tried for/while/do-while/ptr-end/new[]/inline helper/shared count local.",
+  "compiles": 15,
+  "distance": 1005,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x1b; moved the static guard's initialiser inline at +0x33 (56 bytes); padded the loop heads again for their new place): sub_0000000140FC5380: ours is 256 bytes, the original is 245",
+  "best": true
+ }
+]
