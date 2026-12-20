@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407E38B0",
+ "target": "sub_00000001407E38B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Release_1407E38B0"
+ ],
+ "functions_verified": [
+  "0x00000001407E38B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rdi home +0x10 -> +0x18; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "44ba8323201e16f2728740e8b10ddaf5579186ca56670313c7efe826b8b3b002",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:32:35",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 12:26:18",
+   "released": "2026-12-14 12:30:40",
+   "reason": "stack slot assignment: rdi saved one home slot higher in the original; 2 bytes differ",
+   "compiles": 16,
+   "distance": 2,
+   "last_problem": "sub_00000001407E38B0: 2 byte(s) differ, first at +0x1d: ours 38 48 f7 de 48 8d 14 40 / original 40 48 f7 de 48 8d 14 40",
+   "best": true
+  }
+ ]
+}
