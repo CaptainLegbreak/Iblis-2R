@@ -4461,6 +4461,7 @@ struct Link_140A335B0;
 struct Link_140B34810;
 struct Link_140B3EBB0;
 struct Link_140B937E0;
+struct Link_140BA6430;
 struct Link_140D95FF0;
 struct Linked_0000000140D09AC0;
 struct Linked_14006CB50;
@@ -5873,6 +5874,7 @@ struct Node_140FCBA10;
 struct Node_1410EA7D0;
 struct Node_1410F9710;
 struct Node_1410FD460;
+struct Node_14110BCE0;
 struct Node_14113AC10;
 struct Node_14113AD60;
 struct Node_141147B40;
@@ -9118,6 +9120,7 @@ struct Source_140AEA950;
 struct Source_140AEA9A0;
 struct Source_140AEBC50;
 struct Source_140B1CF50;
+struct Source_140BA6430;
 struct Source_140C342C0;
 struct Source_140CD5290;
 struct Source_140D4F390;
@@ -10434,6 +10437,7 @@ struct TimePoint;
 struct TimePoint_0000000140C84FF0;
 struct TimePoint_1404EE2E0;
 struct TimePoint_1414FA760;
+struct Time_140B98730;
 struct Time_1414E4680;
 struct TimedPanel;
 struct TimedWidget;
@@ -10445,6 +10449,7 @@ struct Timer_14067A890;
 struct Timer_140A2B220;
 struct Timer_140C31650;
 struct Timer_1414FA760;
+struct Timers_140B98730;
 struct Timers_1413A9360;
 struct Timestamp_1414F8850;
 struct Timing_1401B94F0;
@@ -41654,6 +41659,12 @@ struct Link_140B3EBB0
     void* pTarget;                                   // +0x00  0x0000000140B3EBB0
 };
 
+struct Link_140BA6430
+{
+    void* pFirst;                                    // +0x00  0x0000000140BA6430
+    void* pSecond;                                   // +0x08  0x0000000140BA6430
+};
+
 struct Link_140D95FF0
 {
     Link_140D95FF0* pNext;                           // +0x00  0x0000000140D95FF0
@@ -52025,6 +52036,13 @@ struct Node_1410FD460
     Node_1410FD460* pNext;                           // +0x00  0x00000001410FD460
     char _unk0x08[0x8];
     Tagged14005F1C0 tSlot;                           // +0x10  0x00000001410FD460
+};
+
+struct Node_14110BCE0
+{
+    Node_14110BCE0* pNext;                           // +0x00  0x000000014110BCE0
+    char _unk0x08[0x8];
+    char aValue[0x10];                               // +0x10  0x000000014110BCE0
 };
 
 struct Node_14113AC10
@@ -74549,6 +74567,18 @@ struct Source_140B1CF50
     unsigned int nCount;                             // +0x294  0x0000000140B1CF50
 };
 
+struct Source_140BA6430
+{
+    char* szName;                                    // +0x00  0x0000000140BA6430
+    void* p08;                                       // +0x08  0x0000000140BA6430
+    int nFlags;                                      // +0x10  0x0000000140BA6430
+    char _unk0x14[0x4];
+    Link_140BA6430* pLink;                           // +0x18  0x0000000140BA6430
+    int nValue;                                      // +0x20  0x0000000140BA6430
+    char _unk0x24[0x4];
+    Link_140BA6430 tLink;                            // +0x28  0x0000000140BA6430
+};
+
 struct Source_140C342C0
 {
     char _unk0x00[0x104];
@@ -82258,6 +82288,12 @@ struct TimePoint_1414FA760
     long long nNanoseconds;                          // +0x00  0x00000001414FA760
 };
 
+struct Time_140B98730
+{
+    long long nSeconds;                              // +0x00  0x0000000140B98730
+    int nMicroseconds;                               // +0x08  0x0000000140B98730
+};
+
 struct Time_1414E4680
 {
     long long nTicks;                                // +0x00  0x00000001414E4680
@@ -82340,6 +82376,23 @@ struct Timer_1414FA760
     unsigned long long nNextTick;                    // +0x50  0x00000001414FA760
     char _unk0x58[0x18];
     int nPeriodSeconds;                              // +0x70  0x00000001414FA760
+};
+
+struct Timers_140B98730
+{
+    char _unk0x00[0xB88];
+    long long nTotal3;                               // +0xB88  0x0000000140B98730
+    long long nTotal4;                               // +0xB90  0x0000000140B98730
+    long long nTotal5;                               // +0xB98  0x0000000140B98730
+    long long nTotal6;                               // +0xBA0  0x0000000140B98730
+    long long nTotal7;                               // +0xBA8  0x0000000140B98730
+    long long nElapsed10;                            // +0xBB0  0x0000000140B98730
+    Time_140B98730 tStart10;                         // +0xBB8  0x0000000140B98730
+    Time_140B98730 tStart;                           // +0xBC8  0x0000000140B98730
+    Time_140B98730 tMark1;                           // +0xBD8  0x0000000140B98730
+    Time_140B98730 tMark9;                           // +0xBE8  0x0000000140B98730
+    char _unk0xBF8[0xC5];
+    bool bCounted7;                                  // +0xCBD  0x0000000140B98730
 };
 
 struct Timers_1413A9360

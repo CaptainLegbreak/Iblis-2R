@@ -56607,6 +56607,20 @@
 "0x0000000140B937E0"
 ]
 },
+"Link_140BA6430": {
+"pFirst": [
+0,
+8,
+"void* pFirst;",
+"0x0000000140BA6430"
+],
+"pSecond": [
+8,
+8,
+"void* pSecond;",
+"0x0000000140BA6430"
+]
+},
 "Link_140D95FF0": {
 "pNext": [
 0,
@@ -79979,6 +79993,20 @@
 8,
 "Tagged14005F1C0 tSlot;",
 "0x00000001410FD460"
+]
+},
+"Node_14110BCE0": {
+"aValue": [
+16,
+16,
+"char aValue[0x10];",
+"0x000000014110BCE0"
+],
+"pNext": [
+0,
+8,
+"Node_14110BCE0* pNext;",
+"0x000000014110BCE0"
 ]
 },
 "Node_14113AC10": {
@@ -128141,6 +128169,44 @@
 "0x0000000140B1CF50"
 ]
 },
+"Source_140BA6430": {
+"nFlags": [
+16,
+4,
+"int nFlags;",
+"0x0000000140BA6430"
+],
+"nValue": [
+32,
+4,
+"int nValue;",
+"0x0000000140BA6430"
+],
+"p08": [
+8,
+8,
+"void* p08;",
+"0x0000000140BA6430"
+],
+"pLink": [
+24,
+8,
+"Link_140BA6430* pLink;",
+"0x0000000140BA6430"
+],
+"szName": [
+0,
+8,
+"char* szName;",
+"0x0000000140BA6430"
+],
+"tLink": [
+40,
+16,
+"Link_140BA6430 tLink;",
+"0x0000000140BA6430"
+]
+},
 "Source_140C342C0": {
 "nPendingSeconds": [
 260,
@@ -146809,6 +146875,20 @@
 "0x00000001414FA760"
 ]
 },
+"Time_140B98730": {
+"nMicroseconds": [
+8,
+4,
+"int nMicroseconds;",
+"0x0000000140B98730"
+],
+"nSeconds": [
+0,
+8,
+"long long nSeconds;",
+"0x0000000140B98730"
+]
+},
 "Time_1414E4680": {
 "nTicks": [
 0,
@@ -146973,6 +147053,74 @@
 4,
 "int nPeriodSeconds;",
 "0x00000001414FA760"
+]
+},
+"Timers_140B98730": {
+"bCounted7": [
+3261,
+1,
+"bool bCounted7;",
+"0x0000000140B98730"
+],
+"nElapsed10": [
+2992,
+8,
+"long long nElapsed10;",
+"0x0000000140B98730"
+],
+"nTotal3": [
+2952,
+8,
+"long long nTotal3;",
+"0x0000000140B98730"
+],
+"nTotal4": [
+2960,
+8,
+"long long nTotal4;",
+"0x0000000140B98730"
+],
+"nTotal5": [
+2968,
+8,
+"long long nTotal5;",
+"0x0000000140B98730"
+],
+"nTotal6": [
+2976,
+8,
+"long long nTotal6;",
+"0x0000000140B98730"
+],
+"nTotal7": [
+2984,
+8,
+"long long nTotal7;",
+"0x0000000140B98730"
+],
+"tMark1": [
+3032,
+16,
+"Time_140B98730 tMark1;",
+"0x0000000140B98730"
+],
+"tMark9": [
+3048,
+16,
+"Time_140B98730 tMark9;",
+"0x0000000140B98730"
+],
+"tStart": [
+3016,
+16,
+"Time_140B98730 tStart;",
+"0x0000000140B98730"
+],
+"tStart10": [
+3000,
+16,
+"Time_140B98730 tStart10;",
+"0x0000000140B98730"
 ]
 },
 "Timers_1413A9360": {
