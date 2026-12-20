@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:59:01",
+  "released": "2026-12-20 00:11:10",
+  "reason": "exp2 over a float array with a fifth-order polynomial (twin of 0x140ED3D40, which is cubic). Tables: 0x1416CE6E0 = clamp max (lane 1), clamp min (lane 0), exponent bias (lane 2, used as int); 0x1416CE6F0 = polynomial multipliers a0..a2, 0x1416CE700 = offsets b0..b2; -1.0 for the floor correction is the global 0x141825AF0 here, not a literal. Fraction f = x - floor, f2 = f*f, result = (((a2*f+b2)*f2 + (a1*f+b1))*f2 + (a0*f+b0)) * float bits of ((int)floor + bias) << 23. best.cpp uses the 0x140ED3D40 loop shape (tables into locals per 16-wide iteration, 4-wide and scalar read memory). 1267 against 1238: the 4-wide and scalar loops already read like the original apart from shuffle ordering; the 16-wide loop is the same scheduling problem as the twins.",
+  "compiles": 1,
+  "distance": 1029,
+  "last_problem": "sub_0000000140ED3860: ours is 1267 bytes, the original is 1238",
+  "best": true
+ }
+]
