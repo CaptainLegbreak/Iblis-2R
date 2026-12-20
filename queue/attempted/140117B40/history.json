@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:10:20",
+  "released": "2026-12-19 18:13:15",
+  "reason": "Actual fullRemainingFrames boundary improves219 to189/native189; only1 JE displacement at+69 skips equivalent nullData setter path differently. Combined/Data getter inert; no branch/check forcing.",
+  "compiles": 4,
+  "distance": 1,
+  "last_problem": "sub_0000000140117B40: 1 byte(s) differ, first at +0x69: ours 21 f3 0f 10 47 14 f3 0f / original 39 f3 0f 10 47 14 f3 0f",
+  "best": true
+ }
+]
