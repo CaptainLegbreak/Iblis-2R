@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 00:46:45",
+  "released": "2026-12-20 00:55:13",
+  "reason": "1 byte: flag register ecx vs eax after unlock",
+  "compiles": 10,
+  "distance": 17,
+  "last_problem": "WorkerRef_140B6CEF0::Stop: ours is 172 bytes, the original is 171",
+  "best": true
+ }
+]
