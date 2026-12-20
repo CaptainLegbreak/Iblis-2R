@@ -3107,6 +3107,7 @@ struct Entry_14059C580;
 struct Entry_14059C760;
 struct Entry_14059F970;
 struct Entry_1405A09B0;
+struct Entry_1405A2830;
 struct Entry_1405B70D0;
 struct Entry_1405B71B0;
 struct Entry_1405D0CC0;
@@ -6968,6 +6969,7 @@ struct Ostream_14139CE30;
 struct Out1409EB520;
 struct Out140BBE040;
 struct Outer_14057DA40;
+struct Outer_1405A2830;
 struct Outline_00000001409F3560;
 struct Outline_00000001409F3970;
 struct Outline_1409F3440;
@@ -8975,6 +8977,7 @@ struct SmallArray4_14085FB50;
 struct SmallArray_00000001407ECC80;
 struct SmallArray_00000001407F08C0;
 struct SmallArray_00000001409B2E50;
+struct SmallArray_1405A2830;
 struct SmallObjectHolder;
 struct SmallString_1413F56A0;
 struct SmallVector_1402670A0;
@@ -33962,6 +33965,12 @@ struct Entry_1405A09B0
     void* pData;                                     // +0x00  0x00000001405A09B0
     char _unk0x08[0x8];
     long long nHandle;                               // +0x10  0x00000001405A09B0
+};
+
+struct Entry_1405A2830
+{
+    void* aObject[0x24];                             // +0x00  0x00000001405A2830
+    bool bFlag;                                      // +0x120  0x00000001405A2830
 };
 
 struct Entry_1405B70D0
@@ -60200,6 +60209,20 @@ struct Outer_14057DA40
     int n58;                                         // +0x58  0x000000014057DA40
     char _unk0x5C[0x4];
     unsigned long long q60;                          // +0x60  0x000000014057DA40
+};
+
+struct SmallArray_1405A2830
+{
+    char _unk0x00[0x40];                           // size only, from 0x00000001405A2830
+};
+
+struct Outer_1405A2830
+{
+    void* pFirst;                                    // +0x00  0x00000001405A2830
+    void* pLast;                                     // +0x08  0x00000001405A2830
+    void* pCapacity;                                 // +0x10  0x00000001405A2830
+    Entry_1405A2830 aEntries[3];                     // +0x18  0x00000001405A2830
+    SmallArray_1405A2830 tArray;                     // +0x390  0x00000001405A2830
 };
 
 struct Outline_00000001409F3560
