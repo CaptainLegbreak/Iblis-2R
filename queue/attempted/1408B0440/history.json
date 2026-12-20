@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 13:16:49",
+  "released": "2026-12-20 13:17:27",
+  "reason": "twin of 0x1408B0570: register allocation only (second member r10 / iterator rdi in original), same length",
+  "compiles": 1,
+  "distance": 45,
+  "last_problem": "Owner_1408B0440::GetPair: 45 byte(s) differ, first at +0x6f: ours 1e 49 8b 4e 08 44 8b c0 / original 16 49 8b 4e 08 44 8b c0",
+  "best": true
+ }
+]
