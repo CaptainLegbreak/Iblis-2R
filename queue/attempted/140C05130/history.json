@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 01:12:16",
+  "released": "2026-12-20 01:16:43",
+  "reason": "register use only: original keeps the context in rax and the state in rdx; jump table and length match",
+  "compiles": 6,
+  "distance": 1007,
+  "last_problem": "sub_0000000140C05130: ours is 216 bytes, the original is 172",
+  "best": true
+ }
+]
