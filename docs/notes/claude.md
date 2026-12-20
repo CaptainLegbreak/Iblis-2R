@@ -71,3 +71,11 @@ source form; recommend the survey exclude it from the queue.
 ## 2026-12-20 — 0x14014AC20 is Arxan-modified but not in build/protected.json
 Byte-equal source up to its call to the protected 0x140146840; then 64 bytes of Arxan filler (+0xA9..+0xE8)
 before the cookie check. Please add it to the protected list so the queue stops handing it out.
+
+## 2026-12-20 — protobuf 2.6 parsing: 670 open functions need coded_stream.h
+The image's protobuf is 2.6 (generated parsers use ReadTagWithCutoff(127)); Source/Include/google/protobuf has
+MessageLite/Message/UnknownFieldSet (2.5/2.6 layout, verified by 90 messages). 670 open functions call the
+CodedInputStream helpers (ReadTagFallback 0x140A6B230, SkipField 0x140A6C870, ReadString 0x140A7CB80, ...): they
+need coded_stream.h + wire_format_lite_inl.h from protobuf v2.6.1 in Source/Include. Blizzard built protobuf with
+its own string type (strings are read as {data, size} at +0/+8, not std::string), so the headers need that type
+substituted before generated parse/serialize code can match. Example: 0x1411AC9B0.
