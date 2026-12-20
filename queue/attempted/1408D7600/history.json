@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-20 00:09:58",
+  "released": "2026-12-20 00:17:27",
+  "reason": "one xmm register short; notes list forms tried",
+  "compiles": 25,
+  "distance": 183,
+  "last_problem": "sub_00000001408D7600: ours ends after 190 bytes, but the original continues (next byte 3b)",
+  "best": true
+ }
+]
