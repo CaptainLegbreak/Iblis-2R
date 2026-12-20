@@ -1,6 +1,3 @@
-
-## 2r-9zy1 (claude), 2026-12-20 14:17:42
-
 # 0x1411856C0
 
 Drafted by tools/pbsize.py (protoc 2.6.1 ByteSize, see the draft in candidate.cpp); the compare: Object_141185280::ByteSize: ours is 250 bytes, the original is 191 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAl
