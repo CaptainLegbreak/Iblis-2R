@@ -10,11 +10,15 @@
 #include "google/protobuf/wire_format_ltcg.h"
 
 bool sub_0000000140753F60(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140753F60
-class Helper_0000000140C60AA0 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x000000014118E1C0
-};
+class Helper_0000000140C60AA0;
+namespace google {
+namespace protobuf {
+namespace internal {
+template <>
+int WireFormatLite::MessageSizeNoVirtual<Helper_0000000140C60AA0>(const Helper_0000000140C60AA0& value);   // 0x000000014118E1C0
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 bool sub_000000014118DE90(::google::protobuf::io::CodedInputStream* input, Helper_0000000140C60AA0* value);   // 0x000000014118DE90
 bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
 
