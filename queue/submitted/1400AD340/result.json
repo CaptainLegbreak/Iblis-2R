@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400AD340",
+ "target": "sub_00000001400AD340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400AD340::~String_1400AD340, ??_GString_1400AD340@@QEAAPEAXI@Z, HashTable_1400AD340::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001400AD340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a312a965928c738083449873ea41ee1a5fe93396b85ddd0c7db3c81c4f8ce99a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:53:28",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 3,
+ "history": []
+}
