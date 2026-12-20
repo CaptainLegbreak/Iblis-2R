@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 01:02:39",
+  "released": "2026-12-20 01:06:57",
+  "reason": "35 bytes of register choice (entry in rdx, both reference fields loaded first); instruction order matches",
+  "compiles": 4,
+  "distance": 35,
+  "last_problem": "sub_0000000140945330: 35 byte(s) differ, first at +0x3d: ours c8 68 48 03 0f 48 89 59 / original d0 68 48 03 17 48 89 5a",
+  "best": true
+ }
+]
