@@ -9,5 +9,15 @@
   "distance": 9,
   "last_problem": "sub_0000000140D71CB0: 9 byte(s) differ, first at +0x5: ours 20 f6 41 10 01 48 8b fa / original 30 f6 41 10 01 48 8b fa",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 13:35:42",
+  "released": "2026-12-20 13:37:43",
+  "reason": "instruction-for-instruction equal except the frame: original sub rsp,0x30 with rsi/rbp saved inside its frame, ours sub rsp,0x20 with home-slot saves; homeslot.py needs equal frames. Likely blocks the whole 40-function serializer cluster; see NOTES",
+  "compiles": 7,
+  "distance": 9,
+  "last_problem": "sub_0000000140D71CB0: 9 byte(s) differ, first at +0x5: ours 20 f6 41 10 01 48 8b fa / original 30 f6 41 10 01 48 8b fa"
  }
 ]
