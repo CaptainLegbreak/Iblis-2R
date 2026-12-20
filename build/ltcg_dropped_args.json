@@ -571,6 +571,22 @@
    "sites": 4,
    "manual": true,
    "evidence": "none of its 4 call sites sets the first argument (rcx); lane 1 found it, the verifier checked every call site, user approved 2026-12-19"
+  },
+  "0x0000000140365260": {
+   "name": "PLAYERPETS_IteratePets",
+   "dropped": [
+    4
+   ],
+   "sites": 13,
+   "set_counts": [
+    13,
+    13,
+    13,
+    13,
+    1
+   ],
+   "manual": true,
+   "evidence": "12 of the 13 direct call sites leave the fifth (stack) argument [rsp+0x20] unset while keeping its slot in the frame; 93847's verified source passes a bool there. The one site that stores [rsp+0x20] (0x140453730) still matches as it is. Found matching 0x1404B85A0 (chat 2r-cx7a)."
   }
  }
 }
