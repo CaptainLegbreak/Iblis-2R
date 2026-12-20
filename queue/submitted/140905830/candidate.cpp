@@ -15,7 +15,8 @@ struct Shared_140905830
     virtual void Destroy(int nFlags);
     long nRefCount;   // 0x08
 };
-void sub_0000000140F04F70(Shared_140905830* pShared, int nValue);   // 0x0000000140F04F70
+struct Object_140953100;
+void sub_0000000140F04F70(Object_140953100* pObject, int nFlags);   // 0x0000000140F04F70
 
 inline void Free_140905830(void* pMemory)
 {
@@ -47,7 +48,7 @@ void sub_0000000140905830(Owner_140905830* pOwner)
     {
         Ptr_140905830 tShared(pOwner->pInner->tShared);
         if (tShared.p)
-            sub_0000000140F04F70(tShared.p, 0);
+            sub_0000000140F04F70(reinterpret_cast<Object_140953100*>(tShared.p), 0);
     }
     pOwner->nValue = 0;
 }
