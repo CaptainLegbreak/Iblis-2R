@@ -50,32 +50,39 @@ struct MetaAny_140548580
 };
 
 // meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_1408AA160
+struct MetaHandle_14088D250
 {
     MetaAny_140548580 tAny;
 };
 
-struct Any_1408BBDC0;
-const void* sub_00000001408BBDC0(const Any_1408BBDC0* pAny);   // 0x00000001408BBDC0
+struct Any_1408B8D90;
+const void* sub_00000001408B8D90(const Any_1408B8D90* pAny);   // 0x00000001408B8D90
 struct MetaAny_1405A44B0;
 bool sub_00000001405A44B0(MetaAny_1405A44B0* pAny);   // 0x00000001405A44B0
 struct Any_1405BCEB0;
 const void* sub_00000001405BCEB0(const Any_1405BCEB0* pAny);   // 0x00000001405BCEB0
 
-// The class as this setter sees it: the member at 0x8.
-struct Class_1408AA160
+// A 12-byte value copied whole.
+struct Value12
 {
-    char aUnknown00[0x8];
-    double tMember;
+    float x, y, z;
 };
 
-// 0x00000001408AA160
-bool sub_00000001408AA160(MetaHandle_1408AA160 tInstance, MetaAny_140548580 tValue)
+// The class as this setter sees it: the member at 0xc.
+struct Class_14088D250
 {
-    Class_1408AA160* pClass = (Class_1408AA160*)sub_00000001408BBDC0(reinterpret_cast<const Any_1408BBDC0*>(&tInstance.tAny));
+    char aUnknown00[0xc];
+    Value12 tMember;
+};
+
+// 0x000000014088D250
+bool sub_000000014088D250(MetaHandle_14088D250 tInstance, MetaAny_140548580 tValue)
+{
+    Class_14088D250* pClass = (Class_14088D250*)sub_00000001408B8D90(reinterpret_cast<const Any_1408B8D90*>(&tInstance.tAny));
     if (pClass && sub_00000001405A44B0(reinterpret_cast<MetaAny_1405A44B0*>(&tValue)))
     {
-        pClass->tMember = *static_cast<const double*>(sub_00000001405BCEB0(reinterpret_cast<const Any_1405BCEB0*>(&tValue)));
+        const Value12 tCast = *static_cast<const Value12*>(sub_00000001405BCEB0(reinterpret_cast<const Any_1405BCEB0*>(&tValue)));
+        pClass->tMember = tCast;
         return true;
     }
     return false;

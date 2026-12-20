@@ -50,32 +50,39 @@ struct MetaAny_140548580
 };
 
 // meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_1408F27E0
+struct MetaHandle_1408AA160
 {
     MetaAny_140548580 tAny;
 };
 
-struct Any_1408F5690;
-const void* sub_00000001408F5690(const Any_1408F5690* pAny);   // 0x00000001408F5690
-struct MetaAny_1406F82D0;
-bool sub_00000001406F82D0(MetaAny_1406F82D0* pAny);   // 0x00000001406F82D0
-struct Any_1406F65A0;
-const void* sub_00000001406F65A0(const Any_1406F65A0* pAny);   // 0x00000001406F65A0
+struct Any_1408BBDC0;
+const void* sub_00000001408BBDC0(const Any_1408BBDC0* pAny);   // 0x00000001408BBDC0
+struct MetaAny_1405A44B0;
+bool sub_00000001405A44B0(MetaAny_1405A44B0* pAny);   // 0x00000001405A44B0
+struct Any_1405BCEB0;
+const void* sub_00000001405BCEB0(const Any_1405BCEB0* pAny);   // 0x00000001405BCEB0
 
-// The class as this setter sees it: the member at 0x4.
-struct Class_1408F27E0
+// A 12-byte value copied whole.
+struct Value12
 {
-    char aUnknown00[0x4];
-    float tMember;
+    float x, y, z;
 };
 
-// 0x00000001408F27E0
-bool sub_00000001408F27E0(MetaHandle_1408F27E0 tInstance, MetaAny_140548580 tValue)
+// The class as this setter sees it: the member at 0x10.
+struct Class_1408AA160
 {
-    Class_1408F27E0* pClass = (Class_1408F27E0*)sub_00000001408F5690(reinterpret_cast<const Any_1408F5690*>(&tInstance.tAny));
-    if (pClass && sub_00000001406F82D0(reinterpret_cast<MetaAny_1406F82D0*>(&tValue)))
+    char aUnknown00[0x10];
+    Value12 tMember;
+};
+
+// 0x00000001408AA160
+bool sub_00000001408AA160(MetaHandle_1408AA160 tInstance, MetaAny_140548580 tValue)
+{
+    Class_1408AA160* pClass = (Class_1408AA160*)sub_00000001408BBDC0(reinterpret_cast<const Any_1408BBDC0*>(&tInstance.tAny));
+    if (pClass && sub_00000001405A44B0(reinterpret_cast<MetaAny_1405A44B0*>(&tValue)))
     {
-        pClass->tMember = *static_cast<const float*>(sub_00000001406F65A0(reinterpret_cast<const Any_1406F65A0*>(&tValue)));
+        const Value12 tCast = *static_cast<const Value12*>(sub_00000001405BCEB0(reinterpret_cast<const Any_1405BCEB0*>(&tValue)));
+        pClass->tMember = tCast;
         return true;
     }
     return false;
