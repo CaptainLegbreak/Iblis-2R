@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lqct",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-20 01:42:15",
+  "released": "2026-12-20 01:45:02",
+  "reason": "only xor edx: needs dropped-args entry 0x1407E38B0 arg 1 (2 sites, none set rdx)",
+  "compiles": 2,
+  "distance": 1004,
+  "last_problem": "Object_1407E31D0::~Object_1407E31D0: ours is 203 bytes, the original is 199",
+  "best": true
+ }
+]
