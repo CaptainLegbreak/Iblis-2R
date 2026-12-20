@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001401F9F40",
  "target": "SKILLSEMON_CreateMissileFan",
  "problems": [],
@@ -18,5 +18,7 @@
  "contributor": "esk",
  "chat": "2r-lanes0709-esk",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 03:10:45"
 }

@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140A48CC0",
  "target": "Guard_140A48CC0::~Guard_140A48CC0",
  "problems": [
@@ -20,5 +20,7 @@
  "contributor": "claude-cloud",
  "chat": "2r-q7hd",
  "attempts": 6,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 03:10:45"
 }

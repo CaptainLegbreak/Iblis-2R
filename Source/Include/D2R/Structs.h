@@ -1965,6 +1965,7 @@ struct Context_140A32D90;
 struct Context_140A33870;
 struct Context_140A345D0;
 struct Context_140A43120;
+struct Context_140A48CC0;
 struct Context_140A4BD60;
 struct Context_140A4BDA0;
 struct Context_140A4C650;
@@ -4166,6 +4167,7 @@ struct Info_140A0CA50;
 struct Info_140A2EFA0;
 struct Info_140A32290;
 struct Info_140A34400;
+struct Info_140A48CC0;
 struct Info_140A5F5C0;
 struct Info_140EF7E50;
 struct Info_140FCA700;
@@ -4374,6 +4376,7 @@ struct Item_140A2FE30;
 struct Item_140A31570;
 struct Item_140A37BD0;
 struct Item_140A429C0;
+struct Item_140A48CC0;
 struct Item_140A7A9B0;
 struct Item_140B18640;
 struct Item_140B34810;
@@ -4513,6 +4516,7 @@ struct Key_141372A10;
 struct Key_141372A80;
 struct Keys_0000000140B67310;
 struct KindInfo;
+struct Kind_140A48CC0;
 struct Label;
 struct Label_14013B620;
 struct Lambda_140C44110;
@@ -6111,6 +6115,7 @@ struct Node_141436A60;
 struct Node_1414CF830;
 struct Node_1414DFAF0;
 struct Node_1414DFB80;
+struct Node_1414EDDA0;
 struct Node_14150D470;
 struct Node_141536E90;
 struct Node_141537930;
@@ -10952,6 +10957,7 @@ struct TypeQuery_1408C6E80;
 struct TypeQuery_1408C8B50;
 struct TypeQuery_14090AC90;
 struct Type_1409D7150;
+struct Type_140A48CC0;
 struct Type_140D37D60;
 struct UHashElement;
 struct UHashTok;
@@ -13543,6 +13549,7 @@ typedef void (*Callback_0000000141122890)(void* pContext, void* pFifth, void* pF
 typedef void (*Callback_14059C370)(void* pContext, void* pArg, unsigned int nEntity);
 typedef void* (*Callback_1406CE750)(void* p1, int n2, void* p3, void* p4, void* p5, void* p6);
 typedef void (*Callback_1408017A0)(void* pContext, void* pArg, int nArg);
+typedef void (*Callback_140A48CC0)(void* pKey, Context_140A48CC0* pContext, Info_140A48CC0* pInfo, void** ppUser);
 typedef void (*Callback_140B40DC0)(void* pContext, Object_140B40DC0* pObject, void* pArg1, void* pArg2, bool bFlag, void* pArg3, int nArg4);
 typedef bool (*Callback_140B46850)(void* pContext, void* pUser, void* pArg, void* pData, int nSize, bool (*pfnA)(sub_0000000140B46900_Owner*, void*, int),
     void (*pfnB)(), void* pRequest);
@@ -27082,6 +27089,14 @@ struct Context_140A345D0
     unsigned int nRootDataSize;                      // +0x168  0x0000000140A345D0
 };
 
+struct Context_140A48CC0
+{
+    char _unk0x00[0x10];
+    IAllocator_415AEB00* pAllocator;                 // +0x10  0x0000000140A48CC0
+    char _unk0x18[0x2A8];
+    Callback_140A48CC0 pfnOnRelease;                 // +0x2C0  0x0000000140A48CC0
+};
+
 struct Context_140A4BD60
 {
     char _unk0x00[0x90];
@@ -40389,6 +40404,25 @@ struct Info_140A34400
     unsigned char nMode;                             // +0x0D  0x0000000140A34400
 };
 
+struct Kind_140A48CC0
+{
+    char _unk0x00[0x1];                           // size only, from 0x0000000140A48CC0
+};
+
+struct Type_140A48CC0
+{
+    char _unk0x00[0x1];                           // size only, from 0x0000000140A48CC0
+};
+
+struct Info_140A48CC0
+{
+    Type_140A48CC0 nType;                            // +0x00  0x0000000140A48CC0
+    Kind_140A48CC0 nKind;                            // +0x01  0x0000000140A48CC0
+    char _unk0x02[0x2];
+    int nValue;                                      // +0x04  0x0000000140A48CC0
+    unsigned long long nData;                        // +0x08  0x0000000140A48CC0
+};
+
 struct Info_140A5F5C0
 {
     char _unk0x00[0xB0];
@@ -41527,6 +41561,19 @@ struct Item_140A429C0
 {
     char _unk0x00[0x4];
     unsigned char nKind;                             // +0x04  0x0000000140A429C0
+};
+
+struct Item_140A48CC0
+{
+    char _unk0x00[0x8];
+    void* pUser;                                     // +0x08  0x0000000140A48CC0
+    void* pKey;                                      // +0x10  0x0000000140A48CC0
+    char* pText;                                     // +0x18  0x0000000140A48CC0
+    char _unk0x20[0x8];
+    long long nTextCapacity;                         // +0x28  0x0000000140A48CC0
+    char _unk0x30[0x4];
+    int nValue;                                      // +0x34  0x0000000140A48CC0
+    unsigned long long nData;                        // +0x38  0x0000000140A48CC0
 };
 
 struct Item_140A7A9B0
@@ -54001,6 +54048,34 @@ struct Node_1414DFB80
     String_1414DFB80 tKey;                           // +0x20  0x00000001414DFB80
     char _unk0x38[0x38];
     Tree tChildren;                                  // +0x70  0x00000001414DFB80
+};
+
+struct Tree_14057F7B0
+{
+    TreeNode* pRoot;                                 // +0x00  0x000000014057F7B0
+    void* pFirst;                                    // +0x08  0x000000014057F7B0
+    void* pLast;                                     // +0x10  0x000000014057F7B0
+    unsigned char nColor;                            // +0x18  0x00000001414EDB70
+    char _unk0x19[0x7];
+    unsigned long long nSize;                        // +0x20  0x000000014057F7B0
+};
+
+struct Record_1414EDE50
+{
+    String_140035890 tName;                          // +0x00  0x00000001414EDE50
+    U64 a28[5];                                      // +0x28  0x00000001414EDE50
+    Tree_14057F7B0 tTree;                            // +0x50  0x00000001414EDE50
+    U64 a78[7];                                      // +0x78  0x00000001414EDE50
+};
+
+struct Node_1414EDDA0
+{
+    Node_1414EDDA0* pParent;                         // +0x00  0x00000001414EDDA0
+    Node_1414EDDA0* pLeft;                           // +0x08  0x00000001414EDDA0
+    Node_1414EDDA0* pRight;                          // +0x10  0x00000001414EDDA0
+    unsigned char nColor;                            // +0x18  0x00000001414EDDA0
+    char _unk0x19[0x7];
+    Record_1414EDE50 tValue;                         // +0x20  0x00000001414EDDA0
 };
 
 struct Pair_14150D470
@@ -71630,24 +71705,6 @@ struct Record_141409BB0
     char _unk0x14[0x24];
     unsigned long long nFirst;                       // +0x38  0x0000000141409BB0
     unsigned long long nSecond;                      // +0x40  0x0000000141409BB0
-};
-
-struct Tree_14057F7B0
-{
-    TreeNode* pRoot;                                 // +0x00  0x000000014057F7B0
-    void* pFirst;                                    // +0x08  0x000000014057F7B0
-    void* pLast;                                     // +0x10  0x000000014057F7B0
-    unsigned char nColor;                            // +0x18  0x00000001414EDB70
-    char _unk0x19[0x7];
-    unsigned long long nSize;                        // +0x20  0x000000014057F7B0
-};
-
-struct Record_1414EDE50
-{
-    String_140035890 tName;                          // +0x00  0x00000001414EDE50
-    U64 a28[5];                                      // +0x28  0x00000001414EDE50
-    Tree_14057F7B0 tTree;                            // +0x50  0x00000001414EDE50
-    U64 a78[7];                                      // +0x78  0x00000001414EDE50
 };
 
 struct Recorder_140A4BBD0
