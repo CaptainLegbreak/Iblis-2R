@@ -25,6 +25,7 @@ struct Value_140FA8220
 };
 
 void sub_0000000140FA82B0(Value_140FA8220* pThis, const Value_140FA8220* pOther);   // 0x0000000140FA82B0
+// iblis: differs the base copy assignment: rdx still holds the other object at this call, so it takes both
 
 // Copy assignment: copies the base part, then shares the other's object and copies the value at +8.
 // 0x0000000140FA8220
