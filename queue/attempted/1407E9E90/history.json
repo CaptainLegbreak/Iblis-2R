@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lqct",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-20 01:42:15",
+  "released": "2026-12-20 01:47:40",
+  "reason": "only xor edx: needs dropped-args entry 0x1407EA830 arg 1 (3 sites, none set rdx)",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Object_1407E9E90::~Object_1407E9E90+0x23: sub_00000001407EA830 is marked 0x1407ea830 but the original uses 0xcbc69eb7"
+ }
+]
