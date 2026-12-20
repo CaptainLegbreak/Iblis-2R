@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 00:18:47",
+  "released": "2026-12-20 00:28:52",
+  "reason": "stack temp zeroing merges into one xmm store with int fields; float fields match but serializer shows fixed32",
+  "compiles": 80,
+  "distance": 0,
+  "last_problem": "Owner_141106420::ResetMessage: ours is 171 bytes, the original is 168",
+  "best": true
+ }
+]
