@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 22:59:55",
+  "released": "2026-12-19 23:01:58",
+  "reason": "Full primary preset filter/copy3slots,3source bodies749raw742normalized/native747: operational copy/MapAI exact; native shares R13=-1 sentinel/exit and RDXtablebase, oursR13tablebase+separateconstants; actual signed-short return-boundary variants inert. Literal preserved.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001402E9000: ours is 749 bytes, the original is 747",
+  "best": true
+ }
+]
