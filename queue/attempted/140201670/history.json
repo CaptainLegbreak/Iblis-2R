@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:21:01",
+  "released": "2026-12-19 17:24:10",
+  "reason": "Complete primary+modern ordinary local FrameEvent,3 bodies803/811/802;811 has26byte sharedzero/countNV swaps and SkillId sourceoperand roles, no exact",
+  "compiles": 3,
+  "distance": 1005,
+  "last_problem": "SKILLDESC_CltDoRepeatMissile: ours is 816 bytes, the original is 811",
+  "best": true
+ }
+]
