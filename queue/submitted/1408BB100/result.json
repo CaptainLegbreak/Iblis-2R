@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408BB100",
+ "target": "sub_00000001408BB100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1408BB100::TypeInfo_1408BB100, TypeInfo_1408BB100::TypeInfo_1408BB100, TypeInfo_1408BB100::operator==, GetTypeIndex_1408BB100, GetTypeInfo_1408BB100, Any_1408BB100::Type, Any_1408BB100::Data, FindBase_1408BB100"
+ ],
+ "functions_verified": [
+  "0x00000001408BB100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x60",
+  "moved the static guard's initialiser inline at +0x78 (57 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f8a6e8409fac9e44cda3fb11b16989308a5525907a5c06d1b35f14f1ffdb5e16",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 12:44:45",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:33:26",
+   "released": "2026-12-19 21:39:26",
+   "reason": "298 of 300 bytes; register choice and movups vs movdqu on the zeroed name differ, notes have the details",
+   "compiles": 16,
+   "distance": 1002,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x5e; moved the static guard's initialiser inline at +0x76 (57 bytes)): sub_00000001408BB100: ours is 298 bytes, the original is 300",
+   "best": true
+  }
+ ]
+}
