@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F718A0",
+ "target": "sub_0000000140F718A0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F718A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "11fd7db6b8ade608ab9fe7921fe9dd16e5ac7e544845095a4b541f7d4dea2610",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:37:48",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l1m2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 19:48:45",
+   "released": "2026-12-13 19:51:18",
+   "reason": "only the rbx save slot differs at +0x4 (orig [rsp+0x10], ours [rsp+8]); body equal with volatile vtable store + volatile member read; tried real dtor, return this, extra param, inline release helper by value/ref",
+   "compiles": 9,
+   "distance": 2,
+   "last_problem": "sub_0000000140F718A0: 2 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 48 8d / original 10 57 48 83 ec 20 48 8d",
+   "best": true
+  }
+ ]
+}
