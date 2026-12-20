@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-20 02:13:17
+
+Complete RoomTile195 fullsource plus modern packed U64 and actual FIVE-input fixed40 TileLibraryGetTiles ABI. No previous attempts; own grant inspected before candidate edits. Both actual retail assertions retained, real Project[32] and Tile*[40] bounds. First signedindex port424raw/410norm versus422; actual current zero-extended unsigned index gives407raw/393norm and exact indexed selection loop. Actual primary high-first Seed publication versus low-first variant inert407. Native still retains total-nonzero control test after Limited zero arm and uses home saves/longer shared epilogue rather than pushes; ours folds zero-total path and lays positive RNG after epilogue. Full unsigned source remains faithful to zero-extension. No extra assumptions, barriers, qualifiers, fake arguments, hidden helper claims or checker changes. CA19F0 remains ordinary opaque five-input fixed40 lookup; no private callee reconstruction.
