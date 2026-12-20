@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140286C40",
+ "target": "sub_0000000140286C40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetSlot"
+ ],
+ "functions_verified": [
+  "0x0000000140286C40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "10faf17bb3701236596c066c772d0d1a1b290508fbc80d7b16d25904ef36d764",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 12:43:10",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fc50",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\140286C40\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'cstring': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-rv01",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 10:19:23",
+   "released": "2026-12-19 10:19:30",
+   "reason": "cloud recover: best.cpp recompile gave INCONSISTENT",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}
