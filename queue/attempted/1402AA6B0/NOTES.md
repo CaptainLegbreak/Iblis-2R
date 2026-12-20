@@ -1,0 +1,7 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-19 22:26:16
+
+# Source identity / bounded AddTile attempt
+FullprimaryCollisn186 and TileLibraryEntry.h10 actualcollision25-byte field at28; modernfourinputs grid,tile,x,y positively established independently byowned2AABA0. Sourceleaf target complete611B has no directcalls/asserts, actualgrid/maskguards kept. Old externalTileLib160 diagnostic absentmoderninlineaccessor; no protectedchecks modified. Currentalllocaltilemaskalgorithm, no unknown dependencybodywork.
+Three substantive source bodies: literalint loops with wholeobjectbyteview503/native611; true25Bcollisionfield plus defined integerrow-offsetcursor509/native611; signed64innerinduction231 (no autovectorization), rejected/restored tested509body. Finalcode retains original32-bit endpoints/index, actual25Bfield and forms eachrowpointeronlywhenconsumed, integeroffsetdecrementavoidsfinalbefore-arraypointer. No nonempty/non-null extraassumptions introduced; tilevalidity is same originalAPI requirement.
+Native autovectorization has4byte->32bit->16bit groups,16-wide iteration andsourcevectoraliaschecks; int-source ports instead32-wide byte->16bit groups, broadregister/save/allocationdifferences. No handSIMD/intrinsics/qualifiers/barriers/flags/padding/aliases toforcevectorpacking. No EQUAL orclobber/privateparityclaim. Currentfaithful509 source preserved; rawdistance-best mayselect503. Need independent actualmodernflag-value/loop type source evidence beforefreshownerretry, no repeatedgrammar.
