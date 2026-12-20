@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408BB5A0",
+ "target": "sub_00000001408BB5A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1408BB5A0::TypeInfo_1408BB5A0, TypeInfo_1408BB5A0::TypeInfo_1408BB5A0, TypeInfo_1408BB5A0::operator==, GetTypeInfo_1408BB5A0, Any_1408BB5A0::Type, Any_1408BB5A0::Data, FindBase_1408BB5A0"
+ ],
+ "functions_verified": [
+  "0x00000001408BB5A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a873814bc8c7898d37ea99f124fb1d0459386ce11b78120d6cff4588fb19f38d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:04:11",
+ "contributor": "claude-cloud",
+ "chat": "2r-lqct",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:42:30",
+   "released": "2026-12-19 21:45:05",
+   "reason": "217 of 219 bytes, same 2-byte gap as 1408BB100: register choice and movups vs movdqu; notes have the details",
+   "compiles": 8,
+   "distance": 1002,
+   "last_problem": "sub_00000001408BB5A0: ours is 217 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
