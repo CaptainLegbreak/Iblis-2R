@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014071FC60",
+ "target": "sub_000000014071FC60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadVarint32, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::ReadVarint32Fallback, google::protobuf::io::CodedInputStream::ReadVarint32Slow, google::protobuf::io::CodedInputStream::BufferSize"
+ ],
+ "functions_verified": [
+  "0x000000014071FC60",
+  "0x0000000140A6AFF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bbea1b8a664dc0502b8aa7b8b018639006cfe7cd77a4df4ddf9a6e98f568fc03",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 10:45:12",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-f14m",
+   "contributor": "claude",
+   "claimed": "2026-12-16 14:16:05",
+   "released": "2026-12-16 14:22:16",
+   "reason": "LTCG IPRA keeps pInput in volatile r11 across external call 0x140a6aff0; standalone /c requires extra callee-saved reg",
+   "compiles": 3,
+   "distance": 1005,
+   "last_problem": "sub_000000014071FC60: ours is 153 bytes, the original is 148",
+   "best": true
+  }
+ ]
+}
