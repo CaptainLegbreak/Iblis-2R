@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402C7730",
+ "target": "Vector_1402C7730::AddZeroed",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_1402C7730::Reserve"
+ ],
+ "functions_verified": [
+  "0x00000001402C7730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5898238dcf92d2b2a666a26bf003b9771599f69b09d299d10af7215ecc16003f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 13:32:35",
+ "contributor": "claude",
+ "chat": "2r-cz7q",
+ "attempts": 1,
+ "history": []
+}
