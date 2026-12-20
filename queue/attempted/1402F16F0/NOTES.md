@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-20 00:12:59
+
+FirstcompleteprimaryMaze1266 Sewer preset body669/native640; fulloneLevel* actualparentproof,5ordinaryknownAPIroles bound to targetdirectcalls. SouthFreeLocation2F1320,West2F1480,Place2F00D0,Chamber2EFC30,ScanReplace2F15E0 allopaque. BothactualRNGupdates/4cases/eightAdjacent-or-Fixed expansions/nullguards retained. Full20primaryPlacement entries at14172F550 defined (all5groups4), no dataequalclaim. OwnCOFF confirms no LOCALCALL helper outline. Main broadframe difference nativepushR14/RBP butsourceRBP home/R8 counter, count homeRsp40vs30 and sourcekeepsdirectionRBP ratherthannativeR14; allseed arithmeticexact. No independentnewsourceboundary beyondfaithfulbody, rotatingafterONEvalidprobe, notguessingRAgrammar. Noquals/barriers/fakeclobbers/slotsomitted. Worksource/notes preserved.

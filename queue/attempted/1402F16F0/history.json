@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-20 00:11:39",
+  "released": "2026-12-20 00:12:59",
+  "reason": "FullprimarySewer first669/native640 broaddirection/counter GPR/homephase; full20sourceentries andallknown5opaqueAPIs retained. No LOCALCALL outlines; onevalidsourceprobe thenrotate, noRAgrammar.",
+  "compiles": 1,
+  "distance": 1029,
+  "last_problem": "sub_00000001402F16F0: ours is 669 bytes, the original is 640",
+  "best": true
+ }
+]
