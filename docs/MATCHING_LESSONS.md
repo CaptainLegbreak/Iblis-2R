@@ -18,6 +18,14 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   with form b and the value split across the byte members. The other five (0x1411E6910, 0x1411F3050, 0x141268920,
   0x141274100, 0x1412BADD0) are open: in every form we tried, MSVC hoists the immediate store above the vtable store,
   where the original keeps it last.
+- **Dropped stack arguments** (0x1404B85A0, 0x1404B1E70): a frame 0x10 larger than ours with locals shifted up one
+  slot, and no store to `[rsp+0x20]`, means a callee's fifth argument was dropped by LTCG. PLAYERPETS_IteratePets
+  (0x140365260) takes 93847's fifth `bool` (12 of 13 sites never store it); declare and pass it, and match.py removes
+  the store (manual entry in build/ltcg_dropped_args.json). Check a callee's sites for `[rsp+0x20]` stores before
+  adding another entry.
+- **Assert message strip vs branch size** (0x14038EB80, tool limit): when our two extra `lea rdx, ""` push a branch
+  target past 127 bytes, our jump is near where the original's is short; stripping the leas does not re-encode it,
+  so a later alignment nop differs. Source correct; needs a match.py fix.
 - **The engine string returned through a ternary** (`return p ? String(p->GetName()) : String();`, 0x1407C22A0):
   use the tree's `String_00000001407C3580` with `Assign` marked at 0x1407C3660 and inline constructors, move
   (memcpy then reset to empty) and destructor. The destructor must also reset nSize/nCapacity/aBuffer[0] after the
