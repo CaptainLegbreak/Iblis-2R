@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140121B40",
+ "target": "MISSILE_CltDoRandomSubMissile3",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, Owner, GetRecord, Skill, Level, PathX, X, GetOwner, UnitType, FramesLeft, Remaining, Common, Stamp, ResetLight, DefaultBody, Hit, InitLowSeed, RandomSeed, LimitedSeed"
+ ],
+ "functions_verified": [
+  "0x0000000140121B40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ffd5a4f2c86fd758d4e6d996976405f4bceaaa8b67a5da1055f0a7810d980788",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 19:22:35",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
