@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 20:47:47",
+  "released": "2026-12-19 20:49:43",
+  "reason": "Faithful1050/native1054; all operations except two commutative SIB bytes and Limited RNG high-load/minus-one schedule. Full range5C/context68 corrected; actual branch-local RNG+town switch solved broad phase. Invalid initialrange44 rejected in NOTES.",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_0000000140116F20: ours is 1057 bytes, the original is 1054",
+  "best": true
+ }
+]
