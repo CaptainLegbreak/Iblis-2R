@@ -85,3 +85,12 @@ substituted before generated parse/serialize code can match. Example: 0x1411AC9B
   The pointer/POD-array Reserve family on allocator g_141F25B80 (0x1409B69A0, 0x1409B6AA0) is one step from matching:
   the flat early-return form reproduces the shrink-wrapped prologue, but the original places the early
   `return true` block last (likely profile order) — notes in both attempts.
+
+- 2026-12-20 (chat 2r-c104): 0x1411AC9B0 (551 B, protobuf ReadMessageNoVirtual with the message's
+  MergePartialFromCodedStream inlined: string field 1 + sub-message field 2) matched on the first compile by taking
+  0x140717040's unit as a template (its CodedInputStream helpers, ReadTagWithCutoff, ExpectAtEnd) and adding
+  ExpectTag. The same template should cover many of the other ReadMessageNoVirtual-with-inlined-body functions.
+- 2026-12-20 (chat 2r-c104): three "move an array into an already set-up array" functions (0x14143BAB0,
+  0x14008ACC0, 0x1406D59D0; 63-bit capacity + not-owned bit) all stop on the same register permutation; their
+  NOTES record the forms that got closest (inline Assign(this, first, last) helper, whole-word capacity store, the
+  allocator global cast so MSVC does not devirtualise). Worth one chat taking all three together.
