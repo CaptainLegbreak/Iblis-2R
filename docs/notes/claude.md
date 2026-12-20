@@ -94,3 +94,17 @@ substituted before generated parse/serialize code can match. Example: 0x1411AC9B
   0x14008ACC0, 0x1406D59D0; 63-bit capacity + not-owned bit) all stop on the same register permutation; their
   NOTES record the forms that got closest (inline Assign(this, first, last) helper, whole-word capacity store, the
   allocator global cast so MSVC does not devirtualise). Worth one chat taking all three together.
+
+- 2026-12-20 (chat 2r-9zy1): protobuf parsers now come from protobuf's own headers. Source/Include/google/protobuf
+  has v2.6.1's coded_stream.h, wire_format_lite(_inl).h, repeated_field.h, generated_message_util.h and stubs, with
+  `string` as Blizzard's String_140035890 (D2R/BlzString.h), NDEBUG (protobuf was built for release), and markers
+  on the out-of-line library functions. Two of Blizzard's changes are in the headers: a string field that is not
+  UTF-8 fails the parse (WireFormat::VerifyUTF8StringNamedField returns IsStructurallyValidUTF8), and a new string
+  comes from the game's allocator with the null test first. `python tools/pbgen.py <VA>` drafts a message's
+  MergePartialFromCodedStream as protoc 2.6.1 writes it from the fields the original reads (uint32, fixed32, uint64,
+  bool, enum, string, sub-message; two-byte tags; cutoff 127/16383); the class comes from its verified vdtor unit or,
+  failing that, from the vtable. About 50 parsers matched unchanged this way. Not handled yet: repeated fields
+  (RepeatedPtrField<T>::Add out of line, e.g. 0x140C31730, still open), int64/sint/double, packed fields, and
+  parsers whose message readers (ReadMessageNoVirtual) are not verified yet.
+  0x14081B1C0, 0x140741BA0 and 0x140742EB0 were released on early pbgen bugs (two-byte tags; an accessor typed
+  void*): the current pbgen draft of 0x14081B1C0 compares EQUAL, and the other two should too.
