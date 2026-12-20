@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 02:59:01",
+  "released": "2026-12-20 03:03:45",
+  "reason": "register allocation of the running target (rdx vs rcx); logic exact",
+  "compiles": 2,
+  "distance": 1004,
+  "last_problem": "sub_000000014129EFA0: ours is 232 bytes, the original is 236",
+  "best": true
+ }
+]
