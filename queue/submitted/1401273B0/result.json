@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401273B0",
+ "target": "MISSILE_CltHitSubMissileDir",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, Owner, GetRecord, Skill, Level, GetOwner, GetPath, Direction, SetDirection"
+ ],
+ "functions_verified": [
+  "0x00000001401273B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1bd",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1e3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x209",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "abe4d12b4020a41980d6f0b12d55315ae34cd4b6aae1a62787be5459658789c7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 18:07:45",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
