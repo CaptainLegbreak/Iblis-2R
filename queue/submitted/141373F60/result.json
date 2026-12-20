@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141373F60",
+ "target": "Owner_141373F60::SchedulePingKill",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, String_140035890::~String_140035890, MakeString, Callback_141373F60::Callback_141373F60, Callback_141373F60::~Callback_141373F60"
+ ],
+ "functions_verified": [
+  "0x0000000141373F60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0d6cf11f80637e91391e2290571a8c5e4b2b51659e60ab850654d7fa944ba387",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 01:58:15",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}
