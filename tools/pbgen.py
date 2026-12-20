@@ -160,9 +160,45 @@ def owner_class(va):
     return (p, open(p).read()) if p else (None, None)
 
 
+def enum_field(ins, i, j, T, tag):
+    """An inlined enum read: the field number AddVarint gets, the valid values the inlined switch tests, the store."""
+    num = next((int(o.split(',')[1], 0) for (_, n, o) in reversed(ins[j - 4:j]) if n == 'mov' and o.startswith('edx, ')), None)
+    after = ins[j + 1:j + 8]
+    setbit = [o for (_, n, o) in after if n == 'or' and o.startswith('dword ptr [%s + ' % T)]
+    store = [o for (_, n, o) in after if n == 'mov' and re.match(r'dword ptr \[%s \+ 0x[0-9a-f]+\], e\w+$' % T, o)]
+    if num is None or not setbit or not store:
+        raise ValueError('enum read at 0x%X: no field number, has-bit or store' % ins[i][0])
+    # the chain of tests between the read and AddVarint
+    k = max(k for k in range(i, j) if ins[k][1] in ('call', 'jmp', 'mov') and ins[k][2].startswith(('qword ptr [', '0x'))
+            and k < j - 1) if False else None
+    valid, acc, seen = set(), 0, False
+    span = ins[i:j]
+    start = max(idx for idx, (_, n, o) in enumerate(span) if n == 'mov' and o.startswith('qword ptr [') and o.endswith(', rax')) \
+        if any(n == 'mov' and o.startswith('qword ptr [') and o.endswith(', rax') for (_, n, o) in span) else 0
+    chain = span[start + 1:]
+    for idx, (_, n, o) in enumerate(chain):
+        nxt = chain[idx + 1][1] if idx + 1 < len(chain) else ''
+        if n == 'test' and nxt == 'je':
+            valid.add(acc); seen = True
+        elif n == 'sub' and o.startswith('ecx, ') and nxt == 'je':
+            acc += int(o.split(',')[1], 0); valid.add(acc); seen = True
+        elif n == 'cmp' and re.match(r'e\w\w, ', o) and nxt in ('je', 'jne'):
+            valid.add(acc + int(o.split(',')[1], 0)); seen = True
+        elif n == 'cmp' and re.match(r'e\w\w, ', o) and nxt in ('ja', 'jbe'):
+            valid.update(range(0, int(o.split(',')[1], 0) + 1)); seen = True
+    if not seen or not valid:
+        raise ValueError('enum read at 0x%X: its valid values are not a test chain pbgen reads' % ins[i][0])
+    off = int(store[0].split('+')[1].split(']')[0].strip(), 0)
+    w = int(setbit[0].split('+')[1].split(']')[0].strip(), 0)
+    bit = int(setbit[0].split(',')[1].strip(), 0)
+    if tag is None or tag >> 3 != num:
+        tag = (num << 3) | 0
+    return dict(tag=tag, off=off, word=w, bit=bit, kind='enum', valid=sorted(valid), reader=None)
+
+
 def fields(ins):
     """[dict(tag, off, word, bit, kind, ...)] in the order the code reads them."""
-    out, tag = [], None
+    out, tag, consumed = [], None, set()
     # the registers the prologue keeps this (rcx) and the stream (rdx) in
     T = next((o.split(',')[0] for (_, n, o) in ins[:12] if n == 'mov' and o.endswith(', rcx')), 'rdi')
     I = next((o.split(',')[0] for (_, n, o) in ins[:12] if n == 'mov' and o.endswith(', rdx')), 'rbx')
@@ -192,6 +228,23 @@ def fields(ins):
             w = int(setbit[0].split('+')[1].split(']')[0].strip(), 0)
             bit = int(setbit[0].split(',')[1].strip(), 0)
             out.append(dict(tag=tag, off=off, word=w, bit=bit, kind='scalar', reader=tgt))
+            continue
+        # an enum: ReadPrimitive<int, TYPE_ENUM> inlined (ReadVarint32 and its fallback), Enum_IsValid inlined, then
+        # set_x() or mutable_unknown_fields()->AddVarint(number, value) (0x140A7D050)
+        if tgt in (0x140A6AFF0, 0x140A6B230) and a in consumed:
+            continue
+        if tgt in (0x140A6AFF0, 0x140A6B230):
+            j = next((k for k in range(i + 1, min(len(ins), i + 60))
+                      if ins[k][1] == 'call' and ins[k][2] == '0x140a7d050'), None)
+            if j is not None:
+                f = enum_field(ins, i, j, T, tag)
+                for (aa, nn, oo) in ins[i:j]:
+                    if nn == 'call':
+                        consumed.add(aa)
+                consumed.add(ins[j][0])
+                out.append(f)
+                continue
+        if tgt == 0x140A7D050 and a in consumed:
             continue
         # an inlined varint: ReadPrimitive<uint64> (ReadVarint64: one byte stored here, else ReadVarint64Fallback)
         if tgt == 0x140A6B230 and i and ins[i - 1][1:] == ('mov', 'rcx, ' + I):
@@ -269,6 +322,7 @@ def generate(va):
         f['name'] = 'field%d' % (f['tag'] >> 3)
     decls, members, methods, publics = [], [], [], []
     incs_extra = set()
+    enums = []
     for f in fs:
         if f['kind'] == 'scalar':
             k = KINDS[f['reader']]
@@ -281,6 +335,22 @@ def generate(va):
                 incs_extra.add('#include "google/protobuf/wire_format_lite_inl.h"')
             methods.append('    inline void set_has_%s() { _has_bits_[%d] |= 0x%08xu; }'
                            % (f['name'], (f['word'] - 0x10) // 4, f['bit']))
+        elif f['kind'] == 'enum':
+            nm = f['name']
+            et = '%s_%s' % (cls, nm.capitalize())
+            f['ctype'], f['size'], f['ptype'], f['etype'] = et, 4, 'enum ' + et, et
+            enums.append('enum %s {\n%s\n};' % (et, ',\n'.join('  %s_%d = %d' % (et, v, v) for v in f['valid'])))
+            enums.append('inline bool %s_IsValid(int value) {\n  switch(value) {\n%s\n      return true;\n'
+                         '    default:\n      return false;\n  }\n}' % (et, '\n'.join('    case %d:' % v for v in f['valid'])))
+            publics += ['    inline void set_%s(%s value) {' % (nm, et),
+                        '      assert(%s_IsValid(value));' % et,
+                        '      set_has_%s();' % nm,
+                        '      %s_ = value;' % nm,
+                        '    }']
+            methods.append('    inline void set_has_%s() { _has_bits_[%d] |= 0x%08xu; }'
+                           % (nm, (f['word'] - 0x10) // 4, f['bit']))
+            incs_extra.add('#include "google/protobuf/wire_format_lite_inl.h"')
+            incs_extra.add('#include "google/protobuf/io/coded_stream_ltcg.h"')
         elif f['kind'] == 'string':
             f['ctype'], f['size'], f['ptype'] = '::google::protobuf::string*', 8, 'string'
             nm = f['name']
@@ -337,7 +407,8 @@ def generate(va):
         '#include "google/protobuf/wire_format_lite.h"'] + sorted(incs_extra) + ['#include "google/protobuf/wire_format.h"']
     out = ['// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by',
            '// tools/pbgen.py from the fields the original reads).']
-    out += list(dict.fromkeys(incs)) + [''] + list(dict.fromkeys(decls)) + [''] + [rest.strip(), '']
+    out += list(dict.fromkeys(incs)) + [''] + list(dict.fromkeys(decls)) + [''] + \
+        [e + '\n' for e in enums] + [rest.strip(), '']
     # protoc 2.6.1 (cpp_message.cc): the cutoff is 127 or 16383, whichever covers the largest tag
     maxtag = max(f['tag'] for f in fs)
     cutoff = 127 if maxtag <= 127 else 16383 if maxtag <= 16383 else maxtag
@@ -354,7 +425,18 @@ def generate(va):
         out.append('        if (tag == %d) {' % f['tag'])
         if i > 0:
             out.append('         parse_%s:' % nm)
-        out.append('          DO_((%s));' % f['read'] if f['kind'] == 'scalar' else '          DO_(%s);' % f['read'])
+        if f['kind'] == 'enum':
+            out += ['          int value;',
+                    '          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<',
+                    '                   int, ::google::protobuf::internal::WireFormatLite::TYPE_ENUM>(',
+                    '                 input, &value)));',
+                    '          if (%s_IsValid(value)) {' % f['etype'],
+                    '            set_%s(static_cast< %s >(value));' % (nm, f['etype']),
+                    '          } else {',
+                    '            mutable_unknown_fields()->AddVarint(%d, value);' % n,
+                    '          }']
+        else:
+            out.append('          DO_((%s));' % f['read'] if f['kind'] == 'scalar' else '          DO_(%s);' % f['read'])
         if f.get('read2'):
             out.append('          DO_(%s);' % f['read2'])
         if f['kind'] == 'scalar':

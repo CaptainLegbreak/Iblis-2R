@@ -12,6 +12,8 @@ class UnknownFieldSet
 public:
     ~UnknownFieldSet();   // 0x0000000140A7CCF0
 
+    void AddVarint(int number, unsigned long long value);   // 0x0000000140A7D050
+
 private:
     void* fields_;        // std::vector<UnknownField>* in 2.6
 };
