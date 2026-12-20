@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:42:51",
+  "released": "2026-12-19 17:44:00",
+  "reason": "First full source353/native353 only16 initial nullable version/class lookup branch-layout bytes differ; every subsequent operation and full152B descriptor/GS frame exact. No broad repeat null-CFG steering.",
+  "compiles": 1,
+  "distance": 16,
+  "last_problem": "sub_0000000140127240: 16 byte(s) differ, first at +0x35: ours 74 0c 0f b6 89 bd 01 00 / original 75 04 8b d6 eb 0a 0f b6",
+  "best": true
+ }
+]
