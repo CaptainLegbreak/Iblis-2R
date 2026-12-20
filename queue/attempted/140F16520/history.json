@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:35:16",
+  "released": "2026-12-20 00:10:56",
+  "reason": "SSE atan2 array kernel: prologue, loops and scalar-tail constants match; both loops differ because the original computes copysign(pi/2, y) late (vector loop re-reads y from memory) while ours schedules it right after the loads, costing one register and shifting the vector loop's register allocation. Moving the statement, a second load and building it in the final expression did not change it.",
+  "compiles": 7,
+  "distance": 1015,
+  "last_problem": "sub_0000000140F16520: ours is 733 bytes, the original is 748",
+  "best": true
+ }
+]
