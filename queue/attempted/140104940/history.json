@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:12:32",
+  "released": "2026-12-20 12:23:34",
+  "reason": "copy loop dest bias +0x14 vs ours +0x10 (family blocker) and shrink-branch pData/nSize register choice; default loop matched via value-init (Element : Message {}), see notes",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "MessageVector_140104940::Resize+0x3b: sub_0000000140732010 is marked 0x140732010 but the original uses 0x14054688e"
+ }
+]
