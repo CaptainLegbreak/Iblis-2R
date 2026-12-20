@@ -1,0 +1,4 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-19 19:22:49
+
+CompleteprimaryMissile4676 OwnerTarget +6839 OwnerStep/fullordinary Hit(null,0)/Frame; readpeer43 source assemanticpacket only (nothelperparity). Full152descriptor, all4realPathGet/typePrev assertions, actual4slotCalc, knownordinaryopaqueTargetPos/Rider/Hit APIs retained. FIRST1419normalized had classic signedlocalcounter, but currentnativeJAEspecifiesUNSIGNEDcount comparison; correctedexplicitlocalunsigned counter iscurrentfullsemanticport1409/native1428. PrimarysignedclassIdrestore inert1409 (3totalbodies). Remaining OwnerDead switch/defaultbit CFG and Frame placement, frame/NV/defaultExtra sentinel, descriptorstore/targetgetter scheduling; no isolated19B claim. CurrentLocalunsigned counter labelledmodernview; classicGetTarget getters remainint. No flags/alias/padding/qualifiers/extrauses/toolchange. AllactualFOGsites unchanged. No EQUAL.

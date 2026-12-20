@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 19:20:23",
+  "released": "2026-12-19 19:22:49",
+  "reason": "Fullordinary OwnerTarget/OwnerStep/Frame1409 vs1428 after correctingactualunsignedcounter; source-signedclassId inert. RemainingDeadCFG/NV/descriptor/getter/store phases broader; all4asserts/fullCalc4+Desc152 retained,3bodies.",
+  "compiles": 3,
+  "distance": 1009,
+  "last_problem": "sub_0000000140121EE0: ours is 1437 bytes, the original is 1428",
+  "best": true
+ }
+]
