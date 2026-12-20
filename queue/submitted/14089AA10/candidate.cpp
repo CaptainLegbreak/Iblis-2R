@@ -50,32 +50,37 @@ struct MetaAny_140548580
 };
 
 // meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_1406F4950
+struct MetaHandle_14089AA10
 {
     MetaAny_140548580 tAny;
 };
 
-struct Any_1406F8910;
-const void* sub_00000001406F8910(const Any_1406F8910* pAny);   // 0x00000001406F8910
-struct MetaAny_1406F8AD0;
-bool sub_00000001406F8AD0(MetaAny_1406F8AD0* pAny);   // 0x00000001406F8AD0
-struct Any_1406F6760;
-const void* sub_00000001406F6760(const Any_1406F6760* pAny);   // 0x00000001406F6760
+struct Any_1408BA860;
+const void* sub_00000001408BA860(const Any_1408BA860* pAny);   // 0x00000001408BA860
+struct MetaAny_1408BA940;
+bool sub_00000001408BA940(MetaAny_1408BA940* pAny);   // 0x00000001408BA940
+struct Any_1406F6BC0;
+const void* sub_00000001406F6BC0(const Any_1406F6BC0* pAny);   // 0x00000001406F6BC0
 
-// The class as this setter sees it: the member at 0x4.
-struct Class_1406F4950
+// A 16-byte value copied whole.
+struct Value16
 {
-    char aUnknown00[0x4];
-    long long tMember;
+    float aValues[4];
 };
 
-// 0x00000001406F4950
-bool sub_00000001406F4950(MetaHandle_1406F4950 tInstance, MetaAny_140548580 tValue)
+// The class as this setter sees it: the member at 0x0.
+struct Class_14089AA10
 {
-    Class_1406F4950* pClass = (Class_1406F4950*)sub_00000001406F8910(reinterpret_cast<const Any_1406F8910*>(&tInstance.tAny));
-    if (pClass && sub_00000001406F8AD0(reinterpret_cast<MetaAny_1406F8AD0*>(&tValue)))
+    Value16 tMember;
+};
+
+// 0x000000014089AA10
+bool sub_000000014089AA10(MetaHandle_14089AA10 tInstance, MetaAny_140548580 tValue)
+{
+    Class_14089AA10* pClass = (Class_14089AA10*)sub_00000001408BA860(reinterpret_cast<const Any_1408BA860*>(&tInstance.tAny));
+    if (pClass && sub_00000001408BA940(reinterpret_cast<MetaAny_1408BA940*>(&tValue)))
     {
-        pClass->tMember = *static_cast<const long long*>(sub_00000001406F6760(reinterpret_cast<const Any_1406F6760*>(&tValue)));
+        pClass->tMember = *static_cast<const Value16*>(sub_00000001406F6BC0(reinterpret_cast<const Any_1406F6BC0*>(&tValue)));
         return true;
     }
     return false;
