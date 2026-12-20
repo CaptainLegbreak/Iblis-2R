@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F074F0",
+ "target": "Object_140F074F0::~Object_140F074F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, SharedPtr_140F074F0::~SharedPtr_140F074F0"
+ ],
+ "functions_verified": [
+  "0x0000000140F074F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "c7e7f9328e398cc2a98983b118ea13b37381ef2fbbfa6319cca69eb42cbed083",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:37:47",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:19:20",
+   "released": "2026-12-13 07:24:10",
+   "reason": "home-slot order: 2 bytes; see NOTES.md",
+   "compiles": 5,
+   "distance": 2,
+   "last_problem": "Object_140F074F0::~Object_140F074F0: 2 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 48 8b / original 10 57 48 83 ec 20 48 8b",
+   "best": true
+  }
+ ]
+}
