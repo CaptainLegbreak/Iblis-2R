@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415D4070",
+ "target": "sub_00000001415D4070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_00000001415D4070::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001415D4070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9251c4effdc7d07801a291b866b04d2f37325b7b650bf76012efa38eb6c806dc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:38:14",
+ "contributor": "claude",
+ "chat": "2r-hard01",
+ "attempts": 2,
+ "history": []
+}
