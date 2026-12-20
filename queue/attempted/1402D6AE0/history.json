@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 21:55:45",
+  "released": "2026-12-19 22:00:57",
+  "reason": "Fullprimary all7inputs2259/native2339; actualhelpersforceinline restoresall5asserts; nullableType+ItemData accessorimproves48B. BroadcomponentRSI/RDI/CanEquipreload/classfallback mapper phases.4launchesincl1extractioncompileerror,3validbodies.",
+  "compiles": 4,
+  "distance": 1045,
+  "last_problem": "sub_00000001402D6AE0: ours is 2294 bytes, the original is 2339",
+  "best": true
+ }
+]
