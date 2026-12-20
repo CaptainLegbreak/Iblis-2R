@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-sjtr",
+  "contributor": "claude",
+  "claimed": "2026-12-20 13:11:01",
+  "released": "2026-12-20 13:12:21",
+  "reason": "clone draft: twin destructor name mismatch, illegal global destructor",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "C:\\D2-Matching\\bf_work\\work\\1413FA740\\candidate.cpp(89): error C2588: '::~Object_1413FA6E0': illegal global destructor"
+ }
+]
