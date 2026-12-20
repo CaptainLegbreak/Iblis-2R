@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140152C10",
+ "target": "Table_140152C10::Table_140152C10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Entry_140152C10::operator new[]"
+ ],
+ "functions_verified": [
+  "0x0000000140152C10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d3664c68298f903b35e57e3e4ad6dc6f818c0f6d337ae8bc0eee1011be3894c3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:26:49",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
