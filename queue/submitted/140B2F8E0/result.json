@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B2F8E0",
+ "target": "sub_0000000140B2F8E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ListHead_140B2F8E0::Reset, ListHead_140B2F8E0::ResetReverse"
+ ],
+ "functions_verified": [
+  "0x0000000140B2F8E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eba4bc239bab61d42f83b353dab2a6493f6ad358be48fda83c4ca8a6a3e0dc13",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 23:41:40",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 7,
+ "history": []
+}
