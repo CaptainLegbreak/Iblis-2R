@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:59:01",
+  "released": "2026-12-20 00:13:44",
+  "reason": "Closest points between two capsules (Ericson's segment-segment closest points on SIMD splats, then a sphere-sphere step). Signature as best.cpp: (out A point, out B point, capsule A, capsule B) returning the gap as a splat in xmm0; capsule = start 0x00, end 0x10, float radius 0x20. Globals: 0x14165A140 zero, 0x14165A150 one, 0x14165A180 half, 0x141659E40 zero used for t<0, 0x141825860 sign mask (negate). Literals 1.1754944e-35 and 1.0. Degenerate tests are dot(a*a) > eps on the splatted a and e. The sphere step is shared by the both-degenerate path and the end (separate: n=delta/dist, A+rA*n, B-rB*n, gap dist-(rB+rA); overlap: midpoint ((rA-rB)*n + A+B)*0.5, gap 0; coincident: A, gap 0). Before that step the original copies the two closest points lane by lane (shufps/movss insert chain); best.cpp's lane-copy helper is optimised away, which is most of the 1119 against 1248. First attempt; register order of the opening loads also differs.",
+  "compiles": 1,
+  "distance": 1129,
+  "last_problem": "sub_000000014078CFD0: ours is 1119 bytes, the original is 1248",
+  "best": true
+ }
+]
