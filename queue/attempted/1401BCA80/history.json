@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "sub_00000001401BCA80: ours is 292 bytes, the original is 285",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:24:01",
+  "released": "2026-12-19 17:25:37",
+  "reason": "Fresh-owner only NEW nullable UnitVersion early-null-zero getter hypothesis vs old ternary: rebench285/50bytes and actualhelper285/same50, inert. Stopped2compiles, no repeats of old bbox/RA grammar, allrealchecks/slots retained.",
+  "compiles": 7,
+  "distance": 1007,
+  "last_problem": "sub_00000001401BCA80: ours is 292 bytes, the original is 285"
  }
 ]
