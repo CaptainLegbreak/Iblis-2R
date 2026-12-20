@@ -2203,6 +2203,7 @@ struct D2Message141513260Strc;
 struct D2Message1415153F0Strc;
 struct D2Message14151FF70Strc;
 struct D2Message141526CD0Strc;
+struct D2MissileDataStrc;
 struct D2MissileHitArgsStrc;
 struct D2MissileParamVector;
 struct D2MissileStrc;
@@ -29084,6 +29085,12 @@ struct D2Message141526CD0Strc
     long long n80;                                   // +0x80  0x0000000141526CD0
 };
 
+struct D2MissileDataStrc
+{
+    char _unk0x00[0xE];
+    short nSkillLevel;                               // +0x0E  0x00000001402DB5D0
+};
+
 struct D2MissileHitArgsStrc
 {
     D2GameStrc* pGame;                               // +0x00  0x0000000140404330
@@ -31475,6 +31482,7 @@ struct D2UnitStrc
     {
         MonsterData* monster;                        // +0x10  0x00000001403D9010
         D2ItemDataStrc* pItemData;                   // +0x10  0x000000014026E060
+        D2MissileDataStrc* pMissileData;             // +0x10  0x00000001402DB5D0
         D2MonsterDataStrc* pMonsterData;             // +0x10  0x00000001400CE4B0
         D2ObjectData140280E20Strc* pObjectData;      // +0x10  0x0000000140280E20
         PlayerData_140283FB0* pPlayerData;           // +0x10  0x0000000140283FB0
@@ -70659,6 +70667,17 @@ struct Record_1400DD730
     // overlapping member at 0x94: int nB; (from 0x0000000140123110)
     // overlapping member at 0x98: int nC; (from 0x0000000140123110)
     // overlapping member at 0x9C: int nChance; (from 0x00000001404002D0)
+    // overlapping member at 0xD8: int dwMinDamage; (from 0x00000001402DB5D0)
+    // overlapping member at 0xDC: int dwMaxDamage; (from 0x00000001402DB760)
+    // overlapping member at 0xE0: int dwMinLevDam[5]; (from 0x00000001402DB5D0)
+    // overlapping member at 0xF4: int dwMaxLevDam[5]; (from 0x00000001402DB760)
+    // overlapping member at 0x108: int dwDmgCalc1; (from 0x00000001402DB5D0)
+    // overlapping member at 0x110: int dwEMin; (from 0x00000001402DB8F0)
+    // overlapping member at 0x114: int dwEMax; (from 0x00000001402DBA80)
+    // overlapping member at 0x118: int dwMinELev[5]; (from 0x00000001402DB8F0)
+    // overlapping member at 0x12C: int dwMaxELev[5]; (from 0x00000001402DBA80)
+    // overlapping member at 0x140: int dwEDmgCalc1; (from 0x00000001402DB8F0)
+    // overlapping member at 0x1B8: uint8_t nHitShift; (from 0x00000001402DB5D0)
 };
 
 struct Record_1401A5D10

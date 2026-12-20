@@ -6339,7 +6339,7 @@
 "0x000000014176C5F0": {
 "name": "g_000000014176C5F0",
 "proto": "char[]",
-"source": "declarations in 522 unit(s)",
+"source": "declarations in 523 unit(s)",
 "text": "extern const char g_000000014176C5F0[];"
 },
 "0x000000014176F7B0": {
@@ -10875,7 +10875,7 @@
 "0x00000001417D19B8": {
 "name": "g_00000001417D19B8",
 "proto": "char[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern const char g_00000001417D19B8[];"
 },
 "0x00000001417D1A90": {
@@ -31137,7 +31137,7 @@
 "0x0000000141DEAF58": {
 "name": "g_0000000141DEAF58",
 "proto": "ProtoString_1413B9650*",
-"source": "declarations in 616 unit(s)",
+"source": "declarations in 617 unit(s)",
 "text": "extern ProtoString_1413B9650* g_0000000141DEAF58;"
 },
 "0x0000000141DEAF70": {
@@ -32403,7 +32403,7 @@
 "0x0000000141E0FB48": {
 "name": "g_0000000141E0FB48",
 "proto": "Message*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern Message* g_0000000141E0FB48;"
 },
 "0x0000000141E0FB50": {
@@ -99014,6 +99014,30 @@
 "source": "declarations in 1 unit(s)",
 "text": "int sub_00000001402D8770(void* pObject, void* pData, void* pArg);"
 },
+"0x00000001402DB5D0": {
+"name": "MISSILE_GetMinDamage",
+"proto": "int(unsigned char,D2UnitStrc*,D2UnitStrc*,int,int)",
+"source": "definition in 0x00000001402DB5D0",
+"text": "int MISSILE_GetMinDamage(uint8_t nVersion, D2UnitStrc* pMissile, D2UnitStrc* pOwner, int nMissileId, int nLevel);"
+},
+"0x00000001402DB760": {
+"name": "MISSILE_GetMaxDamage",
+"proto": "int(unsigned char,D2UnitStrc*,D2UnitStrc*,int,int)",
+"source": "definition in 0x00000001402DB760",
+"text": "int MISSILE_GetMaxDamage(uint8_t nVersion, D2UnitStrc* pMissile, D2UnitStrc* pOwner, int nMissileId, int nLevel);"
+},
+"0x00000001402DB8F0": {
+"name": "MISSILE_GetMinElemDamage",
+"proto": "int(unsigned char,D2UnitStrc*,D2UnitStrc*,int,int)",
+"source": "definition in 0x00000001402DB8F0",
+"text": "int MISSILE_GetMinElemDamage(uint8_t nVersion, D2UnitStrc* pMissile, D2UnitStrc* pOwner, int nMissileId, int nLevel);"
+},
+"0x00000001402DBA80": {
+"name": "MISSILE_GetMaxElemDamage",
+"proto": "int(unsigned char,D2UnitStrc*,D2UnitStrc*,int,int)",
+"source": "definition in 0x00000001402DBA80",
+"text": "int MISSILE_GetMaxElemDamage(uint8_t nVersion, D2UnitStrc* pMissile, D2UnitStrc* pOwner, int nMissileId, int nLevel);"
+},
 "0x00000001402DBC10": {
 "name": "sub_00000001402DBC10",
 "proto": "int(unsigned char,int,int,int,int)",
@@ -147431,7 +147455,7 @@
 "0x0000000140A7CCF0": {
 "name": "sub_0000000140A7CCF0",
 "proto": "void(void*)",
-"source": "declarations in 415 unit(s)",
+"source": "declarations in 416 unit(s)",
 "text": "void sub_0000000140A7CCF0(void* pMember);"
 },
 "0x0000000140A7CDE0": {
@@ -186963,10 +186987,10 @@
 "text": "void** sub_00000001411BF3C0(void* p1, void** pOut);"
 },
 "0x00000001411BF450": {
-"name": "~Object_1411BF3F0",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "Message_1411BF450::~Message_1411BF450",
+"proto": "()",
+"source": "definition in 0x00000001411BF450",
+"text": "Message_1411BF450::~Message_1411BF450();"
 },
 "0x00000001411BF510": {
 "name": "sub_00000001411BF510",

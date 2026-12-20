@@ -1,24 +1,26 @@
 {
- "status": "EQUAL",
- "va": "0x00000001402DB5D0",
- "target": "MISSILE_GetMinDamage",
+ "status": "MATCHED",
+ "va": "0x00000001402DB760",
+ "target": "MISSILE_GetMaxDamage",
  "problems": [
   "bodies not compared (no marker and not used by the target): MISSILE_GetLevel, ApplyRatio_293A70"
  ],
  "functions_verified": [
-  "0x00000001402DB5D0"
+  "0x00000001402DB760"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "6575d9c46651a5e085afe1f1ab4fc7bf4febdd6283bd80e86c2645bef524ca1a",
+ "source_sha256": "7badf3bcf18f1d76ac5a92a35d3cd6a56ee6e6092733a632ead0e07be3a56786",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-20 02:47:48",
+ "time": "2026-12-20 02:48:22",
  "contributor": "claude-cloud7",
  "chat": "2r-l7c7",
- "attempts": 2,
- "history": []
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:49:43"
 }

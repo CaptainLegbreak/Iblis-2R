@@ -30503,6 +30503,14 @@
 "0x0000000141526CD0"
 ]
 },
+"D2MissileDataStrc": {
+"nSkillLevel": [
+14,
+2,
+"short nSkillLevel;",
+"0x00000001402DB5D0"
+]
+},
 "D2MissileHitArgsStrc": {
 "pAttacker": [
 8,
@@ -35325,6 +35333,12 @@
 8,
 "D2UnitStrc* pListNext;",
 "0x000000014041ED50"
+],
+"pMissileData": [
+16,
+8,
+"D2MissileDataStrc* pMissileData;",
+"0x00000001402DB5D0"
 ],
 "pMonsterData": [
 16,
@@ -117542,6 +117556,66 @@
 "char aData[0x1CC];",
 "0x000000014027E550"
 ],
+"dwDmgCalc1": [
+264,
+4,
+"int dwDmgCalc1;",
+"0x00000001402DB5D0"
+],
+"dwEDmgCalc1": [
+320,
+4,
+"int dwEDmgCalc1;",
+"0x00000001402DB8F0"
+],
+"dwEMax": [
+276,
+4,
+"int dwEMax;",
+"0x00000001402DBA80"
+],
+"dwEMin": [
+272,
+4,
+"int dwEMin;",
+"0x00000001402DB8F0"
+],
+"dwMaxDamage": [
+220,
+4,
+"int dwMaxDamage;",
+"0x00000001402DB760"
+],
+"dwMaxELev": [
+300,
+20,
+"int dwMaxELev[5];",
+"0x00000001402DBA80"
+],
+"dwMaxLevDam": [
+244,
+20,
+"int dwMaxLevDam[5];",
+"0x00000001402DB760"
+],
+"dwMinDamage": [
+216,
+4,
+"int dwMinDamage;",
+"0x00000001402DB5D0"
+],
+"dwMinELev": [
+280,
+20,
+"int dwMinELev[5];",
+"0x00000001402DB8F0"
+],
+"dwMinLevDam": [
+224,
+20,
+"int dwMinLevDam[5];",
+"0x00000001402DB5D0"
+],
 "n58": [
 88,
 2,
@@ -117571,6 +117645,12 @@
 4,
 "int nChance;",
 "0x00000001404002D0"
+],
+"nHitShift": [
+440,
+1,
+"uint8_t nHitShift;",
+"0x00000001402DB5D0"
 ],
 "nIndex": [
 78,
