@@ -21,6 +21,7 @@ struct Owner_1412AF2B0
 };
 
 extern Owner_1412AF2B0* g_0000000141E104D0;   // 0x0000000141E104D0
+// iblis: differs the same default message instance; this unit reads its fields, the other units only delete it through its base view
 
 inline const Message_1412AF2B0& Owner_1412AF2B0::child() const
 {

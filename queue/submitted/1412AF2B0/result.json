@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412AF2B0",
+ "target": "sub_00000001412AF2B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner_1412AF2B0::has_child, Owner_1412AF2B0::child"
+ ],
+ "functions_verified": [
+  "0x00000001412AF2B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "60524e241ddccd63fa10b9c3dbab92f9fa74e10baa3390121b9825cb40b8b4b5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:49:50",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 12:08:06",
+   "released": "2026-12-13 12:12:41",
+   "reason": "size-equal, 3 bytes off on the rbx save slot (home-slot pattern)",
+   "compiles": 1,
+   "distance": 3,
+   "last_problem": "sub_00000001412AF2B0: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 f6 41 / original 10 57 48 83 ec 20 f6 41",
+   "best": true
+  }
+ ]
+}
