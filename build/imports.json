@@ -79,6 +79,7 @@
   "0x00000001415DCA08": "ReleaseSRWLockShared",
   "0x00000001415DCA10": "AcquireSRWLockExclusive",
   "0x00000001415DCA18": "ReleaseSRWLockExclusive",
+  "0x00000001415DCA20": "MoveFileW",
   "0x00000001415DCA28": "FindClose",
   "0x00000001415DCA30": "FindNextFileW",
   "0x00000001415DCA38": "FindFirstFileW",

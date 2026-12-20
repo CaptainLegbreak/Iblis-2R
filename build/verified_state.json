@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-20 00:44:32",
+ "time": "2026-12-20 00:55:43",
  "files": {
   "tools/board.py": "9aff559a7993be7dc6b0b845c40892b1bc28727caa64e846bccb0d3685b457b9",
   "tools/brief.py": "b7724e7de0795aad90cfa09a4bd3c07722956414e200a9b16425ad4b1db76f78",
@@ -16,9 +16,10 @@
   "tools/grid.py": "9b7684c117217d9346f1c5a1d04aab453f4a850eecddf242ac7af89de90aa937",
   "tools/grind.py": "9d7844b67879c03a13e537e8686d88994bc665db1dd2c9893f750a771c559bd5",
   "tools/headers.py": "837a64a8e6c25db307a71fbbed6f13aa23b5185b9b351bd5e53936cf85491fc2",
+  "tools/homeslot.py": "bd11e916ec6b58c72f5b648bf588f303a22441e9970abaa198ea6e86db1e1336",
   "tools/library_identity.py": "80c556468d1d9fab1d46da592333921f375f2789b50fb985f3bf590143fa3e64",
   "tools/ltcg.py": "42c43842f3a9ec23459845f447cccae6bcee1bcc360f38541b542435e2e4fa3d",
-  "tools/match.py": "cb31f599b8ef88618f321145df050c4c4713d794962b74ccde9ae574a8bc8be5",
+  "tools/match.py": "c35afc03cf7fa296ca6adb2a914e32ef71746ebf42c6db7e8846aace47a3e5d0",
   "tools/modernize.py": "6d8a552fbcea4455e4f1f8fd074a92c97783b28768e7a9984d26f3ae0c100d48",
   "tools/pgo.py": "cd1355fc379db4aa2e08c64c7756848df79da677fe0ad1764733e2ca07002b8a",
   "tools/port93847.py": "f490090bc089be2bb45eca71d2d7e437c17f3b909edfd369579b29ed4503e8c4",
@@ -35,7 +36,7 @@
   "tools/workqueue.py": "d0f525834c1a1288527bebfabe52e9e81a77507a1a9e65df99631fedf9820f61",
   "Source/Include/D2Assert.h": "e66dc82ba78135fc2751e51fc229594b09fae0adc083744ba203894447d57712",
   "Source/Include/D2R/Allocator.h": "19e6c585cc8d6b11234576f578536e99ea36051e350cce5688264ffded7834a9",
-  "Source/Include/D2R/Structs.h": "ce332ad9c0346052b1b3acfadc5b91a6ae7fd17caed13c264df9c9db6ebce403",
+  "Source/Include/D2R/Structs.h": "3a3259e6b184186d0b1b2657c9ff43ae30d1beb550ffd36d85b4774a83a539ca",
   "Source/Include/google/protobuf/message.h": "59e869011b11c02094c886f7de89895e0d7fe0a1009041eb0f1a5701f70e8593",
   "Source/Include/google/protobuf/message_lite.h": "53874e15009765c53d0855bd06263c0f5f618f81e5512ed82e175152252f6b59",
   "Source/Include/google/protobuf/unknown_field_set.h": "bcd987223d3e1ccf8d8d4223a1224a8ddc6179257d40e3584eb4321585b91a31",

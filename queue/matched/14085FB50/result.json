@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014085FB50",
+ "target": "Object_14085FB50::Object_14085FB50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): InitArray_14085FB50, InitMap_14085FB50"
+ ],
+ "functions_verified": [
+  "0x000000014085FB50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "320447b20195bd6b0ae0b742499454562f20048964d31147a68784c6dcc83f35",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:47:43",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:53:53"
+}

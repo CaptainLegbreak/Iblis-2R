@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407917C0",
+ "target": "sub_00000001407917C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_1407917C0"
+ ],
+ "functions_verified": [
+  "0x00000001407917C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "845ed23d017434a4f13ca09fa2b1258e7a3bb0bb8dbfe70e7cb5368d8d700583",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:50:43",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:53:53"
+}

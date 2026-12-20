@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405B7340",
+ "target": "Object_1405B7340::Object_1405B7340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OwnedPtr_1405B7340::OwnedPtr_1405B7340, Part_1405B7340::Part_1405B7340"
+ ],
+ "functions_verified": [
+  "0x00000001405B7340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2b6a0ae51f7abf49b4cc6b5efa5682702181f0ee56626e6b1fbae1e4948ebf37",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:48:53",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:53:53"
+}
