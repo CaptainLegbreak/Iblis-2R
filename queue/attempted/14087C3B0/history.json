@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-20 14:22:08",
+  "released": "2026-12-20 14:23:21",
+  "reason": "25 bytes, register naming only (end in rdx/key in rax in original); see notes",
+  "compiles": 7,
+  "distance": 25,
+  "last_problem": "sub_000000014087C3B0: 25 byte(s) differ, first at +0x45: ours 86 68 4f 02 00 48 c1 e0 / original 96 68 4f 02 00 48 c1 e2",
+  "best": true
+ }
+]
