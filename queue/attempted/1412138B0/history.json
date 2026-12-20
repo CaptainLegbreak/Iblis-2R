@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 02:58:08",
+  "released": "2026-12-20 03:01:28",
+  "reason": "LTCG register knowledge: this kept in r10 across 0x14118F2C0",
+  "compiles": 1,
+  "distance": 1026,
+  "last_problem": "Message_1412138B0::ByteSize: ours is 145 bytes, the original is 171",
+  "best": true
+ }
+]
