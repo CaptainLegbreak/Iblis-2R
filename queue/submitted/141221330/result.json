@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141221330",
+ "target": "sub_0000000141221330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllAreInitialized_141221330, Message141221330::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000141221330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "875df5a25e9fde9773b02ab81be9bdda2db03cb85d9ecbaa586eb0460e3469fd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:25:23",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-19 22:42:06",
+   "released": "2026-12-19 22:46:26",
+   "reason": "only the rbx save slot differs (open home-slot family); best.cpp and notes kept",
+   "compiles": 2,
+   "distance": 3,
+   "last_problem": "sub_0000000141221330: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 f6 41 / original 10 57 48 83 ec 20 f6 41",
+   "best": true
+  }
+ ]
+}
