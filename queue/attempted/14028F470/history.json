@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 21:41:58",
+  "released": "2026-12-19 21:43:39",
+  "reason": "Complete RefreshSkill primary+modern14stats/packedlayer/forcebyte. Correct required rowstat reload after opaqueEvaluate improves888 to856normalized/native847; C++17 inert. All3asserts/fullopaqueAPI slots retained, no downstream protected body work. Faithful856 and notes preserved.",
+  "compiles": 3,
+  "distance": 1030,
+  "last_problem": "SKILLS_RefreshSkill: ours is 877 bytes, the original is 847",
+  "best": true
+ }
+]
