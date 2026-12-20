@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405A4AB0",
+ "target": "sub_00000001405A4AB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1405A4AB0::TypeInfo_1405A4AB0, TypeInfo_1405A4AB0::TypeInfo_1405A4AB0, TypeInfo_1405A4AB0::operator==, GetTypeInfo_1405A4AB0, Any_1405A4AB0::Type, Any_1405A4AB0::Data, FindBase_1405A4AB0"
+ ],
+ "functions_verified": [
+  "0x00000001405A4AB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e8a0cdea59e1725d8735ed234c066502073d624d91681b32dacdb2bb1a0082d9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:11:23",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-19 22:02:40",
+   "released": "2026-12-19 22:09:19",
+   "reason": "cast family member, 2 bytes short like 0x140639FB0; best.cpp and notes kept",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_00000001405A4AB0: ours is 217 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
