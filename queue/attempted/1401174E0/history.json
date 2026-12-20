@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:37:23",
+  "released": "2026-12-19 18:45:31",
+  "reason": "Three full source bodies489/518/508 normalized vs504. First all structure exact outside15B duplicate Skill/Level data-null load and finaldataRDI/RBX reuse. Actual range thirdformal provenunusedcurrent, all FOUR inputs retained; no omission/toolchange.",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "sub_00000001401174E0: ours is 522 bytes, the original is 504",
+  "best": true
+ }
+]
