@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140361FE0",
+ "target": "sub_0000000140361FE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Find, MonFlag, Owner"
+ ],
+ "functions_verified": [
+  "0x0000000140361FE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x175",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x19b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "180092f518a6e3eded53197d71a2cc76dd81c560d1837dc2a148068b69c69891",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:43:06",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
