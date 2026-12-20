@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:59:01",
+  "released": "2026-12-20 00:10:06",
+  "reason": "Cube root of |x| over a float array with TWO refinement steps per value (sibling of 0x140ED2B70, which does one). Each step: y2=y*y; r=rcp(y2); r=2r-(y2*r)*r; y=(r*x+2y)*(1/3 global at 0x141824E80). The original keeps the two steps as a real loop (mov eax,2 ... add eax,-1; jne); a plain for(i<2) gets fully unrolled by our compile, a do/while or countdown for keeps the loop but emits sub eax,1. Wide loop: four explicit result locals (r0..r3) reproduce the original's four loads at the top; an array spills to the stack and adds a security cookie. Still different: abs mask and inf are reloaded every iteration in the original but hoisted in ours, pEnd lands in r9 instead of r8, and the per-block scheduling differs. best.cpp is the four-locals, do/while version.",
+  "compiles": 5,
+  "distance": 1064,
+  "last_problem": "sub_0000000140ED2700: ours is 1186 bytes, the original is 1122",
+  "best": true
+ }
+]
