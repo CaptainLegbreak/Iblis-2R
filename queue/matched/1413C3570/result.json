@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413C3570",
+ "target": "sub_00000001413C3570",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, google::protobuf::io::CodedInputStream::ReadVarint32, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::ConsumedEntireMessage, google::protobuf::io::CodedInputStream::PopLimit, google::protobuf::io::CodedInputStream::IncrementRecursionDepth, google::protobuf::io::CodedInputStream::DecrementRecursionDepth, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::RecomputeBufferLimits, google::protobuf::io::CodedInputStream::ReadVarint32Fallback, google::protobuf::io::CodedInputStream::ReadVarint32Slow, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, min, CodedOutput_1413D2BF0::CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::~CodedOutput_1413D2BF0, Msg_00000001413C2B30::MergePartialFromCodedStream, Message_1413C3570::set_has_field1, Message_1413C3570::mutable_field1, Message_1413C3570::add_field2, ReadMessageNoVirtual, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000140A6AFF0",
+  "0x00000001413C3570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "23c9877f7ee6afc27239593eb476da869cb737983d4c978cb739e702c124df2a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 15:17:17",
+ "contributor": "claude",
+ "chat": "2r-hard01",
+ "attempts": 0,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 15:37:05"
+}

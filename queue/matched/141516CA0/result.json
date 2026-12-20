@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141516CA0",
+ "target": "sub_0000000141516CA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, google::protobuf::io::CodedInputStream::ReadVarint32, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::ConsumedEntireMessage, google::protobuf::io::CodedInputStream::PopLimit, google::protobuf::io::CodedInputStream::IncrementRecursionDepth, google::protobuf::io::CodedInputStream::DecrementRecursionDepth, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::RecomputeBufferLimits, google::protobuf::io::CodedInputStream::ReadVarint32Fallback, google::protobuf::io::CodedInputStream::ReadVarint32Slow, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, min, ReadPrimitive, ReadPrimitive, CodedOutput_1413D2BF0::CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::~CodedOutput_1413D2BF0, Msg_00000001415149F0::MergePartialFromCodedStream, Msg_00000001415123A0::MergePartialFromCodedStream, Msg_00000001413C2B30::MergePartialFromCodedStream, Msg_0000000141518780::MergePartialFromCodedStream, Msg_00000001413D2BF0::MergePartialFromCodedStream, Message_141516CA0::set_has_field2, Message_141516CA0::set_has_field3, Message_141516CA0::set_has_field6, Message_141516CA0::set_has_field7, Message_141516CA0::set_has_field8, Message_141516CA0::set_has_field9, Message_141516CA0::set_has_field10, Message_141516CA0::mutable_field1, Message_141516CA0::mutable_field4, Message_141516CA0::mutable_field5, Message_141516CA0::mutable_field6, Message_141516CA0::mutable_field10, Message_141516CA0::mutable_field1000, Message_141516CA0::mutable_field1001, ReadMessageNoVirtual, ReadMessageNoVirtual, ReadMessageNoVirtual, ReadMessageNoVirtual, ReadMessageNoVirtual, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000140A6AFF0",
+  "0x0000000141516CA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "66360cad51f04d3f85a00693d5e386e1d69d6561ba19535fab45ca2160c8484a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 15:18:10",
+ "contributor": "claude",
+ "chat": "2r-hard01",
+ "attempts": 0,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 15:37:05"
+}
