@@ -18,6 +18,14 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   with form b and the value split across the byte members. The other five (0x1411E6910, 0x1411F3050, 0x141268920,
   0x141274100, 0x1412BADD0) are open: in every form we tried, MSVC hoists the immediate store above the vtable store,
   where the original keeps it last.
+- **The engine string returned through a ternary** (`return p ? String(p->GetName()) : String();`, 0x1407C22A0):
+  use the tree's `String_00000001407C3580` with `Assign` marked at 0x1407C3660 and inline constructors, move
+  (memcpy then reset to empty) and destructor. The destructor must also reset nSize/nCapacity/aBuffer[0] after the
+  free, as the STL's `_Tidy_deallocate` does: without those dead stores MSVC keeps the two temporaries' destroy flags
+  in one bitmask (271 bytes); with them it keeps two flag registers like the original (EQUAL).
+- **Path tests written as an inline strncmp loop** (0x140904990): compare `int`s from `unsigned char`, and set the
+  flag before the search and change it on a hit (`b = 0; for (...) if (!cmp) { b = 1; break; }`); a `Contains()`
+  helper returning bool is 8 bytes short.
 - **Toolchain.** Same compiler as Iblis-Resurrected's 93847: the Rich header names cl 19.28.29914 (VS2019 16.9);
   cl 19.28.29924 (the 16.9 toolset Microsoft still ships) reproduces it. Flags `/O2 /Gy /GS`, compiled per unit with
   `/c` (no /GL), and still byte-equal. 0x14027EBF0.
