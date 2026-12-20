@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141275650",
+ "target": "Message_141275650::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Advance, ReadVarint64, ReadTagWithCutoff, I_N::?$Pair_14071CA30::?$Pair_14071CA30, MakePair_14071CA30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, ExpectTag, GetAllocator, ProtoString_1413B9650::ProtoString_1413B9650, operator new, NewString, ReadBool"
+ ],
+ "functions_verified": [
+  "0x0000000141275650"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fb132044ea9d1798e4099b2fd5a43cc9a2be51830d9560067231a795f83dfff9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 11:25:17",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}
