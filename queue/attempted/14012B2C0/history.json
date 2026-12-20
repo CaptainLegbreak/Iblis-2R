@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:58:48",
+  "released": "2026-12-19 18:01:01",
+  "reason": "Full source RolledRequest two literal RNG/class snapshot bodies358normalized/native356; actual three asserts, nine request slots, float path direction and rotate retained. No exact.",
+  "compiles": 2,
+  "distance": 1023,
+  "last_problem": "sub_000000014012B2C0: ours is 379 bytes, the original is 356",
+  "best": true
+ }
+]
