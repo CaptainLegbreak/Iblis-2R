@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-20 13:16:58",
+  "released": "2026-12-20 13:28:15",
+  "reason": "3-buffer resize: structure right (312 vs 308); orig this r14 / 8 in ebp / result dil with buffer 2's result in al, ours rsi / r14d / bpl+dil; many combine forms tried (NOTES)",
+  "compiles": 26,
+  "distance": 1002,
+  "last_problem": "sub_0000000141046390: ours is 312 bytes, the original is 308",
+  "best": true
+ }
+]
