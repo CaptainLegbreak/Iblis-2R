@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405A4790",
+ "target": "sub_00000001405A4790",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1405A4790::TypeInfo_1405A4790, TypeInfo_1405A4790::TypeInfo_1405A4790, TypeInfo_1405A4790::operator==, GetTypeInfo_1405A4790, Any_1405A4790::Type, Any_1405A4790::Data, FindBase_1405A4790"
+ ],
+ "functions_verified": [
+  "0x00000001405A4790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d607073f3ac8ea29326ec7be59216c8f8619aa3be673323c621c21163b1a68d9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:09:26",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:05:29",
+   "released": "2026-12-19 22:11:33",
+   "reason": "217 of 219: original keeps the descriptor pointer in rcx after the call (ours rax), and stores the held name zero and the descriptor copy with movups (ours movdqu/movaps). Same gap as 140836350/1408BB100; many variants tried, see NOTES.",
+   "compiles": 12,
+   "distance": 1002,
+   "last_problem": "sub_00000001405A4790: ours is 217 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
