@@ -241827,56 +241827,56 @@
 "text": "void sub_00000001415DBDB4();"
 },
 "0x00000001415DC490": {
-"name": "__declspec",
-"proto": "(dllimport int DeleteTimerQueueTimer void*,void*,void*)",
+"name": "DeleteTimerQueueTimer",
+"proto": "int(void*,void*,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "extern \"C\" __declspec(dllimport) int __stdcall DeleteTimerQueueTimer(void* hTimerQueue, void* hTimer, void* hCompletionEvent);"
 },
 "0x00000001415DC638": {
-"name": "__declspec",
-"proto": "(dllimport void ExitProcess unsigned int)",
+"name": "ExitProcess",
+"proto": "void(unsigned int)",
 "source": "declarations in 1 unit(s)",
 "text": "extern \"C\" __declspec(dllimport) void __stdcall ExitProcess(unsigned int uExitCode);"
 },
 "0x00000001415DC818": {
-"name": "__declspec",
-"proto": "(dllimport void LeaveCriticalSection CRITICAL_SECTION*)",
+"name": "LeaveCriticalSection",
+"proto": "void(CRITICAL_SECTION*)",
 "source": "declarations in 4 unit(s)",
 "text": "extern \"C\" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);"
 },
 "0x00000001415DC868": {
-"name": "__declspec",
-"proto": "(dllimport int FlushInstructionCache void*,void const*,unsigned long long)",
+"name": "FlushInstructionCache",
+"proto": "int(void*,void const*,unsigned long long)",
 "source": "declarations in 1 unit(s)",
 "text": "extern \"C\" __declspec(dllimport) int __stdcall FlushInstructionCache(void* hProcess, const void* lpBaseAddress, unsigned long long dwSize);"
 },
 "0x00000001415DC9F8": {
-"name": "__declspec",
-"proto": "(dllimport int VirtualProtect void*,unsigned long long,unsigned long,unsigned long*)",
+"name": "VirtualProtect",
+"proto": "int(void*,unsigned long long,unsigned long,unsigned long*)",
 "source": "declarations in 1 unit(s)",
 "text": "extern \"C\" __declspec(dllimport) int __stdcall VirtualProtect(void* lpAddress, unsigned long long dwSize, unsigned long flNewProtect, unsigned long* lpflOldProtect);"
 },
 "0x00000001415DCA58": {
-"name": "__declspec",
-"proto": "(dllimport void DeleteCriticalSection CRITICAL_SECTION*)",
+"name": "DeleteCriticalSection",
+"proto": "void(CRITICAL_SECTION*)",
 "source": "declarations in 6 unit(s)",
 "text": "extern \"C\" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION* lpCriticalSection);"
 },
 "0x00000001415DCA88": {
-"name": "__declspec",
-"proto": "(dllimport void*)",
+"name": "GetCurrentProcess",
+"proto": "void*()",
 "source": "declarations in 1 unit(s)",
 "text": "extern \"C\" __declspec(dllimport) void* __stdcall GetCurrentProcess();"
 },
 "0x00000001415DCE08": {
-"name": "__declspec",
-"proto": "(dllimport int DestroyWindow HWND__*)",
+"name": "DestroyWindow",
+"proto": "int(HWND__*)",
 "source": "declarations in 1 unit(s)",
 "text": "extern \"C\" __declspec(dllimport) int __stdcall DestroyWindow(HWND__* hWnd);"
 },
 "0x00000001415DCED8": {
-"name": "__declspec",
-"proto": "(dllimport int DestroyCursor HICON__*)",
+"name": "DestroyCursor",
+"proto": "int(HICON__*)",
 "source": "declarations in 1 unit(s)",
 "text": "extern \"C\" __declspec(dllimport) int __stdcall DestroyCursor(HCURSOR hCursor);"
 },

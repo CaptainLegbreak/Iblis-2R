@@ -44,7 +44,7 @@ ALIASES = {
 }
 TYPE_WORDS = {'unsigned', 'signed', 'int', 'char', 'short', 'long', 'float', 'double', 'bool', 'void', 'const', 'volatile',
               'struct', 'class', 'union', 'enum', '__int64', 'wchar_t'}
-STRIP = re.compile(r'extern\s+"C\+*"|\b(extern|static|inline|__forceinline|__declspec\s*\([^)]*\)|virtual|noexcept|'
+STRIP = re.compile(r'extern\s+"C\+*"|__declspec\s*\([^)]*\)|\b(extern|static|inline|__forceinline|virtual|noexcept|'
                    r'__cdecl|__stdcall|__fastcall|__thiscall|__vectorcall|constexpr|friend|explicit)\b')
 PLACEHOLDER = re.compile(r'^(sub|g|gp|gn|gs|gsz|gb|ga|gt|gw|gpf|gf|unk)_?(0x)?[0-9A-Fa-f]{8,16}(_\w+)?$')
 

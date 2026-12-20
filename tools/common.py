@@ -269,6 +269,7 @@ def _ident(decl):
     """The declared name in a declaration or definition line (the identifier just before '(' or the last one).
     Operators come back as written in undecorate_base: 'operator new', 'operator delete[]', 'CFoo::operator='."""
     decl = decl.split('//')[0]
+    decl = re.sub(r'__declspec\s*\([^()]*\)', ' ', decl)   # __declspec(noinline) and the like are not the name
     m = OPERATOR_DECL.search(decl)
     if m:
         op = re.sub(r'\s+', '', m.group(2))
