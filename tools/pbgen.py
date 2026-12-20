@@ -27,6 +27,10 @@ KINDS = {
                '::google::protobuf::internal::WireFormatLite::ReadPrimitive<\n'
                '                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(\n'
                '                 input, &%s)', 'uint64', 8),
+    'bool': ('bool',
+             '::google::protobuf::internal::WireFormatLite::ReadPrimitive<\n'
+             '                   bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(\n'
+             '                 input, &%s)', 'bool', 1),
 }
 DECLS = {
     0x140711F50: 'bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, '
@@ -34,6 +38,7 @@ DECLS = {
     0x140753F60: 'bool sub_0000000140753F60(::google::protobuf::io::CodedInputStream* input, '
                  '::google::protobuf::uint32* value);   // 0x0000000140753F60',
     'uint64': None,
+    'bool': None,
 }
 
 _IMG = None
@@ -186,13 +191,37 @@ def fields(ins):
             back = ins[max(0, i - 12):i]
             lea = [o for (_, n, o) in back if n == 'lea' and o.startswith('rdx, [rdi + ')]
             store = [o for (_, n, o) in back if n == 'mov' and o.startswith(('qword ptr [rdx], ', 'dword ptr [rdx], '))]
-            setbit = [o for (_, n, o) in ins[i + 1:i + 6] if n == 'or' and o.startswith('dword ptr [rdi + ')]
+            setbit = [o for (_, n, o) in ins[i + 1:i + 10] if n == 'or' and o.startswith('dword ptr [rdi + ')]
+            after = ins[i + 1:i + 10]
+            bstore = [o for (_, n, o) in after if n == 'mov' and re.match(r'byte ptr \[rdi \+ 0x[0-9a-f]+\], al$', o)]
+            tmp = [o for (_, n, o) in back if n == 'lea' and o.startswith('rdx, [rsp + ')]
+            if tmp and bstore and setbit and any(n == 'setne' for (_, n, o) in after):
+                off = int(bstore[0].split('+')[1].split(']')[0].strip(), 0)
+                w = int(setbit[0].split('+')[1].split(']')[0].strip(), 0)
+                bit = int(setbit[0].split(',')[1].strip(), 0)
+                out.append(dict(tag=tag, off=off, word=w, bit=bit, kind='scalar', reader='bool'))
+                continue
             if lea and store and setbit and store[-1].startswith('qword'):
                 off = int(lea[-1].split('+')[1].rstrip(']').strip(), 0)
                 w = int(setbit[0].split('+')[1].split(']')[0].strip(), 0)
                 bit = int(setbit[0].split(',')[1].strip(), 0)
                 out.append(dict(tag=tag, off=off, word=w, bit=bit, kind='scalar', reader='uint64'))
                 continue
+        # a string field: mutable_x() inlined (has-bit, a new string for the empty one), WireFormatLite::ReadString
+        # (0x140A7CB80), then the UTF-8 check (0x140A93B50) Blizzard's build fails the parse on
+        if tgt == 0x140A7CB80 and i and ins[i - 1][1:] == ('mov', 'rcx, rbx'):
+            back = ins[max(0, i - 30):i]
+            setbit = [o for (_, n, o) in back if n == 'or' and o.startswith('dword ptr [rdi + ')]
+            load = [o for (_, n, o) in back if n == 'mov' and re.match(r'rdx, qword ptr \[rdi \+ 0x[0-9a-f]+\]$', o)]
+            verify = any(n == 'call' and o == '0x140a93b50' for (_, n, o) in ins[i + 1:i + 8])
+            if setbit and load:
+                off = int(load[-1].split('+')[1].rstrip(']').strip(), 0)
+                w = int(setbit[-1].split('+')[1].split(']')[0].strip(), 0)
+                bit = int(setbit[-1].split(',')[1].strip(), 0)
+                out.append(dict(tag=tag, off=off, word=w, bit=bit, kind='string', verify=verify, reader=tgt, at=a))
+                continue
+        if tgt == 0x140A93B50:
+            continue
         # a message field: mutable_x() on this, then ReadMessageNoVirtual(input, that)
         nxt = ins[i + 1:i + 4]
         prev = ins[i - 1] if i else None
@@ -245,20 +274,36 @@ def generate(va):
                 incs_extra.add('#include "google/protobuf/wire_format_lite_inl.h"')
             methods.append('    inline void set_has_%s() { _has_bits_[%d] |= 0x%08xu; }'
                            % (f['name'], (f['word'] - 0x10) // 4, f['bit']))
+        elif f['kind'] == 'string':
+            f['ctype'], f['size'], f['ptype'] = '::google::protobuf::string*', 8, 'string'
+            nm = f['name']
+            publics += ['    inline const ::google::protobuf::string& %s() const { return *%s_; }' % (nm, nm),
+                        '    inline ::google::protobuf::string* mutable_%s() {' % nm,
+                        '      set_has_%s();' % nm,
+                        '      if (%s_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {' % nm,
+                        '        // Blizzard\'s build: a new string from the game\'s allocator, null if that fails',
+                        '        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);',
+                        '        %s_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;' % nm,
+                        '      }',
+                        '      return %s_;' % nm,
+                        '    }']
+            methods.append('    inline void set_has_%s() { _has_bits_[%d] |= 0x%08xu; }'
+                           % (nm, (f['word'] - 0x10) // 4, f['bit']))
+            incs_extra.add('#include "google/protobuf/generated_message_util.h"')
+            f['read'] = ('::google::protobuf::internal::WireFormatLite::ReadString(\n'
+                         '                input, this->mutable_%s())' % nm)
+            if f['verify']:
+                f['read2'] = ('::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(\n'
+                              '            this->%s(), ::google::protobuf::internal::WireFormat::PARSE, "%s")' % (nm, nm))
         else:
             mname, mtext = registry_decl(f['mutable'])
             rname, rtext = registry_decl(f['reader'])
-            vtype = re.match(r'\s*(\w+)\s*\*', mtext).group(1)
-            rtype = re.search(r',\s*(?:const\s+)?(\w+)\s*\*\s*\w*\s*\)$', rtext).group(1)
+            # the field's type is the one its reader takes; the accessor, a member here, returns it
+            vtype = re.search(r',\s*(?:const\s+)?(\w+)\s*\*\s*\w*\s*\)$', rtext).group(1)
             f['ctype'], f['size'], f['ptype'] = vtype + '*', 8, vtype
             decls.append('class %s;' % vtype)
-            # the reader as the tree declares it, with protobuf's stream class and the field's own type
             rt = re.sub(r'\(\s*\w+\s*\*\s*(\w+)\s*,', r'(::google::protobuf::io::CodedInputStream* \1,', rtext, count=1)
-            rt = re.sub(r',\s*(const\s+)?' + rtype + r'\s*\*', ', \\1' + vtype + '*', rt)
             decls.append('%s;   // 0x%016X' % (rt, f['reader']))
-            if rtype != vtype:
-                decls.append('// iblis: differs %s and %s are one message: the reader reads what mutable_x() returns'
-                             % (rtype, vtype))
             publics.append('    %s* mutable_%s();   // 0x%016X' % (vtype, f['name'], f['mutable']))
             arg = 'mutable_%s()' % f['name']
             f['read'] = '%s(input, %s)' % (rname, arg)
@@ -266,8 +311,8 @@ def generate(va):
     priv = methods + ['', '    ::google::protobuf::UnknownFieldSet _unknown_fields_;',
                       '    ::google::protobuf::uint32 _has_bits_[%d];' % nwords, '    mutable int _cached_size_;']
     for f in sorted(fs, key=lambda f: f['off']):
-        if f['size'] == 8 and off % 8:
-            off += 4
+        while off % f['size']:
+            off += 1
         if f['off'] != off:
             raise ValueError('field at +0x%X after +0x%X: a gap pbgen does not lay out yet' % (f['off'], off))
         priv.append('    %s %s_;' % (f['ctype'], f['name']))
@@ -299,7 +344,9 @@ def generate(va):
         out.append('        if (tag == %d) {' % f['tag'])
         if i > 0:
             out.append('         parse_%s:' % nm)
-        out.append('          DO_(%s);' % f['read'] if f['kind'] == 'message' else '          DO_((%s));' % f['read'])
+        out.append('          DO_((%s));' % f['read'] if f['kind'] == 'scalar' else '          DO_(%s);' % f['read'])
+        if f.get('read2'):
+            out.append('          DO_(%s);' % f['read2'])
         if f['kind'] == 'scalar':
             out.append('          set_has_%s();' % nm)
         out += ['        } else {', '          goto handle_unusual;', '        }']

@@ -2,6 +2,7 @@
 // with the top bit set while the text is in the string's own 16-byte buffer, then that buffer. Blizzard built
 // protobuf with it in place of std::string (Source/Include/google/protobuf/stubs/common.h).
 #pragma once
+#include "D2R/Allocator.h"
 
 struct String_140035890
 {
@@ -9,6 +10,9 @@ struct String_140035890
     unsigned long long nSize;       // 0x08
     unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
     char aBuffer[16];               // 0x18
+
+    // an empty string keeps its text in its own buffer (protobuf's mutable_x() makes one: 0x14071D830)
+    String_140035890() { nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000Full; *pData = 0; }
 
     const char* data() const { return pData; }
     const char* c_str() const { return pData; }

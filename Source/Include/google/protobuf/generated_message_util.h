@@ -71,7 +71,7 @@ LIBPROTOBUF_EXPORT double NaN();
 
 // Default empty string object. Don't use the pointer directly. Instead, call
 // GetEmptyString() to get the reference.
-LIBPROTOBUF_EXPORT extern const string* empty_string_;
+LIBPROTOBUF_EXPORT extern const string* empty_string_;   // 0x0000000141DEAF58
 LIBPROTOBUF_EXPORT extern ProtobufOnceType empty_string_once_init_;
 LIBPROTOBUF_EXPORT void InitEmptyString();
 

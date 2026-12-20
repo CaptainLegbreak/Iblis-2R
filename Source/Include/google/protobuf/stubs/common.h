@@ -35,6 +35,10 @@
 #ifndef GOOGLE_PROTOBUF_COMMON_H__
 #define GOOGLE_PROTOBUF_COMMON_H__
 
+// D2R: Blizzard built protobuf for release: its asserts (GetEmptyStringAlreadyInited's, 0x14071D830) are not there
+#ifndef NDEBUG
+#define NDEBUG
+#endif
 #include <assert.h>
 #include <stdlib.h>
 #include <cstddef>
@@ -1165,7 +1169,7 @@ namespace internal {
 
 // Checks if the buffer contains structurally-valid UTF-8.  Implemented in
 // structurally_valid.cc.
-LIBPROTOBUF_EXPORT bool IsStructurallyValidUTF8(const char* buf, int len);
+LIBPROTOBUF_EXPORT bool IsStructurallyValidUTF8(const char* buf, int len);   // 0x0000000140A93B50
 
 }  // namespace internal
 
