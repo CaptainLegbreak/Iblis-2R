@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014134A070",
+ "target": "sub_000000014134A070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashKey_14134A070"
+ ],
+ "functions_verified": [
+  "0x000000014134A070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "554d9cf85077295b75d0de62587c95976b84321aa92c90fc542933d0f8ae1f3c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:28:43",
+ "contributor": "claude-cloud",
+ "chat": "2r-lqct",
+ "attempts": 2,
+ "history": []
+}
