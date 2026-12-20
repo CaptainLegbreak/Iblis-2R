@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401196D0",
+ "target": "sub_00000001401196D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MarkDead, FreeLight"
+ ],
+ "functions_verified": [
+  "0x00000001401196D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3bc0f2edeed6374a524712d3054e7bab3ecdb945c5b8fe8c7edb4f28d87e6852",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 18:16:22",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:46:01",
+   "released": "2026-12-13 00:48:24",
+   "reason": "83 vs 86 bytes: original pushes rbx before the null test (ours shrink-wraps) and tail-jumps to 0x1401300B0 with rcx = the null +0xA8 value; tried object or attachment as argument",
+   "compiles": 3,
+   "distance": 1003,
+   "last_problem": "sub_00000001401196D0: ours is 83 bytes, the original is 86",
+   "best": true
+  }
+ ]
+}
