@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C520F0",
+ "target": "Record_140C520F0::Record_140C520F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, UString_1407B9370::?$Optional_140C520F0::?$Optional_140C520F0, _K::?$Optional_140C520F0::?$Optional_140C520F0, UValue_14008D9D0::?$Optional_140C520F0::?$Optional_140C520F0, H::?$Optional_140C520F0::?$Optional_140C520F0, move, move, move, move, move, move, move, move"
+ ],
+ "functions_verified": [
+  "0x0000000140C520F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eeb1b9e3b0d4a0b60afa18e44bda0e898b92e46d5c6d8f240da3231f21e57788",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 12:47:12",
+ "contributor": "claude",
+ "chat": "2r-cz7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:53:17"
+}

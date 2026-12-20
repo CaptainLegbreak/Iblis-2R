@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409A0580",
+ "target": "Settings_1409A0580::Settings_1409A0580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Inner_1409A0580::Inner_1409A0580"
+ ],
+ "functions_verified": [
+  "0x00000001409A0580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cc4d54a11fbff5409641f756487905cfb9e0a9a4defb264ed7c5b475f8abcee3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 12:49:52",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:53:17"
+}

@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014119F8D0",
+ "target": "Object_14119F580::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, String_140035890::data, String_140035890::size, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, ReadPrimitive, google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField, Object_14119F580::mutable_unknown_fields, Object_14119F580::field2, Object_14119F580::mutable_field2, Object_14119F580::field3, Object_14119F580::mutable_field3, Object_14119F580::mutable_field4, Object_14119F580::add_field5, Object_14119F580::set_has_field2, Object_14119F580::set_has_field3, Object_14119F580::set_has_field6, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014119F8D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x269",
+   "callee": "0x0000000140735EB0",
+   "name": "",
+   "argument": 1,
+   "removed": "lea ecx, [rdx - 0x21]",
+   "bytes": "8d4adf"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4f6570e7089d096a5686cea60315d613b3a16975cdbaf8d3246d84376ee1e474",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 12:32:13",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:53:17"
+}

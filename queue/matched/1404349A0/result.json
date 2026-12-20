@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404349A0",
+ "target": "sub_00000001404349A0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404349A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a2a3560cc302eb71da720c740712da81552e7b99a6f1a9915e7bab93736aac13",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 12:51:29",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fc51",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ij91",
+   "contributor": "Codex",
+   "claimed": "",
+   "released": "2026-12-11 19:32:26",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 12:43:23",
+   "released": "2026-12-19 12:43:36",
+   "reason": "local Codex-lane source is byte-equal; COMPILE_ERROR remains: see match output",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\1404349A0\\candidate.cpp(42): error C2065: 'event': undeclared identifier",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:53:17"
+}

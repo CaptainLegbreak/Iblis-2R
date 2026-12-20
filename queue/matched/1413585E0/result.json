@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413585E0",
+ "target": "HashMap_1413585E0::Erase",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_1413585E0::operator++, HashMap_1413585E0::End"
+ ],
+ "functions_verified": [
+  "0x00000001413585E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ef911adaf28c04b09611499eeb71f4c3b2a93d34dc381b082af216b7edcaa830",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 12:26:20",
+ "contributor": "claude",
+ "chat": "2r-cz7q",
+ "attempts": 2,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:53:17"
+}

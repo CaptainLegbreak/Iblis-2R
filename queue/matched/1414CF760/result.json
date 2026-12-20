@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414CF760",
+ "target": "Owner_1414CF760::FindLowerBound",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::DH::?$_Narrow_char_traits::compare, std::D::U?$_Simple_types::?$_String_val::_Myptr, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::DU?$char_traits::?$basic_string::compare, std::D::DU?$char_traits::V?$basic_string::V?$_Tmap_traits::?$_Tree::_Getcomp, std::D::DU?$char_traits::V?$basic_string::V?$_Tmap_traits::?$_Tree::_Get_scary, std::D::DU?$char_traits::V?$basic_string::?$less::operator(), std::D::DU?$char_traits::V?$basic_string::U?$less::?$_Compressed_pair::_Get_first, _Find_lower_bound, _Unfancy, _Kfn, ?MDU?$char_traits, addressof, min, _Traits_compare"
+ ],
+ "functions_verified": [
+  "0x00000001414CF760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8c5461fbecd568f866b830a310390ebaabda327c5a7f3ef6d9590ead2503a199",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 12:47:25",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:53:17"
+}
