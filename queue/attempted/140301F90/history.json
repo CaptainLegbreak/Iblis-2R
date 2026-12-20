@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 22:51:49",
+  "released": "2026-12-19 22:59:38",
+  "reason": "Fullzero-direction specialization/all4slots retained. C++17 realvirtualcallsequencing452\u2192468/native468; residualreal0R8setup/Yoperand/NOP. CompleteprivateSplitfreshchecked592notEQUAL; no helperparity or omission. Finalopaque468source restored.",
+  "compiles": 3,
+  "distance": 1016,
+  "last_problem": "sub_0000000140301F90+0x16a: sub_0000000140301D40 is marked 0x140301d40 but the original uses 0x157bb6afd",
+  "best": true
+ }
+]
