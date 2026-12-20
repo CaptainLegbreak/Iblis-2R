@@ -62,11 +62,17 @@ bool sub_00000001405A44B0(MetaAny_1405A44B0* pAny);   // 0x00000001405A44B0
 struct Any_1405BCEB0;
 const void* sub_00000001405BCEB0(const Any_1405BCEB0* pAny);   // 0x00000001405BCEB0
 
-// The class as this setter sees it: the member at 0x8.
+// A 12-byte value copied whole.
+struct Value12
+{
+    float x, y, z;
+};
+
+// The class as this setter sees it: the member at 0x48.
 struct Class_1406F2C80
 {
-    char aUnknown00[0x8];
-    double tMember;
+    char aUnknown00[0x48];
+    Value12 tMember;
 };
 
 // 0x00000001406F2C80
@@ -75,7 +81,8 @@ bool sub_00000001406F2C80(MetaHandle_1406F2C80 tInstance, MetaAny_140548580 tVal
     Class_1406F2C80* pClass = (Class_1406F2C80*)sub_00000001406F8590(reinterpret_cast<const Any_1406F8590*>(&tInstance.tAny));
     if (pClass && sub_00000001405A44B0(reinterpret_cast<MetaAny_1405A44B0*>(&tValue)))
     {
-        pClass->tMember = *static_cast<const double*>(sub_00000001405BCEB0(reinterpret_cast<const Any_1405BCEB0*>(&tValue)));
+        const Value12 tCast = *static_cast<const Value12*>(sub_00000001405BCEB0(reinterpret_cast<const Any_1405BCEB0*>(&tValue)));
+        pClass->tMember = tCast;
         return true;
     }
     return false;
