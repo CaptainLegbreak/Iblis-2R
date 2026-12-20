@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:59:25",
+  "released": "2026-12-19 19:17:12",
+  "reason": "Full primary ScatterSub currentBYTEflag+literalfull64 Game RNG991/native1075; natural inline952 outlineswork, forceinline actualhelpers restored. Broader nullableframe/getter/RNGphase unresolved. Stamp only afterfactory; no EQUAL.",
+  "compiles": 3,
+  "distance": 1069,
+  "last_problem": "MISSILE_CltDoScatterSub: ours is 952 bytes, the original is 1075",
+  "best": true
+ }
+]
