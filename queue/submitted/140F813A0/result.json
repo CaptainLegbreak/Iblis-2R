@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F813A0",
+ "target": "Object_140F813A0::GetCount",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Max_140F813A0, Clamp_140F813A0, CeilToInt_140F813A0"
+ ],
+ "functions_verified": [
+  "0x0000000140F81150",
+  "0x0000000140F813A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "40502eb24f69fe47fd8ca7b4e8de77a7af4b2c8957347b9142ee87da9e905cdb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:33:23",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": []
+}
