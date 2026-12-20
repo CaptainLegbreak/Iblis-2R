@@ -1,0 +1,9 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-19 23:05:17
+
+# OutdoorGenerate full source port / current ABI
+Positiveidentity officialexact258FD0 type3dispatch +fullprimaryOutdoors629. Fullinlinedhelpers ScaleAndMerge484; OutJung269/283 Travincal/Act3; OutSiege660/710/725 Edge/Sanctum/Act4, original25tableliteral at1731430 retained. All15direct APIroles identified bysource andwholecurrentflows; no unknown/protected bodywork. Modern4Grid40 independently matched301BA0/301C50, actualOutdoorfields widthsA8/AC/B0/B4, vertexB8, OrthroomData338. Correctknown globalheap Free path only.
+InitiallyUNTRIEDhelddueuseddirection3rdR8 notsetafterGetActNo. NEWcompleteowned301F90(468)/301D40(585) establishincomingR8 ignored andallverticesdirection0, OrthR9gap retained. Both APIssource4formalswithrealoriginal0; no arbitrarycarrier/argomission. ChildbodiesreconstructedbutNOT EQUAL, remainopaquehere (no falseIPRA/privateparity).
+Then re-ownednormalcallerandmade TWOcompletevalidports, BOTH1142/native1126. FullprimaryliteralScaleAndMerge has currentcursorRBX/nextRDI versusnativevolatilecurrentRCX,nextRBX,onlynext-linkaddressRDI survivesFree. Labelled equivalentnext-link erasecursor source isINERT. Otheractualdifference3B XORR8D setupforreal0 andloopalignment. Aftervertexprefix, ALLAct3/Act4/switch/presetcall bodies line up, not a16byte-only hit. No padding/NOP/base/flags/barriers/extraargs orhelperhiding. No EQUAL. Actualsource literal100B data retained, mainlengthfailure didnotindependentlyreportdatacomparison, doNOTclaimthatchecked.
+OpaqueSpawnEx actual7/versionprefixed andSecondaryBorder4 declarationshave explicitsourceproved exceptions toolderpartialcallbackcontexttypes; neveralteredverifiedcallee/source. Source2D2Castclass mode notinvented.
+Currentfullsource+ABIpacket preservedforfuturefreshowner, no ownrepeat.
