@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 01:18:58",
+  "released": "2026-12-20 01:23:18",
+  "reason": "2 bytes: mask in rcx vs rax in the empty case; rest matches",
+  "compiles": 5,
+  "distance": 2,
+  "last_problem": "sub_00000001409539B0: ours is 196 bytes, the original is 182",
+  "best": true
+ }
+]
