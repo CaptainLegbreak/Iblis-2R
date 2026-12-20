@@ -9,11 +9,15 @@
 #include "google/protobuf/wire_format.h"
 #include "google/protobuf/wire_format_ltcg.h"
 
-class Message_1411965D0 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x00000001411968F0
-};
+class Message_1411965D0;
+namespace google {
+namespace protobuf {
+namespace internal {
+template <>
+int WireFormatLite::MessageSizeNoVirtual<Message_1411965D0>(const Message_1411965D0& value);   // 0x00000001411968F0
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 bool sub_00000001411965D0(::google::protobuf::io::CodedInputStream* input, Message_1411965D0* value);   // 0x00000001411965D0
 
 enum Object_141194620_Field2 {
