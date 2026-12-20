@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001402E6770: ours is 206 bytes, the original is 205",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 23:34:46",
+  "released": "2026-12-19 23:35:51",
+  "reason": "FreshownerONEactualINTInside(Coord*)fullprimary448+Coord60andnestedDrlgLogic594probe206/native205 unchangedoldREX widthsum/y-lifetimephase. Newtypedhelperhypothesisconsumed; noothergrammar/flags. Bothmatchedcalleesopaqueallslots.",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "sub_00000001402E6770: ours is 206 bytes, the original is 205"
  }
 ]
