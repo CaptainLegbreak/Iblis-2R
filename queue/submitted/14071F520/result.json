@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014071F520",
+ "target": "Object_14071F390::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, ReadPrimitive, Object_14071F390::mutable_unknown_fields, Object_14071F390::set_has_field2, Object_14071F390::set_has_field3, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014071F520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a603e72591403dce0497d2e75bb57e0d302bb3a4e9da2873ff2e37950182eee1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:42:26",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}
