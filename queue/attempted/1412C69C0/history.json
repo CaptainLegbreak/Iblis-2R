@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:43:58",
+  "released": "2026-12-20 12:49:08",
+  "reason": "store scheduling only: strings' nSize/nCapacity stores after the 0x14005CDA0 call sink to the end in ours; &tPath computed after the literal test (see notes)",
+  "compiles": 6,
+  "distance": 1013,
+  "last_problem": "Settings_1412C69C0::Settings_1412C69C0+0x71: g_000000014171D2C4 is marked 0x14171d2c4 but the original uses 0x17664aa65",
+  "best": true
+ }
+]
