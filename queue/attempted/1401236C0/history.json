@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:44:14",
+  "released": "2026-12-19 17:50:16",
+  "reason": "Fullprimary modern secondaryformulaBC port527/native554; native pointerprefix copy +field snapshots539, proven0..3zero guard/constrefMax526worse. Threeboundedsourceprobes, broad getter/argphases; all actual initializedprefix/API slots retained.",
+  "compiles": 3,
+  "distance": 1015,
+  "last_problem": "sub_00000001401236C0: ours is 526 bytes, the original is 554",
+  "best": true
+ }
+]
