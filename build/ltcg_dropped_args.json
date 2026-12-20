@@ -587,6 +587,146 @@
    ],
    "manual": true,
    "evidence": "12 of the 13 direct call sites leave the fifth (stack) argument [rsp+0x20] unset while keeping its slot in the frame; 93847's verified source passes a bool there. The one site that stores [rsp+0x20] (0x140453730) still matches as it is. Found matching 0x1404B85A0 (chat 2r-cx7a)."
+  },
+  "0x00000001410887F0": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    0,
+    2
+   ],
+   "manual": true,
+   "evidence": "both direct call sites (0x1410870d2 in 0x141087060, 0x141087586 in 0x141087550) store stack arguments 5, 6, 7 and 9 ([rsp+0x20], [rsp+0x28], [rsp+0x30], [rsp+0x40]) and never store argument 8 ([rsp+0x38]); LTCG dropped the unused argument; unlocks 0x141087550"
+  },
+  "0x0000000141088DA0": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    0,
+    2
+   ],
+   "manual": true,
+   "evidence": "both direct call sites (0x141087169 in 0x1410870f0, 0x1410875c6 in 0x141087590) store stack arguments 5, 6, 7 and 9 ([rsp+0x20], [rsp+0x28], [rsp+0x30], [rsp+0x40]) and never store argument 8 ([rsp+0x38]); LTCG dropped the unused argument; unlocks 0x141087590"
+  },
+  "0x00000001410893A0": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    0,
+    2
+   ],
+   "manual": true,
+   "evidence": "both direct call sites (0x14108720c in 0x141087190, 0x141087606 in 0x1410875d0) store stack arguments 5, 6, 7 and 9 ([rsp+0x20], [rsp+0x28], [rsp+0x30], [rsp+0x40]) and never store argument 8 ([rsp+0x38]); LTCG dropped the unused argument; unlocks 0x1410875d0"
+  },
+  "0x0000000141089EE0": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    0,
+    2
+   ],
+   "manual": true,
+   "evidence": "both direct call sites (0x141087308 in 0x1410872a0, 0x141087686 in 0x141087650) store stack arguments 5, 6, 7 and 9 ([rsp+0x20], [rsp+0x28], [rsp+0x30], [rsp+0x40]) and never store argument 8 ([rsp+0x38]); LTCG dropped the unused argument; unlocks 0x141087650"
+  },
+  "0x000000014108A370": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    0,
+    2
+   ],
+   "manual": true,
+   "evidence": "both direct call sites (0x14108739a in 0x141087320, 0x1410876c6 in 0x141087690) store stack arguments 5, 6, 7 and 9 ([rsp+0x20], [rsp+0x28], [rsp+0x30], [rsp+0x40]) and never store argument 8 ([rsp+0x38]); LTCG dropped the unused argument; unlocks 0x141087690"
+  },
+  "0x000000014108A9F0": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    0,
+    2
+   ],
+   "manual": true,
+   "evidence": "both direct call sites (0x141087445 in 0x1410873c0, 0x141087706 in 0x1410876d0) store stack arguments 5, 6, 7 and 9 ([rsp+0x20], [rsp+0x28], [rsp+0x30], [rsp+0x40]) and never store argument 8 ([rsp+0x38]); LTCG dropped the unused argument; unlocks 0x1410876d0"
+  },
+  "0x000000014108AFE0": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    0,
+    2
+   ],
+   "manual": true,
+   "evidence": "both direct call sites (0x1410874ec in 0x141087470, 0x141087746 in 0x141087710) store stack arguments 5, 6, 7 and 9 ([rsp+0x20], [rsp+0x28], [rsp+0x30], [rsp+0x40]) and never store argument 8 ([rsp+0x38]); LTCG dropped the unused argument; unlocks 0x141087710"
   }
  }
 }
