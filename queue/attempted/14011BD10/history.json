@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:35:32",
+  "released": "2026-12-19 18:41:13",
+  "reason": "Threefullsource bodies818/822/818 native774; targetgetterfieldviewworse, trueRotateOffsets pointer-output boundaryinert. Actualwrapped32SUBADD/div2 no old__assume, all4pathslots/2asserts kept.",
+  "compiles": 3,
+  "distance": 1058,
+  "last_problem": "sub_000000014011BD10: ours is 832 bytes, the original is 774",
+  "best": true
+ }
+]
