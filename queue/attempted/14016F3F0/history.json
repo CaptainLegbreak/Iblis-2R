@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 11:57:39",
+  "released": "2026-12-20 12:02:39",
+  "reason": "186 vs 191: comparator right; original spills rcx to its home at entry and reads the uninitialised defaults from it, ours doesn't spill (uses r9 home). Tried by-value comparator object. See NOTES",
+  "compiles": 3,
+  "distance": 1005,
+  "last_problem": "sub_000000014016F3F0: ours is 186 bytes, the original is 191",
+  "best": true
+ }
+]
