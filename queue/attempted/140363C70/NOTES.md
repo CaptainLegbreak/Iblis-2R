@@ -32,3 +32,7 @@ int sub_0000000140363C70(D2UnitStrc* player,int guid) {
 }
 
 ```
+
+## 2r-mkh0 (esk), 2026-12-20 02:21:42
+
+Fresh-owner ONE full-source framework hypothesis only: complete actual matched362190 array-pointer body (unsigned version, PetList** input, int index, early negative guard) with full real GetTables hierarchy at both count sites. This replaces prior flattened raw-count/count-taking PetListFromType; full PlayerPets1077 body unchanged. Result359raw/324norm native293, five actual generated assertions vs nativefour; actual helper type does not recover native merged dataset-check boundary. No replay of old raw count/negative guard/RA families, no removal of generated checks to chase bytes. Hypothesis consumed once; releasing honest full helper source with full retail macro.
