@@ -1,0 +1,7 @@
+
+## 2r-mkh0 (esk), 2026-12-19 22:11:06
+
+Complete primary Dungeon.cpp334 InitAdjacentRoomList plus DrlgRoom.cpp959/965 ReorderNearRoomList. Modern one-Room API independently confirmed by full258E00 parent. No unknown/protectedcallee-body work. All externaldeps onlyrealheap/assert/memset.
+Two substantive source bodies. Standard <vcruntime_new.h> placementnew pointerarray value-init generates actual overflow-saturated memset after rawallocation; countgetter returnslowDWORD, inlinedReorder countersandlivenearbyCount areU64, actualroomcountDWORD. All widths explicitlyretained, no assumedupperbound. Reorder completely initializestailnull beforeouterloop checksneighbors. Primaryunsignedouterindex.
+C++14 usesvirtualR9 allocator andshifts callphase; supportedC++17 restoresnativeRAX receiver ordering. Latest stockcomparison 400normalized/400, exactly11 differingbytes ALL in first14-byte NOP alignmentregion at+82. RAW compiledOBJ alreadyhas exactlythe native4-byte+10-byte NOP pattern; stockLTCG droppedassertargument LEA is inCOLDTAIL afterALLloops, but normalizer rewrites the earlierunaffected14-byte NOP region to11+3. All operationalbytes and markedreferences otherwise match. This is an owner/tool review issue, NOT EQUAL. No tools/settings/image/flags changes, no padding/addeduses/assert workaround. Do not submit until officialcomparison passes normally. No independentlyverifiedunwind claim (maincomparison stopsatNOP).
+Sourcecandidate retained exactlyaslatest faithfulC++17 fullsource. No rawbytes/disassembly/OBJ copiedintoarchive/commit.

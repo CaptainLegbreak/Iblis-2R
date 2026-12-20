@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 22:08:27",
+  "released": "2026-12-19 22:11:06",
+  "reason": "Operational mainbytes exact400normalized; stockDIFF11 only first14B NOP alignment+82. RAWOBJ alreadymatchesnative4+10 NOP but stockLTCG coldtailassertLEA removal rewritesunaffectedearlierNOP to11+3. C++17virtualreceiver +realplacementarray constructor fixedallops. Ownerreviewneeded, no checker/padding/assert workaround or falseEQUAL.",
+  "compiles": 2,
+  "distance": 1007,
+  "last_problem": "DUNGEON_InitAdjacentRoomList: ours is 407 bytes, the original is 400",
+  "best": true
+ }
+]
