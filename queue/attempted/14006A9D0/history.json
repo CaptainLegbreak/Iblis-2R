@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 11:31:02",
+  "released": "2026-12-20 11:37:38",
+  "reason": "only the empty starter compiled. Engine Array<T>::Resize(n) for a 0x40-byte polymorphic T (vtable g_14174E408 at +0, copy via 0x14073CE60 then the int at +0x38): shrink destroys [n,count) via 0x140183D10; grow doubles capacity (cap + cap/2 bits), Allocate(n*64,16), copy, destroy old, Free if owned, default-construct the tail. The three 510-byte VAs are one template",
+  "compiles": 1,
+  "distance": 1507,
+  "last_problem": "sub_000000014006A9D0: ours is 3 bytes, the original is 510",
+  "best": true
+ }
+]
