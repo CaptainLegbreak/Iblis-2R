@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402EBAC0",
+ "target": "sub_00000001402EBAC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetLevel"
+ ],
+ "functions_verified": [
+  "0x00000001402EBAC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c131afef9d1a3a826bae88299c05db1f6da3390db6029b85aeb35a9ece7900cb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:30:44",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
