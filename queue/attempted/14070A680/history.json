@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:48:40",
+  "released": "2026-12-20 01:52:33",
+  "reason": "same size and instructions; only register choice (zero in r9 vs r8, constants in r8/rdx) and store order in the inline-string ctors differ. Layout, identity-matrix globals and variants in NOTES.md",
+  "compiles": 13,
+  "distance": 76,
+  "last_problem": "sub_000000014070A680: 80 byte(s) differ, first at +0x1b: ours c0 48 8d 43 20 48 89 43 / original c9 48 8d 43 20 48 89 43",
+  "best": true
+ }
+]
