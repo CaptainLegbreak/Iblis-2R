@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-20 00:48:11",
+  "released": "2026-12-20 01:04:24",
+  "reason": "inlined protection check: the +4-4 step folds in our build; notes have the full decode",
+  "compiles": 8,
+  "distance": 1020,
+  "last_problem": "sub_0000000140251160: ours is 454 bytes, the original is 474",
+  "best": true
+ }
+]
