@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402C6F30",
+ "target": "Vector_1402C6F30::Reserve",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ??_GObject_140087380@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001402C6F30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8d4335d7e1b921b159769bf6518ded040ed4b3e3f7dd3039025e9c92d5783df6",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 13:29:11",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}
