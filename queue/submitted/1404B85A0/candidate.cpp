@@ -10,20 +10,15 @@
 
 struct D2UnitStrc;
 struct D2GameStrc;
-struct D2AllocatorStrc;
-
-struct D2AllocatorVTableStrc
+struct IAllocator_415AEB00
 {
-    void (*pReserved[4])();
-    void (*pfFree)(D2AllocatorStrc*, void*);           // +0x20
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
-
-struct D2AllocatorStrc
-{
-    const D2AllocatorVTableStrc* pVTable;
-};
-
-D2AllocatorStrc* FOG_GetAllocator();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct AiPetEntry
 {
@@ -52,8 +47,7 @@ struct AiPetEntryVector
         if (!bInline)
         {
             void* const pAllocation = pData;
-            D2AllocatorStrc* const pAllocator = FOG_GetAllocator();
-            pAllocator->pVTable->pfFree(pAllocator, pAllocation);
+            sub_0000000140BB4BD0()->Free(pAllocation);
         }
     }
 };
@@ -103,25 +97,24 @@ struct AiPetGatherContext
     AiPetParams* pParams;                              // +0x08
 };
 
-struct D2UnitStrc{int type;};
+struct D2UnitStrc{int dwUnitType;};
 void GatherPet(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,void*); // 0x00000001404B7DA0
-void sub_0000000140365260(D2GameStrc*,D2UnitStrc*,void(*)(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,void*),void*); // 0x0000000140365260
-// D2MOO PlayerPets.cpp969 actual four-argument PLAYERPETS_IteratePets; obsolete old-build fifth flag removed.
+void sub_0000000140365260(D2GameStrc*,D2UnitStrc*,void(*)(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,void*),void*,bool); // 0x0000000140365260
+// PLAYERPETS_IteratePets with 93847's fifth flag: LTCG dropped its setup at 12 of the 13 call sites (frame keeps the slot).
 // 0x00000001404B85A0
 void sub_00000001404B85A0_InitPetParams(D2GameStrc* pGame, D2UnitStrc* pSelf, D2UnitStrc* pOwner, AiPetParams* pParams)
 {
+    AiPetGatherContext tContext;
     *pParams = AiPetParams();
     pParams->nValue00 = 784;
     pParams->nValue04 = 2500;
     pParams->nValue08 = 60;
     pParams->nValue0C = 0;
 
-    if (pOwner && pOwner->type == 0)
+    if (pOwner && pOwner->dwUnitType == 0)
     {
-        AiPetGatherContext tContext;
         tContext.pSelf = pSelf;
         tContext.pParams = pParams;
-        sub_0000000140365260(pGame,pOwner,GatherPet,&tContext);
+        sub_0000000140365260(pGame,pOwner,GatherPet,&tContext,false);
     }
 }
-

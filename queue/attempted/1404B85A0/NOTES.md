@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-18 14:24:58
-
-Source-led AiPet params reset from local93847complete source. Three valid probes: current D2MOO PlayerPets.cpp969 four-arg IteratePets gives361/native360 with frame270/native280 and temporary/context shifted16; C++17 inert. Original93847 source retained fifth bool flag=false; restoring documented legacy fifth argument yields365/native360 and native280 frame/relative storage phases. Suspected original LTCG drops fifth stack flag setup while retaining outgoing slot reservation; not established normalizer fix and no manual byte edits. Full body/operator/private dependencies not synthesized. Public source declaration only; no unknown callee binary inspection. Target source and receipts preserved for owner ABI audit. Process-only canonical compiler headers not needed here.
