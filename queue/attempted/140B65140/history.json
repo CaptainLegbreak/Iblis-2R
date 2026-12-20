@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:21:29",
+  "released": "2026-12-20 01:27:27",
+  "reason": "51 bytes: frame is sub rsp,0x30 with aMask[4] at rsp+0x20 in the original; ours reuses the dead 5th argument's stack slot for aMask (sub rsp,0x20). Everything else matches; tried union, early declaration, memcpy of &nType, 6th param, struct 5th param",
+  "compiles": 15,
+  "distance": 51,
+  "last_problem": "sub_0000000140B65140: 51 byte(s) differ, first at +0x18: ours 20 33 c0 0f 57 c0 0f 11 / original 30 33 c0 0f 57 c0 0f 11",
+  "best": true
+ }
+]
