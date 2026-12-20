@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-20 01:24:52",
+  "released": "2026-12-20 01:27:03",
+  "reason": "Fullprimary PlacePair2sourcebodies456/445 vs497, actualPackedFile getter/newU64Wordboundarynegative; nativewidth/loopRAphase broad. No volatile/grammar/extrauses/ABIomission, sourcepreserved.",
+  "compiles": 2,
+  "distance": 1041,
+  "last_problem": "sub_0000000140304700: ours is 445 bytes, the original is 497",
+  "best": true
+ }
+]
