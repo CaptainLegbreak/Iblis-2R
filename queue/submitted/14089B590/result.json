@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014089B590",
+ "target": "sub_000000014089B590",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MetaAny_140548580::~MetaAny_140548580, MetaHandle_14089B590::~MetaHandle_14089B590"
+ ],
+ "functions_verified": [
+  "0x000000014089B590"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3254de8a8bfd047715a1d06bab0cbd892ca5edecf4fdbc4323ddacca95b4b3d1",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 13:46:42",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
