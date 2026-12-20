@@ -1,0 +1,3 @@
+# ClientDo90 Spray — EQUAL355
+
+Validated source table Do90 +complete primary Unknown004F1430.cpp283. Actual source-known nullable room/town check uses real Room18->DrlgRoom90->Level1F8; full sound lookup/update/play and three-per-pass local spray missile calls kept opaque with actual signatures. FIRST substantive body all355 bytes EQUAL; then fixed declaration-parser same-line forward declaration and canonical sound Unit pointer names, unchanged code. Fresh logged stock EQUAL. No unwind count printed, none claimed. No qualifier/flags/padding/checker/ABI omissions, no networking/protected-body work or game execution.

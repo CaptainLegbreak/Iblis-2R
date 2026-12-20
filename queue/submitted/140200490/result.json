@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140200490",
+ "target": "sub_0000000140200490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, Town"
+ ],
+ "functions_verified": [
+  "0x0000000140200490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c0c1754b37166f82c35f70fe8b8633370df16d78664f61ccbc40d43e1d7b83ff",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 17:10:16",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
