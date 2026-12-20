@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 11:57:39",
+  "released": "2026-12-20 12:01:24",
+  "reason": "190 vs 191: loop and frees right (unsigned count, end-relative negative index); only the prologue differs: original saves rbp/rsi up front and zeroes ebp before the first null test, ours shrink-wraps. See NOTES",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "EntryList_140FBD8D0::Clear: ours is 190 bytes, the original is 191",
+  "best": true
+ }
+]
