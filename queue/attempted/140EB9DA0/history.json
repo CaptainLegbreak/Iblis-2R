@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:13:13",
+  "released": "2026-12-20 12:20:23",
+  "reason": "strided float-pair min/max with a fast-path tail call; loop matches, fast path doesn't (orig keeps the -1/0 step in rbx with a 0x38 frame, sete+cmove for the uniform flag). See NOTES",
+  "compiles": 3,
+  "distance": 1037,
+  "last_problem": "sub_0000000140EB9DA0: ours is 156 bytes, the original is 194",
+  "best": true
+ }
+]
