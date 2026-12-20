@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EFF1B0",
+ "target": "sub_0000000140EFF1B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Ref_140EFF1B0::Ref_140EFF1B0, Ref_140EFF1B0::~Ref_140EFF1B0, ??_GRef_140EFF1B0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140EFF1B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rsi home +0x10 -> +0x18, rdi home +0x18 -> +0x20; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "96c68f4f536cfb0cbc95c3393b3aef10de0283121598440c7c89e2f4f5d89e0f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:02:22",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": []
+}
