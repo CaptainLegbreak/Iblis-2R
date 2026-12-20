@@ -4,16 +4,20 @@
 #include <algorithm>
 #include <array>
 #include <tuple>
+#include <vector>
 
 struct Sparse_140534A50
 {
-    char pad00[0x08];
-    unsigned int** ppPages;         // 0x08
-    unsigned int** ppPagesEnd;      // 0x10
-    __forceinline bool contains(unsigned int nEntity) const
+    void* pVtbl;                                // 0x00
+    std::vector<unsigned int*> sparse;          // 0x08
+
+    static unsigned long long page(unsigned int nEntity) { return (unsigned long long)((nEntity & 0xFFFFF) / 256); }
+    static unsigned long long offset(unsigned int nEntity) { return (unsigned long long)(nEntity & 0xFF); }
+
+    bool contains(unsigned int nEntity) const
     {
-        const unsigned long long nPage = ((unsigned long long)nEntity >> 8) & 0xFFF;
-        return nPage < (unsigned long long)(ppPagesEnd - ppPages) && ppPages[nPage] && (ppPages[nPage][nEntity & 0xFF] & 0xFFFFF) != 0xFFFFF;
+        const auto curr = page(nEntity);
+        return (curr < sparse.size() && sparse[curr] && (sparse[curr][offset(nEntity)] & 0xFFFFF) != 0xFFFFF);
     }
 };
 
