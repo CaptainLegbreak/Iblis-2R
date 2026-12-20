@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-20 22:30:20",
+  "released": "2026-12-20 23:08:35",
+  "reason": "named default Slot + index loop reproduces the overlapping qword fill and bt; left: original has /GS cookie and 0x60 frame (default slot at rsp+0x20 is a GS buffer, type unknown), zero kept in edi. See NOTES",
+  "compiles": 11,
+  "distance": 1027,
+  "last_problem": "Pool_1405EAD40::Clear: ours is 318 bytes, the original is 353",
+  "best": true
  }
 ]
