@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402DD8A0",
+ "target": "sub_00000001402DD8A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Allocate_1402DD8A0"
+ ],
+ "functions_verified": [
+  "0x00000001402DD8A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d4eff0a1a78554b869598a657b107ba26975bc15a6fc38ee2699367cc32eed71",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:30:02",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 2,
+ "history": []
+}
