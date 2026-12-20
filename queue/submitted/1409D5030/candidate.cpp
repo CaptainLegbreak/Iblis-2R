@@ -7,7 +7,8 @@ typedef void (*Free_00000001409296E0)(void* pMemory, int nFlags);
 extern Free_00000001409296E0 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
-void sub_0000000140978F90(void* pMember);   // 0x0000000140978F90
+struct Array_140978F90;
+void sub_0000000140978F90(Array_140978F90* pArray);   // 0x0000000140978F90
 void sub_000000014084CCB0(void* pHandle);   // 0x000000014084CCB0
 
 struct Shared_00000001409D5030
@@ -28,7 +29,7 @@ struct Object_00000001409D5030
 // 0x00000001409D5030
 void sub_00000001409D5030(Object_00000001409D5030* pThis)
 {
-    sub_0000000140978F90(pThis->aMember);
+    sub_0000000140978F90((Array_140978F90*)pThis->aMember);
     Shared_00000001409D5030* pShared = pThis->pShared;
     if (pShared && _InterlockedExchangeAdd(&pShared->nRefs, -1) == 1)
     {
