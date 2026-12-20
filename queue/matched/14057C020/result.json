@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014057C020",
+ "target": "sub_000000014057C020",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ItemVector_14057C020::ItemVector_14057C020, Hash, FindLink, GetNode"
+ ],
+ "functions_verified": [
+  "0x000000014057C020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4109a90491486364c82728d9f957d108386dceee5bbc76eee5fbfa11c41b817b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 12:59:17",
+ "contributor": "claude",
+ "chat": "2r-cz7q",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 13:22:31"
+}

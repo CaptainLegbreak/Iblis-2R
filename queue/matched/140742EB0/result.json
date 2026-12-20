@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140742EB0",
+ "target": "Object_140742EB0::sub_0000000140742EB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, Object_140742EB0::mutable_unknown_fields, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x0000000140742EB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8f29e16f41e9ad1d834ee6b8ad4eea19063a0744589d11ba7258a57d64df98c5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 13:06:48",
+ "contributor": "claude",
+ "chat": "2r-sjtr",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:43:33",
+   "released": "2026-12-20 02:43:42",
+   "reason": "pbgen draft (protoc 2.6.1 MergePartialFromCodedStream) COMPILE_ERROR: Z:\\home\\claude\\iblis-2r\\work\\140742EB0\\candidate.cpp(12): error C2332: 'class': missing tag name Z:\\home\\claude\\iblis-2r\\work\\140742EB0\\candidate.cpp(12): error C2628: '<unnamed-tag>' followed by 'void' is illegal (did you forget a ';'?)",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\140742EB0\\candidate.cpp(12): error C2332: 'class': missing tag name"
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 12:22:17",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 13:22:31"
+}

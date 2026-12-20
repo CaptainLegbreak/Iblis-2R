@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140840F30",
+ "target": "Lists_140840F30::Lists_140840F30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): $0BAA::?$InlineArray_140840F30::?$InlineArray_140840F30, $00::?$InlineArray_140840F30::?$InlineArray_140840F30, $0CA::?$InlineArray_140840F30::?$InlineArray_140840F30, $0EA::?$InlineArray_140840F30::?$InlineArray_140840F30, $07::?$InlineArray_140840F30::?$InlineArray_140840F30"
+ ],
+ "functions_verified": [
+  "0x0000000140840F30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cffac7b83c50d52217a627b97a748849c4d6cbc99f27261f6ad29a2ba5658939",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 13:03:41",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 13:22:31"
+}
