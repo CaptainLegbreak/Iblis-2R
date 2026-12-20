@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 00:20:41",
+  "released": "2026-12-20 00:22:38",
+  "reason": "Fullprimary MergeMazeRooms417/native417 sole15headbytes/3groups levelRAXbeforelazyNVs vslevelRBXafter; first/maze loadorder. CompleteactualCoord/Distance/Direction/HasMap+alllinks retained; firstRoom snapshot inert.2boundedbodies,nopadding/qualifiers/clobbers.",
+  "compiles": 2,
+  "distance": 15,
+  "last_problem": "sub_00000001402EFF20: 15 byte(s) differ, first at +0x1f: ours 89 5c 24 30 48 8b 99 90 / original 8b 81 90 00 00 00 48 89",
+  "best": true
+ }
+]
