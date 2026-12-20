@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001401BC2C0",
  "target": "SKILLS_ScatterRequestsAroundTarget",
  "problems": [
@@ -28,5 +28,7 @@
  "contributor": "esk",
  "chat": "2r-lanes0406-esk",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:35:00"
 }

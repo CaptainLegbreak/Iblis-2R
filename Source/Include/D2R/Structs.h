@@ -2724,6 +2724,7 @@ struct EffectContext;
 struct Elem140576520;
 struct Elem140638AB0;
 struct Elem_140269BB0;
+struct Elem_140538A30;
 struct Elem_1406AEC20;
 struct Elem_1411437F0;
 struct Element;
@@ -7136,6 +7137,7 @@ struct Owner_1404E80C0;
 struct Owner_1404ECC70;
 struct Owner_14052C490;
 struct Owner_140533920;
+struct Owner_140538A30;
 struct Owner_140565CD0;
 struct Owner_140565E00;
 struct Owner_140575440;
@@ -61019,6 +61021,13 @@ struct Owner_140533920
     long long nCapacity;                             // +0x18  0x0000000140533920
     char _unk0x20[0xA0];
     bool bConstructed;                               // +0xC0  0x0000000140533920
+};
+
+struct Owner_140538A30
+{
+    char _unk0x00[0x38];
+    Elem_140538A30* pBegin;                          // +0x38  0x0000000140538A30
+    Elem_140538A30* pEnd;                            // +0x40  0x0000000140538A30
 };
 
 struct Owner_140565CD0

@@ -89216,6 +89216,12 @@
 "source": "definition in 0x0000000140132740",
 "text": "D2UnitStrc*sub_0000000140132740(D2UnitStrc*u,int missile,int x,int y,int skill,int level,int castId,int input8,int input9);"
 },
+"0x0000000140132930": {
+"name": "sub_0000000140132930",
+"proto": "D2UnitStrc*(D2UnitStrc*,int,int,int,int,int,int,int,int,int)",
+"source": "declarations in 1 unit(s)",
+"text": "D2UnitStrc*sub_0000000140132930(D2UnitStrc*,int,int,int,int,int,int,int,int,int);"
+},
 "0x0000000140132AD0": {
 "name": "sub_0000000140132AD0",
 "proto": "void**(void*,void**)",
@@ -91667,8 +91673,8 @@
 "0x00000001401BC2C0": {
 "name": "SKILLS_ScatterRequestsAroundTarget",
 "proto": "int(D2UnitStrc*,int,int,int,int,int,int)",
-"source": "declarations in 1 unit(s)",
-"text": "int SKILLS_ScatterRequestsAroundTarget(D2UnitStrc*,int,int,int,int,int,int);"
+"source": "definition in 0x00000001401BC2C0",
+"text": "int SKILLS_ScatterRequestsAroundTarget(D2UnitStrc*u,int missile,int count,int range,int id,int level,int extra);"
 },
 "0x00000001401BC4F0": {
 "name": "sub_00000001401BC4F0",
@@ -107605,6 +107611,12 @@
 "proto": "void(D2Stack1405389F0Strc*,long long)",
 "source": "definition in 0x00000001405389F0",
 "text": "void sub_00000001405389F0(D2Stack1405389F0Strc* pStack, long long nSlot);"
+},
+"0x0000000140538A30": {
+"name": "sub_0000000140538A30",
+"proto": "void(Owner_140538A30*,unsigned long long)",
+"source": "definition in 0x0000000140538A30",
+"text": "void sub_0000000140538A30(Owner_140538A30* pThis, unsigned long long nIndex);"
 },
 "0x0000000140538C20": {
 "name": "sub_0000000140538C20",
@@ -168919,6 +168931,12 @@
 "proto": "float(FloatSpan_140F81150*)",
 "source": "definition in 0x0000000140F81150",
 "text": "float sub_0000000140F81150(FloatSpan_140F81150* pSpan);"
+},
+"0x0000000140F813A0": {
+"name": "Object_140F813A0::GetCount",
+"proto": "unsigned int(FloatSpan_140F81150*)",
+"source": "definition in 0x0000000140F813A0",
+"text": "unsigned Object_140F813A0::GetCount(FloatSpan_140F81150* pSpan);"
 },
 "0x0000000140F81450": {
 "name": "sub_0000000140F81450",
