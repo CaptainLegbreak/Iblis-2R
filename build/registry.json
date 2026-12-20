@@ -30906,6 +30906,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern void* g_0000000141DEA130;"
 },
+"0x0000000141DEA180": {
+"name": "g_0000000141DEA180",
+"proto": "unsigned char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern unsigned char g_0000000141DEA180[256];"
+},
 "0x0000000141DEA290": {
 "name": "g_0000000141DEA290",
 "proto": "Network_1407C0350*",
@@ -131101,6 +131107,12 @@
 "proto": "void(Source_1407F3F30*)",
 "source": "definition in 0x00000001407F3F30",
 "text": "void sub_00000001407F3F30(Source_1407F3F30* pSource);"
+},
+"0x00000001407F3F90": {
+"name": "sub_00000001407F3F90",
+"proto": "unsigned int(char const*,unsigned int)",
+"source": "definition in 0x00000001407F3F90",
+"text": "unsigned int sub_00000001407F3F90(const char* pText, unsigned int nIndex);"
 },
 "0x00000001407F4750": {
 "name": "sub_00000001407F4750",
