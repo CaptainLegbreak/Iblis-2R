@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-19 18:56:49
+
+Complete primary Missile.cpp7096 AND full modern supported unpaired1401A9690 independentlyidentified actualPickSub body. All4draws, descriptor152/castId/frameElapsedStamp andfullfloatdelta/opaque APIs retained. Actual modern signedLimited import confirmed by1A9690: unsignedbaseline1098normalized/native1103; signedreturnview gives1103/native1103 ONLY25 register-operand bytes inclXMM7vsnative6 andGPRroles. Full literal modernport adds actualternaryfrequency/oneSeedcapture/memset/readonlyconstframehelper signatures: inert25bytes. Threevalidfullsourcebodies. No LOCALcalls. Actual3BD340 Stamp hierarchy computeselapsedFIRST,then destinationType/Data read; oldfilelineasserts absent currentcaller, actualsingleSeedFOGassert unchanged. Defined wrap32 arithmetic, no positivityassumptions/flags/padding/checkchanges. Rotate before RAgrammar.
