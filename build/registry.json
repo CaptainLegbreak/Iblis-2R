@@ -6453,7 +6453,7 @@
 "0x0000000141788AB8": {
 "name": "g_0000000141788AB8",
 "proto": "char[]",
-"source": "declarations in 1624 unit(s)",
+"source": "declarations in 1605 unit(s)",
 "text": "extern const char g_0000000141788AB8[];"
 },
 "0x0000000141788BB8": {
@@ -54339,13 +54339,13 @@
 "0x0000000141F2E6B8": {
 "name": "g_0000000141F2E6B8",
 "proto": "DefaultAllocator",
-"source": "declarations in 1624 unit(s)",
+"source": "declarations in 1605 unit(s)",
 "text": "extern DefaultAllocator g_0000000141F2E6B8;"
 },
 "0x0000000141F2E780": {
 "name": "g_0000000141F2E780",
 "proto": "IAllocator*",
-"source": "declarations in 1624 unit(s)",
+"source": "declarations in 1605 unit(s)",
 "text": "extern IAllocator* g_0000000141F2E780;"
 },
 "0x0000000141F2E790": {
@@ -124785,10 +124785,10 @@
 "text": "void sub_000000014071A8D0(Message_14071A8D0* pThis, void* pOutput);"
 },
 "0x000000014071A940": {
-"name": "Message_14071A940::Serialize",
+"name": "Message_14071A940::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x000000014071A940",
-"text": "unsigned char* Message_14071A940::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_14071A940::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x000000014071A9E0": {
 "name": "Message_000000014071A9E0::MergeFrom",
@@ -125211,10 +125211,10 @@
 "text": "void Message_1407228A0::Clear();"
 },
 "0x0000000140722D00": {
-"name": "Message_140722D00::Serialize",
+"name": "Message_140722D00::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000140722D00",
-"text": "unsigned char* Message_140722D00::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_140722D00::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x0000000140722F50": {
 "name": "Message_0000000140722F50::MergeFrom",
@@ -125343,10 +125343,10 @@
 "text": "void sub_0000000140726360(Message_140726360* pSelf, void* pOutput);"
 },
 "0x0000000140726400": {
-"name": "Message_140726400::Serialize",
+"name": "Message_140726400::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000140726400",
-"text": "unsigned char* Message_140726400::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_140726400::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x00000001407264D0": {
 "name": "Message_00000001407264D0::MergeFrom",
@@ -125817,10 +125817,10 @@
 "text": "void Message_14072FB70::Clear();"
 },
 "0x000000014072FE80": {
-"name": "Message_14072FE80::Serialize",
+"name": "Message_14072FE80::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x000000014072FE80",
-"text": "unsigned char* Message_14072FE80::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_14072FE80::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x000000014072FF80": {
 "name": "Message_000000014072FF80::MergeFrom",
@@ -127160,6 +127160,30 @@
 "source": "definition in 0x000000014074D640",
 "text": "void Message_14074D640::Clear();"
 },
+"0x000000014074D700": {
+"name": "MergePartialFromCodedStream",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x000000014074E160": {
+"name": "SerializeWithCachedSizes",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x000000014074E620": {
+"name": "SerializeWithCachedSizesToArray",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x000000014074EA10": {
+"name": "ByteSize",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x000000014074F160": {
 "name": "Message_000000014074F160::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -127287,10 +127311,28 @@
 "text": "void Message_1407511C0::Clear();"
 },
 "0x0000000140751240": {
-"name": "sub_0000000140751240",
+"name": "MergePartialFromCodedStream",
 "proto": "bool(Message_140751240*,CodedInput_14122C5C0*)",
 "source": "declarations in 1 unit(s)",
 "text": "bool sub_0000000140751240(Message_140751240* pThis, CodedInput_14122C5C0* pInput);"
+},
+"0x0000000140751550": {
+"name": "SerializeWithCachedSizes",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x00000001407516D0": {
+"name": "SerializeWithCachedSizesToArray",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x00000001407517F0": {
+"name": "ByteSize",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x0000000140751980": {
 "name": "Message_0000000140751980::MergeFrom",
@@ -127353,10 +127395,10 @@
 "text": "void Message_140752410::Clear();"
 },
 "0x0000000140752780": {
-"name": "Message_140752780::Serialize",
+"name": "Message_140752780::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000140752780",
-"text": "unsigned char* Message_140752780::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_140752780::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x0000000140752930": {
 "name": "Message_0000000140752930::MergeFrom",
@@ -127484,11 +127526,29 @@
 "source": "definition in 0x0000000140754770",
 "text": "void Message_140754770::Clear();"
 },
+"0x00000001407547E0": {
+"name": "MergePartialFromCodedStream",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x00000001407548C0": {
 "name": "sub_00000001407548C0",
 "proto": "void(sub_00000001407548C0_Object*,void*)",
 "source": "definition in 0x00000001407548C0",
 "text": "void sub_00000001407548C0(sub_00000001407548C0_Object* pObject, void* pArg);"
+},
+"0x0000000140754910": {
+"name": "SerializeWithCachedSizesToArray",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x0000000140754970": {
+"name": "ByteSize",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x00000001407549C0": {
 "name": "Message_00000001407549C0::MergeFrom",
@@ -127557,10 +127617,10 @@
 "text": "bool sub_0000000140755440(Message_140755440* pThis, CodedInput_14122C5C0* pInput);"
 },
 "0x00000001407557D0": {
-"name": "Message_1407557D0::Serialize",
+"name": "Message_1407557D0::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x00000001407557D0",
-"text": "unsigned char* Message_1407557D0::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_1407557D0::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x00000001407559A0": {
 "name": "Message_00000001407559A0::MergeFrom",
@@ -127695,10 +127755,10 @@
 "text": "bool sub_0000000140757610(Message_140757610* pThis, CodedInput_14122C5C0* pInput);"
 },
 "0x0000000140757900": {
-"name": "Message_140757900::Serialize",
+"name": "Message_140757900::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000140757900",
-"text": "unsigned char* Message_140757900::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_140757900::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x0000000140757AA0": {
 "name": "Message_0000000140757AA0::MergeFrom",
@@ -128030,11 +128090,41 @@
 "source": "declarations in 2 unit(s)",
 "text": "void sub_000000014075D930();"
 },
+"0x000000014075DD10": {
+"name": "New",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x000000014075DD90": {
 "name": "Message_14075DD90::Clear",
 "proto": "void()",
 "source": "definition in 0x000000014075DD90",
 "text": "void Message_14075DD90::Clear();"
+},
+"0x000000014075DE20": {
+"name": "MergePartialFromCodedStream",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x000000014075E4B0": {
+"name": "SerializeWithCachedSizes",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x000000014075E740": {
+"name": "SerializeWithCachedSizesToArray",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x000000014075E900": {
+"name": "ByteSize",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x000000014075EA00": {
 "name": "Message_000000014075EA00::MergeFrom",
@@ -155860,9 +155950,9 @@
 },
 "0x0000000140C8BD60": {
 "name": "sub_0000000140C8BD60",
-"proto": "sub_0000000140C8BD00Entry*(Object_140C8BD60*)",
+"proto": "Settings_140C84E20*(Object_140C8BD60*)",
 "source": "definition in 0x0000000140C8BD60",
-"text": "sub_0000000140C8BD00Entry* sub_0000000140C8BD60(Object_140C8BD60* p);"
+"text": "Settings_140C84E20* sub_0000000140C8BD60(Object_140C8BD60* p);"
 },
 "0x0000000140C8BE00": {
 "name": "sub_0000000140C8BE00",
@@ -156262,9 +156352,9 @@
 },
 "0x0000000140C95810": {
 "name": "sub_0000000140C95810",
-"proto": "void(Message_140C95810*,Message_140C95810*)",
+"proto": "void(Element_140C83EB0*,Element_140C83EB0*)",
 "source": "definition in 0x0000000140C95810",
-"text": "void sub_0000000140C95810(Message_140C95810* pFirst, Message_140C95810* pLast);"
+"text": "void sub_0000000140C95810(Element_140C83EB0* pFirst, Element_140C83EB0* pLast);"
 },
 "0x0000000140C95890": {
 "name": "sub_0000000140C95890",
@@ -156388,9 +156478,9 @@
 },
 "0x0000000140C9AF60": {
 "name": "sub_0000000140C9AF60",
-"proto": "void(Node*)",
+"proto": "void(Array*)",
 "source": "definition in 0x0000000140C9AF60",
-"text": "void sub_0000000140C9AF60(Node* n);"
+"text": "void sub_0000000140C9AF60(Array* n);"
 },
 "0x0000000140C9C730": {
 "name": "Record_140C9C730::Record_140C9C730",
@@ -156550,9 +156640,9 @@
 },
 "0x0000000140CA1AF0": {
 "name": "sub_0000000140CA1AF0",
-"proto": "void(Node*,Node*)",
+"proto": "void(Array*,Array*)",
 "source": "declarations in 1 unit(s)",
-"text": "void sub_0000000140CA1AF0(Node* owner, Node* n);"
+"text": "void sub_0000000140CA1AF0(Array* owner, Array* n);"
 },
 "0x0000000140CA2920": {
 "name": "CodecEncodeSprite",
@@ -179553,16 +179643,16 @@
 "text": "Object_1411754E0* sub_00000001411754E0();"
 },
 "0x0000000141175620": {
-"name": "Node_141175620::Handle",
+"name": "Node_141175620::SerializeWithCachedSizes",
 "proto": "void(void*)",
 "source": "definition in 0x0000000141175620",
-"text": "void Node_141175620::Handle(void* pEvent);"
+"text": "void Node_141175620::SerializeWithCachedSizes(void* pEvent);"
 },
 "0x0000000141175670": {
-"name": "Message_141175670::Serialize",
+"name": "Message_141175670::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000141175670",
-"text": "unsigned char* Message_141175670::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_141175670::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x00000001411756C0": {
 "name": "Message_00000001411756C0::MergeFrom",
@@ -179601,10 +179691,10 @@
 "text": "void sub_0000000141175BB0(Message_141175BB0* pThis, void* pOutput);"
 },
 "0x0000000141175C40": {
-"name": "Message_141175C40::Serialize",
+"name": "Message_141175C40::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000141175C40",
-"text": "unsigned char* Message_141175C40::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_141175C40::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x0000000141175D50": {
 "name": "Message_0000000141175D50::MergeFrom",
@@ -179643,10 +179733,10 @@
 "text": "void sub_00000001411762A0(Message_00000001411762A0* pThis, void* pOutput);"
 },
 "0x0000000141176340": {
-"name": "Message_141176340::Serialize",
+"name": "Message_141176340::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000141176340",
-"text": "unsigned char* Message_141176340::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_141176340::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x0000000141176470": {
 "name": "Message_0000000141176470::MergeFrom",
@@ -179763,10 +179853,16 @@
 "text": "void sub_0000000141177FA0(Message_0000000141177FA0* pThis, void* pOutput);"
 },
 "0x0000000141178010": {
-"name": "Message_141178010::Serialize",
+"name": "Message_141178010::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000141178010",
-"text": "unsigned char* Message_141178010::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_141178010::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
+},
+"0x0000000141178080": {
+"name": "ByteSize",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x00000001411780E0": {
 "name": "Message_00000001411780E0::MergeFrom",
@@ -179865,10 +179961,10 @@
 "text": "void sub_0000000141179A20(Message_141179A20*p,void*out);"
 },
 "0x0000000141179AC0": {
-"name": "Message_141179AC0::Serialize",
+"name": "Message_141179AC0::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000141179AC0",
-"text": "unsigned char* Message_141179AC0::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_141179AC0::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x0000000141179BE0": {
 "name": "Message_0000000141179BE0::MergeFrom",
@@ -179882,11 +179978,41 @@
 "source": "definition in 0x0000000141179D20",
 "text": "void** sub_0000000141179D20(void* p1, void** pOut);"
 },
+"0x0000000141179DC0": {
+"name": "New",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x0000000141179E30": {
 "name": "Message_141179E30::Clear",
 "proto": "void()",
 "source": "definition in 0x0000000141179E30",
 "text": "void Message_141179E30::Clear();"
+},
+"0x0000000141179EA0": {
+"name": "MergePartialFromCodedStream",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x000000014117A2F0": {
+"name": "SerializeWithCachedSizes",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x000000014117A4A0": {
+"name": "SerializeWithCachedSizesToArray",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x000000014117A5C0": {
+"name": "ByteSize",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x000000014117A670": {
 "name": "Message_000000014117A670::MergeFrom",
@@ -179913,10 +180039,10 @@
 "text": "void Message_14117AAC0::Clear();"
 },
 "0x000000014117AF40": {
-"name": "Message_14117AF40::Serialize",
+"name": "Message_14117AF40::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x000000014117AF40",
-"text": "unsigned char* Message_14117AF40::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_14117AF40::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x000000014117B090": {
 "name": "Message_000000014117B090::MergeFrom",
@@ -180063,10 +180189,10 @@
 "text": "void Message_14117EC90::Clear();"
 },
 "0x000000014117F170": {
-"name": "Message_14117F170::Serialize",
+"name": "Message_14117F170::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x000000014117F170",
-"text": "unsigned char* Message_14117F170::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_14117F170::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x000000014117F320": {
 "name": "Message_000000014117F320::MergeFrom",
@@ -180165,10 +180291,10 @@
 "text": "void Message_141181780::Clear();"
 },
 "0x0000000141181B40": {
-"name": "Message_141181B40::Serialize",
+"name": "Message_141181B40::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000141181B40",
-"text": "unsigned char* Message_141181B40::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_141181B40::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x0000000141181C70": {
 "name": "Message_0000000141181C70::MergeFrom",
@@ -180189,10 +180315,10 @@
 "text": "Object_141181E50* sub_0000000141181E50();"
 },
 "0x0000000141182140": {
-"name": "Message_141182140::Serialize",
+"name": "Message_141182140::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000141182140",
-"text": "unsigned char* Message_141182140::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_141182140::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x0000000141182330": {
 "name": "Message_0000000141182330::MergeFrom",
@@ -180217,6 +180343,30 @@
 "proto": "void()",
 "source": "definition in 0x0000000141182580",
 "text": "void Message_141182580::Clear();"
+},
+"0x00000001411825F0": {
+"name": "MergePartialFromCodedStream",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x0000000141182910": {
+"name": "SerializeWithCachedSizes",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x0000000141182A50": {
+"name": "SerializeWithCachedSizesToArray",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x0000000141182B30": {
+"name": "ByteSize",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x0000000141182BD0": {
 "name": "Message_0000000141182BD0::MergeFrom",
@@ -180387,10 +180537,10 @@
 "text": "Object_141184D00* sub_0000000141184D00();"
 },
 "0x0000000141184FA0": {
-"name": "Message_141184FA0::Serialize",
+"name": "Message_141184FA0::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000141184FA0",
-"text": "unsigned char* Message_141184FA0::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_141184FA0::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x0000000141185110": {
 "name": "Message_0000000141185110::MergeFrom",
@@ -180741,10 +180891,10 @@
 "text": "void Message_14118ACD0::Clear();"
 },
 "0x000000014118B0A0": {
-"name": "Message_14118B0A0::Serialize",
+"name": "Message_14118B0A0::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x000000014118B0A0",
-"text": "unsigned char* Message_14118B0A0::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_14118B0A0::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x000000014118B1C0": {
 "name": "Message_000000014118B1C0::MergeFrom",
@@ -180807,10 +180957,10 @@
 "text": "Object_14118D040* sub_000000014118D040();"
 },
 "0x000000014118D2B0": {
-"name": "Message_14118D2B0::Serialize",
+"name": "Message_14118D2B0::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x000000014118D2B0",
-"text": "unsigned char* Message_14118D2B0::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_14118D2B0::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x000000014118D380": {
 "name": "Message_000000014118D380::MergeFrom",
@@ -181011,10 +181161,10 @@
 "text": "void Message_141193490::Clear();"
 },
 "0x0000000141193790": {
-"name": "Message_141193790::Serialize",
+"name": "Message_141193790::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000141193790",
-"text": "unsigned char* Message_141193790::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_141193790::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x0000000141193950": {
 "name": "Message_0000000141193950::MergeFrom",
@@ -181953,10 +182103,10 @@
 "text": "void Message_1411A84E0::Clear();"
 },
 "0x00000001411A8780": {
-"name": "Message_1411A8780::Serialize",
+"name": "Message_1411A8780::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x00000001411A8780",
-"text": "unsigned char* Message_1411A8780::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_1411A8780::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x00000001411A8840": {
 "name": "Message_00000001411A8840::MergeFrom",
@@ -183717,10 +183867,10 @@
 "text": "void sub_00000001411C5840(Message_1411C5840* pMessage, void* pOutput);"
 },
 "0x00000001411C58D0": {
-"name": "Message_1411C58D0::Serialize",
+"name": "Message_1411C58D0::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x00000001411C58D0",
-"text": "unsigned char* Message_1411C58D0::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_1411C58D0::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x00000001411C59A0": {
 "name": "Message_00000001411C59A0::MergeFrom",
@@ -184017,16 +184167,16 @@
 "text": "Object_1411CD000* sub_00000001411CD000();"
 },
 "0x00000001411CD140": {
-"name": "Message_1411CD140::Serialize",
+"name": "Message_1411CD140::SerializeWithCachedSizes",
 "proto": "void(void*)",
 "source": "definition in 0x00000001411CD140",
-"text": "void Message_1411CD140::Serialize(void* pOutput);"
+"text": "void Message_1411CD140::SerializeWithCachedSizes(void* pOutput);"
 },
 "0x00000001411CD1B0": {
-"name": "Message_1411CD1B0::Serialize",
+"name": "Message_1411CD1B0::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x00000001411CD1B0",
-"text": "unsigned char* Message_1411CD1B0::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_1411CD1B0::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x00000001411CD280": {
 "name": "Message_00000001411CD280::MergeFrom",
@@ -184053,10 +184203,10 @@
 "text": "void Message_1411CD4D0::Clear();"
 },
 "0x00000001411CD790": {
-"name": "Message_1411CD790::Serialize",
+"name": "Message_1411CD790::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x00000001411CD790",
-"text": "unsigned char* Message_1411CD790::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_1411CD790::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x00000001411CD8D0": {
 "name": "Message_00000001411CD8D0::MergeFrom",
@@ -184359,10 +184509,10 @@
 "text": "void sub_00000001411D2F50(Message_1411D2F50* pThis, void* pOutput);"
 },
 "0x00000001411D2FC0": {
-"name": "Message_1411D2FC0::Serialize",
+"name": "Message_1411D2FC0::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x00000001411D2FC0",
-"text": "unsigned char* Message_1411D2FC0::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_1411D2FC0::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x00000001411D3060": {
 "name": "Message_00000001411D3060::MergeFrom",
@@ -184491,10 +184641,10 @@
 "text": "void sub_00000001411D5B10(Message_1411D5B10* pThis, void* pOutput);"
 },
 "0x00000001411D5BA0": {
-"name": "Message_1411D5BA0::Serialize",
+"name": "Message_1411D5BA0::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x00000001411D5BA0",
-"text": "unsigned char* Message_1411D5BA0::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_1411D5BA0::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x00000001411D5CA0": {
 "name": "Message_00000001411D5CA0::MergeFrom",
@@ -188631,10 +188781,10 @@
 "text": "void sub_0000000141224080(Message_141224080* pSelf, void* pOutput);"
 },
 "0x0000000141224110": {
-"name": "Message_141224110::Serialize",
+"name": "Message_141224110::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000141224110",
-"text": "unsigned char* Message_141224110::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_141224110::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x0000000141224200": {
 "name": "Message_0000000141224200::MergeFrom",
@@ -189050,11 +189200,23 @@
 "source": "definition in 0x000000014122C5C0",
 "text": "bool sub_000000014122C5C0(Message_14122C5C0* pThis, CodedInput_14122C5C0* pInput);"
 },
+"0x000000014122C630": {
+"name": "SerializeWithCachedSizes",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x000000014122C650": {
 "name": "sub_000000014122C650Strc::Get",
 "proto": "sub_000000014122C650Res*(sub_000000014122C650Res*)",
 "source": "definition in 0x000000014122C650",
 "text": "sub_000000014122C650Res* sub_000000014122C650Strc::Get(sub_000000014122C650Res* pOut);"
+},
+"0x000000014122C670": {
+"name": "ByteSize",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x000000014122C6B0": {
 "name": "Message_000000014122C6B0::MergeFrom",
@@ -189272,11 +189434,41 @@
 "source": "declarations in 1 unit(s)",
 "text": "void sub_00000001412367E0();"
 },
+"0x0000000141236C40": {
+"name": "New",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x0000000141236CC0": {
 "name": "Message_141236CC0::Clear",
 "proto": "void()",
 "source": "definition in 0x0000000141236CC0",
 "text": "void Message_141236CC0::Clear();"
+},
+"0x0000000141236D50": {
+"name": "MergePartialFromCodedStream",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x00000001412374C0": {
+"name": "SerializeWithCachedSizes",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x00000001412377A0": {
+"name": "SerializeWithCachedSizesToArray",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x00000001412379A0": {
+"name": "ByteSize",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x0000000141237AC0": {
 "name": "Message_0000000141237AC0::MergeFrom",
@@ -189663,10 +189855,10 @@
 "text": "void sub_000000014123FE50(Message_14123FE50* pMessage, void* pOutput);"
 },
 "0x000000014123FEE0": {
-"name": "Message_14123FEE0::Serialize",
+"name": "Message_14123FEE0::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x000000014123FEE0",
-"text": "unsigned char* Message_14123FEE0::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_14123FEE0::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x000000014123FFB0": {
 "name": "Message_000000014123FFB0::MergeFrom",
@@ -190767,10 +190959,10 @@
 "text": "void Message_141256CB0::Clear();"
 },
 "0x0000000141257080": {
-"name": "Message_141257080::Serialize",
+"name": "Message_141257080::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000141257080",
-"text": "unsigned char* Message_141257080::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_141257080::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x0000000141257240": {
 "name": "Message_0000000141257240::MergeFrom",
@@ -191751,10 +191943,10 @@
 "text": "void sub_000000014126AF90(Message_14126AF90* pThis, void* pOutput);"
 },
 "0x000000014126B020": {
-"name": "Message_14126B020::Serialize",
+"name": "Message_14126B020::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x000000014126B020",
-"text": "unsigned char* Message_14126B020::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_14126B020::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x000000014126B160": {
 "name": "Message_000000014126B160::MergeFrom",
@@ -192213,10 +192405,10 @@
 "text": "void sub_00000001412767A0(Message_00000001412767A0* pThis, void* pOutput);"
 },
 "0x0000000141276820": {
-"name": "Message_141276820::Serialize",
+"name": "Message_141276820::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000141276820",
-"text": "unsigned char* Message_141276820::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_141276820::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x0000000141276920": {
 "name": "Message_0000000141276920::MergeFrom",
@@ -192483,10 +192675,10 @@
 "text": "Object_14127AD60* sub_000000014127AD60();"
 },
 "0x000000014127B000": {
-"name": "Message_14127B000::Serialize",
+"name": "Message_14127B000::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x000000014127B000",
-"text": "unsigned char* Message_14127B000::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_14127B000::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x000000014127B170": {
 "name": "Message_000000014127B170::MergeFrom",
@@ -192825,10 +193017,10 @@
 "text": "Object_141281DB0* sub_0000000141281DB0();"
 },
 "0x0000000141282040": {
-"name": "Message_141282040::Serialize",
+"name": "Message_141282040::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000141282040",
-"text": "unsigned char* Message_141282040::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_141282040::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x00000001412821E0": {
 "name": "Message_00000001412821E0::MergeFrom",
@@ -193539,10 +193731,10 @@
 "text": "void sub_0000000141294190(Message_141294190*p,void*out);"
 },
 "0x0000000141294230": {
-"name": "Message_141294230::Serialize",
+"name": "Message_141294230::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x0000000141294230",
-"text": "unsigned char* Message_141294230::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_141294230::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x0000000141294360": {
 "name": "Message_0000000141294360::MergeFrom",
@@ -195507,10 +195699,10 @@
 "text": "void Message_1412BEA00::Clear();"
 },
 "0x00000001412BED30": {
-"name": "Message_1412BED30::Serialize",
+"name": "Message_1412BED30::SerializeWithCachedSizesToArray",
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x00000001412BED30",
-"text": "unsigned char* Message_1412BED30::Serialize(unsigned char* pTarget);"
+"text": "unsigned char* Message_1412BED30::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x00000001412BEE20": {
 "name": "Message_00000001412BEE20::MergeFrom",
@@ -195752,11 +195944,23 @@
 "source": "definition in 0x00000001412C3910",
 "text": "Object_1412C3910* sub_00000001412C3910();"
 },
+"0x00000001412C3980": {
+"name": "MergePartialFromCodedStream",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x00000001412C3AC0": {
 "name": "sub_00000001412C3AC0",
 "proto": "void(Message_1412C3AC0*,void*)",
 "source": "definition in 0x00000001412C3AC0",
 "text": "void sub_00000001412C3AC0(Message_1412C3AC0* pMessage, void* pArg);"
+},
+"0x00000001412C3B30": {
+"name": "SerializeWithCachedSizesToArray",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x00000001412C3BD0": {
 "name": "Message_00000001412C3BD0::MergeFrom",
