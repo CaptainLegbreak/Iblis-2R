@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 10:40:59",
+  "released": "2026-12-20 10:46:00",
+  "reason": "377/394 B: structure settled; left the copy branch's pData reload and +0x14 biased destination IV (sibling 0x1410EE5F0 has the opposite bias problem). NOTES.md",
+  "compiles": 7,
+  "distance": 1007,
+  "last_problem": "Entry_1410EE890::Entry_1410EE890: ours is 377 bytes, the original is 394",
+  "best": true
+ }
+]

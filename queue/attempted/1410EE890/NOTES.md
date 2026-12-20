@@ -1,0 +1,15 @@
+
+## 2r-cz7q (claude), 2026-12-20 10:46:00
+
+# 0x1410EE890 (move constructor: callback slot + message vector + message) — chat 2r-cz7q
+
+Settled (best.cpp, 377 vs 394 B): the callback slot of 0x141314010 (nValue = 1, then 0x14008F8C0 moves); the
+message vector at +0x28 (see 0x1410EE5F0): steal the other's storage when it owns it (capacity word masked, the
+other's not-owned bit kept, its pointer and size zeroed), else allocate exactly n = size and copy-construct each
+message; then a second protobuf message at +0x40 (vtable 0x1417D2E00, four zero words, MergeFrom 0x1411C5AE0).
+Left, all in the copy branch: the original re-reads pData from the member after storing the capacity word
+(`mov rax,[r14+0x28]`) and walks a destination pointer biased by +0x14 with the source as an offset from it; it also
+saves rbx/rbp/r12/r14 where ours saves rbp/rsi/rdi/r12. 0x1410EE5F0 has the same copy loop with the opposite problem
+(original unbiased, ours biased +0x10), so the two probably share one inline helper whose exact shape is still unknown.
+Tried: plain loop, Copy(first, last, dest) helper, Reserve()+Assign() members, index loop (401 B), offset-indexed
+destination (425 B).
