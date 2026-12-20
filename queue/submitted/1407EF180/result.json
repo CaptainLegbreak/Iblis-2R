@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407EF180",
+ "target": "sub_00000001407EF180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HookFree_00000001407EF180, PEAUEntry_00000001407EF180::?$Array_00000001407EF180::Release, PEAUEntry_00000001407EF180::?$Array_00000001407EF180::Clear, PEAUEntry_00000001407EF180::?$Array_00000001407EF180::Destroy, I::?$Array_00000001407EF180::Release, I::?$Array_00000001407EF180::Clear, I::?$Array_00000001407EF180::Destroy"
+ ],
+ "functions_verified": [
+  "0x00000001407EF180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "21e4f3f3b07f02ee6e5695a4396006c1f652d88090b6f1dfd54a4d4564f406ee",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:39:28",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 12,
+ "history": []
+}
