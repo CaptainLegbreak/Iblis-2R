@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:33:15",
+  "released": "2026-12-20 00:39:52",
+  "reason": "290 vs 293: same family as 1409B2D60 (handler lookup under the owner's lock + inlined SharedRef release 0x14061D0E0). Ours hoists the lea rcx,[owner+8] above the bounds compare (original has one per path, not-found path cold at the end, likely PGO layout) and permutes registers (orig this rdi/owner rbp/id esi). Tried GetHandler member and explicit if/else.",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "Link_140F9C020::Release: ours is 290 bytes, the original is 293",
+  "best": true
+ }
+]
