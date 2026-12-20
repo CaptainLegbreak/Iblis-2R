@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:36:43",
+  "released": "2026-12-19 18:42:34",
+  "reason": "Four fullsource bodies400\u2192392\u2192397normalized/native384; trueDWORDkind/signedcoords restored. ExplicitNULL0 valuegetter helps but globalzero save and type/path/x colors differ; all wordstores/guards/API4 retained.",
+  "compiles": 4,
+  "distance": 1022,
+  "last_problem": "MISSILE_CltDoRotateTarget: ours is 411 bytes, the original is 384",
+  "best": true
+ }
+]
