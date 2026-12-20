@@ -2630,6 +2630,7 @@ struct Delegate_000000014111BF70;
 struct Delegate_0000000141125280;
 struct Delegate_000000014134F810;
 struct Delegate_1405563B0;
+struct Delegate_140568030;
 struct Delegate_14059C370;
 struct Delegate_1405F4690;
 struct Delegate_1405F9750;
@@ -8185,6 +8186,7 @@ struct Pool_0000000140A428C0;
 struct Pool_00000001415BB330;
 struct Pool_140536880;
 struct Pool_1405563B0;
+struct Pool_140568030;
 struct Pool_140568800;
 struct Pool_1405694B0;
 struct Pool_14058CBB0;
@@ -32318,6 +32320,12 @@ struct Delegate_1405563B0
 {
     char _unk0x00[0x8];
     void* pInstance;                                 // +0x08  0x00000001405563B0
+};
+
+struct Delegate_140568030
+{
+    char _unk0x00[0x8];
+    void* pInstance;                                 // +0x08  0x0000000140568030
 };
 
 struct Delegate_14059C370
@@ -69305,6 +69313,19 @@ struct Pool_1405563B0
     IntVector_1405563B0 tValues;                     // +0x38  0x00000001405563B0
     Delegate_1405563B0* pBegin;                      // +0x50  0x00000001405563B0
     Delegate_1405563B0* pEnd;                        // +0x58  0x00000001405563B0
+};
+
+struct Pool_140568030
+{
+    char _unk0x00[0x8];
+    unsigned int** ppPages;                          // +0x08  0x0000000140568030
+    unsigned int** ppPagesEnd;                       // +0x10  0x0000000140568030
+    char _unk0x18[0x20];
+    Delegate_140568030* pConstructBegin;             // +0x38  0x0000000140568030
+    Delegate_140568030* pConstructEnd;               // +0x40  0x0000000140568030
+    char _unk0x48[0x20];
+    Delegate_140568030* pUpdateBegin;                // +0x68  0x0000000140568030
+    Delegate_140568030* pUpdateEnd;                  // +0x70  0x0000000140568030
 };
 
 struct Pool_140568800

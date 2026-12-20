@@ -37157,6 +37157,14 @@
 "0x00000001405563B0"
 ]
 },
+"Delegate_140568030": {
+"pInstance": [
+8,
+8,
+"void* pInstance;",
+"0x0000000140568030"
+]
+},
 "Delegate_14059C370": {
 "pContext": [
 8,
@@ -114143,6 +114151,44 @@
 24,
 "IntVector_1405563B0 tValues;",
 "0x00000001405563B0"
+]
+},
+"Pool_140568030": {
+"pConstructBegin": [
+56,
+8,
+"Delegate_140568030* pConstructBegin;",
+"0x0000000140568030"
+],
+"pConstructEnd": [
+64,
+8,
+"Delegate_140568030* pConstructEnd;",
+"0x0000000140568030"
+],
+"pUpdateBegin": [
+104,
+8,
+"Delegate_140568030* pUpdateBegin;",
+"0x0000000140568030"
+],
+"pUpdateEnd": [
+112,
+8,
+"Delegate_140568030* pUpdateEnd;",
+"0x0000000140568030"
+],
+"ppPages": [
+8,
+8,
+"unsigned int** ppPages;",
+"0x0000000140568030"
+],
+"ppPagesEnd": [
+16,
+8,
+"unsigned int** ppPagesEnd;",
+"0x0000000140568030"
 ]
 },
 "Pool_140568800": {

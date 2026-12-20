@@ -108209,7 +108209,7 @@
 "0x00000001405394F0": {
 "name": "sub_00000001405394F0",
 "proto": "void(Notifier_140554A70*,int)",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "void sub_00000001405394F0(Notifier_140554A70* pNotifier, int nValue);"
 },
 "0x0000000140539A60": {
@@ -109562,6 +109562,12 @@
 "source": "definition in 0x0000000140567FE0",
 "text": "void sub_0000000140567FE0(char* pThis, sub_0000000140567FE0_Pair* pPair);"
 },
+"0x0000000140568030": {
+"name": "sub_0000000140568030",
+"proto": "void(void*,unsigned int)",
+"source": "definition in 0x0000000140568030",
+"text": "void sub_0000000140568030(void* pRegistry, unsigned int nEntity);"
+},
 "0x0000000140568800": {
 "name": "sub_0000000140568800",
 "proto": "Record_140568800*(Registry_140568800*,unsigned int)",
@@ -110575,6 +110581,12 @@
 "proto": "void*(void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_0000000140593F10(void*);"
+},
+"0x0000000140594450": {
+"name": "sub_0000000140594450",
+"proto": "Pool_140568030*(void*)",
+"source": "declarations in 1 unit(s)",
+"text": "Pool_140568030* sub_0000000140594450(void* pRegistry);"
 },
 "0x0000000140594EF0": {
 "name": "sub_0000000140594EF0",
