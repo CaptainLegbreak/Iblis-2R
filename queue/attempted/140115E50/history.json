@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 02:23:37",
+  "released": "2026-12-20 02:28:07",
+  "reason": "273/268 B: structure + shared assert site settled (goto to one trailing D2_ASSERT); left register allocation (bool kept in r8b, type in esi, type*16 not hoisted). NOTES.md",
+  "compiles": 8,
+  "distance": 1003,
+  "last_problem": "sub_0000000140115E50: ours is 280 bytes, the original is 268",
+  "best": true
+ }
+]
