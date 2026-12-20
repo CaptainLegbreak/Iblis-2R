@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:01:41",
+  "released": "2026-12-19 18:03:08",
+  "reason": "Fullsource two bodies428 then422/native420; unsigned null-local versus literal Version/Class helpers. Full actual152B descriptor/motion/castId/callback inputs retained; no tinyhit claim.",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_00000001401276C0: ours is 422 bytes, the original is 420",
+  "best": true
+ }
+]
