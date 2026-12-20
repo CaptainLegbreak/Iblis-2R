@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 00:46:41",
+  "released": "2026-12-20 00:47:57",
+  "reason": "Fullsource654/native626; actualCreateOutdoorRoomEx width/height sourceargs missing natively, preservefull10 untilcallee specialization proof; no omission.",
+  "compiles": 1,
+  "distance": 1028,
+  "last_problem": "sub_00000001402F4C90: ours is 654 bytes, the original is 626",
+  "best": true
+ }
+]
