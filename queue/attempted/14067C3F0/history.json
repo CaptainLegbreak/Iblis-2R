@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 00:56:09",
+  "released": "2026-12-20 01:00:07",
+  "reason": "logic exact; shrink-wrapped leaf frame (sub rsp,8 + late rbx save) not reproduced",
+  "compiles": 9,
+  "distance": 1007,
+  "last_problem": "sub_000000014067C3F0: ours is 157 bytes, the original is 172",
+  "best": true
+ }
+]
