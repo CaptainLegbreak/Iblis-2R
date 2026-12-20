@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 13:36:27",
+  "released": "2026-12-20 13:37:52",
+  "reason": "register assignment only (309 vs 310), logic complete (see notes)",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_0000000140A477B0: ours is 309 bytes, the original is 310",
+  "best": true
+ }
+]
