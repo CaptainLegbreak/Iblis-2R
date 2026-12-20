@@ -3529,6 +3529,20 @@
 "0x00000001406E8250"
 ]
 },
+"Array_1406E82D0": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x00000001406E82D0"
+],
+"pData": [
+0,
+8,
+"Pair_1406E82D0* pData;",
+"0x00000001406E82D0"
+]
+},
 "Array_1407040A0": {
 "nCapacity": [
 16,
@@ -41597,6 +41611,14 @@
 8,
 "Shared_140B33880* pShared;",
 "0x0000000140B33880"
+]
+},
+"Entry_140B35450": {
+"nKey": [
+0,
+4,
+"unsigned int nKey;",
+"0x0000000140B35450"
 ]
 },
 "Entry_140B3CCE0": {
@@ -117369,6 +117391,14 @@
 8,
 "void**table;",
 "0x0000000140A30F40"
+]
+},
+"Renderer_1405288B0": {
+"nKind": [
+8,
+1,
+"unsigned char nKind;",
+"0x00000001405288B0"
 ]
 },
 "Renderer_140887A70": {

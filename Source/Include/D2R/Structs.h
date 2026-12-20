@@ -436,6 +436,7 @@ struct Array_1406DBA50;
 struct Array_1406DBD70;
 struct Array_1406DBE90;
 struct Array_1406E8250;
+struct Array_1406E82D0;
 struct Array_1407040A0;
 struct Array_140704110;
 struct Array_140724520;
@@ -3179,6 +3180,7 @@ struct Entry_140AB4530;
 struct Entry_140B2DFC0;
 struct Entry_140B2E440;
 struct Entry_140B33880;
+struct Entry_140B35450;
 struct Entry_140B3CCE0;
 struct Entry_140B3F330;
 struct Entry_140B45470;
@@ -7713,6 +7715,7 @@ struct Pair_1406627A0;
 struct Pair_140662810;
 struct Pair_140662880;
 struct Pair_14068A980;
+struct Pair_1406E82D0;
 struct Pair_140705800;
 struct Pair_1407D2F30;
 struct Pair_1407EED70;
@@ -8346,6 +8349,7 @@ struct Registry_1414FD890;
 struct Releasable_140A37B10;
 struct Renderer;
 struct Renderer_140527F00;
+struct Renderer_1405288B0;
 struct Renderer_140887A70;
 struct Renderer_14099B430;
 struct Renderer_1409F86D0;
@@ -15044,6 +15048,12 @@ struct Array_1406E8250
     Entry_1406E8250* pData;                          // +0x00  0x00000001406E8250
     unsigned long long nCount;                       // +0x08  0x00000001406E8250
     long long nCapacity;                             // +0x10  0x00000001406E8250
+};
+
+struct Array_1406E82D0
+{
+    Pair_1406E82D0* pData;                           // +0x00  0x00000001406E82D0
+    unsigned long long nCount;                       // +0x08  0x00000001406E82D0
 };
 
 struct Array_1407040A0
@@ -34225,6 +34235,11 @@ struct Entry_140B33880
 {
     char _unk0x00[0x10];
     Shared_140B33880* pShared;                       // +0x10  0x0000000140B33880
+};
+
+struct Entry_140B35450
+{
+    unsigned int nKey;                               // +0x00  0x0000000140B35450
 };
 
 struct Key_140B3CCE0
@@ -69752,6 +69767,12 @@ struct Registry_1414FD890
 struct Renderer
 {
     void**table;                                     // +0x00  0x0000000140A30F40
+};
+
+struct Renderer_1405288B0
+{
+    char _unk0x00[0x8];
+    unsigned char nKind;                             // +0x08  0x00000001405288B0
 };
 
 struct Renderer_140887A70
