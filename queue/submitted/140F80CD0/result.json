@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F80CD0",
+ "target": "Object_140F80CD0::~Object_140F80CD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BaseA_140F80CD0::~BaseA_140F80CD0, BaseB_140F80CD0::~BaseB_140F80CD0, Middle_140F80CD0::~Middle_140F80CD0, OwnedRef_140F80CD0::~OwnedRef_140F80CD0"
+ ],
+ "functions_verified": [
+  "0x0000000140F80CD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "a46dabc50c5b192ea3418268055ef233235241e570ed5374334020241c7b8fe8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:34:00",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 20:06:33",
+   "released": "2026-12-16 20:15:37",
+   "reason": "156B/2diff: RBX save/restore home caller+8 versus original+10; real destructor hierarchy plus labelled vptr ordering otherwise match. Need genuine ABI context;4 campaigns.",
+   "compiles": 4,
+   "distance": 2,
+   "last_problem": "Object_140F80CD0::~Object_140F80CD0: 2 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 48 8d / original 10 57 48 83 ec 20 48 8d",
+   "best": true
+  }
+ ]
+}
