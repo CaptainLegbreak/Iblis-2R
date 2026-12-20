@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:59:25",
+  "released": "2026-12-19 19:16:03",
+  "reason": "Full primary OwnerQuad845/native851; bounded arrays generate native ImageBase naturally,27 allocation/home groups remain; current Stamp only after four emissions, no EQUAL.",
+  "compiles": 1,
+  "distance": 1006,
+  "last_problem": "MISSILE_CltDoOwnerQuad: ours is 845 bytes, the original is 851",
+  "best": true
+ }
+]
