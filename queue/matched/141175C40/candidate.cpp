@@ -176,11 +176,11 @@ struct Message_141175C40
     unsigned long long nValue2;     // 0x18
     int nValue1;                    // 0x20
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x0000000141175C40
-unsigned char* Message_141175C40::Serialize(unsigned char* pTarget)
+unsigned char* Message_141175C40::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_0000000140719C70(1, nValue1, pTarget);

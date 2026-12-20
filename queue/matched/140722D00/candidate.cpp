@@ -176,11 +176,11 @@ struct Message_140722D00
         return (nHasBits >> nIndex) & 1;
     }
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x0000000140722D00
-unsigned char* Message_140722D00::Serialize(unsigned char* pTarget)
+unsigned char* Message_140722D00::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_0000000140719C70(1, nFirst, pTarget);

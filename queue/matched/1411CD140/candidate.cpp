@@ -21,12 +21,12 @@ struct Message_1411CD140
     int n14;
     int nValue;                     // 0x18
 
-    void Serialize(void* pOutput);
+    void SerializeWithCachedSizes(void* pOutput);
 };
 
 // Writes field 1 (tag 8, then the varint) when set, then any unknown fields.
 // 0x00000001411CD140
-void Message_1411CD140::Serialize(void* pOutput)
+void Message_1411CD140::SerializeWithCachedSizes(void* pOutput)
 {
     if (nHasBits & 1)
     {

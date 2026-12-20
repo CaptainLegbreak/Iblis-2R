@@ -91,11 +91,11 @@ struct Message_1411D2FC0
     int nCachedSize;                // 0x14
     unsigned char nValue;   // 0x18
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x00000001411D2FC0
-unsigned char* Message_1411D2FC0::Serialize(unsigned char* pTarget)
+unsigned char* Message_1411D2FC0::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (nHasBits & 1)
         pTarget = sub_000000014071CC80(1, nValue, pTarget);

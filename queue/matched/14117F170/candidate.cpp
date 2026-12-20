@@ -170,11 +170,11 @@ struct Message_14117F170
         return (nHasBits >> nIndex) & 1;
     }
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x000000014117F170
-unsigned char* Message_14117F170::Serialize(unsigned char* pTarget)
+unsigned char* Message_14117F170::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_000000014071CC80(3, bThird, pTarget);

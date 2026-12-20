@@ -164,11 +164,11 @@ struct Message_1411CD790
         return (nHasBits >> nIndex) & 1;
     }
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x00000001411CD790
-unsigned char* Message_1411CD790::Serialize(unsigned char* pTarget)
+unsigned char* Message_1411CD790::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (HasBit(0))
         pTarget = sub_0000000140719C70(1, nField1, pTarget);

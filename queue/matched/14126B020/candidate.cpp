@@ -92,11 +92,11 @@ struct Message_14126B020
     int nValue1;                    // 0x18
     int nValue2;                    // 0x1C
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x000000014126B020
-unsigned char* Message_14126B020::Serialize(unsigned char* pTarget)
+unsigned char* Message_14126B020::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_0000000140719C70(1, nValue1, pTarget);

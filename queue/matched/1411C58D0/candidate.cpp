@@ -111,11 +111,11 @@ struct Message_1411C58D0
         return (nHasBits >> nIndex) & 1;
     }
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x00000001411C58D0
-unsigned char* Message_1411C58D0::Serialize(unsigned char* pTarget)
+unsigned char* Message_1411C58D0::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (HasBit(0))
         pTarget = sub_0000000140A6C790(1, nFirst, pTarget);

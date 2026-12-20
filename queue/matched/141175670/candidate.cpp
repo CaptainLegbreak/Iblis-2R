@@ -100,11 +100,11 @@ struct Message_141175670
     int nCachedSize;                // 0x14
     unsigned int nValue;   // 0x18
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x0000000141175670
-unsigned char* Message_141175670::Serialize(unsigned char* pTarget)
+unsigned char* Message_141175670::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (nHasBits & 1)
         pTarget = sub_0000000140A6C720(1, nValue, pTarget);

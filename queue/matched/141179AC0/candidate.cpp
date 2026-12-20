@@ -108,11 +108,11 @@ struct Message_141179AC0
         return (nHasBits >> nIndex) & 1;
     }
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x0000000141179AC0
-unsigned char* Message_141179AC0::Serialize(unsigned char* pTarget)
+unsigned char* Message_141179AC0::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_0000000140A6C720(2, nField2, pTarget);

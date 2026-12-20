@@ -101,11 +101,11 @@ struct Message_141178010
     unsigned int nValue1;           // 0x18
     unsigned int nValue2;           // 0x1C
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x0000000141178010
-unsigned char* Message_141178010::Serialize(unsigned char* pTarget)
+unsigned char* Message_141178010::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_0000000140A6C720(1, nValue1, pTarget);

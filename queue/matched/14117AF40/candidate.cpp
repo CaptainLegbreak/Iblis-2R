@@ -108,11 +108,11 @@ struct Message_14117AF40
         return (nHasBits >> n) & 1;
     }
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x00000014117AF40
-unsigned char* Message_14117AF40::Serialize(unsigned char* pTarget)
+unsigned char* Message_14117AF40::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_000000014071CC80(1, nField1, pTarget);

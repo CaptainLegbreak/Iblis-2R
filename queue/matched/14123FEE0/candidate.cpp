@@ -154,11 +154,11 @@ struct Message_14123FEE0
         return (nHasBits >> nIndex) & 1;
     }
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x000000014123FEE0
-unsigned char* Message_14123FEE0::Serialize(unsigned char* pTarget)
+unsigned char* Message_14123FEE0::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (HasBit(0))
         pTarget = sub_0000000140711FE0(1, nFirst, pTarget);

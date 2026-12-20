@@ -21,11 +21,11 @@ struct Node_141175620
     char aPad11[7];
     int nId;
 
-    void Handle(void* pEvent);
+    void SerializeWithCachedSizes(void* pEvent);
 };
 
 // 0x0000000141175620
-void Node_141175620::Handle(void* pEvent)
+void Node_141175620::SerializeWithCachedSizes(void* pEvent)
 {
     if (nFlags & 1)
         sub_0000000140A7C490(1, nId, pEvent);

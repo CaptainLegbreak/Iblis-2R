@@ -19,5 +19,17 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 16:21:06"
+ "verified": "2026-12-13 16:21:06",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:03:44Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf name: Message_1411CD140::Serialize -> SerializeWithCachedSizes"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

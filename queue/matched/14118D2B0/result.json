@@ -37,5 +37,17 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-15 23:21:45"
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:03:44Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf name: Message_14118D2B0::Serialize -> SerializeWithCachedSizesToArray"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }
