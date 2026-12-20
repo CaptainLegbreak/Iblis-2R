@@ -22,6 +22,7 @@
   "0x00000001415DC470": "IsDebuggerPresent",
   "0x00000001415DC490": "DeleteTimerQueueTimer",
   "0x00000001415DC4B0": "CreateToolhelp32Snapshot",
+  "0x00000001415DC4D0": "GetComputerNameW",
   "0x00000001415DC510": "FindFirstFileExW",
   "0x00000001415DC530": "TerminateProcess",
   "0x00000001415DC548": "InitializeSRWLock",

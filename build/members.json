@@ -7671,6 +7671,26 @@
 "0x0000000140797F00"
 ]
 },
+"Block_1407E2A20": {
+"pFirst": [
+8,
+8,
+"void* pFirst;",
+"0x00000001407E2A20"
+],
+"pSecond": [
+24,
+8,
+"void* pSecond;",
+"0x00000001407E2A20"
+],
+"pThird": [
+40,
+8,
+"void* pThird;",
+"0x00000001407E2A20"
+]
+},
 "Block_140959A30": {
 "bLive": [
 280,
@@ -42421,6 +42441,20 @@
 1,
 "bool bActive;",
 "0x0000000140D0A410"
+]
+},
+"Entry_140D17AB0": {
+"nNameLength": [
+16,
+8,
+"unsigned long long nNameLength;",
+"0x0000000140D17AB0"
+],
+"pName": [
+8,
+8,
+"const char* pName;",
+"0x0000000140D17AB0"
 ]
 },
 "Entry_140D7F820": {
@@ -104665,6 +104699,14 @@
 "0x0000000140D120C0"
 ]
 },
+"Owner_140D17AB0": {
+"pTable": [
+8,
+8,
+"Table_140D17AB0* pTable;",
+"0x0000000140D17AB0"
+]
+},
 "Owner_140D26800": {
 "nState": [
 40,
@@ -117627,6 +117669,20 @@
 "0x000000014064B770"
 ]
 },
+"RefCount_1406519B0": {
+"nUses": [
+8,
+4,
+"long volatile nUses;",
+"0x00000001406519B0"
+],
+"nWeaks": [
+12,
+4,
+"long volatile nWeaks;",
+"0x00000001406519B0"
+]
+},
 "RefCount_1406FC7C0": {
 "nUses": [
 8,
@@ -118313,6 +118369,20 @@
 "0x0000000140614030"
 ]
 },
+"Ref_1406519B0": {
+"pObject": [
+0,
+8,
+"void* pObject;",
+"0x00000001406519B0"
+],
+"pRep": [
+8,
+8,
+"RefCount_1406519B0* pRep;",
+"0x00000001406519B0"
+]
+},
 "Ref_1408D1CF0": {
 "pObject": [
 0,
@@ -118599,6 +118669,14 @@
 8,
 "unsigned int** ppPages;",
 "0x00000001409055A0"
+]
+},
+"Registry_140982590": {
+"tMap": [
+48,
+32,
+"Map_140982590 tMap;",
+"0x0000000140982590"
 ]
 },
 "Registry_140B36D20": {
@@ -125493,6 +125571,14 @@
 8,
 "void* pObject;",
 "0x0000000140933120"
+]
+},
+"Slot_140982590": {
+"nValue": [
+0,
+8,
+"unsigned long long nValue;",
+"0x0000000140982590"
 ]
 },
 "Slot_140A2EFA0": {
@@ -143661,6 +143747,20 @@
 "0x0000000140D07B20"
 ]
 },
+"Table_140D17AB0": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x0000000140D17AB0"
+],
+"pEntries": [
+0,
+8,
+"Entry_140D17AB0* pEntries;",
+"0x0000000140D17AB0"
+]
+},
 "Table_140DB3F70": {
 "bCounted": [
 0,
@@ -151517,6 +151617,20 @@
 8,
 "void* pObject;",
 "0x0000000140920E40"
+]
+},
+"Value_140982590": {
+"nValue": [
+0,
+4,
+"int nValue;",
+"0x0000000140982590"
+],
+"tCallback": [
+8,
+40,
+"Slot_140982590 tCallback;",
+"0x0000000140982590"
 ]
 },
 "Value_1409AE5C0": {
