@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408B8AB0",
+ "target": "Components_1408B8AB0::Get",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408B8AB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x12",
+  "moved the static guard's initialiser inline at +0x2a (53 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "83e02674406974bdf34c1d4975276b8b007e3e20e49d1bf0c36e71899cd68a9f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:09:25",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
