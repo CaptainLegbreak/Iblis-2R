@@ -5921,6 +5921,7 @@ struct Node_14064EF40;
 struct Node_140650500;
 struct Node_140657730;
 struct Node_140661BE0;
+struct Node_14068BC20;
 struct Node_1406A8820;
 struct Node_1406A8900;
 struct Node_1406ABC20;
@@ -10511,6 +10512,7 @@ struct Table_140605B00;
 struct Table_140620950;
 struct Table_140644A30;
 struct Table_140657730;
+struct Table_14068BC20;
 struct Table_140704C30;
 struct Table_140781930;
 struct Table_1407D2F30;
@@ -52488,6 +52490,13 @@ struct Node_140661BE0
     Array_140661BE0 tArray;                          // +0x18  0x0000000140661BE0
 };
 
+struct Node_14068BC20
+{
+    Node_14068BC20* pNext;                           // +0x00  0x000000014068BC20
+    char _unk0x08[0x8];
+    char aValue[1];                                  // +0x10  0x000000014068BC20
+};
+
 struct Node_1406A8820
 {
     Node_1406A8820* pNext;                           // +0x00  0x00000001406A8820
@@ -83349,6 +83358,13 @@ struct Table_140657730
 {
     unsigned long long nBucketCount;                 // +0x00  0x0000000140657730
     Node_140657730** pBuckets;                       // +0x08  0x0000000140657730
+};
+
+struct Table_14068BC20
+{
+    unsigned long long nBucketCount;                 // +0x00  0x000000014068BC20
+    Node_14068BC20** pBuckets;                       // +0x08  0x000000014068BC20
+    unsigned long long nSize;                        // +0x10  0x000000014068BC20
 };
 
 struct Table_140704C30

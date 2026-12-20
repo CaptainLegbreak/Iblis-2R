@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001402C1AD0",
  "target": "MISSILE_GetCalcParamValue",
  "problems": [],
@@ -30,5 +30,7 @@
    "last_problem": "sub_00000001402C1AD0: ours is 60 bytes, the original is 65",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:44:59"
 }

@@ -98361,10 +98361,10 @@
 "text": "void sub_00000001402C1AA0(Object_00000001402C1AA0* pObject, bool bFirst, bool bSecond);"
 },
 "0x00000001402C1AD0": {
-"name": "sub_00000001402C1AD0",
+"name": "MISSILE_GetCalcParamValue",
 "proto": "int(unsigned char,unsigned char,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_00000001402C1AD0(unsigned char,unsigned char,void*);"
+"source": "definition in 0x00000001402C1AD0",
+"text": "int MISSILE_GetCalcParamValue(unsigned char version,unsigned char code,void*data);"
 },
 "0x00000001402C1B20": {
 "name": "MISSILE_EvaluateMissileFormula",
@@ -99017,7 +99017,7 @@
 "0x00000001402DBF10": {
 "name": "sub_00000001402DBF10",
 "proto": "int(void*,void*,void*,int,int,int)",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "int sub_00000001402DBF10(void* pContext, void* pZero, void* pData, int nThird, int nSecond, int nValue);"
 },
 "0x00000001402DD3C0": {
@@ -120164,6 +120164,12 @@
 "source": "definition in 0x0000000140658220",
 "text": "HRESULT sub_0000000140658220(wchar_t* pszDest, size_t_140658220 cchDest, const wchar_t* pszSrc);"
 },
+"0x0000000140658290": {
+"name": "sub_0000000140658290",
+"proto": "HRESULT(STRSAFE_LPWSTR,unsigned long long,STRSAFE_LPCWSTR)",
+"source": "definition in 0x0000000140658290",
+"text": "HRESULT sub_0000000140658290(STRSAFE_LPWSTR pszDest, size_t cchDest, STRSAFE_LPCWSTR pszSrc);"
+},
 "0x0000000140658570": {
 "name": "sub_0000000140658570",
 "proto": "void()",
@@ -122041,6 +122047,12 @@
 "proto": "Message_14068BB60*(Owner_14068BB60*)",
 "source": "definition in 0x000000014068BB60",
 "text": "Message_14068BB60* sub_000000014068BB60(Owner_14068BB60* pThis);"
+},
+"0x000000014068BC20": {
+"name": "sub_000000014068BC20",
+"proto": "void(Table_14068BC20*)",
+"source": "definition in 0x000000014068BC20",
+"text": "void sub_000000014068BC20(Table_14068BC20* pThis);"
 },
 "0x000000014068F930": {
 "name": "sub_000000014068F930",

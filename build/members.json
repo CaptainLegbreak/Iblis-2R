@@ -79453,6 +79453,20 @@
 "0x0000000140661BE0"
 ]
 },
+"Node_14068BC20": {
+"aValue": [
+16,
+1,
+"char aValue[1];",
+"0x000000014068BC20"
+],
+"pNext": [
+0,
+8,
+"Node_14068BC20* pNext;",
+"0x000000014068BC20"
+]
+},
 "Node_1406A8820": {
 "pNext": [
 0,
@@ -147563,6 +147577,26 @@
 8,
 "Node_140657730** pBuckets;",
 "0x0000000140657730"
+]
+},
+"Table_14068BC20": {
+"nBucketCount": [
+0,
+8,
+"unsigned long long nBucketCount;",
+"0x000000014068BC20"
+],
+"nSize": [
+16,
+8,
+"unsigned long long nSize;",
+"0x000000014068BC20"
+],
+"pBuckets": [
+8,
+8,
+"Node_14068BC20** pBuckets;",
+"0x000000014068BC20"
 ]
 },
 "Table_140704C30": {
