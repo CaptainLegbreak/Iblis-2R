@@ -1,0 +1,4 @@
+Full source identity: Codex D2Common/DRLG/DrlgRoom.cpp InitNearRooms877, CollectNearRooms825, Sort690, FlagIfNearTown857, ManhattanDistance575/Check596. Exact current caller2C8F10 proves version/Room inputs. Actual pointer-array append independently declared by matched2C9FC0, same physical two inputs and void result; typed opaque view annotated, no helper body/clobbers modeled.
+Modern local extensions retained: dynamic pointer-array append, U64 count/sort, and Level.flags40 propagation before Room.flags800000.
+Bounded sources: flat distance488; genuine Distance/Check output helpers491/16 operand bytes; actual Coord subobject at60 matches full primary structure and recovers all491 bytes +5unwind. Last launch fixes only required consistency annotation placement, then logged EQUAL.
+No qualifiers, barriers, padding storage, extra uses, assertions or callee implementations added.
