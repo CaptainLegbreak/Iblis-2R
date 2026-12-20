@@ -1,0 +1,6 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-19 22:23:42
+
+Full ordinary source identity: primary Preset.cpp1058 InitPresetRoomGrids plus1006 MovePresetUnitsToRoom; exact2C8F10 caller proves one actual Room* input. Only direct dependencies301590/301620/301C50 are independently matched grid operations, canonical physical layouts retained. Actual Grid40, Maze wall4/type4/floor2/cell and Map/File/Room/PresetUnit fields all from current target plus named full primary.
+Six bounded sources: literal694 falseGS; labelled geometric Region constructor667 removesGS; explicit grid-work scope closes escaped coordinate lifetime before MoveUnits and reaches664/frame30; empty default ctor665 shifts owner/RBP roles, discarded; exact primary Inside returns INT with early0 guards and width+x/height+y order recovers663. Final full faithful663/64 differing bytes: early y load and stride-read scheduling, tail MapR9/nativeR10 plus offsets/width/height register allocation and commutative LEA operand roles. No missing algorithm. All calls/list transfer unchanged, no assertion sites exist.
+Constructor is explicitly non-original equivalent geometric value initialization, not a claimed source-original class. No qualifiers/barriers/padding/extrauses/checker changes. All full bodies retained in work. Final663 is restored candidate; cannot claim EQUAL/parity.
