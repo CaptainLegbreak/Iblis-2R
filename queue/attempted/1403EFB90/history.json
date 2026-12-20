@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:08:35",
+  "released": "2026-12-20 01:26:10",
+  "reason": "rolls between two unit stats, each raised by a percent stat through the overflow-safe value*pct/100 helper (0x100000 / 0x10000 / >>4 >= 100 checks), then the seed's limited roll; 603 vs 605, two spots left: retail sinks the seed's high-word store into both roll branches (ours stores it before the power-of-two test), and in the small-operands percent branch retail multiplies into the percent register instead of copying the value",
+  "compiles": 21,
+  "distance": 1002,
+  "last_problem": "sub_00000001403EFB90: ours is 603 bytes, the original is 605",
+  "best": true
+ }
+]
