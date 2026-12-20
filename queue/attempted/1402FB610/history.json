@@ -9,5 +9,15 @@
   "distance": 8,
   "last_problem": "sub_00000001402FB610: 16 byte(s) differ, first at +0x60: ours 48 85 ed 7e 70 45 8b cd / original 45 33 c9 48 85 ed 7e 6d",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 22:40:57",
+  "released": "2026-12-19 22:42:15",
+  "reason": "One genuinelynew actualCoordsubobject+INT Inside sourceboundary probe252/native252 but64operands worseold8; no replay of0709loop/RAgrammar. Completeprimary/countU64/full5inputs faithful, no EQUAL. Newsource/notes retained; stockbestold8 unchanged.",
+  "compiles": 5,
+  "distance": 8,
+  "last_problem": "DRLGROOMTILE_CountAllTileTypes: 64 byte(s) differ, first at +0x2b: ours 45 8b f8 41 0f 94 c2 4c / original 48 8b d9 41 0f 94 c2 45"
  }
 ]
