@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 00:14:43",
+  "released": "2026-12-20 00:17:02",
+  "reason": "Full source676/native676, switch fragments exact; remaining167 bytes bounding accumulator/register phase. No helper parity; keep cleanup full args.",
+  "compiles": 3,
+  "distance": 167,
+  "last_problem": "data $LN14: 167 byte(s) differ, first at +0x38: ours bc 00 00 00 83 f8 1c 0f / original be 00 00 00 83 f8 1c 0f",
+  "best": true
+ }
+]
