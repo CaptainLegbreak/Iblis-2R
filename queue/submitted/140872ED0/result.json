@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140872ED0",
+ "target": "Owner_140872ED0::Has",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Sparse_140872ED0::Contains, Registry_140872ED0::PoolCount, Registry_140872ED0::PoolIfExists, Registry_140872ED0::AllOf"
+ ],
+ "functions_verified": [
+  "0x0000000140872ED0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3fe86d72d52478dc9487a1b112a58f4eec7d5b7ef03888d7c135d95015a99e3c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:42:34",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
