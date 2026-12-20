@@ -134,3 +134,15 @@ substituted before generated parse/serialize code can match. Example: 0x1411AC9B
   blz::vector Reserve/PushBack (bitfield capacity: `nCapacity : 63, bFixed : 1`, growth `cap + cap / 2`, min n)
   matches quickly: 0x14091F9A0, 0x1402C6F30 (C++17 for the allocator slot load; copy loop `++pOut, ++p`),
   0x1405285C0 (push_back: `if (nIndex < nSize) *pDst = pData[nIndex]; else *pDst = nValue;`).
+- 2026-12-20 (chat 2r-c104), for the owner: claim/release timestamps are written with time.strftime in the
+  machine's local zone and read back with time.mktime in the reader's zone (tools/workqueue.py expired()). A
+  contributor in America/Los_Angeles writes times that a UTC machine reads as 8 hours old, so the next claim.py
+  anywhere expires that chat's claims at once (2r-c104 lost a 30-function claim this way). Workaround: run the
+  tools with TZ=UTC. Fix: write and parse UTC (time.gmtime / calendar.timegm).
+- EnTT sparse-set contains, as EnTT writes it, matches where the hand-written one was 18 bytes off: a std::vector
+  of pages at +8, `page(e) = (e & 0xFFFFF) / 256`, `offset(e) = e & 0xFF`, `curr < sparse.size() && sparse[curr] &&
+  (sparse[curr][offset] & 0xFFFFF) != 0xFFFFF`, not forceinline. Matched 0x1408D1960 and 0x140835670 (view iterator
+  valid(): std::all_of over the unchecked std::array, `!(get<0>->contains || get<1>... )` over the exclude tuple,
+  C++17). 0x140644470 (all_of<A,B>) should fall to the same contains.
+- TLSF (0x140BBDxxx) block_locate_free = 0x140BBD2C0 matched from the 0x140BBD150 unit plus tlsf.c's
+  mapping_search/search_suitable_block. curl_multi_setopt = 0x140B7A110 (option switch verbatim, bool multiplexing).
