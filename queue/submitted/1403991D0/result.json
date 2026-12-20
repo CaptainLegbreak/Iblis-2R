@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403991D0",
+ "target": "Damage_1403991D0::Damage_1403991D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, List_1403991D0::End, List_1403991D0::List_1403991D0, Head_1403991D0::Head_1403991D0"
+ ],
+ "functions_verified": [
+  "0x00000001403991D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "96f134e01351eeba43f8ef37739e64e6e402f87065b24be398b3f7e23a9a2d55",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 12:45:22",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fc51",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 12:55:06",
+   "released": "2026-12-17 13:04:43",
+   "reason": "12 attempts incl1 header error;559B exactly1 SIB byte+C4: LEARBP[RCX+RBX] vsnative[RBX+RCX]. All558otherbytes exact. Actual packed12B POD placementcopy +C++17 virtual allocator fixed bulk/38 scheduling bytes; End/operator[]/addswap/byteEnd inert. Safe one-byte handoff preserved.",
+   "compiles": 12,
+   "distance": 1,
+   "last_problem": "Damage_1403991D0::Damage_1403991D0: 1 byte(s) differ, first at +0xc4: ours 19 4c 8b f2 49 d1 fe 49 / original 0b 4c 8b f2 49 d1 fe 49",
+   "best": true
+  },
+  {
+   "chat": "rook-stat-formulas-c",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\1403991D0\\candidate.cpp(2): fatal error C1083: Cannot open include file: 'string.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
