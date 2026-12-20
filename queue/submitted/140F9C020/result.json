@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F9C020",
+ "target": "sub_0000000140F9C020",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Guard_0000000140FA82B0::Guard_0000000140FA82B0, Guard_0000000140FA82B0::~Guard_0000000140FA82B0, Registry_0000000140FA82B0::Find"
+ ],
+ "functions_verified": [
+  "0x0000000140F9C020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbp home +0x8 -> +0x10, r14 home +0x10 -> +0x18, r15 home +0x18 -> +0x20; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "9a61239bdaa90ca6f5f4863b8f6fb49fcaf556d3d1f9fedaa070a1eddb579bcc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:12:33",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:33:15",
+   "released": "2026-12-20 00:39:52",
+   "reason": "290 vs 293: same family as 1409B2D60 (handler lookup under the owner's lock + inlined SharedRef release 0x14061D0E0). Ours hoists the lea rcx,[owner+8] above the bounds compare (original has one per path, not-found path cold at the end, likely PGO layout) and permutes registers (orig this rdi/owner rbp/id esi). Tried GetHandler member and explicit if/else.",
+   "compiles": 3,
+   "distance": 1003,
+   "last_problem": "Link_140F9C020::Release: ours is 290 bytes, the original is 293",
+   "best": true
+  }
+ ]
+}
