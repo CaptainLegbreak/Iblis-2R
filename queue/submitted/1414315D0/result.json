@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414315D0",
+ "target": "sub_00000001414315D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, google::protobuf::io::CodedInputStream::ReadVarint32, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::ConsumedEntireMessage, google::protobuf::io::CodedInputStream::PopLimit, google::protobuf::io::CodedInputStream::IncrementRecursionDepth, google::protobuf::io::CodedInputStream::DecrementRecursionDepth, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::RecomputeBufferLimits, google::protobuf::io::CodedInputStream::ReadVarint32Fallback, google::protobuf::io::CodedInputStream::ReadVarint32Slow, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, min, CodedOutput_1413D2BF0::CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::~CodedOutput_1413D2BF0, Msg_0000000141430980::MergePartialFromCodedStream, Message_1414315D0::set_has_field1, Message_1414315D0::set_has_field2, Message_1414315D0::set_has_field3, Message_1414315D0::mutable_field1, Message_1414315D0::mutable_field2, Message_1414315D0::add_field4, ReadMessageNoVirtual, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000140A6AFF0",
+  "0x00000001414315D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1af5c0d07c160117fe8215a84c87bd38ebdc38714719393d2a1efac8615d2127",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 15:05:08",
+ "contributor": "claude",
+ "chat": "2r-hard01",
+ "attempts": 0,
+ "history": []
+}
