@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 19:55:01",
+  "released": "2026-12-19 20:03:38",
+  "reason": "Complete faithful source1147/native1175; both retail assertions retained, actual one-Unit Izual specialization proved, bounded nullable getter/frame and coordinate lifetime probes; earlier1088 missing-assert sources rejected in NOTES.",
+  "compiles": 5,
+  "distance": 1014,
+  "last_problem": "data __real@42200000 would sit at 0xc95e90e4, outside the image: the original's instruction there is not ours",
+  "best": true
+ }
+]
