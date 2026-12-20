@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140126060",
+ "target": "MISSILE_CltHitCollisionBurst",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, PathX, PathY, X, Y, D2BoundingBoxStrc::D2BoundingBoxStrc, CheckMask"
+ ],
+ "functions_verified": [
+  "0x0000000140126060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0aed8cda14abe4a9c6069dd81f3eaa1ebe681a0918fae916c4075f09291fcafc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 17:37:35",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
