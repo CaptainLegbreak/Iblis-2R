@@ -101,6 +101,14 @@
 "0x00000001400ED9D0"
 ]
 },
+"AllocatorObject_1402DD8A0": {
+"pVtbl": [
+0,
+8,
+"AllocatorVtbl_1402DD8A0* pVtbl;",
+"0x00000001402DD8A0"
+]
+},
 "AllocatorObject_14061CD50": {
 "pVtbl": [
 0,
@@ -26735,6 +26743,14 @@
 "0x0000000140F97210"
 ]
 },
+"Counted_1410E36A0": {
+"nRefs": [
+8,
+4,
+"long volatile nRefs;",
+"0x00000001410E36A0"
+]
+},
 "Counted_1415B5370": {
 "nRefs": [
 12,
@@ -42995,6 +43011,20 @@
 "0x0000000141003B90"
 ]
 },
+"Entry_1410E36A0": {
+"pObject": [
+0,
+8,
+"Counted_1410E36A0* pObject;",
+"0x00000001410E36A0"
+],
+"tArray": [
+8,
+24,
+"SmallArray_00000001407F08C0 tArray;",
+"0x00000001410E36A0"
+]
+},
 "Entry_14113AF80": {
 "b5C": [
 92,
@@ -47857,6 +47887,20 @@
 8,
 "unsigned int* pData;",
 "0x00000001400ED9D0"
+]
+},
+"GrowArray_1402DD8A0": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x00000001402DD8A0"
+],
+"pData": [
+0,
+8,
+"Element_1402DD8A0* pData;",
+"0x00000001402DD8A0"
 ]
 },
 "GrowArray_14061CD50": {
@@ -88775,6 +88819,20 @@
 "0x00000001409333E0"
 ]
 },
+"Object_14093CBB0": {
+"pBuffer": [
+16,
+8,
+"void* pBuffer;",
+"0x000000014093CBB0"
+],
+"pShared": [
+72,
+8,
+"Shared_0000000140614050* pShared;",
+"0x000000014093CBB0"
+]
+},
 "Object_14094E520": {
 "tCallbacks": [
 48,
@@ -106459,6 +106517,14 @@
 "0x00000001410E3390"
 ]
 },
+"Owner_1410E36A0": {
+"aEntries": [
+48,
+88,
+"Entry_1410E36A0 aEntries[1];",
+"0x00000001410E36A0"
+]
+},
 "Owner_1410E8580": {
 "aHasBits": [
 16,
@@ -117587,6 +117653,20 @@
 "0x00000001408B6D60"
 ]
 },
+"RefArray_1407EB220": {
+"nCount": [
+8,
+4,
+"unsigned int nCount;",
+"0x00000001407EB220"
+],
+"pData": [
+0,
+8,
+"Ref_1407EB220* pData;",
+"0x00000001407EB220"
+]
+},
 "RefBlock_1410FB4E0": {
 "nWeaks": [
 12,
@@ -119173,6 +119253,14 @@
 "0x0000000140C6FF00"
 ]
 },
+"RefCounted_140F0A650": {
+"nRefs": [
+8,
+4,
+"long nRefs;",
+"0x0000000140F0A650"
+]
+},
 "RefCounted_140F47840": {
 "nRefs": [
 8,
@@ -119209,6 +119297,14 @@
 4,
 "long volatile nRefs;",
 "0x0000000140FA0020"
+]
+},
+"RefCounted_140FB6B90": {
+"nRefs": [
+8,
+4,
+"long volatile nRefs;",
+"0x0000000140FB6B90"
 ]
 },
 "RefPtr141508860": {
@@ -124897,6 +124993,14 @@
 "0x00000001407FFFE0"
 ]
 },
+"Shared_140807E40": {
+"nRefs": [
+8,
+4,
+"volatile long nRefs;",
+"0x0000000140807E40"
+]
+},
 "Shared_14081EB60": {
 "pOwner": [
 8,
@@ -124995,6 +125099,14 @@
 24,
 "Vector_140D641B0 tVector;",
 "0x0000000140D641B0"
+]
+},
+"Shared_140EDBA60": {
+"nRefs": [
+8,
+4,
+"long volatile nRefs;",
+"0x0000000140EDBA60"
 ]
 },
 "Shared_140F49050": {
@@ -126779,6 +126891,14 @@
 8,
 "Value_1406DBD70 tValue;",
 "0x00000001406DBD70"
+]
+},
+"Slot_140807E40": {
+"pShared": [
+16,
+8,
+"Shared_140807E40* pShared;",
+"0x0000000140807E40"
 ]
 },
 "Slot_1408B8A00": {
@@ -128735,6 +128855,20 @@
 8,
 "char tListeners[0x08];",
 "0x0000000140FB5CD0"
+]
+},
+"Source_140FB89A0": {
+"fScale": [
+36,
+4,
+"float fScale;",
+"0x0000000140FB89A0"
+],
+"pValues": [
+24,
+8,
+"float* pValues;",
+"0x0000000140FB89A0"
 ]
 },
 "Source_140FCA2D0": {

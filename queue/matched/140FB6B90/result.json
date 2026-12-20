@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140FB6B90",
  "target": "Object_140FB6B90::Update",
  "problems": [
@@ -22,5 +22,7 @@
  "contributor": "claude-cloud-l2",
  "chat": "2r-s48u",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:32:57"
 }
