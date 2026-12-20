@@ -9,9 +9,9 @@ struct sub_0000000140D58220_Hooks
     char pad2[0xAF];
     void (*pfnNotify)(sub_0000000140D58220_Hooks* pHooks);   // 0xD0
     char pad3[0x28];
-    FileCallback_140D5A950 pfnFirst;        // 0x100
+    FileCallback_140D5A950 pfnFirst100;        // 0x100
     char pad4[0x28];
-    FileCallback_140D5A950 pfnSecond;       // 0x130
+    FileCallback_140D5A950 pfnSecond130;       // 0x130
 };
 
 extern sub_0000000140D58220_Hooks* g_0000000141F64C28;   // 0x0000000141F64C28
@@ -27,7 +27,7 @@ int sub_0000000140D5A950(void* pFile, void* pSelect)
         sub_0000000140BD1C10("SoundEngine", 4, "<>", 0, "%s %s", "INTERNAL", "System not initialized");
         return 0x13;
     }
-    FileCallback_140D5A950 pfnCallback = pSelect ? pSystem->pfnFirst : pSystem->pfnSecond;
+    FileCallback_140D5A950 pfnCallback = pSelect ? pSystem->pfnFirst100 : pSystem->pfnSecond130;
     if (!pfnCallback)
     {
         sub_0000000140BD1C10("SoundEngine", 4, "<>", 0, "%s %s", "INTERNAL", "Filesystem Callbacks are not all set");
