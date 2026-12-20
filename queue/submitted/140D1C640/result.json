@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D1C640",
+ "target": "sub_0000000140D1C640",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_140D1C640::Release"
+ ],
+ "functions_verified": [
+  "0x0000000140D1C640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5c244bc942f94851ab925dee0cad4b2c01929baf57ca623082741b73cf9b71f0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 11:55:22",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
