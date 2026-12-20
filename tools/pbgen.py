@@ -381,8 +381,10 @@ def generate(va):
             decls.append('class %s;' % vtype)
             rt = re.sub(r'\(\s*\w+\s*\*\s*(\w+)\s*,', r'(::google::protobuf::io::CodedInputStream* \1,', rtext, count=1)
             decls.append('%s;   // 0x%016X' % (rt, f['reader']))
-            publics.append('    %s* mutable_%s();   // 0x%016X' % (vtype, f['name'], f['mutable']))
-            arg = 'mutable_%s()' % f['name']
+            # the accessor keeps a name the tree already gave it (Owner_140C356E0::GetChild), else protoc's
+            acc = mname.split('::')[-1] if not consistency.placeholder(mname) else 'mutable_%s' % f['name']
+            publics.append('    %s* %s();   // 0x%016X' % (vtype, acc, f['mutable']))
+            arg = '%s()' % acc
             f['read'] = '%s(input, %s)' % (rname, arg)
     off = 0x10 + 4 * nwords + 4
     priv = methods + ['', '    ::google::protobuf::UnknownFieldSet _unknown_fields_;',

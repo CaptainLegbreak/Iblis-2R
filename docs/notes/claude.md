@@ -106,5 +106,6 @@ substituted before generated parse/serialize code can match. Example: 0x1411AC9B
   failing that, from the vtable. About 50 parsers matched unchanged this way. Not handled yet: repeated fields
   (RepeatedPtrField<T>::Add out of line, e.g. 0x140C31730, still open), int64/sint/double, packed fields, and
   parsers whose message readers (ReadMessageNoVirtual) are not verified yet.
-  0x14081B1C0, 0x140741BA0 and 0x140742EB0 were released on early pbgen bugs (two-byte tags; an accessor typed
-  void*): the current pbgen draft of 0x14081B1C0 compares EQUAL, and the other two should too.
+  Released on early pbgen bugs, and drafted right by the current pbgen: 0x14081B1C0 (two-byte tags), 0x140741BA0
+  and 0x140742EB0 (an accessor typed void*), 0x141201150, 0x141205380 and 0x14120F2C0 (bytes EQUAL, but the
+  accessor 0x140C356E0 must keep its name Owner_140C356E0::GetChild). Any chat can claim them and submit the draft.
