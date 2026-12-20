@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 00:38:17",
+  "released": "2026-12-20 00:40:25",
+  "reason": "FullprimaryWaypoint769/native769 after2sourcebodies;30groups OutdoorRSI/RBP,widthR10/RDI,Ycounter/heightload andshuffle/frame roles. ActualGridU64/Seed4/fullPoint256 preserved. Normalwrongreloc+1CD ordinarycodephase, no bypass; unsignedmaskonlyfixeszeroextend.",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_00000001402F4700+0x1cd: sub_0000000140301540 is marked 0x140301540 but the original uses 0x1449292d1"
+ }
+]
