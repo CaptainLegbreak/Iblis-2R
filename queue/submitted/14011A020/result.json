@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014011A020",
+ "target": "sub_000000014011A020",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ResetLight, Default, UnitType, FramesLeft, Remaining, SetElapsed, Skill, Level"
+ ],
+ "functions_verified": [
+  "0x000000014011A020"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x369",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6548c5f979cc5ab0677f77637dcf44a7d2eb103d6b4882a26daad0bf057e6df5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 18:27:10",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
