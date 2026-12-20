@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 01:45:48",
+  "released": "2026-12-20 01:48:27",
+  "reason": "6 bytes: eax/ecx swap for old count and delta; rest matches",
+  "compiles": 7,
+  "distance": 6,
+  "last_problem": "sub_0000000140F0CDB0: 6 byte(s) differ, first at +0x60: ours 4b 68 8b c1 f7 d8 79 36 / original 43 68 8b c8 f7 d9 79 36",
+  "best": true
+ }
+]
