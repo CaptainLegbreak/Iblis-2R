@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CB1730",
+ "target": "sub_0000000140CB1730",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_140CB1730::~Text_140CB1730, AppendText_140CB1730"
+ ],
+ "functions_verified": [
+  "0x0000000140CB1730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cbd54e7814a51c3b04b4816a7f108bd10a7fdc372e0337afee324dc0871e7b07",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:57:36",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
