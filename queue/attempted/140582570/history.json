@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 13:31:35",
+  "released": "2026-12-20 13:34:21",
+  "reason": "meta_getter family (178x429B): 428/431 vs 429; empty any's +0x18/+0x20 zeroing merged into movdqu in ours, and store/load scheduling of the value any. See NOTES",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "sub_0000000140582570: ours is 431 bytes, the original is 429",
+  "best": true
+ }
+]
