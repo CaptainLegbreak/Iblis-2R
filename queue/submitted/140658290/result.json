@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140658290",
+ "target": "sub_0000000140658290",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringLengthWorkerW, StringValidateDestW, StringValidateDestAndLengthW, StringCopyWorkerW, StringCchCatW"
+ ],
+ "functions_verified": [
+  "0x0000000140658290"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6a7184d7b12476eb685ee39ea60284a081af7608a0866882202de04fff0a7534",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:43:14",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 2,
+ "history": []
+}
