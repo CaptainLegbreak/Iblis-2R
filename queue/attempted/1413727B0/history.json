@@ -38,5 +38,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "FunctionImpl_1413727B0::CopyTo: ours ends after 32 bytes, but the original continues (next byte 8b)"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 11:26:27",
+  "released": "2026-12-20 11:30:33",
+  "reason": "survey/tool issue seen by several chats (missing function-table entry after it, or a runtime jmp thunk to __intrinsic_setjmpex); owner-side: fix the survey or mark not-a-target",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_00000001413727B0: ours ends after 32 bytes, but the original continues (next byte 8b)"
  }
 ]
