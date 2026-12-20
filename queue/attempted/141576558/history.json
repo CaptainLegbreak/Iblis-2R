@@ -28,5 +28,15 @@
   "compiles": 2,
   "distance": null,
   "last_problem": "sub_0000000141576558: ours ends after 8 bytes, but the original continues (next byte ba)"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 11:11:59",
+  "released": "2026-12-20 11:25:29",
+  "reason": "8-byte setter (g_141D66218 = arg) in the C runtime range: likely a vcruntime/ucrt _set_*_handler; check before matching as game code",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000141576558: ours ends after 8 bytes, but the original continues (next byte ba)"
  }
 ]
