@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141434BB0",
+ "target": "_uhash_allocate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): uprv_malloc_141434BB0"
+ ],
+ "functions_verified": [
+  "0x0000000141434BB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b4fcd9d333990c00978033b8a04b62a47a4fa8329705539fdf76f7287df7e52c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 03:01:14",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": []
+}
