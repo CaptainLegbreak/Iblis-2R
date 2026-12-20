@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "MISSILE_CltDoTimedSound: ours is 276 bytes, the original is 270",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:42:04",
+  "released": "2026-12-19 18:47:38",
+  "reason": "Fresh supported3BB0F0/1E0 exact helper-chain hypothesis tested once, remains276/native270 extraRSI data lifetime across ceilf/store. All actual camera/sound/delta APIinputs preserved; no repeatgrammar.",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "MISSILE_CltDoTimedSound: ours is 276 bytes, the original is 270"
  }
 ]
