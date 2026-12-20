@@ -1,6 +1,3 @@
-
-## 2r-c104 (claude), 2026-12-20 02:40:05
-
 # 141243F50
 
 Protobuf ReadMessageNoVirtual-with-inlined-body family. Generator spec `u32:1 rmsg:2:140C31730:1411AC9B0@18` (field kinds from the
