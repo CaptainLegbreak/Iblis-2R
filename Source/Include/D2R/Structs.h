@@ -1057,6 +1057,7 @@ struct Buffer_1409F3A00;
 struct Buffer_140A2D5D0;
 struct Buffer_140A2E2A0;
 struct Buffer_140A30770;
+struct Buffer_140A333B0;
 struct Buffer_140A3D6F0;
 struct Buffer_140B26A70;
 struct Buffer_140B374D0;
@@ -3326,6 +3327,7 @@ struct Entry_140FDA430;
 struct Entry_141003B90;
 struct Entry_14107B7E0;
 struct Entry_1410C9D90;
+struct Entry_1410D7E60;
 struct Entry_1410E36A0;
 struct Entry_1410E6960;
 struct Entry_14113AF80;
@@ -4126,6 +4128,7 @@ struct Index_1405694B0;
 struct Index_14092FA30;
 struct Index_140B2E440;
 struct Index_140B3F330;
+struct IndexedKey_140A333B0;
 struct Indices_140F0AA30;
 struct Info;
 struct Info_0000000140D5CF00;
@@ -6547,6 +6550,7 @@ struct Object_140A2C140;
 struct Object_140A2C1C0;
 struct Object_140A311A0;
 struct Object_140A332A0;
+struct Object_140A333B0;
 struct Object_140A33640;
 struct Object_140A336C0;
 struct Object_140A337C0;
@@ -8305,6 +8309,7 @@ struct Range_140FE4E50;
 struct Range_141087230;
 struct Range_1413A3400;
 struct Range_5EBA0;
+struct Ranges_1410D7E60;
 struct Reader140B0E730;
 struct Reader140FC5930;
 struct Reader_0000000140E1DB30;
@@ -10742,6 +10747,7 @@ struct Tree_140A2CDB0;
 struct Tree_140A2CE50;
 struct Tree_140A5F640;
 struct Tree_140C17E10;
+struct Tree_1410D7E60;
 struct Tree_14150EEE0;
 struct Tree_141540910;
 struct Tree_1415DBB80;
@@ -20451,6 +20457,11 @@ struct Buffer_140A30770
     unsigned long long nAddress;                     // +0x10  0x0000000140A30770
     char _unk0x18[0x48];
     Resource_140A2F2A0* pResource;                   // +0x60  0x0000000140A30770
+};
+
+struct Buffer_140A333B0
+{
+    char _unk0x00[0x18];                           // size only, from 0x0000000140A333B0
 };
 
 struct Buffer_140A3D6F0
@@ -35523,6 +35534,12 @@ struct Entry_141003B90
     int nValue;                                      // +0x00  0x0000000141003B90
 };
 
+struct Entry_1410D7E60
+{
+    char _unk0x00[0x4];
+    float fWeight;                                   // +0x04  0x00000001410D7E60
+};
+
 struct SmallArray_00000001407F08C0
 {
     unsigned int nBits;                              // +0x00  0x00000001407F08C0
@@ -40058,6 +40075,11 @@ struct Index_140B3F330
     unsigned int nEntries;                           // +0xA8  0x0000000140B3F330
     char _unk0xAC[0x4];
     Entry_140B3F330* pEntries;                       // +0xB0  0x0000000140B3F330
+};
+
+struct IndexedKey_140A333B0
+{
+    char _unk0x00[0x30];                           // size only, from 0x0000000140A333B0
 };
 
 struct Indices_140F0AA30
@@ -57596,6 +57618,20 @@ struct Object_140A332A0
     long long nCapacity;                             // +0x48  0x0000000140A332A0
 };
 
+struct Object_140A333B0
+{
+    const void* pVtbl;                               // +0x00  0x0000000140A333B0
+    char _unk0x08[0x18];
+    const void* pSecondVtbl;                         // +0x20  0x0000000140A333B0
+    char _unk0x28[0x78];
+    IndexedKey_140A333B0 tFirstKey;                  // +0xA0  0x0000000140A333B0
+    IndexedKey_140A333B0 tSecondKey;                 // +0xD0  0x0000000140A333B0
+    char _unk0x100[0x38];
+    Buffer_140A333B0 tFirstBuffer;                   // +0x138  0x0000000140A333B0
+    char _unk0x150[0x60];
+    Buffer_140A333B0 tSecondBuffer;                  // +0x1B0  0x0000000140A333B0
+};
+
 struct Object_140A33640
 {
     char _unk0x00[0x30];
@@ -70193,6 +70229,11 @@ struct Range_5EBA0
 {
     char _unk0x00[0x8];
     const Pair_5EBA0*last;                           // +0x08  0x000000014005EBA0
+};
+
+struct Ranges_1410D7E60
+{
+    float* pBounds;                                  // +0x00  0x00000001410D7E60
 };
 
 struct Reader140B0E730
@@ -84639,6 +84680,12 @@ struct Tree_140A5F640
 struct Tree_140C17E10
 {
     TreeNode_140C17E10* pRoot;                       // +0x00  0x0000000140C17E10
+};
+
+struct Tree_1410D7E60
+{
+    Entry_1410D7E60* pEntries;                       // +0x00  0x00000001410D7E60
+    unsigned int nCount;                             // +0x08  0x00000001410D7E60
 };
 
 struct Tree_141540910
