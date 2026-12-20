@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140801AC0",
+ "target": "SharedArray_140801AC0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_140801AC0, Release_140801AC0, ReleaseRange_140801AC0"
+ ],
+ "functions_verified": [
+  "0x0000000140801AC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18, rdi home +0x18 -> +0x20; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "ded477b6a2ddb2793c5faae9287933bf5791ce51e8db9362ac48b252726ae5a3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:49:38",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 4,
+ "history": []
+}
