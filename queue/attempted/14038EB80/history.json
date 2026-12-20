@@ -9,5 +9,16 @@
   "distance": 1017,
   "last_problem": "ACT5Q5_Callback03_ChangedLevel: ours is 468 bytes, the original is 451",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 02:25:22",
+  "released": "2026-12-20 02:37:47",
+  "reason": "source correct (inline QUESTRECORD_GetQuestState reads nQuestFilter before its assert); remaining diff is a tool limit: stripping the 2 assert lea rdx doesn't re-shrink our near jumps, so the loop-alignment nop (+0x13c) lands differently. See NOTES",
+  "compiles": 7,
+  "distance": 1014,
+  "last_problem": "ACT5Q5_Callback03_ChangedLevel: ours is 465 bytes, the original is 451",
+  "best": true
  }
 ]

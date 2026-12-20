@@ -145,6 +145,13 @@ found:
         list->playerIds[(int)i] = list->playerIds[list->playerCount - 1];
     --list->playerCount;
 }
+// The quest-record bit test (QUESTRECORD_GetQuestState), inlined by LTCG: its arguments are read before its assert.
+inline int QUESTRECORD_GetQuestState_14038EB80(unsigned char** pQuestFlags, int nQuest, int nState)
+{
+    D2_ASSERT(pQuestFlags);
+    return ((*pQuestFlags)[((long long)(int)((nQuest << 4) + nState)) >> 3] >> (((nQuest << 4) + nState) & 7)) & 1;
+}
+
 // 0x000000014038EB80
 void ACT5Q5_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
@@ -162,8 +169,8 @@ void ACT5Q5_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
         {
             D2UnitStrc* pPlayer = pQuestArg->pPlayer;
             D2GameStrc* pGame = pQuestArg->pGame;
-            auto pQuestFlags=(unsigned char**)sub_000000014030DF30((Owner_14030DF30*)pGame,(Unit_14030DF30*)pPlayer);D2_ASSERT(pQuestFlags);
-            if (((*pQuestFlags)[((long long)(int)(pQuestData->nQuestFilter<<4))>>3]&1)!=0)
+            unsigned char** pQuestFlags = (unsigned char**)sub_000000014030DF30((Owner_14030DF30*)pGame, (Unit_14030DF30*)pPlayer);
+            if (QUESTRECORD_GetQuestState_14038EB80(pQuestFlags, pQuestData->nQuestFilter, 0))
             {
                 return;
             }
