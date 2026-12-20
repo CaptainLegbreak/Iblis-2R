@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:43:58",
+  "released": "2026-12-20 12:52:17",
+  "reason": "how the 8-byte result arg is read: original reads code from its stack slot, our struct param gets copied to a local (u64 param prints from a register); see notes",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_0000000140A153A0: ours is 279 bytes, the original is 284",
+  "best": true
+ }
+]
