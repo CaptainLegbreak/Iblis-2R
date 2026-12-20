@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:05:39",
+  "released": "2026-12-20 01:19:11",
+  "reason": "logic matches; register allocation differs (original: version in dil, 32-bit counter in ebp, group in rsi; ours widens the counter) and ours cross-jumps case 3 into case 1's tail where the original keeps jne-return-1. Flag reads need the GetRecordFlags-style inline",
+  "compiles": 7,
+  "distance": 1003,
+  "last_problem": "sub_00000001403D3470: ours is 519 bytes, the original is 522",
+  "best": true
+ }
+]
