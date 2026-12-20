@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 21:26:09",
+  "released": "2026-12-19 21:30:29",
+  "reason": "FullGoldDrop4faithfulbodies595/595/593/593 vs591, broad140vs150frame/size/coordinate lifetimes. CompleteC8/coords/all9Free/all3Create slots preserved, no protecteddownstreambodywork.",
+  "compiles": 4,
+  "distance": 1009,
+  "last_problem": "ITEMS_DropGoldAtCoordinates: ours is 600 bytes, the original is 591",
+  "best": true
+ }
+]
