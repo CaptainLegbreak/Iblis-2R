@@ -116,3 +116,9 @@ substituted before generated parse/serialize code can match. Example: 0x1411AC9B
   bias. 0x14006ABD0 is byte-equal up to that loop. Probable fix: write the element as a real polymorphic class
   (compiler-made vptr), which needs its vtable slots mapped from run-time addresses (0x14174A140 slot 0 reads
   0x7ff76cbde1f0) — owner-side tooling may be needed. See queue/attempted/14006ABD0 notes.
+
+- 2026-12-20 (chat 2r-cz7q): functions given back with `--untried` come straight back to the same chat. Two of them
+  use C++ exception handling (__GSHandlerCheck_EH4: 0x141551FE4, 0x1415520F4) and should be excluded from the queue
+  as non-targets. Three more protobuf-message vector Resize functions (0x140C948E0, 0x1400A3710, 0x140104940) joined
+  the blocked family noted above. The `Vector::Reserve(n)` member form (function-pointer Allocate, old pointer read
+  into a local before Free) matched 0x140533390 and 0x140533F80 on the first compile: try it first on that family.
