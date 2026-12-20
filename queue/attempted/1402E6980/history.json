@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 23:28:20",
+  "released": "2026-12-19 23:30:48",
+  "reason": "FullprimaryMarkBlockingTiles3bodies447B/45operandbytes onlynearRoomRBP/linkRSI vsnativeRSI/RBP andselfXYR10/R9 swap; allcontrol/hotwall/ORexact. NestedRoomTilesarrayandrealFlagsPointerboundaryinert; fullINTLayerpredicate retained. NoRAgrammar.",
+  "compiles": 3,
+  "distance": 45,
+  "last_problem": "sub_00000001402E6980: 45 byte(s) differ, first at +0xb2: ours 2f 48 3b ef 0f 84 df 00 / original 37 48 3b f7 0f 84 df 00",
+  "best": true
+ }
+]
