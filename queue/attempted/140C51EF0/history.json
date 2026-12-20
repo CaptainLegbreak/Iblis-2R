@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-20 03:01:20",
+  "released": "2026-12-20 03:07:55",
+  "reason": "lane stopped; see NOTES.md",
+  "compiles": 1,
+  "distance": 1292,
+  "last_problem": "sub_0000000140C51EF0: ours is 3 bytes, the original is 295",
+  "best": true
+ }
+]
