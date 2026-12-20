@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408BB230",
+ "target": "sub_00000001408BB230",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1408BB230::TypeInfo_1408BB230, TypeInfo_1408BB230::TypeInfo_1408BB230, TypeInfo_1408BB230::operator==, GetTypeIndex_1408BB230, GetTypeInfo_1408BB230, Any_1408BB230::Type, Any_1408BB230::Data, FindBase_1408BB230"
+ ],
+ "functions_verified": [
+  "0x00000001408BB230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x60",
+  "moved the static guard's initialiser inline at +0x78 (57 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dbf902f9fdc683fd5bf521cdbbaa5357199d43477eab2bc4903e9e0cbc7a9271",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 12:45:42",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:33:26",
+   "released": "2026-12-19 21:39:32",
+   "reason": "same as 1408BB100 (op 5 sibling): 298 of 300 bytes, notes have the details",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x5e; moved the static guard's initialiser inline at +0x76 (57 bytes)): sub_00000001408BB230: ours is 298 bytes, the original is 300",
+   "best": true
+  }
+ ]
+}
