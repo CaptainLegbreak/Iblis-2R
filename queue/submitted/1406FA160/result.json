@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406FA160",
+ "target": "sub_00000001406FA160",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1406FA160::TypeInfo_1406FA160, TypeInfo_1406FA160::TypeInfo_1406FA160, TypeInfo_1406FA160::operator==, GetTypeInfo_1406FA160, Any_1406FA160::Type, Any_1406FA160::Data, FindBase_1406FA160"
+ ],
+ "functions_verified": [
+  "0x00000001406FA160"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "989be651df2c1a8dc922af8f0e22f3d99e94719518ea92b8d7a77b0d8ed27d0b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:11:17",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:12:11",
+   "released": "2026-12-19 22:32:17",
+   "reason": "216 of 219 bytes; the type-info copy in the base-lookup branch uses other registers and an aligned store; notes in NOTES.md",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_00000001406FA160: ours is 216 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
