@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 19:40:50",
+  "released": "2026-12-19 19:45:10",
+  "reason": "CompleteSpawnBaalBolt516/native522; exacttwo-localgroup525/nullableTypeSetter531worse; newrealDMIdefaultsctor516inert. SourceBox/Desc localplacement,missileADDvsLEA/frame-type scratchphases remain;4validbodies+correctedduplicatehelper compileerror,allactualchecks/APIsretained.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_000000014012C840: ours is 523 bytes, the original is 522",
+  "best": true
+ }
+]

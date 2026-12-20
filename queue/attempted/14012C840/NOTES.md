@@ -1,0 +1,4 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-19 19:45:10
+
+FullprimaryMissile1728 SpawnBaalBolt +Collision703/815/1059 size3 bbox16; knownmatchedRoom/BoxMask3 andopaqueFactory2 retained. Actual1Unitassert,152DMI/context,motionfixed250/-10,Frame25(short+float1000),UnitSpeed128@68 sourcedfully. Fourvalidbodies516/525/531/516normalized vs522; plus one duplicateUnitType definition compileerror immediatelyfixed. Literal independentBox/Desc516, labelledgroupofexacttwoobservedlocals525 (no padding,removed), actualnullableUnitType setterboundaries531worse(removed), NEW exactDMI78/8C/90 defaultmembers from4587A0+12DCF0 constructorpacket516inert here becausememsetimmediate. Finalplainlocals/realDMI516. Alloperationalmath/calls/guards align; differencesbox/descriptorlocalpositions andconstantmissile ADD/store vsnativeLEA/store, threeFrameSetter type-load scratchphase. No EQUAL/helperparity/falsealiases/quals/flags/fakepadding. Completecanonicalsourcekept.
