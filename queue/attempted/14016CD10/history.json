@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 01:53:07",
+  "released": "2026-12-20 01:58:35",
+  "reason": "block placement of the zero return after the null test; logic exact",
+  "compiles": 8,
+  "distance": 1007,
+  "last_problem": "sub_000000014016CD10: ours is 187 bytes, the original is 180",
+  "best": true
+ }
+]
