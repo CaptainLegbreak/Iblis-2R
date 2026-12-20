@@ -1,26 +1,33 @@
-// A compiler-made scalar deleting destructor: the class over its polymorphic base, with a member whose
-// destructor is out of line; the compiler makes both vtables and deleting destructors, which the judge
-// compares with the image (tools/vdtor_port.py).
+// A protobuf 2.x generated message (only scalar fields): the compiler makes its vtable and deleting
+// destructor from the class, which the judge compares with the image (tools/vdtor_port.py).
 #include "D2R/Allocator.h"
+#include "google/protobuf/message.h"
+#include "google/protobuf/unknown_field_set.h"
 
-struct Member_140A7CCF0
+class Object_14126ADA0 : public ::google::protobuf::Message
 {
-    ~Member_140A7CCF0();   // 0x0000000140A7CCF0
-};
-
-struct Base_14176C5F0
-{
-    virtual ~Base_14176C5F0() {}
-};
-
-struct Object_14126ADA0 : Base_14176C5F0
-{
-    Member_140A7CCF0 tMember;   // 0x8
+public:
     Object_14126ADA0();
-    ~Object_14126ADA0() override {}
+    virtual ~Object_14126ADA0() {}
+
+    Object_14126ADA0* New() const;   // 0x000000014126AE10
+    void Clear();   // 0x0000000140A98A80
+    bool IsInitialized() const;   // 0x0000000140AA5660
+    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x000000014126AE80
+    int ByteSize() const;   // 0x000000014126B090
+    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014126AF90
+    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014126B020
+    int GetCachedSize() const;   // 0x0000000140711E80
+    void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
+    void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014126B160
+    void SetCachedSize(int size) const;   // 0x0000000140712760
+    ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014126B410
+
+private:
+    ::google::protobuf::UnknownFieldSet _unknown_fields_;
 };
 
-// the constructor makes the compiler emit the vtables and deleting destructors (a helper: not compared)
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
 Object_14126ADA0::Object_14126ADA0() {}
 
 // 0x000000014126ADA0 thunk vdtor:Object_14126ADA0
