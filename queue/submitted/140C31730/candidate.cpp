@@ -27,7 +27,7 @@ struct ProtoString_1413B9650;
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 // GetEmptyString(): makes sure the shared empty string exists.
-void sub_0000000140713320();   // 0x0000000140713320
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 
 struct UnknownFieldSet_140C31730
@@ -66,23 +66,23 @@ struct Message_140C31730
     }
 };
 
-struct RepeatedPtrField_140C31730
+struct RepeatedPtrField_14015C740
 {
-    Message_140C31730** ppElements;   // 0x00
+    void** ppElements;   // 0x00
     int nSize;                 // 0x08
     int nAllocated;            // 0x0C
     int nCapacity;             // 0x10
 };
 
 // RepeatedPtrFieldBase::Reserve(): grows the element array.
-void sub_0000000140A692E0(RepeatedPtrField_140C31730* pField, int nCapacity);   // 0x0000000140A692E0
+void sub_0000000140A692E0(RepeatedPtrField_14015C740* pField, int nCapacity);   // 0x0000000140A692E0
 
 // Add(): reuses a cleared element when one is left, otherwise appends a new message.
 // 0x0000000140C31730
-Message_140C31730* sub_0000000140C31730(RepeatedPtrField_140C31730* pField)
+Message_140C31730* sub_0000000140C31730(RepeatedPtrField_14015C740* pField)
 {
     if (pField->nSize < pField->nAllocated)
-        return pField->ppElements[pField->nSize++];
+        return static_cast<Message_140C31730*>(pField->ppElements[pField->nSize++]);
     if (pField->nAllocated == pField->nCapacity)
         sub_0000000140A692E0(pField, pField->nCapacity + 1);
     Message_140C31730* pMessage = new Message_140C31730;
