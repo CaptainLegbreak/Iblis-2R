@@ -3401,7 +3401,6 @@ struct EventCondition_1407F0980;
 struct EventData;
 struct EventHolder;
 struct EventRef_1407BC5B0;
-struct EventSink;
 struct EventSinkHolder;
 struct Event_0000000140688DE0;
 struct Event_1400FF080;
@@ -8445,6 +8444,7 @@ struct Request_1410EAB20;
 struct Request_14110CFC0;
 struct Request_14110F080;
 struct Request_1411471E0;
+struct Request_14123A930;
 struct Request_141379750;
 struct Request_1413797A0;
 struct ResolvedCall;
@@ -8542,6 +8542,7 @@ struct ServiceTable_0000000140AF3720;
 struct Service_0000000140AF3720;
 struct Service_1400672D0;
 struct Service_14064B280;
+struct Service_14123A930;
 struct Session_14035FA10;
 struct Session_14138CFE0;
 struct SetIterator_0000000140EE9210;
@@ -10214,6 +10215,7 @@ struct Target_140FCBA10;
 struct Target_140FD5360;
 struct Target_141003260;
 struct Target_14104EE80;
+struct Target_14123A930;
 struct Target_14132DFA0;
 struct Target_14136C120;
 struct Target_14138C210;
@@ -35491,7 +35493,7 @@ struct EventRef_1407BC5B0
 
 struct EventSinkHolder
 {
-    EventSink* pSink;                                // +0x00  0x00000001412ACE10
+    Service_14123A930* pSink;                        // +0x00  0x000000014123A930
 };
 
 struct Event_0000000140688DE0
@@ -70371,6 +70373,15 @@ struct Request_1411471E0
     HeaderList_1411471E0* pHeaders;                  // +0xA8  0x00000001411471E0
 };
 
+struct Request_14123A930
+{
+    int nKind;                                       // +0x00  0x000000014123A930
+    char _unk0x04[0x4];
+    Target_14123A930* pTarget;                       // +0x08  0x000000014123A930
+    char _unk0x10[0x8];
+    void* pData;                                     // +0x18  0x000000014123A930
+};
+
 struct Request_141379750
 {
     char _unk0x00[0x8];
@@ -80585,6 +80596,12 @@ struct Target_14104EE80
 {
     char _unk0x00[0x10];
     void* pObject;                                   // +0x10  0x000000014104EE80
+};
+
+struct Target_14123A930
+{
+    char _unk0x00[0x70];
+    void* pTarget;                                   // +0x70  0x000000014123A930
 };
 
 struct Target_14136C120
