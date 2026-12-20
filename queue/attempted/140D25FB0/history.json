@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 02:15:25",
+  "released": "2026-12-20 02:23:56",
+  "reason": "prologue only: original pushes rbx and home-saves rdi, ours the other way; body identical",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000140D25FB0+0x25: g_000000014179CDF8 is marked 0x14179cdf8 but the original uses 0x1594ae921"
+ }
+]
