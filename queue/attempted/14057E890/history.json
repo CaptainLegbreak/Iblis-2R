@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:46:00",
+  "released": "2026-12-20 00:55:28",
+  "reason": "Deque of pointers (8 per block, power-of-two map at 0, map size 8, offset 0x10, size 0x18) erase(first, last) returning {deque, offset}: shifts the nearer side over the hole (backward move from the front, or forward move from the back), then offset += count / size -= count, and returns begin() + (first - begin()). best.cpp is 326 vs 327: the same instructions, but the first/last offsets land in r11/r10 instead of rax/r11 and the size in rcx instead of rdx. Tried statement order, per-branch size updates, iterator-field loops and STL-style move helpers (much worse).",
+  "compiles": 13,
+  "distance": 1001,
+  "last_problem": "Deque_14057E890::Erase: ours is 326 bytes, the original is 327",
+  "best": true
+ }
+]
