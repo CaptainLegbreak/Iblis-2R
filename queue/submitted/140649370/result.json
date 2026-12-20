@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140649370",
+ "target": "Settings_140649370::Settings_140649370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Curve_140649370::Curve_140649370, UVector2_140649370::?$initializer_list::?$initializer_list, UVector2_140649370::?$initializer_list::begin, UVector2_140649370::?$initializer_list::end, UVector2_140649370::?$initializer_list::size"
+ ],
+ "functions_verified": [
+  "0x0000000140649370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a7fb2055e046484cc72c85e229094765eb0c77ff6c6d477b273ace99dcf22285",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:19:43",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 4,
+ "history": []
+}
