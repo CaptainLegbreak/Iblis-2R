@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A089D0",
+ "target": "ft_var_get_item_delta",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_MulFix, FT_DivFix"
+ ],
+ "functions_verified": [
+  "0x0000000140A089D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0b3ecb149021daeaa679fdbeb7a8563c915ff228ec6249ce76efe688284699a6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:11:22",
+ "contributor": "claude-cloud",
+ "chat": "2r-lqct",
+ "attempts": 1,
+ "history": []
+}
