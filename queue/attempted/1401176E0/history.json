@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:10:20",
+  "released": "2026-12-19 18:12:44",
+  "reason": "Full correctsource313/native310 after real argument snapshots; ownObj sole extra XOR R8D zero for full four-slot SpawnFollowUp range argument. No omitted input/carrier or checker change.",
+  "compiles": 2,
+  "distance": 1008,
+  "last_problem": "sub_00000001401176E0: ours is 327 bytes, the original is 310",
+  "best": true
+ }
+]
