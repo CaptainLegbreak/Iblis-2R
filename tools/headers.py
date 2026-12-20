@@ -207,18 +207,18 @@ def main():
                 lines.append('    union')
                 lines.append('    {')
                 for f, (o, sz, decl, va) in group:
-                    shown = ('char %s[0x%X];' % (f, sz)) if '<' in decl and '*' not in decl else decl
+                    shown = ('char %s[0x%X];' % (f, sz)) if '<' in decl else decl
                     lines.append('        %-44s // +0x%02X  %s%s' % (shown, o, va, ': ' + decl if shown != decl else ''))
                 lines.append('    };')
             else:
                 f, (o, sz, decl, va) = group[0]
-                if '<' in decl and '*' not in decl:
+                if '<' in decl:
                     # a template the header does not define: keep the bytes, name the member in the comment
                     lines.append('    %-48s // +0x%02X  %s: %s' % ('char %s[0x%X];' % (f, sz), o, va, decl))
                 else:
                     lines.append('    %-48s // +0x%02X  %s' % (decl, o, va))
             for f, (o, sz, decl, va) in group:
-                refs |= set(re.findall(r'\b(\w+)\s*\*', decl)) - BUILTIN - {'const', 'struct', 'union', 'volatile'}
+                refs |= set(re.findall(r'\b([A-Za-z_]\w*)\s*\*', decl)) - BUILTIN - {'const', 'struct', 'union', 'volatile'}
             pos = off + max(sz for _, (o, sz, _, _) in group)
         lines.append('};')
         defs.append('\n'.join(lines))
