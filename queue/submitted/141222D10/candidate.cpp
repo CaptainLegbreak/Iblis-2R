@@ -1,0 +1,76 @@
+// WireFormatLite::ReadPackedFixedSizePrimitive<uint32, TYPE_FIXED32> as protobuf 2.6.1 publishes it
+// (wire_format_lite_inl.h), out of line. PROTOBUF_LITTLE_ENDIAN is not defined for x64 MSVC in 2.6.1, so the fast path
+// reserves and reads value by value; ReadPrimitive is the out-of-line copy at 0x140753F60, as the image calls it.
+// BytesUntilTotalBytesLimit and BytesUntilLimit are inline here from coded_stream.cc, as LTCG left them.
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/io/coded_stream_ltcg.h"
+#include "google/protobuf/repeated_field.h"
+#include <limits.h>
+
+namespace google {
+namespace protobuf {
+template <> void RepeatedField<uint32>::Reserve(int new_size);   // 0x0000000140735FB0
+
+namespace io {
+
+inline int CodedInputStream::BytesUntilLimit() const {
+  if (current_limit_ == INT_MAX) return -1;
+  int current_position = CurrentPosition();
+
+  return current_limit_ - current_position;
+}
+
+inline int CodedInputStream::BytesUntilTotalBytesLimit() const {
+  if (total_bytes_limit_ == INT_MAX) return -1;
+  return total_bytes_limit_ - CurrentPosition();
+}
+
+}  // namespace io
+}  // namespace protobuf
+}  // namespace google
+
+bool sub_0000000140753F60(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140753F60
+
+// 0x0000000141222D10
+bool sub_0000000141222D10(::google::protobuf::io::CodedInputStream* input,
+                          ::google::protobuf::RepeatedField< ::google::protobuf::uint32>* values)
+{
+  using ::google::protobuf::uint32;
+  using ::google::protobuf::int64;
+  typedef uint32 CType;
+  uint32 length;
+  if (!input->ReadVarint32(&length)) return false;
+  const uint32 old_entries = values->size();
+  const uint32 new_entries = length / sizeof(CType);
+  const uint32 new_bytes = new_entries * sizeof(CType);
+  if (new_bytes != length) return false;
+  // We would *like* to pre-allocate the buffer to write into (for
+  // speed), but *must* avoid performing a very large allocation due
+  // to a malicious user-supplied "length" above.
+  int64 bytes_limit = input->BytesUntilTotalBytesLimit();
+  if (bytes_limit == -1) {
+    bytes_limit = input->BytesUntilLimit();
+  } else {
+    bytes_limit =
+        ::google::protobuf::min(bytes_limit, static_cast<int64>(input->BytesUntilLimit()));
+  }
+  if (bytes_limit >= new_bytes) {
+    // Fast-path that pre-allocates *values to the final size.
+    values->Reserve(old_entries + new_entries);
+    CType value;
+    for (int i = 0; i < new_entries; ++i) {
+      if (!sub_0000000140753F60(input, &value)) return false;
+      values->AddAlreadyReserved(value);
+    }
+  } else {
+    // This is the slow-path case where "length" may be too large to
+    // safely allocate.  We read as much as we can into *values
+    // without pre-allocating "length" bytes.
+    CType value;
+    for (uint32 i = 0; i < new_entries; ++i) {
+      if (!sub_0000000140753F60(input, &value)) return false;
+      values->Add(value);
+    }
+  }
+  return true;
+}
