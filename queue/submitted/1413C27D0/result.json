@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413C27D0",
+ "target": "sub_00000001413C27D0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001413C27D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "1fae06d1aedf7edb16d0e935be3ab1a20ac3c60fe1ec714aa5c31ff1552d7e65",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:33:11",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lym7",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:31:03",
+   "released": "2026-12-13 00:35:22",
+   "reason": "the body matches; the original saves rbx in the second home slot ([rsp+0x10]) instead of the first, with nothing visible in the first (home-slot choice)",
+   "compiles": 10,
+   "distance": 3,
+   "last_problem": "sub_00000001413C27D0: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 8b 41 / original 10 57 48 83 ec 20 8b 41",
+   "best": true
+  }
+ ]
+}
