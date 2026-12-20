@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:05:11",
+  "released": "2026-12-19 18:06:34",
+  "reason": "Full source Scatter three bodies719/719/711 native684; true Random width/store order and constrefMax meaningful probes, no localcalls. Full RNG draws/descriptor/callback inputs kept; broad phase gate.",
+  "compiles": 3,
+  "distance": 1027,
+  "last_problem": "sub_0000000140125D80: ours is 711 bytes, the original is 684",
+  "best": true
+ }
+]
