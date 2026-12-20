@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FA2F70",
+ "target": "sub_0000000140FA2F70",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FA2F70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "6f2b5bfbf79cbdee6945ee334f7e778c8ccc64b5b0e1ad30d8f8681376aa0e4a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:38:11",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:21:43",
+   "released": "2026-12-13 08:23:51",
+   "reason": "only the rbx save slot differs (rsp+0x10), see NOTES",
+   "compiles": 6,
+   "distance": 3,
+   "last_problem": "sub_0000000140FA2F70: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 48 8d / original 10 57 48 83 ec 20 48 8d",
+   "best": true
+  }
+ ]
+}
