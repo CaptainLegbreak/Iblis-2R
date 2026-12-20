@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412287F0",
+ "target": "Client_14123A930::sub_00000001412287F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reply_14123A930::Reply_14123A930, Reply_14123A930::~Reply_14123A930, Function_14123A930::Get"
+ ],
+ "functions_verified": [
+  "0x00000001412287F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c714f16431357df17aec1cdf28430bcfbfc915fe76ae89e0d018b5710848b3a2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:41:28",
+ "contributor": "claude",
+ "chat": "2r-m07a",
+ "attempts": 1,
+ "history": []
+}

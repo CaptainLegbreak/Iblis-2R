@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411DA830",
+ "target": "sub_00000001411DA830",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RepeatedPtr_141247140::size, RepeatedPtr_141247140::Get"
+ ],
+ "functions_verified": [
+  "0x00000001411DA830"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x8 -> +0x10, r14 home +0x10 -> +0x18; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "7c0bde0d22fcd6365b3d0de178a00e3f14a05a9c6f3a5fb730ec6c7a02022d1a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:41:27",
+ "contributor": "claude",
+ "chat": "2r-m07a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-14 18:20:28",
+   "released": "2026-12-15 03:22:17",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
