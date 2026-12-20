@@ -1,5 +1,6 @@
 extern int g_0000000141EDB0E4;   // 0x0000000141EDB0E4
-void* sub_0000000140170630();   // 0x0000000140170630
+struct Setting_00000001400A4060;
+Setting_00000001400A4060* sub_0000000140170630();   // 0x0000000140170630
 int sub_0000000140823E40(void* pObject);   // 0x0000000140823E40
 // iblis: differs the verified body ends in a tail call to the second stage, whose int result is returned; callers test it
 

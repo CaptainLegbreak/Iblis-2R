@@ -34,22 +34,22 @@ struct Owner_140CF2A30
     Target_140CF2A30* pSecond;              // 0x228
 };
 
-struct Object_140CC84C0
+struct Widget
 {
     unsigned char aUnknown[0x178];
     Owner_140CF2A30* pOwner;                // 0x178
 };
 
-Object_140CC84C0* sub_0000000140CF2840();   // 0x0000000140CF2840
+Widget* sub_0000000140CF2840();   // 0x0000000140CF2840
 // iblis: differs this caller reads fields of the returned widget, so it takes the result as the object passed on to sub_14066E600
-void sub_000000014066E600(Object_140CC84C0* pObject);   // 0x000000014066E600
+void sub_000000014066E600(Widget* pObject);   // 0x000000014066E600
 void sub_00000001406B1890(void* pOwner, int nIndex, void* pArg1, int nMode);   // 0x00000001406B1890
 // iblis: differs this caller passes the small constant 2 in the fourth slot, so it is an integer here
 
 // 0x0000000140CF2A30
 void sub_0000000140CF2A30()
 {
-    Object_140CC84C0* pObject = sub_0000000140CF2840();
+    Widget* pObject = sub_0000000140CF2840();
     if (!pObject)
         return;
     sub_000000014066E600(pObject);

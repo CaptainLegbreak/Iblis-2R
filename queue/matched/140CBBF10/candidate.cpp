@@ -1,9 +1,9 @@
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
-extern "C" unsigned long long __cdecl strlen(const char* pText);
+#include <cstring>
+
 #pragma intrinsic(memcpy, strlen)
 
-struct String_14005CEC0;
-void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890;
+void sub_000000014005CEC0(String_140035890* pString, unsigned long long nRequired);   // 0x000000014005CEC0
 
 // A string with a 0x27-character buffer of its own; the capacity's top bit marks that buffer.
 struct String_140CBBF10
@@ -29,14 +29,14 @@ String_140CBBF10::String_140CBBF10(const char* pText)
     {
         nLength = strlen(pText);
         nCapacity = 0x8000000000000027ULL;
-        sub_000000014005CEC0((String_14005CEC0*)this, nLength);
+        sub_000000014005CEC0((String_140035890*)this, nLength);
         if (nLength)
             memcpy(pData, pText, nLength);
     }
     else
     {
         nCapacity = 0x8000000000000027ULL;
-        sub_000000014005CEC0((String_14005CEC0*)this, 0);
+        sub_000000014005CEC0((String_140035890*)this, 0);
     }
     pData[nLength] = 0;
     nSize = nLength;

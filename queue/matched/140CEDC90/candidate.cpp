@@ -1,4 +1,4 @@
-struct Unit
+struct D2UnitStrc
 {
     unsigned char pad0[8];
     unsigned int id;
@@ -18,13 +18,13 @@ struct sub_0000000140CEDC90_Link
 
 extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 extern sub_0000000140CEDC90_Link* g_0000000141ED9CA8;   // 0x0000000141ED9CA8
-Unit* sub_0000000140073B10(int);   // 0x0000000140073B10
-Unit* sub_000000014006DD30(int nUnitId, int nUnitType);   // 0x000000014006DD30
+D2UnitStrc* sub_0000000140073B10(int);   // 0x0000000140073B10
+D2UnitStrc* sub_000000014006DD30(int nUnitId, int nUnitType);   // 0x000000014006DD30
 
 // 0x0000000140CEDC90
-Unit* sub_0000000140CEDC90()
+D2UnitStrc* sub_0000000140CEDC90()
 {
-    Unit* pPlayer = sub_0000000140073B10(g_PlayerIndex);
+    D2UnitStrc* pPlayer = sub_0000000140073B10(g_PlayerIndex);
     if (!pPlayer)
         return nullptr;
     sub_0000000140CEDC90_Link* pLink = g_0000000141ED9CA8;

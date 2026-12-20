@@ -1,11 +1,11 @@
-struct EnumType_000000014014D5A0;
-EnumType_000000014014D5A0* sub_0000000140CC3930();   // 0x0000000140CC3930
+struct WidgetType;
+WidgetType* sub_0000000140CC3930();   // 0x0000000140CC3930
 // iblis: differs its definition returns the type descriptor; the other declaring unit ignores the result
 
 struct TypeNode_140CCA720
 {
     char aUnk00[0x10];
-    EnumType_000000014014D5A0* pParent;   // 0x10
+    WidgetType* pParent;   // 0x10
 };
 
 struct Object;
@@ -24,7 +24,7 @@ struct Widget_140CCA720
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot10();
-    virtual EnumType_000000014014D5A0* GetType();   // 0x58
+    virtual WidgetType* GetType();   // 0x58
     char aUnk008[0x828];
     Object* pTarget;       // 0x830
 };
@@ -42,8 +42,8 @@ void sub_0000000140CCA720(Event_140CCA720* pThis, Widget_140CCA720** ppWidget)
     Widget_140CCA720* pWidget = *ppWidget;
     if (!pWidget)
         return;
-    EnumType_000000014014D5A0* pExpected = sub_0000000140CC3930();
-    for (EnumType_000000014014D5A0* pType = pWidget->GetType(); pType; pType = reinterpret_cast<TypeNode_140CCA720*>(pType)->pParent)
+    WidgetType* pExpected = sub_0000000140CC3930();
+    for (WidgetType* pType = pWidget->GetType(); pType; pType = reinterpret_cast<TypeNode_140CCA720*>(pType)->pParent)
     {
         if (pType == pExpected)
         {

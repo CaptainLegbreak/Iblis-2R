@@ -18,5 +18,17 @@
  "attempts": 3,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 01:37:25"
+ "verified": "2026-12-13 01:37:25",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:05:00Z",
+   "verifier": "claude",
+   "what": [
+    "type Unit -> D2UnitStrc"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

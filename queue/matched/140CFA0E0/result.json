@@ -19,5 +19,18 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:35:11"
+ "verified": "2026-12-13 13:35:11",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:05:00Z",
+   "verifier": "claude",
+   "what": [
+    "type Component_0000000140CFA0E0 -> Owner_689120",
+    "type Target_0000000140CFA0E0 -> Widget_689120"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

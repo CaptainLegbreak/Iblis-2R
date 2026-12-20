@@ -4,7 +4,7 @@
 struct Object_00000001406B6580;
 void sub_00000001406B6580(Object_00000001406B6580* pThis, float fRatio, bool bFlag);   // 0x00000001406B6580
 
-struct Target_0000000140CFA0E0
+struct Widget_689120
 {
     virtual void Slot00();
     virtual void Slot01();
@@ -21,7 +21,7 @@ struct Target_0000000140CFA0E0
     virtual void SetValue(float fValue, bool bFlag);    // slot 12 (0x60)
 };
 
-struct Component_0000000140CFA0E0
+struct Owner_689120
 {
     char pad000[0x5C8];
     bool b5C8;                                  // 0x5C8
@@ -30,21 +30,21 @@ struct Component_0000000140CFA0E0
     Object_00000001406B6580* p690;              // 0x690
 };
 
-Target_0000000140CFA0E0* sub_0000000140689120(Component_0000000140CFA0E0* pComponent);   // 0x0000000140689120
+Widget_689120* sub_0000000140689120(Owner_689120* pComponent);   // 0x0000000140689120
 
 struct Object_0000000140CFA0E0
 {
     char pad00[0xC0];
-    Component_0000000140CFA0E0* pComponent;     // 0xC0
+    Owner_689120* pComponent;     // 0xC0
 };
 
 // 0x0000000140CFA0E0
 void sub_0000000140CFA0E0(Object_0000000140CFA0E0* pThis, float fValue)
 {
-    Component_0000000140CFA0E0* pComponent = pThis->pComponent;
+    Owner_689120* pComponent = pThis->pComponent;
     if (!pComponent)
         return;
-    Target_0000000140CFA0E0* pTarget = sub_0000000140689120(pComponent);
+    Widget_689120* pTarget = sub_0000000140689120(pComponent);
     if (!pTarget)
         return;
     pComponent->f5CC = fValue;

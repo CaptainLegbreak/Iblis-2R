@@ -19,5 +19,17 @@
  "attempts": 4,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 22:59:59"
+ "verified": "2026-12-15 22:59:59",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:05:00Z",
+   "verifier": "claude",
+   "what": [
+    "type EnumType_000000014014D5A0 -> WidgetType"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

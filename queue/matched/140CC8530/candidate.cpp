@@ -13,7 +13,7 @@ struct Widget_0000000140CC8530
     void* pResource;   // 0x170
 };
 
-void sub_0000000140094350(void* pResource);   // 0x0000000140094350
+bool sub_0000000140094350(void* pArg);   // 0x0000000140094350
 
 // 0x0000000140CC8530
 void sub_0000000140CC8530(Widget_0000000140CC8530* pThis)
