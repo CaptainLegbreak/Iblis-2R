@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:37:23",
+  "released": "2026-12-19 18:49:32",
+  "reason": "Three complete actual source bodies764/764/815 normalized vs789; literal primary memset/offset scopes inert, compound getters broader. All five inputs/positive-negative RNG+range branches/checks preserved; broad GPR/deferredsave/seed phases remain, no steering tricks.",
+  "compiles": 3,
+  "distance": 1018,
+  "last_problem": "sub_0000000140117820: ours is 822 bytes, the original is 789",
+  "best": true
+ }
+]
