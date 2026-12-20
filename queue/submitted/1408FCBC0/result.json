@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408FCBC0",
+ "target": "sub_00000001408FCBC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Allocate_1408FCBC0, Reserve_1408FCBC0"
+ ],
+ "functions_verified": [
+  "0x00000001408FCBC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c74789ecb48834f159d1e56333a22695b5a746a1bd0f9b51101f05e42251ef69",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:27:22",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 10,
+ "history": []
+}
