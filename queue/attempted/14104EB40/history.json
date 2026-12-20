@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:08:35",
+  "released": "2026-12-20 01:18:04",
+  "reason": "image format convert via 33x33 converter table with fallback through format 4; structure and size match within 3 bytes; register/stack choice only: retail keeps the image base in r14 (push rbx/r14) and its locals sit 8 bytes higher",
+  "compiles": 14,
+  "distance": 1001,
+  "last_problem": "sub_000000014104EB40: ours is 630 bytes, the original is 627",
+  "best": true
+ }
+]
