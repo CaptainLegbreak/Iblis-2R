@@ -6,7 +6,8 @@ struct Object_140653270
 struct sub_0000000140069E80_Slot;
 
 void sub_000000014005F1C0(sub_0000000140069E80_Slot* pSlot);   // 0x000000014005F1C0
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pTo, Storage_1400781C0* pFrom);   // 0x00000001400781C0
 
 struct sub_0000000140069E80_Slot
 {
@@ -36,7 +37,7 @@ struct sub_0000000140069E80_Slot
         if (&tOther != this)
         {
             Reset();
-            sub_00000001400781C0(&nTagged, &tOther.nTagged);
+            sub_00000001400781C0(reinterpret_cast<Storage_1400781C0*>(&nTagged), reinterpret_cast<Storage_1400781C0*>(const_cast<unsigned long long*>(&tOther.nTagged)));
         }
         return *this;
     }
