@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408D7370",
+ "target": "sub_00000001408D7370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ARRAY_Grow_1408D7370"
+ ],
+ "functions_verified": [
+  "0x00000001408D7370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d580de2844b18b9e04456e04214af7efd2cf4254fdc435a1c4fe8a80ba98a0b7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:27:44",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": []
+}
