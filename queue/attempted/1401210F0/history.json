@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 19:12:06",
+  "released": "2026-12-19 19:13:29",
+  "reason": "Fullprimary TimedBurst1261/1261/1256 vs1251; source-signedclassId improves5B, equivalentdefinedgeometryinert. RemainingRNG/NV/framephase broader; all152desc/scopes/sound5args/ownerflag+elapsed preserved,3boundedbodies.",
+  "compiles": 3,
+  "distance": 1005,
+  "last_problem": "sub_00000001401210F0: ours is 1256 bytes, the original is 1251",
+  "best": true
+ }
+]
