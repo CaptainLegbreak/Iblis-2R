@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 02:58:08",
+  "released": "2026-12-20 03:00:03",
+  "reason": "register and home-slot choice only; shape right",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "Owner_140FAF230::GetText: ours is 169 bytes, the original is 168",
+  "best": true
+ }
+]
