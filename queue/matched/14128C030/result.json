@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014128C030",
  "target": "Message_1411CE740::sub_000000014128C030",
  "problems": [
@@ -20,5 +20,7 @@
  "contributor": "freebuff-cloud",
  "chat": "2r-fc49",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 04:39:29"
 }
