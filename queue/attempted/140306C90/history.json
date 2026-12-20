@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 22:43:00",
+  "released": "2026-12-19 22:46:36",
+  "reason": "Completefullprimaryroad-neighborhood+terrainDATA256, literal64cell608/native570. Twofreshsourcebodies; observedU64column/32geometryview626worse discarded. NoGSalready, broadRoom/indexhome/neighborNVphase. No fakeuse/flags/checkerchange, no data/helperparityclaim whenmainDIFF. Literal608 restored.",
+  "compiles": 2,
+  "distance": 1038,
+  "last_problem": "DRLGOUTDOORS_PlaceRoadTiles: ours is 626 bytes, the original is 570",
+  "best": true
+ }
+]
