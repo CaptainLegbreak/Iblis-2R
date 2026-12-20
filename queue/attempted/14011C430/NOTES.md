@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-19 18:48:58
+
+Full primary Missile.cpp2327 +validatedDo22. Modern initializer70=5, actual GUID8 into initArg74 replaces classic callback/rawpointer (NO pointer truncation). Typed152descriptor, complete RNG/rotation, all4CalculatePath slots/all5realasserts/floatdelta retained. IMPORTANT initial elapsed write generalized to owner-null/period-skip paths, rejected; corrected finalprevious18 update only inside actual period-success branch, optionalspawn branch has its own observed update. Correct fullsource1408normalized/native1369. Do47 targetgetterview1418worse; labelled mathematicallyequivalent fixed-pointZ copyview1408inert, bothdiscarded; minimal corrected source restored. Four compiles total including rejected first. No LOCALcalls; broad Data/NV/rotation/default phase, no EQUAL/flags/checker/padding. Wrapped32 rotation/scaling provides defined nativebit behavior without __assume.
