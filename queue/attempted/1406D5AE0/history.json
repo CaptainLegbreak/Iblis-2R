@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-20 14:11:48",
+  "released": "2026-12-20 14:12:39",
+  "reason": "same register-permutation blocker as the 0x1406D59D0 family; ported its best source",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_00000001406D5AE0+0xb8: g_0000000141A87F18 is marked 0x141a87f18 but the original uses 0xcdb55cd7"
+ }
+]
