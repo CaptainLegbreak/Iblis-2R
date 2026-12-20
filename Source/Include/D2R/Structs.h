@@ -4572,6 +4572,7 @@ struct Listener_1406C5B80;
 struct Listener_1407FBD00;
 struct Listener_1408017A0;
 struct Listener_14081DCB0;
+struct Listener_1408342B0;
 struct Listener_140907D60;
 struct Listener_140C95A90;
 struct Listener_140D120C0;
@@ -4668,6 +4669,7 @@ struct Map_1403CF520;
 struct Map_140545620;
 struct Map_140545710;
 struct Map_140545800;
+struct Map_1406A8820;
 struct Map_1406A8900;
 struct Map_1406ABC20;
 struct Map_1406D4E10;
@@ -5775,6 +5777,7 @@ struct Node_140545620;
 struct Node_140545710;
 struct Node_140545800;
 struct Node_1405F83D0;
+struct Node_14061BAD0;
 struct Node_14062ADB0;
 struct Node_14062AE10;
 struct Node_14064B310;
@@ -5783,6 +5786,7 @@ struct Node_14064EF40;
 struct Node_140650500;
 struct Node_140657730;
 struct Node_140661BE0;
+struct Node_1406A8820;
 struct Node_1406A8900;
 struct Node_1406ABC20;
 struct Node_1406B59A0;
@@ -7787,6 +7791,7 @@ struct Owner_F5B800;
 struct Owner_F7C350;
 struct PS_MaskRec;
 struct PS_Mask_TableRec;
+struct PackedVector_1408342B0;
 struct Packed_140534A50;
 struct Packed_140A2AC00;
 struct Packed_140A431E0;
@@ -9840,6 +9845,7 @@ struct Storage_140711A40;
 struct Storage_140711B10;
 struct Storage_140711BE0;
 struct Storage_1407CF900;
+struct Storage_1408342B0;
 struct Storage_14083B2B0;
 struct Storage_14083B390;
 struct Storage_14083BD80;
@@ -42365,6 +42371,12 @@ struct Listener_1408017A0
     void* pContext;                                  // +0x08  0x00000001408017A0
 };
 
+struct Listener_1408342B0
+{
+    char _unk0x00[0x8];
+    void* pContext;                                  // +0x08  0x00000001408342B0
+};
+
 struct Listener_140907D60
 {
     char _unk0x00[0x8];
@@ -42883,6 +42895,13 @@ struct Map_140545800
 {
     unsigned long long nBuckets;                     // +0x00  0x0000000140545800
     Node_140545800** ppBuckets;                      // +0x08  0x0000000140545800
+};
+
+struct Map_1406A8820
+{
+    unsigned long long nBuckets;                     // +0x00  0x00000001406A8820
+    Node_1406A8820** ppBuckets;                      // +0x08  0x00000001406A8820
+    unsigned long long nCount;                       // +0x10  0x00000001406A8820
 };
 
 struct Map_1406A8900
@@ -51196,6 +51215,11 @@ struct Node_1405F83D0
     Link_1405F83D0 tLink;                            // +0x48  0x00000001405F83D0
 };
 
+struct Node_14061BAD0
+{
+    Node_14061BAD0* pNext;                           // +0x00  0x000000014061BAD0
+};
+
 struct Node_14062ADB0
 {
     char _unk0x00[0x68];
@@ -51250,6 +51274,11 @@ struct Node_140661BE0
     Node_140661BE0* pPrev;                           // +0x08  0x0000000140661BE0
     char _unk0x10[0x8];
     Array_140661BE0 tArray;                          // +0x18  0x0000000140661BE0
+};
+
+struct Node_1406A8820
+{
+    Node_1406A8820* pNext;                           // +0x00  0x00000001406A8820
 };
 
 struct Node_1406A8900
@@ -66538,6 +66567,11 @@ struct PS_Mask_TableRec
     PS_Mask masks;                                   // +0x08  0x0000000140A025D0
 };
 
+struct PackedVector_1408342B0
+{
+    char _unk0x00[0x10];                           // size only, from 0x00000001408342B0
+};
+
 struct Packed_140534A50
 {
     unsigned int* pEntities;                         // +0x00  0x0000000140534A50
@@ -79163,6 +79197,17 @@ struct Storage_1407CF900
     bool bEnabled;                                   // +0xD1  0x00000001407CF900
     char _unk0xD2[0x56];
     TactHolder_1407CF900* pTact;                     // +0x128  0x00000001407CF900
+};
+
+struct Storage_1408342B0
+{
+    char _unk0x00[0x8];
+    unsigned int** ppSparse;                         // +0x08  0x00000001408342B0
+    char _unk0x10[0x10];
+    PackedVector_1408342B0 tPacked;                  // +0x20  0x00000001408342B0
+    char _unk0x30[0x38];
+    Listener_1408342B0* pListenersBegin;             // +0x68  0x00000001408342B0
+    Listener_1408342B0* pListenersEnd;               // +0x70  0x00000001408342B0
 };
 
 struct Storage_14083B2B0
