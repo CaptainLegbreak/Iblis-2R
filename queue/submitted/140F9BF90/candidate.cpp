@@ -24,13 +24,14 @@ struct Value_140F9BF90
     unsigned long long q08;                          // +0x08
 };
 
-void sub_0000000140F9C020(Value_140F9BF90* pThis, const Value_140F9BF90* pOther);   // 0x0000000140F9C020
+struct Holder_140F9BD20;
+void sub_0000000140F9C020(Holder_140F9BD20* pHolder);   // 0x0000000140F9C020
 
 // Copy assignment: copies the base part, then shares the other's object and copies the value at +8.
 // 0x0000000140F9BF90
 Value_140F9BF90* sub_0000000140F9BF90(Value_140F9BF90* pThis, const Value_140F9BF90* pOther)
 {
-    sub_0000000140F9C020(pThis, pOther);
+    sub_0000000140F9C020(reinterpret_cast<Holder_140F9BD20*>(pThis));
     Shared_0000000140F9BF90* pShared = pOther->tShared.pShared;
     Shared_0000000140F9BF90* pOld = pThis->tShared.pShared;
     if (pShared != pOld)
