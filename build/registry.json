@@ -111428,6 +111428,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_00000001405A38D0(void* pKey);"
 },
+"0x00000001405A4B90": {
+"name": "sub_00000001405A4B90",
+"proto": "void const*(Any_1405A4B90 const*)",
+"source": "definition in 0x00000001405A4B90",
+"text": "const void* sub_00000001405A4B90(const Any_1405A4B90* pAny);"
+},
 "0x00000001405A5490": {
 "name": "sub_00000001405A5490",
 "proto": "Table_1409059F0*(void*)",
