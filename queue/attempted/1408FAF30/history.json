@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-20 22:38:09",
+  "released": "2026-12-20 22:44:19",
+  "reason": "session time cutoff: not attempted, notes describe the shape",
+  "compiles": 3,
+  "distance": 1357,
+  "last_problem": "sub_00000001408FAF30: ours is 3 bytes, the original is 360",
+  "best": true
+ }
+]
