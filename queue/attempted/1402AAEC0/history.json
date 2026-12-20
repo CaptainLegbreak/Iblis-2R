@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 22:18:40",
+  "released": "2026-12-19 22:22:13",
+  "reason": "NEW actual4slot tilehelperABI resolved viafullcalleeaudit; fullallocator471/native471 nowONLY14frame/home/coordinate-stack bytes(40vs50), alloperations exact.3validbodies+1headererror. No padding/fakeargs or EQUALclaim.",
+  "compiles": 4,
+  "distance": 1021,
+  "last_problem": "sub_00000001402AAEC0: ours is 492 bytes, the original is 471",
+  "best": true
+ }
+]
