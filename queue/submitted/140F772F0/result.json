@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F772F0",
+ "target": "Object_140F77290::~Object_140F77290",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F772F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "d44d549b8bd92cad0d15a5e028197bd79c840c2ef364c7ec234a3764787b7f46",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:44:41",
+ "contributor": "claude",
+ "chat": "2r-k09a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 10:55:22",
+   "released": "2026-12-13 10:57:04",
+   "reason": "destructor: body is right, but the original saves rbx at [rsp+0x10] and loads +0x50 after the vtable store; plain and inline-helper forms hoist the load and save at [rsp+8] (likely a real C++ dtor with a smart-pointer member)",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "sub_0000000140F772F0+0x11: g_00000001417B1AC0 is marked 0x1417b1ac0 but the original uses 0x189f0fe4d"
+  }
+ ]
+}
