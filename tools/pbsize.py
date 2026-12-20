@@ -9,8 +9,11 @@ to work/<VA>/pbsize_draft.cpp; --try also copies it to candidate.cpp and compare
 ByteSize visits the singular fields in has-bit order, in groups of eight (one test of the has-bit word per group),
 then the repeated ones, then the unknown fields (WireFormat::ComputeUnknownFieldsSize, whose out-of-line copy
 google/protobuf/wire_format_ltcg.h defines so the compiler knows the registers it keeps), and stores the total in
-_cached_size_. Covered: singular scalars, enums, strings and bytes, and repeated strings. A field whose has-bit the
-parser's unit does not show (a message field, read through an out-of-line mutable accessor) stops the draft.
+_cached_size_. Covered: singular scalars, enums, strings, bytes and messages, repeated strings and messages. A
+message field's ByteSize (called directly, as MessageSizeNoVirtual does) and the class's default instance (read by
+the field's accessor when the field is null) are taken from the image's ByteSize, in field order. A has-bit the
+parser's unit does not show (a message field's, set inside an out-of-line mutable accessor) is taken from
+field-number order, which must agree with every bit the unit does show.
 """
 import os, re, struct, subprocess, sys
 
@@ -57,6 +60,25 @@ def vtable(va):
     raise ValueError('0x%X is not slot %d of a message vtable' % (va, SLOT_BYTESIZE))
 
 
+LIBRARY_CALLS = {0x140A6BCC0, 0x140A6CFB0, 0x140A6C3E0}
+
+
+def image_refs(va):
+    """The direct call targets (outside the protobuf library) and the .data qwords ByteSize loads, in order."""
+    calls, loads = [], []
+    code = pbgen.disasm(va)
+    for k, (addr, mn, ops) in enumerate(code):
+        if mn == 'call' and ops.startswith('0x'):
+            t = int(ops, 16)
+            if t not in LIBRARY_CALLS:
+                calls.append(t)
+        m = re.match(r'\w+, qword ptr \[rip ([+-]) (0x[0-9a-f]+)\]$', ops)
+        if mn == 'mov' and m and k + 1 < len(code):
+            d = int(m.group(2), 16)
+            loads.append(code[k + 1][0] + (d if m.group(1) == '+' else -d))
+    return calls, loads
+
+
 def verified_unit(va):
     for q in ('matched', 'submitted'):
         p = os.path.join(ROOT, 'queue', q, '%X' % va, 'candidate.cpp')
@@ -93,19 +115,67 @@ def draft(va):
 
     singular = [f for f in fields if f['label'] != 'repeated']
     repeated = [f for f in fields if f['label'] == 'repeated']
+    # protoc numbers the has-bits by declaration order, repeated fields included; where the parser's unit does not
+    # show a field's bit (a message field, set inside an out-of-line mutable accessor), take declaration order to be
+    # field-number order, which must then agree with every bit the unit does show
+    if any(f['name'] not in bits for f in singular):
+        rank = {f['name']: i for i, f in enumerate(sorted(fields, key=lambda f: f['number']))}
+        if any(rank[n] != b for n, b in bits.items() if n in rank):
+            raise ValueError('field %s has no has-bit in the parser unit, and the shown bits do not follow the field '
+                             'numbers' % next(f['name'] for f in singular if f['name'] not in bits))
+        for f in singular:
+            bits.setdefault(f['name'], rank[f['name']])
+    calls, loads = image_refs(va)
+    messages = []
     for f in singular:
-        if f['name'] not in bits:
-            raise ValueError('field %s has no has-bit in the parser unit (a message field?)' % f['name'])
         if f['kind'] not in SIZEFN and f['kind'] not in FIXED:
-            raise ValueError('field %s: type %s not covered' % (f['name'], f['type']))
+            if not re.match(r'\w+$', f['type']) or not re.search(r'\b%s\* %s_;' % (f['type'], f['name']), block):
+                raise ValueError('field %s: type %s not covered' % (f['name'], f['type']))
+            f['kind'] = 'message'
+            messages.append(f)
         f['index'] = bits[f['name']]
     for f in repeated:
-        if f['kind'] not in ('string', 'bytes'):
+        if f['kind'] in ('string', 'bytes'):
+            if not re.search(r'inline int %s_size\(\) const' % f['name'], block):
+                raise ValueError('repeated field %s has no %s_size() in the class' % (f['name'], f['name']))
+        elif re.match(r'\w+$', f['type']) and f['kind'] not in SIZEFN and f['kind'] not in FIXED \
+                and re.search(r'RepeatedPtrField_14015C740 %s_;' % f['name'], block):
+            f['kind'] = 'message'
+        else:
             raise ValueError('repeated field %s: type %s not covered' % (f['name'], f['type']))
-        if not re.search(r'inline int %s_size\(\) const' % f['name'], block):
-            raise ValueError('repeated field %s has no %s_size() in the class' % (f['name'], f['name']))
     singular.sort(key=lambda f: f['index'])
     repeated.sort(key=lambda f: f['number'])
+
+    # message fields: their ByteSize calls in field order, and the class's default instance
+    messages = [f for f in singular if f['kind'] == 'message'] + [f for f in repeated if f['kind'] == 'message']
+    default = None
+    if messages:
+        if len(calls) != len(messages):
+            raise ValueError('%d message fields but %d calls in the image' % (len(messages), len(calls)))
+        if sum(f['label'] != 'repeated' for f in messages) > 1:
+            # the image reads default_instance_ once, before the first field: LTCG knew no ByteSize writes it,
+            # which a unit compiled on its own cannot know (0x1407372F0)
+            raise ValueError('%d singular message fields: the image loads default_instance_ once (LTCG)'
+                             % sum(f['label'] != 'repeated' for f in messages))
+        if any(f['label'] != 'repeated' for f in messages):
+            if len(set(loads)) != 1:
+                raise ValueError('message fields, but the image loads %d globals' % len(set(loads)))
+            default = loads[0]
+        subs = {}
+        for f, c in zip(messages, calls):
+            if subs.setdefault(f['type'], c) != c:
+                raise ValueError('message type %s is sized by two functions' % f['type'])
+        for t, c in subs.items():
+            fwd = re.search(r'^class %s;\n' % t, head, re.M)
+            if not fwd and re.search(r'^class %s\b[^;]*\{' % t, head, re.M):
+                if re.search(r'int ByteSize\(\) const;', head[re.search(r'^class %s\b' % t, head, re.M).start():]
+                             .split('};')[0]):
+                    continue
+                raise ValueError('message type %s is defined in the parser unit without ByteSize' % t)
+            if not fwd:
+                raise ValueError('message type %s is not a forward declaration in the parser unit' % t)
+            head = head[:fwd.start()] + ('class %s : public ::google::protobuf::Message\n{\npublic:\n'
+                                         '    int ByteSize() const;   // 0x%016X\n};\n' % (t, c)) + head[fwd.end():]
 
     # the class: ByteSize, the parser's address, and the accessors ByteSize reads
     adds = ['    int ByteSize() const;']
@@ -116,15 +186,29 @@ def draft(va):
         if f['kind'] in ('string', 'bytes'):
             if not re.search(r'const ::google::protobuf::string& %s\(\) const' % nm, block):
                 getters.append('    inline const ::google::protobuf::string& %s() const { return *%s_; }' % (nm, nm))
+        elif f['kind'] == 'message':
+            getters.append('    inline const %s& %s() const {' % (f['type'], nm))
+            getters.append('      return %s_ != NULL ? *%s_ : *default_instance_->%s_;' % (nm, nm, nm))
+            getters.append('    }')
         elif f['kind'] == 'enum':
             et = f['type'].split()[1]
             getters.append('    inline %s %s() const { return %s_; }' % (et, nm, nm))
         elif f['kind'] in CTYPE:
             if f['kind'] not in FIXED:
                 getters.append('    inline %s %s() const { return %s_; }' % (CTYPE[f['kind']], nm, nm))
+    for f in repeated:
+        if f['kind'] == 'message':
+            nm = f['name']
+            getters += ['    inline int %s_size() const { return %s_.nSize; }' % (nm, nm),
+                        '    inline const %s& %s(int index) const {' % (f['type'], nm),
+                        '      return *static_cast<const %s*>(%s_.ppElements[index]);' % (f['type'], nm),
+                        '    }']
     getters.append('    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }')
+    block = re.sub(r'^\s*int ByteSize\(\) const;[^\n]*\n', '', block, flags=re.M)
     block = re.sub(r'(    bool MergePartialFromCodedStream\(::google::protobuf::io::CodedInputStream\* input\);)[^\n]*',
                    lambda mm: '%s   // 0x%016X\n%s' % (mm.group(1), parser, '\n'.join(adds)), block, count=1)
+    if default is not None:
+        getters.append('    static %s* default_instance_;   // 0x%016X' % (cls, default))
     block = block.replace('public:\n', 'public:\n' + '\n'.join(getters) + '\n', 1)
 
     head = re.sub(r'^// A protobuf 2\.6 generated message:.*?\n(?://[^\n]*\n)*',
@@ -146,10 +230,14 @@ def draft(va):
             out.append('  if (_has_bits_[%d / 32] & (0xffu << (%d %% 32))) {' % (i, i))
         last = i
         nm, tag = f['name'], 1 if f['number'] < 16 else 2
-        out.append('    // %s %s %s = %d;' % (f['label'], f['type'], nm, f['number']))
+        out.append('    // %s %s%s %s = %d;' % (f['label'], '.' if f['kind'] == 'message' else '', f['type'], nm, f['number']))
         out.append('    if (has_%s()) {' % nm)
         if f['kind'] in FIXED:
             out.append('      total_size += %d + %d;' % (tag, FIXED[f['kind']]))
+        elif f['kind'] == 'message':
+            out += ['      total_size += %d +' % tag,
+                    '        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(',
+                    '          this->%s());' % nm]
         else:
             out += ['      total_size += %d +' % tag,
                     '        ::google::protobuf::internal::WireFormatLite::%s(' % SIZEFN[f['kind']],
@@ -159,6 +247,15 @@ def draft(va):
         out.append('  }')
     for f in repeated:
         nm, tag = f['name'], 1 if f['number'] < 16 else 2
+        if f['kind'] == 'message':
+            out += ['  // repeated .%s %s = %d;' % (f['type'], nm, f['number']),
+                    '  total_size += %d * this->%s_size();' % (tag, nm),
+                    '  for (int i = 0; i < this->%s_size(); i++) {' % nm,
+                    '    total_size +=',
+                    '      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(',
+                    '        this->%s(i));' % nm,
+                    '  }', '']
+            continue
         out += ['  // repeated %s %s = %d;' % (f['type'], nm, f['number']),
                 '  total_size += %d * this->%s_size();' % (tag, nm),
                 '  for (int i = 0; i < this->%s_size(); i++) {' % nm,
