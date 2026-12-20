@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141427D90",
+ "target": "sub_0000000141427D90",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141427D90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "e1b8958ddaffe96075314339194c4a6e6d2255bc4a7dfb38f67e27de0cf2141d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:34:43",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:42:03",
+   "released": "2026-12-13 00:54:28",
+   "reason": "81/84; rbx saved in the second home slot instead of the first",
+   "compiles": 7,
+   "distance": 3,
+   "last_problem": "sub_0000000141427D90: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 8b 41 / original 10 57 48 83 ec 20 8b 41",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:36:48"
+}
