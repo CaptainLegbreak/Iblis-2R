@@ -1,3 +1,5 @@
+#include <new>
+
 struct Heap_140D3DEC0
 {
     virtual void Slot0();
@@ -38,11 +40,6 @@ struct Object_140D3DEC0 : Base_1406927D0
 };
 
 typedef unsigned long long size_t;
-inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
-{
-    (void)nSize;
-    return pWhere;
-}
 
 // Allocates the 0x228-byte object from the game heap, constructs its base from the two arguments, then sets its own
 // vtable, clears its fields and sets the timeout to 5,000,000,000.

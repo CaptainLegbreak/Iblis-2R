@@ -1,3 +1,5 @@
+#include <new>
+
 struct IAllocator141A87F18
 {
     virtual void Slot0();
@@ -33,7 +35,6 @@ struct Widget_140D33980
     }
 };
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 // Allocates a 0x180-byte widget from the UI allocator and constructs it.
 // 0x0000000140D33980

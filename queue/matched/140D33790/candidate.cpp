@@ -1,3 +1,5 @@
+#include <new>
+
 struct Member_140D326D0
 {
     void* aData[0x78 / 8];
@@ -5,11 +7,6 @@ struct Member_140D326D0
     Member_140D326D0(const Member_140D326D0& other);   // 0x0000000140D326D0
 };
 typedef unsigned long long size_t;
-inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
-{
-    (void)nSize;
-    return pWhere;
-}
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_000000014179D950[];   // 0x000000014179D950
 

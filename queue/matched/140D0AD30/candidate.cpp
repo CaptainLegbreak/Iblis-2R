@@ -9,7 +9,7 @@ struct Widget
     virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09(); virtual void V10();
     virtual WidgetClass140D0AD30* GetClass();
 };
-Widget* sub_0000000140667600(Widget*, const char*);   // 0x0000000140667600
+Widget* UI_FindDescendantByName(Widget*, const char*);   // 0x0000000140667600
 WidgetClass140D0AD30* sub_0000000140658580();   // 0x0000000140658580
 // iblis: differs returns the class descriptor this cast checks against
 
@@ -17,7 +17,7 @@ WidgetClass140D0AD30* sub_0000000140658580();   // 0x0000000140658580
 // 0x0000000140D0AD30
 Widget* sub_0000000140D0AD30(Widget* pRoot)
 {
-    Widget* pWidget = sub_0000000140667600(pRoot, "ListContainer");
+    Widget* pWidget = UI_FindDescendantByName(pRoot, "ListContainer");
     if (pWidget)
     {
         WidgetClass140D0AD30* pWanted = sub_0000000140658580();

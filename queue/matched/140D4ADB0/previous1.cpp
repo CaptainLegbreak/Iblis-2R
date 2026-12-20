@@ -1,0 +1,9 @@
+// Written by port/autogen.py from the disassembly.
+
+void sub_0000000140D4ADC0();   // 0x0000000140D4ADC0
+
+// 0x0000000140D4ADB0
+void sub_0000000140D4ADB0()
+{
+    sub_0000000140D4ADC0();
+}

@@ -1,3 +1,5 @@
+#include <new>
+
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_000000014179ED88[];   // 0x000000014179ED88
 
@@ -8,11 +10,6 @@ struct Block_1404CAB30
     Block_1404CAB30(const Block_1404CAB30& other);   // 0x00000001404CAB30
 };
 typedef unsigned long long size_t;
-inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
-{
-    (void)nSize;
-    return pWhere;
-}
 
 struct Bound_140D49F70
 {
