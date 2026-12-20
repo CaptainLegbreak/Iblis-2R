@@ -96,6 +96,16 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   `SharedCtor()` doing the empty-string call, a local for the empty string, the field zeroing and last a
   `memset(aHasBits, 0, sizeof(aHasBits))`. That memset is the late `xor eax,eax; mov [rbx+0x10],eax`; fields at
   +0x18/+0x1C zeroed separately merge into the original's `mov qword ptr [rbx+0x14],0` with the cached size.
+- **A protobuf message's ByteSize** (vtable slot 8): `python tools/pbsize.py <VA> --try` drafts it as protoc 2.6.1
+  writes it, from the class in the verified parser's unit (slot 7), and compares it. Include
+  `google/protobuf/wire_format_ltcg.h`: ComputeUnknownFieldsSize, VarintSize64 and UnknownFieldSet::field_count stay
+  out of line in the image, but LTCG knew they leave r8-r11 alone (a ByteSize keeps its total in r8 across them),
+  which our compiler knows only of a function with internal linkage defined in the unit; the header defines them so,
+  with their addresses, and each compares equal. A message field is sized by its type's ByteSize, called directly
+  (or by an out-of-line `MessageSizeNoVirtual<T>`, declared as an explicit specialization with its address), and
+  read through `default_instance_`. Not reproducible on its own: two or more singular message fields (the image
+  loads `default_instance_` once, as LTCG knew no ByteSize writes it), a value kept in r9-r11 across an out-of-line
+  MessageSizeNoVirtual, and a sub-message ByteSize LTCG inlined whole.
 - **A 4x4 float loop that keeps the outer loop** (0x14100CFD0, matrix subtract): nested `for` loops with `unsigned
   int` counters unroll only the inner one, with the original's base/index order; `int` counters swap the SIB
   operands, and a flat 16-float loop is vectorised with an alias check.
