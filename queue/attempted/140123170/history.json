@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:37:22",
+  "released": "2026-12-19 17:42:12",
+  "reason": "FullprimaryTwoSubMissiles actual9-slot OwnerRequest/matchedRollRange; classvalue420/native425, LevelInline/record boundary inert, initializedresult365wrongshape. Fivebounded source probes, no tiny5byte claim orsourceInputdrop.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_0000000140123170: ours is 372 bytes, the original is 425",
+  "best": true
+ }
+]
