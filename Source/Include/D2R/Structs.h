@@ -4258,6 +4258,9 @@ struct Inventory;
 struct Invoker_1406CE750;
 struct Ios_14139CE30;
 struct Ios_14143F040;
+struct IsConv_1405A3DF0;
+struct IsConv_1405A3EF0;
+struct IsConv_1405A40F0;
 struct Item140387DE0;
 struct Item4098D5A0_140979B70;
 struct ItemArray4098D5A0_140979B70;
@@ -5599,6 +5602,9 @@ struct Message_141528CA0;
 struct Message_14152C800;
 struct Message_17BEC0;
 struct Message_194F40;
+struct MetaAny_1405A3DF0;
+struct MetaAny_1405A3EF0;
+struct MetaAny_1405A40F0;
 struct Meta_1403C9FF0;
 struct Metadata_0000000140714BB0;
 struct Metadata_0000000141206920;
@@ -10715,8 +10721,14 @@ struct Twister_1408089B0;
 struct TypeEntry_140273EC0;
 struct TypeInfo;
 struct TypeInfo_14057C900;
+struct TypeInfo_1405A3DF0;
+struct TypeInfo_1405A3EF0;
+struct TypeInfo_1405A40F0;
 struct TypeInfo_140D3DA50;
 struct TypeInfo_140D4C3F0;
+struct TypeNode_1405A3DF0;
+struct TypeNode_1405A3EF0;
+struct TypeNode_1405A40F0;
 struct TypeNode_140CCA720;
 struct TypeQuery_1401B5120;
 struct TypeQuery_1401B5220;
@@ -40561,6 +40573,36 @@ struct Ios_14143F040
     int nState;                                      // +0x10  0x000000014143F040
 };
 
+struct TypeInfo_1405A3DF0
+{
+    char _unk0x00[0x18];                           // size only, from 0x00000001405A3DF0
+};
+
+struct IsConv_1405A3DF0
+{
+    TypeInfo_1405A3DF0 tInfo;                        // +0x00  0x00000001405A3DF0
+};
+
+struct TypeInfo_1405A3EF0
+{
+    char _unk0x00[0x18];                           // size only, from 0x00000001405A3EF0
+};
+
+struct IsConv_1405A3EF0
+{
+    TypeInfo_1405A3EF0 tInfo;                        // +0x00  0x00000001405A3EF0
+};
+
+struct TypeInfo_1405A40F0
+{
+    char _unk0x00[0x18];                           // size only, from 0x00000001405A40F0
+};
+
+struct IsConv_1405A40F0
+{
+    TypeInfo_1405A40F0 tInfo;                        // +0x00  0x00000001405A40F0
+};
+
 struct Item140387DE0
 {
     char _unk0x00[0x8];
@@ -50259,6 +50301,27 @@ struct Message_14152C800
     char _unk0x14[0x24];
     int nFirst;                                      // +0x38  0x000000014152C800
     float fSecond;                                   // +0x3C  0x000000014152C800
+};
+
+struct MetaAny_1405A3DF0
+{
+    char _unk0x00[0x18];
+    void* pVtable;                                   // +0x18  0x00000001405A3DF0
+    TypeNode_1405A3DF0* pNode;                       // +0x20  0x00000001405A3DF0
+};
+
+struct MetaAny_1405A3EF0
+{
+    char _unk0x00[0x18];
+    void* pVtable;                                   // +0x18  0x00000001405A3EF0
+    TypeNode_1405A3EF0* pNode;                       // +0x20  0x00000001405A3EF0
+};
+
+struct MetaAny_1405A40F0
+{
+    char _unk0x00[0x18];
+    void* pVtable;                                   // +0x18  0x00000001405A40F0
+    TypeNode_1405A40F0* pNode;                       // +0x20  0x00000001405A40F0
 };
 
 struct Meta_1403C9FF0
@@ -84231,6 +84294,21 @@ struct TypeInfo_140D4C3F0
 {
     char _unk0x00[0x10];
     const TypeInfo_140D4C3F0* pParent;               // +0x10  0x0000000140D4C3F0
+};
+
+struct TypeNode_1405A3DF0
+{
+    TypeInfo_1405A3DF0 tInfo;                        // +0x00  0x00000001405A3DF0
+};
+
+struct TypeNode_1405A3EF0
+{
+    TypeInfo_1405A3EF0 tInfo;                        // +0x00  0x00000001405A3EF0
+};
+
+struct TypeNode_1405A40F0
+{
+    TypeInfo_1405A40F0 tInfo;                        // +0x00  0x00000001405A40F0
 };
 
 struct TypeNode_140CCA720
