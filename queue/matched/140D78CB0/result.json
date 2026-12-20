@@ -21,5 +21,19 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 22:59:59"
+ "verified": "2026-12-15 22:59:59",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:07:23Z",
+   "verifier": "claude",
+   "what": [
+    "cstring",
+    "allocator classes (D2R/Allocator.h)",
+    "protos"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

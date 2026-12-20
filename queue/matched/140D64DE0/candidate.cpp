@@ -1,7 +1,5 @@
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-extern "C" long _InterlockedCompareExchange(long volatile* pDestination, long nExchange, long nComparand);
-#pragma intrinsic(_InterlockedExchangeAdd)
-#pragma intrinsic(_InterlockedCompareExchange)
+#include <intrin.h>
+
 struct Counts_140D64DE0 { void* pVtable; long nUses; long nWeaks; };
 struct Pair_140D64DE0 { void* pObject; Counts_140D64DE0* pCounts; };
 struct Weak_140D64DE0

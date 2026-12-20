@@ -1,6 +1,6 @@
 // Releases the shared reference whose control block is at +0x18, then the weak reference whose control block is at +0x08.
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 struct RefCountBase_140D60D20
 {

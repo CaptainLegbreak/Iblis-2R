@@ -1,3 +1,4 @@
+#include "D2R/Allocator.h"
 // A submessage reached through its scalar deleting destructor in slot 0.
 struct Owned_140D66990
 {
@@ -60,33 +61,6 @@ struct Message_140D66990 : Base_140D66990
     }
 };
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-
-// The inlined operator delete: installs the default allocator on first use.
-inline IAllocator* GetAllocator_140D66990()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
-}
-
 // The scalar deleting destructor: destroys the message and frees it when bit 0 of nFlags is set.
 // 0x0000000140D66990
 Message_140D66990* sub_0000000140D66990(Message_140D66990* pMessage, unsigned int nFlags)
@@ -94,7 +68,7 @@ Message_140D66990* sub_0000000140D66990(Message_140D66990* pMessage, unsigned in
     pMessage->~Message_140D66990();
     if (nFlags & 1)
     {
-        GetAllocator_140D66990()->Free(pMessage);
+        GetAllocator()->Free(pMessage);
     }
     return pMessage;
 }

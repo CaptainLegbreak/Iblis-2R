@@ -51,5 +51,17 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-19 03:57:28"
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:07:23Z",
+   "verifier": "claude",
+   "what": [
+    "type Sub_1411A2150 -> IMessage"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

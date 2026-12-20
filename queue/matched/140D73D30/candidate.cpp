@@ -1,6 +1,6 @@
 // Ported by tools/clone_port.py from the verified 0x000000014126B540 (Message_14126B540::Clear): the same code once relocations are masked.
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+
+#include <cstring>
 
 struct LogMessage
 {

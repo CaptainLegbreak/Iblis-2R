@@ -1,3 +1,4 @@
+#include "D2R/Allocator.h"
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -7,33 +8,6 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-
-// The inlined operator delete: installs the default allocator on first use.
-inline IAllocator* GetAllocator_140D67BC0()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
-}
 
 // A heap string: its storage goes back to the engine allocator unless the capacity is negative.
 struct ProtoString_1413B9650
@@ -53,7 +27,7 @@ struct ProtoString_1413B9650
 
     static void operator delete(void* pMemory)
     {
-        GetAllocator_140D67BC0()->Free(pMemory);
+        GetAllocator()->Free(pMemory);
     }
 };
 
@@ -102,7 +76,7 @@ Message_140D67BC0* sub_0000000140D67BC0(Message_140D67BC0* pMessage, unsigned in
     pMessage->~Message_140D67BC0();
     if (nFlags & 1)
     {
-        GetAllocator_140D67BC0()->Free(pMessage);
+        GetAllocator()->Free(pMessage);
     }
     return pMessage;
 }

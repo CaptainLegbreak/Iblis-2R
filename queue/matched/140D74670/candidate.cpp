@@ -1,9 +1,9 @@
 // 0x0000000140D74670  run an initializer once: a once flag (0 idle, 1 running, 2 done) guards a
 // callable that wraps sub_0000000140D74410; a thread that finds it running sleeps until it finishes.
 
+#include <intrin.h>
+
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-extern "C" long long _InterlockedCompareExchange64(long long volatile* pDest, long long nExchange, long long nComparand);
-#pragma intrinsic(_InterlockedCompareExchange64)
 
 struct sub_00000001407122B0_Callable;
 typedef void (*sub_00000001407122B0_InvokeFn)(sub_00000001407122B0_Callable* pThis);
