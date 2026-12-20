@@ -26,8 +26,6 @@ struct RepeatedPtrField_14015C740
     int nAllocated;      // 0x0C
     int nCapacity;       // 0x10
 };
-bool sub_0000000141199900(::google::protobuf::io::CodedInputStream* input, Message_141198C10* value);   // 0x0000000141199900
-Message_141198C10* sub_000000014111FB90(RepeatedPtrField_14015C740* pField);   // 0x000000014111FB90
 
 enum Object_1411991D0_Field1 {
   Object_1411991D0_Field1_0 = 0,
@@ -65,7 +63,6 @@ public:
       set_has_field1();
       field1_ = value;
     }
-    inline Message_141198C10* add_field2() { return sub_000000014111FB90(&field2_); }
 
     Object_1411991D0();
 
