@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:53:26",
+  "released": "2026-12-19 18:06:04",
+  "reason": "Two faithful full-source bodies normalized630 then626/native643; real full64 draws and final seed retained. Broad count/coordinates/getter/loop scheduling residue. Baseline, defined intermediate-store-elision variant, notes and receipts preserved; no exact claim.",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "MISSILE_CltHitScatterNoUnit: ours is 633 bytes, the original is 643",
+  "best": true
+ }
+]
