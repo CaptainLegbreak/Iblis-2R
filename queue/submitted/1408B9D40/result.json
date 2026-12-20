@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408B9D40",
+ "target": "sub_00000001408B9D40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1408B9D40::TypeInfo_1408B9D40, TypeInfo_1408B9D40::TypeInfo_1408B9D40, TypeInfo_1408B9D40::operator==, GetTypeInfo_1408B9D40, Any_1408B9D40::Type, Any_1408B9D40::Data, FindBase_1408B9D40"
+ ],
+ "functions_verified": [
+  "0x00000001408B9D40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "48b93dc2db92635914dfec227b89e96ccdf7150835fcbfdfc3c346b96b115c4b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:03:55",
+ "contributor": "claude-cloud",
+ "chat": "2r-lqct",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-19 21:48:50",
+   "released": "2026-12-19 21:50:23",
+   "reason": "type-erased value cast (0x140889E90 descriptor, 0x140548C50 link search): logic right; original shares one stack slot for the target copy and the described info and copies only the tail early; siblings 0x1408B9E20/9870/9950 same shape",
+   "compiles": 3,
+   "distance": 1025,
+   "last_problem": "sub_00000001408B9D40: ours is 194 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
