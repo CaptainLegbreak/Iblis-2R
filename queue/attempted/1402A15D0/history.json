@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "sub_00000001402A15D0: ours is 128 bytes, the original is 133",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 22:33:07",
+  "released": "2026-12-19 22:35:07",
+  "reason": "NEW actualstd::find_if+realGetTables hypothesis STOPPED1scratch atmissingmath.h(cstdlib12), no validbody/bytecompare. Oldclaude4manualFind neverSTL. Fullnewsourcepreserved, no header/settings/flags workaround; ownerSDKroute needed.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Tools\\MSVC\\14.28.29910\\include\\cstdlib(12): fatal error C1083: Cannot open include file: 'math.h': No such file or directory"
  }
 ]
