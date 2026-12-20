@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:57:16",
+  "released": "2026-12-20 13:00:19",
+  "reason": "move-into-array family (16-byte elems, allocator 0x141D0CEA0): logic matches, register permutation (orig keeps pOther in rbx from entry, this rsi, mask r14). See NOTES.",
+  "compiles": 5,
+  "distance": 1012,
+  "last_problem": "sub_00000001405C10E0: ours is 270 bytes, the original is 287",
+  "best": true
+ }
+]
