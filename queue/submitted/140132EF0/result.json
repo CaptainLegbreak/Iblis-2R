@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140132EF0",
+ "target": "sub_0000000140132EF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindUnit_00000001400E7DA0, HasLink_140132EF0"
+ ],
+ "functions_verified": [
+  "0x0000000140132EF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0246fae768bc0fffc814a5c0a758983156ee49651f636c373f3d3b22fbe2abc7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:39:19",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 8,
+ "history": []
+}
