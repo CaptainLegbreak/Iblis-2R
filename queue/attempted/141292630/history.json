@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:34:07",
+  "released": "2026-12-20 00:44:33",
+  "reason": "volatile registers live across runtime size helper calls (LTCG)",
+  "compiles": 1,
+  "distance": 1303,
+  "last_problem": "sub_0000000141292630: ours is 3 bytes, the original is 306",
+  "best": true
+ }
+]
