@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-20 00:04:00",
+  "released": "2026-12-20 00:14:11",
+  "reason": "11 bytes short: kind load and node reload in the original",
+  "compiles": 7,
+  "distance": 1006,
+  "last_problem": "sub_000000014084D7A0: ours is 188 bytes, the original is 199",
+  "best": true
+ }
+]
