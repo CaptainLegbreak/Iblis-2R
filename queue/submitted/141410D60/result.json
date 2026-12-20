@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141410D60",
+ "target": "sub_0000000141410D60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtoString_1413B9650::ProtoString_1413B9650, operator new, NewString, CodedOutput_1413D2BF0::CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::~CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::Refresh"
+ ],
+ "functions_verified": [
+  "0x0000000141410D60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7a2c1e7be8ef008f73c916d2a1c9f89c3e948b1ad403922f3394249d819d7f15",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 05:09:55",
+ "contributor": "claude",
+ "chat": "2r-h5wk",
+ "attempts": 1,
+ "history": []
+}
