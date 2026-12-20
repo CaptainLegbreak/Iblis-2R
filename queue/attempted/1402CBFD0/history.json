@@ -9,5 +9,16 @@
   "distance": 3527,
   "last_problem": "SOUNDHDR_LoadSoundTables: ours is 3 bytes, the original is 2530",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-20 01:54:56",
+  "released": "2026-12-20 02:05:21",
+  "reason": "FIRSTfullmodernSound37fields/312row/40callback2validbodies2389native2530 broadlifetime/capturephase; actualstd_for_each nextblockednormalstockmissingSDKmath.h. Savedactualsource, no homemadeSTL/tool/settings/headerbypass.",
+  "compiles": 3,
+  "distance": 1141,
+  "last_problem": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Tools\\MSVC\\14.28.29910\\include\\cstdlib(12): fatal error C1083: Cannot open include file: 'math.h': No such file or directory",
+  "best": true
  }
 ]
