@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140533F80",
+ "target": "Vector_140533F80::Reserve",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140533F80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5e20966a67604fce70b7392aaf5310145eac597f777c27252a4123e87d05c138",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 11:48:49",
+ "contributor": "claude",
+ "chat": "2r-cz7q",
+ "attempts": 1,
+ "history": []
+}
