@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 02:24:24",
+  "released": "2026-12-20 02:26:48",
+  "reason": "Full ordinary UnitSound756+inlined HitClass/Mode source2bodies729normalized, sourceC2 merges playerAttack anddelay arms unlike native plusconversion/tablephase; allinputs/asserts retained,no EQUAL.",
+  "compiles": 2,
+  "distance": 1020,
+  "last_problem": "sub_0000000140143330: ours is 736 bytes, the original is 756",
+  "best": true
+ }
+]
