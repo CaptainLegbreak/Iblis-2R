@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-17 05:52:33
-
-Compatibility: original authenticated via guarded runner, recovered pages excluded. Ordered skill list/flag/state chain plus actual item preparation recovered. Generic Prepare direct pointer test gives152/153B; meaningful saved bool success plus post-call assignment retains redundant inline materialization164/165B, but its placement and best/item register roles differ from nativeRSI/RDI. Int success166/180 adds eager zero/value save; early return folds materialization. Full64 eligibility view recovers native SHR RCX and NOTECX when narrowed at caller, byte/word helper shrinks shift. Best numeric source164 is not a sole one-byte fix: broader bool phase/GPR differences remain. Final audited165B source has shifted call relocations so still DIFF. Seven bounded probes, no callee-body/clobber invention; original helper identity unknown.
