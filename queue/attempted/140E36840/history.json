@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-20 23:16:39",
+  "released": "2026-12-20 23:21:40",
+  "reason": "register choice in the inlined ReadBit and the version test (notes)",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_0000000140E36840: ours is 196 bytes, the original is 197",
+  "best": true
+ }
+]
