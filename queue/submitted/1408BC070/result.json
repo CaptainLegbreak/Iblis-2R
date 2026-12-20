@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408BC070",
+ "target": "sub_00000001408BC070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1408BC070::TypeInfo_1408BC070, TypeInfo_1408BC070::TypeInfo_1408BC070, TypeInfo_1408BC070::operator==, GetTypeInfo_1408BC070, Any_1408BC070::Type, Any_1408BC070::Data, FindBase_1408BC070"
+ ],
+ "functions_verified": [
+  "0x00000001408BC070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "58d1142d436a6a8797390fb9feaf67c9b18b19af4dbca557913429d5a2659d7e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:14:33",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:49:28",
+   "released": "2026-12-19 23:50:30",
+   "reason": "reflected value cast template (same as 0x1405A41F0 family): 216 vs 219, rax/rcx choice for the resolved type node; source in candidate",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_00000001408BC070: ours is 216 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
