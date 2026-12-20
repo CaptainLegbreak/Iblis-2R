@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:52:25",
+  "released": "2026-12-20 12:57:00",
+  "reason": "register assignment only (result/source/size in rbx/rdi/esi in original vs rdi/r14/ebx ours); logic equal (see notes)",
+  "compiles": 6,
+  "distance": 1006,
+  "last_problem": "sub_00000001410C19A0: ours is 299 bytes, the original is 293",
+  "best": true
+ }
+]
