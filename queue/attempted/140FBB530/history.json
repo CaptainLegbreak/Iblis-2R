@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 02:25:53",
+  "released": "2026-12-20 02:32:37",
+  "reason": "needs a dropped-args entry: arg 0 of 0x1407EEF60 is left unset by the caller",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Object_140FBB530::Object_140FBB530+0x5a: sub_00000001407EEF60 is marked 0x1407eef60 but the original uses 0xcc44b511"
+ }
+]
