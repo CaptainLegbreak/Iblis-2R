@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FAF980",
+ "target": "sub_0000000140FAF980",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FAF980"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "a4bec13fe8ef03e40666ac2a29d023a39b9a4733f4e886d8df325a34664174bf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:42:50",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 15:24:02",
+   "released": "2026-12-14 15:25:48",
+   "reason": "home slot: callee saves at rsp+0x10/0x18 vs ours rsp+8/0x10; rest byte-equal",
+   "compiles": 4,
+   "distance": 4,
+   "last_problem": "sub_0000000140FAF980: 4 byte(s) differ, first at +0x4: ours 08 48 89 74 24 10 57 48 / original 10 48 89 74 24 18 57 48",
+   "best": true
+  }
+ ]
+}
