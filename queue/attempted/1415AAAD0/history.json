@@ -78,5 +78,16 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "sub_00000001415AAAD0: 0 unwind entries on our side, 1 on the original"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 11:26:27",
+  "released": "2026-12-20 11:30:44",
+  "reason": "survey/tool issue seen by several chats (missing function-table entry after it, or a runtime jmp thunk to __intrinsic_setjmpex); owner-side: fix the survey or mark not-a-target",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_00000001415AAAD0: 0 unwind entries on our side, 1 on the original",
+  "best": true
  }
 ]
