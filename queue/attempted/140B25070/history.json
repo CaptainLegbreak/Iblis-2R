@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-20 00:49:58",
+  "released": "2026-12-20 00:54:19",
+  "reason": "calls the eh vector constructor iterator (??_L), which needs /EH; project flags have none",
+  "compiles": 3,
+  "distance": 1016,
+  "last_problem": "sub_0000000140B25070: ours is 198 bytes, the original is 214",
+  "best": true
+ }
+]
