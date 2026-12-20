@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413FA740",
+ "target": "sub_00000001413FA740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator_141426780, ProtoString_1413B9650::~ProtoString_1413B9650, ProtoString_1413B9650::operator delete, ??_GProtoString_1413B9650@@QEAAPEAXI@Z, Base_141426780::~Base_141426780"
+ ],
+ "functions_verified": [
+  "0x00000001413FA740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9d427de0b2653e466e44f96ac05bae6c9cec997490548a35266fd7eec34f085b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 13:15:20",
+ "contributor": "claude",
+ "chat": "2r-egp9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-sjtr",
+   "contributor": "claude",
+   "claimed": "2026-12-20 13:11:01",
+   "released": "2026-12-20 13:12:21",
+   "reason": "clone draft: twin destructor name mismatch, illegal global destructor",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\D2-Matching\\bf_work\\work\\1413FA740\\candidate.cpp(89): error C2588: '::~Object_1413FA6E0': illegal global destructor"
+  }
+ ]
+}
