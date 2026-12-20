@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-20 00:24:49",
+  "released": "2026-12-20 00:32:39",
+  "reason": "registers only: node/message in rbx/rdi swapped",
+  "compiles": 5,
+  "distance": 22,
+  "last_problem": "sub_0000000140C17FD0: 22 byte(s) differ, first at +0x9: ours 55 57 48 83 ec 28 48 89 / original 53 55 48 83 ec 28 48 89",
+  "best": true
+ }
+]
