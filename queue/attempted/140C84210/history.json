@@ -29,5 +29,15 @@
   "distance": 1110,
   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xf; moved the static guard's initialiser inline at +0x27 (68 bytes)): ??__Fs_tObject@?1??sub_0000000140C84210@@YAPEAUObject_0000000140C84210@@XZ@YAXXZ: ours is 32 bytes, the original is 142",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 11:11:59",
+  "released": "2026-12-20 11:25:15",
+  "reason": "getter fine, but the static is another class: ctor 0x140C857A0 and its 142-byte atexit dtor (optional engine array +0x4598/flag +0x46B0, 43x0x28 array +0x3ED8 via 0x140069E80, member +0x68 via 0x140C84290, flag bytes +0x60/+0x50/+0x40). Layout in NOTES",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xf; moved the static guard's initialiser inline at +0x27 (68 bytes)): sub_0000000140C84210+0x42: Object_00000001407C68F0::Object_00000001407C68F0 is marked 0x140069180 but the original uses 0x140c857a0"
  }
 ]
