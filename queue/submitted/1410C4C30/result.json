@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410C4C30",
+ "target": "sub_00000001410C4C30",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001410C4C30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "0baf5f9203a6557e5c1a729ad6ac0b2aa8daa71b1275510c9529e89bff174a30",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:50:15",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-m2fe",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:43:17",
+   "released": "2026-12-16 15:46:18",
+   "reason": "2 bytes: original saves rbx in rdx's home [rsp+0x10] (restore [rsp+0x48]), ours in [rsp+0x8]; body otherwise equal. Tried inline helper with const& this, Delegate temp via const&, SharedRef::Release member, extra param; none moves the slot",
+   "compiles": 8,
+   "distance": 2,
+   "last_problem": "sub_00000001410C4C30: 2 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 30 48 8d / original 10 57 48 83 ec 30 48 8d",
+   "best": true
+  }
+ ]
+}
