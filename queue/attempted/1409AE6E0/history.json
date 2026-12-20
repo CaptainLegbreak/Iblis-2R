@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:19:28",
+  "released": "2026-12-20 00:29:46",
+  "reason": "same size, only the order of three stores differs; notes in NOTES.md",
+  "compiles": 16,
+  "distance": 1005,
+  "last_problem": "sub_00000001409AE6E0+0x43: g_00000001417610D8 is marked 0x1417610d8 but the original uses 0x1510c6f6b",
+  "best": true
+ }
+]
