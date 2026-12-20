@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BB9070",
+ "target": "sub_0000000140BB9070",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BB9070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "K32GetProcessImageFileNameW": "0x00000001415DC4A0",
+  "OpenProcess": "0x00000001415DC4A8"
+ },
+ "source_sha256": "4e475e8786e1c5d551372a65c94d4684ba14aee1b13b9a35e48ac0d13868db61",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 23:52:02",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
