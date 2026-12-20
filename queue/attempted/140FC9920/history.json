@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-20 00:33:56",
+  "released": "2026-12-20 00:49:48",
+  "reason": "frame size and the stride's double read still differ",
+  "compiles": 9,
+  "distance": 1016,
+  "last_problem": "sub_0000000140FC9920: ours is 226 bytes, the original is 210",
+  "best": true
+ }
+]
