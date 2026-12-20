@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 02:58:08",
+  "released": "2026-12-20 03:03:08",
+  "reason": "prologue scheduling only (vtable store vs member pointer); rest exact",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "sub_0000000140B246B0+0x12: g_0000000141776B28 is marked 0x141776b28 but the original uses 0xcdfb2051"
+ }
+]
