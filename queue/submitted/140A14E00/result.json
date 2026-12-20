@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A14E00",
+ "target": "sub_0000000140A14E00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Link_0000000140A14F20::Unlink, Link_0000000140A14F20::PushBack, Link_0000000140A14F20::Remove, Link_0000000140A14F20::TakeFirst, Link_0000000140A14F20::PopFront"
+ ],
+ "functions_verified": [
+  "0x0000000140A14E00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9cc87f0ef090a44e0d837b2c28a7fafe5866359e06c382474d2d0386db39b8b4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:36:07",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 10,
+ "history": []
+}
