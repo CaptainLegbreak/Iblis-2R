@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014062B080",
+ "target": "sub_000000014062B080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PackedVector_1408342B0::back, PackedVector_1408342B0::operator[], PackedVector_1408342B0::pop_back"
+ ],
+ "functions_verified": [
+  "0x000000014062B080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c97c052d446290b02bb33f13889889c0baf9f92a34570c4808fc2f2feeb59bef",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:40:53",
+ "contributor": "claude",
+ "chat": "2r-m06a",
+ "attempts": 1,
+ "history": []
+}
