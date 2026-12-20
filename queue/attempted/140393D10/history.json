@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 20:58:25",
+  "released": "2026-12-19 21:01:10",
+  "reason": "Fullprimary RemoveShatter +independent supplied4slot moderncallbackABI, three INTDead sources238/236/236 vs247. Native duplicateToggle/deathCFG merged; allslots/APIs retained, no protectedsetterbodywork.",
+  "compiles": 3,
+  "distance": 1009,
+  "last_problem": "SUNITDMG_RemoveShatterState: ours is 236 bytes, the original is 247",
+  "best": true
+ }
+]
