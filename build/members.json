@@ -145301,6 +145301,20 @@
 "0x00000001401F2220"
 ]
 },
+"String_1402A5050": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x00000001402A5050"
+],
+"pData": [
+0,
+8,
+"char* pData;",
+"0x00000001402A5050"
+]
+},
 "String_1404D4B70": {
 "nSize": [
 8,
@@ -145313,6 +145327,20 @@
 8,
 "char* pData;",
 "0x00000001404D4B70"
+]
+},
+"String_1404D4C60": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x00000001404D4C60"
+],
+"pData": [
+0,
+8,
+"char* pData;",
+"0x00000001404D4C60"
 ]
 },
 "String_14057C5C0": {
@@ -150291,6 +150319,20 @@
 8,
 "const char* pText;",
 "0x0000000140C17630"
+]
+},
+"Text_140CB1730": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x0000000140CB1730"
+],
+"pData": [
+0,
+8,
+"char* pData;",
+"0x0000000140CB1730"
 ]
 },
 "Text_141101190": {

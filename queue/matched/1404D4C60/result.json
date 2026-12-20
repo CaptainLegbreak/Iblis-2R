@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001404D4C60",
  "target": "String_1404D4C60::String_1404D4C60",
  "problems": [],
@@ -30,5 +30,7 @@
    "last_problem": "String_1404D4C60::String_1404D4C60: ours is 212 bytes, the original is 233",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:58:12"
 }

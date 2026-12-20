@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001402A5050",
  "target": "String_1402A5050::String_1402A5050",
  "problems": [],
@@ -30,5 +30,7 @@
    "last_problem": "sub_00000001402A5050: ours is 205 bytes, the original is 233",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:58:12"
 }

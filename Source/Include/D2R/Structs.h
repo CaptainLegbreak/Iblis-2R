@@ -10297,7 +10297,9 @@ struct String_14005CEC0;
 struct String_140085BF0;
 struct String_1400B0D20;
 struct String_1401F2220;
+struct String_1402A5050;
 struct String_1404D4B70;
+struct String_1404D4C60;
 struct String_14057C5C0;
 struct String_1406BD650;
 struct String_140713C40;
@@ -10713,6 +10715,7 @@ struct Text_140ADEE70;
 struct Text_140AEB940;
 struct Text_140B0BD40;
 struct Text_140C17630;
+struct Text_140CB1730;
 struct Text_141101190;
 struct Text_14132E560;
 struct Text_14136ACE0;
@@ -82397,10 +82400,22 @@ struct String_1400B0D20
     unsigned long long nSize;                        // +0x08  0x00000001400B0D20
 };
 
+struct String_1402A5050
+{
+    char* pData;                                     // +0x00  0x00000001402A5050
+    unsigned long long nSize;                        // +0x08  0x00000001402A5050
+};
+
 struct String_1404D4B70
 {
     char* pData;                                     // +0x00  0x00000001404D4B70
     unsigned long long nSize;                        // +0x08  0x00000001404D4B70
+};
+
+struct String_1404D4C60
+{
+    char* pData;                                     // +0x00  0x00000001404D4C60
+    unsigned long long nSize;                        // +0x08  0x00000001404D4C60
 };
 
 struct String_14057C5C0
@@ -84474,6 +84489,12 @@ struct Text_140C17630
 {
     const char* pText;                               // +0x00  0x0000000140C17630
     int nLength;                                     // +0x08  0x0000000140C17630
+};
+
+struct Text_140CB1730
+{
+    char* pData;                                     // +0x00  0x0000000140CB1730
+    unsigned long long nSize;                        // +0x08  0x0000000140CB1730
 };
 
 struct Text_141101190
