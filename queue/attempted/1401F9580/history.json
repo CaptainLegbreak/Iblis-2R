@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:29:05",
+  "released": "2026-12-19 17:35:03",
+  "reason": "Newcompleteprimary5522/4778 +realTargetRequest source700normalized/native695; descriptorhomes/framebase differ, notisolated5bytes. Independentobservedfield publication order inert. No invented lifetime/noescape alias, all actual slots retained.",
+  "compiles": 3,
+  "distance": 1012,
+  "last_problem": "sub_00000001401F9580: ours is 707 bytes, the original is 695",
+  "best": true
+ }
+]
