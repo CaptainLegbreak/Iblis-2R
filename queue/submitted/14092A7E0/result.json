@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014092A7E0",
+ "target": "Outer_14092A7E0::Outer_14092A7E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ?A0x6c20ba75::Slot_140932020::Slot_140932020, Outer_14092A7E0::Pair::Pair"
+ ],
+ "functions_verified": [
+  "0x000000014092A7E0",
+  "0x0000000140932020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8aa4470e8f5cae88942e4f6d9106f38232ff20102c8af470fa5d7864ca28edb2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 23:40:37",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 9,
+ "history": []
+}
