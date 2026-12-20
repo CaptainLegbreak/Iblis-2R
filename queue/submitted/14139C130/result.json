@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014139C130",
+ "target": "FileBuffer_14139CF80::seekpos",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FileBuffer_14139CF80::setg, FileBuffer_14139CF80::ResetBack, Fpos_14139C130::Fpos_14139C130, Fpos_14139C130::Fpos_14139C130"
+ ],
+ "functions_verified": [
+  "0x000000014139C130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ed69577e24217c21e2ae72a4d53f6a41b7f6a9e2f75cd392181e5599461192d4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:27:40",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
