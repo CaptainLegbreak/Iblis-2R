@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 21:04:55",
+  "released": "2026-12-19 21:08:16",
+  "reason": "Full ApplyLeech2191/native2282 after2 complete source probes; actualINT flags, moderndamagecap/bonusdifficulty/statnotify retained. Broader bonus snapshot/frame90vs60, stat/ratio scratch phases remain; no fabricatedstorage/ABI/checkchanges.",
+  "compiles": 2,
+  "distance": 1070,
+  "last_problem": "sub_0000000140398050: ours is 2212 bytes, the original is 2282",
+  "best": true
+ }
+]
