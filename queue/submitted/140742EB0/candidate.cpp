@@ -18,7 +18,7 @@ bool sub_0000000140724C10(::google::protobuf::io::CodedInputStream* input, Messa
 
 
 
-void* sub_00000001404E56B0(void* pThis);   // 0x00000001404E56B0
+void* mutable_field2(void* pThis);   // 0x00000001404E56B0
 
 // the message whose vtable at slot 0 has 0x0000000140D65820 (its deleting destructor)
 class Object_140742EB0 : public ::google::protobuf::Message
@@ -67,7 +67,7 @@ bool Object_140742EB0::sub_0000000140742EB0(::google::protobuf::io::CodedInputSt
       case 2: {
         if (tag == 18) {
          parse_field2:
-          DO_(sub_0000000140724AF0(reinterpret_cast<CodedInput_14122C5C0*>(input), reinterpret_cast<Message_14073D9F0*>(sub_00000001404E56B0(reinterpret_cast<void*>(this)))));
+          DO_(sub_0000000140724AF0(reinterpret_cast<CodedInput_14122C5C0*>(input), reinterpret_cast<Message_14073D9F0*>(mutable_field2(reinterpret_cast<void*>(this)))));
         } else {
           goto handle_unusual;
         }
