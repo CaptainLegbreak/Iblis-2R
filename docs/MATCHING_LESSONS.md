@@ -1363,3 +1363,12 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
   (`[rsp+0x10]` vs ours `[rsp+8]`) is left, the open home-slot family.
 - **Set-vector-and-mark-dirty twins** (parks 0x140D5D3F0, 0x140D5D460): a volatile count in the weak-handle check
   gives the reload; MSVC still hoists the two flag ORs above the float stores.
+
+- **EnTT meta_any::try_cast<Type>** (0x1405A4B90 and 124 kin, all 219 bytes; `contrib/families/anycast.py`): copy the
+  node's type info by value, but hand the base finder its predicate by const reference (by value: movaps, the
+  original has movups); read the stored type (vtable type operation) before building `type_id<Type>()`; read the
+  vtable and the base cast function pointers into locals before setting their arguments; give the string view no
+  constructor so its zeroing is xorps/movups, not pxor/movdqu.
+- **A tail-recursive heap sift-down** (0x140797CF0): write it recursive; MSVC turns it into the loop that re-reads
+  the size each time, which a hand-written loop does not give.
+- **Virtual calls with a bool argument** (`sete bl; movzx edx, bl` per call, 0x140D548C0): declare the parameter bool.
