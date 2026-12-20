@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 02:59:01",
+  "released": "2026-12-20 03:05:49",
+  "reason": "virtual function pointer load order before the argument copy",
+  "compiles": 6,
+  "distance": 1004,
+  "last_problem": "Panel_1406ACDF0::HandleEvent: ours is 233 bytes, the original is 237",
+  "best": true
+ }
+]
