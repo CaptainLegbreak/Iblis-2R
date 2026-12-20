@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140133F10",
+ "target": "List_140133F10::Merge",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Splice_140133F10"
+ ],
+ "functions_verified": [
+  "0x0000000140133F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b3a1c0537fcf14d2b699c0775044e0fd32775914d484d8a3b3aa101256efe79c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:25:30",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
