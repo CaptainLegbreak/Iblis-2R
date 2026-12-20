@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 02:18:21",
+  "released": "2026-12-20 02:21:03",
+  "reason": "Complete source-positive MonSounds lookup532, actual2asserts3sourcehierarchies461/557/403 normalized; native Superflag/bossreload and fallback/table/block phase differ, no EQUAL.",
+  "compiles": 3,
+  "distance": 1039,
+  "last_problem": "sub_0000000140140F20: ours is 417 bytes, the original is 532",
+  "best": true
+ }
+]
