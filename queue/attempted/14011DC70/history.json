@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:58:31",
+  "released": "2026-12-19 19:00:14",
+  "reason": "Full source Turn1256/1258normalized vs1247 with ALL5actualasserts; first1216 missingUnitSeedguard rejected. Known frame/152desc/4Calc slots preserved; remaining duplicategetters/targetsetter coldblock/GPR phase, no forcedreload tricks.",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_000000014011DC70: ours is 1293 bytes, the original is 1247",
+  "best": true
+ }
+]
