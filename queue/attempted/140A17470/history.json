@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 00:07:46",
+  "released": "2026-12-20 00:16:04",
+  "reason": "store/load order in the free-list push; see NOTES",
+  "compiles": 9,
+  "distance": 7,
+  "last_problem": "Pool_140A17470::FreeBlock: 7 byte(s) differ, first at +0x80: ours 83 7b 58 00 48 89 7b 60 / original 89 7b 60 48 83 7b 58 00",
+  "best": true
+ }
+]
