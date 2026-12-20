@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141278E70",
+ "target": "Object_1411CCF90::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0x81b6e475::ReadVarint32FromArray, Object_1411CCF90::has_value, Object_1411CCF90::value, Object_1411CCF90::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0",
+  "0x0000000141278E70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "05ac52d3a6c4e63799052c60088a042a93fb1fa500788df834fa4531251153db",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:58:31",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l1m2",
+   "contributor": "claude",
+   "claimed": "2026-12-14 05:16:16",
+   "released": "2026-12-14 05:17:56",
+   "reason": "twin of 0x1411CD200 (protobuf ByteSize): total kept in r8d across middleware call 0x140A6CFB0; same blocker",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000141278E70+0x66: sub_0000000140A6CFB0 is marked 0x140a6cfb0 but the original uses 0x1150f974e"
+  }
+ ]
+}
