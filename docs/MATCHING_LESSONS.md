@@ -1422,3 +1422,7 @@ compiler also emits that operator out of line and the judge may compare the wron
   members match where open-coded statements leave a load hoisted above a store.
 - Loops over a pointer list that test each entry (0x1407E2B60): `T* p = *pp++; if (p) ...` with the end cached in
   a local gives the original's increment-before-call order.
+
+- **An allocator call with `mov rcx, rax` before the vtable load** (`mov rcx, rax; ...; mov rax, [rax]; call [rax+8]`)
+  is C++17's receiver-before-arguments order: `// iblis: std:c++17` turned 0x140CC23A0 (int vector push_back) from
+  45 bytes off to equal.
