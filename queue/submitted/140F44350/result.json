@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F44350",
+ "target": "BlockPool_140F44350::Reserve",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Allocate_140F44350"
+ ],
+ "functions_verified": [
+  "0x0000000140F44350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "affc6fffb0494e3a56c2382f53ca57beb339411068ed21c4290f9c5055ae9b87",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 11:54:18",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
