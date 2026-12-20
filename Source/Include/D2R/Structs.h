@@ -467,6 +467,7 @@ struct Array_1407FC200;
 struct Array_140816520;
 struct Array_14083EFE0;
 struct Array_1408437D0;
+struct Array_140843FB0;
 struct Array_140851680;
 struct Array_140851700;
 struct Array_140855000;
@@ -2949,6 +2950,7 @@ struct Element_140943FD0;
 struct Element_140944060;
 struct Element_1409440F0;
 struct Element_140978F90;
+struct Element_140979B70;
 struct Element_140979C10;
 struct Element_14097B950;
 struct Element_1409838B0;
@@ -4507,6 +4509,8 @@ struct Link_140B34810;
 struct Link_140B3EBB0;
 struct Link_140B937E0;
 struct Link_140BA6430;
+struct Link_140D24F80;
+struct Link_140D25040;
 struct Link_140D25100;
 struct Link_140D95FF0;
 struct Linked_0000000140D09AC0;
@@ -4585,6 +4589,8 @@ struct List_140C80BD0;
 struct List_140C9F8A0;
 struct List_140C9F910;
 struct List_140D1F270;
+struct List_140D24F80;
+struct List_140D25040;
 struct List_140D25100;
 struct List_140D95FF0;
 struct List_140EE37D0;
@@ -5924,6 +5930,8 @@ struct Node_140D12470;
 struct Node_140D153F0;
 struct Node_140D1B420;
 struct Node_140D1F1C0;
+struct Node_140D24F80;
+struct Node_140D25040;
 struct Node_140D25100;
 struct Node_140D269C0;
 struct Node_140D37D60;
@@ -7408,6 +7416,7 @@ struct Owner_14081EB60;
 struct Owner_140835180;
 struct Owner_14083D2F0;
 struct Owner_14083D360;
+struct Owner_140843FB0;
 struct Owner_140847E50;
 struct Owner_140847F70;
 struct Owner_14084BD50;
@@ -13540,6 +13549,7 @@ typedef int (*SubmitFn)(Device* pThis, void* pA, void* pB, void* pC, int nFlags,
 typedef int FT_Error;
 typedef FT_Error (*TT_Loader_GotoTableFunc)(TT_FaceRec* face, unsigned long tag, FT_StreamRec* stream, unsigned long* length);
 typedef int (*TimerFn_140B7A400)(Curl_multi_140B7A400* pMulti, long nTimeoutMs, void* pUser);
+using U16=unsigned short;
 using U64=unsigned long long;
 typedef void (Unk140519D10Target::*Unk140519D10Method)(void* pArg, void* pExtra);
 typedef void (Unk140519D70Target::*Unk140519D70Method)(void* pArg);
@@ -14796,6 +14806,7 @@ struct Array_0000000140979A90
 {
     void* pData;                                     // +0x00  0x0000000140979590
     unsigned long long nCount;                       // +0x08  0x0000000140979590
+    unsigned long long nCapacity;                    // +0x10  0x0000000140979630
 };
 
 struct Array_0000000140C0ACC0
@@ -15590,6 +15601,12 @@ struct Array_1408437D0
 {
     Shared_1408437D0** pData;                        // +0x00  0x00000001408437D0
     unsigned long long nCount;                       // +0x08  0x00000001408437D0
+};
+
+struct Array_140843FB0
+{
+    Owner_140843FB0* pData;                          // +0x00  0x0000000140979630
+    unsigned long long nCount;                       // +0x08  0x0000000140979630
 };
 
 struct Array_140851680
@@ -17056,9 +17073,11 @@ struct Callback
 
 struct Binding
 {
-    char _unk0x00[0x8];
-    Callback pfnCallback;                            // +0x08  0x00000001410FAAF0
-    char _unk0x10[0x4];
+    unsigned action;                                 // +0x00  0x000000014015B640
+    U16 key;                                         // +0x04  0x000000014015B640
+    unsigned mode;                                   // +0x06  0x000000014015B640
+    // overlapping member at 0x8: Callback pfnCallback; (from 0x00000001410FAAF0)
+    char _unk0x0A[0xA];
     unsigned int nSize;                              // +0x14  0x00000001410FAAF0
     unsigned char aRequest[0x48 - 0x18];             // +0x18  0x00000001410FAAF0
     Context* pContext;                               // +0x48  0x00000001410FAAF0
@@ -33613,6 +33632,12 @@ struct Element_140978F90
     char aMember[0x128];                             // +0x08  0x0000000140978F90
 };
 
+struct Element_140979B70
+{
+    char _unk0x00[0x8];
+    Array_140843FB0 aMember;                         // +0x08  0x0000000140979630
+};
+
 struct Element_140979C10
 {
     char _unk0x00[0x8];
@@ -42064,6 +42089,18 @@ struct Link_140BA6430
     void* pSecond;                                   // +0x08  0x0000000140BA6430
 };
 
+struct Link_140D24F80
+{
+    Link_140D24F80* pPrev;                           // +0x00  0x0000000140D24F80
+    Link_140D24F80* pNext;                           // +0x08  0x0000000140D24F80
+};
+
+struct Link_140D25040
+{
+    Link_140D25040* pPrev;                           // +0x00  0x0000000140D25040
+    Link_140D25040* pNext;                           // +0x08  0x0000000140D25040
+};
+
 struct Link_140D25100
 {
     Link_140D25100* pPrev;                           // +0x00  0x0000000140D25100
@@ -42565,6 +42602,18 @@ struct List_140C9F910
 struct List_140D1F270
 {
     char _unk0x00[0x18];                           // size only, from 0x0000000140D1F270
+};
+
+struct List_140D24F80
+{
+    char _unk0x00[0x10];
+    unsigned long long nSize;                        // +0x10  0x0000000140D24F80
+};
+
+struct List_140D25040
+{
+    char _unk0x00[0x10];
+    unsigned long long nSize;                        // +0x10  0x0000000140D25040
 };
 
 struct List_140D25100
@@ -52359,6 +52408,18 @@ struct Node_140D1F1C0
     unsigned char nKey;                              // +0x20  0x0000000140D1F1C0
     char _unk0x21[0x7];
     Object_140D1F270 tValue;                         // +0x28  0x0000000140D1F1C0
+};
+
+struct Node_140D24F80
+{
+    char _unk0x00[0x1C];
+    float fKey;                                      // +0x1C  0x0000000140D24F80
+};
+
+struct Node_140D25040
+{
+    char _unk0x00[0x20];
+    float fKey;                                      // +0x20  0x0000000140D25040
 };
 
 struct Node_140D25100
