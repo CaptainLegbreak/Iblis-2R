@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BDAA50",
+ "target": "sub_0000000140BDAA50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DeflateStateCheck"
+ ],
+ "functions_verified": [
+  "0x0000000140BDAA50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "83283e6dafef7f143076293fee049cbef1f0afdf3553b1b80783e13c2d5f3b7b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:15:28",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": []
+}
