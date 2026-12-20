@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-20 01:30:15
+
+Full supplied SetRoadEnds Unknown_00681000.cpp65..159 plus literal OutDesr392 bridge helper (WIDTH row limit preserved), Outdoors428 spawn validity. Real Grid40/U64 cells, Vertex24, Outdoor340, Coord24. Source arrays scanX17314D0 {-1,0,0,1}, scanY17314C0 {0,1,-1,0}; marker bindings from owned BRIEF. Opaque matched306ED0 full3 source-prefix inputs. One initial adaptation variable-name compile error corrected before comparison; three substantive bodies: literal785/native839; U64 packed/picked801; equivalent low-word narrowing plus uchar Picked helper785. Broad bridge shift/mask/loop homes, vertex write CSE, loop count R12 and NV map differ. No EQUAL or helper/data parity claim. No unsafe initialization assumptions or dropped source stores. Baseline.cpp literal corrected source is available.

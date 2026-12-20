@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-20 01:30:15
+
+Full supplied CollectRoadStarts Unknown_006808F0.cpp200..312; independently identified by exact Act1Outdoor567 DirtPaths. Real Grid40/U64 cells, Vertex24, Outdoor340 and embedded24 vertices; Level Coord24/id1F8; Orth40. Opaque matched306ED0 actual coordinate prefixes retained, all3 inputs. Three bounded substantive bodies: literal unsigned packed813 source gives865/native813; U64 packed extraction865; equivalent Picked(U64)->unsigned with original lowDWORD narrowing865. All initial room-link switch code corresponds, remaining packed-field shift scheduling/switch arm IR and RSI/RDI/index role differences broad. No EQUAL/helper preservation claim. Inspector initially truncated switch extent; corrected to whole section and first ret, code780/native727 before switch data. No arrays/initialization/guards omitted. Baseline.cpp is literal primary.

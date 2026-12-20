@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 01:21:37",
+  "released": "2026-12-20 01:30:15",
+  "reason": "Complete primary road ports; three bounded source-width/helper bodies each, broad IR and register phases remain. See NOTES.md.",
+  "compiles": 3,
+  "distance": 1052,
+  "last_problem": "sub_0000000140306F80: ours is 865 bytes, the original is 813",
+  "best": true
+ }
+]
