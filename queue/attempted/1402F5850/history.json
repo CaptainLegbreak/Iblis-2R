@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-20 00:25:13",
+  "released": "2026-12-20 00:27:26",
+  "reason": "Fullsource444/native473 broadNV/frame+INTside/64index duplicationphase; labelled64index441worse, restoredliteral.2boundedbodies,fullOffsets32B kept, no helperoutline. Newordinary3slotEdge primitive301710 sourceknown.",
+  "compiles": 2,
+  "distance": 1029,
+  "last_problem": "sub_00000001402F5850: ours is 441 bytes, the original is 473",
+  "best": true
+ }
+]
