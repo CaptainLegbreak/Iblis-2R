@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 02:46:09",
+  "released": "2026-12-20 02:46:47",
+  "reason": "uses __CxxFrameHandler4 (C++ EH), which the flags do not enable",
+  "compiles": 1,
+  "distance": 1182,
+  "last_problem": "sub_0000000141552D54: ours is 3 bytes, the original is 185",
+  "best": true
+ }
+]
