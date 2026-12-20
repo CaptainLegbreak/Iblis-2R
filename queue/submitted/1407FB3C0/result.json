@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407FB3C0",
+ "target": "sub_00000001407FB3C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mask4_1407FB3C0::Mask4_1407FB3C0, Mask4_1407FB3C0::IsZero"
+ ],
+ "functions_verified": [
+  "0x00000001407FB3C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "560614cb4dae29bdeb3ed92ee9db90d76d56785ea8b0947969c8aa457535f21f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 13:46:36",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}
