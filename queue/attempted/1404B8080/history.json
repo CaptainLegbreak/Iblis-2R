@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 02:38:22",
+  "released": "2026-12-20 02:45:13",
+  "reason": "only the empty starter compiled. Calls PLAYERPETS_IteratePets (0x140365260): declare its 5th bool arg; LTCG dropped its setup and match.py now removes it (build/ltcg_dropped_args.json). See 0x1404B85A0/0x1404B1E70 for the search-context shapes",
+  "compiles": 1,
+  "distance": 1815,
+  "last_problem": "sub_00000001404B8080: ours is 3 bytes, the original is 818",
+  "best": true
+ }
+]
