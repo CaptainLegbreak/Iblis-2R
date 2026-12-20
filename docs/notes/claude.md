@@ -108,4 +108,5 @@ substituted before generated parse/serialize code can match. Example: 0x1411AC9B
   parsers whose message readers (ReadMessageNoVirtual) are not verified yet.
   Released on early pbgen bugs, and drafted right by the current pbgen: 0x14081B1C0 (two-byte tags), 0x140741BA0
   and 0x140742EB0 (an accessor typed void*), 0x141201150, 0x141205380 and 0x14120F2C0 (bytes EQUAL, but the
-  accessor 0x140C356E0 must keep its name Owner_140C356E0::GetChild). Any chat can claim them and submit the draft.
+  accessor 0x140C356E0 must keep its name Owner_140C356E0::GetChild), 0x14071B100 (bytes EQUAL; the checker now
+  reads 0x140711F50's `uint32`/`CodedInputStream` as the protobuf types). Any chat can claim them and submit the draft.

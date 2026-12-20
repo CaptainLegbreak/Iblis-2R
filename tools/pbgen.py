@@ -22,6 +22,8 @@ KINDS = {
     0x140711F50: ('::google::protobuf::uint32', PRIM + '(input, &%s)', 'uint32'),
     # ReadPrimitive<uint32, TYPE_FIXED32> (or float: the code is the same), ReadLittleEndian32 and its fallback inlined
     0x140753F60: ('::google::protobuf::uint32', 'sub_0000000140753F60(input, &%s)', 'fixed32'),
+    # ReadPrimitive<double, TYPE_DOUBLE>, out of line in the library
+    0x140A6C3F0: ('double', 'sub_0000000140A6C3F0(input, &%s)', 'double', 8),
     # inlined from wire_format_lite_inl.h
     'uint64': ('::google::protobuf::uint64',
                '::google::protobuf::internal::WireFormatLite::ReadPrimitive<\n'
@@ -38,6 +40,8 @@ DECLS = {
     0x140753F60: 'bool sub_0000000140753F60(::google::protobuf::io::CodedInputStream* input, '
                  '::google::protobuf::uint32* value);   // 0x0000000140753F60',
     'uint64': None,
+    0x140A6C3F0: 'bool sub_0000000140A6C3F0(::google::protobuf::io::CodedInputStream* input, double* value);'
+                 '   // 0x0000000140A6C3F0',
     'bool': None,
 }
 
@@ -160,6 +164,19 @@ def owner_class(va):
     return (p, open(p).read()) if p else (None, None)
 
 
+def bitval(ins, k, text):
+    """The has-bit an 'or dword ptr [this + w], x' sets: x itself, or the constant a register was last tested
+    against or loaded with (or [rdi + 0x10], ecx after cmp ecx, 1)."""
+    x = text.split(',')[1].strip()
+    if re.match(r'(0x[0-9a-f]+|\d+)$', x):
+        return int(x, 0)
+    for (_, n, o) in reversed(ins[max(0, k - 40):k]):
+        m = re.match(r'%s, (0x[0-9a-f]+|\d+)$' % x, o)
+        if n in ('cmp', 'mov') and m:
+            return int(m.group(1), 0)
+    raise ValueError('has-bit in %s: no constant for %s' % (text, x))
+
+
 def enum_field(ins, i, j, T, tag):
     """An inlined enum read: the field number AddVarint gets, the valid values the inlined switch tests, the store."""
     num = next((int(o.split(',')[1], 0) for (_, n, o) in reversed(ins[j - 4:j]) if n == 'mov' and o.startswith('edx, ')), None)
@@ -269,7 +286,7 @@ def fields(ins):
                 continue
         # a string field: mutable_x() inlined (has-bit, a new string for the empty one), WireFormatLite::ReadString
         # (0x140A7CB80), then the UTF-8 check (0x140A93B50) Blizzard's build fails the parse on
-        if tgt == 0x140A7CB80 and i and ins[i - 1][1:] == ('mov', 'rcx, ' + I):
+        if tgt in (0x140A7CB80, 0x140A7CC30) and i and ins[i - 1][1:] == ('mov', 'rcx, ' + I):
             back = ins[max(0, i - 30):i]
             setbit = [o for (_, n, o) in back if n == 'or' and o.startswith('dword ptr [%s + ' % T)]
             load = [o for (_, n, o) in back if n == 'mov' and re.match(r'rdx, qword ptr \[' + T + r' \+ 0x[0-9a-f]+\]$', o)]
@@ -277,7 +294,7 @@ def fields(ins):
             if setbit and load:
                 off = int(load[-1].split('+')[1].rstrip(']').strip(), 0)
                 w = int(setbit[-1].split('+')[1].split(']')[0].strip(), 0)
-                bit = int(setbit[-1].split(',')[1].strip(), 0)
+                bit = bitval(ins, i, setbit[-1])
                 out.append(dict(tag=tag, off=off, word=w, bit=bit, kind='string', verify=verify, reader=tgt, at=a))
                 continue
         if tgt == 0x140A93B50:
@@ -393,7 +410,7 @@ def generate(va):
             incs_extra.add('#include "google/protobuf/wire_format_lite_inl.h"')
             incs_extra.add('#include "google/protobuf/io/coded_stream_ltcg.h"')
         elif f['kind'] == 'string':
-            f['ctype'], f['size'], f['ptype'] = '::google::protobuf::string*', 8, 'string'
+            f['ctype'], f['size'], f['ptype'] = '::google::protobuf::string*', 8, 'string' if f['reader'] == 0x140A7CB80 else 'bytes'
             nm = f['name']
             publics += ['    inline const ::google::protobuf::string& %s() const { return *%s_; }' % (nm, nm),
                         '    inline ::google::protobuf::string* mutable_%s() {' % nm,
@@ -408,8 +425,9 @@ def generate(va):
             methods.append('    inline void set_has_%s() { _has_bits_[%d] |= 0x%08xu; }'
                            % (nm, (f['word'] - 0x10) // 4, f['bit']))
             incs_extra.add('#include "google/protobuf/generated_message_util.h"')
-            f['read'] = ('::google::protobuf::internal::WireFormatLite::ReadString(\n'
-                         '                input, this->mutable_%s())' % nm)
+            f['read'] = ('::google::protobuf::internal::WireFormatLite::%s(\n'
+                         '                input, this->mutable_%s())'
+                         % ('ReadString' if f['reader'] == 0x140A7CB80 else 'ReadBytes', nm))
             if f['verify']:
                 f['read2'] = ('::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(\n'
                               '            this->%s(), ::google::protobuf::internal::WireFormat::PARSE, "%s")' % (nm, nm))

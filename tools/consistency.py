@@ -367,6 +367,10 @@ LIBRARY_TYPES = {
     'google::protobuf::uint16': 'unsigned short', 'google::protobuf::int16': 'short',
     'google::protobuf::uint32': 'unsigned int', 'google::protobuf::int32': 'int',
     'google::protobuf::uint64': 'unsigned long long', 'google::protobuf::int64': 'long long',
+    # the same, as a unit that says `using` names them (0x140711F50)
+    'CodedInputStream': 'google::protobuf::io::CodedInputStream', 'io::CodedInputStream':
+    'google::protobuf::io::CodedInputStream', 'uint8': 'unsigned char', 'uint32': 'unsigned int',
+    'uint64': 'unsigned long long', 'int32': 'int', 'int64': 'long long',
 }
 
 

@@ -298,7 +298,7 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
                                      RepeatedField<int>* value);
 
   static bool ReadString(input, string* value);   // 0x0000000140A7CB80
-  static bool ReadBytes (input, string* value);
+  static bool ReadBytes (input, string* value);   // 0x0000000140A7CC30
 
   static inline bool ReadGroup  (field_number, input, MessageLite* value);
   static inline bool ReadMessage(input, MessageLite* value);
