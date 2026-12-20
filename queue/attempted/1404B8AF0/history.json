@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 01:43:09",
+  "released": "2026-12-20 01:51:00",
+  "reason": "needs dropped-args entry: arg 4 of 0x1404B8A40 (never stored by the original)",
+  "compiles": 1,
+  "distance": 1025,
+  "last_problem": "sub_00000001404B8AF0: ours is 204 bytes, the original is 179",
+  "best": true
+ }
+]
