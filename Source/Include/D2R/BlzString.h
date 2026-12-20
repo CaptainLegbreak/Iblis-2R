@@ -15,4 +15,11 @@ struct String_140035890
     unsigned long long size() const { return nSize; }
     unsigned long long length() const { return nSize; }
     bool empty() const { return nSize == 0; }
+
+    // used by protobuf's inline code; their bodies are Blizzard's string library, not reproduced yet
+    void clear();
+    void resize(unsigned long long nSize);
+    String_140035890& assign(const char* pText, unsigned long long nLength);
+    String_140035890& operator=(const String_140035890& tOther);
+    void swap(String_140035890& tOther);
 };

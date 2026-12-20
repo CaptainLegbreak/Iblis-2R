@@ -345,9 +345,29 @@ def unified(proto):
                     _UNIFY[n] = c['name']
         except (OSError, ValueError, KeyError):
             pass
-    if not _UNIFY or not proto:
+    if not proto:
+        return proto
+    # a qualified name compares as written in the source, without the global '::' or the spaces _type puts around it
+    proto = re.sub(r'(^|[(,<])\s*::\s*', r'\1', re.sub(r'\s*::\s*', '::', proto))
+    proto = re.sub(r'[A-Za-z_][\w:]*', lambda m: LIBRARY_TYPES.get(m.group(0), m.group(0)), proto)
+    if not _UNIFY:
         return proto
     return re.sub(r'[A-Za-z_]\w*', lambda m: _UNIFY.get(m.group(0), m.group(0)), proto)
+
+
+# Names verified units gave a library's own class before its header was in Source/Include: the same type as the
+# class the header declares (each proved by its members or its code, as noted).
+LIBRARY_TYPES = {
+    # protobuf 2.6.1's io::CodedInputStream (Source/Include/google/protobuf/io/coded_stream.h): its members at the
+    # offsets coded_stream.h gives them (0x1413F6D60 and its clones), ReadLittleEndian32's fallback (0x140753F60)
+    'CodedInput_14122C5C0': 'google::protobuf::io::CodedInputStream',
+    'Stream_140753F60': 'google::protobuf::io::CodedInputStream',
+    # protobuf's integer typedefs (stubs/common.h, for MSVC)
+    'google::protobuf::uint8': 'unsigned char', 'google::protobuf::int8': 'signed char',
+    'google::protobuf::uint16': 'unsigned short', 'google::protobuf::int16': 'short',
+    'google::protobuf::uint32': 'unsigned int', 'google::protobuf::int32': 'int',
+    'google::protobuf::uint64': 'unsigned long long', 'google::protobuf::int64': 'long long',
+}
 
 
 def check(src_path, target_va=None, reg=None, probed=None):

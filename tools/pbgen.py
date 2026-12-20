@@ -11,9 +11,10 @@ does not know yet are reported, not guessed: extend KINDS when you meet a new on
 
 It writes a draft and nothing else; read it, copy it to candidate.cpp, match and submit it as usual.
 """
-import os, re, sys
+import os, re, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
+import consistency
 
 PRIM = 'sub_0000000140711F50'   # WireFormatLite::ReadPrimitive<uint32, TYPE_UINT32>, out of line
 # kind -> (C++ member type, the call that reads it into &field_, the comment's protobuf type)
@@ -21,176 +22,305 @@ KINDS = {
     0x140711F50: ('::google::protobuf::uint32', PRIM + '(input, &%s)', 'uint32'),
     # ReadPrimitive<uint32, TYPE_FIXED32> (or float: the code is the same), ReadLittleEndian32 and its fallback inlined
     0x140753F60: ('::google::protobuf::uint32', 'sub_0000000140753F60(input, &%s)', 'fixed32'),
+    # inlined from wire_format_lite_inl.h
+    'uint64': ('::google::protobuf::uint64',
+               '::google::protobuf::internal::WireFormatLite::ReadPrimitive<\n'
+               '                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(\n'
+               '                 input, &%s)', 'uint64', 8),
 }
 DECLS = {
     0x140711F50: 'bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, '
                  '::google::protobuf::uint32* value);   // 0x0000000140711F50',
     0x140753F60: 'bool sub_0000000140753F60(::google::protobuf::io::CodedInputStream* input, '
-                 '::google::protobuf::uint32* value);   // 0x0000000140753F60\n'
-                 '// iblis: differs Stream_140753F60 is protobuf\'s io::CodedInputStream (vtable-less: +0 is its input_)',
+                 '::google::protobuf::uint32* value);   // 0x0000000140753F60',
+    'uint64': None,
 }
 
-LINE = re.compile(r'^([0-9A-F]{16})\s+(\S+)\s*(.*?)\s*(;.*)?$')
+_IMG = None
+
+
+def code(va):
+    """[(address, mnemonic, operands)] of the function at va, from the image (capstone)."""
+    global _IMG
+    import capstone
+    if _IMG is None:
+        _IMG = Image(settings()['image'])
+    size = functions().get(va_key(va), {}).get('size')
+    if not size:
+        raise ValueError('0x%X is not a function start' % va)
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    return [(i.address, i.mnemonic, i.op_str) for i in md.disasm(_IMG.read(va - BASE, size), va)]
 
 
 def disasm(va):
-    p = os.path.join(ROOT, 'work', '%X' % va, 'BRIEF.md')
-    if not os.path.exists(p):
-        die('run python tools/brief.py 0x%016X first' % va)
-    text = open(p).read()
-    body = text.split('## Disassembly', 1)[1].split('```', 2)[1]
-    out = []
-    for line in body.splitlines():
-        m = LINE.match(line.strip())
-        if m:
-            out.append((int(m.group(1), 16), m.group(2), m.group(3).strip()))
-    return out
+    return code(va)
+
+
+def registry_decl(va):
+    """(name, declaration text) of a callee as the verified tree declares it."""
+    e = consistency.registry()['functions'].get(va_key(va))
+    if not e or not e.get('text'):
+        raise ValueError('0x%X has no verified declaration yet' % va)
+    return e['name'], e['text'].rstrip(';').strip()
+
+
+def accessor(va):
+    """A generated mutable_x(): (has word, has bit, field offset), from its code."""
+    ins = code(va)
+    word = bit = off = None
+    for a, mn, ops in ins[:8]:
+        m = re.match(r'dword ptr \[rcx \+ (0x[0-9a-f]+)\], (0x[0-9a-f]+|\d+)$', ops)
+        if mn == 'or' and m and word is None:
+            word, bit = int(m.group(1), 0), int(m.group(2), 0)
+        m = re.match(r'r\w+, qword ptr \[rcx \+ (0x[0-9a-f]+)\]$', ops)
+        if mn == 'mov' and m and off is None:
+            off = int(m.group(1), 0)
+        m = re.match(r'qword ptr \[rcx \+ (0x[0-9a-f]+)\], 0$', ops)
+        if mn == 'cmp' and m and off is None:
+            off = int(m.group(1), 0)
+    if None in (word, bit, off):
+        raise ValueError('0x%X does not read as a mutable accessor (has-bit, then the field)' % va)
+    return word, bit, off
+
+
+DUMP_BASE = 0x7FF62C4C0000    # the image's pointers in .rdata carry the dump's base (tools/vdtor_port.py)
+SLOT_MERGE = 7                # MessageLite's slot for MergePartialFromCodedStream (message_lite.h)
+
+
+def vtable_owner(va):
+    """The deleting destructor in slot 0 of the vtable whose slot 7 is va, or None."""
+    code(va)
+    needle = struct.pack('<Q', va + DUMP_BASE)
+    for name, sva, vs, rp, rs in _IMG.secs:
+        if name != '.rdata':
+            continue
+        data = _IMG.d[rp:rp + rs]
+        i = data.find(needle)
+        while i >= 0:
+            if i % 8 == 0 and i >= 8 * SLOT_MERGE:
+                q = struct.unpack_from('<Q', data, i - 8 * SLOT_MERGE)[0] - DUMP_BASE
+                if BASE <= q < BASE + 0x10000000:
+                    return q
+            i = data.find(needle, i + 1)
+    return None
+
+
+def bare_class(va):
+    """A class for a message whose vdtor unit is not verified yet: named after its deleting destructor, with
+    MergePartialFromCodedStream only (nothing here makes its vtable)."""
+    d = vtable_owner(va)
+    if d is None:
+        return None, None
+    cls = 'Object_%X' % d
+    src = '\n'.join([
+        '#include "google/protobuf/message.h"',
+        '#include "google/protobuf/unknown_field_set.h"',
+        '',
+        '// the message whose vtable at slot 0 has 0x%016X (its deleting destructor)' % d,
+        'class %s : public ::google::protobuf::Message' % cls,
+        '{',
+        'public:',
+        '    %s();' % cls,
+        '',
+        '    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x%016X' % va,
+        '',
+        'private:',
+        '    ::google::protobuf::UnknownFieldSet _unknown_fields_;',
+        '};',
+        ''])
+    return 'vtable (0x%016X)' % d, src
+
+
+_OWNERS = None
+_MERGE = re.compile(r'MergePartialFromCodedStream\([^)]*\)\s*;\s*//\s*(0x[0-9A-Fa-f]{16})\s*$', re.M)
 
 
 def owner_class(va):
-    """The verified unit that declares this address as a class's MergePartialFromCodedStream: (path, class text)."""
-    mark = '// 0x%016X' % va
-    for q in ('matched', 'submitted'):
-        base = os.path.join(ROOT, 'queue', q)
-        for d in sorted(os.listdir(base)):
-            p = os.path.join(base, d, 'candidate.cpp')
-            if not os.path.exists(p):
-                continue
-            src = open(p).read()
-            for line in src.splitlines():
-                if 'MergePartialFromCodedStream' in line and line.rstrip().upper().endswith(mark.upper()):
-                    return p, src
-    return None, None
+    """The verified unit that declares this address as a class's MergePartialFromCodedStream: (path, its text)."""
+    global _OWNERS
+    if _OWNERS is None:
+        _OWNERS = {}
+        for q in ('matched', 'submitted'):
+            base = os.path.join(ROOT, 'queue', q)
+            for d in sorted(os.listdir(base)):
+                p = os.path.join(base, d, 'candidate.cpp')
+                if not os.path.exists(p):
+                    continue
+                src = open(p, errors='replace').read()
+                if 'MergePartialFromCodedStream' not in src or 'thunk vdtor' not in src:
+                    continue
+                for m in _MERGE.finditer(src):
+                    _OWNERS.setdefault(int(m.group(1), 16), p)
+    p = _OWNERS.get(va)
+    return (p, open(p).read()) if p else (None, None)
 
 
 def fields(ins):
-    """[(tag, offset, has_word, has_bit, kind)] in the order the code reads them."""
+    """[dict(tag, off, word, bit, kind, ...)] in the order the code reads them."""
     out, tag = [], None
     for i, (a, mn, ops) in enumerate(ins):
-        m = re.match(r'cmp (?:edx|byte ptr \[rax\]), (0x[0-9a-f]+|\d+)$', mn + ' ' + ops) if mn == 'cmp' else None
+        m = re.match(r'(?:edx|byte ptr \[rax\]), (0x[0-9a-f]+|\d+)$', ops) if mn == 'cmp' else None
         if m:
             tag = int(m.group(1), 0)
-        if mn == 'call':
-            tgt = int(ops, 16)
-            if tgt in KINDS:
-                lea = [o for (_, n, o) in ins[max(0, i - 3):i] if n == 'lea' and o.startswith('rdx, [rdi + ')]
-                if not lea:
-                    raise ValueError('reader at 0x%X: no lea rdx, [rdi + off] before it' % a)
+        if mn != 'call' or not re.match(r'0x[0-9a-f]+$', ops):
+            continue
+        tgt = int(ops, 16)
+        if tgt in (0x140A6B080, 0x140A6C870):
+            continue
+        if any(f.get('reader') == tgt and f.get('at') == a for f in out):
+            continue
+        if tgt in KINDS:
+            lea = [o for (_, n, o) in ins[max(0, i - 3):i] if n == 'lea' and o.startswith('rdx, [rdi + ')]
+            if not lea:
+                raise ValueError('reader at 0x%X: no lea rdx, [rdi + off] before it' % a)
+            off = int(lea[-1].split('+')[1].rstrip(']').strip(), 0)
+            setbit = [o for (_, n, o) in ins[i + 1:i + 5] if n == 'or' and o.startswith('dword ptr [rdi + ')]
+            if not setbit:
+                raise ValueError('reader at 0x%X: no has-bit set after it' % a)
+            w = int(setbit[0].split('+')[1].split(']')[0].strip(), 0)
+            bit = int(setbit[0].split(',')[1].strip(), 0)
+            out.append(dict(tag=tag, off=off, word=w, bit=bit, kind='scalar', reader=tgt))
+            continue
+        # an inlined varint: ReadPrimitive<uint64> (ReadVarint64: one byte stored here, else ReadVarint64Fallback)
+        if tgt == 0x140A6B230 and i and ins[i - 1][1:] == ('mov', 'rcx, rbx'):
+            back = ins[max(0, i - 12):i]
+            lea = [o for (_, n, o) in back if n == 'lea' and o.startswith('rdx, [rdi + ')]
+            store = [o for (_, n, o) in back if n == 'mov' and o.startswith(('qword ptr [rdx], ', 'dword ptr [rdx], '))]
+            setbit = [o for (_, n, o) in ins[i + 1:i + 6] if n == 'or' and o.startswith('dword ptr [rdi + ')]
+            if lea and store and setbit and store[-1].startswith('qword'):
                 off = int(lea[-1].split('+')[1].rstrip(']').strip(), 0)
-                setbit = [o for (_, n, o) in ins[i + 1:i + 5] if n == 'or' and o.startswith('dword ptr [rdi + ')]
-                if not setbit:
-                    raise ValueError('reader at 0x%X: no has-bit set after it' % a)
                 w = int(setbit[0].split('+')[1].split(']')[0].strip(), 0)
                 bit = int(setbit[0].split(',')[1].strip(), 0)
-                out.append((tag, off, w, bit, tgt))
-            elif tgt not in (0x140A6B080, 0x140A6C870):
-                raise ValueError('call at 0x%X to 0x%X: a field kind pbgen does not know yet' % (a, tgt))
+                out.append(dict(tag=tag, off=off, word=w, bit=bit, kind='scalar', reader='uint64'))
+                continue
+        # a message field: mutable_x() on this, then ReadMessageNoVirtual(input, that)
+        nxt = ins[i + 1:i + 4]
+        prev = ins[i - 1] if i else None
+        if prev and prev[1:] == ('mov', 'rcx, rdi') and [n[1:] for n in nxt[:2]] == [('mov', 'rdx, rax'), ('mov', 'rcx, rbx')] \
+                and nxt[2][1] == 'call':
+            rd = int(nxt[2][2], 16)
+            w, bit, off = accessor(tgt)
+            out.append(dict(tag=tag, off=off, word=w, bit=bit, kind='message', mutable=tgt, reader=rd, at=nxt[2][0]))
+            continue
+        raise ValueError('call at 0x%X to 0x%X: a field kind pbgen does not know yet' % (a, tgt))
     return out
+
+
+def _ptype(text):
+    """The pointee type of a registry declaration's return or last parameter: 'Value_1410E8580* sub_...(...)'."""
+    return text
 
 
 def generate(va):
     ins = disasm(va)
     path, src = owner_class(va)
     if not src:
-        die('no verified unit declares 0x%016X as a MergePartialFromCodedStream' % va)
+        path, src = bare_class(va)
+    if not src:
+        raise ValueError('no verified unit declares 0x%016X as a MergePartialFromCodedStream' % va)
     cls = re.search(r'class (\w+) : public ::google::protobuf::Message', src).group(1)
     fs = fields(ins)
     if not fs:
-        die('no fields found')
-    byn = sorted({f[0] >> 3: f for f in fs}.values(), key=lambda f: f[0] >> 3)
+        raise ValueError('no fields found')
+    byn = sorted({f['tag'] >> 3: f for f in fs}.values(), key=lambda f: f['tag'] >> 3)
     if len(byn) != len(fs):
-        die('a field number read twice: repeated fields are not handled yet')
-    words = sorted({f[2] for f in fs})
+        raise ValueError('a field number read twice: repeated fields are not handled yet')
+    words = sorted({f['word'] for f in fs})
     if words[0] != 0x10:
-        die('has-bits are not at +0x10')
-    nbits = (len(words))
-    # members in offset order; the has-bit index gives the field's place in the .proto
-    members = []
-    cur = 0x18 + 4 * (nbits - 1) + 4 if nbits > 1 else 0x18
-    for f in sorted(fs, key=lambda f: f[1]):
-        members.append(f)
-    names = {f: 'field%d' % (f[0] >> 3) for f in fs}
-    # the class: the verified unit's, with MergePartialFromCodedStream unmarked (it is defined here) and the members
+        raise ValueError('has-bits are not at +0x10')
+    nwords = (max(words) - 0x10) // 4 + 1
+    for f in fs:
+        f['name'] = 'field%d' % (f['tag'] >> 3)
+    decls, members, methods, publics = [], [], [], []
+    incs_extra = set()
+    for f in fs:
+        if f['kind'] == 'scalar':
+            k = KINDS[f['reader']]
+            ctype, call, ptype = k[:3]
+            f['ctype'], f['size'], f['ptype'] = ctype, (k[3] if len(k) > 3 else 4), ptype
+            f['read'] = call % (f['name'] + '_')
+            if DECLS[f['reader']]:
+                decls.append(DECLS[f['reader']])
+            else:
+                incs_extra.add('#include "google/protobuf/wire_format_lite_inl.h"')
+            methods.append('    inline void set_has_%s() { _has_bits_[%d] |= 0x%08xu; }'
+                           % (f['name'], (f['word'] - 0x10) // 4, f['bit']))
+        else:
+            mname, mtext = registry_decl(f['mutable'])
+            rname, rtext = registry_decl(f['reader'])
+            vtype = re.match(r'\s*(\w+)\s*\*', mtext).group(1)
+            rtype = re.search(r',\s*(?:const\s+)?(\w+)\s*\*\s*\w*\s*\)$', rtext).group(1)
+            f['ctype'], f['size'], f['ptype'] = vtype + '*', 8, vtype
+            decls.append('class %s;' % vtype)
+            # the reader as the tree declares it, with protobuf's stream class and the field's own type
+            rt = re.sub(r'\(\s*\w+\s*\*\s*(\w+)\s*,', r'(::google::protobuf::io::CodedInputStream* \1,', rtext, count=1)
+            rt = re.sub(r',\s*(const\s+)?' + rtype + r'\s*\*', ', \\1' + vtype + '*', rt)
+            decls.append('%s;   // 0x%016X' % (rt, f['reader']))
+            if rtype != vtype:
+                decls.append('// iblis: differs %s and %s are one message: the reader reads what mutable_x() returns'
+                             % (rtype, vtype))
+            publics.append('    %s* mutable_%s();   // 0x%016X' % (vtype, f['name'], f['mutable']))
+            arg = 'mutable_%s()' % f['name']
+            f['read'] = '%s(input, %s)' % (rname, arg)
+    off = 0x10 + 4 * nwords + 4
+    priv = methods + ['', '    ::google::protobuf::UnknownFieldSet _unknown_fields_;',
+                      '    ::google::protobuf::uint32 _has_bits_[%d];' % nwords, '    mutable int _cached_size_;']
+    for f in sorted(fs, key=lambda f: f['off']):
+        if f['size'] == 8 and off % 8:
+            off += 4
+        if f['off'] != off:
+            raise ValueError('field at +0x%X after +0x%X: a gap pbgen does not lay out yet' % (f['off'], off))
+        priv.append('    %s %s_;' % (f['ctype'], f['name']))
+        off += f['size']
     body = src.split('\n// the constructor', 1)[0]
     body = re.sub(r'(bool MergePartialFromCodedStream\([^)]*\));\s*//\s*0x[0-9A-Fa-f]+', r'\1;', body)
-    priv = []
-    for f in fs:
-        priv.append('    inline void set_has_%s() { _has_bits_[%d] |= 0x%08xu; }' % (names[f], (f[2] - 0x10) // 4, f[3]))
-    priv.append('')
-    priv.append('    ::google::protobuf::UnknownFieldSet _unknown_fields_;')
-    priv.append('    ::google::protobuf::uint32 _has_bits_[%d];' % nbits)
-    priv.append('    mutable int _cached_size_;')
-    off = 0x10 + 4 * nbits + 4
-    for f in members:
-        if f[1] != off:
-            raise SystemExit('field at +0x%X after +0x%X: a gap pbgen does not lay out yet' % (f[1], off))
-        priv.append('    %s %s_;' % (KINDS[f[4]][0], names[f]))
-        off += 4
     body = body.replace('    ::google::protobuf::UnknownFieldSet _unknown_fields_;\n', '\n'.join(priv) + '\n')
     body = body.replace('public:\n    ' + cls + '();',
                         'public:\n    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() '
-                        '{ return &_unknown_fields_; }\n\n    ' + cls + '();', 1)
+                        '{ return &_unknown_fields_; }\n' + ''.join(p + '\n' for p in publics) + '\n    ' + cls + '();', 1)
     head = [l for l in body.splitlines() if l.startswith('#include')]
     rest = '\n'.join(l for l in body.splitlines() if not l.startswith('#include') and not l.startswith('// A protobuf')
                      and not l.startswith('// destructor from'))
     incs = ['#include "google/protobuf/io/coded_stream.h"'] + head + [
-        '#include "google/protobuf/wire_format_lite.h"', '#include "google/protobuf/wire_format.h"']
-    decls = sorted({DECLS[f[4]] for f in fs})
+        '#include "google/protobuf/wire_format_lite.h"'] + sorted(incs_extra) + ['#include "google/protobuf/wire_format.h"']
     out = ['// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by',
            '// tools/pbgen.py from the fields the original reads).']
-    out += list(dict.fromkeys(incs)) + [''] + decls + [''] + [rest.strip(), '']
+    out += list(dict.fromkeys(incs)) + [''] + list(dict.fromkeys(decls)) + [''] + [rest.strip(), '']
     out.append('// 0x%016X' % va)
     out.append('bool %s::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)' % cls)
-    out.append('{')
-    out.append('#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure')
-    out.append('  ::google::protobuf::uint32 tag;')
-    out.append('  for (;;) {')
-    out.append('    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);')
-    out.append('    tag = p.first;')
-    out.append('    if (!p.second) goto handle_unusual;')
-    out.append('    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {')
+    out += ['{', '#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure', '  ::google::protobuf::uint32 tag;',
+            '  for (;;) {', '    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);',
+            '    tag = p.first;', '    if (!p.second) goto handle_unusual;',
+            '    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {']
     for i, f in enumerate(byn):
-        n, nm = f[0] >> 3, names[f]
-        out.append('      // optional %s %s = %d;' % (KINDS[f[4]][2], nm, n))
+        n, nm = f['tag'] >> 3, f['name']
+        out.append('      // optional %s %s = %d;' % (f['ptype'], nm, n))
         out.append('      case %d: {' % n)
-        out.append('        if (tag == %d) {' % f[0])
+        out.append('        if (tag == %d) {' % f['tag'])
         if i > 0:
             out.append('         parse_%s:' % nm)
-        out.append('          DO_((%s));' % (KINDS[f[4]][1] % ('%s_' % nm)))
-        out.append('          set_has_%s();' % nm)
-        out.append('        } else {')
-        out.append('          goto handle_unusual;')
-        out.append('        }')
+        out.append('          DO_(%s);' % f['read'] if f['kind'] == 'message' else '          DO_((%s));' % f['read'])
+        if f['kind'] == 'scalar':
+            out.append('          set_has_%s();' % nm)
+        out += ['        } else {', '          goto handle_unusual;', '        }']
         if i + 1 < len(byn):
-            out.append('        if (input->ExpectTag(%d)) goto parse_%s;' % (byn[i + 1][0], names[byn[i + 1]]))
+            out.append('        if (input->ExpectTag(%d)) goto parse_%s;' % (byn[i + 1]['tag'], byn[i + 1]['name']))
         else:
             out.append('        if (input->ExpectAtEnd()) goto success;')
-        out.append('        break;')
-        out.append('      }')
-        out.append('')
-    out += ['      default: {',
-            '      handle_unusual:',
-            '        if (tag == 0 ||',
+        out += ['        break;', '      }', '']
+    out += ['      default: {', '      handle_unusual:', '        if (tag == 0 ||',
             '            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==',
             '            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {',
-            '          goto success;',
-            '        }',
+            '          goto success;', '        }',
             '        DO_(::google::protobuf::internal::WireFormat::SkipField(',
             '              input, tag, mutable_unknown_fields()));',
-            '        break;',
-            '      }',
-            '    }',
-            '  }',
-            'success:',
-            '  return true;',
-            'failure:',
-            '  return false;',
-            '#undef DO_',
-            '}', '']
+            '        break;', '      }', '    }', '  }', 'success:', '  return true;', 'failure:', '  return false;',
+            '#undef DO_', '}', '']
     dst = os.path.join(ROOT, 'work', '%X' % va, 'pbgen_draft.cpp')
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, 'w').write('\n'.join(out))
     print('wrote %s (%s, %d field(s), class from %s)' % (os.path.relpath(dst, ROOT), cls, len(fs),
-                                                         os.path.relpath(path, ROOT)))
+                                                         path if path.startswith('vtable') else os.path.relpath(path, ROOT)))
 
 
 if __name__ == '__main__':
