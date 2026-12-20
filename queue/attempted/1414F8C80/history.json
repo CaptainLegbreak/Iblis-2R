@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-20 00:31:06",
+  "released": "2026-12-20 00:47:00",
+  "reason": "needs a dropped-arg entry for 0x140539BB0 arg 0 plus register allocation; see notes",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "Table_00000001414F8C80::sub_00000001414F8C80: ours is 275 bytes, the original is 286",
+  "best": true
+ }
+]
