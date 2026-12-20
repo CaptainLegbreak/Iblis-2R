@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406F8910",
+ "target": "sub_00000001406F8910",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1406F8910::TypeInfo_1406F8910, TypeInfo_1406F8910::TypeInfo_1406F8910, TypeInfo_1406F8910::operator==, GetTypeInfo_1406F8910, Any_1406F8910::Type, Any_1406F8910::Data, FindBase_1406F8910"
+ ],
+ "functions_verified": [
+  "0x00000001406F8910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a67102a92e208b56f2b26215328483eb312d4ce34f670716c60d80d466c3e10b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:59:44",
+ "contributor": "claude-cloud",
+ "chat": "2r-lqct",
+ "attempts": 1,
+ "history": []
+}
