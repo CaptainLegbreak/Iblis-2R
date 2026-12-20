@@ -2010,11 +2010,13 @@ struct Counted_000000014092F870;
 struct Counted_00000001409534A0;
 struct Counted_0000000140F740B0;
 struct Counted_140614030;
+struct Counted_1407E6130;
 struct Counted_1407E7240;
 struct Counted_1409071A0;
 struct Counted_1409B2840;
 struct Counted_140F07FB0;
 struct Counted_140F624B0;
+struct Counted_140F7C8B0;
 struct Counted_140F80660;
 struct Counted_140F97210;
 struct Counted_1410E36A0;
@@ -3771,6 +3773,7 @@ struct Handle_0000000140D5CF00;
 struct Handle_0000000140D65040;
 struct Handle_0000000140F0E210;
 struct Handle_0000000140FA82B0;
+struct Handle_0000000140FAFA10;
 struct Handle_140087940;
 struct Handle_140090FE0;
 struct Handle_1400AF590;
@@ -4060,6 +4063,7 @@ struct IMessage1411F3930;
 struct IMessage1411FC240;
 struct IMessage1411FD5E0;
 struct IMessage1411FDFC0;
+struct IMessage141221330;
 struct IMessage141222990;
 struct IMessage14125A680;
 struct IMessage14125B2C0;
@@ -4862,6 +4866,7 @@ struct Message1411F3930;
 struct Message1411FC240;
 struct Message1411FD5E0;
 struct Message1411FDFC0;
+struct Message141221330;
 struct Message141222990;
 struct Message14125A680;
 struct Message14125B2C0;
@@ -7304,6 +7309,7 @@ struct Owner_0000000140F88C70;
 struct Owner_0000000140F88CD0;
 struct Owner_0000000140F88D30;
 struct Owner_0000000140FA82B0;
+struct Owner_0000000140FAFA10;
 struct Owner_0000000140FCCC60;
 struct Owner_00000001410EE480;
 struct Owner_00000001410F9910;
@@ -7722,6 +7728,7 @@ struct Owner_140F5C600;
 struct Owner_140F5C6D0;
 struct Owner_140F5C940;
 struct Owner_140F76A50;
+struct Owner_140F7C8B0;
 struct Owner_140F7C930;
 struct Owner_140F7EC30;
 struct Owner_140F7EDF0;
@@ -8645,6 +8652,7 @@ struct Region_140A32D90;
 struct Region_1412E7CB0;
 struct Registry;
 struct Registry_0000000140FA82B0;
+struct Registry_0000000140FAFA10;
 struct Registry_083750;
 struct Registry_14021BED0;
 struct Registry_140536880;
@@ -8692,6 +8700,7 @@ struct RepeatedPtrField_14113D6E0;
 struct RepeatedPtrField_1411918C0;
 struct RepeatedPtrField_141191970;
 struct RepeatedPtr_000000014129C700;
+struct RepeatedPtr_141221330;
 struct RepeatedPtr_141247140;
 struct RepeatedPtr_1412B0350;
 struct RepeatedPtr_1412B8610;
@@ -27332,6 +27341,12 @@ struct Counted_0000000140F740B0
     long volatile nRefs;                             // +0x08  0x0000000140F740B0
 };
 
+struct Counted_1407E6130
+{
+    char _unk0x00[0x8];
+    long volatile nRefs;                             // +0x08  0x00000001407E6130
+};
+
 struct Counted_1407E7240
 {
     char _unk0x00[0x8];
@@ -27360,6 +27375,12 @@ struct Counted_140F624B0
 {
     char _unk0x00[0x8];
     long volatile nRefs;                             // +0x08  0x0000000140F624B0
+};
+
+struct Counted_140F7C8B0
+{
+    char _unk0x00[0x8];
+    long volatile nRefs;                             // +0x08  0x0000000140F7C8B0
 };
 
 struct Counted_140F80660
@@ -38385,6 +38406,12 @@ struct Handle_0000000140FA82B0
     Registry_0000000140FA82B0* pRegistry;            // +0x08  0x0000000140FA82B0
 };
 
+struct Handle_0000000140FAFA10
+{
+    Owner_0000000140FAFA10* pOwner;                  // +0x00  0x0000000140FAFA10
+    Registry_0000000140FAFA10* pRegistry;            // +0x08  0x0000000140FAFA10
+};
+
 struct Handle_140087940
 {
     int nId;                                         // +0x00  0x0000000140087940
@@ -44289,6 +44316,20 @@ struct Message1411FDFC0
     char _unk0x00[0x18];
     IMessage1411FDFC0* pFirst;                       // +0x18  0x00000001411FDFC0
     IMessage1411FDFC0* pSecond;                      // +0x20  0x00000001411FDFC0
+};
+
+struct RepeatedPtr_141221330
+{
+    IMessage141221330** ppElements;                  // +0x00  0x0000000141221330
+    int nSize;                                       // +0x08  0x0000000141221330
+};
+
+struct Message141221330
+{
+    char _unk0x00[0x18];
+    IMessage141221330* pFirst;                       // +0x18  0x0000000141221330
+    RepeatedPtr_141221330 tSecond;                   // +0x20  0x0000000141221330
+    RepeatedPtr_141221330 tThird;                    // +0x48  0x0000000141221330
 };
 
 struct Message141222990
@@ -62704,6 +62745,12 @@ struct Owner_0000000140FA82B0
     long volatile nRefs;                             // +0x08  0x0000000140FA82B0
 };
 
+struct Owner_0000000140FAFA10
+{
+    char _unk0x00[0x8];
+    long volatile nRefs;                             // +0x08  0x0000000140FAFA10
+};
+
 struct Owner_0000000140FCCC60
 {
     char _unk0x00[0x18];
@@ -66168,6 +66215,16 @@ struct Owner_140F76A50
 {
     char _unk0x00[0x20];
     Context_140F76A50* pContext;                     // +0x20  0x0000000140F76A50
+};
+
+struct Owner_140F7C8B0
+{
+    char _unk0x00[0x14];
+    unsigned short wFlags;                           // +0x14  0x0000000140F7C8B0
+    char _unk0x16[0x116];
+    bool bActive;                                    // +0x12C  0x0000000140F7C8B0
+    char _unk0x12D[0xD3];
+    Counted_140F7C8B0* pItem;                        // +0x200  0x0000000140F7C8B0
 };
 
 struct Owner_140F7C930
