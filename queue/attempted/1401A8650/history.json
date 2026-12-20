@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 02:51:36",
+  "released": "2026-12-20 02:53:10",
+  "reason": "USER PARK; two full source bodies final820normalized/native820, seven local cast-counter pointer/result register operand bytes only; all ten9-slotrequests exact",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "sub_00000001401A8650: ours is 827 bytes, the original is 820",
+  "best": true
+ }
+]
