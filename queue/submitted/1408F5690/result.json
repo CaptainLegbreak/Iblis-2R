@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408F5690",
+ "target": "sub_00000001408F5690",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1408F5690::TypeInfo_1408F5690, TypeInfo_1408F5690::TypeInfo_1408F5690, TypeInfo_1408F5690::operator==, GetTypeInfo_1408F5690, Any_1408F5690::Type, Any_1408F5690::Data, FindBase_1408F5690"
+ ],
+ "functions_verified": [
+  "0x00000001408F5690"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "427cecd4b46fbe33092eb43b7de9921722d144611a4ac8b229569705a68e11d6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:13:34",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:49:28",
+   "released": "2026-12-19 23:50:51",
+   "reason": "reflected value cast template (same as 0x1405A41F0 family): 216 vs 219, rax/rcx choice for the resolved type node; source in candidate",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_00000001408F5690: ours is 216 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
