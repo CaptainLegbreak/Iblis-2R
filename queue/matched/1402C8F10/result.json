@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402C8F10",
+ "target": "DRLGACTIVATE_CreateRoom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_InitLowSeed, InitRoomGrids, AddRoomMapTiles"
+ ],
+ "functions_verified": [
+  "0x00000001402C8F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "19571e2662836de57583e1e88f44807cb64b27db7a0cfeaa5d05babaf2f88755",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:00:24",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 21:04:55",
+   "released": "2026-12-16 21:07:25",
+   "reason": "177B13diff initial type74 load hoisted before saved30/state34 stores; originalafter. Reset-returntype/FirstDispatch helpers inert. All switch calls,frame,flags,manager increments align. Unknown context accessor source; no volatile/fakedependency.",
+   "compiles": 3,
+   "distance": 13,
+   "last_problem": "sub_00000001402C8F10: 13 byte(s) differ, first at +0x30: ours 4b 74 8b 43 08 89 43 30 / original 43 08 89 43 30 c7 43 34",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 04:25:24"
+}

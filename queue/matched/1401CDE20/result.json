@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401CDE20",
+ "target": "sub_00000001401CDE20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, GetTables"
+ ],
+ "functions_verified": [
+  "0x00000001401CDE20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x12e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3580e6bde2947f11f172f8bd223fe2b0027f2f4c5e8b0fc3d180e11ade1f7dc3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:34:31",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 04:25:24"
+}

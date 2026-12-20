@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401CC8D0",
+ "target": "sub_00000001401CC8D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, Value, OverlayId, Thirds, Variants"
+ ],
+ "functions_verified": [
+  "0x00000001401CC8D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2a4",
+   "callee": "0x00000001400E28D0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x2f4",
+   "callee": "0x00000001400E28D0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3c5cc5e74a848c16f871fbeaff7f5f52a93cbfc4d1541855e6275414e054fbe7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:40:14",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 04:25:24"
+}

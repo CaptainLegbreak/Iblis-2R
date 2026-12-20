@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140255EB0",
+ "target": "sub_0000000140255EB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnitStat, AddUnit"
+ ],
+ "functions_verified": [
+  "0x0000000140255EB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f8212ef603434db684dcf386626f3f5451522531bd7d6c6950aa95653c6d66c6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:22:17",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 04:25:24"
+}
