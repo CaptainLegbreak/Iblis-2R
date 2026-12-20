@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014125FE70",
+ "target": "Object_14125FC70::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0x814f534d::ReadVarint32FromArray, Object_14125FC70::has_field1, Object_14125FC70::field1, Object_14125FC70::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0",
+  "0x000000014125FE70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d33d14696913507280a754c09d95cc1c076483bf8d57dab272baa60afc5a078f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:57:25",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:21:29",
+   "released": "2026-12-13 07:23:27",
+   "reason": "protobuf ByteSize: the running total stays in r8 across the call to 0x140A6CFB0 (a register the callee is known not to touch, LTCG), which our compiler cannot assume",
+   "compiles": 2,
+   "distance": 1090,
+   "last_problem": "sub_000000014125FE70: ours is 3 bytes, the original is 93",
+   "best": true
+  }
+ ]
+}
