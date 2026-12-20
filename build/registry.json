@@ -1623,7 +1623,7 @@
 "0x000000014171B3F0": {
 "name": "g_000000014171B3F0",
 "proto": "char[]",
-"source": "declarations in 26 unit(s)",
+"source": "declarations in 27 unit(s)",
 "text": "extern char g_000000014171B3F0[];"
 },
 "0x000000014171BCB8": {
@@ -124574,6 +124574,12 @@
 "source": "definition in 0x00000001406F83D0",
 "text": "const void* sub_00000001406F83D0(const Any_1406F83D0* pAny);"
 },
+"0x00000001406F84B0": {
+"name": "sub_00000001406F84B0",
+"proto": "void const*(Any_1406F84B0 const*)",
+"source": "definition in 0x00000001406F84B0",
+"text": "const void* sub_00000001406F84B0(const Any_1406F84B0* pAny);"
+},
 "0x00000001406F8590": {
 "name": "sub_00000001406F8590",
 "proto": "void const*(Any_1406F8590 const*)",
@@ -138590,6 +138596,12 @@
 "source": "definition in 0x000000014092A230",
 "text": "bool sub_000000014092A230(const Slots_14092A230* pThis);"
 },
+"0x000000014092A390": {
+"name": "Inner_14092A8B0",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x000000014092A410": {
 "name": "Object_14092A410::sub_000000014092A410",
 "proto": "bool() const",
@@ -138601,6 +138613,12 @@
 "proto": "Object_14092A620*(Object_14092A620*)",
 "source": "definition in 0x000000014092A620",
 "text": "Object_14092A620* sub_000000014092A620(Object_14092A620* self);"
+},
+"0x000000014092A8B0": {
+"name": "Outer_14092A8B0::Outer_14092A8B0",
+"proto": "()",
+"source": "definition in 0x000000014092A8B0",
+"text": "Outer_14092A8B0::Outer_14092A8B0();"
 },
 "0x000000014092A970": {
 "name": "sub_000000014092A970",
@@ -203451,10 +203469,10 @@
 "text": "int sub_000000014136E5A0(char* pThis);"
 },
 "0x000000014136E610": {
-"name": "~Object_14136E5B0",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "Object_14136E610::~Object_14136E610",
+"proto": "()",
+"source": "definition in 0x000000014136E610",
+"text": "Object_14136E610::~Object_14136E610();"
 },
 "0x000000014136E840": {
 "name": "sub_000000014136E840",
@@ -205563,10 +205581,10 @@
 "text": "Object_1413A3060::Object_1413A3060();"
 },
 "0x00000001413A3140": {
-"name": "sub_00000001413A3140",
-"proto": "void(char*,void*,void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001413A3140(char* pThis, void* p2, void* p3, void* p4);"
+"name": "Object_1413A3140::~Object_1413A3140",
+"proto": "()",
+"source": "definition in 0x00000001413A3140",
+"text": "Object_1413A3140::~Object_1413A3140();"
 },
 "0x00000001413A3200": {
 "name": "sub_00000001413A3200",
