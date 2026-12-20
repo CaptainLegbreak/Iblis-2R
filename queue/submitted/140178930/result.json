@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140178930",
+ "target": "sub_0000000140178930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindEntry_140178930"
+ ],
+ "functions_verified": [
+  "0x0000000140178930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c311d3f2da66c2481c64f745e33d170f14ae8cb1bfc4f6bffe7ed602a2778f19",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:57:32",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
