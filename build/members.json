@@ -120450,7 +120450,7 @@
 0,
 8,
 "RefObject_00000001415BA440* pObject;",
-"0x0000000140EEA890"
+"0x0000000140EDCBF0"
 ]
 },
 "Ref_140F05F80": {
@@ -125891,6 +125891,14 @@
 "0x000000014061D0E0"
 ]
 },
+"SharedRef_0000000140F9BF90": {
+"pShared": [
+0,
+8,
+"Shared_0000000140F9BF90* pShared;",
+"0x0000000140F9BF90"
+]
+},
 "SharedRef_0000000140FA8220": {
 "pShared": [
 0,
@@ -126011,6 +126019,14 @@
 4,
 "long volatile nRefs;",
 "0x0000000140F0E210"
+]
+},
+"Shared_0000000140F9BF90": {
+"nRefs": [
+8,
+4,
+"long volatile nRefs;",
+"0x0000000140F9BF90"
 ]
 },
 "Shared_0000000140FA8220": {
@@ -134063,6 +134079,20 @@
 8,
 "RefCounted_140EDBC20* pHeld;",
 "0x0000000140EDBC20"
+]
+},
+"State_140EDCBF0": {
+"aTarget": [
+200,
+8,
+"char aTarget[8];",
+"0x0000000140EDCBF0"
+],
+"nReady": [
+208,
+4,
+"long volatile nReady;",
+"0x0000000140EDCBF0"
 ]
 },
 "State_140F48300": {
@@ -154885,6 +154915,20 @@
 "0x0000000140F6BF30"
 ]
 },
+"Value_140F9BF90": {
+"q08": [
+8,
+8,
+"unsigned long long q08;",
+"0x0000000140F9BF90"
+],
+"tShared": [
+0,
+8,
+"SharedRef_0000000140F9BF90 tShared;",
+"0x0000000140F9BF90"
+]
+},
 "Value_140FA8220": {
 "q08": [
 8,
@@ -159726,13 +159770,13 @@
 8,
 8,
 "void* pTarget;",
-"0x0000000140EEA890"
+"0x0000000140EDCBF0"
 ],
 "pVtbl": [
 0,
 8,
 "const void* pVtbl;",
-"0x0000000140EEA890"
+"0x0000000140EDCBF0"
 ]
 },
 "Voice_140DD6830": {

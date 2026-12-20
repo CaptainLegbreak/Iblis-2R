@@ -8923,6 +8923,7 @@ struct SharedPtr_14141A7C0;
 struct SharedRef_0000000140532C30;
 struct SharedRef_0000000140614050;
 struct SharedRef_0000000140F70C60;
+struct SharedRef_0000000140F9BF90;
 struct SharedRef_0000000140FA8220;
 struct SharedRef_0000000140FAF980;
 struct SharedRef_1414E9240;
@@ -8936,6 +8937,7 @@ struct Shared_00000001409296E0;
 struct Shared_00000001409D5030;
 struct Shared_0000000140F07420;
 struct Shared_0000000140F0E210;
+struct Shared_0000000140F9BF90;
 struct Shared_0000000140FA8220;
 struct Shared_0000000140FAF980;
 struct Shared_000000014107B1A0;
@@ -9506,6 +9508,7 @@ struct State_140E03E70;
 struct State_140E06EB0;
 struct State_140EDAA70;
 struct State_140EDBC20;
+struct State_140EDCBF0;
 struct State_140F48300;
 struct State_14135EF10;
 struct StaticArray_15B1280;
@@ -11068,6 +11071,7 @@ struct Value_140CF2D80;
 struct Value_140D57B70;
 struct Value_140F48300;
 struct Value_140F6BF30;
+struct Value_140F9BF90;
 struct Value_140FA8220;
 struct Value_140FAF980;
 struct Value_140FCB4B0;
@@ -71582,7 +71586,7 @@ struct Ref_140B38480
 
 struct Ref_140EEA890
 {
-    RefObject_00000001415BA440* pObject;             // +0x00  0x0000000140EEA890
+    RefObject_00000001415BA440* pObject;             // +0x00  0x0000000140EDCBF0
 };
 
 struct Ref_140F05F80
@@ -73787,6 +73791,11 @@ struct SharedRef_0000000140532C30
     Shared_140144890* pObject;                       // +0x00  0x0000000140532C30
 };
 
+struct SharedRef_0000000140F9BF90
+{
+    Shared_0000000140F9BF90* pShared;                // +0x00  0x0000000140F9BF90
+};
+
 struct SharedRef_0000000140FA8220
 {
     Shared_0000000140FA8220* pShared;                // +0x00  0x0000000140FA8220
@@ -73862,6 +73871,12 @@ struct Shared_0000000140F0E210
 {
     char _unk0x00[0x8];
     long volatile nRefs;                             // +0x08  0x0000000140F0E210
+};
+
+struct Shared_0000000140F9BF90
+{
+    char _unk0x00[0x8];
+    long volatile nRefs;                             // +0x08  0x0000000140F9BF90
 };
 
 struct Shared_0000000140FA8220
@@ -77226,6 +77241,13 @@ struct State_140EDBC20
     int nCountB8;                                    // +0xB8  0x0000000140EDBC20
     char _unk0xBC[0x4];
     RefCounted_140EDBC20* pHeld;                     // +0xC0  0x0000000140EDBC20
+};
+
+struct State_140EDCBF0
+{
+    char _unk0x00[0xC8];
+    char aTarget[8];                                 // +0xC8  0x0000000140EDCBF0
+    long volatile nReady;                            // +0xD0  0x0000000140EDCBF0
 };
 
 struct Value_140F48300
@@ -86295,6 +86317,12 @@ struct Value_140F6BF30
     Vector3_140F6BF30 vValue;                        // +0x80  0x0000000140F6BF30
 };
 
+struct Value_140F9BF90
+{
+    SharedRef_0000000140F9BF90 tShared;              // +0x00  0x0000000140F9BF90
+    unsigned long long q08;                          // +0x08  0x0000000140F9BF90
+};
+
 struct Value_140FA8220
 {
     SharedRef_0000000140FA8220 tShared;              // +0x00  0x0000000140FA8220
@@ -87426,8 +87454,8 @@ struct Visitor_140628350
 
 struct Visitor_140EEA890
 {
-    const void* pVtbl;                               // +0x00  0x0000000140EEA890
-    void* pTarget;                                   // +0x08  0x0000000140EEA890
+    const void* pVtbl;                               // +0x00  0x0000000140EDCBF0
+    void* pTarget;                                   // +0x08  0x0000000140EDCBF0
 };
 
 struct Voice_140DD6830
