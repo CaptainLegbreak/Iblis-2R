@@ -1,0 +1,6 @@
+
+## 2r-mkh0 (esk), 2026-12-20 01:24:19
+
+Full primary Unknown_00681000.cpp175..216 PlaceRoadVertices plus DrlgVer.cpp41 AllocVertex zero/direction0 body; exact567 Act1 DirtPaths parent proves Level*,road index. Only directknown heap initializer and virtualglobalallocator; real standard vcruntime_new.h placement, Vertex24 naturalpadding/fullvalueinitialization, Outdoor actualsixroads+24embeddedVertices source layout, both complete suppliedsourceoffset arrays grouped32B actualadjacentdata. No unknown/protected/networkbodywork.
+FIRST faithful literal554/native533: standardrealvalueinitialization24B is instruction-exact, bothRNGdraw chains matchactualsource, but signedINT18+road index-beforewiden induces extra LEAs/short-livedbase and wholeNVroles differ; Y-offsetmultiplydelayed untilafterXpublication vs nativeearlyYcomputation.
+SECOND semantic per-road anchor into SAME actual24-element backingarray (endpoints[18/12/6/0]) is516/native533, broadpointerbase/colors differ (C2choosesroad+10base vsnativepureOutdoor+24road) plusRNG/offsetphase. Validactualsameindices/accesses/lifetimes, no inventedstructmembers/padding oralias. No further base/index/RAgrammar; archivebothmodels and restorefirstliteralprimarycandidate forclarity. Best516 retainednormallybytool, no EQUAL/data-parityclaim (mainlength fails beforedata). All2usedinputs/sourceoperations retained.

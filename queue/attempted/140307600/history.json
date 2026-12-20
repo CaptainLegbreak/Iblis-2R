@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-20 01:22:02",
+  "released": "2026-12-20 01:24:19",
+  "reason": "Fullprimary RoadVertices2bodies554/516 vs533; realVertex24 standardplacement zeroing exact, remaining index/base/RA+Yoffsetphase broad. Genuineper-roadanchornegative, restoredliteral; no padding/quals/ABIsteers.",
+  "compiles": 2,
+  "distance": 1017,
+  "last_problem": "sub_0000000140307600: ours is 516 bytes, the original is 533",
+  "best": true
+ }
+]
