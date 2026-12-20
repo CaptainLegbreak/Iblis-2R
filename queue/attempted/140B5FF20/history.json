@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:52:25",
+  "released": "2026-12-20 12:58:17",
+  "reason": "register choice only: found index r11 / last key rdi in original vs edi / r11 ours (see notes)",
+  "compiles": 8,
+  "distance": 1003,
+  "last_problem": "Map_140B34440::Erase: ours is 297 bytes, the original is 292",
+  "best": true
+ }
+]
