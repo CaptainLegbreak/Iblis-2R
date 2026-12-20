@@ -1,0 +1,6 @@
+
+## 2r-mkh0 (esk), 2026-12-19 20:57:32
+
+Complete positive source: primarySUnitDmg.cpp753 ApplyColdState plus complete398940 currentcaller establishes modernthreeactualslots(attacker,defender,length). Ordinary external stat/state/event/record/rate APIs remain opaque; no unknown/protected/network bodies. Full list-state search copied real254A60 body. Fullactual EnableState set path and GetTables guards kept. Modernfloat expiry, versioned84B Difficulty clamp, signedcoldbyte1BA, RemoveShatter callback393D10 address-only, and current0source-line RateUpdate args preserved.
+
+Three substantive bodies: plain EnableState outlined ->890normalized; forceinline complete EnableState1295normalized but GetTables remained LOCALCALL twice (actualObjrelocs/instructions confirmed). Fullforceinline GetTables restoresallSEVEN actualretailassertsites1376normalized/native1373. Faithful currentbody is1376, NOT tool's closer/lower raw890. Alloperationregions/difficultyclamp have same structure but broad GPR/Home roles (lengthR15/nativeR12, attackerR12/nativeR13, zeroR13/nativeRSI) and loopalignment; NOT a3byte near. Do not repeat nullable/statebits/RAgrammar. No fakepadding/qualifiers/barriers/preservation claims. APIs preserved completeactualslotcounts, outputmutable fields reloadednormally.

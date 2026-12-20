@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 20:54:45",
+  "released": "2026-12-19 20:57:32",
+  "reason": "Complete Cold source three bodies; full EnableState/GetTables forcedinline restores7asserts1376/native1373 but broad GPR/Home/loopalignment roles. Faithful1376 retained; no ABI/guard omissions or helper parity claims.",
+  "compiles": 3,
+  "distance": 1043,
+  "last_problem": "SUNITDMG_ApplyColdState: ours is 1425 bytes, the original is 1373",
+  "best": true
+ }
+]
