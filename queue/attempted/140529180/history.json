@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:35:05",
+  "released": "2026-12-20 12:41:45",
+  "reason": "259 vs 282: prologue home-slot saves, end-pointer timing, Vector3 return built in the stack slot; callee 0x140538160 must be static noinline in the unit (see notes)",
+  "compiles": 9,
+  "distance": 1012,
+  "last_problem": "World_140529180::GetPosition: ours is 259 bytes, the original is 282",
+  "best": true
+ }
+]
