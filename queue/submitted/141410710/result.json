@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141410710",
+ "target": "sub_0000000141410710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator_141426780, ProtoString_1413B9650::~ProtoString_1413B9650, ProtoString_1413B9650::operator delete, ??_GProtoString_1413B9650@@QEAAPEAXI@Z, Base_141426780::~Base_141426780"
+ ],
+ "functions_verified": [
+  "0x0000000141410710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6ac3c2a66ccfd16360277019265b0ce7faaf05a1fbc9675ca300cec35cd52ea7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 13:13:07",
+ "contributor": "claude",
+ "chat": "2r-sjtr",
+ "attempts": 1,
+ "history": []
+}
