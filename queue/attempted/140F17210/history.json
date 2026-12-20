@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:46:00",
+  "released": "2026-12-20 00:52:26",
+  "reason": "Scalar SSE atan2 estimate (y, x passed as 16-byte vector wrappers, result returned through the hidden pointer): ratio y/x, |r|<=1 picks r or rcp(-r), odd polynomial 0.0872929*t^4 - 0.3018948*t^2 + 1 times t, +-pi/2 offset when |r|>1, and the pi / pi/2 quadrant term for x<=0 and x==0. All-ones mask is the 16-byte constant at 0x1418261A0. best.cpp emits the same instruction sequence as the original (same ops, same order of the math) but with a different SSE register assignment (318 vs 327 bytes: the original keeps the x copy in xmm9, zero in xmm11 copied from xmm0, and loads pi/2 first). Statement order and constant order variants did not move it.",
+  "compiles": 7,
+  "distance": 1008,
+  "last_problem": "sub_0000000140F17210: ours is 318 bytes, the original is 327",
+  "best": true
+ }
+]
