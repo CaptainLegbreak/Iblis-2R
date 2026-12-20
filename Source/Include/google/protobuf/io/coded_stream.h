@@ -540,7 +540,7 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
 
   // Called when the buffer runs out to request more data.  Implies an
   // Advance(BufferSize()).
-  bool Refresh();
+  bool Refresh();   // 0x0000000140A6B400
 
   // When parsing varints, we optimize for the common case of small values, and
   // then optimize for the case when the varint fits within the current buffer
