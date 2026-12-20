@@ -11010,10 +11010,12 @@ struct Vec4_14100CFD0;
 struct Vec4_14102A3E0;
 struct Vec4_1410449D0;
 struct Vec_140269BB0;
+struct Vector2_140854F20;
 struct Vector3;
 struct Vector3_1400D4D60;
 struct Vector3_1405A2390;
 struct Vector3_1405A2420;
+struct Vector3_140854F20;
 struct Vector3_1409BADD0;
 struct Vector3_140E13B60;
 struct Vector3_140EDB450;
@@ -85182,6 +85184,12 @@ struct Vec_140269BB0
     Elem_140269BB0* pData;                           // +0x00  0x0000000140269BB0
 };
 
+struct Vector2_140854F20
+{
+    float x;                                         // +0x00  0x0000000140854F20
+    float y;                                         // +0x04  0x0000000140854F20
+};
+
 struct Vector3
 {
     float fX;                                        // +0x00  0x0000000140943F50
@@ -85194,6 +85202,13 @@ struct Vector3_1400D4D60
     float fX;                                        // +0x00  0x00000001400D4D60
     float fY;                                        // +0x04  0x00000001400D4D60
     float fZ;                                        // +0x08  0x00000001400D4D60
+};
+
+struct Vector3_140854F20
+{
+    float x;                                         // +0x00  0x0000000140854F20
+    float y;                                         // +0x04  0x0000000140854F20
+    float z;                                         // +0x08  0x0000000140854F20
 };
 
 struct Vector3_140EDB450

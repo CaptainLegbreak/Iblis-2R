@@ -133514,6 +133514,12 @@
 "source": "definition in 0x0000000140854C70",
 "text": "Object* sub_0000000140854C70(Object* pObject, unsigned int nFlags);"
 },
+"0x0000000140854F20": {
+"name": "sub_0000000140854F20",
+"proto": "Vector2_140854F20(Vector3_140854F20 const*)",
+"source": "definition in 0x0000000140854F20",
+"text": "Vector2_140854F20 sub_0000000140854F20(const Vector3_140854F20* pDirection);"
+},
 "0x0000000140855000": {
 "name": "sub_0000000140855000",
 "proto": "Owner_140855000*(Owner_140855000*,void*)",
@@ -142027,6 +142033,12 @@
 "proto": "int(char*,Context_140A04100*,unsigned int,unsigned int)",
 "source": "declarations in 1 unit(s)",
 "text": "int sub_0000000140A06BB0(char* pRequest, Context_140A04100* pContext, unsigned int nIndex, unsigned int nFlags);"
+},
+"0x0000000140A089D0": {
+"name": "ft_var_get_item_delta",
+"proto": "int(TT_Face,GX_ItemVarStore,unsigned int,unsigned int)",
+"source": "definition in 0x0000000140A089D0",
+"text": "FT_Int ft_var_get_item_delta(TT_Face face, GX_ItemVarStore itemStore, FT_UInt outerIndex, FT_UInt innerIndex);"
 },
 "0x0000000140A08C70": {
 "name": "sub_0000000140FE36A0",
