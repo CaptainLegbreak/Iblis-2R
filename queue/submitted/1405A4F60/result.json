@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405A4F60",
+ "target": "sub_00000001405A4F60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1405A4F60::TypeInfo_1405A4F60, TypeInfo_1405A4F60::TypeInfo_1405A4F60, TypeInfo_1405A4F60::operator==, GetTypeInfo_1405A4F60, Any_1405A4F60::Type, Any_1405A4F60::Data, FindBase_1405A4F60"
+ ],
+ "functions_verified": [
+  "0x00000001405A4F60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ac7f159288a9b39293ba9dbd5a902d1dc8861700678b162ebab311d2d0cbb68c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:13:11",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:43:35",
+   "released": "2026-12-19 22:46:31",
+   "reason": "216 of 219 bytes; same register and copy gap as 0x14063A670; notes in NOTES.md",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_00000001405A4F60: ours is 216 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
