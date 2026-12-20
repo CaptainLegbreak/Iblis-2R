@@ -2573,6 +2573,7 @@ struct Defaults_140A9DB20;
 struct Defaults_140A9F6F0;
 struct DeflateState_140BD9BA0;
 struct DeflateState_140BDA050;
+struct DeflateState_140BDAA50;
 struct DeflateState_140BDEB30;
 struct DelayWidget;
 struct Delegate_00000001410EE480;
@@ -9774,6 +9775,7 @@ struct Stream_140B7EAC0;
 struct Stream_140B7EBE0;
 struct Stream_140B90F80;
 struct Stream_140BDA050;
+struct Stream_140BDAA50;
 struct Stream_140BEF360;
 struct Stream_140E33650;
 struct Stream_140FDA3E0;
@@ -12952,6 +12954,7 @@ typedef void* (*AllocFn_1408B6F00)(Allocator_1408B6F00* pThis, unsigned long lon
 typedef void* (*AllocFn_1408D7470)(Allocator_1408D7470* pThis, unsigned long long nSize, unsigned long long nAlign);
 typedef void* (*AllocFn_1409D8E00)(Allocator_1409D8E00* pAllocator, unsigned long long nSize);
 typedef void* (*AllocFn_1409DAF40)(Memory_1409DAF40* pMemory, long nSize);
+typedef void* (*AllocFunc_140BDAA50)(void* pOpaque, unsigned int nItems, unsigned int nSize);
 typedef int BOOL;
 typedef void (*Callback1414EA370)(void* pContext, void* pArg, WeakRef1414EA370* pTarget);
 typedef void (*Callback_0000000140B50BA0)(void* pContext, void* pOwner, void* pUser);
@@ -12999,6 +13002,7 @@ typedef void (*Fn141122740)(void* pContext, void* pArg1, void* pArg2, void* pMem
 typedef void (*Fn141122960)(void* pContext, void* pArg1, void* pArg2, void* pMember38, void* pMember10);
 typedef void (*FreeFn_1409D7150)(IAllocator_1409D7150* pAllocator, void* pMemory);
 typedef void (*FreeFn_140A044A0)(Memory_140A044A0* pMemory, void* pBlock);
+typedef void (*FreeFunc_140BDAA50)(void* pOpaque, void* pAddress);
 typedef void (*Free_14082DFB0)(void* pMemory, unsigned long long nSize);
 typedef const char* (*GetNameFn_1409F43B0)(unsigned short nId);
 typedef int (*GotoTableFn_1409ECED0)(Face_1409ECED0* pFace, unsigned long nTag, Stream_1409ECED0* pStream, unsigned long* pLength);
@@ -31371,6 +31375,19 @@ struct DeflateState_140BDA050
     char _unk0x18[0x8];
     unsigned char* pPendingOut;                      // +0x20  0x0000000140BDA050
     unsigned int nPending;                           // +0x28  0x0000000140BDA050
+};
+
+struct DeflateState_140BDAA50
+{
+    Stream_140BDAA50* pStream;                       // +0x00  0x0000000140BDAA50
+    int nStatus;                                     // +0x08  0x0000000140BDAA50
+    char _unk0x0C[0x4];
+    unsigned char* pPendingBuf;                      // +0x10  0x0000000140BDAA50
+    char _unk0x18[0x38];
+    unsigned char* pWindow;                          // +0x50  0x0000000140BDAA50
+    char _unk0x58[0x8];
+    unsigned short* pPrev;                           // +0x60  0x0000000140BDAA50
+    unsigned short* pHead;                           // +0x68  0x0000000140BDAA50
 };
 
 struct DeflateState_140BDEB30
@@ -78303,6 +78320,15 @@ struct Stream_140BDA050
     unsigned int nTotalOut;                          // +0x1C  0x0000000140BDA050
     char _unk0x20[0x8];
     DeflateState_140BDA050* pState;                  // +0x28  0x0000000140BDA050
+};
+
+struct Stream_140BDAA50
+{
+    char _unk0x00[0x28];
+    DeflateState_140BDAA50* pState;                  // +0x28  0x0000000140BDAA50
+    AllocFunc_140BDAA50 pfnAlloc;                    // +0x30  0x0000000140BDAA50
+    FreeFunc_140BDAA50 pfnFree;                      // +0x38  0x0000000140BDAA50
+    void* pOpaque;                                   // +0x40  0x0000000140BDAA50
 };
 
 struct Stream_140BEF360

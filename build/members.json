@@ -36259,6 +36259,44 @@
 "0x0000000140BDA050"
 ]
 },
+"DeflateState_140BDAA50": {
+"nStatus": [
+8,
+4,
+"int nStatus;",
+"0x0000000140BDAA50"
+],
+"pHead": [
+104,
+8,
+"unsigned short* pHead;",
+"0x0000000140BDAA50"
+],
+"pPendingBuf": [
+16,
+8,
+"unsigned char* pPendingBuf;",
+"0x0000000140BDAA50"
+],
+"pPrev": [
+96,
+8,
+"unsigned short* pPrev;",
+"0x0000000140BDAA50"
+],
+"pStream": [
+0,
+8,
+"Stream_140BDAA50* pStream;",
+"0x0000000140BDAA50"
+],
+"pWindow": [
+80,
+8,
+"unsigned char* pWindow;",
+"0x0000000140BDAA50"
+]
+},
 "DeflateState_140BDEB30": {
 "nBitBuf": [
 5904,
@@ -137607,6 +137645,32 @@
 8,
 "DeflateState_140BDA050* pState;",
 "0x0000000140BDA050"
+]
+},
+"Stream_140BDAA50": {
+"pOpaque": [
+64,
+8,
+"void* pOpaque;",
+"0x0000000140BDAA50"
+],
+"pState": [
+40,
+8,
+"DeflateState_140BDAA50* pState;",
+"0x0000000140BDAA50"
+],
+"pfnAlloc": [
+48,
+8,
+"AllocFunc_140BDAA50 pfnAlloc;",
+"0x0000000140BDAA50"
+],
+"pfnFree": [
+56,
+8,
+"FreeFunc_140BDAA50 pfnFree;",
+"0x0000000140BDAA50"
 ]
 },
 "Stream_140BEF360": {
