@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F86130",
+ "target": "Object_140F86130::Update",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ScaleRow_140F86130"
+ ],
+ "functions_verified": [
+  "0x0000000140F86130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a5415b90dceab340119c132e5398464df55bf0456eca255eeb73c046bccccaf3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:08:02",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
