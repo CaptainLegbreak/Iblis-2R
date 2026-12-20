@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140378B50",
+ "target": "SUNIT_GetPortalOwner",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindRoom, StreamRoom"
+ ],
+ "functions_verified": [
+  "0x0000000140378B50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x158",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x17e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ae09b06bee3fb2ad3c2cb033b20f76daa0bf97e9e406bb24276306f88c788574",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:57:13",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
