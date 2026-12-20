@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-20 02:39:29",
+  "released": "2026-12-20 02:49:45",
+  "reason": "loop induction variables (delta form); body matches in best.cpp",
+  "compiles": 16,
+  "distance": 1001,
+  "last_problem": "sub_000000014060EE10: ours is 169 bytes, the original is 187",
+  "best": true
+ }
+]
