@@ -101,6 +101,21 @@ inline void CodedInputStream::PopLimit(Limit limit) {
   legitimate_message_end_ = false;
 }
 
+// io/coded_stream.cc; inlined into every ByteSize.
+inline int CodedOutputStream::VarintSize32Fallback(uint32 value) {
+  if (value < (1 << 7)) {
+    return 1;
+  } else if (value < (1 << 14)) {
+    return 2;
+  } else if (value < (1 << 21)) {
+    return 3;
+  } else if (value < (1 << 28)) {
+    return 4;
+  } else {
+    return 5;
+  }
+}
+
 }  // namespace io
 }  // namespace protobuf
 }  // namespace google

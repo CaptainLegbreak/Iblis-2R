@@ -31,6 +31,9 @@ class LIBPROTOBUF_EXPORT WireFormat {
 
   static bool SkipField(io::CodedInputStream* input, uint32 tag, UnknownFieldSet* unknown_fields);   // 0x0000000140A6C870
 
+  // Out of line at 0x140A6CFB0; wire_format_ltcg.h has the body.
+  static inline int ComputeUnknownFieldsSize(const UnknownFieldSet& unknown_fields);
+
  private:
   GOOGLE_DISALLOW_EVIL_CONSTRUCTORS(WireFormat);
 };
