@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014119EAF0",
+ "target": "Message_14119EAF0::sub_000000014119EAF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_14119EAF0::Get"
+ ],
+ "functions_verified": [
+  "0x000000014119EAF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x8 -> +0x10, r14 home +0x10 -> +0x18; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "e4864cd45980ce5463de09ea0be8ed84674652924d12b5a1be31ba43f20c9c75",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:44:03",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:39:28",
+   "released": "2026-12-17 00:46:51",
+   "reason": "159B6 solely all six nonvolatile home-slot offsets+8; operational bytes exact; constmember/Get/flagword fixes, CachedSize/virtual/name probes flat",
+   "compiles": 4,
+   "distance": 6,
+   "last_problem": "Message_14119EAF0::sub_000000014119EAF0: 6 byte(s) differ, first at +0x4: ours 18 57 48 83 ec 20 8b 51 / original 20 57 48 83 ec 20 8b 51",
+   "best": true
+  }
+ ]
+}
