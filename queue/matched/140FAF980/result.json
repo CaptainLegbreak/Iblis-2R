@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140FAF980",
  "target": "sub_0000000140FAF980",
  "problems": [],
@@ -32,5 +32,7 @@
    "last_problem": "sub_0000000140FAF980: 4 byte(s) differ, first at +0x4: ours 08 48 89 74 24 10 57 48 / original 10 48 89 74 24 18 57 48",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:43:15"
 }

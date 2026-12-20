@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001412204D0",
  "target": "Message_1412204D0::ByteSize",
  "problems": [
@@ -34,5 +34,7 @@
    "last_problem": "Message_1412204D0::ByteSize: 6 byte(s) differ, first at +0x4: ours 18 57 48 83 ec 20 8b 59 / original 20 57 48 83 ec 20 8b 59",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:43:15"
 }
