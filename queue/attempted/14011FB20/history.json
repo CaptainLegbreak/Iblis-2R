@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:59:49",
+  "released": "2026-12-19 19:10:47",
+  "reason": "Full ordinary source baseline883 normalized/native896; split record/null-path fallback worsened900. Two bounded source probes; full checks and actual inputs retained. See NOTES.",
+  "compiles": 2,
+  "distance": 1008,
+  "last_problem": "sub_000000014011FB20: ours is 913 bytes, the original is 896",
+  "best": true
+ }
+]
