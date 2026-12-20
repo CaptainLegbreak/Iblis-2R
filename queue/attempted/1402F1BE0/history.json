@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-20 00:07:45",
+  "released": "2026-12-20 00:10:36",
+  "reason": "FullprimaryBarracks1135 localcalls; actualcompleteCompare/Insert/AddOrth forceinline yields1261/native1213 broadsourcephase.2validbodies+1compileerror; fullsource8Placemententries andknown3callbacktable retained. No steering.",
+  "compiles": 3,
+  "distance": 1048,
+  "last_problem": "sub_00000001402F1BE0: ours is 1261 bytes, the original is 1213",
+  "best": true
+ }
+]
