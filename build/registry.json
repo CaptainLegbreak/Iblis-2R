@@ -35343,7 +35343,7 @@
 "0x0000000141E14C40": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 161 unit(s)",
+"source": "declarations in 162 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_0000000141E14C40[4];"
 },
 "0x0000000141E14C70": {
@@ -89195,7 +89195,7 @@
 "0x00000001401316E0": {
 "name": "sub_00000001401316E0",
 "proto": "void*(D2MissileStrc*,int)",
-"source": "declarations in 18 unit(s)",
+"source": "declarations in 19 unit(s)",
 "text": "void*sub_00000001401316E0(D2MissileStrc*,int);"
 },
 "0x0000000140132740": {
@@ -91646,6 +91646,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "int sub_00000001401BC110(Owner_1401D1C10* pOwner);"
 },
+"0x00000001401BC2C0": {
+"name": "SKILLS_ScatterRequestsAroundTarget",
+"proto": "int(D2UnitStrc*,int,int,int,int,int,int)",
+"source": "declarations in 1 unit(s)",
+"text": "int SKILLS_ScatterRequestsAroundTarget(D2UnitStrc*,int,int,int,int,int,int);"
+},
 "0x00000001401BC4F0": {
 "name": "sub_00000001401BC4F0",
 "proto": "void(D2UnitStrc*,int,D2StatListStrc*)",
@@ -93107,8 +93113,14 @@
 "0x0000000140200F70": {
 "name": "sub_0000000140200F70",
 "proto": "int(D2UnitStrc*,int,int)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "int sub_0000000140200F70(D2UnitStrc*,int,int);"
+},
+"0x0000000140201110": {
+"name": "SKILLDESC_CltDoMissileRows",
+"proto": "int(D2UnitStrc*,int,int)",
+"source": "definition in 0x0000000140201110",
+"text": "int SKILLDESC_CltDoMissileRows(D2UnitStrc*u,int id,int level);"
 },
 "0x0000000140201200": {
 "name": "sub_0000000140201200",
