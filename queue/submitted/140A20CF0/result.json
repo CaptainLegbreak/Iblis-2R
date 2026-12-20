@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A20CF0",
+ "target": "sub_0000000140A20CF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::_Load_barrier, PEAUStreamPage::?$_Atomic_storage::load, PEAUStreamPage::?$_Atomic_storage::load, PEAUStreamPage::?$_Atomic_storage::compare_exchange_strong, PEAUStreamPage::?$atomic::compare_exchange_weak, ??B?$atomic@PEAUStreamPage@@@std@@QEBAPEAUStreamPage@@XZ, PushFree, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_address_as, addressof"
+ ],
+ "functions_verified": [
+  "0x0000000140A20CF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "61d3c24792c23ee25982f5cab7cbfe36e7a9830002f13a3e25870be16e0e11fc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:24:58",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 17,
+ "history": []
+}
