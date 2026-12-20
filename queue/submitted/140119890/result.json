@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140119890",
+ "target": "sub_0000000140119890",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ResetLight, Default, UnitType, FramesLeft, Remaining, SetElapsed"
+ ],
+ "functions_verified": [
+  "0x0000000140119890"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4e79ba3a966a54c2af1b82a0acb8490ce86da14d7e89fcbcdc3e9e9ff82bb765",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 18:26:54",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
