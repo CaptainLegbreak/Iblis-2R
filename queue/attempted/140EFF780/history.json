@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:08:35",
+  "released": "2026-12-20 01:11:57",
+  "reason": "Quaternion from rotation matrix (largest-diagonal method, rsqrt with one Newton step, returned by value). Same size and instructions; two register-choice spots: the trace add copies m00+m11 into xmm6 in retail (ours copies m22), and the xmm6 restore is scheduled one slot earlier in the shared tail. Sibling of 140EFF780/140F0C0A0 (3x3 and 3x4 matrices).",
+  "compiles": 13,
+  "distance": 17,
+  "last_problem": "sub_0000000140EFF780: 17 byte(s) differ, first at +0x22: ours f5 f3 0f 58 f1 0f 2f f0 / original f1 f3 0f 58 f5 0f 2f f0",
+  "best": true
+ }
+]
