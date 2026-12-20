@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 22:28:57",
+  "released": "2026-12-19 22:32:00",
+  "reason": "CompleteprimaryVertexLine fixed1/0/2, all6originalsourceformalpositions retained. Onefaithful771/native809; nativeunusedQWORDR9home anderror/stepframe30vs40 differ, absolute/stepmathalreadymatches. No inventedvolatile/deadaddressuse orargomission. Fullsource/ABIproof retained, rotate.",
+  "compiles": 1,
+  "distance": 1038,
+  "last_problem": "DRLGGRID_AlterFlagsAlongVertexLine: ours is 771 bytes, the original is 809",
+  "best": true
+ }
+]
