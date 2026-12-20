@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 02:48:19",
+  "released": "2026-12-20 02:56:59",
+  "reason": "global reload after the width store (LTCG alias knowledge); 7 bytes",
+  "compiles": 5,
+  "distance": 1007,
+  "last_problem": "Panel_140682880::ResetLayout: ours is 241 bytes, the original is 234",
+  "best": true
+ }
+]
