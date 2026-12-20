@@ -4609,6 +4609,7 @@ struct Listener_1406C5B80;
 struct Listener_1407FBD00;
 struct Listener_1408017A0;
 struct Listener_14081DCB0;
+struct Listener_140828A30;
 struct Listener_1408342B0;
 struct Listener_140907D60;
 struct Listener_140C95A90;
@@ -9990,6 +9991,7 @@ struct Storage_140711A40;
 struct Storage_140711B10;
 struct Storage_140711BE0;
 struct Storage_1407CF900;
+struct Storage_140828A30;
 struct Storage_1408342B0;
 struct Storage_14083B2B0;
 struct Storage_14083B390;
@@ -42683,6 +42685,12 @@ struct Listener_1408017A0
 {
     Callback_1408017A0 pfnCallback;                  // +0x00  0x00000001408017A0
     void* pContext;                                  // +0x08  0x00000001408017A0
+};
+
+struct Listener_140828A30
+{
+    char _unk0x00[0x8];
+    void* pContext;                                  // +0x08  0x0000000140828A30
 };
 
 struct Listener_1408342B0
@@ -80200,6 +80208,16 @@ struct Storage_1407CF900
     bool bEnabled;                                   // +0xD1  0x00000001407CF900
     char _unk0xD2[0x56];
     TactHolder_1407CF900* pTact;                     // +0x128  0x00000001407CF900
+};
+
+struct Storage_140828A30
+{
+    char _unk0x00[0x38];
+    Listener_140828A30* pConstructBegin;             // +0x38  0x0000000140828A30
+    Listener_140828A30* pConstructEnd;               // +0x40  0x0000000140828A30
+    char _unk0x48[0x20];
+    Listener_140828A30* pUpdateBegin;                // +0x68  0x0000000140828A30
+    Listener_140828A30* pUpdateEnd;                  // +0x70  0x0000000140828A30
 };
 
 struct Storage_1408342B0

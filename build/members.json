@@ -58335,6 +58335,14 @@
 "0x00000001408017A0"
 ]
 },
+"Listener_140828A30": {
+"pContext": [
+8,
+8,
+"void* pContext;",
+"0x0000000140828A30"
+]
+},
 "Listener_1408342B0": {
 "pContext": [
 8,
@@ -140831,6 +140839,32 @@
 8,
 "TactHolder_1407CF900* pTact;",
 "0x00000001407CF900"
+]
+},
+"Storage_140828A30": {
+"pConstructBegin": [
+56,
+8,
+"Listener_140828A30* pConstructBegin;",
+"0x0000000140828A30"
+],
+"pConstructEnd": [
+64,
+8,
+"Listener_140828A30* pConstructEnd;",
+"0x0000000140828A30"
+],
+"pUpdateBegin": [
+104,
+8,
+"Listener_140828A30* pUpdateBegin;",
+"0x0000000140828A30"
+],
+"pUpdateEnd": [
+112,
+8,
+"Listener_140828A30* pUpdateEnd;",
+"0x0000000140828A30"
 ]
 },
 "Storage_1408342B0": {
