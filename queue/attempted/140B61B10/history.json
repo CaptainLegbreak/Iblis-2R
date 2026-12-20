@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:48:40",
+  "released": "2026-12-20 01:54:27",
+  "reason": "logic right; the by-value ref param's two inlined dtor copies: original keeps both (no reload) merged only at the slot-1 call; ours either reloads the pointer (259 B) or merges them fully (224 B). Details in NOTES.md",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_0000000140B61B10: ours is 224 bytes, the original is 257",
+  "best": true
+ }
+]
