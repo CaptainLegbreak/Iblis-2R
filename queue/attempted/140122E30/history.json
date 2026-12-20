@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:01:41",
+  "released": "2026-12-19 18:03:47",
+  "reason": "Full actualRing source513/native538; positive signed32 step widened64 as observed; nullable Type boundary inert secondbody. Broad setter/getter/loop phase, no padding/flags/check changes.",
+  "compiles": 2,
+  "distance": 1025,
+  "last_problem": "sub_0000000140122E30: ours is 513 bytes, the original is 538",
+  "best": true
+ }
+]
