@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404CD030",
+ "target": "sub_00000001404CD030",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GenericValue_1404CD030::GenericValue_1404CD030"
+ ],
+ "functions_verified": [
+  "0x00000001404CD030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6b69f711d36c1250e2538c8769a5d3cd099131e2b8dd51a424fe08486e264fc3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:14:43",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
