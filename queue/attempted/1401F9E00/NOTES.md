@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-19 17:19:08
+
+Complete primary SkillsEMon.cpp79, actual current5slot CreateTarget, known opaque PARTICLE_ResetGfxMotion(C9BA0) and GFX_GetUnitCelOffsets(E2BD0) positively identified from full primary Particle24/Gfx3543+wholecaller. Actual motion vectorA body GfxUtil2159 inline; all guards/readfields retained. Four substantive bodies: baseline raw327/normalized320/native320 differs16 bytes solely OwnerGUID tempECX vsnativeEAX and related request setup order. Equivalent explicit owner local return and actual four-input CreateTarget wrapper both inert. Unsigned nullable owner representation yields322 and worse guard, discarded. Current round2 source320 preferred. Full3callback inputs retained includingunusedthird; no omittedinputs/fakeclobbers/qualifiers/flags.
