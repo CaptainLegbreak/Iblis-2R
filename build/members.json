@@ -150547,6 +150547,32 @@
 "0x000000014104E650"
 ]
 },
+"Transforms_1405AD6A0": {
+"nMask": [
+192,
+4,
+"unsigned int nMask;",
+"0x00000001405AD6A0"
+],
+"tFirst": [
+0,
+64,
+"Float4x4_1405AD6A0 tFirst;",
+"0x00000001405AD6A0"
+],
+"tSecond": [
+64,
+64,
+"Float4x4_1405AD6A0 tSecond;",
+"0x00000001405AD6A0"
+],
+"tThird": [
+128,
+64,
+"Float4x4_1405AD6A0 tThird;",
+"0x00000001405AD6A0"
+]
+},
 "Tree": {
 "pRoot": [
 0,

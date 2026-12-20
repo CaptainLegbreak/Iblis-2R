@@ -3588,6 +3588,7 @@ struct Flags_14043F760;
 struct Flags_1409333E0;
 struct Flags_14093F830;
 struct Float2_14091AF90;
+struct Float4x4_1405AD6A0;
 struct FloatArray_00000001410553E0;
 struct FloatArray_140F1C1B0;
 struct FloatCursor_0000000140FC5950;
@@ -10725,6 +10726,7 @@ struct Tracker_1409C6B90;
 struct Tracker_140A2E210;
 struct Transform_140528D70;
 struct Transform_14104E650;
+struct Transforms_1405AD6A0;
 struct Tree;
 struct TreeHead_140D26800;
 struct TreeId_141398D60;
@@ -37299,6 +37301,11 @@ struct Flags_140436F80
 struct Flags_1409333E0
 {
     char _unk0x00[0x2];                           // size only, from 0x00000001409333E0
+};
+
+struct Float4x4_1405AD6A0
+{
+    char _unk0x00[0x40];                           // size only, from 0x00000001405AD6A0
 };
 
 struct FloatArray_00000001410553E0
@@ -84521,6 +84528,14 @@ struct Transform_14104E650
     void* pFirst;                                    // +0x58  0x000000014104E650
     void* pSecond;                                   // +0x60  0x000000014104E650
     void* pThird;                                    // +0x68  0x000000014104E650
+};
+
+struct Transforms_1405AD6A0
+{
+    Float4x4_1405AD6A0 tFirst;                       // +0x00  0x00000001405AD6A0
+    Float4x4_1405AD6A0 tSecond;                      // +0x40  0x00000001405AD6A0
+    Float4x4_1405AD6A0 tThird;                       // +0x80  0x00000001405AD6A0
+    unsigned int nMask;                              // +0xC0  0x00000001405AD6A0
 };
 
 struct TreeHead_140D26800
