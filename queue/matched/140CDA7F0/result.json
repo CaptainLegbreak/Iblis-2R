@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140CDA7F0",
  "target": "sub_0000000140CDA7F0",
  "problems": [],
@@ -32,5 +32,7 @@
    "last_problem": "sub_0000000140CDA7F0: 2 byte(s) differ, first at +0x4: ours 18 57 48 81 ec 30 01 00 / original 08 57 48 81 ec 30 01 00",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:45:14"
 }

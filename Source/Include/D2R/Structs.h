@@ -4051,6 +4051,7 @@ struct IMessage1411F3930;
 struct IMessage1411FC240;
 struct IMessage1411FD5E0;
 struct IMessage1411FDFC0;
+struct IMessage141222990;
 struct IMessage14125A680;
 struct IMessage14125B2C0;
 struct IMessage14125B9F0;
@@ -4341,6 +4342,7 @@ struct Item_1413C34E0;
 struct Item_14140C540;
 struct Item_1414177A0;
 struct Item_14141CDC0;
+struct Item_141423720;
 struct Item_141427420;
 struct Item_141427D90;
 struct Item_1414FB8B0;
@@ -4821,6 +4823,7 @@ struct Message1411F3930;
 struct Message1411FC240;
 struct Message1411FD5E0;
 struct Message1411FDFC0;
+struct Message141222990;
 struct Message14125A680;
 struct Message14125B2C0;
 struct Message14125B9F0;
@@ -8639,6 +8642,7 @@ struct Repeated_141352000;
 struct Repeated_1413A3CD0;
 struct Repeated_1413D3950;
 struct Repeated_1414177A0;
+struct Repeated_141423720;
 struct Repeated_14142D660;
 struct Report_140BD36B0;
 struct Request;
@@ -43805,6 +43809,14 @@ struct Message1411FDFC0
     IMessage1411FDFC0* pSecond;                      // +0x20  0x00000001411FDFC0
 };
 
+struct Message141222990
+{
+    char _unk0x00[0x18];
+    IMessage141222990* pField;                       // +0x18  0x0000000141222990
+    IMessage141222990** ppElements;                  // +0x20  0x0000000141222990
+    int nElements;                                   // +0x28  0x0000000141222990
+};
+
 struct Message14125A680
 {
     char _unk0x00[0x18];
@@ -71981,6 +71993,13 @@ struct Repeated_1414177A0
     char _unk0x00[0x8];
     Item_1414177A0** ppItems;                        // +0x08  0x00000001414177A0
     int nSize;                                       // +0x10  0x00000001414177A0
+};
+
+struct Repeated_141423720
+{
+    char _unk0x00[0x8];
+    Item_141423720** ppItems;                        // +0x08  0x0000000141423720
+    int nSize;                                       // +0x10  0x0000000141423720
 };
 
 struct Repeated_14142D660
