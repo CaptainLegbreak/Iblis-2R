@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 23:37:39",
+  "released": "2026-12-19 23:42:08",
+  "reason": "NEWfullsourcegameplayflood4slots3bodies558->542/native528: cacheactualdestptrremoves16B; wideGridformal inert. ExtraXYwide shadowIV/NV vsnative32XY+local64indices, noRAgrammar. Allsourceconstanttablesretained; real3slotvarargsreportopaqueABIprovenliteral/currentEDX/R8.",
+  "compiles": 3,
+  "distance": 1014,
+  "last_problem": "sub_00000001402E62A0: ours is 542 bytes, the original is 528",
+  "best": true
+ }
+]
