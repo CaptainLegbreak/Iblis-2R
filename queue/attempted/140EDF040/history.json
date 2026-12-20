@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 02:05:01",
+  "released": "2026-12-20 02:08:12",
+  "reason": "261/259 B: structure settled (do/while + forceinline Pop + shared found tail); left register allocation (original pool rsi, idx edi, unused rbx save => one more inlined member call). NOTES.md",
+  "compiles": 9,
+  "distance": 1002,
+  "last_problem": "Allocator_140EDF040::Allocate: ours is 261 bytes, the original is 259",
+  "best": true
+ }
+]
