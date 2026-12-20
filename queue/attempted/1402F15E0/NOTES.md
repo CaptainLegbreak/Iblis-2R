@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 06:44:40
-
-Four scratch probes. Native259, initial267 due narrowbyte Shift and repeated found->state loads. Capture request second beforefirst matches nativeRBP/R15; cached found-state pointer removes8B repeatedloads. Explicit int-after-u64-shift helper (and member accessor variant) restores native first loop SHR RAX64/NOT EAX vs prior8bit sequence; current259 but body notaligned at call00D0 (ours immediate89/nativeopcode89) because second zeroextendedDWORD flag usesSHRECX32 vsnativeSHRRCX64. First-loop state/flags roles oursR8/RDX swappednativeRDX/R8; headRCX assignment scheduledaftertest vsnativeearly. Scalarcounter signedmod4 exact. Helper-style member accessor inert. Call marker error is offset mismatch, not bad callee address. No missing inline dependency.
