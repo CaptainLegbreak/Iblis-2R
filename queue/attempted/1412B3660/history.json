@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:32:34",
+  "released": "2026-12-20 12:32:51",
+  "reason": "pbgen draft (protoc 2.6.1 MergePartialFromCodedStream) DIFF: Object_1412B33A0::MergePartialFromCodedStream: ours is 1208 bytes, the original is 1200 with 3 LTCG dropped-argument setup(s) removed: data $LN9: 2 byte(s) differ, first at +0xb: ours 56 4c 48 8b cb e8 00 00 / original 57 4c 48 8b cb e8 56 e8",
+  "compiles": 13,
+  "distance": 1008,
+  "last_problem": "Object_1412B33A0::MergePartialFromCodedStream: ours is 1208 bytes, the original is 1200",
+  "best": true
+ }
+]
