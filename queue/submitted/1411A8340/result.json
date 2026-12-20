@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411A8340",
+ "target": "Message_1411A8340::IsInitialized",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllInitialized_1411A8340"
+ ],
+ "functions_verified": [
+  "0x00000001411A8340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "0df89e60e648901134f95d5e7c0a350d7cd003b3bc31a1d41ecc7416471a4966",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:38:36",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 09:28:42",
+   "released": "2026-12-14 09:31:39",
+   "reason": "home-slot placement of the rbx save (3 bytes)",
+   "compiles": 3,
+   "distance": 3,
+   "last_problem": "Message_1411A8340::IsInitialized: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 8b 41 / original 10 57 48 83 ec 20 8b 41",
+   "best": true
+  }
+ ]
+}
