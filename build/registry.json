@@ -156400,9 +156400,9 @@
 },
 "0x0000000140C9C7F0": {
 "name": "sub_0000000140C9C7F0",
-"proto": "void(Owner_140C9C8B0*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000140C9C7F0(Owner_140C9C8B0* pOwner);"
+"proto": "void(Object_0000000140C9C7F0*)",
+"source": "definition in 0x0000000140C9C7F0",
+"text": "void sub_0000000140C9C7F0(Object_0000000140C9C7F0* pThis);"
 },
 "0x0000000140C9C8B0": {
 "name": "sub_0000000140C9C8B0",
