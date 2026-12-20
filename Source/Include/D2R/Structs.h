@@ -3564,6 +3564,7 @@ struct Functor_1410EE5D0;
 struct Game;
 struct GameClock;
 struct GameHolder;
+struct Game_00000001408751A0;
 struct Game_140291B00;
 struct Game_140335020;
 struct Game_140336E40;
@@ -6850,6 +6851,7 @@ struct Object_14155136C;
 struct Object_141567F78;
 struct Object_141568040;
 struct Object_1415BB6F0;
+struct Object_88BA30;
 struct Offset_140A38170;
 struct Oid_141477BC0;
 struct Oid_141477C40;
@@ -7797,6 +7799,7 @@ struct Pending_140A4A090;
 struct Pending_140A4A400;
 struct Pending_140A4A770;
 struct Pending_140A4AAE0;
+struct Pending_140A56B10;
 struct PetList;
 struct PipeVtbl;
 struct Pipeline_140A2F170;
@@ -7977,6 +7980,7 @@ struct Range_140B37530;
 struct Range_140B76310;
 struct Range_140E38590;
 struct Range_140F76B20;
+struct Range_140FE4E50;
 struct Range_141087230;
 struct Range_1413A3400;
 struct Range_5EBA0;
@@ -8496,6 +8500,7 @@ struct ScopedTimer_1414EC3D0;
 struct Scratch_1410793C0;
 struct Screen140D02450;
 struct Screen_00000001401EF8C0;
+struct Screen_00000001408751A0;
 struct Screen_0000000140D07810;
 struct Screen_1406C5B80;
 struct Screen_140CD57E0;
@@ -8769,6 +8774,7 @@ struct SlotTable_140A4A090;
 struct SlotTable_140A4A400;
 struct SlotTable_140A4A770;
 struct SlotTable_140A4AAE0;
+struct SlotTable_140A56B10;
 struct SlotTable_140EDAA70;
 struct SlotVector_140568800;
 struct Slot_0000000140079DA0;
@@ -8810,6 +8816,7 @@ struct Slot_140A4A090;
 struct Slot_140A4A400;
 struct Slot_140A4A770;
 struct Slot_140A4AAE0;
+struct Slot_140A56B10;
 struct Slot_140C0AB40;
 struct Slot_140C16910;
 struct Slot_140C16980;
@@ -9097,6 +9104,7 @@ struct Span_140FD8740;
 struct Span_140FD8A50;
 struct Span_140FD9100;
 struct Span_140FD96C0;
+struct Span_140FE4E50;
 struct Span_140FE5F70;
 struct Span_141024310;
 struct Span_1411437F0;
@@ -9826,6 +9834,7 @@ struct String_14057C5C0;
 struct String_1406BD650;
 struct String_140713C40;
 struct String_14074CA20;
+struct String_1408FF8A0;
 struct String_1409E5C00;
 struct String_140AB0F30;
 struct String_140C218F0;
@@ -10404,7 +10413,9 @@ struct UIntArray_1410CDA80;
 struct UVec2_1407FAF80;
 struct UVec3_1407FB030;
 struct UavPending_140A495E0;
+struct UavPending_140A56CA0;
 struct UavSlot_140A495E0;
+struct UavSlot_140A56CA0;
 struct UcdRecord_1416D5900;
 struct UniquePtr_00000001408B6D60;
 struct UniquePtr_14057C9C0;
@@ -36516,6 +36527,12 @@ struct GameClock
 struct GameHolder
 {
     D2GameStrc*game;                                 // +0x00  0x000000014041CEA0
+};
+
+struct Game_00000001408751A0
+{
+    char _unk0x00[0x348];
+    char aRegistryContext[0x10];                     // +0x348  0x00000001408751A0
 };
 
 struct Game_140291B00
@@ -66116,6 +66133,12 @@ struct Pending_140A4AAE0
     unsigned int nIndex;                             // +0x10  0x0000000140A4AAE0
 };
 
+struct Pending_140A56B10
+{
+    char _unk0x00[0x10];
+    unsigned int nIndex;                             // +0x10  0x0000000140A56B10
+};
+
 struct Pipeline_140A2F170
 {
     char _unk0x00[0x8];
@@ -67312,6 +67335,12 @@ struct Range_1409FF880
 struct Range_140A43590
 {
     unsigned int nStart;                             // +0x00  0x0000000140A43590
+};
+
+struct Range_140FE4E50
+{
+    float fMin;                                      // +0x00  0x0000000140FE4E50
+    float fMax;                                      // +0x04  0x0000000140FE4E50
 };
 
 struct Range_141087230
@@ -70644,6 +70673,15 @@ struct Screen_00000001401EF8C0
     Widget* pViolenceImage;                          // +0x1C8  0x00000001401EF8C0
 };
 
+struct Screen_00000001408751A0
+{
+    char _unk0x00[0x2DB8];
+    Game_00000001408751A0* pGame;                    // +0x2DB8  0x00000001408751A0
+    char _unk0x2DC0[0x1239F0];
+    Object_88BA30* aFirst[2];                        // +0x1267B0  0x00000001408751A0
+    Object_88BA30* aSecond[2];                       // +0x1267C0  0x00000001408751A0
+};
+
 struct Screen_0000000140D07810
 {
     char _unk0x00[0x58];
@@ -72172,6 +72210,24 @@ struct SlotTable_140A4AAE0
     unsigned long long nLiveMask;                    // +0x2018  0x0000000140A4AAE0
     unsigned int nFirst;                             // +0x2020  0x0000000140A4AAE0
     unsigned int nCount;                             // +0x2024  0x0000000140A4AAE0
+};
+
+struct Slot_140A56B10
+{
+    void* pObject;                                   // +0x00  0x0000000140A56B10
+};
+
+struct SlotTable_140A56B10
+{
+    char _unk0x00[0x1800];
+    Pending_140A56B10* pPending;                     // +0x1800  0x0000000140A56B10
+    Pending_140A56B10* pRetired;                     // +0x1808  0x0000000140A56B10
+    unsigned int nPending;                           // +0x1810  0x0000000140A56B10
+    unsigned int nRetired;                           // +0x1814  0x0000000140A56B10
+    Slot_140A56B10 aSlots[128];                      // +0x1818  0x0000000140A56B10
+    unsigned long long nLiveMask;                    // +0x2018  0x0000000140A56B10
+    unsigned int nFirst;                             // +0x2020  0x0000000140A56B10
+    unsigned int nCount;                             // +0x2024  0x0000000140A56B10
 };
 
 struct SlotTable_140EDAA70
@@ -74026,6 +74082,12 @@ struct Span_140FD96C0
     char* pData;                                     // +0x00  0x0000000140FD96C0
     unsigned int nCount;                             // +0x08  0x0000000140FD96C0
     unsigned int nStride;                            // +0x0C  0x0000000140FD96C0
+};
+
+struct Span_140FE4E50
+{
+    float* pData;                                    // +0x00  0x0000000140FE4E50
+    unsigned int nCount;                             // +0x08  0x0000000140FE4E50
 };
 
 struct Span_140FE5F70
@@ -78559,6 +78621,12 @@ struct String_140713C40
     int nSize;                                       // +0x08  0x000000014071DC60
 };
 
+struct String_1408FF8A0
+{
+    char* pData;                                     // +0x00  0x00000001408FF8A0
+    unsigned long long nSize;                        // +0x08  0x00000001408FF8A0
+};
+
 struct String_1409E5C00
 {
     char _unk0x00[0x8];
@@ -81638,9 +81706,20 @@ struct UavPending_140A495E0
     unsigned int nSlot;                              // +0x10  0x0000000140A495E0
 };
 
+struct UavPending_140A56CA0
+{
+    char _unk0x00[0x10];
+    unsigned int nSlot;                              // +0x10  0x0000000140A56CA0
+};
+
 struct UavSlot_140A495E0
 {
     ID3D11UnorderedAccessView* pView;                // +0x00  0x0000000140A495E0
+};
+
+struct UavSlot_140A56CA0
+{
+    ID3D11UnorderedAccessView* pView;                // +0x00  0x0000000140A56CA0
 };
 
 struct UcdRecord_1416D5900
