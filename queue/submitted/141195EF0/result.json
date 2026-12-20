@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141195EF0",
+ "target": "sub_0000000141195EF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message141195EF0::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000141195EF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "01cef4eef104b111e3365b4b3e87944c8d36ba629ff7d05a408f87d517998b8f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:35:13",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:46:21",
+   "released": "2026-12-13 23:47:34",
+   "reason": "3 bytes off, only the callee-saved home slot: original saves rbx at [rsp+0x10] (rdx home), MSVC 16.9 picks [rsp+8]. Body otherwise equal (for (int i = n; --i >= 0;) loop). Same as the protobuf Clear() family; protobuf code may come from a prebuilt lib built with another toolset.",
+   "compiles": 2,
+   "distance": 3,
+   "last_problem": "sub_0000000141195EF0: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 f6 41 / original 10 57 48 83 ec 20 f6 41",
+   "best": true
+  }
+ ]
+}
