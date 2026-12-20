@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141215710",
+ "target": "Message_1411CE740::sub_0000000141215710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BufferSize, Advance, IncrementRecursionDepth, DecrementRecursionDepth, ConsumedEntireMessage, RecomputeBufferLimits, Min_14071CA30, PopLimit, ReadTagWithCutoff, I_N::?$Pair_14071CA30::?$Pair_14071CA30, MakePair_14071CA30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, ReadVarint32SlowClean, ReadVarint32FallbackClean, ReadVarint32Clean, ReadMessage_141181EC0"
+ ],
+ "functions_verified": [
+  "0x0000000141215710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3896b5140bdd1c82770b1ebf7e5deee936254d36963df033b5655eff6495f9d3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 04:33:40",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fc49",
+ "attempts": 1,
+ "history": []
+}
