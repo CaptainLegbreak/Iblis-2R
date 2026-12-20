@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412B0350",
+ "target": "sub_00000001412B0350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RepeatedPtr_1412B0350::size, RepeatedPtr_1412B0350::Get"
+ ],
+ "functions_verified": [
+  "0x00000001412B0350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x8 -> +0x10, r14 home +0x10 -> +0x18; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "d0040e205e548359a86d75d3379b84cb80292ed056128b54a0f3afb016c34dad",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:41:26",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 18:20:36",
+   "released": "2026-12-14 18:24:52",
+   "reason": "home-slot order: rbx/rsi/r14 saved one slot higher than ours; body otherwise byte-exact",
+   "compiles": 3,
+   "distance": 6,
+   "last_problem": "sub_00000001412B0350: 6 byte(s) differ, first at +0x4: ours 18 57 48 83 ec 20 8b 51 / original 20 57 48 83 ec 20 8b 51",
+   "best": true
+  }
+ ]
+}
