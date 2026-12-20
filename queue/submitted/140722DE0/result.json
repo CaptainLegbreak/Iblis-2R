@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140722DE0",
+ "target": "Object_1407227B0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0x3c5b1654::ReadVarint32FromArray, Object_1407227B0::has_field1, Object_1407227B0::field1, Object_1407227B0::has_field2, Object_1407227B0::field2, Object_1407227B0::has_field3, Object_1407227B0::field3, Object_1407227B0::has_field4, Object_1407227B0::field4, Object_1407227B0::has_field5, Object_1407227B0::field5, Object_1407227B0::has_field6, Object_1407227B0::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x0000000140722DE0",
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6780ba10045f5b80391c9cc82198b90f2efa62813a8521ad35ba6ee124f57352",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:52:35",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-20 14:00:37",
+   "released": "2026-12-20 14:01:49",
+   "reason": "pbsize draft (protoc 2.6.1 ByteSize) COMPILE_ERROR: Z:\\home\\claude\\iblis-2r\\work\\140722DE0\\candidate.cpp(39): error C2535: 'int Object_1407227B0::ByteSize(void) const': member function already defined or declared",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\140722DE0\\candidate.cpp(39): error C2535: 'int Object_1407227B0::ByteSize(void) const': member function already defined or declared"
+  }
+ ]
+}
