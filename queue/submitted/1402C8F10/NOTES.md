@@ -1,3 +1,6 @@
+177B13diff solely initial context-type load hoisted before saved/state stores; original loads type after them. All switches/calls,manager increments,flags,frame exact otherwise. Context field offsets8,18,30,34,50,74,90. Initial manager throughowner+1C8. Reset helper returningtype and FirstDispatch wrapper inert; switchsource retained. Unknown original Context accessor/constructor style needed; no volatile/fake dependency used.
+
+```cpp
 struct Context;
 struct Manager {char pad0[8];unsigned count;char padc[0x118];unsigned char generation;};
 struct Owner {char pad[0x1c8];Manager* manager;};
@@ -8,7 +11,6 @@ void sub_0000000140300B90(unsigned char,Context*); // 0x0000000140300B90
 void sub_00000001402E9CF0(unsigned char,Context*); // 0x00000001402E9CF0
 void sub_0000000140301230(unsigned char,Context*); // 0x0000000140301230
 void sub_0000000140258E00(Manager*,Context*); // 0x0000000140258E00
-inline void FirstDispatch(unsigned char version,Context* context) {switch(context->type) {case 1:sub_0000000140300B90(version,context);break;case 2:sub_00000001402E9A50(context);break;}}
 inline int Reset(Context* context) {context->saved=context->value;context->state=666;return context->type;}
 // 0x00000001402C8F10
 void sub_00000001402C8F10(unsigned char version,Context* context) {
@@ -21,3 +23,5 @@ void sub_00000001402C8F10(unsigned char version,Context* context) {
  sub_0000000140258E00(manager,context);
  ++manager->generation;++manager->count;
 }
+
+```
