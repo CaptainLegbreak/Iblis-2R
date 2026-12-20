@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402EC080",
+ "target": "sub_00000001402EC080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, MEMORY_Alloc_1402EC080, MEMORY_Free_1402EC080, ARRAY_Erase_1402EC080, ARRAY_Reserve_1402EC080"
+ ],
+ "functions_verified": [
+  "0x00000001402EC080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9446e478cae1453d329f031fe82d5e2ab6036f818d26234118ba3e89328e904f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:11:01",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": []
+}
