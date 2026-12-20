@@ -5,6 +5,7 @@
 #   contrib/families/run.sh test_dtor <chat id>
 #   contrib/families/run.sh alloc_null <chat id> contrib/families/alloc_null_slices/lane<N>.txt   (one lane's slice)
 #   contrib/families/run.sh anycast <chat id> contrib/families/anycast_slices/lane<N>.txt     (EnTT any cast, one lane's slice)
+#   contrib/families/run.sh allowcast <chat id>                                                (EnTT allow_cast, 22 left)
 # Run from the repo root after tools/setup.py. Anything not EQUAL is printed and left held for you to attempt or release.
 set -u
 FAM=$1; CHAT=$2; SLICE=${3:-}; GEN="python3 contrib/families/$FAM.py"
