@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:12:30",
+  "released": "2026-12-20 01:32:07",
+  "reason": "same size, three residues the source does not steer: the original copies the end pointer before the alignment test and subtracts 0x30 later (ours: one lea), advances the source pointer after the first movntps (ours: after the loads), and adds the scalar offsets as lea [off+value] (ours [value+off]); many shapes tried, see NOTES.md; possibly the 29914 vs 29924 compiler build",
+  "compiles": 10,
+  "distance": 84,
+  "last_problem": "sub_0000000140F18780: 84 byte(s) differ, first at +0xc: ours 41 f6 c0 0f 0f 85 85 00 / original 4d 8b ca 41 f6 c0 0f 0f",
+  "best": true
+ }
+]
