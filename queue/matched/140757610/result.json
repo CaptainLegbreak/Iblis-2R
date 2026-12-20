@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140757610",
+ "target": "Object_140757530::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, ReadPrimitive, Object_140757530::mutable_unknown_fields, Object_140757530::set_has_field1, Object_140757530::set_has_field2, Object_140757530::set_has_field3, Object_140757530::set_has_field4, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x0000000140757610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "145de62ad546ac65f9e5441282faac31c6da1a76051cdfe8d2376ca0862f3e82",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 04:55:29",
+ "contributor": "claude",
+ "chat": "2r-zugu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 03:59:18",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\yvals.h(12): fatal error C1083: Cannot open include file: 'crtdbg.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 05:12:12"
+}

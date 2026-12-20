@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407813A0",
+ "target": "sub_00000001407813A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_14076D540, AllocMemory_14076D540"
+ ],
+ "functions_verified": [
+  "0x00000001407813A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "92b751f119576d7b78bfcf0fe7a21f660158db6d13cd0540d896da409ef40722",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 04:55:48",
+ "contributor": "claude",
+ "chat": "2r-rvq3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 03:59:18",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\cstring(12): fatal error C1083: Cannot open include file: 'string.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 05:12:12"
+}

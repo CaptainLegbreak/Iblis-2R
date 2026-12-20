@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B46640",
+ "target": "sub_0000000140B46640",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B46640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "59c0a3493fe7d6fe704197788565ae6b444a87a43570866c6873416042f0b56d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 04:56:11",
+ "contributor": "claude",
+ "chat": "2r-nli4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 03:59:18",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\xmmintrin.h(75): fatal error C1083: Cannot open include file: 'malloc.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 05:12:12"
+}

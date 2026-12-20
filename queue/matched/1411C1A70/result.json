@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411C1A70",
+ "target": "Message_1411C1A70::~Message_1411C1A70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, operator delete, __empty_global_delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtoString_1413B9650::~ProtoString_1413B9650, ProtoString_1413B9650::operator delete, ??_GProtoString_1413B9650@@QEAAPEAXI@Z, Base_1411BF450::~Base_1411BF450"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x00000001411C1A70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "edcf9946a2ae0f7f89ec1f04788065a008018517e81e07712cbb2bc7933279c6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 04:58:00",
+ "contributor": "claude",
+ "chat": "2r-ioim",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 03:59:18",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\yvals.h(12): fatal error C1083: Cannot open include file: 'crtdbg.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 05:12:12"
+}

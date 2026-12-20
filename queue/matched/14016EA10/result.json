@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014016EA10",
+ "target": "sub_000000014016EA10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Element_14016EA10::Element_14016EA10"
+ ],
+ "functions_verified": [
+  "0x000000014016EA10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "27ff9000f5eb91a253ba10c0d282a42bbcb7bbf2cda81c10b5a5324a9fd70741",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 04:54:20",
+ "contributor": "claude",
+ "chat": "2r-4pxc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 04:39:29",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\yvals.h(12): fatal error C1083: Cannot open include file: 'crtdbg.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 05:12:12"
+}

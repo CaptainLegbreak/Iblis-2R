@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A18860",
+ "target": "Device_140A18860::GetMemoryBudget",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SetBudget_140A18860"
+ ],
+ "functions_verified": [
+  "0x0000000140A18860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8f2f2115ab11754bdefca63e1e8569caf266da227f99a2afebd535ac81d2344d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 04:56:10",
+ "contributor": "claude",
+ "chat": "2r-nli4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cz7q",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 03:59:18",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\fb2r-cloud\\2r-fc12\\work\\_verify\\140A18860\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'dxgi.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 05:12:12"
+}

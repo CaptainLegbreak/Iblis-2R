@@ -1,6 +1,6 @@
 {
- "verifier": "legbreak",
- "time": "2026-12-20 04:39:59",
+ "verifier": "claude",
+ "time": "2026-12-20 05:18:21",
  "files": {
   "tools/board.py": "9aff559a7993be7dc6b0b845c40892b1bc28727caa64e846bccb0d3685b457b9",
   "tools/brief.py": "b7724e7de0795aad90cfa09a4bd3c07722956414e200a9b16425ad4b1db76f78",
@@ -38,7 +38,7 @@
   "Source/Include/D2Assert.h": "a42c9f9484c4512039397ca295b79bec442493b28289b415a179fde5852dcda6",
   "Source/Include/D2R/Allocator.h": "a70aad68ad177a6e63fb0f4ae074a47ff067a3057508daaffc7599b0737d7d65",
   "Source/Include/D2R/BlzString.h": "f2f6f1ed8a510d8907d4d82b2c5acd62c023dd3f65f231485c90db6108f2d41e",
-  "Source/Include/D2R/Structs.h": "28a20e69d63b504b128866f1a1fbefcce4fb672a35c9480054baf21c8baefb59",
+  "Source/Include/D2R/Structs.h": "4f999f375ee46a87ff35771fd73b5a3fc296b9587d8ea0cca6b23de16f732780",
   "Source/Include/google/protobuf/generated_message_util.h": "f128f3736ab4a4813874d722b2a2324a0202ac8fbc952cc648d3782e7f5756ba",
   "Source/Include/google/protobuf/io/coded_stream.h": "bb30969ce328a9d4d7cc45bd8f499c0b773c77e985c91df9dc66fa8b09c93e9b",
   "Source/Include/google/protobuf/io/coded_stream_ltcg.h": "541c50a4be73de8a24149834fbb66a8d0526f4a5b5a284859b892aebf317247a",

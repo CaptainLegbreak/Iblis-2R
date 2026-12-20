@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A56E30",
+ "target": "CmdQueue_140A56E30::Upload",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SetError_140A56E30"
+ ],
+ "functions_verified": [
+  "0x0000000140A56E30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "30b571842931477104520dc530b5f1f4fa1cd704b8dc18d3ecfef3432ecdbfbd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 04:56:10",
+ "contributor": "claude",
+ "chat": "2r-nli4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:18:14",
+   "released": "2026-12-19 21:29:13",
+   "reason": "zeroed image bytes: 0x140A57000..0x140A57005 (+0x1D0..+0x1D5) are 00 in the image where the epilogue c4 70 5e 5d 5b c3 belongs; everything else is equal with the source of its submitted twin 0x140A57230 (Copy string). Not matchable until those bytes are masked; source complete in NOTES.md/best.cpp",
+   "compiles": 1,
+   "distance": 6,
+   "last_problem": "CmdQueue_140A56E30::Upload: 6 byte(s) differ, first at +0x1d0: ours c4 70 5e 5d 5b c3 66 c7 / original 00 00 00 00 00 00 66 c7",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 03:59:18",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\cstring(12): fatal error C1083: Cannot open include file: 'string.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 05:12:12"
+}
