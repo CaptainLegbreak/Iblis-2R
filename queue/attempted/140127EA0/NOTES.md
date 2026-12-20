@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-19 17:48:12
+
+Validated Hit31 complete primary Missile.cpp5158 plus actual Path803/859, animation-speed setter and generic local Events+168 known API. Two full scratch bodies718normalized/native651 then combined real nullable requestTail snapshot (data8 ushort/data40 int), actual Owner/Skill/Level/Y/X/owner snapshots650. All nine external request inputs retained; tail names physicalfields only, no invented semantic role.650 not isolated1B: switch/nullable data/scratch/GPR/home phases differ extensively. Direction float80/84 conversion automatically emits native CVTTSS2SI/byte-mask/MOVD/CVTDQ2PS using ordinaryC++ float(unsigned(maskedbyte)), no SSEheaders/intrinsics. Known API backends opaque unchanged, all two original pathasserts retained. Current650 source preserved, noEQUAL.

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:43:18",
+  "released": "2026-12-19 17:48:12",
+  "reason": "Full Hit31 primary2bodies718/650 vs651; actualnullable tail8/40 combinedsnapshot restores major phase, still broad nullable-data/switch/GPR/home residue, all9 inputs/float direction/events retained",
+  "compiles": 2,
+  "distance": 1013,
+  "last_problem": "MISSILE_CltHitFollowUp: ours is 664 bytes, the original is 651",
+  "best": true
+ }
+]
