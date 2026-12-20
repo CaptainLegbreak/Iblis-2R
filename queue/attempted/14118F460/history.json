@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-20 00:14:20",
+  "released": "2026-12-20 00:15:53",
+  "reason": "ByteSize family: LTCG keeps volatile registers across 0x140A6CFB0",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_000000014118F460: ours is 196 bytes, the original is 203",
+  "best": true
+ }
+]
