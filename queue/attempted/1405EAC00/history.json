@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-20 13:11:23",
+  "released": "2026-12-20 13:25:03",
+  "reason": "slot reset: original fills slot 0 (aligned movaps, key via stack temp, /GS local Slot) then overlapping rep movsq 0x37F2 qwords; not reproduced (loop/range-for/placement new[]/align16 tried). See NOTES.",
+  "compiles": 8,
+  "distance": 1007,
+  "last_problem": "Pool_1405EAC00::Clear: ours is 280 bytes, the original is 305",
+  "best": true
+ }
+]
