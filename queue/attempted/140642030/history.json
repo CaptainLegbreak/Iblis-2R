@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 01:45:48",
+  "released": "2026-12-20 01:52:35",
+  "reason": "original keeps two unmerged lookups (reloads + separate -1 test), likely link-time inlining; logic in best.cpp",
+  "compiles": 1,
+  "distance": 1023,
+  "last_problem": "sub_0000000140642030: ours is 182 bytes, the original is 205",
+  "best": true
+ }
+]
