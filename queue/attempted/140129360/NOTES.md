@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-19 19:34:00
+
+Complete actual primary Missile7219 SpreadSpawn plus modern local adaptation. First1724raw/1703norm/native1697,12LCS instruction groups: first Request targetY addition evaluated afterX rather thanbefore; childTotal uses memoryCMP rather thannativeMOV+registerCMP; second descriptor Skill/Level coldblock sharing differs. Fullactual cameraShake setting/timer branch, fixed7x12 Spread array171C550, firstemit actual9slotRequest, two private fullmatched27B Level/Skill leaves BOTH fresh EQUAL, childframe setters/motion/rotate and lastlocalanimationevent/sourceStamp retained. No private helper parity invented or existinghelper reworksubmitted. Direct nested Request expressions1633worse; literal primaryconjunction Skill/Level getters1665worse. Restored closest1703source, allvariants preserved. Threeboundedcomplete bodies, no EQUAL.
