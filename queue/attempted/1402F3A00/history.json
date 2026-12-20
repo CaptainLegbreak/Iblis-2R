@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001402F3A00: ours is 405 bytes, the original is 406",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 00:51:23",
+  "released": "2026-12-20 00:52:59",
+  "reason": "Fresh-owner actual Grid40 array/U64 cell/INT helpers source correction one probe408raw/401normalized native406 negative. EmptyY no-Level-read guard retained. No packed adapter/repeated width grammar/qualifiers/padding/helperparity.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_00000001402F3A00: ours is 408 bytes, the original is 406"
  }
 ]
