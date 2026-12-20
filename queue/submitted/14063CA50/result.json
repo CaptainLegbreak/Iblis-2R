@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014063CA50",
+ "target": "sub_000000014063CA50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_14063CA50::TypeInfo_14063CA50, TypeInfo_14063CA50::TypeInfo_14063CA50, TypeInfo_14063CA50::operator==, GetTypeInfo_14063CA50, Any_14063CA50::Type, Any_14063CA50::Data, FindBase_14063CA50"
+ ],
+ "functions_verified": [
+  "0x000000014063CA50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1965b2677a70662509a50cc1f66112d521ac4eac19fb9e381be8ff0a91817491",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:14:14",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:13:00",
+   "released": "2026-12-19 22:13:45",
+   "reason": "217 of 219, same gap as 0x1405A4790 (its port): descriptor pointer kept in rcx vs rax, movups vs movdqu/movaps for the held name zero and the descriptor copy. See 1405A4790 notes.",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_000000014063CA50: ours is 217 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
