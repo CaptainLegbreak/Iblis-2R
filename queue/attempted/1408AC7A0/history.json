@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 14:00:50",
+  "released": "2026-12-20 14:01:43",
+  "reason": "meta_setter generator (chat 2r-cx7a) did not match: DIFF   sub_00000001408AC7A0: ours is 317 bytes, the original is 325",
+  "compiles": 1,
+  "distance": 1008,
+  "last_problem": "sub_00000001408AC7A0: ours is 317 bytes, the original is 325",
+  "best": true
+ }
+]
