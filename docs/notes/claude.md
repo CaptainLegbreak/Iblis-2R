@@ -122,3 +122,8 @@ substituted before generated parse/serialize code can match. Example: 0x1411AC9B
   as non-targets. Three more protobuf-message vector Resize functions (0x140C948E0, 0x1400A3710, 0x140104940) joined
   the blocked family noted above. The `Vector::Reserve(n)` member form (function-pointer Allocate, old pointer read
   into a local before Free) matched 0x140533390 and 0x140533F80 on the first compile: try it first on that family.
+- 2026-12-20 (chat 2r-c104): a caller that keeps an xmm constant in a volatile register (xmm3) across a call
+  (0x1407996D0) needs every function the call reaches defined in its unit as `static __declspec(noinline)` with its
+  marker: there the callee 0x140797C50 itself calls 0x140797CF0, so both verified bodies went in; with only the
+  direct callee static, MSVC still parks the constant in xmm6. Both bodies are compared at their addresses.
+  Also: a destructor of five shared_ptr members (0x1413A6840) matched first try with 0x1400872C0's SharedPtr dtor.
