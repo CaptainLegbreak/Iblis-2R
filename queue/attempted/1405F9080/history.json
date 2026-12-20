@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 13:26:10",
+  "released": "2026-12-20 13:27:47",
+  "reason": "original keeps the dead default 0x3008 type stores and two zero regs; ours eliminates them (see notes)",
+  "compiles": 7,
+  "distance": null,
+  "last_problem": "Slots_1405F9080::Slots_1405F9080: ours ends after 292 bytes, but the original continues (next byte 30)"
+ }
+]
