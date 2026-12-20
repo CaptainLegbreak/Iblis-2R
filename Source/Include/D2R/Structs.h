@@ -3180,9 +3180,11 @@ struct Entry_140B2DFC0;
 struct Entry_140B2E440;
 struct Entry_140B33880;
 struct Entry_140B3CCE0;
+struct Entry_140B3F330;
 struct Entry_140B45470;
 struct Entry_140B454E0;
 struct Entry_140B464B0;
+struct Entry_140B493E0;
 struct Entry_140B55F50;
 struct Entry_140B80F30;
 struct Entry_140B87890;
@@ -3433,6 +3435,7 @@ struct Event_141372B90;
 struct Event_1413B3AB0;
 struct ExecContext_140A0D990;
 struct ExtensionSet_1412A5CC0;
+struct Extra_140A20740;
 struct Extra_140A35960;
 struct FT_Bitmap_Size;
 struct FT_CharMapRec_;
@@ -4007,6 +4010,7 @@ struct Index_140536B20;
 struct Index_1405694B0;
 struct Index_14092FA30;
 struct Index_140B2E440;
+struct Index_140B3F330;
 struct Indices_140F0AA30;
 struct Info;
 struct Info_0000000140D5CF00;
@@ -4324,6 +4328,7 @@ struct Key_140A5DE20;
 struct Key_140A5F640;
 struct Key_140B0E630;
 struct Key_140B3CCE0;
+struct Key_140B3F330;
 struct Key_140B93870;
 struct Key_140D496A0;
 struct Key_140F044E0;
@@ -4504,6 +4509,7 @@ struct Loader_0000000140642D70;
 struct LocInfo_141577570;
 struct Locale_1410FAB30;
 struct Locale_141577570;
+struct Location_140B3F330;
 struct LockGuard_140B484F0;
 struct LockGuard_141332300;
 struct LockGuard_1413337B0;
@@ -5819,6 +5825,7 @@ struct Node_1412BCD40;
 struct Node_1412EC410;
 struct Node_14131EF90;
 struct Node_14132A2D0;
+struct Node_141333F20;
 struct Node_141349680;
 struct Node_141351E60;
 struct Node_1413717E0;
@@ -8437,6 +8444,7 @@ struct Request_1411471E0;
 struct Request_141379750;
 struct Request_1413797A0;
 struct ResolvedCall;
+struct ResourceDesc_140A20740;
 struct Resource_0000000140A47F50;
 struct Resource_140A2F2A0;
 struct Resource_140A2FE30;
@@ -10102,6 +10110,7 @@ struct Table_1410EA7D0;
 struct Table_1410F9710;
 struct Table_1411224F0;
 struct Table_14113AC10;
+struct Table_141333F20;
 struct Table_141351E60;
 struct Table_1413774C0;
 struct Table_141382380;
@@ -10237,6 +10246,7 @@ struct Text_14132E560;
 struct Text_14136ACE0;
 struct Text_1413773F0;
 struct Text_BD3D70;
+struct TextureInfo_140A20740;
 struct TextureView_140A2E310;
 struct TextureView_140A315F0;
 struct Texture_140A38170;
@@ -34228,6 +34238,19 @@ struct Entry_140B3CCE0
     int nValue;                                      // +0x10  0x0000000140B3CCE0
 };
 
+struct Entry_140B3F330
+{
+    char _unk0x00[0x4];
+    unsigned int nScale;                             // +0x04  0x0000000140B3F330
+    char _unk0x08[0x18];
+    unsigned long long nShiftA;                      // +0x20  0x0000000140B3F330
+    unsigned long long nShiftB;                      // +0x28  0x0000000140B3F330
+    unsigned long long nMaskA;                       // +0x30  0x0000000140B3F330
+    unsigned long long nMaskB;                       // +0x38  0x0000000140B3F330
+    unsigned long long nMaskC;                       // +0x40  0x0000000140B3F330
+    unsigned long long nMaskD;                       // +0x48  0x0000000140B3F330
+};
+
 struct Entry_140B45470
 {
     char _unk0x00[0x10];
@@ -34245,6 +34268,11 @@ struct Entry_140B454E0
 struct Entry_140B464B0
 {
     unsigned int nKey;                               // +0x00  0x0000000140B464B0
+};
+
+struct Entry_140B493E0
+{
+    unsigned int nKey;                               // +0x00  0x0000000140B493E0
 };
 
 struct Entry_140B55F50
@@ -35714,6 +35742,12 @@ struct ExecContext_140A0D990
 struct ExtensionSet_1412A5CC0
 {
     char _unk0x00[0x28];                           // size only, from 0x00000001412A5CC0
+};
+
+struct Extra_140A20740
+{
+    char _unk0x00[0x1];
+    unsigned char nLayout;                           // +0x01  0x0000000140A20740
 };
 
 struct Extra_140A35960
@@ -38725,6 +38759,19 @@ struct Index_140B2E440
     unsigned nCapacity;                              // +0x28  0x0000000140B60050
 };
 
+struct Index_140B3F330
+{
+    char _unk0x00[0xC];
+    volatile bool bReady;                            // +0x0C  0x0000000140B3F330
+    char _unk0x0D[0x3];
+    unsigned long long nShift;                       // +0x10  0x0000000140B3F330
+    unsigned long long nMask;                        // +0x18  0x0000000140B3F330
+    char _unk0x20[0x88];
+    unsigned int nEntries;                           // +0xA8  0x0000000140B3F330
+    char _unk0xAC[0x4];
+    Entry_140B3F330* pEntries;                       // +0xB0  0x0000000140B3F330
+};
+
 struct Indices_140F0AA30
 {
     const unsigned int* pData;                       // +0x00  0x0000000140F0AA30
@@ -40471,6 +40518,11 @@ struct Key_140B0E630
     const unsigned short* pText;                     // +0x18  0x0000000140B0E630
 };
 
+struct Key_140B3F330
+{
+    unsigned char aBytes[16];                        // +0x00  0x0000000140B3F330
+};
+
 struct Key_140B93870
 {
     long long nHigh;                                 // +0x00  0x0000000140B93870
@@ -41531,6 +41583,15 @@ struct LocInfo_141577570
 struct Locale_141577570
 {
     LocInfo_141577570* locinfo;                      // +0x00  0x0000000141577570
+};
+
+struct Location_140B3F330
+{
+    unsigned long long nTable;                       // +0x00  0x0000000140B3F330
+    unsigned long long nFieldA;                      // +0x08  0x0000000140B3F330
+    unsigned long long nFieldB;                      // +0x10  0x0000000140B3F330
+    unsigned long long nOffset;                      // +0x18  0x0000000140B3F330
+    unsigned long long nValue;                       // +0x20  0x0000000140B3F330
 };
 
 struct LockGuard_140B484F0
@@ -51347,6 +51408,12 @@ struct Node_14132A2D0
 {
     Node_14132A2D0* pNext;                           // +0x00  0x000000014132A2D0
     Value_14132A2D0* pValue;                         // +0x08  0x000000014132A2D0
+};
+
+struct Node_141333F20
+{
+    Node_141333F20* pNext;                           // +0x00  0x0000000141333F20
+    char aValue[1];                                  // +0x08  0x0000000141333F20
 };
 
 struct Node_141349680
@@ -70308,6 +70375,22 @@ struct ResolvedCall
     void* pTarget;                                   // +0x20  0x0000000140BCD6E0
 };
 
+struct ResourceDesc_140A20740
+{
+    unsigned int Dimension;                          // +0x00  0x0000000140A20740
+    char _unk0x04[0x4];
+    unsigned long long Alignment;                    // +0x08  0x0000000140A20740
+    unsigned long long Width;                        // +0x10  0x0000000140A20740
+    unsigned int Height;                             // +0x18  0x0000000140A20740
+    unsigned short DepthOrArraySize;                 // +0x1C  0x0000000140A20740
+    unsigned short MipLevels;                        // +0x1E  0x0000000140A20740
+    unsigned int Format;                             // +0x20  0x0000000140A20740
+    unsigned int SampleCount;                        // +0x24  0x0000000140A20740
+    unsigned int SampleQuality;                      // +0x28  0x0000000140A20740
+    unsigned int Layout;                             // +0x2C  0x0000000140A20740
+    unsigned int Flags;                              // +0x30  0x0000000140A20740
+};
+
 struct Resource_140A2F2A0
 {
     char _unk0x00[0x8];
@@ -79987,6 +80070,16 @@ struct Table_14113AC10
     Node_14113AC10** pBuckets;                       // +0x08  0x000000014113AC10
 };
 
+struct Table_141333F20
+{
+    char _unk0x00[0x8];
+    void* p08;                                       // +0x08  0x0000000141333F20
+    char _unk0x10[0x8];
+    unsigned long long nBuckets;                     // +0x18  0x0000000141333F20
+    Node_141333F20** ppBuckets;                      // +0x20  0x0000000141333F20
+    unsigned long long nCount;                       // +0x28  0x0000000141333F20
+};
+
 struct Table_141351E60
 {
     unsigned long long nBucketCount;                 // +0x00  0x0000000141351E60
@@ -80616,6 +80709,27 @@ struct Text_BD3D70
 {
     char szText[0x400];                              // +0x00  0x0000000140BD3D70
     int nLength;                                     // +0x400  0x0000000140BD3D70
+};
+
+struct TextureInfo_140A20740
+{
+    unsigned char nType;                             // +0x00  0x0000000140A20740
+    char _unk0x01[0x3];
+    unsigned int nFlags;                             // +0x04  0x0000000140A20740
+    unsigned char nFormat;                           // +0x08  0x0000000140A20740
+    Extra_140A20740 tExtra;                          // +0x09  0x0000000140A20740
+    char _unk0x12[0x2];
+    unsigned int nWidth;                             // +0x14  0x0000000140A20740
+    unsigned int nHeight;                            // +0x18  0x0000000140A20740
+    unsigned short nDepth;                           // +0x1C  0x0000000140A20740
+    char _unk0x1E[0x2];
+    unsigned short nArraySize;                       // +0x20  0x0000000140A20740
+    char _unk0x22[0x2];
+    unsigned short nMipLevels;                       // +0x24  0x0000000140A20740
+    char _unk0x26[0x2];
+    unsigned char nSamplesLog2;                      // +0x28  0x0000000140A20740
+    char _unk0x29[0x13];
+    bool bTypedFormat;                               // +0x3C  0x0000000140A20740
 };
 
 struct TextureView_140A2E310

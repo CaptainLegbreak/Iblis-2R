@@ -41613,6 +41613,50 @@
 "0x0000000140B3CCE0"
 ]
 },
+"Entry_140B3F330": {
+"nMaskA": [
+48,
+8,
+"unsigned long long nMaskA;",
+"0x0000000140B3F330"
+],
+"nMaskB": [
+56,
+8,
+"unsigned long long nMaskB;",
+"0x0000000140B3F330"
+],
+"nMaskC": [
+64,
+8,
+"unsigned long long nMaskC;",
+"0x0000000140B3F330"
+],
+"nMaskD": [
+72,
+8,
+"unsigned long long nMaskD;",
+"0x0000000140B3F330"
+],
+"nScale": [
+4,
+4,
+"unsigned int nScale;",
+"0x0000000140B3F330"
+],
+"nShiftA": [
+32,
+8,
+"unsigned long long nShiftA;",
+"0x0000000140B3F330"
+],
+"nShiftB": [
+40,
+8,
+"unsigned long long nShiftB;",
+"0x0000000140B3F330"
+]
+},
 "Entry_140B45470": {
 "bFlag": [
 68,
@@ -41641,6 +41685,14 @@
 4,
 "unsigned int nKey;",
 "0x0000000140B464B0"
+]
+},
+"Entry_140B493E0": {
+"nKey": [
+0,
+4,
+"unsigned int nKey;",
+"0x0000000140B493E0"
 ]
 },
 "Entry_140B55F50": {
@@ -44855,6 +44907,14 @@
 4,
 "long nThreshold;",
 "0x0000000140A0D990"
+]
+},
+"Extra_140A20740": {
+"nLayout": [
+1,
+1,
+"unsigned char nLayout;",
+"0x0000000140A20740"
 ]
 },
 "Extra_140A35960": {
@@ -50155,6 +50215,38 @@
 "0x0000000140B2E440"
 ]
 },
+"Index_140B3F330": {
+"bReady": [
+12,
+1,
+"volatile bool bReady;",
+"0x0000000140B3F330"
+],
+"nEntries": [
+168,
+4,
+"unsigned int nEntries;",
+"0x0000000140B3F330"
+],
+"nMask": [
+24,
+8,
+"unsigned long long nMask;",
+"0x0000000140B3F330"
+],
+"nShift": [
+16,
+8,
+"unsigned long long nShift;",
+"0x0000000140B3F330"
+],
+"pEntries": [
+176,
+8,
+"Entry_140B3F330* pEntries;",
+"0x0000000140B3F330"
+]
+},
 "Indices_140F0AA30": {
 "pData": [
 0,
@@ -54453,6 +54545,14 @@
 "0x0000000140B3CCE0"
 ]
 },
+"Key_140B3F330": {
+"aBytes": [
+0,
+16,
+"unsigned char aBytes[16];",
+"0x0000000140B3F330"
+]
+},
 "Key_140B93870": {
 "nHigh": [
 0,
@@ -56607,6 +56707,38 @@
 8,
 "LocInfo_141577570* locinfo;",
 "0x0000000141577570"
+]
+},
+"Location_140B3F330": {
+"nFieldA": [
+8,
+8,
+"unsigned long long nFieldA;",
+"0x0000000140B3F330"
+],
+"nFieldB": [
+16,
+8,
+"unsigned long long nFieldB;",
+"0x0000000140B3F330"
+],
+"nOffset": [
+24,
+8,
+"unsigned long long nOffset;",
+"0x0000000140B3F330"
+],
+"nTable": [
+0,
+8,
+"unsigned long long nTable;",
+"0x0000000140B3F330"
+],
+"nValue": [
+32,
+8,
+"unsigned long long nValue;",
+"0x0000000140B3F330"
 ]
 },
 "LockGuard_140B484F0": {
@@ -78679,6 +78811,20 @@
 8,
 "Value_14132A2D0* pValue;",
 "0x000000014132A2D0"
+]
+},
+"Node_141333F20": {
+"aValue": [
+8,
+1,
+"char aValue[1];",
+"0x0000000141333F20"
+],
+"pNext": [
+0,
+8,
+"Node_141333F20* pNext;",
+"0x0000000141333F20"
 ]
 },
 "Node_141349680": {
@@ -119149,6 +119295,74 @@
 "0x0000000140BCD6E0"
 ]
 },
+"ResourceDesc_140A20740": {
+"Alignment": [
+8,
+8,
+"unsigned long long Alignment;",
+"0x0000000140A20740"
+],
+"DepthOrArraySize": [
+28,
+2,
+"unsigned short DepthOrArraySize;",
+"0x0000000140A20740"
+],
+"Dimension": [
+0,
+4,
+"unsigned int Dimension;",
+"0x0000000140A20740"
+],
+"Flags": [
+48,
+4,
+"unsigned int Flags;",
+"0x0000000140A20740"
+],
+"Format": [
+32,
+4,
+"unsigned int Format;",
+"0x0000000140A20740"
+],
+"Height": [
+24,
+4,
+"unsigned int Height;",
+"0x0000000140A20740"
+],
+"Layout": [
+44,
+4,
+"unsigned int Layout;",
+"0x0000000140A20740"
+],
+"MipLevels": [
+30,
+2,
+"unsigned short MipLevels;",
+"0x0000000140A20740"
+],
+"SampleCount": [
+36,
+4,
+"unsigned int SampleCount;",
+"0x0000000140A20740"
+],
+"SampleQuality": [
+40,
+4,
+"unsigned int SampleQuality;",
+"0x0000000140A20740"
+],
+"Width": [
+16,
+8,
+"unsigned long long Width;",
+"0x0000000140A20740"
+]
+},
 "Resource_140A2F2A0": {
 "pData": [
 8,
@@ -141709,6 +141923,32 @@
 "0x000000014113AC10"
 ]
 },
+"Table_141333F20": {
+"nBuckets": [
+24,
+8,
+"unsigned long long nBuckets;",
+"0x0000000141333F20"
+],
+"nCount": [
+40,
+8,
+"unsigned long long nCount;",
+"0x0000000141333F20"
+],
+"p08": [
+8,
+8,
+"void* p08;",
+"0x0000000141333F20"
+],
+"ppBuckets": [
+32,
+8,
+"Node_141333F20** ppBuckets;",
+"0x0000000141333F20"
+]
+},
 "Table_141351E60": {
 "nBucketCount": [
 0,
@@ -143279,6 +143519,74 @@
 1024,
 "char szText[0x400];",
 "0x0000000140BD3D70"
+]
+},
+"TextureInfo_140A20740": {
+"bTypedFormat": [
+60,
+1,
+"bool bTypedFormat;",
+"0x0000000140A20740"
+],
+"nArraySize": [
+32,
+2,
+"unsigned short nArraySize;",
+"0x0000000140A20740"
+],
+"nDepth": [
+28,
+2,
+"unsigned short nDepth;",
+"0x0000000140A20740"
+],
+"nFlags": [
+4,
+4,
+"unsigned int nFlags;",
+"0x0000000140A20740"
+],
+"nFormat": [
+8,
+1,
+"unsigned char nFormat;",
+"0x0000000140A20740"
+],
+"nHeight": [
+24,
+4,
+"unsigned int nHeight;",
+"0x0000000140A20740"
+],
+"nMipLevels": [
+36,
+2,
+"unsigned short nMipLevels;",
+"0x0000000140A20740"
+],
+"nSamplesLog2": [
+40,
+1,
+"unsigned char nSamplesLog2;",
+"0x0000000140A20740"
+],
+"nType": [
+0,
+1,
+"unsigned char nType;",
+"0x0000000140A20740"
+],
+"nWidth": [
+20,
+4,
+"unsigned int nWidth;",
+"0x0000000140A20740"
+],
+"tExtra": [
+9,
+9,
+"Extra_140A20740 tExtra;",
+"0x0000000140A20740"
 ]
 },
 "TextureView_140A2E310": {

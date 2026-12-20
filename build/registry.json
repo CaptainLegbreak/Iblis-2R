@@ -774,6 +774,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern const unsigned int g_0000000141670680[];"
 },
+"0x0000000141670788": {
+"name": "g_0000000141670788",
+"proto": "unsigned int[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const unsigned int g_0000000141670788[];"
+},
 "0x0000000141670810": {
 "name": "g_0000000141670810",
 "proto": "int[]",
@@ -789,13 +795,19 @@
 "0x00000001416708E0": {
 "name": "g_00000001416708E0",
 "proto": "unsigned int[]",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern const unsigned int g_00000001416708E0[];"
+},
+"0x0000000141670B00": {
+"name": "g_0000000141670B00",
+"proto": "unsigned int[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const unsigned int g_0000000141670B00[];"
 },
 "0x0000000141671F90": {
 "name": "g_0000000141671F90",
 "proto": "unsigned int[]",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const unsigned int g_0000000141671F90[];"
 },
 "0x0000000141686E88": {
@@ -35325,7 +35337,7 @@
 "0x0000000141E14C40": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 158 unit(s)",
+"source": "declarations in 159 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_0000000141E14C40[4];"
 },
 "0x0000000141E14C70": {
@@ -89177,7 +89189,7 @@
 "0x00000001401316E0": {
 "name": "sub_00000001401316E0",
 "proto": "void*(D2MissileStrc*,int)",
-"source": "declarations in 15 unit(s)",
+"source": "declarations in 16 unit(s)",
 "text": "void*sub_00000001401316E0(D2MissileStrc*,int);"
 },
 "0x0000000140132740": {
@@ -93037,6 +93049,12 @@
 "proto": "int(Unit*,int,int)",
 "source": "definition in 0x0000000140200490",
 "text": "int sub_0000000140200490(Unit*u,int id,int level);"
+},
+"0x0000000140200600": {
+"name": "PLRSKILLS_MotionMissiles",
+"proto": "int(D2UnitStrc*,int,int)",
+"source": "definition in 0x0000000140200600",
+"text": "int PLRSKILLS_MotionMissiles(D2UnitStrc*u,int id,int level);"
 },
 "0x00000001402008B0": {
 "name": "sub_00000001402008B0",
@@ -142262,6 +142280,12 @@
 "source": "definition in 0x0000000140A205A0",
 "text": "int sub_0000000140A205A0(unsigned char nType);"
 },
+"0x0000000140A20740": {
+"name": "sub_0000000140A20740",
+"proto": "Result_140A20740(ResourceDesc_140A20740*,Extra_140A20740*,TextureInfo_140A20740 const*)",
+"source": "definition in 0x0000000140A20740",
+"text": "Result_140A20740 sub_0000000140A20740(ResourceDesc_140A20740* pDesc, Extra_140A20740* pExtra, const TextureInfo_140A20740* pInfo);"
+},
 "0x0000000140A20A20": {
 "name": "sub_0000000140A20A20",
 "proto": "void(Pool_140A20A20*)",
@@ -149060,6 +149084,12 @@
 "source": "definition in 0x0000000140B3F1B0",
 "text": "unsigned char sub_0000000140B3F1B0();"
 },
+"0x0000000140B3F330": {
+"name": "Store_140B3F330::Locate",
+"proto": "unsigned char(Key_140B3F330,Location_140B3F330*)",
+"source": "definition in 0x0000000140B3F330",
+"text": "unsigned char Store_140B3F330::Locate(Key_140B3F330 tKey, Location_140B3F330* pLocation);"
+},
 "0x0000000140B3F400": {
 "name": "sub_0000000140B3F400",
 "proto": "unsigned char(void*,void*,int*)",
@@ -149221,6 +149251,12 @@
 "proto": "void(Owner_140B49350*,unsigned int)",
 "source": "definition in 0x0000000140B49350",
 "text": "void sub_0000000140B49350(Owner_140B49350* pOwner, unsigned int nTables);"
+},
+"0x0000000140B493E0": {
+"name": "HashMap_140B493E0::Rehash",
+"proto": "void(unsigned int)",
+"source": "definition in 0x0000000140B493E0",
+"text": "void HashMap_140B493E0::Rehash(unsigned int nBuckets);"
 },
 "0x0000000140B49750": {
 "name": "sub_0000000140B49750",
@@ -198703,6 +198739,12 @@
 "proto": "void*(sub_0000000141333C20_Object*)",
 "source": "definition in 0x0000000141333C20",
 "text": "void* sub_0000000141333C20(sub_0000000141333C20_Object* pObject);"
+},
+"0x0000000141333F20": {
+"name": "sub_0000000141333F20",
+"proto": "void(Table_141333F20*)",
+"source": "definition in 0x0000000141333F20",
+"text": "void sub_0000000141333F20(Table_141333F20* pThis);"
 },
 "0x0000000141334190": {
 "name": "sub_0000000141334190",
