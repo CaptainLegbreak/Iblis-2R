@@ -293,6 +293,14 @@
 "0x0000000140B58E20"
 ]
 },
+"Allocator_140D1F1C0": {
+"pVTable": [
+0,
+8,
+"const AllocatorVTable_140D1F1C0* pVTable;",
+"0x0000000140D1F1C0"
+]
+},
 "Allocator_140D641B0": {
 "pVtbl": [
 0,
@@ -41244,6 +41252,12 @@
 ]
 },
 "Entry_140610610": {
+"nRecord": [
+4,
+4,
+"int nRecord;",
+"0x000000014010FE30"
+],
 "nState": [
 60,
 4,
@@ -45863,6 +45877,20 @@
 4,
 "FT_Pos y;",
 "0x00000001409F3BB0"
+]
+},
+"FT_Vector_1409D5880": {
+"x": [
+0,
+4,
+"FT_Pos x;",
+"0x00000001409D5880"
+],
+"y": [
+4,
+4,
+"FT_Pos y;",
+"0x00000001409D5880"
 ]
 },
 "FT_Vector_1409D9380": {
@@ -78805,6 +78833,44 @@
 "0x0000000140D1B420"
 ]
 },
+"Node_140D1F1C0": {
+"nColor": [
+24,
+1,
+"unsigned char nColor;",
+"0x0000000140D1F1C0"
+],
+"nKey": [
+32,
+1,
+"unsigned char nKey;",
+"0x0000000140D1F1C0"
+],
+"pLeft": [
+8,
+8,
+"Node_140D1F1C0* pLeft;",
+"0x0000000140D1F1C0"
+],
+"pParent": [
+0,
+8,
+"Node_140D1F1C0* pParent;",
+"0x0000000140D1F1C0"
+],
+"pRight": [
+16,
+8,
+"Node_140D1F1C0* pRight;",
+"0x0000000140D1F1C0"
+],
+"tValue": [
+40,
+104,
+"Object_140D1F270 tValue;",
+"0x0000000140D1F1C0"
+]
+},
 "Node_140D269C0": {
 "handler": [
 40,
@@ -81795,6 +81861,24 @@
 8,
 "Pair field5C;",
 "0x0000000140128690"
+],
+"nFlags124": [
+292,
+4,
+"unsigned int nFlags124;",
+"0x00000001401196D0"
+],
+"nFlags128": [
+296,
+4,
+"unsigned int nFlags128;",
+"0x00000001401196D0"
+],
+"pAttachment": [
+168,
+8,
+"void* pAttachment;",
+"0x00000001401196D0"
 ]
 },
 "Object1407C2850": {
@@ -114463,6 +114547,12 @@
 4,
 "int nCategory;",
 "0x00000001400AC6E0"
+],
+"nFlags": [
+175,
+1,
+"unsigned char nFlags;",
+"0x000000014010FE30"
 ],
 "nLinked": [
 187,
