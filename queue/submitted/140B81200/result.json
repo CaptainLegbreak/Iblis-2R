@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B81200",
+ "target": "Curl_debug",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Curl_set_in_callback"
+ ],
+ "functions_verified": [
+  "0x0000000140B81200"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5424a7fdcdeefe504ced25a494546b1cbd3a37873b1f9d0920c4107df1bee072",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:28:21",
+ "contributor": "claude",
+ "chat": "2r-cz7q",
+ "attempts": 1,
+ "history": []
+}
