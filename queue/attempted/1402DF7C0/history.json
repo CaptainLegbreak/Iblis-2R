@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 13:26:10",
+  "released": "2026-12-20 13:28:41",
+  "reason": "register choice and copy-loop addressing (dest relative to source in ours); element copy and capacity store match (see notes)",
+  "compiles": 6,
+  "distance": 1004,
+  "last_problem": "sub_00000001402DF7C0: ours is 315 bytes, the original is 311",
+  "best": true
+ }
+]
