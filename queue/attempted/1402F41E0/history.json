@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 00:46:18",
+  "released": "2026-12-20 00:50:21",
+  "reason": "Full primary baseline494/native501; all scalar operationals match, six groups native RBX home versus push/extra16frame/incoming5th slot/NOP. Actual5slots retained; no fake6thformal/padding/helperparity.",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_00000001402F41E0: ours is 494 bytes, the original is 501",
+  "best": true
+ }
+]
