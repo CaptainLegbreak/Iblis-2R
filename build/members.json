@@ -149270,11 +149270,35 @@
 "bool bCounted7;",
 "0x0000000140B98730"
 ],
+"nB50": [
+2896,
+8,
+"long long nB50;",
+"0x0000000140B989B0"
+],
+"nB58": [
+2904,
+8,
+"long long nB58;",
+"0x0000000140B989B0"
+],
+"nCB8": [
+3256,
+4,
+"int nCB8;",
+"0x0000000140B989B0"
+],
 "nElapsed10": [
 2992,
 8,
 "long long nElapsed10;",
 "0x0000000140B98730"
+],
+"nFlagsB6C": [
+2924,
+4,
+"unsigned int nFlagsB6C;",
+"0x0000000140B989B0"
 ],
 "nTotal3": [
 2952,
@@ -149305,6 +149329,18 @@
 8,
 "long long nTotal7;",
 "0x0000000140B98730"
+],
+"tBF8": [
+3064,
+16,
+"Time_140B98730 tBF8;",
+"0x0000000140B989B0"
+],
+"tC10": [
+3088,
+16,
+"Time_140B98730 tC10;",
+"0x0000000140B989B0"
 ],
 "tMark1": [
 3032,
@@ -161405,6 +161441,26 @@
 1,
 "bool sock_accepted;",
 "0x0000000140B82F60"
+]
+},
+"curl_blob": {
+"data": [
+0,
+8,
+"void* data;",
+"0x0000000140B7BBC0"
+],
+"flags": [
+16,
+4,
+"unsigned int flags;",
+"0x0000000140B7BBC0"
+],
+"len": [
+8,
+8,
+"unsigned long long len;",
+"0x0000000140B7BBC0"
 ]
 },
 "curltime_140B7A400": {

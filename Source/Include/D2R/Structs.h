@@ -11471,6 +11471,7 @@ struct __m128;
 struct __std_exception_data;
 struct _iobuf;
 struct connectdata;
+struct curl_blob;
 struct curltime_140B7A400;
 struct inflate_mode;
 struct inflate_state;
@@ -83694,7 +83695,12 @@ struct Timer_1414FA760
 
 struct Timers_140B98730
 {
-    char _unk0x00[0xB88];
+    char _unk0x00[0xB50];
+    long long nB50;                                  // +0xB50  0x0000000140B989B0
+    long long nB58;                                  // +0xB58  0x0000000140B989B0
+    char _unk0xB60[0xC];
+    unsigned int nFlagsB6C;                          // +0xB6C  0x0000000140B989B0
+    char _unk0xB70[0x18];
     long long nTotal3;                               // +0xB88  0x0000000140B98730
     long long nTotal4;                               // +0xB90  0x0000000140B98730
     long long nTotal5;                               // +0xB98  0x0000000140B98730
@@ -83705,7 +83711,12 @@ struct Timers_140B98730
     Time_140B98730 tStart;                           // +0xBC8  0x0000000140B98730
     Time_140B98730 tMark1;                           // +0xBD8  0x0000000140B98730
     Time_140B98730 tMark9;                           // +0xBE8  0x0000000140B98730
-    char _unk0xBF8[0xC5];
+    Time_140B98730 tBF8;                             // +0xBF8  0x0000000140B989B0
+    char _unk0xC08[0x8];
+    Time_140B98730 tC10;                             // +0xC10  0x0000000140B989B0
+    char _unk0xC20[0x98];
+    int nCB8;                                        // +0xCB8  0x0000000140B989B0
+    char _unk0xCBC[0x1];
     bool bCounted7;                                  // +0xCBD  0x0000000140B98730
 };
 
@@ -88216,6 +88227,13 @@ struct connectdata
     curl_socket_t sock[2];                           // +0x1F0  0x0000000140B82F60
     char _unk0x200[0x1C1];
     bool sock_accepted;                              // +0x3C1  0x0000000140B82F60
+};
+
+struct curl_blob
+{
+    void* data;                                      // +0x00  0x0000000140B7BBC0
+    unsigned long long len;                          // +0x08  0x0000000140B7BBC0
+    unsigned int flags;                              // +0x10  0x0000000140B7BBC0
 };
 
 struct inflate_mode
