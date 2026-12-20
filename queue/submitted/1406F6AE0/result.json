@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406F6AE0",
+ "target": "sub_00000001406F6AE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1406F6AE0::TypeInfo_1406F6AE0, TypeInfo_1406F6AE0::TypeInfo_1406F6AE0, TypeInfo_1406F6AE0::operator==, GetTypeInfo_1406F6AE0, Any_1406F6AE0::Type, Any_1406F6AE0::Data, FindBase_1406F6AE0"
+ ],
+ "functions_verified": [
+  "0x00000001406F6AE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e34abac9fdd987273ec07d58008783bcdb3cab79c17c13962c3d81966dd2cb66",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:12:36",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:48:15",
+   "released": "2026-12-19 22:54:25",
+   "reason": "216/219: only the register choice differs (original keeps the accessor result in rcx via mov rcx,rax); same blocker as the rest of the type-cast family, best.cpp from the closest base",
+   "compiles": 2,
+   "distance": 1003,
+   "last_problem": "sub_00000001406F6AE0: ours is 216 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
