@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:35:13",
+  "released": "2026-12-20 01:41:14",
+  "reason": "2 bytes short: every store in the original's order, but our compiler keeps the constant 1 in rdi (an extra saved register) where the original writes immediates; probably PGO compiling this cold constructor for size; see NOTES.md",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "Settings_1407C2750::Settings_1407C2750: ours is 246 bytes, the original is 248",
+  "best": true
+ }
+]
