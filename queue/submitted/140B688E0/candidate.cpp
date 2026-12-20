@@ -1,7 +1,7 @@
 // Writes "Failed to create security descriptor..." into the 256-byte buffer, then appends the text for the error
 // code, keeping the buffer terminated. Returns the total length.
 unsigned long long sub_0000000140B43A40(char* pBuffer, unsigned long long nSize, const char* pText);   // 0x0000000140B43A40
-unsigned long long sub_0000000140BCA7D0(char* pBuffer, unsigned long long nSize, unsigned int nError);   // 0x0000000140BCA7D0
+unsigned long long sub_0000000140BCA7D0(char* pBuffer, unsigned long long nSize, int nError);   // 0x0000000140BCA7D0
 
 inline unsigned long long AppendError_140B688E0(char* pBuffer, unsigned long long nSize, unsigned int nError)
 {
