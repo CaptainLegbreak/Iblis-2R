@@ -1,0 +1,64 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141548204",
+ "target": "sub_0000000141548204",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141548204"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "875d6fe69a74a1fd970799db5115d2ab3dcbfd768e541ed03c0928f837d02429",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:28:58",
+ "contributor": "claude",
+ "chat": "2r-hard01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 19:29:55",
+   "released": "2026-12-11 19:31:07",
+   "reason": "jmp thunk in runtime area: bytes EQUAL but target has a library name in the verified tree; likely runtime",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  },
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 08:06:33",
+   "released": "2026-12-13 08:06:38",
+   "reason": "twin of 0x0000000140CC5B20 re-addressed, not equal:",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000141548204+0x1: sub_0000000140CC5B30 is marked 0x140cc5b30 but the original uses 0x141547fec"
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 04:21:43",
+   "released": "2026-12-19 04:21:52",
+   "reason": "clone_port from twin 0x0000000141594E20: COMPILE_ERROR:   Z:\\home\\claude\\iblis-2r\\work\\141548204\\candidate.cpp(4): error C2801: 'operator =' must be a non-static member   Z:\\home\\claude\\iblis-2r\\work\\141548204\\candidate.cpp(9): error C2065: '=': undeclared identifier",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\141548204\\candidate.cpp(4): error C2801: 'operator =' must be a non-static member"
+  },
+  {
+   "chat": "2r-fc41",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 13:07:38",
+   "released": "2026-12-19 21:08:14",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}

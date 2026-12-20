@@ -1,0 +1,64 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141548240",
+ "target": "sub_0000000141548240",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141548240"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "edd88d7be435755647f146eb5fbf9536787e69ee619b7e0ceae65ad1020b7b5b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:28:59",
+ "contributor": "claude",
+ "chat": "2r-hard01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 20:05:25",
+   "released": "2026-12-11 20:06:58",
+   "reason": "jmp thunk in runtime area: bytes EQUAL but target has a library name in the verified tree; likely runtime",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 04:22:15",
+   "released": "2026-12-19 04:22:28",
+   "reason": "clone_port from twin 0x0000000140CC9C00: COMPILE_ERROR:   Z:\\home\\claude\\iblis-2r\\work\\141548240\\candidate.cpp(2): error C2059: syntax error: '?'   Z:\\home\\claude\\iblis-2r\\work\\141548240\\candidate.cpp(2): error C2018: unknown character '0x40'",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\141548240\\candidate.cpp(2): error C2059: syntax error: '?'"
+  },
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-19 20:57:32",
+   "released": "2026-12-19 21:10:36",
+   "reason": "Runtime-range import thunk; clone_port from its twin still points at the wrong import (the twin's import differs). Needs the right import marker, which earlier lanes could not settle either.",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:05:25",
+   "released": "2026-12-20 02:13:03",
+   "reason": "CRT-range import/ICF thunk: bytes match a forward, but the target is a library symbol (0x141548088 is a shared_ptr deleting dtor in the tree) or the twin's import differs; same as the 3 earlier attempts. Should be marked middleware",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+  }
+ ]
+}
