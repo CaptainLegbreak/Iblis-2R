@@ -1,0 +1,6 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-19 22:59:21
+
+Full source identity RoomTile877 LinkedTileDataManager +Collisn309 ReplaceTileCollision, actual8slots fromown2FAED0. All6directrolesknownordinary/matched APIs. Fullsourceadaptationstored, NO validparity/EQUALreport.
+STOCK TOOL GATE: firstfullbody stockmatch at+F3 reports g_0000000141730A00 noaddressmarker/originaluses0x1ab490004 OUTSIDE configuredimage, althoughreal trailingmarker0x141730A00 present. Source2Darray[6][7] markersyntax fixedONLY with equivalentstandardtypedef intRemapRow[7];externconstRemapRowg[6], SAMEtrueVA/tablelayout/code. Stocknowrecognizesmarker butSTILLexpectsOUTSIDEIMAGE0x1ab490004. OwnBRIEFshowsR10=imagebase andread[R10+RCX*4+17309FC]; actualsourceRoomTile1492 gnWallTileTypeRemap6x7 index(oldtype-1) correspondsreal141730A00. Firsttable indices20 at141730990. No fakeoutsideimage marker, newdata extraction, manual image/codefallback, checker/tool/settings edits, normalization override, or directprotectedwork. STOPPED onceformatfixdidnotresolve; releaseowner-review technicalgate, no sourcegrammarsearch.
+Two launches samefullsemanticbody differingONLYdeclarationtypedef syntax. Primarynormalfunctionsallported; nativecomparisonreliablemetricsnotavailable dueaddressgate. Inlinehelpers/opaqueAPIs no clobber/parity claim. Standard source referencedtablesexternal, no inventedliterals.

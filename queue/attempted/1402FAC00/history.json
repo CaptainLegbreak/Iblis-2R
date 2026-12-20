@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 22:55:27",
+  "released": "2026-12-19 22:59:21",
+  "reason": "Stockmatchglobal+F3expectsOUTSIDEIMAGE0x1ab490004 forcorrectreal141730A00 table; equivalentrowtypedef fixesmarkerparsingonly,errorpersists. Fullprimarysourcepreserved,no fakeVA/manualfallback/checkeroverride. Technicalownerreviewgate,2launchessamebody.",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_00000001402FAC00+0xf3: g_0000000141730A00 is marked 0x141730a00 but the original uses 0x1ab490004"
+ }
+]
