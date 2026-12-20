@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:12:32",
+  "released": "2026-12-20 12:21:02",
+  "reason": "same length 535; only the copy loop differs: original biases dest by +0x14 (ours +0x10). Default ctor fixed with body assignments tail-first; see notes",
+  "compiles": 16,
+  "distance": 1015,
+  "last_problem": "MessageVector_140C948E0::Resize+0x13a: sub_0000000140D74250 is marked 0x140d74250 but the original uses 0x14ec17c06",
+  "best": true
+ }
+]
