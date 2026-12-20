@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014103CFA0",
+ "target": "sub_000000014103CFA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec2_14103CFA0::Vec2_14103CFA0"
+ ],
+ "functions_verified": [
+  "0x000000014103CFA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x10 -> +0x18; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "b4f0d6a480b91c570d77f8820df62b057be503f12c29f24c5e030c357058ba44",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:41:04",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 06:18:21",
+   "released": "2026-12-14 06:21:32",
+   "reason": "rbx saved in a different home slot",
+   "compiles": 13,
+   "distance": 2,
+   "last_problem": "sub_000000014103CFA0: 2 byte(s) differ, first at +0x4: ours 10 57 48 83 ec 30 48 8b / original 18 57 48 83 ec 30 48 8b",
+   "best": true
+  }
+ ]
+}
