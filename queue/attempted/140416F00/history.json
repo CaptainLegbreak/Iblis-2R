@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 02:13:03",
+  "released": "2026-12-20 02:16:09",
+  "reason": "Complete pure cube-input source3800, all6 inputs18actual assertions modern local recipe guards; three bounded fullsource builds3842/3810/3830 normalized; remaining inventory/input/save/flags/output scheduling broad, no EQUAL.",
+  "compiles": 3,
+  "distance": 1136,
+  "last_problem": "sub_0000000140416F00: ours is 3956 bytes, the original is 3800",
+  "best": true
+ }
+]
