@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-20 00:24:49",
+  "released": "2026-12-20 00:30:27",
+  "reason": "registers only: capacity/new block in swapped callee-saved regs",
+  "compiles": 8,
+  "distance": 1020,
+  "last_problem": "sub_0000000140B24F90+0x63: memcpy is marked 0x1415714e0 but the original uses 0x1059a38bf",
+  "best": true
+ }
+]
