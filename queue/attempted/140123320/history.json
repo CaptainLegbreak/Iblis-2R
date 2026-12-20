@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:47:38",
+  "released": "2026-12-19 17:49:31",
+  "reason": "Four valid full-source bodies771/759/768/768 vs804 plus corrected whitespace compileerror; native separate undead bit predicates/AL CFG and result/save phases differ. Modern filter/mode extension and all API slots faithfully retained.",
+  "compiles": 5,
+  "distance": 1033,
+  "last_problem": "sub_0000000140123320: ours is 768 bytes, the original is 804",
+  "best": true
+ }
+]
