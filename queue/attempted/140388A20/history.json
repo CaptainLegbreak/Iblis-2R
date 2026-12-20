@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "ACT5Q2_SpawnRescuePortal: ours is 1460 bytes, the original is 1467",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 02:25:22",
+  "released": "2026-12-20 02:37:57",
+  "reason": "1460 vs 1467, frame 0x80 vs 0x90: spill/register choices differ from +0x60 on (orig keeps the record x/y in ebp/r14 and spills [rsp+0x50..]); not a dropped-argument case. Not attempted beyond the previous best",
+  "compiles": 3,
+  "distance": 1007,
+  "last_problem": "ACT5Q2_SpawnRescuePortal: ours is 1460 bytes, the original is 1467"
  }
 ]
