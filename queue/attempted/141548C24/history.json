@@ -28,5 +28,15 @@
   "compiles": 3,
   "distance": null,
   "last_problem": "sub_0000000141548C24+0x3: import GetCurrentThreadId, but the original uses ?!DeleteCriticalSection"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 02:05:25",
+  "released": "2026-12-20 02:13:07",
+  "reason": "CRT-range import/ICF thunk: bytes match a forward, but the target is a library symbol (0x141548088 is a shared_ptr deleting dtor in the tree) or the twin's import differs; same as the 3 earlier attempts. Should be marked middleware",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000141548C24+0x3: import GetCurrentThreadId, but the original uses ?!DeleteCriticalSection"
  }
 ]
