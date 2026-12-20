@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-20 02:31:13",
+  "released": "2026-12-20 02:43:52",
+  "reason": "close; register choice and GPR broadcast differ, see NOTES.md",
+  "compiles": 8,
+  "distance": 1002,
+  "last_problem": "sub_0000000140F18870: ours is 228 bytes, the original is 230",
+  "best": true
+ }
+]
