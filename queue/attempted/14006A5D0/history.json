@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 10:40:59",
+  "released": "2026-12-20 10:47:55",
+  "reason": "same length (510 B); left the shrink path's double pData load and the copy loop's +0x10 vs +0x14 destination bias / first-store order. NOTES.md",
+  "compiles": 7,
+  "distance": 1015,
+  "last_problem": "MessageVector_14006A5D0::Resize+0x35: sub_000000014006B660 is marked 0x14006b660 but the original uses 0x14016fcf1",
+  "best": true
+ }
+]
