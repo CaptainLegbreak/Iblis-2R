@@ -62,3 +62,8 @@ source form; recommend the survey exclude it from the queue.
   register choice after the descriptor call and movups vs movdqu/movaps. Several chats have released them; the
   queue keeps handing them out. One fix (perhaps in how match.py models LTCG code generation) would cover the
   family. Notes and best source are in queue/attempted/1405A4790/.
+
+- 2026-12-20 (chat 2r-w2zu): the handler at 0x14156F43C (an unnamed import thunk, 99 functions, mostly pm_ code) is
+  __C_specific_handler, so those functions use SEH `__try { ... } __except (1) { ... }`, not C++ try/catch (their
+  handler data is a scope table, not $cppxdata). 0x140A19500 (pm_dxgi::Instance::Present) matched that way, with only
+  the swap chain Present call inside the __try.
