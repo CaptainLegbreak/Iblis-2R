@@ -179,6 +179,43 @@ def _loads(insns, leas):
 _IMG = []
 
 
+def _mov_feeding(insns, j, k, starts):
+    """For a removed `lea reg, [src + disp]` at insns[j] (the setup of a dropped argument of the call at insns[k]):
+    the index of the `mov src32, imm` it was built from, when src is another argument register, that mov is the only
+    write of src between it and the call, and nothing else reads src in between. Else None."""
+    ins = insns[j]
+    if ins.mnemonic != 'lea' or len(ins.operands) != 2 or ins.operands[1].type != x86.X86_OP_MEM:
+        return None
+    mem = ins.operands[1].mem
+    if mem.index != 0 or mem.base == 0:
+        return None
+    src = next((r for r in range(16) if _R64[r] == mem.base), None)
+    if src is None or src not in (1, 2, 8, 9):
+        return None
+    regs = None
+    for p in range(4):
+        if _R64[[1, 2, 8, 9][p]] == mem.base:
+            regs = ARG_REGS[p]
+    if regs is None:
+        return None
+    for i in range(j - 1, max(-1, j - 12), -1):
+        x = insns[i]
+        if x.address in starts and i != j - 1 and False:
+            return None
+        if x.group(capstone.CS_GRP_JUMP) or x.group(capstone.CS_GRP_CALL) or x.group(capstone.CS_GRP_RET):
+            return None
+        if _writes(x, regs):
+            if x.mnemonic == 'mov' and _writes_only(x, regs) and x.operands[1].type == x86.X86_OP_IMM:
+                # nothing between it and the call may read src, other than the removed lea
+                if any(_reads(insns[q], regs) for q in range(i + 1, k) if q != j):
+                    return None
+                return i
+            return None
+        if _reads(x, regs):
+            return None
+    return None
+
+
 def _image_bytes(va, n):
     """`n` bytes of the image at `va`, or None."""
     try:
@@ -271,7 +308,7 @@ def strip(obj, fsym, marker_for, drops):
                 and (ins.address + ins.size - (ins.imm_offset and 0)) not in rel_at:
             if not any(o in rel_at for o in range(ins.address, ins.address + ins.size)):
                 targets.add(ins.operands[0].imm)
-    cut, recs, repl, zsites = [], [], {}, {}
+    cut, recs, repl, zsites, fsites = [], [], {}, {}, {}
     for k, ins in enumerate(insns):
         if ins.mnemonic != 'call' or ins.size != 5:
             continue
@@ -288,6 +325,9 @@ def strip(obj, fsym, marker_for, drops):
                 recs.append(dict(at='+%#x' % (insns[j].address - fsym['value']), callee=va_key(callee),
                                  name=drops[callee].get('name', ''), argument=p + 1,
                                  removed='%s %s' % (insns[j].mnemonic, insns[j].op_str), bytes=bytes(insns[j].bytes).hex()))
+                m = _mov_feeding(insns, j, k, targets)
+                if m is not None:
+                    fsites[insns[j].address] = insns[m].address
                 continue
             if j is not None:
                 continue
@@ -311,6 +351,12 @@ def strip(obj, fsym, marker_for, drops):
     # padding; removing bytes before it moves the target, so the run is re-made to keep it aligned, as the compiler
     # would have
     pad = {}
+    # loop heads: targets of a backward branch (the compiler aligns those to 16 even when no padding was needed)
+    heads = set()
+    for ins in insns:
+        if ins.group(capstone.CS_GRP_JUMP) and ins.operands and ins.operands[0].type == x86.X86_OP_IMM \
+                and ins.operands[0].imm <= ins.address:
+            heads.add(ins.operands[0].imm)
     for k, ins in enumerate(insns):
         if ins.address in targets and ins.address % 16 == 0:
             j = k
@@ -318,23 +364,78 @@ def strip(obj, fsym, marker_for, drops):
                 j -= 1
             if j < k:
                 pad[insns[j].address] = [insns[i].address for i in range(j, k)]
+    # a loop head with no padding of its own: the compiler aligns a loop head when that costs few bytes, which the
+    # removal can change; it is padded below only where the image has exactly that padding before it
+    bare = set(a for a in heads if a > fsym['value'] and a in {i.address for i in insns}
+               and not any(a in run or a == st for st, run in pad.items()))
+    for k, ins in enumerate(insns):
+        if ins.address in bare and k and _is_nop(insns[k - 1]):
+            bare.discard(ins.address)
     padded = set(a for run in pad.values() for a in run)
+    # a jump table in the section after the code is 4-aligned with nops before it: made again where it moves
+    tstart = None
+    for off, idx, kind in sec['relocs']:
+        t = obj.symbols[idx]
+        if kind == 'ADDR32NB' and t['sec'] == fsym['sec'] and fsym['value'] < t['value'] < end \
+                and fsym['value'] <= off < t['value']:   # code refers forward to its table; the table back to code
+            tstart = t['value'] if tstart is None else min(tstart, t['value'])
+    tpad = []
+    if tstart is not None:
+        k = next((i for i, ins in enumerate(insns) if ins.address >= tstart), None)
+        if k is not None and insns[k].address == tstart:
+            j = k
+            while j > 0 and _is_nop(insns[j - 1]):
+                j -= 1
+            tpad = [insns[i].address for i in range(j, k)]
+            if tpad:
+                pad[tpad[0]] = tpad
+                padded.update(tpad)
+                tpad_align = 4
 
     # lay out again: the new offset of every instruction start
-    pos, at = {}, fsym['value']
-    out = bytearray(data[:fsym['value']])
-    layout = []
-    want, moved = None, set()
-    if zsites:
+    want = None
+    if True:
         try:
             v = marker_for(fsym)
         except Exception:
             v = None
         if isinstance(v, int):
             want = _image_bytes(v, end - fsym['value'] + 16)
+    byaddr = {ins.address: ins for ins in insns}
+    # a dropped argument built from another argument's constant (`mov edx, 0xa` ... `lea ecx, [rdx - 9]`): with no
+    # lea left, the image's scheduler loads that constant where the lea was, just before the call. Tried first, and
+    # kept only where the image has the load there.
+    fwd = {}
+    if want is not None and fsites:
+        at = fsym['value']
+        for ins in insns:
+            if ins.address in gone:
+                m = fsites.get(ins.address)
+                if m is not None:
+                    b = bytes(byaddr[m].bytes)
+                    o = at - fsym['value']
+                    if want[o:o + len(b)] == b:
+                        fwd[ins.address] = m
+                    at += 0 if m not in fwd.values() else len(b)
+                continue
+            if ins.address in fsites.values() and ins.address not in fwd.values():
+                # assume it moves; undone below if the image disagrees
+                continue
+            at += ins.size
+        # the trial walk above skipped every candidate mov; redo the decision exactly in the real layout below
+    pos, at = {}, fsym['value']
+    out = bytearray(data[:fsym['value']])
+    layout = []
+    moved = set(fwd.values())
     for ins in insns:
         pos[ins.address] = at
         if ins.address in gone:
+            m = fwd.get(ins.address)
+            if m is not None:
+                b = bytes(byaddr[m].bytes)
+                layout.append((None, b))   # a label on the moved load stays where its block starts
+                at += len(b)
+                continue
             la = zsites.get(ins.address)
             if la is not None and want is not None:
                 b = repl[la]
@@ -347,12 +448,21 @@ def strip(obj, fsym, marker_for, drops):
         if ins.address in moved:
             continue
         if ins.address in pad:
-            n = -at % 16
+            n = -at % (4 if tpad and ins.address == tpad[0] else 16)
             layout.append((None, NOPS_FOR(n)))
             at += n
             for a in pad[ins.address]:
                 pos[a] = pos[ins.address]
             continue
+        if ins.address in bare and want is not None:
+            n = -at % 16
+            o = at - fsym['value']
+            if n and want[o:o + n] == NOPS_FOR(n):
+                if os.environ.get('LTCG_DEBUG'):
+                    print('ltcg: padded loop head %#x with %d' % (ins.address, n), file=sys.stderr)
+                layout.append((None, NOPS_FOR(n)))
+                at += n
+                pos[ins.address] = at
         if ins.address in padded:
             continue
         if ins.address in repl:

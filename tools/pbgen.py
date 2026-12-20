@@ -464,8 +464,10 @@ def generate(va):
             decls.append(REPREADERS[f['packed_reader']][3] + '   // 0x%016X' % f['packed_reader'])
             publics.append('    inline ::google::protobuf::RepeatedField< %s>* mutable_%s() { return &%s_; }'
                            % (f['etype'], nm, nm))
+            # protoc 2.6.1 passes the field's declared tag here, the packed one for a packed field
+            dtag = f['packed_tag'] if f['packed'] else f['rep_tag']
             rep = 'sub_%016X(%d, %d, input, this->mutable_%s())' % (
-                f['rep_reader'], 1 if f['rep_tag'] < 128 else 2, f['rep_tag'], nm)
+                f['rep_reader'], 1 if dtag < 128 else 2, dtag, nm)
             pk = 'sub_%016X(input, this->mutable_%s())' % (f['packed_reader'], nm)
             f['read'], f['alt_read'] = (pk, rep) if f['packed'] else (rep, pk)
         elif f['kind'] == 'repeated' and f['reader'] in (0x140A7CB80, 0x140A7CC30):
@@ -586,6 +588,10 @@ def generate(va):
             raise ValueError('field at +0x%X after +0x%X: a gap pbgen does not lay out yet' % (f['off'], off))
         priv.append('    %s %s_;' % (f['ctype'], f['name']))
         off += f['size']
+        if f['kind'] == 'reprim' and f['packed']:
+            # protoc gives a packed field the size its last serialization measured
+            priv.append('    mutable int _%s_cached_byte_size_;' % f['name'])
+            off += 4
     body = src.split('\n// the constructor', 1)[0]
     body = re.sub(r'(bool MergePartialFromCodedStream\([^)]*\));\s*//\s*0x[0-9A-Fa-f]+', r'\1;', body)
     body = body.replace('    ::google::protobuf::UnknownFieldSet _unknown_fields_;\n', '\n'.join(priv) + '\n')

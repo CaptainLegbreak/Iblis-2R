@@ -727,6 +727,42 @@
    ],
    "manual": true,
    "evidence": "both direct call sites (0x1410874ec in 0x141087470, 0x141087746 in 0x141087710) store stack arguments 5, 6, 7 and 9 ([rsp+0x20], [rsp+0x28], [rsp+0x30], [rsp+0x40]) and never store argument 8 ([rsp+0x38]); LTCG dropped the unused argument; unlocks 0x141087710"
+  },
+  "0x0000000140735CE0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 7,
+   "manual": true,
+   "evidence": "WireFormatLite::ReadRepeatedPrimitive<int32>(tag_size, tag, input, values), out of line: none of its 7 call sites sets rcx; protoc passes tag_size, which ReadRepeatedPrimitive ignores (\"int,  // tag_size, unused.\")"
+  },
+  "0x0000000141191DE0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "WireFormatLite::ReadRepeatedPrimitive<int64>(tag_size, tag, input, values), out of line: none of its 6 call sites sets rcx; protoc passes tag_size, which ReadRepeatedPrimitive ignores (\"int,  // tag_size, unused.\")"
+  },
+  "0x0000000140735EB0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 15,
+   "manual": true,
+   "evidence": "WireFormatLite::ReadRepeatedPrimitive<uint32>(tag_size, tag, input, values), out of line: none of its 15 call sites sets rcx; protoc passes tag_size, which ReadRepeatedPrimitive ignores (\"int,  // tag_size, unused.\")"
+  },
+  "0x0000000141222BC0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "WireFormatLite::ReadRepeatedFixedSizePrimitive<uint32>(tag_size, tag, input, values), out of line: none of its 3 call sites sets rcx; every caller passes tag_size 1, which LTCG propagated into the callee (it divides by tag_size + 4 = 5)"
   }
  }
 }
