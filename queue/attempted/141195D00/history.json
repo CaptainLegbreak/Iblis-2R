@@ -9,5 +9,15 @@
   "distance": 1123,
   "last_problem": "Object_141195730::ByteSize: ours is 298 bytes, the original is 175",
   "best": true
+ },
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-20 14:54:52",
+  "released": "2026-12-20 14:55:00",
+  "reason": "pbsize draft (protoc 2.6.1 ByteSize): DIFF   with the home slots moved (callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x8 -> +0x10, r14 home",
+  "compiles": 2,
+  "distance": 1123,
+  "last_problem": "with the home slots moved (callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x8 -> +0x10, r14 home +0x10 -> +0x18; 6 instruction(s), 3 unwind code(s))): Object_141195730::ByteSize+0x36: MessageSizeNoVirtual is marked 0x141196c00 but the original uses 0x141"
  }
 ]
