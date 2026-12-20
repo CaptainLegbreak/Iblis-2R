@@ -21194,9 +21194,9 @@
 },
 "0x0000000141A88740": {
 "name": "g_0000000141A88740",
-"proto": null,
-"source": "declarations in 1 unit(s)",
-"text": null
+"proto": "char[]",
+"source": "declarations in 2 unit(s)",
+"text": "extern char g_0000000141A88740[];"
 },
 "0x0000000141A88768": {
 "name": "g_0000000141A88768",
@@ -21248,9 +21248,9 @@
 },
 "0x0000000141A888A0": {
 "name": "g_0000000141A888A0",
-"proto": null,
-"source": "declarations in 1 unit(s)",
-"text": null
+"proto": "char[]",
+"source": "declarations in 2 unit(s)",
+"text": "extern char g_0000000141A888A0[];"
 },
 "0x0000000141A888C8": {
 "name": "g_0000000141A888C8",
@@ -89216,6 +89216,12 @@
 "source": "definition in 0x0000000140126060",
 "text": "int MISSILE_CltHitCollisionBurst(D2UnitStrc*u,D2UnitStrc*target);"
 },
+"0x0000000140126BC0": {
+"name": "sub_0000000140126BC0",
+"proto": "int(D2UnitStrc*,D2UnitStrc*)",
+"source": "definition in 0x0000000140126BC0",
+"text": "int sub_0000000140126BC0(D2UnitStrc*u,D2UnitStrc*hit);"
+},
 "0x00000001401271D0": {
 "name": "sub_00000001401271D0",
 "proto": "int(D2UnitStrc*,void*)",
@@ -89303,14 +89309,20 @@
 "0x00000001401316E0": {
 "name": "sub_00000001401316E0",
 "proto": "void*(D2MissileStrc*,int)",
-"source": "declarations in 20 unit(s)",
-"text": "void*sub_00000001401316E0(D2MissileStrc*,int);"
+"source": "declarations in 21 unit(s)",
+"text": "void* sub_00000001401316E0(D2MissileStrc*,int);"
 },
 "0x0000000140132740": {
 "name": "sub_0000000140132740",
 "proto": "D2UnitStrc*(D2UnitStrc*,int,int,int,int,int,int,int,int)",
 "source": "definition in 0x0000000140132740",
 "text": "D2UnitStrc*sub_0000000140132740(D2UnitStrc*u,int missile,int x,int y,int skill,int level,int castId,int input8,int input9);"
+},
+"0x0000000140132810": {
+"name": "sub_0000000140132810",
+"proto": "void(D2UnitStrc*,int,int,int,int,int,int,int,int)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_0000000140132810(D2UnitStrc*,int,int,int,int,int,int,int,int);"
 },
 "0x0000000140132930": {
 "name": "sub_0000000140132930",
@@ -91759,6 +91771,12 @@
 "proto": "void(D2UnitStrc*,D2UnitStrc*,int,int,int,int,int,int)",
 "source": "definition in 0x00000001401BB980",
 "text": "void sub_00000001401BB980(D2UnitStrc*owner,D2UnitStrc*unit,int missile,int altMissile,int skill,int level,int castId,int velocity);"
+},
+"0x00000001401BBAE0": {
+"name": "sub_00000001401BBAE0",
+"proto": "void(int,D2MissileStrc*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_00000001401BBAE0(int,D2MissileStrc*);"
 },
 "0x00000001401BBF00": {
 "name": "sub_00000001401BBF00",
@@ -119570,6 +119588,12 @@
 "source": "definition in 0x0000000140661BE0",
 "text": "void sub_0000000140661BE0(List_140661BE0* pList, Node_140661BE0* pNode);"
 },
+"0x0000000140661C50": {
+"name": "sub_0000000140661C50",
+"proto": "void(BlzIntHashTable*,unsigned long long)",
+"source": "definition in 0x0000000140661C50",
+"text": "void sub_0000000140661C50(BlzIntHashTable* pUnused, unsigned long long nRequested);"
+},
 "0x0000000140661E40": {
 "name": "sub_0000000140661E40",
 "proto": "void(void*)",
@@ -120517,6 +120541,12 @@
 "proto": "void(Object_14067AB10*)",
 "source": "definition in 0x000000014067AB10",
 "text": "void sub_000000014067AB10(Object_14067AB10* p);"
+},
+"0x000000014067B0A0": {
+"name": "sub_000000014067B0A0",
+"proto": "void(BlzIntHashTable*,unsigned long long)",
+"source": "definition in 0x000000014067B0A0",
+"text": "void sub_000000014067B0A0(BlzIntHashTable* pUnused, unsigned long long nRequested);"
 },
 "0x000000014067B290": {
 "name": "sub_000000014067B290",
@@ -166027,6 +166057,12 @@
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
+},
+"0x0000000140EFF1B0": {
+"name": "sub_0000000140EFF1B0",
+"proto": "bool(Array_1407E61B0*,unsigned int)",
+"source": "definition in 0x0000000140EFF1B0",
+"text": "bool sub_0000000140EFF1B0(Array_1407E61B0* pArray, unsigned int nSize);"
 },
 "0x0000000140EFF290": {
 "name": "sub_0000000140EFF290",

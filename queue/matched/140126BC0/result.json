@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140126BC0",
  "target": "sub_0000000140126BC0",
  "problems": [
@@ -20,5 +20,7 @@
  "contributor": "esk",
  "chat": "2r-lanes0406-esk",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:03:21"
 }

@@ -15240,7 +15240,7 @@ struct Array_1407D8200
 struct Array_1407E61B0
 {
     void* pData;                                     // +0x00  0x00000001407E61B0
-    char _unk0x08[0x4];
+    unsigned int nSize;                              // +0x08  0x0000000140EFF1B0
     unsigned int nCapacity;                          // +0x0C  0x00000001407E61B0
 };
 

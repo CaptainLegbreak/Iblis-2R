@@ -3686,6 +3686,12 @@
 "unsigned int nCapacity;",
 "0x00000001407E61B0"
 ],
+"nSize": [
+8,
+4,
+"unsigned int nSize;",
+"0x0000000140EFF1B0"
+],
 "pData": [
 0,
 8,
