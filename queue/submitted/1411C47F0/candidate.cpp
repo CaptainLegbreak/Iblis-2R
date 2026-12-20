@@ -4,10 +4,12 @@ struct Node_1411C47F0
     void* p8;
 };
 
+struct Unknown_14074CA20;
+int Size(Unknown_14074CA20** ppUnknown);   // 0x0000000140A6CFB0
+
 struct Metadata_1411C47F0
 {
     Node_1411C47F0* pNode;
-    int UnknownFieldsSize();   // 0x0000000140A6CFB0
 };
 
 struct Element_1411C47F0;
@@ -43,7 +45,7 @@ int Message_1411C47F0::ByteSize()
     for (int i = 0; i < tElements.size(); ++i)
         nTotal += sub_00000001411C4C20(tElements.Get(i));
     if (tMetadata.pNode && tMetadata.pNode->p8)
-        nTotal += tMetadata.UnknownFieldsSize();
+        nTotal += Size(reinterpret_cast<Unknown_14074CA20**>(&tMetadata.pNode));
     nCachedSize = nTotal;
     return nTotal;
 }
