@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 19:16:42",
+  "released": "2026-12-19 19:18:16",
+  "reason": "Sourcefull Spawner636/693/709 vs687; directcoords inreal9slot call restoresnative getter-before-coords phases; remainingNV/getter/args broad. OpaqueBolt/Shard true2inputs/currentcontext/stamp allpreserved,3bounded bodies.",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "sub_000000014012C410: ours is 709 bytes, the original is 687",
+  "best": true
+ }
+]
