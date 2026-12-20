@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401F9F40",
+ "target": "SKILLSEMON_CreateMissileFan",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001401F9F40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6898c7a7bf82ea163bfa69ca1aa09e0c8e3d31c0fadfd2fb204054ad4366e0be",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 20:04:08",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
