@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CDA7F0",
+ "target": "sub_0000000140CDA7F0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CDA7F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x8; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "bed74ec3c6a9440d9193a46c686cd376ff7c129632d2796642c50854ecc1cab6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:43:11",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 01:37:02",
+   "released": "2026-12-17 01:40:22",
+   "reason": "160B/2 differences solely RBX entry home+18 vs native+8 and restore+150vs140; operational bytes including strlen pointerloop/cookie exact. D1FA90 signature unverified. Need home/realcallee phase.",
+   "compiles": 3,
+   "distance": 2,
+   "last_problem": "sub_0000000140CDA7F0: 2 byte(s) differ, first at +0x4: ours 18 57 48 81 ec 30 01 00 / original 08 57 48 81 ec 30 01 00",
+   "best": true
+  }
+ ]
+}
