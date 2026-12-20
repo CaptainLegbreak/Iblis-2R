@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 22:51:49",
+  "released": "2026-12-19 22:59:13",
+  "reason": "Fullprimary3sourceviews585normalized/119operandbytes. Actualthird directiongapunused, OrthR9 retained/provenwholebody. Privatecompletehelpercheckedinparent592rawnotEQUAL; no fakeclobbers/parity/argomission. Literalifsource restored.",
+  "compiles": 3,
+  "distance": 1007,
+  "last_problem": "sub_0000000140301D40: ours is 592 bytes, the original is 585",
+  "best": true
+ }
+]

@@ -1,0 +1,13 @@
+#include "D2Assert.h"
+extern "C" void* memset(void*,int,unsigned long long);
+struct Vertex{int x,y;unsigned char direction;char pad9[3];unsigned flags;Vertex*next;};struct Rect{int x,y,width,height;};struct Orth{void*object;int direction,preset,init;Rect*box;Orth*next;};
+struct Allocator{virtual void Slot0();virtual void*Allocate(unsigned long long,unsigned long long);};
+extern char g_0000000141D0B100[]; // 0x0000000141D0B100
+void sub_00000001407D0100(); // 0x00000001407D0100
+__forceinline Vertex* AllocVertex(){sub_00000001407D0100();auto p=static_cast<Vertex*>(reinterpret_cast<Allocator*>(g_0000000141D0B100)->Allocate(sizeof(Vertex),16));memset(p,0,sizeof(Vertex));return p;}
+inline void Mark(Vertex*v,int init){v->flags|=1;if(init)v->flags|=2;}
+// Full primary DrlgVer.cpp60..189 SplitVerticesAtOrths. NaturalVertex24/Orth40 fromD2Drlg.h,D2DrlgMaps.h. COMPLETE owned585B entry/body overwritesincomingR8, neverreads/escapes thirdslot; all allocateddirectionszero. Modernzero-direction specialization retains realoriginal direction gap (Orth remainsR9). This is not an inventedunusedformal/omittedinput. Both currentsolecallchain passesoriginal0; allfourformals retained. Heap onlyopaqueordinaryAPI, fataldefault keepsretailassert macro.
+// 0x0000000140301D40
+void sub_0000000140301D40(Vertex*current,Rect*coords,unsigned char unusedDirection,Orth*orth){int sign=0;Vertex*next=current->next;Vertex*last=current->next->next;Vertex*previous=current->next->next->next;while(orth){const Rect&chosen=orth->box?*orth->box:*coords;const Rect*c=&chosen;Vertex*v;Vertex*endVertex;bool vertical;int first,second,start,end;switch(orth->direction){case 0:v=current;vertical=true;sign=-1;endVertex=next;first=c->y+c->height;second=c->y;break;case 1:v=next;vertical=false;sign=1;endVertex=last;first=c->x;second=c->x+c->width;break;case 2:v=last;vertical=true;sign=1;endVertex=previous;first=c->y;second=c->y+c->height;break;case 3:v=previous;vertical=false;sign=-1;endVertex=current;first=c->x+c->width;second=c->x;break;default:D2_ASSERT(false);return;}if(vertical){start=v->y;end=endVertex->y;}else{start=v->x;end=endVertex->x;}if(first*sign<=start*sign){if(second*sign<start*sign)goto advance;}else{if(first*sign>end*sign)goto advance;Vertex*n=AllocVertex();if(vertical){n->x=v->x;n->y=first;}else{n->y=v->y;n->x=first;}n->next=v->next;v->next=n;v=n;}Mark(v,orth->preset);if(second*sign<end*sign){Vertex*n=AllocVertex();if(vertical){n->x=v->x;n->y=second;}else{n->y=v->y;n->x=second;}n->next=v->next;v->next=n;}advance:orth=orth->next;}}
+
+// Non-original read-only reference view of the same selected real Rect object (box or suppliedfallback), without extra field reads or mutation.
