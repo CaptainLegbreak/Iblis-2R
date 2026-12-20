@@ -1,0 +1,6 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-20 00:16:38
+
+Full primary DrlgLogic.cpp424..519 AssignCoordListsForGrids, independently corroborated owned peer2E6E70 full caller. Natural Node56 header D2DrlgMaps24, Grid40 and Info flags0/count4/grids8,30/list58, real Room Coord60. Only direct known301BA0 GridInit,301530 U64 overwrite, normal heap7D0100. All rectangle loops/publication/clamps and entire56B memset retained; pointer grid values remain U64, low32 integer index comparison explicitly preserved.
+
+Three bounded bodies: initial812/native810 with mistakenly concrete global allocator dispatch; corrected real opaque allocator virtual view still812. Explicit source low32 index comparisons at both search loops gets811. NOT a one-byte-only nearhit: inspector reports41 groups, initial extra native incomingR8 home vs ours absent, zero/Y homes and RBX/RBP flags/index roles plus scalar search cursor and rectangle return-flow differences. Actual source used two formals; no fake unused third formal introduced just for native entry home. No qualifiers/barriers/padding/ABI omissions/private clobber claims. Candidate final811 physically compiled, all ordinary dependencies opaque. Rotate for genuinely new source mechanism; do not repeat flat pointer/index spelling.
