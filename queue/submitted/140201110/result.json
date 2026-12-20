@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140201110",
+ "target": "SKILLDESC_CltDoMissileRows",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, Owner"
+ ],
+ "functions_verified": [
+  "0x0000000140201110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fc22b59fc202aa103b859225c8152f663e327cdd5be83e13ce32aed56c4241bb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 17:22:03",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}

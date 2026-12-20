@@ -1,0 +1,1 @@
+Complete primary Client/UI/SkillDesc_004E1FF0.cpp1143 plus ordinary opaque ScatterRequestsAroundTarget role proved by full ClientSkills2220 and exact current seven-argument forwarding. Current seventh ownerGUID retained; all three callback inputs retained. Literal full source FIRSTBODY stock scratch+logged EQUAL228B. No helper body/clobber claim, no flags/barriers/qualifiers.
