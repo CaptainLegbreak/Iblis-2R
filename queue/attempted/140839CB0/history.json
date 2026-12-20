@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 02:15:25",
+  "released": "2026-12-20 02:18:56",
+  "reason": "4 bytes short: register plan and movsd copy of the field at 0x110; shape is right",
+  "compiles": 8,
+  "distance": 1004,
+  "last_problem": "sub_0000000140839CB0: ours is 165 bytes, the original is 171",
+  "best": true
+ }
+]
