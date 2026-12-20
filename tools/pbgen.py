@@ -22,6 +22,8 @@ KINDS = {
     0x140711F50: ('::google::protobuf::uint32', PRIM + '(input, &%s)', 'uint32'),
     # ReadPrimitive<uint32, TYPE_FIXED32> (or float: the code is the same), ReadLittleEndian32 and its fallback inlined
     0x140753F60: ('::google::protobuf::uint32', 'sub_0000000140753F60(input, &%s)', 'fixed32'),
+    # ReadPrimitive<int32, TYPE_INT32>, out of line (0x14071FC60)
+    0x14071FC60: ('::google::protobuf::int32', 'sub_000000014071FC60(input, &%s)', 'int32'),
     # ReadPrimitive<double, TYPE_DOUBLE>, out of line in the library
     0x140A6C3F0: ('double', 'sub_0000000140A6C3F0(input, &%s)', 'double', 8),
     # inlined from wire_format_lite_inl.h
@@ -40,6 +42,8 @@ DECLS = {
     0x140753F60: 'bool sub_0000000140753F60(::google::protobuf::io::CodedInputStream* input, '
                  '::google::protobuf::uint32* value);   // 0x0000000140753F60',
     'uint64': None,
+    0x14071FC60: 'bool sub_000000014071FC60(::google::protobuf::io::CodedInputStream* input, '
+                 '::google::protobuf::int32* value);   // 0x000000014071FC60',
     0x140A6C3F0: 'bool sub_0000000140A6C3F0(::google::protobuf::io::CodedInputStream* input, double* value);'
                  '   // 0x0000000140A6C3F0',
     'bool': None,
@@ -217,8 +221,8 @@ def fields(ins):
     """[dict(tag, off, word, bit, kind, ...)] in the order the code reads them."""
     out, tag, consumed = [], None, set()
     # the registers the prologue keeps this (rcx) and the stream (rdx) in
-    T = next((o.split(',')[0] for (_, n, o) in ins[:12] if n == 'mov' and o.endswith(', rcx')), 'rdi')
-    I = next((o.split(',')[0] for (_, n, o) in ins[:12] if n == 'mov' and o.endswith(', rdx')), 'rbx')
+    T = next((o.split(',')[0] for (_, n, o) in ins[:24] if n == 'mov' and o.endswith(', rcx')), 'rdi')
+    I = next((o.split(',')[0] for (_, n, o) in ins[:24] if n == 'mov' and o.endswith(', rdx')), 'rbx')
     for i, (a, mn, ops) in enumerate(ins):
         m = re.match(r'(?:edx|byte ptr \[rax\]), (0x[0-9a-f]+|\d+)$', ops) if mn == 'cmp' else None
         if m:
@@ -312,11 +316,21 @@ def fields(ins):
         # ReadMessageNoVirtual(input, that)
         m = re.match(r'rcx, \[%s \+ (0x[0-9a-f]+)\]$' % T, prev[2]) if prev and prev[1] == 'lea' else None
         if m and [n[1:] for n in nxt[:2]] == [('mov', 'rdx, rax'), ('mov', 'rcx, ' + I)] and nxt[2][1] == 'call':
+            k = i + 3
             out.append(dict(tag=tag, off=int(m.group(1), 0), word=None, bit=None, kind='repeated', add=tgt,
-                            reader=int(nxt[2][2], 16), at=nxt[2][0]))
+                            reader=int(nxt[2][2], 16), at=nxt[2][0],
+                            verify=any(n == 'call' and o == '0x140a93b50' for (_, n, o) in ins[k + 1:k + 14])))
             continue
         raise ValueError('call at 0x%X to 0x%X: a field kind pbgen does not know yet' % (a, tgt))
     return out
+
+
+BUILTIN = {'void', 'char', 'int', 'unsigned', 'bool', 'long', 'short'}
+
+
+def fwd(t):
+    """A forward declaration of a type a declaration names; nothing for a built-in one (void*)."""
+    return '' if t in BUILTIN else 'class %s;' % t
 
 
 REPEATED = '''// protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
@@ -369,11 +383,43 @@ def generate(va):
                 incs_extra.add('#include "google/protobuf/wire_format_lite_inl.h"')
             methods.append('    inline void set_has_%s() { _has_bits_[%d] |= 0x%08xu; }'
                            % (f['name'], (f['word'] - 0x10) // 4, f['bit']))
+        elif f['kind'] == 'repeated' and f['reader'] in (0x140A7CB80, 0x140A7CC30):
+            # repeated string or bytes: RepeatedPtrField<string>::Add out of line, ReadString/ReadBytes, and for a
+            # string the UTF-8 check on the element just read
+            nm = f['name']
+            f['ctype'], f['size'], f['align'] = 'RepeatedPtrField_14015C740', 0x18, 8
+            f['ptype'] = 'string' if f['reader'] == 0x140A7CB80 else 'bytes'
+            decls.append(REPEATED)
+            try:
+                aname, atext = registry_decl(f['add'])
+                atype = re.match(r'\s*(\w+)\s*\*', atext).group(1)
+            except ValueError:
+                aname, atype = 'sub_%016X' % f['add'], '::google::protobuf::string'
+            if atype not in ('::google::protobuf::string', 'String_140035890'):
+                decls.append(fwd(atype))
+            decls.append('%s* %s(RepeatedPtrField_14015C740* pField);   // 0x%016X' % (atype, aname, f['add']))
+            arg = '%s(&%s_)' % (aname, nm)
+            if atype not in ('::google::protobuf::string', 'String_140035890'):
+                decls.append('// iblis: differs %s is protobuf\'s string (Blizzard\'s String_140035890)' % atype)
+                arg = 'reinterpret_cast< ::google::protobuf::string*>(%s)' % arg
+            publics += ['    inline ::google::protobuf::string* add_%s() { return %s; }' % (nm, arg),
+                        '    inline int %s_size() const { return %s_.nSize; }' % (nm, nm),
+                        '    inline const ::google::protobuf::string& %s(int index) const {' % nm,
+                        '      return *static_cast<const ::google::protobuf::string*>(%s_.ppElements[index]);' % nm,
+                        '    }']
+            incs_extra.add('#include "google/protobuf/generated_message_util.h"')
+            f['read'] = ('::google::protobuf::internal::WireFormatLite::%s(\n'
+                         '                input, this->add_%s())'
+                         % ('ReadString' if f['reader'] == 0x140A7CB80 else 'ReadBytes', nm))
+            if f.get('verify'):
+                f['read2'] = ('::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(\n'
+                              '            this->%s(this->%s_size() - 1), '
+                              '::google::protobuf::internal::WireFormat::PARSE, "%s")' % (nm, nm, nm))
         elif f['kind'] == 'repeated':
             rname, rtext = registry_decl(f['reader'])
             vtype = re.search(r',\s*(?:const\s+)?(\w+)\s*\*\s*\w*\s*\)$', rtext).group(1)
             f['ctype'], f['size'], f['align'], f['ptype'] = 'RepeatedPtrField_14015C740', 0x18, 8, vtype
-            decls.append('class %s;' % vtype)
+            decls.append(fwd(vtype))
             decls.append(REPEATED)
             rt = re.sub(r'\(\s*\w+\s*\*\s*(\w+)\s*,', r'(::google::protobuf::io::CodedInputStream* \1,', rtext, count=1)
             decls.append('%s;   // 0x%016X' % (rt, f['reader']))
@@ -383,7 +429,7 @@ def generate(va):
             except ValueError:
                 aname, atype = 'sub_%016X' % f['add'], vtype
             if atype != vtype:
-                decls.append('class %s;' % atype)
+                decls.append(fwd(atype))
             decls.append('%s* %s(RepeatedPtrField_14015C740* pField);   // 0x%016X' % (atype, aname, f['add']))
             if atype != vtype:
                 decls.append('// iblis: differs %s and %s are one message: Add() makes what the reader reads'
@@ -437,7 +483,7 @@ def generate(va):
             # the field's type is the one its reader takes; the accessor, a member here, returns it
             vtype = re.search(r',\s*(?:const\s+)?(\w+)\s*\*\s*\w*\s*\)$', rtext).group(1)
             f['ctype'], f['size'], f['ptype'] = vtype + '*', 8, vtype
-            decls.append('class %s;' % vtype)
+            decls.append(fwd(vtype))
             rt = re.sub(r'\(\s*\w+\s*\*\s*(\w+)\s*,', r'(::google::protobuf::io::CodedInputStream* \1,', rtext, count=1)
             decls.append('%s;   // 0x%016X' % (rt, f['reader']))
             # the accessor keeps a name the tree already gave it (Owner_140C356E0::GetChild), else protoc's
