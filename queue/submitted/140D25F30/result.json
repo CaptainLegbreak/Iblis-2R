@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D25F30",
+ "target": "sub_0000000140D25F30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_0000000140D25F30::Target, Function_0000000140D25F30::operator(), Function_0000000140D25F30::~Function_0000000140D25F30"
+ ],
+ "functions_verified": [
+  "0x0000000140D25F30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x18, rsi home +0x10 -> +0x20; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "211530e3dd4d76cee7d00cbc8713cccdafebe37161d953a13ef36de1611e632b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:36:23",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 16:38:58",
+   "released": "2026-12-13 16:44:54",
+   "reason": "body equal; only the save slots differ (+0x18/+0x20 vs +8/+0x10), 4 bytes",
+   "compiles": 5,
+   "distance": 4,
+   "last_problem": "sub_0000000140D25F30: 4 byte(s) differ, first at +0x4: ours 08 48 89 74 24 10 57 48 / original 18 48 89 74 24 20 57 48",
+   "best": true
+  }
+ ]
+}
