@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:56:03",
+  "released": "2026-12-19 18:57:48",
+  "reason": "Three fullsource bodies877/897/935 vs891; literal compoundSkill/Level897 restores duplicate actualdata loads, remaining6B getter CFG/type-recheck and initialversion/class load phase. FullDefault/152descriptor/allinputs/checks retained, no forcedreload tricks.",
+  "compiles": 3,
+  "distance": 1020,
+  "last_problem": "sub_0000000140118630: ours is 949 bytes, the original is 891",
+  "best": true
+ }
+]
