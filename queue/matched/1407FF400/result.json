@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001407FF400",
  "target": "Queue_1407FF400::sub_00000001407FF400",
  "problems": [
@@ -34,5 +34,7 @@
    "last_problem": "Queue_1407FF400::sub_00000001407FF400: 6 byte(s) differ, first at +0x4: ours 08 48 89 6c 24 10 48 89 / original 10 48 89 6c 24 18 48 89",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:38:54"
 }
