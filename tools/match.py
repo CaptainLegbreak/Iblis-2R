@@ -60,12 +60,14 @@ class Comparer:
         if '@@' in raw and len(raw.split('@@', 1)[1]) >= 2 and raw.split('@@', 1)[1][0] in 'WOG':
             return self.known.get(raw)
         base = undecorate_base(raw)
+        if 'QUAL:' + base in self.refs:
+            return self.refs['QUAL:' + base]     # a member marked inside its class: exactly this one
         for table in (self.defs, self.refs):
             if base in table:
                 return table[base]
             tail = base.split('::')[-1]
             if tail in table and '::' not in tail:
-                cands = [k for k in table if k.split('::')[-1] == tail]
+                cands = [k for k in table if k.split('::')[-1] == tail and not k.startswith('QUAL:')]
                 if len(cands) == 1:
                     return table[tail]
         return self.known.get(sym['name'])

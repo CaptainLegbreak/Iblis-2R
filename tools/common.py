@@ -322,7 +322,33 @@ def markers(src_path, _seen=None):
             name = _ident(line)
             if name:
                 refs[name] = int(m.group(1), 16)
+                scope = _scope_at(lines, i)
+                if scope and '::' not in name:
+                    # also under its full name, so two classes' members of one name keep their own markers
+                    refs['QUAL:' + scope + '::' + name] = int(m.group(1), 16)
     return defs, refs
+
+
+SCOPE_OPEN = re.compile(r'^\s*(?:namespace\s+(\w+)|(?:class|struct)\s+(?:__declspec\([^)]*\)\s+)?(\w+)\b[^;]*)\s*\{?\s*$')
+
+
+def _scope_at(lines, i):
+    """The namespaces and classes enclosing line i ('google::protobuf::MessageLite'), from the braces before it."""
+    stack, pending = [], None
+    for line in lines[:i]:
+        code = line.split('//')[0]
+        m = SCOPE_OPEN.match(code)
+        if m:
+            pending = m.group(1) or m.group(2)
+        for ch in code:
+            if ch == '{':
+                stack.append(pending)
+                pending = None
+            elif ch == '}' and stack:
+                stack.pop()
+        if ';' in code and '{' not in code:
+            pending = None
+    return '::'.join(x for x in stack if x)
 
 
 # ---------------------------------------------------------------- compiling

@@ -14,7 +14,8 @@ import argparse, json, os, re, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 
-DUMP_BASE = 0x7FF62C4C0000      # the image's pointers in .rdata carry the dump's base
+DUMP_BASE = 0x7FF62C4C0000
+MSG = {}      # the image's pointers in .rdata carry the dump's base
 PURECALL = 0x14156F44C
 MARK = re.compile(r'^.*\b(\w+)\s*(?:\[\s*\])?\s*;\s*//\s*0x([0-9A-Fa-f]{16})', re.M)
 FUNC = re.compile(r'^\s*[\w:<>*&\s]+?\b(\w+)\s*\(([^)]*)\)\s*;\s*//\s*0x([0-9A-Fa-f]{16})', re.M)
@@ -35,6 +36,8 @@ def vtable_slots(img, va, upto):
 def parse(v):
     """(vtable VA, base destructor VA or None, class name) for a simple hand-written deleting destructor, or None."""
     text = open(os.path.join(Q, 'matched', v, 'candidate.cpp'), errors='replace').read()
+    if 'Base_14176C5F0' in text and os.path.exists(os.path.join(Q, 'matched', v, 'previous1.cpp')):
+        text = open(os.path.join(Q, 'matched', v, 'previous1.cpp'), errors='replace').read()   # as protobuf
     if 'thunk vdtor' in text or 'nFlags & 4' in text or 'nFlags' not in text:
         return None
     marks = {m.group(1): int(m.group(2), 16) for m in MARK.finditer(text)}
@@ -102,6 +105,61 @@ def unit_outofline(v, dtor, name):
         '%s::%s() {}' % (name, name), '', '// %s thunk vdtor:%s' % (va_key(int(v, 16)), name), ''])
 
 
+MESSAGE_LITE_VT = 0x14176C5F0
+UNKNOWN_FIELD_SET_DTOR = 0x140A7CCF0
+# protobuf 2.5/2.6 generated message: slot -> (declaration, default address in Message or None if always generated)
+PB_SLOTS = {
+    1: ('::std::string GetTypeName() const', 0x140A69840),
+    2: ('%s* New() const', None),
+    3: ('void Clear()', None),
+    4: ('bool IsInitialized() const', None),
+    5: ('::std::string InitializationErrorString() const', 0x140A698A0),
+    6: ('void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)', 0x140A69660),
+    7: ('bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)', None),
+    8: ('int ByteSize() const', None),
+    9: ('void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const', None),
+    10: ('::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const', None),
+    11: ('int GetCachedSize() const', None),
+    12: ('void CopyFrom(const ::google::protobuf::Message& from)', None),
+    13: ('void MergeFrom(const ::google::protobuf::Message& from)', None),
+    14: ('void DiscardUnknownFields()', 0x140A69960),
+    15: ('int SpaceUsed() const', 0x140A69B70),
+    16: ('void SetCachedSize(int size) const', None),
+    17: ('const ::google::protobuf::Reflection* GetReflection() const', 0x140711E60),
+    18: ('::google::protobuf::Metadata GetMetadata() const', None),
+}
+
+
+def message_slots(img, vt):
+    """A full generated message's 19 vtable slots, or None."""
+    out = []
+    for k in range(19):
+        q = struct.unpack('<Q', img.read(vt - BASE + 8 * k, 8))[0] - DUMP_BASE
+        if not (BASE <= q < BASE + 0x10000000):
+            return None
+        out.append(q)
+    return out
+
+
+def unit_message(v, name, mslots):
+    """A protobuf 2.x generated message with only scalar fields: ~X() leaves nothing but _unknown_fields_."""
+    out = ['// A protobuf 2.x generated message (only scalar fields): the compiler makes its vtable and deleting',
+           '// destructor from the class, which the judge compares with the image (tools/vdtor_port.py).',
+           '#include "D2R/Allocator.h"', '#include "google/protobuf/message.h"',
+           '#include "google/protobuf/unknown_field_set.h"', '',
+           'class %s : public ::google::protobuf::Message' % name, '{', 'public:', '    %s();' % name,
+           '    virtual ~%s() {}' % name, '']
+    for k in range(1, 19):
+        decl, default = PB_SLOTS[k]
+        if default is not None and mslots[k] == default:
+            continue
+        out.append('    %s;   // %s' % (decl % name if '%s' in decl else decl, va_key(mslots[k])))
+    out += ['', 'private:', '    ::google::protobuf::UnknownFieldSet _unknown_fields_;', '};', '',
+            '// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)',
+            '%s::%s() {}' % (name, name), '', '// %s thunk vdtor:%s' % (va_key(int(v, 16)), name), '']
+    return '\n'.join(out)
+
+
 def unit_member(v, vt, member, name, slots, bslots, explicit):
     """A class over a polymorphic base, with a member whose destructor is out of line."""
     _, mdtor, moff, bvt = member
@@ -132,6 +190,9 @@ def unit(v, vt, base, name, slots, explicit, bslots=None):
     if vt is None:
         return unit_outofline(v, base, name)
     if isinstance(base, tuple):
+        if base[3] == MESSAGE_LITE_VT and base[1] == UNKNOWN_FIELD_SET_DTOR and base[2] == 8 and len(slots) == 1 \
+                and explicit and MSG.get(v):
+            return unit_message(v, name, MSG[v])
         return unit_member(v, vt, base, name, slots, bslots, explicit)
     out = ['// A compiler-made scalar deleting destructor: the class, a constructor the compiler emits its vtable from,',
            '// and its deleting destructor, which the judge compares with the image (tools/vdtor_port.py).',
@@ -187,6 +248,10 @@ def main():
             if not all(BASE <= x < BASE + 0x10000000 for x in b):
                 continue
             base = base + (b,)
+        if slots and isinstance(base, tuple) and base[3] == MESSAGE_LITE_VT:
+            m = message_slots(img, vt)
+            if m:
+                MSG[v] = m
         if slots:
             todo.append((v, vt, base, name, slots))
     if a.list:
