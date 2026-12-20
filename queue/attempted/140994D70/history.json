@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:14:28",
+  "released": "2026-12-20 00:21:06",
+  "reason": "1 byte short (258 vs 257). Everything matches except the first virtual call: ours loads the vtable into r10 and reads holder+0x90 into rcx straight after sub_14085BA30, the original moves the owner to rdi first and uses rax. The desc struct only gets the original's three plain stores and the zero in ebp when its fields are assigned in reverse order (nC, nB, nA, nCount, nType). Tried bool/char/int for the 5th arg, an int return, a context local and a separate index-buffer local.",
+  "compiles": 17,
+  "distance": 1001,
+  "last_problem": "sub_0000000140994D70: ours is 258 bytes, the original is 257",
+  "best": true
+ }
+]
