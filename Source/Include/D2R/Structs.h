@@ -401,6 +401,7 @@ struct Array_1402C6ED0;
 struct Array_1402E1B70;
 struct Array_1402E2E30;
 struct Array_1402E56A0;
+struct Array_1402EC080;
 struct Array_1402EF4D0;
 struct Array_14030DBB0;
 struct Array_1404CA380;
@@ -3089,6 +3090,7 @@ struct Entry_1402A4FD0;
 struct Entry_1402BE910;
 struct Entry_1402C9FC0;
 struct Entry_1402D76C0;
+struct Entry_1402EC080;
 struct Entry_1402FA4E0;
 struct Entry_14030D690;
 struct Entry_1403682F0;
@@ -14950,6 +14952,12 @@ struct Array_1402E56A0
     Element_1402E56A0* pData;                        // +0x00  0x00000001402E56A0
     long long nSize;                                 // +0x08  0x00000001402E56A0
     long long nCapacity;                             // +0x10  0x00000001402E56A0
+};
+
+struct Array_1402EC080
+{
+    Entry_1402EC080* pData;                          // +0x00  0x00000001402EC080
+    unsigned long long nSize;                        // +0x08  0x00000001402EC080
 };
 
 struct Array_1402EF4D0

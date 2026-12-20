@@ -89240,6 +89240,12 @@
 "source": "definition in 0x00000001401271D0",
 "text": "int sub_00000001401271D0(D2UnitStrc* pUnit, void* pCheckOnly);"
 },
+"0x00000001401273B0": {
+"name": "MISSILE_CltHitSubMissileDir",
+"proto": "int(D2UnitStrc*,D2UnitStrc*)",
+"source": "definition in 0x00000001401273B0",
+"text": "int MISSILE_CltHitSubMissileDir(D2UnitStrc*u,D2UnitStrc*hit);"
+},
 "0x0000000140127870": {
 "name": "sub_0000000140127870",
 "proto": "int(void*,void*)",
@@ -89321,7 +89327,7 @@
 "0x00000001401316E0": {
 "name": "sub_00000001401316E0",
 "proto": "void*(D2MissileStrc*,int)",
-"source": "declarations in 21 unit(s)",
+"source": "declarations in 22 unit(s)",
 "text": "void* sub_00000001401316E0(D2MissileStrc*,int);"
 },
 "0x0000000140132740": {
@@ -98953,6 +98959,12 @@
 "proto": "void(Object*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_00000001402E98F0(Object*);"
+},
+"0x00000001402EC080": {
+"name": "sub_00000001402EC080",
+"proto": "void(Array_1402EC080*,unsigned long long)",
+"source": "definition in 0x00000001402EC080",
+"text": "void sub_00000001402EC080(Array_1402EC080* pThis, unsigned long long nSize);"
 },
 "0x00000001402EC4B0": {
 "name": "sub_00000001402EC4B0",

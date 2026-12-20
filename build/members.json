@@ -2893,6 +2893,20 @@
 "0x00000001402E56A0"
 ]
 },
+"Array_1402EC080": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x00000001402EC080"
+],
+"pData": [
+0,
+8,
+"Entry_1402EC080* pData;",
+"0x00000001402EC080"
+]
+},
 "Array_1402EF4D0": {
 "nCapacity": [
 16,
