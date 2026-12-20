@@ -175,6 +175,9 @@ def draft(va):
             # the image keeps a value in r9-r11 across the out-of-line MessageSizeNoVirtual: LTCG knew its
             # registers, which a declaration does not give (0x141217770)
             raise ValueError('an out-of-line MessageSizeNoVirtual, and the image keeps values in r9-r11 (LTCG)')
+        if sum(c < 0 for c in subs.values()) > 1:
+            # two specializations share one name in the marker table (0x1411A4330)
+            raise ValueError('two out-of-line MessageSizeNoVirtual specializations')
         for t, c in subs.items():
             if c < 0:
                 # an out-of-line MessageSizeNoVirtual<t> (its ByteSize inlined into it, 0x14075AC60): declare
@@ -197,6 +200,12 @@ def draft(va):
                 raise ValueError('message type %s is not a forward declaration in the parser unit' % t)
             head = head[:fwd.start()] + ('class %s : public ::google::protobuf::Message\n{\npublic:\n'
                                          '    int ByteSize() const;   // 0x%016X\n};\n' % (t, c)) + head[fwd.end():]
+
+    # what only the parser uses (its readers, the repeated fields' Add, add_x()) stays in its unit: ByteSize needs
+    # none of it, and a declaration that has drifted from its callee's verified one would fail the consistency check
+    head = re.sub(r'^[^\n]*\((?:::google::protobuf::io::CodedInputStream\* input|RepeatedPtrField_14015C740\* pField)'
+                  r'[^\n]*\);[^\n]*\n(?://\s*iblis: differs[^\n]*\n)?', '', head, flags=re.M)
+    block = re.sub(r'^    inline [^\n]*\badd_\w+\(\) \{[^\n]*\}\n', '', block, flags=re.M)
 
     # the class: ByteSize, the parser's address, and the accessors ByteSize reads
     adds = ['    int ByteSize() const;']
