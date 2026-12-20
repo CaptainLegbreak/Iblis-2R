@@ -371,6 +371,8 @@ LIBRARY_TYPES = {
     'CodedInputStream': 'google::protobuf::io::CodedInputStream', 'io::CodedInputStream':
     'google::protobuf::io::CodedInputStream', 'uint8': 'unsigned char', 'uint32': 'unsigned int',
     'uint64': 'unsigned long long', 'int32': 'int', 'int64': 'long long',
+    # protobuf's RepeatedField (repeated_field.h), as 0x14118F600 writes it
+    'RepeatedField': 'google::protobuf::RepeatedField',
 }
 
 

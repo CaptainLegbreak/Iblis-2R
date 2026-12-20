@@ -256,6 +256,20 @@ def fields(ins):
             continue
         if any(f.get('reader') == tgt and f.get('at') == a for f in out):
             continue
+        if tgt in REPREADERS:
+            packed = REPREADERS[tgt][0]
+            reg = 'rdx' if packed else 'r9'
+            lea = [o for (_, n, o) in ins[max(0, i - 5):i] if n == 'lea' and o.startswith('%s, [%s + ' % (reg, T))]
+            if not lea:
+                raise ValueError('repeated reader at 0x%X: no lea %s, [this + off]' % (a, reg))
+            off = int(lea[-1].split('+')[1].rstrip(']').strip(), 0)
+            f = next((x for x in out if x.get('kind') == 'reprim' and x['off'] == off), None)
+            if f is None:
+                f = dict(off=off, word=None, bit=None, kind='reprim', reader=None, tag=None)
+                out.append(f)
+            f['packed_reader' if packed else 'rep_reader'] = tgt
+            f['packed_tag' if packed else 'rep_tag'] = tag
+            continue
         if tgt in KINDS:
             lea = [o for (_, n, o) in ins[max(0, i - 3):i] if n == 'lea' and o.startswith('rdx, [%s + ' % T)]
             if not lea:
@@ -351,6 +365,26 @@ def fields(ins):
     return out
 
 
+# out-of-line WireFormatLite readers of repeated primitives: address -> (packed?, C++ type, protobuf type, declaration)
+_RF = '::google::protobuf::RepeatedField< %s>* values'
+_IN = '::google::protobuf::io::CodedInputStream* input'
+REPREADERS = {
+    0x140735CE0: (False, '::google::protobuf::int32', 'int32',
+                  'bool sub_0000000140735CE0(int tag_size, ::google::protobuf::uint32 tag, %s, %s);' % (
+                      _IN, _RF.replace('values', 'value') % '::google::protobuf::int32')),
+    0x140735EB0: (False, '::google::protobuf::uint32', 'uint32',
+                  'bool sub_0000000140735EB0(int tag_size, ::google::protobuf::uint32 tag, %s, %s);' % (
+                      _IN, _RF % '::google::protobuf::uint32')),
+    0x140736280: (True, '::google::protobuf::uint32', 'uint32',
+                  'bool sub_0000000140736280(%s, %s);' % (_IN, _RF % '::google::protobuf::uint32')),
+    0x1407360B0: (True, '::google::protobuf::int32', 'int32',
+                  'bool sub_00000001407360B0(%s, %s);' % (_IN, _RF % '::google::protobuf::int32')),
+    0x14118F600: (True, '::google::protobuf::uint64', 'uint64',
+                  'bool sub_000000014118F600(%s, %s);' % (_IN, _RF % '::google::protobuf::uint64')),
+    0x141222D10: (True, '::google::protobuf::uint32', 'fixed32',
+                  'bool sub_0000000141222D10(%s, %s);' % (_IN, _RF % '::google::protobuf::uint32')),
+}
+
 BUILTIN = {'void', 'char', 'int', 'unsigned', 'bool', 'long', 'short'}
 
 
@@ -385,6 +419,19 @@ def generate(va):
     fs = fields(ins)
     if not fs:
         raise ValueError('no fields found')
+    for f in fs:
+        if f['kind'] != 'reprim':
+            continue
+        rt, pt = f.get('rep_tag'), f.get('packed_tag')
+        if rt is None or pt is None or not f.get('rep_reader') or not f.get('packed_reader'):
+            raise ValueError('repeated field at +0x%X: one of its two readers is not known yet' % f['off'])
+        # protoc tests the declared form first; an unpacked field loops on its own tag (ExpectTag), a packed one never
+        # expects its unpacked tag
+        exp = [int(o.split(',')[1], 0) for (_, n, o) in ins if n == 'cmp' and o.startswith('byte ptr [rax], ')]
+        f['packed'] = rt not in exp
+        f['tag'], f['alt_tag'] = (pt, rt) if f['packed'] else (rt, pt)
+        prim = REPREADERS[f['rep_reader']]
+        f['ptype'], f['etype'] = prim[2], prim[1]
     byn = sorted({f['tag'] >> 3: f for f in fs}.values(), key=lambda f: f['tag'] >> 3)
     if len(byn) != len(fs):
         raise ValueError('a field number read twice: repeated fields are not handled yet')
@@ -409,6 +456,18 @@ def generate(va):
                 incs_extra.add('#include "google/protobuf/wire_format_lite_inl.h"')
             methods.append('    inline void set_has_%s() { _has_bits_[%d] |= 0x%08xu; }'
                            % (f['name'], (f['word'] - 0x10) // 4, f['bit']))
+        elif f['kind'] == 'reprim':
+            nm = f['name']
+            f['ctype'], f['size'], f['align'] = '::google::protobuf::RepeatedField< %s>' % f['etype'], 0x10, 8
+            incs_extra.add('#include "google/protobuf/repeated_field.h"')
+            decls.append(REPREADERS[f['rep_reader']][3] + '   // 0x%016X' % f['rep_reader'])
+            decls.append(REPREADERS[f['packed_reader']][3] + '   // 0x%016X' % f['packed_reader'])
+            publics.append('    inline ::google::protobuf::RepeatedField< %s>* mutable_%s() { return &%s_; }'
+                           % (f['etype'], nm, nm))
+            rep = 'sub_%016X(%d, %d, input, this->mutable_%s())' % (
+                f['rep_reader'], 1 if f['rep_tag'] < 128 else 2, f['rep_tag'], nm)
+            pk = 'sub_%016X(input, this->mutable_%s())' % (f['packed_reader'], nm)
+            f['read'], f['alt_read'] = (pk, rep) if f['packed'] else (rep, pk)
         elif f['kind'] == 'repeated' and f['reader'] in (0x140A7CB80, 0x140A7CC30):
             # repeated string or bytes: RepeatedPtrField<string>::Add out of line, ReadString/ReadBytes, and for a
             # string the UTF-8 check on the element just read
@@ -553,8 +612,9 @@ def generate(va):
             '    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {']
     for i, f in enumerate(byn):
         n, nm = f['tag'] >> 3, f['name']
-        rep = f['kind'] == 'repeated'
-        out.append('      // %s %s %s = %d;' % ('repeated' if rep else 'optional', f['ptype'], nm, n))
+        rep = f['kind'] == 'repeated' or (f['kind'] == 'reprim' and not f['packed'])
+        out.append('      // %s %s %s = %d%s;' % ('repeated' if f['kind'] in ('repeated', 'reprim') else 'optional', f['ptype'],
+                                              nm, n, ' [packed = true]' if f.get('packed') else ''))
         out.append('      case %d: {' % n)
         out.append('        if (tag == %d) {' % f['tag'])
         if i > 0 or rep:
@@ -570,11 +630,13 @@ def generate(va):
                     '            mutable_unknown_fields()->AddVarint(%d, value);' % n,
                     '          }']
         else:
-            out.append('          DO_((%s));' % f['read'] if f['kind'] == 'scalar' else '          DO_(%s);' % f['read'])
+            out.append('          DO_((%s));' % f['read'] if f['kind'] in ('scalar', 'reprim') else '          DO_(%s);' % f['read'])
         if f.get('read2'):
             out.append('          DO_(%s);' % f['read2'])
         if f['kind'] == 'scalar':
             out.append('          set_has_%s();' % nm)
+        if f['kind'] == 'reprim':
+            out += ['        } else if (tag == %d) {' % f['alt_tag'], '          DO_((%s));' % f['alt_read']]
         out += ['        } else {', '          goto handle_unusual;', '        }']
         if rep:
             out.append('        if (input->ExpectTag(%d)) goto parse_%s;' % (f['tag'], nm))
