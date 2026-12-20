@@ -171,6 +171,10 @@ def draft(va):
         for f, c in zip(messages, calls):
             if subs.setdefault(f['type'], c) != c:
                 raise ValueError('message type %s is sized by two functions' % f['type'])
+        if any(c < 0 for c in calls) and any(re.search(r'\br(9|10|11)d?\b', o) for _, _, o in pbgen.disasm(va)):
+            # the image keeps a value in r9-r11 across the out-of-line MessageSizeNoVirtual: LTCG knew its
+            # registers, which a declaration does not give (0x141217770)
+            raise ValueError('an out-of-line MessageSizeNoVirtual, and the image keeps values in r9-r11 (LTCG)')
         for t, c in subs.items():
             if c < 0:
                 # an out-of-line MessageSizeNoVirtual<t> (its ByteSize inlined into it, 0x14075AC60): declare
@@ -227,8 +231,11 @@ def draft(va):
                         '    }']
     getters.append('    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }')
     block = re.sub(r'^\s*int ByteSize\(\) const;[^\n]*\n', '', block, flags=re.M)
-    block = re.sub(r'(    bool MergePartialFromCodedStream\(::google::protobuf::io::CodedInputStream\* input\);)[^\n]*',
-                   lambda mm: '%s   // 0x%016X\n%s' % (mm.group(1), parser, '\n'.join(adds)), block, count=1)
+    block, n = re.subn(r'(    bool MergePartialFromCodedStream\(::google::protobuf::io::CodedInputStream\* input\);)[^\n]*',
+                       lambda mm: '%s   // 0x%016X\n%s' % (mm.group(1), parser, '\n'.join(adds)), block, count=1)
+    if not n:
+        # an older parser unit names the parser sub_<VA>: ByteSize goes with the accessors
+        getters[:0] = adds
     if default is not None:
         getters.append('    static %s* default_instance_;   // 0x%016X' % (cls, default))
     block = block.replace('public:\n', 'public:\n' + '\n'.join(getters) + '\n', 1)
