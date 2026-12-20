@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140127C60",
+ "target": "MISSILE_SpawnIzualMist",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetSeed, RandomSeed, Limited, PathX, PathY, X, Y, Type, Skill, Level, CastId, GetOwner, SpawnScattered"
+ ],
+ "functions_verified": [
+  "0x0000000140127C60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x21b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d1facd13b2545e5a5c3d65c1b355519b0fcd38df99bf21ede0b4f91df29bba76",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 19:57:04",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
