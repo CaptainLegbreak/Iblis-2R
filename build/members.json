@@ -160173,6 +160173,14 @@
 "0x0000000140DD6830"
 ]
 },
+"WString_14132F1D0": {
+"nSize": [
+16,
+8,
+"unsigned long long nSize;",
+"0x000000014132F1D0"
+]
+},
 "WString_14132F290": {
 "aBuffer": [
 0,

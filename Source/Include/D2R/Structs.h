@@ -11378,6 +11378,7 @@ struct Voice_140DD6830;
 struct Voice_140DD6970;
 struct VolumeParams_140DD6830;
 struct Vtbl;
+struct WString_14132F1D0;
 struct WString_14132F290;
 struct Watcher_1411215A0;
 struct WeakPtr_140613B80;
@@ -87665,6 +87666,12 @@ struct VolumeParams_140DD6830
     int nBaseVolume;                                 // +0x00  0x0000000140DD6830
     char _unk0x04[0xC];
     int nVolume;                                     // +0x10  0x0000000140DD6830
+};
+
+struct WString_14132F1D0
+{
+    char _unk0x00[0x10];
+    unsigned long long nSize;                        // +0x10  0x000000014132F1D0
 };
 
 struct WString_14132F290
