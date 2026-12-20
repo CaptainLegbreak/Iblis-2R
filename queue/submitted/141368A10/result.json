@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141368A10",
+ "target": "Object_141368A10::~Object_141368A10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StdString_141368A10::~StdString_141368A10, StringVector_141368A10::~StringVector_141368A10, Base_141368A10::~Base_141368A10"
+ ],
+ "functions_verified": [
+  "0x0000000141368A10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a160be147e6ec84ea2c5f94710742e8ada0760c2aafa11aa80af7fb29b6173e2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:04:30",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
