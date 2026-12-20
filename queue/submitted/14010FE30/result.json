@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014010FE30",
+ "target": "sub_000000014010FE30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetRecord_14010FE30"
+ ],
+ "functions_verified": [
+  "0x000000014010FE30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a5349fcce78b1696628da002760c906df9f5134d791c68485dcb96daaee95e28",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:18:17",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
