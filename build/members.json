@@ -57347,6 +57347,20 @@
 "0x0000000140A14E00"
 ]
 },
+"Lists_14143B1B0": {
+"aFirst": [
+0,
+24,
+"char aFirst[0x18];",
+"0x000000014143B1B0"
+],
+"aSecond": [
+24,
+24,
+"char aSecond[0x18];",
+"0x000000014143B1B0"
+]
+},
 "LiteString_1413D3950": {
 "aBuffer": [
 24,
@@ -90759,6 +90773,32 @@
 "0x0000000140DD42E0"
 ]
 },
+"Object_140DD6970": {
+"aWeights": [
+1016,
+152,
+"float aWeights[0x26];",
+"0x0000000140DD6970"
+],
+"fGain": [
+1168,
+4,
+"float fGain;",
+"0x0000000140DD6970"
+],
+"nWeights": [
+1228,
+4,
+"int nWeights;",
+"0x0000000140DD6970"
+],
+"pVoice": [
+2024,
+8,
+"Voice_140DD6970* pVoice;",
+"0x0000000140DD6970"
+]
+},
 "Object_140DE3DC0": {
 "n54": [
 84,
@@ -96257,6 +96297,26 @@
 8,
 "const void* pVtbl;",
 "0x0000000141439900"
+]
+},
+"Object_14143B1B0": {
+"aBuffers": [
+120,
+72,
+"Buffer_14143B1B0 aBuffers[3];",
+"0x000000014143B1B0"
+],
+"aTables": [
+0,
+120,
+"Table_14143B1B0 aTables[3];",
+"0x000000014143B1B0"
+],
+"pLists": [
+192,
+8,
+"Lists_14143B1B0* pLists;",
+"0x000000014143B1B0"
 ]
 },
 "Object_141441020": {
@@ -109383,6 +109443,20 @@
 4,
 "int nValue;",
 "0x00000001403EACC0"
+]
+},
+"Params_140DD6970": {
+"nBase": [
+0,
+4,
+"int nBase;",
+"0x0000000140DD6970"
+],
+"nVolume": [
+24,
+4,
+"int nVolume;",
+"0x0000000140DD6970"
 ]
 },
 "Params_140F76B20": {
@@ -140189,6 +140263,32 @@
 "0x0000000140AB0F30"
 ]
 },
+"String_140C19CB0": {
+"aBuffer": [
+24,
+16,
+"char aBuffer[0x10];",
+"0x0000000140C19CB0"
+],
+"nCapacity": [
+16,
+8,
+"long long nCapacity;",
+"0x0000000140C19CB0"
+],
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x0000000140C19CB0"
+],
+"pData": [
+0,
+8,
+"char* pData;",
+"0x0000000140C19CB0"
+]
+},
 "String_140C218F0": {
 "nCapacity": [
 16,
@@ -143337,6 +143437,14 @@
 "0x00000001414392D0"
 ]
 },
+"Table_14143B1B0": {
+"tBuffer": [
+0,
+24,
+"Buffer_14143B1B0 tBuffer;",
+"0x000000014143B1B0"
+]
+},
 "Table_1414D1860": {
 "n08": [
 8,
@@ -144668,11 +144776,23 @@
 ]
 },
 "Text_14008DF30": {
+"aBuffer": [
+24,
+16,
+"char aBuffer[0x10];",
+"0x0000000140C19CB0"
+],
 "bOwned": [
 40,
 1,
 "bool bOwned;",
 "0x000000014008DF30"
+],
+"nCapacity": [
+16,
+8,
+"long long nCapacity;",
+"0x0000000140C19CB0"
 ],
 "nSize": [
 8,
@@ -155829,6 +155949,14 @@
 4,
 "int nVolume;",
 "0x0000000140DD6830"
+]
+},
+"Voice_140DD6970": {
+"nVolume": [
+24,
+4,
+"int nVolume;",
+"0x0000000140DD6970"
 ]
 },
 "VolumeParams_140DD6830": {

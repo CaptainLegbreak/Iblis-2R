@@ -1090,6 +1090,7 @@ struct Buffer_141413D10;
 struct Buffer_14141B150;
 struct Buffer_14142B700;
 struct Buffer_1414303C0;
+struct Buffer_14143B1B0;
 struct Buffer_1415195E0;
 struct Buffer_141519D50;
 struct Buffer_14151F9F0;
@@ -4542,6 +4543,7 @@ struct Listener_1414FB7B0;
 struct Listener_1414FB840;
 struct Listener_1414FB980;
 struct Lists_0000000140A14F20;
+struct Lists_14143B1B0;
 struct LiteString_1413D3950;
 struct LiteUnknown_1413C7960;
 struct Loader_0000000140642D70;
@@ -6478,6 +6480,7 @@ struct Object_140DB2200;
 struct Object_140DB3F70;
 struct Object_140DD1FE0;
 struct Object_140DD42E0;
+struct Object_140DD6970;
 struct Object_140DE3DC0;
 struct Object_140DE4C10;
 struct Object_140DE5240;
@@ -6872,6 +6875,7 @@ struct Object_14141E120;
 struct Object_14142B700;
 struct Object_1414303C0;
 struct Object_141439900;
+struct Object_14143B1B0;
 struct Object_141441020;
 struct Object_1414553A0;
 struct Object_1414887B0;
@@ -7809,6 +7813,7 @@ struct Panel_140D0A410;
 struct Params_0000000140E68550;
 struct Params_0000000140EFD070;
 struct Params_1403EACC0;
+struct Params_140DD6970;
 struct Params_140F76B20;
 struct Parent_0000000140D25920;
 struct Parent_14126C970;
@@ -9925,6 +9930,7 @@ struct String_14074CA20;
 struct String_1408FF8A0;
 struct String_1409E5C00;
 struct String_140AB0F30;
+struct String_140C19CB0;
 struct String_140C218F0;
 struct String_140C375E0;
 struct String_140C38AC0;
@@ -10198,6 +10204,7 @@ struct Table_1413A2CB0;
 struct Table_1413A83C0;
 struct Table_141435270;
 struct Table_1414392D0;
+struct Table_14143B1B0;
 struct Table_1414D1860;
 struct Table_1415017A0;
 struct Table_1415ADA70;
@@ -11072,6 +11079,7 @@ struct Viewport_140A020A0;
 struct VirtualBase_140D7B3B0;
 struct Visitor_140628350;
 struct Voice_140DD6830;
+struct Voice_140DD6970;
 struct VolumeParams_140DD6830;
 struct Vtbl;
 struct WString_14132F290;
@@ -20261,6 +20269,11 @@ struct Buffer_14142B700
 struct Buffer_1414303C0
 {
     char _unk0x00[0x18];                           // size only, from 0x00000001414303C0
+};
+
+struct Buffer_14143B1B0
+{
+    char _unk0x00[0x18];                           // size only, from 0x000000014143B1B0
 };
 
 struct Buffer_1415195E0
@@ -41942,6 +41955,12 @@ struct Lists_0000000140A14F20
     int nTotal;                                      // +0x64  0x0000000140A14E00
 };
 
+struct Lists_14143B1B0
+{
+    char aFirst[0x18];                               // +0x00  0x000000014143B1B0
+    char aSecond[0x18];                              // +0x18  0x000000014143B1B0
+};
+
 struct LiteString_1413D3950
 {
     char* pData;                                     // +0x00  0x00000001413D3950
@@ -56917,6 +56936,17 @@ struct Object_140DD42E0
     Child_140DD42E0* pChild;                         // +0x238  0x0000000140DD42E0
 };
 
+struct Object_140DD6970
+{
+    char _unk0x00[0x3F8];
+    float aWeights[0x26];                            // +0x3F8  0x0000000140DD6970
+    float fGain;                                     // +0x490  0x0000000140DD6970
+    char _unk0x494[0x38];
+    int nWeights;                                    // +0x4CC  0x0000000140DD6970
+    char _unk0x4D0[0x318];
+    Voice_140DD6970* pVoice;                         // +0x7E8  0x0000000140DD6970
+};
+
 struct Object_140DE3DC0
 {
     char _unk0x00[0x20];
@@ -59577,6 +59607,18 @@ struct Object_141439900
 {
     const void* pVtbl;                               // +0x00  0x0000000141439900
     Owned_141439900* pOwned;                         // +0x08  0x0000000141439900
+};
+
+struct Table_14143B1B0
+{
+    Buffer_14143B1B0 tBuffer;                        // +0x00  0x000000014143B1B0
+};
+
+struct Object_14143B1B0
+{
+    Table_14143B1B0 aTables[3];                      // +0x00  0x000000014143B1B0
+    Buffer_14143B1B0 aBuffers[3];                    // +0x78  0x000000014143B1B0
+    Lists_14143B1B0* pLists;                         // +0xC0  0x000000014143B1B0
 };
 
 struct SecureBuffer_141441020
@@ -66482,6 +66524,13 @@ struct Params_1403EACC0
     unsigned char nIndex;                            // +0x00  0x00000001403EACC0
     char _unk0x01[0xB];
     int nValue;                                      // +0x0C  0x00000001403EACC0
+};
+
+struct Params_140DD6970
+{
+    int nBase;                                       // +0x00  0x0000000140DD6970
+    char _unk0x04[0x14];
+    int nVolume;                                     // +0x18  0x0000000140DD6970
 };
 
 struct Range_140F76B20
@@ -79405,6 +79454,14 @@ struct String_140AB0F30
     char szBuffer[16];                               // +0x18  0x0000000140AB0F30
 };
 
+struct String_140C19CB0
+{
+    char* pData;                                     // +0x00  0x0000000140C19CB0
+    unsigned long long nSize;                        // +0x08  0x0000000140C19CB0
+    long long nCapacity;                             // +0x10  0x0000000140C19CB0
+    char aBuffer[0x10];                              // +0x18  0x0000000140C19CB0
+};
+
 struct String_140C80CD0
 {
     char* pData;                                     // +0x00  0x0000000140C80CD0
@@ -81305,7 +81362,8 @@ struct Text_14008DF30
 {
     char* pData;                                     // +0x00  0x000000014008DF30
     unsigned long long nSize;                        // +0x08  0x000000014008DF30
-    char _unk0x10[0x18];
+    long long nCapacity;                             // +0x10  0x0000000140C19CB0
+    char aBuffer[0x10];                              // +0x18  0x0000000140C19CB0
     bool bOwned;                                     // +0x28  0x000000014008DF30
 };
 
@@ -85408,6 +85466,12 @@ struct Voice_140DD6830
 {
     char _unk0x00[0x10];
     int nVolume;                                     // +0x10  0x0000000140DD6830
+};
+
+struct Voice_140DD6970
+{
+    char _unk0x00[0x18];
+    int nVolume;                                     // +0x18  0x0000000140DD6970
 };
 
 struct VolumeParams_140DD6830
