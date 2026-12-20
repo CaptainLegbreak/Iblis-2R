@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 19:19:39",
+  "released": "2026-12-19 19:22:35",
+  "reason": "Fullprimary/9-slot requests faithful1144/native1129 broadloop/frame/RNGphase; initialentryassertREJECTED. Threeboundedbodies, twoactualtype5assertsretained; seeNOTES.",
+  "compiles": 3,
+  "distance": 1029,
+  "last_problem": "sub_000000014012D880: ours is 1158 bytes, the original is 1129",
+  "best": true
+ }
+]
