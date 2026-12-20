@@ -23109,6 +23109,50 @@
 "0x0000000140791870"
 ]
 },
+"Chunk_140A16EB0": {
+"nBytes": [
+32,
+8,
+"unsigned long long nBytes;",
+"0x0000000140A16EB0"
+],
+"nElements": [
+24,
+8,
+"unsigned long long nElements;",
+"0x0000000140A16EB0"
+],
+"p08": [
+8,
+8,
+"void* p08;",
+"0x0000000140A16EB0"
+],
+"p10": [
+16,
+8,
+"void* p10;",
+"0x0000000140A16EB0"
+],
+"p28": [
+40,
+8,
+"void* p28;",
+"0x0000000140A16EB0"
+],
+"p30": [
+48,
+8,
+"void* p30;",
+"0x0000000140A16EB0"
+],
+"pTag": [
+56,
+8,
+"void* pTag;",
+"0x0000000140A16EB0"
+]
+},
 "ClassRecord_0000000140130B20": {
 "nHook": [
 50,
@@ -42305,6 +42349,14 @@
 8,
 "Hash_140A43CD0* pHash;",
 "0x0000000140A43CD0"
+]
+},
+"Entry_140A4B2D0": {
+"nKey": [
+16,
+4,
+"unsigned int nKey;",
+"0x0000000140A4B2D0"
 ]
 },
 "Entry_140A4BBD0": {
@@ -71453,6 +71505,14 @@
 4,
 "int nCachedSize;",
 "0x00000001412614D0"
+]
+},
+"Message_141262670": {
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000141262670"
 ]
 },
 "Message_141263F40": {
@@ -105229,6 +105289,32 @@
 "0x0000000140A43CD0"
 ]
 },
+"Owner_140A4B2D0": {
+"nActive": [
+3088,
+4,
+"unsigned int nActive;",
+"0x0000000140A4B2D0"
+],
+"nMoved": [
+3092,
+4,
+"unsigned int nMoved;",
+"0x0000000140A4B2D0"
+],
+"pActive": [
+3072,
+8,
+"Entry_140A4B2D0* pActive;",
+"0x0000000140A4B2D0"
+],
+"pMoved": [
+3080,
+8,
+"Entry_140A4B2D0* pMoved;",
+"0x0000000140A4B2D0"
+]
+},
 "Owner_140A4B3C0": {
 "pSource": [
 24,
@@ -109441,6 +109527,20 @@
 8,
 "Message_141257600* pSub;",
 "0x0000000141257600"
+]
+},
+"Owner_141262670": {
+"nHasBits": [
+16,
+4,
+"unsigned int nHasBits;",
+"0x0000000141262670"
+],
+"pSub": [
+40,
+8,
+"Message_141262670* pSub;",
+"0x0000000141262670"
 ]
 },
 "Owner_1412696E0": {
@@ -114037,6 +114137,44 @@
 8,
 "IAllocator_1409D7150* pAllocator;",
 "0x00000001409D7150"
+]
+},
+"Pool_140A16EB0": {
+"nElementSize": [
+120,
+4,
+"unsigned int nElementSize;",
+"0x0000000140A16EB0"
+],
+"nFailures": [
+168,
+4,
+"int nFailures;",
+"0x0000000140A16EB0"
+],
+"nMinElements": [
+124,
+4,
+"unsigned int nMinElements;",
+"0x0000000140A16EB0"
+],
+"nTotalBytes": [
+136,
+8,
+"unsigned long long nTotalBytes;",
+"0x0000000140A16EB0"
+],
+"pHead": [
+88,
+8,
+"Chunk_140A16EB0* pHead;",
+"0x0000000140A16EB0"
+],
+"pTail": [
+96,
+8,
+"Chunk_140A16EB0* pTail;",
+"0x0000000140A16EB0"
 ]
 },
 "Pool_140A1F350": {

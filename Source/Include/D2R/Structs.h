@@ -1786,6 +1786,7 @@ struct Children_0000000140D09AC0;
 struct Choice;
 struct ChunkStore_1407CF900;
 struct Chunk_140791870;
+struct Chunk_140A16EB0;
 struct ClassRecord_0000000140130B20;
 struct Class_1409D70E0;
 struct ClearedRecord;
@@ -3231,6 +3232,7 @@ struct Entry_1409D6340;
 struct Entry_1409E4910;
 struct Entry_140A43590;
 struct Entry_140A43CD0;
+struct Entry_140A4B2D0;
 struct Entry_140A4BBD0;
 struct Entry_140A4C540;
 struct Entry_140A5DE20;
@@ -5417,6 +5419,7 @@ struct Message_14125CCD0;
 struct Message_14125E7C0;
 struct Message_141260D70;
 struct Message_1412614D0;
+struct Message_141262670;
 struct Message_141263F40;
 struct Message_141263FE0;
 struct Message_141264980;
@@ -7561,6 +7564,7 @@ struct Owner_140A38B30;
 struct Owner_140A42C20;
 struct Owner_140A439B0;
 struct Owner_140A43CD0;
+struct Owner_140A4B2D0;
 struct Owner_140A4B3C0;
 struct Owner_140A4E0D0;
 struct Owner_140A50BE0;
@@ -7830,6 +7834,7 @@ struct Owner_141236080;
 struct Owner_1412524A0;
 struct Owner_141252530;
 struct Owner_141257600;
+struct Owner_141262670;
 struct Owner_1412696E0;
 struct Owner_141271D20;
 struct Owner_141271E40;
@@ -8173,6 +8178,7 @@ struct Pool_140781930;
 struct Pool_1408FDF90;
 struct Pool_1409D7150;
 struct Pool_140A14E00;
+struct Pool_140A16EB0;
 struct Pool_140A1F350;
 struct Pool_140A20A20;
 struct Pool_140A566E0;
@@ -25574,6 +25580,18 @@ struct Chunk_140791870
     int nBlockCount;                                 // +0x0C  0x0000000140791870
 };
 
+struct Chunk_140A16EB0
+{
+    char _unk0x00[0x8];
+    void* p08;                                       // +0x08  0x0000000140A16EB0
+    void* p10;                                       // +0x10  0x0000000140A16EB0
+    unsigned long long nElements;                    // +0x18  0x0000000140A16EB0
+    unsigned long long nBytes;                       // +0x20  0x0000000140A16EB0
+    void* p28;                                       // +0x28  0x0000000140A16EB0
+    void* p30;                                       // +0x30  0x0000000140A16EB0
+    void* pTag;                                      // +0x38  0x0000000140A16EB0
+};
+
 struct ClassRecord_0000000140130B20
 {
     char _unk0x00[0x32];
@@ -35014,6 +35032,12 @@ struct Entry_140A43590
 struct Entry_140A43CD0
 {
     Hash_140A43CD0* pHash;                           // +0x00  0x0000000140A43CD0
+};
+
+struct Entry_140A4B2D0
+{
+    char _unk0x00[0x10];
+    unsigned int nKey;                               // +0x10  0x0000000140A4B2D0
 };
 
 struct Entry_140A4BBD0
@@ -48830,6 +48854,11 @@ struct Message_1412614D0
 {
     char _unk0x00[0x14];
     int nCachedSize;                                 // +0x14  0x00000001412614D0
+};
+
+struct Message_141262670
+{
+    const void* pVtbl;                               // +0x00  0x0000000141262670
 };
 
 struct Message_141263F40
@@ -64695,6 +64724,15 @@ struct Owner_140A43CD0
     Record_140A43CD0* pData;                         // +0x20  0x0000000140A43CD0
 };
 
+struct Owner_140A4B2D0
+{
+    char _unk0x00[0xC00];
+    Entry_140A4B2D0* pActive;                        // +0xC00  0x0000000140A4B2D0
+    Entry_140A4B2D0* pMoved;                         // +0xC08  0x0000000140A4B2D0
+    unsigned int nActive;                            // +0xC10  0x0000000140A4B2D0
+    unsigned int nMoved;                             // +0xC14  0x0000000140A4B2D0
+};
+
 struct Owner_140A4B3C0
 {
     char _unk0x00[0x18];
@@ -67008,6 +67046,14 @@ struct Owner_141257600
     Message_141257600* pSub;                         // +0x18  0x0000000141257600
 };
 
+struct Owner_141262670
+{
+    char _unk0x00[0x10];
+    unsigned int nHasBits;                           // +0x10  0x0000000141262670
+    char _unk0x14[0x14];
+    Message_141262670* pSub;                         // +0x28  0x0000000141262670
+};
+
 struct Owner_1412696E0
 {
     char _unk0x00[0x10];
@@ -69214,6 +69260,20 @@ struct Pool_1409D7150
 {
     char _unk0x00[0x98];
     IAllocator_1409D7150* pAllocator;                // +0x98  0x00000001409D7150
+};
+
+struct Pool_140A16EB0
+{
+    char _unk0x00[0x58];
+    Chunk_140A16EB0* pHead;                          // +0x58  0x0000000140A16EB0
+    Chunk_140A16EB0* pTail;                          // +0x60  0x0000000140A16EB0
+    char _unk0x68[0x10];
+    unsigned int nElementSize;                       // +0x78  0x0000000140A16EB0
+    unsigned int nMinElements;                       // +0x7C  0x0000000140A16EB0
+    char _unk0x80[0x8];
+    unsigned long long nTotalBytes;                  // +0x88  0x0000000140A16EB0
+    char _unk0x90[0x18];
+    int nFailures;                                   // +0xA8  0x0000000140A16EB0
 };
 
 struct Pool_140A1F350
