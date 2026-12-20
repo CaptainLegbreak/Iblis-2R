@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-19 19:27:48
+
+Full primary Client/UNIT/Missile.cpp1634 SpawnRandomBolt, positively identified via whole Do62Spawner parent. First779raw/772normalized/native766; one original nullUnit Seed assertion retained, FOG message stripped stock. Only21 LCS groups largely firsttwoRNG/CSE registers: ours retainssecondfullseedR14 acrossXY while nativeR10 lowmasked3, reloadlowbeforethird; ownerR12/nativeR14. Downstream descriptor castID, childMotion+target setters all operationally exact. Literal primary377 inline const RNG helper (rather than forceinline) inert. Actual D2Structs.h38 Seed union pack4 also inert. Three bounded source probes, no broadRAgrammar. Full known MotionA shift11 with leadingMotionunusedDWORD and targetuintptr wrap guards retained; onlyfactory actual2slots opaque. No EQUAL.
