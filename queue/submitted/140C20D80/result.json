@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C20D80",
+ "target": "Optional_140C20D80::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, SharedPtr_140C20D80::SharedPtr_140C20D80, SharedPtr_140C20D80::~SharedPtr_140C20D80, ??_GSharedPtr_140C20D80@@QEAAPEAXI@Z, Optional_140C20D80::Optional_140C20D80, Optional_140C20D80::~Optional_140C20D80"
+ ],
+ "functions_verified": [
+  "0x0000000140C20D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5499b1d7e7518bd4c77f8e730a9035556951da4bf59692984231ef6822313d4f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:49:07",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}
