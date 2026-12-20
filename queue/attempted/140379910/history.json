@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 20:49:20",
+  "released": "2026-12-19 20:51:31",
+  "reason": "Full primary hostile/owner/town source2bodies456/native499; compiler coalesces nativeRBX/RSI target snapshots and initial ownercalls. Allknownopaque APIs/townbehavior retained; no artificial lifetime/qualifiers.",
+  "compiles": 2,
+  "distance": 1043,
+  "last_problem": "SUNIT_AreUnitsHostile: ours is 456 bytes, the original is 499",
+  "best": true
+ }
+]
