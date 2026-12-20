@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407C22A0",
+ "target": "Owner_1407C22A0::GetName",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_00000001407C3580::String_00000001407C3580, String_00000001407C3580::String_00000001407C3580, String_00000001407C3580::String_00000001407C3580, String_00000001407C3580::~String_00000001407C3580, Named_1407C22A0::GetName"
+ ],
+ "functions_verified": [
+  "0x00000001407C22A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7b8a723a7d6a876e0dec721a0075a8e6166413e23320f0f16e76586faa87ed5a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:22:20",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
