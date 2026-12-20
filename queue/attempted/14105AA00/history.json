@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:26:57",
+  "released": "2026-12-20 01:32:29",
+  "reason": "not started; handed back when the user closed all chats (brief written only)",
+  "compiles": 1,
+  "distance": 2143,
+  "last_problem": "sub_000000014105AA00: ours is 3 bytes, the original is 1146",
+  "best": true
+ }
+]
