@@ -105938,6 +105938,12 @@
 "source": "definition in 0x0000000140496170",
 "text": "int sub_0000000140496170(void*,D2UnitStrc* self,D2UnitStrc* unit,Count* result);"
 },
+"0x000000014049A5E0": {
+"name": "sub_000000014049A5E0",
+"proto": "void(D2GameStrc*,D2UnitStrc*)",
+"source": "definition in 0x000000014049A5E0",
+"text": "void sub_000000014049A5E0(D2GameStrc* pGame, D2UnitStrc* pUnit);"
+},
 "0x000000014049BAE0": {
 "name": "sub_000000014049BAE0",
 "proto": "int(unsigned char,Unit*)",
@@ -118935,10 +118941,10 @@
 "text": "void sub_0000000140648F90();"
 },
 "0x0000000140649370": {
-"name": "sub_0000000140649370",
-"proto": "void(void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000140649370(void* pObject);"
+"name": "Settings_140649370::Settings_140649370",
+"proto": "()",
+"source": "definition in 0x0000000140649370",
+"text": "Settings_140649370::Settings_140649370();"
 },
 "0x000000014064A880": {
 "name": "sub_000000014064A880",
@@ -152672,6 +152678,12 @@
 "source": "definition in 0x0000000140BF47A0",
 "text": "void sub_0000000140BF47A0(Context_140BF47A0* pContext);"
 },
+"0x0000000140BF5210": {
+"name": "sub_0000000140BF5210",
+"proto": "int(BitStream_140BF5210*,Huffman_140BF5210*)",
+"source": "definition in 0x0000000140BF5210",
+"text": "int sub_0000000140BF5210(BitStream_140BF5210* pStream, Huffman_140BF5210* pTable);"
+},
 "0x0000000140BF5300": {
 "name": "sub_0000000140BF5300",
 "proto": "int(Buffer_140BF5300*,char*,int)",
@@ -153434,11 +153446,17 @@
 "source": "definition in 0x0000000140C1BC50",
 "text": "sub_0000000140C1BC50_Object::sub_0000000140C1BC50_Object();"
 },
+"0x0000000140C1D700": {
+"name": "sub_0000000140C1D700",
+"proto": "bool(Owner_140C1D7B0*,unsigned long long,Result_140C1D7B0*)",
+"source": "declarations in 1 unit(s)",
+"text": "bool sub_0000000140C1D700(Owner_140C1D7B0* pThis, unsigned long long nHandle, Result_140C1D7B0* pResult);"
+},
 "0x0000000140C1D7B0": {
 "name": "sub_0000000140C1D7B0",
-"proto": "bool(void*,long long*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000140C1D7B0(void* pWindow, int64_t* pStart);"
+"proto": "bool(Owner_140C1D7B0*,unsigned long long*)",
+"source": "definition in 0x0000000140C1D7B0",
+"text": "bool sub_0000000140C1D7B0(Owner_140C1D7B0* pThis, unsigned long long* pValue);"
 },
 "0x0000000140C1D870": {
 "name": "sub_0000000140C1D870",

@@ -723,6 +723,7 @@ struct BitSet_140A38590;
 struct BitSet_140A38600;
 struct BitSet_140A38AC0;
 struct BitSet_140A38B30;
+struct BitStream_140BF5210;
 struct Bits;
 struct Bits_1402CA820;
 struct Bits_1414D2E20;
@@ -3945,6 +3946,7 @@ struct Host_141379750;
 struct Host_1413797A0;
 struct Host_141379AE0;
 struct Hub_1407FBD00;
+struct Huffman_140BF5210;
 struct IAllocator;
 struct IAllocator140A16E50;
 struct IAllocator1413861A0;
@@ -7419,6 +7421,7 @@ struct Owner_140C0C470;
 struct Owner_140C16910;
 struct Owner_140C16980;
 struct Owner_140C17630;
+struct Owner_140C1D7B0;
 struct Owner_140C27AE0;
 struct Owner_140C27B40;
 struct Owner_140C27BA0;
@@ -8608,6 +8611,7 @@ struct Result_140A1D110;
 struct Result_140A3DD30;
 struct Result_140B1A580;
 struct Result_140B86710;
+struct Result_140C1D7B0;
 struct Result_140C6E640;
 struct Result_140F79F60;
 struct Result_141395600;
@@ -17009,6 +17013,13 @@ struct BitSet_140A38B30
 {
     unsigned long long nApplied;                     // +0x00  0x0000000140A38B30
     unsigned long long nPending;                     // +0x08  0x0000000140A38B30
+};
+
+struct BitStream_140BF5210
+{
+    char _unk0x00[0x10];
+    int nBits;                                       // +0x10  0x0000000140BF5210
+    unsigned int nBuffer;                            // +0x14  0x0000000140BF5210
 };
 
 struct Bits
@@ -27938,7 +27949,11 @@ struct D2DynamicPathStrc
     int nUnk34;                                      // +0x34  0x00000001403E3900
     char _unk0x38[0x10];
     unsigned int dwFlags;                            // +0x48  0x000000014027F4D0
-    char _unk0x4C[0x34];
+    char _unk0x4C[0x10];
+    int nMode;                                       // +0x5C  0x000000014049A5E0
+    char _unk0x60[0x4];
+    int nVelocity;                                   // +0x64  0x000000014049A5E0
+    char _unk0x68[0x18];
     float fUnitSize;                                 // +0x80  0x000000014027D8B0
     char _unk0x84[0x1DC];
     unsigned char bSaved;                            // +0x260  0x000000014026C370
@@ -31059,7 +31074,8 @@ struct D2UnitStrc
     unsigned int dwFlagEx;                           // +0x124  0x0000000140077BB0
     unsigned int secondaryFlags;                     // +0x128  0x0000000140077BB0
     int dwOwnerGUID;                                 // +0x12C  0x0000000140202A70
-    char _unk0x130[0x20];
+    char _unk0x130[0x18];
+    Unit_140335020* pLinkedUnits;                    // +0x148  0x000000014049A5E0
     D2UnitStrc* nextUpdate;                          // +0x150  0x00000001402AA2B0
     D2UnitStrc* pListNext;                           // +0x158  0x000000014041ED50
     D2UnitStrc* pRoomNext;                           // +0x160  0x0000000140411E50
@@ -39117,6 +39133,16 @@ struct Hub_1407FBD00
     char _unk0x00[0x70];
     Listener_1407FBD00** ppListeners;                // +0x70  0x00000001407FBD00
     unsigned int nListeners;                         // +0x78  0x00000001407FBD00
+};
+
+struct Huffman_140BF5210
+{
+    char _unk0x00[0x400];
+    unsigned short aFirstCode[16];                   // +0x400  0x0000000140BF5210
+    int aMaxCode[17];                                // +0x420  0x0000000140BF5210
+    unsigned short aFirstSymbol[16];                 // +0x464  0x0000000140BF5210
+    char _unk0x484[0x120];
+    unsigned short aValue[288];                      // +0x5A4  0x0000000140BF5210
 };
 
 struct IAllocator
@@ -63437,6 +63463,12 @@ struct Owner_140C17630
     unsigned long long nPatterns;                    // +0x98  0x0000000140C17630
 };
 
+struct Owner_140C1D7B0
+{
+    char _unk0x00[0x18];
+    unsigned long long nHandle;                      // +0x18  0x0000000140C1D7B0
+};
+
 struct Owner_140C27AE0
 {
     char _unk0x00[0x10];
@@ -71666,6 +71698,12 @@ struct Result_140B86710
 {
     char _unk0x00[0x8];
     void* pMatch;                                    // +0x08  0x0000000140B86710
+};
+
+struct Result_140C1D7B0
+{
+    char _unk0x00[0x8];
+    unsigned long long nValue;                       // +0x08  0x0000000140C1D7B0
 };
 
 struct Result_140C6E640
@@ -83851,7 +83889,7 @@ struct Unit_140318430
 
 struct Unit_140335020
 {
-    char _unk0x00[0x2];
+    unsigned short wUnknown00;                       // +0x00  0x000000014049A5E0
     unsigned short wFlags;                           // +0x02  0x0000000140335020
     int nUnitId;                                     // +0x04  0x0000000140335020
     Room_140335020* pRoom;                           // +0x08  0x0000000140335020

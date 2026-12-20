@@ -7493,6 +7493,20 @@
 "0x0000000140A38B30"
 ]
 },
+"BitStream_140BF5210": {
+"nBits": [
+16,
+4,
+"int nBits;",
+"0x0000000140BF5210"
+],
+"nBuffer": [
+20,
+4,
+"unsigned int nBuffer;",
+"0x0000000140BF5210"
+]
+},
 "Bits": {
 "data": [
 0,
@@ -28728,6 +28742,12 @@
 "unsigned long long nCurrent;",
 "0x000000014026C370"
 ],
+"nMode": [
+92,
+4,
+"int nMode;",
+"0x000000014049A5E0"
+],
 "nSaved": [
 672,
 8,
@@ -28751,6 +28771,12 @@
 4,
 "int nUnk34;",
 "0x00000001403E3900"
+],
+"nVelocity": [
+100,
+4,
+"int nVelocity;",
+"0x000000014049A5E0"
 ],
 "pRoom": [
 32,
@@ -35075,6 +35101,12 @@
 8,
 "Event_1403BA9F0* pLastEvent;",
 "0x00000001403BA9F0"
+],
+"pLinkedUnits": [
+328,
+8,
+"Unit_140335020* pLinkedUnits;",
+"0x000000014049A5E0"
 ],
 "pListNext": [
 344,
@@ -50759,6 +50791,32 @@
 8,
 "Listener_1407FBD00** ppListeners;",
 "0x00000001407FBD00"
+]
+},
+"Huffman_140BF5210": {
+"aFirstCode": [
+1024,
+32,
+"unsigned short aFirstCode[16];",
+"0x0000000140BF5210"
+],
+"aFirstSymbol": [
+1124,
+32,
+"unsigned short aFirstSymbol[16];",
+"0x0000000140BF5210"
+],
+"aMaxCode": [
+1056,
+68,
+"int aMaxCode[17];",
+"0x0000000140BF5210"
+],
+"aValue": [
+1444,
+576,
+"unsigned short aValue[288];",
+"0x0000000140BF5210"
 ]
 },
 "IAllocator": {
@@ -103439,6 +103497,14 @@
 "0x0000000140C17630"
 ]
 },
+"Owner_140C1D7B0": {
+"nHandle": [
+24,
+8,
+"unsigned long long nHandle;",
+"0x0000000140C1D7B0"
+]
+},
 "Owner_140C27AE0": {
 "pObject": [
 16,
@@ -121693,6 +121759,14 @@
 8,
 "void* pMatch;",
 "0x0000000140B86710"
+]
+},
+"Result_140C1D7B0": {
+"nValue": [
+8,
+8,
+"unsigned long long nValue;",
+"0x0000000140C1D7B0"
 ]
 },
 "Result_140C6E640": {
@@ -150287,6 +150361,12 @@
 2,
 "unsigned short wFlags;",
 "0x0000000140335020"
+],
+"wUnknown00": [
+0,
+2,
+"unsigned short wUnknown00;",
+"0x000000014049A5E0"
 ]
 },
 "Unit_140339860": {
