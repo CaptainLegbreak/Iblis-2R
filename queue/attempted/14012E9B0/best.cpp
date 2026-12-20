@@ -1,7 +1,9 @@
-void* sub_00000001400DD730(unsigned char nVersion, int nId);   // 0x00000001400DD730
+// Full primary Missile.cpp1898; modern nullable lookup retained. Labelled unsigned local class-id bits; fixes prior unsafe unconditional null version read.
+struct Record_1400DD730;
+Record_1400DD730* sub_00000001400DD730(unsigned char nVersion, int nId);   // 0x00000001400DD730
 // iblis: differs the context is the unit's table version byte
 
-struct Record_14012E9B0
+struct Record_1400DD730
 {
     char unk0x00[0x4E];
     short nSkill;                           // 0x4E, negative for none
@@ -24,16 +26,16 @@ inline int GetClassId_14012E9B0(Unit_14012E9B0* pUnit)
     return pUnit ? pUnit->dwClassId : -1;
 }
 
+inline const int& MaxValue(const int&a,const int&b){return a<b?b:a;}
 // Looks up the unit's class record; when it names a skill (0x4E), applies it at the record's level (0x90, at least 1).
 // 0x000000014012E9B0
 int sub_000000014012E9B0(Unit_14012E9B0* pUnit)
 {
-    Record_14012E9B0* pRecord = (Record_14012E9B0*)sub_00000001400DD730(pUnit->nVersion, GetClassId_14012E9B0(pUnit));
+    unsigned char version; unsigned classId; if(!pUnit){version=0;classId=~0u;}else{version=pUnit->nVersion;classId=(unsigned)pUnit->dwClassId;}
+    Record_1400DD730* pRecord = sub_00000001400DD730(version,(int)classId);
     if (pRecord && pRecord->nSkill >= 0)
     {
-        int nLevel = pRecord->nLevel;
-        if (nLevel < 1)
-            nLevel = 1;
+        int nLevel = MaxValue(pRecord->nLevel,1);
         sub_0000000140122C10(pUnit, pRecord->nSkill, nLevel, 2, 0);
     }
     return 1;
