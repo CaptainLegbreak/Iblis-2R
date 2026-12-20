@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 02:29:18",
+  "released": "2026-12-20 02:35:40",
+  "reason": "Full seven-formal Event25 source; four bounded bodies final858/native875, reduction CMOV/register and NV roles differ; protected expiry API stays opaque",
+  "compiles": 4,
+  "distance": 1004,
+  "last_problem": "sub_000000014046A120: ours is 879 bytes, the original is 875",
+  "best": true
+ }
+]
