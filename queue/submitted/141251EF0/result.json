@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141251EF0",
+ "target": "sub_0000000141251EF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BufferSize, Advance, ReadVarint32SlowInto, ReadVarint32Fallback, ReadVarint32, IncrementRecursionDepth, DecrementRecursionDepth, ConsumedEntireMessage, RecomputeBufferLimits, Min_14071CA30, PopLimit"
+ ],
+ "functions_verified": [
+  "0x0000000141251EF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "496cc4f7fb865594223e0fa3d4be69cd4229c51bd5cf15c10a83bc51edf1964b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:24:15",
+ "contributor": "claude",
+ "chat": "2r-y2qm",
+ "attempts": 1,
+ "history": []
+}
