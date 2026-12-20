@@ -86540,6 +86540,12 @@
 "source": "definition in 0x0000000140097460",
 "text": "void sub_0000000140097460_Rehash(ByteHashTable_97460* pMap, unsigned long long nRequested);"
 },
+"0x00000001400979E0": {
+"name": "sub_00000001400979E0",
+"proto": "ByteHashTable_97460*(ByteHashTable_97460*,ByteHashTable_97460 const*)",
+"source": "definition in 0x00000001400979E0",
+"text": "ByteHashTable_97460* sub_00000001400979E0(ByteHashTable_97460* pThis, const ByteHashTable_97460* pOther);"
+},
 "0x0000000140097CE0": {
 "name": "sub_0000000140097CE0",
 "proto": "bool(Hash_1405BBDA0*)",
