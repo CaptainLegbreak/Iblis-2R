@@ -1,0 +1,4 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-19 17:56:02
+
+Complete primary Missile.cpp3825 Burst and full current callflow. Four bodies620/620/616/616 vs610: full literal; meaningful pre-call geometric range snapshot inert; labelled unsigned physical Extra return recovers4B; literal compound Common skill/level getters inert. All seven Scatter and nine Request inputs kept, actual matched Eval5, SkillRow calc19C, signed count/4, nested real coordinate helpers. Null-first unsignedLOCAL classId source boundary from independent new exact callbacks used from first body (genuine source, no omitted inputs). Remaining nonisolated early save/register allocation, first nullable Scatter getter-call duplicated branch layout, final Level/Skill/coordinate argument roles. No fabricated callee clobbers, no padding/qualifier/boundary tricks. Stop bounded; no EQUAL claim.
