@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014130E800",
+ "target": "sub_000000014130E800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_14130E800::~String_14130E800, Node_14130E800::~Node_14130E800, ??_GNode_14130E800@@QEAAPEAXI@Z, Hash_14130E800, Locate_14130E800"
+ ],
+ "functions_verified": [
+  "0x000000014130E800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e4dd2974dd870819ecee73ebe6aef46bf9198560ed067ff09d0cab45865711b1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:56:40",
+ "contributor": "claude",
+ "chat": "2r-cz7q",
+ "attempts": 1,
+ "history": []
+}
