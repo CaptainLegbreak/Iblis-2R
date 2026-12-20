@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411BC080",
+ "target": "Object_1411BBC40::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0x46f78ffe::ReadVarint32FromArray, Object_1411BBC40::has_field1, Object_1411BBC40::field1, Object_1411BBC40::has_field2, Object_1411BBC40::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0",
+  "0x00000001411BC080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a803c3f4606eeadf2949c78d3d056b3b21af3b138ca4ebd004d1fcc382c47805",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:34:33",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 12:59:07",
+   "released": "2026-12-13 13:04:48",
+   "reason": "Protobuf ByteSize shape is right (has-bits, default-instance fallback, unknown-fields add, cached size). Original keeps the running total in r8 across the call to protobuf runtime 0x140A6CFB0 (LTCG inter-procedural register use), so MSVC here saves it in rbx/rdi instead. Not reachable from source.",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "sub_00000001411BC080: ours is 107 bytes, the original is 106",
+   "best": true
+  }
+ ]
+}
