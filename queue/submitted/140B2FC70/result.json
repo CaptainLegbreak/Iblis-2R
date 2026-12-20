@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B2FC70",
+ "target": "HashMap_140B2FC70::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ListNode_140B2FC70::Unlink"
+ ],
+ "functions_verified": [
+  "0x0000000140B2FC70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8814b4fc66733cf4f52083d70010134b4ade0a2f13e64f9723de66bdb7718f24",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:50:15",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
