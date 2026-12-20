@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:41:29",
+  "released": "2026-12-19 17:42:25",
+  "reason": "Two faithful bodies339/341 vs334; first nullable getter/scatter call duplicated branch layout differs. All seven/nine modern API slots and postcall fresh getters retained.",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "sub_000000014012B8F0: ours is 341 bytes, the original is 334",
+  "best": true
+ }
+]
