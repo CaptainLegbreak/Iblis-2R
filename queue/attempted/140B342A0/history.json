@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 00:39:00",
+  "released": "2026-12-20 00:39:32",
+  "reason": "functions.json length 161 but real extent 409 (shrink-wrapped tail not attached); cannot match until fixed",
+  "compiles": 1,
+  "distance": 1118,
+  "last_problem": "Map_140B342A0::Erase: ours is 43 bytes, the original is 161",
+  "best": true
+ }
+]
