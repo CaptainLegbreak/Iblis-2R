@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014071B100",
  "target": "Object_14071ACB0::MergePartialFromCodedStream",
  "problems": [
@@ -32,5 +32,7 @@
    "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 11:24:55"
 }

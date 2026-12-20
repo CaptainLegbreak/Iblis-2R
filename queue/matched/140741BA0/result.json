@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140741BA0",
  "target": "Object_1407419A0::MergePartialFromCodedStream",
  "problems": [
@@ -31,5 +31,7 @@
    "distance": null,
    "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\140741BA0\\candidate.cpp(12): error C2332: 'class': missing tag name"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 11:24:55"
 }
