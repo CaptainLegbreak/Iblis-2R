@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:35:05",
+  "released": "2026-12-20 12:36:57",
+  "reason": "store order of a 0x120-byte ctor (no calls); all values known (notes list them and the original order); init-list/body/array-initialiser forms tried",
+  "compiles": 5,
+  "distance": 118,
+  "last_problem": "Settings_140D214B0::Settings_140D214B0: 216 byte(s) differ, first at +0x0: ours 0f 57 c0 33 d2 0f 11 01 / original 33 c0 0f 57 c0 0f 11 01",
+  "best": true
+ }
+]
