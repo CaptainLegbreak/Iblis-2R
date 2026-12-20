@@ -1,0 +1,3 @@
+# ClientDo96 MissileAtTargetOffset — EQUAL764/3unwind
+
+Full primary SkillDesc004E1FF0.cpp458 and validated source table, known ordinary dependencies. First faithful flattened getters772normalized/native764. Restoring actual complete PATH_GetXPosition/GetYPosition source assert-bearing inline boundaries inside CLIENTS coordinate getters alone fixes all764 bytes and3 unwind entries. No assert added to executed null path: original source checks pointer before getters, compiler eliminates redundant real assertions as in many verified originals. Full actual source conditions, field writes, callback3/factory2 inputs and ordinary member TargetX setter unchanged. Fresh logged stock EQUAL. No qualifiers/flags/padding/checker changes, game execution or protected body work.
