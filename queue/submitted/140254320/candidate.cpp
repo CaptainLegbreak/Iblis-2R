@@ -1,7 +1,9 @@
 #include <cstring>
 // Non-original partial stat-list and generic sorted-entry vector views.
-struct Entry{int key,value;};struct Array{Entry* data;unsigned long long count,capacity;void Erase(Entry* first,Entry* last){auto begin=data;auto end=begin+count;auto countErased=last-first;memcpy(first,last,(end-last)*sizeof(Entry));count-=countErased;}};struct List{char pad[8];int type;char p[0x10];int flags;char gap[0x10];Array array;};
-Entry* sub_0000000140250C10(Array*,int); // 0x0000000140250C10
+struct Entry_140250C10{int key,value;};typedef Entry_140250C10 Entry;
+struct Table_140250C10{Entry* data;unsigned long long count,capacity;void Erase(Entry* first,Entry* last){auto begin=data;auto end=begin+count;auto countErased=last-first;memcpy(first,last,(end-last)*sizeof(Entry));count-=countErased;}};typedef Table_140250C10 Array;
+struct List{char pad[8];int type;char p[0x10];int flags;char gap[0x10];Array array;};
+Entry_140250C10* sub_0000000140250C10(Table_140250C10*,int); // 0x0000000140250C10
 Entry* sub_0000000140250C90(Array*,int); // 0x0000000140250C90
 void sub_0000000140252730(unsigned char,List*,unsigned,int,void*); // 0x0000000140252730
 void sub_0000000140250DE0(unsigned char,List*,unsigned); // 0x0000000140250DE0
