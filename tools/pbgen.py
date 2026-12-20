@@ -185,8 +185,13 @@ def enum_field(ins, i, j, T, tag):
     """An inlined enum read: the field number AddVarint gets, the valid values the inlined switch tests, the store."""
     num = next((int(o.split(',')[1], 0) for (_, n, o) in reversed(ins[j - 4:j]) if n == 'mov' and o.startswith('edx, ')), None)
     after = ins[j + 1:j + 8]
+    # a switch through a jump table puts the valid case (has-bit, store) before AddVarint
+    tbl = [(k, o) for k, (_, n, o) in enumerate(ins[i:j], i) if n == 'mov'
+           and re.match(r'ecx, dword ptr \[r\w+ \+ rax\*4 \+ (0x[0-9a-f]+)\]$', o)]
+    if tbl:
+        after = ins[tbl[-1][0] + 1:j]
     setbit = [o for (_, n, o) in after if n == 'or' and o.startswith('dword ptr [%s + ' % T)]
-    store = [o for (_, n, o) in after if n == 'mov' and re.match(r'dword ptr \[%s \+ 0x[0-9a-f]+\], e\w+$' % T, o)]
+    store = [o for (_, n, o) in after if n == 'mov' and re.match(r'dword ptr \[%s \+ 0x[0-9a-f]+\], (e\w+|r\d+d)$' % T, o)]
     if num is None or not setbit or not store:
         raise ValueError('enum read at 0x%X: no field number, has-bit or store' % ins[i][0])
     # the chain of tests between the read and AddVarint
@@ -207,6 +212,14 @@ def enum_field(ins, i, j, T, tag):
             valid.add(acc + int(o.split(',')[1], 0)); seen = True
         elif n == 'cmp' and re.match(r'e\w\w, ', o) and nxt in ('ja', 'jbe'):
             valid.update(range(0, int(o.split(',')[1], 0) + 1)); seen = True
+    if tbl:
+        k, o = tbl[-1]
+        cmpk = next(((int(oo.split(',')[1], 0)) for (_, nn, oo) in reversed(ins[k - 5:k]) if nn == 'cmp'), None)
+        disp = int(re.search(r'\+ (0x[0-9a-f]+)\]$', o).group(1), 0)
+        setat = next(aa for (aa, nn, oo) in after if nn == 'or')
+        raw = _IMG.read(disp, 4 * (cmpk + 1))
+        valid = {v for v in range(cmpk + 1) if BASE + struct.unpack_from('<I', raw, 4 * v)[0] == setat}
+        seen = True
     if not seen or not valid:
         raise ValueError('enum read at 0x%X: its valid values are not a test chain pbgen reads' % ins[i][0])
     off = int(store[0].split('+')[1].split(']')[0].strip(), 0)
