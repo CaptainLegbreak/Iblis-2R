@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402CAB60",
+ "target": "sub_00000001402CAB60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PathX, PathY, X, Y, Size"
+ ],
+ "functions_verified": [
+  "0x00000001402CAB60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bc7a4a822dfe086ecd9cdc721f147c2d05af12ffac88132b170a3d206450082d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:05:09",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
