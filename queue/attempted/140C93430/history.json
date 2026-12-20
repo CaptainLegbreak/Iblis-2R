@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:58:59",
+  "released": "2026-12-20 01:07:39",
+  "reason": "Message-array resize (one template, 7 instances 140C93030..140C93C30). Same size and instruction sequence; only register choice differs: retail keeps the size in rax from entry (cmp rdx,rax) and reloads it after the data store on the grow path, ours keeps it in rdx. Ctor store order matters: vtbl, metadata, cached size (0x14), has bits (0x10), then fields; the 0x30 int is a separate member copied after MergeFrom. Candidate is in work/ (generated from the 140C93030 one).",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140C93430+0x8f: g_00000001417A4AD8 is marked 0x1417a5050 but the original uses 0x1417a4ad8"
+ }
+]
