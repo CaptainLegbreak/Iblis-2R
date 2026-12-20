@@ -45233,6 +45233,26 @@
 "0x00000001413B3AB0"
 ]
 },
+"ExceptionRecord_140BD36B0": {
+"aInfo": [
+32,
+120,
+"unsigned long long aInfo[15];",
+"0x0000000140BD36B0"
+],
+"nCode": [
+0,
+4,
+"unsigned int nCode;",
+"0x0000000140BD36B0"
+],
+"nParameters": [
+24,
+4,
+"unsigned int nParameters;",
+"0x0000000140BD36B0"
+]
+},
 "ExecContext_140A0D990": {
 "nPeriod": [
 704,
@@ -111375,6 +111395,14 @@
 "0x0000000140C8CFD0"
 ]
 },
+"Pool_140EFEBF0": {
+"pHead": [
+0,
+8,
+"Pool_140EFEBF0* pHead;",
+"0x0000000140F45490"
+]
+},
 "Pool_140EFEDA0": {
 "pHead": [
 0,
@@ -111429,6 +111457,14 @@
 8,
 "Pool_140F46BB0* pNext;",
 "0x0000000140F450B0"
+]
+},
+"Pool_140F47190": {
+"pHead": [
+0,
+8,
+"Pool_140F47190* pHead;",
+"0x0000000140F45850"
 ]
 },
 "Pool_140F47350": {
@@ -119379,6 +119415,14 @@
 "0x000000014142D660"
 ]
 },
+"Report_140BD36B0": {
+"tRecord": [
+16,
+152,
+"ExceptionRecord_140BD36B0 tRecord;",
+"0x0000000140BD36B0"
+]
+},
 "Request": {
 "nSize": [
 32,
@@ -125025,6 +125069,14 @@
 4,
 "int nValue;",
 "0x00000001400FF080"
+]
+},
+"Slot_140178930": {
+"nCount": [
+4,
+4,
+"int nCount;",
+"0x0000000140178930"
 ]
 },
 "Slot_1401910A0": {

@@ -3456,6 +3456,7 @@ struct Event_141364DD0;
 struct Event_141372910;
 struct Event_141372B90;
 struct Event_1413B3AB0;
+struct ExceptionRecord_140BD36B0;
 struct ExecContext_140A0D990;
 struct ExtensionSet_1412A5CC0;
 struct Extra_140A20740;
@@ -7963,6 +7964,7 @@ struct Pool_140C897C0;
 struct Pool_140C89B40;
 struct Pool_140C8BFB0;
 struct Pool_140C8CFD0;
+struct Pool_140EFEBF0;
 struct Pool_140EFEDA0;
 struct Pool_140F45D30;
 struct Pool_140F462A0;
@@ -7970,6 +7972,7 @@ struct Pool_140F46470;
 struct Pool_140F46640;
 struct Pool_140F46810;
 struct Pool_140F46BB0;
+struct Pool_140F47190;
 struct Pool_140F47350;
 struct Pool_1412E8080;
 struct Pool_1412E8100;
@@ -8461,6 +8464,7 @@ struct Repeated_141352000;
 struct Repeated_1413A3CD0;
 struct Repeated_1413D3950;
 struct Repeated_14142D660;
+struct Report_140BD36B0;
 struct Request;
 struct Request140A34900;
 struct RequestSource;
@@ -8879,6 +8883,7 @@ struct Slot_000000014113C9B0;
 struct Slot_14008F8C0;
 struct Slot_1400AEC30;
 struct Slot_1400FF080;
+struct Slot_140178930;
 struct Slot_1401910A0;
 struct Slot_1401B1530;
 struct Slot_1401B17D0;
@@ -35998,6 +36003,15 @@ struct Event_1413B3AB0
 {
     void* pKey;                                      // +0x00  0x00000001413B3AB0
     void* pSource;                                   // +0x08  0x00000001413B3AB0
+};
+
+struct ExceptionRecord_140BD36B0
+{
+    unsigned int nCode;                              // +0x00  0x0000000140BD36B0
+    char _unk0x04[0x14];
+    unsigned int nParameters;                        // +0x18  0x0000000140BD36B0
+    char _unk0x1C[0x4];
+    unsigned long long aInfo[15];                    // +0x20  0x0000000140BD36B0
 };
 
 struct ExecContext_140A0D990
@@ -67390,6 +67404,11 @@ struct Pool_140C8CFD0
     _RTL_SRWLOCK tLock;                              // +0x1F0  0x0000000140C8CFD0
 };
 
+struct Pool_140EFEBF0
+{
+    Pool_140EFEBF0* pHead;                           // +0x00  0x0000000140F45490
+};
+
 struct Pool_140EFEDA0
 {
     Pool_140EFEDA0* pHead;                           // +0x00  0x0000000140F45670
@@ -67423,6 +67442,11 @@ struct Pool_140F46810
 struct Pool_140F46BB0
 {
     Pool_140F46BB0* pNext;                           // +0x00  0x0000000140F450B0
+};
+
+struct Pool_140F47190
+{
+    Pool_140F47190* pHead;                           // +0x00  0x0000000140F45850
 };
 
 struct Pool_140F47350
@@ -70597,6 +70621,12 @@ struct Repeated_14142D660
     int n10;                                         // +0x10  0x000000014142D660
 };
 
+struct Report_140BD36B0
+{
+    char _unk0x00[0x10];
+    ExceptionRecord_140BD36B0 tRecord;               // +0x10  0x0000000140BD36B0
+};
+
 struct Request
 {
     void* pContext;                                  // +0x00  0x0000000141088150
@@ -73105,6 +73135,12 @@ struct Slot_1400FF080
     char _unk0x02[0x2];
     int nValue;                                      // +0x04  0x00000001400FF080
     int bUsed;                                       // +0x08  0x00000001400FF080
+};
+
+struct Slot_140178930
+{
+    char _unk0x00[0x4];
+    int nCount;                                      // +0x04  0x0000000140178930
 };
 
 struct Slot_1401910A0
