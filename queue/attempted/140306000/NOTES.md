@@ -1,0 +1,7 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-20 01:12:11
+
+# SpawnRandomPreset full source
+Complete primary OutJung315..365 +actualSeedStep/Limited body and exact Kurast parent five-slot call. Direct only knownordinary TestPreset7,SpawnEx7,normalHeap; allopaque/fullinputs retained. Actual modern Point array zeroing represented with REAL standard placement array-new, preserving allocation alignment4, overflow-aware memset and initialized coordinates. All three loops, two independent random indices, wholePoint swap, randompreset selection/maxspawn andboth cleanup paths retained.
+
+First faithful full body672/native686. Full allocation/value-init/coordinate-loop and major shuffle math align; native uses ownerRDI/coordsRSI versus sourceRSI/RDI, shuffle signed-extension/address phase differs, and third random selection has different max/seed/CSE scheduling. A second equivalent source-bounded signed-index-local view670 (all shuffle accesses occur withcount>0, result<=count-1 fitsint) did not improve. Third signed Limited return experiment672 is EXPLICITLY REJECTED for source fidelity because it changes downstream preset addition from unsigned modular arithmetic to potentially overflowing signed arithmetic; do not reuse it. It was not logged/submitted. First faithful unsigned source restored before release; rejected diagnostic separately named loudly. No helper parity/EQUAL/clobber claim, no qualifiers/padding/register forcing or input assumptions.

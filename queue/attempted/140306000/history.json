@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 01:10:16",
+  "released": "2026-12-20 01:12:11",
+  "reason": "Fullprimary unsigned672/native686, owner/array register and shuffle/thirdRNG phase; originalfaithfulsource restored, rejected signed-return semantics noted.",
+  "compiles": 3,
+  "distance": 1014,
+  "last_problem": "sub_0000000140306000: ours is 672 bytes, the original is 686",
+  "best": true
+ }
+]
