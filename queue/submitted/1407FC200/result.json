@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407FC200",
+ "target": "sub_00000001407FC200",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeBlock"
+ ],
+ "functions_verified": [
+  "0x00000001407FC200"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 5 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "215ce347f13a53a57785dbc8dfa76313c643f7b5d8b9b92c69016339c448de32",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:07:13",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
