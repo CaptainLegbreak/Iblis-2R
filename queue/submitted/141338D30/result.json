@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141338D30",
+ "target": "Owner_141338D30::~Owner_141338D30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_141338D30::~Slot_141338D30, Buffer_141338D30::~Buffer_141338D30, Map_141338D30::~Map_141338D30, SharedRef_141338D30::~SharedRef_141338D30"
+ ],
+ "functions_verified": [
+  "0x0000000141338D30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "674bcc5697b7b5fc0ee881c21338ff8222e2b306aa85e2de29632762f0d24eeb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:58:35",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 4,
+ "history": []
+}
