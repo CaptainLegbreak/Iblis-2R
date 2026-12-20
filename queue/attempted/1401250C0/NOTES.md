@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-19 17:47:15
+
+Validated Hit28 complete primary Missile.cpp1335 +6956 Fan +literal7774/7776 eight-entry arrays, all known ordinary roles. Three full scratch bodies599/native585: literal primary, explicit real Owner/Level/Skill/missile argument snapshots, proven signed-word local Level return all599. Currentsource uses modern152B descriptor/castID68 and two-slot factory; all source guards/step>=1 preserved. Native puts Skill inEDI/originR12/levelR15/countstack20; source spills Skillstack20/count24/originR15/levelR12 and related descriptor/coordinate operand publication. No isolated14B phase; arrays literal permitted source atactual currentmarkers, no data-byte claim. Restored int-Level snapshots source, no helperparity/EQUAL, no padding/qualifiers/barriers/flags.
