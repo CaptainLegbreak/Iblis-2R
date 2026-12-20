@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:59:01",
+  "released": "2026-12-20 00:00:48",
+  "reason": "Tears down a pooled node list: returns each node before the tail to the TLSF registry at 0x141D0B0F0 under its SRW lock, clears the tail node's +8, then frees the list's buffer and the list through the default allocator. Best is 6 bytes long: ours loads pList->pTail into rax once per iteration and reuses it for the exit check, where the original compares against memory both times. Tried while/for(;;)/null-guarded loop forms.",
+  "compiles": 8,
+  "distance": 1005,
+  "last_problem": "sub_0000000140069EC0: ours is 239 bytes, the original is 233",
+  "best": true
+ }
+]
