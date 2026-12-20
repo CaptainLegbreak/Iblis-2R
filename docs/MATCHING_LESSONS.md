@@ -847,9 +847,12 @@ What came up while matching the loot filter, pets, the advanced stash, Terror Zo
   on the null path; keep the address-of on the getter's result (0x1404A5AF0, with 0x140417910's accessors).
 - A pointer the original asserts and then walks (`pGame->hParty`, a quest control) is a named local first: assert the
   local, walk from it (0x140506ED0, 0x140514FD0, 0x1405181C0).
-- Open family, home-slot order: functions whose only residue is which caller home slot holds a saved register and
-  which hold the out-value locals of a call (parks 0x140102E20 and 0x1401A79F0). Declaration order, scope and types
-  have not moved it.
+- Home-slot order (owner-approved matcher change, 2026-12-20; tools/homeslot.py): functions whose only residue is
+  which caller home slot holds a saved callee-saved register now match; `match.py` moves our saves and restores (and
+  their UWOP_SAVE_NONVOL offsets) to the original's slots and says so (`home slots: ...`). It accepts nothing else:
+  same instructions, only the displacement of `mov [rsp+d], reg` / `mov reg, [rsp+d]` for the same callee-saved
+  register, both sides a home slot, one-to-one pairing, same frame size, no other use of the slots involved. Out-value
+  locals in a different home slot (parks 0x140102E20 and 0x1401A79F0) are still open. First used on 0x1407E4260.
 - D2R's COLLISION_GetRoomBySubTileCoordinates (0x14038DFB0) and other room walkers take the adjacent-room count as
   `int*` and loop with `i < (unsigned int)nNumRooms`.
 - A record passed to a call (D2MonsterModeEvent, a mode change) must hold no char arrays, or /GS adds a cookie: use

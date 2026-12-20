@@ -445,6 +445,22 @@ def run(va, src, img, log=True):
                     c.notes.append('  PGO: ' + '; '.join(pnotes))
                 except Mismatch as e3:
                     problems.insert(0, 'with the PGO layout (%s): %s' % ('; '.join(pnotes), e3))
+    # the retail build picked other caller home slots for callee-saved register saves (tools/homeslot.py)
+    homeslot_changes = []
+    if status == 'DIFF':
+        import homeslot
+        o2, hnotes = homeslot.normalise(obj, tsym[0], img, int(va, 16))
+        if o2 is not None:
+            c2 = Comparer(img, o2, defs, refs)
+            try:
+                c2.reference(o2.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
+                obj, c, homeslot_changes = o2, c2, hnotes
+                funcs = obj.functions()
+                tsym = [obj.symbols[tsym[0]['idx']]]
+                status, problems = 'EQUAL', []
+                c.notes.append('  home slots: ' + '; '.join(hnotes))
+            except Mismatch as e4:
+                problems.insert(0, 'with the home slots moved (%s): %s' % ('; '.join(hnotes), e4))
     # other marked definitions in the file are compared at their own addresses
     for k, v in defs.items():
         if va_key(v) == va:
@@ -492,7 +508,7 @@ def run(va, src, img, log=True):
         c.notes.append('  restored %d D2RLoader-patched range(s): %s' % (len(restored), ', '.join(
             '%s %s (%d B)' % (r['va'], r['kind'], r['length']) for r in restored)))
     res = dict(status=status, va=va, target=target, problems=problems, compared=c.notes, functions_verified=verified,
-               restored=restored, ltcg=ltcg_removed if status == 'EQUAL' else [], pgo=pgo_changes if status == 'EQUAL' else [],
+               restored=restored, ltcg=ltcg_removed if status == 'EQUAL' else [], pgo=pgo_changes if status == 'EQUAL' else [], homeslot=homeslot_changes if status == 'EQUAL' else [],
                imports={k: va_key(v) for k, v in sorted(c.import_bindings.items())} if status == 'EQUAL' else {},
                source_sha256=sha256(src), cl=CFG['toolchain']['cl_version_used'], std=unit_standard(src) or 'c++14', time=time.strftime('%Y-%m-%d %H:%M:%S'))
     if log:
