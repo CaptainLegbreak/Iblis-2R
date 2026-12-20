@@ -61,9 +61,10 @@ bool sub_0000000140548580(MetaAny_140548580* pAny);   // 0x0000000140548580
 struct Any_140548CE0;
 const void* sub_0000000140548CE0(const Any_140548CE0* pAny);   // 0x0000000140548CE0
 
-// The class as this setter sees it: the member at 0x0.
+// The class as this setter sees it: the member at 0x8.
 struct Class_1406305B0
 {
+    char aUnknown00[0x8];
     int tMember;
 };
 

@@ -50,27 +50,28 @@ struct MetaAny_140548580
 };
 
 // meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_140588E30
+struct MetaHandle_140545D40
 {
     MetaAny_140548580 tAny;
 };
 
-struct Any_1405A4E80;
-const void* sub_00000001405A4E80(const Any_1405A4E80* pAny);   // 0x00000001405A4E80
+struct Any_1405484A0;
+const void* sub_00000001405484A0(const Any_1405484A0* pAny);   // 0x00000001405484A0
 bool sub_0000000140548580(MetaAny_140548580* pAny);   // 0x0000000140548580
 struct Any_140548CE0;
 const void* sub_0000000140548CE0(const Any_140548CE0* pAny);   // 0x0000000140548CE0
 
-// The class as this setter sees it: the member at 0x0.
-struct Class_140588E30
+// The class as this setter sees it: the member at 0x4.
+struct Class_140545D40
 {
+    char aUnknown00[0x4];
     int tMember;
 };
 
-// 0x0000000140588E30
-bool sub_0000000140588E30(MetaHandle_140588E30 tInstance, MetaAny_140548580 tValue)
+// 0x0000000140545D40
+bool sub_0000000140545D40(MetaHandle_140545D40 tInstance, MetaAny_140548580 tValue)
 {
-    Class_140588E30* pClass = (Class_140588E30*)sub_00000001405A4E80(reinterpret_cast<const Any_1405A4E80*>(&tInstance.tAny));
+    Class_140545D40* pClass = (Class_140545D40*)sub_00000001405484A0(reinterpret_cast<const Any_1405484A0*>(&tInstance.tAny));
     if (pClass && sub_0000000140548580(&tValue))
     {
         pClass->tMember = *static_cast<const int*>(sub_0000000140548CE0(reinterpret_cast<const Any_140548CE0*>(&tValue)));
