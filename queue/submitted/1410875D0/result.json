@@ -1,0 +1,63 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410875D0",
+ "target": "sub_00000001410875D0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001410875D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x18",
+   "callee": "0x00000001410893A0",
+   "name": "",
+   "argument": 8,
+   "removed": "mov byte ptr [rsp + 0x38], 0",
+   "bytes": "c644243800"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a3fe29bbf2ae61b25086d2cea53e4f1de3833a6b569631b4b7b38662833e3113",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 05:30:23",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lym7",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:06:36",
+   "released": "2026-12-12 23:08:40",
+   "reason": "LTCG dropped the store of the callee's unused 8th (stack) argument; not reproducible without LTCG",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_00000001410875D0: ours is 69 bytes, the original is 64",
+   "best": true
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:39:33",
+   "released": "2026-12-19 03:39:44",
+   "reason": "clone_port from twin 0x0000000141087510: DIFF: DIFF   sub_00000001410875D0: ours is 69 bytes, the original is 64",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_00000001410875D0: ours is 69 bytes, the original is 64"
+  },
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:44:29",
+   "released": "2026-12-19 20:44:59",
+   "reason": "Ported from its shape twin 0x141087510 (same instructions); result DIFF: sub_00000001410875D0: ours is 69 bytes, the original is 64",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_00000001410875D0: ours is 69 bytes, the original is 64"
+  }
+ ]
+}
