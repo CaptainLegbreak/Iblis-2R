@@ -663,7 +663,7 @@
 "0x000000014165C98C": {
 "name": "g_000000014165C98C",
 "proto": "int",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "extern const int g_000000014165C98C;"
 },
 "0x000000014165CEE8": {
@@ -54117,7 +54117,7 @@
 "0x0000000141EF9B20": {
 "name": "g_0000000141EF9B20",
 "proto": "char[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern char g_0000000141EF9B20[];"
 },
 "0x0000000141EF9E2D": {
@@ -130444,9 +130444,9 @@
 },
 "0x00000001407BB4E0": {
 "name": "sub_00000001407BB4E0",
-"proto": "void(void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001407BB4E0(void*,void*);"
+"proto": "int(HashTable_1407BB4E0*,unsigned int const*)",
+"source": "definition in 0x00000001407BB4E0",
+"text": "int sub_00000001407BB4E0(HashTable_1407BB4E0* pTable, const unsigned int* pKey);"
 },
 "0x00000001407BB5A0": {
 "name": "sub_00000001407BB5A0",
@@ -153673,6 +153673,12 @@
 "proto": "unsigned long(char*)",
 "source": "definition in 0x0000000140BC75D0",
 "text": "unsigned long sub_0000000140BC75D0(char* szPath);"
+},
+"0x0000000140BC7680": {
+"name": "sub_0000000140BC7680",
+"proto": "unsigned long()",
+"source": "definition in 0x0000000140BC7680",
+"text": "unsigned long sub_0000000140BC7680();"
 },
 "0x0000000140BC7740": {
 "name": "sub_0000000140BC7740",

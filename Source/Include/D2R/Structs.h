@@ -3848,10 +3848,12 @@ struct HashMap_140615710;
 struct HashMap_14085FB50;
 struct HashMap_140B464B0;
 struct HashNode_1400ACF00;
+struct HashNode_1407BB4E0;
 struct HashNode_140B764E0;
 struct HashNode_14134A070;
 struct HashNode_141361150;
 struct HashTable_1400ACF00;
+struct HashTable_1407BB4E0;
 struct HashTable_140A1E2B0;
 struct HashTable_140ADC9A0;
 struct HashTable_140B764E0;
@@ -38808,6 +38810,12 @@ struct HashNode_1400ACF00
     int nValue;                                      // +0x0C  0x00000001400ACF00
 };
 
+struct HashNode_1407BB4E0
+{
+    HashNode_1407BB4E0* pNext;                       // +0x00  0x00000001407BB4E0
+    unsigned int nKey;                               // +0x08  0x00000001407BB4E0
+};
+
 struct HashNode_140B764E0
 {
     HashEntry_140B764E0* pEntry;                     // +0x00  0x0000000140B764E0
@@ -38830,6 +38838,13 @@ struct HashNode_141361150
 struct HashTable_1400ACF00
 {
     char _unk0x00[0x10];                           // size only, from 0x000000014013F370
+};
+
+struct HashTable_1407BB4E0
+{
+    unsigned long long nBucketCount;                 // +0x00  0x00000001407BB4E0
+    HashNode_1407BB4E0** ppBuckets;                  // +0x08  0x00000001407BB4E0
+    unsigned long long nSize;                        // +0x10  0x00000001407BB4E0
 };
 
 struct HashTable_140A1E2B0

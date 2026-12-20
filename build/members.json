@@ -49687,6 +49687,20 @@
 "0x00000001400ACF00"
 ]
 },
+"HashNode_1407BB4E0": {
+"nKey": [
+8,
+4,
+"unsigned int nKey;",
+"0x00000001407BB4E0"
+],
+"pNext": [
+0,
+8,
+"HashNode_1407BB4E0* pNext;",
+"0x00000001407BB4E0"
+]
+},
 "HashNode_140B764E0": {
 "pEntry": [
 0,
@@ -49727,6 +49741,26 @@
 8,
 "HashNode_141361150* pNext;",
 "0x0000000141361150"
+]
+},
+"HashTable_1407BB4E0": {
+"nBucketCount": [
+0,
+8,
+"unsigned long long nBucketCount;",
+"0x00000001407BB4E0"
+],
+"nSize": [
+16,
+8,
+"unsigned long long nSize;",
+"0x00000001407BB4E0"
+],
+"ppBuckets": [
+8,
+8,
+"HashNode_1407BB4E0** ppBuckets;",
+"0x00000001407BB4E0"
 ]
 },
 "HashTable_140A1E2B0": {

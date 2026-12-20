@@ -30,6 +30,7 @@
   "0x00000001415DC548": "InitializeSRWLock",
   "0x00000001415DC550": "TryAcquireSRWLockExclusive",
   "0x00000001415DC560": "GetCurrentDirectoryW",
+  "0x00000001415DC568": "SetCurrentDirectoryW",
   "0x00000001415DC570": "TryEnterCriticalSection",
   "0x00000001415DC578": "WakeAllConditionVariable",
   "0x00000001415DC580": "WakeConditionVariable",
