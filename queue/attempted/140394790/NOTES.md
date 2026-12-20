@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-19 21:02:39
+
+Full primary SUnitDmg845 RemoveFreeze +current3949C0 exactaddressbinding prove role. Independent supplied ORDINARY213000.cpp17/31 andmanyparents proveactual4callbackformals(uchar,Unit*,int,List*), allretained; no setterprotectedbody inspection/reconstruction. All direct roles knownToggle/StayDeathMask/CombatMode/Event/RemoveNode; unchanged opaque. Complete modern localgame rules override first64bitpayload original16Bcopiedcontainer. Two definedsourceviews: integerpayload452norm/native560, actual8B RulesValue aggregate473/native560. Wide original defaultfield/memcpy16 stacktemporaries absent; broadcontext/frame/RA differences, not isolatedtinyhit. Explicitlylabelled non-originaldefinedvalueview withpad0, no uninitializedpaddingread/no guessedcontextmethod/vtable/no fakevalues. All actual null/death/mask/game/monrow guards andonefullassertretained. Do notreplay RulesValue spelling. No helperparity orsubmit.
