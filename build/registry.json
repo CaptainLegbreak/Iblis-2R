@@ -128774,6 +128774,12 @@
 "source": "definition in 0x00000001407801F0",
 "text": "void sub_00000001407801F0(Array* self,int size);"
 },
+"0x00000001407806B0": {
+"name": "Mesh_00000001407806B0::sub_00000001407806B0",
+"proto": "void(FaceInfo_00000001407806B0*,int)",
+"source": "definition in 0x00000001407806B0",
+"text": "void Mesh_00000001407806B0::sub_00000001407806B0(FaceInfo_00000001407806B0* pInfo, int nFace);"
+},
 "0x00000001407814B0": {
 "name": "sub_00000001407814B0",
 "proto": "bool(long long const&,long long const&)",
@@ -149623,6 +149629,12 @@
 "proto": "Object_140B60260*(Object_140B60260*,unsigned int)",
 "source": "definition in 0x0000000140B60260",
 "text": "Object_140B60260* sub_0000000140B60260(Object_140B60260* pObject, unsigned int nFlags);"
+},
+"0x0000000140B60720": {
+"name": "sub_0000000140B60720",
+"proto": "CacheEntry_140B60720*(Cache_140B60720*,unsigned long long,unsigned long long,unsigned int,bool*__restrict,CacheEntry_140B60720*)",
+"source": "definition in 0x0000000140B60720",
+"text": "CacheEntry_140B60720* sub_0000000140B60720(Cache_140B60720* pCache, unsigned long long nKey0, unsigned long long nKey1, unsigned int nSize, bool* __restrict pFound, CacheEntry_140B60720* pExclude);"
 },
 "0x0000000140B63E60": {
 "name": "sub_0000000140B63E60",

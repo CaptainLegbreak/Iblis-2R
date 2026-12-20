@@ -13821,12 +13821,70 @@
 "0x0000000140F0A5F0"
 ]
 },
+"CacheEntry_140B60720": {
+"bEmpty": [
+46,
+1,
+"bool bEmpty;",
+"0x0000000140B60720"
+],
+"bLocked": [
+45,
+1,
+"bool bLocked;",
+"0x0000000140B60720"
+],
+"nKey0": [
+8,
+8,
+"unsigned long long nKey0;",
+"0x0000000140B60720"
+],
+"nKey1": [
+16,
+8,
+"unsigned long long nKey1;",
+"0x0000000140B60720"
+],
+"nLastUsed": [
+32,
+8,
+"unsigned long long nLastUsed;",
+"0x0000000140B60720"
+],
+"nSize": [
+40,
+4,
+"unsigned int nSize;",
+"0x0000000140B60720"
+]
+},
 "Cache_140A43480": {
 "pVtbl": [
 0,
 8,
 "CacheVtbl_140A43480* pVtbl;",
 "0x0000000140A43480"
+]
+},
+"Cache_140B60720": {
+"nClock": [
+32,
+8,
+"unsigned long long nClock;",
+"0x0000000140B60720"
+],
+"nEntries": [
+8,
+4,
+"unsigned int nEntries;",
+"0x0000000140B60720"
+],
+"pEntries": [
+40,
+8,
+"CacheEntry_140B60720* pEntries;",
+"0x0000000140B60720"
 ]
 },
 "Call140519CB0": {
@@ -45371,6 +45429,46 @@
 8,
 "HinterFuncs_1409E2C30* pHinterFuncs;",
 "0x00000001409E2C30"
+]
+},
+"FaceInfo_00000001407806B0": {
+"aAttributes": [
+128,
+6,
+"unsigned short aAttributes[3];",
+"0x00000001407806B0"
+],
+"aVertices": [
+96,
+24,
+"int aVertices[6];",
+"0x00000001407806B0"
+],
+"abHasCorner": [
+120,
+3,
+"bool abHasCorner[3];",
+"0x00000001407806B0"
+],
+"nFace": [
+124,
+4,
+"int nFace;",
+"0x00000001407806B0"
+]
+},
+"Face_00000001407806B0": {
+"aAttributes": [
+24,
+6,
+"unsigned short aAttributes[3];",
+"0x00000001407806B0"
+],
+"aVertices": [
+0,
+24,
+"int aVertices[6];",
+"0x00000001407806B0"
 ]
 },
 "Face_0000000140A04410": {

@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001407806B0",
  "target": "Mesh_00000001407806B0::sub_00000001407806B0",
  "problems": [],
@@ -17,5 +17,7 @@
  "contributor": "claude-cloud7",
  "chat": "2r-l7c7",
  "attempts": 3,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:33:39"
 }

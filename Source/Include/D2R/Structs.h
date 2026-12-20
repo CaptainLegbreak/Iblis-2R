@@ -1134,8 +1134,10 @@ struct CONDITION_VARIABLE;
 struct CRITICAL_SECTION;
 struct CRITICAL_SECTION_14081DCB0;
 struct CRITICAL_SECTION_140822BE0;
+struct CacheEntry_140B60720;
 struct CacheVtbl_140A43480;
 struct Cache_140A43480;
+struct Cache_140B60720;
 struct Call140519CB0;
 struct Call_000000014111FE10;
 struct Call_1408B6BD0;
@@ -3459,6 +3461,8 @@ struct FT_Vector_00000001409F3750;
 struct FT_Vector_00000001409F3BB0;
 struct FT_Vector_1409D9380;
 struct FaceData_1409E2C30;
+struct FaceInfo_00000001407806B0;
+struct Face_00000001407806B0;
 struct Face_0000000140A04410;
 struct Face_1409E2C30;
 struct Face_1409ECED0;
@@ -20540,9 +20544,31 @@ struct CRITICAL_SECTION_140822BE0
     char _unk0x00[0x28];                           // size only, from 0x0000000140822BE0
 };
 
+struct CacheEntry_140B60720
+{
+    char _unk0x00[0x8];
+    unsigned long long nKey0;                        // +0x08  0x0000000140B60720
+    unsigned long long nKey1;                        // +0x10  0x0000000140B60720
+    char _unk0x18[0x8];
+    unsigned long long nLastUsed;                    // +0x20  0x0000000140B60720
+    unsigned int nSize;                              // +0x28  0x0000000140B60720
+    char _unk0x2C[0x1];
+    bool bLocked;                                    // +0x2D  0x0000000140B60720
+    bool bEmpty;                                     // +0x2E  0x0000000140B60720
+};
+
 struct Cache_140A43480
 {
     CacheVtbl_140A43480* pVtbl;                      // +0x00  0x0000000140A43480
+};
+
+struct Cache_140B60720
+{
+    char _unk0x00[0x8];
+    unsigned int nEntries;                           // +0x08  0x0000000140B60720
+    char _unk0x0C[0x14];
+    unsigned long long nClock;                       // +0x20  0x0000000140B60720
+    CacheEntry_140B60720* pEntries;                  // +0x28  0x0000000140B60720
 };
 
 struct Call140519CB0
@@ -35961,6 +35987,22 @@ struct FaceData_1409E2C30
 {
     char _unk0x00[0x10D8];
     HinterFuncs_1409E2C30* pHinterFuncs;             // +0x10D8  0x00000001409E2C30
+};
+
+struct FaceInfo_00000001407806B0
+{
+    char _unk0x00[0x60];
+    int aVertices[6];                                // +0x60  0x00000001407806B0
+    bool abHasCorner[3];                             // +0x78  0x00000001407806B0
+    char _unk0x7B[0x1];
+    int nFace;                                       // +0x7C  0x00000001407806B0
+    unsigned short aAttributes[3];                   // +0x80  0x00000001407806B0
+};
+
+struct Face_00000001407806B0
+{
+    int aVertices[6];                                // +0x00  0x00000001407806B0
+    unsigned short aAttributes[3];                   // +0x18  0x00000001407806B0
 };
 
 struct Face_0000000140A04410
