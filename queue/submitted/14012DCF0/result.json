@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014012DCF0",
+ "target": "sub_000000014012DCF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2MissileStrc::D2MissileStrc, Roll, Skill, Level"
+ ],
+ "functions_verified": [
+  "0x000000014012DCF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "55d6e77d2dbdbf4c7f4d359088ee4835ace284be4b38f0e5c2821b805b200a1b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 19:41:19",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
