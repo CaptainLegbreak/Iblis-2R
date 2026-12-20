@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140987640",
+ "target": "Callback_140987640::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Callback_140987640::Callback_140987640, Callback_140987640::Callback_140987640, Callback_140987640::~Callback_140987640, Callback_140987640::Reset, Callback_140987640::MoveAssign, move"
+ ],
+ "functions_verified": [
+  "0x0000000140987640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e4ed86bd1543732dc87a43e8fbe21bcdba74d0797417a72fef8be873216d0698",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 12:34:22",
+ "contributor": "claude",
+ "chat": "2r-cz7q",
+ "attempts": 1,
+ "history": []
+}
