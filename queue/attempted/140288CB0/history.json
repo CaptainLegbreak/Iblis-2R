@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-20 01:25:35",
+  "released": "2026-12-20 01:29:33",
+  "reason": "armor class table: logic right, constant-store merging and regalloc differ; notes describe it",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "sub_0000000140288CB0: ours is 893 bytes, the original is 872",
+  "best": true
+ }
+]
