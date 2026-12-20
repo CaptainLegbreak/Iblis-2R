@@ -48,5 +48,15 @@
   "compiles": 2,
   "distance": null,
   "last_problem": "sub_00000001413727B0: ours ends after 32 bytes, but the original continues (next byte 8b)"
+ },
+ {
+  "chat": "2r-fupq",
+  "contributor": "claude",
+  "claimed": "2026-12-20 23:46:57",
+  "released": "2026-12-20 23:48:23",
+  "reason": "survey/functions.json bug: real next function starts at 0x1413727D0 (Invoke, 72 bytes) but table has bogus leaf 0x1413727E6 and no 0x1413727D0; CopyTo is byte-identical for its 32 bytes but leaf continuation check sees byte 8b at 7D0; needs survey entry at 7D0",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "FunctionImpl_1413727B0::CopyTo: ours ends after 32 bytes, but the original continues (next byte 8b)"
  }
 ]
