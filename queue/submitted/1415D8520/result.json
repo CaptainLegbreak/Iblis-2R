@@ -1,0 +1,54 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415D8520",
+ "target": "sub_00000001415D8520",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415D8520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d47ba563b1cc80a821425a6f10648c8a6136d9537e079e1986dd58d3c24384ec",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:16:00",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lym7",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-13 01:37:26",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 04:29:20",
+   "released": "2026-12-19 04:29:39",
+   "reason": "clone_port from twin 0x00000001407EC470: DIFF: DIFF   sub_00000001415D8520: 1 byte(s) differ, first at +0xf: ours 25 48 8b 05 00 00 00 00 / original 30 48 8b 05 41 ed 80 00",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sub_00000001415D8520: 1 byte(s) differ, first at +0xf: ours 25 48 8b 05 00 00 00 00 / original 30 48 8b 05 41 ed 80 00",
+   "best": true
+  },
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:41:43",
+   "released": "2026-12-19 20:43:59",
+   "reason": "Ported from its shape twin 0x1407EC470 (same instructions); result DIFF: sub_00000001415D8520: 1 byte(s) differ, first at +0xf: ours 25 48 8b 05 00 00 00 00 / original 30 48 8b 05 41 ed 80 00",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sub_00000001415D8520: 1 byte(s) differ, first at +0xf: ours 25 48 8b 05 00 00 00 00 / original 30 48 8b 05 41 ed 80 00"
+  }
+ ]
+}

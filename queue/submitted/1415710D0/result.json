@@ -1,0 +1,54 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415710D0",
+ "target": "sub_00000001415710D0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415710D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d8fe52c7ed16305c236a1fc980b2eba16f8938068c458cef3abd4a7686578acd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:15:56",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:47:12",
+   "released": "2026-12-12 05:47:41",
+   "reason": "Microsoft runtime range (0x14154xxxx-0x1415Axxxx), library code library_identity missed; not a game target",
+   "compiles": 1,
+   "distance": 1007,
+   "last_problem": "sub_00000001415710D0: ours is 3 bytes, the original is 10",
+   "best": true
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 04:23:06",
+   "released": "2026-12-19 04:23:16",
+   "reason": "clone_port from twin 0x0000000140BBEC40: DIFF: DIFF   sub_00000001415710D0+0x5: abort is marked 0x14157aa18 but the original uses 0x141593488",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001415710D0+0x5: abort is marked 0x14157aa18 but the original uses 0x141593488"
+  },
+  {
+   "chat": "2r-fc41",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 13:07:38",
+   "released": "2026-12-19 21:08:14",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
