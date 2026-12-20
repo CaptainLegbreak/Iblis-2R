@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 00:18:47",
+  "released": "2026-12-20 00:35:34",
+  "reason": "functions.json length 165 but real extent 356 (shrink-wrapped tail at 0x1403AB415 not attached); cannot match until fixed",
+  "compiles": 3,
+  "distance": 1115,
+  "last_problem": "sub_00000001403AB370: ours is 341 bytes, the original is 165",
+  "best": true
+ }
+]
