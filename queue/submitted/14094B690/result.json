@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014094B690",
+ "target": "sub_000000014094B690",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ?A0xacd35ffe::Slot_140932020::Slot_140932020, Handle_14094B690::Handle_14094B690, EntryHead_14094B690::EntryHead_14094B690, Entry_14094B690::Entry_14094B690, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000140932020",
+  "0x000000014094B690"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "80d26709aa309066819cce98f69a5c24d69ac05ad854c2eea10f231fed25f3a5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:31:19",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": []
+}
