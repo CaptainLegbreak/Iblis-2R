@@ -1,0 +1,5 @@
+FIRSTfullbody410B EQUAL, stockloggedEQUALexit0. PositivefullidentityDrlg1325 RoomExFromCoordinates, actualsixinputs independentlyproved exact378B50 PortalOwner. Complete primary1024 finalRoomscan,1053 inlineGetLevel,1104 LevelIdFromCoordinates andDrlgRoom427 Inside helpers. Currentgeometry/listprefixes correspondownactualfieldreferences; nearCount64, Roomcoords60,next48, Levelcoords24,next1B8,id1F8, DrlgLevels868.
+
+NativehasNOretailassert sites: oldfile/line debug asserts in GetRoomExFromLevel are notintroduced; actualpostInitLevel emptyRoom check is retained. All sixactualsourceinputs preserved. OpaqueLevel alloc/initonly; no unknowndependencybody/protection/network work. SourceInside comparisonorder exactlyprimary xLower,yLower,xUpper,yUpper; no arithmetic/padding/qualifier games.
+
+Initialscratchbyteequal, only canonicalold258560 Item*/void*/Owner* opaqueview mismatch. Explicitdocumented iblis difference retainsactualsourceLevel*return, datasetbyte/drlg/levelId slots, independentlyowncurrentMOVZXECX/otherinputflow; no fictitiouspointercarrier or calleeclobberclaim. No flags/settings/tool/check changes.
