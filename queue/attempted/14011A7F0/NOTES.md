@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-19 18:30:23
+
+Complete primary Missile2963 HomingSubMissile plus newly supported modern3BB0F0/3BB1E0 exact outerData/FramesLeft source. One struct extent typo caused initialcompileerror, then3faithful bodies1988raw/1946norm/native1954; explicit subMissile snapshot before period makes1947, genuineconst Frame/readData source qualifiers inert restored1946. All prefix/Default/owner/target and most retargetXY agree; native retains redundant nullPath TEST after unguarded velocityA0 read (ours folds), keeps period onstack/subMissileR14/typeESI, and repeats Skill/Level data guards; ours uses periodESI and shareddataCSE. Actual velocityA0,target70/desired10/12,4argPathCalc(...0,1),six current retailasserts,ownerfallback0CA380 opaque,castID68,nullable targetX30 retained. No fake carriers/clobbers/checkchanges. No EQUAL.
