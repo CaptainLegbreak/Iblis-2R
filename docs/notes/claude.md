@@ -67,3 +67,7 @@ source form; recommend the survey exclude it from the queue.
   __C_specific_handler, so those functions use SEH `__try { ... } __except (1) { ... }`, not C++ try/catch (their
   handler data is a scope table, not $cppxdata). 0x140A19500 (pm_dxgi::Instance::Present) matched that way, with only
   the swap chain Present call inside the __try.
+
+## 2026-12-20 — 0x14014AC20 is Arxan-modified but not in build/protected.json
+Byte-equal source up to its call to the protected 0x140146840; then 64 bytes of Arxan filler (+0xA9..+0xE8)
+before the cookie check. Please add it to the protected list so the queue stops handing it out.
