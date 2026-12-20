@@ -1890,6 +1890,7 @@ struct ConstIterator_140518380;
 struct Container;
 struct Container_0000000140B2D210;
 struct Container_140638980;
+struct Container_1409DFDE0;
 struct Container_140B30360;
 struct Context;
 struct Context1409F65B0;
@@ -3235,6 +3236,7 @@ struct Entry_1409A23D0;
 struct Entry_1409A6C90;
 struct Entry_1409AE5C0;
 struct Entry_1409D6340;
+struct Entry_1409DFDE0;
 struct Entry_1409E4910;
 struct Entry_140A43590;
 struct Entry_140A43CD0;
@@ -6727,6 +6729,7 @@ struct Object_140F83FA0;
 struct Object_140F84660;
 struct Object_140F862D0;
 struct Object_140F972A0;
+struct Object_140F9FE30;
 struct Object_140FA0020;
 struct Object_140FA08A0;
 struct Object_140FA68C0;
@@ -26521,6 +26524,16 @@ struct Container_140638980
     Element_140638980* pEnd;                         // +0x40  0x0000000140638980
 };
 
+struct Container_1409DFDE0
+{
+    unsigned int nEntries;                           // +0x00  0x00000001409DFDE0
+    char _unk0x04[0x4];
+    Entry_1409DFDE0* pEntries;                       // +0x08  0x00000001409DFDE0
+    char _unk0x10[0x4];
+    unsigned int nItems;                             // +0x14  0x00000001409DFDE0
+    void** ppItems;                                  // +0x18  0x00000001409DFDE0
+};
+
 struct Container_140B30360
 {
     void* p0;                                        // +0x00  0x0000000140B30360
@@ -35080,6 +35093,12 @@ struct Entry_1409D6340
 {
     char _unk0x00[0x8];
     char tValue[8];                                  // +0x08  0x00000001409D6340
+};
+
+struct Entry_1409DFDE0
+{
+    char _unk0x00[0x8];
+    void* pData;                                     // +0x08  0x00000001409DFDE0
 };
 
 struct Entry_1409E4910
@@ -59314,6 +59333,16 @@ struct Object_140F972A0
     char _unk0x08[0x10];
     char aMember18[0x40];                            // +0x18  0x0000000140F972A0
     Shared_140F972A0* pShared;                       // +0x58  0x0000000140F972A0
+};
+
+struct Object_140F9FE30
+{
+    const void* pVtbl;                               // +0x00  0x0000000140F9FE30
+    char _unk0x08[0x10];
+    char aMember[0x50 - 0x18];                       // +0x18  0x0000000140F9FE30
+    Array_00000001407FD010 tFirst;                   // +0x50  0x0000000140F9FE30
+    char _unk0x60[0x40];
+    Array_00000001407FD010 tSecond;                  // +0xA0  0x0000000140F9FE30
 };
 
 struct Object_140FA0020
