@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C057D0",
+ "target": "Object_140C057D0::Object_140C057D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Name_140C057D0::Name_140C057D0, StringArg_140C057D0::~StringArg_140C057D0, LocalString_140C057D0::LocalString_140C057D0"
+ ],
+ "functions_verified": [
+  "0x0000000140C057D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f0ea9517738d088681f64860ff1b361313b06e93cb6dcd5ab6616dc51f52d67e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:03:40",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
