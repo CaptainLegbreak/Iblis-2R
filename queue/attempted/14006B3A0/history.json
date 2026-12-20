@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_000000014006B3A0: ours is 287 bytes, the original is 286",
   "best": true
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-20 23:12:23",
+  "released": "2026-12-20 23:13:42",
+  "reason": "one instruction: lea vs add at the fit test (block join), forms tried in notes",
+  "compiles": 13,
+  "distance": 1001,
+  "last_problem": "sub_000000014006B3A0: ours is 287 bytes, the original is 286"
  }
 ]
