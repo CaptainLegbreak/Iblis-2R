@@ -110,3 +110,9 @@ substituted before generated parse/serialize code can match. Example: 0x1411AC9B
   and 0x140742EB0 (an accessor typed void*), 0x141201150, 0x141205380 and 0x14120F2C0 (bytes EQUAL, but the
   accessor 0x140C356E0 must keep its name Owner_140C356E0::GetChild), 0x14071B100 (bytes EQUAL; the checker now
   reads 0x140711F50's `uint32`/`CodedInputStream` as the protobuf types). Any chat can claim them and submit the draft.
+
+- 2026-12-20 (chat 2r-cz7q): protobuf-message vector family (0x14006A1A0, 0x14006A5D0, 0x14006ABD0, 0x14006B040,
+  0x140183450, 0x1410EE5F0, 0x1410EE890) all stop at the same place: the element copy loop's store order and pointer
+  bias. 0x14006ABD0 is byte-equal up to that loop. Probable fix: write the element as a real polymorphic class
+  (compiler-made vptr), which needs its vtable slots mapped from run-time addresses (0x14174A140 slot 0 reads
+  0x7ff76cbde1f0) — owner-side tooling may be needed. See queue/attempted/14006ABD0 notes.
