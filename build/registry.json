@@ -981,13 +981,13 @@
 "0x00000001416D4F40": {
 "name": "g_00000001416D4F40",
 "proto": "unsigned char[]",
-"source": "declarations in 6 unit(s)",
+"source": "declarations in 7 unit(s)",
 "text": "extern const unsigned char g_00000001416D4F40[];"
 },
 "0x00000001416D4F80": {
 "name": "g_00000001416D4F80",
 "proto": "unsigned char[]",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const unsigned char g_00000001416D4F80[];"
 },
 "0x00000001416D5900": {
@@ -197876,6 +197876,12 @@
 "source": "definition in 0x00000001412CD1D0",
 "text": "const unsigned char* sub_00000001412CD1D0(const unsigned char* code, int utf, int number);"
 },
+"0x00000001412CF430": {
+"name": "sub_00000001412CF430",
+"proto": "void(unsigned char*,int,int,CompileData_1412CF430*,unsigned long long)",
+"source": "definition in 0x00000001412CF430",
+"text": "void sub_00000001412CF430(unsigned char* group, int adjust, int utf, CompileData_1412CF430* cd, unsigned long long save_hwm_offset);"
+},
 "0x00000001412D58A0": {
 "name": "sub_00000001412D58A0",
 "proto": "void*(void const*,int,int,int*,int*,void*)",
@@ -216691,6 +216697,18 @@
 "proto": "long long(char*)",
 "source": "definition in 0x00000001414FAAB0",
 "text": "long long sub_00000001414FAAB0(char* pThis);"
+},
+"0x00000001414FAED0": {
+"name": "sub_00000001414FAED0",
+"proto": "String_140C19CB0*(String_140C19CB0*,Owner_1414FB330*,void*,int)",
+"source": "declarations in 1 unit(s)",
+"text": "String_140C19CB0* sub_00000001414FAED0(String_140C19CB0* pOut, Owner_1414FB330* pOwner, void* pSource, int nCount);"
+},
+"0x00000001414FB330": {
+"name": "sub_00000001414FB330",
+"proto": "String_140035890*(Owner_1414FB330*,String_140035890*)",
+"source": "definition in 0x00000001414FB330",
+"text": "String_140035890* sub_00000001414FB330(Owner_1414FB330* pThis, String_140035890* pOut);"
 },
 "0x00000001414FB570": {
 "name": "sub_00000001414FB570",

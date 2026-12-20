@@ -1844,6 +1844,7 @@ struct Common_1412F4ED0;
 struct Common_1412F5230;
 struct Common_1412F6700;
 struct Common_1412F6970;
+struct CompileData_1412CF430;
 struct Compile_1412ECB30;
 struct Compiler_1412E8730;
 struct Compiler_1412E87B0;
@@ -7717,6 +7718,7 @@ struct Owner_14141BF50;
 struct Owner_1414858B0;
 struct Owner_1414ED3B0;
 struct Owner_1414EE090;
+struct Owner_1414FB330;
 struct Owner_1414FB690;
 struct Owner_1414FB840;
 struct Owner_1414FB8B0;
@@ -8581,6 +8583,7 @@ struct Result1415113F0;
 struct ResultNode_140C81620;
 struct Result_0000000140A16A00;
 struct Result_0000000141332E80;
+struct Result_14008DF30;
 struct Result_1404002D0;
 struct Result_14080C0B0;
 struct Result_14098A380;
@@ -25721,6 +25724,15 @@ struct Common_1412F6970
     Compiler_1412EC4A0* compiler;                    // +0x00  0x00000001412F6970
     char _unk0x08[0x78];
     sljit_sw lcc;                                    // +0x80  0x00000001412F6970
+};
+
+struct CompileData_1412CF430
+{
+    char _unk0x00[0x20];
+    unsigned char* start_workspace;                  // +0x20  0x00000001412CF430
+    const unsigned char* start_code;                 // +0x28  0x00000001412CF430
+    char _unk0x30[0x10];
+    unsigned char* hwm;                              // +0x40  0x00000001412CF430
 };
 
 struct Compile_1412ECB30
@@ -65948,6 +65960,24 @@ struct Owner_1414EE090
     unsigned int dwFlags;                            // +0x30  0x00000001414EE090
     char _unk0x34[0x5C];
     Object_141518620* pObject;                       // +0x90  0x00000001414EE090
+};
+
+struct Result_14008DF30
+{
+    const char* pData;                               // +0x00  0x00000001414FB330
+    unsigned long long nSize;                        // +0x08  0x00000001414FB330
+};
+
+struct Owner_1414FB330
+{
+    char _unk0x00[0x28];
+    void* pSource;                                   // +0x28  0x00000001414FB330
+    char _unk0x30[0x8];
+    int nCount;                                      // +0x38  0x00000001414FB330
+    char _unk0x3C[0x4];
+    Result_14008DF30 tResult;                        // +0x40  0x00000001414FB330
+    char _unk0x50[0x18];
+    bool bReady;                                     // +0x68  0x00000001414FB330
 };
 
 struct SRWLOCK_1414FB690
