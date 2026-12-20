@@ -9,5 +9,16 @@
   "distance": 1015,
   "last_problem": "sub_00000001415710A8: ours is 3 bytes, the original is 18",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 02:25:22",
+  "released": "2026-12-20 02:32:27",
+  "reason": "bytes EQUAL from the 93847 port, but this is vcruntime's __current_exception_context (&__vcrt_getptd()->+0x20; 0x141571D88 is __vcrt_getptd in the tree), not game code: should be marked middleware",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
  }
 ]
