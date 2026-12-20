@@ -37086,7 +37086,7 @@
 8,
 8,
 "void* pInstance;",
-"0x00000001405F4690"
+"0x00000001405F45B0"
 ]
 },
 "Delegate_1405F9750": {
@@ -113278,25 +113278,31 @@
 80,
 8,
 "Delegate_1405F4690* pBegin;",
-"0x00000001405F4690"
+"0x00000001405F45B0"
 ],
 "pEnd": [
 88,
 8,
 "Delegate_1405F4690* pEnd;",
-"0x00000001405F4690"
+"0x00000001405F45B0"
 ],
 "pInstances": [
 56,
 8,
 "Instance_1405F4690* pInstances;",
-"0x00000001405F4690"
+"0x00000001405F45B0"
 ],
 "ppPages": [
 8,
 8,
 "unsigned int** ppPages;",
-"0x00000001405F4690"
+"0x00000001405F45B0"
+],
+"ppPagesEnd": [
+16,
+8,
+"unsigned int** ppPagesEnd;",
+"0x00000001405F45B0"
 ]
 },
 "Pool_1406573A0": {

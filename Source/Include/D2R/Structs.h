@@ -32149,7 +32149,7 @@ struct Delegate_14059C370
 struct Delegate_1405F4690
 {
     char _unk0x00[0x8];
-    void* pInstance;                                 // +0x08  0x00000001405F4690
+    void* pInstance;                                 // +0x08  0x00000001405F45B0
 };
 
 struct Delegate_1405F9750
@@ -68619,12 +68619,13 @@ struct Pool_1405EDB20
 struct Pool_1405F4690
 {
     char _unk0x00[0x8];
-    unsigned int** ppPages;                          // +0x08  0x00000001405F4690
-    char _unk0x10[0x28];
-    Instance_1405F4690* pInstances;                  // +0x38  0x00000001405F4690
+    unsigned int** ppPages;                          // +0x08  0x00000001405F45B0
+    unsigned int** ppPagesEnd;                       // +0x10  0x00000001405F45B0
+    char _unk0x18[0x20];
+    Instance_1405F4690* pInstances;                  // +0x38  0x00000001405F45B0
     char _unk0x40[0x10];
-    Delegate_1405F4690* pBegin;                      // +0x50  0x00000001405F4690
-    Delegate_1405F4690* pEnd;                        // +0x58  0x00000001405F4690
+    Delegate_1405F4690* pBegin;                      // +0x50  0x00000001405F45B0
+    Delegate_1405F4690* pEnd;                        // +0x58  0x00000001405F45B0
 };
 
 struct sub_0000000140C8C110Vector
