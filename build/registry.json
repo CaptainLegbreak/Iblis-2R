@@ -1041,7 +1041,7 @@
 "0x00000001416EC0E8": {
 "name": "g_00000001416EC0E8",
 "proto": "char[]",
-"source": "declarations in 20 unit(s)",
+"source": "declarations in 21 unit(s)",
 "text": "extern const char g_00000001416EC0E8[];"
 },
 "0x00000001416FA0B0": {
@@ -1055,6 +1055,12 @@
 "proto": "unsigned short[]",
 "source": "declarations in 1 unit(s)",
 "text": "extern const unsigned short g_0000000141704320[];"
+},
+"0x000000014170A610": {
+"name": "g_000000014170A610",
+"proto": "int[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const int g_000000014170A610[];"
 },
 "0x000000014170CE10": {
 "name": "g_000000014170CE10",
@@ -60891,13 +60897,13 @@
 "0x0000000141F68440": {
 "name": "g_0000000141F68440",
 "proto": "void*(*)(void*,unsigned long long)",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern sub_0000000140AEDEC0_AllocFn g_0000000141F68440;"
 },
 "0x0000000141F68450": {
 "name": "g_0000000141F68450",
 "proto": "void*",
-"source": "declarations in 21 unit(s)",
+"source": "declarations in 22 unit(s)",
 "text": "extern void* g_0000000141F68450;"
 },
 "0x0000000141F68458": {
@@ -216253,6 +216259,12 @@
 "proto": "HashToken_140ADC9A0(HashTable_140ADC9A0*,Element_140ADC9A0*,int,HashToken_140ADC9A0,HashToken_140ADC9A0)",
 "source": "declarations in 1 unit(s)",
 "text": "HashToken_140ADC9A0 sub_0000000141434B20(HashTable_140ADC9A0* pTable, Element_140ADC9A0* pElement, int nHashCode, HashToken_140ADC9A0 tKey, HashToken_140ADC9A0 tValue);"
+},
+"0x0000000141434BB0": {
+"name": "_uhash_allocate",
+"proto": "void(UHashtable*,int,int*)",
+"source": "definition in 0x0000000141434BB0",
+"text": "void _uhash_allocate(UHashtable* hash, int primeIndex, int* status);"
 },
 "0x0000000141434CA0": {
 "name": "sub_0000000141434CA0",

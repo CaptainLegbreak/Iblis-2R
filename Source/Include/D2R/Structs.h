@@ -10953,6 +10953,9 @@ struct TypeQuery_1408C8B50;
 struct TypeQuery_14090AC90;
 struct Type_1409D7150;
 struct Type_140D37D60;
+struct UHashElement;
+struct UHashTok;
+struct UHashtable;
 struct UI;
 struct UIVtbl_140D1E690;
 struct UInt4_1407FB100;
@@ -85874,6 +85877,36 @@ struct Type_140D37D60
 {
     char _unk0x00[0x10];
     Type_140D37D60* pBase;                           // +0x10  0x0000000140D37D60
+};
+
+struct UHashTok
+{
+    union
+    {
+        int integer;                                 // +0x00  0x0000000141434BB0
+        void* pointer;                               // +0x00  0x0000000141434BB0
+    };
+};
+
+struct UHashElement
+{
+    int hashcode;                                    // +0x00  0x0000000141434BB0
+    char _unk0x04[0x4];
+    UHashTok value;                                  // +0x08  0x0000000141434BB0
+    UHashTok key;                                    // +0x10  0x0000000141434BB0
+};
+
+struct UHashtable
+{
+    UHashElement* elements;                          // +0x00  0x0000000141434BB0
+    char _unk0x08[0x28];
+    int count;                                       // +0x30  0x0000000141434BB0
+    int length;                                      // +0x34  0x0000000141434BB0
+    int highWaterMark;                               // +0x38  0x0000000141434BB0
+    int lowWaterMark;                                // +0x3C  0x0000000141434BB0
+    float highWaterRatio;                            // +0x40  0x0000000141434BB0
+    float lowWaterRatio;                             // +0x44  0x0000000141434BB0
+    signed char primeIndex;                          // +0x48  0x0000000141434BB0
 };
 
 struct UI
