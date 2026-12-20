@@ -54383,6 +54383,22 @@
 "0x00000001408B9A30"
 ]
 },
+"IsConv_1408BA940": {
+"tInfo": [
+0,
+24,
+"TypeInfo_1408BA940 tInfo;",
+"0x00000001408BA940"
+]
+},
+"IsConv_1408F53D0": {
+"tInfo": [
+0,
+24,
+"TypeInfo_1408F53D0 tInfo;",
+"0x00000001408F53D0"
+]
+},
 "IsConv_1408F5930": {
 "tInfo": [
 0,
@@ -75779,6 +75795,34 @@
 8,
 "void* pVtable;",
 "0x00000001408B9A30"
+]
+},
+"MetaAny_1408BA940": {
+"pNode": [
+32,
+8,
+"TypeNode_1408BA940* pNode;",
+"0x00000001408BA940"
+],
+"pVtable": [
+24,
+8,
+"void* pVtable;",
+"0x00000001408BA940"
+]
+},
+"MetaAny_1408F53D0": {
+"pNode": [
+32,
+8,
+"TypeNode_1408F53D0* pNode;",
+"0x00000001408F53D0"
+],
+"pVtable": [
+24,
+8,
+"void* pVtable;",
+"0x00000001408F53D0"
 ]
 },
 "MetaAny_1408F5930": {
@@ -151139,6 +151183,22 @@
 24,
 "TypeInfo_1408B9A30 tInfo;",
 "0x00000001408B9A30"
+]
+},
+"TypeNode_1408BA940": {
+"tInfo": [
+0,
+24,
+"TypeInfo_1408BA940 tInfo;",
+"0x00000001408BA940"
+]
+},
+"TypeNode_1408F53D0": {
+"tInfo": [
+0,
+24,
+"TypeInfo_1408F53D0 tInfo;",
+"0x00000001408F53D0"
 ]
 },
 "TypeNode_1408F5930": {
