@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 00:04:31",
+  "released": "2026-12-20 00:12:03",
+  "reason": "same size, register/home-slot choice differs (23 bytes); see NOTES.md",
+  "compiles": 7,
+  "distance": 23,
+  "last_problem": "Owner_141395F30::QueryTarget: 186 byte(s) differ, first at +0x4: ours 08 48 89 6c 24 10 48 89 / original 18 57 48 83 ec 20 48 8b",
+  "best": true
+ }
+]
