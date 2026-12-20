@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-20 22:31:36",
+  "released": "2026-12-20 22:32:25",
+  "reason": "jsoncpp valueToString(double): all but [rsp+0x20]=rcx before sprintf_s (5th arg slot) shifting the buffer. See NOTES.",
+  "compiles": 5,
+  "distance": 1016,
+  "last_problem": "sub_0000000141530650: ours is 336 bytes, the original is 352",
+  "best": true
  }
 ]
