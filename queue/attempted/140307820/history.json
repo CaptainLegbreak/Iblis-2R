@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "sub_0000000140307820: ours is 767 bytes, the original is 764",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 01:44:07",
+  "released": "2026-12-20 01:45:19",
+  "reason": "Fresh true tableobjectsrectangular/separatearrays inert767;literalSearchestimate751/native764 broadIR. Two bounded newsourceprobes, no ImageBase/RVA/data omission. NOTES.",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "sub_0000000140307820: ours is 751 bytes, the original is 764"
  }
 ]
