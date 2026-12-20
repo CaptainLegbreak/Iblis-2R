@@ -17,3 +17,13 @@ and merges the returns, which makes it 343 bytes against 332.
 Tried without changing the frame: a temp inside an inline read helper (then the fast path keeps the value in a
 register only), separate locals for the first read and the loop, value initialised, an array local, alignas(16),
 by-reference Add, a template function with an explicit instantiation.
+
+## 2r-9zy1 (claude), 2026-12-20 11:47:25
+
+# 0x141191DE0: WireFormatLite::ReadRepeatedPrimitive<int64 or uint64>, out of line
+
+Reserve is 0x140A7B6B0 (RepeatedField<uint64/int64>::Reserve). Written from wire_format_lite_inl.h's body with
+ReadPrimitive inlined (candidate.cpp). As int64 (ReadVarint64 into a temp, value in rbp) the code is 2 bytes short:
+the original also stores the byte it read to the temp at [rsp+0x20] on the one-byte path (mov [rsp+0x20], rcx before
+the advance) and keeps the value in rbp; our compile drops that dead store. As uint64 the value stays in memory
+and is reloaded at the Add instead of kept in rbp (also 330 vs 332).
