@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140982590",
+ "target": "sub_0000000140982590",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Slot_140982590::Slot_140982590, Slot_140982590::Get, Slot_140982590::Assign, Value_140982590::Value_140982590, Hash_140982590, Rehash_140982590, Locate_140982590"
+ ],
+ "functions_verified": [
+  "0x0000000140982590"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6a0b8b69adc7d8087112a0c92c84949ec88719990363fce79ecd74d6b8dfdb2f",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 01:05:15",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 15,
+ "history": []
+}
