@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405BC5C0",
+ "target": "sub_00000001405BC5C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1405BC5C0::TypeInfo_1405BC5C0, TypeInfo_1405BC5C0::TypeInfo_1405BC5C0, TypeInfo_1405BC5C0::operator==, GetTypeInfo_1405BC5C0, Any_1405BC5C0::Type, Any_1405BC5C0::Data, FindBase_1405BC5C0"
+ ],
+ "functions_verified": [
+  "0x00000001405BC5C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6249e63bf05921701a935069e9d90ef9f16f9a481b8064f9ab41245f381fd7a6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:04:19",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c5e3",
+   "contributor": "claude-cloud-c5",
+   "claimed": "2026-12-14 22:29:29",
+   "released": "2026-12-15 06:30:54",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
