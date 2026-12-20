@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:43:58",
+  "released": "2026-12-20 12:46:22",
+  "reason": "4 bytes: xmm0/xmm1 swapped in the 0x20-byte functor copy; rest equal (copy-and-swap callback, see notes)",
+  "compiles": 2,
+  "distance": 4,
+  "last_problem": "Callback_140518A60::operator=: 4 byte(s) differ, first at +0x1a: ours 02 48 8b d9 48 8d 05 00 / original 0a 48 8b d9 48 8d 05 2b",
+  "best": true
+ }
+]
