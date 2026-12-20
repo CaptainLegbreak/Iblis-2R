@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:59:01",
+  "released": "2026-12-20 00:07:57",
+  "reason": "Formula evaluator (calc expression bytecode, 64-int stack). best.cpp is 4 bytes short and matches instruction for instruction except two things: the original keeps the callback table pointer in r10 and user data in r11 (ours swaps them), and the four parameter-count branches of opcode 1 share one call that the original places in the 3-parameter branch (mov r10,[r10+rax*8]; call r10) while ours tail-merges it into the 0-parameter branch (call [r11+rax*8]). Tried: switch on the count, function-pointer local, entry-pointer local, result local with one push, swapping the last two branches; all worse. Case order in source must be 4,5,6,7,8,9,1,16,17,18,19,20,22,23,21,10,12,11,13,14,15,default.",
+  "compiles": 14,
+  "distance": 1004,
+  "last_problem": "sub_00000001407D3640: ours is 1952 bytes, the original is 1956",
+  "best": true
+ }
+]
