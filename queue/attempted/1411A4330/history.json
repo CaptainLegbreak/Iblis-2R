@@ -9,5 +9,15 @@
   "distance": 1110,
   "last_problem": "Object_1411A3BA0::ByteSize: ours is 381 bytes, the original is 271",
   "best": true
+ },
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-20 14:55:06",
+  "released": "2026-12-20 14:55:14",
+  "reason": "pbsize draft (protoc 2.6.1 ByteSize): DIFF   Object_1411A3BA0::ByteSize+0x3b: MessageSizeNoVirtual is marked 0x1411accc0 but the original uses 0x14118e1c0",
+  "compiles": 2,
+  "distance": 1110,
+  "last_problem": "Object_1411A3BA0::ByteSize+0x3b: MessageSizeNoVirtual is marked 0x1411accc0 but the original uses 0x14118e1c0"
  }
 ]
