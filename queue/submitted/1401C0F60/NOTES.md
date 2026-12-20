@@ -1,0 +1,3 @@
+# ClientDo28 MissileIfCollision — EQUAL257
+
+Full primary SkillDesc004E1FF0.cpp517 +validated source table and opaque known TargetPosClear1BCA80 role. All callback3, target-test2 and CreateToTarget5 actual slots retained. First257normalized differed15bytes because signed field getter put identical castId/sentinel inECX vs nativeEAX. Explicitly LABELLED unsigned32 physical field-value view preserves actual castId bits and all-ones null sentinel; cast back at canonical call boundary, no truncation or input deletion. Second source257 EQUAL, fresh logged EQUAL. No flags/padding/checker or protected implementation work; no game execution.
