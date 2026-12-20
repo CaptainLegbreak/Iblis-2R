@@ -41735,6 +41735,14 @@
 "0x0000000140B33880"
 ]
 },
+"Entry_140B33B50": {
+"nHash": [
+0,
+4,
+"unsigned int nHash;",
+"0x0000000140B33B50"
+]
+},
 "Entry_140B35450": {
 "nKey": [
 0,
@@ -45861,6 +45869,20 @@
 "0x0000000140B7EB40"
 ]
 },
+"FileStream_1411432A0": {
+"bOpen": [
+64,
+1,
+"bool bOpen;",
+"0x00000001411432A0"
+],
+"pFile": [
+56,
+8,
+"FILE* pFile;",
+"0x00000001411432A0"
+]
+},
 "FileWriter": {
 "hFile": [
 0,
@@ -48249,6 +48271,44 @@
 8,
 "void* pValue;",
 "0x0000000140B764E0"
+]
+},
+"HashIndex_140B33B50": {
+"nBuckets": [
+32,
+4,
+"unsigned int nBuckets;",
+"0x0000000140B33B50"
+],
+"nEntries": [
+36,
+4,
+"unsigned int nEntries;",
+"0x0000000140B33B50"
+],
+"pAllocator": [
+24,
+8,
+"Allocator_140B33B50* pAllocator;",
+"0x0000000140B33B50"
+],
+"pBuckets": [
+0,
+8,
+"unsigned int* pBuckets;",
+"0x0000000140B33B50"
+],
+"pEntries": [
+8,
+8,
+"Entry_140B33B50* pEntries;",
+"0x0000000140B33B50"
+],
+"pNext": [
+16,
+8,
+"unsigned int* pNext;",
+"0x0000000140B33B50"
 ]
 },
 "HashIterator": {
@@ -99879,6 +99939,26 @@
 8,
 "Message_14068BB60* pSub;",
 "0x000000014068BB60"
+]
+},
+"Owner_14068FB80": {
+"nPending": [
+168,
+8,
+"unsigned long long nPending;",
+"0x000000014068FB80"
+],
+"pPending": [
+160,
+8,
+"Object_1406683D0** pPending;",
+"0x000000014068FB80"
+],
+"tOwned": [
+88,
+16,
+"OwnedVector_140668310 tOwned;",
+"0x000000014068FB80"
 ]
 },
 "Owner_1406B2F30": {

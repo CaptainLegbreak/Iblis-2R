@@ -17688,6 +17688,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern unsigned short g_000000014198E774;"
 },
+"0x000000014198E870": {
+"name": "gaCollisionBurstMissiles",
+"proto": "int[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const int gaCollisionBurstMissiles[3];"
+},
 "0x00000001419912E0": {
 "name": "g_00000001419912E0",
 "proto": "Binding[]",
@@ -20997,7 +21003,7 @@
 "0x0000000141A87F18": {
 "name": "g_0000000141A87F18",
 "proto": "char[]",
-"source": "declarations in 263 unit(s)",
+"source": "declarations in 264 unit(s)",
 "text": "extern char g_0000000141A87F18[];"
 },
 "0x0000000141A87F40": {
@@ -89108,6 +89114,12 @@
 "source": "definition in 0x0000000140116EB0",
 "text": "int sub_0000000140116EB0(int nValue, int nMultiplier, int nDivisor);"
 },
+"0x0000000140116F20": {
+"name": "MISSILE_SpawnMissilesInRange",
+"proto": "void(D2UnitStrc*,int const*,int,int,int,int)",
+"source": "declarations in 1 unit(s)",
+"text": "void MISSILE_SpawnMissilesInRange(D2UnitStrc*,const int*,int,int,int,int);"
+},
 "0x0000000140119820": {
 "name": "sub_0000000140119820",
 "proto": "void(Unit_140119820*,float)",
@@ -89137,6 +89149,12 @@
 "proto": "int()",
 "source": "definition in 0x0000000140126030",
 "text": "int sub_0000000140126030();"
+},
+"0x0000000140126060": {
+"name": "MISSILE_CltHitCollisionBurst",
+"proto": "int(D2UnitStrc*,D2UnitStrc*)",
+"source": "definition in 0x0000000140126060",
+"text": "int MISSILE_CltHitCollisionBurst(D2UnitStrc*u,D2UnitStrc*target);"
 },
 "0x00000001401271D0": {
 "name": "sub_00000001401271D0",
@@ -121046,6 +121064,12 @@
 "source": "definition in 0x000000014068F930",
 "text": "void sub_000000014068F930(Owner_14068F930* self,const char* name);"
 },
+"0x000000014068FB80": {
+"name": "sub_000000014068FB80",
+"proto": "void(Owner_14068FB80*)",
+"source": "definition in 0x000000014068FB80",
+"text": "void sub_000000014068FB80(Owner_14068FB80* pThis);"
+},
 "0x000000014068FC60": {
 "name": "sub_000000014068FC60",
 "proto": "Widget*(UI*,char const*)",
@@ -149018,6 +149042,12 @@
 "source": "definition in 0x0000000140B33980",
 "text": "bool sub_0000000140B33980(const HashSet140B33980* pSet, const Key140B33980* pKey);"
 },
+"0x0000000140B33B50": {
+"name": "sub_0000000140B33B50",
+"proto": "void(HashIndex_140B33B50*,unsigned int)",
+"source": "definition in 0x0000000140B33B50",
+"text": "void sub_0000000140B33B50(HashIndex_140B33B50* pThis, unsigned int nBuckets);"
+},
 "0x0000000140B33C30": {
 "name": "sub_0000000140B33C30",
 "proto": "void(Table_B33C30*,unsigned int)",
@@ -151723,6 +151753,12 @@
 "proto": "int(unsigned int,char*,State_BC9CC0*)",
 "source": "definition in 0x0000000140BC9CC0",
 "text": "int sub_0000000140BC9CC0(unsigned int code,char*out,State_BC9CC0*state);"
+},
+"0x0000000140BC9E40": {
+"name": "sub_0000000140BC9E40",
+"proto": "int(unsigned int,unsigned short*,unsigned int*)",
+"source": "definition in 0x0000000140BC9E40",
+"text": "int sub_0000000140BC9E40(unsigned nCode, unsigned short* pOut, unsigned* pState);"
 },
 "0x0000000140BCA410": {
 "name": "sub_0000000140BCA410",
@@ -179911,6 +179947,12 @@
 "proto": "FileBuffer_141143220*()",
 "source": "definition in 0x0000000141143220",
 "text": "FileBuffer_141143220* FileBuffer_141143220::Close();"
+},
+"0x00000001411432A0": {
+"name": "sub_00000001411432A0",
+"proto": "FileStream_1411432A0*(FileStream_1411432A0*,char const*,unsigned int)",
+"source": "definition in 0x00000001411432A0",
+"text": "FileStream_1411432A0* sub_00000001411432A0(FileStream_1411432A0* pThis, const char* pPath, unsigned int nFlags);"
 },
 "0x00000001411433C0": {
 "name": "sub_00000001411433C0",
@@ -219007,6 +219049,12 @@
 "proto": "void(void*,void*)",
 "source": "definition in 0x0000000141582414",
 "text": "void sub_0000000141582414(void* p1, void* p2);"
+},
+"0x0000000141582420": {
+"name": "fopen_s",
+"proto": null,
+"source": "declarations in 1 unit(s)",
+"text": null
 },
 "0x0000000141582478": {
 "name": "sub_0000000141582478",

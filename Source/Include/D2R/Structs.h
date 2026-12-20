@@ -209,6 +209,7 @@ struct Allocator_140A2A270;
 struct Allocator_140A37B10;
 struct Allocator_140A42C20;
 struct Allocator_140B2E440;
+struct Allocator_140B33B50;
 struct Allocator_140B58E20;
 struct Allocator_140B60170;
 struct Allocator_140D641B0;
@@ -3186,6 +3187,7 @@ struct Entry_140AB4530;
 struct Entry_140B2DFC0;
 struct Entry_140B2E440;
 struct Entry_140B33880;
+struct Entry_140B33B50;
 struct Entry_140B35450;
 struct Entry_140B3CCE0;
 struct Entry_140B3F330;
@@ -3490,6 +3492,7 @@ struct FileStandardInfo_140804880;
 struct FileStream;
 struct FileStream_140B289B0;
 struct FileStream_140B7EB40;
+struct FileStream_1411432A0;
 struct FileWriter;
 struct File_140804880;
 struct File_140B3DC00;
@@ -3747,6 +3750,7 @@ struct HashBucket_140B764E0;
 struct HashElement_140B8F1A0;
 struct HashElement_140B93D30;
 struct HashEntry_140B764E0;
+struct HashIndex_140B33B50;
 struct HashIterator;
 struct HashMap_0000000141119120;
 struct HashMap_14016E920;
@@ -7194,6 +7198,7 @@ struct Owner_140682C20;
 struct Owner_140685D40;
 struct Owner_14068B2F0;
 struct Owner_14068BB60;
+struct Owner_14068FB80;
 struct Owner_1406B2F30;
 struct Owner_1406B6640;
 struct Owner_1406CCE10;
@@ -34321,6 +34326,11 @@ struct Entry_140B33880
     Shared_140B33880* pShared;                       // +0x10  0x0000000140B33880
 };
 
+struct Entry_140B33B50
+{
+    unsigned int nHash;                              // +0x00  0x0000000140B33B50
+};
+
 struct Entry_140B35450
 {
     unsigned int nKey;                               // +0x00  0x0000000140B35450
@@ -36230,6 +36240,13 @@ struct FileStream_140B7EB40
     void* pFile;                                     // +0x48  0x0000000140B7EB40
 };
 
+struct FileStream_1411432A0
+{
+    char _unk0x00[0x38];
+    FILE* pFile;                                     // +0x38  0x00000001411432A0
+    bool bOpen;                                      // +0x40  0x00000001411432A0
+};
+
 struct FileWriter
 {
     void* hFile;                                     // +0x00  0x00000001406CE480
@@ -37654,6 +37671,16 @@ struct HashEntry_140B764E0
     void* pValue;                                    // +0x18  0x0000000140B764E0
     size_t nKeySize;                                 // +0x20  0x0000000140B764E0
     unsigned char aKey[1];                           // +0x28  0x0000000140B764E0
+};
+
+struct HashIndex_140B33B50
+{
+    unsigned int* pBuckets;                          // +0x00  0x0000000140B33B50
+    Entry_140B33B50* pEntries;                       // +0x08  0x0000000140B33B50
+    unsigned int* pNext;                             // +0x10  0x0000000140B33B50
+    Allocator_140B33B50* pAllocator;                 // +0x18  0x0000000140B33B50
+    unsigned int nBuckets;                           // +0x20  0x0000000140B33B50
+    unsigned int nEntries;                           // +0x24  0x0000000140B33B50
 };
 
 struct HashIterator
@@ -61470,6 +61497,15 @@ struct Owner_14068BB60
     unsigned int nHasBits;                           // +0x10  0x000000014068BB60
     char _unk0x14[0xC];
     Message_14068BB60* pSub;                         // +0x20  0x000000014068BB60
+};
+
+struct Owner_14068FB80
+{
+    char _unk0x00[0x58];
+    OwnedVector_140668310 tOwned;                    // +0x58  0x000000014068FB80
+    char _unk0x68[0x38];
+    Object_1406683D0** pPending;                     // +0xA0  0x000000014068FB80
+    unsigned long long nPending;                     // +0xA8  0x000000014068FB80
 };
 
 struct Owner_1406B2F30
