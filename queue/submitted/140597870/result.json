@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140597870",
+ "target": "Object_140597870::Object_140597870",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_140597870::Get, Function_140597870::Reset, Function_140597870::Function_140597870, SharedPtr_140597870::SharedPtr_140597870"
+ ],
+ "functions_verified": [
+  "0x0000000140597870"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "85f6c8b5a5a7a33ab076a4197eaf356f6d62e99007f82c3cb0fd4b9c149389a7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:41:51",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}
