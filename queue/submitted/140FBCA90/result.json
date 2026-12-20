@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FBCA90",
+ "target": "sub_0000000140FBCA90",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FBCA90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "255c85deb92d07e5167f3d3d538cb412bab354c2cc64519081abfe978b486ed3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:35:00",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:46:21",
+   "released": "2026-12-13 23:49:12",
+   "reason": "2 bytes off, only the save slot: original saves rbx at [rsp+0x10]; ours [rsp+8]. Matched functions with [rsp+0x10] saves (e.g. 140847080, 1407245B0) all have a second, shrink-wrapped save in rcx's home slot; here the original has none, so a register that was later optimized away probably reserved it. Tried inline release helper, smart-pointer Reset member, member function, const& param, _InterlockedDecrement.",
+   "compiles": 10,
+   "distance": 2,
+   "last_problem": "sub_0000000140FBCA90: 2 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 48 8b / original 10 57 48 83 ec 20 48 8b",
+   "best": true
+  }
+ ]
+}
