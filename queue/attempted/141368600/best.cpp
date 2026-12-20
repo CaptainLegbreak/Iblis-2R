@@ -51,11 +51,10 @@ Array_141368600* sub_0000000141368600(Array_141368600* pThis, const Range_141368
     IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
     AllocatorTable_141368600* pTable = *reinterpret_cast<AllocatorTable_141368600**>(pAllocator);
     void* (*Allocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = pTable->Allocate;
-    String_140035890* pDest = static_cast<String_140035890*>(Allocate(pAllocator, nCount * sizeof(String_140035890), 16));
-    pThis->pData = pDest;
+    String_140035890* pDest = pThis->pData = static_cast<String_140035890*>(Allocate(pAllocator, nCount * sizeof(String_140035890), 16));
     pThis->nCapacity = nCount & 0x7FFFFFFFFFFFFFFFull;
-    for (; pFirst != pLast; ++pFirst, ++pDest)
-        new (pDest) String_140035890(*pFirst);
+    for (String_140035890* pOut = pDest; pFirst != pLast; ++pOut, ++pFirst)
+        new (pOut) String_140035890(*pFirst);
     pThis->nSize = nCount;
     return pThis;
 }
