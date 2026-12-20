@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 02:58:08",
+  "released": "2026-12-20 03:04:46",
+  "reason": "4 bytes: slot address arithmetic folded differently; rest in order",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_00000001408C09B0: ours is 170 bytes, the original is 174",
+  "best": true
+ }
+]
