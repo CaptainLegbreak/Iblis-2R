@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404E87E0",
+ "target": "sub_00000001404E87E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2UiEvent_1404E87E0::D2UiEvent_1404E87E0, D2UiEvent_1404E87E0::~D2UiEvent_1404E87E0"
+ ],
+ "functions_verified": [
+  "0x00000001400649B0",
+  "0x00000001404E87E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "81e164aa88322deca2fca5f5d830d28c053e4935c3f3483702dfe32f00ab244c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:54:15",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 4,
+ "history": []
+}
