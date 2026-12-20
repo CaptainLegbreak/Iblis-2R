@@ -1,0 +1,91 @@
+// CodedInputStream::ReadVarint32 as protobuf 2.6.1 publishes it (io/coded_stream.h), with ReadVarint32Fallback and
+// ReadVarint32Slow from coded_stream.cc, which LTCG inlined here.
+#include "google/protobuf/io/coded_stream.h"
+
+namespace google {
+namespace protobuf {
+namespace io {
+
+namespace {
+
+// coded_stream.cc's own constants
+static const int kMaxVarintBytes = 10;
+static const int kMaxVarint32Bytes = 5;
+
+// From coded_stream.cc, where it is an always-inline helper; kept out of line here and visible to this unit, so
+// the compiler knows the registers it leaves alone, as LTCG did.
+// 0x0000000140A6AFF0
+__declspec(noinline) const uint8* ReadVarint32FromArray(const uint8* buffer, uint32* value)
+{
+  // Fast path:  We have enough bytes left in the buffer to guarantee that
+  // this read won't cross the end, so we can skip the checks.
+  const uint8* ptr = buffer;
+  uint32 b;
+  uint32 result;
+
+  b = *(ptr++); result  = b      ; if (!(b & 0x80)) goto done;
+  result -= 0x80;
+  b = *(ptr++); result += b <<  7; if (!(b & 0x80)) goto done;
+  result -= 0x80 << 7;
+  b = *(ptr++); result += b << 14; if (!(b & 0x80)) goto done;
+  result -= 0x80 << 14;
+  b = *(ptr++); result += b << 21; if (!(b & 0x80)) goto done;
+  result -= 0x80 << 21;
+  b = *(ptr++); result += b << 28; if (!(b & 0x80)) goto done;
+  // "result -= 0x80 << 28" is irrevelant.
+
+  // If the input is larger than 32 bits, we still need to read it all
+  // and discard the high-order bits.
+  for (int i = 0; i < kMaxVarintBytes - kMaxVarint32Bytes; i++) {
+    b = *(ptr++); if (!(b & 0x80)) goto done;
+  }
+
+  // We have overrun the maximum size of a varint (10 bytes).  Assume
+  // the data is corrupt.
+  return NULL;
+
+ done:
+  *value = result;
+  return ptr;
+}
+
+}  // namespace
+
+inline bool CodedInputStream::ReadVarint32Slow(uint32* value) {
+  uint64 result;
+  // Directly invoke ReadVarint64Fallback, since we already tried to optimize
+  // for one-byte varints.
+  if (!ReadVarint64Fallback(&result)) return false;
+  *value = (uint32)result;
+  return true;
+}
+
+inline bool CodedInputStream::ReadVarint32Fallback(uint32* value) {
+  if (BufferSize() >= kMaxVarintBytes ||
+      // Optimization:  If the varint ends at exactly the end of the buffer,
+      // we can detect that and still use the fast path.
+      (buffer_end_ > buffer_ && !(buffer_end_[-1] & 0x80))) {
+    const uint8* end = ReadVarint32FromArray(buffer_, value);
+    if (end == NULL) return false;
+    buffer_ = end;
+    return true;
+  } else {
+    // Really slow case: we will incur the cost of an extra function call here,
+    // but moving this out of line reduces the size of this function, which
+    // improves the common case. In micro benchmarks, this is worth about 10-15%
+    return ReadVarint32Slow(value);
+  }
+}
+
+}  // namespace io
+}  // namespace protobuf
+}  // namespace google
+
+using google::protobuf::io::CodedInputStream;
+using google::protobuf::uint32;
+
+// 0x0000000140711F50
+bool sub_0000000140711F50(CodedInputStream* input, uint32* value)
+{
+    return input->ReadVarint32(value);
+}
