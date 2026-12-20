@@ -134403,6 +134403,20 @@
 "0x0000000140EDCBF0"
 ]
 },
+"State_140EE1550": {
+"aTarget": [
+160,
+8,
+"char aTarget[8];",
+"0x0000000140EE1550"
+],
+"nReady": [
+168,
+4,
+"long volatile nReady;",
+"0x0000000140EE1550"
+]
+},
 "State_140F48300": {
 "nIndex": [
 112,

@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140548680",
+ "target": "sub_0000000140548680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_140548680::TypeInfo_140548680, TypeInfo_140548680::TypeInfo_140548680, TypeInfo_140548680::operator==, GetTypeInfo_140548680, Any_140548680::Type, Any_140548680::Data, FindBase_140548680"
+ ],
+ "functions_verified": [
+  "0x0000000140548680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c063bb7d6f542b348fc6226217017c13f8cd4080af1b374276fe268c5e152722",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:09:23",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l5k9",
+   "contributor": "claude-cloud5",
+   "claimed": "2026-12-13 12:52:42",
+   "released": "2026-12-13 12:57:45",
+   "reason": "3 bytes off: original keeps the key pointer in rcx (mov rcx,rax) and shifts in rax; ours shifts in rcx. Frame, no-cookie zero fill, tail jump all match; see NOTES.md",
+   "compiles": 20,
+   "distance": 1001,
+   "last_problem": "sub_0000000140548680: ours is 216 bytes, the original is 219",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:11:35"
+}

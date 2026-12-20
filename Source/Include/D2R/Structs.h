@@ -9532,6 +9532,7 @@ struct State_140E06EB0;
 struct State_140EDAA70;
 struct State_140EDBC20;
 struct State_140EDCBF0;
+struct State_140EE1550;
 struct State_140F48300;
 struct State_14135EF10;
 struct StaticArray_15B1280;
@@ -77420,6 +77421,13 @@ struct State_140EDCBF0
     char _unk0x00[0xC8];
     char aTarget[8];                                 // +0xC8  0x0000000140EDCBF0
     long volatile nReady;                            // +0xD0  0x0000000140EDCBF0
+};
+
+struct State_140EE1550
+{
+    char _unk0x00[0xA0];
+    char aTarget[8];                                 // +0xA0  0x0000000140EE1550
+    long volatile nReady;                            // +0xA8  0x0000000140EE1550
 };
 
 struct Value_140F48300

@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EE1550",
+ "target": "sub_0000000140EE1550",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ref_140EEA890::Ref_140EEA890, Ref_140EEA890::~Ref_140EEA890"
+ ],
+ "functions_verified": [
+  "0x0000000140EE1550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "c41cf3b11fa2e040ec44769eaa54d6e122acc5b0b6b47bad73504849d047ccc7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:08:54",
+ "contributor": "claude-cloud",
+ "chat": "2r-lqct",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:26:42",
+   "released": "2026-12-17 00:30:04",
+   "reason": "199/180B onebaseline sameEE45E0 retainedmanager cachedrefs-pointer extraRSI/nullpath8; actualtokenA0/stateA8/clearEDFD30 corrected. Priorfamily sixgrounded atomic/intrinsics probes exhausted, avoidrepeat.",
+   "compiles": 1,
+   "distance": 1019,
+   "last_problem": "sub_0000000140EE1550: ours is 199 bytes, the original is 180",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:11:35"
+}
