@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 06:35:18
-
-Five scratch probes. First candidate had mistaken80B tile extent; corrected true72B prefix by removing unused4-byte member (no false padding retained). Explicit row=y+1 and separate byte shade writes recovered first157 bytes byte-exact,220B/native220,31 tail scheduling differences starting9D: base pointer load delayed until after scale arithmetic vs native interleaved before SHL. Splitting isoY=80sum then base store or5sum then*=16 worsens43diff beginning91. Initial version passed as void* caused MOV RCX,RSI; native proves byte first formal, so current declaration differs note uses unsigned char and MOVZX ECX,SIL. Parent notified prototype correction for my earlier2FA0C0 opaque first-formal view; no shared registry edit. Marked stats is tile prefix at flags18/base20/mode28/link30/unknown38/variant3C/shades3D/3E;72 bytes. Auto best should be31diff source. No missing inlined callees.
