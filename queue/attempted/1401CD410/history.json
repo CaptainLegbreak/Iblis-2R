@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-20 02:35:30",
+  "released": "2026-12-20 02:37:35",
+  "reason": "Complete state10 source; realGetTables forced-inline fixesLOCALCALL421\u2192410norm native402; retained negativeguard/argument phase. Actualmatched getterguardordering412worse, restored410. No old grammar.",
+  "compiles": 3,
+  "distance": 1015,
+  "last_problem": "sub_00000001401CD410: ours is 419 bytes, the original is 402",
+  "best": true
+ }
+]

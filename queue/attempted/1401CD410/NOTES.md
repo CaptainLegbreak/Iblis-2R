@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-20 02:37:35
+
+Complete primary PlrSkills843 StateStartMissile and validated ClientStateSet table10. Wholecurrentflow corroborates StateRecord38 skill, SkillRecord140 missile, exactRecord getters, actualDesc152/currentcastId=-1 and twofinalflag updates. Full5? actual ONE retaildataset assert retained; ordinaryfactory opaque. First428raw/421norm reveals an actual LOCALCALL to complete GetTables helper; __forceinline genuine fullGetTables/GetSkills restores417raw/410norm and native GPR/frame/save structure. Remaining redundant negative skill guard after count and argument setup/branchphase, not merely8bytes. Matching current matched SkillsRecord nonnegative-first helper order419raw/412norm worsens; restored original complete source helper order. Three bounded source bodies, no fakecarriers/extrauses/qualifiers/assert removal/tool changes. Two siblings17/18 firstbody325/353 EQUAL independently; no blanket parity for this caller.
