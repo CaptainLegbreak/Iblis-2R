@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014097B1B0",
+ "target": "sub_000000014097B1B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Ref_14097B1B0::Ref_14097B1B0, RefArray_14097B1B0::RefArray_14097B1B0, RefArray_14097B1B0::Assign, Entry_14097B1B0::Entry_14097B1B0"
+ ],
+ "functions_verified": [
+  "0x000000014097B1B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fe4c3f296015b5415760ba64f3ef54881f98d328ce7ed64fca653f8ef42cd317",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 13:01:05",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}
