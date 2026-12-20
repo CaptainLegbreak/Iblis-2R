@@ -153590,6 +153590,12 @@
 "source": "definition in 0x0000000140C34D90",
 "text": "void sub_0000000140C34D90(void*,void*,std::uintptr_t* storage);"
 },
+"0x0000000140C35540": {
+"name": "sub_0000000140C35540",
+"proto": "BlzIntHashTable*(BlzIntHashTable*,Range_140C35540 const*)",
+"source": "definition in 0x0000000140C35540",
+"text": "BlzIntHashTable* sub_0000000140C35540(BlzIntHashTable*self,const Range_140C35540*range);"
+},
 "0x0000000140C356E0": {
 "name": "Owner_140C356E0::GetChild",
 "proto": "Child_140C356E0*()",
