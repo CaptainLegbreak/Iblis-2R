@@ -9,11 +9,15 @@
 #include "google/protobuf/wire_format.h"
 #include "google/protobuf/wire_format_ltcg.h"
 
-class Message_141198C10 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x0000000141199B20
-};
+class Message_141198C10;
+namespace google {
+namespace protobuf {
+namespace internal {
+template <>
+int WireFormatLite::MessageSizeNoVirtual<Message_141198C10>(const Message_141198C10& value);   // 0x0000000141199B20
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
 struct RepeatedPtrField_14015C740
 {
