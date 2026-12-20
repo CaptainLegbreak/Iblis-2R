@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-20 22:29:49",
+  "released": "2026-12-20 23:11:28",
+  "reason": "same length, only rsi/rdi swapped (record pointer vs counter). See NOTES",
+  "compiles": 16,
+  "distance": 1008,
+  "last_problem": "sub_000000014028F960: ours is 363 bytes, the original is 347",
+  "best": true
  }
 ]
