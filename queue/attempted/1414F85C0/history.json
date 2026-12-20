@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 01:43:09",
+  "released": "2026-12-20 01:45:38",
+  "reason": "vptr store vs pEnd load order at the head; everything else exact",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "Stream_1414F85C0::Destroy+0xc: g_0000000141813178 is marked 0x141813178 but the original uses 0x172fb2cd5"
+ }
+]
