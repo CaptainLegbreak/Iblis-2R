@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:17:21",
+  "released": "2026-12-19 18:25:09",
+  "reason": "Three faithful full bodies782normalized/native774 after corrected compile typo; combinednullable lookup and sourceEndStep boundary inert. Save/home/deadflag/sharedreturn phases differ; complete source retained.",
+  "compiles": 4,
+  "distance": 1022,
+  "last_problem": "MISSILE_CltDoSeekTarget: ours is 796 bytes, the original is 774",
+  "best": true
+ }
+]
