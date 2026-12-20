@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 20:55:40",
+  "released": "2026-12-19 20:58:46",
+  "reason": "FullprimaryFreeze882+398940parent,allknownopaque APIs; firstbody1321norm/native1395 eightassertsetups. Modern16B rules snapshot optimizes narrower vsnative/defaultwiderstores; broadNV/configphase. Oneheadererror thenonefullbody; no ABI/drop/checkbypass.",
+  "compiles": 2,
+  "distance": 1018,
+  "last_problem": "Freeze: ours is 1377 bytes, the original is 1395",
+  "best": true
+ }
+]
