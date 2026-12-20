@@ -7,12 +7,13 @@ struct Node_1411DBE00
 struct Metadata_1411DBE00
 {
     Node_1411DBE00* pNode;
-    int UnknownFieldsSize();   // 0x0000000140A6CFB0
+    int Size();   // 0x0000000140A6CFB0
 };
 
 struct Element_1411DBE00;
 
-int sub_00000001411DC280(Element_1411DBE00* pElement);   // 0x00000001411DC280
+struct Item_1412B8610;
+int sub_00000001411DC280(Item_1412B8610* pElement);   // 0x00000001411DC280
 
 struct Repeated_1411DBE00
 {
@@ -41,9 +42,9 @@ int Message_1411DBE00::ByteSize()
 {
     int nTotal = tElements.size();
     for (int i = 0; i < tElements.size(); ++i)
-        nTotal += sub_00000001411DC280(tElements.Get(i));
+        nTotal += sub_00000001411DC280(reinterpret_cast<Item_1412B8610*>(tElements.Get(i)));
     if (tMetadata.pNode && tMetadata.pNode->p8)
-        nTotal += tMetadata.UnknownFieldsSize();
+        nTotal += tMetadata.Size();
     nCachedSize = nTotal;
     return nTotal;
 }
