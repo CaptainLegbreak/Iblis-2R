@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D1B420",
+ "target": "Tree_140D1B420::EraseTree",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_140D1B420::~Array_140D1B420, ??_GArray_140D1B420@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140D1B420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "db240f05b731db846d48d5a88e06f7c49b9a415745dec6076a4afc53c16f8dae",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:36:41",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
