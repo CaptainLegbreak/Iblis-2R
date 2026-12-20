@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-20 22:30:56",
+  "released": "2026-12-20 23:11:13",
+  "reason": "shared_ptr vector Remove: register differences only (348 vs 344). See NOTES",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "Owner_140955D40::Remove: ours is 336 bytes, the original is 344",
+  "best": true
  }
 ]
