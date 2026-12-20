@@ -89525,7 +89525,7 @@
 "0x00000001401316E0": {
 "name": "sub_00000001401316E0",
 "proto": "void*(D2MissileStrc*,int)",
-"source": "declarations in 24 unit(s)",
+"source": "declarations in 25 unit(s)",
 "text": "void*sub_00000001401316E0(D2MissileStrc*,int);"
 },
 "0x0000000140132740": {
@@ -89536,9 +89536,9 @@
 },
 "0x0000000140132810": {
 "name": "sub_0000000140132810",
-"proto": "void(D2UnitStrc*,int,int,int,int,int,int,int,int)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_0000000140132810(D2UnitStrc*,int,int,int,int,int,int,int,int);"
+"proto": "D2UnitStrc*(D2UnitStrc*,int,int,int,int,int,int,int,int)",
+"source": "definition in 0x0000000140132810",
+"text": "D2UnitStrc*sub_0000000140132810(D2UnitStrc*u,int missile,int x,int y,int skill,int level,int castId,int input8,int input9);"
 },
 "0x0000000140132930": {
 "name": "sub_0000000140132930",
