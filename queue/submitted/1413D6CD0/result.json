@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413D6CD0",
+ "target": "sub_00000001413D6CD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, ReadPrimitive, ReadPrimitive, CodedOutput_1413D2BF0::CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::~CodedOutput_1413D2BF0, Message_1413D6CD0::set_has_field1, Message_1413D6CD0::set_has_field2, Message_1413D6CD0::set_has_field3, Message_1413D6CD0::set_has_field4, Message_1413D6CD0::set_has_field5, Message_1413D6CD0::set_has_field6, Message_1413D6CD0::set_has_field7, Message_1413D6CD0::set_has_field8, Message_1413D6CD0::set_has_field9, Message_1413D6CD0::set_has_field10, Message_1413D6CD0::set_has_field11, Message_1413D6CD0::set_has_field12, Message_1413D6CD0::set_has_field13, Message_1413D6CD0::set_has_field14, Message_1413D6CD0::mutable_field1, Message_1413D6CD0::mutable_field3, Message_1413D6CD0::mutable_field5, Message_1413D6CD0::mutable_field10, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x00000001413D6CD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a03941659bcaa8aec4a93a7e6f9b9f5fa2623c73b5698f32c69f42ef07a3b363",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 15:05:23",
+ "contributor": "claude",
+ "chat": "2r-hard01",
+ "attempts": 0,
+ "history": []
+}
