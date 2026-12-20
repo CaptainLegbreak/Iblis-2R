@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 02:43:35",
+  "released": "2026-12-20 02:45:37",
+  "reason": "Complete pure StateOverlays951 source2groundedbodies, normalized39operandbytes overlay2/countR12R15 save/NOPphase; all11three-formalRemoveOverlaycalls retained, no EQUAL/no RAgrammar.",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_00000001401CC510: ours is 953 bytes, the original is 951",
+  "best": true
+ }
+]

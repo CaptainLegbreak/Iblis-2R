@@ -1,0 +1,5 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-20 02:45:37
+
+NEW pure fullsource951 StateOverlays positiveviaownofficial812 StateSet6 caller. FullPlrSkills316/GetOverlay169/Variants185, fullOverlayTbls123 unsigned1OfN return; everycurrent3x/3x/3x/1x/1x removal loop andnullableversion snapshot independentlycorroborated. OnlyTHREEalreadyverifieddirectAPIs, no unknown/protected/networkbodywork. Zeroactualasserts in target, bothcallbackinputs retained, allTHREE RemoveOverlay sourceinputs retained at11sites; stocknormalizer knowsunusedmiddleEDX, no tool/checkchange/privatehelperbody.
+Two bounded complete source builds identical953raw ->stocknormalized39operanddifferences native951: overlay2 usesR12/nativeR15 whilefirst3variantCountsR15/nativeR12, corresponding save/publication andNOP phases. Full unsignedCount helper/sourcefield correction inert. No EQUAL/submission/parity claim andno generic registergrammar. Currentcanonical source usesactual unsignedCount helper; first-source.cpp archives originalcaller-intview. Fullliteralguarded5overlayprefix/11loops preserved. Sourcehasno newlyunresolveddirectchild; all3alreadyverified.
