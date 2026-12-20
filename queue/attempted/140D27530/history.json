@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:20:05",
+  "released": "2026-12-20 01:36:59",
+  "reason": "11 bytes off at +0x1c: std::swap of a polymorphic 0x58-byte sort element; only the registers for the +0x10/+0x18/+0x20 temporaries differ (orig rbp/rdi/rsi, ours rbp/rsi/rdi). Tried all store orders, nesting, base splits, member types, C++17; see NOTES",
+  "compiles": 65,
+  "distance": 11,
+  "last_problem": "sub_0000000140D27530: 11 byte(s) differ, first at +0x1c: ours 69 10 4c 8b ea 48 8b 71 / original 79 18 4c 8b ea 48 8b 71",
+  "best": true
+ }
+]
