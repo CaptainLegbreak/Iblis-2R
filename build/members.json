@@ -49653,12 +49653,40 @@
 "0x0000000140A2ADB0"
 ]
 },
+"HeapNode_140797CF0": {
+"fKey": [
+4,
+4,
+"float fKey;",
+"0x0000000140797CF0"
+],
+"nIndex": [
+0,
+4,
+"int nIndex;",
+"0x0000000140797CF0"
+]
+},
 "Heap_14064B570": {
 "tLock": [
 40,
 8,
 "_RTL_SRWLOCK tLock;",
 "0x000000014064B570"
+]
+},
+"Heap_140797CF0": {
+"nSize": [
+12,
+4,
+"int nSize;",
+"0x0000000140797CF0"
+],
+"pData": [
+0,
+8,
+"HeapNode_140797CF0** pData;",
+"0x0000000140797CF0"
 ]
 },
 "Heap_140A2ADB0": {

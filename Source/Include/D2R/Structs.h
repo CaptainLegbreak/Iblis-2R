@@ -3835,7 +3835,9 @@ struct Header_1404CCE80;
 struct Header_1409EB1C0;
 struct Header_140C9D480;
 struct HeapDesc_140A2ADB0;
+struct HeapNode_140797CF0;
 struct Heap_14064B570;
+struct Heap_140797CF0;
 struct Heap_140A2ADB0;
 struct Helper_0000000140C35770;
 struct Helper_0000000140C60AA0;
@@ -38386,10 +38388,23 @@ struct HeapDesc_140A2ADB0
     unsigned int nStride;                            // +0xF8  0x0000000140A2ADB0
 };
 
+struct HeapNode_140797CF0
+{
+    int nIndex;                                      // +0x00  0x0000000140797CF0
+    float fKey;                                      // +0x04  0x0000000140797CF0
+};
+
 struct Heap_14064B570
 {
     char _unk0x00[0x28];
     _RTL_SRWLOCK tLock;                              // +0x28  0x000000014064B570
+};
+
+struct Heap_140797CF0
+{
+    HeapNode_140797CF0** pData;                      // +0x00  0x0000000140797CF0
+    char _unk0x08[0x4];
+    int nSize;                                       // +0x0C  0x0000000140797CF0
 };
 
 struct Heap_140A2ADB0

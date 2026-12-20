@@ -129268,9 +129268,9 @@
 },
 "0x0000000140797CF0": {
 "name": "sub_0000000140797CF0",
-"proto": "void(Heap_140797C50*,int)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000140797CF0(Heap_140797C50*,int);"
+"proto": "void(Heap_140797CF0*,int)",
+"source": "definition in 0x0000000140797CF0",
+"text": "void sub_0000000140797CF0(Heap_140797CF0* pHeap, int nIndex);"
 },
 "0x0000000140797F00": {
 "name": "sub_0000000140797F00",
