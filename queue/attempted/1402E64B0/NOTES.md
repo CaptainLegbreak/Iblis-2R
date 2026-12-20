@@ -10,3 +10,10 @@ and then stores the members again: qwords at 0x20 and 0x28 (rdx), movups at 0x30
 Best (best.cpp, 96 B vs 102): two {ptr,ptr} members with constructors at 0x20 and 0x48, `void* aMiddle[2] = {}` and
 `int nCount = 0`. Ours drops the store at +0x20 and uses one zero register; the original keeps it and uses edx for the
 qword zeros and ecx for the dword. Tried init lists, ctor bodies, default member initialisers, a {int,ptr,ptr} tail.
+
+## 2r-lanes0406-esk (esk), 2026-12-20 00:19:34
+
+# AllocLogicalRoomInfo fresh actual nested Grid model
+Full primary DrlgLogic.cpp44 proves Info96={flags,lists,Grid40 indexX at8,Grid40 indexY at30,coordList58}; primary250 proves allocation/zero/bind role and own source-identified parent establishes single Room* input. Exact Grid constructor29DB50 establishes dimensions16/count/pointer layout. Real vcruntime_new placement and implicit outer Info value-initialization used, no anonymous pointer pairs.
+
+ONE fresh full source probe103/native102. Instruction comparison shows every operation matches except extra first Grid count18 store and missing second zero register: native pointers use RDX, count40 uses ECX; source pointers/count use RCX. No extra read or undefined member, every actual scalar stays initialized. Earlier anonymous7probe96 source is not adopted. New complete nested Grid construction hypothesis consumed; no invented distinctions between same-type Grid members, no added uses, qualifiers, barriers, padding fields, or flags. No EQUAL/helper parity claim.
