@@ -8,5 +8,16 @@
   "compiles": 4,
   "distance": null,
   "last_problem": "MessageVector_14006ABD0::Resize+0x13a: sub_000000014071EB40 is marked 0x14071eb40 but the original uses 0x1ab44def6"
+ },
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 11:41:41",
+  "released": "2026-12-20 11:42:22",
+  "reason": "real vptr class tried (19 slots, unrebased in NOTES.md): vptr still stored first, bias +0x18; byte-equal best remains the stored-pVtbl source up to the copy loop",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "MessageVector_14006ABD0::Resize+0x13a: sub_000000014071EB40 is marked 0x14071eb40 but the original uses 0x1ab44def6",
+  "best": true
  }
 ]
