@@ -42347,6 +42347,20 @@
 "0x0000000140B2E440"
 ]
 },
+"Entry_140B2FC70": {
+"pValue": [
+16,
+8,
+"RefCounted_140B2FC70* pValue;",
+"0x0000000140B2FC70"
+],
+"tNode": [
+24,
+16,
+"ListNode_140B2FC70 tNode;",
+"0x0000000140B2FC70"
+]
+},
 "Entry_140B33880": {
 "pShared": [
 16,
@@ -46663,6 +46677,50 @@
 8,
 "void* hFile;",
 "0x00000001406CE480"
+]
+},
+"File_1407D9130": {
+"hFile": [
+744,
+8,
+"void* hFile;",
+"0x00000001407D9130"
+],
+"n2C0": [
+704,
+8,
+"unsigned long long n2C0;",
+"0x00000001407D9130"
+],
+"n2C8": [
+712,
+8,
+"unsigned long long n2C8;",
+"0x00000001407D9130"
+],
+"n2D0": [
+720,
+8,
+"unsigned long long n2D0;",
+"0x00000001407D9130"
+],
+"nPathLength": [
+8,
+8,
+"unsigned long long nPathLength;",
+"0x00000001407D9130"
+],
+"pPath": [
+0,
+8,
+"char* pPath;",
+"0x00000001407D9130"
+],
+"tEntries": [
+232,
+16,
+"EntryVector_1407D9130 tEntries;",
+"0x00000001407D9130"
 ]
 },
 "File_140804880": {
@@ -75267,6 +75325,14 @@
 "0x00000001411CD140"
 ]
 },
+"Metadata_1411DBE00": {
+"pNode": [
+0,
+8,
+"Node_1411DBE00* pNode;",
+"0x00000001411DBE00"
+]
+},
 "Metadata_1411E1D40": {
 "pNode": [
 0,
@@ -80939,6 +81005,14 @@
 8,
 "void* p8;",
 "0x00000001411CD140"
+]
+},
+"Node_1411DBE00": {
+"p8": [
+8,
+8,
+"void* p8;",
+"0x00000001411DBE00"
 ]
 },
 "Node_1411E1D40": {
@@ -94261,6 +94335,20 @@
 8,
 "Source_1410651F0* pSource;",
 "0x00000001410651F0"
+]
+},
+"Object_1410C4C30": {
+"pShared": [
+8,
+8,
+"RefCounted_1410C4C30* pShared;",
+"0x00000001410C4C30"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x00000001410C4C30"
 ]
 },
 "Object_1410E78B0": {
@@ -108979,6 +109067,26 @@
 "0x00000001412A7F00"
 ]
 },
+"Owner_1412AF2B0": {
+"nItems": [
+40,
+4,
+"int nItems;",
+"0x00000001412AF2B0"
+],
+"pChild": [
+24,
+8,
+"Message_1412AF2B0* pChild;",
+"0x00000001412AF2B0"
+],
+"pItems": [
+32,
+8,
+"Message_1412AF2B0** pItems;",
+"0x00000001412AF2B0"
+]
+},
 "Owner_14130CF40": {
 "nDepth": [
 336,
@@ -120151,6 +120259,14 @@
 "0x00000001407FC200"
 ]
 },
+"RefCounted_140B2FC70": {
+"nRefs": [
+8,
+4,
+"volatile long nRefs;",
+"0x0000000140B2FC70"
+]
+},
 "RefCounted_140C3BBF0": {
 "nRefs": [
 12,
@@ -120257,6 +120373,14 @@
 4,
 "long volatile nRefs;",
 "0x0000000140FB6B90"
+]
+},
+"RefCounted_1410C4C30": {
+"nRefs": [
+8,
+4,
+"long nRefs;",
+"0x00000001410C4C30"
 ]
 },
 "RefPtr141508860": {
@@ -120765,6 +120889,14 @@
 8,
 "Entry_140EFB5A0** ppChunks;",
 "0x0000000140EFB5A0"
+]
+},
+"Registry_1410C4C30": {
+"tListeners": [
+312,
+8,
+"char tListeners[0x08];",
+"0x00000001410C4C30"
 ]
 },
 "Registry_141361150": {

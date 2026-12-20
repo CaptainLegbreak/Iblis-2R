@@ -3054,6 +3054,7 @@ struct EntryBuffer_1407ED8C0;
 struct EntryBuffer_1407ED940;
 struct EntryList_1408FA780;
 struct EntryList_140CC9B90;
+struct EntryVector_1407D9130;
 struct Entry_0000000140085F80;
 struct Entry_0000000140141140;
 struct Entry_0000000140238E60;
@@ -3235,6 +3236,7 @@ struct Entry_140A61340;
 struct Entry_140AB4530;
 struct Entry_140B2DFC0;
 struct Entry_140B2E440;
+struct Entry_140B2FC70;
 struct Entry_140B33880;
 struct Entry_140B33B50;
 struct Entry_140B35450;
@@ -3552,6 +3554,7 @@ struct FileStream_140B289B0;
 struct FileStream_140B7EB40;
 struct FileStream_1411432A0;
 struct FileWriter;
+struct File_1407D9130;
 struct File_140804880;
 struct File_140B3DC00;
 struct File_140BE9D30;
@@ -4516,6 +4519,7 @@ struct ListNode_0000000140B3DD80;
 struct ListNode_14005ECB0;
 struct ListNode_1405EABA0;
 struct ListNode_140661A20;
+struct ListNode_140B2FC70;
 struct ListNode_140B60170;
 struct ListNode_140B7A880;
 struct ListNode_140B7F610;
@@ -5441,6 +5445,7 @@ struct Message_1412A8B30;
 struct Message_1412A9520;
 struct Message_1412A99F0;
 struct Message_1412AA170;
+struct Message_1412AF2B0;
 struct Message_1412B0350;
 struct Message_1412B3330;
 struct Message_1412B4630;
@@ -5609,6 +5614,7 @@ struct Metadata_1411C4020;
 struct Metadata_1411C47F0;
 struct Metadata_1411C6090;
 struct Metadata_1411CD140;
+struct Metadata_1411DBE00;
 struct Metadata_1411E1D40;
 struct Metadata_1411E50B0;
 struct Metadata_1411E5C70;
@@ -5963,6 +5969,7 @@ struct Node_1411C4020;
 struct Node_1411C47F0;
 struct Node_1411C6090;
 struct Node_1411CD140;
+struct Node_1411DBE00;
 struct Node_1411E1D40;
 struct Node_1411E50B0;
 struct Node_1411E5C70;
@@ -6651,6 +6658,7 @@ struct Object_140FCBAA0;
 struct Object_140FDF0D0;
 struct Object_140FEFA80;
 struct Object_1410651F0;
+struct Object_1410C4C30;
 struct Object_1410E78B0;
 struct Object_1410E86A0;
 struct Object_1410E8720;
@@ -7786,6 +7794,7 @@ struct Owner_1412A3F90;
 struct Owner_1412A7D90;
 struct Owner_1412A7E50;
 struct Owner_1412A7F00;
+struct Owner_1412AF2B0;
 struct Owner_14130CF40;
 struct Owner_14130D120;
 struct Owner_14131C5A0;
@@ -8524,6 +8533,7 @@ struct RefCounted_1405A26B0;
 struct RefCounted_1407D7180;
 struct RefCounted_1407EF660;
 struct RefCounted_1407FC200;
+struct RefCounted_140B2FC70;
 struct RefCounted_140C3BBF0;
 struct RefCounted_140C6DDA0;
 struct RefCounted_140C6E600;
@@ -8537,6 +8547,7 @@ struct RefCounted_140F48300;
 struct RefCounted_140F805E0;
 struct RefCounted_140FA0020;
 struct RefCounted_140FB6B90;
+struct RefCounted_1410C4C30;
 struct RefObject_00000001415BA1D0;
 struct RefObject_00000001415BA440;
 struct RefPtr141508860;
@@ -8582,6 +8593,7 @@ struct Registry_140982590;
 struct Registry_140B36D20;
 struct Registry_140C82170;
 struct Registry_140EFB5A0;
+struct Registry_1410C4C30;
 struct Registry_141361150;
 struct Registry_1413729A0;
 struct Registry_141372A10;
@@ -33856,6 +33868,11 @@ struct EntryList_140CC9B90
     unsigned long long nCount;                       // +0x08  0x0000000140CC9B90
 };
 
+struct EntryVector_1407D9130
+{
+    char _unk0x00[0x10];                           // size only, from 0x00000001407D9130
+};
+
 struct Entry_0000000140085F80
 {
     char* pName;                                     // +0x00  0x0000000140085F80
@@ -34920,6 +34937,18 @@ struct Entry_140B2DFC0
 struct Entry_140B2E440
 {
     unsigned long long nKey;                         // +0x00  0x0000000140B2E440
+};
+
+struct ListNode_140B2FC70
+{
+    char _unk0x00[0x10];                           // size only, from 0x0000000140B2FC70
+};
+
+struct Entry_140B2FC70
+{
+    char _unk0x00[0x10];
+    RefCounted_140B2FC70* pValue;                    // +0x10  0x0000000140B2FC70
+    ListNode_140B2FC70 tNode;                        // +0x18  0x0000000140B2FC70
 };
 
 struct Entry_140B33880
@@ -36930,6 +36959,20 @@ struct FileStream_1411432A0
 struct FileWriter
 {
     void* hFile;                                     // +0x00  0x00000001406CE480
+};
+
+struct File_1407D9130
+{
+    char* pPath;                                     // +0x00  0x00000001407D9130
+    unsigned long long nPathLength;                  // +0x08  0x00000001407D9130
+    char _unk0x10[0xD8];
+    EntryVector_1407D9130 tEntries;                  // +0xE8  0x00000001407D9130
+    char _unk0xF8[0x1C8];
+    unsigned long long n2C0;                         // +0x2C0  0x00000001407D9130
+    unsigned long long n2C8;                         // +0x2C8  0x00000001407D9130
+    unsigned long long n2D0;                         // +0x2D0  0x00000001407D9130
+    char _unk0x2D8[0x10];
+    void* hFile;                                     // +0x2E8  0x00000001407D9130
 };
 
 struct File_140804880
@@ -50224,6 +50267,11 @@ struct Metadata_1411CD140
     Node_1411CD140* pNode;                           // +0x00  0x00000001411CD140
 };
 
+struct Metadata_1411DBE00
+{
+    Node_1411DBE00* pNode;                           // +0x00  0x00000001411DBE00
+};
+
 struct Metadata_141213D70
 {
     Node_141213D70* pNode;                           // +0x00  0x0000000141213D70
@@ -52718,6 +52766,12 @@ struct Node_1411CD140
 {
     char _unk0x00[0x8];
     void* p8;                                        // +0x08  0x00000001411CD140
+};
+
+struct Node_1411DBE00
+{
+    char _unk0x00[0x8];
+    void* p8;                                        // +0x08  0x00000001411DBE00
 };
 
 struct Node_1411E1D40
@@ -58612,6 +58666,12 @@ struct Object_1410651F0
     char _unk0x00[0x60];
     char aTransform[0x10];                           // +0x60  0x00000001410651F0
     Source_1410651F0* pSource;                       // +0x70  0x00000001410651F0
+};
+
+struct Object_1410C4C30
+{
+    const void* pVtbl;                               // +0x00  0x00000001410C4C30
+    RefCounted_1410C4C30* pShared;                   // +0x08  0x00000001410C4C30
 };
 
 struct Object_1410E78B0
@@ -66547,6 +66607,14 @@ struct Owner_1412A7F00
     Message_1412A7F00* pSub;                         // +0x48  0x00000001412A7F00
 };
 
+struct Owner_1412AF2B0
+{
+    char _unk0x00[0x18];
+    Message_1412AF2B0* pChild;                       // +0x18  0x00000001412AF2B0
+    Message_1412AF2B0** pItems;                      // +0x20  0x00000001412AF2B0
+    int nItems;                                      // +0x28  0x00000001412AF2B0
+};
+
 struct Owner_14130CF40
 {
     char _unk0x00[0xE0];
@@ -71423,6 +71491,12 @@ struct RefCounted_1407FC200
     long volatile nRefs;                             // +0x08  0x00000001407FC200
 };
 
+struct RefCounted_140B2FC70
+{
+    char _unk0x00[0x8];
+    volatile long nRefs;                             // +0x08  0x0000000140B2FC70
+};
+
 struct RefCounted_140C3BBF0
 {
     char _unk0x00[0xC];
@@ -71493,6 +71567,12 @@ struct RefCounted_140FB6B90
 {
     char _unk0x00[0x8];
     long volatile nRefs;                             // +0x08  0x0000000140FB6B90
+};
+
+struct RefCounted_1410C4C30
+{
+    char _unk0x00[0x8];
+    long nRefs;                                      // +0x08  0x00000001410C4C30
 };
 
 struct RefPtr141508860
@@ -71718,6 +71798,12 @@ struct Registry_140EFB5A0
     Entry_140EFB5A0** ppChunks;                      // +0x210  0x0000000140EFB5A0
     char _unk0x218[0x8];
     unsigned int nChunks;                            // +0x220  0x0000000140EFB5A0
+};
+
+struct Registry_1410C4C30
+{
+    char _unk0x00[0x138];
+    char tListeners[0x08];                           // +0x138  0x00000001410C4C30
 };
 
 struct Registry_141361150
