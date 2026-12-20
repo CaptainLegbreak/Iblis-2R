@@ -3530,6 +3530,7 @@ struct Found_14131C5A0;
 struct Found_14131C650;
 struct Fpos_14139C130;
 struct FrameBuffer;
+struct FrameHeader_1412CB640;
 struct Frame_1408C0370;
 struct FreeList_140784D90;
 struct FreeList_140EDF150;
@@ -5850,6 +5851,7 @@ struct Node_141376330;
 struct Node_141376400;
 struct Node_141378A90;
 struct Node_141382380;
+struct Node_141394690;
 struct Node_141398A20;
 struct Node_141398A80;
 struct Node_141398CC0;
@@ -7639,6 +7641,7 @@ struct Owner_141386AB0;
 struct Owner_141388E80;
 struct Owner_14138C210;
 struct Owner_14138C2B0;
+struct Owner_141394690;
 struct Owner_141395510;
 struct Owner_1413A35C0;
 struct Owner_1413A3610;
@@ -36463,6 +36466,20 @@ struct FrameBuffer
     AlternateFrames* alternate;                      // +0x08  0x000000014067BE90
 };
 
+struct FrameHeader_1412CB640
+{
+    bool bFin;                                       // +0x00  0x00000001412CB640
+    bool bRsv1;                                      // +0x01  0x00000001412CB640
+    bool bRsv2;                                      // +0x02  0x00000001412CB640
+    bool bRsv3;                                      // +0x03  0x00000001412CB640
+    unsigned char nOpcode;                           // +0x04  0x00000001412CB640
+    bool bMasked;                                    // +0x05  0x00000001412CB640
+    char _unk0x06[0x2];
+    unsigned int nMaskKey;                           // +0x08  0x00000001412CB640
+    char _unk0x0C[0x4];
+    unsigned long long nPayloadLength;               // +0x10  0x00000001412CB640
+};
+
 struct Frame_1408C0370
 {
     char _unk0x00[0x8];
@@ -51617,6 +51634,12 @@ struct Node_141382380
     char aValue[1];                                  // +0x10  0x0000000141382380
 };
 
+struct Node_141394690
+{
+    Node_141394690* pNext;                           // +0x00  0x0000000141394690
+    unsigned long long nKey;                         // +0x08  0x0000000141394690
+};
+
 struct Node_141398A20
 {
     Node_141398A20* pLeft;                           // +0x00  0x0000000141398A20
@@ -65236,6 +65259,14 @@ struct Owner_14138C2B0
 {
     char _unk0x00[0x8];
     Target_14138C2B0* pTarget;                       // +0x08  0x000000014138C2B0
+};
+
+struct Owner_141394690
+{
+    char _unk0x00[0x138];
+    Size nBuckets;                                   // +0x138  0x0000000141394690
+    Node_141394690** ppBuckets;                      // +0x140  0x0000000141394690
+    Size nCount;                                     // +0x148  0x0000000141394690
 };
 
 struct Owner_141395510

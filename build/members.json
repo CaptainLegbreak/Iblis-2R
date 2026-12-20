@@ -46305,6 +46305,56 @@
 "0x000000014067BE90"
 ]
 },
+"FrameHeader_1412CB640": {
+"bFin": [
+0,
+1,
+"bool bFin;",
+"0x00000001412CB640"
+],
+"bMasked": [
+5,
+1,
+"bool bMasked;",
+"0x00000001412CB640"
+],
+"bRsv1": [
+1,
+1,
+"bool bRsv1;",
+"0x00000001412CB640"
+],
+"bRsv2": [
+2,
+1,
+"bool bRsv2;",
+"0x00000001412CB640"
+],
+"bRsv3": [
+3,
+1,
+"bool bRsv3;",
+"0x00000001412CB640"
+],
+"nMaskKey": [
+8,
+4,
+"unsigned int nMaskKey;",
+"0x00000001412CB640"
+],
+"nOpcode": [
+4,
+1,
+"unsigned char nOpcode;",
+"0x00000001412CB640"
+],
+"nPayloadLength": [
+16,
+8,
+"unsigned long long nPayloadLength;",
+"0x00000001412CB640"
+]
+},
 "Frame_1408C0370": {
 "bPending": [
 88,
@@ -79213,6 +79263,20 @@
 "0x0000000141382380"
 ]
 },
+"Node_141394690": {
+"nKey": [
+8,
+8,
+"unsigned long long nKey;",
+"0x0000000141394690"
+],
+"pNext": [
+0,
+8,
+"Node_141394690* pNext;",
+"0x0000000141394690"
+]
+},
 "Node_141398A20": {
 "bIsNil": [
 25,
@@ -106771,6 +106835,26 @@
 8,
 "Target_14138C2B0* pTarget;",
 "0x000000014138C2B0"
+]
+},
+"Owner_141394690": {
+"nBuckets": [
+312,
+8,
+"Size nBuckets;",
+"0x0000000141394690"
+],
+"nCount": [
+328,
+8,
+"Size nCount;",
+"0x0000000141394690"
+],
+"ppBuckets": [
+320,
+8,
+"Node_141394690** ppBuckets;",
+"0x0000000141394690"
 ]
 },
 "Owner_141395510": {

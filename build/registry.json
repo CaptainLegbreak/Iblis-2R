@@ -197336,6 +197336,12 @@
 "source": "definition in 0x00000001412C7FF0",
 "text": "void sub_00000001412C7FF0(char* pThis, void* p2, void* p3, void* p4);"
 },
+"0x00000001412CB640": {
+"name": "sub_00000001412CB640",
+"proto": "bool(FrameHeader_1412CB640 const*,void const*,unsigned long long,unsigned char*,unsigned long long)",
+"source": "definition in 0x00000001412CB640",
+"text": "bool sub_00000001412CB640(const FrameHeader_1412CB640* pHeader, const void* pPayload, unsigned long long nPayloadSize, unsigned char* pOut, unsigned long long nOutSize);"
+},
 "0x00000001412D58A0": {
 "name": "sub_00000001412D58A0",
 "proto": "void*(void const*,int,int,int*,int*,void*)",
@@ -202627,6 +202633,12 @@
 "proto": "void(void*,void*,unsigned char)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000141393770(void* a1, void* a2, unsigned char a3);"
+},
+"0x0000000141394690": {
+"name": "sub_0000000141394690",
+"proto": "void(Owner_141394690*,unsigned long long)",
+"source": "definition in 0x0000000141394690",
+"text": "void sub_0000000141394690(Owner_141394690* pThis, unsigned long long nKey);"
 },
 "0x0000000141394770": {
 "name": "sub_0000000141394770",
