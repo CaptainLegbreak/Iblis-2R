@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140533D80: ours is 251 bytes, the original is 252",
   "best": true
+ },
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 11:51:52",
+  "released": "2026-12-20 11:52:45",
+  "reason": "member Reserve form (as matched 0x140533390/0x140533F80) still 251/252: copy-loop source register r8 vs rcx. NOTES.md",
+  "compiles": 24,
+  "distance": 1001,
+  "last_problem": "Vector_140533D80::Reserve: ours is 251 bytes, the original is 252"
  }
 ]
