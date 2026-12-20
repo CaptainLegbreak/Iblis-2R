@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:04:11",
+  "released": "2026-12-20 00:17:38",
+  "reason": "1016 vs 995: shape correct; original unswitches the type-mask test into two search loops sharing one count increment, see NOTES",
+  "compiles": 7,
+  "distance": 1056,
+  "last_problem": "sub_000000014019E720: ours is 1051 bytes, the original is 995",
+  "best": true
+ }
+]
