@@ -3,15 +3,13 @@
 // the pure ones as _purecall; no 3.x release has that layout (they add New(Arena*), arena and parse slots).
 // Only the class is reproduced here, not the rest of the library: declarations with the image's addresses.
 #pragma once
-#include <string>
+#include "google/protobuf/stubs/common.h"   // uint8, and string as Blizzard built it
 
 extern "C" int __cdecl _purecall();   // 0x000000014156F44C
 
 namespace google {
 namespace protobuf {
 
-typedef unsigned char uint8;
-using std::string;
 
 namespace io {
 class CodedInputStream;
