@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 13:10:42",
+  "released": "2026-12-20 13:14:10",
+  "reason": "frame/register shape and add order; logic complete (array grow with allocator callbacks, see notes)",
+  "compiles": 3,
+  "distance": 1017,
+  "last_problem": "sub_00000001409D6040: ours is 269 bytes, the original is 302",
+  "best": true
+ }
+]
