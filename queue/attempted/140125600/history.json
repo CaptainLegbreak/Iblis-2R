@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:37:22",
+  "released": "2026-12-19 17:42:55",
+  "reason": "CompleteprimaryRing aliases4/30 oneVA; baseline509/native478, uint32class505; actualLevelInline/record snapshot/initialized-result boundaries allinert. Fiveboundedsourceprobes, broad setter/getter/descriptor phases, allslots retained; no rawpadding/RAgrammar.",
+  "compiles": 5,
+  "distance": 1027,
+  "last_problem": "sub_0000000140125600: ours is 505 bytes, the original is 478",
+  "best": true
+ }
+]
