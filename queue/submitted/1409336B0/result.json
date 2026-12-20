@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409336B0",
+ "target": "Array_1409336B0::Clear",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409336B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18, rdi home +0x18 -> +0x20; 8 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "967ea3e265b4ab1b96639127f5f33bacd209ff034d9c65b01fe2efce761c5677",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:33:48",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:46:38",
+   "released": "2026-12-17 09:49:17",
+   "reason": "Known bucket165/168 shadow role, sharedclear168B8homebytes, or SIMD143/native168 missing legitimate GS/result-type source evidence; precise NOTES",
+   "compiles": 2,
+   "distance": 8,
+   "last_problem": "Array_1409336B0::Clear: 8 byte(s) differ, first at +0x4: ours 10 48 89 7c 24 18 41 56 / original 18 48 89 7c 24 20 41 56",
+   "best": true
+  }
+ ]
+}
