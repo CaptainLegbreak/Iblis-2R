@@ -1,0 +1,65 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415A5530",
+ "target": "sub_00000001415A5530",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415A5530"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b4383afef62fdf7da34da68b1b27d764e4d7382e9cba6201847b32babd960a47",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 04:22:57",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fc48",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:52:06",
+   "released": "2026-12-12 06:54:08",
+   "reason": "Microsoft C/C++ runtime library code (0x141540000-0x1415AFFFF range), not game source; same as the 2r-8hy5 precedent",
+   "compiles": 1,
+   "distance": 1029,
+   "last_problem": "sub_00000001415A5530: ours is 3 bytes, the original is 32",
+   "best": true
+  },
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:03:56",
+   "released": "2026-12-13 07:04:46",
+   "reason": "Microsoft C/C++ runtime library code (0x141540000-0x1415AFFFF range; throws via _CxxThrowException / calls _log_special_common), not game source and not a target per AGENTS.md",
+   "compiles": 1,
+   "distance": 1029,
+   "last_problem": "sub_00000001415A5530: ours is 3 bytes, the original is 32"
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 04:25:54",
+   "released": "2026-12-19 04:26:04",
+   "reason": "clone_port from twin 0x00000001415A55E8: DIFF: DIFF   data ??_C@_04HIGFGEHP@logf@: 2 byte(s) differ, first at +0x3: ours 66 00 / original 00 6c",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "data ??_C@_04HIGFGEHP@logf@: 2 byte(s) differ, first at +0x3: ours 66 00 / original 00 6c",
+   "best": true
+  },
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:49:21",
+   "released": "2026-12-19 20:51:15",
+   "reason": "Ported from its shape twin 0x1415A55E8 (same instructions); result DIFF:",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "data ??_C@_04HIGFGEHP@logf@: 2 byte(s) differ, first at +0x3: ours 66 00 / original 00 6c"
+  }
+ ]
+}
