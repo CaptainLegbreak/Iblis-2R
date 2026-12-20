@@ -3921,6 +3921,20 @@
 "0x00000001408D6E70"
 ]
 },
+"Array_1408D7370": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x00000001408D7370"
+],
+"pData": [
+0,
+8,
+"unsigned int* pData;",
+"0x00000001408D7370"
+]
+},
 "Array_1408E7440": {
 "nCapacity": [
 16,
@@ -86155,6 +86169,32 @@
 8,
 "const void* pVtbl;",
 "0x00000001407D7180"
+]
+},
+"Object_1407D94F0": {
+"pFirst": [
+0,
+8,
+"void* pFirst;",
+"0x00000001407D94F0"
+],
+"pFourth": [
+24,
+8,
+"void* pFourth;",
+"0x00000001407D94F0"
+],
+"pSecond": [
+8,
+8,
+"void* pSecond;",
+"0x00000001407D94F0"
+],
+"pThird": [
+16,
+8,
+"void* pThird;",
+"0x00000001407D94F0"
 ]
 },
 "Object_1407E4870": {

@@ -461,6 +461,7 @@ struct Array_14088B5F0;
 struct Array_14088C930;
 struct Array_1408B6F00;
 struct Array_1408D6E70;
+struct Array_1408D7370;
 struct Array_1408E7440;
 struct Array_1408E7690;
 struct Array_1408F82B0;
@@ -6240,6 +6241,7 @@ struct Object_1407BBEB0;
 struct Object_1407CF660;
 struct Object_1407D7180;
 struct Object_1407D7E20;
+struct Object_1407D94F0;
 struct Object_1407E4870;
 struct Object_1407E9F50;
 struct Object_1407EC650;
@@ -15226,6 +15228,12 @@ struct Array_1408D6E70
     Element_1408D6E70* pData;                        // +0x00  0x00000001408D6E70
     unsigned long long nCount;                       // +0x08  0x00000001408D6E70
     long long nCapacity;                             // +0x10  0x00000001408D6E70
+};
+
+struct Array_1408D7370
+{
+    unsigned int* pData;                             // +0x00  0x00000001408D7370
+    unsigned long long nSize;                        // +0x08  0x00000001408D7370
 };
 
 struct Array_1408E7440
@@ -54776,6 +54784,14 @@ struct Object_1407D7180
     const void* pVtbl;                               // +0x00  0x00000001407D7180
     char _unk0x08[0x8];
     RefCounted_1407D7180* pShared;                   // +0x10  0x00000001407D7180
+};
+
+struct Object_1407D94F0
+{
+    void* pFirst;                                    // +0x00  0x00000001407D94F0
+    void* pSecond;                                   // +0x08  0x00000001407D94F0
+    void* pThird;                                    // +0x10  0x00000001407D94F0
+    void* pFourth;                                   // +0x18  0x00000001407D94F0
 };
 
 struct Object_1407E4870
