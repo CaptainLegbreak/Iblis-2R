@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 02:35:50",
+  "released": "2026-12-20 02:41:44",
+  "reason": "switch block layout (shared compare and tails); logic matches",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "Counters_14087B490::Count: ours ends after 202 bytes, but the original continues (next byte 00)"
+ }
+]
