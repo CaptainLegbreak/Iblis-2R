@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406551D0",
+ "target": "sub_00000001406551D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName_1406551D0, Send_1406551D0"
+ ],
+ "functions_verified": [
+  "0x00000001406551D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "48d3909be7cfc26d22bf0ba53f3b421f3256d51bf3318b8bb64c384ab3f210e1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:40:49",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 2,
+ "history": []
+}
