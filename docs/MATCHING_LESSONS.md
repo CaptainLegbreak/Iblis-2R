@@ -18,6 +18,14 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   with form b and the value split across the byte members. The other five (0x1411E6910, 0x1411F3050, 0x141268920,
   0x141274100, 0x1412BADD0) are open: in every form we tried, MSVC hoists the immediate store above the vtable store,
   where the original keeps it last.
+- **No `__report_rangecheckfailure` in the original** (0x1410E74F0): writing `buf[n] = 0` into a local array
+  makes ours range-check it. Writing the characters through a pointer parameter of an inline helper removes the
+  check, and an `int` counter there gives the original's 64-bit write index plus 32-bit count.
+- **Member arrays with destructors** (0x14085F7C0): the end-pointer, 64-bit countdown loop comes from the
+  compiler destroying a member array (`Buffer a[3];` with a `__forceinline` destructor calling the verified free
+  function) in a real `~Class()`; a hand-written reverse loop gives `dec`/`test`.
+- **Heaps** (0x140B583C0): not MSVC's `std::push_heap` (it compares counts, ours bytes): a hand-written
+  promote with the comparator as a by-value function object and the value by `const&` matched.
 - **Dropped stack arguments** (0x1404B85A0, 0x1404B1E70): a frame 0x10 larger than ours with locals shifted up one
   slot, and no store to `[rsp+0x20]`, means a callee's fifth argument was dropped by LTCG. PLAYERPETS_IteratePets
   (0x140365260) takes 93847's fifth `bool` (12 of 13 sites never store it); declare and pass it, and match.py removes
