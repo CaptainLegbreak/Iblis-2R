@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405A2830",
+ "target": "sub_00000001405A2830",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SmallArray_1405A2830::Init"
+ ],
+ "functions_verified": [
+  "0x00000001405A2830"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4512083991d64aa6cae083b6b1436738116fb6587328c7ac86ba90483f014777",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:01:15",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
