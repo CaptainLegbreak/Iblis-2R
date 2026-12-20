@@ -3841,11 +3841,13 @@ struct HashMap_14085FB50;
 struct HashMap_140B464B0;
 struct HashNode_1400ACF00;
 struct HashNode_140B764E0;
+struct HashNode_14134A070;
 struct HashNode_141361150;
 struct HashTable_1400ACF00;
 struct HashTable_140A1E2B0;
 struct HashTable_140ADC9A0;
 struct HashTable_140B764E0;
+struct HashTable_14134A070;
 struct HashTable_141361150;
 struct HashToken_140ADC9A0;
 struct Hash_14057E9E0;
@@ -5143,6 +5145,7 @@ struct Message_140C82870;
 struct Message_140C82930;
 struct Message_140C82A50;
 struct Message_140C82D80;
+struct Message_140C95B30;
 struct Message_140D650B0;
 struct Message_140D67230;
 struct Message_140D70A10;
@@ -8033,6 +8036,7 @@ struct Panel_14018A910;
 struct Panel_1401F2300;
 struct Panel_1405FA020;
 struct Panel_140683F30;
+struct Panel_140683FB0;
 struct Panel_140988A90;
 struct Panel_140A057E0;
 struct Panel_140CB0900;
@@ -8387,6 +8391,7 @@ struct Record_1405973C0;
 struct Record_1405B6EA0;
 struct Record_1405B6F00;
 struct Record_1405B7150;
+struct Record_1405C5C40;
 struct Record_140605B00;
 struct Record_140620250;
 struct Record_1406393A0;
@@ -38736,6 +38741,12 @@ struct HashNode_140B764E0
     HashNode_140B764E0* pNext;                       // +0x10  0x0000000140B764E0
 };
 
+struct HashNode_14134A070
+{
+    HashNode_14134A070* pNext;                       // +0x00  0x000000014134A070
+    unsigned long long nKey;                         // +0x08  0x000000014134A070
+};
+
 struct HashNode_141361150
 {
     HashNode_141361150* pNext;                       // +0x00  0x0000000141361150
@@ -38766,6 +38777,13 @@ struct HashTable_140B764E0
     HashBucket_140B764E0* pBuckets;                  // +0x00  0x0000000140B764E0
     char _unk0x08[0x18];
     int nBucketCount;                                // +0x20  0x0000000140B764E0
+};
+
+struct HashTable_14134A070
+{
+    unsigned long long nBucketCount;                 // +0x00  0x000000014134A070
+    HashNode_14134A070** ppBuckets;                  // +0x08  0x000000014134A070
+    unsigned long long nSize;                        // +0x10  0x000000014134A070
 };
 
 struct HashTable_141361150
@@ -46809,6 +46827,14 @@ struct Message_140C82D80
 {
     char _unk0x00[0x10];
     unsigned int nHasBits;                           // +0x10  0x0000000140C82D80
+};
+
+struct Message_140C95B30
+{
+    char _unk0x00[0x10];
+    unsigned int aHasBits[1];                        // +0x10  0x0000000140C95B30
+    char _unk0x14[0x4];
+    ProtoString_1413B9650* pString;                  // +0x18  0x0000000140C95B30
 };
 
 struct Message_140D70A10
@@ -68453,6 +68479,23 @@ struct Panel_140683F30
     char szText[0xFF];                               // +0xF43  0x0000000140683F30
 };
 
+struct Panel_140683FB0
+{
+    char _unk0x00[0xA21];
+    bool bA21;                                       // +0xA21  0x0000000140683FB0
+    bool bA22;                                       // +0xA22  0x0000000140683FB0
+    bool bA23;                                       // +0xA23  0x0000000140683FB0
+    char _unk0xA24[0x20];
+    char szA44[0xC44 - 0xA44];                       // +0xA44  0x0000000140683FB0
+    char szC44[0xE44 - 0xC44];                       // +0xC44  0x0000000140683FB0
+    char szE44[0xF43 - 0xE44];                       // +0xE44  0x0000000140683FB0
+    char szF43[0x1042 - 0xF43];                      // +0xF43  0x0000000140683FB0
+    char sz1042[0x1244 - 0x1042];                    // +0x1042  0x0000000140683FB0
+    int n1244;                                       // +0x1244  0x0000000140683FB0
+    char _unk0x1248[0x38];
+    void* pChild;                                    // +0x1280  0x0000000140683FB0
+};
+
 struct Slot_140988A90
 {
     char _unk0x00[0xB0];                           // size only, from 0x0000000140988A90
@@ -70752,6 +70795,13 @@ struct Record_1405B7150
     void* pData;                                     // +0x50  0x00000001405B7150
     char _unk0x58[0x8];
     long long nCapacity;                             // +0x60  0x00000001405A2960
+};
+
+struct Record_1405C5C40
+{
+    String_140035890 tName;                          // +0x00  0x00000001405C5C40
+    char _unk0x28[0x90];
+    BlzIntHashTable tSet;                            // +0xB8  0x00000001405C5C40
 };
 
 struct Record_140620250
