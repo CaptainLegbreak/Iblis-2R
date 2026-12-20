@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405587A0",
+ "target": "Object_1405587A0::Object_1405587A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, RefCount_1405587A0::IncrefNz, Ref_1405587A0::Ref_1405587A0, Copy_1405587A0, RefVector_1405587A0::RefVector_1405587A0"
+ ],
+ "functions_verified": [
+  "0x00000001405587A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b4886e83941116c035a1110dd5966600c20f2a8d086fc20bd6e1260cc758e5e4",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 04:54:21",
+ "contributor": "claude",
+ "chat": "2r-4pxc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cz7q",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 03:59:18",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\xmmintrin.h(75): fatal error C1083: Cannot open include file: 'malloc.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
