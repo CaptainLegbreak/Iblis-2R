@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407D9130",
+ "target": "sub_00000001407D9130",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Entry_1407D9130::~Entry_1407D9130, ??_GEntry_1407D9130@@QEAAPEAXI@Z, EntryVector_1407D9130::begin, EntryVector_1407D9130::end, EntryVector_1407D9130::clear"
+ ],
+ "functions_verified": [
+  "0x00000001407D9130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2aef9d678a3b4f6ca5019f8f0d066f37419c19d7fd1d985d86b7c28bab440efc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:49:46",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
