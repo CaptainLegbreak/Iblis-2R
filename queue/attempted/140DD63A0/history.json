@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 02:23:37",
+  "released": "2026-12-20 02:31:44",
+  "reason": "same instructions/length except placement of xor al,al in the exits (shifts one relocation). Shape (min/max operand order, double cos) in NOTES.md",
+  "compiles": 10,
+  "distance": 1001,
+  "last_problem": "data __real@3f7d70a4 would sit at 0x1025169a5, outside the image: the original's instruction there is not ours",
+  "best": true
+ }
+]
