@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:46:00",
+  "released": "2026-12-20 00:50:15",
+  "reason": "Move constructor of an array of 64-byte entries {key at 0, 16-aligned value at 0x10: pointer+size (zeroed in the source) and 32 copied bytes}; capacity top bit marks borrowed storage. Owned path matches exactly; borrowed path allocates n*64 at alignment 16 and move-constructs each entry. Best is 322 vs 326: the original's copy loop keeps a separate pointer for the entry (q0) and for its value part (dest+0x20), and holds zero in r14 / this in rsi; every loop form tried (pointer pair, index, nested placement new, implicit pair move) uses one destination pointer. best.cpp has the layout.",
+  "compiles": 16,
+  "distance": 1004,
+  "last_problem": "Array_14053A230::Array_14053A230: ours is 322 bytes, the original is 326",
+  "best": true
+ }
+]
