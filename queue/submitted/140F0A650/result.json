@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F0A650",
+ "target": "sub_0000000140F0A650",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SmallArray_00000001407ECC80::Data"
+ ],
+ "functions_verified": [
+  "0x0000000140F0A650"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "db21bd0b9f8340d07ab521664afbbff5df1146aa401f7fef3bceb4abdf6d403d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:30:28",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 13:52:34",
+   "released": "2026-12-14 13:58:14",
+   "reason": "open home-slot family: everything equal except rbx/rsi saves at [rsp+0x30]/[rsp+0x38] where the original uses [rsp+0x38]/[rsp+0x40]. Best source (negative-index loop from end) is otherwise byte-equal",
+   "compiles": 6,
+   "distance": 4,
+   "last_problem": "sub_0000000140F0A650: 4 byte(s) differ, first at +0x35: ours 30 0f ba f1 1f 48 89 74 / original 38 0f ba f1 1f 48 89 74",
+   "best": true
+  }
+ ]
+}
