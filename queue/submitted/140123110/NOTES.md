@@ -1,0 +1,3 @@
+# ClientHit2 Effect — EQUAL95
+
+Complete primary ClientMissile1243 +validated prefix, allknown directroles. Read priorother-chat10compile signed/nullCFG attempts in full. Fresh official rebench93/native95. NEW proof: local lookup classId is explicitly uint32, null~0u, castback to canonical signedDD730 argument; exact32bits retained. This alone restores native MOVEDX,-1 with ECXleftzero instead of LEA93. Canonical recordtypename normalized; actual source SECOND callback input restored and retained (legacyattemptincorrectlyomittedformal, no liveargumentdropped). Full5effect-helper inputs unchanged. Fresh logged EQUAL follows. No qualifiers/fakeuses/flags/padding/checker/protected/network implementation work or game execution.

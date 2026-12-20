@@ -1,4 +1,5 @@
-struct sub_0000000140123110_Entry
+// Full primary ClientMissile1243; actual second callback input retained. Labelled uint32 class-value bits preserve nullallones at signed table API.
+struct Record_1400DD730
 {
     char pad0[0x4E];
     short nIndex;
@@ -11,22 +12,22 @@ struct sub_0000000140123110_Entry
 struct sub_0000000140123110_Unit
 {
     int n0;
-    int nId;
+    unsigned nId;
     char pad8[0x1B5];
     unsigned char nType;
 };
 
-sub_0000000140123110_Entry* sub_00000001400DD730(unsigned char nType, int nId);   // 0x00000001400DD730
+Record_1400DD730* sub_00000001400DD730(unsigned char nType, int nId);   // 0x00000001400DD730
 void sub_0000000140122C10(sub_0000000140123110_Unit* pUnit, int nIndex, int nA, int nB, int nC);   // 0x0000000140122C10
 
 // 0x0000000140123110
-int sub_0000000140123110(sub_0000000140123110_Unit* pUnit)
+int sub_0000000140123110(sub_0000000140123110_Unit* pUnit, sub_0000000140123110_Unit* unusedTarget)
 {
     unsigned char nType;
-    int nId;
+    unsigned nId;
     if (!pUnit)
     {
-        nId = -1;
+        nId = ~0u;
         nType = 0;
     }
     else
@@ -34,7 +35,7 @@ int sub_0000000140123110(sub_0000000140123110_Unit* pUnit)
         nType = pUnit->nType;
         nId = pUnit->nId;
     }
-    sub_0000000140123110_Entry* pEntry = sub_00000001400DD730(nType, nId);
+    Record_1400DD730* pEntry = sub_00000001400DD730(nType, static_cast<int>(nId));
     if (pEntry && pEntry->nIndex >= 0)
         sub_0000000140122C10(pUnit, pEntry->nIndex, pEntry->nA, pEntry->nB, pEntry->nC);
     return 1;
