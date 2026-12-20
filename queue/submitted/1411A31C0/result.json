@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411A31C0",
+ "target": "sub_00000001411A31C0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001411A31C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "58560454d18029d3c2ec0da4ff0c6a78e122b4406f5ce217d71dfa565d5ae622",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:34:23",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-hhbb",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:30:34",
+   "released": "2026-12-13 00:32:18",
+   "reason": "everything matches except the rbx save slot: the original saves rbx at [rsp+0x10], ours at [rsp+8]; tried member/free forms, int/long long index, --i loop, an inlined AllAreInitialized template and an extra parameter",
+   "compiles": 8,
+   "distance": 3,
+   "last_problem": "sub_00000001411A31C0: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 8b 41 / original 10 57 48 83 ec 20 8b 41",
+   "best": true
+  }
+ ]
+}
