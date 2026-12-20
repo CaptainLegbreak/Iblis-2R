@@ -200750,6 +200750,12 @@
 "source": "definition in 0x0000000141358380",
 "text": "StreamBuf_141358380::StreamBuf_141358380();"
 },
+"0x00000001413586F0": {
+"name": "sub_00000001413586F0",
+"proto": "Handlers_1413586F0*(Handlers_1413586F0*,Handlers_1413586F0 const*)",
+"source": "definition in 0x00000001413586F0",
+"text": "Handlers_1413586F0* sub_00000001413586F0(Handlers_1413586F0* pThis, const Handlers_1413586F0* pOther);"
+},
 "0x0000000141358800": {
 "name": "sub_0000000141358800",
 "proto": "void(Message_141358800*,ProtoString_1413B9650 const*)",

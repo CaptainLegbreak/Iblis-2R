@@ -21709,6 +21709,14 @@
 "0x0000000140FD3B20"
 ]
 },
+"Callback_1413586F0": {
+"nState": [
+0,
+8,
+"unsigned long long nState;",
+"0x00000001413586F0"
+]
+},
 "Callbacks_1409CCAB0": {
 "nCapacity": [
 16,
@@ -48469,6 +48477,50 @@
 8,
 "void* pTarget;",
 "0x000000014104F2C0"
+]
+},
+"Handlers_1413586F0": {
+"aCallbacks": [
+56,
+240,
+"Callback_1413586F0 aCallbacks[6];",
+"0x00000001413586F0"
+],
+"bEnabled": [
+296,
+1,
+"bool bEnabled;",
+"0x00000001413586F0"
+],
+"nFirst": [
+8,
+4,
+"int nFirst;",
+"0x00000001413586F0"
+],
+"nId": [
+0,
+8,
+"unsigned long long nId;",
+"0x00000001413586F0"
+],
+"nLength": [
+24,
+8,
+"unsigned long long nLength;",
+"0x00000001413586F0"
+],
+"nSecond": [
+12,
+4,
+"int nSecond;",
+"0x00000001413586F0"
+],
+"pText": [
+16,
+8,
+"const char* pText;",
+"0x00000001413586F0"
 ]
 },
 "Handles_1409809B0": {

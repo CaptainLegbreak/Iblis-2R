@@ -1541,6 +1541,7 @@ struct Callback_140FD3960;
 struct Callback_140FD3A40;
 struct Callback_140FD3B20;
 struct Callback_141127990;
+struct Callback_1413586F0;
 struct Callbacks_1409CCAB0;
 struct Callbacks_141337F50;
 struct Caller_14099EBA0;
@@ -3769,6 +3770,7 @@ struct Handler_140FCB970;
 struct Handler_14104F2C0;
 struct Handler_141340170;
 struct Handler_1413B0BB0;
+struct Handlers_1413586F0;
 struct Handles_1409809B0;
 struct HashBucket_140B764E0;
 struct HashElement_140B8F1A0;
@@ -24572,6 +24574,11 @@ struct Callback_141127990
     char _unk0x00[0x8];                           // size only, from 0x0000000141127990
 };
 
+struct Callback_1413586F0
+{
+    unsigned long long nState;                       // +0x00  0x00000001413586F0
+};
+
 struct Callbacks_1409CCAB0
 {
     Callback_1409CCAB0* pData;                       // +0x00  0x00000001409CCAB0
@@ -37892,6 +37899,18 @@ struct Handler_14104F2C0
     void* pTarget;                                   // +0x10  0x000000014104F2C0
     char _unk0x18[0x38];
     int nType;                                       // +0x50  0x000000014104F2C0
+};
+
+struct Handlers_1413586F0
+{
+    unsigned long long nId;                          // +0x00  0x00000001413586F0
+    int nFirst;                                      // +0x08  0x00000001413586F0
+    int nSecond;                                     // +0x0C  0x00000001413586F0
+    const char* pText;                               // +0x10  0x00000001413586F0
+    unsigned long long nLength;                      // +0x18  0x00000001413586F0
+    char _unk0x20[0x18];
+    Callback_1413586F0 aCallbacks[6];                // +0x38  0x00000001413586F0
+    bool bEnabled;                                   // +0x128  0x00000001413586F0
 };
 
 struct Handles_1409809B0
