@@ -6,7 +6,13 @@ import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(
 from common import Obj, settings
 import pgo, capstone
 o = Obj(sys.argv[1]); va = int(sys.argv[2], 16)
-key = sys.argv[2].upper().replace('0X','')[-9:]; f = [s for s in o.functions() if s['name'].upper().startswith('?SUB_') and key in s['name'].upper()][0]
+from common import markers, va_key, undecorate_base
+src = os.path.splitext(sys.argv[1])[0] + '.cpp'
+defs, _ = markers(src)
+target = [k for k, v in defs.items() if va_key(v) == va_key(sys.argv[2])][0]
+f = [s for s in o.functions() if undecorate_base(s['name']) == target] or \
+    [s for s in o.functions() if undecorate_base(s['name']).split('::')[-1] == target.split('::')[-1]]
+f = f[0]
 if pgo.interesting(o, f):
     o2, notes = pgo.normalise(o, f); o = o2; f = o.symbols[f['idx']]
 sec, a, b = o.extent(f)
