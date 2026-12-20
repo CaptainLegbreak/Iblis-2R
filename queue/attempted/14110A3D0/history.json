@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 02:19:17",
+  "released": "2026-12-20 02:23:59",
+  "reason": "rbx/rdi register swap only; instructions otherwise identical",
+  "compiles": 4,
+  "distance": 19,
+  "last_problem": "Object_14110A3D0::~Object_14110A3D0: 19 byte(s) differ, first at +0x18: ours f9 74 0d 48 8b 89 90 00 / original d9 74 0d 48 8b 89 90 00",
+  "best": true
+ }
+]
