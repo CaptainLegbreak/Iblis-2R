@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B493E0",
+ "target": "HashMap_140B493E0::Rehash",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B493E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b4c816448f04ba0b1497fab8f7c0c81cde377bbf0eca07e48106b184fb30afd9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:17:00",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": []
+}
