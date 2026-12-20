@@ -39,5 +39,15 @@
   "compiles": 2,
   "distance": null,
   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xf; moved the static guard's initialiser inline at +0x27 (68 bytes)): sub_0000000140C84210+0x42: Object_00000001407C68F0::Object_00000001407C68F0 is marked 0x140069180 but the original uses 0x140c857a0"
+ },
+ {
+  "chat": "2r-fupq",
+  "contributor": "claude",
+  "claimed": "2026-12-20 15:40:16",
+  "released": "2026-12-20 23:43:41",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
