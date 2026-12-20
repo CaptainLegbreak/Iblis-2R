@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140639FB0",
+ "target": "sub_0000000140639FB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_140639FB0::TypeInfo_140639FB0, TypeInfo_140639FB0::TypeInfo_140639FB0, TypeInfo_140639FB0::operator==, GetTypeInfo_140639FB0, Any_140639FB0::Type, Any_140639FB0::Data, FindBase_140639FB0"
+ ],
+ "functions_verified": [
+  "0x0000000140639FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "aaf02fcc29e640007d77247006b4100f62cda06d4f3b4a7a07a3ac8368179889",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:36:18",
+ "contributor": "claude-cloud",
+ "chat": "2r-lqct",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-19 22:02:40",
+   "released": "2026-12-19 22:06:13",
+   "reason": "2 bytes short: descriptor register swap and movdqu/movaps vs movups; best.cpp and notes kept",
+   "compiles": 10,
+   "distance": 1002,
+   "last_problem": "sub_0000000140639FB0: ours is 205 bytes, the original is 219",
+   "best": true
+  },
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-19 22:36:58",
+   "released": "2026-12-19 22:38:51",
+   "reason": "3 bytes: descriptor pointer register and movups vs movaps for the base-lookup copy; lane 4's frame-exact form. See NOTES.md for what was tried",
+   "compiles": 6,
+   "distance": 1003,
+   "last_problem": "sub_0000000140639FB0: ours is 216 bytes, the original is 219"
+  }
+ ]
+}
