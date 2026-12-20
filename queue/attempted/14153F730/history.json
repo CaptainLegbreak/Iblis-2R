@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 02:32:52",
+  "released": "2026-12-20 02:36:44",
+  "reason": "one instruction scheduled differently (xor eax,eax before the first fixed store)",
+  "compiles": 6,
+  "distance": 11,
+  "last_problem": "sub_000000014153F730+0xc3: sub_000000014153F540 is marked 0x14153f540 but the original uses 0x10e20bbf6",
+  "best": true
+ }
+]
