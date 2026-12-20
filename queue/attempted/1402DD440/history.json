@@ -8,5 +8,15 @@
   "compiles": 16,
   "distance": null,
   "last_problem": "sub_00000001402DD440+0x53: g_000000014163DB10 is marked 0x14163db10 but the original uses 0x100325fe4"
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 20:20:22",
+  "released": "2026-12-19 20:27:26",
+  "reason": "CorrectedinitializerArg/ID\u2014notSkillLevel\u2014role; freshactualnullableType model2guards103/native99 R8/R9vsEAX/R10. StockindexedglobalrefDIFF causedshifted103B layout; no verifier/image changes. Source+hashprivatepreserved; do notreplayold16.",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "MISSILE_RunInitializer+0x53: g_000000014163DB10 is marked 0x14163db10 but the original uses 0x100325fe4"
  }
 ]
