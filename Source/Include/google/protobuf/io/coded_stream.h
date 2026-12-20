@@ -325,7 +325,7 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
 
   // Returns the number of bytes left until the nearest limit on the
   // stack is hit, or -1 if no limits are in place.
-  int BytesUntilLimit() const;
+  int BytesUntilLimit() const;   // 0x0000000140A6AF40
 
   // Returns current position relative to the beginning of the input stream.
   int CurrentPosition() const;

@@ -1,6 +1,6 @@
 // Bodies from protobuf v2.6.1's io/coded_stream.cc (BSD-3-Clause, Google Inc.) that link-time code generation
-// inlined into the image's callers of CodedInputStream::ReadVarint32: include this after coded_stream.h in a unit
-// whose code has ReadVarint32's fallback in it. ReadVarint32FromArray stays out of line at 0x140A6AFF0, but is
+// inlined into the image's callers (ReadVarint32's fallback, PopLimit): include this after coded_stream.h in a unit
+// whose code has them inline. ReadVarint32FromArray stays out of line at 0x140A6AFF0, but is
 // defined here so the compiler knows the registers it leaves alone, as LTCG did (0x140711F50).
 #pragma once
 #include "google/protobuf/io/coded_stream.h"
@@ -75,6 +75,30 @@ inline bool CodedInputStream::ReadVarint32Fallback(uint32* value) {
     // improves the common case. In micro benchmarks, this is worth about 10-15%
     return ReadVarint32Slow(value);
   }
+}
+
+inline void CodedInputStream::RecomputeBufferLimits() {
+  buffer_end_ += buffer_size_after_limit_;
+  int closest_limit = min(current_limit_, total_bytes_limit_);
+  if (closest_limit < total_bytes_read_) {
+    // The limit position is in the current buffer.  We must adjust
+    // the buffer size accordingly.
+    buffer_size_after_limit_ = total_bytes_read_ - closest_limit;
+    buffer_end_ -= buffer_size_after_limit_;
+  } else {
+    buffer_size_after_limit_ = 0;
+  }
+}
+
+inline void CodedInputStream::PopLimit(Limit limit) {
+  // The limit passed in is actually the *old* limit, which we returned from
+  // PushLimit().
+  current_limit_ = limit;
+  RecomputeBufferLimits();
+
+  // We may no longer be at a legitimate message end.  ReadTag() needs to be
+  // called again to find out.
+  legitimate_message_end_ = false;
 }
 
 }  // namespace io

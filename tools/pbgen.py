@@ -31,6 +31,10 @@ KINDS = {
                '::google::protobuf::internal::WireFormatLite::ReadPrimitive<\n'
                '                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(\n'
                '                 input, &%s)', 'uint64', 8),
+    'int64': ('::google::protobuf::int64',
+              '::google::protobuf::internal::WireFormatLite::ReadPrimitive<\n'
+              '                   ::google::protobuf::int64, ::google::protobuf::internal::WireFormatLite::TYPE_INT64>(\n'
+              '                 input, &%s)', 'int64', 8),
     'bool': ('bool',
              '::google::protobuf::internal::WireFormatLite::ReadPrimitive<\n'
              '                   bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(\n'
@@ -47,6 +51,7 @@ DECLS = {
     0x140A6C3F0: 'bool sub_0000000140A6C3F0(::google::protobuf::io::CodedInputStream* input, double* value);'
                  '   // 0x0000000140A6C3F0',
     'bool': None,
+    'int64': None,
 }
 
 _IMG = None
@@ -289,6 +294,14 @@ def fields(ins):
             after = ins[i + 1:i + 10]
             bstore = [o for (_, n, o) in after if n == 'mov' and re.match(r'byte ptr \[' + T + r' \+ 0x[0-9a-f]+\], al$', o)]
             tmp = [o for (_, n, o) in back if n == 'lea' and o.startswith('rdx, [rsp + ')]
+            qstore = [o for (_, n, o) in after[:6] if n == 'mov' and re.match(r'qword ptr \[' + T + r' \+ 0x[0-9a-f]+\], r\w+$', o)]
+            if tmp and qstore and setbit and not any(n in ('shr', 'neg', 'xor', 'setne', 'sar') for (_, n, o) in after[:6]):
+                # ReadPrimitive<int64, TYPE_INT64>: ReadVarint64 into a temp, then the field
+                off = int(qstore[0].split('+')[1].split(']')[0].strip(), 0)
+                w = int(setbit[0].split('+')[1].split(']')[0].strip(), 0)
+                bit = int(setbit[0].split(',')[1].strip(), 0)
+                out.append(dict(tag=tag, off=off, word=w, bit=bit, kind='scalar', reader='int64'))
+                continue
             if tmp and bstore and setbit and any(n == 'setne' for (_, n, o) in after):
                 off = int(bstore[0].split('+')[1].split(']')[0].strip(), 0)
                 w = int(setbit[0].split('+')[1].split(']')[0].strip(), 0)
