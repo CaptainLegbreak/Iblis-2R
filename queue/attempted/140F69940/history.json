@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 00:18:47",
+  "released": "2026-12-20 00:38:37",
+  "reason": "this/loop-count register swap (rsi/rbx), otherwise exact",
+  "compiles": 8,
+  "distance": 10,
+  "last_problem": "Object_140F69940::Object_140F69940: 10 byte(s) differ, first at +0x25: ours d9 89 29 48 89 69 08 48 / original f1 89 29 48 89 69 08 48",
+  "best": true
+ }
+]
