@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-19 17:59:05
+
+Validated Hit18 full primary Missile7361 +591 LevelParam +dLightMap336 ResetLightSize12 +known natural64B Light. Both whole-source bodies1037/native1021; independent flags-before-owner publication source change inert. Native holds levelR13 through first loop and usesRBX imagebase, source spillslevelstack24 and usesR13imagebase causingF8 vsE8frame and related NV/table/descriptor home phases; not isolated16B. Actual modern shared mask-pool free BC8180 +known SRW imports retained, full ResetLight maskReady/pMask state semantics. All four permitted literal ring arrays5/18 at source-known currentmarkers, no arbitrary image scan/data substitution. Full152B descriptor, castID/Range5C and dataset snapshot preserved. No helperparity/EQUAL, no flags/qualifiers/barriers.
