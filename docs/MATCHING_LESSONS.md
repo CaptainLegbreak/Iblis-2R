@@ -1406,3 +1406,19 @@ When a placement-new loop stores zero over every member and then runs a construc
 again (around an opaque call), the source value-initialised a class with no user-provided default constructor:
 `struct Element : Message {}; new (p) Element();`. C++ zero-initialises the whole object first, then calls the
 implicit constructor; the zero stores the constructor overwrites before its first call are dropped, the rest stay.
+
+## Callback copy-and-swap (0x140987640) and functor assignment (0x140518940 family)
+
+A callback `operator=` that copy-constructs a temporary, moves it into a second temporary, move-assigns twice and
+destroys both is copy-and-swap. Write the swap out (`T tTemp(std::move(tCopy)); tCopy.MoveAssign(std::move(*this));
+MoveAssign(std::move(tTemp));`) with a `__forceinline` MoveAssign: with `std::swap` and a real move `operator=`, the
+compiler also emits that operator out of line and the judge may compare the wrong `operator=`.
+
+## Small-object layouts that came out first time
+
+- `std::optional`-like members in a move constructor (0x140C520F0): storage then a bool; the init list copies the
+  flag, the body placement-news the value when it is set.
+- Two shared pointers and two handles reset in a teardown (0x1409A88F0): small structs with inline `Reset()`
+  members match where open-coded statements leave a load hoisted above a store.
+- Loops over a pointer list that test each entry (0x1407E2B60): `T* p = *pp++; if (p) ...` with the end cached in
+  a local gives the original's increment-before-call order.
