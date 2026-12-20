@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:11:15",
+  "released": "2026-12-20 00:21:16",
+  "reason": "234 B vs 237: logic and layout match; the original recomputes lea rcx,[owner+8] in both branches after the id < nHandlers compare, ours hoists it above the compare (inline, GetHandler member, lock wrapper all hoist). An early-return GetHandler keeps both leas but flips the block order. Registers differ by a consistent permutation (this rdi/owner rbp/id esi in the original).",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "Link_1409B2D60::Release: ours is 234 bytes, the original is 237",
+  "best": true
+ }
+]
