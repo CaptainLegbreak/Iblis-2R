@@ -1,0 +1,4 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-19 17:48:57
+
+Validated Hit44 complete primary Missile.cpp1503 plus Path803/859/1480. Three substantive bodies472normalized/native479; actual unsigned32bit nullable class/GUID value views +real argument snapshots restores479 and entire initialMOV-1/lazysaves +all direction/rotate/optionalTargetX-copy downstream,71differingbytepositions only prior Skill/Level getter data-CSE and request-argument operand phases. Proven local signed-short Level boundary thirdprobe inert, removed. Native retains one extra pData reload; sourceCSE roles differ, not EQUAL. Actual modern targetX optional-copy requires source/destination both present; source Win64 unsigned pointer-value projection preserves BOTH data-null and adjusted-address-null guards, no null-pointer arithmetic/extra reads. All nine source requestslots/three pathasserts retained; nofakeclobbers/omissions/flags.
