@@ -5,8 +5,7 @@ HERE = _os.path.dirname(_os.path.abspath(__file__))
 ROOT = _os.path.abspath(_os.path.join(HERE, '..', '..', '..'))
 FORCE = os.environ.get('PBFORCE', '').split()
 va, decls, members, cases = sys.argv[1], open(sys.argv[2]).read(), open(sys.argv[3]).read(), open(sys.argv[4]).read()
-_tp = [ROOT + '/queue/%s/1411AC9B0/candidate.cpp' % d for d in ('matched', 'submitted')]
-t = open([p for p in _tp if _os.path.exists(p)][0]).read()
+import glob; t = open(glob.glob(ROOT + '/queue/*/1411AC9B0/candidate.cpp')[0]).read()
 a = t.index("struct ProtoString_1413B9650\n")
 b = t.index("#define DO_(EXPRESSION)")
 head = t[:a]
@@ -24,4 +23,5 @@ elif 'ReadMessage_' in decls:
     out = out.replace('inline bool Message_%s::MergePartialFromCodedStream' % va, '__forceinline bool Message_%s::MergePartialFromCodedStream' % va)
     for fn in FORCE:
         out = out.replace('static inline void %s(' % fn, 'static __forceinline void %s(' % fn).replace('static inline bool %s(' % fn, 'static __forceinline bool %s(' % fn)
+out = out.replace('sub_0000000140A6AFF0(', 'ReadVarint32FromArray(')
 open(ROOT + '/work/%s/candidate.cpp' % va, 'w').write(out)

@@ -13,7 +13,14 @@ for a in sys.argv[2:]:
     if '@' in a:
         a, off = a.split('@'); off = int(off, 16)
     sp = a.split(':'); specs.append(sp); offs[int(sp[1])] = off
+import json as _json
+_REG = _json.load(open('build/registry.json'))['functions']
 def proto(x):
+    e = _REG.get('0x0000000' + x)
+    if e and e.get('text'):
+        return e['text'].strip().rstrip(';')
+    return proto_old(x)
+def proto_old(x):
     for d in ('queue/matched', 'queue/submitted'):
         p = '%s/%s/candidate.cpp' % (d, x)
         if os.path.exists(p):
@@ -24,32 +31,86 @@ decls, members, cases = [], [], []
 need = set()
 for i, sp in enumerate(specs):
     kind, num = sp[0], int(sp[1])
-    wt = {'nmsg': 2, 'istr': 2, 'ibytes': 2, 'u64': 0, 'rmsg': 2, 'msg': 2, 'str': 2, 'u32': 0, 'bool': 0, 'float': 5, 'fx32': 5}[kind]
+    wt = {'pk': 2, 'rnmsg': 2, 'nmsg': 2, 'istr': 2, 'ibytes': 2, 'u64': 0, 'rmsg': 2, 'msg': 2, 'str': 2, 'u32': 0, 'bool': 0, 'float': 5, 'fx32': 5}[kind]
     tag = (num << 3) | wt
     sp.append(tag)
 seen = set()
+def NEXT(i):
+    if i + 1 < len(specs):
+        nt = specs[i+1][-1] if specs[i+1][-1] != 'self' else specs[i+1][-2]
+        return '            if (ExpectTag(input, %d)) goto parse_f%d;\n' % (nt, int(specs[i+1][1]))
+    return '            if (ExpectAtEnd(input)) goto success;\n'
 for i, sp in enumerate(specs):
     kind, num, tag = sp[0], int(sp[1]), sp[-1]
     label = 'parse_f%d' % num
-    if kind == 'nmsg':
+    if kind == 'pk':
+        rep, pk = sp[2], sp[3]
+        ft = 'RepeatedField_%s_%d' % (va, num)
+        decls.append('struct %s\n{\n    void* pData;\n    int nSize;\n    int nCapacity;\n};' % ft)
+        decls.append('bool sub_0000000%s(int nTagSize, uint32 nTag, CodedInput_14122C5C0* input, %s* pValues);   // 0x0000000%s' % (rep, ft, rep))
+        decls.append('bool sub_0000000%s(CodedInput_14122C5C0* input, %s* pValues);   // 0x0000000%s' % (pk, ft, pk))
+        members.append((offs.get(num), 0x10, '    %s tField%d;' % (ft, num)))
+        cases.append('''        case %d:
+        {
+            if (tag == %d)
+            {
+            %s:
+                DO_(sub_0000000%s(input, &tField%d));
+            }
+            else if (tag == %d)
+            {
+                DO_(sub_0000000%s(1, %d, input, &tField%d));
+            }
+            else
+            {
+                goto handle_unusual;
+            }
+%s            break;
+        }
+''' % (num, tag, label, pk, num, num << 3, rep, tag, num, NEXT(i)))
+        continue
+    if kind in ('nmsg', 'rnmsg'):
         mut, mg = sp[2], sp[3]
         pm = proto(mut)
+        repeated = kind == 'rnmsg'
         mm = re.match(r'(\w+)\s*\*\s*(\w+)::(\w+)\(\s*\)', pm)
         m = re.match(r'(\w+)\s*\*\s*sub_0+%s\((\w+)\s*\*' % mut, pm)
         member = None
         if mm: ret_t, own_t, member = mm.group(1), mm.group(2), mm.group(3)
         else: ret_t, own_t = (m.group(1), m.group(2)) if m else ('Sub_%s_%d' % (va, num), 'Message_' + va)
-        m2 = re.search(r'sub_0+%s\(\s*(?:const\s+)?(\w+)\s*\*' % mg, proto(mg))
-        mg_t = m2.group(1) if m2 else ret_t
+        if repeated and not member and own_t == 'Message_' + va:
+            own_t = 'Repeated_%s_%d' % (va, num)
+        pmg = proto(mg)
+        mmem = re.match(r'bool\s+(\w+)::MergePartialFromCodedStream\((.*?)\s*\*\s*\w*\)', pmg)
+        m2 = re.search(r'sub_0+%s\(\s*(?:const\s+)?(\w+)\s*\*' % mg, pmg)
+        mg_member = None
+        if mmem:
+            mg_t, mg_param = mmem.group(1), mmem.group(2).strip()
+            mg_member = True
+        else:
+            mg_t = m2.group(1) if m2 else ret_t
         for t in (ret_t, mg_t):
-            if t not in seen and t != 'Message_' + va: decls.append('struct %s;' % t); seen.add(t)
+            if t not in seen and t != 'Message_' + va: (decls.append('struct %s;' % t) if t not in ('void', 'char', 'int') else None); seen.add(t)
         if mut not in seen and member:
             decls.append('struct %s\n{\n    %s* %s();   // 0x0000000%s\n};' % (own_t, ret_t, member, mut)); seen.add(mut); seen.add(own_t)
         elif mut not in seen:
             if own_t not in seen and own_t != 'Message_' + va: decls.append('struct %s;' % own_t); seen.add(own_t)
             decls.append('%s* sub_0000000%s(%s* pThis);   // 0x0000000%s' % (ret_t, mut, own_t, mut)); seen.add(mut)
         if mg not in seen:
-            decls.append('bool sub_0000000%s(%s* pThis, CodedInput_14122C5C0* pInput);   // 0x0000000%s' % (mg, mg_t, mg)); seen.add(mg)
+            if mg_member:
+                if mg_param.startswith('::google') or mg_param.startswith(':: google'):
+                    if 'gpns' not in seen:
+                        decls.append('namespace google { namespace protobuf { namespace io { class CodedInputStream; } } }'); seen.add('gpns')
+                    ptype = '::google::protobuf::io::CodedInputStream'
+                else:
+                    ptype = mg_param
+                decls = [d for d in decls if d != 'struct %s;' % mg_t]
+                decls.append('struct %s\n{\n    bool MergePartialFromCodedStream(%s* input);   // 0x0000000%s\n};' % (mg_t, ptype, mg)); seen.add(mg_t)
+                callexpr = 'value->MergePartialFromCodedStream(reinterpret_cast<%s*>(input))' % ptype
+            else:
+                decls.append('bool sub_0000000%s(%s* pThis, CodedInput_14122C5C0* pInput);   // 0x0000000%s' % (mg, mg_t, mg))
+                callexpr = 'sub_0000000%s(value, input)' % mg
+            seen.add(mg)
             if 'clean32' not in seen:
                 decls.append('''const uint8* sub_0000000140A6AFF0(const uint8* buffer, uint32* value);   // 0x0000000140A6AFF0
 // iblis: differs ReadVarint32FromArray, declared here with the uint32 result it has in protobuf's source
@@ -97,18 +158,32 @@ static inline bool ReadVarint32Clean(CodedInputStream* input, uint32* value)
     if (!IncrementRecursionDepth(input))
         return false;
     int limit = sub_0000000140A6AE90(input, length);
-    if (!sub_0000000%s(value, input))
+    if (!%s)
         return false;
     if (!ConsumedEntireMessage(input))
         return false;
     PopLimit(input, limit);
     DecrementRecursionDepth(input);
     return true;
-}''' % (mg, mg_t, mg))
-        if member: arg = 'reinterpret_cast<%s*>(this)->%s()' % (own_t, member)
-        else: arg = 'sub_0000000%s(reinterpret_cast<%s*>(this))' % (mut, own_t) if own_t != 'Message_' + va else 'sub_0000000%s(this)' % mut
+}''' % (mg, mg_t, callexpr))
+        if repeated:
+            fld_t = own_t if (own_t != 'Message_' + va and not member) else 'Repeated_%s_%d' % (va, num)
+            if member:
+                arg = 'tField%d.%s()' % (num, member)
+            else:
+                arg = 'sub_0000000%s(&tField%d)' % (mut, num)
+            if fld_t not in seen or ('struct %s;' % fld_t) in decls:
+                decls = [d for d in decls if d != 'struct %s;' % fld_t]
+                if not member:
+                    decls.insert(1, 'struct %s\n{\n    void* aWords[3];\n};' % fld_t)
+                seen.add(fld_t)
+            members.append((offs.get(num), 0x18, '    %s tField%d;' % (own_t if member else fld_t, num)))
+            sp.append('self')
+        else:
+            if member: arg = 'reinterpret_cast<%s*>(this)->%s()' % (own_t, member)
+            else: arg = 'sub_0000000%s(reinterpret_cast<%s*>(this))' % (mut, own_t) if own_t != 'Message_' + va else 'sub_0000000%s(this)' % mut
+            members.append((offs.get(num), 8, '    %s* pField%d;' % (ret_t, num)))
         if mg_t != ret_t: arg = 'reinterpret_cast<%s*>(%s)' % (mg_t, arg)
-        members.append((offs.get(num), 8, '    %s* pField%d;' % (ret_t, num)))
         stmt = 'DO_(ReadMessage_%s(input, %s));' % (mg, arg)
     elif kind == 'rmsg':
         add, rd = sp[2], sp[3]
@@ -117,7 +192,7 @@ static inline bool ReadVarint32Clean(CodedInputStream* input, uint32* value)
         m2 = re.search(r'sub_0+%s\(\s*\w+\s*\*\s*\w+\s*,\s*(?:const\s+)?(\w+)\s*\*' % rd, proto(rd))
         rd_t = m2.group(1) if m2 else ret_t
         for t in (ret_t, rd_t):
-            if t not in seen: decls.append('struct %s;' % t); seen.add(t)
+            if t not in seen: (decls.append('struct %s;' % t) if t not in ('void', 'char', 'int') else None); seen.add(t)
         if fld_t not in seen:
             decls.append('struct %s\n{\n    void* aWords[3];\n};' % fld_t); seen.add(fld_t)
         if add not in seen:
@@ -143,7 +218,7 @@ static inline bool ReadVarint32Clean(CodedInputStream* input, uint32* value)
         rd_t = m2.group(1) if m2 else ret_t
         for t in (ret_t, own_t, rd_t):
             if t not in seen and t != 'Message_' + va:
-                decls.append('struct %s;' % t); seen.add(t)
+                (decls.append('struct %s;' % t) if t not in ('void', 'char', 'int') else None); seen.add(t)
         if mut not in seen and member:
             decls = [d for d in decls if d != 'struct %s;' % own_t]
             decls.append('struct %s\n{\n    %s* %s();   // 0x0000000%s\n};' % (own_t, ret_t, member, mut)); seen.add(mut)
@@ -249,7 +324,7 @@ else:
         mtxt += taken[k][1] + '   // 0x%X\n' % k; pos = k + taken[k][0]
 open('/tmp/m.txt', 'w').write(mtxt)
 open('/tmp/c.txt', 'w').write(''.join(cases))
-head = open(ROOT + '/work/%s/BRIEF.md' % va).read().split('## Disassembly')[1][:2500]
+head = open(ROOT + '/work/%s/BRIEF.md' % va).read().split('## Disassembly')[1].split('cmp eax, 0x7f')[0]
 env0 = dict(os.environ)
 if '0x140a6ae90' not in head: env0['PBMODE'] = 'merge'
 subprocess.run(['python3', os.path.join(HERE, 'pbgen.py'), va, '/tmp/d.txt', '/tmp/m.txt', '/tmp/c.txt'], env=env0)

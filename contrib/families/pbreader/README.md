@@ -12,6 +12,10 @@ Field kinds (`kind:number[:args][@member offset]`): `msg:N:MUTABLE:READER`, `rms
 self-looping ExpectTag), `nmsg:N:MUTABLE:MERGE` (the sub-message's reader inlined), `str:N:MUTABLE@off`,
 `istr:N:BIT@off` / `ibytes:N:BIT@off` (inline `NewString()` on the shared empty string), `u32:N@off` (0x140711F50),
 `u64:N@off` (inline ReadVarint64), `bool:N@off`, `fx32:N@off` / `float:N@off` (0x140753F60).
-Run `brief.py` first; claim the function before the logged match. Not covered yet (pbauto says SKIP): repeated
-scalars (0x140735EB0 / 0x140736280 helpers), enums with validation, wt5 fields read another way, and messages
-whose nested readers are inlined two levels deep.
+Run `brief.py` first; claim the function before the logged match. Later kinds (same day): `rnmsg:N:ADD:MERGE@off` (repeated + inlined sub-reader), `pk:N:REPEATED:PACKED@off`
+(packed repeated scalar: tag N<<3|2 tried first with the parse label, then the unpacked tag through
+ReadRepeatedPrimitiveNoInline(1, packed tag, ...)). Prototypes come from build/registry.json (member
+MergePartialFromCodedStream included); 0x140A6AFF0 is declared as ReadVarint32FromArray. When the first
+`cmp eax, 0x7f` comes before any PushLimit call the target is MergePartialFromCodedStream itself (PBMODE=merge).
+Not covered yet: oneof fields (a `cmp [this+X], case` before the read), enums with validation, fields read through
+the 0x142837930 thunk, packed fields whose readers have another shape, readers inlined two levels deep.
