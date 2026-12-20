@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407E4260",
+ "target": "sub_00000001407E4260",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeBlock"
+ ],
+ "functions_verified": [
+  "0x00000001407E4260"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rdi home +0x10 -> +0x18; 5 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "a82cb215c5863543024590cc331f5c2e6cacfdc1c028e7ef76226ea72ac1fca8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:34:00",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-19 23:52:51",
+   "released": "2026-12-20 00:02:10",
+   "reason": "body equal; only the home slots of two shrink-wrapped saves differ",
+   "compiles": 7,
+   "distance": 5,
+   "last_problem": "sub_00000001407E4260: 5 byte(s) differ, first at +0x19: ours 38 33 ff 39 7e 08 76 66 / original 40 33 ff 39 7e 08 76 66",
+   "best": true
+  }
+ ]
+}
