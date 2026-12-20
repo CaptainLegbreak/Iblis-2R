@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-20 02:46:32",
+  "released": "2026-12-20 02:49:03",
+  "reason": "All native operations exact after realVariants forceinline; only6canonicalunusedEDX setups+loopNOPalignment; stocknormalized1168/native1136. No fakecarrier/omission/checker workaround.",
+  "compiles": 2,
+  "distance": 1034,
+  "last_problem": "sub_00000001401CCE50: ours is 1170 bytes, the original is 1136",
+  "best": true
+ }
+]

@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-20 02:49:03
+
+Complete literal PlrSkills539 StateTieredOverlayPairs +GetOverlay/Thirds/Variants, validatedStateSet8 and allknownAPIroles. First775 reveals SIX genuine LOCALCALL Variants, so not retail expansion. __forceinline COMPLETE realVariants restores1170raw/1168stocknormalized vs1136. Instruction LCS against ownBRIEF: EVERY native operational instruction/operand matches; ONLY six source-required XOR EDX unused-middle setup instructions and their extra loop NOP alignment remain. Existing normalizer reports6dropped setups but net only2B removed, so no EQUAL. All3RemoveOverlay inputs canonical retained; no fake physical slot/carrier or guessed RDX clobbers. Known full privatecallee visibility was already inert in own589child and not repeated. No normalizer/flag/check/ABI omission workaround. Full correct source captured; first775 retained only as outlined diagnostic, final1170 is faithful retail expansion.
