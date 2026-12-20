@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014129E730",
+ "target": "Message_14129E730::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_14129E730::has_a, Message_14129E730::has_b, Message_14129E730::has_c, Message_14129E730::a, Message_14129E730::b, Message_14129E730::c"
+ ],
+ "functions_verified": [
+  "0x000000014129E730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ab70bd912e25b79e24dacc485abe05123972df01bcf143a0d0e668f3602ac6c0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 03:06:54",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
