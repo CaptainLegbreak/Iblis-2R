@@ -9,5 +9,16 @@
   "distance": 1016,
   "last_problem": "sub_0000000140302210: ours is 165 bytes, the original is 181",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 00:54:17",
+  "released": "2026-12-20 00:55:22",
+  "reason": "Fresh fullprimary last-field physicalcursor190/native181; row/index boundary unresolved, no fakeaccessor or UB. Fulltable/seed/API preserved.",
+  "compiles": 4,
+  "distance": 1009,
+  "last_problem": "sub_0000000140302210: ours is 190 bytes, the original is 181",
+  "best": true
  }
 ]
