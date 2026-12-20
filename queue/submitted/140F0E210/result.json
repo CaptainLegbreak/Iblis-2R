@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F0E210",
+ "target": "sub_0000000140F0E210",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Release_0000000140F0E210, SharedPtr_0000000140F0E210::~SharedPtr_0000000140F0E210, SharedPtr_0000000140F0E210::Reset, Handle_0000000140F0E210::Clear, Handle_0000000140F0E210::~Handle_0000000140F0E210, ??_GHandle_0000000140F0E210@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140F0E210"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rsi home +0x10 -> +0x18, rdi home +0x18 -> +0x20; 6 instruction(s), 6 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "532db67562c4fbaf349d3c6f1b87cd6794d7c29ae574e208b2f0a3f123a0a450",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:34:18",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-19 23:12:44",
+   "released": "2026-12-19 23:19:23",
+   "reason": "save slots only (rdx home left free); notes in NOTES.md",
+   "compiles": 7,
+   "distance": 6,
+   "last_problem": "sub_0000000140F0E210: 6 byte(s) differ, first at +0x24: ours 38 48 89 7c 24 40 48 8b / original 40 48 89 7c 24 48 48 8b",
+   "best": true
+  }
+ ]
+}
