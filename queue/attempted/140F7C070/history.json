@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:23:44",
+  "released": "2026-12-20 12:28:57",
+  "reason": "copy loop is unrolled x4 in the original (plus remainder loop); ours stays a plain loop (171 vs 271). Zero-pad/memset and outer loop match; see notes for forms tried",
+  "compiles": 13,
+  "distance": 1073,
+  "last_problem": "sub_0000000140F7C070: ours is 171 bytes, the original is 271",
+  "best": true
+ }
+]
