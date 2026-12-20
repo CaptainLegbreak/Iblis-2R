@@ -1,11 +1,11 @@
 // Writes "Failed to create global mutex..." into the 256-byte buffer, then appends the text for the error
 // code, keeping the buffer terminated. Returns the total length.
 unsigned long long sub_0000000140B43A40(char* pBuffer, unsigned long long nSize, const char* pText);   // 0x0000000140B43A40
-unsigned long long sub_0000000140BCA7D0(char* pBuffer, unsigned long long nSize, unsigned int nError);   // 0x0000000140BCA7D0
+unsigned long long sub_0000000140BCA7D0(char* pBuffer, unsigned long long nSize, int nError);   // 0x0000000140BCA7D0
 
 inline unsigned long long AppendError_140B687C0(char* pBuffer, unsigned long long nSize, unsigned int nError)
 {
-    unsigned long long nLength = sub_0000000140BCA7D0(pBuffer, nSize, nError);
+    unsigned long long nLength = sub_0000000140BCA7D0(pBuffer, nSize, (int)nError);
     if (nSize)
         pBuffer[nLength < nSize ? nLength : 0] = 0;
     return nLength;

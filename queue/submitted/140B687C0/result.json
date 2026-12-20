@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B687C0",
+ "target": "sub_0000000140B687C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AppendError_140B687C0"
+ ],
+ "functions_verified": [
+  "0x0000000140B687C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rsi home +0x10 -> +0x18, rdi home +0x18 -> +0x20; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "9f2fa950755c84e1bea64ed602afe1834e9996ee614f8ffc3c90e7d6fb7572f4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:35:31",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 13:30:47",
+   "released": "2026-12-14 13:34:38",
+   "reason": "4 bytes: original saves rsi/rdi in the r8/r9 home slots (0x18/0x20), leaving the rdx slot (unused second parameter) empty; ours uses 0x10/0x18. Body matches. Tried naming/reusing the second parameter as the size, reference helpers.",
+   "compiles": 1,
+   "distance": 4,
+   "last_problem": "sub_0000000140B687C0: 4 byte(s) differ, first at +0x9: ours 10 48 89 7c 24 18 41 56 / original 18 48 89 7c 24 20 41 56",
+   "best": true
+  }
+ ]
+}
