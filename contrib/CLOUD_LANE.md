@@ -86,3 +86,14 @@ members named in the lessons are open for anyone who can stop MSVC hoisting that
     contrib/families/run.sh typedesc <chat id> contrib/families/typedesc_slices/lane<N>.txt
 
 after finishing or releasing what the chat holds. Every member tried so far is EQUAL on the first compile.
+
+## Lane checklist addendum (2026-12-20, chat `2r-c104`)
+
+- **Image from the owner's PC.** When the cloud chat is linked to the owner's computer, the image can be staged
+  straight from `C:\Users\Capta\Downloads\d2r95032-filled.pe` (read-only folder access, then stage the file). It
+  is the reference image: its sha256 equals `build/config.json`. Copy it to `~/image/d2r95032.pe` and bootstrap.
+- Bootstrap, self-test and every compile took seconds (`match.py` about 3 s a compile).
+- `contrib/pgodis.py work/<VA>/candidate.obj 0x<VA>` shows ours and the original side by side after the PGO
+  normalisation, marking each differing instruction: the fastest way to see what is left after a DIFF.
+- First batch: 2 of 7 EQUAL (0x140C9F6C0, 0x140B46750); four released close with notes (two on register
+  allocation, one on LTCG register preservation across 0x140A6CFB0, one on branch-tail merging).
