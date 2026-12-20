@@ -7,3 +7,11 @@ At-exit thunk: lea rcx, g_0000000141D3AD70; jmp sub_0000000141548648 (same shape
 
 Ported from the verified twin 0x00000001415BE2E0 by tools/clone_port.py (same code once relocations are masked): DIFF
 DIFF   sub_00000001415DBC40: ours ends after 12 bytes, but the original continues (next byte 48)
+
+## 2r-fupq (claude), 2026-12-20 23:51:45
+
+# 0x1415DBC40 (chat 2r-fupq)
+
+Candidate is the 12-byte at-exit thunk `lea rcx, g_0000000141D3AD70; jmp sub_0000000141548648`. It compiles to the exact original bytes, but comparison stops with `ours ends after 12 bytes, but the original continues (next byte 48)`.
+
+The next 12-byte at-exit thunk starts immediately at 0x1415DBC4C with no padding (`lea rcx, g_0000000141D5D960; jmp sub_00000001415475BC`). `build/functions.json` has no entry at 0x1415DBC4C, so `match.py`'s leaf continuation check treats byte 0x48 at 0x1415DBC4C as part of this function. This is a survey/functions table gap, not a source difference.

@@ -38,5 +38,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "sub_00000001415DBC40: ours ends after 12 bytes, but the original continues (next byte 48)"
+ },
+ {
+  "chat": "2r-fupq",
+  "contributor": "claude",
+  "claimed": "2026-12-20 23:48:58",
+  "released": "2026-12-20 23:51:45",
+  "reason": "12-byte at-exit thunk compiles byte-identical (lea rcx,g_141D3AD70; jmp 141548648), but next thunk starts at 1415DBC4C with no padding and functions.json lacks an entry there; leaf continuation check sees byte 48; needs survey entry 1415DBC4C",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001415DBC40: ours ends after 12 bytes, but the original continues (next byte 48)"
  }
 ]
