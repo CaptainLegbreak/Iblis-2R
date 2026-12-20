@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412BC150",
+ "target": "Message_1412BC150::sub_00000001412BC150",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_1412BC150::Get"
+ ],
+ "functions_verified": [
+  "0x00000001412BC150"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x8 -> +0x10, r14 home +0x10 -> +0x18; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "67e9c398af17950ff5b7abd17e4f4d6fa1f2de4e9537f4006e057378c3f73567",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:44:53",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:47:40",
+   "released": "2026-12-17 00:51:42",
+   "reason": "159B6 solely home offsets8 too low identical119EAF0 family; operationalbytes exact, prior mechanism probes not repeated",
+   "compiles": 1,
+   "distance": 6,
+   "last_problem": "Message_1412BC150::sub_00000001412BC150: 6 byte(s) differ, first at +0x4: ours 18 57 48 83 ec 20 8b 51 / original 20 57 48 83 ec 20 8b 51",
+   "best": true
+  }
+ ]
+}
