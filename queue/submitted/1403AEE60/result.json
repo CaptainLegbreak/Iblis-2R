@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403AEE60",
+ "target": "SKILLS_RemoveStateAndRefreshPassives",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Dead"
+ ],
+ "functions_verified": [
+  "0x00000001403AEE60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xc4",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "28605a47fe7a4636125455895c590d01afb933ae7b5dd4ea91ff0b253da35d1b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:12:03",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}
