@@ -9,5 +9,15 @@
   "distance": 1036,
   "last_problem": "sub_000000014011B600: ours is 1028 bytes, the original is 988",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:53:24",
+  "released": "2026-12-19 18:54:39",
+  "reason": "New exact317 direction snapshot/uchar boundary fixes entire direction region; normalized988/native988 solely39 motion phase bytes remain. Actual source getterSAR/setterSHL retained; defined unsigned shift and early fixed snapshot inert, three bounded bodies.",
+  "compiles": 7,
+  "distance": 1036,
+  "last_problem": "sub_000000014011B600: ours is 1030 bytes, the original is 988"
  }
 ]
