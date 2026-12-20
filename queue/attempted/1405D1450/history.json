@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:08:35",
+  "released": "2026-12-20 01:21:25",
+  "reason": "inline-capacity-4 array built from a (pointer, count) span of 0xC0-byte elements; layout and all copies match (two Vec2 float pairs give the movsd, a float4 gives the movups, alignas(8) on the 0x08 int); 583 vs 580: the allocator vtable call loads the vtable into r9 instead of rax (allocator call family gap), and the copy loop's base register sits at +0x0C instead of +0xA0",
+  "compiles": 14,
+  "distance": 1003,
+  "last_problem": "SmallArray_1405D1450::SmallArray_1405D1450: ours is 583 bytes, the original is 580",
+  "best": true
+ }
+]
