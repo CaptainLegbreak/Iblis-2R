@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:48:40",
+  "released": "2026-12-20 01:56:04",
+  "reason": "260/258 B; flat early-return form matches the prologue/shrink-wrap; left: early return-true block placed first (original last, likely PGO) and copy-loop/Free registers. Same family as 0x1409B69A0. NOTES.md",
+  "compiles": 12,
+  "distance": 1002,
+  "last_problem": "sub_00000001409B6AA0: ours is 260 bytes, the original is 258",
+  "best": true
+ }
+]
