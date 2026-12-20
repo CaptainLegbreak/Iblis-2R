@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401241D0",
+ "target": "sub_00000001401241D0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001401241D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "42bb4c851f32e0e2b3d5df5819011fbff7629d1ce438fc406b05b35aad5b8175",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 17:56:18",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 15:02:51",
+   "released": "2026-12-14 15:08:13",
+   "reason": "register knowledge: null-unit path reuses rcx as the zero version byte",
+   "compiles": 7,
+   "distance": 1002,
+   "last_problem": "sub_00000001401241D0: ours is 140 bytes, the original is 135",
+   "best": true
+  }
+ ]
+}
