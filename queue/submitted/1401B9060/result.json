@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401B9060",
+ "target": "SKILLS_UseBowOrCallTarget",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, Owner, TotalMagic, WeaponMissile, Nothing"
+ ],
+ "functions_verified": [
+  "0x00000001401B9060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9e6e54c72cac37b7703f6e0af995812042819b2b7fe1f4f58b12a066d94a0cd6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 17:27:27",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
