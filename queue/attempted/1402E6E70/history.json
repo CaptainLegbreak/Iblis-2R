@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 23:22:40",
+  "released": "2026-12-19 23:27:27",
+  "reason": "Completeprimary4slots InitCoordList844B/77bytes afteractualGridnaturalpadding+definedheaderconstructor; onlyContext/info/heightstackrotation+setupordering native48/40/38 vsours38/78/70. Fourboundedbodies, ordinaryFloodinert. Fullsource/newchildrolepacketpreserved, nofalseparity.",
+  "compiles": 4,
+  "distance": 77,
+  "last_problem": "sub_00000001402E6E70: 77 byte(s) differ, first at +0x63: ours 78 48 8b 59 20 48 8b 49 / original 40 48 8b 59 20 48 8b 49",
+  "best": true
+ }
+]
