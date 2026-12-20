@@ -967,6 +967,7 @@ struct Buffer141338500;
 struct BufferArray_00000001415B0F60;
 struct BufferArray_1400B0B60;
 struct BufferDeque_0000000140518220;
+struct BufferDesc_1408FE1D0;
 struct BufferWriter_140BC1810;
 struct Buffer_00000001402A44B0;
 struct Buffer_00000001404CD880;
@@ -1915,6 +1916,7 @@ struct Context_1408ADA20;
 struct Context_1408ADAC0;
 struct Context_1408AE660;
 struct Context_1408C0370;
+struct Context_1408FE1D0;
 struct Context_140902A70;
 struct Context_14099B430;
 struct Context_1409A23D0;
@@ -1948,6 +1950,7 @@ struct Context_140B374D0;
 struct Context_140BABB90;
 struct Context_140BD5EC0;
 struct Context_140BF47A0;
+struct Context_140C9D480;
 struct Context_140D07B20;
 struct Context_140D81A40;
 struct Context_140E03E70;
@@ -2689,6 +2692,7 @@ struct Device_0000000140A2C2B0;
 struct Device_0000000140A2F790;
 struct Device_0000000140A32A80;
 struct Device_140887A70;
+struct Device_1408FE1D0;
 struct Device_140A168B0;
 struct Device_140A1B0F0;
 struct Device_140A1B3F0;
@@ -2719,6 +2723,7 @@ struct Device_140B49830;
 struct Device_140B4C4F0;
 struct Device_140D99620;
 struct Device_140E385D0;
+struct Direction_140C9D480;
 struct DirectoryEntry_140BBA660;
 struct DirtyMask_140A377A0;
 struct Dispatcher_1408017A0;
@@ -2726,6 +2731,7 @@ struct Dispatcher_140D269C0;
 struct Dispatcher_1411437F0;
 struct Dispatcher_1413562E0;
 struct Document_1404CCFA0;
+struct Document_1404CD030;
 struct Document_1404CD0E0;
 struct Downloader_140B442D0;
 struct DualPanel;
@@ -3563,6 +3569,7 @@ struct Fpos_14139C130;
 struct FrameBuffer;
 struct FrameHeader_1412CB640;
 struct Frame_1408C0370;
+struct Frame_140C9D480;
 struct FreeList_140784D90;
 struct FreeList_140EDF150;
 struct FreeList_140F47190;
@@ -3820,6 +3827,7 @@ struct Header_14016FB60;
 struct Header_1404CCDF0;
 struct Header_1404CCE80;
 struct Header_1409EB1C0;
+struct Header_140C9D480;
 struct HeapDesc_140A2ADB0;
 struct Heap_14064B570;
 struct Heap_140A2ADB0;
@@ -6329,6 +6337,7 @@ struct Object_1408B7210;
 struct Object_1408B7750;
 struct Object_1408C5930;
 struct Object_1408C59C0;
+struct Object_1408FE1D0;
 struct Object_1409071A0;
 struct Object_14090CA40;
 struct Object_14091E790;
@@ -11118,6 +11127,7 @@ struct Vector_1415DBA60;
 struct Vector_1415DBAC0;
 struct Vector_1415DBB20;
 struct Vector_EDB520;
+struct ViewDesc_1408FE1D0;
 struct ViewIter_140534A50;
 struct ViewList_1404E7510;
 struct View_0000000140DE7E50;
@@ -19528,6 +19538,16 @@ struct BufferDeque_0000000140518220
     unsigned long long nSize;                        // +0x18  0x0000000140518220
 };
 
+struct BufferDesc_1408FE1D0
+{
+    unsigned char nKind;                             // +0x00  0x00000001408FE1D0
+    char _unk0x01[0x3];
+    unsigned int nFlags;                             // +0x04  0x00000001408FE1D0
+    unsigned int n08;                                // +0x08  0x00000001408FE1D0
+    unsigned int nSize;                              // +0x0C  0x00000001408FE1D0
+    unsigned int n10;                                // +0x10  0x00000001408FE1D0
+};
+
 struct BufferWriter_140BC1810
 {
     void** pVtbl;                                    // +0x00  0x0000000140064500
@@ -26353,6 +26373,12 @@ struct Context_1408C0370
     unsigned int nFrame;                             // +0x8C  0x00000001408C0370
 };
 
+struct Context_1408FE1D0
+{
+    char _unk0x00[0x10];
+    Device_1408FE1D0* pDevice;                       // +0x10  0x00000001408FE1D0
+};
+
 struct Context_140902A70
 {
     void* pObject;                                   // +0x00  0x0000000140902A70
@@ -26572,6 +26598,17 @@ struct Context_140BF47A0
     Routine_140BF47A0 pfnFirst;                      // +0x4870  0x0000000140BF47A0
     Routine_140BF47A0 pfnSecond;                     // +0x4878  0x0000000140BF47A0
     Routine_140BF47A0 pfnThird;                      // +0x4880  0x0000000140BF47A0
+};
+
+struct Context_140C9D480
+{
+    unsigned int nFrame;                             // +0x00  0x0000000140C9D480
+    char _unk0x04[0x4];
+    unsigned char nFlags;                            // +0x08  0x0000000140C9D480
+    char _unk0x09[0x3];
+    int nMode;                                       // +0x0C  0x0000000140C9D480
+    char _unk0x10[0x48];
+    unsigned int nDirection;                         // +0x58  0x0000000140C9D480
 };
 
 struct Context_140D07B20
@@ -32505,6 +32542,11 @@ struct Device_140E385D0
     Inner_140E385D0* pInner;                         // +0x1C0  0x0000000140E385D0
 };
 
+struct Direction_140C9D480
+{
+    int aDirections[64];                             // +0x00  0x0000000140C9D480
+};
+
 struct DirectoryEntry_140BBA660
 {
     unsigned long long nSize;                        // +0x00  0x0000000140BBA660
@@ -32573,6 +32615,12 @@ struct Document_1404CCFA0
 {
     char _unk0x00[0x20];
     Stack_1404CD0E0 tStack;                          // +0x20  0x00000001404CCFA0
+};
+
+struct Document_1404CD030
+{
+    char _unk0x00[0x20];
+    Stack_1404CD0E0 tStack;                          // +0x20  0x00000001404CD030
 };
 
 struct Document_1404CD0E0
@@ -36814,6 +36862,17 @@ struct Frame_1408C0370
     int bPending;                                    // +0x58  0x00000001408C0370
 };
 
+struct Frame_140C9D480
+{
+    int nFlip;                                       // +0x00  0x0000000140C9D480
+    unsigned int nWidth;                             // +0x04  0x0000000140C9D480
+    unsigned int nHeight;                            // +0x08  0x0000000140C9D480
+    char _unk0x0C[0x8];
+    int nSize;                                       // +0x14  0x0000000140C9D480
+    char _unk0x18[0x4];
+    int nPaletteSize;                                // +0x1C  0x0000000140C9D480
+};
+
 struct FreeList_140784D90
 {
     FreeNode_140784D90* pHead;                       // +0x00  0x0000000140784D90
@@ -38237,6 +38296,15 @@ struct Header_1404CCE80
 struct Header_1409EB1C0
 {
     unsigned char aBytes[10];                        // +0x00  0x00000001409EB1C0
+};
+
+struct Header_140C9D480
+{
+    char _unk0x00[0x3];
+    unsigned char nDirections;                       // +0x03  0x0000000140C9D480
+    unsigned char nFrames;                           // +0x04  0x0000000140C9D480
+    char _unk0x05[0x3];
+    int aOffsets[1];                                 // +0x08  0x0000000140C9D480
 };
 
 struct HeapDesc_140A2ADB0
@@ -55636,6 +55704,12 @@ struct Object_1408C59C0
     int n160;                                        // +0x160  0x00000001408C59C0
     int n164;                                        // +0x164  0x00000001408C59C0
     int n168;                                        // +0x168  0x00000001408C59C0
+};
+
+struct Object_1408FE1D0
+{
+    char _unk0x00[0x8];
+    unsigned char nType;                             // +0x08  0x00000001408FE1D0
 };
 
 struct Object_1409071A0
@@ -85816,6 +85890,13 @@ struct Vector_EDB520
     float x;                                         // +0x00  0x0000000140EDB520
     float y;                                         // +0x04  0x0000000140EDB520
     float z;                                         // +0x08  0x0000000140EDB520
+};
+
+struct ViewDesc_1408FE1D0
+{
+    unsigned char nType;                             // +0x00  0x00000001408FE1D0
+    char _unk0x01[0x3];
+    unsigned int nCount;                             // +0x04  0x00000001408FE1D0
 };
 
 struct ViewIter_140534A50
