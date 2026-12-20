@@ -163,6 +163,7 @@ struct Allocator140B6AF00;
 struct AllocatorFuncs_14088C930;
 struct AllocatorObject_1400EDA80;
 struct AllocatorObject_14061CD50;
+struct AllocatorObject_1408FCBC0;
 struct AllocatorObject_1409994F0;
 struct AllocatorTable;
 struct AllocatorTable_88ABB0;
@@ -183,6 +184,7 @@ struct AllocatorVtbl_14061CD50;
 struct AllocatorVtbl_1406C8B70;
 struct AllocatorVtbl_1408B6F00;
 struct AllocatorVtbl_1408D7470;
+struct AllocatorVtbl_1408FCBC0;
 struct AllocatorVtbl_1409994F0;
 struct AllocatorVtbl_140D641B0;
 struct Allocator_00000001409EEB90;
@@ -2925,6 +2927,7 @@ struct Element_1408D18C0;
 struct Element_1408D6E70;
 struct Element_1408E7690;
 struct Element_1408F5B10;
+struct Element_1408FCBC0;
 struct Element_1408FD400;
 struct Element_1408FF660;
 struct Element_140908490;
@@ -3482,6 +3485,7 @@ struct Event_141372B90;
 struct Event_1413B3AB0;
 struct ExceptionRecord_140BD36B0;
 struct ExecContext_140A0D990;
+struct ExecContext_140A0DEB0;
 struct ExtensionSet_1412A5CC0;
 struct Extra_140A20740;
 struct Extra_140A35960;
@@ -3500,6 +3504,7 @@ struct FT_Outline_00000001409F3BB0;
 struct FT_SizeRec;
 struct FT_Size_Metrics;
 struct FT_StreamRec;
+struct FT_UnitVector_140A0DEB0;
 struct FT_Vector_00000001409F3750;
 struct FT_Vector_00000001409F3BB0;
 struct FT_Vector_1409D5880;
@@ -3668,6 +3673,7 @@ struct Group_140B2E1E0;
 struct Group_140D99620;
 struct GrowArray_1400EDA80;
 struct GrowArray_14061CD50;
+struct GrowArray_1408FCBC0;
 struct Grow_000000014008DE20;
 struct Grow_000000014024D530;
 struct Grow_000000014024F800;
@@ -4402,7 +4408,9 @@ struct Key_140B0E630;
 struct Key_140B3CCE0;
 struct Key_140B3F330;
 struct Key_140B93870;
+struct Key_140D495B0;
 struct Key_140D496A0;
+struct Key_140D49790;
 struct Key_140F044E0;
 struct Key_141103B90;
 struct Key_1413729A0;
@@ -5858,7 +5866,9 @@ struct Node_140D1F1C0;
 struct Node_140D25100;
 struct Node_140D269C0;
 struct Node_140D37D60;
+struct Node_140D495B0;
 struct Node_140D496A0;
+struct Node_140D49790;
 struct Node_140DB1870;
 struct Node_140DE4C10;
 struct Node_140E13B60;
@@ -13215,6 +13225,7 @@ typedef struct _iobuf FILE;
 typedef unsigned char FT_Bool;
 typedef unsigned char FT_Byte;
 typedef FT_CharMapRec_* FT_CharMap;
+typedef short FT_F2Dot14;
 typedef long FT_Fixed;
 typedef int FT_Int;
 typedef long FT_Long;
@@ -13653,6 +13664,11 @@ struct AllocatorObject_1400EDA80
 struct AllocatorObject_14061CD50
 {
     AllocatorVtbl_14061CD50* pVtbl;                  // +0x00  0x000000014061CD50
+};
+
+struct AllocatorObject_1408FCBC0
+{
+    AllocatorVtbl_1408FCBC0* pVtbl;                  // +0x00  0x00000001408FCBC0
 };
 
 struct AllocatorObject_1409994F0
@@ -33305,6 +33321,13 @@ struct Element_1408F5B10
     Buffer_1408F5B10 tBuffer;                        // +0x10  0x00000001408F5B10
 };
 
+struct Element_1408FCBC0
+{
+    int nFirst;                                      // +0x00  0x00000001408FCBC0
+    int nSecond;                                     // +0x04  0x00000001408FCBC0
+    void* pValue;                                    // +0x08  0x00000001408FCBC0
+};
+
 struct Handle_1408FD400
 {
     void* pHandle;                                   // +0x00  0x00000001408FD400
@@ -36283,6 +36306,24 @@ struct ExecContext_140A0D990
     long nThreshold;                                 // +0x2C8  0x0000000140A0D990
 };
 
+struct ExecContext_140A0DEB0
+{
+    char _unk0x00[0x18];
+    int error;                                       // +0x18  0x0000000140A0DEB0
+    char _unk0x1C[0x68];
+    FT_UShort zp1_n_points;                          // +0x84  0x0000000140A0DEB0
+    char _unk0x86[0xA];
+    FT_Vector_1409D5880* zp1_cur;                    // +0x90  0x0000000140A0DEB0
+    char _unk0x98[0x2C];
+    FT_UShort zp2_n_points;                          // +0xC4  0x0000000140A0DEB0
+    char _unk0xC6[0xA];
+    FT_Vector_1409D5880* zp2_cur;                    // +0xD0  0x0000000140A0DEB0
+    char _unk0xD8[0x140];
+    FT_Byte opcode;                                  // +0x218  0x0000000140A0DEB0
+    char _unk0x219[0xFC];
+    FT_Bool pedantic_hinting;                        // +0x315  0x0000000140A0DEB0
+};
+
 struct ExtensionSet_1412A5CC0
 {
     char _unk0x00[0x28];                           // size only, from 0x00000001412A5CC0
@@ -36425,6 +36466,12 @@ struct FT_StreamRec
     char _unk0x28[0x10];
     unsigned char* cursor;                           // +0x38  0x00000001409ED600
     unsigned char* limit;                            // +0x40  0x00000001409ED600
+};
+
+struct FT_UnitVector_140A0DEB0
+{
+    FT_F2Dot14 x;                                    // +0x00  0x0000000140A0DEB0
+    FT_F2Dot14 y;                                    // +0x02  0x0000000140A0DEB0
 };
 
 struct FT_Vector_00000001409F3750
@@ -37502,6 +37549,12 @@ struct GrowArray_14061CD50
 {
     Element_14061CD50* pData;                        // +0x00  0x000000014061CD50
     unsigned long long nCount;                       // +0x08  0x000000014061CD50
+};
+
+struct GrowArray_1408FCBC0
+{
+    Element_1408FCBC0* pData;                        // +0x00  0x00000001408FCBC0
+    unsigned long long nCount;                       // +0x08  0x00000001408FCBC0
 };
 
 struct Grow_000000014008DE20
@@ -41262,10 +41315,22 @@ struct Key_140B93870
     int nLow;                                        // +0x08  0x0000000140B93870
 };
 
+struct Key_140D495B0
+{
+    const char* pText;                               // +0x00  0x0000000140D495B0
+    unsigned long long nLength;                      // +0x08  0x0000000140D495B0
+};
+
 struct Key_140D496A0
 {
     const char* pText;                               // +0x00  0x0000000140D496A0
     unsigned long long nLength;                      // +0x08  0x0000000140D496A0
+};
+
+struct Key_140D49790
+{
+    const char* pText;                               // +0x00  0x0000000140D49790
+    unsigned long long nLength;                      // +0x08  0x0000000140D49790
 };
 
 struct Key_140F044E0
@@ -51810,6 +51875,17 @@ struct Node_140D25100
     float fKey;                                      // +0x18  0x0000000140D25100
 };
 
+struct Node_140D495B0
+{
+    char _unk0x00[0x8];
+    Node_140D495B0* pRight;                          // +0x08  0x0000000140D495B0
+    Node_140D495B0* pLeft;                           // +0x10  0x0000000140D495B0
+    char _unk0x18[0x8];
+    Key_140D495B0 tKey;                              // +0x20  0x0000000140D495B0
+    char _unk0x30[0x8];
+    unsigned char nKind;                             // +0x38  0x0000000140D495B0
+};
+
 struct Node_140D496A0
 {
     char _unk0x00[0x8];
@@ -51819,6 +51895,17 @@ struct Node_140D496A0
     Key_140D496A0 tKey;                              // +0x20  0x0000000140D496A0
     char _unk0x30[0x8];
     unsigned char nKind;                             // +0x38  0x0000000140D496A0
+};
+
+struct Node_140D49790
+{
+    char _unk0x00[0x8];
+    Node_140D49790* pRight;                          // +0x08  0x0000000140D49790
+    Node_140D49790* pLeft;                           // +0x10  0x0000000140D49790
+    char _unk0x18[0x8];
+    Key_140D49790 tKey;                              // +0x20  0x0000000140D49790
+    char _unk0x30[0x8];
+    unsigned char nKind;                             // +0x38  0x0000000140D49790
 };
 
 struct Node_140DB1870
