@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:57:12",
+  "released": "2026-12-20 01:08:25",
+  "reason": "panel layout, flow and calls match; stack slot sharing and the view position split differ; see NOTES",
+  "compiles": 10,
+  "distance": 1005,
+  "last_problem": "sub_000000014066DE50: ours is 488 bytes, the original is 500",
+  "best": true
+ }
+]
