@@ -28,5 +28,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "sub_00000001415DBC40: ours ends after 12 bytes, but the original continues (next byte 48)"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 11:11:59",
+  "released": "2026-12-20 11:25:34",
+  "reason": "compiler-made atexit destructor (??__F) of the global at 0x141D3AD70: tail call to its destructor 0x141548648 (runtime range). Needs the global defined with that destructor; not a hand-written function",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001415DBC40: ours ends after 12 bytes, but the original continues (next byte 48)"
  }
 ]
