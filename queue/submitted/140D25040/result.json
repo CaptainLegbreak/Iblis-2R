@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D25040",
+ "target": "List_140D25040::Merge",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Splice_140D25040"
+ ],
+ "functions_verified": [
+  "0x0000000140D25040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1385da8b1a18bacbafb7b40788928d0c0fbccf593ad96b7df4ef480520a3c033",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:55:30",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
