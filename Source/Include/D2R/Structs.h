@@ -65266,10 +65266,44 @@ struct Owner_140B8B6F0
 
 struct Owner_140B8BDA0
 {
-    char _unk0x00[0x1348];
+    char _unk0x00[0xB70];
+    long long llB70;                                 // +0xB70  0x0000000140B8C7D0
+    char _unk0xB78[0x10];
+    long long llB88;                                 // +0xB88  0x0000000140B8C7D0
+    long long llB90;                                 // +0xB90  0x0000000140B8C7D0
+    long long llB98;                                 // +0xB98  0x0000000140B8C7D0
+    long long llBA0;                                 // +0xBA0  0x0000000140B8C7D0
+    long long llBA8;                                 // +0xBA8  0x0000000140B8C7D0
+    long long llBB0;                                 // +0xBB0  0x0000000140B8C7D0
+    char _unk0xBB8[0x105];
+    unsigned char bCBD;                              // +0xCBD  0x0000000140B8C7D0
+    char _unk0xCBE[0x5C2];
+    long long ll1280;                                // +0x1280  0x0000000140B8C7D0
+    int n1288;                                       // +0x1288  0x0000000140B8C7D0
+    char _unk0x128C[0x4];
+    long long ll1290;                                // +0x1290  0x0000000140B8C7D0
+    long long ll1298;                                // +0x1298  0x0000000140B8C7D0
+    long long ll12A0;                                // +0x12A0  0x0000000140B8C7D0
+    long long ll12A8;                                // +0x12A8  0x0000000140B8C7D0
+    int n12B0;                                       // +0x12B0  0x0000000140B8C7D0
+    char _unk0x12B4[0x4];
+    char* psz12B8;                                   // +0x12B8  0x0000000140B8C7D0
+    char* psz12C0;                                   // +0x12C0  0x0000000140B8C7D0
+    long long ll12C8;                                // +0x12C8  0x0000000140B8C7D0
+    unsigned char b12D0;                             // +0x12D0  0x0000000140B8C7D0
+    char _unk0x12D1[0x2F];
+    int n1300;                                       // +0x1300  0x0000000140B8C7D0
+    unsigned char b1304;                             // +0x1304  0x0000000140B8C7D0
+    char _unk0x1305[0x2F];
+    int n1334;                                       // +0x1334  0x0000000140B8C7D0
+    long long ll1338;                                // +0x1338  0x0000000140B8C7D0
+    int n1340;                                       // +0x1340  0x0000000140B8C7D0
+    char _unk0x1344[0x4];
     int nBuckets;                                    // +0x1348  0x0000000140B8BDA0
     char _unk0x134C[0x4];
     Node_140B8BDA0** ppBuckets;                      // +0x1350  0x0000000140B8BDA0
+    char _unk0x1358[0x4];
+    unsigned char b135C;                             // +0x135C  0x0000000140B8C7D0
 };
 
 struct Owner_140B8F120
