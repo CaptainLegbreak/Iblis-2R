@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407FF400",
+ "target": "Queue_1407FF400::sub_00000001407FF400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ref_1407FF400::Ref_1407FF400, Ref_1407FF400::~Ref_1407FF400, Lock_1407FF400::Lock_1407FF400, Lock_1407FF400::~Lock_1407FF400"
+ ],
+ "functions_verified": [
+  "0x00000001407FF400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rbp home +0x10 -> +0x18, rsi home +0x18 -> +0x20; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "e4a4789297af80c6b9ace8f78cfd071b9152f4350eb2408d1092593d5370f654",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:36:48",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 17:55:31",
+   "released": "2026-12-16 18:02:45",
+   "reason": "154B/6diff solely savehomes shifted8B. Ref andLock RAII reproduces all registers/body; headvolatile load needed. Source/address/member/c++17 probes no slot fix.",
+   "compiles": 5,
+   "distance": 6,
+   "last_problem": "Queue_1407FF400::sub_00000001407FF400: 6 byte(s) differ, first at +0x4: ours 08 48 89 6c 24 10 48 89 / original 10 48 89 6c 24 18 48 89",
+   "best": true
+  }
+ ]
+}
