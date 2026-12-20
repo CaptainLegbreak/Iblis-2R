@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140392FF0",
+ "target": "AddLife",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTables, Dead, Delayed, Life"
+ ],
+ "functions_verified": [
+  "0x0000000140392FF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x16a",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c4269e4c9aaf194b162811836279212862c04ff5942e5a7f68e69dd50d114c6d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 20:53:06",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": []
+}
