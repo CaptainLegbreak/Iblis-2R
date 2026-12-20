@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D5880",
+ "target": "sub_00000001409D5880",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_MSB"
+ ],
+ "functions_verified": [
+  "0x00000001409D5880"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "272f4dc1f8f8331e95dcf181a67f782e97984b42d7bd1cf15593856f9fc407bf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:17:27",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 2,
+ "history": []
+}
