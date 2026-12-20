@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D1F1C0",
+ "target": "Tree_140D1F1C0::CopyNodes",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D1F1C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e346a81fdede973f43254b724d6f264f81e220c958ddde2f750bd7c98944b116",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:19:30",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
