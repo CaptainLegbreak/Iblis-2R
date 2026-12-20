@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411BB4E0",
+ "target": "sub_00000001411BB4E0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001411BB4E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "3f7fab1a30b8cdb9ef18dca9c5e1caeee1c79a62de9b951ffefd33ded4d5818f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:39:59",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 11:16:17",
+   "released": "2026-12-13 11:19:52",
+   "reason": "protobuf IsInitialized (child or default child, then repeated items last first): matches except rbx is saved at [rsp+8] (rcx home) where the original uses [rsp+0x10]; an unused 2nd parameter does not move it. Same rcx-home avoidance as 14119DE30/1411BBD40",
+   "compiles": 3,
+   "distance": 3,
+   "last_problem": "sub_00000001411BB4E0: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 f6 41 / original 10 57 48 83 ec 20 f6 41",
+   "best": true
+  }
+ ]
+}
