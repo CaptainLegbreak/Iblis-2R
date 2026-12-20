@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014075A570",
+ "target": "Message_14075A570::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_14075A570::At"
+ ],
+ "functions_verified": [
+  "0x000000014075A570",
+  "0x0000000140A6BCC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x8 -> +0x10, r14 home +0x10 -> +0x18; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "67019bf3de353aa63ce1ad32e4b9bfa480ed4eb03350541afdc66282c046c972",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:45:19",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:02:32",
+   "released": "2026-12-17 03:05:26",
+   "reason": "162/162B six spill-home bytes only; actual Varint64 helper independently155B EQUAL. Shifted-byte flag and child At accessor recovered all operational instructions. Free/member/constmember homes inert; source and NOTES retained.",
+   "compiles": 5,
+   "distance": 6,
+   "last_problem": "Message_14075A570::ByteSize: 6 byte(s) differ, first at +0x4: ours 18 57 48 83 ec 20 8b 51 / original 20 57 48 83 ec 20 8b 51",
+   "best": true
+  }
+ ]
+}
