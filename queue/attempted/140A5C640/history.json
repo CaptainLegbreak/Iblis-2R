@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:48:40",
+  "released": "2026-12-20 02:00:29",
+  "reason": "same length; only this/end-pointer registers swapped (original this in rsi, end in rdi). Shape settled (void move-from with inline Assign). NOTES.md",
+  "compiles": 10,
+  "distance": 58,
+  "last_problem": "Vector_140A5C640::MoveFrom: 58 byte(s) differ, first at +0x2: ours 7c 24 20 41 56 48 83 ec / original 74 24 20 41 56 48 83 ec",
+  "best": true
+ }
+]
