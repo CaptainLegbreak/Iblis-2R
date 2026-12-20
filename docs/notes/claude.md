@@ -79,3 +79,9 @@ CodedInputStream helpers (ReadTagFallback 0x140A6B230, SkipField 0x140A6C870, Re
 need coded_stream.h + wire_format_lite_inl.h from protobuf v2.6.1 in Source/Include. Blizzard built protobuf with
 its own string type (strings are read as {data, size} at +0/+8, not std::string), so the headers need that type
 substituted before generated parse/serialize code can match. Example: 0x1411AC9B0.
+
+- 2026-12-20 (chat 2r-cz7q, first cloud lane run): 0x14014AC20 has Arxan junk after its call to 0x140146840
+  (`mov dh,dh`, opaque `jg`, push/pop junk at +0xA9..+0xEB); released untried, should be state `protected`.
+  The pointer/POD-array Reserve family on allocator g_141F25B80 (0x1409B69A0, 0x1409B6AA0) is one step from matching:
+  the flat early-return form reproduces the shrink-wrapped prologue, but the original places the early
+  `return true` block last (likely profile order) — notes in both attempts.
