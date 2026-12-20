@@ -59,7 +59,7 @@ STATES.forEach(s=>{const b=DATA.filter(d=>d[2]===s[0]).reduce((a,d)=>a+d[1],0);i
   const e=document.createElement("div");e.style.width=(b/totalBytes*100)+"%";e.style.background=s[3];e.title=s[1]+": "+fmt(b)+" bytes";bar.appendChild(e)});
 const rec=DATA.filter(d=>d[2]==="reconstructed").reduce((a,d)=>a+d[1],0);
 const named=DATA.filter(d=>d[4]!=="placeholder").length,filed=DATA.filter(d=>d[6]).length;
-document.getElementById("sub").textContent=fmt(DATA.length)+" functions Â· "+fmt(totalBytes)+" bytes of code Â· reconstructed "+(rec/totalBytes*100).toFixed(2)+"% Â· named "+fmt(named)+" Â· source file known "+fmt(filed);
+document.getElementById("sub").textContent=fmt(DATA.length)+" functions · "+fmt(totalBytes)+" bytes of code · reconstructed "+(rec/totalBytes*100).toFixed(2)+"% · named "+fmt(named)+" · source file known "+fmt(filed);
 
 /* modules */
 const mEl=document.getElementById("m");[...new Set(DATA.map(d=>d[5]).filter(Boolean))].sort().forEach(m=>{const o=document.createElement("option");o.value=o.textContent=m;mEl.appendChild(o)});
@@ -78,11 +78,11 @@ function filt(){const q=document.getElementById("q").value.trim().toLowerCase(),
 function at(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*cv.width/r.width,y=(e.clientY-r.top)*cv.height/r.height;
   const c=Math.floor(x/P),i=Math.floor(y/P)*cols+c;return c<cols&&i>=0&&i<DATA.length?i:-1}
 function show(d){const link=d[6]&&d[2]!=="middleware";
-  info.innerHTML="<b>"+d[0]+"</b> "+d[3]+" Â· "+fmt(d[1])+" bytes Â· <b style=\"color:"+COLOUR[d[2]]+"\">"+LABEL[d[2]]+"</b>"+(d[5]?" Â· "+d[5]:"")+
-    (d[6]?" Â· "+(link?"<a href=\""+REPO+d[6]+"\" target=\"_blank\">"+d[6]+"</a>":d[6]):"")+
+  info.innerHTML="<b>"+d[0]+"</b> "+d[3]+" · "+fmt(d[1])+" bytes · <b style=\"color:"+COLOUR[d[2]]+"\">"+LABEL[d[2]]+"</b>"+(d[5]?" · "+d[5]:"")+
+    (d[6]?" · "+(link?"<a href=\""+REPO+d[6]+"\" target=\"_blank\">"+d[6]+"</a>":d[6]):"")+
     (d[7]?"<br><i>hint: "+d[7].replace(/</g,"&lt;")+"</i>":"")}
 cv.addEventListener("mousemove",e=>{const i=at(e);if(i<0){tip.style.display="none";return}const d=DATA[i];
-  tip.textContent=d[0]+"  "+d[3]+"\n"+LABEL[d[2]]+(d[5]?" Â· "+d[5]:"");tip.style.display="block";
+  tip.textContent=d[0]+"  "+d[3]+"\n"+LABEL[d[2]]+(d[5]?" · "+d[5]:"");tip.style.display="block";
   tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=Math.min(e.clientY+12,innerHeight-tip.offsetHeight-8)+"px";show(d)});
 cv.addEventListener("mouseleave",()=>tip.style.display="none");
 cv.addEventListener("click",e=>{const i=at(e);if(i<0)return;const d=DATA[i];show(d);
