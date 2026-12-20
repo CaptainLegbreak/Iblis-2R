@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:12:32",
+  "released": "2026-12-20 12:16:40",
+  "reason": "__GSHandlerCheck_EH4 handler: C++ exception handling, the project flags do not enable /EH (non-target per AGENTS.md)",
+  "compiles": 1,
+  "distance": 1267,
+  "last_problem": "sub_0000000141551FE4: ours is 3 bytes, the original is 270",
+  "best": true
+ }
+]
