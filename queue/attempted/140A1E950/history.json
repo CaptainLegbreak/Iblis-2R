@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lqct",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-20 01:18:47",
+  "released": "2026-12-20 01:24:33",
+  "reason": "extent temp and branch shape differ",
+  "compiles": 10,
+  "distance": 1003,
+  "last_problem": "sub_0000000140A1E950: ours is 222 bytes, the original is 216",
+  "best": true
+ }
+]
