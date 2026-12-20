@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 02:13:25",
+  "released": "2026-12-20 02:23:00",
+  "reason": "only the empty starter compiled; protobuf 2.6 MergePartialFromCodedStream (middleware CodedInputStream readers 0x140A6AE90/0x140A6AFF0/0x140A6B230). Template: submitted reader 0x14122D910 (DO_ macro, ReadVarint64 inline, mutable sub-message via Owner_<VA>::GetObject)",
+  "compiles": 1,
+  "distance": 1542,
+  "last_problem": "sub_000000014118F770: ours is 3 bytes, the original is 545",
+  "best": true
+ }
+]
