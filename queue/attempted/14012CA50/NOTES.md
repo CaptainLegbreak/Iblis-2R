@@ -1,0 +1,4 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-19 19:30:47
+
+FullprimaryMissile5867 BaalStorm+validatedDo64, source5x12 Phase at171C778/globalfallback+30,1actualUnitnonnullassert, matchedRoom/Neighbour3, fullSubmit9, opaqueBaalBolt3 source1728 knownroles. FIRSTlaunch983 was TYPO case450/case425 etc parsedlabels (no cases), immediatelycorrected; NEVERreuse. Firstvalid1700normalized/native1690 had classicTargetY fullwordcondition; currentCMPbyte requiresexplicitlocalunsignedcharflag (no globalTargetAPIchange), correctcompletebody1694. ThirdvalidcompoundSkill/Level1747 worse, restorednested1694. Thus4scratchlaunches/3validbodies. Remaining first descriptor/RNGstore phases +fourSubmit getter/coordinateGPRschedule (R8/R9/R10 roles), notisolated4B. Everycase450/425/375/325 truecase andcurrentcontext/stamp retained. No EQUAL/helperparity/fakealias/padding/flags/qualifiers. Actualfullmodernsourcefidelity is1694, notinitial1700classicflag.
