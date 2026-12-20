@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014122D910",
+ "target": "sub_000000014122D910",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Advance, ReadTagWithCutoff, I_N::?$Pair_14071CA30::?$Pair_14071CA30, MakePair_14071CA30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType"
+ ],
+ "functions_verified": [
+  "0x000000014122D910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "727a146bf5c6a40e5de9ac7d62b266714851991c7e1afab80be1abc9fc771573",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:48:29",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 3,
+ "history": []
+}
