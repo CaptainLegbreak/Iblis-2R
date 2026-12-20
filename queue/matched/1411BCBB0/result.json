@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411BCBB0",
+ "target": "Object_1411BCBB0::sub_00000001411BCBB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, Object_1411BCBB0::mutable_unknown_fields, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x00000001411BCBB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "adf9312cbb83f8e280d07a563484f6af3cb06cfa81a02719c01a7a7c869290e1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 10:58:08",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:22:17"
+}

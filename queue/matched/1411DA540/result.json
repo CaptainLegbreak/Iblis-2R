@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411DA540",
+ "target": "Object_1411DA440::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, ReadPrimitive, Object_1411DA440::mutable_unknown_fields, Object_1411DA440::add_field5, Object_1411DA440::set_has_field1, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x00000001411DA540"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1bdf8ac7d111c39b3ea4380ffe8ad10010edd4f6822dd010d5bfd97262f39027",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 11:00:41",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:22:16"
+}

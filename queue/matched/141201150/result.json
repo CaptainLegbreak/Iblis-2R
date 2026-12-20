@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141201150",
+ "target": "Object_141201150::sub_0000000141201150",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, ReadPrimitive, Object_141201150::mutable_unknown_fields, Object_141201150::set_has_field3, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x0000000141201150"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9513ddc94b87b17f388b82d142a463638455468f5340b45421844d093d6344ab",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 11:24:07",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-20 03:13:52",
+   "released": "2026-12-20 03:14:00",
+   "reason": "pbgen draft (protoc 2.6.1 MergePartialFromCodedStream) INCONSISTENT: the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md): candidate.cpp:18: 0x0000000140C356E0 is Owner_140C356E0::GetChild in the verified tree; declare it under that name",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:22:16"
+}

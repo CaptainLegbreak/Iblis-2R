@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411C7F00",
+ "target": "Object_1411C7C60::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::data, String_140035890::size, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField, Object_1411C7C60::mutable_unknown_fields, Object_1411C7C60::field1, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x00000001411C7F00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "833a8dd74257d5f73c89008e3564fb52482db70e9b1d763f64e2adaa9568927e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 12:05:40",
+ "contributor": "claude",
+ "chat": "2r-bf20",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-20 10:58:28",
+   "released": "2026-12-20 10:58:56",
+   "reason": "pbgen draft (protoc 2.6.1 MergePartialFromCodedStream) DIFF: Object_1411C7C60::MergePartialFromCodedStream: ours is 271 bytes, the original is 290 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAl",
+   "compiles": 1,
+   "distance": 1019,
+   "last_problem": "Object_1411C7C60::MergePartialFromCodedStream: ours is 271 bytes, the original is 290",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:22:16"
+}

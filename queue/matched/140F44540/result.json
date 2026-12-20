@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F44540",
+ "target": "BlockPool_140F44540::Reserve",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Allocate_140F44540"
+ ],
+ "functions_verified": [
+  "0x0000000140F44540"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "222431c9b416225cd5c5ea66c2d4851570c350c96fba9f8cc41ed88c8e3ca536",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 11:58:04",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:22:17"
+}

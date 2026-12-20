@@ -615,7 +615,7 @@
 "0x000000014165ABB0": {
 "name": "g_dwBitMasks",
 "proto": "int[]",
-"source": "declarations in 12 unit(s)",
+"source": "declarations in 13 unit(s)",
 "text": "extern const int g_dwBitMasks[];"
 },
 "0x000000014165AE20": {
@@ -6609,7 +6609,7 @@
 "0x0000000141788AB8": {
 "name": "g_0000000141788AB8",
 "proto": "char[]",
-"source": "declarations in 1623 unit(s)",
+"source": "declarations in 1631 unit(s)",
 "text": "extern const char g_0000000141788AB8[];"
 },
 "0x0000000141788BB8": {
@@ -11157,7 +11157,7 @@
 "0x00000001417D3290": {
 "name": "g_00000001417D3290",
 "proto": "char[]",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const char g_00000001417D3290[];"
 },
 "0x00000001417D3328": {
@@ -20619,7 +20619,7 @@
 "0x00000001419F0990": {
 "name": "g_00000001419F0990",
 "proto": "QuestMap[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern QuestMap g_00000001419F0990[35];"
 },
 "0x00000001419F0AA8": {
@@ -22383,7 +22383,7 @@
 "0x0000000141D0B100": {
 "name": "g_0000000141D0B100",
 "proto": "char[]",
-"source": "declarations in 51 unit(s)",
+"source": "declarations in 52 unit(s)",
 "text": "extern char g_0000000141D0B100[];"
 },
 "0x0000000141D0B108": {
@@ -22605,7 +22605,7 @@
 "0x0000000141D0CEA0": {
 "name": "g_0000000141D0CEA0",
 "proto": "void**",
-"source": "declarations in 41 unit(s)",
+"source": "declarations in 42 unit(s)",
 "text": "extern void** g_0000000141D0CEA0;"
 },
 "0x0000000141D0CEC8": {
@@ -31197,7 +31197,7 @@
 "0x0000000141DE7268": {
 "name": "g_0000000141DE7268",
 "proto": "void*(*)(unsigned long long,unsigned long long,int)",
-"source": "declarations in 87 unit(s)",
+"source": "declarations in 91 unit(s)",
 "text": "extern AllocHook_1407E3940 g_0000000141DE7268;"
 },
 "0x0000000141DE7270": {
@@ -31329,7 +31329,7 @@
 "0x0000000141DEAF58": {
 "name": "g_0000000141DEAF58",
 "proto": "ProtoString_1413B9650*",
-"source": "declarations in 641 unit(s)",
+"source": "declarations in 649 unit(s)",
 "text": "extern ProtoString_1413B9650* g_0000000141DEAF58;"
 },
 "0x0000000141DEAF70": {
@@ -52722,6 +52722,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern int g_0000000141EC1690;"
 },
+"0x0000000141EC16B0": {
+"name": "g_0000000141EC16B0",
+"proto": "Row_1400981E0[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern Row_1400981E0 g_0000000141EC16B0[];"
+},
 "0x0000000141ECE418": {
 "name": "g_0000000141ECE418",
 "proto": "int",
@@ -54921,13 +54927,13 @@
 "0x0000000141F2E6B8": {
 "name": "g_0000000141F2E6B8",
 "proto": "DefaultAllocator",
-"source": "declarations in 1623 unit(s)",
+"source": "declarations in 1631 unit(s)",
 "text": "extern DefaultAllocator g_0000000141F2E6B8;"
 },
 "0x0000000141F2E780": {
 "name": "g_0000000141F2E780",
 "proto": "IAllocator*",
-"source": "declarations in 1623 unit(s)",
+"source": "declarations in 1631 unit(s)",
 "text": "extern IAllocator* g_0000000141F2E780;"
 },
 "0x0000000141F2E788": {
@@ -86822,6 +86828,12 @@
 "source": "definition in 0x0000000140098180",
 "text": "void sub_0000000140098180(sub_0000000140098180_State* pState);"
 },
+"0x00000001400981E0": {
+"name": "sub_00000001400981E0",
+"proto": "void(int,int,int,int,unsigned int)",
+"source": "definition in 0x00000001400981E0",
+"text": "void sub_00000001400981E0(int nX0, int nY0, int nX1, int nY1, unsigned int nColor);"
+},
 "0x000000014009A570": {
 "name": "sub_000000014009A570",
 "proto": "void(Deque_000000014009A570*)",
@@ -91023,7 +91035,7 @@
 "text": "void** sub_0000000140171E80(void* pThis, void** pOut);"
 },
 "0x0000000140172040": {
-"name": "sub_0000000140172040",
+"name": "mutable_field2",
 "proto": "void*(void*)",
 "source": "declarations in 3 unit(s)",
 "text": "void* sub_0000000140172040(void* pThis);"
@@ -102422,6 +102434,12 @@
 "source": "definition in 0x0000000140385450",
 "text": "void sub_0000000140385450(D2GameStrc* pGame, D2UnitStrc* pUnit);"
 },
+"0x0000000140385F60": {
+"name": "sub_0000000140385F60",
+"proto": "void(Unit*,Game*,unsigned short)",
+"source": "definition in 0x0000000140385F60",
+"text": "void sub_0000000140385F60(Unit* unit,Game* game,unsigned short key);"
+},
 "0x0000000140386030": {
 "name": "sub_0000000140386030",
 "proto": "int(Unit*,Game*,unsigned short)",
@@ -108920,6 +108938,12 @@
 "source": "definition in 0x00000001405332E0",
 "text": "void sub_00000001405332E0(Array*self);"
 },
+"0x0000000140533390": {
+"name": "Vector_140533390::Reserve",
+"proto": "void(unsigned long long)",
+"source": "definition in 0x0000000140533390",
+"text": "void Vector_140533390::Reserve(unsigned long long nRequired);"
+},
 "0x0000000140533650": {
 "name": "sub_0000000140533650",
 "proto": "Element_140533650*(Array_140533650*,unsigned long long const*)",
@@ -108949,6 +108973,12 @@
 "proto": "void(sub_0000000140533A80Strc*)",
 "source": "definition in 0x0000000140533A80",
 "text": "void sub_0000000140533A80(sub_0000000140533A80Strc* p);"
+},
+"0x0000000140533F80": {
+"name": "Vector_140533F80::Reserve",
+"proto": "void(unsigned long long)",
+"source": "definition in 0x0000000140533F80",
+"text": "void Vector_140533F80::Reserve(unsigned long long nRequired);"
 },
 "0x00000001405345A0": {
 "name": "sub_00000001405345A0",
@@ -125018,6 +125048,12 @@
 "source": "definition in 0x00000001406D6910",
 "text": "void sub_00000001406D6910(BlzIntHashTable* pUnused, unsigned long long nRequested);"
 },
+"0x00000001406D6B00": {
+"name": "sub_00000001406D6B00",
+"proto": "Text_1406D6B00*(char const*,int)",
+"source": "definition in 0x00000001406D6B00",
+"text": "Text_1406D6B00* sub_00000001406D6B00(const char* szSource, int nLength);"
+},
 "0x00000001406D6BD0": {
 "name": "sub_00000001406D6BD0",
 "proto": "sub_00000001406D6BD0_Value*(sub_00000001406D6BD0_Value*)",
@@ -127724,6 +127760,12 @@
 "source": "definition in 0x000000014071FC30",
 "text": "void** sub_000000014071FC30(void* p1, void** pOut);"
 },
+"0x000000014071FC60": {
+"name": "sub_000000014071FC60",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*,:: google :: protobuf :: int32*)",
+"source": "definition in 0x000000014071FC60",
+"text": "bool sub_000000014071FC60(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::int32* value);"
+},
 "0x000000014071FD00": {
 "name": "sub_000000014071FD00",
 "proto": "void()",
@@ -127988,6 +128030,12 @@
 "source": "definition in 0x0000000140723430",
 "text": "void Message_140723430::Clear();"
 },
+"0x0000000140723590": {
+"name": "Message_140723590::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000140723590",
+"text": "bool Message_140723590::MergePartialFromCodedStream(CodedInputStream* input);"
+},
 "0x0000000140724130": {
 "name": "Message_0000000140724130::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -128059,6 +128107,12 @@
 "proto": "unsigned char*(int,IMessage*,unsigned char*)",
 "source": "declarations in 9 unit(s)",
 "text": "unsigned char* sub_00000001407252D0(int nField, IMessage* pMessage, unsigned char* pTarget);"
+},
+"0x0000000140725700": {
+"name": "sub_0000000140725700",
+"proto": "Message_140758630*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 9 unit(s)",
+"text": "Message_140758630* sub_0000000140725700(RepeatedPtrField_14015C740* pField);"
 },
 "0x00000001407257E0": {
 "name": "sub_00000001407257E0",
@@ -128186,6 +128240,12 @@
 "source": "definition in 0x0000000140727B60",
 "text": "SubMessage_140727B60* sub_0000000140727B60(Message_140727B60* pThis);"
 },
+"0x0000000140727C00": {
+"name": "sub_0000000140727C00",
+"proto": "Sub_1407286C0_5*(Message_1407286C0*)",
+"source": "declarations in 3 unit(s)",
+"text": "Sub_1407286C0_5* sub_0000000140727C00(Message_1407286C0* pThis);"
+},
 "0x0000000140727CC0": {
 "name": "sub_0000000140727CC0",
 "proto": "sub_000000014073F6D0_Object*(Message_140727CC0*)",
@@ -128239,6 +128299,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001407285D0",
 "text": "void Message_1407285D0::Clear();"
+},
+"0x00000001407286C0": {
+"name": "Message_1407286C0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x00000001407286C0",
+"text": "bool Message_1407286C0::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x0000000140729020": {
 "name": "Message_0000000140729020::MergeFrom",
@@ -128335,6 +128401,12 @@
 "proto": "void()",
 "source": "definition in 0x000000014072A350",
 "text": "void Message_14072A350::Clear();"
+},
+"0x000000014072A4B0": {
+"name": "Message_14072A4B0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x000000014072A4B0",
+"text": "bool Message_14072A4B0::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x000000014072AFF0": {
 "name": "Message_000000014072AFF0::MergeFrom",
@@ -128546,6 +128618,12 @@
 "source": "definition in 0x000000014072DE90",
 "text": "void Message_14072DE90::Clear();"
 },
+"0x000000014072E010": {
+"name": "Message_14072E010::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x000000014072E010",
+"text": "bool Message_14072E010::MergePartialFromCodedStream(CodedInputStream* input);"
+},
 "0x000000014072EC90": {
 "name": "Message_000000014072EC90::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -128613,10 +128691,10 @@
 "text": "void Message_14072FB70::Clear();"
 },
 "0x000000014072FBE0": {
-"name": "MergePartialFromCodedStream",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "Object_14072FA90::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014072FBE0",
+"text": "bool Object_14072FA90::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014072FDC0": {
 "name": "SerializeWithCachedSizes",
@@ -128834,6 +128912,36 @@
 "source": "definition in 0x0000000140735B40",
 "text": "void** sub_0000000140735B40(void* p1, void** pOut);"
 },
+"0x0000000140735CE0": {
+"name": "sub_0000000140735CE0",
+"proto": "bool(int,:: google :: protobuf :: uint32,:: google :: protobuf :: io :: CodedInputStream*,:: google :: protobuf :: RepeatedField<:: google :: protobuf :: int32>*)",
+"source": "definition in 0x0000000140735CE0",
+"text": "bool sub_0000000140735CE0(int tag_size, ::google::protobuf::uint32 tag, ::google::protobuf::io::CodedInputStream* input, ::google::protobuf::RepeatedField< ::google::protobuf::int32>* value);"
+},
+"0x0000000140735EB0": {
+"name": "sub_0000000140735EB0",
+"proto": "bool(int,:: google :: protobuf :: uint32,:: google :: protobuf :: io :: CodedInputStream*,:: google :: protobuf :: RepeatedField<:: google :: protobuf :: uint32>*)",
+"source": "definition in 0x0000000140735EB0",
+"text": "bool sub_0000000140735EB0(int tag_size, ::google::protobuf::uint32 tag, ::google::protobuf::io::CodedInputStream* input, ::google::protobuf::RepeatedField< ::google::protobuf::uint32>* values);"
+},
+"0x0000000140735FB0": {
+"name": "Reserve",
+"proto": "template<>void RepeatedField<uint32>::(int)",
+"source": "declarations in 5 unit(s)",
+"text": "template <> void RepeatedField<uint32>::Reserve(int new_size);"
+},
+"0x00000001407360B0": {
+"name": "sub_00000001407360B0",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*,:: google :: protobuf :: RepeatedField<:: google :: protobuf :: int32>*)",
+"source": "definition in 0x00000001407360B0",
+"text": "bool sub_00000001407360B0(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::RepeatedField< ::google::protobuf::int32>* values);"
+},
+"0x0000000140736280": {
+"name": "sub_0000000140736280",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*,:: google :: protobuf :: RepeatedField<:: google :: protobuf :: uint32>*)",
+"source": "definition in 0x0000000140736280",
+"text": "bool sub_0000000140736280(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::RepeatedField< ::google::protobuf::uint32>* values);"
+},
 "0x00000001407363E0": {
 "name": "sub_00000001407363E0",
 "proto": "sub_000000014073F6D0_Object*(Message_1407363E0*)",
@@ -128887,6 +128995,12 @@
 "proto": "void()",
 "source": "definition in 0x0000000140736C70",
 "text": "void Message_140736C70::Clear();"
+},
+"0x0000000140736D60": {
+"name": "Object_140736B10::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000140736D60",
+"text": "bool Object_140736B10::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001407374D0": {
 "name": "Message_00000001407374D0::MergeFrom",
@@ -128996,6 +129110,12 @@
 "source": "definition in 0x0000000140739000",
 "text": "void Message_140739000::Clear();"
 },
+"0x00000001407390B0": {
+"name": "Message_1407390B0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x00000001407390B0",
+"text": "bool Message_1407390B0::MergePartialFromCodedStream(CodedInputStream* input);"
+},
 "0x00000001407396E0": {
 "name": "Message_00000001407396E0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -129055,6 +129175,12 @@
 "proto": "void()",
 "source": "definition in 0x000000014073A300",
 "text": "void Message_14073A300::Clear();"
+},
+"0x000000014073A3C0": {
+"name": "Object_14073A1C0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014073A3C0",
+"text": "bool Object_14073A1C0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014073AAC0": {
 "name": "Message_000000014073AAC0::MergeFrom",
@@ -129121,6 +129247,12 @@
 "proto": "void()",
 "source": "definition in 0x000000014073B640",
 "text": "void Message_14073B640::Clear();"
+},
+"0x000000014073B700": {
+"name": "Object_14073B500::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014073B700",
+"text": "bool Object_14073B500::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014073BD40": {
 "name": "Message_000000014073BD40::MergeFrom",
@@ -129596,6 +129728,12 @@
 "source": "definition in 0x0000000140743E90",
 "text": "Object_140743E90* sub_0000000140743E90();"
 },
+"0x0000000140743FA0": {
+"name": "Object_140743E00::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000140743FA0",
+"text": "bool Object_140743E00::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001407447F0": {
 "name": "Message_00000001407447F0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -129951,10 +130089,10 @@
 "text": "void Message_14074A380::Clear();"
 },
 "0x000000014074A440": {
-"name": "sub_000000014074A440",
-"proto": "bool(Message_14074A440*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_000000014074A440(Message_14074A440* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_14074A230::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014074A440",
+"text": "bool Object_14074A230::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014074BB10": {
 "name": "Message_000000014074BB10::MergeFrom",
@@ -130021,6 +130159,12 @@
 "proto": "void()",
 "source": "definition in 0x000000014074C810",
 "text": "void Message_14074C810::Clear();"
+},
+"0x000000014074C8A0": {
+"name": "Object_14074C6A0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014074C8A0",
+"text": "bool Object_14074C6A0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014074CA20": {
 "name": "sub_000000014074CA20",
@@ -130095,10 +130239,10 @@
 "text": "void Message_14074D640::Clear();"
 },
 "0x000000014074D700": {
-"name": "MergePartialFromCodedStream",
-"proto": "bool(Message_14074D700*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_000000014074D700(Message_14074D700* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_14074D530::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014074D700",
+"text": "bool Object_14074D530::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014074E160": {
 "name": "SerializeWithCachedSizes",
@@ -130251,10 +130395,10 @@
 "text": "void Message_1407511C0::Clear();"
 },
 "0x0000000140751240": {
-"name": "MergePartialFromCodedStream",
-"proto": "bool(Message_140751240*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000140751240(Message_140751240* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_1407510D0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000140751240",
+"text": "bool Object_1407510D0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000140751550": {
 "name": "SerializeWithCachedSizes",
@@ -130335,10 +130479,10 @@
 "text": "void Message_140752410::Clear();"
 },
 "0x0000000140752480": {
-"name": "MergePartialFromCodedStream",
-"proto": "bool(Message_140752480*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000140752480(Message_140752480* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_140752330::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000140752480",
+"text": "bool Object_140752330::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000140752680": {
 "name": "SerializeWithCachedSizes",
@@ -130497,10 +130641,10 @@
 "text": "void Message_140754770::Clear();"
 },
 "0x00000001407547E0": {
-"name": "MergePartialFromCodedStream",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "Message_1407547E0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x00000001407547E0",
+"text": "bool Message_1407547E0::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x00000001407548C0": {
 "name": "sub_00000001407548C0",
@@ -130671,10 +130815,10 @@
 "text": "void Message_1407564D0::Clear();"
 },
 "0x0000000140756570": {
-"name": "sub_0000000140756570",
-"proto": "bool(Message_140756570*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000140756570(Message_140756570* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Message_140756570::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000140756570",
+"text": "bool Message_140756570::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x0000000140756900": {
 "name": "Message_140756900::Serialize",
@@ -130827,10 +130971,10 @@
 "text": "void Message_140758590::Clear();"
 },
 "0x0000000140758630": {
-"name": "sub_0000000140758630",
-"proto": "bool(Message_140758630*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000140758630(Message_140758630* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_140758410::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000140758630",
+"text": "bool Object_140758410::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000140758860": {
 "name": "sub_0000000140758860",
@@ -130905,10 +131049,10 @@
 "text": "void Message_1407597A0::Clear();"
 },
 "0x0000000140759840": {
-"name": "sub_0000000140759840",
-"proto": "bool(Message_140759840*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000140759840(Message_140759840* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_140759620::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000140759840",
+"text": "bool Object_140759620::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000140759B20": {
 "name": "Message_140759B20::Serialize",
@@ -130947,10 +131091,10 @@
 "text": "void Message_14075A140::Clear();"
 },
 "0x000000014075A1E0": {
-"name": "sub_000000014075A1E0",
-"proto": "bool(Message_14075A1E0*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_000000014075A1E0(Message_14075A1E0* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_14075A040::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014075A1E0",
+"text": "bool Object_14075A040::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014075A4B0": {
 "name": "Message_14075A4B0::Serialize",
@@ -130993,6 +131137,12 @@
 "proto": "int(Child_14075A570*)",
 "source": "declarations in 1 unit(s)",
 "text": "int sub_000000014075AC60(Child_14075A570*);"
+},
+"0x000000014075ADA0": {
+"name": "sub_000000014075ADA0",
+"proto": "Message_140759840*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 1 unit(s)",
+"text": "Message_140759840* sub_000000014075ADA0(RepeatedPtrField_14015C740* pField);"
 },
 "0x000000014075AE80": {
 "name": "sub_000000014075AE80",
@@ -131037,10 +131187,10 @@
 "text": "void Message_14075B830::Clear();"
 },
 "0x000000014075B8D0": {
-"name": "sub_000000014075B8D0",
-"proto": "bool(Message_14075B8D0*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_000000014075B8D0(Message_14075B8D0* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_14075B6A0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014075B8D0",
+"text": "bool Object_14075B6A0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014075BEE0": {
 "name": "Serialize",
@@ -131085,10 +131235,10 @@
 "text": "void Message_14075C670::Clear();"
 },
 "0x000000014075C6F0": {
-"name": "sub_000000014075C6F0",
-"proto": "bool(Message_14075C6F0*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_000000014075C6F0(Message_14075C6F0* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_14075C570::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014075C6F0",
+"text": "bool Object_14075C570::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014075CC90": {
 "name": "Message_000000014075CC90::MergeFrom",
@@ -131107,6 +131257,12 @@
 "proto": "bool(CodedInput_14122C5C0*,Message_14075B8D0*)",
 "source": "definition in 0x000000014075D120",
 "text": "bool sub_000000014075D120(CodedInput_14122C5C0* input, Message_14075B8D0* value);"
+},
+"0x000000014075D240": {
+"name": "sub_000000014075D240",
+"proto": "Message_14075B8D0*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 2 unit(s)",
+"text": "Message_14075B8D0* sub_000000014075D240(RepeatedPtrField_14015C740* pField);"
 },
 "0x000000014075D320": {
 "name": "sub_000000014075D320",
@@ -131157,10 +131313,10 @@
 "text": "void Message_14075DD90::Clear();"
 },
 "0x000000014075DE20": {
-"name": "MergePartialFromCodedStream",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "Message_14075DE20::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x000000014075DE20",
+"text": "bool Message_14075DE20::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x000000014075E4B0": {
 "name": "SerializeWithCachedSizes",
@@ -136550,6 +136706,12 @@
 "source": "definition in 0x000000014085F770",
 "text": "void sub_000000014085F770(Owner_14085F770* pOwner);"
 },
+"0x000000014085F7C0": {
+"name": "Object_14085F7C0::~Object_14085F7C0",
+"proto": "()",
+"source": "definition in 0x000000014085F7C0",
+"text": "Object_14085F7C0::~Object_14085F7C0();"
+},
 "0x000000014085F880": {
 "name": "sub_000000014085F880",
 "proto": "Array_14085F880*(Array_14085F880*)",
@@ -139099,6 +139261,12 @@
 "proto": "void(void*,Node_1408E8320*)",
 "source": "definition in 0x00000001408E8320",
 "text": "void sub_00000001408E8320(void* pTree, Node_1408E8320* pNode);"
+},
+"0x00000001408E8380": {
+"name": "sub_00000001408E8380",
+"proto": "char const**(char const**,char const**,StringView_1408E8380 const*)",
+"source": "definition in 0x00000001408E8380",
+"text": "const char** sub_00000001408E8380(const char** ppFirst, const char** ppLast, const StringView_1408E8380* pKey);"
 },
 "0x00000001408F3960": {
 "name": "sub_00000001408F3960",
@@ -144896,6 +145064,12 @@
 "source": "definition in 0x00000001409F65B0",
 "text": "void sub_00000001409F65B0(D2Object1409F65B0Strc* pObject, Points1409F65B0* pPoints);"
 },
+"0x00000001409F6AD0": {
+"name": "sub_00000001409F6AD0",
+"proto": "int(Face_1409F6AD0*,unsigned int,Block_1409F6AD0*)",
+"source": "definition in 0x00000001409F6AD0",
+"text": "int sub_00000001409F6AD0(Face_1409F6AD0* pFace, unsigned int nCode, Block_1409F6AD0* pBlock);"
+},
 "0x00000001409F6B90": {
 "name": "sub_00000001409F6B90",
 "proto": "int(Curve_1409F6B90*,int)",
@@ -148589,7 +148763,7 @@
 "0x0000000140A692E0": {
 "name": "sub_0000000140A692E0",
 "proto": "void(RepeatedPtrField_14015C740*,int)",
-"source": "declarations in 26 unit(s)",
+"source": "declarations in 27 unit(s)",
 "text": "void sub_0000000140A692E0(RepeatedPtrField_14015C740* pField, int nCapacity);"
 },
 "0x0000000140A69660": {
@@ -148661,7 +148835,7 @@
 "0x0000000140A6AE90": {
 "name": "sub_0000000140A6AE90",
 "proto": "int(CodedInput_14122C5C0*,int)",
-"source": "declarations in 142 unit(s)",
+"source": "declarations in 185 unit(s)",
 "text": "int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);"
 },
 "0x0000000140A6AF40": {
@@ -148673,19 +148847,19 @@
 "0x0000000140A6AFF0": {
 "name": "ReadVarint32FromArray",
 "proto": "unsigned char const*(unsigned char const*,unsigned long long*)",
-"source": "declarations in 142 unit(s)",
+"source": "declarations in 185 unit(s)",
 "text": "const uint8* sub_0000000140A6AFF0(const uint8* buffer, unsigned long long* value);"
 },
 "0x0000000140A6B080": {
 "name": "sub_0000000140A6B080",
 "proto": "unsigned int(CodedInput_14122C5C0*)",
-"source": "declarations in 73 unit(s)",
+"source": "declarations in 116 unit(s)",
 "text": "unsigned int sub_0000000140A6B080(CodedInput_14122C5C0* pInput);"
 },
 "0x0000000140A6B230": {
 "name": "sub_0000000140A6B230",
 "proto": "bool(void*,unsigned long long*)",
-"source": "declarations in 143 unit(s)",
+"source": "declarations in 186 unit(s)",
 "text": "bool sub_0000000140A6B230(void* input, unsigned long long* value);"
 },
 "0x0000000140A6B400": {
@@ -148768,9 +148942,9 @@
 },
 "0x0000000140A6C3F0": {
 "name": "sub_0000000140A6C3F0",
-"proto": "bool(CodedInput_14122C5C0*,double*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000140A6C3F0(CodedInputStream* input, double* value);"
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*,double*)",
+"source": "declarations in 7 unit(s)",
+"text": "bool sub_0000000140A6C3F0(::google::protobuf::io::CodedInputStream* input, double* value);"
 },
 "0x0000000140A6C5A0": {
 "name": "sub_0000000140A6C5A0",
@@ -148811,7 +148985,7 @@
 "0x0000000140A6C870": {
 "name": "sub_0000000140A6C870",
 "proto": "void(void*,unsigned int,void*)",
-"source": "declarations in 72 unit(s)",
+"source": "declarations in 115 unit(s)",
 "text": "void sub_0000000140A6C870(void* p1, unsigned int n2, void* p3);"
 },
 "0x0000000140A6CAA0": {
@@ -148949,7 +149123,7 @@
 "0x0000000140A7CB80": {
 "name": "sub_0000000140A7CB80",
 "proto": "bool(CodedInput_14122C5C0*,ProtoString_1413B9650*)",
-"source": "declarations in 10 unit(s)",
+"source": "declarations in 19 unit(s)",
 "text": "bool sub_0000000140A7CB80(CodedInput_14122C5C0* pInput, ProtoString_1413B9650* pValue);"
 },
 "0x0000000140A7CC30": {
@@ -149033,7 +149207,7 @@
 "0x0000000140A93B50": {
 "name": "sub_0000000140A93B50",
 "proto": "bool(char const*,int)",
-"source": "declarations in 8 unit(s)",
+"source": "declarations in 15 unit(s)",
 "text": "bool sub_0000000140A93B50(const char* pData, int nSize);"
 },
 "0x0000000140A93C40": {
@@ -153260,6 +153434,12 @@
 "source": "definition in 0x0000000140B57360",
 "text": "void sub_0000000140B57360(Object_140B57360* pThis);"
 },
+"0x0000000140B583C0": {
+"name": "sub_0000000140B583C0",
+"proto": "void(HeapEntry_140B583C0*,HeapEntry_140B583C0*,KeyGreater_140B583C0)",
+"source": "definition in 0x0000000140B583C0",
+"text": "void sub_0000000140B583C0(HeapEntry_140B583C0* pFirst, HeapEntry_140B583C0* pLast, KeyGreater_140B583C0 compare);"
+},
 "0x0000000140B58DA0": {
 "name": "sub_0000000140B58DA0",
 "proto": "void*(unsigned long long)",
@@ -157384,9 +157564,9 @@
 },
 "0x0000000140C31730": {
 "name": "sub_0000000140C31730",
-"proto": "Sub_1411ACEE0_3*(Repeated_1411ACEE0_3*)",
-"source": "declarations in 4 unit(s)",
-"text": "Sub_1411ACEE0_3* sub_0000000140C31730(Repeated_1411ACEE0_3* pField);"
+"proto": "Message_140C31730*(RepeatedPtrField_14015C740*)",
+"source": "definition in 0x0000000140C31730",
+"text": "Message_140C31730* sub_0000000140C31730(RepeatedPtrField_14015C740* pField);"
 },
 "0x0000000140C31B00": {
 "name": "sub_0000000140C31B00",
@@ -159675,16 +159855,16 @@
 "text": "void sub_0000000140C80CD0(Owner_140C80CD0* pThis, const bool* pFlag, const Span_140C80CD0* pText);"
 },
 "0x0000000140C80D50": {
-"name": "sub_0000000140C80D50",
-"proto": "void*(void*,void const*)",
-"source": "declarations in 2 unit(s)",
-"text": "void* sub_0000000140C80D50(void* pTo, const void* pFrom);"
+"name": "Value_140C80D50::Value_140C80D50",
+"proto": "(Value_140C80D50 const&)",
+"source": "definition in 0x0000000140C80D50",
+"text": "Value_140C80D50::Value_140C80D50(const Value_140C80D50& other);"
 },
 "0x0000000140C80E20": {
-"name": "sub_0000000140C80E20",
-"proto": "void*(void*,void const*)",
-"source": "declarations in 2 unit(s)",
-"text": "void* sub_0000000140C80E20(void* pTo, const void* pFrom);"
+"name": "Value_140C80E20::Value_140C80E20",
+"proto": "(Value_140C80E20 const&)",
+"source": "definition in 0x0000000140C80E20",
+"text": "Value_140C80E20::Value_140C80E20(const Value_140C80E20& other);"
 },
 "0x0000000140C80EF0": {
 "name": "sub_0000000140C80EF0",
@@ -159775,6 +159955,12 @@
 "proto": "sub_000000014073F6D0_Object*(Message_140C82400*)",
 "source": "definition in 0x0000000140C82400",
 "text": "sub_000000014073F6D0_Object* sub_0000000140C82400(Message_140C82400* pThis);"
+},
+"0x0000000140C82470": {
+"name": "sub_0000000140C82470",
+"proto": "Sub_140D683A0_3*(Message_140D683A0*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_140D683A0_3* sub_0000000140C82470(Message_140D683A0* pThis);"
 },
 "0x0000000140C82530": {
 "name": "sub_0000000140C82530",
@@ -161269,6 +161455,12 @@
 "proto": "int(D2SpritePixelsStrc*,D2CelStrc*,unsigned char*)",
 "source": "definition in 0x0000000140CA2920",
 "text": "int CodecEncodeSprite(D2SpritePixelsStrc* pSprite, D2CelStrc* pCel, uint8_t* pOutput);"
+},
+"0x0000000140CA3A90": {
+"name": "sub_0000000140CA3A90",
+"proto": "Node_0000000140CA3D00*(List_0000000140CA3D00*,unsigned int,void*)",
+"source": "definition in 0x0000000140CA3A90",
+"text": "Node_0000000140CA3D00* sub_0000000140CA3A90(List_0000000140CA3D00* pCache, unsigned int nSize, void* pKey);"
 },
 "0x0000000140CA3BA0": {
 "name": "sub_0000000140CA3BA0",
@@ -164399,7 +164591,7 @@
 "0x0000000140D1B2C0": {
 "name": "sub_0000000140D1B2C0",
 "proto": "void(Element_0000000140CB9220*,Element_0000000140CB9220*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void sub_0000000140D1B2C0(Element_0000000140CB9220*,Element_0000000140CB9220*);"
 },
 "0x0000000140D1B420": {
@@ -164419,6 +164611,18 @@
 "proto": "void(Array_140D1B5C0*,Element_0000000140CB9220*)",
 "source": "definition in 0x0000000140D1B5C0",
 "text": "void sub_0000000140D1B5C0(Array_140D1B5C0*a,Element_0000000140CB9220*out);"
+},
+"0x0000000140D1C4E0": {
+"name": "sub_0000000140D1C4E0",
+"proto": "void(Element_0000000140CB9220*,Element_0000000140CB9220*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_0000000140D1C4E0(Element_0000000140CB9220* pThis, Element_0000000140CB9220* pOther);"
+},
+"0x0000000140D1C640": {
+"name": "sub_0000000140D1C640",
+"proto": "void(Element_0000000140CB9220*,Element_0000000140CB9220*)",
+"source": "definition in 0x0000000140D1C640",
+"text": "void sub_0000000140D1C640(Element_0000000140CB9220* pLeft, Element_0000000140CB9220* pRight);"
 },
 "0x0000000140D1C910": {
 "name": "sub_0000000140D1C910",
@@ -164575,6 +164779,18 @@
 "proto": "int(void*)",
 "source": "declarations in 1 unit(s)",
 "text": "int sub_0000000140D1FA90(void*);"
+},
+"0x0000000140D21850": {
+"name": "sub_0000000140D21850",
+"proto": "Record_140D21850*(Record_140D21850 const*,Record_140D21850 const*,Record_140D21850*)",
+"source": "definition in 0x0000000140D21850",
+"text": "Record_140D21850* sub_0000000140D21850(const Record_140D21850* pFirst, const Record_140D21850* pLast, Record_140D21850* pDest);"
+},
+"0x0000000140D24EC0": {
+"name": "sub_0000000140D24EC0",
+"proto": "Record_140D24EC0*(Record_140D24EC0*,Record_140D24EC0*,Record_140D24EC0*)",
+"source": "definition in 0x0000000140D24EC0",
+"text": "Record_140D24EC0* sub_0000000140D24EC0(Record_140D24EC0* pFirst, Record_140D24EC0* pLast, Record_140D24EC0* pDest);"
 },
 "0x0000000140D24F80": {
 "name": "List_140D24F80::Merge",
@@ -166304,6 +166520,12 @@
 "source": "definition in 0x0000000140D681A0",
 "text": "Object_140D681A0* sub_0000000140D681A0();"
 },
+"0x0000000140D683A0": {
+"name": "Message_140D683A0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000140D683A0",
+"text": "bool Message_140D683A0::MergePartialFromCodedStream(CodedInputStream* input);"
+},
 "0x0000000140D68F10": {
 "name": "Message_0000000140D68F10::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -166393,6 +166615,12 @@
 "proto": "Object_140D6A1A0*()",
 "source": "definition in 0x0000000140D6A1A0",
 "text": "Object_140D6A1A0* sub_0000000140D6A1A0();"
+},
+"0x0000000140D6A230": {
+"name": "Message_140D6A230::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000140D6A230",
+"text": "bool Message_140D6A230::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x0000000140D6AE60": {
 "name": "Message_0000000140D6AE60::MergeFrom",
@@ -166892,6 +167120,12 @@
 "source": "definition in 0x0000000140D72230",
 "text": "Object_140D72230* sub_0000000140D72230();"
 },
+"0x0000000140D72490": {
+"name": "Object_140D72120::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000140D72490",
+"text": "bool Object_140D72120::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000140D73000": {
 "name": "Message_0000000140D73000::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -167096,6 +167330,12 @@
 "source": "definition in 0x0000000140D76280",
 "text": "void* sub_0000000140D76280();"
 },
+"0x0000000140D76510": {
+"name": "Object_140D75FF0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000140D76510",
+"text": "bool Object_140D75FF0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000140D77BF0": {
 "name": "Message_0000000140D77BF0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -167191,6 +167431,12 @@
 "proto": "Object_140D79990*()",
 "source": "definition in 0x0000000140D79990",
 "text": "Object_140D79990* sub_0000000140D79990();"
+},
+"0x0000000140D79BD0": {
+"name": "Message_140D79BD0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000140D79BD0",
+"text": "bool Message_140D79BD0::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x0000000140D7A810": {
 "name": "Message_0000000140D7A810::MergeFrom",
@@ -167305,6 +167551,12 @@
 "proto": "Object_140D7DDD0*()",
 "source": "definition in 0x0000000140D7DDD0",
 "text": "Object_140D7DDD0* sub_0000000140D7DDD0();"
+},
+"0x0000000140D7DF10": {
+"name": "Object_140D7DD10::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000140D7DF10",
+"text": "bool Object_140D7DD10::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000140D7E890": {
 "name": "Message_0000000140D7E890::MergeFrom",
@@ -168559,6 +168811,12 @@
 "proto": "void(Counter_140E35100*,unsigned int,int)",
 "source": "definition in 0x0000000140E35100",
 "text": "void sub_0000000140E35100(Counter_140E35100* pCounter, unsigned int nIndex, int nDelta);"
+},
+"0x0000000140E36250": {
+"name": "sub_0000000140E36250",
+"proto": "int(Handle_140E36250*,Desc_140E36250*)",
+"source": "definition in 0x0000000140E36250",
+"text": "int sub_0000000140E36250(Handle_140E36250* pHandle, Desc_140E36250* pDesc);"
 },
 "0x0000000140E36310": {
 "name": "sub_0000000140E36310",
@@ -170810,11 +171068,23 @@
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000140F44220(void* pTable);"
 },
+"0x0000000140F44350": {
+"name": "BlockPool_140F44350::Reserve",
+"proto": "bool(unsigned int)",
+"source": "definition in 0x0000000140F44350",
+"text": "bool BlockPool_140F44350::Reserve(unsigned int nCount);"
+},
 "0x0000000140F44410": {
 "name": "sub_0000000140F44410",
 "proto": "void(void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000140F44410(void* pTable);"
+},
+"0x0000000140F44540": {
+"name": "BlockPool_140F44540::Reserve",
+"proto": "bool(unsigned int)",
+"source": "definition in 0x0000000140F44540",
+"text": "bool BlockPool_140F44540::Reserve(unsigned int nCount);"
 },
 "0x0000000140F44600": {
 "name": "sub_0000000140F44600",
@@ -170870,6 +171140,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000140F44D90(void* pTable);"
 },
+"0x0000000140F44EC0": {
+"name": "BlockPool_140F44EC0::Reserve",
+"proto": "bool(unsigned int)",
+"source": "definition in 0x0000000140F44EC0",
+"text": "bool BlockPool_140F44EC0::Reserve(unsigned int nCount);"
+},
 "0x0000000140F44F80": {
 "name": "sub_0000000140F44F80",
 "proto": "void(void*)",
@@ -170887,6 +171163,12 @@
 "proto": "void(void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000140F45170(void* pTable);"
+},
+"0x0000000140F452A0": {
+"name": "BlockPool_140F452A0::Reserve",
+"proto": "bool(unsigned int)",
+"source": "definition in 0x0000000140F452A0",
+"text": "bool BlockPool_140F452A0::Reserve(unsigned int nCount);"
 },
 "0x0000000140F45360": {
 "name": "sub_0000000140F45360",
@@ -179120,11 +179402,53 @@
 "source": "definition in 0x0000000141087510",
 "text": "void* sub_0000000141087510(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, void* pI);"
 },
+"0x0000000141087550": {
+"name": "sub_0000000141087550",
+"proto": "void*(void*,void*,void*,void*,void*,void*,int,void*)",
+"source": "definition in 0x0000000141087550",
+"text": "void* sub_0000000141087550(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, void* pI);"
+},
+"0x0000000141087590": {
+"name": "sub_0000000141087590",
+"proto": "void*(void*,void*,void*,void*,void*,void*,int,void*)",
+"source": "definition in 0x0000000141087590",
+"text": "void* sub_0000000141087590(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, void* pI);"
+},
+"0x00000001410875D0": {
+"name": "sub_00000001410875D0",
+"proto": "void*(void*,void*,void*,void*,void*,void*,int,void*)",
+"source": "definition in 0x00000001410875D0",
+"text": "void* sub_00000001410875D0(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, void* pI);"
+},
 "0x0000000141087610": {
 "name": "sub_0000000141087610",
 "proto": "void*(void*,void*,void*,void*,void*,void*,int,void*)",
 "source": "definition in 0x0000000141087610",
 "text": "void* sub_0000000141087610(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, void* pI);"
+},
+"0x0000000141087650": {
+"name": "sub_0000000141087650",
+"proto": "void*(void*,void*,void*,void*,void*,void*,int,void*)",
+"source": "definition in 0x0000000141087650",
+"text": "void* sub_0000000141087650(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, void* pI);"
+},
+"0x0000000141087690": {
+"name": "sub_0000000141087690",
+"proto": "void*(void*,void*,void*,void*,void*,void*,int,void*)",
+"source": "definition in 0x0000000141087690",
+"text": "void* sub_0000000141087690(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, void* pI);"
+},
+"0x00000001410876D0": {
+"name": "sub_00000001410876D0",
+"proto": "void*(void*,void*,void*,void*,void*,void*,int,void*)",
+"source": "definition in 0x00000001410876D0",
+"text": "void* sub_00000001410876D0(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, void* pI);"
+},
+"0x0000000141087710": {
+"name": "sub_0000000141087710",
+"proto": "void*(void*,void*,void*,void*,void*,void*,int,void*)",
+"source": "definition in 0x0000000141087710",
+"text": "void* sub_0000000141087710(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, void* pI);"
 },
 "0x0000000141087750": {
 "name": "sub_0000000141087750",
@@ -179198,11 +179522,53 @@
 "source": "declarations in 2 unit(s)",
 "text": "void* sub_0000000141089940(void* p1, Source_141087230* pSource, void* p3, void* p4, Range_141087230* pFirst, Range_141087230* pSecond, int nFlags, void* pDropped, void* pExtra);"
 },
+"0x00000001410887F0": {
+"name": "sub_00000001410887F0",
+"proto": "void*(void*,void*,void*,void*,void*,void*,int,bool,void*)",
+"source": "declarations in 1 unit(s)",
+"text": "void* sub_00000001410887F0(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, bool bH, void* pI);"
+},
+"0x0000000141088DA0": {
+"name": "sub_0000000141088DA0",
+"proto": "void*(void*,void*,void*,void*,void*,void*,int,bool,void*)",
+"source": "declarations in 1 unit(s)",
+"text": "void* sub_0000000141088DA0(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, bool bH, void* pI);"
+},
+"0x00000001410893A0": {
+"name": "sub_00000001410893A0",
+"proto": "void*(void*,void*,void*,void*,void*,void*,int,bool,void*)",
+"source": "declarations in 1 unit(s)",
+"text": "void* sub_00000001410893A0(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, bool bH, void* pI);"
+},
 "0x0000000141089940": {
 "name": "sub_0000000141089940",
 "proto": "void*(void*,Source_141087230*,void*,void*,Range_141087230*,Range_141087230*,int,void*,void*)",
 "source": "declarations in 2 unit(s)",
 "text": "void* sub_0000000141089940(void* p1, Source_141087230* pSource, void* p3, void* p4, Range_141087230* pFirst, Range_141087230* pSecond, int nFlags, void* pDropped, void* pExtra);"
+},
+"0x0000000141089EE0": {
+"name": "sub_0000000141089EE0",
+"proto": "void*(void*,void*,void*,void*,void*,void*,int,bool,void*)",
+"source": "declarations in 1 unit(s)",
+"text": "void* sub_0000000141089EE0(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, bool bH, void* pI);"
+},
+"0x000000014108A370": {
+"name": "sub_000000014108A370",
+"proto": "void*(void*,void*,void*,void*,void*,void*,int,bool,void*)",
+"source": "declarations in 1 unit(s)",
+"text": "void* sub_000000014108A370(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, bool bH, void* pI);"
+},
+"0x000000014108A9F0": {
+"name": "sub_000000014108A9F0",
+"proto": "void*(void*,void*,void*,void*,void*,void*,int,bool,void*)",
+"source": "declarations in 1 unit(s)",
+"text": "void* sub_000000014108A9F0(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, bool bH, void* pI);"
+},
+"0x000000014108AFE0": {
+"name": "sub_000000014108AFE0",
+"proto": "void*(void*,void*,void*,void*,void*,void*,int,bool,void*)",
+"source": "declarations in 1 unit(s)",
+"text": "void* sub_000000014108AFE0(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, bool bH, void* pI);"
 },
 "0x000000014108B560": {
 "name": "sub_000000014108B560",
@@ -179492,6 +179858,12 @@
 "source": "definition in 0x00000001410D9600",
 "text": "bool sub_00000001410D9600(PkmmFile_1410D9600* pFile, Stream_1410D9600* pStream, unsigned int* pFlags);"
 },
+"0x00000001410DA400": {
+"name": "sub_00000001410DA400",
+"proto": "void(Pixel_1410DA400 const*,unsigned short*)",
+"source": "definition in 0x00000001410DA400",
+"text": "void sub_00000001410DA400(const Pixel_1410DA400* pPixels, unsigned short* pOut);"
+},
 "0x00000001410DB640": {
 "name": "sub_00000001410DB640_Array::sub_00000001410DB640_Array",
 "proto": "()",
@@ -179600,6 +179972,12 @@
 "source": "definition in 0x00000001410E6960",
 "text": "bool sub_00000001410E6960(TripleArray_1410E6960* pArray, unsigned int nCount);"
 },
+"0x00000001410E74F0": {
+"name": "FourCC_1410E74F0::ToString",
+"proto": "String_140035890() const",
+"source": "definition in 0x00000001410E74F0",
+"text": "String_140035890 FourCC_1410E74F0::ToString() const;"
+},
 "0x00000001410E78B0": {
 "name": "sub_00000001410E78B0",
 "proto": "void(Object_1410E78B0*)",
@@ -179637,7 +180015,7 @@
 "text": "Value_1410E8580* sub_00000001410E8580(Owner_1410E8580* pThis);"
 },
 "0x00000001410E8610": {
-"name": "sub_00000001410E8610",
+"name": "mutable_field10",
 "proto": "void*(void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void* sub_00000001410E8610(void* pThis);"
@@ -181413,9 +181791,9 @@
 "text": "Value_141103540* sub_0000000141103540(Owner_141103540* pThis);"
 },
 "0x00000001411035D0": {
-"name": "sub_00000001411035D0",
+"name": "mutable_field3",
 "proto": "void*(void*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void* sub_00000001411035D0(void* pThis);"
 },
 "0x0000000141103660": {
@@ -183590,6 +183968,12 @@
 "source": "definition in 0x000000014111F010",
 "text": "void sub_000000014111F010(Object14111F010* pObject);"
 },
+"0x000000014111FB90": {
+"name": "sub_000000014111FB90",
+"proto": "Message_141198C10*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 2 unit(s)",
+"text": "Message_141198C10* sub_000000014111FB90(RepeatedPtrField_14015C740* pField);"
+},
 "0x000000014111FC70": {
 "name": "sub_000000014111FC70",
 "proto": "Callable_14111FC70*(Callable_14111FC70 const*,Callable_14111FC70*)",
@@ -183691,6 +184075,12 @@
 "proto": "Table_1411224F0**(Table_1411224F0**)",
 "source": "definition in 0x00000001411224F0",
 "text": "Table_1411224F0** sub_00000001411224F0(Table_1411224F0** ppOut);"
+},
+"0x0000000141122570": {
+"name": "sub_0000000141122570",
+"proto": "Message_141203360*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 1 unit(s)",
+"text": "Message_141203360* sub_0000000141122570(RepeatedPtrField_14015C740* pField);"
 },
 "0x0000000141122660": {
 "name": "sub_0000000141122660",
@@ -184011,19 +184401,19 @@
 "text": "void sub_0000000141128F40(void* pTarget, int nValue);"
 },
 "0x0000000141128FE0": {
-"name": "sub_0000000141128FE0",
+"name": "mutable_field1",
 "proto": "ProtoString_1413B9650*(Message_1411AC9B0*)",
 "source": "declarations in 2 unit(s)",
 "text": "ProtoString_1413B9650* sub_0000000141128FE0(Message_1411AC9B0* pThis);"
 },
 "0x0000000141129080": {
-"name": "sub_0000000141129080",
+"name": "mutable_field2",
 "proto": "Sub_1412797D0_2*(Message_1412797D0*)",
 "source": "declarations in 1 unit(s)",
 "text": "Sub_1412797D0_2* sub_0000000141129080(Message_1412797D0* pThis);"
 },
 "0x0000000141129130": {
-"name": "sub_0000000141129130",
+"name": "mutable_field3",
 "proto": "Sub_1412797D0_3*(Message_1412797D0*)",
 "source": "declarations in 1 unit(s)",
 "text": "Sub_1412797D0_3* sub_0000000141129130(Message_1412797D0* pThis);"
@@ -184064,10 +184454,22 @@
 "source": "definition in 0x0000000141132FA0",
 "text": "Callable_0000000141132FA0* sub_0000000141132FA0(const Callable_0000000141132FA0* pThis, Callable_0000000141132FA0* pWhere);"
 },
+"0x0000000141133600": {
+"name": "sub_0000000141133600",
+"proto": "bool(char const*,void*,void*)",
+"source": "declarations in 1 unit(s)",
+"text": "bool sub_0000000141133600(const char* szPath, void* p2, void* p3);"
+},
+"0x0000000141134310": {
+"name": "sub_0000000141134310",
+"proto": "String_140035890(Base_141146070*,String_140035890 const&)",
+"source": "declarations in 1 unit(s)",
+"text": "String_140035890 sub_0000000141134310(Base_141146070* pBase, const String_140035890& sName);"
+},
 "0x0000000141134690": {
-"name": "sub_0000000141134690",
+"name": "mutable_field2",
 "proto": "Sub_141208690_2*(Message_141208690*)",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "Sub_141208690_2* sub_0000000141134690(Message_141208690* pThis);"
 },
 "0x00000001411350A0": {
@@ -184478,6 +184880,12 @@
 "source": "definition in 0x0000000141145BF0",
 "text": "Object_141145BF0* sub_0000000141145BF0(Object_141145BF0* self);"
 },
+"0x0000000141146070": {
+"name": "sub_0000000141146070",
+"proto": "bool(Base_141146070*,void*,void*)",
+"source": "definition in 0x0000000141146070",
+"text": "bool sub_0000000141146070(Base_141146070* pBase, void* p2, void* p3);"
+},
 "0x0000000141146340": {
 "name": "sub_0000000141146340",
 "proto": "bool(void*,CurlAuthConfig const*)",
@@ -184694,6 +185102,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000141163280(void* pA, void* pB, void* pC);"
 },
+"0x0000000141166AF0": {
+"name": "sub_0000000141166AF0",
+"proto": "String_140035890()",
+"source": "declarations in 1 unit(s)",
+"text": "String_140035890 sub_0000000141166AF0();"
+},
 "0x0000000141168140": {
 "name": "sub_0000000141168140",
 "proto": "String_140035890*(void*,Key const*)",
@@ -184808,11 +185222,23 @@
 "source": "definition in 0x00000001411705B0",
 "text": "Helper_00000001411705B0* sub_00000001411705B0(Owner_00000001411705B0* pThis);"
 },
+"0x0000000141170640": {
+"name": "sub_0000000141170640",
+"proto": "Sub_14117B460_3*(Message_14117B460*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_14117B460_3* sub_0000000141170640(Message_14117B460* pThis);"
+},
 "0x00000001411706D0": {
 "name": "sub_00000001411706D0",
 "proto": "SubMessage_1411706D0*(Message_1411706D0*)",
 "source": "definition in 0x00000001411706D0",
 "text": "SubMessage_1411706D0* sub_00000001411706D0(Message_1411706D0* pThis);"
+},
+"0x0000000141170780": {
+"name": "sub_0000000141170780",
+"proto": "Sub_14117B460_5*(Message_14117B460*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_14117B460_5* sub_0000000141170780(Message_14117B460* pThis);"
 },
 "0x0000000141170810": {
 "name": "sub_0000000141170810",
@@ -185115,10 +185541,10 @@
 "text": "void sub_00000001411769E0(Message_1411769E0* pMessage);"
 },
 "0x0000000141176AE0": {
-"name": "sub_0000000141176AE0",
-"proto": "bool(Message_14120AEA0*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000141176AE0(Message_14120AEA0* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_141176780::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141176AE0",
+"text": "bool Object_141176780::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411772D0": {
 "name": "Message_00000001411772D0::MergeFrom",
@@ -185155,6 +185581,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001411775B0",
 "text": "void Message_1411775B0::Clear();"
+},
+"0x0000000141177650": {
+"name": "Object_141177480::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141177650",
+"text": "bool Object_141177480::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411778B0": {
 "name": "sub_00000001411778B0",
@@ -185283,10 +185715,10 @@
 "text": "void Message_1411788A0::Clear();"
 },
 "0x0000000141178960": {
-"name": "sub_0000000141178960",
-"proto": "bool(Message_141178960*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000141178960(Message_141178960* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_141178780::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141178960",
+"text": "bool Object_141178780::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141178F40": {
 "name": "SerializeB",
@@ -185373,10 +185805,10 @@
 "text": "void Message_141179E30::Clear();"
 },
 "0x0000000141179EA0": {
-"name": "MergePartialFromCodedStream",
-"proto": "bool(Message_141179EA0*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool MergePartialFromCodedStream(Message_141179EA0* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Message_141179EA0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000141179EA0",
+"text": "bool Message_141179EA0::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x000000014117A2F0": {
 "name": "SerializeWithCachedSizes",
@@ -185481,10 +185913,10 @@
 "text": "void Message_14117B360::Clear();"
 },
 "0x000000014117B460": {
-"name": "sub_000000014117B460",
-"proto": "bool(Message_14117B460*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_000000014117B460(Message_14117B460* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Message_14117B460::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x000000014117B460",
+"text": "bool Message_14117B460::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x000000014117BA70": {
 "name": "Serialize",
@@ -185703,10 +186135,10 @@
 "text": "void Message_141180A40::Clear();"
 },
 "0x0000000141180AF0": {
-"name": "sub_0000000141180AF0",
-"proto": "bool(Message_141180AF0*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000141180AF0(Message_141180AF0* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Message_141180AF0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000141180AF0",
+"text": "bool Message_141180AF0::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x00000001411814D0": {
 "name": "Message_00000001411814D0::MergeFrom",
@@ -185876,6 +186308,12 @@
 "source": "definition in 0x0000000141182E30",
 "text": "Msg_0000000141182E30* sub_0000000141182E30();"
 },
+"0x0000000141182EB0": {
+"name": "Object_141182D40::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141182EB0",
+"text": "bool Object_141182D40::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141183010": {
 "name": "sub_0000000141183010",
 "proto": "void(Message_14074CA20*,void*)",
@@ -185913,10 +186351,10 @@
 "text": "void Message_1411832F0::Clear();"
 },
 "0x00000001411833B0": {
-"name": "sub_00000001411833B0",
-"proto": "bool(SubMessage_14120B130*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001411833B0(SubMessage_14120B130* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_1411831D0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411833B0",
+"text": "bool Object_1411831D0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141183A20": {
 "name": "Serialize",
@@ -185959,6 +186397,12 @@
 "proto": "void()",
 "source": "definition in 0x0000000141183F80",
 "text": "void Message_14124FC70::sub_0000000141183F80();"
+},
+"0x0000000141184000": {
+"name": "Object_141183E80::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141184000",
+"text": "bool Object_141183E80::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411841A0": {
 "name": "sub_00000001411841A0",
@@ -186086,6 +186530,12 @@
 "source": "definition in 0x0000000141185380",
 "text": "void Message_141185380::Clear();"
 },
+"0x0000000141185400": {
+"name": "Object_141185280::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141185400",
+"text": "bool Object_141185280::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141185620": {
 "name": "Message_141185620::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -186182,6 +186632,12 @@
 "source": "definition in 0x00000001411877B0",
 "text": "void Message_141251750::sub_00000001411877B0();"
 },
+"0x0000000141187850": {
+"name": "Object_1411876A0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141187850",
+"text": "bool Object_1411876A0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141187AB0": {
 "name": "Message_141187AB0::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -186225,10 +186681,10 @@
 "text": "void Message_141187F90::Clear();"
 },
 "0x00000001411881D0": {
-"name": "sub_00000001411881D0",
-"proto": "bool(Message_1411881D0*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001411881D0(Message_1411881D0* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Message_1411881D0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x00000001411881D0",
+"text": "bool Message_1411881D0::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x00000001411886D0": {
 "name": "Serialize",
@@ -186272,6 +186728,12 @@
 "source": "definition in 0x0000000141188E30",
 "text": "void Message_141251750::sub_0000000141188E30();"
 },
+"0x0000000141188ED0": {
+"name": "Object_141188D20::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141188ED0",
+"text": "bool Object_141188D20::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141189130": {
 "name": "Message_141189130::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -186307,6 +186769,12 @@
 "proto": "void()",
 "source": "definition in 0x0000000141189620",
 "text": "void Message_141189620::Clear();"
+},
+"0x00000001411896B0": {
+"name": "sub_00000001411896B0",
+"proto": "bool(Sub_141216F30_1*,CodedInput_14122C5C0*)",
+"source": "declarations in 1 unit(s)",
+"text": "bool sub_00000001411896B0(Sub_141216F30_1* pThis, CodedInput_14122C5C0* pInput);"
 },
 "0x00000001411899C0": {
 "name": "Message_1411899C0::Serialize",
@@ -186584,6 +187052,12 @@
 "source": "definition in 0x000000014118D600",
 "text": "void Message_141251750::sub_000000014118D600();"
 },
+"0x000000014118D6A0": {
+"name": "Object_14118D4F0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014118D6A0",
+"text": "bool Object_14118D4F0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014118D900": {
 "name": "sub_000000014118D900",
 "proto": "unsigned char*(Message_14118D900*,unsigned char*)",
@@ -186604,9 +187078,9 @@
 },
 "0x000000014118DE90": {
 "name": "sub_000000014118DE90",
-"proto": "bool(CodedInput_14122C5C0*,Helper_0000000140C60AA0*)",
-"source": "declarations in 9 unit(s)",
-"text": "bool sub_000000014118DE90(CodedInput_14122C5C0* input, Helper_0000000140C60AA0* value);"
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*,Helper_0000000140C60AA0*)",
+"source": "declarations in 60 unit(s)",
+"text": "bool sub_000000014118DE90(::google::protobuf::io::CodedInputStream* input, Helper_0000000140C60AA0* value);"
 },
 "0x000000014118E0E0": {
 "name": "sub_000000014118E0E0",
@@ -186703,6 +187177,12 @@
 "proto": "bool(CodedInputStream*,RepeatedField<unsigned long long>*)",
 "source": "definition in 0x000000014118F600",
 "text": "bool sub_000000014118F600(CodedInputStream* input, RepeatedField<uint64>* values);"
+},
+"0x000000014118F770": {
+"name": "sub_000000014118F770",
+"proto": "bool(CodedInput_14122C5C0*,Sub_141180AF0_10*)",
+"source": "declarations in 2 unit(s)",
+"text": "bool sub_000000014118F770(CodedInput_14122C5C0* input, Sub_141180AF0_10* value);"
 },
 "0x000000014118FB90": {
 "name": "sub_00000014118FB90",
@@ -186812,11 +187292,23 @@
 "source": "definition in 0x0000000141191970",
 "text": "Message_141191970* sub_0000000141191970(RepeatedPtrField_141191970* pField);"
 },
+"0x0000000141191A20": {
+"name": "sub_0000000141191A20",
+"proto": "Sub_141180AF0_10*(Repeated_141180AF0_10*)",
+"source": "declarations in 2 unit(s)",
+"text": "Sub_141180AF0_10* sub_0000000141191A20(Repeated_141180AF0_10* pField);"
+},
 "0x0000000141191AD0": {
 "name": "sub_0000000141191AD0",
 "proto": "Sub_141190A30_4*(Repeated_141190A30_4*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "Sub_141190A30_4* sub_0000000141191AD0(Repeated_141190A30_4* pField);"
+},
+"0x0000000141191D20": {
+"name": "sub_0000000141191D20",
+"proto": "Message_141190A30*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 1 unit(s)",
+"text": "Message_141190A30* sub_0000000141191D20(RepeatedPtrField_14015C740* pField);"
 },
 "0x00000001411920B0": {
 "name": "sub_00000001411920B0",
@@ -186944,6 +187436,12 @@
 "source": "definition in 0x0000000141193DD0",
 "text": "void Message_141193DD0::Clear();"
 },
+"0x0000000141193EC0": {
+"name": "Object_141193C60::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141193EC0",
+"text": "bool Object_141193C60::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141194120": {
 "name": "Message_141194120::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -186993,10 +187491,10 @@
 "text": "void Message_141194720::Clear();"
 },
 "0x0000000141194870": {
-"name": "sub_0000000141194870",
-"proto": "bool(Message_141194870*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000141194870(Message_141194870* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_141194620::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141194870",
+"text": "bool Object_141194620::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141194B20": {
 "name": "Message_141194B20::Serialize",
@@ -187040,6 +187538,12 @@
 "source": "definition in 0x0000000141195050",
 "text": "sub_0000000141195050_Object* sub_0000000141195050();"
 },
+"0x0000000141195150": {
+"name": "Object_141194FB0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141195150",
+"text": "bool Object_141194FB0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411954A0": {
 "name": "Message_1411954A0::ByteSize",
 "proto": "int() const",
@@ -187075,6 +187579,12 @@
 "proto": "Object_1411957D0*()",
 "source": "definition in 0x00000001411957D0",
 "text": "Object_1411957D0* sub_00000001411957D0();"
+},
+"0x00000001411958E0": {
+"name": "Object_141195730::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411958E0",
+"text": "bool Object_141195730::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141195DB0": {
 "name": "Message_0000000141195DB0::MergeFrom",
@@ -187287,10 +187797,10 @@
 "text": "Object_1411D9920* sub_0000000141199250();"
 },
 "0x00000001411992D0": {
-"name": "sub_00000001411992D0",
-"proto": "bool(Msg_141296D70*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001411992D0(Msg_141296D70* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_1411991D0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411992D0",
+"text": "bool Object_1411991D0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411995A0": {
 "name": "Message_1411995A0::Serialize",
@@ -187406,6 +187916,12 @@
 "source": "definition in 0x000000014119CD90",
 "text": "void Message_14119CD90::Clear();"
 },
+"0x000000014119CE20": {
+"name": "Object_14119CC90::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014119CE20",
+"text": "bool Object_14119CC90::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014119D090": {
 "name": "Message_14119D090::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -187502,6 +188018,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "void sub_000000014119DE30(Message_14073F9D0* pMessage);"
 },
+"0x000000014119DEB0": {
+"name": "Message_14119DEB0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x000000014119DEB0",
+"text": "bool Message_14119DEB0::MergePartialFromCodedStream(CodedInputStream* input);"
+},
 "0x000000014119E100": {
 "name": "Message_14119E100::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -187550,6 +188072,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "void sub_000000014119E720(Message_14073F9D0* pMessage);"
 },
+"0x000000014119E7A0": {
+"name": "Object_14119E600::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014119E7A0",
+"text": "bool Object_14119E600::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014119EA40": {
 "name": "Message_14119EA40::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -187591,6 +188119,12 @@
 "proto": "sub_000000014119EDE0_Object*()",
 "source": "definition in 0x000000014119EDE0",
 "text": "sub_000000014119EDE0_Object* sub_000000014119EDE0();"
+},
+"0x000000014119EE60": {
+"name": "Object_14119ED40::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014119EE60",
+"text": "bool Object_14119ED40::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014119F100": {
 "name": "Message_14119F100::Serialize",
@@ -187677,10 +188211,10 @@
 "text": "void* sub_00000001411A0800();"
 },
 "0x00000001411A0930": {
-"name": "sub_00000001411A0930",
-"proto": "bool(SubMessage_140C60CE0*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001411A0930(SubMessage_140C60CE0* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_1411A06D0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411A0930",
+"text": "bool Object_1411A06D0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411A0E90": {
 "name": "Serialize",
@@ -187718,6 +188252,12 @@
 "source": "definition in 0x00000001411A1630",
 "text": "Msg_00000001411A1630* sub_00000001411A1630();"
 },
+"0x00000001411A1790": {
+"name": "Object_1411A14C0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411A1790",
+"text": "bool Object_1411A14C0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411A1B10": {
 "name": "Message_1411A1B10::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -187754,6 +188294,12 @@
 "source": "definition in 0x00000001411A1F30",
 "text": "void Message_14124FC70::sub_00000001411A1F30();"
 },
+"0x00000001411A1FB0": {
+"name": "Object_1411A1FB0::sub_00000001411A1FB0",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411A1FB0",
+"text": "bool Object_1411A1FB0::sub_00000001411A1FB0(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411A2150": {
 "name": "sub_00000001411A2150",
 "proto": "unsigned char*(Message_1411A2150*,unsigned char*)",
@@ -187785,10 +188331,10 @@
 "text": "Message_1411A2610* sub_00000001411A2610();"
 },
 "0x00000001411A2780": {
-"name": "sub_00000001411A2780",
-"proto": "bool(Message_140C60D50*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001411A2780(Message_140C60D50* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_1411A24F0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411A2780",
+"text": "bool Object_1411A24F0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411A2EC0": {
 "name": "Message_00000001411A2EC0::MergeFrom",
@@ -187821,10 +188367,10 @@
 "text": "void Message_1411A33F0::Clear();"
 },
 "0x00000001411A3480": {
-"name": "sub_00000001411A3480",
-"proto": "bool(Message_141103810*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001411A3480(Message_141103810* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_1411A3250::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411A3480",
+"text": "bool Object_1411A3250::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411A3750": {
 "name": "Message_1411A3750::Serialize",
@@ -187849,6 +188395,12 @@
 "proto": "void**(void*,void**)",
 "source": "definition in 0x00000001411A3B70",
 "text": "void** sub_00000001411A3B70(void* p1, void** pOut);"
+},
+"0x00000001411A3E10": {
+"name": "Object_1411A3BA0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411A3E10",
+"text": "bool Object_1411A3BA0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411A4440": {
 "name": "Message_00000001411A4440::MergeFrom",
@@ -187887,10 +188439,10 @@
 "text": "void Message_1411A47B0::Clear();"
 },
 "0x00000001411A4860": {
-"name": "sub_00000001411A4860",
-"proto": "bool(Message_1411A4860*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001411A4860(Message_1411A4860* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_1411A4650::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411A4860",
+"text": "bool Object_1411A4650::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411A4E80": {
 "name": "Message_00000001411A4E80::MergeFrom",
@@ -188018,6 +188570,12 @@
 "source": "definition in 0x00000001411A7C40",
 "text": "void Message_1411A7C40::Clear();"
 },
+"0x00000001411A7CF0": {
+"name": "Object_1411A7B30::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411A7CF0",
+"text": "bool Object_1411A7B30::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411A8200": {
 "name": "Message_00000001411A8200::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -188108,6 +188666,12 @@
 "source": "definition in 0x00000001411A8C50",
 "text": "void Message_140742E00::sub_00000001411A8C50();"
 },
+"0x00000001411A8D00": {
+"name": "Object_1411A8B20::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411A8D00",
+"text": "bool Object_1411A8B20::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411A9030": {
 "name": "Message_1411A9030::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -188151,10 +188715,10 @@
 "text": "void sub_00000001411A9720(Message_1411A9720* pThis);"
 },
 "0x00000001411A97D0": {
-"name": "sub_00000001411A97D0",
-"proto": "bool(Message_1411A97D0*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001411A97D0(Message_1411A97D0* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_1411A9580::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411A97D0",
+"text": "bool Object_1411A9580::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411A9B00": {
 "name": "Message_1411A9B00::Serialize",
@@ -188252,6 +188816,12 @@
 "source": "definition in 0x00000001411AB160",
 "text": "void Message_140742E00::sub_00000001411AB160();"
 },
+"0x00000001411AB210": {
+"name": "Object_1411AB030::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411AB210",
+"text": "bool Object_1411AB030::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411AB540": {
 "name": "Message_1411AB540::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -188295,10 +188865,10 @@
 "text": "void Message_1411ABA10::Clear();"
 },
 "0x00000001411ABAD0": {
-"name": "sub_00000001411ABAD0",
-"proto": "bool(Msg_1411DC920*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001411ABAD0(Msg_1411DC920* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_1411AB8D0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411ABAD0",
+"text": "bool Object_1411AB8D0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411AC050": {
 "name": "Message_00000001411AC050::MergeFrom",
@@ -188327,7 +188897,7 @@
 "0x00000001411AC5C0": {
 "name": "sub_00000001411AC5C0",
 "proto": "bool(CodedInput_14122C5C0*,SubMessage_141199C50*)",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "bool sub_00000001411AC5C0(CodedInput_14122C5C0* input, SubMessage_141199C50* value);"
 },
 "0x00000001411AC7D0": {
@@ -188450,6 +189020,24 @@
 "source": "definition in 0x00000001411AE280",
 "text": "bool sub_00000001411AE280(CodedInput_14122C5C0* input, Message_1411A97D0* value);"
 },
+"0x00000001411AE5D0": {
+"name": "sub_00000001411AE5D0",
+"proto": "Message_14118E2B0*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 2 unit(s)",
+"text": "Message_14118E2B0* sub_00000001411AE5D0(RepeatedPtrField_14015C740* pField);"
+},
+"0x00000001411AE680": {
+"name": "sub_00000001411AE680",
+"proto": "Message_14119F8D0*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 1 unit(s)",
+"text": "Message_14119F8D0* sub_00000001411AE680(RepeatedPtrField_14015C740* pField);"
+},
+"0x00000001411AE770": {
+"name": "sub_00000001411AE770",
+"proto": "Message_1411AA2A0*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 2 unit(s)",
+"text": "Message_1411AA2A0* sub_00000001411AE770(RepeatedPtrField_14015C740* pField);"
+},
 "0x00000001411AE840": {
 "name": "sub_00000001411AE840",
 "proto": "void*(Field_1411AE840*)",
@@ -188540,6 +189128,12 @@
 "source": "definition in 0x00000001411B08D0",
 "text": "void Message_1411B08D0::Clear();"
 },
+"0x00000001411B0950": {
+"name": "Object_1411B07D0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411B0950",
+"text": "bool Object_1411B07D0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411B0AF0": {
 "name": "Message_1411B0AF0::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -188599,6 +189193,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001411B1690",
 "text": "void Message_1411B1690::Clear();"
+},
+"0x00000001411B1700": {
+"name": "Object_1411B30B0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411B1700",
+"text": "bool Object_1411B30B0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411B17F0": {
 "name": "Message_1411B17F0::Serialize",
@@ -188689,6 +189289,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001411B2570",
 "text": "void Message_1411B2570::Clear();"
+},
+"0x00000001411B25F0": {
+"name": "Object_1411B2470::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411B25F0",
+"text": "bool Object_1411B2470::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411B2840": {
 "name": "Message_1411B2840::Serialize",
@@ -188876,6 +189482,12 @@
 "source": "definition in 0x00000001411B4320",
 "text": "void Message_1411B4320::Clear();"
 },
+"0x00000001411B43A0": {
+"name": "Object_1411B4220::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411B43A0",
+"text": "bool Object_1411B4220::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411B4610": {
 "name": "Message_1411B4610::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -188899,6 +189511,18 @@
 "proto": "bool(CodedInput_14122C5C0*,Message_141207290*)",
 "source": "definition in 0x00000001411B4920",
 "text": "bool sub_00000001411B4920(CodedInput_14122C5C0* input, Message_141207290* value);"
+},
+"0x00000001411B4A40": {
+"name": "sub_00000001411B4A40",
+"proto": "Message_141207290*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 4 unit(s)",
+"text": "Message_141207290* sub_00000001411B4A40(RepeatedPtrField_14015C740* pField);"
+},
+"0x00000001411B4BC0": {
+"name": "sub_00000001411B4BC0",
+"proto": "void*(void*)",
+"source": "declarations in 1 unit(s)",
+"text": "void* sub_00000001411B4BC0(void* pThis);"
 },
 "0x00000001411B4C50": {
 "name": "sub_00000001411B4C50",
@@ -189026,6 +189650,12 @@
 "source": "definition in 0x00000001411B92F0",
 "text": "void Message_1411B92F0::Clear();"
 },
+"0x00000001411B93B0": {
+"name": "Object_1411B93B0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411B93B0",
+"text": "bool Object_1411B93B0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411B9720": {
 "name": "Message_1411B9720::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -189068,6 +189698,12 @@
 "source": "definition in 0x00000001411B9C10",
 "text": "void Message_1411B9C10::Clear();"
 },
+"0x00000001411B9CB0": {
+"name": "Object_1411B9A60::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411B9CB0",
+"text": "bool Object_1411B9A60::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411B9F50": {
 "name": "sub_00000001411B9F50",
 "proto": "sub_000000014122C650Res*(Message*,sub_000000014122C650Res*)",
@@ -189103,6 +189739,12 @@
 "proto": "Msg_00000001411BA4D0*()",
 "source": "definition in 0x00000001411BA4D0",
 "text": "Msg_00000001411BA4D0* sub_00000001411BA4D0();"
+},
+"0x00000001411BA610": {
+"name": "Object_1411BA3C0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411BA610",
+"text": "bool Object_1411BA3C0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411BA960": {
 "name": "Message_1411BA960::Serialize",
@@ -189140,6 +189782,12 @@
 "source": "definition in 0x00000001411BAD20",
 "text": "Object_1411BAD20* sub_00000001411BAD20();"
 },
+"0x00000001411BAE60": {
+"name": "Object_1411BAC80::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411BAE60",
+"text": "bool Object_1411BAC80::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411BB3A0": {
 "name": "Message_00000001411BB3A0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -189169,6 +189817,12 @@
 "proto": "Object_1411BB610*()",
 "source": "definition in 0x00000001411BB610",
 "text": "Object_1411BB610* sub_00000001411BB610();"
+},
+"0x00000001411BB680": {
+"name": "Object_1411BB590::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411BB680",
+"text": "bool Object_1411BB590::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411BB7F0": {
 "name": "Message_1411C4020::sub_00000001411BB7F0",
@@ -189230,6 +189884,12 @@
 "source": "definition in 0x00000001411BBD40",
 "text": "void Message_14120EAA0::sub_00000001411BBD40();"
 },
+"0x00000001411BBDC0": {
+"name": "Object_1411BBC40::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411BBDC0",
+"text": "bool Object_1411BBC40::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411BC000": {
 "name": "Message_1411BC000::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -189272,6 +189932,12 @@
 "source": "definition in 0x00000001411BC3D0",
 "text": "void Message_141251750::sub_00000001411BC3D0();"
 },
+"0x00000001411BC470": {
+"name": "Object_1411BC470::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411BC470",
+"text": "bool Object_1411BC470::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411BC6D0": {
 "name": "Message_1411BC6D0::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -189313,6 +189979,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001411BCB30",
 "text": "void Message_14124FC70::sub_00000001411BCB30();"
+},
+"0x00000001411BCBB0": {
+"name": "Object_1411BCBB0::sub_00000001411BCBB0",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411BCBB0",
+"text": "bool Object_1411BCBB0::sub_00000001411BCBB0(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411BCD50": {
 "name": "sub_00000001411BCD50",
@@ -189379,6 +190051,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001411BD430",
 "text": "void Message_1411BD430::Clear();"
+},
+"0x00000001411BD4D0": {
+"name": "Object_1411BD2B0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411BD4D0",
+"text": "bool Object_1411BD2B0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411BD690": {
 "name": "sub_00000001411BD690",
@@ -189530,6 +190208,12 @@
 "source": "definition in 0x00000001411BEA40",
 "text": "void Message_1411BEA40::Clear();"
 },
+"0x00000001411BEB30": {
+"name": "Object_1411BE7C0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411BEB30",
+"text": "bool Object_1411BE7C0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411BEFD0": {
 "name": "Message_1411BEFD0::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -189571,6 +190255,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001411BF5B0",
 "text": "void Message_1411BF5B0::Clear();"
+},
+"0x00000001411BF660": {
+"name": "Object_1411BF3F0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411BF660",
+"text": "bool Object_1411BF3F0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411BF9E0": {
 "name": "Message_1411BF9E0::Serialize",
@@ -189614,6 +190304,12 @@
 "source": "definition in 0x00000001411BFF30",
 "text": "void Message_1411BFF30::Clear();"
 },
+"0x00000001411BFFE0": {
+"name": "Object_1411BFD80::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411BFFE0",
+"text": "bool Object_1411BFD80::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411C02F0": {
 "name": "Message_1411C02F0::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -189655,6 +190351,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001411C0800",
 "text": "void Message_1411C0800::Clear();"
+},
+"0x00000001411C08B0": {
+"name": "Object_1411C0640::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411C08B0",
+"text": "bool Object_1411C0640::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411C0C30": {
 "name": "Message_1411C0C30::Serialize",
@@ -189698,6 +190400,12 @@
 "source": "definition in 0x00000001411C1190",
 "text": "void Message_1411C1190::Clear();"
 },
+"0x00000001411C1240": {
+"name": "Object_1411C0FD0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411C1240",
+"text": "bool Object_1411C0FD0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411C1660": {
 "name": "Message_1411C1660::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -189739,6 +190447,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001411C1BC0",
 "text": "void Message_1411C1BC0::Clear();"
+},
+"0x00000001411C1C70": {
+"name": "Object_1411C1A10::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411C1C70",
+"text": "bool Object_1411C1A10::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411C1F80": {
 "name": "Message_1411C1F80::Serialize",
@@ -189794,6 +190508,18 @@
 "source": "declarations in 1 unit(s)",
 "text": "int sub_00000001411C2890(Element_1411C4020* pElement);"
 },
+"0x00000001411C29C0": {
+"name": "sub_00000001411C29C0",
+"proto": "Message_1412A1230*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 1 unit(s)",
+"text": "Message_1412A1230* sub_00000001411C29C0(RepeatedPtrField_14015C740* pField);"
+},
+"0x00000001411C2AC0": {
+"name": "sub_00000001411C2AC0",
+"proto": "Message_1411A97D0*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 1 unit(s)",
+"text": "Message_1411A97D0* sub_00000001411C2AC0(RepeatedPtrField_14015C740* pField);"
+},
 "0x00000001411C2BA0": {
 "name": "sub_00000001411C2BA0",
 "proto": "void()",
@@ -189836,6 +190562,12 @@
 "source": "definition in 0x00000001411C37B0",
 "text": "void Message_1411C37B0::Clear();"
 },
+"0x00000001411C3830": {
+"name": "Object_1411C36A0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411C3830",
+"text": "bool Object_1411C36A0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411C3980": {
 "name": "Message_1411C3980::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -189871,6 +190603,12 @@
 "proto": "sub_00000001411C3E40_Object*()",
 "source": "definition in 0x00000001411C3E40",
 "text": "sub_00000001411C3E40_Object* sub_00000001411C3E40();"
+},
+"0x00000001411C3EB0": {
+"name": "Object_1411C3DC0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411C3EB0",
+"text": "bool Object_1411C3DC0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411C3FA0": {
 "name": "Message_1411C3FA0::Serialize",
@@ -189938,6 +190676,12 @@
 "source": "definition in 0x00000001411C45E0",
 "text": "void Message_1411C45E0::Clear();"
 },
+"0x00000001411C4680": {
+"name": "Object_1411C44F0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411C4680",
+"text": "bool Object_1411C44F0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411C4770": {
 "name": "Message_1411C4770::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -189979,6 +190723,12 @@
 "proto": "int(Element_1411C47F0*)",
 "source": "declarations in 1 unit(s)",
 "text": "int sub_00000001411C4C20(Element_1411C47F0* pElement);"
+},
+"0x00000001411C4D50": {
+"name": "sub_00000001411C4D50",
+"proto": "Message_1411C70E0*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 1 unit(s)",
+"text": "Message_1411C70E0* sub_00000001411C4D50(RepeatedPtrField_14015C740* pField);"
 },
 "0x00000001411C4E20": {
 "name": "sub_00000001411C4E20",
@@ -190023,10 +190773,10 @@
 "text": "Object_1411C56C0* sub_00000001411C56C0();"
 },
 "0x00000001411C5730": {
-"name": "MergePartialFromCodedStream",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "Object_1411C5620::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411C5730",
+"text": "bool Object_1411C5620::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411C5840": {
 "name": "sub_00000001411C5840",
@@ -190196,6 +190946,12 @@
 "source": "definition in 0x00000001411C7E10",
 "text": "void Message_1411C7E10::Clear();"
 },
+"0x00000001411C7F00": {
+"name": "Object_1411C7C60::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411C7F00",
+"text": "bool Object_1411C7C60::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411C8110": {
 "name": "sub_00000001411C8110",
 "proto": "sub_000000014122C650Res*(Message*,sub_000000014122C650Res*)",
@@ -190231,6 +190987,12 @@
 "proto": "Object_1411D9920*()",
 "source": "definition in 0x00000001411C85C0",
 "text": "Object_1411D9920* sub_00000001411C85C0();"
+},
+"0x00000001411C8640": {
+"name": "Object_1411C8540::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411C8640",
+"text": "bool Object_1411C8540::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411C8800": {
 "name": "Message_1411C8800::Serialize",
@@ -190309,6 +191071,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001411CA520",
 "text": "void Message_1411CA520::Clear();"
+},
+"0x00000001411CA6E0": {
+"name": "Object_1411CA090::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411CA6E0",
+"text": "bool Object_1411CA090::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411CB7F0": {
 "name": "Message_00000001411CB7F0::MergeFrom",
@@ -190706,6 +191474,12 @@
 "source": "definition in 0x00000001411D2270",
 "text": "Object_1411D9920* sub_00000001411D2270();"
 },
+"0x00000001411D22F0": {
+"name": "Object_1411D21F0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411D22F0",
+"text": "bool Object_1411D21F0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411D2510": {
 "name": "Message_1411D2510::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -190863,10 +191637,10 @@
 "text": "void Message_1411D3E60::Clear();"
 },
 "0x00000001411D3F20": {
-"name": "sub_00000001411D3F20",
-"proto": "bool(Message_1411D3F20*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001411D3F20(Message_1411D3F20* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_1411D3D20::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411D3F20",
+"text": "bool Object_1411D3D20::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411D4530": {
 "name": "Serialize",
@@ -190899,10 +191673,10 @@
 "text": "void Message_1411D4D60::Clear();"
 },
 "0x00000001411D4E10": {
-"name": "sub_00000001411D4E10",
-"proto": "bool(Message_1411D4E10*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001411D4E10(Message_1411D4E10* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_1411D4BA0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411D4E10",
+"text": "bool Object_1411D4BA0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411D5540": {
 "name": "Message_00000001411D5540::MergeFrom",
@@ -191037,10 +191811,10 @@
 "text": "void Message_1411D6820::Clear();"
 },
 "0x00000001411D68F0": {
-"name": "sub_00000001411D68F0",
-"proto": "bool(Message_1411D68F0*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001411D68F0(Message_1411D68F0* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_1411D6600::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411D68F0",
+"text": "bool Object_1411D6600::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411D70D0": {
 "name": "Message_00000001411D70D0::MergeFrom",
@@ -191071,6 +191845,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001411D7600",
 "text": "void Message_1411D7600::Clear();"
+},
+"0x00000001411D7690": {
+"name": "Object_1411D7500::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411D7690",
+"text": "bool Object_1411D7500::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411D7950": {
 "name": "Message_1411D7950::Serialize",
@@ -191187,10 +191967,10 @@
 "text": "void sub_00000001411D99A0(Message_1411D99A0* pMessage);"
 },
 "0x00000001411D9A40": {
-"name": "sub_00000001411D9A40",
-"proto": "bool(Msg_141122F30*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001411D9A40(Msg_141122F30* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Message_1411D9A40::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x00000001411D9A40",
+"text": "bool Message_1411D9A40::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x00000001411D9D80": {
 "name": "sub_00000001411D9D80",
@@ -191227,6 +192007,12 @@
 "proto": "sub_00000001411DA4C0_Object*()",
 "source": "definition in 0x00000001411DA4C0",
 "text": "sub_00000001411DA4C0_Object* sub_00000001411DA4C0();"
+},
+"0x00000001411DA540": {
+"name": "Object_1411DA440::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411DA540",
+"text": "bool Object_1411DA440::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411DA790": {
 "name": "Message_1411DA790::Serialize",
@@ -191307,10 +192093,10 @@
 "text": "void Message_1411DB150::Clear();"
 },
 "0x00000001411DB1E0": {
-"name": "sub_00000001411DB1E0",
-"proto": "bool(Message_1411DB1E0*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001411DB1E0(Message_1411DB1E0* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_1411DB040::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411DB1E0",
+"text": "bool Object_1411DB040::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411DB860": {
 "name": "Message_00000001411DB860::MergeFrom",
@@ -191335,6 +192121,12 @@
 "proto": "sub_00000001411DBC20_Object*()",
 "source": "definition in 0x00000001411DBC20",
 "text": "sub_00000001411DBC20_Object* sub_00000001411DBC20();"
+},
+"0x00000001411DBC90": {
+"name": "Object_1411DBBA0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411DBC90",
+"text": "bool Object_1411DBBA0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411DBD80": {
 "name": "Message_1411DBD80::Serialize",
@@ -191381,7 +192173,7 @@
 "0x00000001411DC3B0": {
 "name": "sub_00000001411DC3B0",
 "proto": "Sub_1412617C0_1*(Repeated_1412617C0_1*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "Sub_1412617C0_1* sub_00000001411DC3B0(Repeated_1412617C0_1* pField);"
 },
 "0x00000001411DC480": {
@@ -191516,6 +192308,12 @@
 "source": "definition in 0x00000001411E1A40",
 "text": "void Message_141251750::sub_00000001411E1A40();"
 },
+"0x00000001411E1AE0": {
+"name": "Object_1411E1AE0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411E1AE0",
+"text": "bool Object_1411E1AE0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411E1D40": {
 "name": "sub_00000001411E1D40",
 "proto": "unsigned char*(Message_1411E1D40*,unsigned char*)",
@@ -191557,6 +192355,12 @@
 "proto": "Object_1411E20E0*()",
 "source": "definition in 0x00000001411E20E0",
 "text": "Object_1411E20E0* sub_00000001411E20E0();"
+},
+"0x00000001411E21F0": {
+"name": "Object_1411E2040::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411E21F0",
+"text": "bool Object_1411E2040::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411E28E0": {
 "name": "Message_00000001411E28E0::MergeFrom",
@@ -191630,6 +192434,12 @@
 "source": "definition in 0x00000001411E31E0",
 "text": "Object_1411E31E0* sub_00000001411E31E0();"
 },
+"0x00000001411E3350": {
+"name": "Object_1411E3120::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411E3350",
+"text": "bool Object_1411E3120::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411E38A0": {
 "name": "Message_00000001411E38A0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -191671,6 +192481,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001411E3D10",
 "text": "void Message_1411E3D10::Clear();"
+},
+"0x00000001411E3DC0": {
+"name": "Message_1411E3DC0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x00000001411E3DC0",
+"text": "bool Message_1411E3DC0::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x00000001411E4210": {
 "name": "Message_00000001411E4210::MergeFrom",
@@ -191864,6 +192680,12 @@
 "source": "definition in 0x00000001411E6040",
 "text": "Object_1412654B0* sub_00000001411E6040();"
 },
+"0x00000001411E6160": {
+"name": "Object_1411E5F70::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411E6160",
+"text": "bool Object_1411E5F70::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411E64C0": {
 "name": "Message_1411E64C0::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -191899,6 +192721,12 @@
 "proto": "Object_1411E6910*()",
 "source": "definition in 0x00000001411E6910",
 "text": "Object_1411E6910* sub_00000001411E6910();"
+},
+"0x00000001411E6A30": {
+"name": "Object_1411E6850::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411E6A30",
+"text": "bool Object_1411E6850::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411E6DB0": {
 "name": "Message_1411E6DB0::Serialize",
@@ -191978,6 +192806,12 @@
 "source": "definition in 0x00000001411E7F90",
 "text": "Object_1411E7F90* sub_00000001411E7F90();"
 },
+"0x00000001411E80A0": {
+"name": "Object_1411E7ED0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411E80A0",
+"text": "bool Object_1411E7ED0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411E8420": {
 "name": "Message_1411E8420::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -192019,6 +192853,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001411E8900",
 "text": "void Message_1411E8900::Clear();"
+},
+"0x00000001411E89B0": {
+"name": "Object_1411E87C0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411E89B0",
+"text": "bool Object_1411E87C0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411E8CE0": {
 "name": "Message_1411E8CE0::Serialize",
@@ -192116,6 +192956,12 @@
 "source": "definition in 0x00000001411E9AB0",
 "text": "void Message_140742E00::sub_00000001411E9AB0();"
 },
+"0x00000001411E9B60": {
+"name": "Object_1411E9970::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411E9B60",
+"text": "bool Object_1411E9970::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411E9E90": {
 "name": "Message_1411E9E90::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -192158,6 +193004,12 @@
 "source": "definition in 0x00000001411EA4D0",
 "text": "Object_1411EA4D0* sub_00000001411EA4D0();"
 },
+"0x00000001411EA540": {
+"name": "Object_1411EA400::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411EA540",
+"text": "bool Object_1411EA400::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411EA870": {
 "name": "Message_1411EA870::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -192199,6 +193051,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001411EAD40",
 "text": "void Message_1411EAD40::Clear();"
+},
+"0x00000001411EADF0": {
+"name": "Object_1411EADF0::sub_00000001411EADF0",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411EADF0",
+"text": "bool Object_1411EADF0::sub_00000001411EADF0(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411EB120": {
 "name": "Message_1411EB120::Serialize",
@@ -192278,6 +193136,12 @@
 "source": "definition in 0x00000001411EBDF0",
 "text": "Object_1411EBDF0* sub_00000001411EBDF0();"
 },
+"0x00000001411EBF90": {
+"name": "Object_1411EBF90::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411EBF90",
+"text": "bool Object_1411EBF90::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411EC4C0": {
 "name": "Message_00000001411EC4C0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -192313,6 +193177,12 @@
 "proto": "Object_1411EC900*()",
 "source": "definition in 0x00000001411EC900",
 "text": "Object_1411EC900* sub_00000001411EC900();"
+},
+"0x00000001411ECA10": {
+"name": "Object_1411ED1E0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411ECA10",
+"text": "bool Object_1411ED1E0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411ECCF0": {
 "name": "Message_1411ECCF0::Serialize",
@@ -192452,6 +193322,12 @@
 "source": "definition in 0x00000001411EE020",
 "text": "Object_1411EE020* sub_00000001411EE020();"
 },
+"0x00000001411EE1C0": {
+"name": "Object_1411EE1C0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411EE1C0",
+"text": "bool Object_1411EE1C0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411EE6F0": {
 "name": "Message_00000001411EE6F0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -192481,6 +193357,12 @@
 "proto": "Object_1411EE990*()",
 "source": "definition in 0x00000001411EE990",
 "text": "Object_1411EE990* sub_00000001411EE990();"
+},
+"0x00000001411EEA00": {
+"name": "Object_1411EE8D0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411EEA00",
+"text": "bool Object_1411EE8D0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411EECD0": {
 "name": "Message_1411EECD0::Serialize",
@@ -192524,6 +193406,12 @@
 "source": "definition in 0x00000001411EF1F0",
 "text": "void Message_1411EF1F0::Clear();"
 },
+"0x00000001411EF350": {
+"name": "Message_1411EF350::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x00000001411EF350",
+"text": "bool Message_1411EF350::MergePartialFromCodedStream(CodedInputStream* input);"
+},
 "0x00000001411EF6E0": {
 "name": "Message_1411EF6E0::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -192554,6 +193442,12 @@
 "source": "definition in 0x00000001411EFAD0",
 "text": "Object_1411EFAD0* sub_00000001411EFAD0();"
 },
+"0x00000001411EFCE0": {
+"name": "Object_1411EF9E0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411EFCE0",
+"text": "bool Object_1411EF9E0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411F0310": {
 "name": "Message_00000001411F0310::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -192577,6 +193471,12 @@
 "proto": "Object_1411F0630*()",
 "source": "definition in 0x00000001411F0630",
 "text": "Object_1411F0630* sub_00000001411F0630();"
+},
+"0x00000001411F0790": {
+"name": "Object_1411F0540::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411F0790",
+"text": "bool Object_1411F0540::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411F0F10": {
 "name": "Message_00000001411F0F10::MergeFrom",
@@ -192602,6 +193502,12 @@
 "source": "definition in 0x00000001411F1230",
 "text": "Object_1411F1230* sub_00000001411F1230();"
 },
+"0x00000001411F1380": {
+"name": "Object_1411F1140::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411F1380",
+"text": "bool Object_1411F1140::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411F1950": {
 "name": "Message_00000001411F1950::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -192625,6 +193531,12 @@
 "proto": "Message_1411F1C60*()",
 "source": "definition in 0x00000001411F1C60",
 "text": "Message_1411F1C60* sub_00000001411F1C60();"
+},
+"0x00000001411F1DA0": {
+"name": "Message_1411F1DA0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x00000001411F1DA0",
+"text": "bool Message_1411F1DA0::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x00000001411F23C0": {
 "name": "Message_00000001411F23C0::MergeFrom",
@@ -192650,6 +193562,12 @@
 "source": "definition in 0x00000001411F26E0",
 "text": "Message_1411F26E0* sub_00000001411F26E0();"
 },
+"0x00000001411F2760": {
+"name": "Object_1411F2600::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411F2760",
+"text": "bool Object_1411F2600::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411F2D80": {
 "name": "Message_00000001411F2D80::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -192673,6 +193591,12 @@
 "proto": "void(D2Object1411F2FE0Strc*)",
 "source": "definition in 0x00000001411F2FE0",
 "text": "void sub_00000001411F2FE0(D2Object1411F2FE0Strc* pObject);"
+},
+"0x00000001411F3190": {
+"name": "Object_1411F2F80::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411F3190",
+"text": "bool Object_1411F2F80::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411F37F0": {
 "name": "Message_00000001411F37F0::MergeFrom",
@@ -192704,6 +193628,12 @@
 "source": "definition in 0x00000001411F3AE0",
 "text": "Object_1411F3AE0* sub_00000001411F3AE0();"
 },
+"0x00000001411F3CD0": {
+"name": "Message_1411F3CD0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x00000001411F3CD0",
+"text": "bool Message_1411F3CD0::MergePartialFromCodedStream(CodedInputStream* input);"
+},
 "0x00000001411F4490": {
 "name": "Message_00000001411F4490::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -192727,6 +193657,12 @@
 "proto": "Object_1411F47B0*()",
 "source": "definition in 0x00000001411F47B0",
 "text": "Object_1411F47B0* sub_00000001411F47B0();"
+},
+"0x00000001411F4830": {
+"name": "Object_1411F46C0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411F4830",
+"text": "bool Object_1411F46C0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411F50A0": {
 "name": "Message_00000001411F50A0::MergeFrom",
@@ -192752,6 +193688,12 @@
 "source": "definition in 0x00000001411F53C0",
 "text": "Object_1411F53C0* sub_00000001411F53C0();"
 },
+"0x00000001411F5510": {
+"name": "Object_1411F52D0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411F5510",
+"text": "bool Object_1411F52D0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411F5B40": {
 "name": "Message_00000001411F5B40::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -192775,6 +193717,12 @@
 "proto": "Object_1411F5E40*()",
 "source": "definition in 0x00000001411F5E40",
 "text": "Object_1411F5E40* sub_00000001411F5E40();"
+},
+"0x00000001411F5F80": {
+"name": "Object_1411F5D70::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411F5F80",
+"text": "bool Object_1411F5D70::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411F6690": {
 "name": "Message_00000001411F6690::MergeFrom",
@@ -192854,11 +193802,41 @@
 "source": "declarations in 1 unit(s)",
 "text": "unsigned char* sub_00000001411F7C80(int nField, IMessage* pMessage, unsigned char* pTarget);"
 },
+"0x00000001411F7E80": {
+"name": "sub_00000001411F7E80",
+"proto": "bool(CodedInput_14122C5C0*,Message_1411F7E80*)",
+"source": "definition in 0x00000001411F7E80",
+"text": "bool sub_00000001411F7E80(CodedInput_14122C5C0* input, Message_1411F7E80* value);"
+},
 "0x00000001411F80B0": {
 "name": "sub_00000001411F80B0",
 "proto": "unsigned char*(int,IMessage*,unsigned char*)",
 "source": "declarations in 2 unit(s)",
 "text": "unsigned char* sub_00000001411F80B0(int nField, IMessage* pMessage, unsigned char* pTarget);"
+},
+"0x00000001411F8340": {
+"name": "sub_00000001411F8340",
+"proto": "bool(CodedInput_14122C5C0*,Message_1411F8340*)",
+"source": "definition in 0x00000001411F8340",
+"text": "bool sub_00000001411F8340(CodedInput_14122C5C0* input, Message_1411F8340* value);"
+},
+"0x00000001411F85A0": {
+"name": "sub_00000001411F85A0",
+"proto": "bool(CodedInput_14122C5C0*,Message_1411F85A0*)",
+"source": "definition in 0x00000001411F85A0",
+"text": "bool sub_00000001411F85A0(CodedInput_14122C5C0* input, Message_1411F85A0* value);"
+},
+"0x00000001411F8970": {
+"name": "sub_00000001411F8970",
+"proto": "Sub_1411E3DC0_1*(Repeated_1411E3DC0_1*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_1411E3DC0_1* sub_00000001411F8970(Repeated_1411E3DC0_1* pThis);"
+},
+"0x00000001411F8A50": {
+"name": "sub_00000001411F8A50",
+"proto": "Sub_1411F1DA0_4*(Repeated_1411F1DA0_4*)",
+"source": "declarations in 2 unit(s)",
+"text": "Sub_1411F1DA0_4* sub_00000001411F8A50(Repeated_1411F1DA0_4* pField);"
 },
 "0x00000001411F8B10": {
 "name": "sub_00000001411F8B10",
@@ -192949,6 +193927,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001411FA6F0",
 "text": "void Message_1411FA6F0::Clear();"
+},
+"0x00000001411FA770": {
+"name": "Object_1411FA770::sub_00000001411FA770",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411FA770",
+"text": "bool Object_1411FA770::sub_00000001411FA770(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411FA910": {
 "name": "sub_00000001411FA910",
@@ -193142,6 +194126,12 @@
 "source": "definition in 0x00000001411FC3D0",
 "text": "Object_1411FC3D0* sub_00000001411FC3D0();"
 },
+"0x00000001411FC510": {
+"name": "Object_1411FC300::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411FC510",
+"text": "bool Object_1411FC300::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411FCBB0": {
 "name": "Message_00000001411FCBB0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -193177,6 +194167,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001411FCEF0",
 "text": "void Message_140742E00::sub_00000001411FCEF0();"
+},
+"0x00000001411FCFA0": {
+"name": "Object_1411FCFA0::sub_00000001411FCFA0",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411FCFA0",
+"text": "bool Object_1411FCFA0::sub_00000001411FCFA0(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001411FD2D0": {
 "name": "Message_1411FD2D0::Serialize",
@@ -193214,6 +194210,12 @@
 "source": "definition in 0x00000001411FD760",
 "text": "Object_1411FD760* sub_00000001411FD760();"
 },
+"0x00000001411FD880": {
+"name": "Object_1411FD6A0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411FD880",
+"text": "bool Object_1411FD6A0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411FDE80": {
 "name": "Message_00000001411FDE80::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -193231,6 +194233,12 @@
 "proto": "void**(void*,void**)",
 "source": "definition in 0x00000001411FE030",
 "text": "void** sub_00000001411FE030(void* p1, void** pOut);"
+},
+"0x00000001411FE060": {
+"name": "sub_00000001411FE060",
+"proto": "bool(CodedInput_14122C5C0*,Message_1411FE060*)",
+"source": "definition in 0x00000001411FE060",
+"text": "bool sub_00000001411FE060(CodedInput_14122C5C0* input, Message_1411FE060* value);"
 },
 "0x00000001411FE2A0": {
 "name": "sub_00000001411FE2A0",
@@ -193286,6 +194294,12 @@
 "source": "definition in 0x00000001411FF710",
 "text": "void Message_141214DB0::sub_00000001411FF710();"
 },
+"0x00000001411FF7D0": {
+"name": "Object_1411FF7D0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001411FF7D0",
+"text": "bool Object_1411FF7D0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001411FFB40": {
 "name": "Message_1411FFB40::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -193327,6 +194341,12 @@
 "proto": "void()",
 "source": "definition in 0x0000000141200040",
 "text": "void Message_141251750::sub_0000000141200040();"
+},
+"0x00000001412000E0": {
+"name": "Object_1412000E0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412000E0",
+"text": "bool Object_1412000E0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141200340": {
 "name": "Message_141200340::Serialize",
@@ -193405,6 +194425,12 @@
 "proto": "Object_141201040*()",
 "source": "definition in 0x0000000141201040",
 "text": "Object_141201040* sub_0000000141201040();"
+},
+"0x0000000141201150": {
+"name": "Object_141201150::sub_0000000141201150",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141201150",
+"text": "bool Object_141201150::sub_0000000141201150(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141201440": {
 "name": "Message_141201440::Serialize",
@@ -193585,6 +194611,12 @@
 "proto": "Msg_1412046F0*()",
 "source": "definition in 0x00000001412046F0",
 "text": "Msg_1412046F0* sub_00000001412046F0();"
+},
+"0x0000000141204890": {
+"name": "Message_141204890::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000141204890",
+"text": "bool Message_141204890::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x0000000141204F90": {
 "name": "Message_0000000141204F90::MergeFrom",
@@ -193910,6 +194942,12 @@
 "source": "definition in 0x000000014120AF60",
 "text": "SubMessage_14120AF60* sub_000000014120AF60(Message_14120AF60* pThis);"
 },
+"0x000000014120B010": {
+"name": "sub_000000014120B010",
+"proto": "Sub_141212430_10*(Message_141212430*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_141212430_10* sub_000000014120B010(Message_141212430* pThis);"
+},
 "0x000000014120B0A0": {
 "name": "sub_000000014120B0A0",
 "proto": "SubMessage_14120B0A0*(Message_14120B0A0*)",
@@ -194084,6 +195122,12 @@
 "source": "definition in 0x000000014120F760",
 "text": "Object_14120F760* sub_000000014120F760();"
 },
+"0x000000014120F860": {
+"name": "Object_14120F6D0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014120F860",
+"text": "bool Object_14120F6D0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014120FB20": {
 "name": "Message_14120FB20::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -194120,6 +195164,12 @@
 "source": "definition in 0x000000014120FE80",
 "text": "sub_000000014120FE80_Object* sub_000000014120FE80();"
 },
+"0x000000014120FEF0": {
+"name": "Object_14120FE00::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014120FEF0",
+"text": "bool Object_14120FE00::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001412100C0": {
 "name": "Message_1412100C0::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -194150,6 +195200,12 @@
 "source": "definition in 0x0000000141210400",
 "text": "sub_0000000141210400_Object* sub_0000000141210400();"
 },
+"0x0000000141210470": {
+"name": "Object_141210380::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141210470",
+"text": "bool Object_141210380::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141210560": {
 "name": "Message_141210560::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -194179,6 +195235,12 @@
 "proto": "Object_141210840*()",
 "source": "definition in 0x0000000141210840",
 "text": "Object_141210840* sub_0000000141210840();"
+},
+"0x0000000141210980": {
+"name": "Object_141210770::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141210980",
+"text": "bool Object_141210770::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141211040": {
 "name": "Message_0000000141211040::MergeFrom",
@@ -194318,6 +195380,12 @@
 "source": "definition in 0x00000001412122E0",
 "text": "Object_1412122E0* sub_00000001412122E0();"
 },
+"0x0000000141212430": {
+"name": "Message_141212430::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000141212430",
+"text": "bool Message_141212430::MergePartialFromCodedStream(CodedInputStream* input);"
+},
 "0x0000000141212A00": {
 "name": "Message_0000000141212A00::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -194419,6 +195487,12 @@
 "proto": "sub_0000000141213B90_Object*()",
 "source": "definition in 0x0000000141213B90",
 "text": "sub_0000000141213B90_Object* sub_0000000141213B90();"
+},
+"0x0000000141213C00": {
+"name": "Message_141213C00::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000141213C00",
+"text": "bool Message_141213C00::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x0000000141213CF0": {
 "name": "Message_1411C3FA0::sub_0000000141213CF0",
@@ -194654,6 +195728,12 @@
 "source": "definition in 0x00000001412161A0",
 "text": "Object_1412161A0* sub_00000001412161A0();"
 },
+"0x0000000141216210": {
+"name": "Object_141216210::sub_0000000141216210",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141216210",
+"text": "bool Object_141216210::sub_0000000141216210(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001412163B0": {
 "name": "sub_00000001412163B0",
 "proto": "unsigned char*(Message_1412163B0*,unsigned char*)",
@@ -194713,6 +195793,12 @@
 "proto": "sub_0000000141216EC0_Object*()",
 "source": "definition in 0x0000000141216EC0",
 "text": "sub_0000000141216EC0_Object* sub_0000000141216EC0();"
+},
+"0x0000000141216F30": {
+"name": "Message_141216F30::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000141216F30",
+"text": "bool Message_141216F30::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x00000001412173D0": {
 "name": "Message_00000001412173D0::MergeFrom",
@@ -194852,6 +195938,12 @@
 "source": "definition in 0x0000000141218500",
 "text": "Object_141218500* sub_0000000141218500();"
 },
+"0x0000000141218660": {
+"name": "Object_141218660::sub_0000000141218660",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141218660",
+"text": "bool Object_141218660::sub_0000000141218660(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141218A20": {
 "name": "Message_0000000141218A20::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -194875,6 +195967,12 @@
 "proto": "Object_141218C30*()",
 "source": "definition in 0x0000000141218C30",
 "text": "Object_141218C30* sub_0000000141218C30();"
+},
+"0x0000000141218D50": {
+"name": "Object_141218B90::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141218D50",
+"text": "bool Object_141218B90::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141219320": {
 "name": "Message_0000000141219320::MergeFrom",
@@ -194906,6 +196004,12 @@
 "source": "definition in 0x0000000141219570",
 "text": "Object_141219570* sub_0000000141219570();"
 },
+"0x0000000141219690": {
+"name": "Object_1412194D0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141219690",
+"text": "bool Object_1412194D0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141219C00": {
 "name": "Message_0000000141219C00::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -194936,6 +196040,12 @@
 "source": "definition in 0x0000000141219E50",
 "text": "Message_141219E50* sub_0000000141219E50();"
 },
+"0x0000000141219F60": {
+"name": "Object_141219DB0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141219F60",
+"text": "bool Object_141219DB0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014121A480": {
 "name": "Message_000000014121A480::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -194959,6 +196069,12 @@
 "proto": "Object_14121A690*()",
 "source": "definition in 0x000000014121A690",
 "text": "Object_14121A690* sub_000000014121A690();"
+},
+"0x000000014121A7F0": {
+"name": "Object_14121A7F0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014121A7F0",
+"text": "bool Object_14121A7F0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014121AC80": {
 "name": "Message_000000014121AC80::MergeFrom",
@@ -194995,6 +196111,18 @@
 "proto": "bool(CodedInput_14122C5C0*,Message_14121B270*)",
 "source": "definition in 0x000000014121B270",
 "text": "bool sub_000000014121B270(CodedInput_14122C5C0* input, Message_14121B270* value);"
+},
+"0x000000014121B440": {
+"name": "sub_000000014121B440",
+"proto": "Message_14117B460*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 2 unit(s)",
+"text": "Message_14117B460* sub_000000014121B440(RepeatedPtrField_14015C740* pField);"
+},
+"0x000000014121B510": {
+"name": "sub_000000014121B510",
+"proto": "Sub_141216F30_1*(Repeated_141216F30_1*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_141216F30_1* sub_000000014121B510(Repeated_141216F30_1* pThis);"
 },
 "0x000000014121B7A0": {
 "name": "sub_000000014121B7A0",
@@ -195110,6 +196238,12 @@
 "source": "definition in 0x000000014121EE50",
 "text": "Object_14121EE50* sub_000000014121EE50();"
 },
+"0x000000014121EF80": {
+"name": "Object_14121ED80::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014121EF80",
+"text": "bool Object_14121ED80::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014121F580": {
 "name": "Message_000000014121F580::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -195140,6 +196274,12 @@
 "source": "definition in 0x000000014121FA30",
 "text": "Object_14121FA30* sub_000000014121FA30();"
 },
+"0x000000014121FB50": {
+"name": "Object_14121F960::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014121FB50",
+"text": "bool Object_14121F960::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141220060": {
 "name": "Message_0000000141220060::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -195163,6 +196303,12 @@
 "proto": "sub_00000001412202F0_Object*()",
 "source": "definition in 0x00000001412202F0",
 "text": "sub_00000001412202F0_Object* sub_00000001412202F0();"
+},
+"0x0000000141220360": {
+"name": "Object_141220270::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141220360",
+"text": "bool Object_141220270::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001412204D0": {
 "name": "Message_1412204D0::ByteSize",
@@ -195266,6 +196412,12 @@
 "source": "definition in 0x0000000141221B00",
 "text": "sub_0000000141221B00_Object* sub_0000000141221B00();"
 },
+"0x0000000141221B70": {
+"name": "Object_141221A80::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141221B70",
+"text": "bool Object_141221A80::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141221EC0": {
 "name": "Message_0000000141221EC0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -195290,6 +196442,12 @@
 "source": "definition in 0x00000001412220D0",
 "text": "Object_14121FA30* sub_00000001412220D0();"
 },
+"0x00000001412221E0": {
+"name": "Object_141222030::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412221E0",
+"text": "bool Object_141222030::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001412226B0": {
 "name": "Message_00000001412226B0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -195313,6 +196471,12 @@
 "proto": "void**(void*,void**)",
 "source": "definition in 0x0000000141222A10",
 "text": "void** sub_0000000141222A10(void* p1, void** pOut);"
+},
+"0x0000000141222D10": {
+"name": "sub_0000000141222D10",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*,:: google :: protobuf :: RepeatedField<:: google :: protobuf :: uint32>*)",
+"source": "definition in 0x0000000141222D10",
+"text": "bool sub_0000000141222D10(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::RepeatedField< ::google::protobuf::uint32>* values);"
 },
 "0x0000000141222EF0": {
 "name": "sub_0000000141222EF0",
@@ -195458,6 +196622,12 @@
 "source": "definition in 0x0000000141224EF0",
 "text": "sub_0000000141224EF0_Object* sub_0000000141224EF0();"
 },
+"0x0000000141224F60": {
+"name": "Object_141224E70::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141224F60",
+"text": "bool Object_141224E70::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001412252C0": {
 "name": "Message_00000001412252C0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -195475,6 +196645,12 @@
 "proto": "bool(CodedInput_14122C5C0*,Message_141225430*)",
 "source": "definition in 0x0000000141225430",
 "text": "bool sub_0000000141225430(CodedInput_14122C5C0* input, Message_141225430* value);"
+},
+"0x0000000141225640": {
+"name": "sub_0000000141225640",
+"proto": "Message_141225430*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 1 unit(s)",
+"text": "Message_141225430* sub_0000000141225640(RepeatedPtrField_14015C740* pField);"
 },
 "0x0000000141226560": {
 "name": "sub_0000000141226560",
@@ -195531,10 +196707,10 @@
 "text": "void Message_141227050::Clear();"
 },
 "0x0000000141227110": {
-"name": "sub_0000000141227110",
-"proto": "bool(Message_141227110*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000141227110(Message_141227110* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_141226E50::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141227110",
+"text": "bool Object_141226E50::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141227450": {
 "name": "Message_141227450::Serialize",
@@ -195577,6 +196753,12 @@
 "proto": "void()",
 "source": "definition in 0x0000000141227AF0",
 "text": "void Message_141227AF0::Clear();"
+},
+"0x0000000141227C20": {
+"name": "Object_1412279F0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141227C20",
+"text": "bool Object_1412279F0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141227E20": {
 "name": "Message_141227E20::Serialize",
@@ -195782,6 +196964,12 @@
 "source": "definition in 0x000000014122AC50",
 "text": "sub_000000014122AC50_Object* sub_000000014122AC50();"
 },
+"0x000000014122ACC0": {
+"name": "Object_14122ABD0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014122ACC0",
+"text": "bool Object_14122ABD0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014122ADB0": {
 "name": "Message_14122ADB0::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -195827,7 +197015,7 @@
 "0x000000014122B370": {
 "name": "sub_000000014122B370",
 "proto": "Sub_14122E630_1*(Repeated_14122E630_1*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "Sub_14122E630_1* sub_000000014122B370(Repeated_14122E630_1* pField);"
 },
 "0x000000014122B450": {
@@ -195931,6 +197119,12 @@
 "proto": "void()",
 "source": "definition in 0x000000014122CA60",
 "text": "void Message_14124FC70::sub_000000014122CA60();"
+},
+"0x000000014122CAE0": {
+"name": "Object_14122CAE0::sub_000000014122CAE0",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014122CAE0",
+"text": "bool Object_14122CAE0::sub_000000014122CAE0(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014122CC80": {
 "name": "sub_000000014122CC80",
@@ -196155,10 +197349,10 @@
 "text": "void Message_141236CC0::Clear();"
 },
 "0x0000000141236D50": {
-"name": "MergePartialFromCodedStream",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "Message_141236D50::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000141236D50",
+"text": "bool Message_141236D50::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x00000001412374C0": {
 "name": "SerializeWithCachedSizes",
@@ -196304,6 +197498,12 @@
 "source": "definition in 0x000000014123AD40",
 "text": "void Client_14123A930::sub_000000014123AD40(Request_14123A930* pRequest);"
 },
+"0x000000014123AE10": {
+"name": "sub_000000014123AE10",
+"proto": "void*(void*)",
+"source": "declarations in 1 unit(s)",
+"text": "void* sub_000000014123AE10(void* pThis);"
+},
 "0x000000014123AEA0": {
 "name": "sub_000000014123AEA0",
 "proto": "Sub_000000014123AEA0*(Msg_000000014123AEA0*)",
@@ -196400,6 +197600,12 @@
 "source": "definition in 0x000000014123D900",
 "text": "Object_14123D900* sub_000000014123D900();"
 },
+"0x000000014123D980": {
+"name": "Object_14123D880::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014123D980",
+"text": "bool Object_14123D880::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014123DAE0": {
 "name": "Message_14123DAE0::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -196454,6 +197660,12 @@
 "source": "definition in 0x000000014123E210",
 "text": "Object_14123D900* sub_000000014123E210();"
 },
+"0x000000014123E290": {
+"name": "Object_14123E190::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014123E290",
+"text": "bool Object_14123E190::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014123E3F0": {
 "name": "Message_14123E3F0::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -196496,6 +197708,12 @@
 "source": "definition in 0x000000014123E970",
 "text": "void Message_14123E970::Clear();"
 },
+"0x000000014123EA40": {
+"name": "Object_14123EA40::sub_000000014123EA40",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014123EA40",
+"text": "bool Object_14123EA40::sub_000000014123EA40(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014123EC60": {
 "name": "Message_14123EC60::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -196525,6 +197743,12 @@
 "proto": "Object_14123D900*()",
 "source": "definition in 0x000000014123F010",
 "text": "Object_14123D900* sub_000000014123F010();"
+},
+"0x000000014123F090": {
+"name": "Object_14123EF90::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014123F090",
+"text": "bool Object_14123EF90::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014123F1F0": {
 "name": "Message_14123F1F0::Serialize",
@@ -196658,6 +197882,12 @@
 "source": "definition in 0x00000001412401A0",
 "text": "Object_14123D900* sub_00000001412401A0();"
 },
+"0x0000000141240220": {
+"name": "Message_141240220::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000141240220",
+"text": "bool Message_141240220::MergePartialFromCodedStream(CodedInputStream* input);"
+},
 "0x00000001412406B0": {
 "name": "Message_00000001412406B0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -196766,6 +197996,12 @@
 "source": "definition in 0x0000000141241BB0",
 "text": "void Message_141241BB0::Clear();"
 },
+"0x0000000141241C80": {
+"name": "Object_141241AB0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141241C80",
+"text": "bool Object_141241AB0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141241EA0": {
 "name": "Message_141241EA0::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -196856,6 +198092,12 @@
 "source": "definition in 0x0000000141242C00",
 "text": "void Message_141242C00::Clear();"
 },
+"0x0000000141242CD0": {
+"name": "Object_141242B00::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141242CD0",
+"text": "bool Object_141242B00::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141243120": {
 "name": "Message_0000000141243120::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -196922,6 +198164,30 @@
 "source": "definition in 0x0000000141244340",
 "text": "bool sub_0000000141244340(CodedInput_14122C5C0* input, Message_141244340* value);"
 },
+"0x0000000141244530": {
+"name": "sub_0000000141244530",
+"proto": "Message_1411D4E10*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 2 unit(s)",
+"text": "Message_1411D4E10* sub_0000000141244530(RepeatedPtrField_14015C740* pField);"
+},
+"0x0000000141244620": {
+"name": "sub_0000000141244620",
+"proto": "Message_1411D3F20*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 2 unit(s)",
+"text": "Message_1411D3F20* sub_0000000141244620(RepeatedPtrField_14015C740* pField);"
+},
+"0x00000001412446F0": {
+"name": "sub_00000001412446F0",
+"proto": "Message_1411D68F0*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 2 unit(s)",
+"text": "Message_1411D68F0* sub_00000001412446F0(RepeatedPtrField_14015C740* pField);"
+},
+"0x00000001412447E0": {
+"name": "sub_00000001412447E0",
+"proto": "Sub_141240220_1*(Repeated_141240220_1*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_141240220_1* sub_00000001412447E0(Repeated_141240220_1* pThis);"
+},
 "0x00000001412448C0": {
 "name": "sub_00000001412448C0",
 "proto": "void()",
@@ -196957,6 +198223,12 @@
 "proto": "sub_00000001412458B0_Object*()",
 "source": "definition in 0x00000001412458B0",
 "text": "sub_00000001412458B0_Object* sub_00000001412458B0();"
+},
+"0x0000000141245930": {
+"name": "Object_141245830::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141245930",
+"text": "bool Object_141245830::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141245A70": {
 "name": "Message_141245A70::Serialize",
@@ -197000,6 +198272,12 @@
 "source": "definition in 0x0000000141245FC0",
 "text": "void Message_141245FC0::Clear();"
 },
+"0x0000000141246070": {
+"name": "Object_141245EC0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141246070",
+"text": "bool Object_141245EC0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001412463A0": {
 "name": "Message_00000001412463A0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -197029,6 +198307,12 @@
 "proto": "Object_141246830*()",
 "source": "definition in 0x0000000141246830",
 "text": "Object_141246830* sub_0000000141246830();"
+},
+"0x00000001412468B0": {
+"name": "Object_1412467B0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412468B0",
+"text": "bool Object_1412467B0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001412469F0": {
 "name": "Message_1412469F0::Serialize",
@@ -197066,6 +198350,12 @@
 "source": "definition in 0x0000000141246EE0",
 "text": "sub_0000000141246EE0_Object* sub_0000000141246EE0();"
 },
+"0x0000000141246F60": {
+"name": "Object_141246E60::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141246F60",
+"text": "bool Object_141246E60::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141247140": {
 "name": "sub_0000000141247140",
 "proto": "int(Message_141247140*)",
@@ -197101,6 +198391,12 @@
 "proto": "Object_141247530*()",
 "source": "definition in 0x0000000141247530",
 "text": "Object_141247530* sub_0000000141247530();"
+},
+"0x00000001412475B0": {
+"name": "Object_1412474B0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412475B0",
+"text": "bool Object_1412474B0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001412476F0": {
 "name": "Message_1412476F0::Serialize",
@@ -197168,6 +198464,12 @@
 "source": "definition in 0x0000000141247FA0",
 "text": "Object_141247FA0* sub_0000000141247FA0();"
 },
+"0x0000000141248020": {
+"name": "Message_141248020::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000141248020",
+"text": "bool Message_141248020::MergePartialFromCodedStream(CodedInputStream* input);"
+},
 "0x0000000141248580": {
 "name": "Message_0000000141248580::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -197198,11 +198500,23 @@
 "source": "declarations in 1 unit(s)",
 "text": "int sub_0000000141248DD0(Item_141247140* pItem);"
 },
+"0x0000000141248EB0": {
+"name": "sub_0000000141248EB0",
+"proto": "Message_14071CA30*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 1 unit(s)",
+"text": "Message_14071CA30* sub_0000000141248EB0(RepeatedPtrField_14015C740* pField);"
+},
 "0x0000000141248F60": {
 "name": "sub_0000000141248F60",
 "proto": "Message_1410EE270*(RepeatedPtrField_1410EE270*)",
 "source": "definition in 0x0000000141248F60",
 "text": "Message_1410EE270* sub_0000000141248F60(RepeatedPtrField_1410EE270* pField);"
+},
+"0x0000000141249010": {
+"name": "sub_0000000141249010",
+"proto": "Sub_141248020_2*(Repeated_141248020_2*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_141248020_2* sub_0000000141249010(Repeated_141248020_2* pThis);"
 },
 "0x000000014124BF00": {
 "name": "sub_000000014124BF00",
@@ -197319,10 +198633,10 @@
 "text": "void Message_14124D9A0::Clear();"
 },
 "0x000000014124DAC0": {
-"name": "sub_000000014124DAC0",
-"proto": "bool(Message_14111EBF0*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_000000014124DAC0(Message_14111EBF0* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Message_14124DAC0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x000000014124DAC0",
+"text": "bool Message_14124DAC0::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x000000014124DEF0": {
 "name": "Serialize",
@@ -197360,6 +198674,12 @@
 "source": "definition in 0x000000014124E5A0",
 "text": "void Message_14124E5A0::Clear();"
 },
+"0x000000014124E670": {
+"name": "Object_14124E3B0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014124E670",
+"text": "bool Object_14124E3B0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014124EDC0": {
 "name": "Message_000000014124EDC0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -197371,6 +198691,12 @@
 "proto": "void**(void*,void**)",
 "source": "definition in 0x000000014124F170",
 "text": "void** sub_000000014124F170(void* p1, void** pOut);"
+},
+"0x000000014124F1A0": {
+"name": "sub_000000014124F1A0",
+"proto": "bool(CodedInput_14122C5C0*,Sub_000000014124BF90*)",
+"source": "declarations in 1 unit(s)",
+"text": "bool sub_000000014124F1A0(CodedInput_14122C5C0* input, Sub_000000014124BF90* value);"
 },
 "0x000000014124F3C0": {
 "name": "sub_000000014124F3C0",
@@ -197497,6 +198823,12 @@
 "proto": "void()",
 "source": "definition in 0x0000000141250D50",
 "text": "void Message_141250D50::Clear();"
+},
+"0x0000000141250DD0": {
+"name": "Object_141250DD0::sub_0000000141250DD0",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141250DD0",
+"text": "bool Object_141250DD0::sub_0000000141250DD0(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141250F70": {
 "name": "Message_141250F70::Serialize",
@@ -197673,10 +199005,10 @@
 "text": "void sub_0000000141253420(SubA_141251750* pMessage);"
 },
 "0x0000000141253550": {
-"name": "sub_0000000141253550",
-"proto": "bool(Message_141253550*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000141253550(Message_141253550* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_141253280::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141253550",
+"text": "bool Object_141253280::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141253A80": {
 "name": "Message_0000000141253A80::MergeFrom",
@@ -197751,10 +199083,10 @@
 "text": "void Message_1412542A0::Clear();"
 },
 "0x0000000141254360": {
-"name": "sub_0000000141254360",
-"proto": "bool(Message_141254360*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000141254360(Message_141254360* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_141254180::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141254360",
+"text": "bool Object_141254180::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001412548A0": {
 "name": "Message_00000001412548A0::MergeFrom",
@@ -197787,10 +199119,10 @@
 "text": "void sub_0000000141254D90(SubB_141251750* pMessage);"
 },
 "0x0000000141254F10": {
-"name": "sub_0000000141254F10",
-"proto": "bool(Message_14111EB20*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000141254F10(Message_14111EB20* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_141254A90::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141254F10",
+"text": "bool Object_141254A90::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141255BC0": {
 "name": "Message_0000000141255BC0::MergeFrom",
@@ -197803,6 +199135,12 @@
 "proto": "void**(void*,void**)",
 "source": "definition in 0x0000000141255E30",
 "text": "void** sub_0000000141255E30(void* p1, void** pOut);"
+},
+"0x0000000141255E60": {
+"name": "sub_0000000141255E60",
+"proto": "Message_141253550*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 1 unit(s)",
+"text": "Message_141253550* sub_0000000141255E60(RepeatedPtrField_14015C740* pField);"
 },
 "0x00000001412563D0": {
 "name": "sub_0000000140D672E0",
@@ -197978,6 +199316,12 @@
 "source": "definition in 0x0000000141259220",
 "text": "sub_0000000141259220_Object* sub_0000000141259220();"
 },
+"0x0000000141259290": {
+"name": "Message_141259290::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000141259290",
+"text": "bool Message_141259290::MergePartialFromCodedStream(CodedInputStream* input);"
+},
 "0x00000001412595B0": {
 "name": "Message_00000001412595B0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -198085,6 +199429,12 @@
 "proto": "void()",
 "source": "definition in 0x000000014125A820",
 "text": "void Message_14125A820::Clear();"
+},
+"0x000000014125A8A0": {
+"name": "Object_14125A8A0::sub_000000014125A8A0",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014125A8A0",
+"text": "bool Object_14125A8A0::sub_000000014125A8A0(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014125AA40": {
 "name": "Message_14125AA40::Serialize",
@@ -198278,6 +199628,12 @@
 "source": "definition in 0x000000014125CAF0",
 "text": "Object_14123D900* sub_000000014125CAF0();"
 },
+"0x000000014125CB70": {
+"name": "Object_14125CA70::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014125CB70",
+"text": "bool Object_14125CA70::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014125CCD0": {
 "name": "Message_14125CCD0::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -198295,6 +199651,12 @@
 "proto": "void**(void*,void**)",
 "source": "definition in 0x000000014125CFB0",
 "text": "void** sub_000000014125CFB0(void* p1, void** pOut);"
+},
+"0x000000014125D270": {
+"name": "sub_000000014125D270",
+"proto": "Sub_141259290_1*(Repeated_141259290_1*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_141259290_1* sub_000000014125D270(Repeated_141259290_1* pThis);"
 },
 "0x000000014125E620": {
 "name": "Client_14123A930::sub_000000014125E620",
@@ -198373,6 +199735,12 @@
 "proto": "Object_14125FC00*()",
 "source": "definition in 0x000000014125FC00",
 "text": "Object_14125FC00* sub_000000014125FC00();"
+},
+"0x000000014125FC70": {
+"name": "Object_14125FC70::sub_000000014125FC70",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014125FC70",
+"text": "bool Object_14125FC70::sub_000000014125FC70(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014125FE10": {
 "name": "Deletable_000000014125F150::Serialize",
@@ -198638,6 +200006,12 @@
 "source": "definition in 0x0000000141264090",
 "text": "Object_1412654B0* sub_0000000141264090();"
 },
+"0x0000000141264110": {
+"name": "Object_141263FE0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141264110",
+"text": "bool Object_141263FE0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141264670": {
 "name": "Message_0000000141264670::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -198680,6 +200054,12 @@
 "source": "definition in 0x00000001412654B0",
 "text": "Object_1412654B0* sub_00000001412654B0();"
 },
+"0x0000000141265600": {
+"name": "Object_141265400::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141265600",
+"text": "bool Object_141265400::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141265C90": {
 "name": "Message_0000000141265C90::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -198703,6 +200083,12 @@
 "proto": "Object_141265F60*()",
 "source": "definition in 0x0000000141265F60",
 "text": "Object_141265F60* sub_0000000141265F60();"
+},
+"0x0000000141265FE0": {
+"name": "Message_141265FE0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000141265FE0",
+"text": "bool Message_141265FE0::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x00000001412664F0": {
 "name": "Message_00000001412664F0::MergeFrom",
@@ -198776,6 +200162,12 @@
 "source": "definition in 0x00000001412673F0",
 "text": "void Message_1412673F0::Clear();"
 },
+"0x00000001412674E0": {
+"name": "Message_1412674E0::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x00000001412674E0",
+"text": "bool Message_1412674E0::MergePartialFromCodedStream(CodedInputStream* input);"
+},
 "0x0000000141268370": {
 "name": "Message_0000000141268370::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -198799,6 +200191,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001412689A0",
 "text": "void Message_1412689A0::Clear();"
+},
+"0x0000000141268A50": {
+"name": "Message_141268A50::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000141268A50",
+"text": "bool Message_141268A50::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x00000001412691F0": {
 "name": "Message_00000001412691F0::MergeFrom",
@@ -198956,6 +200354,12 @@
 "source": "definition in 0x000000014126B540",
 "text": "void Message_14126B540::Clear();"
 },
+"0x000000014126B5D0": {
+"name": "Object_14126B5D0::sub_000000014126B5D0",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014126B5D0",
+"text": "bool Object_14126B5D0::sub_000000014126B5D0(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014126B7F0": {
 "name": "sub_000000014126B7F0",
 "proto": "sub_000000014122C650Res*(Message*,sub_000000014122C650Res*)",
@@ -199016,6 +200420,12 @@
 "source": "definition in 0x000000014126BF10",
 "text": "Object_14126BF10* sub_000000014126BF10();"
 },
+"0x000000014126C070": {
+"name": "Object_14126BE80::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014126C070",
+"text": "bool Object_14126BE80::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014126C670": {
 "name": "Message_000000014126C670::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -199057,6 +200467,12 @@
 "proto": "void()",
 "source": "definition in 0x000000014126CBD0",
 "text": "void Message_14126CBD0::Clear();"
+},
+"0x000000014126CC80": {
+"name": "Object_14126C9F0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014126CC80",
+"text": "bool Object_14126C9F0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014126CFB0": {
 "name": "Strc_14126CFB0::Get",
@@ -199202,6 +200618,12 @@
 "source": "definition in 0x0000000141270CB0",
 "text": "void Message_141270CB0::Clear();"
 },
+"0x0000000141270D40": {
+"name": "Object_141270BB0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141270D40",
+"text": "bool Object_141270BB0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001412711E0": {
 "name": "Message_00000001412711E0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -199286,6 +200708,12 @@
 "source": "definition in 0x0000000141273920",
 "text": "void Message_141273920::Clear();"
 },
+"0x00000001412739E0": {
+"name": "Object_141273770::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412739E0",
+"text": "bool Object_141273770::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141273CB0": {
 "name": "Message_141273CB0::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -199340,6 +200768,12 @@
 "source": "definition in 0x0000000141274EC0",
 "text": "sub_0000000141274EC0_Object* sub_0000000141274EC0();"
 },
+"0x0000000141274F30": {
+"name": "Object_141274E40::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141274F30",
+"text": "bool Object_141274E40::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141275020": {
 "name": "Message_141275020::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -199381,6 +200815,12 @@
 "proto": "void*()",
 "source": "definition in 0x0000000141275470",
 "text": "void* sub_0000000141275470();"
+},
+"0x0000000141275650": {
+"name": "Message_141275650::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000141275650",
+"text": "bool Message_141275650::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x0000000141276380": {
 "name": "Message_0000000141276380::MergeFrom",
@@ -199514,6 +200954,12 @@
 "source": "definition in 0x0000000141277DF0",
 "text": "void Message_141277DF0::Clear();"
 },
+"0x0000000141277ED0": {
+"name": "Object_141277BC0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141277ED0",
+"text": "bool Object_141277BC0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x0000000141278530": {
 "name": "Message_0000000141278530::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -199543,6 +200989,12 @@
 "proto": "Msg_00000001412787E0*()",
 "source": "definition in 0x00000001412787E0",
 "text": "Msg_00000001412787E0* sub_00000001412787E0();"
+},
+"0x0000000141278870": {
+"name": "Object_1412786E0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141278870",
+"text": "bool Object_1412786E0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141278A10": {
 "name": "sub_0000000141278A10",
@@ -199658,6 +201110,12 @@
 "source": "definition in 0x00000001412797D0",
 "text": "bool sub_00000001412797D0(CodedInput_14122C5C0* input, Message_1412797D0* value);"
 },
+"0x0000000141279BC0": {
+"name": "sub_0000000141279BC0",
+"proto": "bool(CodedInput_14122C5C0*,Value_141271D20*)",
+"source": "declarations in 1 unit(s)",
+"text": "bool sub_0000000141279BC0(CodedInput_14122C5C0* input, Value_141271D20* value);"
+},
 "0x0000000141279DB0": {
 "name": "sub_0000000141279DB0",
 "proto": "bool(CodedInput_14122C5C0*,Message_141279DB0*)",
@@ -199685,7 +201143,7 @@
 "0x000000014127A510": {
 "name": "sub_000000014127A510",
 "proto": "Sub_141279DB0_1*(Repeated_141279DB0_1*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "Sub_141279DB0_1* sub_000000014127A510(Repeated_141279DB0_1* pField);"
 },
 "0x000000014127A5F0": {
@@ -199898,6 +201356,12 @@
 "source": "definition in 0x000000014127D770",
 "text": "void Message_14127D770::Clear();"
 },
+"0x000000014127D8A0": {
+"name": "Object_14127D440::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014127D8A0",
+"text": "bool Object_14127D440::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014127E2C0": {
 "name": "Message_000000014127E2C0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -199927,6 +201391,12 @@
 "proto": "void()",
 "source": "definition in 0x000000014127E5F0",
 "text": "void Message_14127E5F0::Clear();"
+},
+"0x000000014127E6A0": {
+"name": "Object_14127E430::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014127E6A0",
+"text": "bool Object_14127E430::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014127EC00": {
 "name": "Message_000000014127EC00::MergeFrom",
@@ -200270,6 +201740,12 @@
 "source": "definition in 0x0000000141283B10",
 "text": "Object_141283B10* sub_0000000141283B10();"
 },
+"0x0000000141283B80": {
+"name": "Message_141283B80::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000141283B80",
+"text": "bool Message_141283B80::MergePartialFromCodedStream(CodedInputStream* input);"
+},
 "0x0000000141284000": {
 "name": "Message_0000000141284000::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -200281,6 +201757,12 @@
 "proto": "void**(void*,void**)",
 "source": "definition in 0x0000000141284140",
 "text": "void** sub_0000000141284140(void* p1, void** pOut);"
+},
+"0x0000000141284170": {
+"name": "sub_0000000141284170",
+"proto": "Sub_141283B80_1*(Repeated_141283B80_1*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_141283B80_1* sub_0000000141284170(Repeated_141283B80_1* pThis);"
 },
 "0x0000000141285D30": {
 "name": "sub_0000000140D672E0",
@@ -200487,10 +201969,10 @@
 "text": "void Message_141289B70::Clear();"
 },
 "0x0000000141289C90": {
-"name": "sub_0000000141289C90",
-"proto": "bool(Message_14128ABD0*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000141289C90(Message_14128ABD0* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_1412898F0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141289C90",
+"text": "bool Object_1412898F0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014128A520": {
 "name": "Message_000000014128A520::MergeFrom",
@@ -200648,6 +202130,12 @@
 "source": "definition in 0x000000014128C8D0",
 "text": "void Message_14128C8D0::Clear();"
 },
+"0x000000014128C9A0": {
+"name": "Object_14128C670::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014128C9A0",
+"text": "bool Object_14128C670::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014128CD00": {
 "name": "Strc_14128CD00::Get",
 "proto": "sub_000000014122C650Res*(sub_000000014122C650Res*)",
@@ -200719,6 +202207,42 @@
 "proto": "Value_14128D920*(Owner_14128D920*)",
 "source": "definition in 0x000000014128D920",
 "text": "Value_14128D920* sub_000000014128D920(Owner_14128D920* pThis);"
+},
+"0x000000014128D9B0": {
+"name": "sub_000000014128D9B0",
+"proto": "Sub_141291460_3*(Message_141291460*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_141291460_3* sub_000000014128D9B0(Message_141291460* pThis);"
+},
+"0x000000014128DAA0": {
+"name": "sub_000000014128DAA0",
+"proto": "Sub_141291460_4*(Message_141291460*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_141291460_4* sub_000000014128DAA0(Message_141291460* pThis);"
+},
+"0x000000014128DB90": {
+"name": "sub_000000014128DB90",
+"proto": "Sub_141291460_5*(Message_141291460*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_141291460_5* sub_000000014128DB90(Message_141291460* pThis);"
+},
+"0x000000014128DC80": {
+"name": "sub_000000014128DC80",
+"proto": "Sub_141291460_6*(Message_141291460*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_141291460_6* sub_000000014128DC80(Message_141291460* pThis);"
+},
+"0x000000014128DD80": {
+"name": "sub_000000014128DD80",
+"proto": "Sub_141291460_7*(Message_141291460*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_141291460_7* sub_000000014128DD80(Message_141291460* pThis);"
+},
+"0x000000014128DE60": {
+"name": "sub_000000014128DE60",
+"proto": "Sub_141291460_8*(Message_141291460*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_141291460_8* sub_000000014128DE60(Message_141291460* pThis);"
 },
 "0x000000014128DF60": {
 "name": "sub_000000014128DF60",
@@ -200829,10 +202353,10 @@
 "text": "Object_141291320* sub_0000000141291320();"
 },
 "0x0000000141291460": {
-"name": "sub_0000000141291460",
-"proto": "bool(Sub_1412905E0_5*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_0000000141291460(Sub_1412905E0_5* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Message_141291460::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x0000000141291460",
+"text": "bool Message_141291460::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x0000000141291D40": {
 "name": "Message_0000000141291D40::MergeFrom",
@@ -200973,10 +202497,10 @@
 "text": "Object_141293F20* sub_0000000141293F20();"
 },
 "0x0000000141293F90": {
-"name": "MergePartialFromCodedStream",
-"proto": "bool(Message_141293F90*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool MergePartialFromCodedStream(Message_141293F90* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_141293EB0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141293F90",
+"text": "bool Object_141293EB0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141294190": {
 "name": "sub_0000000141294190",
@@ -201035,13 +202559,13 @@
 "0x0000000141294CC0": {
 "name": "sub_0000000141294CC0",
 "proto": "bool(CodedInput_14122C5C0*,Sub_1412905E0_2*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "bool sub_0000000141294CC0(CodedInput_14122C5C0* input, Sub_1412905E0_2* value);"
 },
 "0x0000000141294F00": {
 "name": "sub_0000000141294F00",
 "proto": "bool(CodedInput_14122C5C0*,Sub_1412905E0_3*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "bool sub_0000000141294F00(CodedInput_14122C5C0* input, Sub_1412905E0_3* value);"
 },
 "0x0000000141295140": {
@@ -201481,6 +203005,12 @@
 "proto": "void()",
 "source": "definition in 0x000000014129E280",
 "text": "void Message_140742E00::sub_000000014129E280();"
+},
+"0x000000014129E330": {
+"name": "Object_14129E330::sub_000000014129E330",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014129E330",
+"text": "bool Object_14129E330::sub_000000014129E330(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014129E660": {
 "name": "Message_14129E660::Serialize",
@@ -202244,6 +203774,12 @@
 "source": "definition in 0x00000001412AC040",
 "text": "Object_1412AC040* sub_00000001412AC040();"
 },
+"0x00000001412AC140": {
+"name": "Message_1412AC140::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x00000001412AC140",
+"text": "bool Message_1412AC140::MergePartialFromCodedStream(CodedInputStream* input);"
+},
 "0x00000001412AC460": {
 "name": "Message_00000001412AC460::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -202327,6 +203863,12 @@
 "proto": "Object_1412AE510*()",
 "source": "definition in 0x00000001412AE510",
 "text": "Object_1412AE510* sub_00000001412AE510();"
+},
+"0x00000001412AE620": {
+"name": "Object_1412AECF0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412AE620",
+"text": "bool Object_1412AECF0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001412AEB00": {
 "name": "Message_00000001412AEB00::MergeFrom",
@@ -202442,6 +203984,12 @@
 "source": "definition in 0x00000001412B00F0",
 "text": "sub_00000001412B00F0_Object* sub_00000001412B00F0();"
 },
+"0x00000001412B0170": {
+"name": "Object_1412B0070::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412B0170",
+"text": "bool Object_1412B0070::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001412B02B0": {
 "name": "Message_1412B02B0::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -202478,6 +204026,12 @@
 "source": "definition in 0x00000001412B05D0",
 "text": "sub_00000001412B05D0_Object* sub_00000001412B05D0();"
 },
+"0x00000001412B0650": {
+"name": "Object_1412B0550::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412B0650",
+"text": "bool Object_1412B0550::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001412B0790": {
 "name": "Message_00000001412B0790::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -202489,6 +204043,12 @@
 "proto": "void**(void*,void**)",
 "source": "definition in 0x00000001412B08D0",
 "text": "void** sub_00000001412B08D0(void* p1, void** pOut);"
+},
+"0x00000001412B0900": {
+"name": "sub_00000001412B0900",
+"proto": "Message_14071CA30*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 1 unit(s)",
+"text": "Message_14071CA30* sub_00000001412B0900(RepeatedPtrField_14015C740* pField);"
 },
 "0x00000001412B0DB0": {
 "name": "sub_00000001412B0DB0",
@@ -202718,6 +204278,12 @@
 "source": "definition in 0x00000001412B6B20",
 "text": "sub_00000001412B6B20_Object* sub_00000001412B6B20();"
 },
+"0x00000001412B6B90": {
+"name": "Message_1412B6B90::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x00000001412B6B90",
+"text": "bool Message_1412B6B90::MergePartialFromCodedStream(CodedInputStream* input);"
+},
 "0x00000001412B6EB0": {
 "name": "Message_00000001412B6EB0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -202729,6 +204295,12 @@
 "proto": "void**(void*,void**)",
 "source": "definition in 0x00000001412B6FF0",
 "text": "void** sub_00000001412B6FF0(void* p1, void** pOut);"
+},
+"0x00000001412B7150": {
+"name": "sub_00000001412B7150",
+"proto": "Sub_1412B6B90_1*(Repeated_1412B6B90_1*)",
+"source": "declarations in 1 unit(s)",
+"text": "Sub_1412B6B90_1* sub_00000001412B7150(Repeated_1412B6B90_1* pThis);"
 },
 "0x00000001412B7AC0": {
 "name": "sub_00000001412B7AC0",
@@ -202784,6 +204356,12 @@
 "source": "definition in 0x00000001412B83B0",
 "text": "Object_1412B83B0* sub_00000001412B83B0();"
 },
+"0x00000001412B8430": {
+"name": "Object_1412B8330::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412B8430",
+"text": "bool Object_1412B8330::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001412B8570": {
 "name": "Message_1412B8570::Serialize",
 "proto": "unsigned char*(unsigned char*)",
@@ -202820,6 +204398,12 @@
 "source": "definition in 0x00000001412B8890",
 "text": "sub_00000001412B8890_Object* sub_00000001412B8890();"
 },
+"0x00000001412B8910": {
+"name": "Object_1412B8810::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412B8910",
+"text": "bool Object_1412B8810::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001412B8A50": {
 "name": "Message_00000001412B8A50::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -202831,6 +204415,12 @@
 "proto": "void**(void*,void**)",
 "source": "definition in 0x00000001412B8B90",
 "text": "void** sub_00000001412B8B90(void* p1, void** pOut);"
+},
+"0x00000001412B8BC0": {
+"name": "sub_00000001412B8BC0",
+"proto": "Message_14071CA30*(RepeatedPtrField_14015C740*)",
+"source": "declarations in 1 unit(s)",
+"text": "Message_14071CA30* sub_00000001412B8BC0(RepeatedPtrField_14015C740* pField);"
 },
 "0x00000001412B9000": {
 "name": "sub_00000001412B9000",
@@ -202874,6 +204464,12 @@
 "source": "definition in 0x00000001412BA0C0",
 "text": "void* sub_00000001412BA0C0();"
 },
+"0x00000001412BA230": {
+"name": "Object_1412B9F40::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412BA230",
+"text": "bool Object_1412B9F40::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001412BABE0": {
 "name": "Message_00000001412BABE0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -202898,6 +204494,12 @@
 "source": "definition in 0x00000001412BAE50",
 "text": "void Message_1412BAE50::Clear();"
 },
+"0x00000001412BAED0": {
+"name": "Object_1412BAD50::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412BAED0",
+"text": "bool Object_1412BAD50::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001412BB330": {
 "name": "Message_00000001412BB330::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -202917,10 +204519,10 @@
 "text": "void Message_1412BB640::Clear();"
 },
 "0x00000001412BB6E0": {
-"name": "sub_00000001412BB6E0",
-"proto": "bool(Message_141262670*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001412BB6E0(Message_141262670* pThis, CodedInput_14122C5C0* pInput);"
+"name": "Object_1412BB4A0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412BB6E0",
+"text": "bool Object_1412BB4A0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001412BBCA0": {
 "name": "Message_00000001412BBCA0::MergeFrom",
@@ -203035,6 +204637,12 @@
 "proto": "void()",
 "source": "definition in 0x00000001412BCA40",
 "text": "void Message_141251750::sub_00000001412BCA40();"
+},
+"0x00000001412BCAE0": {
+"name": "Object_1412BCAE0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412BCAE0",
+"text": "bool Object_1412BCAE0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001412BCD40": {
 "name": "sub_00000001412BCD40",
@@ -203397,10 +205005,10 @@
 "text": "Object_1412C3550* sub_00000001412C3550();"
 },
 "0x00000001412C35C0": {
-"name": "MergePartialFromCodedStream",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "Object_1412C34E0::MergePartialFromCodedStream",
+"proto": "bool(:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412C35C0",
+"text": "bool Object_1412C34E0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001412C3730": {
 "name": "Message_00000001412C3730::MergeFrom",
@@ -203421,10 +205029,10 @@
 "text": "Object_1412C3910* sub_00000001412C3910();"
 },
 "0x00000001412C3980": {
-"name": "MergePartialFromCodedStream",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "Message_1412C3980::MergePartialFromCodedStream",
+"proto": "bool(CodedInput_14122C5C0*)",
+"source": "definition in 0x00000001412C3980",
+"text": "bool Message_1412C3980::MergePartialFromCodedStream(CodedInputStream* input);"
 },
 "0x00000001412C3AC0": {
 "name": "sub_00000001412C3AC0",

@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407547E0",
+ "target": "Message_1407547E0::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Advance, ReadTagWithCutoff, I_N::?$Pair_14071CA30::?$Pair_14071CA30, MakePair_14071CA30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, DecodeFloat, ReadFloat"
+ ],
+ "functions_verified": [
+  "0x00000001407547E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "29cbe972228fcfe27fd8a6c51b88ac26118e49371a93397e19ff4962997d5e90",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 11:18:28",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:22:17"
+}

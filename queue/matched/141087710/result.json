@@ -1,0 +1,66 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141087710",
+ "target": "sub_0000000141087710",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141087710"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x18",
+   "callee": "0x000000014108AFE0",
+   "name": "",
+   "argument": 8,
+   "removed": "mov byte ptr [rsp + 0x38], 0",
+   "bytes": "c644243800"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "94f828181bc5027012fc381a46e198e0fe460432dbea9a0cfedb6b6a5bf71208",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 05:30:27",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:07:51",
+   "released": "2026-12-12 23:10:17",
+   "reason": "LTCG-dropped stack argument (slot +0x38 unset in a 9-arg call); not covered by ltcg_dropped_args.json",
+   "compiles": 1,
+   "distance": 1059,
+   "last_problem": "sub_0000000141087710: ours is 5 bytes, the original is 64",
+   "best": true
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:41:21",
+   "released": "2026-12-19 03:41:30",
+   "reason": "clone_port from twin 0x0000000141087510: DIFF: DIFF   sub_0000000141087710: ours is 69 bytes, the original is 64",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_0000000141087710: ours is 69 bytes, the original is 64",
+   "best": true
+  },
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:47:37",
+   "released": "2026-12-19 20:48:13",
+   "reason": "Ported from its shape twin 0x141087510 (same instructions); result DIFF: sub_0000000141087710: ours is 69 bytes, the original is 64",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_0000000141087710: ours is 69 bytes, the original is 64"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:22:17"
+}

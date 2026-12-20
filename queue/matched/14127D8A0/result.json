@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014127D8A0",
+ "target": "Object_14127D440::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, String_140035890::data, String_140035890::size, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField, Object_14127D440::mutable_unknown_fields, Object_14127D440::field1, Object_14127D440::mutable_field1, Object_14127D440::field2, Object_14127D440::mutable_field2, Object_14127D440::field3, Object_14127D440::mutable_field3, Object_14127D440::field4, Object_14127D440::mutable_field4, Object_14127D440::field6, Object_14127D440::mutable_field6, Object_14127D440::field7, Object_14127D440::mutable_field7, Object_14127D440::set_has_field1, Object_14127D440::set_has_field2, Object_14127D440::set_has_field3, Object_14127D440::set_has_field4, Object_14127D440::set_has_field5, Object_14127D440::set_has_field6, Object_14127D440::set_has_field7, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014127D8A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "063e3e241b98be27bbf711be09c17ef87f87eb643ef2fecb07fc8dba5e86739f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 11:18:27",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:22:16"
+}

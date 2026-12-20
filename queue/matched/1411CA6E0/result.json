@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411CA6E0",
+ "target": "Object_1411CA090::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, String_140035890::data, String_140035890::size, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, ReadPrimitive, google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField, Object_1411CA090::mutable_unknown_fields, Object_1411CA090::field1, Object_1411CA090::mutable_field1, Object_1411CA090::field2, Object_1411CA090::mutable_field2, Object_1411CA090::field3, Object_1411CA090::mutable_field3, Object_1411CA090::field4, Object_1411CA090::mutable_field4, Object_1411CA090::field5, Object_1411CA090::mutable_field5, Object_1411CA090::mutable_field12, Object_1411CA090::field14, Object_1411CA090::mutable_field14, Object_1411CA090::field15, Object_1411CA090::mutable_field15, Object_1411CA090::field16, Object_1411CA090::mutable_field16, Object_1411CA090::field17, Object_1411CA090::mutable_field17, Object_1411CA090::set_has_field1, Object_1411CA090::set_has_field2, Object_1411CA090::set_has_field3, Object_1411CA090::set_has_field4, Object_1411CA090::set_has_field5, Object_1411CA090::set_has_field6, Object_1411CA090::set_has_field7, Object_1411CA090::set_has_field10, Object_1411CA090::set_has_field12, Object_1411CA090::set_has_field14, Object_1411CA090::set_has_field15, Object_1411CA090::set_has_field16, Object_1411CA090::set_has_field17, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x00000001411CA6E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eed568d5f7d9bc2972f56805b493da2b36675756416336cf45ceab25e07dfd6e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 11:15:21",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:22:16"
+}
