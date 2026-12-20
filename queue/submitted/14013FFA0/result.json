@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014013FFA0",
+ "target": "Map_14013FFA0::Erase",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_14013FFA0::~Buffer_14013FFA0, Member1400940E0_14013FFA0::~Member1400940E0_14013FFA0, Node_14013FFA0::~Node_14013FFA0, ??_GNode_14013FFA0@@QEAAPEAXI@Z, Iterator_14013FFA0::operator++, Map_14013FFA0::End"
+ ],
+ "functions_verified": [
+  "0x000000014013FFA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2a0c5ab62251cc389c8d8d85957a9368420937942ce771c1dee94ee8e51b7cc6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 13:17:10",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}
