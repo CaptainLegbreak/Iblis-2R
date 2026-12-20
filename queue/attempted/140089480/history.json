@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-20 01:07:00",
+  "released": "2026-12-20 01:23:15",
+  "reason": "inlined protection check family (as 0x140251160)",
+  "compiles": 1,
+  "distance": 1573,
+  "last_problem": "sub_0000000140089480: ours is 3 bytes, the original is 576",
+  "best": true
+ }
+]
