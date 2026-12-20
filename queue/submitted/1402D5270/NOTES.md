@@ -1,0 +1,3 @@
+# PATH_GetDirectionIndexXY source-known pure leaf
+Complete permitted primary Common/PATH/PathUtil.cpp98..135 and full source-identified BuildRoad307B20 caller (fourXY inputs->index->actualdirection-triplet table) establish exact role/ABI. No direct calls or unknown dependency. Exactpaired93847 cpp not locally supplied, so full actualprimary used.
+FIRST literal full source EQUAL144. Actual thresholds <-1/>1 and distinct abs/difference locals restore all original constants/register phases naturally; oldother-owner anonymous Clamp[-2,2]/ternary inferred body was not reused. No fake uses, qualifiers, padding, clobber assumptions, forced branches or mathematical algorithm changes. This is functional port of existing gameplay coordinate code only.
