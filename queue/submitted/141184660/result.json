@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141184660",
+ "target": "Object_1411843D0::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, String_140035890::data, String_140035890::size, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField, Object_1411843D0::mutable_unknown_fields, Object_1411843D0::field1, Object_1411843D0::mutable_field1, Object_1411843D0::field3, Object_1411843D0::mutable_field3, Object_1411843D0::set_has_field1, Object_1411843D0::set_has_field2, Object_1411843D0::set_has_field3, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000141184660"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7e93482c2882920fe2f13ff6274f180e8a41785844f1d5961ac8de167fb60bd6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 04:57:17",
+ "contributor": "claude",
+ "chat": "2r-sjma",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 03:59:18",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\yvals.h(12): fatal error C1083: Cannot open include file: 'crtdbg.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
