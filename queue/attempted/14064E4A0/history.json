@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:23:44",
+  "released": "2026-12-20 12:31:08",
+  "reason": "9 bytes: rbx/rdi swapped (orig node in rbx, string buffer in rdi); structure otherwise equal; see notes for tried forms",
+  "compiles": 15,
+  "distance": 9,
+  "last_problem": "sub_000000014064E4A0: 9 byte(s) differ, first at +0x42: ours 3c e8 48 85 ff 74 68 0f / original 1c e8 48 85 db 74 68 0f",
+  "best": true
+ }
+]
