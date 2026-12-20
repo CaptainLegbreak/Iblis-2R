@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:11:30",
+  "released": "2026-12-19 18:16:07",
+  "reason": "Four faithful bodies; actual speed-read refresh boundary restores two real asserts,365raw/351normalized/native358. Slow/common CFG, clampwidth and event publication differ; full sources/notes preserved.",
+  "compiles": 4,
+  "distance": 1007,
+  "last_problem": "MISSILE_CltDoAnimSpeedSteps: ours is 365 bytes, the original is 358",
+  "best": true
+ }
+]
