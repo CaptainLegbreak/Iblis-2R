@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:52:25",
+  "released": "2026-12-20 13:01:11",
+  "reason": "inner compare: original loads each supported pair as an indexed word and compares bytes in registers; ours walks a byte pointer (see notes)",
+  "compiles": 9,
+  "distance": 1005,
+  "last_problem": "sub_00000001405200C0: ours is 300 bytes, the original is 293",
+  "best": true
+ }
+]
