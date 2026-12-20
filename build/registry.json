@@ -5466,6 +5466,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern void* g_0000000141759C78[];"
 },
+"0x0000000141759D18": {
+"name": "g_0000000141759D18",
+"proto": "char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const char g_0000000141759D18[];"
+},
 "0x0000000141759DD8": {
 "name": "g_0000000141759DD8",
 "proto": "char[]",
@@ -133995,10 +134001,10 @@
 "text": "void sub_00000001408563B0(Owner_1408563B0* pOwner);"
 },
 "0x0000000140856440": {
-"name": "~Object_140856510",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "Object_140856440::~Object_140856440",
+"proto": "()",
+"source": "definition in 0x0000000140856440",
+"text": "Object_140856440::~Object_140856440();"
 },
 "0x0000000140856500": {
 "name": "sub_0000000140856500",
