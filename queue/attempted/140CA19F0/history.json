@@ -20,5 +20,16 @@
   "distance": 1104,
   "last_problem": "sub_0000000140CA19F0: ours is 358 bytes, the original is 254",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-20 02:06:07",
+  "released": "2026-12-20 02:10:55",
+  "reason": "Current zero-assert retail inventory corrected; full source260/native254, output-count shadow induction and saved-key roles; C++17 inert. Fixed40/five actual input contract proven.",
+  "compiles": 4,
+  "distance": 1006,
+  "last_problem": "sub_0000000140CA19F0: ours is 260 bytes, the original is 254",
+  "best": true
  }
 ]
