@@ -2513,6 +2513,7 @@ struct D3D11_MAPPED_SUBRESOURCE_140A57230;
 struct D3D11_MAPPED_SUBRESOURCE_140A57630;
 struct D3D12_RECT;
 struct DXGI_OUTPUT_DESC;
+struct DXGI_OUTPUT_DESC1;
 struct Damage;
 struct DamageAllocator;
 struct DamageAllocatorVTable;
@@ -3159,8 +3160,8 @@ struct Entry_14092F600;
 struct Entry_14093F830;
 struct Entry_14093FC90;
 struct Entry_1409445F0;
+struct Entry_14094B690;
 struct Entry_14094E340;
-struct Entry_14094E3E0;
 struct Entry_14094E480;
 struct Entry_140953FE0;
 struct Entry_140979230;
@@ -3674,6 +3675,7 @@ struct Guarded_1414FBAD0;
 struct Guid_140BBEA20;
 struct HICON__;
 struct HINSTANCE__;
+struct HWND__;
 struct Handle;
 struct Handle1404C5EC0;
 struct HandleArray_14057EB70;
@@ -3694,6 +3696,7 @@ struct Handle_1406CE8B0;
 struct Handle_1408B51B0;
 struct Handle_1408FD400;
 struct Handle_14090FB40;
+struct Handle_14094B690;
 struct Handle_14097E700;
 struct Handle_14099B430;
 struct Handle_14099B9F0;
@@ -3759,6 +3762,7 @@ struct Hash_140B8F1A0;
 struct Hash_140B93D30;
 struct HashedString_0000000140542630;
 struct Hasher_140BB41A0;
+struct HdrInfo_140A1B450;
 struct Head_1405A24B0;
 struct Head_1405A2530;
 struct Head_14093C530;
@@ -4323,6 +4327,7 @@ struct Key_14062ADB0;
 struct Key_14062AE10;
 struct Key_140704C30;
 struct Key_14091E790;
+struct Key_140982750;
 struct Key_140A30A60;
 struct Key_140A30B10;
 struct Key_140A356C0;
@@ -7261,6 +7266,7 @@ struct Owner_140953100;
 struct Owner_140969800;
 struct Owner_14097F2F0;
 struct Owner_1409809B0;
+struct Owner_140982750;
 struct Owner_1409900D0;
 struct Owner_14099B9F0;
 struct Owner_1409A23D0;
@@ -7937,6 +7943,7 @@ struct Provider_140A16A80;
 struct PtrArray_140981BF0;
 struct PtrArray_140981C60;
 struct PtrVector_14091A840;
+struct QuadTree_00000001410D63D0;
 struct Quad_14057E0B0;
 struct Quat_140528A30;
 struct Quat_14100D090;
@@ -7991,6 +7998,7 @@ struct Range_14067BB00;
 struct Range_140682C20;
 struct Range_140683CE0;
 struct Range_14097F5C0;
+struct Range_140982750;
 struct Range_1409FF880;
 struct Range_140A43590;
 struct Range_140B37530;
@@ -8826,6 +8834,7 @@ struct Slot_1408B8A00;
 struct Slot_1408B8AB0;
 struct Slot_14092A230;
 struct Slot_14092A410;
+struct Slot_140932020;
 struct Slot_140933120;
 struct Slot_140988A90;
 struct Slot_140A15E80;
@@ -10854,6 +10863,7 @@ struct Vec1406386D0;
 struct Vec140638AB0;
 struct Vec140704D90;
 struct Vec14070EC50;
+struct Vec2_00000001410D63D0;
 struct Vec2_1407FB1F0;
 struct Vec2_14099BB90;
 struct Vec2_140F14120;
@@ -11040,6 +11050,7 @@ struct Widget_140CCA720;
 struct Widget_140DE9DF0;
 struct WindowData_140BB5890;
 struct WindowState_0000000140BB5D10;
+struct Window_140A1B450;
 struct Window_1415087F0;
 struct WordBuffer_141461220;
 struct Words_00000001413AC620;
@@ -30994,6 +31005,19 @@ struct DXGI_OUTPUT_DESC
     tagRECT DesktopCoordinates;                      // +0x40  0x0000000140A1B0F0
 };
 
+struct DXGI_OUTPUT_DESC1
+{
+    char _unk0x00[0x64];
+    int ColorSpace;                                  // +0x64  0x0000000140A1B450
+    float RedPrimary[2];                             // +0x68  0x0000000140A1B450
+    float GreenPrimary[2];                           // +0x70  0x0000000140A1B450
+    float BluePrimary[2];                            // +0x78  0x0000000140A1B450
+    float WhitePoint[2];                             // +0x80  0x0000000140A1B450
+    float MinLuminance;                              // +0x88  0x0000000140A1B450
+    float MaxLuminance;                              // +0x8C  0x0000000140A1B450
+    float MaxFullFrameLuminance;                     // +0x90  0x0000000140A1B450
+};
+
 struct Damage
 {
     int values[76];                                  // +0x00  0x00000001403F0E40
@@ -37353,6 +37377,12 @@ struct Handle_1408B51B0
     RefCount_1408B51B0* pRefCount;                   // +0x08  0x00000001408B51B0
 };
 
+struct Handle_14094B690
+{
+    void* pData;                                     // +0x00  0x000000014094B690
+    int nCount;                                      // +0x08  0x000000014094B690
+};
+
 struct Handle_14097E700
 {
     void* pObject;                                   // +0x00  0x000000014097E700
@@ -37680,6 +37710,19 @@ struct Hasher_140BB41A0
 {
     unsigned long long hProv;                        // +0x00  0x0000000140BB41A0
     unsigned long long hHash;                        // +0x08  0x0000000140BB41A0
+};
+
+struct HdrInfo_140A1B450
+{
+    bool bHdr;                                       // +0x00  0x0000000140A1B450
+    char _unk0x01[0x3];
+    float fMinLuminance;                             // +0x04  0x0000000140A1B450
+    float fMaxLuminance;                             // +0x08  0x0000000140A1B450
+    float fMaxFullFrameLuminance;                    // +0x0C  0x0000000140A1B450
+    float aRedPrimary[2];                            // +0x10  0x0000000140A1B450
+    float aGreenPrimary[2];                          // +0x18  0x0000000140A1B450
+    float aBluePrimary[2];                           // +0x20  0x0000000140A1B450
+    float aWhitePoint[2];                            // +0x28  0x0000000140A1B450
 };
 
 struct Head_1405A24B0
@@ -40513,6 +40556,11 @@ struct Key_14062ADB0
 struct Key_14062AE10
 {
     int nId;                                         // +0x00  0x000000014062AE10
+};
+
+struct Key_140982750
+{
+    int nId;                                         // +0x00  0x0000000140982750
 };
 
 struct Key_140A30A60
@@ -62048,6 +62096,12 @@ struct Owner_1409809B0
     char tPool[8];                                   // +0x1070  0x00000001409809B0
 };
 
+struct Owner_140982750
+{
+    char _unk0x00[0x50];
+    unsigned char tMap[0x20];                        // +0x50  0x0000000140982750
+};
+
 struct Owner_1409900D0
 {
     char _unk0x00[0xF0];
@@ -67054,6 +67108,20 @@ struct PtrVector_14091A840
     size_t nCount;                                   // +0x08  0x000000014091A840
 };
 
+struct Vec2_00000001410D63D0
+{
+    char _unk0x00[0x4];
+    float y;                                         // +0x04  0x00000001410D63D0
+};
+
+struct QuadTree_00000001410D63D0
+{
+    int* pNodes;                                     // +0x00  0x00000001410D63D0
+    char _unk0x08[0x8];
+    Vec2_00000001410D63D0 tMin;                      // +0x10  0x00000001410D63D0
+    Vec2_00000001410D63D0 tMax;                      // +0x18  0x00000001410D63D0
+};
+
 struct Quat_140528A30
 {
     float x;                                         // +0x00  0x0000000140528A30
@@ -67481,6 +67549,12 @@ struct Range_0000000140DE7E50
 struct Range_14097F5C0
 {
     char _unk0x00[0x8];                           // size only, from 0x000000014097F5C0
+};
+
+struct Range_140982750
+{
+    void** pFirst;                                   // +0x00  0x0000000140982750
+    void** pLast;                                    // +0x08  0x0000000140982750
 };
 
 struct Range_1409FF880
@@ -72567,6 +72641,12 @@ struct Slot_14092A410
 {
     char _unk0x00[0x8];
     int nCount;                                      // +0x08  0x000000014092A410
+};
+
+struct Slot_140932020
+{
+    void* pData;                                     // +0x00  0x000000014094B690
+    int nCount;                                      // +0x08  0x000000014094B690
 };
 
 struct Slot_140933120
@@ -81271,9 +81351,9 @@ struct TripleArray_14094E340
 
 struct TripleArray_14094E3E0
 {
-    Entry_14094E3E0* pData;                          // +0x00  0x000000014094E3E0
-    char _unk0x08[0x4];
-    unsigned int nCount;                             // +0x0C  0x000000014094E3E0
+    Entry_14094B690* pData;                          // +0x00  0x000000014094B690
+    unsigned int nSize;                              // +0x08  0x000000014094B690
+    unsigned int nCount;                             // +0x0C  0x000000014094B690
 };
 
 struct TripleArray_14094E480
@@ -85075,6 +85155,12 @@ struct WindowState_0000000140BB5D10
     char _unk0x00[0x98];
     void* hTimerQueue;                               // +0x98  0x0000000140BB5D10
     void* hTimer;                                    // +0xA0  0x0000000140BB5D10
+};
+
+struct Window_140A1B450
+{
+    char _unk0x00[0x8];
+    HWND__* hWnd;                                    // +0x08  0x0000000140A1B450
 };
 
 struct Window_1415087F0

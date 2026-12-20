@@ -6162,6 +6162,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern void* g_00000001417630E0[];"
 },
+"0x0000000141763630": {
+"name": "g_0000000141763630",
+"proto": "char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const char g_0000000141763630[];"
+},
 "0x0000000141765F88": {
 "name": "g_0000000141765F88",
 "proto": "char[]",
@@ -138140,6 +138146,12 @@
 "source": "definition in 0x000000014094B530",
 "text": "sub_000000014094B530_Copy* sub_000000014094B530(char* pThis, sub_000000014094B530_Copy* pOut);"
 },
+"0x000000014094B690": {
+"name": "sub_000000014094B690",
+"proto": "bool(TripleArray_14094E3E0*,unsigned int)",
+"source": "definition in 0x000000014094B690",
+"text": "bool sub_000000014094B690(TripleArray_14094E3E0* pArray, unsigned int nSize);"
+},
 "0x000000014094E340": {
 "name": "sub_000000014094E340",
 "proto": "bool(TripleArray_14094E340*,unsigned int)",
@@ -138781,6 +138793,12 @@
 "proto": "Pair140982560()",
 "source": "definition in 0x0000000140982560",
 "text": "Pair140982560 Obj140982560::GetPair();"
+},
+"0x0000000140982750": {
+"name": "sub_0000000140982750",
+"proto": "Owner_140982750*(Owner_140982750*,Key_140982750,Range_140982750 const*)",
+"source": "definition in 0x0000000140982750",
+"text": "Owner_140982750* sub_0000000140982750(Owner_140982750* pThis, Key_140982750 tKey, const Range_140982750* pRange);"
 },
 "0x0000000140982830": {
 "name": "sub_0000000140982830",
@@ -142207,6 +142225,12 @@
 "proto": "void(unsigned long long,Owner_140A1B3F0*,unsigned char)",
 "source": "definition in 0x0000000140A1B3F0",
 "text": "void sub_0000000140A1B3F0(unsigned long long nSupport, Owner_140A1B3F0* pOwner, unsigned char nSlot);"
+},
+"0x0000000140A1B450": {
+"name": "sub_0000000140A1B450",
+"proto": "void(Device_140A1B0F0*,Window_140A1B450*,HdrInfo_140A1B450*)",
+"source": "definition in 0x0000000140A1B450",
+"text": "void sub_0000000140A1B450(Device_140A1B0F0* pThis, Window_140A1B450* pWindow, HdrInfo_140A1B450* pInfo);"
 },
 "0x0000000140A1CD90": {
 "name": "sub_0000000140A1CD90",
@@ -174991,6 +175015,12 @@
 "proto": "float()",
 "source": "definition in 0x00000001410D57F0",
 "text": "float sub_00000001410D57F0();"
+},
+"0x00000001410D63D0": {
+"name": "sub_00000001410D63D0",
+"proto": "unsigned int(QuadTree_00000001410D63D0*,Vec2_00000001410D63D0 const*)",
+"source": "definition in 0x00000001410D63D0",
+"text": "unsigned int sub_00000001410D63D0(QuadTree_00000001410D63D0* pThis, const Vec2_00000001410D63D0* pPoint);"
 },
 "0x00000001410D9290": {
 "name": "sub_00000001410D9290",
