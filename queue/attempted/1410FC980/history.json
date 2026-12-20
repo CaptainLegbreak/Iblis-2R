@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 02:59:01",
+  "released": "2026-12-20 03:06:38",
+  "reason": "clock read scheduling in the loop; stopped at user's request",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Runner_1410FC980::Run+0x3a: import QueryPerformanceCounter, but the original uses 0x171342649"
+ }
+]
