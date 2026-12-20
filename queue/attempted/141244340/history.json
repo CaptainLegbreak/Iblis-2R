@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-20 02:37:42",
+  "released": "2026-12-20 02:37:59",
+  "reason": "family generator spec [rmsg:1:140C31730:1411AC9B0@18] gives COMPILE_ERROR:   Z:\\home\\claude\\iblis-2r\\work\\141244340\\candidate.cpp(259): error C3861: 'sub_0000000141244340': identifier not found",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\141244340\\candidate.cpp(259): error C3861: 'sub_0000000141244340': identifier not found"
+ }
+]
