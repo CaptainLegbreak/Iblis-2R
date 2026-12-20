@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-20 02:15:42",
+  "released": "2026-12-20 02:16:22",
+  "reason": "Full literal source known legacy hireling experience conversion; stock __ImageBase switch relocation resolves outside image at+29. No workaround or tool changes.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001403158A0+0x29: __ImageBase resolves to 0x10ed88aea"
+ }
+]
