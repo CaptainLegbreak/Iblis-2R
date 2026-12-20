@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:08:13",
+  "released": "2026-12-19 17:13:47",
+  "reason": "Full Ring2 source4bodies670/685/680/680 vs679; actual64-bit seed result lifetime changes frame correctly but NV/high/low/ParamTwo publication differs, both tables compared, no one-byte hit",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "SKILLS_CltMissileRing2: ours is 680 bytes, the original is 679",
+  "best": true
+ }
+]
