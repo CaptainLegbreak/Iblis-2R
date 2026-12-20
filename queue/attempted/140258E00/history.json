@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 22:02:26",
+  "released": "2026-12-19 22:07:22",
+  "reason": "CompleteprimaryDrlg826+Dungeon416/allknownordinary APIs. Fiveboundedsource bodies normalized459/459/469/461/463 vs461; fullCoords snapshot spills32B vsnativefourGPR/rematerializedx5, scalarvariantbroaderseed/flags/heightphase. No EQUAL, faithfulliteral459 restored; notesfullsource/newchildroles.",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "DRLG_CreateRoomForRoomEx: ours is 470 bytes, the original is 461",
+  "best": true
+ }
+]
