@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014049A5E0",
+ "target": "sub_000000014049A5E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetXPosition, UNITS_GetYPosition, ClearCollisionMask"
+ ],
+ "functions_verified": [
+  "0x000000014049A5E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x207",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x22d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9b11cc5e286069e0c7b7bc7934d3501bd6b71eab9507a022d66b2ab094fcdb8c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:20:11",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 5,
+ "history": []
+}
