@@ -22,7 +22,7 @@ struct CodedInput_14122C5C0
 
 typedef CodedInput_14122C5C0 CodedInputStream;
 
-const uint8* sub_0000000140A6AFF0(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
+const uint8* ReadVarint32FromArray(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
 bool sub_0000000140A6B230(void* input, unsigned long long* value);                        // 0x0000000140A6B230
 int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);                        // 0x0000000140A6AE90
 
@@ -96,7 +96,7 @@ static inline bool ReadVarint32Fallback(CodedInputStream* input, uint32* value)
     if (BufferSize(input) >= 10 ||
         (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
     {
-        const uint8* end = sub_0000000140A6AFF0(input->pCur, &temp);
+        const uint8* end = ReadVarint32FromArray(input->pCur, &temp);
         if (end == nullptr)
             return false;
         *value = (uint32)temp;
@@ -219,17 +219,126 @@ static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
 }
 
 struct Message_141204890;
-struct Sub_141204890_1;
+struct Child_140C356E0;
 struct Message_14118E2B0;
-Sub_141204890_1* sub_0000000140C356E0(Message_141204890* pThis);   // 0x0000000140C356E0
+struct Owner_140C356E0
+{
+    Child_140C356E0* GetChild();   // 0x0000000140C356E0
+};
 bool sub_000000014118E2B0(CodedInput_14122C5C0* input, Message_14118E2B0* value);   // 0x000000014118E2B0
 struct Value_1412024F0;
 struct Owner_1412024F0;
 Value_1412024F0* sub_00000001412024F0(Owner_1412024F0* pThis);   // 0x00000001412024F0
-bool sub_000000014123FD00(CodedInput_14122C5C0* input, Value_1412024F0* value);   // 0x000000014123FD00
-struct Sub_141204890_3;
-Sub_141204890_3* sub_0000000140A7CB80(Message_141204890* pThis);   // 0x0000000140A7CB80
-bool sub_0000000140A93B50(CodedInput_14122C5C0* input, Sub_141204890_3* value);   // 0x0000000140A93B50
+struct Message_14123FD00
+{
+    bool MergePartialFromCodedStream(CodedInputStream* input);   // 0x000000014123FD00
+};
+const uint8* ReadVarint32FromArray(const uint8* buffer, uint32* value);   // 0x0000000140A6AFF0
+// iblis: differs ReadVarint32FromArray, declared here with the uint32 result it has in protobuf's source
+static inline bool ReadVarint32SlowClean(CodedInputStream* input, uint32* value)
+{
+    unsigned long long result;
+    if (!sub_0000000140A6B230(input, &result))
+        return false;
+    *value = (uint32)result;
+    return true;
+}
+static inline bool ReadVarint32FallbackClean(CodedInputStream* input, uint32* value)
+{
+    if (BufferSize(input) >= 10 || (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
+    {
+        const uint8* end = ReadVarint32FromArray(input->pCur, value);
+        if (end == nullptr)
+            return false;
+        input->pCur = end;
+        return true;
+    }
+    else
+    {
+        return ReadVarint32SlowClean(input, value);
+    }
+}
+static inline bool ReadVarint32Clean(CodedInputStream* input, uint32* value)
+{
+    if (input->pCur < input->pEnd && *input->pCur < 0x80)
+    {
+        *value = *input->pCur;
+        Advance(input, 1);
+        return true;
+    }
+    else
+    {
+        return ReadVarint32FallbackClean(input, value);
+    }
+}
+static inline bool ReadMessage_14123FD00(CodedInputStream* input, Message_14123FD00* value)
+{
+    uint32 length;
+    if (!ReadVarint32Clean(input, &length))
+        return false;
+    if (!IncrementRecursionDepth(input))
+        return false;
+    int limit = sub_0000000140A6AE90(input, length);
+    if (!value->MergePartialFromCodedStream(reinterpret_cast<CodedInputStream*>(input)))
+        return false;
+    if (!ConsumedEntireMessage(input))
+        return false;
+    PopLimit(input, limit);
+    DecrementRecursionDepth(input);
+    return true;
+}
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
+extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+
+inline IAllocator* GetAllocator()
+{
+    if (!g_0000000141F2E780)
+    {
+        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
+        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+    }
+    return g_0000000141F2E780;
+}
+
+struct ProtoString_1413B9650
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aInline[0x10];
+    ProtoString_1413B9650()
+    {
+        nSize = 0;
+        pData = aInline;
+        nCapacity = 0x800000000000000FULL;
+        aInline[0] = 0;
+    }
+};
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+
+inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+
+__forceinline ProtoString_1413B9650* NewString()
+{
+    void* pMem = GetAllocator()->Allocate(sizeof(ProtoString_1413B9650), 0x10);
+    if (pMem == nullptr)
+        return nullptr;
+    return new (pMem) ProtoString_1413B9650();
+}
+
+
+bool sub_0000000140A7CB80(CodedInput_14122C5C0* pInput, ProtoString_1413B9650* pValue);   // 0x0000000140A7CB80
+bool sub_0000000140A93B50(const char* pData, int nSize);   // 0x0000000140A93B50
 
 // A generated protobuf message (2.x).
 struct Message_141204890
@@ -238,15 +347,16 @@ struct Message_141204890
     void* pUnknownFields;                   // 0x08
     uint32 aHasBits[1];                     // 0x10
     int nCachedSize;                        // 0x14
-    Sub_141204890_1* pField1;
-    Value_1412024F0* pField2;
-    Sub_141204890_3* pField3;
+    Child_140C356E0* pField1;   // 0x18
+    Value_1412024F0* pField2;   // 0x20
+    ProtoString_1413B9650* pField3;   // 0x28
 
     bool MergePartialFromCodedStream(CodedInputStream* input);
 };
 
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
-inline bool Message_141204890::MergePartialFromCodedStream(CodedInputStream* input)
+// 0x0000000141204890
+bool Message_141204890::MergePartialFromCodedStream(CodedInputStream* input)
 {
     uint32 tag;
     for (;;)
@@ -260,7 +370,7 @@ inline bool Message_141204890::MergePartialFromCodedStream(CodedInputStream* inp
         {
             if (tag == 10)
             {
-                DO_(sub_000000014118E2B0(input, reinterpret_cast<Message_14118E2B0*>(sub_0000000140C356E0(this))));
+                DO_(sub_000000014118E2B0(input, reinterpret_cast<Message_14118E2B0*>(reinterpret_cast<Owner_140C356E0*>(this)->GetChild())));
             }
             else
             {
@@ -274,7 +384,7 @@ inline bool Message_141204890::MergePartialFromCodedStream(CodedInputStream* inp
             if (tag == 18)
             {
             parse_f2:
-                DO_(sub_000000014123FD00(input, sub_00000001412024F0(reinterpret_cast<Owner_1412024F0*>(this))));
+                DO_(ReadMessage_14123FD00(input, reinterpret_cast<Message_14123FD00*>(sub_00000001412024F0(reinterpret_cast<Owner_1412024F0*>(this)))));
             }
             else
             {
@@ -288,7 +398,11 @@ inline bool Message_141204890::MergePartialFromCodedStream(CodedInputStream* inp
             if (tag == 26)
             {
             parse_f3:
-                DO_(sub_0000000140A93B50(input, sub_0000000140A7CB80(this)));
+                aHasBits[0] |= 0x00000004u;
+                if (pField3 == g_0000000141DEAF58)
+                    pField3 = NewString();
+                DO_(sub_0000000140A7CB80(input, pField3));
+                DO_(sub_0000000140A93B50(pField3->pData, static_cast<int>(pField3->nSize)));
             }
             else
             {
@@ -314,21 +428,3 @@ failure:
 }
 #undef DO_
 
-// WireFormatLite::ReadMessageNoVirtual for that message.
-// 0x0000000141204890
-bool sub_0000000141204890(CodedInput_14122C5C0* input, Message_141204890* value)
-{
-    uint32 length;
-    if (!ReadVarint32(input, &length))
-        return false;
-    if (!IncrementRecursionDepth(input))
-        return false;
-    int limit = sub_0000000140A6AE90(input, length);
-    if (!value->Message_141204890::MergePartialFromCodedStream(input))
-        return false;
-    if (!ConsumedEntireMessage(input))
-        return false;
-    PopLimit(input, limit);
-    DecrementRecursionDepth(input);
-    return true;
-}

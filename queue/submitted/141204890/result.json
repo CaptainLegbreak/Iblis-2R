@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141204890",
+ "target": "Message_141204890::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BufferSize, Advance, IncrementRecursionDepth, DecrementRecursionDepth, ConsumedEntireMessage, RecomputeBufferLimits, Min_14071CA30, PopLimit, ReadTagWithCutoff, I_N::?$Pair_14071CA30::?$Pair_14071CA30, MakePair_14071CA30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, ExpectTag, ReadVarint32SlowClean, ReadVarint32FallbackClean, ReadVarint32Clean, ReadMessage_14123FD00, GetAllocator, ProtoString_1413B9650::ProtoString_1413B9650, operator new, NewString"
+ ],
+ "functions_verified": [
+  "0x0000000141204890"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "826b2ca907573db744f9f9be4d5308633f2d7b400259c80acb11abc0376fd641",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 10:58:26",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:30:49",
+   "released": "2026-12-20 02:35:53",
+   "reason": "protobuf ReadMessageNoVirtual with body inlined, and field 2's own ReadMessageNoVirtual (sub-message 0x1412024F0's reader) is inlined inside it too (nested); field 1 is msg 0x140C356E0/0x14118E2B0, field 3 a string. Needs the nested reader's body written inline.",
+   "compiles": 4,
+   "distance": 1152,
+   "last_problem": "sub_0000000141204890: ours is 599 bytes, the original is 751",
+   "best": true
+  }
+ ]
+}
