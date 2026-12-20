@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 02:05:01",
+  "released": "2026-12-20 02:11:58",
+  "reason": "structure settled (peeled move helper, u64 down-counter destroy, spin-wait slot dtor); 251/264 B left in register allocation/reloads. NOTES.md",
+  "compiles": 9,
+  "distance": 1010,
+  "last_problem": "Vector_140B310E0::Reserve: ours is 251 bytes, the original is 264",
+  "best": true
+ }
+]
