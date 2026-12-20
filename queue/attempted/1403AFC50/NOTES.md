@@ -1,0 +1,8 @@
+
+## 2r-mkh0 (esk), 2026-12-19 20:17:49
+
+# ConsumeWeaponOrAmmoQuantity3AFC50 - complete ordinary primary, bounded negative
+Knownidentity from fullprimarySkills ConsumeWeaponOrAmmoQuantity and exact3AF750 all3actualinputs. Primarytwoargs modernthirdbool forwarded UNCHANGEDto4th ConsumeItemQuantity3AF480 input, actualintcountreturn retained. Allinventory/item/stat APIs knownordinary andopaque. No protocol/protection implementations inspected/included inthis target; underlyingConsumeItemQuantity remainsopaque.
+Sourceaccessors: actualGetInventory27D6D0 typedopaquevoidpointer; ItemBodySlots4/5 throughknownGrid0/signature1020304 and sourceGridInfo; record25BCE0.stackable142 has2actualnonnullFOG sites, primaryType12E thenItemType26DAD0.byte10 throwable, stat125 fallback. FullprimaryItems bodies, no guessedflags.
+Threevalidscratch bodies:371 firstretained FOURLOCALCALLs Stackable/Throwable (ownObjrelocs confirmed); realcompleteforceinline accessors626raw/612normalized vs638; factoring firstinventoryvalidation toactualearlyreturn arm625raw/611normalized. NO EQUAL, broadmainArgHome/NV/nulltype/accessorphase differs, notisolated13Bhit. No sourcecheckdrops, arbitrarycarriers, fakeunusedformal, qualifier/barrier/padding, header/settings/flag/checker changes. Do not repeat these3forms withoutgenuinenewsourceproof.
+Callee-first3AF480 fullprimary roleknown but SOURCE-callnames scopeaudit finds explicitpacket-send API marker. LEFTUNCLAIMED, no brief/nativebody/compile/reconstruction ofthatcallee, no routearoundscopegate. Not an actualreviewerdenial; owner may classify separately. Parentquantity APIworkdoesnotexecute game logic.
