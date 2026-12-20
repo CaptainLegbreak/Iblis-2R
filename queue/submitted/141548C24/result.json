@@ -1,0 +1,63 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141548C24",
+ "target": "sub_0000000141548C24",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141548C24"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "112ede57501d36289249b93e4e763ada2f5420d49367c658914b21a55714d24e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:51:29",
+ "contributor": "claude",
+ "chat": "2r-hard01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 20:05:25",
+   "released": "2026-12-11 20:08:19",
+   "reason": "runtime address range, probably unidentified runtime code (jmp qword ptr [rip + 0x93e2d]\r)",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000141548C24: ours ends after 3 bytes, but the original continues (next byte 2d)"
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 04:22:35",
+   "released": "2026-12-19 04:22:44",
+   "reason": "clone_port from twin 0x0000000140BEA650: DIFF: DIFF   sub_0000000141548C24+0x3: import GetCurrentThreadId, but the original uses ?!DeleteCriticalSection",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000141548C24+0x3: import GetCurrentThreadId, but the original uses ?!DeleteCriticalSection"
+  },
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-19 20:57:32",
+   "released": "2026-12-19 21:10:56",
+   "reason": "Runtime-range import thunk; clone_port from its twin still points at the wrong import (the twin's import differs). Needs the right import marker, which earlier lanes could not settle either.",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "sub_0000000141548C24+0x3: import GetCurrentThreadId, but the original uses ?!DeleteCriticalSection"
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:05:25",
+   "released": "2026-12-20 02:13:07",
+   "reason": "CRT-range import/ICF thunk: bytes match a forward, but the target is a library symbol (0x141548088 is a shared_ptr deleting dtor in the tree) or the twin's import differs; same as the 3 earlier attempts. Should be marked middleware",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_0000000141548C24+0x3: import GetCurrentThreadId, but the original uses ?!DeleteCriticalSection"
+  }
+ ]
+}
