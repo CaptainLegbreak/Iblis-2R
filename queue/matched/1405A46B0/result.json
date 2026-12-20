@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405A46B0",
+ "target": "sub_00000001405A46B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1405A46B0::TypeInfo_1405A46B0, TypeInfo_1405A46B0::TypeInfo_1405A46B0, TypeInfo_1405A46B0::operator==, GetTypeInfo_1405A46B0, Any_1405A46B0::Type, Any_1405A46B0::Data, FindBase_1405A46B0"
+ ],
+ "functions_verified": [
+  "0x00000001405A46B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f074aeccec6ca1353c29ca3780a2e63d58da9766d9cadf34b88545adf23b1a79",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:06:44",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:05:29",
+   "released": "2026-12-19 22:12:34",
+   "reason": "217 of 219, same gap as 0x1405A4790 (its port): descriptor pointer kept in rcx vs rax, movups vs movdqu/movaps for the held name zero and the descriptor copy. See 1405A4790 notes.",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_00000001405A46B0: ours is 217 bytes, the original is 219",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:08:29"
+}
