@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407FDDC0",
+ "target": "Array_1407FDDC0::Erase",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407FDDC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbp home +0x10 -> +0x18, rsi home +0x18 -> +0x20; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "59773fb0e38c97ea748f5f2830aafaacef062edb9152e811b945ddb0d4cbfec7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:33:30",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:06:02",
+   "released": "2026-12-17 03:08:04",
+   "reason": "162/162B four RBP/RSI spill home bytes only. Unsigned32 indices recovered all operational instructions versus signed baseline. True Array::Erase member inert. Three compiles, source/NOTES retained; no padding or fabricated clobbers.",
+   "compiles": 3,
+   "distance": 4,
+   "last_problem": "Array_1407FDDC0::Erase: 4 byte(s) differ, first at +0x9: ours 10 48 89 74 24 18 57 41 / original 18 48 89 74 24 20 57 41",
+   "best": true
+  }
+ ]
+}
