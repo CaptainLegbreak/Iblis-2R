@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:59:01",
+  "released": "2026-12-20 00:11:49",
+  "reason": "exp over a float array, fifth-order polynomial: the 0x140ED3860 kernel with each input first multiplied by the vector at 0x1416CE7D0 (scalar tail: mulss by its low lane, then splat, as in 0x140ED3410). Same tables as 0x140ED3860 (0x1416CE6E0 clamp/bias, 0x1416CE6F0 and 0x1416CE700 polynomial, -1.0 at 0x141825AF0). best.cpp is 1291 against 1294; what remains is the 16-wide scheduling problem shared by the whole exp/exp2 family (the original multiplies with the scale held in a register against the input read from memory).",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_0000000140ED2F00: ours is 1291 bytes, the original is 1294",
+  "best": true
+ }
+]
