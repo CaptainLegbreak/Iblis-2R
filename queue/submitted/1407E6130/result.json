@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407E6130",
+ "target": "sub_00000001407E6130",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407E6130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rsi home +0x10 -> +0x18; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "1f7bdf49e9b58cfab7bc32e142f778194a22eca1d40721d6392095e4b694cee7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:25:11",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 12:03:01",
+   "released": "2026-12-13 12:06:26",
+   "reason": "size-equal, 2 bytes off on the rsi save slot (0x10 vs 0x18); same unsolved home-slot pattern",
+   "compiles": 7,
+   "distance": 2,
+   "last_problem": "sub_00000001407E6130: 2 byte(s) differ, first at +0x4: ours 10 57 48 83 ec 20 41 8b / original 18 57 48 83 ec 20 41 8b",
+   "best": true
+  }
+ ]
+}
