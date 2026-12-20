@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014128B880",
+ "target": "Message_14128B880::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BufferSize, Advance, IncrementRecursionDepth, DecrementRecursionDepth, ConsumedEntireMessage, RecomputeBufferLimits, Min_14071CA30, PopLimit, ReadTagWithCutoff, I_N::?$Pair_14071CA30::?$Pair_14071CA30, MakePair_14071CA30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, ExpectTag, ReadVarint32SlowClean, ReadVarint32FallbackClean, ReadVarint32Clean, ReadMessage_141289C90"
+ ],
+ "functions_verified": [
+  "0x000000014128B880"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fb2b48f3d9c6472b49d9a3f963df9dcf01b64624f2105c044e4e2f866ba82c57",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 03:03:58",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}
