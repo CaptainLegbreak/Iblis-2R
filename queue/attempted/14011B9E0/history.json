@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:35:32",
+  "released": "2026-12-19 18:40:20",
+  "reason": "FullRing source784/native801; provenearly-null target getter andunsignedExtra views inert. Actualmodernindexmask64/full152/allinputs/framechain kept; threevalidprobes, no padding/checkchange.",
+  "compiles": 3,
+  "distance": 1017,
+  "last_problem": "sub_000000014011B9E0: ours is 784 bytes, the original is 801",
+  "best": true
+ }
+]
