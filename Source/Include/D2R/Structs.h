@@ -166,6 +166,7 @@ struct AllocatorObject_14061CD50;
 struct AllocatorObject_1409994F0;
 struct AllocatorTable;
 struct AllocatorTable_88ABB0;
+struct AllocatorVTable_140851700;
 struct AllocatorVtbl14024FC60;
 struct AllocatorVtbl_0000000140CA0A40;
 struct AllocatorVtbl_14005CE20;
@@ -198,6 +199,7 @@ struct Allocator_140535020;
 struct Allocator_140539C10;
 struct Allocator_14053E0A0;
 struct Allocator_1406C8B70;
+struct Allocator_140851700;
 struct Allocator_14088C930;
 struct Allocator_1408B6F00;
 struct Allocator_1408D7470;
@@ -453,10 +455,12 @@ struct Array_1407EA450;
 struct Array_1407ECDB0;
 struct Array_1407EEC00;
 struct Array_1407FBBB0;
+struct Array_1407FC200;
 struct Array_140816520;
 struct Array_14083EFE0;
 struct Array_1408437D0;
 struct Array_140851680;
+struct Array_140851700;
 struct Array_140855000;
 struct Array_14085F880;
 struct Array_14085FAC0;
@@ -3151,6 +3155,7 @@ struct Entry_1407EE910;
 struct Entry_1407EEB60;
 struct Entry_1407EEF60;
 struct Entry_1407EFEA0;
+struct Entry_1407FC200;
 struct Entry_14080B760;
 struct Entry_1408285F0;
 struct Entry_14082C970;
@@ -8382,6 +8387,7 @@ struct RefCounted141508860;
 struct RefCounted_14054B660;
 struct RefCounted_1405A26B0;
 struct RefCounted_1407D7180;
+struct RefCounted_1407FC200;
 struct RefCounted_140C3BBF0;
 struct RefCounted_140C6DDA0;
 struct RefCounted_140C6E600;
@@ -8681,6 +8687,7 @@ struct Settings_1404DBAA0;
 struct Settings_1404E74A0;
 struct Settings_1407EED70;
 struct Settings_1408559E0;
+struct Settings_140970560;
 struct Settings_140A9BC00;
 struct Settings_140A9DB20;
 struct Settings_140A9F6F0;
@@ -9215,6 +9222,7 @@ struct Span_1406E7860;
 struct Span_14082CC40;
 struct Span_14082CD50;
 struct Span_14082CE60;
+struct Span_140851700;
 struct Span_1408892F0;
 struct Span_140889500;
 struct Span_140889610;
@@ -13679,6 +13687,11 @@ struct Allocator_1406C8B70
     AllocatorVtbl_1406C8B70* pVtbl;                  // +0x00  0x00000001406C8B70
 };
 
+struct Allocator_140851700
+{
+    const AllocatorVTable_140851700* pVTable;        // +0x00  0x0000000140851700
+};
+
 struct Allocator_14088C930
 {
     AllocatorFuncs_14088C930* pFuncs;                // +0x00  0x0000000140104C30
@@ -15295,6 +15308,12 @@ struct Array_1407FBBB0
     unsigned int nCapacity;                          // +0x0C  0x00000001407FBBB0
 };
 
+struct Array_1407FC200
+{
+    Entry_1407FC200* pEntries;                       // +0x00  0x00000001407FC200
+    unsigned int nCount;                             // +0x08  0x00000001407FC200
+};
+
 struct Array_140816520
 {
     void* pData;                                     // +0x00  0x0000000140816520
@@ -15322,6 +15341,11 @@ struct Array_140851680
 {
     void** pData;                                    // +0x00  0x0000000140851680
     unsigned long long nCount;                       // +0x08  0x0000000140851680
+};
+
+struct Array_140851700
+{
+    unsigned int* pData;                             // +0x00  0x0000000140851700
 };
 
 struct Array_140855000
@@ -34248,6 +34272,11 @@ struct Entry_1407E41B0
 struct Entry_1407EEF60
 {
     void* aValues[3];                                // +0x00  0x00000001407EEFF0
+};
+
+struct Entry_1407FC200
+{
+    RefCounted_1407FC200* pObject;                   // +0x00  0x00000001407FC200
 };
 
 struct Entry_14080B760
@@ -70263,6 +70292,12 @@ struct RefCounted_1407D7180
     int nRefs;                                       // +0x18  0x00000001407D7180
 };
 
+struct RefCounted_1407FC200
+{
+    char _unk0x00[0x8];
+    long volatile nRefs;                             // +0x08  0x00000001407FC200
+};
+
 struct RefCounted_140C3BBF0
 {
     char _unk0x00[0xC];
@@ -72071,6 +72106,43 @@ struct Settings_1408559E0
     long long n80;                                   // +0x80  0x00000001408559E0
     char _unk0x88[0x20];
     char nA8;                                        // +0xA8  0x00000001408559E0
+};
+
+struct Settings_140970560
+{
+    float f00;                                       // +0x00  0x0000000140970560
+    float f04;                                       // +0x04  0x0000000140970560
+    float f08;                                       // +0x08  0x0000000140970560
+    float f0C;                                       // +0x0C  0x0000000140970560
+    float f10;                                       // +0x10  0x0000000140970560
+    float f14;                                       // +0x14  0x0000000140970560
+    float f18;                                       // +0x18  0x0000000140970560
+    float f1C;                                       // +0x1C  0x0000000140970560
+    float f20;                                       // +0x20  0x0000000140970560
+    float f24;                                       // +0x24  0x0000000140970560
+    float f28;                                       // +0x28  0x0000000140970560
+    float f2C;                                       // +0x2C  0x0000000140970560
+    float f30;                                       // +0x30  0x0000000140970560
+    float f34;                                       // +0x34  0x0000000140970560
+    float f38;                                       // +0x38  0x0000000140970560
+    float f3C;                                       // +0x3C  0x0000000140970560
+    float f40;                                       // +0x40  0x0000000140970560
+    float f44;                                       // +0x44  0x0000000140970560
+    float f48;                                       // +0x48  0x0000000140970560
+    float f4C;                                       // +0x4C  0x0000000140970560
+    float f50;                                       // +0x50  0x0000000140970560
+    float f54;                                       // +0x54  0x0000000140970560
+    float f58;                                       // +0x58  0x0000000140970560
+    float f5C;                                       // +0x5C  0x0000000140970560
+    float f60;                                       // +0x60  0x0000000140970560
+    float f64;                                       // +0x64  0x0000000140970560
+    float f68;                                       // +0x68  0x0000000140970560
+    char _unk0x6C[0x4];
+    float f70;                                       // +0x70  0x0000000140970560
+    int n74;                                         // +0x74  0x0000000140970560
+    int n78;                                         // +0x78  0x0000000140970560
+    int n7C;                                         // +0x7C  0x0000000140970560
+    int n80;                                         // +0x80  0x0000000140970560
 };
 
 struct Settings_140A9BC00
@@ -75083,6 +75155,12 @@ struct Span_14082CE60
 {
     void* pFirst;                                    // +0x00  0x000000014082CE60
     unsigned long long nSecond;                      // +0x08  0x000000014082CE60
+};
+
+struct Span_140851700
+{
+    const unsigned int* pData;                       // +0x00  0x0000000140851700
+    unsigned long long nCount;                       // +0x08  0x0000000140851700
 };
 
 struct Span_1408892F0
