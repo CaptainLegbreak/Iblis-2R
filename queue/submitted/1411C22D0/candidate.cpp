@@ -219,9 +219,12 @@ static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
 }
 
 struct Message_1411C22D0;
-struct Sub_1411C22D0_1;
+struct Child_140C356E0;
 struct Message_14118E2B0;
-Sub_1411C22D0_1* sub_0000000140C356E0(Message_1411C22D0* pThis);   // 0x0000000140C356E0
+struct Owner_140C356E0
+{
+    Child_140C356E0* GetChild();   // 0x0000000140C356E0
+};
 bool sub_000000014118E2B0(CodedInput_14122C5C0* input, Message_14118E2B0* value);   // 0x000000014118E2B0
 struct Helper_0000000140C35770;
 struct Owner_0000000140C35770;
@@ -235,7 +238,7 @@ struct Message_1411C22D0
     void* pUnknownFields;                   // 0x08
     uint32 aHasBits[1];                     // 0x10
     int nCachedSize;                        // 0x14
-    Sub_1411C22D0_1* pField1;
+    Child_140C356E0* pField1;
     Helper_0000000140C35770* pField2;
 
     bool MergePartialFromCodedStream(CodedInputStream* input);
@@ -256,7 +259,7 @@ inline bool Message_1411C22D0::MergePartialFromCodedStream(CodedInputStream* inp
         {
             if (tag == 10)
             {
-                DO_(sub_000000014118E2B0(input, reinterpret_cast<Message_14118E2B0*>(sub_0000000140C356E0(this))));
+                DO_(sub_000000014118E2B0(input, reinterpret_cast<Message_14118E2B0*>(reinterpret_cast<Owner_140C356E0*>(this)->GetChild())));
             }
             else
             {
