@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141349770",
+ "target": "sub_0000000141349770",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Locked_141349770::~Locked_141349770, ?0UWeakPtr_141349770"
+ ],
+ "functions_verified": [
+  "0x0000000141349770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "5dbeac8d92cf59e1157e53997389eb33c1acf20d5f2101a8d3b84db8950035cc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:37:11",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 12:34:05",
+   "released": "2026-12-14 12:36:34",
+   "reason": "home-slot family: rbx/rsi saved at [rsp+0x38]/[rsp+0x40] in the original vs [rsp+0x30]/[rsp+0x38]; 4 bytes, rest equal",
+   "compiles": 8,
+   "distance": 4,
+   "last_problem": "sub_0000000141349770: 4 byte(s) differ, first at +0x14: ours 30 48 8b 59 28 48 85 db / original 38 48 8b 59 28 48 85 db",
+   "best": true
+  }
+ ]
+}
