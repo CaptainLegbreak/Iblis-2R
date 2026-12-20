@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FB6B90",
+ "target": "Object_140FB6B90::Update",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeBlock, Text_140FB6B90::CStr, HasText_140FB6B90"
+ ],
+ "functions_verified": [
+  "0x0000000140FB6B90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "05167bf01fe4869dbd98a76b09693c64627984ca7587868b0c776c0a8915aac1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:29:52",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
