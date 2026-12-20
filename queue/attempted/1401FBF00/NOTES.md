@@ -1,0 +1,8 @@
+
+## 2r-mkh0 (esk), 2026-12-19 17:20:48
+
+# ClientDo82 Radius — supported source port blocked by SDK include setup
+
+Positive identity: validated source Do82 table +complete primary Unknown004F1430.cpp95, independent93847 high pair2B9030 SkillsEMon file. All ordinary roles are known: GetRoom, modern unitfinder context API(dataset,FindData*), actual9-slot local SubmitMissileRequest132740, allocator BB4BD0. Implementations stay opaque. Local modern source-layout field views labelled explicitly: target ZERO initialization covers FindArg88B (flags0/unit10/coords20/24/size28) and FindData64B typed vector/room/context header. Reserved zero fields represent observed mandatory initialization, NOT invented padding to force frame; future reviewer should audit against actual complete modern type if it becomes available. Full real original initializer/callback role preserved, no unknown body work.
+
+ONLY compiler launch fails before code generation: shared required D2R/Allocator.h includes standard<new>, MSVC yvals.h cannot find crtdbg.h. Verified approved SDK header already exists D:/D2Matching/Iblis-2R/codex-campaign-20261216/sdk-headers-10.0.19041.0/ucrt/crtdbg.h. Stock common.py overwrites process INCLUDE with system_includes()+settings.include; optional settings include currently absent. Process env cannot repair this. No project settings, tools, compiler flags, custom allocator stub, standard header guard or bypass changed. Root notified for supported setup coordination. NO compiled body/byte-parity claim, no game execution. Source preserved for a fresh owner once SDK setup is supported.
