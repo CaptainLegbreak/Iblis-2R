@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-20 02:50:03",
+  "released": "2026-12-20 02:59:47",
+  "reason": "block layout (failure block placed inline in the original); instructions match",
+  "compiles": 5,
+  "distance": 1006,
+  "last_problem": "sub_00000001407DDFE0: ours is 194 bytes, the original is 188",
+  "best": true
+ }
+]
