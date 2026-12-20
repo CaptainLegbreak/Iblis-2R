@@ -15,3 +15,9 @@
 0x000000014131F900 ltcg-list-move
 0x000000014131F950 ltcg-list-move
 0x000000014131F9A0 ltcg-list-move
+# repeat-handout: functions handed back untried four times or more, each for a reason this setup can't address.
+# 0x141190260 protobuf ByteSize (needs the generated message layout); 0x141532640 needs C++ exception handling (/EH);
+# 0x140F2F4D0 hand-scheduled SSE kernel.
+0x0000000141190260 repeat-handout
+0x0000000141532640 repeat-handout
+0x0000000140F2F4D0 repeat-handout
