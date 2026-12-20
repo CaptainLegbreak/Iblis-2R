@@ -20,8 +20,9 @@ struct Owner_140953080
     bool bFlag;                                      // +0x30
 };
 
-void sub_00000001407E3030(void* pMemory, unsigned long long nUnused);   // 0x00000001407E3030
-typedef void (*FreeFn_140953080)(void* pMemory, unsigned long long nUnused);
+void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+// iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
+typedef void (*FreeFn_140953080)(void* pMemory, int nFlags);
 extern FreeFn_140953080 g_0000000141DE7278;   // 0x0000000141DE7278
 
 // 0x0000000140953080
