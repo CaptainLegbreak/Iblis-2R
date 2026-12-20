@@ -2582,6 +2582,7 @@ struct Data_140620090;
 struct Data_140713840;
 struct Data_1409900D0;
 struct Data_1409D5430;
+struct DbgHelpStrc;
 struct DefaultAllocator;
 struct Default_141DDCE28;
 struct Default_141DDCE38;
@@ -10457,6 +10458,7 @@ struct Transform_140528D70;
 struct Transform_14104E650;
 struct Tree;
 struct TreeHead_140D26800;
+struct TreeId_141398D60;
 struct TreeNode;
 struct TreeNode141540970;
 struct TreeNode_1400B0EC0;
@@ -10464,6 +10466,7 @@ struct TreeNode_140C17E10;
 struct TreeNode_140C17F60;
 struct TreeNode_140CF2D80;
 struct TreeNode_140D26800;
+struct TreeVal_141398D60;
 struct Tree_0000000141147D50;
 struct Tree_0000000141500A70;
 struct Tree_1400BC5F0;
@@ -13185,6 +13188,7 @@ typedef unsigned long long(*CurlReadFunc)(char* pBuffer, unsigned long long nSiz
 typedef long long(*CurlSendFunc)(CurlEasy* pData, int nSocket, const void* pBuffer, unsigned long long nLength, int* pError);
 typedef unsigned long DWORD;
 typedef unsigned long long DWORDLONG;
+typedef void* (*DbgProc)();
 typedef void (*Destructor_1409D7150)(Item_1409D7150* pItem);
 typedef Element_140CA9F90* ElementPtr_140CA9F90;
 typedef struct _iobuf FILE;
@@ -31630,6 +31634,26 @@ struct Data_1409D5430
     void* pControl;                                  // +0x10  0x00000001409D5430
     void* pOwned;                                    // +0x18  0x00000001409D5430
     Member_1409D5430 member;                         // +0x20  0x00000001409D5430
+};
+
+struct DbgHelpStrc
+{
+    void* hModule;                                   // +0x00  0x0000000140BD42E0
+    int nRefs;                                       // +0x08  0x0000000140BD42E0
+    char _unk0x0C[0x4];
+    DbgProc pStackWalk64;                            // +0x10  0x0000000140BD42E0
+    DbgProc pSymFunctionTableAccess64;               // +0x18  0x0000000140BD42E0
+    DbgProc pSymGetLineFromAddrW64;                  // +0x20  0x0000000140BD42E0
+    DbgProc pSymGetModuleBase64;                     // +0x28  0x0000000140BD42E0
+    DbgProc pSymGetModuleInfoW64;                    // +0x30  0x0000000140BD42E0
+    DbgProc pSymGetOptions;                          // +0x38  0x0000000140BD42E0
+    DbgProc pSymGetSymFromAddr64;                    // +0x40  0x0000000140BD42E0
+    DbgProc pSymInitializeW;                         // +0x48  0x0000000140BD42E0
+    DbgProc pSymCleanup;                             // +0x50  0x0000000140BD42E0
+    DbgProc pSymSetOptions;                          // +0x58  0x0000000140BD42E0
+    DbgProc pSymEnumerateModulesW64;                 // +0x60  0x0000000140BD42E0
+    DbgProc pSymEnumerateSymbolsW64;                 // +0x68  0x0000000140BD42E0
+    DbgProc pMiniDumpWriteDump;                      // +0x70  0x0000000140BD42E0
 };
 
 struct DefaultAllocator
@@ -52264,9 +52288,9 @@ struct Node_141398A20
 struct Node_141398A80
 {
     Node_141398A80* pLeft;                           // +0x00  0x0000000141398A80
-    char _unk0x08[0x8];
+    Node_141398A80* pParent;                         // +0x08  0x0000000141398D60
     Node_141398A80* pRight;                          // +0x10  0x0000000141398A80
-    char _unk0x18[0x1];
+    char nColor;                                     // +0x18  0x0000000141398D60
     char bIsNil;                                     // +0x19  0x0000000141398A80
 };
 
@@ -82386,6 +82410,12 @@ struct TreeHead_140D26800
     TreeNode_140D26800* pLeftmost;                   // +0x08  0x0000000140D26800
 };
 
+struct TreeId_141398D60
+{
+    Node_141398A80* pParent;                         // +0x00  0x0000000141398D60
+    int nChild;                                      // +0x08  0x0000000141398D60
+};
+
 struct TreeNode
 {
     char _unk0x00[0x8];
@@ -82456,6 +82486,12 @@ struct TreeNode_140D26800
 {
     char _unk0x00[0x50];
     unsigned char nState;                            // +0x50  0x0000000140D26800
+};
+
+struct TreeVal_141398D60
+{
+    Node_141398A80* pHead;                           // +0x00  0x0000000141398D60
+    unsigned long long nSize;                        // +0x08  0x0000000141398D60
 };
 
 struct Tree_0000000141147D50

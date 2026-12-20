@@ -6660,6 +6660,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern const unsigned char g_00000001417892F0[256];"
 },
+"0x0000000141789F18": {
+"name": "g_0000000141789F18",
+"proto": "wchar_t[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const wchar_t g_0000000141789F18[];"
+},
 "0x000000014178AC18": {
 "name": "g_000000014178AC18",
 "proto": "char[]",
@@ -40155,7 +40161,7 @@
 "0x0000000141E53900": {
 "name": "g_0000000141E53900",
 "proto": "void*",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern void* g_0000000141E53900;"
 },
 "0x0000000141E53908": {
@@ -152390,6 +152396,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "int SRegLoadValue(const char* szKeyName, const char* szValueName, unsigned int dwFlags, unsigned int* pValue);"
 },
+"0x0000000140BD42E0": {
+"name": "sub_0000000140BD42E0_Load",
+"proto": "int(DbgHelpStrc*)",
+"source": "definition in 0x0000000140BD42E0",
+"text": "int sub_0000000140BD42E0_Load(DbgHelpStrc* pThis);"
+},
 "0x0000000140BD44F0": {
 "name": "sub_0000000140BD44F0",
 "proto": "void(void(*)(void*,char const*,),void*,char const*)",
@@ -203479,6 +203491,12 @@
 "proto": "void(void*,void*,Node_141398CC0*)",
 "source": "definition in 0x0000000141398CC0",
 "text": "void sub_0000000141398CC0(void* pTree, void* pHead, Node_141398CC0* pNode);"
+},
+"0x0000000141398D60": {
+"name": "sub_0000000141398D60",
+"proto": "Node_141398A80*(TreeVal_141398D60*,TreeId_141398D60,Node_141398A80*)",
+"source": "definition in 0x0000000141398D60",
+"text": "Node_141398A80* sub_0000000141398D60(TreeVal_141398D60* pTree, TreeId_141398D60 loc, Node_141398A80* pNew);"
 },
 "0x00000001413992D0": {
 "name": "sub_00000001413992D0",

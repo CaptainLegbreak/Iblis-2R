@@ -36371,6 +36371,98 @@
 "0x00000001409D5430"
 ]
 },
+"DbgHelpStrc": {
+"hModule": [
+0,
+8,
+"void* hModule;",
+"0x0000000140BD42E0"
+],
+"nRefs": [
+8,
+4,
+"int nRefs;",
+"0x0000000140BD42E0"
+],
+"pMiniDumpWriteDump": [
+112,
+8,
+"DbgProc pMiniDumpWriteDump;",
+"0x0000000140BD42E0"
+],
+"pStackWalk64": [
+16,
+8,
+"DbgProc pStackWalk64;",
+"0x0000000140BD42E0"
+],
+"pSymCleanup": [
+80,
+8,
+"DbgProc pSymCleanup;",
+"0x0000000140BD42E0"
+],
+"pSymEnumerateModulesW64": [
+96,
+8,
+"DbgProc pSymEnumerateModulesW64;",
+"0x0000000140BD42E0"
+],
+"pSymEnumerateSymbolsW64": [
+104,
+8,
+"DbgProc pSymEnumerateSymbolsW64;",
+"0x0000000140BD42E0"
+],
+"pSymFunctionTableAccess64": [
+24,
+8,
+"DbgProc pSymFunctionTableAccess64;",
+"0x0000000140BD42E0"
+],
+"pSymGetLineFromAddrW64": [
+32,
+8,
+"DbgProc pSymGetLineFromAddrW64;",
+"0x0000000140BD42E0"
+],
+"pSymGetModuleBase64": [
+40,
+8,
+"DbgProc pSymGetModuleBase64;",
+"0x0000000140BD42E0"
+],
+"pSymGetModuleInfoW64": [
+48,
+8,
+"DbgProc pSymGetModuleInfoW64;",
+"0x0000000140BD42E0"
+],
+"pSymGetOptions": [
+56,
+8,
+"DbgProc pSymGetOptions;",
+"0x0000000140BD42E0"
+],
+"pSymGetSymFromAddr64": [
+64,
+8,
+"DbgProc pSymGetSymFromAddr64;",
+"0x0000000140BD42E0"
+],
+"pSymInitializeW": [
+72,
+8,
+"DbgProc pSymInitializeW;",
+"0x0000000140BD42E0"
+],
+"pSymSetOptions": [
+88,
+8,
+"DbgProc pSymSetOptions;",
+"0x0000000140BD42E0"
+]
+},
 "DefaultAllocator": {
 "pVtbl": [
 0,
@@ -80294,11 +80386,23 @@
 "char bIsNil;",
 "0x0000000141398A80"
 ],
+"nColor": [
+24,
+1,
+"char nColor;",
+"0x0000000141398D60"
+],
 "pLeft": [
 0,
 8,
 "Node_141398A80* pLeft;",
 "0x0000000141398A80"
+],
+"pParent": [
+8,
+8,
+"Node_141398A80* pParent;",
+"0x0000000141398D60"
 ],
 "pRight": [
 16,
@@ -147057,6 +147161,20 @@
 "0x0000000140D26800"
 ]
 },
+"TreeId_141398D60": {
+"nChild": [
+8,
+4,
+"int nChild;",
+"0x0000000141398D60"
+],
+"pParent": [
+0,
+8,
+"Node_141398A80* pParent;",
+"0x0000000141398D60"
+]
+},
 "TreeNode": {
 "pLeft": [
 16,
@@ -147189,6 +147307,20 @@
 1,
 "unsigned char nState;",
 "0x0000000140D26800"
+]
+},
+"TreeVal_141398D60": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x0000000141398D60"
+],
+"pHead": [
+0,
+8,
+"Node_141398A80* pHead;",
+"0x0000000141398D60"
 ]
 },
 "Tree_0000000141147D50": {
