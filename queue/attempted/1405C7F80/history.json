@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:11:30",
+  "released": "2026-12-20 00:18:58",
+  "reason": "all stores and calls right; copy loop induction form and tree walk register use differ, 388 vs 404",
+  "compiles": 11,
+  "distance": 1004,
+  "last_problem": "Allocator_1405C7F80::Construct: ours is 388 bytes, the original is 404",
+  "best": true
+ }
+]
