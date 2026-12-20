@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407F3F90",
+ "target": "sub_00000001407F3F90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SkipEscape_1407F3F90"
+ ],
+ "functions_verified": [
+  "0x00000001407F3F90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9d10cd5b83771a5f2898858409bc99100a4351a38e2d0515a55506253365d90e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:24:01",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": []
+}
