@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404EE830",
+ "target": "Owner_1404EE830::~Owner_1404EE830",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_1404EE830::~Slot_1404EE830"
+ ],
+ "functions_verified": [
+  "0x00000001404EE830"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8d335af6f62244ddc29a3e1d99ae3ac3a28f551a453fd668af7eb4b8dc21b9ea",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:26:34",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 2,
+ "history": []
+}
