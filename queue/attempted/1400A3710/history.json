@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:12:32",
+  "released": "2026-12-20 12:21:59",
+  "reason": "only the copy loop differs: original biases dest pointer +0x14, ours +0x10; rest matches (inline per-element dtor loop 0x14072BD90, pLast before pFirst, default ctor body tail-first)",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "MessageVector_1400A3710::Resize+0x147: sub_000000014072C800 is marked 0x14072c800 but the original uses 0x1a899dd43",
+  "best": true
+ }
+]
