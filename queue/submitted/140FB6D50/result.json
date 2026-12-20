@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FB6D50",
+ "target": "Wavetable_140FB6D50::Refill",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SampleSpan_140FB6D50::SampleSpan_140FB6D50"
+ ],
+ "functions_verified": [
+  "0x0000000140FB6D50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6249f06798d813d6b75c3e1bca205b4c27ce5b32c8ae7a68170597fbef8906a6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:20:25",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 4,
+ "history": []
+}
