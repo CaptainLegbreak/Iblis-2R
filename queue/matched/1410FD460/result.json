@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410FD460",
+ "target": "Table_1410FD460::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Tagged14005F1C0::Get"
+ ],
+ "functions_verified": [
+  "0x00000001410FD460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e8e85757d384674902e15ec829668e17a08c0d360791e9b3545d903dbf0313a3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:01:28",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:08:31"
+}
