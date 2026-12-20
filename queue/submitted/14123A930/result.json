@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014123A930",
+ "target": "Client_14123A930::Run",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reply_14123A930::Reply_14123A930, Reply_14123A930::~Reply_14123A930, Function_14123A930::Get"
+ ],
+ "functions_verified": [
+  "0x000000014123A930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0561b29366fb177c0bd70b738335278dc7b44d0da8b6ba2d6fe6cb215111166e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:20:17",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
