@@ -38,8 +38,10 @@ void sub_0000000140BB6060(HWND hWnd, tagSIZE tSize)
         return;
     unsigned long nStyle = GetWindowLongW(hWnd, -16);
     unsigned long nExStyle = GetWindowLongW(hWnd, -20);
-    tagRECT tRect = { 0, 0, tSize.cx, tSize.cy };
-    AdjustWindowRectEx(&tRect, nStyle, GetMenu(hWnd) != 0, nExStyle);
+    int bMenu = GetMenu(hWnd) != 0;
+    const int* pSize = (const int*)&tSize;
+    tagRECT tRect = { 0, 0, pSize[0], pSize[1] };
+    AdjustWindowRectEx(&tRect, nStyle, bMenu, nExStyle);
     SetWindowPos(hWnd, 0, 0, 0, tRect.right - tRect.left, tRect.bottom - tRect.top, 0xE);
     WindowData_140BB6060* pData = (WindowData_140BB6060*)GetWindowLongPtrW(hWnd, -21);
     GetClientRect(hWnd, &pData->tClient);

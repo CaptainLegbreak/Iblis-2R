@@ -9,5 +9,16 @@
   "distance": 1018,
   "last_problem": "sub_0000000140BB6060: ours is 385 bytes, the original is 367",
   "best": true
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-20 23:13:50",
+  "released": "2026-12-20 23:14:41",
+  "reason": "SIZE argument homed in the original vs local copy in ours (notes)",
+  "compiles": 10,
+  "distance": 1009,
+  "last_problem": "sub_0000000140BB6060+0xa: __security_cookie is marked 0x14198b178 but the original uses 0x14646a8e6",
+  "best": true
  }
 ]
