@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C204C0",
+ "target": "sub_0000000140C204C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OptionalShared_140C204C0::Reset, OptionalShared_140C204C0::MoveFrom"
+ ],
+ "functions_verified": [
+  "0x0000000140C204C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "930099317ed2f9806142c37a6f36b3116baa0d396178a9f2e39e6b6a56ac3cd6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:39:21",
+ "contributor": "claude",
+ "chat": "2r-cz7q",
+ "attempts": 1,
+ "history": []
+}
