@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-19 18:57:40
+
+Full primary Missile.cpp6775 +validatedDo26; source-known4476 SpawnSubMissile opaque, modern FOURphysicalinputs(owner,parent,missile,spread) allretained. Typed152descriptor/allactualRNGdraws/castId/timers, actualStamp onlyowner-successblock (eveniftimerarmsbothskip), owner-nullCommondirect. Source3BD340 computeselapsedFIRSTthenType/Data destination; preserveactualsingleunitSeedFOGassert, no olddiagnosticadds. Threevalidsources: unsignedLimited1178normalized/native1130, independentlyexact116E40 signedLimited resultview1159, actualreadonlyconstFrame/Stamp signaturesinert1159. No LOCALcalls; broadRNG/getter/NV/framephase, no exact. All low32wrap timer/range/offsets defined withoutassumptions; no flags/padding/checkerchange. Freshcallee-first11D560 source4476 mayhelpfutureowner, notclaimed/reconstructedhere.

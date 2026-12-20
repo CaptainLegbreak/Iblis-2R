@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:49:47",
+  "released": "2026-12-19 18:57:40",
+  "reason": "Fullsource signedLimited1159/native1130 vsunsigned1178; readonlyactualStamp/frame signature inert. All4 modernSpawnSub slots/timer guards/RNG draws/Seedassert kept, threevalidbodies, no localcalls or checks bypass.",
+  "compiles": 3,
+  "distance": 1036,
+  "last_problem": "sub_000000014011D800: ours is 1166 bytes, the original is 1130",
+  "best": true
+ }
+]
