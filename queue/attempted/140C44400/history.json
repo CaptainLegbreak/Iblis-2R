@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-20 22:31:05",
+  "released": "2026-12-20 23:11:18",
+  "reason": "remove_if over protobuf entries: layout of loops/registers differs (359 vs 348). See NOTES",
+  "compiles": 3,
+  "distance": 1011,
+  "last_problem": "Entries_140C44400::RemoveAll: ours is 359 bytes, the original is 348",
+  "best": true
  }
 ]
