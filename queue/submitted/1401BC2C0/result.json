@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401BC2C0",
+ "target": "SKILLS_ScatterRequestsAroundTarget",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Random, Limited, X, Y, Squared"
+ ],
+ "functions_verified": [
+  "0x00000001401BC2C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x214",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "934bcf4f87ca1d1b147d6bf33c139e22443794f3bcc94f538b8c0e74b6d4e432",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 17:33:28",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": []
+}
