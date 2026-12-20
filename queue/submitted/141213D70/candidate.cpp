@@ -7,7 +7,7 @@ struct Node_141213D70
 struct Metadata_141213D70
 {
     Node_141213D70* pNode;
-    int UnknownFieldsSize();   // 0x0000000140A6CFB0
+    int Size();   // 0x0000000140A6CFB0
 };
 
 struct Element_141213D70;
@@ -43,7 +43,7 @@ int Message_141213D70::ByteSize()
     for (int i = 0; i < tElements.size(); ++i)
         nTotal += sub_000000014118FC60(tElements.Get(i));
     if (tMetadata.pNode && tMetadata.pNode->p8)
-        nTotal += tMetadata.UnknownFieldsSize();
+        nTotal += tMetadata.Size();
     nCachedSize = nTotal;
     return nTotal;
 }
