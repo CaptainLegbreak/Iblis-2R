@@ -1,0 +1,4 @@
+
+## 2r-mkh0 (esk), 2026-12-20 02:41:48
+
+Full primary PlrSkills762 StateOverlaySpread, validated StateSet16 table; all9directroles knownordinary and keptopaque. First full literal source558raw/554norm native553, first range/wholeprefix exact; second source's i++,start++ keeps independent counter and alters13groups. Equivalent second traversal using SAME original first-range base+index kernel preserves all values/call counts/order and unused finalstart, gives557raw/553normalized ONLY2 SIB operand bytes differ. Native second loop LEA baseRSI/indexRBX, compiler chooses baseRBX/indexRSI at two sites; both identical effective address. No operandcommutation/recolouring grammar attempted. All3RemoveOverlay args retained; stock existing dropped-unused-arg normalization removes middlezero setup at2sites. No privatehelper/tool changes needed. Baseline554 and final553 sources saved. No EQUAL/parity claim. Two bounded source hypotheses only.
