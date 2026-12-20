@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 02:03:54",
+  "released": "2026-12-20 02:06:21",
+  "reason": "Fullprimary DecodeCells897/native952 broad43groups/frameE0vs90 andIteratorconstruction/NVphase. One substantivebody after mechanical extraction compileerror; all9slots+knownopaqueAPIs retained. NOTES.",
+  "compiles": 2,
+  "distance": 1055,
+  "last_problem": "sub_0000000140CA2560: ours is 897 bytes, the original is 952",
+  "best": true
+ }
+]
