@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 02:49:19",
+  "released": "2026-12-20 02:50:59",
+  "reason": "Full new ClientUMOD31/2 firstbody566/native568; eagerRBPsave and local cast-counter pointer/null fallback operand roles, all requests exact",
+  "compiles": 1,
+  "distance": 1005,
+  "last_problem": "sub_00000001401A8410: ours is 573 bytes, the original is 568",
+  "best": true
+ }
+]
