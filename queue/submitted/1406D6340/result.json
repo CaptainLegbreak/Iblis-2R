@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406D6340",
+ "target": "sub_00000001406D6340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashKey"
+ ],
+ "functions_verified": [
+  "0x00000001406D6340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "873c1582a02eb85c80c20a2a2f343ee35a7152d59bbce6e7828783ee7312d35f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:35:25",
+ "contributor": "claude",
+ "chat": "2r-n01a",
+ "attempts": 1,
+ "history": []
+}
