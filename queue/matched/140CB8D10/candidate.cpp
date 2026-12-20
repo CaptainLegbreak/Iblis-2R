@@ -18,7 +18,7 @@ struct Widget
     virtual void slot10() = 0;
     virtual WidgetType* type() = 0;
 };
-Widget* sub_0000000140667600(Widget*, const char*);   // 0x0000000140667600
+Widget* UI_FindDescendantByName(Widget*, const char*);   // 0x0000000140667600
 WidgetType* sub_0000000140CF9390();   // 0x0000000140CF9390
 // iblis: differs this caller compares the returned type pointer with each ancestor of the child's type
 
@@ -27,7 +27,7 @@ WidgetType* sub_0000000140CF9390();   // 0x0000000140CF9390
 // 0x0000000140CB8D10
 Widget* sub_0000000140CB8D10(Widget* root)
 {
-    Widget* child = sub_0000000140667600(root, "ScrollSpeechWidget");
+    Widget* child = UI_FindDescendantByName(root, "ScrollSpeechWidget");
     if (!child)
         return nullptr;
     WidgetType* expected = sub_0000000140CF9390();

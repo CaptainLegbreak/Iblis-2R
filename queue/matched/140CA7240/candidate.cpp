@@ -1,5 +1,5 @@
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+
+#include <intrin.h>
 
 class RefCount_140CA7240
 {

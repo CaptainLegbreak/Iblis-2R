@@ -1,5 +1,5 @@
-extern "C" short _InterlockedExchangeAdd16(short volatile* pAddend, short nValue);
-#pragma intrinsic(_InterlockedExchangeAdd16)
+
+#include <intrin.h>
 
 struct SharedObject
 {

@@ -1,28 +1,5 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
-}
+#include "D2R/Allocator.h"
+#include <new>
 
 extern const char g_0000000141750688[];   // 0x0000000141750688
 
@@ -54,8 +31,6 @@ struct Child_140C82D80
     void* p70;                              // 0x70
     unsigned char a78[4];                   // 0x78
 };
-
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 inline Child_140C82D80* Construct(void* pMemory)
 {
@@ -106,7 +81,7 @@ Child_140C82D80* Message_140C82D80::MutableChild()
     nHasBits |= 0x10;
     if (!pChild)
     {
-        void* pMemory = GetAllocator()->Alloc(0x80, 0x10);
+        void* pMemory = GetAllocator()->Allocate(0x80, 0x10);
         pChild = pMemory ? Construct(pMemory) : nullptr;
     }
     return pChild;

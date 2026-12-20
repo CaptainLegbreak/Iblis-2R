@@ -2,7 +2,7 @@ struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
-struct sub_0000000140C8BD00Entry
+struct Settings_140C84E20
 {
     char pad0[0x38];
     int nState;
@@ -11,8 +11,8 @@ struct sub_0000000140C8BD00Entry
 
 struct sub_0000000140C8BD00Vector
 {
-    sub_0000000140C8BD00Entry* pBegin;
-    sub_0000000140C8BD00Entry* pEnd;
+    Settings_140C84E20* pBegin;
+    Settings_140C84E20* pEnd;
 };
 
 void sub_0000000140C94B00(sub_0000000140C8BD00Vector* pVector, int nCount);   // 0x0000000140C94B00
@@ -26,7 +26,7 @@ struct Object_140C8BD60
     _RTL_SRWLOCK lock;                      // 0x70
     bool bStarted;                          // 0x78
 
-    sub_0000000140C8BD00Entry* Current()
+    Settings_140C84E20* Current()
     {
         if (!entries.pEnd)
             sub_0000000140C94B00(&entries, 1);
@@ -36,10 +36,10 @@ struct Object_140C8BD60
 
 // Returns the current entry under the lock, marking it started (state 1) the first time.
 // 0x0000000140C8BD60
-sub_0000000140C8BD00Entry* sub_0000000140C8BD60(Object_140C8BD60* p)
+Settings_140C84E20* sub_0000000140C8BD60(Object_140C8BD60* p)
 {
     AcquireSRWLockExclusive(&p->lock);
-    sub_0000000140C8BD00Entry* pEntry;
+    Settings_140C84E20* pEntry;
     if (!p->entries.pEnd)
         sub_0000000140C94B00(&p->entries, 1);
     if (p->bStarted)

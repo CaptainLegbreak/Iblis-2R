@@ -2,7 +2,7 @@ struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
-struct sub_0000000140C8BD00Entry
+struct Settings_140C84E20
 {
     char pad0[0x38];
     int nState;
@@ -11,8 +11,8 @@ struct sub_0000000140C8BD00Entry
 
 struct sub_0000000140C8BD00Vector
 {
-    sub_0000000140C8BD00Entry* pBegin;
-    sub_0000000140C8BD00Entry* pEnd;
+    Settings_140C84E20* pBegin;
+    Settings_140C84E20* pEnd;
 };
 
 void sub_0000000140C94B00(sub_0000000140C8BD00Vector* pVector, int nCount);   // 0x0000000140C94B00

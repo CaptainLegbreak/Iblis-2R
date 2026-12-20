@@ -1,5 +1,5 @@
-extern "C" long _InterlockedCompareExchange(long volatile* pDestination, long nExchange, long nComparand);
-#pragma intrinsic(_InterlockedCompareExchange)
+#include <intrin.h>
+
 extern "C" int __iso_volatile_load32(const volatile int* pAddress);
 #pragma intrinsic(__iso_volatile_load32)
 

@@ -1,5 +1,7 @@
 // CodecEncodeSprite (D2CMP Codec.cpp). Shape from Iblis-Codex's 1.14d body (0x0060BDB0, credit Codex). D2R copies the
 // literal runs with memcpy and keeps the cel's pixel data inline after its header.
+#include <cstring>
+
 typedef unsigned char uint8_t;
 typedef unsigned __int64 size_t;
 
@@ -21,7 +23,6 @@ struct D2CelStrc
     uint8_t pData[1];                       // 0x20
 };
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, size_t nSize);
 void sub_00000001407D0360(const char* szMessage);   // 0x00000001407D0360
 
 // 0x0000000140CA2920

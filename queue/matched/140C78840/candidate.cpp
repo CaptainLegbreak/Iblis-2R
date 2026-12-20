@@ -1,5 +1,6 @@
 // The virtual move of a three-field callable: base vtable, the fields with the owned pointer taken, derived vtable.
-inline void* operator new(size_t, void* pWhere) noexcept { return pWhere; }
+#include <new>
+
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_0000000141791ED0[];   // 0x0000000141791ED0
 

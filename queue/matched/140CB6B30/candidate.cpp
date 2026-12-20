@@ -1,5 +1,7 @@
 // 0x0000000140CB6B30  allocates the 0x9D8-byte object from the game heap and builds it on the base constructor
 
+#include <cstring>
+
 class Heap_140CB6B30
 {
 public:
@@ -12,8 +14,6 @@ extern void* g_0000000141794CF8[];   // 0x0000000141794CF8
 void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 // iblis: differs this caller still passes its two arguments in rdx and r8; the base constructor itself takes only this
 
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
 
 struct Object_140CB6B30
 {

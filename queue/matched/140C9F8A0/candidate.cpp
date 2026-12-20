@@ -11,14 +11,14 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Element_140538710 { char aData[0xC8]; };
-void sub_0000000140539A60(Element_140538710* pElement);   // 0x0000000140539A60
+struct Object_140C9D400 { char aData[0xC8]; };
+void sub_0000000140539A60(Object_140C9D400* pElement);   // 0x0000000140539A60
 
 struct Node_140C9F8A0
 {
     Node_140C9F8A0* pPrev;                  // 0x00
     Node_140C9F8A0* pNext;                  // 0x08
-    Element_140538710 tValue;               // 0x10
+    Object_140C9D400 tValue;               // 0x10
 };
 
 struct List_140C9F8A0
