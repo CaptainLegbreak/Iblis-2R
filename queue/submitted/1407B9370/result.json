@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407B9370",
+ "target": "String_1407B9370::String_1407B9370",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407B9370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "29a86a30808c3dcc7d3450c1af4ff182b9fa94b1df6dae848704e6be8db15b35",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:58:04",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:02:46",
+   "released": "2026-12-17 03:08:17",
+   "reason": "Bounded source hypotheses exhausted; individual NOTES: string twins8E7980/7B9370 212vs233 initial bitfield RMW folded; byte-buffer105830 240B/16 role bytes with clean CopyRange. Actual helper/type boundaries tested; no padding.",
+   "compiles": 3,
+   "distance": 1021,
+   "last_problem": "sub_00000001407B9370: ours is 212 bytes, the original is 233",
+   "best": true
+  }
+ ]
+}
