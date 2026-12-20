@@ -9,5 +9,15 @@
   "distance": 16,
   "last_problem": "sub_0000000140127240: 16 byte(s) differ, first at +0x35: ours 74 0c 0f b6 89 bd 01 00 / original 75 04 8b d6 eb 0a 0f b6",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:54:03",
+  "released": "2026-12-19 17:54:46",
+  "reason": "Fresh unsigned-local null-first mechanism from exact Hit2/10 tested twice, both361/native353; prior353/16 initial lookup CFG source restored. No repeat grammar.",
+  "compiles": 3,
+  "distance": 16,
+  "last_problem": "sub_0000000140127240: ours is 361 bytes, the original is 353"
  }
 ]
