@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 01:56:25",
+  "released": "2026-12-20 01:58:14",
+  "reason": "FullpureCodecNextCell482/native477, read-onlyframesnapshot483; broadheader/iterator/NVphase, two bounded fullsourcebodies. NOTES.",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "sub_0000000140CA2140: ours is 483 bytes, the original is 477",
+  "best": true
+ }
+]
