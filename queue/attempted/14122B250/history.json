@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:27:53",
+  "released": "2026-12-20 00:40:04",
+  "reason": "Protobuf ByteSize (int64, string, int64, int64 fields + unknown fields). Body logic matches; ours 292 vs 281. Blocked like 0x1407408A0/0x14074EA10: needs r8/r9/r10 kept live across 0x140A6BCC0 and 0x140A6CFB0 (LTCG IPRA). Defining 0x140A6CFB0 in-unit as static noinline differs by an rsi/rdi swap, so it can't be compared equal. Needs a match.py option for an uncompared register-allocation stub. best.cpp has the full body.",
+  "compiles": 1,
+  "distance": 1011,
+  "last_problem": "Message_14122B250::ByteSize: ours is 292 bytes, the original is 281",
+  "best": true
+ }
+]
