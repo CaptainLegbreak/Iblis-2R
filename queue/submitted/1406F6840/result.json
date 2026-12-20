@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406F6840",
+ "target": "sub_00000001406F6840",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_1406F6840::TypeInfo_1406F6840, TypeInfo_1406F6840::TypeInfo_1406F6840, TypeInfo_1406F6840::operator==, GetTypeInfo_1406F6840, Any_1406F6840::Type, Any_1406F6840::Data, FindBase_1406F6840"
+ ],
+ "functions_verified": [
+  "0x00000001406F6840"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cbafd8bf4ccba1b5cbd89c489129f06695ce52505d4b42b5eb251d08ce551e2c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:17:19",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:42:09",
+   "released": "2026-12-19 23:48:24",
+   "reason": "reflected value cast template (7 siblings): 216 vs 219, only rax/rcx choice for the resolved type node and movaps/movups in the base-search copy; 16 forms tried, source in candidate",
+   "compiles": 2,
+   "distance": 1003,
+   "last_problem": "sub_00000001406F6840: ours is 216 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
