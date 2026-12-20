@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F45670",
+ "target": "PoolSet_140F45670::Reserve",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LockGuard_140F45670::LockGuard_140F45670, LockGuard_140F45670::~LockGuard_140F45670"
+ ],
+ "functions_verified": [
+  "0x0000000140F45670"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a8fb9e199b0efb0feef25595ba89d3ffbe0888ca506636311beb33eeb191794b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:55:49",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
