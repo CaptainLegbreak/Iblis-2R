@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-20 01:37:55",
+  "released": "2026-12-20 01:45:23",
+  "reason": "all but loop regs match (std:c++17; has_bits and cached as two dword stores). Original holds Allocate result in rbx from the call (saved in prologue) and walks elements unbiased; ours shrink-wraps rbx and biases it by +0x10. Tried for/while, dest ptr, inline helper, vtbl member forms, ctor+MergeFrom split.",
+  "compiles": 10,
+  "distance": 1001,
+  "last_problem": "sub_00000001410F3B00+0x5a: sub_0000000140BB4BD0 is marked 0x140bb4bd0 but the original uses 0x13112879d",
+  "best": true
+ }
+]
