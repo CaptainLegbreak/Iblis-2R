@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:14:28",
+  "released": "2026-12-20 00:27:42",
+  "reason": "Protobuf ByteSize, same blocker as 0x1407408A0 and 0x140734E60: LTCG keeps r8-r11 live across the varint-size helper 0x140A6CFB0, so it only matches with that helper defined static noinline in the unit, and match.py then compares the helper too. Needs a match.py option to mark such a definition as an uncompared register-allocation stub (raised with the owner). Only a placeholder was compiled; please mark it blocked so the queue stops handing it out.",
+  "compiles": 1,
+  "distance": 2862,
+  "last_problem": "sub_000000014074EA10: ours is 3 bytes, the original is 1865",
+  "best": true
+ }
+]
