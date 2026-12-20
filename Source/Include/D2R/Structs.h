@@ -682,12 +682,14 @@ struct Base_14139D140;
 struct Base_1413AE9B0;
 struct Base_1413BAAE0;
 struct Base_1413BBC60;
+struct Base_1413BD700;
 struct Base_1413C3D60;
 struct Base_1413C4230;
 struct Base_1413C68E0;
 struct Base_1413C7080;
 struct Base_1413CFF90;
 struct Base_1413DA500;
+struct Base_1413DD610;
 struct Base_1413E5AB0;
 struct Base_1413E83C0;
 struct Base_1413E9F60;
@@ -3603,6 +3605,7 @@ struct FloatCursor_0000000140FC5950;
 struct FloatRect_14103D0B0;
 struct FloatSpan_140F81150;
 struct FocusState;
+struct Focus_1404E87E0;
 struct FormatInfo_140F6B630;
 struct FormatInfo_140FCE960;
 struct Format_1409BADD0;
@@ -11475,6 +11478,7 @@ struct Vector_1408C18C0;
 struct Vector_1408C1930;
 struct Vector_140908490;
 struct Vector_14091E790;
+struct Vector_1409F34B0;
 struct Vector_140B2B1C0;
 struct Vector_140D641B0;
 struct Vector_140D64D40;
@@ -17062,6 +17066,11 @@ struct Base_1413BBC60
     const void* pVtbl;                               // +0x00  0x00000001413BBC60
 };
 
+struct Base_1413BD700
+{
+    const void* pVtbl;                               // +0x00  0x00000001413BD700
+};
+
 struct Base_1413C3D60
 {
     const void* pVtbl;                               // +0x00  0x00000001413C3D60
@@ -17090,6 +17099,11 @@ struct Base_1413CFF90
 struct Base_1413DA500
 {
     const void* pVtbl;                               // +0x00  0x00000001413DA500
+};
+
+struct Base_1413DD610
+{
+    const void* pVtbl;                               // +0x00  0x00000001413DD610
 };
 
 struct Base_1413E5AB0
@@ -21033,11 +21047,11 @@ struct Buffers_141079900
 struct Builder_00000001409F3560
 {
     char _unk0x00[0x18];
-    Unk1409F3410Buffer* pBuffer;                     // +0x18  0x00000001409F3560
+    Unk1409F3410Buffer* pBuffer;                     // +0x18  0x00000001409F34B0
     char _unk0x20[0x8];
-    Outline_00000001409F3560* pOutline;              // +0x28  0x00000001409F3560
+    Outline_00000001409F3560* pOutline;              // +0x28  0x00000001409F34B0
     char _unk0x30[0x2C];
-    bool bLoad;                                      // +0x5C  0x00000001409F3560
+    bool bLoad;                                      // +0x5C  0x00000001409F34B0
 };
 
 struct Builder_00000001409F3750
@@ -37441,6 +37455,12 @@ struct FocusState
     RepeatControl* selection;                        // +0x178  0x00000001406B6820
     Registry registry;                               // +0x180  0x000000014066D490
     Widget* current;                                 // +0x198  0x000000014066D490
+};
+
+struct Focus_1404E87E0
+{
+    char _unk0x00[0x188];
+    Owner_1404E80C0* pFocused;                       // +0x188  0x00000001404E87E0
 };
 
 struct FormatInfo_140F6B630
@@ -62256,8 +62276,10 @@ struct Outer_1405A2830
 struct Outline_00000001409F3560
 {
     short nContours;                                 // +0x00  0x00000001409F3560
-    short nPoints;                                   // +0x02  0x00000001409F3560
-    char _unk0x04[0x14];
+    short nPoints;                                   // +0x02  0x00000001409F34B0
+    char _unk0x04[0x4];
+    void* pPoints;                                   // +0x08  0x00000001409F34B0
+    char* pTags;                                     // +0x10  0x00000001409F34B0
     short* pContours;                                // +0x18  0x00000001409F3560
 };
 
@@ -88480,6 +88502,12 @@ struct Vector_140908490
     Element_140908490* pBegin;                       // +0x00  0x0000000140908490
     Element_140908490* pEnd;                         // +0x08  0x0000000140908490
     Element_140908490* pCapacity;                    // +0x10  0x0000000140908490
+};
+
+struct Vector_1409F34B0
+{
+    int x;                                           // +0x00  0x00000001409F34B0
+    int y;                                           // +0x04  0x00000001409F34B0
 };
 
 struct Vector_140B2B1C0
