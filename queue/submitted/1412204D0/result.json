@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412204D0",
+ "target": "Message_1412204D0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Repeated_1412204D0::size, Repeated_1412204D0::Get"
+ ],
+ "functions_verified": [
+  "0x00000001412204D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x8 -> +0x10, r14 home +0x10 -> +0x18; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "f9c016239bd6b197e2a050cde245caa90b042226cd2d1ea758241629b9892036",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:41:56",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:48:58",
+   "released": "2026-12-13 23:52:26",
+   "reason": "save slots shifted one home slot (rbx/rsi/r14); body identical",
+   "compiles": 1,
+   "distance": 6,
+   "last_problem": "Message_1412204D0::ByteSize: 6 byte(s) differ, first at +0x4: ours 18 57 48 83 ec 20 8b 59 / original 20 57 48 83 ec 20 8b 59",
+   "best": true
+  }
+ ]
+}
