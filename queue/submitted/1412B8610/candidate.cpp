@@ -4,7 +4,6 @@ struct Unknown_14074CA20
     void* p8;                               // 0x08 (non-null when there are unknown fields)
 };
 
-struct String_1412B8610;
 struct Item_1412B8610;
 
 struct RepeatedPtr_1412B8610
@@ -24,15 +23,15 @@ struct Message_1412B8610
     Unknown_14074CA20* pUnknown;            // 0x08
     unsigned int nHasBits;                  // 0x10
     int nCachedSize;                        // 0x14
-    String_1412B8610* pName;                // 0x18
+    unsigned long long nValue;              // 0x18 (a 64-bit varint field)
     RepeatedPtr_1412B8610 tItems;           // 0x20
 };
 
-int StringSize(String_1412B8610* pString);   // 0x0000000140A6BCC0
+unsigned int VarintSize64(unsigned long long nValue);   // 0x0000000140A6BCC0
 int sub_00000001411DC280(Item_1412B8610* pItem);   // 0x00000001411DC280
-int UnknownFieldsSize(Unknown_14074CA20** ppUnknown);   // 0x0000000140A6CFB0
+int Size(Unknown_14074CA20** ppUnknown);   // 0x0000000140A6CFB0
 
-// Computes the serialized size (the optional string, then each repeated sub-message, then unknown fields) and caches it at +0x14.
+// Computes the serialized size (the optional 64-bit varint, then each repeated sub-message, then unknown fields) and caches it at +0x14.
 // 0x00000001412B8610
 int sub_00000001412B8610(Message_1412B8610* pThis)
 {
@@ -40,12 +39,12 @@ int sub_00000001412B8610(Message_1412B8610* pThis)
     unsigned int nBits = pThis->nHasBits;
     bool bAny = (nBits & 0xFF) != 0;
     if (bAny & static_cast<unsigned char>(nBits))
-        nSize = StringSize(pThis->pName) + 1;
+        nSize = VarintSize64(pThis->nValue) + 1;
     nSize += 1 * pThis->tItems.size();
     for (int i = 0; i < pThis->tItems.size(); ++i)
         nSize += sub_00000001411DC280(pThis->tItems.Get(i));
     if (pThis->pUnknown && pThis->pUnknown->p8)
-        nSize += UnknownFieldsSize(&pThis->pUnknown);
+        nSize += Size(&pThis->pUnknown);
     pThis->nCachedSize = nSize;
     return nSize;
 }
