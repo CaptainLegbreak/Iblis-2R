@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 10:40:59",
+  "released": "2026-12-20 10:49:11",
+  "reason": "byte-equal up to the copy loop (+0x116); blocker is the element copy-ctor's store order / +0x14 destination bias (likely a real vptr class). FAMILY NOTE in NOTES.md covers 0x14006A1A0/A5D0/ABD0/B040/0x140183450/0x1410EE5F0/EE890",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "MessageVector_14006ABD0::Resize+0x13a: sub_000000014071EB40 is marked 0x14071eb40 but the original uses 0x1ab44def6"
+ }
+]
