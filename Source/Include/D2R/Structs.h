@@ -735,6 +735,7 @@ struct Bits;
 struct Bits_1402CA820;
 struct Bits_1414D2E20;
 struct Blob_0000000140642D70;
+struct Blob_1400E4240;
 struct Blob_140FCA000;
 struct Blob_140FCA0F0;
 struct Block14028A4F0;
@@ -1919,6 +1920,7 @@ struct Context_140436F80;
 struct Context_14043D8D0;
 struct Context_140456A10;
 struct Context_14052C490;
+struct Context_1407B7D20;
 struct Context_1407EA550;
 struct Context_1407EEF60;
 struct Context_140887B10;
@@ -4094,6 +4096,7 @@ struct IRefCounted_141395600;
 struct IRenderer;
 struct ISink_14099B430;
 struct ISource_1413578A0;
+struct ISteam_1407B7D20;
 struct ITarget_1414EC3D0;
 struct IdHolder;
 struct IdRecord;
@@ -6252,6 +6255,7 @@ struct Object_0000000140F71310;
 struct Object_0000000140F740B0;
 struct Object_0000000140F79ED0;
 struct Object_0000000140F969B0;
+struct Object_0000000140F9CF70;
 struct Object_0000000140FA2F70;
 struct Object_0000000140FA3280;
 struct Object_0000000140FBD990;
@@ -8941,6 +8945,7 @@ struct Settings141383680;
 struct Settings_077F30;
 struct Settings_1404DBAA0;
 struct Settings_1404E74A0;
+struct Settings_1407B7D20;
 struct Settings_1407EED70;
 struct Settings_1408559E0;
 struct Settings_140970560;
@@ -9198,6 +9203,7 @@ struct Slot_0000000140B0D790;
 struct Slot_000000014113C9B0;
 struct Slot_14008F8C0;
 struct Slot_1400AEC30;
+struct Slot_1400E4240;
 struct Slot_1400FF080;
 struct Slot_140178930;
 struct Slot_1401910A0;
@@ -11562,6 +11568,7 @@ struct Wrapper_141340170;
 struct Wrapper_1414B68F0;
 struct Writer1403265B0;
 struct Writer_000000014135EF70;
+struct Writer_1400E4240;
 struct Writer_1404CD150;
 struct Writer_1407BC950;
 struct Writer_140817440;
@@ -17409,6 +17416,13 @@ struct Blob_0000000140642D70
     unsigned long long nFirst;                       // +0x00  0x0000000140642D70
     unsigned long long nSecond;                      // +0x08  0x0000000140642D70
     unsigned long long nThird;                       // +0x10  0x0000000140642D70
+};
+
+struct Blob_1400E4240
+{
+    char _unk0x00[0x8];
+    char* pData;                                     // +0x08  0x00000001400E4240
+    unsigned int nSize;                              // +0x10  0x00000001400E4240
 };
 
 struct Blob_140FCA000
@@ -26712,6 +26726,11 @@ struct Context_14052C490
     char _unk0x00[0x8];
     List_14052C490* pList;                           // +0x08  0x000000014052C490
     const int* pMode;                                // +0x10  0x000000014052C490
+};
+
+struct Context_1407B7D20
+{
+    ISteam_1407B7D20* pInterface;                    // +0x00  0x00000001407B7D20
 };
 
 struct Context_1407EA550
@@ -55210,6 +55229,13 @@ struct Object_0000000140F969B0
     char tMember68[0x10];                            // +0x68  0x0000000140F969B0
 };
 
+struct Object_0000000140F9CF70
+{
+    void** volatile pVtbl;                           // +0x00  0x0000000140F9CF70
+    char _unk0x08[0x140];
+    Shared_0000000140614050* volatile pShared;       // +0x148  0x0000000140F9CF70
+};
+
 struct Object_0000000140FA2F70
 {
     void** volatile pVtbl;                           // +0x00  0x0000000140FA2F70
@@ -74169,6 +74195,12 @@ struct Settings_1404E74A0
     int nMode;                                       // +0xDC4  0x00000001404E74A0
 };
 
+struct Settings_1407B7D20
+{
+    char _unk0x00[0x8];
+    bool bEnabled;                                   // +0x08  0x00000001407B7D20
+};
+
 struct Settings_1407EED70
 {
     unsigned int nFlags;                             // +0x00  0x00000001407EED70
@@ -75659,6 +75691,15 @@ struct Slot_14008F8C0
 struct Slot_1400AEC30
 {
     void* aEntries[8];                               // +0x00  0x00000001400AEC30
+};
+
+struct Slot_1400E4240
+{
+    char _unk0x00[0x8];
+    char* pData;                                     // +0x08  0x00000001400E4240
+    unsigned int nSize;                              // +0x10  0x00000001400E4240
+    char _unk0x14[0x4];
+    volatile long nState;                            // +0x18  0x00000001400E4240
 };
 
 struct Slot_1400FF080
@@ -88923,6 +88964,12 @@ struct Writer_000000014135EF70
 {
     char _unk0x00[0x8];
     Shared_000000014135EF70* pShared;                // +0x08  0x000000014135EF70
+};
+
+struct Writer_1400E4240
+{
+    char _unk0x00[0x8];
+    Slot_1400E4240* pSlot;                           // +0x08  0x00000001400E4240
 };
 
 struct Writer_1404CD150

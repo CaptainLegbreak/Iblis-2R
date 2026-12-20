@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140BF5E50",
  "target": "stbi__check_png_header",
  "problems": [
@@ -20,5 +20,7 @@
  "contributor": "claude-cloud7",
  "chat": "2r-l7c7",
  "attempts": 4,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:38:23"
 }
