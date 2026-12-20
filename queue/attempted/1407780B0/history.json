@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-20 13:29:21",
+  "released": "2026-12-20 13:51:50",
+  "reason": "SSE triangle relaxation: math and order right (300 vs 315); orig keeps 4 GPRs (counter, this, two strides) and loads weights before positions (NOTES)",
+  "compiles": 6,
+  "distance": 1015,
+  "last_problem": "sub_00000001407780B0: ours is 300 bytes, the original is 315",
+  "best": true
+ }
+]
