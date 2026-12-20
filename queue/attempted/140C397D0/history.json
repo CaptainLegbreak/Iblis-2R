@@ -9,5 +9,15 @@
   "distance": 1008,
   "last_problem": "Owner_140C397D0::GetLowestRankName: ours is 255 bytes, the original is 263",
   "best": true
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-20 12:44:04",
+  "released": "2026-12-20 12:44:38",
+  "reason": "retried with *s?strlen(s):0 (worked for 0x1408E8380): here 238 vs 263 B because String(\"\") folds into the found-name path; original keeps separate blocks. See NOTES.",
+  "compiles": 13,
+  "distance": 1008,
+  "last_problem": "Owner_140C397D0::GetLowestRankName: ours is 238 bytes, the original is 263"
  }
 ]
