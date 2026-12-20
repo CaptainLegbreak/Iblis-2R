@@ -702,6 +702,7 @@ struct Base_14141AB60;
 struct Base_14141B700;
 struct Base_141421D00;
 struct Base_1414238B0;
+struct Base_14142D740;
 struct Batch_140887A70;
 struct Batch_140EF7F90;
 struct Best_00000001401B8EC0;
@@ -959,6 +960,7 @@ struct Bound_1413AC790;
 struct Bound_1413B3BC0;
 struct Bounds_1406B2890;
 struct Bounds_1407FACA0;
+struct Bounds_1407FAD70;
 struct Bounds_141064900;
 struct Box140A2FA40;
 struct Box140A32D30;
@@ -4261,6 +4263,7 @@ struct InsertResult_1414E6170;
 struct Instance_1405F4690;
 struct Instruction_140EDAA70;
 struct Int2_1407FACA0;
+struct Int3_1407FAD70;
 struct Int4_0000000140EB1600;
 struct IntArray;
 struct IntArray_00000001402675C0;
@@ -10290,10 +10293,12 @@ struct String_14005CEC0;
 struct String_140085BF0;
 struct String_1400B0D20;
 struct String_1401F2220;
+struct String_1404D4B70;
 struct String_14057C5C0;
 struct String_1406BD650;
 struct String_140713C40;
 struct String_14074CA20;
+struct String_1408C4930;
 struct String_1408FF8A0;
 struct String_1409E5C00;
 struct String_140AB0F30;
@@ -17157,6 +17162,11 @@ struct Base_1414238B0
     const void* pVtbl;                               // +0x00  0x00000001414238B0
 };
 
+struct Base_14142D740
+{
+    const void* pVtbl;                               // +0x00  0x000000014142D740
+};
+
 struct Batch_140887A70
 {
     char _unk0x00[0xF340];
@@ -19807,6 +19817,19 @@ struct Bounds_1407FACA0
     char _unk0x01[0x67];
     Int2_1407FACA0 tMin;                             // +0x68  0x00000001407FACA0
     Int2_1407FACA0 tMax;                             // +0x70  0x00000001407FACA0
+};
+
+struct Int3_1407FAD70
+{
+    int a[3];                                        // +0x00  0x00000001407FAD70
+};
+
+struct Bounds_1407FAD70
+{
+    unsigned char nFlags;                            // +0x00  0x00000001407FAD70
+    char _unk0x01[0x67];
+    Int3_1407FAD70 tMin;                             // +0x68  0x00000001407FAD70
+    Int3_1407FAD70 tMax;                             // +0x74  0x00000001407FAD70
 };
 
 struct Bounds_141064900
@@ -82333,6 +82356,12 @@ struct String_1400B0D20
     unsigned long long nSize;                        // +0x08  0x00000001400B0D20
 };
 
+struct String_1404D4B70
+{
+    char* pData;                                     // +0x00  0x00000001404D4B70
+    unsigned long long nSize;                        // +0x08  0x00000001404D4B70
+};
+
 struct String_14057C5C0
 {
     char* pData;                                     // +0x00  0x000000014057C5C0
@@ -82345,6 +82374,12 @@ struct String_140713C40
 {
     const char* pData;                               // +0x00  0x000000014071DC60
     int nSize;                                       // +0x08  0x000000014071DC60
+};
+
+struct String_1408C4930
+{
+    char* pData;                                     // +0x00  0x00000001408C4930
+    unsigned long long nSize;                        // +0x08  0x00000001408C4930
 };
 
 struct String_1408FF8A0
