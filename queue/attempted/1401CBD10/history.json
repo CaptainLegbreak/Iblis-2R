@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 02:36:44",
+  "released": "2026-12-20 02:38:23",
+  "reason": "Complete StateSet1 source285normalized/native285, 19 bytes nullableVersion arm order and loop ADD/RCX scheduling; three bounded bodies",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_00000001401CBD10: ours is 294 bytes, the original is 285",
+  "best": true
+ }
+]
