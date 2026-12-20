@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407051A0",
+ "target": "SparseSet_1407051A0::respect",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SparseSet_1407051A0::Iterator::operator!=, SparseSet_1407051A0::Iterator::operator++, SparseSet_1407051A0::Iterator::operator*, SparseSet_1407051A0::begin, SparseSet_1407051A0::end, SparseSet_1407051A0::size, SparseSet_1407051A0::contains, SparseSet_1407051A0::swap, swap, move"
+ ],
+ "functions_verified": [
+  "0x00000001407051A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "aba2f6be1f6a2cc42f9d076b7e60dd6a53f8701d23448dd7ee3ac58cbf6e6587",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 01:45:41",
+ "contributor": "claude",
+ "chat": "2r-cz7q",
+ "attempts": 1,
+ "history": []
+}
