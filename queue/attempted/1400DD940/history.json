@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 02:05:01",
+  "released": "2026-12-20 02:14:31",
+  "reason": "258/265 B: logic settled (atomic state, u32 size test, custom early-exit bsearch); left: original computes second count as a value (xor eax path) before testing, ours jump-threads to the exit. NOTES.md",
+  "compiles": 6,
+  "distance": 1007,
+  "last_problem": "BlobTable_1400DD940::Find: ours is 258 bytes, the original is 265",
+  "best": true
+ }
+]
