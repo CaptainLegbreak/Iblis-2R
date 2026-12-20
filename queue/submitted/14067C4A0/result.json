@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014067C4A0",
+ "target": "sub_000000014067C4A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsConversion_14067C840, IsFlag_14067C840, IsSize_14067C840, FindMarker_14067C840"
+ ],
+ "functions_verified": [
+  "0x000000014067C4A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e3bc8401a59e6bb3c90ae05207ce4b180d2639d02e36dbcacb97de1a2d6d31f6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:05:48",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 2,
+ "history": []
+}
