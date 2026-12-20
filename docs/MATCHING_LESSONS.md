@@ -67,6 +67,14 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   the word itself loads it first and gives `and al,1; cmove`.
 - **A comparison helper returning a small struct copies it once more** (`mov rax,[rsp]; mov [rsp],rax`) unless the
   struct has a constructor and the helper returns `Mask(x, y)` (0x1407FAF80).
+- **A protobuf 2.x sub-message built by a mutable getter** (0x141226560): copy 0x140064EF0's shape (vtable, an
+  UnknownFieldSet with a ctor at +8, `aHasBits[1]` at +0x10, cached size at +0x14, then the fields) with
+  `SharedCtor()` doing the empty-string call, a local for the empty string, the field zeroing and last a
+  `memset(aHasBits, 0, sizeof(aHasBits))`. That memset is the late `xor eax,eax; mov [rbx+0x10],eax`; fields at
+  +0x18/+0x1C zeroed separately merge into the original's `mov qword ptr [rbx+0x14],0` with the cached size.
+- **A 4x4 float loop that keeps the outer loop** (0x14100CFD0, matrix subtract): nested `for` loops with `unsigned
+  int` counters unroll only the inner one, with the original's base/index order; `int` counters swap the SIB
+  operands, and a flat 16-float loop is vectorised with an alias check.
 - **A callee-saved register saved but never used** (0x14150D470, the map node copy): the original saves rbx and
   restores it without touching it, and the other values sit one register later (rsi, rdi, r14). An inlined member
   call made the difference: copying the node's key and value through `pNode->tPair.CopyFrom(pSource->tPair)`
