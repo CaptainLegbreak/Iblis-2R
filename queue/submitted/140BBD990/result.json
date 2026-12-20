@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BBD990",
+ "target": "sub_0000000140BBD990",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BlockSize, BlockSetSize, BlockSetFree, BlockSetPrevFree, BlockToPtr, OffsetToBlock, BlockNext, BlockLinkNext, BlockMarkAsFree, AlignUp, AlignPtr, AdjustRequestSize, BlockCanSplit, BlockSplit, BlockTrimFreeLeading"
+ ],
+ "functions_verified": [
+  "0x0000000140BBD990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fa0563aee205b0bfd749396a95f54d256cce17387b8e59c91de86f44078dd1fa",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 22:31:37",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
