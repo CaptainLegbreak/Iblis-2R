@@ -29,5 +29,15 @@
   "compiles": 24,
   "distance": 4,
   "last_problem": "sub_0000000140180650: 4 byte(s) differ, first at +0x10: ours 15 00 00 00 00 b8 01 00 / original 05 78 a7 d5 01 ba 01 00"
+ },
+ {
+  "chat": "2r-big1",
+  "contributor": "claude",
+  "claimed": "2026-12-21 09:20:20Z",
+  "released": "2026-12-21 09:50:42Z",
+  "reason": "4 bytes differ, only a register swap: original has flag in eax and 1 in edx (cmove eax,edx), ours reversed; see NOTES.md",
+  "compiles": 136,
+  "distance": 4,
+  "last_problem": "sub_0000000140180650+0x26: g_0000000141EDADDD is marked 0x141edaddd but the original uses 0x10ce4c97b"
  }
 ]
