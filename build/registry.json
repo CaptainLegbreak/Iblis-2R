@@ -16567,10 +16567,10 @@
 "text": "extern const char g_000000014180A368[];"
 },
 "0x000000014180A418": {
-"name": "g_000000014180A418",
+"name": "g_000000014180A0A8",
 "proto": "char[]",
-"source": "declarations in 1 unit(s)",
-"text": "extern const char g_000000014180A418[];"
+"source": "declarations in 2 unit(s)",
+"text": "extern const char g_000000014180A0A8[];"
 },
 "0x000000014180A528": {
 "name": "g_000000014180A528",
@@ -18753,7 +18753,7 @@
 "0x0000000141998658": {
 "name": "g_0000000141998658",
 "proto": "Holder_0000000140D5E9C0*",
-"source": "declarations in 32 unit(s)",
+"source": "declarations in 33 unit(s)",
 "text": "extern Holder_0000000140D5E9C0* g_0000000141998658;"
 },
 "0x0000000141999868": {
@@ -32031,7 +32031,7 @@
 "0x0000000141DEAF58": {
 "name": "g_0000000141DEAF58",
 "proto": "ProtoString_1413B9650*",
-"source": "declarations in 852 unit(s)",
+"source": "declarations in 853 unit(s)",
 "text": "extern ProtoString_1413B9650* g_0000000141DEAF58;"
 },
 "0x0000000141DEAF70": {
@@ -178508,6 +178508,12 @@
 "source": "declarations in 4 unit(s)",
 "text": "int sub_0000000140D7F250(void* pScene, void* pUnused, Vec3_0000000140D5E3A0* pPosition, int nFlags, void* pOut1, void* pOut2);"
 },
+"0x0000000140D7F510": {
+"name": "sub_0000000140D7F510",
+"proto": "int(unsigned long long)",
+"source": "definition in 0x0000000140D7F510",
+"text": "int sub_0000000140D7F510(unsigned long long nHandle);"
+},
 "0x0000000140D7F5E0": {
 "name": "sub_0000000140D7F5E0",
 "proto": "int(unsigned long long,bool)",
@@ -178759,6 +178765,12 @@
 "proto": "int(bool)",
 "source": "definition in 0x0000000140D982C0",
 "text": "int Playback_140D982C0::UpdateSyncPoints(bool bSeek);"
+},
+"0x0000000140D98D60": {
+"name": "sub_0000000140D98D60",
+"proto": "int(Entry_140D7F510*,unsigned int)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_0000000140D98D60(Entry_140D7F510* pEntry, unsigned int nFlags);"
 },
 "0x0000000140D99270": {
 "name": "sub_0000000140D99270",
@@ -231357,10 +231369,10 @@
 "text": "void sub_00000001413FA3A0();"
 },
 "0x00000001413FA680": {
-"name": "Object_1413FBBE0",
-"proto": "void*(void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void* sub_00000001413FA680(void* pObject);"
+"name": "sub_0000000141413FA680",
+"proto": "void*(D2Message1413FA680Strc*)",
+"source": "definition in 0x00000001413FA680",
+"text": "void* sub_0000000141413FA680(D2Message1413FA680Strc* pObject);"
 },
 "0x00000001413FA740": {
 "name": "sub_00000001413FA740",
