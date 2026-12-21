@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B1B7B0",
+ "target": "sub_0000000140B1B7B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RotateLeft_1400BD060, RotateRight_1400BD060"
+ ],
+ "functions_verified": [
+  "0x00000001400BD060",
+  "0x0000000140B1B7B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "da36191d20f25aa805b6bf56e1164a40d6099fac23caa24d2df905dc0cf74dfb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:51:32",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 12:56:51",
+   "released": "2026-12-13 12:59:26",
+   "reason": "original keeps the node in r11 across the call (LTCG cross-call register use); logic matches",
+   "compiles": 1,
+   "distance": 1015,
+   "last_problem": "sub_0000000140B1B7B0: ours is 102 bytes, the original is 117",
+   "best": true
+  }
+ ]
+}
