@@ -8,5 +8,16 @@
   "compiles": 2,
   "distance": null,
   "last_problem": "sub_0000000140C00F20+0xe: sub_0000000140C062C0 is marked 0x140c062c0 but the original uses 0x189909a7e"
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:17:11Z",
+  "released": "2026-12-21 05:19:30Z",
+  "reason": "IPRA fixed by defining 0x140C0FDC0 (hash lookup) static noinline in the unit; remaining: caller loads state into edx and reloads session for the call, helper's scheduling/loop shape; see NOTES",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_0000000140C00F20: ours is 88 bytes, the original is 97",
+  "best": true
  }
 ]
