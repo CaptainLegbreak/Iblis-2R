@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140C82470",
  "target": "sub_0000000140C82470",
  "problems": [
@@ -32,5 +32,7 @@
    "last_problem": "Message_140C82470::MutableChild: 23 byte(s) differ, first at +0x1: ours 56 48 83 ec 20 83 49 10 / original 57 48 83 ec 20 83 49 10",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 14:33:54"
 }
