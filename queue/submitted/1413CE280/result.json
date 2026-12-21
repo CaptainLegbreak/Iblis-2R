@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413CE280",
+ "target": "Message_1413CE280::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtoString_1413B9650::Clear, Child_1413CE280::HasBit, Child_1413CE280::Clear, Message_1413CE280::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001413CE280"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f2ece42c3672b091a09f5d423b174bf8dad0c2ea955bd7aecd305db00da54346",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 02:29:04",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 6,
+ "history": []
+}
