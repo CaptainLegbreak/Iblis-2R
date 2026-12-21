@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-21 17:37:03Z
-
 # 0x140C034C0 on/off setting lookup by code band, bit 6 and mode
 
 Best: work/140C034C0/candidate.cpp (242 vs 250). Logic is complete:
