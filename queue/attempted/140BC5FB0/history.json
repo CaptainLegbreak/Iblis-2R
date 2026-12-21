@@ -9,5 +9,16 @@
   "distance": 1010,
   "last_problem": "sub_0000000140BC5FB0: ours is 71 bytes, the original is 103",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:16:06Z",
+  "released": "2026-12-21 03:19:28Z",
+  "reason": "unsigned char loads with a signed-char range test now give the original's two-pointer loop at 103 bytes; only 10 bytes differ: the original keeps the first string in rbx and the second in r11, ours the other way (tried swapping declaration and statement order, which changes the loop shape)",
+  "compiles": 9,
+  "distance": 10,
+  "last_problem": "sub_0000000140BC5FB0: ours is 94 bytes, the original is 103",
+  "best": true
  }
 ]
