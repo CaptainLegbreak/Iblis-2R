@@ -31947,7 +31947,7 @@
 "0x0000000141DEAF58": {
 "name": "g_0000000141DEAF58",
 "proto": "ProtoString_1413B9650*",
-"source": "declarations in 822 unit(s)",
+"source": "declarations in 823 unit(s)",
 "text": "extern ProtoString_1413B9650* g_0000000141DEAF58;"
 },
 "0x0000000141DEAF70": {
@@ -85826,6 +85826,12 @@
 "source": "definition in 0x0000000140064CA0",
 "text": "D2Object140064CA0Strc* sub_0000000140064CA0(D2Object140064CA0Strc* pObject);"
 },
+"0x0000000140064CD0": {
+"name": "sub_0000000140064CD0",
+"proto": "void(Message_140064CD0*,char const*)",
+"source": "definition in 0x0000000140064CD0",
+"text": "void sub_0000000140064CD0(Message_140064CD0* pThis, const char* pValue);"
+},
 "0x0000000140064D90": {
 "name": "sub_0000000140064D90",
 "proto": "void(Message_140064D90*,ProtoString_1413B9650 const*)",
@@ -85964,6 +85970,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "Message_140719BE0* sub_00000001400699A0(void*);"
 },
+"0x0000000140069A60": {
+"name": "sub_0000000140069A60",
+"proto": "Slot_140069A60*(Owner_140069A60*)",
+"source": "definition in 0x0000000140069A60",
+"text": "Slot_140069A60* sub_0000000140069A60(Owner_140069A60* pOwner);"
+},
 "0x0000000140069CC0": {
 "name": "sub_0000000140069CC0",
 "proto": "void(Array_140069CC0*)",
@@ -85979,7 +85991,7 @@
 "0x0000000140069E00": {
 "name": "sub_0000000140069E00",
 "proto": "void(void*,char const*,unsigned long long)",
-"source": "declarations in 103 unit(s)",
+"source": "declarations in 104 unit(s)",
 "text": "void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);"
 },
 "0x0000000140069E80": {
@@ -86053,6 +86065,12 @@
 "proto": "void(EntryArray_0000000140C8CAD0*,unsigned long long)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_000000014006ADF0(EntryArray_0000000140C8CAD0* pArray, unsigned long long nCount);"
+},
+"0x000000014006B040": {
+"name": "sub_000000014006B040",
+"proto": "void(SlotArray_140069A60*,unsigned long long)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_000000014006B040(SlotArray_140069A60* pSlots, unsigned long long nCount);"
 },
 "0x000000014006B3A0": {
 "name": "sub_000000014006B3A0",
