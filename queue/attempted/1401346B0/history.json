@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:07:51Z",
+  "released": "2026-12-21 04:19:05Z",
+  "reason": "source is right: before the LTCG strip our object is byte-identical through the loop (same 4+8 nop padding at +0x54). ltcg.strip() re-makes that padding run with NOPS_FOR(12) = 11+1 nops even though the removals come after the loop and the run's length does not change, so 8 bytes differ. Fix for the owner: keep the original nop bytes when the new pad length equals the old one",
+  "compiles": 3,
+  "distance": 1014,
+  "last_problem": "sub_00000001401346B0: ours is 251 bytes, the original is 237",
+  "best": true
+ }
+]
