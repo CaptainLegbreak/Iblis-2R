@@ -5,10 +5,11 @@ struct D3DDevice_140A222E0
 
 struct Result_140A222E0
 {
-    int nCode;                   // 0x00
+    unsigned char nKind;                    // 0x00: 0 success, 1 failure, 2 out of memory, 3 device lost
+    unsigned char nSource;                  // 0x01: 4, the graphics device
     int hResult;                            // 0x04
 
-    Result_140A222E0(int nCodeIn, int hResultIn) : nCode(nCodeIn), hResult(hResultIn) {}
+    Result_140A222E0(unsigned char nKindIn, int hResultIn) : nKind(nKindIn), nSource(4), hResult(hResultIn) {}
 };
 
 typedef long (__stdcall* GetDeviceRemovedReason_140A222E0)(D3DDevice_140A222E0* pThis);
@@ -28,25 +29,19 @@ Result_140A222E0 Renderer_140A222E0::sub_0000000140A222E0(int hResult)
 {
     if (hResult == (int)0x887A0005)
         hResult = ((GetDeviceRemovedReason_140A222E0)pDevice->pVtbl[37])(pDevice);
-    int nCode;
     switch (hResult)
     {
     case 0:
-        nCode = 0x400;
-        break;
+        return Result_140A222E0(0, hResult);
     case (int)0x8007000E:
-        nCode = 0x402;
-        break;
+        return Result_140A222E0(2, hResult);
     case (int)0x887A0001:
     case (int)0x887A0005:
     case (int)0x887A0006:
     case (int)0x887A0007:
     case (int)0x887A0020:
-        nCode = 0x403;
-        break;
+        return Result_140A222E0(3, hResult);
     default:
-        nCode = 0x401;
-        break;
+        return Result_140A222E0(1, hResult);
     }
-    return Result_140A222E0(nCode, hResult);
 }
