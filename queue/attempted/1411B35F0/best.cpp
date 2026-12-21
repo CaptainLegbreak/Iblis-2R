@@ -5,19 +5,13 @@
 #include "google/protobuf/unknown_field_set.h"
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
+#include "google/protobuf/repeated_field.h"
 #include "google/protobuf/wire_format.h"
 
+struct RepeatedPtrField_14015C740;
 class ProtoString_1413B9650;
-// protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
-{
-    void** ppElements;   // 0x00
-    int nSize;           // 0x08
-    int nAllocated;      // 0x0C
-    int nCapacity;       // 0x10
-};
-bool sub_0000000140A7CB80(::google::protobuf::io::CodedInputStream* pInput, ProtoString_1413B9650* pValue);   // 0x0000000140A7CB80
 ProtoString_1413B9650* sub_0000000140690780(RepeatedPtrField_14015C740* pField);   // 0x0000000140690780
+// iblis: differs ProtoString_1413B9650 is protobuf's string (Blizzard's String_140035890)
 
 // the message whose vtable at slot 0 has 0x00000001411B3310 (its deleting destructor)
 class Object_1411B3310 : public ::google::protobuf::Message
@@ -34,7 +28,9 @@ public:
       }
       return field1_;
     }
-    inline ProtoString_1413B9650* add_field2() { return sub_0000000140690780(&field2_); }
+    inline ::google::protobuf::string* add_field2() { return reinterpret_cast< ::google::protobuf::string*>(sub_0000000140690780(reinterpret_cast<RepeatedPtrField_14015C740*>(&field2_))); }
+    inline int field2_size() const { return field2_.size(); }
+    inline const ::google::protobuf::string& field2(int index) const { return field2_.Get(index); }
 
     Object_1411B3310();
 
@@ -47,7 +43,7 @@ private:
     ::google::protobuf::uint32 _has_bits_[1];
     mutable int _cached_size_;
     ::google::protobuf::string* field1_;
-    RepeatedPtrField_14015C740 field2_;
+    ::google::protobuf::RepeatedPtrField< ::google::protobuf::string> field2_;
 };
 
 // 0x00000001411B35F0
@@ -74,11 +70,14 @@ bool Object_1411B3310::MergePartialFromCodedStream(::google::protobuf::io::Coded
         break;
       }
 
-      // repeated ProtoString_1413B9650 field2 = 2;
+      // repeated string field2 = 2;
       case 2: {
         if (tag == 18) {
          parse_field2:
-          DO_(sub_0000000140A7CB80(input, add_field2()));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->add_field2()));
+          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->field2(this->field2_size() - 1), ::google::protobuf::internal::WireFormat::PARSE, "field2"));
         } else {
           goto handle_unusual;
         }

@@ -19,5 +19,16 @@
   "compiles": 2,
   "distance": 1022,
   "last_problem": "Object_1411B3310::MergePartialFromCodedStream: ours is 485 bytes, the original is 463"
+ },
+ {
+  "chat": "2r-lf04",
+  "contributor": "claude",
+  "claimed": "2026-12-21 11:34:23Z",
+  "released": "2026-12-21 11:55:39Z",
+  "reason": "pbgen repeated-string fix applied; remaining 6-byte base-before-size load order at verify (retail LTCG/PGO scheduler); best pbgen source kept",
+  "compiles": 5,
+  "distance": 6,
+  "last_problem": "Object_1411B3310::MergePartialFromCodedStream: 6 byte(s) differ, first at +0x16f: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48",
+  "best": true
  }
 ]
