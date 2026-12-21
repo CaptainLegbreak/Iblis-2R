@@ -51,15 +51,11 @@ uint64_t sub_0000000140064860(const void* key, uint64_t len)
 
     sub_0000000140BC7490(&h1, &h2, data + nblocks * 16, len);
 
-    h1 ^= len;
-    h2 ^= len;
-
-    h1 += h2;
-    h2 = h1 + h2;
-
-    h1 = fmix64(h1);
-    h2 = fmix64(h2);
-
-    h1 += h2;
+    uint64_t b = h2 ^ len, a = h1 ^ len;
+    a = a + b;
+    b = a + b;
+    a = fmix64(a);
+    b = fmix64(b);
+    h1 = a + b;
     return h1;
 }
