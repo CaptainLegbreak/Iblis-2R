@@ -29,5 +29,15 @@
   "compiles": 5,
   "distance": 1033,
   "last_problem": "ACT2Q1_Callback08_MonsterKilled: ours is 502 bytes, the original is 469"
+ },
+ {
+  "chat": "2r-gB01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 08:30:30Z",
+  "released": "2026-12-21 08:56:19Z",
+  "reason": "group B close byte miss: baseline 502 raw/469 stripped; post-LTCG relocation mismatch gdwBitMasks outside image; bit-helper forms (int/__int64, mask local, reversed OR, pointer local, unsigned index, nonconst) still hoist table lea to rax and use r8 for bit index; original uses rdx and separate add; no EQUAL",
+  "compiles": 11,
+  "distance": 1033,
+  "last_problem": "ACT2Q1_Callback08_MonsterKilled: ours is 502 bytes, the original is 469"
  }
 ]
