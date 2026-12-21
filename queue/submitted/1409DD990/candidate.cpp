@@ -1,3 +1,36 @@
+namespace
+{
+// The verified callee, kept in this unit so the compiler knows which registers it leaves alone, as LTCG did.
+// 0x00000001409DD440
+__declspec(noinline) int sub_00000001409DD440(const unsigned char* pData, const unsigned char* pEnd)
+{
+    int nByte = pData[0];
+    if (nByte == 28)
+    {
+        if (pData + 3 > pEnd)
+            return 0;
+        return (short)(pData[1] << 8) | pData[2];
+    }
+    if (nByte == 29)
+    {
+        if (pData + 5 > pEnd)
+            return 0;
+        return (((pData[1] << 8 | pData[2]) << 8 | pData[3]) << 8) | pData[4];
+    }
+    if (nByte < 247)
+        return nByte - 139;
+    if (nByte < 251)
+    {
+        if (pData + 2 > pEnd)
+            return 0;
+        return (nByte - 247) * 256 + pData[1] + 108;
+    }
+    if (pData + 2 > pEnd)
+        return 0;
+    return 64148 - (int)((unsigned int)nByte << 8) - pData[1];
+}
+}
+
 // FreeType's CFF fixed-point operand reader (cffparse.c, do_fixed).
 
 typedef unsigned char FT_Byte;
@@ -12,7 +45,6 @@ extern const FT_Long g_000000014165E108[10];   // 0x000000014165E108
 // power_ten_limits: 0x7FFFFFFF / power_tens[n]
 extern const FT_Long g_000000014165E718[10];   // 0x000000014165E718
 
-int sub_00000001409DD440(const unsigned char* pData, const unsigned char* pEnd);   // 0x00000001409DD440
 FT_Fixed cff_parse_real(FT_Byte* start, FT_Byte* limit, FT_Long power_ten, FT_Long* scaling);   // 0x00000001409DD4F0
 
 struct CFF_ParserRec_1409DD990
