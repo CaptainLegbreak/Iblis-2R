@@ -1,6 +1,3 @@
-
-## 2r-lqct (claude-cloud), 2026-12-20 01:45:02
-
 # 0x1407E31D0
 
 Destructor: two slot arrays at +0x18/+0x28 (count at +0x20/+0x30) destroyed with 0x1407E38B0 and freed through
