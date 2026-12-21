@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-21 17:35:49Z",
   "reason": "Arxan-scrambled block inside the body"
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "time": "2026-12-21 21:34:06Z",
+  "reason": "Arxan junk bytes over the middle of the body (+0x16..+0x74: push -0x2285a45f, shl cl,0, calls into other functions' middles): protected, not a target"
  }
 ]
