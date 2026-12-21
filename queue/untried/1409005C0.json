@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-21 06:01:29Z",
   "reason": "SSE-heavy (26 xmm ops); needs an intrinsics rewrite"
+ },
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "time": "2026-12-21 07:33:08Z",
+  "reason": "inlined multi-pool view iterator begin; outlined in NOTES.md"
  }
 ]
