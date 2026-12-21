@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411CD6D0",
+ "target": "sub_00000001411CD6D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WriteUInt64_00000001411CD6D0, WriteUInt32_00000001411CD6D0"
+ ],
+ "functions_verified": [
+  "0x00000001411CD6D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "51643fdbe6c6b917836305146573a7c453f361fdc56e5bd0dd1a4ce1a5af9725",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:51:22",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": []
+}
