@@ -9,5 +9,15 @@
   "distance": 4,
   "last_problem": "sub_0000000140BA0300: 6 byte(s) differ, first at +0x26: ours 04 e0 41 8d 49 9f 80 f9 / original 2c 20 41 8d 49 9f 80 f9",
   "best": true
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:34:07Z",
+  "released": "2026-12-21 03:38:09Z",
+  "reason": "4 bytes: add al,0E0h vs sub al,20h; see NOTES",
+  "compiles": 18,
+  "distance": 4,
+  "last_problem": "sub_0000000140BA0300: 4 byte(s) differ, first at +0x26: ours 04 e0 41 8d 49 9f 80 f9 / original 2c 20 41 8d 49 9f 80 f9"
  }
 ]
