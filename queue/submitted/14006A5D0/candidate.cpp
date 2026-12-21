@@ -1,3 +1,4 @@
+#include <cstring>
 #include <new>
 
 struct IAllocator_415AEB00
@@ -12,35 +13,48 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 extern const char g_0000000141749538[];   // 0x0000000141749538
 
-// The protobuf message 0x14006B660 destroys (0x40 bytes).
-struct Message_14006B660
+// The generated protobuf message each element starts with (vtable 0x141749538).
+struct Msg_14006A5D0
 {
     const void* pVtbl;                  // 0x00
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
-    int nCachedSize;                    // 0x38
-    int nPad3C;                         // 0x3C
+    void* _unknown_fields_;             // 0x08
+    unsigned int _has_bits_[1];         // 0x10
+    int _cached_size_;                  // 0x14
+    void* field1_;                      // 0x18
+    void* field2_;                      // 0x20
+    void* field3_;                      // 0x28
+    void* field4_;                      // 0x30
 
-    Message_14006B660()
-        : pVtbl(g_0000000141749538), p08(0), p10(0), p18(0), p20(0), p28(0), p30(0), nCachedSize(0), nPad3C(0)
+    Msg_14006A5D0()
+        : pVtbl(g_0000000141749538), _unknown_fields_(0)
     {
+        SharedCtor();
     }
-    Message_14006B660(const Message_14006B660& tFrom);
+    Msg_14006A5D0(const Msg_14006A5D0& from)
+        : pVtbl(g_0000000141749538), _unknown_fields_(0)
+    {
+        SharedCtor();
+        MergeFrom(from);
+    }
+    void SharedCtor()
+    {
+        _cached_size_ = 0;
+        field1_ = 0;
+        field2_ = 0;
+        field3_ = 0;
+        field4_ = 0;
+        ::memset(_has_bits_, 0, sizeof(_has_bits_));
+    }
+    void MergeFrom(const Msg_14006A5D0& from);   // 0x00000001407199F0
 };
 
-void sub_00000001407199F0(Message_14006B660* pTo, const Message_14006B660* pFrom);   // 0x00000001407199F0
-void sub_000000014006B660(Message_14006B660* pFirst, Message_14006B660* pLast);   // 0x000000014006B660
-
-inline Message_14006B660::Message_14006B660(const Message_14006B660& tFrom)
-    : pVtbl(g_0000000141749538), p08(0), p10(0), p18(0), p20(0), p28(0), p30(0)
+// A ring slot: the message and its status.
+struct Message_14006B660
 {
-    sub_00000001407199F0(this, &tFrom);
-    nCachedSize = tFrom.nCachedSize;
-}
+    Msg_14006A5D0 tMessage;  // 0x00
+    int nStatus = 0;                    // 0x38
+};
+void sub_000000014006B660(Message_14006B660* pFirst, Message_14006B660* pLast);   // 0x000000014006B660
 
 struct MessageVector_14006A5D0
 {
@@ -49,6 +63,20 @@ struct MessageVector_14006A5D0
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bNotOwned : 1;
 
+    Message_14006B660* Begin() { return pData; }
+    Message_14006B660* End() { return pData + nSize; }
+    // Moves [pLast, End()) down over [pFirst, pLast) and destroys what is left at the end.
+    __forceinline void Erase(Message_14006B660* pFirst, Message_14006B660* pLast)
+    {
+        if (pFirst != pLast)
+        {
+            Message_14006B660* pNewEnd = pFirst;
+            for (; pLast != End(); ++pLast, ++pNewEnd)
+                *pNewEnd = *pLast;
+            sub_000000014006B660(pNewEnd, End());
+            nSize = pNewEnd - pData;
+        }
+    }
     void Resize(unsigned long long nNewSize);
 };
 
@@ -57,16 +85,9 @@ struct MessageVector_14006A5D0
 // 0x000000014006A5D0
 void MessageVector_14006A5D0::Resize(unsigned long long nNewSize)
 {
-    Message_14006B660* pBegin = pData;
     if (nNewSize < nSize)
     {
-        Message_14006B660* pFirst = pBegin + nNewSize;
-        Message_14006B660* pLast = pBegin + nSize;
-        if (pFirst != pLast)
-        {
-            sub_000000014006B660(pFirst, pLast);
-            nSize = pFirst - pData;
-        }
+        Erase(Begin() + nNewSize, End());
         return;
     }
     if (nNewSize <= nSize)
@@ -93,7 +114,7 @@ void MessageVector_14006A5D0::Resize(unsigned long long nNewSize)
         pData = pNew;
         bNotOwned = 0;
     }
-    for (Message_14006B660* p = pData + nSize, *pEnd = pData + nNewSize; p != pEnd; ++p)
+    for (Message_14006B660 *p = pData + nSize, *pEnd = pData + nNewSize; p != pEnd; ++p)
         new (p) Message_14006B660();
     nSize = nNewSize;
 }

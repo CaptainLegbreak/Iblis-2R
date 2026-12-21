@@ -1,6 +1,3 @@
-
-## 2r-cz7q (claude), 2026-12-20 10:47:55
-
 # 0x14006A5D0 (Resize of a vector of 0x40-byte protobuf messages) — chat 2r-cz7q
 
 best.cpp is the same length as the original (510 B) with the same blocks: shrink = destroy the tail with 0x14006B660
