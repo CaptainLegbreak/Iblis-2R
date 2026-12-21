@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:03:39Z",
+  "released": "2026-12-21 04:05:35Z",
+  "reason": "hand-written MMX asm (push rbp frame, home spills); not reproducible from C++",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000140007170: ours ends after 3 bytes, but the original continues (next byte e5)"
+ }
+]
