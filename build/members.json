@@ -38347,6 +38347,20 @@
 "0x00000001403C6630"
 ]
 },
+"D2Act2Quest1Strc": {
+"nMonsterGUID": [
+396,
+4,
+"unsigned int nMonsterGUID;",
+"0x000000014042B0C0"
+],
+"nTicks": [
+402,
+2,
+"unsigned short nTicks;",
+"0x000000014042B0C0"
+]
+},
 "D2Act3Quest1Strc": {
 "bTomeAcquired": [
 4,
@@ -80487,6 +80501,14 @@
 8,
 "Entry_140F04750*** pppPages;",
 "0x0000000140F04750"
+]
+},
+"Manager_140FF1FB0": {
+"tListeners": [
+312,
+8,
+"char tListeners[0x8];",
+"0x0000000140FF1FB0"
 ]
 },
 "Manager_C84210": {
@@ -136873,6 +136895,20 @@
 "0x0000000140FEFA80"
 ]
 },
+"Object_140FF1FB0": {
+"pResource": [
+88,
+8,
+"Resource_140FF1FB0* pResource;",
+"0x0000000140FF1FB0"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000140FF1FB0"
+]
+},
 "Object_1410651F0": {
 "aTransform": [
 96,
@@ -137681,6 +137717,32 @@
 40,
 "char tTree8[0x30 - 0x08];",
 "0x0000000141146510"
+]
+},
+"Object_1411488B0": {
+"nValue": [
+128,
+4,
+"int nValue;",
+"0x00000001411488B0"
+],
+"pQueue": [
+56,
+8,
+"Queue_1411488B0* pQueue;",
+"0x00000001411488B0"
+],
+"pText": [
+112,
+8,
+"void* pText;",
+"0x00000001411488B0"
+],
+"tSource": [
+72,
+40,
+"char tSource[0x28];",
+"0x00000001411488B0"
 ]
 },
 "Object_14116FE70": {
@@ -158167,6 +158229,20 @@
 "0x0000000140401AE0"
 ]
 },
+"Payload_140C2D9A0": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x00000001411488B0"
+],
+"pData": [
+0,
+8,
+"char* pData;",
+"0x00000001411488B0"
+]
+},
 "Payload_140CA00B0": {
 "pMoveA": [
 64,
@@ -161847,6 +161923,14 @@
 8,
 "unsigned long long nCount;",
 "0x00000001410EF300"
+]
+},
+"Queue_1411488B0": {
+"tLock": [
+32,
+8,
+"char tLock[0x8];",
+"0x00000001411488B0"
 ]
 },
 "Queue_1412C7F40": {
@@ -170375,6 +170459,14 @@
 "0x0000000140690780"
 ]
 },
+"RepeatedPtrField_140724610": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x0000000140724610"
+]
+},
 "RepeatedPtrField_140725700": {
 "nAllocated": [
 12,
@@ -174145,6 +174237,14 @@
 1,
 "unsigned char nFlags;",
 "0x0000000140DE5240"
+]
+},
+"Resource_140FF1FB0": {
+"nRefs": [
+8,
+4,
+"volatile long nRefs;",
+"0x0000000140FF1FB0"
 ]
 },
 "Resources_140A3B130": {

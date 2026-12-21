@@ -3020,6 +3020,7 @@ struct Curve_140776800;
 struct Curve_1409F6B90;
 struct CycleStep_140299D60;
 struct D2Act1Quest4Strc;
+struct D2Act2Quest1Strc;
 struct D2Act3Quest1Strc;
 struct D2Act5Quest5Strc;
 struct D2ActiveRoomStrc;
@@ -6459,6 +6460,7 @@ struct Manager_140C893A0;
 struct Manager_140C895C0;
 struct Manager_140CB74C0;
 struct Manager_140F04750;
+struct Manager_140FF1FB0;
 struct Manager_C84210;
 struct Map_00000001411459C0;
 struct Map_0000000141145A50;
@@ -9748,6 +9750,7 @@ struct Object_140FC5720;
 struct Object_140FCBAA0;
 struct Object_140FDF0D0;
 struct Object_140FEFA80;
+struct Object_140FF1FB0;
 struct Object_1410651F0;
 struct Object_1410C4C30;
 struct Object_1410E25C0;
@@ -9793,6 +9796,7 @@ struct Object_141142F20;
 struct Object_141145B90;
 struct Object_141145BF0;
 struct Object_141146510;
+struct Object_1411488B0;
 struct Object_14116FE70;
 struct Object_14116FF30;
 struct Object_141170420;
@@ -11517,6 +11521,7 @@ struct Queue_140CA3BA0;
 struct Queue_140CA7FF0;
 struct Queue_140D59FD0;
 struct Queue_1410EF300;
+struct Queue_1411488B0;
 struct Queue_1412C7F40;
 struct Queue_141379AE0;
 struct Queue_1414ECA50;
@@ -12120,6 +12125,7 @@ struct RepeatedInt_1413C02D0;
 struct RepeatedPtrFieldBase;
 struct RepeatedPtrField_14015C740;
 struct RepeatedPtrField_140690780;
+struct RepeatedPtrField_140724610;
 struct RepeatedPtrField_140725700;
 struct RepeatedPtrField_14075ADA0;
 struct RepeatedPtrField_14075D240;
@@ -12308,6 +12314,7 @@ struct Resource_140A598E0;
 struct Resource_140A59AD0;
 struct Resource_140A607A0;
 struct Resource_140DE5240;
+struct Resource_140FF1FB0;
 struct Resources_140A3B130;
 struct Resources_140A3B220;
 struct Resources_140A5EC40;
@@ -22743,7 +22750,8 @@ struct Bound_14008E9A0
 
 struct Payload_140C2D9A0
 {
-    char _unk0x00[0x10];                           // size only, from 0x000000014008EA70
+    char* pData;                                     // +0x00  0x00000001411488B0
+    unsigned long long nSize;                        // +0x08  0x00000001411488B0
 };
 
 struct Payload_14113D830
@@ -38363,6 +38371,14 @@ struct CycleStep_140299D60
     unsigned char nRed;                              // +0x08  0x0000000140299D60
     unsigned char nGreen;                            // +0x09  0x0000000140299D60
     unsigned char nBlue;                             // +0x0A  0x0000000140299D60
+};
+
+struct D2Act2Quest1Strc
+{
+    char _unk0x00[0x18C];
+    unsigned int nMonsterGUID;                       // +0x18C  0x000000014042B0C0
+    char _unk0x190[0x2];
+    unsigned short nTicks;                           // +0x192  0x000000014042B0C0
 };
 
 struct D2Act3Quest1Strc
@@ -58711,6 +58727,12 @@ struct Manager_140F04750
 {
     char _unk0x00[0x1D8];
     Entry_140F04750*** pppPages;                     // +0x1D8  0x0000000140F04750
+};
+
+struct Manager_140FF1FB0
+{
+    char _unk0x00[0x138];
+    char tListeners[0x8];                            // +0x138  0x0000000140FF1FB0
 };
 
 struct Set_140B1B630
@@ -83867,6 +83889,13 @@ struct Object_140FEFA80
     void* p20;                                       // +0x20  0x0000000140FEFA80
 };
 
+struct Object_140FF1FB0
+{
+    const void* pVtbl;                               // +0x00  0x0000000140FF1FB0
+    char _unk0x08[0x50];
+    Resource_140FF1FB0* pResource;                   // +0x58  0x0000000140FF1FB0
+};
+
 struct Object_1410651F0
 {
     char _unk0x00[0x60];
@@ -84273,6 +84302,17 @@ struct Object_141146510
     RefCount_141146510* pRep;                        // +0x38  0x0000000141146510
     char tDeque[0x60 - 0x40];                        // +0x40  0x0000000141146510
     char tTree60[0x18];                              // +0x60  0x0000000141146510
+};
+
+struct Object_1411488B0
+{
+    char _unk0x00[0x38];
+    Queue_1411488B0* pQueue;                         // +0x38  0x00000001411488B0
+    char _unk0x40[0x8];
+    char tSource[0x28];                              // +0x48  0x00000001411488B0
+    void* pText;                                     // +0x70  0x00000001411488B0
+    char _unk0x78[0x8];
+    int nValue;                                      // +0x80  0x00000001411488B0
 };
 
 struct Object_14116FE70
@@ -96261,6 +96301,12 @@ struct Queue_1410EF300
     unsigned long long nCount;                       // +0xD8  0x00000001410EF300
 };
 
+struct Queue_1411488B0
+{
+    char _unk0x00[0x20];
+    char tLock[0x8];                                 // +0x20  0x00000001411488B0
+};
+
 struct Queue_1412C7F40
 {
     char _unk0x00[0x180];
@@ -100047,6 +100093,12 @@ struct RepeatedPtrField_140690780
     int nCapacity;                                   // +0x10  0x0000000140690780
 };
 
+struct RepeatedPtrField_140724610
+{
+    char _unk0x00[0x8];
+    int current_size_;                               // +0x08  0x0000000140724610
+};
+
 struct RepeatedPtrField_140725700
 {
     Message_140725700** ppElements;                  // +0x00  0x0000000140725700
@@ -101262,6 +101314,12 @@ struct Resource_140DE5240
 {
     char _unk0x00[0x1C0];
     unsigned char nFlags;                            // +0x1C0  0x0000000140DE5240
+};
+
+struct Resource_140FF1FB0
+{
+    char _unk0x00[0x8];
+    volatile long nRefs;                             // +0x08  0x0000000140FF1FB0
 };
 
 struct Resources_140A3B130
