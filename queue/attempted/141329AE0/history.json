@@ -9,5 +9,15 @@
   "distance": 1009,
   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x28): sub_0000000141329AE0: ours is 90 bytes, the original is 99",
   "best": true
+ },
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:15:16Z",
+  "released": "2026-12-21 03:16:41Z",
+  "reason": "thread_local read through SECREL relocations (TLS offset 0x11F0 and on-demand init guard); match.py rejects SECREL",
+  "compiles": 1,
+  "distance": 1009,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x28): sub_0000000141329AE0: ours is 90 bytes, the original is 99"
  }
 ]
