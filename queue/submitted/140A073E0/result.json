@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A073E0",
+ "target": "sub_0000000140A073E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_mem_free, ft_mem_qrealloc, ft_mem_realloc, FT_Stream_GetChar, FT_Stream_GetUShort"
+ ],
+ "functions_verified": [
+  "0x0000000140A073E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ecd307ceac3d7a899a03f2e3314245b82b444f11c43e892c9b6469d2bc7d8dff",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:47:43",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
