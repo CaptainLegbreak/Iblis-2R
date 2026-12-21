@@ -107,8 +107,10 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   or more message fields the image reads `default_instance_` once ahead of the has-bit tests (LTCG knew no ByteSize
   writes it): read it into a local there and pass it to the accessors (0x1407372F0; pbsize does it). A type sized
   inline at two sites needs a `__forceinline` specialization of MessageSizeNoVirtual, or our inliner keeps one site
-  a call. Still open: a value kept in r9-r11 across an out-of-line MessageSizeNoVirtual, and a sub-message ByteSize
-  LTCG inlined whole.
+  a call. A value kept in r9-r11 across an out-of-line MessageSizeNoVirtual: define that specialization's body in an
+  unnamed namespace as `__declspec(noinline)` and call it from an inline specialization (0x141216BB0; see "A value
+  kept in r8-r11 across a call"). A sub-message ByteSize LTCG inlined whole: a `__forceinline` ByteSize on the
+  sub-message class and `LengthDelimitedSize(field().Sub::ByteSize())` (0x14122DB60, 0x140716460).
 - **A 4x4 float loop that keeps the outer loop** (0x14100CFD0, matrix subtract): nested `for` loops with `unsigned
   int` counters unroll only the inner one, with the original's base/index order; `int` counters swap the SIB
   operands, and a flat 16-float loop is vectorised with an alias check.
@@ -288,8 +290,14 @@ game code, operators, EnTT) still hold.
 - **An assert closure byte stored from a register known to be zero** (`test rcx,rcx; jne ok; mov [rsp+0x30],cl`) is `bool b = pUnit != nullptr;` inside the null branch, not `false` (0x14034E390).
 - **A function that adds 0.5 and truncates** (`addsd xmm0,[__real@3fe0...]; cvttsd2si rax`) is
   `(long long)(f() + 0.5)`; the constant needs no marker (0x14163A160).
-- **A value kept in r10/r11 across a call** (`mov r10,rcx; call X; mov rax,r10`): the compiler knew X leaves that
-  register alone, which a standalone unit cannot reproduce; park (0x140BF9DB0 family, 0x141064600).
+- **A value kept in r8-r11 across a call** (`mov r10,rcx; call X; mov rax,r10`): LTCG knew X leaves that register
+  alone. Reproduce it by giving X internal linkage in your unit: define X's verified body there as a
+  `__declspec(noinline)` function in an unnamed namespace (or `static`), with X's address marker, and route the
+  public name to it inline (a `template<>` specialization or wrapper that calls it). MSVC then uses X's real
+  register usage at the call, as `wire_format_ltcg.h` does for ComputeUnknownFieldsSize. Matched this way:
+  0x141216BB0 and 0x14121EAF0 (out-of-line MessageSizeNoVirtual 0x14118F2C0), 0x14042B0C0 (static 0x140377260, as
+  0x140422FA0 does), 0x141281080 (use the protobuf headers with wire_format_ltcg.h, not a hand declaration of
+  0x140A6CFB0). X's body is compared too, so it must be X's verified source.
 - **Store merging**: two adjacent zero ints become one 8-byte store from a zeroed register only in the order the
   original wrote them (0x140382E30: n0, n8, nC, n4).
 - **Argument move order after a getter call** (`call Get; mov edx,ebx; mov rcx,rax; jmp Set`, edx before rcx):
