@@ -93921,10 +93921,10 @@
 "text": "void* sub_00000001401C8A50(void* pObject, unsigned int nFlags);"
 },
 "0x00000001401C8AB0": {
-"name": "Elem_14066EB10",
-"proto": "void(char*)",
-"source": "declarations in 4 unit(s)",
-"text": "void Elem_14066EB10(char* pThis);"
+"name": "sub_00000001401C8AB0",
+"proto": "void(sub_00000001401C8AB0_Obj*)",
+"source": "definition in 0x00000001401C8AB0",
+"text": "void sub_00000001401C8AB0(sub_00000001401C8AB0_Obj* pThis);"
 },
 "0x00000001401C8B20": {
 "name": "sub_00000001401C8B20",
