@@ -1,6 +1,3 @@
-
-## 2r-q7hd (claude-cloud), 2026-12-21 22:35:26Z
-
 # 0x14121EAF0 notes (2r-q7hd)
 
 Protobuf ByteSize. The original keeps the running size in a caller-saved register (r8/r10, and the message in r11) across
