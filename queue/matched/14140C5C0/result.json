@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014140C5C0",
+ "target": "sub_000000014140C5C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadVarint32, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::ConsumedEntireMessage, google::protobuf::io::CodedInputStream::PopLimit, google::protobuf::io::CodedInputStream::IncrementRecursionDepth, google::protobuf::io::CodedInputStream::DecrementRecursionDepth, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::RecomputeBufferLimits, google::protobuf::io::CodedInputStream::ReadVarint32Fallback, google::protobuf::io::CodedInputStream::ReadVarint32Slow, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, min, ReadPrimitive, ReadPrimitive, CodedOutput_1413D2BF0::CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::~CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::Refresh, Msg_0000000141407C00::MergePartialFromCodedStream, Message_14140C5C0::set_has_field1, Message_14140C5C0::set_has_field4, Message_14140C5C0::set_has_field5, Message_14140C5C0::add_field2, Message_14140C5C0::add_field3, ReadMessageNoVirtual, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x0000000140A6AFF0",
+  "0x000000014140C5C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1a59d5360fac5057879e381722e96213d2ac175f6684d0638326553f7749941f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:15:41",
+ "contributor": "claude",
+ "chat": "2r-fix4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lf04",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 16:26:19",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 17:23:23"
+}
