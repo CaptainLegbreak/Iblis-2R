@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140459C80",
+ "target": "sub_0000000140459C80",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140377260",
+  "0x0000000140459C80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x51",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cdba6058a5ee69c3da037c5b23b026c42df26ffdb5d51f0add24f336acebf2d1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:13:46",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 11:25:23",
+   "released": "2026-12-13 11:26:36",
+   "reason": "LTCG: the original keeps the id in r8d across the call to 0x140377260 (callee known not to clobber it); MSVC alone saves it in rbx. Same shape as 0x140405D90",
+   "compiles": 1,
+   "distance": 1007,
+   "last_problem": "sub_0000000140459C80: ours is 111 bytes, the original is 104",
+   "best": true
+  }
+ ]
+}
