@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:57:10Z",
+  "released": "2026-12-21 06:00:00Z",
+  "reason": "new, 181 vs 184 B after the dropped-argument pass: for slot nIndex below 16, asks 0x1400DD5D0 for the slot's kind and clears every other byte of the cells at +0x78 (40, 32 or 16 bytes for kinds 0, 1, 2; the null checks on the grid and the cells stay inside the loop), D2_ASSERT otherwise. Left: the original runs the 40-byte loop on a down-counter (20 iterations) while the other two compare the index, and addresses the cell as [index+cells]; an int index or an explicit counter makes MSVC unroll everything (470-836 B).",
+  "compiles": 4,
+  "distance": 1004,
+  "last_problem": "sub_00000001400E2B10: ours is 188 bytes, the original is 184",
+  "best": true
+ }
+]
