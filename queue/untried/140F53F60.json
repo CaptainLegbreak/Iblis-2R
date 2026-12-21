@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-21 04:00:26Z",
+  "reason": "r10/r11 kept across 0x1407E5650; the anonymous-namespace noinline trick needs that callee's verified body, which is an SSE2 string compare (pcmpeqb/pmovmskb, 0xDD bytes, open)"
+ }
+]
