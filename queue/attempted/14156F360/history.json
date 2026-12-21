@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 02:34:59Z",
+  "released": "2026-12-21 02:35:24Z",
+  "reason": "Microsoft runtime range (0x14154xxxx-0x1415Axxxx), library code library_identity missed; not a game target",
+  "compiles": 1,
+  "distance": 1162,
+  "last_problem": "sub_000000014156F360: ours is 3 bytes, the original is 165",
+  "best": true
+ }
+]
