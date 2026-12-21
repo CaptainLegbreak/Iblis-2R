@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 01:52:19Z",
+  "released": "2026-12-21 02:07:02Z",
+  "reason": "body equal; pixel-count register and lea form differ",
+  "compiles": 9,
+  "distance": 1009,
+  "last_problem": "sub_00000001410C4A80: ours is 214 bytes, the original is 229",
+  "best": true
+ }
+]
