@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409EC340",
+ "target": "sub_00000001409EC340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_Stream_ExtractFrame"
+ ],
+ "functions_verified": [
+  "0x00000001409EC340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "42c26174f432165d5a52a607fe0fc3d9c9123f16099536ea1c1b5eb0d9241c6a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:39:13",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": []
+}
