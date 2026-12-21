@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409ECE20",
+ "target": "sub_00000001409ECE20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): tt_face_lookup_table"
+ ],
+ "functions_verified": [
+  "0x00000001409ECE20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9826095dfac05437a2fe6c0c870e50f9bd40dc896888e9104cbb3670b4c1daf0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 02:40:19",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": []
+}
