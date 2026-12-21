@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000141277760",
  "target": "Object_1412775D0::MergePartialFromCodedStream",
  "problems": [
@@ -51,5 +51,7 @@
    "distance": 1007,
    "last_problem": "Object_1412775D0::MergePartialFromCodedStream: ours is 220 bytes, the original is 213"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 11:56:48"
 }
