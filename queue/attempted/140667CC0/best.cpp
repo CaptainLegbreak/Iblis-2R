@@ -16,28 +16,40 @@ extern "C" float roundf(float); // 0x14157FECC
 
 static inline Rect Bounds(Widget* widget)
 {
-    if (!widget->fillParent) return widget->bounds;
-    Rect parentBounds = widget->parent->sub_0000000140667940();
-    return {{0, 0}, parentBounds.size};
+    Rect rect;
+    if (widget->fillParent)
+    {
+        Rect parentBounds = widget->parent->sub_0000000140667940();
+        rect.position.x = 0;
+        rect.position.y = 0;
+        rect.size = parentBounds.size;
+    }
+    else
+        rect = widget->bounds;
+    return rect;
 }
+
 // 0x140667CC0
 Point* sub_0000000140667CC0(Widget* widget, Point* result)
 {
     float x = 0, y = 0;
-    while (widget) {
+    for (Widget* parent; widget; widget = parent)
+    {
+        parent = widget->parent;
         Rect rect = Bounds(widget);
         x = rect.position.x + x;
         y = rect.position.y + y;
-
-        if (widget->parent) {
-            Rect outer = Bounds(widget->parent);
-            x = (outer.size.x * widget->anchorX + x) * widget->parent->scale;
-            y = (outer.size.y * widget->anchorY + y) * widget->parent->scale;
+        if (parent)
+        {
+            Rect outer = Bounds(parent);
+            float scale = parent->scale;
+            x = (outer.size.x * widget->anchorX + x) * scale;
+            y = (outer.size.y * widget->anchorY + y) * scale;
         }
-        widget = widget->parent;
     }
-    *result = {static_cast<int>(roundf(x)), static_cast<int>(roundf(y))};
+    Point point;
+    point.x = static_cast<int>(roundf(x));
+    point.y = static_cast<int>(roundf(y));
+    *result = point;
     return result;
 }
-
-
