@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-21 23:13:25Z",
+  "released": "2026-12-21 23:18:04Z",
+  "reason": "4 bytes: owner pointer kept in rsi and the error result slot reused in the original; logic as 0x140A2D530",
+  "compiles": 4,
+  "distance": 1004,
+  "last_problem": "CopyCmdListImpl_0000000140A2DFB0::End: ours is 190 bytes, the original is 194",
+  "best": true
+ }
+]
