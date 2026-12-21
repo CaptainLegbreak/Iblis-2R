@@ -5,17 +5,11 @@
 #include "google/protobuf/unknown_field_set.h"
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
+#include "google/protobuf/repeated_field.h"
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 
-// protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
-{
-    void** ppElements;   // 0x00
-    int nSize;           // 0x08
-    int nAllocated;      // 0x0C
-    int nCapacity;       // 0x10
-};
+struct RepeatedPtrField_14015C740;
 ::google::protobuf::string* sub_0000000140690780(RepeatedPtrField_14015C740* pField);   // 0x0000000140690780
 
 // the message whose vtable at slot 0 has 0x00000001407453C0 (its deleting destructor)
@@ -43,11 +37,9 @@ public:
       }
       return field2_;
     }
-    inline ::google::protobuf::string* add_field4() { return sub_0000000140690780(&field4_); }
-    inline int field4_size() const { return field4_.nSize; }
-    inline const ::google::protobuf::string& field4(int index) const {
-      return *static_cast<const ::google::protobuf::string*>(field4_.ppElements[index]);
-    }
+    inline ::google::protobuf::string* add_field4() { return sub_0000000140690780(reinterpret_cast<RepeatedPtrField_14015C740*>(&field4_)); }
+    inline int field4_size() const { return field4_.size(); }
+    inline const ::google::protobuf::string& field4(int index) const { return field4_.Get(index); }
 
     Object_1407453C0();
 
@@ -64,7 +56,7 @@ private:
     ::google::protobuf::string* field1_;
     ::google::protobuf::string* field2_;
     ::google::protobuf::uint64 field3_;
-    RepeatedPtrField_14015C740 field4_;
+    ::google::protobuf::RepeatedPtrField< ::google::protobuf::string> field4_;
 };
 
 // 0x0000000140745690
