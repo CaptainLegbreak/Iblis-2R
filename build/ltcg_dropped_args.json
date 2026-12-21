@@ -1172,6 +1172,42 @@
    ],
    "manual": true,
    "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 1 both times, and none of its 1 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x0000000141025110": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "its one call site (in 0x14101E4B0) never sets the eighth argument (stack rsp+0x38); lane 4 found it, the verifier checked the call site, user approved the standing process 2026-12-21"
+  },
+  "0x0000000141025BA0": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "its one call site (in 0x14101E630) never sets the eighth argument (stack rsp+0x38); lane 4 found it, the verifier checked the call site, user approved the standing process 2026-12-21"
+  },
+  "0x0000000141026770": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "its one call site (in 0x14101E7B0) never sets the eighth argument (stack rsp+0x38); lane 4 found it, the verifier checked the call site, user approved the standing process 2026-12-21"
+  },
+  "0x00000001410271F0": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "its one call site (in 0x14101E930) never sets the eighth argument (stack rsp+0x38); lane 4 found it, the verifier checked the call site, user approved the standing process 2026-12-21"
   }
  }
 }
