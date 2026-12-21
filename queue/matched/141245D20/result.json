@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000141245D20",
  "target": "Message_0000000141245D20::MergeFrom",
  "problems": [
@@ -20,5 +20,7 @@
  "contributor": "claude",
  "chat": "2r-wider2",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:35:31"
 }
