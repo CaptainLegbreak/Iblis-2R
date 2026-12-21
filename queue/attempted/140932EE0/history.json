@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_0000000140932EE0: ours is 142 bytes, the original is 152",
   "best": true
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:20:48Z",
+  "released": "2026-12-21 03:23:42Z",
+  "reason": "LTCG register knowledge (vector pointer kept in rcx across the IsFinite calls); not a source issue",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_0000000140932EE0: ours is 154 bytes, the original is 152"
  }
 ]
