@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-21 22:53:58Z
-
 # 0x140A60420 (chat 2r-uct3)
 
 Tree map (string key inline at node+0x20, left +8, right +0x10, tree {root, leftmost}) insert-position lookup:
