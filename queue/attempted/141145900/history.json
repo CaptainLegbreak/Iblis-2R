@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:10:42Z",
+  "released": "2026-12-21 04:14:49Z",
+  "reason": "LTCG dropped arg: 141145B90's pContext (param 0) not in ltcg_dropped_args.json; rest matches",
+  "compiles": 4,
+  "distance": 1003,
+  "last_problem": "sub_0000000141145900: ours is 194 bytes, the original is 191",
+  "best": true
+ }
+]
