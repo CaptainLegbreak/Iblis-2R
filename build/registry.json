@@ -145922,6 +145922,12 @@
 "source": "definition in 0x00000001408B7DE0",
 "text": "void sub_00000001408B7DE0(Vector_1408B7DE0* pVector, Object_14057CA60* pNew, unsigned long long nSize, unsigned long long nCapacity);"
 },
+"0x00000001408B7E80": {
+"name": "sub_00000001408B7E80",
+"proto": "void(void*,Element_1408B7E80 const*,Element_1408B7E80 const*,Element_1408B7E80*)",
+"source": "definition in 0x00000001408B7E80",
+"text": "void sub_00000001408B7E80(void* pUnused, const Element_1408B7E80* pFirst, const Element_1408B7E80* pLast, Element_1408B7E80* pDest);"
+},
 "0x00000001408B7F50": {
 "name": "sub_00000001408B7F50",
 "proto": "void(Vector_1408B7F50*,Pair_1405A25B0*,unsigned long long,unsigned long long)",
