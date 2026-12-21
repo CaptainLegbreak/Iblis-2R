@@ -1,10 +1,9 @@
+# 14111D4CB0 / 14124E4F0 (protobuf New factories)
 
-## 2r-l4k9 (claude-cloud-l4), 2026-12-19 22:44:16
+Best source now matches 154/161 bytes; only the empty-string pointer register differs: with a temp plus `_ReadWriteBarrier()` the compiler loads `g_141DEAF58` into rcx and sets `rax=rbx` before storing it; the original loads into rax and sets `rax=rbx` only after the string store (7 bytes differ at +0x6c). Direct assignment after the zero stores picks rax but schedules the zero store before the load (4 bytes shifted at +0x71). Tried source order permutations of hasbits/cached/name/other zeros, local/const/restrict pointer, barriers, return locals and if-return forms.
 
-# 0x1411D4CB0 notes (lane 2r-l4k9)
+## 2r-twin4 (claude), 2026-12-21 19:28:49Z
 
-Protobuf factory: allocate 0x50 bytes (alignment 0x10) from the default allocator and construct a message with a string
-at 0x20, pointers at 0x18 and 0x28, a repeated field at 0x30 (zeroed before the 0x140713320 call) and a value at 0x48.
-best.cpp has the same instructions except register use after the call: the original loads the shared empty string into
-rax, stores the has-bits qword, stores the string, then sets rax to the result; ours loads into rcx and sets rax
-earlier. Tried six orders of the body stores and an early null return.
+# 14111D4CB0 / 14124E4F0 (protobuf New factories)
+
+Best source now matches 154/161 bytes; only the empty-string pointer register differs: with a temp plus `_ReadWriteBarrier()` the compiler loads `g_141DEAF58` into rcx and sets `rax=rbx` before storing it; the original loads into rax and sets `rax=rbx` only after the string store (7 bytes differ at +0x6c). Direct assignment after the zero stores picks rax but schedules the zero store before the load (4 bytes shifted at +0x71). Tried source order permutations of hasbits/cached/name/other zeros, local/const/restrict pointer, barriers, return locals and if-return forms.

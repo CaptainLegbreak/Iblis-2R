@@ -1,5 +1,3 @@
+# 140CEC390
 
-## 2r-8hy5 (claude), 2026-12-14 17:15:20
-
-# 0x140CEC390
-Factory like 140CBC330 (matched): Alloc(0x1B0, 4) from g_141A87F18, base ctor sub_140190540(p, a, b), derived vtable g_1417944E0, zero +0x1A0 and +0x1A8. Logic is right; the original zeroes the two fields with imm32 stores (mov qword [m], 0) where a normal compile shares one xor register (132 vs 138). Tried field types and statement order; likely the fields come from separate inlined member constructors.
+Twin 140CBAC30 (133 B) differs only in the two trailing zero fields: original writes `mov qword [rbx+0x1a0],0` and `mov qword [rbx+0x1a8],0` (imm32 stores, 11 B each) around the vtable store (`n1A0`, vtable, `mov rax,rbx`, `p1A8`). Our closest source is 132 B (6 B short) because MSVC shares `xor ecx,ecx` and uses `mov [mem],rcx` (7 B each), and hoists the vtable lea before the zero stores. Tried volatile fields/vtable, separate memset per field, inline Init helpers, barriers; none gives the immediate stores in the original order.
