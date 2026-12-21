@@ -19,21 +19,11 @@ struct Object_1408B7750
     Pages_1408B7750* pPages;    // 0x38
 };
 
-bool sub_00000001408B7750(Object_1408B7750* pThis);   // 0x00000001408B7750
-
-struct Iterator_1408B76A0
+namespace
 {
-    void* pUnknown00;               // 0x00
-    void* pUnknown08;               // 0x08
-    void* pUnknown10;               // 0x10
-    unsigned long long nBegin;      // 0x18
-    Stack_1408B7750* pStack;        // 0x20
-    unsigned long long nCount;      // 0x28
-    void* pUnknown30;               // 0x30
-    Pages_1408B7750* pPages;        // 0x38
-};
-
-inline bool IsStale_1408B76A0(Iterator_1408B76A0* pThis)
+// The verified callee, kept in this unit so the compiler knows which registers it leaves alone, as LTCG did.
+// 0x00000001408B7750
+__declspec(noinline) bool sub_00000001408B7750(Object_1408B7750* pThis)
 {
     unsigned int nHandle = pThis->pStack->pData[pThis->nCount - 1];
     unsigned long long nPage = (nHandle >> 8) & 0xFFF;
@@ -45,24 +35,58 @@ inline bool IsStale_1408B76A0(Iterator_1408B76A0* pThis)
     }
     return true;
 }
+}
 
-// 0x1408B76A0
-Iterator_1408B76A0* sub_00000001408B76A0(Iterator_1408B76A0* pThis)
+
+struct Pair_1408B76A0
 {
-    pThis->pUnknown00 = nullptr;
-    pThis->pUnknown08 = nullptr;
-    pThis->pUnknown10 = nullptr;
-    pThis->nBegin = 0;
-    pThis->pStack = nullptr;
-    pThis->nCount = 0;
-    pThis->pUnknown30 = nullptr;
-    pThis->pPages = nullptr;
-    if (pThis->nBegin != pThis->nCount && !IsStale_1408B76A0(pThis))
+    unsigned long long nFirst;
+    unsigned long long nSecond;
+
+};
+
+struct Range_1408B76A0
+{
+    Stack_1408B7750* pStack;
+    unsigned long long nCount;
+
+};
+
+// An iterator over the handle stack; each 16-byte part is value-initialised on its own.
+struct Iterator_1408B76A0
+{
+    Pair_1408B76A0 t00;                     // 0x00
+    Pair_1408B76A0 t10;                     // 0x10, nSecond is the first index
+    Range_1408B76A0 tRange;                 // 0x20
+    void* pUnknown30;                       // 0x30
+    Pages_1408B7750* pPages;                // 0x38
+
+    Iterator_1408B76A0();
+};
+
+inline bool IsStale_1408B76A0(Iterator_1408B76A0* pThis)
+{
+    return sub_00000001408B7750((Object_1408B7750*)pThis);
+}
+
+// Builds an empty iterator, then steps back over stale handles (none, for an empty one).
+// 0x00000001408B76A0
+Iterator_1408B76A0::Iterator_1408B76A0() : t00(), t10(), tRange(), pUnknown30(), pPages()
+{
+    if (t10.nSecond != tRange.nCount)
     {
-        do
+        unsigned int nHandle = tRange.pStack->pData[tRange.nCount - 1];
+        unsigned long long nPage = (nHandle >> 8) & 0xFFF;
+        if (nPage < (unsigned long long)(pPages->ppLast - pPages->ppFirst))
         {
-            --pThis->nCount;
-        } while (pThis->nBegin != pThis->nCount && !sub_00000001408B7750((Object_1408B7750*)pThis));
+            unsigned int* pEntries = pPages->ppFirst[nPage];
+            if (pEntries && (pEntries[nHandle & 0xFF] & 0xFFFFF) != 0xFFFFF)
+            {
+                do
+                {
+                    --tRange.nCount;
+                } while (t10.nSecond != tRange.nCount && !IsStale_1408B76A0(this));
+            }
+        }
     }
-    return pThis;
 }
