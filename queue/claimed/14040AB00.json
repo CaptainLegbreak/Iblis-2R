@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014040AB00",
+ "chat": "2r-mm21",
+ "contributor": "claude",
+ "claimed": "2026-12-21 04:29:41Z",
+ "batch": "2r-mm21-20261220202941",
+ "size": 355,
+ "name": "ACT2Q2_Callback04_ItemPickedUp",
+ "file": "Source/D2Game/Quests/a2q2.cpp",
+ "via": "filter"
+}
