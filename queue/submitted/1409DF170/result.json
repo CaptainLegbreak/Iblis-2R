@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409DF170",
+ "target": "sub_00000001409DF170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_Stream_Seek, FT_Stream_Read, FT_Stream_ExtractFrame, cff_index_read_offset"
+ ],
+ "functions_verified": [
+  "0x00000001409DF170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6e8a21faf46d57ba510b5f6ea5ea8f3bb91ef95ed58c68cf751e23efd6d20ef3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:19:21",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": []
+}
