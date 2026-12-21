@@ -222302,6 +222302,12 @@
 "source": "definition in 0x000000014135F830",
 "text": "void Owner_14135F830::Add(Item_14135F830* pItem);"
 },
+"0x000000014135F890": {
+"name": "sub_000000014135F890",
+"proto": "void(Registry_14135F890*,unsigned long long)",
+"source": "definition in 0x000000014135F890",
+"text": "void sub_000000014135F890(Registry_14135F890* pThis, unsigned long long nKey);"
+},
 "0x000000014135FCF0": {
 "name": "Request_14135FCF0::Complete",
 "proto": "void(void*,void*)",
