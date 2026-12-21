@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-21 22:34:26Z",
   "reason": "SSE2 packed-store routine with intrinsics; needs a dedicated intrinsics attempt"
+ },
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "time": "2026-12-21 22:40:39Z",
+  "reason": "SSE2 vertex-offset writer: packs 16-bit pairs (packssdw) of input dwords plus a per-axis bias (max of the range table minus 0x7FFF), streams 0x30-byte blocks with movntdq + sfence when the output is 16-aligned, then a scalar tail of 12-byte records. Needs a careful intrinsic-by-intrinsic pass (sched"
  }
 ]
