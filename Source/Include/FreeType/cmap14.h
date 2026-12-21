@@ -17,6 +17,7 @@ typedef int FT_Int;
 #define FT_NEXT_ULONG(buffer) ((unsigned long)(buffer += 4, FT_PEEK_ULONG(buffer - 4)))
 #define FT_PEEK_UOFF3(p) ((FT_UInt32)(FT_BYTE_U32(p, 0, 16) | FT_BYTE_U32(p, 1, 8) | FT_BYTE_U32(p, 2, 0)))
 #define FT_NEXT_UOFF3(buffer) ((unsigned long)(buffer += 3, FT_PEEK_UOFF3(buffer - 3)))
+#define FT_NEXT_BYTE(buffer) ((unsigned char)*buffer++)
 #define TT_PEEK_ULONG FT_PEEK_ULONG
 #define TT_PEEK_USHORT FT_PEEK_USHORT
 #define TT_NEXT_UINT24 FT_NEXT_UOFF3
