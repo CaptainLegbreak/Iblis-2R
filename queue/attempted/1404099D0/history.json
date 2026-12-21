@@ -19,5 +19,15 @@
   "compiles": 20,
   "distance": 1033,
   "last_problem": "ACT2Q1_Callback08_MonsterKilled: ours is 502 bytes, the original is 469"
+ },
+ {
+  "chat": "2r-hard01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 07:48:07Z",
+  "released": "2026-12-21 07:50:21Z",
+  "reason": "ours 502 vs 469; after 5 LTCG strips gdwBitMasks relocation lands outside image; same inlined bit-helper codegen issue as 14042A7A0",
+  "compiles": 5,
+  "distance": 1033,
+  "last_problem": "ACT2Q1_Callback08_MonsterKilled: ours is 502 bytes, the original is 469"
  }
 ]
