@@ -159,3 +159,62 @@ The latest round added 14 addresses. Local MSVC 19.28.29924 and the target verif
 | 0x141434100 | 168 | Allocator callback dispatcher: routes allocate, realloc and free through configured hooks. | Matched (EQUAL), submitted and verified |
 | 0x140603940 | 174 | Appends a C-string suffix to a tagged text pair and copies the result into an output string. | Matched (EQUAL), submitted and verified |
 | 0x1403AEDB0 | 167 | Updates unit state and dispatches to 14029D850 or 14029D1C0 based on type, mode and flags. | Released with best source. DIFF after LTCG strip, 167 bytes each, 37 bytes differ from +0x30; branch layout and registers differ; nested, switch and bool variants gave 165/168/165 bytes. |
+
+## Twin/sibling trail, round 2r-twin1 (50 closed, 0 released)
+
+Method: `work/scan/round_twins_scan.py` compares every open function with every matched function of the same instruction-count and size (+-12) after masking immediates; results in `work/scan/round_twins.json`. A twin's verified source was copied and only the immediates, globals and callee names changed, taken from the sibling's disassembly. All rows below were submitted, recompiled by the verifier and matched (EQUAL).
+
+| Address | Bytes | Family | Result |
+| --- | ---: | --- | --- |
+| 0x1415B2FF0 | 81 | Shared-pointer release at exit (twin 0x1415B6050) | Matched (EQUAL), submitted and verified |
+| 0x1415B3050 | 81 | Shared-pointer release at exit (twin 0x1415B6050) | Matched (EQUAL), submitted and verified |
+| 0x1415B30B0 | 81 | Shared-pointer release at exit (twin 0x1415B6050) | Matched (EQUAL), submitted and verified (needs `// iblis: differs` for the global's Control* declaration) |
+| 0x1415B3160 | 81 | Shared-pointer release at exit (twin 0x1415B6050) | Matched (EQUAL), submitted and verified |
+| 0x1415B63A0 | 81 | Shared-pointer release at exit (twin 0x1415B6050) | Matched (EQUAL), submitted and verified |
+| 0x1415B6400 | 81 | Shared-pointer release at exit (twin 0x1415B6050) | Matched (EQUAL), submitted and verified |
+| 0x1415DADD0 | 81 | Shared-pointer release at exit (twin 0x1415B6050) | Matched (EQUAL), submitted and verified |
+| 0x1415DAE50 | 81 | Shared-pointer release at exit (twin 0x1415B6050) | Matched (EQUAL), submitted and verified |
+| 0x1415DB030 | 81 | Shared-pointer release at exit (twin 0x1415B6050) | Matched (EQUAL), submitted and verified |
+| 0x14189260 | 78 | Shared-pointer release from holder field +8 | Matched (EQUAL), submitted and verified |
+| 0x1400D4F90 | 94 | Lazy static registry singleton getter (twin 0x1406156B0) | Matched (EQUAL), submitted and verified |
+| 0x14028B4C0 | 94 | Lazy static registry singleton getter (twin 0x1406156B0) | Matched (EQUAL), submitted and verified |
+| 0x140B51AB0 | 94 | Lazy static registry singleton getter (twin 0x1406156B0) | Matched (EQUAL), submitted and verified |
+| 0x140C062C0 | 94 | Lazy static registry singleton getter (twin 0x1406156B0) | Matched (EQUAL), submitted and verified |
+| 0x140A30BC0 | 74 | Owner::Enqueue request with bKind=2 (twin 0x140A30B10; bKind must be unsigned char) | Matched (EQUAL), submitted and verified |
+| 0x140A35510 | 74 | Owner::Enqueue request, queue at +0x38, bKind=0 | Matched (EQUAL), submitted and verified |
+| 0x140A355C0 | 74 | Owner::Enqueue request, queue at +0x38, bKind=1 | Matched (EQUAL), submitted and verified |
+| 0x140A35670 | 74 | Owner::Enqueue request, queue at +0x38, bKind=2 | Matched (EQUAL), submitted and verified |
+| 0x140FD0980 | 100 | Value pass-through to sub_140FCC920 (twin 0x140FD32A0; tag/kind/index vary) | Matched (EQUAL), submitted and verified |
+| 0x140FD0B60 | 100 | Value pass-through to sub_140FCC920, value tag 0x22, kind 2, index -1 | Matched (EQUAL), submitted and verified |
+| 0x140FD0D40 | 100 | Value pass-through to sub_140FCC920, value tag 0x21, kind 5, index -1 | Matched (EQUAL), submitted and verified |
+| 0x140FD0F20 | 100 | Value pass-through to sub_140FCC920, kind 3, index -1 | Matched (EQUAL), submitted and verified |
+| 0x140FD12D0 | 100 | Value pass-through to sub_140FCC920, kind 3, index 1 | Matched (EQUAL), submitted and verified |
+| 0x140FD14B0 | 100 | Value pass-through to sub_140FCC920, kind 3, index 2 | Matched (EQUAL), submitted and verified |
+| 0x140FD1690 | 100 | Value pass-through to sub_140FCC920, kind 3, index 3 | Matched (EQUAL), submitted and verified |
+| 0x140FD3480 | 100 | Value pass-through to sub_140FCC920, kind 4, index 8 | Matched (EQUAL), submitted and verified |
+| 0x140FD3660 | 100 | Value pass-through to sub_140FCC920, kind 4, index 9 | Matched (EQUAL), submitted and verified |
+| 0x140237810 | 122 | String ctor from pointer+length, capacity 0x3F (twin 0x14008DAA0) | Matched (EQUAL), submitted and verified |
+| 0x140237A10 | 122 | String ctor from pointer+length, capacity 0x1F | Matched (EQUAL), submitted and verified |
+| 0x1404D4AF0 | 122 | String ctor from pointer+length, capacity 0x7F | Matched (EQUAL), submitted and verified |
+| 0x140548BD0 | 122 | String ctor from pointer+length, capacity 0x2F | Matched (EQUAL), submitted and verified |
+| 0x1404CAB30 | 125 | String ctor from pointer+length, capacity 0x3FF | Matched (EQUAL), submitted and verified |
+| 0x14061D3B0 | 96 | Vector element destructor loop, element size 0x100 (twin 0x1408B66E0; helper differs) | Matched (EQUAL), submitted and verified |
+| 0x14070EA50 | 96 | Vector element destructor loop, element size 0xB98 | Matched (EQUAL), submitted and verified |
+| 0x1408B6300 | 96 | Vector element destructor loop, element size 0x2D0 | Matched (EQUAL), submitted and verified |
+| 0x1408B6930 | 96 | Vector element destructor loop, element size 0x148 | Matched (EQUAL), submitted and verified |
+| 0x1408B80E0 | 116 | Vector::ChangeArray, element size 0x38 (twin 0x1408B8060) | Matched (EQUAL), submitted and verified |
+| 0x1408B81F0 | 116 | Vector::ChangeArray, element size 0x68 | Matched (EQUAL), submitted and verified |
+| 0x1405BBA90 | 122 | Vector::ChangeArray, element size 0xD0 | Matched (EQUAL), submitted and verified |
+| 0x1408391A0 | 122 | Vector::ChangeArray, element size 0x88 | Matched (EQUAL), submitted and verified |
+| 0x140D71CB0 | 194 | Protobuf SerializeWithCachedSizesToArray, one optional submessage (twin 0x14128C200) | Matched (EQUAL), submitted and verified |
+| 0x1411BCC80 | 194 | Protobuf SerializeWithCachedSizesToArray, one optional submessage | Matched (EQUAL), submitted and verified |
+| 0x1411BDD90 | 194 | Protobuf SerializeWithCachedSizesToArray, one optional submessage | Matched (EQUAL), submitted and verified |
+| 0x1411BE420 | 194 | Protobuf SerializeWithCachedSizesToArray, one optional submessage | Matched (EQUAL), submitted and verified |
+| 0x1411CE910 | 194 | Protobuf SerializeWithCachedSizesToArray, one optional submessage | Matched (EQUAL), submitted and verified |
+| 0x1411FB230 | 194 | Protobuf SerializeWithCachedSizesToArray, one optional submessage | Matched (EQUAL), submitted and verified |
+| 0x141214130 | 194 | Protobuf SerializeWithCachedSizesToArray, one optional submessage | Matched (EQUAL), submitted and verified |
+| 0x141218130 | 194 | Protobuf SerializeWithCachedSizesToArray, one optional submessage | Matched (EQUAL), submitted and verified |
+| 0x141218730 | 194 | Protobuf SerializeWithCachedSizesToArray, one optional submessage | Matched (EQUAL), submitted and verified |
+| 0x14122CBB0 | 194 | Protobuf SerializeWithCachedSizesToArray, one optional submessage | Matched (EQUAL), submitted and verified |
+
+Trail left for other lanes: the same twin scan finds more open groups (e.g. 10 open at twin 0x140FD32A0 was fully closed; open groups worth a look include the 0x14128C200 shape was closed; check `round_twins.json` for the next groups: twin 0x1412A0B00 106 B (2), twin 0x1407BAE50 109 B (2), twin 0x140A35CB0 130 B (2), twin 0x14082E160 135 B (2), twin 0x140839220 133 B (2), twin 0x140CBAC30 133 B (2), twin 0x1414F2370 161 B (2), twin 0x1413BE3F0 173 B (2), twin 0x1408FF8A0 199 B (2), twin 0x140A2ADB0 201 B (2), twin 0x141349680 237 B (2)). Same generators also exist in contrib/families for many of these shapes.
