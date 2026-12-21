@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F0F170",
+ "target": "Object_140F0F170::Update",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): List_140F0F170::Find, Guard_140F0F170::Guard_140F0F170, Guard_140F0F170::~Guard_140F0F170"
+ ],
+ "functions_verified": [
+  "0x0000000140F0F170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "afea1b03d8ba4534f3420360536c324ac6a141a9bf805038c47637b3766153ed",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 02:23:39",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 6,
+ "history": []
+}
