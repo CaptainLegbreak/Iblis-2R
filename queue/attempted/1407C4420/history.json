@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 02:47:14Z",
+  "released": "2026-12-21 02:53:45Z",
+  "reason": "same shape; register permutation only (40 bytes)",
+  "compiles": 10,
+  "distance": 40,
+  "last_problem": "Vector_1407C4420::Vector_1407C4420: 40 byte(s) differ, first at +0x2: ours 5c 24 10 48 89 6c 24 18 / original 6c 24 10 48 89 74 24 18",
+  "best": true
+ }
+]
