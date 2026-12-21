@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140441490",
+ "target": "sub_0000000140441490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, GetFlag_140441490"
+ ],
+ "functions_verified": [
+  "0x0000000140441490"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "12355a87f082e9b862452ac7feea8009378ff57d85c89796c3b8f269eef5cf74",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 18:15:08",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "",
+   "released": "2026-12-15 21:57:11",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
