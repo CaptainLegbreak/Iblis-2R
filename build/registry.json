@@ -93112,9 +93112,9 @@
 },
 "0x00000001401B0410": {
 "name": "sub_00000001401B0410",
-"proto": "void(Element_1401AFD10*)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_00000001401B0410(Element_1401AFD10* pElement);"
+"proto": "void(Object_00000001401B0410*)",
+"source": "definition in 0x00000001401B0410",
+"text": "void sub_00000001401B0410(Object_00000001401B0410* pThis);"
 },
 "0x00000001401B0480": {
 "name": "sub_00000001401B0480",
