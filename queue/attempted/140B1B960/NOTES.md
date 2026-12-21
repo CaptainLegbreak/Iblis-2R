@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-21 07:35:08Z
-
 # 0x140B1B960 small-buffer callable move assignment
 
 Best: candidate.cpp, same length, 3 bytes differ (one register: the heap tag `pWhere | 1` is built in rcx, the original uses rdx).
