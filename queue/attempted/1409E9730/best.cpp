@@ -1,4 +1,47 @@
-#include "/home/claude/scripts/ft/ftcmap.h"
+// iblis: lang:c
+typedef unsigned char FT_Byte;
+typedef unsigned char FT_Bool;
+typedef unsigned int FT_UInt;
+typedef unsigned int FT_UInt32;
+typedef unsigned long FT_ULong;
+typedef long FT_Long;
+
+#define FT_BYTE_(p, i) (((const FT_Byte*)(p))[(i)])
+#define FT_BYTE_U16(p, i, s) ((unsigned short)(FT_BYTE_(p, i)) << (s))
+#define FT_PEEK_SHORT(p) ((short)(FT_BYTE_U16(p, 0, 8) | FT_BYTE_U16(p, 1, 0)))
+#define FT_PEEK_USHORT(p) ((unsigned short)(FT_BYTE_U16(p, 0, 8) | FT_BYTE_U16(p, 1, 0)))
+#define FT_NEXT_USHORT(buffer) ((unsigned short)(buffer += 2, FT_PEEK_USHORT(buffer - 2)))
+
+
+// FreeType FT_FaceRec, up to num_glyphs
+typedef struct FT_FaceRec_FT
+{
+    FT_Long num_faces;                      // 0x00
+    FT_Long face_index;                     // 0x04
+    FT_Long face_flags;                     // 0x08
+    FT_Long style_flags;                    // 0x0C
+    FT_Long num_glyphs;                     // 0x10
+} FT_FaceRec_FT;
+// FreeType TT_CMapRec: FT_CMapRec (charmap, clazz), then the table data
+typedef struct TT_CMapRec_FT
+{
+    FT_FaceRec_FT* face;                    // 0x00
+    int encoding;                           // 0x08
+    unsigned short platform_id;             // 0x0C
+    unsigned short encoding_id;             // 0x0E
+    void* clazz;                            // 0x10
+    FT_Byte* data;                          // 0x18
+    int flags;                              // 0x20
+} TT_CMapRec_FT;
+typedef int FT_Int;
+// FreeType TT_FaceRec, only the cmap table fields
+typedef struct TT_FaceRec_FT
+{
+    FT_FaceRec_FT root;                     // 0x000
+    char unk0x014[0x290 - 0x14];
+    FT_Byte* cmap_table;                    // 0x290
+    FT_ULong cmap_size;                     // 0x298
+} TT_FaceRec_FT;
 #define FT_PAD_FLOOR(x, n) ((x) & ~((n) - 1))
 typedef TT_CMapRec_FT* TT_CMap;
 typedef TT_FaceRec_FT* TT_Face;
@@ -66,7 +109,8 @@ static FT_UInt tt_cmap4_char_map_linear(TT_CMap cmap, FT_UInt32* pcharcode, FT_B
             if (offset == 0xFFFFU)
                 continue;
 
-            if (offset)
+            if (!offset)
+                goto Simple;
             {
                 r += offset + (charcode - start) * 2;
                 if (next && r > limit)
@@ -76,10 +120,17 @@ static FT_UInt tt_cmap4_char_map_linear(TT_CMap cmap, FT_UInt32* pcharcode, FT_B
                 {
                     gindex = (FT_UInt)((FT_Int)gindex + delta) & 0xFFFFU;
                     if (gindex >= (FT_UInt)face->root.num_glyphs)
+                    {
+                        if (!next)
+                            return 0;
                         gindex = 0;
+                    }
                 }
             }
-            else
+            if (next && !gindex)
+                continue;
+            break;
+        Simple:
             {
                 gindex = (FT_UInt)((FT_Int)charcode + delta) & 0xFFFFU;
                 if (next && gindex >= (FT_UInt)face->root.num_glyphs)
