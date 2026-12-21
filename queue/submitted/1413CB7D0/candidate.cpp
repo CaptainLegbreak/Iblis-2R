@@ -1,0 +1,20 @@
+#include <new>
+#include <intrin.h>
+// Non-original reconstructed message prefix, with the canonical engine string and proto-empty default fields.
+struct ProtoString_1413B9650;
+void sub_0000000140713320(); // 0x0000000140713320
+// iblis: differs legacy source spelling; ABI-identical to the verified prototype
+extern ProtoString_1413B9650* g_0000000141DEAF58; // 0x0000000141DEAF58
+extern const char g_00000001418065C0[]; // 0x00000001418065C0
+struct String_140035890{char* pData;unsigned long long nSize,nCapacity;char aBuffer[16];String_140035890(){nSize=0;pData=aBuffer;nCapacity=0x800000000000000full;pData[0]=0;}};
+struct Base_13CB7D0{const void* table;Base_13CB7D0(){table=g_00000001418065C0;}};
+struct Message_13CB7D0:Base_13CB7D0{String_140035890 text;unsigned long long f30,f38,f40;unsigned int f48;char pad4C[4];ProtoString_1413B9650* f50;unsigned long long f58,f60,f68,f70;ProtoString_1413B9650* f78;unsigned long long f80,f88,f90;unsigned int f98;char pad9C[4];unsigned long long fA0,fA8;unsigned int fB0;char padB4[4];ProtoString_1413B9650* fB8;unsigned int fC0;Message_13CB7D0(){f38=0;f40=0;f48=0;f88=0;f90=0;f98=0;fA0=0;fA8=0;fB0=0;sub_0000000140713320();auto p=g_0000000141DEAF58;f30=0;_ReadWriteBarrier();f50=p;f78=p;fB8=p;f68=0;f58=0;f60=0;f70=0;f80=0;fC0=0;}};
+// Non-original compiler sequencing barrier preserves the eager field30 publication between loading and storing shared defaults; it emits no instruction.
+// Initializes message defaults and three shared empty strings.
+// 0x00000001413CB7D0
+Message_13CB7D0* sub_00000001413CB7D0(Message_13CB7D0* p){return new(p)Message_13CB7D0;}
+
+
+
+
+

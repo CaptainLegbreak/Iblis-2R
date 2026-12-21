@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402B5C90",
+ "target": "sub_00000001402B5C90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RecordArray_1402B5C90::begin, RecordArray_1402B5C90::end"
+ ],
+ "functions_verified": [
+  "0x00000001402B5C90"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x74",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8110e350b7b01c60cf3dff4b295681bb40d0b36ba5b8b361da6957c8527f1758",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 18:07:32",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-15 21:57:11",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
