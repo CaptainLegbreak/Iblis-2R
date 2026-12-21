@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 00:20:12",
+  "released": "2026-12-21 00:22:29",
+  "reason": "store scheduling of 4 int members; notes",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "Object_140A37190::Object_140A37190: ours ends after 211 bytes, but the original continues (next byte c3)"
+ }
+]
