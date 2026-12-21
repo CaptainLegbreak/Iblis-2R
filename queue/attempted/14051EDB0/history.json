@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:15:27Z",
+  "released": "2026-12-21 03:20:28Z",
+  "reason": "string move ctor from another string: steal the buffer when the source capacity is non-negative, else copy through sub_14005CEC0 + memcpy. Same capacity-or family (keeps 0x800000000000000F in rcx and does or rcx,0x3f) as 140237810; not attempted beyond a starter compile",
+  "compiles": 1,
+  "distance": 1196,
+  "last_problem": "sub_000000014051EDB0: ours is 3 bytes, the original is 199",
+  "best": true
  }
 ]
