@@ -3,8 +3,7 @@ extern char g_00000001417320E0[];   // 0x00000001417320E0
 extern void* g_00000001417AFCB8[];   // 0x00000001417AFCB8
 extern void* vt_DerivedSecond_140FBD990[];   // 0x00000001417AE598
 extern void* g_00000001417AEC70[];   // 0x00000001417AEC70
-extern void* vt_FinalSecond_140EF1720[];   // 0x00000001417AE598
-// iblis: differs the linker folded this class's second vtable into its base's, so the original loads the same address twice under two names
+namespace LinkedVtables { extern void* vt_DerivedSecond_140FBD990[]; }   // 0x00000001417AE598
 
 struct Object_140EF1720
 {
@@ -43,7 +42,7 @@ Object_140EF1720* sub_0000000140EF1720(Object_140EF1720* pThis)
     pThis->b28 = false;
     pThis->n2C = 1;
     pThis->pVtbl = g_00000001417AEC70;
-    pThis->pSecondVtbl = vt_FinalSecond_140EF1720;
+    pThis->pSecondVtbl = LinkedVtables::vt_DerivedSecond_140FBD990;
     pThis->p50 = 0;
     pThis->n58 = -1;
     pThis->p60 = 0;
