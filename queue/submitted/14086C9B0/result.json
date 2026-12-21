@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014086C9B0",
+ "target": "sub_000000014086C9B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DataNode_14086C9B0::DataNode_14086C9B0"
+ ],
+ "functions_verified": [
+  "0x000000014086C9B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x26",
+  "moved the static guard's initialiser inline at +0x40 (110 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9a2f5c5656b13cbf204ddfce8ff60a7b23d82b95be005ef54f5b5018b1241f72",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-21 03:44:17",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:27:18Z",
+   "released": "2026-12-21 03:30:21Z",
+   "reason": "meta data-node registration: logic and PGO guard shape reproduced, but our compile folds the static node's constant fields (id 0, nulls, fn pointers) into .data and stores only pType; the LTCG original stores every field at run time (same as 0x140544FD0). Tried ctor init list, ctor body, aggregate init. Owner item: static-init folding without LTCG",
+   "compiles": 4,
+   "distance": 1070,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x26; moved the static guard's initialiser inline at +0x40 (40 bytes)): Registrar_14086C9B0::Register: ours is 161 bytes, the original is 231",
+   "best": true
+  }
+ ]
+}
