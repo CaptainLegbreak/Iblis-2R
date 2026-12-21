@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140B1A1D0",
  "target": "Buffer_140B1A1D0::~Buffer_140B1A1D0",
  "problems": [],
@@ -40,5 +40,7 @@
    "distance": null,
    "last_problem": ""
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 23:09:54"
 }

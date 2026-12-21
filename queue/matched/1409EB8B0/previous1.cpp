@@ -1,4 +1,17 @@
-#include "FreeType/cmap14rec.h"
+#include "FreeType/cmap14decl.h"
+struct FT_MemoryRec_;
+typedef FT_MemoryRec_* FT_Memory;
+
+// FreeType TT_CMap14Rec (ttcmap.c)
+struct TT_CMap14Rec_FT
+{
+    TT_CMapRec_FT cmap;                     // 0x00
+    FT_ULong num_selectors;                 // 0x28
+    FT_UInt32 max_results;                  // 0x2C
+    FT_UInt32* results;                     // 0x30
+    FT_Memory memory;                       // 0x38
+};
+typedef TT_CMap14Rec_FT* TT_CMap14;
 
 // FreeType tt_cmap14_ensure (ttcmap.c)
 FT_Error sub_00000001409EB0C0(TT_CMap14 cmap, FT_UInt32 num_results, FT_Memory memory);   // 0x00000001409EB0C0
