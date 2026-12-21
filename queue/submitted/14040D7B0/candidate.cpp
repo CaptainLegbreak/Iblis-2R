@@ -64,7 +64,7 @@ void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUni
 // iblis: differs full typed source-proven gameplay callback/unit view; legacy declarations discard callback arguments/return, physical ABI preserved.
 int UpdatePlayer(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x000000014040D650
 // iblis: differs full typed source-proven gameplay callback/unit view; legacy declarations discard callback arguments/return, physical ABI preserved.
-void sub_000000014027F320(D2UnitStrc* pUnit, int nMode);   // 0x000000014027F320
+void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x000000014027F320
 // iblis: differs full typed source-proven gameplay callback/unit view; legacy declarations discard callback arguments/return, physical ABI preserved.
 
 // SUNIT_GetServerUnit, inlined: walks the unit's hash bucket for the GUID.
@@ -96,5 +96,5 @@ void sub_000000014040D7B0(D2QuestDataStrc* pQuest, QuestState_14040D7B0* pState)
         return;
     D2UnitStrc* pObject = SUNIT_GetServerUnit(pQuest->pGame, 2, pState->nObjectGUID);
     if (pObject)
-        sub_000000014027F320(pObject, 2);
+        UNITS_ChangeAnimMode(pObject, 2);
 }
