@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_000000014029D1C0: ours is 446 bytes, the original is 433",
   "best": true
+ },
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:15:16Z",
+  "released": "2026-12-21 03:17:28Z",
+  "reason": "LTCG inline ToggleState body: register allocation still off after prior 12-compile search (see NOTES)",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_000000014029D1C0: ours is 435 bytes, the original is 433"
  }
 ]
