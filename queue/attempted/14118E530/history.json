@@ -9,5 +9,15 @@
   "distance": 1038,
   "last_problem": "sub_000000014118E530: ours is 170 bytes, the original is 132",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:27:47Z",
+  "released": "2026-12-21 03:29:21Z",
+  "reason": "agree: the original keeps the message and the running total in r9/r8 across the call to 0x140A6CFB0 (protobuf unknown-fields size, ~0x2A0 bytes with its own callees), so it needs whole-program register knowledge of that call tree; the noinline-in-unit trick needs its full body and callees",
+  "compiles": 1,
+  "distance": 1038,
+  "last_problem": "sub_000000014118E530: ours is 170 bytes, the original is 132"
  }
 ]
