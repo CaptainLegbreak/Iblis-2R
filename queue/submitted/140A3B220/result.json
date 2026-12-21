@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A3B220",
+ "target": "sub_0000000140A3B220",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SafeRelease_140A3B220"
+ ],
+ "functions_verified": [
+  "0x0000000140A3B220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "efa9855bf79b756930f1dddb9f1b8465583bc58859419a1f7ab44156ff12fb79",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:02:21",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": []
+}
