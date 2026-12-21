@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-21 04:56:12Z",
+  "reason": "FreeType ps_table_add (psobjs.c) with ps_table_realloc inlined; the queue entry is 217 bytes but the code jumps to 0x1409F1A19, 0x1409F1A99 and 0x1409F1AE3, past its end, so the recorded bounds look short (real end near 0x1409F1AF0)"
+ }
+]
