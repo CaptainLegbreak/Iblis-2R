@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404006D0",
+ "target": "MISSMODE_SrvDmg07_Warcry_ShockWave",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClassId, SkillId, Level, Owner, SKILLDESC_GetSkillParamByLevel, StunLength"
+ ],
+ "functions_verified": [
+  "0x00000001404006D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9f44cababe3bd31f2841ac4429e023a3f7d22a8f0ba4608948c3558295b2e0f5",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 18:35:46",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
