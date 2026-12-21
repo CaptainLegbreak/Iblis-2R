@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:12:10Z",
+  "released": "2026-12-21 04:16:12Z",
+  "reason": "not attempted beyond a starter compile (lock/unlock through vslots around a status report with codes 0x50000000C / 0x500000009)",
+  "compiles": 1,
+  "distance": 1188,
+  "last_problem": "sub_000000014135FDC0: ours is 3 bytes, the original is 191",
+  "best": true
+ }
+]
