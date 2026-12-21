@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:16:50Z",
+  "released": "2026-12-21 04:17:55Z",
+  "reason": "FreeType cff_index_get_name. Best keeps byte_len in a local copy (LTCG knew the accessor does not keep the pointer): 252 vs 255, only diff is the release-frame free reading *pbytes twice (cmp mem,0 then mov rdx,mem) in the original.",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "sub_00000001409DF3A0: ours is 252 bytes, the original is 255",
+  "best": true
+ }
+]
