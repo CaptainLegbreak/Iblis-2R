@@ -127,6 +127,7 @@
   "0x00000001415DCCA8": "GetMonitorInfoW",
   "0x00000001415DCCB8": "ClientToScreen",
   "0x00000001415DCCC0": "CloseClipboard",
+  "0x00000001415DCD30": "LoadCursorW",
   "0x00000001415DCD38": "ClipCursor",
   "0x00000001415DCD80": "EnumDisplaySettingsW",
   "0x00000001415DCDC0": "GetWindowRect",
