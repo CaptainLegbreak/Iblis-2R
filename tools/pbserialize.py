@@ -16,6 +16,7 @@ from common import *
 import pbdecode as D
 from pbdecode import OBJ, STACK, SPAN, member_page, element_array, element_page
 
+WRITE_RAW = 0x140A6B840
 WRITE_VARINT32, WRITE_VARINT64, WRITE_FIXED64 = 0x140A6BA30, 0x140A6BC10, 0x140A6B8F0
 WHOLE = {0x140A7C490: 'Fixed32', 0x140A7C520: 'Float', 0x140A7C5C0: 'String', 0x140A7C730: 'StringMaybeAliased',
          0x140A7C8A0: 'Bytes', 0x140A7CA10: 'BytesMaybeAliased'}
@@ -114,6 +115,8 @@ def decode(va, size_va):
         target = calls[0][1]
         if target == WRITE_FIXED64:
             return 'Double' if mnemonic.startswith('movs') and mnemonic != 'movsxd' else 'Fixed64'
+        if target == WRITE_RAW and width == 4:       # WriteLittleEndian32, inlined; the stream has no room here
+            return 'Float' if mnemonic.startswith('movs') and mnemonic != 'movsxd' else 'Fixed32'
         if target not in (WRITE_VARINT32, WRITE_VARINT64):
             raise ValueError('a value written by 0x%X' % target)
         if width == 1:
@@ -153,7 +156,7 @@ def decode(va, size_va):
             return dict(f, packed=True, kind=value(reads[0][1], reads[0][2], reads[0][3], calls[2:]))
         if len(calls) != 2 or not reads:
             raise ValueError('%d calls, %d reads' % (len(calls), len(reads)))
-        return dict(f, kind=value(reads[0][1], reads[0][2], reads[0][3], calls[1:]))
+        return dict(f, kind=value(reads[0][1], reads[0][2], reads[0][3], calls[1:]), inlined=calls[1][1] == WRITE_RAW)
 
     known = set(range(0x10, d['cached'] + 4, 4)) | set(counts) | set(cases)
 
@@ -172,6 +175,9 @@ def decode(va, size_va):
             raise ValueError('%s reads nothing' % what)
         f['off'] = offs[0]
         if f['kind'] == 'Message':
+            if what.startswith('case'):
+                f['nodefault'] = True     # behind has_x(), a oneof's member is never read from the default instance
+                return f
             setup()
             m.put(OBJ + f['off'], '<Q', 0)
             g = m.default_of(m.run())
@@ -297,6 +303,7 @@ def body(d):
         nm, kind, num = f['name'], f['kind'], f['number']
         fn = 'MessageMaybeToArray' if kind == 'Message' else kind
         t = 'message' if kind == 'Message' else re.sub('MaybeAliased', '', kind).lower()
+        writer = '::google::protobuf::internal::Inline_Write' + fn if f.get('inlined') else WFL + 'Write' + fn
         if f.get('packed'):
             out += ['  // repeated %s %s = %d [packed = true];' % (t, nm, num), '  if (this->%s_size() > 0) {' % nm,
                     '    %sWriteTag(%d, %sWIRETYPE_LENGTH_DELIMITED, output);' % (WFL, num, WFL),
@@ -305,10 +312,10 @@ def body(d):
                     '    %sWrite%sNoTag(' % (WFL, fn), '      this->%s(i), output);' % nm, '  }', '']
         elif f.get('repeated'):
             out += ['  // repeated %s %s = %d;' % (t, nm, num), '  for (int i = 0; i < this->%s_size(); i++) {' % nm,
-                    '    %sWrite%s(' % (WFL, fn), '      %d, this->%s(i), output);' % (num, nm), '  }', '']
+                    '    %s(' % writer, '      %d, this->%s(i), output);' % (num, nm), '  }', '']
         else:
             out += ['  // optional %s %s = %d;' % (t, nm, num), '  if (has_%s()) {' % nm,
-                    '    %sWrite%s(' % (WFL, fn), '      %d, this->%s(), output);' % (num, nm), '  }', '']
+                    '    %s(' % writer, '      %d, this->%s(), output);' % (num, nm), '  }', '']
     out += ['  if (!unknown_fields().empty()) {',
             '    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(', '        unknown_fields(), output);', '  }']
     return out

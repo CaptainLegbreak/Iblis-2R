@@ -9,6 +9,25 @@
 
 namespace google {
 namespace protobuf {
+namespace io {
+
+// coded_stream.cc's, inlined where a packed fixed32 or float is written.
+__forceinline void CodedOutputStream::WriteLittleEndian32(uint32 value) {
+  uint8 bytes[sizeof(value)];
+
+  bool use_fast = buffer_size_ >= sizeof(value);
+  uint8* ptr = use_fast ? buffer_ : bytes;
+
+  WriteLittleEndian32ToArray(value, ptr);
+
+  if (use_fast) {
+    Advance(sizeof(value));
+  } else {
+    WriteRaw(bytes, sizeof(value));
+  }
+}
+
+}  // namespace io
 namespace internal {
 
 #define IBLIS_WRITE(NAME, TYPE, WIRETYPE)                                                             \
@@ -30,6 +49,17 @@ IBLIS_WRITE(Bool, bool, WIRETYPE_VARINT)
 IBLIS_WRITE(Enum, int, WIRETYPE_VARINT)
 
 #undef IBLIS_WRITE
+
+// WriteFixed32 and WriteFloat where they were inlined whole (most callers call them: wire_format_lite.h).
+__forceinline void Inline_WriteFixed32(int field_number, uint32 value, io::CodedOutputStream* output) {
+  WireFormatLite::WriteTag(field_number, WireFormatLite::WIRETYPE_FIXED32, output);
+  WireFormatLite::WriteFixed32NoTag(value, output);
+}
+
+__forceinline void Inline_WriteFloat(int field_number, float value, io::CodedOutputStream* output) {
+  WireFormatLite::WriteTag(field_number, WireFormatLite::WIRETYPE_FIXED32, output);
+  WireFormatLite::WriteFloatNoTag(value, output);
+}
 
 __forceinline void WireFormatLite::WriteMessageMaybeToArray(int field_number,
                                                      const MessageLite& value,
