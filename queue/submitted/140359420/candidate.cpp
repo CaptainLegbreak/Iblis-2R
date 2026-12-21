@@ -2,13 +2,44 @@
 struct D2UnitStrc
 {
     char _unk0x00[0x08];
-    unsigned int dwUnitId;              // 0x08
+    unsigned int id;              // 0x08
     char _unk0x0C[0x14C];
     D2UnitStrc* pListNext;              // 0x158
 };
-struct D2GameStrc;
+struct D2GameStrc
+{
+    char _unk0x00[0x2230];
+    D2UnitStrc* pPlayerList[128];       // 0x2230
+    D2UnitStrc* pMonsterList[128];      // 0x2630
+    D2UnitStrc* pObjectList[128];       // 0x2A30
+    D2UnitStrc* pItemList[128];         // 0x2E30
+    D2UnitStrc* pMissileList[128];      // 0x3230
+};
 
-D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);   // 0x0000000140377260
+
+namespace
+{
+// The verified unit-list lookup, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
+// did.
+// 0x0000000140377260
+__declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+{
+    switch (nUnitType)
+    {
+    case 0:
+        return &pGame->pPlayerList[nUnitGUID & 0x7F];
+    case 1:
+        return &pGame->pMonsterList[nUnitGUID & 0x7F];
+    case 2:
+        return &pGame->pObjectList[nUnitGUID & 0x7F];
+    case 3:
+        return &pGame->pMissileList[nUnitGUID & 0x7F];
+    case 4:
+        return &pGame->pItemList[nUnitGUID & 0x7F];
+    }
+    return nullptr;
+}
+}
 
 struct Context_140359420
 {
@@ -35,7 +66,7 @@ void sub_0000000140359420(Context_140359420* pContext, const bool* pbEnabled)
 
     for (D2UnitStrc* pUnit = *ppBucket; pUnit; pUnit = pUnit->pListNext)
     {
-        if (pUnit->dwUnitId == nGUID)
+        if (pUnit->id == nGUID)
         {
             if (bEnabled)
                 sub_000000014034B310(pGame, pUnit, pContext->aData, true);
