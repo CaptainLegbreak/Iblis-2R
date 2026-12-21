@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:01:04Z",
+  "released": "2026-12-21 04:04:29Z",
+  "reason": "sibling of 0x1411235D0 (two channel notices, keys 0xB5DD8A75C000000x, pending list at +0x1A8): same load-order stop",
+  "compiles": 1,
+  "distance": 1183,
+  "last_problem": "sub_00000001410F83A0: ours is 3 bytes, the original is 186",
+  "best": true
+ }
+]
