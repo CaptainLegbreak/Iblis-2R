@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405A0680",
+ "target": "Table_1405A0680::SwapEntries",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Swap_1405A0680"
+ ],
+ "functions_verified": [
+  "0x00000001405A0680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e82edf5725d85851650ce458808d3c4869915ee5d04f66e4136bdb850f972342",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:58:42",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": []
+}
