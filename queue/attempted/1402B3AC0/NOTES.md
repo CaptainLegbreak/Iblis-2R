@@ -37,3 +37,15 @@ Guarded brief wrote a starter despite available queue attempted best, so copied 
 
 ## 2026-12-19 fresh typed-container retry
 Three launches: queue baseline, actual 24-byte vector prefix/member Resize and indexing with 24-byte three-pointer Row, then supported C++17 evaluation order. All three remain 579 raw / 565 normalized versus 568 native, same distance1011. The per-difficulty container extent is144, but its trailing120 bytes remain opaque; no SBO capacity was inferred. Actual TC runtime fields replace the old opaque80-byte record. Member/lifetime interface hypothesis was inert. Saved resume-queue-baseline.cpp and member-view565.cpp; current candidate includes C++17. No EQUAL, no repeated loop/countdown grammar. A further retry needs independently new source evidence rather than these member interfaces.
+
+## 2r-hard01 (claude), 2026-12-21 07:45:34Z
+
+DATATBLS_InitChestTreasureClasses (D2R: per data-table version): create the TreasureClassEx linker (sub_1407D2ED0, no
+argument), sub_1402B2670(nVersion), DATATBLS_CompileTreasureClassExTxt(nVersion), then for 3 difficulties resize the
+per-difficulty vector (pDataTables+0xDE0, stride 0x90, elements are 3 pointers) to nActs (+0x108) and fill it with
+"Act %d%s Chest %s" lookups (sub_140BD20D0 = SStrPrintf, sub_1407D3200 = link index, 2 args), then index "tccode"
+(sub_1402413D0(nVersion, "tccode", +0xDC8)) and assert nTreasureClassEx (+0xDB8, qword) < 0xFFFF. Same instructions as
+ours, but: the original pushes rsi (nVersion lives in rsi, then rsi is the reloaded pDataTables inside the loop),
+ours pushes rbx; the original's act loop is not rotated (test at the top, `jmp` back) and the difficulty loop counts
+down from 3 in a stack slot, ours rotates both and walks the suffix pointer. Tried: break-form act loop, an inline
+act-count getter, indexing the vector per difficulty, both combined.
