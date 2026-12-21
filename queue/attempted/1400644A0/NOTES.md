@@ -20,3 +20,9 @@ in rbx and the buffer in rdi, ours the reverse (first at +0x18).
 Tried without effect: one and two inline wrapper levels, const and plain parameters, array reference / template<N> /
 struct member buffer, locals for the buffer, format and options, va_end, reordered helper parameters, C++17, and
 direct (macro-style) buffer/size/format parameter order in the inline wrapper (still rdi=format, rbx=buffer).
+
+## 2r-cm01 (claude), 2026-12-21 13:09:23Z
+
+## 2r-cm01 (claude), 2026-12-21
+
+Close-miss sweep (see work/scan/close_miss_forms.md). Tried 12 forms (buffer/format locals, helper param orders, array-ref buffer helper, options local, if-result helper, extra va_list, late va_start, one-level helper, cast constants). All keep the same 4-byte rbx/rdi swap for format/buffer.
