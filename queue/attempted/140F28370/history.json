@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-21 23:05:06Z",
+  "released": "2026-12-21 23:07:39Z",
+  "reason": "SSE constant-operand allocation differs; logic and loops match",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "data __xmm@00000002000000020000000100000000 would sit at 0x12717f296, outside the image: the original's instruction there is not ours"
+ }
+]
