@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-21 21:37:40Z",
+  "released": "2026-12-21 22:09:00Z",
+  "reason": "16 bytes differ at +0x145..+0x155 after the PGO layout, same size: only the order of the pfnVtable store against the pInstance store and the gs:[0x58] read. The unit's _tls_index load needs ecx, so rcx is stored first; the retail build folded the index and scheduled the store later. 17 constructor shapes tried, see NOTES.md; needs a scheduling tolerance in tools/pgo.py (owner's decision) or a source that keeps the index out of ecx",
+  "compiles": 89,
+  "distance": 16,
+  "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x16e (61 bytes)): Registry_1401B1320::Assure: ours is 525 bytes, the original is 518",
+  "best": true
+ }
+]
