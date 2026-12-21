@@ -4,7 +4,7 @@ typedef unsigned int FT_UInt;
 typedef long FT_Long;
 typedef unsigned long FT_ULong;
 typedef int FT_Error;
-#include "/home/claude/scripts/ft/ttstream.h"
+#include "FreeType/ttstream.h"
 
 // FreeType TT_GaspRangeRec / TT_GaspRec (tttypes.h)
 struct TT_GaspRangeRec_FT

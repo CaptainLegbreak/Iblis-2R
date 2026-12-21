@@ -7,15 +7,13 @@ typedef unsigned int FT_UInt32;
 typedef long FT_Long;
 typedef unsigned long FT_ULong;
 typedef int FT_Error;
-#include "/home/claude/scripts/ft/ftmem.h"
-#include "/home/claude/scripts/ft/ftalloc.h"
-#include "/home/claude/scripts/ft/cffindex.h"
+#include "FreeType/ftstream.h"
 
 FT_Error sub_00000001409D9670(FT_Stream stream, FT_ULong pos, FT_Byte* buffer, FT_ULong count);   // 0x00000001409D9670
 // iblis: differs FreeType FT_Stream_ReadAt; this unit names the stream record FT_StreamRec_FT
 FT_Error sub_00000001409D96F0(FT_Stream stream, FT_ULong count);   // 0x00000001409D96F0
 // iblis: differs FreeType FT_Stream_EnterFrame; this unit names the stream record FT_StreamRec_FT
-#include "/home/claude/scripts/ft/ftstream_inl.h"
+#include "FreeType/ftstream_inl.h"
 
 #define FT_BYTE_U16(p, i, s) ((unsigned short)(((const FT_Byte*)(p))[(i)]) << (s))
 #define FT_BYTE_U32(p, i, s) ((FT_UInt32)(((const FT_Byte*)(p))[(i)]) << (s))
