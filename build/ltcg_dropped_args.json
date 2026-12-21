@@ -829,6 +829,79 @@
    "sites": 5,
    "manual": true,
    "evidence": "hard-codes the field-1 tag; none of its 5 call sites sets rcx (in 0x141291B10, 0x141292CF0, 0x141293BC0, 0x1412954F0, 0x141295680); callee overwrites rcx before reading it (per queue/attempted/141292CF0 and 141293BC0 NOTES)"
+  },
+  "0x00000001407C1620": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 15,
+   "manual": true,
+   "evidence": "none of its 15 call sites sets the first argument (rcx); lane 4 found it, the verifier checked every call site, user approved 2026-12-21"
+  },
+  "0x0000000140851BE0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "none of its 1 call sites sets the first argument (rcx); lane 4 found it, the verifier checked every call site, user approved 2026-12-21"
+  },
+  "0x00000001407EEF60": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 64,
+   "manual": true,
+   "evidence": "none of its 64 call sites sets the first argument (rcx); lane 4 found it, the verifier checked every call site, user approved 2026-12-21"
+  },
+  "0x00000001407E38B0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "none of its 2 call sites sets the second argument (rdx); lane 1 found it, the verifier checked every call site, user approved 2026-12-21"
+  },
+  "0x00000001407EA830": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "none of its 3 call sites sets the second argument (rdx); lane 1 found it, the verifier checked every call site, user approved 2026-12-21"
+  },
+  "0x0000000140069FB0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 193,
+   "manual": true,
+   "evidence": "none of its 193 call sites sets the first argument (rcx); lane 4 found it, the verifier checked every call site, user approved 2026-12-21"
+  },
+  "0x00000001408DACB0": {
+   "name": "",
+   "dropped": [
+    0,
+    7
+   ],
+   "sites": 12,
+   "manual": true,
+   "evidence": "none of its 12 call sites sets the first argument (rcx) or the eighth (stack rsp+0x38); lane 4 found it, the verifier checked every call site, user approved 2026-12-21"
+  },
+  "0x00000001404B8A40": {
+   "name": "",
+   "dropped": [
+    4
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "none of its 4 call sites sets the fifth argument (stack rsp+0x20); lane 2 found it, the verifier checked every call site, user approved 2026-12-21"
   }
  }
 }
