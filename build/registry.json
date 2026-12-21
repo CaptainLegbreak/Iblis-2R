@@ -86213,7 +86213,7 @@
 "0x000000014006B040": {
 "name": "sub_000000014006B040",
 "proto": "void(SlotArray_140069A60*,unsigned long long)",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "void sub_000000014006B040(SlotArray_140069A60* pSlots, unsigned long long nCount);"
 },
 "0x000000014006B3A0": {
@@ -171271,6 +171271,12 @@
 "proto": "void(Ring_140C8CD70*)",
 "source": "definition in 0x0000000140C8CD70",
 "text": "void sub_0000000140C8CD70(Ring_140C8CD70* pRing);"
+},
+"0x0000000140C8CE30": {
+"name": "sub_0000000140C8CE30",
+"proto": "bool(Pool_0000000140C8CE30*)",
+"source": "definition in 0x0000000140C8CE30",
+"text": "bool sub_0000000140C8CE30(Pool_0000000140C8CE30* pPool);"
 },
 "0x0000000140C8CEA0": {
 "name": "Owner_140C8CEA0::Flush",
