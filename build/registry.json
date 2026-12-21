@@ -8358,6 +8358,12 @@
 "source": "declarations in 2 unit(s)",
 "text": "extern const char g_0000000141797390[];"
 },
+"0x00000001417973C8": {
+"name": "g_00000001417973C8",
+"proto": "char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const char g_00000001417973C8[];"
+},
 "0x00000001417975C0": {
 "name": "g_00000001417975C0",
 "proto": "char[]",
@@ -22113,7 +22119,7 @@
 "0x0000000141A87F18": {
 "name": "g_0000000141A87F18",
 "proto": "char[]",
-"source": "declarations in 322 unit(s)",
+"source": "declarations in 323 unit(s)",
 "text": "extern char g_0000000141A87F18[];"
 },
 "0x0000000141A87F40": {
@@ -126737,7 +126743,7 @@
 "0x000000014066CA40": {
 "name": "sub_000000014066CA40",
 "proto": "void*(void*,void*,void*)",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "void* sub_000000014066CA40(void* pMemory, void* pArg1, void* pArg2);"
 },
 "0x000000014066CD70": {
@@ -173815,6 +173821,12 @@
 "proto": "EnumType_000000014014D5A0*()",
 "source": "definition in 0x0000000140CD1670",
 "text": "EnumType_000000014014D5A0* sub_0000000140CD1670();"
+},
+"0x0000000140CD1710": {
+"name": "sub_0000000140CD1710",
+"proto": "Object_140CD1710*(void*,void*,void*)",
+"source": "definition in 0x0000000140CD1710",
+"text": "Object_140CD1710* sub_0000000140CD1710(void* pUnused, void* pArg1, void* pArg2);"
 },
 "0x0000000140CD1830": {
 "name": "sub_0000000140CD1830",
