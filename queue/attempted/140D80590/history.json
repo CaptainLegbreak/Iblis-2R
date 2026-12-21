@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:07:51Z",
+  "released": "2026-12-21 04:12:45Z",
+  "reason": "logic done from sibling 140D81810 (handle lookup, pChannel 0x90, pfnSyncCallback 0x298 = sub_140D58440); original keeps serial in rbx and zero/result in rcx, shares the 0x24 return block; ours puts zero in rbx and adds a separate return (248 vs 237)",
+  "compiles": 7,
+  "distance": 1004,
+  "last_problem": "sub_0000000140D80590: ours is 248 bytes, the original is 237",
+  "best": true
+ }
+]
