@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014076FC70",
+ "target": "sub_000000014076FC70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_14076FC70, AllocMemory_14076FC70, SmallIntArray_14076FC70::PushBack"
+ ],
+ "functions_verified": [
+  "0x000000014076FC70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4cc5976045b681a1dcee02bf93f4db01c405adedbec5f48a4e82dcd5b129a487",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:08:31",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:01"
+}
