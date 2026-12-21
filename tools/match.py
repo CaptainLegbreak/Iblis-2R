@@ -13,7 +13,7 @@ What has to agree for EQUAL:
     file is compared at the address the original uses, recursively (bytes, length, its own relocations);
   * the unwind info (.xdata) the compiler made for the function, compared byte for byte with the original's.
 """
-import argparse, collections, json, os, shutil, struct, sys, time
+import argparse, collections, json, os, re, shutil, struct, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 
@@ -415,6 +415,12 @@ def run(va, src, img, log=True):
         # an exact name first: two classes' operator= (or two Get methods) share a tail
         tsym = [s for s in funcs if undecorate_base(s['name']) == target] or \
             [s for s in funcs if undecorate_base(s['name']).split('::')[-1] == target.split('::')[-1]]
+        if len(tsym) > 1:
+            # several explicit specializations of one template: the one the marked definition names
+            m = re.search(r'^\s*//\s*0x0*%X\s*$\n([^{;]*)' % int(va, 16), open(src, encoding='utf-8').read(), re.M | re.I)
+            spec = SPECIALIZATION.search(m.group(1)) if m else None
+            named = [t for t in tsym if spec and re.match(r'\?\?\$%s@[VU]%s@@@' % spec.groups(), t['name'])]
+            tsym = named if len(named) == 1 else tsym
     if not tsym:
         return dict(status='REJECTED', problems=['%s is not defined in the object (inlined away? make it non-static)' % target])
     status, problems = 'EQUAL', []

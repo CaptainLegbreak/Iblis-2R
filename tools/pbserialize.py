@@ -259,7 +259,7 @@ def class_and_accessors(d, cls, method):
             mem.append((f['off'], 8, '::google::protobuf::string* %s_;' % nm, f.get('case')))
         elif kind == 'Message':
             acc.append('    inline const %s& %s() const { return %s; }' % (
-                msg, nm, '%s != NULL ? *%s : *default_instance_->%s' % (store, store, store)))
+                msg, nm, '*' + store if f.get('nodefault') else '%s != NULL ? *%s : *default_instance_->%s' % (store, store, store)))
             mem.append((f['off'], 8, '%s* %s_;' % (msg, nm), f.get('case')))
         else:
             acc.append('    inline %s %s() const { return %s; }' % (CTYPE[kind], nm, store))

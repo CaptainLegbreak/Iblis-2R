@@ -19,7 +19,8 @@ import pbdecode as D, pbserialize as S
 from pbdecode import OBJ, STACK, SPAN, member_page, element_array, element_page
 
 FALLBACK, VARINT64, MEMCPY = 0x140A6B9B0, 0x140A6BAE0, 0x1415714E0
-WRITERS = {0x140711FE0: 'UInt64', 0x140719C70: 'UInt32', 0x14071CC80: 'Bool', 0x140713C40: 'String', 0x140A6C720: 'Fixed32'}
+WRITERS = {0x140711FE0: 'UInt64', 0x140719C70: 'UInt32', 0x14071CC80: 'Bool', 0x140713C40: 'String', 0x140A6C720: 'Fixed32',
+           0x140A93C50: 'Double'}
 OUT = 0x40000000
 GAP = 0x40                 # how far a call answered here moves the target
 
@@ -100,7 +101,8 @@ class Machine(D.Machine):
             raise ValueError('an indirect call at 0x%X' % i.address)
         target = int(i.op_str, 16)
         rcx, rdx, r8 = (uc.reg_read(r) for r in (X.UC_X86_REG_RCX, X.UC_X86_REG_RDX, X.UC_X86_REG_R8))
-        at = rcx if target == MEMCPY else r8 if OUT <= r8 < OUT + 0x1000 else rdx
+        # a serializer takes the target second and may leave an older one in r8
+        at = rcx if target == MEMCPY else max([r for r in (rdx, r8) if OUT <= r < OUT + 0x1000] or [0])
         if not OUT <= at < OUT + 0x1000:
             raise ValueError('0x%X is called without the target' % target)
         self.trace.append(('c', target, rcx, rdx, r8, at - OUT))
@@ -196,7 +198,7 @@ def decode_message(m, d, obj, depth):
             if c[1] in WRITERS:
                 return dict(number=number, kind=WRITERS[c[1]], called=True)
             if c[3] != ptr:
-                raise ValueError('a writer at 0x%X' % c[1])
+                raise ValueError('a writer at 0x%X (%X %X %X, member %X)' % (c[1], c[2], c[3], c[4], ptr))
             return dict(number=constant_number(c[1]) or number, kind='Message', helper=c[1])
         tag, i = varint(b, i)
         f = dict(number=tag >> 3)
@@ -238,8 +240,10 @@ def decode_message(m, d, obj, depth):
             setup()
             m.put(obj + off, '<Q', 0)
             f['default'] = m.default_of(look()[0])
-            if f['default'] is None:
-                raise ValueError('no default instance')
+            if f['default'] is None and what.startswith('case'):
+                f['nodefault'] = True     # behind has_x(), a oneof's member is never read from the default instance
+            elif f['default'] is None:
+                raise ValueError('no default instance for the member at 0x%X' % off)
         return f
 
     out = []
@@ -428,7 +432,10 @@ def draft(va, ipra=False, own=False):
                 out.append(D.NS[0] + 'template <>\n' + spec + ';   // 0x%016X\n' % called + D.NS[1])
             else:
                 size = f['sized'].get('inline') or D.decode(f['sized']['callee'])
-                emit_class([], size, t, '    %s   // 0x%016X' % (METHOD, called))
+                n = D.registry_name(called)
+                emit_class([], size, t, '    %s   // 0x%016X%s' % (
+                    METHOD, called, '' if not n or n.endswith('::SerializeWithCachedSizesToArray') else
+                    '\n    // iblis: differs this is the message\'s SerializeWithCachedSizesToArray (slot 10 of its vtable), called directly'))
                 out.append(D.NS[0] + 'template <>\n__forceinline ' + spec + ' {\n' + '\n'.join(
                     three + ['  return value.%s::SerializeWithCachedSizesToArray(target);' % t]) + '\n}\n' + D.NS[1])
             done[t] = (key, f['writer'])

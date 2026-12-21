@@ -200,6 +200,12 @@ __declspec(noinline) uint8* WireFormatLite_WriteFixed32ToArray(int field_number,
   return Inline_WriteFixed32ToArray(field_number, value, target);
 }
 
+// WireFormatLite::WriteDoubleToArray.
+// 0x0000000140A93C50
+__declspec(noinline) uint8* WireFormatLite_WriteDoubleToArray(int field_number, double value, uint8* target) {
+  return Inline_WriteDoubleToArray(field_number, value, target);
+}
+
 }  // namespace
 }  // namespace internal
 }  // namespace protobuf

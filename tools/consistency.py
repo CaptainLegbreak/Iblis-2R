@@ -47,11 +47,13 @@ TYPE_WORDS = {'unsigned', 'signed', 'int', 'char', 'short', 'long', 'float', 'do
 STRIP = re.compile(r'extern\s+"C\+*"|__declspec\s*\([^)]*\)|\b(extern|static|inline|__forceinline|virtual|noexcept|'
                    r'__cdecl|__stdcall|__fastcall|__thiscall|__vectorcall|constexpr|friend|explicit)\b')
 PLACEHOLDER = re.compile(r'^(sub|g|gp|gn|gs|gsz|gb|ga|gt|gw|gpf|gf|unk)_?(0x)?[0-9A-Fa-f]{8,16}(_\w+)?$')
+SLOT = re.compile(r'^(Slot|VFunc|Virtual)_?\d+$')     # what a vtable's unit calls a slot nobody has identified
 IDENT_NAME = re.compile(r'^[A-Za-z_~][A-Za-z0-9_:~]*$')       # a name C++ can declare (not MSVC mangled '?..@@..')
 
 
 def placeholder(name):
-    return not name or name.startswith('sub_') or bool(PLACEHOLDER.match(name.split('::')[-1]))
+    tail = (name or '').split('::')[-1]
+    return not name or name.startswith('sub_') or bool(PLACEHOLDER.match(tail) or SLOT.match(tail))
 
 
 # ---------------------------------------------------------------- prototypes
@@ -401,7 +403,9 @@ def check(src_path, target_va=None, reg=None, probed=None):
             continue
         want = e['name'] if e else (csv_name if csv_name and not placeholder(csv_name) and IDENT_NAME.match(csv_name) else None)
         local_ctor = x['member'] and x['proto'].startswith('(')      # a constructor is named by its own class
-        if want and not placeholder(want) and not local_ctor and name.split('::')[-1] != want.split('::')[-1] \
+        # a name that only other declarations gave (no verified definition) can be disputed like a prototype
+        disputed = bool(x['differs']) and bool(e) and str(e.get('source', '')).startswith('declarations')
+        if want and not placeholder(want) and not local_ctor and not disputed and name.split('::')[-1] != want.split('::')[-1] \
                 and '~' not in (x.get('text') or '').split('(')[0] and not want.split('::')[-1].startswith('~'):
             # a destructor is named by its class, whatever another unit called its address
             problems.append('%s: %s is %s in the verified tree; declare it under that name' % (where, va, want))
