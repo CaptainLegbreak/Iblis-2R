@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:29:50Z",
+  "released": "2026-12-21 05:33:07Z",
+  "reason": "record move-assign with a 63-bit-capacity pair array (steal when owned, else assign by pointer range); every block matches but registers differ (original: this in r14, arrays in rsi/rdi, count reuses rbp) and ours duplicates the epilogue, 434 vs 404",
+  "compiles": 6,
+  "distance": 1030,
+  "last_problem": "Record_140649E90::sub_0000000140649E90: ours is 434 bytes, the original is 404",
+  "best": true
+ }
+]
