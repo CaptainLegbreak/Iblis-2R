@@ -9,5 +9,15 @@
   "distance": 17,
   "last_problem": "sub_0000000140520050: 17 byte(s) differ, first at +0x26: ours 74 0e 83 ff 01 75 10 48 / original 75 09 48 8d 99 20 35 00",
   "best": true
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:39:32Z",
+  "released": "2026-12-21 03:43:34Z",
+  "reason": "owner/node offsets folded; see NOTES",
+  "compiles": 4,
+  "distance": 1014,
+  "last_problem": "sub_0000000140520050: ours is 123 bytes, the original is 109"
  }
 ]

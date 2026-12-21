@@ -10,3 +10,10 @@ Best: same size, 17 bytes differ (candidate.cpp, a switch). The switch is what k
 branches (an if/else-if chain folds the offsets into rax and duplicates the epilogue, 123 bytes). Only the case blocks
 are laid out in the other order: original tests != 0 first and falls into slot 0; ours jumps to slot 0. Tried: swapped
 case order, default case, nested if, inline GetSlot helper. Likely a PGO block-order choice.
+
+## 2r-whbo (claude), 2026-12-21 03:43:34Z
+
+2r-whbo: returns node->a for the node picked by g_141EDE583 (owner = instance+0x2DD8, node at owner+0x3520 or +0x36A8),
+setting flags 9 and calling 0x1408FBE50 first if empty. The original keeps the owner pointer in rcx (`lea rcx,[rax+0x2DD8]`
+then node offsets from it); our compiler folds the offsets into one lea and recomputes the owner before the call
+(123 vs 109). Member-function accessors did not stop the folding; probably LTCG late inlining.
