@@ -7,17 +7,17 @@ struct HeldObject
     virtual ~HeldObject();
 };
 
-union SmallObjectHolder
+union Tagged14005F1C0
 {
-    unsigned long long nStorage;    // 0x00: the object's vtable when inline, else its address | 1
-    unsigned char nFlags;           // 0x00: bit 0 set when the object is on the heap
+    unsigned char bHeap : 1;        // 0x00: bit 0 set when the object is on the heap
+    unsigned long long nValue;      // 0x00: the object's vtable when inline, else its address | 1
 };
 
-void sub_000000014005F1C0(SmallObjectHolder* pHolder);   // 0x000000014005F1C0
+void sub_000000014005F1C0(Tagged14005F1C0* pHolder);   // 0x000000014005F1C0
 
 struct Slot_141115960
 {
-    SmallObjectHolder tHolder;          // 0x00
+    Tagged14005F1C0 tHolder;          // 0x00
     unsigned char aUnknown08[0x20];
     const void* volatile pMemberVtbl;   // 0x28, volatile keeps both vtable stores in place
     unsigned char aMember[0x10];        // 0x30
@@ -37,8 +37,8 @@ void sub_0000000141115960(Object_141115960* pObject)
     pSlot->pMemberVtbl = g_00000001417CBD98;
     sub_0000000140A7CCF0(pSlot->aMember);
     pSlot->pMemberVtbl = g_000000014176C5F0;
-    SmallObjectHolder* pHolder = &pSlot->tHolder;
-    HeldObject* pHeld = (pHolder->nFlags & 1) ? (HeldObject*)(pHolder->nStorage & ~1ull) : (HeldObject*)pHolder;
+    Tagged14005F1C0* pHolder = &pSlot->tHolder;
+    HeldObject* pHeld = pHolder->bHeap ? (HeldObject*)(pHolder->nValue & ~1ull) : (HeldObject*)pHolder;
     if (pHeld)
     {
         pHeld->~HeldObject();
