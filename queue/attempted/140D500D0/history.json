@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "?A0x75905bf5::D2UIScaledWidgetStrc::FitToParent: ours is 238 bytes, the original is 239",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:10:21Z",
+  "released": "2026-12-21 04:18:24Z",
+  "reason": "agree, still 238/239: also tried GetRect marked noinline with separate one-level inline copies at the three call sites (the pattern that matched 0x140D501C0/0x1406AFFA0); the pParent reload after the parent's GetRect remains, since our compiler assumes the call may write memory through the result pointer",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "?A0x75905bf5::D2UIScaledWidgetStrc::FitToParent: ours is 238 bytes, the original is 239"
  }
 ]
