@@ -1,0 +1,126 @@
+typedef unsigned char FT_Bool;
+typedef int FT_Int;
+typedef long FT_Long;
+typedef int FT_Error;
+#include "/home/claude/scripts/ft/ftmem.h"
+#include "/home/claude/scripts/ft/ftalloc.h"
+#define FT_NEW(ptr) FT_ALLOC(ptr, sizeof(*(ptr)))
+
+struct FT_StreamRec_OF;
+typedef FT_StreamRec_OF* FT_Stream;
+struct FT_Parameter_FT
+{
+    unsigned long tag;
+    void* data;
+};
+typedef FT_Parameter_FT FT_Parameter;
+// FreeType FT_Face_InternalRec
+struct FT_Face_InternalRec_FT
+{
+    char unk0x00[0x54];
+    FT_Int random_seed;                     // 0x54
+    char unk0x58[0x8];
+};
+struct FT_DriverRec_OF_FT;
+// FreeType FT_FaceRec, only what this function uses
+struct FT_FaceRec_OF_FT
+{
+    long num_faces;                         // 0x00
+    long face_index;                        // 0x04
+    long face_flags;                        // 0x08
+    char unk0x0C[0x90 - 0xC];
+    FT_DriverRec_OF_FT* driver;             // 0x90
+    FT_Memory memory;                       // 0x98
+    FT_Stream stream;                       // 0xA0
+    char unk0xA8[0xD0 - 0xA8];
+    FT_Face_InternalRec_FT* internal;       // 0xD0
+};
+typedef FT_FaceRec_OF_FT* FT_Face;
+// FreeType FT_Driver_ClassRec, up to done_face
+struct FT_Driver_ClassRec_OF_FT
+{
+    char root[0x38];                        // 0x00 (FT_Module_Class)
+    FT_Long face_object_size;               // 0x38
+    FT_Long size_object_size;               // 0x3C
+    FT_Long slot_object_size;               // 0x40
+    FT_Error (*init_face)(FT_Stream stream, FT_Face face, FT_Int typeface_index, FT_Int num_params, FT_Parameter* parameters);   // 0x48
+    void (*done_face)(FT_Face face);        // 0x50
+};
+// FreeType FT_DriverRec, up to clazz
+struct FT_DriverRec_OF_FT
+{
+    void* module_clazz;                     // 0x00 (root.clazz)
+    void* library;                          // 0x08 (root.library)
+    FT_Memory memory;                       // 0x10 (root.memory)
+    FT_Driver_ClassRec_OF_FT* clazz;        // 0x18
+};
+typedef FT_DriverRec_OF_FT* FT_Driver;
+
+void sub_00000001409D7150(FT_Face face, FT_Memory memory);   // 0x00000001409D7150
+// iblis: differs FreeType destroy_charmaps, called with the face and its memory
+int sub_00000001409D73D0(FT_Face face);   // 0x00000001409D73D0
+// iblis: differs FreeType find_unicode_charmap; this unit names the face record FT_FaceRec_OF_FT
+
+// FreeType open_face (ftobjs.c). Every caller opens face index 0, which the whole-program optimizer
+// folded into the init_face call, so face_index is never read.
+// 0x00000001409D7450
+FT_Error sub_00000001409D7450(FT_Driver driver, FT_Stream* astream, FT_Bool external_stream, FT_Long face_index, FT_Int num_params, FT_Parameter* params, FT_Face* aface)
+{
+    FT_Memory memory;
+    FT_Driver_ClassRec_OF_FT* clazz;
+    FT_Face face = 0;
+    FT_Face_InternalRec_FT* internal = 0;
+
+    FT_Error error, error2;
+
+    (void)face_index;
+
+    clazz = driver->clazz;
+    memory = driver->memory;
+
+    if (FT_ALLOC(face, clazz->face_object_size))
+        goto Fail;
+
+    face->stream = *astream;
+    face->driver = driver;
+    face->memory = memory;
+
+    if (external_stream)
+        face->face_flags |= 0x400;
+
+    if (FT_NEW(internal))
+        goto Fail;
+
+    face->internal = internal;
+
+    face->internal->random_seed = -1;
+
+    if (clazz->init_face)
+        error = clazz->init_face(*astream, face, 0, num_params, params);
+    *astream = face->stream;
+    if (error)
+        goto Fail;
+
+    error2 = sub_00000001409D73D0(face);
+
+    if (error2 && (error2 & 0xFF) != 0x26)
+    {
+        error = error2;
+        goto Fail;
+    }
+
+    *aface = face;
+
+Fail:
+    if (error)
+    {
+        sub_00000001409D7150(face, memory);
+        if (clazz->done_face)
+            clazz->done_face(face);
+        FT_FREE(internal);
+        FT_FREE(face);
+        *aface = 0;
+    }
+
+    return error;
+}
