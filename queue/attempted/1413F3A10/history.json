@@ -9,5 +9,16 @@
   "distance": 1005,
   "last_problem": "sub_00000001413F3A10: ours is 173 bytes, the original is 178",
   "best": true
+ },
+ {
+  "chat": "2r-twin4",
+  "contributor": "claude",
+  "claimed": "2026-12-21 16:20:31Z",
+  "released": "2026-12-21 16:42:25Z",
+  "reason": "closest source 177 vs 178 bytes: object vtable store [rcx+0x10] scheduled early before inline-string stores; original stores it late between object+0x30 and object+0x38 clears. Tried Message/SharedCtor, flat Object, Inline16 member, explicit qword clears, volatile byte and barrier; see work/1413F3A10/NOTES.md",
+  "compiles": 38,
+  "distance": 1001,
+  "last_problem": "sub_00000001413F3A10: ours is 177 bytes, the original is 178",
+  "best": true
  }
 ]
