@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405523F0",
+ "target": "sub_00000001405523F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DataNode_1405523F0::DataNode_1405523F0"
+ ],
+ "functions_verified": [
+  "0x00000001405523F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x26",
+  "moved the static guard's initialiser inline at +0x40 (110 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "65bb88fa76241af552c7dea562ce27a2a527c04a7a37d6fa5c80661882ef5059",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-21 03:43:51",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l5k9",
+   "contributor": "claude-cloud5",
+   "claimed": "2026-12-13 12:59:55",
+   "released": "2026-12-13 13:01:18",
+   "reason": "our compile folds the static node's constant fields into data; the original stores all of them at runtime inside the guard (likely /GL inlining). Tried aggregate init, inline ctor with init list and with body assignments; see NOTES.md",
+   "compiles": 3,
+   "distance": 1070,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x26; moved the static guard's initialiser inline at +0x40 (40 bytes)): sub_00000001405523F0: ours is 161 bytes, the original is 231",
+   "best": true
+  }
+ ]
+}
