@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403F8DA0",
+ "target": "MISSMODE_SrvHit09_ImmolationArrow",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClassId, SkillId, Level, Owner, X, Y, DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, OptionalArea::OptionalArea, CastId, SetCastId"
+ ],
+ "functions_verified": [
+  "0x00000001403F8DA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "94f79516c34f7593fdd9552f17965114e687aab0bf4dca7385fbeb71404f1f52",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 20:16:39",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

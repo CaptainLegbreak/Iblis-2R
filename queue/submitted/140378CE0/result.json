@@ -1,0 +1,79 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140378CE0",
+ "target": "sub_0000000140378CE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnitHasFlag_140378CE0"
+ ],
+ "functions_verified": [
+  "0x0000000140378CE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x190",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1b6",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1dc",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x202",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "526a34d9b6494fd21d9e777916f8ddd10d099cdf7187d521d185be29709b376c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 20:16:42",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 21:57:11",
+   "compiles": 8,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-19 21:13:14",
+   "released": "2026-12-19 21:13:53",
+   "reason": "image is all zeros at this address (code missing from the dump, likely an encrypted or stripped region): nothing to match against",
+   "compiles": 1,
+   "distance": 1028,
+   "last_problem": "sub_0000000140378CE0: ours is 544 bytes, the original is 516",
+   "best": true
+  }
+ ]
+}
