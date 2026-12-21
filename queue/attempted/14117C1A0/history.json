@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 01:13:38",
+  "released": "2026-12-21 01:16:31",
+  "reason": "register permutation only (rsi/rbx/rdi), frame 0x30",
+  "compiles": 7,
+  "distance": 29,
+  "last_problem": "sub_000000014117C1A0: 29 byte(s) differ, first at +0x5: ours 20 8b 41 20 48 8b ea 48 / original 30 8b 41 20 48 8b ea 48",
+  "best": true
+ }
+]
