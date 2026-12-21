@@ -9,5 +9,15 @@
   "distance": 0,
   "last_problem": "sub_0000000140436870: ours is 179 bytes, the original is 180",
   "best": true
+ },
+ {
+  "chat": "2r-lf04",
+  "contributor": "claude",
+  "claimed": "2026-12-21 02:06:15Z",
+  "released": "2026-12-21 02:07:15Z",
+  "reason": "best source uses a rejected artificial union view; do not adopt without original-source evidence",
+  "compiles": 1,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): operator new, ZeroTail::ZeroTail, GetType"
  }
 ]
