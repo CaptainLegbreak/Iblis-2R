@@ -34599,6 +34599,20 @@
 "0x000000014111C4D0"
 ]
 },
+"Config_14113D4B0": {
+"nKeep": [
+32,
+4,
+"int nKeep;",
+"0x000000014113D4B0"
+],
+"pSettings": [
+24,
+8,
+"Settings_14113D4B0* pSettings;",
+"0x000000014113D4B0"
+]
+},
 "ConnCache": {
 "nConnections": [
 48,
@@ -40089,6 +40103,26 @@
 8,
 "D2UnitStrc** ppItems;",
 "0x0000000140286350"
+]
+},
+"D2InventoryStrc": {
+"dwSignature": [
+0,
+4,
+"unsigned int dwSignature;",
+"0x000000014032D250"
+],
+"pCursorItem": [
+64,
+8,
+"D2UnitStrc* pCursorItem;",
+"0x000000014032D250"
+],
+"pFirstItem": [
+16,
+8,
+"D2UnitStrc* pFirstItem;",
+"0x000000014032D250"
 ]
 },
 "D2ItemDataStrc": {
@@ -65019,6 +65053,14 @@
 "0x000000014121F9C0"
 ]
 },
+"GeneratedMessageReflection_140712050": {
+"pVtbl": [
+0,
+8,
+"void** pVtbl;",
+"0x0000000140718BA0"
+]
+},
 "Generator_00000001410553E0": {
 "pContext": [
 0,
@@ -67130,13 +67172,13 @@
 0,
 8,
 "unsigned long long nBuckets;",
-"0x000000014016E920"
+"0x000000014016B260"
 ],
 "ppBuckets": [
 8,
 8,
 "Node_14016E920** ppBuckets;",
-"0x000000014016E920"
+"0x000000014016B260"
 ]
 },
 "HashMap_140615710": {
@@ -72256,7 +72298,7 @@
 0,
 4,
 "int nValue;",
-"0x000000014016E920"
+"0x000000014016B260"
 ]
 },
 "Inner_1401C3510": {
@@ -115595,6 +115637,20 @@
 "0x0000000140166A80"
 ]
 },
+"Node_140167010": {
+"nKey": [
+8,
+8,
+"unsigned long long nKey;",
+"0x000000014016B260"
+],
+"pNext": [
+0,
+8,
+"Node_140167010* pNext;",
+"0x000000014016B260"
+]
+},
 "Node_14016E2B0": {
 "aValue": [
 16,
@@ -115614,19 +115670,19 @@
 8,
 8,
 "unsigned long long nKey;",
-"0x000000014016E920"
+"0x000000014016B260"
 ],
 "pNext": [
 0,
 8,
 "Node_14016E920* pNext;",
-"0x000000014016E920"
+"0x000000014016B260"
 ],
 "pValue": [
 16,
 8,
 "Value_14016E920* pValue;",
-"0x000000014016E920"
+"0x000000014016B260"
 ]
 },
 "Node_14021BED0": {
@@ -152817,6 +152873,26 @@
 "0x000000014113CD10"
 ]
 },
+"Owner_14113D4B0": {
+"nSlots": [
+152,
+8,
+"unsigned long long nSlots;",
+"0x000000014113D4B0"
+],
+"pSlots": [
+144,
+8,
+"Slot_14113D4B0* pSlots;",
+"0x000000014113D4B0"
+],
+"tSettings": [
+192,
+8,
+"Settings_14113D4B0 tSettings;",
+"0x000000014113D4B0"
+]
+},
 "Owner_14113D590": {
 "nCount": [
 176,
@@ -176689,6 +176765,14 @@
 8,
 "Node_140095230** ppBuckets;",
 "0x0000000140095230"
+]
+},
+"Set_140167010": {
+"nBuckets": [
+0,
+8,
+"unsigned long long nBuckets;",
+"0x000000014016B260"
 ]
 },
 "Set_1408226D0": {
@@ -212546,7 +212630,7 @@
 16,
 8,
 "Inner_14016E920* pInner;",
-"0x000000014016E920"
+"0x000000014016B260"
 ]
 },
 "Value_14021BED0": {

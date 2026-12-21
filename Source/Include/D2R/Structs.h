@@ -2782,6 +2782,7 @@ struct Config_1409A0670;
 struct Config_140AE23C0;
 struct Config_140C36E90;
 struct Config_14111C4D0;
+struct Config_14113D4B0;
 struct ConnCache;
 struct ConnCache_140B8F1A0;
 struct ConnectBundle;
@@ -3116,6 +3117,7 @@ struct D2Interface140DB37D0Strc;
 struct D2Interface140DB37D0Vtbl;
 struct D2InterfaceStrc;
 struct D2InventoryGridStrc;
+struct D2InventoryStrc;
 struct D2ItemDataStrc;
 struct D2ItemsTxt;
 struct D2KindTxtStrc;
@@ -8737,6 +8739,7 @@ struct Node_140141550;
 struct Node_140145450;
 struct Node_140166900;
 struct Node_140166A80;
+struct Node_140167010;
 struct Node_14016E2B0;
 struct Node_14016E920;
 struct Node_14021BED0;
@@ -10957,6 +10960,7 @@ struct Owner_141126930;
 struct Owner_14113BA50;
 struct Owner_14113CA40;
 struct Owner_14113CD10;
+struct Owner_14113D4B0;
 struct Owner_14113D590;
 struct Owner_141147B40;
 struct Owner_141170930;
@@ -12479,6 +12483,7 @@ struct SetRecord;
 struct Set_0000000140EE9210;
 struct Set_140095230;
 struct Set_140140B20;
+struct Set_140167010;
 struct Set_1401890E0;
 struct Set_1408226D0;
 struct Set_14092FAD0;
@@ -12522,6 +12527,7 @@ struct Settings_140DD6CE0;
 struct Settings_140DE6130;
 struct Settings_140DE7EE0;
 struct Settings_140FCA2D0;
+struct Settings_14113D4B0;
 struct Settings_141177410;
 struct Settings_141198960;
 struct Settings_1411A1450;
@@ -12928,6 +12934,7 @@ struct Slot_140EDAA70;
 struct Slot_140F47650;
 struct Slot_140F4C600;
 struct Slot_141115960;
+struct Slot_14113D4B0;
 struct Slot_14131C5A0;
 struct Slot_14131C650;
 struct Slot_14153F350;
@@ -36532,6 +36539,13 @@ struct Config_14111C4D0
     unsigned int nId;                                // +0x2C0  0x000000014111C4D0
 };
 
+struct Config_14113D4B0
+{
+    char _unk0x00[0x18];
+    Settings_14113D4B0* pSettings;                   // +0x18  0x000000014113D4B0
+    int nKeep;                                       // +0x20  0x000000014113D4B0
+};
+
 struct Hash_140B93D30
 {
     List_140B937E0* pTable;                          // +0x00  0x0000000140B8F4F0
@@ -39176,6 +39190,15 @@ struct D2InventoryGridStrc
     unsigned char nGridHeight;                       // +0x11  0x0000000140286350
     char _unk0x12[0x6];
     D2UnitStrc** ppItems;                            // +0x18  0x0000000140286350
+};
+
+struct D2InventoryStrc
+{
+    unsigned int dwSignature;                        // +0x00  0x000000014032D250
+    char _unk0x04[0xC];
+    D2UnitStrc* pFirstItem;                          // +0x10  0x000000014032D250
+    char _unk0x18[0x28];
+    D2UnitStrc* pCursorItem;                         // +0x40  0x000000014032D250
 };
 
 struct D2ItemDataStrc
@@ -52530,8 +52553,8 @@ struct HashMap_0000000141119120
 
 struct HashMap_14016E920
 {
-    unsigned long long nBuckets;                     // +0x00  0x000000014016E920
-    Node_14016E920** ppBuckets;                      // +0x08  0x000000014016E920
+    unsigned long long nBuckets;                     // +0x00  0x000000014016B260
+    Node_14016E920** ppBuckets;                      // +0x08  0x000000014016B260
 };
 
 struct HashMap_140615710
@@ -54726,7 +54749,7 @@ struct Inner_14010CB30
 
 struct Inner_14016E920
 {
-    int nValue;                                      // +0x00  0x000000014016E920
+    int nValue;                                      // +0x00  0x000000014016B260
 };
 
 struct Inner_1401B0130
@@ -74671,6 +74694,12 @@ struct Node_140166A80
     Object_140166A80* pObject;                       // +0x10  0x0000000140166A80
 };
 
+struct Node_140167010
+{
+    Node_140167010* pNext;                           // +0x00  0x000000014016B260
+    unsigned long long nKey;                         // +0x08  0x000000014016B260
+};
+
 struct Node_14016E2B0
 {
     Node_14016E2B0* pNext;                           // +0x00  0x000000014016E2B0
@@ -74680,9 +74709,9 @@ struct Node_14016E2B0
 
 struct Node_14016E920
 {
-    Node_14016E920* pNext;                           // +0x00  0x000000014016E920
-    unsigned long long nKey;                         // +0x08  0x000000014016E920
-    Value_14016E920* pValue;                         // +0x10  0x000000014016E920
+    Node_14016E920* pNext;                           // +0x00  0x000000014016B260
+    unsigned long long nKey;                         // +0x08  0x000000014016B260
+    Value_14016E920* pValue;                         // +0x10  0x000000014016B260
 };
 
 struct Node_14021BED0
@@ -92318,6 +92347,20 @@ struct Owner_14113CD10
     unsigned long long nEntries;                     // +0x50  0x000000014113CD10
 };
 
+struct Settings_14113D4B0
+{
+    char _unk0x00[0x8];                           // size only, from 0x000000014113D4B0
+};
+
+struct Owner_14113D4B0
+{
+    char _unk0x00[0x90];
+    Slot_14113D4B0* pSlots;                          // +0x90  0x000000014113D4B0
+    unsigned long long nSlots;                       // +0x98  0x000000014113D4B0
+    char _unk0xA0[0x20];
+    Settings_14113D4B0 tSettings;                    // +0xC0  0x000000014113D4B0
+};
+
 struct Owner_14113D590
 {
     char _unk0x00[0xA8];
@@ -102455,6 +102498,11 @@ struct Set_140095230
     unsigned long long nBucketCount;                 // +0x00  0x0000000140095230
     Node_140095230** ppBuckets;                      // +0x08  0x0000000140095230
     unsigned long long nCount;                       // +0x10  0x0000000140095230
+};
+
+struct Set_140167010
+{
+    unsigned long long nBuckets;                     // +0x00  0x000000014016B260
 };
 
 struct Set_1401890E0
@@ -117720,7 +117768,7 @@ struct Value_1400647C0
 struct Value_14016E920
 {
     char _unk0x00[0x10];
-    Inner_14016E920* pInner;                         // +0x10  0x000000014016E920
+    Inner_14016E920* pInner;                         // +0x10  0x000000014016B260
 };
 
 struct Value_14021BED0
