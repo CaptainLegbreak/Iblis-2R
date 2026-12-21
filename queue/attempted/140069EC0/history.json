@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "sub_0000000140069EC0: ours is 239 bytes, the original is 233",
   "best": true
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:28:26Z",
+  "released": "2026-12-21 03:31:39Z",
+  "reason": "registers now right with a separate trailing-node variable (239 B); left: original re-reads pTail from memory at loop top and after the loop, ours caches it in rax; loop shapes in NOTES",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "sub_0000000140069EC0: ours is 221 bytes, the original is 233"
  }
 ]
