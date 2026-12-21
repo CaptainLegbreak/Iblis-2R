@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406156B0",
+ "target": "sub_00000001406156B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Registry_1406156B0::Registry_1406156B0"
+ ],
+ "functions_verified": [
+  "0x00000001406156B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (50 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a4d1d33ebdcfa0b514ae844c2e69c56df0a46d407dd2782e689e390a3ad0cda7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:26:14",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:25:01",
+   "released": "2026-12-13 07:29:23",
+   "reason": "function-local static whose initializer sub_140615710 is called with no argument (compiler-generated dynamic initializer); a plain static object passes rcx=&s and inlines nothing like this",
+   "compiles": 2,
+   "distance": 1029,
+   "last_problem": "sub_00000001406156B0: ours is 123 bytes, the original is 94",
+   "best": true
+  }
+ ]
+}
