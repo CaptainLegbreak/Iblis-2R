@@ -9,5 +9,15 @@
   "distance": 1119,
   "last_problem": "sub_00000001404D4AF0: ours is 3 bytes, the original is 122",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:19:08Z",
+  "released": "2026-12-21 05:22:07Z",
+  "reason": "handed back without a new attempt: the best source was lost (only the starter remained); the blocker is the string-with-local-buffer family noted in 0x140237810's NOTES (second capacity store folded into a fresh movabs)",
+  "compiles": 1,
+  "distance": 1119,
+  "last_problem": "sub_00000001404D4AF0: ours is 3 bytes, the original is 122"
  }
 ]
