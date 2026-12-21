@@ -9,5 +9,15 @@
   "distance": 1017,
   "last_problem": "sub_000000014118E1C0: ours is 242 bytes, the original is 225",
   "best": true
+ },
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:15:16Z",
+  "released": "2026-12-21 03:16:22Z",
+  "reason": "unknown-fields Size 0x140A6CFB0 is a large middleware body that calls further out; LTCG keeps r8-r11 live across it, which the IPRA noinline trick cannot reproduce here",
+  "compiles": 1,
+  "distance": 1017,
+  "last_problem": "sub_000000014118E1C0: ours is 242 bytes, the original is 225"
  }
 ]
