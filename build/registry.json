@@ -18711,7 +18711,7 @@
 "0x0000000141998658": {
 "name": "g_0000000141998658",
 "proto": "Holder_0000000140D5E9C0*",
-"source": "declarations in 25 unit(s)",
+"source": "declarations in 29 unit(s)",
 "text": "extern Holder_0000000140D5E9C0* g_0000000141998658;"
 },
 "0x0000000141999868": {
@@ -178196,11 +178196,35 @@
 "source": "definition in 0x0000000140D7FC20",
 "text": "int sub_0000000140D7FC20(unsigned long long nHandle, float fSpeed);"
 },
+"0x0000000140D80250": {
+"name": "sub_0000000140D80250",
+"proto": "int(unsigned long long,unsigned int,unsigned int)",
+"source": "definition in 0x0000000140D80250",
+"text": "int sub_0000000140D80250(unsigned long long nHandle, unsigned int nValue, unsigned int nUnit);"
+},
+"0x0000000140D80490": {
+"name": "sub_0000000140D80490",
+"proto": "int(unsigned long long,void*)",
+"source": "definition in 0x0000000140D80490",
+"text": "int sub_0000000140D80490(unsigned long long nHandle, void* pData);"
+},
 "0x0000000140D80680": {
 "name": "sub_0000000140D80680",
 "proto": "int(unsigned long long,Vector_140D99F20 const*,Vector_140D99F20 const*)",
 "source": "definition in 0x0000000140D80680",
 "text": "int sub_0000000140D80680(unsigned long long nHandle, const Vector_140D99F20* pPosition, const Vector_140D99F20* pVelocity);"
+},
+"0x0000000140D81400": {
+"name": "sub_0000000140D81400",
+"proto": "int(unsigned long long,int)",
+"source": "definition in 0x0000000140D81400",
+"text": "int sub_0000000140D81400(unsigned long long nHandle, int nValue);"
+},
+"0x0000000140D814F0": {
+"name": "sub_0000000140D814F0",
+"proto": "int(unsigned long long,int)",
+"source": "definition in 0x0000000140D814F0",
+"text": "int sub_0000000140D814F0(unsigned long long nHandle, int nValue);"
 },
 "0x0000000140D81810": {
 "name": "sub_0000000140D81810",
@@ -178405,6 +178429,30 @@
 "proto": "int(Vector_140D99F20 const*,Vector_140D99F20 const*)",
 "source": "definition in 0x0000000140D99F20",
 "text": "int Sound3D_140D99F20::Set3DAttributes(const Vector_140D99F20* pPosition, const Vector_140D99F20* pVelocity);"
+},
+"0x0000000140D9A170": {
+"name": "sub_0000000140D9A170",
+"proto": "int(Entry_140D80490*,void*,bool,bool)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_0000000140D9A170(Entry_140D80490* pEntry, void* pData, bool bFirst, bool bSecond);"
+},
+"0x0000000140D9A810": {
+"name": "sub_0000000140D9A810",
+"proto": "int(Entry_140D80250*,unsigned int,unsigned int)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_0000000140D9A810(Entry_140D80250* pEntry, unsigned int nValue, unsigned int nUnit);"
+},
+"0x0000000140D9AEC0": {
+"name": "sub_0000000140D9AEC0",
+"proto": "int(Entry_140D81400*,int)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_0000000140D9AEC0(Entry_140D81400* pEntry, int nValue);"
+},
+"0x0000000140D9B2A0": {
+"name": "sub_0000000140D9B2A0",
+"proto": "int(Entry_140D814F0*,int)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_0000000140D9B2A0(Entry_140D814F0* pEntry, int nValue);"
 },
 "0x0000000140D9BC50": {
 "name": "sub_0000000140D9BC50",
