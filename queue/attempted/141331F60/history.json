@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-21 22:29:34Z",
+  "released": "2026-12-21 22:31:39Z",
+  "reason": "branch targets after the bucket skip; instructions otherwise match",
+  "compiles": 6,
+  "distance": 18,
+  "last_problem": "Map_141331F60::VisitAll: 18 byte(s) differ, first at +0x4c: ours 59 0f 1f 00 48 8b 3b 48 / original 14 0f 1f 00 48 8b 3b 48",
+  "best": true
+ }
+]
