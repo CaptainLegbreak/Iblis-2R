@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409E5AF0",
+ "target": "sub_00000001409E5AF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_service_list_lookup"
+ ],
+ "functions_verified": [
+  "0x00000001409E5AF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "51486a60b5830e5483d9a3c330d536d6df8fa07ffcdf32cb2d7f6a0081b24484",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:24:51",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:30:35",
+   "released": "2026-12-13 07:32:53",
+   "reason": "register allocation not reached; see NOTES.md",
+   "compiles": 6,
+   "distance": null,
+   "last_problem": "sub_00000001409E5AF0: ours ends after 92 bytes, but the original continues (next byte 40)"
+  }
+ ]
+}
