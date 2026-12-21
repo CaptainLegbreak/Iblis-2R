@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "Object_140069470::FindMember: ours is 240 bytes, the original is 242",
   "best": true
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:14:42Z",
+  "released": "2026-12-21 03:18:51Z",
+  "reason": "LTCG callee knowledge, 2 bytes; see NOTES",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "Object_140069470::FindMember: ours is 240 bytes, the original is 242"
  }
 ]
