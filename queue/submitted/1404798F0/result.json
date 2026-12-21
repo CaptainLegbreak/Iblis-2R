@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404798F0",
+ "target": "PrimePoisonNova",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MissileCount, X, Y, Evaluate, Max"
+ ],
+ "functions_verified": [
+  "0x00000001404798F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x25b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "87b0b6c7126e5011162b16e254ee0b927723db0b365023478b724d05a4dc1e45",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 20:09:18",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
