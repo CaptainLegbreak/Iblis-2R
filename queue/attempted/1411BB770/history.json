@@ -30,5 +30,15 @@
   "compiles": 18,
   "distance": 1005,
   "last_problem": "Message_1411BB770::Serialize: ours is 120 bytes, the original is 115"
+ },
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-21 23:35:10Z",
+  "released": "2026-12-21 23:35:47Z",
+  "reason": "protobuf function, generated drafts: array: DIFF Message_1411BB7F0::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_1411BB7F0::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59; array-helpers: DIFF Message_1411BB7F0::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_1411BB7F0::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "Message_1411BB7F0::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115"
  }
 ]

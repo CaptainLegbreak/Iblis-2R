@@ -488,3 +488,13 @@ unsigned char* Message_1411BB770::Serialize(unsigned char* pTarget)
     return pTarget;
 }
 ```
+
+## 2r-9zy1 (claude), 2026-12-21 23:35:47Z
+
+# 0x1411BB770
+
+Protobuf 2.6.1 function drafted by tools/pbtoarray.py; what each variant gave:
+- array: DIFF Message_1411BB7F0::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_1411BB7F0::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59
+- array-helpers: DIFF Message_1411BB7F0::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_1411BB7F0::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59
+- array-own: DIFF Message_1411BB770::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_1411BB770::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59
+- array-own-helpers: DIFF Message_1411BB770::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_1411BB770::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59
