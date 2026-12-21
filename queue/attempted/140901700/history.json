@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "UploadBuffer_140901700::Allocate: ours is 420 bytes, the original is 419",
   "best": true
+ },
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:15:16Z",
+  "released": "2026-12-21 03:17:37Z",
+  "reason": "home-slot assignment for the buffer handle and status, and new-page store order (see NOTES); three local spots, 420 vs 419",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "UploadBuffer_140901700::Allocate: ours is 420 bytes, the original is 419"
  }
 ]
