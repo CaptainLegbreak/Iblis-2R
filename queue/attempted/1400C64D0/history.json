@@ -29,5 +29,15 @@
   "compiles": 5,
   "distance": 1007,
   "last_problem": "PALSHIFT_AllocPalShiftEntries: ours is 441 bytes, the original is 434"
+ },
+ {
+  "chat": "2r-hard01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 07:25:47Z",
+  "released": "2026-12-21 07:35:14Z",
+  "reason": "7 bytes (LTCG stripped): ours hoists lea rax,[g_aDataTables] before prologue saves; original computes lea rcx after movzx/shl, relocation at +0x17 differs; helper/inline variants unchanged",
+  "compiles": 13,
+  "distance": 1007,
+  "last_problem": "PALSHIFT_AllocPalShiftEntries: ours is 441 bytes, the original is 434"
  }
 ]
