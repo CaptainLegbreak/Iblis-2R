@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF4190",
+ "target": "stbi__resample_row_hv_2_simd",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BF4190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "29b7ce081ee56138e09efa32ebe8894acc74ee009de617ee6cbf75613d9aaa0c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:21:35",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": []
+}

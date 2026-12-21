@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF4FB0",
+ "target": "stbi__zbuild_huffman",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): stbi__bitreverse16, stbi__bit_reverse"
+ ],
+ "functions_verified": [
+  "0x0000000140BF4FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "46dbeac074a052161f7ca87ca12a551fcbbc93d35d681d2f058c7510f061a09d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:21:41",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": []
+}
