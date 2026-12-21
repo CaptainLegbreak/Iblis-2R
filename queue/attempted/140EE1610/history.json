@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:48:53Z",
+  "released": "2026-12-21 03:52:24Z",
+  "reason": "copies a 0x170-byte argument to a stack local, then tail-calls SetEvent(this->+0xA0); not attempted beyond a starter compile (the dead copy needs a reason to survive)",
+  "compiles": 1,
+  "distance": 1173,
+  "last_problem": "sub_0000000140EE1610: ours is 3 bytes, the original is 176",
+  "best": true
+ }
+]
