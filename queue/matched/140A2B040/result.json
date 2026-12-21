@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140A2B040",
  "target": "Renderer_140A2B040::CopyViews",
  "problems": [],
@@ -29,5 +29,7 @@
    "last_problem": "verifier error: No module named 'fcntl'",
    "reason": "verifier (claude) could not reproduce the submission"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 08:55:40"
 }
