@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-21 05:30:23Z",
+  "reason": "not C++: a hand-written SSE2 routine with a frame pointer (push rbp; mov rbp,rsp), all four register parameters spilled to their home slots and xmm6/xmm7 saved with movdqa below the frame, at an unaligned address; looks like an assembler-built codec kernel (bilinear filter with pavgb), so not a C++ "
+ }
+]
