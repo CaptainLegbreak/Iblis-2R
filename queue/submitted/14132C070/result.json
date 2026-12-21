@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014132C070",
+ "target": "Codecvt_14132C070::do_length",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014132C070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ef110e7edd788dbffd9822e5832a622c4669fd14bc1fcfdf9b5fd386f52e26b6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 02:28:04",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 6,
+ "history": []
+}
