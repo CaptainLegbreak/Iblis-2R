@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BB5690",
+ "target": "Monitor_140BB5690::GetDisplayMode",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BB5690"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "EnumDisplaySettingsW": "0x00000001415DCD80",
+  "GetMonitorInfoW": "0x00000001415DCCA8"
+ },
+ "source_sha256": "40c8f2c4e1ed8de3eff0ad2f32437c2fa9e80a37866597b2d891c997bea73b63",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 17:49:38",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cz7q",
+   "contributor": "claude",
+   "claimed": "2026-12-20 11:42:31",
+   "released": "2026-12-20 11:46:03",
+   "reason": "270/271 B: only the MONITORINFOEXW zeroing \u2014 original zeroes all 0x68 bytes from +0x20 then stores cbSize; ours folds cbSize into the zeroing. Variants tried in NOTES.md",
+   "compiles": 12,
+   "distance": 0,
+   "last_problem": "Monitor_140BB5690::GetDisplayMode: ours is 270 bytes, the original is 271",
+   "best": true
+  }
+ ]
+}

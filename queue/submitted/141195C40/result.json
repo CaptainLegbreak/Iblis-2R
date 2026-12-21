@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141195C40",
+ "target": "Message_141195C40::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141196B40::HasFields, WriteVarint32ToArray, WriteVarint64ToArray, WriteVarint32SignExtendedToArray, WriteInt32ToArray, Message_141196B40::HasBit, Message_141196B40::Serialize, RepeatedPtrFieldBase::size, WriteBoolToArray, UMessage_141196B40::?$RepeatedPtrField::Get, Message_141195C40::HasBit, Message_141195C40::sub, Get"
+ ],
+ "functions_verified": [
+  "0x0000000140A6B9B0",
+  "0x0000000140A6BAE0",
+  "0x0000000141195C40",
+  "0x0000000141196B40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x57",
+   "callee": "0x0000000141196B40",
+   "name": "",
+   "argument": 1,
+   "removed": "mov ecx, 2",
+   "bytes": "b902000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e22904b7801c8d2bab1b585828e4c70dda8052181d241cf39f6374b6418e8ae7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:49:48",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m3s4",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:30:21",
+   "released": "2026-12-16 15:32:04",
+   "reason": "needs manual ltcg_dropped_args entry 0x0000000141196B40 dropped [0] (constant field 2 propagated; none of its 4 call sites sets rcx); only diff is our mov ecx,2; EQUAL as-is with the entry added in memory",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Metadata_141196B40::HasFields, WriteVarint32ToArray, WriteVarint64ToArray, WriteVarint32SignExtendedToArray, WriteInt32ToArray, Message_141196B40::HasBit, Message_141196B40::Serialize, RepeatedPtrFieldBase::size, WriteBoolToArray, UMessage_",
+   "best": true
+  }
+ ]
+}
