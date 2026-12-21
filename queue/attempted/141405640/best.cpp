@@ -1,12 +1,7 @@
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 struct IAllocator
 {
     virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
 };
 struct DefaultAllocator
 {
@@ -16,6 +11,7 @@ extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
 extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
 
+// Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
     if (!g_0000000141F2E780)
@@ -26,62 +22,93 @@ inline IAllocator* GetAllocator()
     return g_0000000141F2E780;
 }
 
-extern const char g_00000001417320F0[];   // 0x00000001417320F0
 extern const char g_00000001417FF078[];   // 0x00000001417FF078
+struct ProtoString_1413B9650;
+// the shared empty string
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+// GetEmptyString(): makes sure the shared empty string exists.
+void sub_0000000140713320();   // 0x0000000140713320
+// iblis: differs legacy source spelling; ABI-identical to the verified prototype
+extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 
-struct Inline16_141405640
+// The unknown fields, kept as a string with a 16-byte inline buffer.
+struct LiteString_141405640
 {
-    void* a[2];
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aBuffer[16];
+
+    LiteString_141405640()
+    {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0x800000000000000full;
+        *(unsigned long long*)aBuffer = 0;
+        *(unsigned long long*)(aBuffer + 8) = 0;
+        *(volatile char*)pData = 0;
+    }
 };
 
-struct Object_141405640
+// A generated protobuf (2.x) message, 0x40 bytes.
+struct Message_141405640
 {
-    const void* pVtbl;                      // 0x00
-    char* pData;                            // 0x08
-    unsigned long long nSize;               // 0x10
-    unsigned long long nCapacity;           // 0x18  top bit: pData is aInline
-    Inline16_141405640 tInline;                // 0x20
-    void* p30;                              // 0x30
-    void* p38;                              // 0x38
+    const void* pVtbl;                         // 0x00
+    LiteString_141405640 tUnknownFields;  // 0x08
+    unsigned int aHasBits[1];                  // 0x30
+    int nCachedSize;                           // 0x34
+    void* n38;
+
+    Message_141405640()
+        : pVtbl(g_00000001417FF078)
+    {
+        SharedCtor();
+    }
+    void SharedCtor()
+    {
+        nCachedSize = 0;
+        memset(aHasBits, 0, sizeof(aHasBits));
+        n38 = 0;
+    }
+    static void* operator new(unsigned long long nSize) noexcept
+    {
+        return GetAllocator()->Allocate(nSize, 0x10);
+    }
 };
 
-struct Block_141405640
+extern const char g_00000001417320F0[];   // 0x00000001417320F0
+inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+
+// The make_shared control block: counts, then the message in place.
+struct RefCountObj_141405640
 {
-    const void* pVtbl;                      // 0x00
-    int nUses;                              // 0x08
-    int nWeaks;                             // 0x0C
-    Object_141405640 tObject;                     // 0x10
+    const void* pVtbl;            // 0x00
+    volatile long nUses;          // 0x08
+    volatile long nWeaks;         // 0x0C
+    union { Message_141405640 tObject; };   // 0x10
+
+    RefCountObj_141405640()
+    {
+        nUses = 1;
+        nWeaks = 1;
+        pVtbl = g_00000001417320F0;
+        tObject.Message_141405640::Message_141405640();
+    }
+};
+struct SharedPtr_141405640
+{
+    void* pObject;
+    RefCountObj_141405640* pRep;
 };
 
-struct Shared_141405640
-{
-    Object_141405640* pObject;                    // 0x00
-    Block_141405640* pBlock;                      // 0x08
-};
-
-inline Block_141405640* Construct_141405640(Block_141405640* p)
-{
-    p->nUses = 1;
-    p->nWeaks = 1;
-    p->pVtbl = g_00000001417320F0;
-    p->tObject.tInline = Inline16_141405640();
-    p->tObject.pData = (char*)&p->tObject.tInline;
-    p->tObject.nSize = 0;
-    p->tObject.nCapacity = 0x800000000000000Full;
-    p->tObject.pData[0] = 0;
-    p->tObject.p30 = nullptr;
-    p->tObject.pVtbl = g_00000001417FF078;
-    p->tObject.p38 = nullptr;
-    return p;
-}
-
-// Makes a new shared object (empty string member) in one block with its reference counts.
+// make_shared: allocates the control block with the message inside it and returns the shared pointer.
 // 0x0000000141405640
-Shared_141405640* sub_0000000141405640(Shared_141405640* pResult)
+SharedPtr_141405640 sub_0000000141405640()
 {
-    void* pMemory = GetAllocator()->Alloc(sizeof(Block_141405640), 0x10);
-    Block_141405640* pBlock = pMemory ? Construct_141405640((Block_141405640*)pMemory) : nullptr;
-    pResult->pBlock = pBlock;
-    pResult->pObject = &pBlock->tObject;
-    return pResult;
+    void* pMemory = GetAllocator()->Allocate(0x50, 0x10);
+    RefCountObj_141405640* pRep = new (pMemory) RefCountObj_141405640;
+    SharedPtr_141405640 tResult;
+    tResult.pRep = pRep;
+    tResult.pObject = &pRep->tObject;
+    return tResult;
 }
