@@ -162520,9 +162520,9 @@
 },
 "0x0000000140B302D0": {
 "name": "sub_0000000140B302D0",
-"proto": "void(Container_140B30360*,unsigned long long)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_0000000140B302D0(Container_140B30360* pItems, unsigned long long nCount);"
+"proto": "void(Array_140B302D0*,unsigned int)",
+"source": "definition in 0x0000000140B302D0",
+"text": "void sub_0000000140B302D0(Array_140B302D0* pArray, unsigned int nMinCapacity);"
 },
 "0x0000000140B30360": {
 "name": "sub_0000000140B30360",
