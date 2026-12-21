@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014040F390",
+ "target": "OBJECTS_OperateFunction42_SanctuaryTome",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mode, GetQuest"
+ ],
+ "functions_verified": [
+  "0x000000014040F390"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x94",
+   "callee": "0x000000014036B470",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, qword ptr [rdi]",
+   "bytes": "488b0f"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "86f7e3c96113fe47c6c4f3d3f95b42a2c315d8773039f868e94b3baee4a1f713",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:49:30",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

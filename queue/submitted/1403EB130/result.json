@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403EB130",
+ "target": "OBJECTS_OperateFunction01_Casket",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mode, Random"
+ ],
+ "functions_verified": [
+  "0x00000001403EB130"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x111",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6c698751bb8e4a8d9933c9530a00d075ee952430384d5c4ceff62aec3f2c14c3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:49:27",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

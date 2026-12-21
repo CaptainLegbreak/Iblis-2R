@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014040F4D0",
+ "target": "OBJECTS_InitFunction29_ArcaneSanctuaryPortal",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetQuest, LevelId, ClassId"
+ ],
+ "functions_verified": [
+  "0x000000014040F4D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6b5781c68dff5cf8b3fa2b5dfc45eaf269d2c8b5601014cb3ed98e2c9a7bb4b9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:49:27",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
