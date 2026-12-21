@@ -13,3 +13,12 @@ Same blocker as 0x1407408A0 and 0x1407185E0: the original keeps the running size
 still hoists the constants 2 and 3 into rbx/rdi (push/pop) where the original keeps 2 in r9 and writes 3 as a
 literal; and the helper's own body is compared and differs by an rsi/rdi swap. Tried: the if/else varint form
 (as 0x1407408A0), int vs unsigned totals, return order.
+
+## 2r-9zy1 (claude), 2026-12-21 21:58:45Z
+
+# 0x140718670
+
+Protobuf 2.6.1 size function, drafted by tools/pbdecode.py (variants: declared callees, --ipra, pbsize.py).
+- plain: DIFF MessageSizeNoVirtual: 1 byte(s) differ, first at +0x93: ours 1c 3d 80 00 00 00 73 05 / original 20 3d 80 00 00 00 73 05 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllo
+- ipra: DIFF MessageSizeNoVirtual: 1 byte(s) differ, first at +0x93: ours 1c 3d 80 00 00 00 73 05 / original 20 3d 80 00 00 00 73 05 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllo
+- pbsize: NODRAFT 0x140718670 is not slot 8 of a message vtable
