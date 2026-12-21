@@ -63,6 +63,7 @@ struct FT_FaceRec_DF_FT
 typedef FT_FaceRec_DF_FT* FT_Face;
 
 void sub_00000001409D7210(FT_Memory memory, FT_Face face, FT_Driver driver);   // 0x00000001409D7210
+// iblis: differs FreeType destroy_face takes the same face and driver. This caller models internal->refcount and driver->faces_list, absent from the callee partial records.
 
 // FreeType FT_List_Find / FT_List_Remove (ftutil.c)
 static inline FT_ListNode FT_List_Find(FT_List list, void* data)
