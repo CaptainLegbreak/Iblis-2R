@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:04:07Z",
+  "released": "2026-12-21 04:06:41Z",
+  "reason": "STL locale facet code in the runtime range; looked at only",
+  "compiles": 1,
+  "distance": 1231,
+  "last_problem": "sub_0000000141551EF8: ours is 3 bytes, the original is 234",
+  "best": true
+ }
+]
