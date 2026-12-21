@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:22:15Z",
+  "released": "2026-12-21 04:23:20Z",
+  "reason": "table visitor family (see 14135FFC0): next-node reload via rax, first skip-loop exit threaded",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "sub_0000000141360080: ours is 196 bytes, the original is 193",
+  "best": true
+ }
+]
