@@ -34,7 +34,16 @@ static unsigned int FloatBits(float f)
 
 extern void* g_0000000141E2AEE8;   // 0x0000000141E2AEE8
 
-void sub_0000000140806260(unsigned int* pFlags, void* p2, ...);   // 0x0000000140806260
+namespace
+{
+// The verified error-flag setter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
+// did.
+// 0x0000000140806260
+__declspec(noinline) void sub_0000000140806260(unsigned int* pFlags, void* p2, ...)
+{
+    *pFlags |= 0x20003;
+}
+}
 int sub_0000000140809040(char* szBuffer, unsigned __int64 nSize, const char* szFormat, void* pLocale, ...);   // 0x0000000140809040
 // iblis: differs the verified prototype names args 3 and 4 as a count and a format; callers pass a format and a locale
 
