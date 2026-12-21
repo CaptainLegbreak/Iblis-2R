@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140441080",
+ "target": "sub_0000000140441080",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140377260",
+  "0x0000000140441080"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x76",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e981713b2c4bd207a42fbca535032e3d3108465d0af927367ddb6154eb7222e0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:20:02",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 11:25:42",
+   "released": "2026-12-14 11:26:01",
+   "reason": "LTCG register use: like 0x14042BE30, the original keeps the game, event and GUID in r8-r10 across the call to sub_140377260",
+   "compiles": 1,
+   "distance": 1036,
+   "last_problem": "sub_0000000140441080: ours is 177 bytes, the original is 141",
+   "best": true
+  }
+ ]
+}
