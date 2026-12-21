@@ -4,8 +4,57 @@ typedef char FT_String;
 typedef unsigned short FT_UShort;
 typedef unsigned int FT_UInt;
 typedef int FT_Error;
-#include "/home/claude/scripts/ft/ftmem.h"
-#include "/home/claude/scripts/ft/ftalloc.h"
+// FreeType FT_MemoryRec and the inlined ft_mem_free / FT_FREE
+struct FT_MemoryRec_FT;
+typedef FT_MemoryRec_FT* FT_Memory;
+typedef void* (*FT_Alloc_Func)(FT_Memory memory, long size);
+typedef void (*FT_Free_Func)(FT_Memory memory, void* block);
+typedef void* (*FT_Realloc_Func)(FT_Memory memory, long cur_size, long new_size, void* block);
+struct FT_MemoryRec_FT
+{
+    void* user;                             // 0x00
+    FT_Alloc_Func alloc;                    // 0x08
+    FT_Free_Func free;                      // 0x10
+    FT_Realloc_Func realloc;                // 0x18
+};
+static inline void ft_mem_free(FT_Memory memory, const void* P)
+{
+    if (P)
+        memory->free(memory, (void*)P);
+}
+#define FT_MEM_FREE(ptr) do { ft_mem_free(memory, (ptr)); (ptr) = 0; } while (0)
+#define FT_FREE(ptr) FT_MEM_FREE(ptr)
+
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
+// FreeType ft_mem_qalloc / ft_mem_alloc (ftutil.c), inlined by LTCG
+static __forceinline void* ft_mem_qalloc(FT_Memory memory, long size, int* p_error)
+{
+    int error = 0;
+    void* block = 0;
+    if (size > 0)
+    {
+        block = memory->alloc(memory, size);
+        if (!block)
+            error = 0x40;
+    }
+    else if (size < 0)
+        error = 6;
+    *p_error = error;
+    return block;
+}
+static __forceinline void* ft_mem_alloc(FT_Memory memory, long size, int* p_error)
+{
+    int error;
+    void* block = ft_mem_qalloc(memory, size, &error);
+    if (!error && size > 0)
+        memset(block, 0, (unsigned long long)size);
+    *p_error = error;
+    return block;
+}
+#define FT_MEM_SET_ERROR(cond) ((cond), error != 0)
+#define FT_ALLOC(ptr, size) FT_MEM_SET_ERROR((ptr) = (decltype(ptr))ft_mem_alloc(memory, (long)(size), &error))
+
 
 // FreeType PS_FontExtraRec
 struct PS_FontExtraRec_FT
