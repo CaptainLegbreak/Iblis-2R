@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404DEA80",
+ "target": "sub_00000001404DEA80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CastWidget_1404DEA80"
+ ],
+ "functions_verified": [
+  "0x00000001404DEA80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e3ca7fa7d67a0b2f430edd7baa7895bbc359182e0c51474632c7b448358a4b43",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 18:38:52",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-15 21:57:11",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
