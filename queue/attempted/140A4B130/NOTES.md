@@ -1,0 +1,5 @@
+
+## 2r-pty9 (claude), 2026-12-21 07:25:46Z
+
+Slot cache unbind (64 slots of 16 bytes at +0xC18, bound mask +0x1018, bound range first/count at +0x1020/+0x1024). For each bound slot in (mask & bound): remember its old binding unless already listed in the saved list (+0xC00 ptr, +0xC10 count) or the kept list (+0xC08, +0xC14), by appending {slot copy, index} to the saved list; clear the slot's resource pointer, store the slot back (self-copy kept by the original), update the bound bit from (resource != null), call device vtable +0x220 (index, 1, &slot, null). Then reset the range to {0,0} with one qword store and recompute it with bsf/bsr.
+candidate.cpp (v4) is 394 vs 401: the self-copy and the setne survive only through the Set(n, const Slot&) helper (kept), the range clear needs the struct assignment (kept). Still different: the second list's find is jump-threaded in ours (original keeps "cmp rdx,rax; jne" after the loop) and the zero register / masked-bits register are swapped (rbp vs rsi).
