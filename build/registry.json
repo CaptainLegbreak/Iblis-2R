@@ -984,6 +984,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern const unsigned char g_00000001416A79B2;"
 },
+"0x00000001416A8000": {
+"name": "g_00000001416A8000",
+"proto": "NameEntry_140B7FF40[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern NameEntry_140B7FF40 g_00000001416A8000[];"
+},
 "0x00000001416A80A8": {
 "name": "g_00000001416A80A8",
 "proto": "Entry_140B87890*[]",
@@ -163298,6 +163304,12 @@
 "source": "definition in 0x0000000140B7FED0",
 "text": "int sub_0000000140B7FED0(char** pszString, const char* szFormat, ...);"
 },
+"0x0000000140B7FF40": {
+"name": "sub_0000000140B7FF40",
+"proto": "void*(char const*)",
+"source": "definition in 0x0000000140B7FF40",
+"text": "void* sub_0000000140B7FF40(const char* pName);"
+},
 "0x0000000140B80660": {
 "name": "sub_0000000140B80660",
 "proto": "int(DynBuf_140B80660*,unsigned char const*,unsigned long long)",
@@ -163871,7 +163883,7 @@
 "0x0000000140BA0270": {
 "name": "sub_0000000140BA0270",
 "proto": "int(char const*,char const*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "int sub_0000000140BA0270(const char* pName, const char* pOther);"
 },
 "0x0000000140BA04F0": {
