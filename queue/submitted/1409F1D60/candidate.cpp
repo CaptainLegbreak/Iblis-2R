@@ -10,7 +10,53 @@ struct PS_ParserRec_FT
     FT_Byte* limit;                         // 0x10
 };
 typedef PS_ParserRec_FT* PS_Parser;
-#include "/home/claude/scripts/ft/psskip.h"
+// needs FT_Byte and PS_Parser (PS_ParserRec_FT: cursor 0, base 8, limit 0x10)
+#define IS_PS_NEWLINE(ch) ((ch) == '\r' || (ch) == '\n')
+#define IS_PS_SPACE(ch) ((ch) == ' ' || IS_PS_NEWLINE(ch) || (ch) == '\t' || (ch) == '\f' || (ch) == '\0')
+
+// FreeType skip_comment (psobjs.c)
+static __forceinline void skip_comment(FT_Byte** acur, FT_Byte* limit)
+{
+    FT_Byte* cur = *acur;
+
+    while (cur < limit)
+    {
+        if (IS_PS_NEWLINE(*cur))
+            break;
+        cur++;
+    }
+
+    *acur = cur;
+}
+
+// FreeType skip_spaces (psobjs.c)
+static __forceinline void skip_spaces(FT_Byte** acur, FT_Byte* limit)
+{
+    FT_Byte* cur = *acur;
+
+    while (cur < limit)
+    {
+        if (!IS_PS_SPACE(*cur))
+        {
+            if (*cur == '%')
+                /* According to the PLRM, a comment is equal to a space. */
+                skip_comment(&cur, limit);
+            else
+                break;
+        }
+        cur++;
+    }
+
+    *acur = cur;
+}
+
+// FreeType ps_parser_skip_spaces (psobjs.c)
+static __forceinline void ps_parser_skip_spaces(PS_Parser parser)
+{
+    skip_spaces(&parser->cursor, parser->limit);
+}
+
+
 
 // this build tests hex digits as three ranges in the order 0-9, A-F, a-f
 #define ft_isxdigit(x) (((x) >= '0' && (x) <= '9') || \
