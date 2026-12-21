@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404D6170",
+ "target": "sub_00000001404D6170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator"
+ ],
+ "functions_verified": [
+  "0x00000001404D6170",
+  "0x000000014064AC10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "15085e8ffd7a6bd8a3f8a348c217caacc1325e487c9970c6f72db2f608504fa6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:44:39",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 02:05:04",
+   "released": "2026-12-17 02:08:19",
+   "reason": "159/161B same knownweakCMP vsLEA/testphase; one baseline from3595A0 withactualmemberoffset10. Faithful lifecycle, no repeated stdatomic/arithmetic family.",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_00000001404D6170: ours is 159 bytes, the original is 161",
+   "best": true
+  }
+ ]
+}

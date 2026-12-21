@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141216410",
+ "target": "Object_141216110::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0xb7348662::ReadVarint32FromArray, Object_141216110::has_field1, Object_141216110::field1, Object_141216110::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0",
+  "0x0000000141216410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3e14dc05961184d51c7995249108cf059894b04fb3249441a3071d0153f40da9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:44:41",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:20:56",
+   "released": "2026-12-13 07:25:17",
+   "reason": "protobuf ByteSizeLong: the original keeps the running size in r8d across the call to the unknown-fields size (0x140A6CFB0), as if that callee were known not to touch r8; ours saves it in rbx (4 bytes longer). The callee is large, so defining it static in the unit is not practical",
+   "compiles": 1,
+   "distance": 1004,
+   "last_problem": "sub_0000000141216410: ours is 97 bytes, the original is 93",
+   "best": true
+  }
+ ]
+}
