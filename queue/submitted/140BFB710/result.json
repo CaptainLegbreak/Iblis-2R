@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BFB710",
+ "target": "stbi__pic_is4",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): stbi__refill_buffer, stbi__get8"
+ ],
+ "functions_verified": [
+  "0x0000000140BFB710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5d70c0d61dec7949b8356b014bdfa0fc300a5a4b558caeb09ff3ab7fc0d64cf8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:57:34",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": []
+}
