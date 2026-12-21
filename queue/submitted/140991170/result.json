@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140991170",
+ "target": "sub_0000000140991170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HandleArray_140991170::begin, HandleArray_140991170::end, HandleArray_140991170::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000140991170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7906165454adf59c9526ba2edfc66327746c96b1ac0b4b4c45d511541d9d9983",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:22:35",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 4,
+ "history": []
+}
