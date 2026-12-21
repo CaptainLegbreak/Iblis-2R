@@ -40,5 +40,15 @@
   "compiles": 4,
   "distance": 1014,
   "last_problem": "ACT1Q4_SetMonolithOrder: ours is 421 bytes, the original is 407"
+ },
+ {
+  "chat": "2r-gB01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 08:30:30Z",
+  "released": "2026-12-21 08:55:38Z",
+  "reason": "group B close byte miss: local pSeed fixed LTCG strips to 407 B; variant C 36-byte diff mostly push rdi vs rsi pQuestDataEx/stone register swap; c++17/other variants no better; no EQUAL",
+  "compiles": 10,
+  "distance": 1010,
+  "last_problem": "ACT1Q4_SetMonolithOrder: ours is 421 bytes, the original is 407"
  }
 ]
