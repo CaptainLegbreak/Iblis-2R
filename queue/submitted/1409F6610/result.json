@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F6610",
+ "target": "sub_00000001409F6610",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): cff_builder_add_point, cff_check_points"
+ ],
+ "functions_verified": [
+  "0x00000001409F6610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "630716f4f09a6a3f6262d3cb627c28fdb7077004045846ebc58281e147e3e671",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:14:49",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": []
+}
