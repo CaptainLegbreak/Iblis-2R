@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407EA200",
+ "target": "sub_00000001407EA200",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_1407EA200, SlotArray_1407EA200::Destroy, ItemArray_1407EA200::Destroy"
+ ],
+ "functions_verified": [
+  "0x00000001407EA200"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "230ff806997ff87c0bff9639dad25c44ee68aa2209cfe0af1493e253834a238f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:09:52",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 6,
+ "history": []
+}
