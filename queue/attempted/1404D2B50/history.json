@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "Packet_1404D2B50::Packet_1404D2B50: ours is 213 bytes, the original is 212",
   "best": true
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:41:28Z",
+  "released": "2026-12-21 05:42:38Z",
+  "reason": "tried a local vtable pointer, an inline allocate helper and explicit deref: the allocator vtable still loads into r9 (original reuses rax after mov rcx,rax), 213 vs 212",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "Packet_1404D2B50::Packet_1404D2B50: ours is 213 bytes, the original is 212"
  }
 ]
