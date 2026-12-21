@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140069180",
+ "target": "sub_0000000140069180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, BlockList_140069180::BlockList_140069180, BlockList_140069180::Reserve, Pool_140069180::Pool_140069180"
+ ],
+ "functions_verified": [
+  "0x0000000140069180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "95ad7bafe9ea0669af4c68f24429a03ff1863782b49c2ba5a6bfea780fe818ec",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:22:32",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-16 20:43:22",
+   "released": "2026-12-16 20:50:14",
+   "reason": "Everything matches except one detail: the original re-reads the head pointer at +0x10 from memory (cmp [rcx+0x10], rdi) after zeroing it, but every form tried (plain stores, constructor with member initializers via placement new plus __assume, a block-list member with its own Reserve method, a volatile head) lets the compiler fold the check away. Best source is a constructor with a 16-byte pair member, which gets the movups store and the 0x48 ordering right.",
+   "compiles": 6,
+   "distance": 1003,
+   "last_problem": "sub_0000000140069180: ours is 174 bytes, the original is 180",
+   "best": true
+  }
+ ]
+}

@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
 struct IAllocator
 {
@@ -33,7 +35,7 @@ struct Block_140069180
 
 struct BlockList_140069180
 {
-    Block_140069180* volatile pHead;            // 0x00
+    Block_140069180* pHead;            // 0x00
     Block_140069180* pCurrent;                  // 0x08
 
     BlockList_140069180() : pHead(nullptr), pCurrent(nullptr) {}
@@ -84,6 +86,7 @@ struct Pool_140069180
         : range(), blocks(), pUnknown20(nullptr), pUnknown28(nullptr), pUnknown30(nullptr),
           pUnknown38(nullptr), pUnknown40(nullptr), nGranularity(0x400), nCount(0), pUnknown58(nullptr)
     {
+        _ReadWriteBarrier();
         blocks.Reserve();
     }
 };
