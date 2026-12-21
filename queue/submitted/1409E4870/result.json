@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409E4870",
+ "target": "sub_00000001409E4870",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409E4870"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "76d8f62b4c13034cb20999d3f2427d10a3177322bbd48a2e81f49afb438185cd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:29:05",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 05:52:13",
+   "released": "2026-12-14 05:57:30",
+   "reason": "cmov direction and zero register in case 2 / default",
+   "compiles": 17,
+   "distance": null,
+   "last_problem": "sub_00000001409E4870: ours ends after 152 bytes, but the original continues (next byte d9)"
+  }
+ ]
+}
