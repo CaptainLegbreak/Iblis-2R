@@ -9,5 +9,15 @@
   "distance": 1,
   "last_problem": "sub_00000001406A2670: 1 byte(s) differ, first at +0x30: ours 48 4c 8b 01 4d 85 c0 75 / original 11 4c 8b 01 4d 85 c0 75",
   "best": true
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:34:49Z",
+  "released": "2026-12-21 03:35:42Z",
+  "reason": "still 1 byte (jump target after the first bucket scan); three more NextBucket shapes tried, see NOTES",
+  "compiles": 5,
+  "distance": 1,
+  "last_problem": "sub_00000001406A2670: 1 byte(s) differ, first at +0x30: ours 48 4c 8b 01 4d 85 c0 75 / original 11 4c 8b 01 4d 85 c0 75"
  }
 ]

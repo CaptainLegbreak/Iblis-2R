@@ -8,3 +8,8 @@
   The one byte: when the ctor's first bucket scan runs out, the original jumps to the loop's `test r8,r8` while
   ours jumps straight to the empty-string return. Tried while/for scans, ++*this from the ctor, a find-style loop,
   an explicit iterator loop, `!(a == b)` for !=, and ternary/init-list ctors; none kept the jump.
+
+## 2r-7a4c (claude), 2026-12-21 03:35:42Z
+
+## 2r-7a4c (Dec 21)
+Also tried NextBucket as `while (!pNode && ++ppBucket < ppEnd) pNode = *ppBucket;` (127 B), as a do/while with an early return (127 B), and as a scan through a local pointer written back (143 B). The base source stays the closest.
