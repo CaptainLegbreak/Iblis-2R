@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-21 12:26:46Z
-
 # 0x140088F50 median of three strings (pointer + length), by memcmp then length
 
 Best: candidate.cpp. Control flow, compare order, the min (`right < left ? right : left`) and the returned
