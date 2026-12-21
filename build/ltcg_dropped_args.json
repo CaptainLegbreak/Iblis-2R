@@ -793,6 +793,42 @@
    ],
    "manual": true,
    "evidence": "its one call site (0x1411276C0) sets rcx, r8 and r9 but not rdx"
+  },
+  "0x0000000141196B40": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "constant field 2 propagated into the callee; none of its 4 call sites sets rcx (per queue/attempted/141195C40 NOTES); callee overwrites rcx before reading it"
+  },
+  "0x0000000141252360": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "constant field 1 propagated into the callee; none of its 3 call sites sets rcx (per queue/attempted/141251B50 NOTES); callee overwrites rcx before reading it"
+  },
+  "0x0000000141282760": {
+   "name": "sub_0000000141282760",
+   "dropped": [
+    0
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "none of its 6 call sites sets rcx (0x141207B8C, 0x14127EA82, 0x14128065A, 0x14128A2AB, 0x14128D098, 0x1412AC3A6); the callee writes rcx before reading it (per queue/attempted/14127EA40 NOTES)"
+  },
+  "0x0000000141295EE0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 5,
+   "manual": true,
+   "evidence": "hard-codes the field-1 tag; none of its 5 call sites sets rcx (in 0x141291B10, 0x141292CF0, 0x141293BC0, 0x1412954F0, 0x141295680); callee overwrites rcx before reading it (per queue/attempted/141292CF0 and 141293BC0 NOTES)"
   }
  }
 }
