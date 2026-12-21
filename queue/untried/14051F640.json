@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-21 04:16:44Z",
   "reason": "D3D12 device setup through five device vtable slots on a global; no verified twin for the interface layout"
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 05:13:27Z",
+  "reason": "D3D12 setup through the device global (vcalls 0x360/0x380/0x378/0xE8/0x100) with large descriptor structs and a GS cookie; needs the descriptor layouts reconstructed first"
  }
 ]
