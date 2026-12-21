@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:39:32Z",
+  "released": "2026-12-21 03:44:46Z",
+  "reason": "looked at only (signed mul-div with rounding)",
+  "compiles": 1,
+  "distance": 1142,
+  "last_problem": "sub_00000001409D57E0: ours is 3 bytes, the original is 145",
+  "best": true
  }
 ]
