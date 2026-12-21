@@ -9,5 +9,16 @@
   "distance": 1004,
   "last_problem": "Panel_140CD1160::GetChildRect: ours is 94 bytes, the original is 98",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:10:21Z",
+  "released": "2026-12-21 04:15:26Z",
+  "reason": "progress, 99 vs 98 (candidate): 0x1401891A0's verified unit (anonymous namespace) with that member marked noinline keeps r10 across the call as the original does; position through the free form returning its result pointer. Left: the original reads the size through the returned pointer (mov rax,[rax]; shr) and puts the position copy below the temporaries; ours reads the size from its stack slot. Tried declaration order and a const-reference binding of the size",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "Panel_140CD1160::GetChildRect: ours is 99 bytes, the original is 98",
+  "best": true
  }
 ]
