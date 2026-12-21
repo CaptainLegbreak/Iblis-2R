@@ -1419,7 +1419,7 @@
 "0x0000000141717B20": {
 "name": "g_0000000141717B20",
 "proto": "char[]",
-"source": "declarations in 58 unit(s)",
+"source": "declarations in 59 unit(s)",
 "text": "extern const char g_0000000141717B20[];"
 },
 "0x0000000141717B38": {
@@ -3653,6 +3653,12 @@
 "proto": "void*[]",
 "source": "declarations in 1 unit(s)",
 "text": "extern void* g_000000014173AF38[];"
+},
+"0x000000014173AF88": {
+"name": "g_000000014173AF88",
+"proto": "char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern char g_000000014173AF88[];"
 },
 "0x000000014173AFA0": {
 "name": "g_000000014173AFA0",
@@ -122467,6 +122473,12 @@
 "proto": "int()",
 "source": "definition in 0x00000001405ED8B0",
 "text": "int sub_00000001405ED8B0();"
+},
+"0x00000001405ED910": {
+"name": "sub_00000001405ED910",
+"proto": "Event_1405ED910*(Event_1405ED910 const*,Event_1405ED910*)",
+"source": "definition in 0x00000001405ED910",
+"text": "Event_1405ED910* sub_00000001405ED910(const Event_1405ED910* pThis, Event_1405ED910* pWhere);"
 },
 "0x00000001405EDB10": {
 "name": "sub_00000001405EDB10",
