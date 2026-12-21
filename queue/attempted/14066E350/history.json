@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_000000014066E350: ours is 123 bytes, the original is 118",
   "best": true
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:20:48Z",
+  "released": "2026-12-21 03:23:26Z",
+  "reason": "also tried moving the 0x158/0x160 zeroing into the ctor body after the array: that brings back the vector ctor iterator (122 B); best kept is the earlier 123 B source",
+  "compiles": 2,
+  "distance": 1004,
+  "last_problem": "Object_14066E350::Object_14066E350: ours is 122 bytes, the original is 118"
  }
 ]
