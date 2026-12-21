@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-21 22:40:59Z",
+  "released": "2026-12-21 22:43:33Z",
+  "reason": "object destructor: port of 0x140937710 did not match: COMPILE_ERROR   Z:\\home\\claude\\iblis-2r\\work\\14093B800\\candidate.cpp(51): error C2588: '::~Object_14093CA60': illegal global destructor",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\14093B800\\candidate.cpp(51): error C2588: '::~Object_14093CA60': illegal global destructor"
+ }
+]
