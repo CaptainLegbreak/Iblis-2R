@@ -39,6 +39,7 @@
   "0x0000000140080520": "3 reachable byte run(s) that decode to no instruction",
   "0x0000000140082F30": "2 reachable byte run(s) that decode to no instruction",
   "0x0000000140083820": "2 opaque-predicate junk site(s)",
+  "0x000000014008C7B0": "Arxan junk woven in after compiling: bytes +0x20 to +0x8F are opaque predicates, calls into the middle of other functions (0x1400A438F, 0x1400A83D1, 0x14008D239, 0x140095B15, 0x1400996AB) and nonsense arithmetic that the scan did not flag; it also calls the protected 0x140C054C0",
   "0x000000014008FA70": "1 opaque-predicate junk site(s); 1 reachable byte run(s) that decode to no instruction",
   "0x000000014008FDB0": "3 opaque-predicate junk site(s); 3 reachable byte run(s) that decode to no instruction",
   "0x0000000140090090": "2 opaque-predicate junk site(s)",

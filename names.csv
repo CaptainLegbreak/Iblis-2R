@@ -10,7 +10,7 @@ address,name,source,evidence,module,file,note
 0x0000000140002700,sub_0000000140002700,placeholder,,,,
 0x0000000140002A00,sub_0000000140002A00,placeholder,,,,
 0x0000000140002B0A,sub_0000000140002B0A,placeholder,,,,
-0x0000000140002CB2,sub_0000000140002CB2,placeholder,,,,
+0x0000000140002CB2,sub_0000000140002CB2,placeholder,,,,"libvpx hand-written SIMD assembly (yasm x86inc prologue: argument registers spilled to an rbp frame, xmm6/xmm7 saved below rsp): a 6-tap pmullw/paddsw filter, called only from the libvpx functions 0x140E5C7F0 and 0x140E5C930"
 0x0000000140002D81,sub_0000000140002D81,placeholder,,,,
 0x0000000140002EB1,sub_0000000140002EB1,placeholder,,,,
 0x0000000140002FB7,sub_0000000140002FB7,placeholder,,,,
@@ -75,7 +75,7 @@ address,name,source,evidence,module,file,note
 0x000000014001E540,sub_000000014001E540,library,libvpx-rtcd,libvpx,,libvpx DSP kernel installed by the rtcd setup 0x140E459F0
 0x000000014001E5F0,sub_000000014001E5F0,library,libvpx-rtcd,libvpx,,libvpx DSP kernel installed by the rtcd setup 0x140E459F0
 0x000000014001E730,sub_000000014001E730,placeholder,,,,
-0x000000014001EA20,sub_000000014001EA20,placeholder,,,,
+0x000000014001EA20,sub_000000014001EA20,placeholder,,,,"libvpx hand-written SIMD assembly (xmm6/xmm7 saved into the caller home area, a neg-index pmaddwd loop): a block-error sum of squares, whose address only the libvpx function 0x140E59400 takes"
 0x000000014001EAF0,sub_000000014001EAF0,placeholder,,,,
 0x000000014001ED90,sub_000000014001ED90,placeholder,,,,
 0x000000014001F45A,sub_000000014001F45A,placeholder,,,,
@@ -3619,7 +3619,7 @@ address,name,source,evidence,module,file,note
 0x000000014008C200,sub_000000014008C200,placeholder,,,,
 0x000000014008C490,sub_000000014008C490,placeholder,,,,
 0x000000014008C510,sub_000000014008C510,placeholder,,,,
-0x000000014008C7B0,sub_000000014008C7B0,placeholder,,,,
+0x000000014008C7B0,sub_000000014008C7B0,placeholder,,,,"Arxan junk woven in after compiling: bytes +0x20 to +0x8F are opaque predicates, calls into the middle of other functions (0x1400A438F, 0x1400A83D1, 0x14008D239, 0x140095B15, 0x1400996AB) and nonsense arithmetic that the scan did not flag; it also calls the protected 0x140C054C0"
 0x000000014008C8B0,sub_000000014008C8B0,placeholder,,,,
 0x000000014008CB50,sub_000000014008CB50,placeholder,,,,
 0x000000014008CD50,sub_000000014008CD50,placeholder,,,,

@@ -104,6 +104,18 @@
   "0x00000001415AC350": {
    "state": "middleware",
    "reason": "catch funclet (catch (...) { cleanup; throw; }) of NVIDIA NGX code, with __CxxFrameHandler3 data; its cleanups call the NGX functions 0x1415408E0 and 0x1415428D0"
+  },
+  "0x000000014008C7B0": {
+   "state": "protected",
+   "reason": "Arxan junk woven in after compiling: bytes +0x20 to +0x8F are opaque predicates, calls into the middle of other functions (0x1400A438F, 0x1400A83D1, 0x14008D239, 0x140095B15, 0x1400996AB) and nonsense arithmetic that the scan did not flag; it also calls the protected 0x140C054C0"
+  },
+  "0x0000000140002CB2": {
+   "state": "middleware",
+   "reason": "libvpx hand-written SIMD assembly (yasm x86inc prologue: argument registers spilled to an rbp frame, xmm6/xmm7 saved below rsp): a 6-tap pmullw/paddsw filter, called only from the libvpx functions 0x140E5C7F0 and 0x140E5C930"
+  },
+  "0x000000014001EA20": {
+   "state": "middleware",
+   "reason": "libvpx hand-written SIMD assembly (xmm6/xmm7 saved into the caller home area, a neg-index pmaddwd loop): a block-error sum of squares, whose address only the libvpx function 0x140E59400 takes"
   }
  }
 }
