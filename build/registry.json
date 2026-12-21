@@ -223286,6 +223286,12 @@
 "source": "definition in 0x0000000141374860",
 "text": "void Owner_141374860::Add(Item_141374860* pItem);"
 },
+"0x00000001413748C0": {
+"name": "sub_00000001413748C0",
+"proto": "void(Registry_1413748C0*,unsigned long long)",
+"source": "definition in 0x00000001413748C0",
+"text": "void sub_00000001413748C0(Registry_1413748C0* pThis, unsigned long long nKey);"
+},
 "0x00000001413749B0": {
 "name": "sub_00000001413749B0",
 "proto": "bool(sub_00000001413749B0_Object*,int)",
