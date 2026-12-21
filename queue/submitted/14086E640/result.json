@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014086E640",
+ "target": "sub_000000014086E640",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DataNode_14086E640::DataNode_14086E640"
+ ],
+ "functions_verified": [
+  "0x000000014086E640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x26",
+  "moved the static guard's initialiser inline at +0x40 (110 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4a8f081a95e13e768467ae20ebbce4f7f511a9aa711ad402b28e9da915dd0b18",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-21 03:36:32",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": []
+}
