@@ -92102,6 +92102,12 @@
 "source": "definition in 0x00000001401711D0",
 "text": "Setting_00000001400A4060* sub_00000001401711D0();"
 },
+"0x00000001401716A0": {
+"name": "sub_00000001401716A0",
+"proto": "String_140035890*(String_140035890*,char const*)",
+"source": "definition in 0x00000001401716A0",
+"text": "String_140035890* sub_00000001401716A0(String_140035890* pString, const char* pText);"
+},
 "0x00000001401718F0": {
 "name": "sub_00000001401718F0",
 "proto": "void**(void**,void**)",
