@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A2B040",
+ "target": "sub_0000000140A2B040",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyDescriptor_140A2B040"
+ ],
+ "functions_verified": [
+  "0x0000000140A2B040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0e4f89d1f03950b32c4313082ae18777861cdcaa247d5653cc998076abc8aada",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:54:08",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": []
+}
