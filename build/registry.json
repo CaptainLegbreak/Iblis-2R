@@ -18229,10 +18229,10 @@
 "text": "extern const char g_0000000141820A48[];"
 },
 "0x0000000141820B10": {
-"name": "g_0000000141820B10",
+"name": "g_000000014180A0A8",
 "proto": "char[]",
-"source": "declarations in 1 unit(s)",
-"text": "extern const char g_0000000141820B10[];"
+"source": "declarations in 2 unit(s)",
+"text": "extern const char g_000000014180A0A8[];"
 },
 "0x0000000141820B70": {
 "name": "g_0000000141820B70",
@@ -32055,7 +32055,7 @@
 "0x0000000141DEAF58": {
 "name": "g_0000000141DEAF58",
 "proto": "ProtoString_1413B9650*",
-"source": "declarations in 861 unit(s)",
+"source": "declarations in 862 unit(s)",
 "text": "extern ProtoString_1413B9650* g_0000000141DEAF58;"
 },
 "0x0000000141DEAF70": {
@@ -240087,10 +240087,10 @@
 "text": "void sub_000000014151A3B0();"
 },
 "0x000000014151A640": {
-"name": "sub_000000014151A640",
-"proto": "Object_14151A7C0*(void*)",
-"source": "declarations in 1 unit(s)",
-"text": "Object_14151A7C0* sub_000000014151A640(void* pMemory);"
+"name": "sub_00000001414151A640",
+"proto": "void*(D2Message14151A640Strc*)",
+"source": "definition in 0x000000014151A640",
+"text": "void* sub_00000001414151A640(D2Message14151A640Strc* pObject);"
 },
 "0x000000014151A700": {
 "name": "Message_14151A700::~Message_14151A700",

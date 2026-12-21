@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014151A640",
  "target": "sub_00000001414151A640",
  "problems": [],
@@ -30,5 +30,7 @@
    "last_problem": "Object_14151A640::Object_14151A640+0x44: g_0000000141DEAF58 is marked 0x141deaf58 but the original uses 0x14151a688",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 16:51:53"
 }
