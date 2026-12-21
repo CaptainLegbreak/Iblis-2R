@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141251B50",
+ "target": "Message_141251B50::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141251B50::HasFields, WriteVarint32ToArray, WriteTagToArray, WriteMessageToArray, Message_141251B50::HasBit, Message_141251B50::sub2"
+ ],
+ "functions_verified": [
+  "0x0000000140A6B9B0",
+  "0x0000000141251B50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x26",
+   "callee": "0x0000000141252360",
+   "name": "",
+   "argument": 1,
+   "removed": "mov ecx, 1",
+   "bytes": "b901000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e915a88cd10268db3560146f6b41537fc9d164bfb13bd66c0492cc0fc80d1c85",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:24:58",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2sg",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:12:18",
+   "released": "2026-12-16 15:16:17",
+   "reason": "blocked on LTCG dropped arg: callee 0x141252360 never reads rcx and none of its 3 call sites sets it; EQUAL with a manual dropped [0] entry added in memory, otherwise only our mov ecx,1 differs. Owner: add 0x141252360 dropped [0] to build/ltcg_dropped_args.json",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "Message_141251B50::Serialize: ours is 170 bytes, the original is 165",
+   "best": true
+  }
+ ]
+}

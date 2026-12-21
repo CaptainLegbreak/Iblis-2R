@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014127EA40",
+ "target": "Message_14127EA40::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141282760::HasFields, WriteVarint32ToArray, WriteTagToArray, Item_141282760::HasBit, Item_141282760::Serialize, Message_14127EA40::HasBit, Message_14127EA40::sub"
+ ],
+ "functions_verified": [
+  "0x0000000140711FE0",
+  "0x0000000140713C40",
+  "0x0000000140719C70",
+  "0x0000000140A6B9B0",
+  "0x0000000140A6BAE0",
+  "0x000000014127EA40",
+  "0x0000000141282760"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x42",
+   "callee": "0x0000000141282760",
+   "name": "sub_0000000141282760",
+   "argument": 1,
+   "removed": "mov ecx, 2",
+   "bytes": "b902000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8ee52cf6e296e5016019d6fa26c98ba3af2e72b9a2b424306b819ec170e4c08f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:25:05",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2si",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:17:19",
+   "released": "2026-12-16 15:22:04",
+   "reason": "only diff: our 'mov ecx,2' for callee 0x141282760, whose field-number arg LTCG dropped (rcx unset at all 6 call sites, callee writes rcx before reading). Needs a manual ltcg_dropped_args.json entry dropped [0]; with that entry overridden in memory this source is EQUAL. See NOTES.md",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "Message_14127EA40::Serialize: ours is 177 bytes, the original is 172",
+   "best": true
+  }
+ ]
+}
