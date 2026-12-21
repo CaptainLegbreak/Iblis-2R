@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 06:08:15Z",
+  "reason": "SSE-heavy (74 xmm ops) with a GS cookie; needs an intrinsics rewrite"
+ }
+]
