@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412AC0B0",
+ "target": "Message_1412AC0B0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001412AC0B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "463027994804b0405f3912cd592585f50847564e4d93b3e2b3ab84569ab9e4fd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 18:21:30",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 08:03:39",
+   "released": "2026-12-14 08:09:10",
+   "reason": "protobuf Clear family: body matches; only the shrink-wrapped loop register save differs (original rdx home [rsp+0x38], ours rcx home [rsp+0x30]). Address-taken locals, const& temporaries, metadata member and pointer-to-pointer helpers did not move it",
+   "compiles": 5,
+   "distance": 2,
+   "last_problem": "sub_00000001412AC0B0: 2 byte(s) differ, first at +0x3e: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  },
+  {
+   "chat": "2r-c11k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:46:38",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
