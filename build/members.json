@@ -46013,6 +46013,14 @@
 "0x0000000140478660"
 ]
 },
+"D2SkillsTxt_14035C2D0": {
+"nSkillId": [
+0,
+2,
+"short nSkillId;",
+"0x000000014035C2D0"
+]
+},
 "D2SortedRecordStrc": {
 "nPrimary": [
 4,
@@ -89227,6 +89235,32 @@
 "0x00000001404CA030"
 ]
 },
+"Message_1404D1030": {
+"bFlag": [
+24,
+1,
+"bool bFlag;",
+"0x00000001404D1030"
+],
+"nAction": [
+0,
+8,
+"unsigned long long nAction;",
+"0x00000001404D1030"
+],
+"nTarget": [
+8,
+8,
+"unsigned long long nTarget;",
+"0x00000001404D1030"
+],
+"pData": [
+16,
+8,
+"void* pData;",
+"0x00000001404D1030"
+]
+},
 "Message_1404E5600": {
 "aHasBits": [
 16,
@@ -125787,6 +125821,14 @@
 "0x00000001404D6170"
 ]
 },
+"Object_1404D6230": {
+"pVtbl": [
+0,
+8,
+"void** pVtbl;",
+"0x00000001404D6230"
+]
+},
 "Object_1404DBAA0": {
 "nEntries": [
 560,
@@ -156063,6 +156105,32 @@
 "0x000000014035C180"
 ]
 },
+"Packet_14035C2D0": {
+"aSkills": [
+6,
+3,
+"SkillEntry_14035C2D0 aSkills[1];",
+"0x000000014035C2D0"
+],
+"nCommand": [
+0,
+1,
+"unsigned char nCommand;",
+"0x000000014035C2D0"
+],
+"nSkills": [
+1,
+1,
+"unsigned char nSkills;",
+"0x000000014035C2D0"
+],
+"nUnitId": [
+2,
+4,
+"int nUnitId;",
+"0x000000014035C2D0"
+]
+},
 "Packet_14035E3C0": {
 "nCommand": [
 0,
@@ -169715,6 +169783,14 @@
 "0x0000000140EFB5A0"
 ]
 },
+"Registry_140F799B0": {
+"tMember": [
+8,
+8,
+"char tMember[8];",
+"0x0000000140F799B0"
+]
+},
 "Registry_1410C4C30": {
 "tListeners": [
 312,
@@ -179929,6 +180005,20 @@
 "0x000000014027FCF0"
 ]
 },
+"SkillEntry_14035C2D0": {
+"nLevel": [
+2,
+1,
+"unsigned char nLevel;",
+"0x000000014035C2D0"
+],
+"nSkillId": [
+0,
+2,
+"short nSkillId;",
+"0x000000014035C2D0"
+]
+},
 "SkillId": {
 "id": [
 0,
@@ -179967,6 +180057,14 @@
 8,
 "Skill_140150290* pFirstSkill;",
 "0x0000000140150290"
+]
+},
+"SkillList_14035C2D0": {
+"pFirstSkill": [
+0,
+8,
+"Skill_14035C2D0* pFirstSkill;",
+"0x000000014035C2D0"
 ]
 },
 "SkillNode_1400FD5D0": {
@@ -180117,6 +180215,26 @@
 8,
 "SkillsTxt_140150290* pSkillsTxt;",
 "0x0000000140150290"
+]
+},
+"Skill_14035C2D0": {
+"nSkillLevel": [
+56,
+4,
+"int nSkillLevel;",
+"0x000000014035C2D0"
+],
+"pNextSkill": [
+8,
+8,
+"Skill_14035C2D0* pNextSkill;",
+"0x000000014035C2D0"
+],
+"pSkillsTxt": [
+0,
+8,
+"D2SkillsTxt_14035C2D0* pSkillsTxt;",
+"0x000000014035C2D0"
 ]
 },
 "Skills": {
@@ -193349,6 +193467,20 @@
 "0x0000000140605770"
 ]
 },
+"Storage_14060C0B0": {
+"pFunctor": [
+8,
+8,
+"void* pFunctor;",
+"0x000000014060C0B0"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x000000014060C0B0"
+]
+},
 "Storage_14061F660": {
 "pFunctor": [
 8,
@@ -199735,6 +199867,20 @@
 "0x0000000141198E80"
 ]
 },
+"Sub_1411AD1D0": {
+"nCachedSize": [
+20,
+4,
+"int nCachedSize;",
+"0x00000001411AD1D0"
+],
+"pField1": [
+24,
+8,
+"IMessage* pField1;",
+"0x00000001411AD1D0"
+]
+},
 "Sub_1411BC6D0": {
 "nCachedSize": [
 20,
@@ -199749,6 +199895,26 @@
 4,
 "int nCachedSize;",
 "0x00000001411BE4F0"
+]
+},
+"Sub_1411C24E0": {
+"nCachedSize": [
+20,
+4,
+"int nCachedSize;",
+"0x00000001411C24E0"
+],
+"pField1": [
+24,
+8,
+"IMessage* pField1;",
+"0x00000001411C24E0"
+],
+"pField2": [
+32,
+8,
+"IMessage* pField2;",
+"0x00000001411C24E0"
 ]
 },
 "Sub_1411E1410": {
@@ -209947,6 +210113,26 @@
 8,
 "PlayerData_14033AAC0* pPlayerData;",
 "0x000000014033AAC0"
+]
+},
+"Unit_14035C2D0": {
+"nUnitId": [
+8,
+4,
+"int nUnitId;",
+"0x000000014035C2D0"
+],
+"nVersion": [
+445,
+1,
+"unsigned char nVersion;",
+"0x000000014035C2D0"
+],
+"pSkills": [
+256,
+8,
+"SkillList_14035C2D0* pSkills;",
+"0x000000014035C2D0"
 ]
 },
 "Unit_14035EB80": {

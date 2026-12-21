@@ -3467,6 +3467,7 @@ struct D2Shared140F82210Strc;
 struct D2SizeStrc;
 struct D2SkillStrc;
 struct D2SkillsTxt;
+struct D2SkillsTxt_14035C2D0;
 struct D2SortedRecordStrc;
 struct D2Source140A15D00Strc;
 struct D2SourceStrc;
@@ -6866,6 +6867,7 @@ struct Message_140236B00;
 struct Message_1403C6190;
 struct Message_140401B70;
 struct Message_1404CA030;
+struct Message_1404D1030;
 struct Message_1404E5600;
 struct Message_1404E5770;
 struct Message_140565CD0;
@@ -9294,6 +9296,7 @@ struct Object_1404CDAA0;
 struct Object_1404CDB30;
 struct Object_1404D5E80;
 struct Object_1404D6170;
+struct Object_1404D6230;
 struct Object_1404DBAA0;
 struct Object_1404E54E0;
 struct Object_1404E5FE0;
@@ -11147,6 +11150,7 @@ struct Packet_140101280;
 struct Packet_1401017B0;
 struct Packet_140146020;
 struct Packet_14035C180;
+struct Packet_14035C2D0;
 struct Packet_14035E3C0;
 struct Packet_14035E560;
 struct Packet_14035FA10;
@@ -12071,6 +12075,7 @@ struct Registry_140982590;
 struct Registry_140B36D20;
 struct Registry_140C82170;
 struct Registry_140EFB5A0;
+struct Registry_140F799B0;
 struct Registry_1410C4C30;
 struct Registry_1413323B0;
 struct Registry_141333860;
@@ -12747,11 +12752,13 @@ struct Size_14103CFA0;
 struct Size_1410C18B0;
 struct Sizes_140A2A930;
 struct Skill;
+struct SkillEntry_14035C2D0;
 struct SkillId;
 struct SkillList;
 struct SkillList_1400BD550;
 struct SkillList_1400FD5D0;
 struct SkillList_140150290;
+struct SkillList_14035C2D0;
 struct SkillNode_1400FD5D0;
 struct SkillRecord;
 struct SkillRecordPrefix;
@@ -12762,6 +12769,7 @@ struct SkillRow;
 struct Skill_1400BD550;
 struct Skill_140150290;
 struct Skill_1401D5920;
+struct Skill_14035C2D0;
 struct Skills;
 struct Skills28FCA0;
 struct SkillsRecord_14020CE10;
@@ -13641,6 +13649,7 @@ struct Storage_140605500;
 struct Storage_1406055D0;
 struct Storage_1406056A0;
 struct Storage_140605770;
+struct Storage_14060C0B0;
 struct Storage_14061F660;
 struct Storage_14061F740;
 struct Storage_14061F820;
@@ -14161,8 +14170,10 @@ struct Sub_141194120;
 struct Sub_141198E80;
 struct Sub_14119D090;
 struct Sub_1411A2150;
+struct Sub_1411AD1D0;
 struct Sub_1411BC6D0;
 struct Sub_1411BE4F0;
+struct Sub_1411C24E0;
 struct Sub_1411E1410;
 struct Sub_1411E2E50;
 struct Sub_1411E5720;
@@ -14860,6 +14871,7 @@ struct Unit_140335020;
 struct Unit_140339860;
 struct Unit_14033AA50;
 struct Unit_14033AAC0;
+struct Unit_14035C2D0;
 struct Unit_14035EB80;
 struct Unit_14035EBE0;
 struct Unit_14035ED40;
@@ -42131,6 +42143,11 @@ struct D2SkillsTxt
     unsigned char nEType;                            // +0x284  0x0000000140459FB0
 };
 
+struct D2SkillsTxt_14035C2D0
+{
+    short nSkillId;                                  // +0x00  0x000000014035C2D0
+};
+
 struct D2SortedRecordStrc
 {
     int nSecondary;                                  // +0x00  0x00000001404BE2C0
@@ -62235,6 +62252,14 @@ struct Message_1404CA030
     bool bFlag;                                      // +0x18  0x00000001404CA030
 };
 
+struct Message_1404D1030
+{
+    unsigned long long nAction;                      // +0x00  0x00000001404D1030
+    unsigned long long nTarget;                      // +0x08  0x00000001404D1030
+    void* pData;                                     // +0x10  0x00000001404D1030
+    bool bFlag;                                      // +0x18  0x00000001404D1030
+};
+
 struct Message_1404E5600
 {
     char _unk0x00[0x10];
@@ -79165,6 +79190,11 @@ struct Object_1404D6170
     RefCount_1407C6840* pRep;                        // +0x10  0x00000001404D6170
 };
 
+struct Object_1404D6230
+{
+    void** pVtbl;                                    // +0x00  0x00000001404D6230
+};
+
 struct Object_1404DBAA0
 {
     char _unk0x00[0x168];
@@ -93885,6 +93915,20 @@ struct Packet_14035C180
     unsigned char bState7;                           // +0x0B  0x000000014035C180
 };
 
+struct SkillEntry_14035C2D0
+{
+    short nSkillId;                                  // +0x00  0x000000014035C2D0
+    unsigned char nLevel;                            // +0x02  0x000000014035C2D0
+};
+
+struct Packet_14035C2D0
+{
+    unsigned char nCommand;                          // +0x00  0x000000014035C2D0
+    unsigned char nSkills;                           // +0x01  0x000000014035C2D0
+    int nUnitId;                                     // +0x02  0x000000014035C2D0
+    SkillEntry_14035C2D0 aSkills[1];                 // +0x06  0x000000014035C2D0
+};
+
 struct Packet_14035E3C0
 {
     unsigned char nCommand;                          // +0x00  0x000000014035E3C0
@@ -99715,6 +99759,12 @@ struct Registry_140EFB5A0
     unsigned int nChunks;                            // +0x220  0x0000000140EFB5A0
 };
 
+struct Registry_140F799B0
+{
+    char _unk0x00[0x8];
+    char tMember[8];                                 // +0x08  0x0000000140F799B0
+};
+
 struct Registry_1410C4C30
 {
     char _unk0x00[0x138];
@@ -103931,6 +103981,11 @@ struct SkillList_140150290
     Skill_140150290* pFirstSkill;                    // +0x00  0x0000000140150290
 };
 
+struct SkillList_14035C2D0
+{
+    Skill_14035C2D0* pFirstSkill;                    // +0x00  0x000000014035C2D0
+};
+
 struct SkillNode_1400FD5D0
 {
     SkillRecord_1400FD5D0* pRecord;                  // +0x00  0x00000001400FD5D0
@@ -103996,6 +104051,14 @@ struct Skill_140150290
     char _unk0x10[0x30];
     int nSkillLevel;                                 // +0x40  0x0000000140150290
     int nOwnerGUID;                                  // +0x44  0x0000000140150290
+};
+
+struct Skill_14035C2D0
+{
+    D2SkillsTxt_14035C2D0* pSkillsTxt;               // +0x00  0x000000014035C2D0
+    Skill_14035C2D0* pNextSkill;                     // +0x08  0x000000014035C2D0
+    char _unk0x10[0x28];
+    int nSkillLevel;                                 // +0x38  0x000000014035C2D0
 };
 
 struct Skills
@@ -109460,6 +109523,12 @@ struct Storage_140605770
     void* pFunctor;                                  // +0x08  0x0000000140605770
 };
 
+struct Storage_14060C0B0
+{
+    void* pfManager;                                 // +0x00  0x000000014060C0B0
+    void* pFunctor;                                  // +0x08  0x000000014060C0B0
+};
+
 struct Storage_14061F660
 {
     void* pfManager;                                 // +0x00  0x000000014061F660
@@ -112071,6 +112140,13 @@ struct Sub_141198E80
     int nCachedSize;                                 // +0x14  0x0000000141198E80
 };
 
+struct Sub_1411AD1D0
+{
+    char _unk0x00[0x14];
+    int nCachedSize;                                 // +0x14  0x00000001411AD1D0
+    IMessage* pField1;                               // +0x18  0x00000001411AD1D0
+};
+
 struct Sub_1411BC6D0
 {
     char _unk0x00[0x14];
@@ -112081,6 +112157,14 @@ struct Sub_1411BE4F0
 {
     char _unk0x00[0x14];
     int nCachedSize;                                 // +0x14  0x00000001411BE4F0
+};
+
+struct Sub_1411C24E0
+{
+    char _unk0x00[0x14];
+    int nCachedSize;                                 // +0x14  0x00000001411C24E0
+    IMessage* pField1;                               // +0x18  0x00000001411C24E0
+    IMessage* pField2;                               // +0x20  0x00000001411C24E0
 };
 
 struct Sub_1411E1410
@@ -116396,6 +116480,16 @@ struct Unit_14033AAC0
     int nUnitId;                                     // +0x08  0x000000014033AAC0
     char _unk0x0C[0x4];
     PlayerData_14033AAC0* pPlayerData;               // +0x10  0x000000014033AAC0
+};
+
+struct Unit_14035C2D0
+{
+    char _unk0x00[0x8];
+    int nUnitId;                                     // +0x08  0x000000014035C2D0
+    char _unk0x0C[0xF4];
+    SkillList_14035C2D0* pSkills;                    // +0x100  0x000000014035C2D0
+    char _unk0x108[0xB5];
+    unsigned char nVersion;                          // +0x1BD  0x000000014035C2D0
 };
 
 struct Unit_14035EB80
