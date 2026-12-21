@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140150290",
+ "target": "sub_0000000140150290",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetSkill_140150290"
+ ],
+ "functions_verified": [
+  "0x0000000140150290"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "79335128a5e85980a26766d7bfd3e5a2a9da91ca7f19e101173d23bf938a04cb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:49:54",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 2,
+ "history": []
+}
