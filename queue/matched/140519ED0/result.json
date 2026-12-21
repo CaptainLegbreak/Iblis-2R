@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140519ED0",
  "target": "thunk:vcall:C_140519ED0",
  "problems": [],
@@ -40,5 +40,7 @@
    "distance": 4,
    "last_problem": "sub_0000000140519ED0: 4 byte(s) differ, first at +0x3: ours 48 ff 60 08 / original ff 60 08 cc"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 01:48:50"
 }
