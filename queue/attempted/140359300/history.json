@@ -19,5 +19,16 @@
   "distance": 1035,
   "last_problem": "sub_0000000140359300: ours is 190 bytes, the original is 145",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:26:14Z",
+  "released": "2026-12-21 04:29:27Z",
+  "reason": "progress (candidate): with 0x140377260 in an anonymous namespace (noinline) the body is right; left is register colouring only (original game r10, action r9, enabled r11; ours r11/r10/r9), because the 6-argument call needs r9 for its 4th argument. Tried a field for +0x10, read order, a bool flag and an argument-pointer local",
+  "compiles": 9,
+  "distance": 1007,
+  "last_problem": "sub_0000000140359300: ours is 152 bytes, the original is 145",
+  "best": true
  }
 ]
