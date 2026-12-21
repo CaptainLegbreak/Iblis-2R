@@ -1143,13 +1143,13 @@
 "0x00000001416B5270": {
 "name": "g_00000001416B5270",
 "proto": "__m128",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern const __m128 g_00000001416B5270;"
 },
 "0x00000001416B5280": {
 "name": "g_00000001416B5280",
 "proto": "__m128",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern const __m128 g_00000001416B5280;"
 },
 "0x00000001416BFD30": {
@@ -35011,7 +35011,7 @@
 "text": "extern Message_1411E8820* g_0000000141E0FD88;"
 },
 "0x0000000141E10188": {
-"name": "g_0000000141E10188",
+"name": "default_instance_",
 "proto": "Message14125BF50*",
 "source": "declarations in 3 unit(s)",
 "text": "extern Message14125BF50* g_0000000141E10188;"
@@ -35035,7 +35035,7 @@
 "text": "extern Message* g_0000000141E101B0;"
 },
 "0x0000000141E101B8": {
-"name": "g_0000000141E101B8",
+"name": "default_instance_",
 "proto": "Message_14125B3C0*",
 "source": "declarations in 3 unit(s)",
 "text": "extern Message_14125B3C0* g_0000000141E101B8;"
@@ -145706,6 +145706,12 @@
 "source": "declarations in 2 unit(s)",
 "text": "void sub_000000014087BF90(void* pTarget, void* pData);"
 },
+"0x000000014087DE20": {
+"name": "sub_000000014087DE20",
+"proto": "void(void*,Input_14087DE20 const*,Output_14087DE20*)",
+"source": "definition in 0x000000014087DE20",
+"text": "void sub_000000014087DE20(void* pUnused, const Input_14087DE20* pInput, Output_14087DE20* pOutput);"
+},
 "0x0000000140883F00": {
 "name": "sub_0000000140883F00",
 "proto": "void(void**)",
@@ -215001,10 +215007,10 @@
 "text": "unsigned char* Message_14123FEE0::SerializeWithCachedSizesToArray(unsigned char* pTarget);"
 },
 "0x000000014123FF50": {
-"name": "ByteSize",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "Object_14123FBB0::ByteSize",
+"proto": "int() const",
+"source": "definition in 0x000000014123FF50",
+"text": "int Object_14123FBB0::ByteSize() const;"
 },
 "0x000000014123FFB0": {
 "name": "Message_000000014123FFB0::MergeFrom",
@@ -216938,6 +216944,12 @@
 "source": "definition in 0x000000014125B790",
 "text": "unsigned char* sub_000000014125B790(Message_14125B790* pThis, unsigned char* pTarget);"
 },
+"0x000000014125B820": {
+"name": "Message_14125B820::ByteSize",
+"proto": "int() const",
+"source": "definition in 0x000000014125B820",
+"text": "int Message_14125B820::ByteSize() const;"
+},
 "0x000000014125B8B0": {
 "name": "Message_000000014125B8B0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -216973,6 +216985,12 @@
 "proto": "unsigned char*(Message_14125BCF0*,unsigned char*)",
 "source": "definition in 0x000000014125BCF0",
 "text": "unsigned char* sub_000000014125BCF0(Message_14125BCF0* pThis, unsigned char* pTarget);"
+},
+"0x000000014125BD80": {
+"name": "Message_14125BD80::ByteSize",
+"proto": "int() const",
+"source": "definition in 0x000000014125BD80",
+"text": "int Message_14125BD80::ByteSize() const;"
 },
 "0x000000014125BE10": {
 "name": "Message_000000014125BE10::MergeFrom",
@@ -218833,6 +218851,12 @@
 "proto": "unsigned char*(int,Message_141279FA0 const&,unsigned char*)",
 "source": "definition in 0x0000000141279FA0",
 "text": "unsigned char* sub_0000000141279FA0(int nField, const Message_141279FA0& tMessage, unsigned char* pTarget);"
+},
+"0x000000014127A080": {
+"name": "sub_000000014127A080",
+"proto": "int(Message_14127A080 const&)",
+"source": "definition in 0x000000014127A080",
+"text": "int sub_000000014127A080(const Message_14127A080& value);"
 },
 "0x000000014127A150": {
 "name": "sub_000000014127A150",
@@ -230960,6 +230984,12 @@
 "source": "definition in 0x00000001413BA1B0",
 "text": "void sub_00000001413BA1B0(Message_1413BA1B0* pThis, void* pOutput);"
 },
+"0x00000001413BA220": {
+"name": "Object_1413BA220::ByteSize",
+"proto": "int() const",
+"source": "definition in 0x00000001413BA220",
+"text": "int Object_1413BA220::ByteSize() const;"
+},
 "0x00000001413BA2B0": {
 "name": "sub_00000001413BA2B0",
 "proto": "void()",
@@ -232075,6 +232105,12 @@
 "proto": "void(Message_1413C73C0*,void*)",
 "source": "definition in 0x00000001413C73C0",
 "text": "void sub_00000001413C73C0(Message_1413C73C0* pThis, void* pOutput);"
+},
+"0x00000001413C7490": {
+"name": "Object_1413C7490::ByteSize",
+"proto": "int() const",
+"source": "definition in 0x00000001413C7490",
+"text": "int Object_1413C7490::ByteSize() const;"
 },
 "0x00000001413C7510": {
 "name": "sub_00000001413C7510",

@@ -1104,6 +1104,7 @@ struct BoxList_140766990;
 struct Box_1406B4EB0;
 struct Box_140766990;
 struct Box_140D4F390;
+struct Box_140D56720;
 struct Box_140F141E0;
 struct Box_1410D3C90;
 struct Boxes_140766990;
@@ -5842,6 +5843,7 @@ struct Inner_141409340;
 struct Inner_1414B68F0;
 struct Input_0000000140DD6AB0;
 struct Input_14007E730;
+struct Input_14087DE20;
 struct Input_1414D1670;
 struct InsertResult_140B63E60;
 struct InsertResult_1414E6170;
@@ -10269,6 +10271,7 @@ struct Outer_1408E7A70;
 struct Outline_00000001409F3560;
 struct Outline_00000001409F3970;
 struct Outline_1409F3440;
+struct Output_14087DE20;
 struct Output_140A2DD00;
 struct Output_140F0AA30;
 struct OverrideRecord_140A60560;
@@ -22581,7 +22584,7 @@ struct BlzHashNode
     union
     {
         unsigned char nKey;                          // +0x08  0x000000014016E610
-        const char* pKey;                            // +0x08  0x000000014006BA70
+        const void* pKey;                            // +0x08  0x000000014006BA70
     };
     unsigned long long nKeyLength;                   // +0x10  0x000000014006BA70
 };
@@ -24893,6 +24896,11 @@ struct Box_140766990
 struct Box_140D4F390
 {
     char _unk0x00[0x10];                           // size only, from 0x0000000140D4F390
+};
+
+struct Box_140D56720
+{
+    char _unk0x00[0x20];                           // size only, from 0x000000014087DE20
 };
 
 struct Box_140F141E0
@@ -54925,6 +54933,17 @@ struct Input_14007E730
     Buttons_14007E730* pButtons;                     // +0x00  0x000000014007E730
 };
 
+struct Matrix_140D56720
+{
+    __m128 r[4];                                     // +0x00  0x000000014087DE20
+};
+
+struct Input_14087DE20
+{
+    char _unk0x00[0x40];
+    Matrix_140D56720 tTransform;                     // +0x40  0x000000014087DE20
+};
+
 struct Input_1414D1670
 {
     int nSize;                                       // +0x00  0x00000001414D1670
@@ -59153,11 +59172,6 @@ struct Matrix_1409F7940
     int n48;                                         // +0x48  0x00000001409F7940
     int n4C;                                         // +0x4C  0x00000001409F7940
     int n50;                                         // +0x50  0x00000001409F7940
-};
-
-struct Matrix_140D56720
-{
-    __m128 r[4];                                     // +0x00  0x0000000140D56720
 };
 
 struct Row_140EDB480
@@ -87195,6 +87209,13 @@ struct Outline_1409F3440
     char _unk0x04[0x4];
     Point_1409F3440* pPoints;                        // +0x08  0x00000001409F3440
     char* pTags;                                     // +0x10  0x00000001409F3440
+};
+
+struct Output_14087DE20
+{
+    char _unk0x00[0x20];
+    Box_140D56720 tLocal;                            // +0x20  0x000000014087DE20
+    Box_140D56720 tWorld;                            // +0x40  0x000000014087DE20
 };
 
 struct Output_140F0AA30

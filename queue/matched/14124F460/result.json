@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014124F460",
  "target": "WireFormatLite::MessageSizeNoVirtual",
  "problems": [
@@ -36,5 +36,7 @@
    "last_problem": "sub_000000014124F460: ours is 170 bytes, the original is 153",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:56:40"
 }

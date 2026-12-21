@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014125BD80",
  "target": "Message_14125BD80::ByteSize",
  "problems": [
@@ -37,5 +37,7 @@
    "last_problem": "sub_000000014125BD80: ours is 133 bytes, the original is 134",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:56:40"
 }

@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001413BA220",
  "target": "Object_1413BA220::ByteSize",
  "problems": [
@@ -34,5 +34,7 @@
    "last_problem": "sub_00000001413BA220: ours is 141 bytes, the original is 129",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:56:40"
 }
