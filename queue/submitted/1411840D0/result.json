@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411840D0",
+ "target": "sub_00000001411840D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CodedOutputStream_1411840D0::GetDirectBufferForNBytesAndAdvance, WriteMessageMaybeToArray_1411840D0"
+ ],
+ "functions_verified": [
+  "0x00000001411840D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "63354a8ebff3d4d554cbec0ad4dbc50b25b25bb6a4e0ba429cedda80d02814ba",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:31:37",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": []
+}
