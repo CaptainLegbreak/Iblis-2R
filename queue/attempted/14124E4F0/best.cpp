@@ -1,65 +1,64 @@
-// 0x000000014124E4F0  New(): allocates and constructs a generated protobuf (2.x) message of 0x50 bytes with a
-// string field (shared empty string), two scalar fields, a repeated field and one more scalar.
+typedef unsigned long long size_t;
+[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
+extern "C" void* memset(void*, int, unsigned long long);
+#pragma intrinsic(memset)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
-#include "D2R/Allocator.h"
-#include <cstring>
-
-extern const char g_00000001417E5868[];   // 0x00000001417E5868
-
-struct ProtoString_1413B9650;
-
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-
-inline const ProtoString_1413B9650& GetEmptyStringAlreadyInited_14124E4F0()
+struct IAllocator
 {
-    return *g_0000000141DEAF58;
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
+extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+
+inline IAllocator* GetAllocator()
+{
+    if (!g_0000000141F2E780)
+    {
+        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
+        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+    }
+    return g_0000000141F2E780;
 }
 
-// GetEmptyString(): makes sure the shared empty string exists.
+struct ProtoString_1413B9650;
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+extern const char g_00000001417E5868[];   // 0x00000001417E5868
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 
-struct UnknownFieldSet_14124E4F0
-{
-    void* pFields;
-    UnknownFieldSet_14124E4F0() : pFields(nullptr) {}
-};
-
-// A repeated field: its constructor zeroes it.
 struct Repeated_14124E4F0
 {
     void* pElements;
     int n08;
     int n0C;
     int n10;
-    Repeated_14124E4F0()
-        : pElements(0), n08(0), n0C(0), n10(0)
-    {
-    }
+    Repeated_14124E4F0() : pElements(0), n08(0), n0C(0), n10(0) {}
 };
 
-// A generated protobuf (2.x) message, 0x50 bytes.
 struct Message_14124E4F0
 {
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_14124E4F0 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    ProtoString_1413B9650* p18;                // 0x18
-    unsigned long long n20;                    // 0x20
-    unsigned long long n28;                    // 0x28
-    Repeated_14124E4F0 tRepeated30;            // 0x30
-    unsigned long long n48;                    // 0x48
+    const void* pVtbl;
+    void* pMetadata;
+    unsigned aHasBits[1];
+    int nCachedSize;
+    ProtoString_1413B9650* p18;
+    unsigned long long n20;
+    unsigned long long n28;
+    Repeated_14124E4F0 tRepeated30;
+    unsigned long long n48;
 
-    Message_14124E4F0()
-        : pVtbl(g_00000001417E5868)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
+    Message_14124E4F0() : pVtbl(g_00000001417E5868), pMetadata(0), tRepeated30()
     {
         sub_0000000140713320();
-        p18 = const_cast<ProtoString_1413B9650*>(&GetEmptyStringAlreadyInited_14124E4F0());
+        p18 = g_0000000141DEAF58;
+        _ReadWriteBarrier();
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
         n20 = 0;
