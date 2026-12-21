@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F6A260",
+ "target": "PoolStrc::sub_0000000140F6A260",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PoolItemListStrc::begin, PoolItemListStrc::end, Pool_GetTotal, FloorLog2"
+ ],
+ "functions_verified": [
+  "0x0000000140F6A260"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "71ca1a7d9a9328003c066ff05c2ac972e308f71c9ea5a379ebfd551f43bc8ead",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:53:28",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": []
+}
