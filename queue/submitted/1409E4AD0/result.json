@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409E4AD0",
+ "target": "sub_00000001409E4AD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): fmix32"
+ ],
+ "functions_verified": [
+  "0x00000001409E4AD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d2d5fa2e26d3d6d66b157a86aaddec5f528e18b2755bba9dd1228b48d202401f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:29:49",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": []
+}
