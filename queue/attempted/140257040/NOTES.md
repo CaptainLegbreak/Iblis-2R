@@ -17,3 +17,9 @@ pointer at +8, arguments by reference (pointer-sized, int, pointer-sized), tail 
   enum/struct argument types, pointer return type, volatile arguments, `void*` callee with a cast.
 - `volatile` callee pointer loads it first, but into rax, not r11: 14 bytes differ (closest).
 - Not tried: the real <functional> header, or an std::invoke_r-style conversion of the result.
+
+## 2r-cm01 (claude), 2026-12-21 13:08:30Z
+
+## 2r-cm01 (claude), 2026-12-21
+
+Close-miss sweep (see work/scan/close_miss_forms.md). Tried 10 forms (direct call, pfn declared first, arg local, typedef pfn, (*pfn), all locals, auto& pfn, (*pCallback).pfn, void* cast, pfn+arg locals). Direct/best shape keeps 4-byte r10/r11 swap; other shapes 14-20 bytes differ.
