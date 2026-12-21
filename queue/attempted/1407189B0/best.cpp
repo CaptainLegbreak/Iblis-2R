@@ -1,60 +1,85 @@
-struct Unknown_14074CA20
+// WireFormatLite::MessageSizeNoVirtual for a protobuf 2.6 generated message, out of line, with its ByteSize inlined
+// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/message.h"
+#include "google/protobuf/unknown_field_set.h"
+#include "google/protobuf/wire_format_lite.h"
+#include "google/protobuf/repeated_field.h"
+#include "google/protobuf/wire_format_lite_inl.h"
+#include "google/protobuf/io/coded_stream_ltcg.h"
+#include "google/protobuf/wire_format.h"
+#include "google/protobuf/wire_format_ltcg.h"
+
+class Message_1407189B0 : public ::google::protobuf::Message
 {
-    char prefix[8];
-    unsigned long long count;
+public:
+    inline bool has_bit0() const { return (_has_bits_[0] & 0x00000001u) != 0; }
+    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000002u) != 0; }
+    inline ::google::protobuf::int32 field_18() const { return field_18_; }
+    inline bool has_bit2() const { return (_has_bits_[0] & 0x00000004u) != 0; }
+    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000008u) != 0; }
+    inline ::google::protobuf::uint32 field_20() const { return field_20_; }
+    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
+    __forceinline int ByteSize() const;
+private:
+    ::google::protobuf::UnknownFieldSet _unknown_fields_;
+    ::google::protobuf::uint32 _has_bits_[1];
+    mutable int _cached_size_;
+    ::google::protobuf::int32 field_18_;   // 0x18
+    ::google::protobuf::uint32 field_20_;   // 0x20
 };
 
-int Size(Unknown_14074CA20** ppUnknown);   // 0x0000000140A6CFB0
+__forceinline int Message_1407189B0::ByteSize() const {
+  int total_size = 0;
 
-struct Message_1407189B0
-{
-    void* pVtbl;                        // 0x00
-    Unknown_14074CA20* pUnknown;        // 0x08
-    unsigned int nHasBits;              // 0x10
-    int nCachedSize;                    // 0x14
-    int nInt;                           // 0x18
-    char pad1C[4];
-    unsigned int nUInt;                 // 0x20
-};
-
-inline unsigned int VarintSize32_1407189B0(unsigned int nValue)
-{
-    if (nValue < 0x80)
-        return 1;
-    if (nValue < 0x4000)
-        return 2;
-    if (nValue < 0x200000)
-        return 3;
-    return nValue < 0x10000000 ? 4 : 5;
-}
-
-inline unsigned int Int32Size_1407189B0(int nValue)
-{
-    if (nValue < 0)
-        return 10;
-    return VarintSize32_1407189B0(nValue);
-}
-
-// Message size (two one-byte fields, an int32 and a uint32, plus the unknown fields), cached, returned with the
-// size of its length prefix added.
-// 0x00000001407189B0
-unsigned int sub_00000001407189B0(Message_1407189B0* pMessage)
-{
-    unsigned int nTotal = 0;
-    unsigned int nHasBits = pMessage->nHasBits;
-    if (static_cast<unsigned char>(nHasBits))
-    {
-        if (nHasBits & 1)
-            nTotal += 2;
-        if (static_cast<unsigned char>(nHasBits >> 1) & 1)
-            nTotal += 1 + Int32Size_1407189B0(pMessage->nInt);
-        if (static_cast<unsigned char>(nHasBits >> 2) & 1)
-            nTotal += 2;
-        if (static_cast<unsigned char>(nHasBits >> 3) & 1)
-            nTotal += 1 + VarintSize32_1407189B0(pMessage->nUInt);
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional bool
+    if (has_bit0()) {
+      total_size += 1 + 1;
     }
-    if (pMessage->pUnknown && pMessage->pUnknown->count)
-        nTotal += Size(&pMessage->pUnknown);
-    pMessage->nCachedSize = nTotal;
-    return VarintSize32_1407189B0(nTotal) + nTotal;
+
+    // optional int32
+    if (has_field_18()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::Int32Size(
+          this->field_18());
+    }
+
+    // optional bool
+    if (has_bit2()) {
+      total_size += 1 + 1;
+    }
+
+    // optional uint32
+    if (has_field_20()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt32Size(
+          this->field_20());
+    }
+
+  }
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
 }
+
+namespace google {
+namespace protobuf {
+namespace internal {
+
+template <>
+// 0x00000001407189B0
+int WireFormatLite::MessageSizeNoVirtual<Message_1407189B0>(const Message_1407189B0& value)
+{
+  return LengthDelimitedSize(value.Message_1407189B0::ByteSize());
+}
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
