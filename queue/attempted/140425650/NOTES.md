@@ -33,3 +33,9 @@ Inlined here: QUESTS_GetGlobalSeed (asserts pQuestControl, seed at +0x24), SEED_
 QUESTS_DebugOutput (runtime strlen loop -> it is `if (gbDebug) sub_14033F500(pGame, sz, strlen(sz), 4)`).
 Tried: assert before/after the array init, stone value in a local, unsigned nRand, a pGame local, unrolled zeroing,
 Codex-exact loop, C++17.
+
+## 2r-cm02 (claude), 2026-12-21 13:08:51Z
+
+## 2r-cm02 (claude), 2026-12-21
+
+Close-miss sweep (see work/scan/close_miss_forms.md). Started from variant C (pSeed cached, count zero before order loop) which gives 421 raw / 36 differing after LTCG dropped-arg removal. Tried 12 new forms (no nMax, for counter, order pointer, pGame local, unsigned short/uint stone, nRand hoisted, pSeed declared first, do-while, != counter, unrolled zeroing, unsigned counter). Best stays 36-byte rsi/rdi register swap at prologue.

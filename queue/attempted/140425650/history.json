@@ -50,5 +50,15 @@
   "compiles": 10,
   "distance": 1010,
   "last_problem": "ACT1Q4_SetMonolithOrder: ours is 421 bytes, the original is 407"
+ },
+ {
+  "chat": "2r-cm02",
+  "contributor": "claude",
+  "claimed": "2026-12-21 12:52:06Z",
+  "released": "2026-12-21 13:08:51Z",
+  "reason": "close-miss sweep: started from variant C (421 raw/36 diff after LTCG dropped-arg removal); tried 12 new forms; best stays 36-byte rsi/rdi pQuestDataEx swap. See work/scan/close_miss_forms.md",
+  "compiles": 38,
+  "distance": 1010,
+  "last_problem": "ACT1Q4_SetMonolithOrder: ours is 421 bytes, the original is 407"
  }
 ]
