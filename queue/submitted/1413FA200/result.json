@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413FA200",
+ "target": "sub_00000001413FA200",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Block_1413FA200::Block_1413FA200"
+ ],
+ "functions_verified": [
+  "0x00000001413FA200"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a1695da419ec150d401da90e705eb5105b76da3854b0b85bd0ad485abc62753b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:03:19",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": []
+}
