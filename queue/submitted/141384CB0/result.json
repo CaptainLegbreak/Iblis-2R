@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141384CB0",
+ "target": "sub_0000000141384CB0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141384CB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ef4fde3d1e7397f5d5ad07120d89cdcb45b714ef4aeb213acf6faa9aae42339e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 20:23:29",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:06:44",
+   "released": "2026-12-13 00:12:31",
+   "reason": "74 vs 77: original keeps the profile in rcx and sets rcx=rbx (return slot) in each branch before the call (rdx before r8); ours hoists mov rcx,rbx and uses rdx for the profile. Tried named local, inline ctors, Profile::GetName, null-first, ternary.",
+   "compiles": 6,
+   "distance": 1003,
+   "last_problem": "Client_141384CB0::GetProfileName: ours is 74 bytes, the original is 77",
+   "best": true
+  },
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-15 23:46:38",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
