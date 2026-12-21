@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "time": "2026-12-21 12:33:05Z",
+  "reason": "not started: 220 instructions of inlined delegate and container templates (tagged inline-storage functor, 0x60-byte elements with virtual destructors); left for a lane with time for it"
+ }
+]
