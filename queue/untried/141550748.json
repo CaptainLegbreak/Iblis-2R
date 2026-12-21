@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "time": "2026-12-21 07:24:22Z",
+  "reason": "library code: libcpmt std::use_facet instantiation (_Lockit, _Facet_Register, CFG guard dispatch on the _Incref call), not game code"
+ }
+]
