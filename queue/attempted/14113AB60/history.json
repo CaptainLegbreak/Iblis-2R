@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 02:16:35Z",
+  "released": "2026-12-21 02:20:07Z",
+  "reason": "only the last block's rax/rcx swap (11 bytes)",
+  "compiles": 12,
+  "distance": 11,
+  "last_problem": "Table_14113AB60::Find: 11 byte(s) differ, first at +0x83: ours 09 4b 8d 04 d1 48 89 42 / original 01 4b 8d 0c d1 48 85 c0",
+  "best": true
+ }
+]
