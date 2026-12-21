@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 03:55:43Z",
+  "reason": "skipped: callable temporary plus a call whose 5th stack argument LTCG dropped (ltcg.py handles register args only)"
+ }
+]
