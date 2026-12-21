@@ -9,5 +9,16 @@
   "distance": 1016,
   "last_problem": "sub_0000000140A2FB40: ours is 154 bytes, the original is 138",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:13:19Z",
+  "released": "2026-12-21 05:14:23Z",
+  "reason": "IPRA part solved: with the verified 0x140A205A0 in an anonymous namespace as noinline, this stays in r11 and the frame is push rbx / sub rsp,20h like the original (137 vs 138 B). Left is the two-combiner conversion loop: the original counts up in edx (cmp edx,2; jb) with the array in r8's home slot (rsp+40h); ours counts down in r9 with the array at rsp+30h (index or pointer-walking loops alike; an int index unrolls differently, 129 B).",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "sub_0000000140A2FB40: ours is 137 bytes, the original is 138",
+  "best": true
  }
 ]
