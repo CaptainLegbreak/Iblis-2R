@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F4C850",
+ "target": "Mixer_140F4C850::SetMultiplier",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F4C850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9af3bb3212d853d86915464869c335175d42142ee86e36b7a1341b53cdcd699b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 06:00:24",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
