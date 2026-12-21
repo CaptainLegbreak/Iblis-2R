@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-21 22:37:39Z
-
 # 0x1404B5D90 (chat 2r-uct3)
 
 Random event dispatch: list at (*pArgs)->+0x78 ({int nCount; Event* pEvents} with 12-byte events), D2_ASSERT(pUnit),
