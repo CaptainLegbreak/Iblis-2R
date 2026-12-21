@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 03:44:18Z",
+  "reason": "copies a 0x178-byte by-value argument into a dead stack local, then tail-calls SetEvent(this+0xA0): the dead copy is an LTCG artifact a unit compile removes"
+ }
+]
