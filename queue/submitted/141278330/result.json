@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141278330",
+ "target": "Message_141278330::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141278330::HasFields, WriteVarint32ToArray, WriteTagToArray, WriteLittleEndian64ToArray, Message_141278330::HasBit, Message_141278330::fourth"
+ ],
+ "functions_verified": [
+  "0x0000000140713C40",
+  "0x000000014071CC80",
+  "0x0000000140A6B9B0",
+  "0x0000000140A6C790",
+  "0x0000000141278330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ff87d5ad6351a0c2f4045748a41a69a86026dba2d42a69624f913cb6110e52e8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:32:38",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m3sa",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:33:46",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

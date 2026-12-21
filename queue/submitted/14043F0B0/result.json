@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014043F0B0",
+ "target": "sub_000000014043F0B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindQuest, SpawnArgs_140430680::SpawnArgs_140430680, Spawn"
+ ],
+ "functions_verified": [
+  "0x000000014043F0B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "83f965d9b690370f25969ad0255a6fe90016c5d2bc9eba9684816b22a48be352",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:32:44",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

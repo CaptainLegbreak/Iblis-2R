@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403FE850",
+ "target": "MISSMODE_SrvHit50_PlagueVinesTrail",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClassId, Frames, Elapsed, Total"
+ ],
+ "functions_verified": [
+  "0x00000001403FE850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "427dafe22ad85a106f240622611d614741a7dc21137048302ca61a816ce1c90f",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 19:32:40",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
