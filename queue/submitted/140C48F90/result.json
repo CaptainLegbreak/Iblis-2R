@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C48F90",
+ "target": "Object_140C48F90::Object_140C48F90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new"
+ ],
+ "functions_verified": [
+  "0x0000000140C48F90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "da92d1ab4b7f155df078fbcfcbd7a9591ae4f3e76c624e9ed32aaffbf0b79a2b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 00:34:16",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": []
+}
