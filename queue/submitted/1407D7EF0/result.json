@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407D7EF0",
+ "target": "sub_00000001407D7EF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Owned_1407D7EF0::~Owned_1407D7EF0, ??_GOwned_1407D7EF0@@QEAAPEAXI@Z, OwnedPtr_1407D7EF0::~OwnedPtr_1407D7EF0, Node_1407D7EF0::~Node_1407D7EF0, ??_GNode_1407D7EF0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x00000001407D7EF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eaf16caa8cf824aa4c91eb3dde5378fbd5930b2a62377c2ae9f4851fa65d5240",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:56:35",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-16 04:33:08",
+   "released": "2026-12-16 13:34:57",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": null,
+   "contributor": "claude-cloud-c3",
+   "claimed": "",
+   "released": "2026-12-15 22:41:07",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
