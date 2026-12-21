@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-21 05:47:01Z",
+  "reason": "looked at, not compiled: a variadic debug print that keeps the socket error (WSAGetLastError), sizes the text with the UCRT vsprintf (options |2, null buffer), mallocs n+1, formats again (options |1), passes it to an import and frees it, then restores the error through a second import. Both trailing"
+ }
+]
