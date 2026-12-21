@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:55:09Z",
+  "released": "2026-12-21 05:00:25Z",
+  "reason": "stb_image stbi__pic_load, 7 bytes off: scheduling of mov edx,4 vs the *px store before the convert_format call; prologue needs internal_comp in a 5th parameter slot; see NOTES",
+  "compiles": 7,
+  "distance": 7,
+  "last_problem": "stbi__pic_load: 7 byte(s) differ, first at +0x1c3: ours 45 89 75 00 ba 04 00 00 / original ba 04 00 00 00 45 89 75",
+  "best": true
+ }
+]
