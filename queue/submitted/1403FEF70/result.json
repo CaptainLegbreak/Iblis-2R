@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403FEF70",
+ "target": "sub_00000001403FEF70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_ApplyRatio, UnitClass"
+ ],
+ "functions_verified": [
+  "0x00000001403FEF70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "610467d43b678657d4b08c00f94b3a2e93c78c07b68e2dca1d80b662586f590e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:58:08",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
