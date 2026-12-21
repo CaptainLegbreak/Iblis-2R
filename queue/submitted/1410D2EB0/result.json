@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410D2EB0",
+ "target": "sub_00000001410D2EB0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407E3050",
+  "0x00000001410D2EB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b0ef7158070c102951e90584cee746609a10ae4637cfa45be6792c0d0d3d2af4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:11:43",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:16:31",
+   "released": "2026-12-12 06:18:32",
+   "reason": "the original keeps this in rcx across the call to 0x1407E3050 and stores xmm0 to [rcx+0x18] afterwards, so LTCG knew the callee leaves rcx alone (interprocedural register allocation); a single unit must save rcx in a callee-saved register (ours 28 bytes vs 22). Needs that callee's body in the unit, or tool support",
+   "compiles": 3,
+   "distance": 1006,
+   "last_problem": "sub_00000001410D2EB0: ours is 28 bytes, the original is 22",
+   "best": true
+  }
+ ]
+}
