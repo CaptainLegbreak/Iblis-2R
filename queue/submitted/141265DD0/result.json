@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141265DD0",
+ "target": "sub_0000000141265DD0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141265DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "2ed289bc26cf470e408e465428e48a2c93c26e7aa3f6c230adb42acc53657825",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 02:26:36",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
