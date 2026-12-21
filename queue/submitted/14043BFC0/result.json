@@ -1,0 +1,68 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014043BFC0",
+ "target": "OBJECTS_OperateFunction31_GidbinnDecoy",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mode, GetQuest, BitGet, Flag, Sound, Refusal::~Refusal"
+ ],
+ "functions_verified": [
+  "0x000000014043BFC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1bc",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1e2",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x208",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x22e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "20d566ea1d1bc53582a6004aa370d52eeb72e5412187492b621eba1979c747fc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 20:07:11",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403E6BC0",
+ "target": "sub_00000001403E6BC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mode, First, Type, InnerRoom, Adjacent"
+ ],
+ "functions_verified": [
+  "0x00000001403E6BC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1c0",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1e6",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x20c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a55e64d23d5792b24021bfd2c7bb3ea2e266c6128d2825c617b2b08645b3a769",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 20:07:09",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
