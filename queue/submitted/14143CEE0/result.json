@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014143CEE0",
+ "target": "sub_000000014143CEE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Initializer_14143CEE0::Initializer_14143CEE0"
+ ],
+ "functions_verified": [
+  "0x000000014143CEE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (56 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "253caaa903b8062f6cac43cda0ce6f31abba50daf94c206fd3222e9e9c61634e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:52:05",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:26:25",
+   "released": "2026-12-13 16:26:26",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
