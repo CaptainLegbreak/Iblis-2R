@@ -1,6 +1,6 @@
 """Drafts a protobuf message's ByteSize, or an out-of-line WireFormatLite::MessageSizeNoVirtual<T>, from its own code.
 
-    python tools/pbdecode.py <VA> [--ipra | --helpers] [--nolocal] [--noreload] [--try]
+    python tools/pbdecode.py <VA> [--ipra | --helpers] [--nolocal] [--noreload] [--force] [--try]
 
 pbsize.py needs the message's parser to know the fields. A size function describes them itself: this emulates it (one
 function, on a made-up object, with Unicorn: pip install unicorn; nothing of the game runs) with one has-bit set at a
@@ -16,6 +16,7 @@ is compared at its own address.
 --nolocal leaves the read of default_instance_ in each accessor, as protoc writes it, where the default draft reads it
 once when the image does, and again behind a call where the image does (--noreload: not again; with --ipra the
 register allocator reads it again itself when a callee takes its register).
+--force forces inline the small size helpers our inliner would leave a call where the image inlined them.
 The draft goes to work/<VA>/pbdecode_draft.cpp; --try copies it to candidate.cpp and compares it in scratch.
 """
 import json, os, re, struct, subprocess, sys
@@ -24,7 +25,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import capstone
 
-VARINT64, UNKNOWN_SIZE, FIELD_COUNT = 0x140A6BCC0, 0x140A6CFB0, 0x140A6C3E0
+VARINT64, EXTENSIONS_SIZE = 0x140A6BCC0, 0x140AACB50
+EXTENSIONS = 0x28          # the size of an ExtensionSet, which comes before the unknown fields
 OBJ, DEF, STACK, STOP = 0x10000000, 0x30000000, 0x60000000, 0x70000000
 SPAN = 0x1000              # an object's size, at most; also the spacing of the pages its members point to
 DEPTH = 5                  # sub-messages sized inline, one in another, at most
@@ -82,6 +84,8 @@ class Machine:
             m = re.search(r'\[rip ([+-]) (0x[0-9a-f]+)\]', i.op_str)
             if m:
                 t = i.address + i.size + int(m.group(2), 16) * (1 if m.group(1) == '+' else -1)
+                if i.mnemonic == 'lea' and t == BASE:
+                    continue             # a jump table's base: the tables sit behind the function's code
                 if i.mnemonic != 'mov' or 'qword ptr' not in i.op_str:
                     raise ValueError('global operand at 0x%X' % i.address)
                 self.need(t, 8)
@@ -92,7 +96,7 @@ class Machine:
                     uc.mem_write(base, b''.join(struct.pack('<Q', base + SPAN + o // 8 * SPAN) for o in range(0, SPAN, 8)))
                     uc.mem_write(t, struct.pack('<Q', base))
                     self.globals.append(t)
-        self.load(va, self.end - va)
+        self.load(va, self.end - va + 0x100)
         self.load(VARINT64, 0x100)
         uc.hook_add(U.UC_HOOK_MEM_READ, self._read)
         uc.hook_add(U.UC_HOOK_MEM_WRITE, self._write)
@@ -176,14 +180,14 @@ class Machine:
         if not i.op_str.startswith('0x'):
             raise ValueError('an indirect call at 0x%X' % i.address)
         self.trace.append(('c', int(i.op_str, 16), rcx))
-        uc.reg_write(X.UC_X86_REG_RAX, self.ret)
+        uc.reg_write(X.UC_X86_REG_RAX, 0 if int(i.op_str, 16) == EXTENSIONS_SIZE else self.ret)
         if i.mnemonic == 'jmp':
             raise ValueError('a tail call at 0x%X' % i.address)
         return i.address + i.size
 
     def _inside(self, i):
         if not i.op_str.startswith('0x'):
-            return False
+            return i.mnemonic == 'jmp' and re.match(r'r\w+$', i.op_str) is not None   # a jump table's
         t = int(i.op_str, 16)
         return self.va <= t < self.end or t == VARINT64
 
@@ -230,11 +234,12 @@ def decode_object(m, obj, depth, total):
     if depth >= DEPTH:
         raise ValueError('sub-messages sized inline %d deep' % depth)
     zero = b'\0' * SPAN
+    quiet = False              # leave the call that sizes the extensions out of the trace
 
     def run(ret=0):
         m.ret = ret
         size, trace = m.run()
-        return total(size), trace
+        return total(size), [t for t in trace if not (t[0] == 'c' and t[1] == EXTENSIONS_SIZE)] if quiet else trace
 
     # the end of the has-bits: the total is stored right behind them
     m.uc.mem_write(obj, zero)
@@ -245,7 +250,9 @@ def decode_object(m, obj, depth, total):
     if not writes:
         raise ValueError('no cached size')
     cached, packed_at = writes[-1], writes[:-1]
-    nwords = (cached - 0x10) // 4
+    ext = any(t[0] == 'c' and t[1] == EXTENSIONS_SIZE and t[2] == obj + 8 for t in tr)
+    bits_at = 0x10 + (EXTENSIONS if ext else 0)
+    nwords = (cached - bits_at) // 4
     if not 1 <= nwords <= 16:
         raise ValueError('cached size at +0x%X' % cached)
     counts = []
@@ -253,12 +260,13 @@ def decode_object(m, obj, depth, total):
         if t[0] == 'r' and t[2] == 4 and cached < t[1] - obj < SPAN and t[1] - obj not in counts:
             counts.append(t[1] - obj)
     read0 = [t[1] for t in tr if t[0] == 'r' and t[1] in m.globals]
+    quiet = True
 
     def reset(bits=()):
         """Every member a pointer to an empty object, every repeated field empty, these has-bits set."""
-        m.uc.mem_write(obj, bytes(0x10) + b''.join(struct.pack('<Q', member_page(depth, o)) for o in range(0x10, SPAN, 8)))
+        m.uc.mem_write(obj, bytes(bits_at) + b''.join(struct.pack('<Q', member_page(depth, o)) for o in range(bits_at, SPAN, 8)))
         for w in range(nwords):
-            m.put(obj + 0x10 + 4 * w, '<I', sum(1 << b % 32 for b in bits if b // 32 == w))
+            m.put(obj + bits_at + 4 * w, '<I', sum(1 << b % 32 for b in bits if b // 32 == w))
         for c in counts:
             m.put(obj + c, '<I', 0)
 
@@ -348,8 +356,42 @@ def decode_object(m, obj, depth, total):
         before = set(t[1] - obj for t in tr[:at[0]] if t[0] == 'r') if at else set()
         done = [i for i, f in enumerate(fs) if f['off'] in before]
         place[grp] = fs[done[-1] + 1]['index'] if done and done[-1] + 1 < len(fs) else fs[0]['index']
-    repeated = []
+    repeated, oneofs = [], []
     for c in counts:
+        # a oneof's case is an int too: past its last case it sizes nothing, where an array of so many would
+        reset()
+        m.put(obj + c, '<I', 1000)
+        m.put(obj + c - 8, '<Q', element_array(depth))
+        try:
+            is_case = run()[0] == 0
+        except ValueError:
+            is_case = False
+        if is_case:
+            o = dict(case=c, off=None, fields=[])
+            for number in range(1, 200):
+                reset()
+                m.put(obj + c, '<I', number)
+                size, tr = run()
+                if size == 0 and not any(t[0] == 'c' for t in tr):
+                    continue
+                f = dict(number=number, off=None)
+                offs = sorted(set((t[1] - obj, t[2]) for t in tr if t[0] == 'r' and obj + cached < t[1] < obj + SPAN
+                                  and t[1] - obj not in counts))
+                if not offs:
+                    if size not in WIDTH:
+                        raise ValueError('case %d adds %d' % (number, size))
+                    f['kind'], f['tag'] = FIXTYPE[WIDTH[size][0]], WIDTH[size][1]
+                elif len(offs) > 1:
+                    raise ValueError('case %d reads %s' % (number, offs))
+                else:
+                    f['off'] = o['off'] = offs[0][0]
+                    f.update(value32(obj + f['off'], 'case %d' % number) if offs[0][1] == 4
+                             else pointer(obj + f['off'], member_page(depth, f['off'])))
+                o['fields'].append(f)
+            if o['off'] is None:
+                o['off'] = c - 8
+            oneofs.append(o)
+            continue
         reset()
         f = dict(off=c - 8, packed=c + 8 in packed_at)
         array = element_array(depth)
@@ -375,7 +417,7 @@ def decode_object(m, obj, depth, total):
                 f['tag'] -= 1
         repeated.append(f)
     reset()
-    return dict(nwords=nwords, cached=cached, singular=singular, repeated=repeated, default=default,
+    return dict(nwords=nwords, cached=cached, ext=ext, bits_at=bits_at, oneofs=oneofs, singular=singular, repeated=repeated, default=default,
                 top=default is not None and default in read0, hoisted=hoisted, place=place)
 
 
@@ -475,6 +517,26 @@ def size_body(d, cls, calls):
         else:
             out.append('    total_size += %d * this->%s_size() + data_size;' % (f['tag'], nm))
         out += ['  }', '']
+    for o in d['oneofs']:
+        out.append('  switch (static_cast<int>(%s_case_)) {' % o['name'])
+        twice = sum(f['kind'] == 'string' for f in o['fields']) > 1
+        for f in o['fields']:
+            out += ['    // optional %s = %d;' % (type_of(f) if f['kind'] == 'message' else f['kind'], f['number']),
+                    '    case %d: {' % f['number']]
+            if f['kind'] in FIXTYPE.values():
+                out.append('      total_size += %d + %d;' % (f['tag'], {v: k for k, v in FIXTYPE.items()}[f['kind']]))
+            else:
+                v = '%s_.%s_' % (o['name'], f['name'])
+                one = calls[key_of(f)] % ('*' + v) if f['kind'] == 'message' else \
+                    '%s(%s%s)' % ('StringSizeInline' if f['kind'] == 'string' and twice else WFL + SIZEFN[f['kind']],
+                                   '*' if f['kind'] == 'string' else '', v)
+                if f.get('inline'):
+                    one = one.replace('*' + v + '.', v + '->')
+                out += ['      total_size += %d +' % f['tag'], '        %s;' % one]
+            out += ['      break;', '    }']
+        out += ['    case 0: {', '      break;', '    }', '  }']
+    if d['ext']:
+        out += ['  total_size += _extensions_.ByteSize();', '']
     out += ['  if (!unknown_fields().empty()) {', '    total_size +=',
             '      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(', '        unknown_fields());', '  }',
             '  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();', '  _cached_size_ = total_size;',
@@ -519,11 +581,21 @@ def class_text(d, cls, bytesize):
             mem.append((f['off'], 0x10, '::google::protobuf::RepeatedField< %s > %s_;' % (t, nm)))
             if f['packed']:
                 mem.append((f['off'] + 0x10, 4, 'mutable int _%s_cached_byte_size_;' % nm))
+    for o in d['oneofs']:
+        ms = []
+        for f in o['fields']:
+            if f['kind'] in FIXTYPE.values():
+                continue
+            t = '%s*' % type_of(f) if f['kind'] == 'message' else CTYPE[f['kind']]
+            ms.append('%s %s_;' % (t, f['name']))
+        mem.append((o['off'], 8, 'union { %s } %s_;' % (' '.join(ms) or 'void* pAny;', o['name'])))
+        mem.append((o['case'], 4, '::google::protobuf::uint32 %s_case_;' % o['name']))
     acc.append('    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }')
     out = ['class %s : public ::google::protobuf::Message' % cls, '{', 'public:'] + acc
     if d['default']:
         out.append('    static %s* default_instance_;   // 0x%016X' % (cls, d['default']))
-    out += [bytesize, 'private:', '    ::google::protobuf::UnknownFieldSet _unknown_fields_;',
+    out += [bytesize, 'private:'] + (['    Extensions _extensions_;'] if d['ext'] else []) + [
+            '    ::google::protobuf::UnknownFieldSet _unknown_fields_;',
             '    ::google::protobuf::uint32 _has_bits_[%d];' % d['nwords'], '    mutable int _cached_size_;']
     at = d['cached'] + 4
     for off, size, text in sorted(mem):
@@ -534,6 +606,10 @@ def class_text(d, cls, bytesize):
         out.append('    %s   // 0x%02X' % (text, off))
         at = off + size
     return out + ['};', '']
+
+
+def all_fields(d):
+    return d['singular'] + d['repeated'] + [f for o in d['oneofs'] for f in o['fields']]
 
 
 def shares(d, f):
@@ -557,6 +633,12 @@ def name_fields(d, cls):
         f['name'] = 'field_%x' % f['off'] if f['off'] is not None else 'bit%d' % f['index']
     for f in d['repeated']:
         f['name'] = 'field_%x' % f['off']
+    for o in d['oneofs']:
+        o['name'] = 'union_%x' % o['off']
+        for f in o['fields']:
+            f['name'] = 'case%d' % f['number']
+            if f.get('inline'):
+                f['type'] = '%s_%x_%d' % (cls, o['off'], f['number'])
     for f in d['singular'] + d['repeated']:
         if f.get('inline'):
             f['type'] = '%s_%x' % (cls, f['off'])
@@ -565,12 +647,12 @@ def name_fields(d, cls):
 def no_local(d):
     """protoc's own form: each accessor reads default_instance_."""
     d['top'], d['hoisted'] = False, set()
-    for f in d['singular'] + d['repeated']:
+    for f in all_fields(d):
         if f.get('inline'):
             no_local(f['inline'])
 
 
-def draft(va, ipra=False, local=True, reload=True):
+def draft(va, ipra=False, local=True, reload=True, force=False):
     d = decode(va)
     d['again'] = reload
     if not local:
@@ -578,7 +660,7 @@ def draft(va, ipra=False, local=True, reload=True):
     out, calls, done = [], {}, {}
 
     def declare_fields(d):
-        fs = [f for f in d['singular'] + d['repeated'] if f['kind'] == 'message']
+        fs = [f for f in all_fields(d) if f['kind'] == 'message']
         for f in fs:
             if key_of(f) in calls:
                 continue
@@ -623,7 +705,7 @@ def draft(va, ipra=False, local=True, reload=True):
         if not prefix:
             out.append(NS[0] + 'template <>\nint WireFormatLite::MessageSizeNoVirtual<%s>(const %s& value);   // 0x%016X\n'
                        % (t, t, callee) + NS[1])
-        elif uses > 1 or any('inline' in f for f in d['singular'] + d['repeated']):
+        elif force or uses > 1 or any('inline' in f for f in all_fields(d)):
             out.append(NS[0] + 'template <>\n__forceinline int WireFormatLite::MessageSizeNoVirtual<%s>(const %s& value) {\n'
                        '  return LengthDelimitedSize(value.%s::ByteSize());\n}\n' % (t, t, t) + NS[1])
         calls[callee] = WFL + 'MessageSizeNoVirtual(\n          %s)'
@@ -632,8 +714,15 @@ def draft(va, ipra=False, local=True, reload=True):
     n = registry_name(va) or ''
     if re.match(r'\w+::ByteSize$', n):
         cls = n.split('::')[0]
+    if d['ext']:
+        out.extend(['// the message\'s extensions: google::protobuf::internal::ExtensionSet', 'class Extensions', '{', 'public:',
+                    '    int ByteSize() const;   // 0x%016X' % EXTENSIONS_SIZE, 'private:', '    char aUnknown00[0x%X];' % EXTENSIONS, '};', ''])
     name_fields(d, cls)
     declare_fields(d)
+    if any('StringSizeInline(' in l for l in out + size_body(d, cls, calls)):
+        out[:0] = ['// WireFormatLite::StringSize, which our inliner would leave a call where the image has it inlined twice',
+                   'static __forceinline int StringSizeInline(const ::google::protobuf::string& value) {',
+                   '  return ::google::protobuf::io::CodedOutputStream::VarintSize32(value.size()) + value.size();', '}', '']
     head = ['// %s' % ('WireFormatLite::MessageSizeNoVirtual for a protobuf 2.6 generated message, out of line, with its ByteSize inlined'
                        if d['wrapped'] else 'A protobuf 2.6 generated message\'s ByteSize'),
             '// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).']
@@ -650,7 +739,18 @@ def draft(va, ipra=False, local=True, reload=True):
     else:
         out += class_text(d, cls, '    int ByteSize() const;')
         out += ['// 0x%016X' % va, 'int %s::ByteSize() const {' % cls] + body + ['}', '']
-    return '\n'.join(head + out)
+    text = '\n'.join(out)
+    if force:
+        defs = ''
+        for fn, arg, body in (('StringSize', 'const ::google::protobuf::string& value', 'value.size()'), ('LengthDelimitedSize', 'int length', 'length')):
+            if WFL + fn + '(' in text:
+                text = text.replace(WFL + fn + '(', fn + 'Inline(')
+                if 'int %sInline(' % fn not in text:
+                    defs += ('// WireFormatLite::%s, which our inliner would leave a call where the image has it inlined\n'
+                             'static __forceinline int %sInline(%s) {\n'
+                             '  return ::google::protobuf::io::CodedOutputStream::VarintSize32(%s) + %s;\n}\n\n' % (fn, fn, arg, body, body))
+        text = defs + text
+    return '\n'.join(head) + '\n' + text
 
 
 def main():
@@ -658,7 +758,8 @@ def main():
     if len(args) != 1:
         sys.exit(__doc__)
     va = int(args[0], 16)
-    text = draft(va, 'helpers' if '--helpers' in sys.argv else '--ipra' in sys.argv, '--nolocal' not in sys.argv, '--noreload' not in sys.argv)
+    text = draft(va, 'helpers' if '--helpers' in sys.argv else '--ipra' in sys.argv, '--nolocal' not in sys.argv, '--noreload' not in sys.argv,
+                 '--force' in sys.argv)
     w = os.path.join(ROOT, 'work', '%X' % va)
     os.makedirs(w, exist_ok=True)
     open(os.path.join(w, 'pbdecode_draft.cpp'), 'w').write(text)
