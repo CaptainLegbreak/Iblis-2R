@@ -9,5 +9,16 @@
   "distance": 1007,
   "last_problem": "sub_0000000140B93980: ours is 205 bytes, the original is 212",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:50:18Z",
+  "released": "2026-12-21 03:55:20Z",
+  "reason": "progress, 210 vs 212: the r10 problem is solved by putting the verified splay 0x140B93870 in an anonymous namespace with __declspec(noinline) (IPRA). Also: if (pRoot) first, the ternary 3-way compare (own copy, so the splay's codegen stays), key copied to a local before the tail stores. Left: the second compare (< 0) is threaded by our compiler (it drops a redundant jl after the high part); the original keeps a full jl/jg/cmp/jl sequence. Tried a bool less-than helper and an || chain",
+  "compiles": 12,
+  "distance": 1002,
+  "last_problem": "sub_0000000140B93980: ours is 210 bytes, the original is 212",
+  "best": true
  }
 ]
