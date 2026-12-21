@@ -5055,6 +5055,7 @@ struct Game_1405C0E20;
 struct Game_140683CB0;
 struct Gap_1407D8CB0;
 struct GeneratedMessage;
+struct GeneratedMessageReflection_140712050;
 struct Generator_00000001410553E0;
 struct Global_00000001400A8300;
 struct Global_1415BDC00;
@@ -51447,6 +51448,11 @@ struct GeneratedMessage
         SubMessage* pSecond;                         // +0x20  0x00000001411E1970
         char tString[0x18];                          // +0x20  0x000000014121F9C0
     };
+};
+
+struct GeneratedMessageReflection_140712050
+{
+    void** pVtbl;                                    // +0x00  0x0000000140718BA0
 };
 
 struct Generator_00000001410553E0
