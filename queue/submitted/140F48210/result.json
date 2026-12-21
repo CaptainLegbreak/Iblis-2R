@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F48210",
+ "target": "sub_0000000140F48210",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_140F48210"
+ ],
+ "functions_verified": [
+  "0x0000000140F48210"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2aedbd1581af8f5e2518fa0d26539291e79306394b72b20f959de02598203103",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:06:00",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 3,
+ "history": []
+}
