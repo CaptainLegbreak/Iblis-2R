@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014141C5A0",
+ "target": "sub_000000014141C5A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Plain_14141C5A0::operator delete"
+ ],
+ "functions_verified": [
+  "0x000000014141C5A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2c0c031bd53f7627b1be28211074770753a90a01985b38740fe57a0336b8f78a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 06:11:52",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": []
+}
