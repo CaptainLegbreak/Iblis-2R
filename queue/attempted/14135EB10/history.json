@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:58:42Z",
+  "released": "2026-12-21 05:01:34Z",
+  "reason": "hash-map visitor family, PGO-style jump threading; notes in NOTES.md",
+  "compiles": 12,
+  "distance": 1003,
+  "last_problem": "sub_000000014135EB10: ours is 255 bytes, the original is 194",
+  "best": true
+ }
+]
