@@ -1,6 +1,6 @@
 """Drafts a protobuf message's ByteSize, or an out-of-line WireFormatLite::MessageSizeNoVirtual<T>, from its own code.
 
-    python tools/pbdecode.py <VA> [--ipra] [--nolocal] [--try]
+    python tools/pbdecode.py <VA> [--ipra | --helpers] [--nolocal] [--noreload] [--try]
 
 pbsize.py needs the message's parser to know the fields. A size function describes them itself: this emulates it (one
 function, on a made-up object, with Unicorn: pip install unicorn; nothing of the game runs) with one has-bit set at a
@@ -11,9 +11,11 @@ double, ...) leave no offset; types that size alike (int32 and enum; uint32 and 
 A MessageSizeNoVirtual<T> is the length-prefixed size of T with T's ByteSize inlined. --ipra defines the sub-message
 size functions that are called instead of declaring them: LTCG knew which registers they leave alone, and the compiler
 knows that only of a function with internal linkage defined in the unit (google/protobuf/wire_format_ltcg.h does it
-for the library's own). Each is compared at its own address.
+for the library's own). --helpers defines only the out-of-line MessageSizeNoVirtuals and declares the ByteSizes. Each
+is compared at its own address.
 --nolocal leaves the read of default_instance_ in each accessor, as protoc writes it, where the default draft reads it
-once when the image does.
+once when the image does, and again behind a call where the image does (--noreload: not again; with --ipra the
+register allocator reads it again itself when a callee takes its register).
 The draft goes to work/<VA>/pbdecode_draft.cpp; --try copies it to candidate.cpp and compares it in scratch.
 """
 import json, os, re, struct, subprocess, sys
@@ -331,9 +333,21 @@ def decode_object(m, obj, depth, total):
                 if g is None or default not in (None, g):
                     raise ValueError('no one default instance')
                 default = g
-                if any(t[0] == 'r' and t[1] == g for t in tr):
+                reads = sum(t[0] == 'r' and t[1] == g for t in tr)
+                if reads:
                     hoisted.add(b // 8)
+                f['reload'] = reads > 1   # read again behind this field's call, which LTCG took to change it
         singular.append(f)
+    # where in its group the default instance is read: behind the last earlier field whose value is read before it
+    place = {}
+    for grp in hoisted:
+        fs = [f for f in singular if f['index'] // 8 == grp]
+        reset([f['index'] for f in fs])
+        tr = run()[1]
+        at = [i for i, t in enumerate(tr) if t[0] == 'r' and t[1] == default]
+        before = set(t[1] - obj for t in tr[:at[0]] if t[0] == 'r') if at else set()
+        done = [i for i, f in enumerate(fs) if f['off'] in before]
+        place[grp] = fs[done[-1] + 1]['index'] if done and done[-1] + 1 < len(fs) else fs[0]['index']
     repeated = []
     for c in counts:
         reset()
@@ -362,7 +376,7 @@ def decode_object(m, obj, depth, total):
         repeated.append(f)
     reset()
     return dict(nwords=nwords, cached=cached, singular=singular, repeated=repeated, default=default,
-                top=default is not None and default in read0, hoisted=hoisted)
+                top=default is not None and default in read0, hoisted=hoisted, place=place)
 
 
 # ---------------------------------------------------------------- the source
@@ -403,24 +417,34 @@ def size_body(d, cls, calls):
     local = 'const %s* default_instance = default_instance_;' % cls
     if d['top']:
         out += ['  // read once for the function, as the image does (LTCG)', '  ' + local, '']
-    last = -1
+    last, words = -1, word_groups(d)
     for f in d['singular']:
         i = f['index']
+        word = '_has_bits_[%d]' % (i // 32)
         if last < 0 or i // 8 != last // 8:
             if last >= 0:
                 out.append('  }')
             out.append('  if (_has_bits_[%d / 32] & (0xffu << (%d %% 32))) {' % (i, i))
-            if not d['top'] and i // 8 in d['hoisted']:
-                out += ['    // read once for the group, as the image does (LTCG)', '    ' + local]
+            if i // 8 in words:
+                out.append('    ::google::protobuf::uint32 has_bits = %s;' % word)
+        if not d['top'] and i // 8 in d['hoisted'] and d['place'][i // 8] == i:
+            out += ['    // read once for the group, as the image does (LTCG)', '    ' + local]
         last = i
         out += ['    // optional %s' % (f['kind'] if f['kind'] != 'message' else '.' + type_of(f)),
-                '    if (has_%s()) {' % f['name']]
+                '    if (has_%s(%s)) {' % (f['name'], 'has_bits' if i // 8 in words else '')]
         if f['kind'] in FIXTYPE.values():
             w = {v: k for k, v in FIXTYPE.items()}[f['kind']]
             out.append('      total_size += %d + %d;' % (f['tag'], w))
         elif f['kind'] == 'message':
-            arg = 'this->%s(%s)' % (f['name'], 'default_instance' if d['top'] or i // 8 in d['hoisted'] else '')
-            out += ['      total_size += %d +' % f['tag'], '        %s;' % (calls[key_of(f)] % arg)]
+            arg = 'this->%s(%s)' % (f['name'], 'default_instance' if shares(d, f) else '')
+            if rereads(d, f):
+                out += ['      const int size = %s;' % (calls[key_of(f)] % arg), '      has_bits = %s;' % word,
+                        '      default_instance = default_instance_;   // again, behind this call, as the image does',
+                        '      total_size += %d + size;' % f['tag']]
+            else:
+                out += ['      total_size += %d +' % f['tag'], '        %s;' % (calls[key_of(f)] % arg)]
+                if i // 8 in words:
+                    out.append('      has_bits = %s;' % word)
         else:
             out += ['      total_size += %d +' % f['tag'],
                     '        %s%s(' % (WFL, SIZEFN[f['kind']]), '          this->%s());' % f['name']]
@@ -460,11 +484,15 @@ def size_body(d, cls, calls):
 
 def class_text(d, cls, bytesize):
     """The class, with the members its size reads; bytesize: the line declaring ByteSize."""
-    acc, mem = [], []
+    acc, mem, words = [], [], word_groups(d)
     for f in d['singular']:
-        nm, hot = f['name'], d['top'] or f['index'] // 8 in d['hoisted']
-        acc.append('    inline bool has_%s() const { return (_has_bits_[%d] & 0x%08xu) != 0; }'
-                   % (nm, f['index'] // 32, 1 << f['index'] % 32))
+        nm, hot = f['name'], shares(d, f)
+        if f['index'] // 8 in words:
+            acc.append('    static inline bool has_%s(::google::protobuf::uint32 has_bits) { return (has_bits & 0x%08xu) != 0; }'
+                       % (nm, 1 << f['index'] % 32))
+        else:
+            acc.append('    inline bool has_%s() const { return (_has_bits_[%d] & 0x%08xu) != 0; }'
+                       % (nm, f['index'] // 32, 1 << f['index'] % 32))
         if f['kind'] == 'message':
             t = type_of(f)
             acc += ['    inline const %s& %s(%s) const {' % (t, nm, 'const %s* default_instance' % cls if hot else ''),
@@ -508,6 +536,22 @@ def class_text(d, cls, bytesize):
     return out + ['};', '']
 
 
+def shares(d, f):
+    """Whether this message field's accessor takes the default instance from the local."""
+    g = f['index'] // 8
+    return d['top'] or g in d['hoisted'] and f['index'] >= d['place'][g]
+
+
+def rereads(d, f):
+    """Whether the default instance is read again behind this field's call."""
+    return bool(f.get('reload')) and d.get('again', True) and shares(d, f)
+
+
+def word_groups(d):
+    """The groups that read it again: they keep the has-bits in a local, read again behind each call just before it."""
+    return set(f['index'] // 8 for f in d['singular'] if f['kind'] == 'message' and rereads(d, f))
+
+
 def name_fields(d, cls):
     for f in d['singular']:
         f['name'] = 'field_%x' % f['off'] if f['off'] is not None else 'bit%d' % f['index']
@@ -526,8 +570,9 @@ def no_local(d):
             no_local(f['inline'])
 
 
-def draft(va, ipra=False, local=True):
+def draft(va, ipra=False, local=True, reload=True):
     d = decode(va)
+    d['again'] = reload
     if not local:
         no_local(d)
     out, calls, done = [], {}, {}
@@ -551,8 +596,9 @@ def draft(va, ipra=False, local=True):
     def declare(callee, prefix, uses):
         """Make calls[callee] usable: a declaration, or (ipra) the definition with internal linkage."""
         t = class_of(callee)
-        if ipra:
+        if ipra and not (ipra == 'helpers' and prefix):
             sub = decode(callee)
+            sub['again'] = reload
             name_fields(sub, t)
             declare_fields(sub)
             fn = '%s_%X' % ('ByteSize' if prefix else 'MessageSize', callee)
@@ -612,7 +658,7 @@ def main():
     if len(args) != 1:
         sys.exit(__doc__)
     va = int(args[0], 16)
-    text = draft(va, '--ipra' in sys.argv, '--nolocal' not in sys.argv)
+    text = draft(va, 'helpers' if '--helpers' in sys.argv else '--ipra' in sys.argv, '--nolocal' not in sys.argv, '--noreload' not in sys.argv)
     w = os.path.join(ROOT, 'work', '%X' % va)
     os.makedirs(w, exist_ok=True)
     open(os.path.join(w, 'pbdecode_draft.cpp'), 'w').write(text)
