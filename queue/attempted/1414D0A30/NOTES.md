@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-21 22:41:00Z
-
 # 0x1414D0A30 (chat 2r-uct3)
 
 One-call SHA-1: context on the stack {u64 header = -1 (int impl in the low half), u64 bit count, u32 state[5],
