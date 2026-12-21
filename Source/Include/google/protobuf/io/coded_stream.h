@@ -661,14 +661,14 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
   // copy loops. Since this gets called by every field with string or bytes
   // type, inlining may lead to a significant amount of code bloat, with only a
   // minor performance gain.
-  static uint8* WriteRawToArray(const void* buffer, int size, uint8* target);
+  static inline uint8* WriteRawToArray(const void* buffer, int size, uint8* target);   // wire_format_lite_array_ltcg.h
 
   // Equivalent to WriteRaw(str.data(), str.size()).
   void WriteString(const string& str);
   // Like WriteString()  but writing directly to the target array.
   static uint8* WriteStringToArray(const string& str, uint8* target);
   // Write the varint-encoded size of str followed by str.
-  static uint8* WriteStringWithSizeToArray(const string& str, uint8* target);
+  static inline uint8* WriteStringWithSizeToArray(const string& str, uint8* target);   // wire_format_lite_array_ltcg.h
 
 
   // Instructs the CodedOutputStream to allow the underlying
@@ -700,7 +700,7 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
   // Write an unsigned integer with Varint encoding.
   void WriteVarint64(uint64 value);   // 0x0000000140A6BC10
   // Like WriteVarint64()  but writing directly to the target array.
-  static uint8* WriteVarint64ToArray(uint64 value, uint8* target);
+  static inline uint8* WriteVarint64ToArray(uint64 value, uint8* target);   // wire_format_lite_array_ltcg.h
 
   // Equivalent to WriteVarint32() except when the value is negative,
   // in which case it must be sign-extended to a full 10 bytes.
@@ -769,7 +769,7 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
   // ZeroCopyOutputStream supports it.
   void WriteAliasedRaw(const void* buffer, int size);
 
-  static uint8* WriteVarint32FallbackToArray(uint32 value, uint8* target);
+  static inline uint8* WriteVarint32FallbackToArray(uint32 value, uint8* target);   // wire_format_lite_array_ltcg.h
 
   // Always-inlined versions of WriteVarint* functions so that code can be
   // reused, while still controlling size. For instance, WriteVarint32ToArray()

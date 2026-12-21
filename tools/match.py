@@ -424,6 +424,31 @@ def run(va, src, img, log=True):
         c.reference(tsym[0], int(va, 16), 0, 'target')
     except Mismatch as e:
         status, problems = 'DIFF', [str(e)]
+        # the retail build's home slots (below) in the other marked bodies of the unit, each against its own address: a
+        # helper defined here so its registers are known gets the tolerance it would get as a target
+        if len(tsym) == 1:
+            import homeslot
+            o4, moved = obj, []
+            for k, v in {**refs, **defs}.items():
+                f = [x for x in funcs if undecorate_base(x['name']).split('::')[-1] == k.split('::')[-1]]
+                if va_key(v) == va or k.startswith(('thunk:', 'QUAL:')) or len(f) != 1:
+                    continue
+                o5, hnotes = homeslot.normalise(o4, o4.symbols[f[0]['idx']], img, v)
+                if o5 is not None:
+                    o4 = o5
+                    moved.append('%s: %s' % (k.split('::')[-1], '; '.join(hnotes)))
+            if moved:
+                obj, c = o4, Comparer(img, o4, defs, refs)
+                funcs = obj.functions()
+                tsym = [obj.symbols[tsym[0]['idx']]]
+                homeslot_both = list(moved)
+                c.notes.append('  home slots: ' + ' | '.join(moved))
+                try:
+                    c.reference(tsym[0], int(va, 16), 0, 'target')
+                    status, problems = 'EQUAL', []
+                except Mismatch as e5:
+                    problems = [str(e5)]
+    if status == 'DIFF':
         # LTCG dropped the setup of arguments its callees never read (build/ltcg_dropped_args.json, tools/ltcg.py):
         # remove exactly those setups from our code and compare again
         import ltcg
@@ -450,7 +475,7 @@ def run(va, src, img, log=True):
                         c3 = Comparer(img, o3, defs, refs)
                         try:
                             c3.reference(o3.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
-                            obj, c, ltcg_removed, homeslot_both = o3, c3, recs, hnotes
+                            obj, c, ltcg_removed, homeslot_both = o3, c3, recs, homeslot_both + hnotes
                             funcs = obj.functions()
                             tsym = [obj.symbols[tsym[0]['idx']]]
                             status, problems = 'EQUAL', []
@@ -485,7 +510,7 @@ def run(va, src, img, log=True):
             c2 = Comparer(img, o2, defs, refs)
             try:
                 c2.reference(o2.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
-                obj, c, homeslot_changes = o2, c2, hnotes
+                obj, c, homeslot_changes = o2, c2, homeslot_changes + hnotes
                 funcs = obj.functions()
                 tsym = [obj.symbols[tsym[0]['idx']]]
                 status, problems = 'EQUAL', []

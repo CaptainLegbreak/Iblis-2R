@@ -275,10 +275,11 @@ _NOPS = {1: '90', 2: '6690', 3: '0f1f00', 4: '0f1f4000', 5: '0f1f440000', 6: '66
 
 
 def NOPS_FOR(n):
-    """`n` bytes of padding: the longest nops first."""
+    """`n` bytes of padding as MSVC lays it out: one nop up to 11 bytes, then 4 + the rest (the image's own loop heads:
+    every sampled pad of 12 to 15 bytes is 4+8, 4+9, 4+10 or 4+11)."""
     b = b''
     while n:
-        k = min(n, 11)
+        k = n if n <= 11 else 4
         b += bytes.fromhex(_NOPS[k])
         n -= k
     return b

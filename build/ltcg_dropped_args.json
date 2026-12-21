@@ -902,6 +902,276 @@
    "sites": 4,
    "manual": true,
    "evidence": "none of its 4 call sites sets the fifth argument (stack rsp+0x20); lane 2 found it, the verifier checked every call site, user approved 2026-12-21"
+  },
+  "0x00000001407182D0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    2,
+    2,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 10 both times, and none of its 2 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x00000001407183C0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    2,
+    2,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 12 both times, and none of its 2 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x0000000140724D30": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "set_counts": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 2 both times, and none of its 1 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x00000001411901C0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    2,
+    2,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 9 both times, and none of its 2 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x0000000141190C50": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "set_counts": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 2 both times, and none of its 1 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x00000001411ADB50": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    2,
+    2,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 110 both times, and none of its 2 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x00000001411F7920": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "set_counts": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 2 both times, and none of its 1 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x00000001411FE2A0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    2,
+    2,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 1 both times, and none of its 2 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x000000014121AE30": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "set_counts": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 1 both times, and none of its 1 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x000000014122E820": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    2,
+    2,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 1 both times, and none of its 2 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x0000000141248D40": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "set_counts": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 2 both times, and none of its 1 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x0000000141252010": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    2,
+    2,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 1 both times, and none of its 2 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x000000014125CFE0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "set_counts": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 1 both times, and none of its 1 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x00000001412619B0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    2,
+    2,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 1 both times, and none of its 2 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x000000014128D030": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "set_counts": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 2 both times, and none of its 1 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x0000000141295780": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    2,
+    2,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 7 both times, and none of its 2 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x00000001412AF580": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "set_counts": [
+    0,
+    2,
+    2,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 2 both times, and none of its 2 call sites sets ecx (tools/pbtoarray.py constant_number)"
+  },
+  "0x00000001412B7020": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "set_counts": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "manual": true,
+   "evidence": "WireFormatLite::WriteMessageNoVirtualToArray with its field number propagated: emulated with 5 and 9 in ecx it writes field 1 both times, and none of its 1 call sites sets ecx (tools/pbtoarray.py constant_number)"
   }
  }
 }

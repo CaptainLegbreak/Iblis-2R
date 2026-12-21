@@ -244,8 +244,9 @@ def class_and_accessors(d, cls, method):
                        % (nm, f['index'] // 32, 1 << f['index'] % 32))
             store = nm + '_'
         text = 'String' in kind or 'Bytes' in kind
+        msg = f.get('type', '::google::protobuf::Message')
         if f.get('repeated'):
-            t = '::google::protobuf::string' if text else '::google::protobuf::Message' if kind == 'Message' else CTYPE[kind]
+            t = '::google::protobuf::string' if text else msg if kind == 'Message' else CTYPE[kind]
             ref = 'const %s&' % t if text or kind == 'Message' else t
             acc += ['    inline int %s_size() const { return %s_.size(); }' % (nm, nm),
                     '    inline %s %s(int index) const { return %s_.Get(index); }' % (ref, nm, nm)]
@@ -257,9 +258,9 @@ def class_and_accessors(d, cls, method):
             acc.append('    inline const ::google::protobuf::string& %s() const { return *%s; }' % (nm, store))
             mem.append((f['off'], 8, '::google::protobuf::string* %s_;' % nm, f.get('case')))
         elif kind == 'Message':
-            acc.append('    inline const ::google::protobuf::Message& %s() const { return %s; }' % (
-                nm, '*' + store if f.get('case') and False else '%s != NULL ? *%s : *default_instance_->%s' % (store, store, store)))
-            mem.append((f['off'], 8, '::google::protobuf::Message* %s_;' % nm, f.get('case')))
+            acc.append('    inline const %s& %s() const { return %s; }' % (
+                msg, nm, '%s != NULL ? *%s : *default_instance_->%s' % (store, store, store)))
+            mem.append((f['off'], 8, '%s* %s_;' % (msg, nm), f.get('case')))
         else:
             acc.append('    inline %s %s() const { return %s; }' % (CTYPE[kind], nm, store))
             mem.append((f['off'], WIDTH[kind], '%s %s_;' % (CTYPE[kind], nm), f.get('case')))
