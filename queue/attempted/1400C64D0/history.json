@@ -39,5 +39,15 @@
   "compiles": 13,
   "distance": 1007,
   "last_problem": "PALSHIFT_AllocPalShiftEntries: ours is 441 bytes, the original is 434"
+ },
+ {
+  "chat": "2r-gB01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 08:30:30Z",
+  "released": "2026-12-21 08:55:59Z",
+  "reason": "group B close byte miss: baseline 441 raw fails post-LTCG relocation at +0x17; inline assert, cast compare, pointer accessor variants same; prologue hoists lea rax before saves vs original after saves; no EQUAL",
+  "compiles": 5,
+  "distance": 1007,
+  "last_problem": "PALSHIFT_AllocPalShiftEntries: ours is 441 bytes, the original is 434"
  }
 ]
