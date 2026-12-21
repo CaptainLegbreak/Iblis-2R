@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403EC970",
+ "target": "sub_00000001403EC970",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mode, LevelId, FindQuest, SetPortalMode"
+ ],
+ "functions_verified": [
+  "0x00000001403EC970"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "507a7e106c14d6e3ecc4360cefd0a875908dbd494954dddc16b2a95965db7221",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:54:39",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

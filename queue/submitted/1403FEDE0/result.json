@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403FEDE0",
+ "target": "sub_00000001403FEDE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SUNIT_GetOwner, MISSILE_GetSkill, GetX, GetY, Highest, Param1"
+ ],
+ "functions_verified": [
+  "0x00000001403FEDE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4454856a605982cd49c26f7cb0fe618c17930ace538f60ae920bb1ddb4cc69e3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:54:36",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
