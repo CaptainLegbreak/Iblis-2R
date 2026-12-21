@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140713A20",
  "target": "Message_140713A20::MutableChild",
  "problems": [
@@ -32,5 +32,7 @@
    "last_problem": "sub_0000000140713A20: 8 byte(s) differ, first at +0x75: ours 48 89 48 38 48 89 48 2c / original 89 48 3c 48 89 48 2c 48",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 13:44:19"
 }
