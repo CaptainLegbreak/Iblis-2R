@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411EBE60",
+ "target": "Message_1411EBE60::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet_1411EBE60::ClearFallback, UnknownFieldSet_1411EBE60::Clear, Child_1411EBE60::HasBit, Child_1411EBE60::Clear, Message_1411EBE60::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001411EBE60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b0b2e8155ac8a45ca9538231a9cb7d73afe7fd7a2ab3bace683f8ea253626f2e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 18:05:33",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2c3",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:21:45",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

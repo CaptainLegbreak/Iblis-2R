@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411E8000",
+ "target": "Message_1411E8000::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001411E8000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5268bc8bcdfc751de34ce5e8832c04688423f7cf49c7eed052937dc892ade67b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 18:05:32",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-15 13:38:36",
+   "released": "2026-12-15 13:41:49",
+   "reason": "Protobuf Clear family of 0x1411775B0: only the rdi save slot differs ([rsp+0x38] vs ours [rsp+0x30]); the original keeps rcx's home slot reserved (see NOTES, likely /GL codegen).",
+   "compiles": 3,
+   "distance": 2,
+   "last_problem": "sub_00000001411E8000: 2 byte(s) differ, first at +0x52: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  },
+  {
+   "chat": "2r-c16q",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:21:45",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
