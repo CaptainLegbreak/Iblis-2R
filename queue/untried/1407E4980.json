@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-21 03:26:57Z",
   "reason": "skipped: earlier attempts document register-allocation plateaus; nothing new to try here"
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-21 03:34:17Z",
+  "reason": "handed back unworked: prior notes cover the open register/loop-shape issues; this chat is taking near-misses within a few bytes"
  }
 ]
