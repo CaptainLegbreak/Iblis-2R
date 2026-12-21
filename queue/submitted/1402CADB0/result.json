@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402CADB0",
+ "target": "UNITS_GetDistanceToOtherUnit",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, UNITS_GetX, UNITS_GetY, UNITS_GetUnitSizeX"
+ ],
+ "functions_verified": [
+  "0x00000001402CADB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "91aad2fa94b9839e0bd8b6751d96414884b5bad95c0021475d0fbb039e6c75b1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:19:47",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": []
+}
