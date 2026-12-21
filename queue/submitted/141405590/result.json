@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141405590",
+ "target": "sub_0000000141405590",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, LiteString_141405590::LiteString_141405590, Message_141405590::Message_141405590, Message_141405590::SharedCtor, operator new, RefCountObj_141405590::RefCountObj_141405590"
+ ],
+ "functions_verified": [
+  "0x0000000141405590"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "44981c214d03d2f0c975ea1a34b6ed199ef7d4dee18485a3541dad9537cb738d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 18:27:32",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c2b4",
+   "contributor": "claude-cloud-c2",
+   "claimed": "",
+   "released": "2026-12-19 02:10:36",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
