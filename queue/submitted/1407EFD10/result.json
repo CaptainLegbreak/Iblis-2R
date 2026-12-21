@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407EFD10",
+ "target": "sub_00000001407EFD10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringLength"
+ ],
+ "functions_verified": [
+  "0x00000001407EFD10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d48eb8671e7fc0266405961a75647a728b7abd93a212d226104d97dae3f66265",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:19:13",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l3q4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 19:53:35",
+   "released": "2026-12-14 03:54:20",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
