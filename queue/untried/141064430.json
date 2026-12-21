@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-21 05:57:15Z",
+  "reason": "hand-written SSE intrinsics (3x3 transpose with unpack/movlhps, cross products via shufps 0xC9/0xD2, |sum| * constant): the exact intrinsic sequence/vector library is unknown; needs the library's source"
+ }
+]
