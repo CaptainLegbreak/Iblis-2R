@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-21 17:28:17Z",
   "reason": "Arxan-modified: junk bytes at +0x15..+0x8F (opaque branches, calls into the middle of other code) between the cookie setup and a string build; it calls the protected 0x140C054C0. Should be state protected (build/curated_states.json)."
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "time": "2026-12-21 17:35:49Z",
+  "reason": "Arxan-scrambled block inside the body"
  }
 ]
