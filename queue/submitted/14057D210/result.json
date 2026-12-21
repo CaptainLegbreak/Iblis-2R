@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014057D210",
+ "target": "Object_14057D210::~Object_14057D210",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_14057D210::~Buffer_14057D210"
+ ],
+ "functions_verified": [
+  "0x000000014057D210"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "86c6073b739dd3cd345dd685ed6eb059d2e151543492e250e26580798a84e84d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:10:04",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": []
+}

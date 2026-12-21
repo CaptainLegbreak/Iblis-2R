@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411A67E0",
+ "target": "sub_00000001411A67E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllAreInitialized_1411A67E0"
+ ],
+ "functions_verified": [
+  "0x00000001411A67E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "b7f6085a48e12ac6a596a95d58a2a69f3ac5c608d8d5f7567b9f0d751312d571",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:10:00",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": []
+}
