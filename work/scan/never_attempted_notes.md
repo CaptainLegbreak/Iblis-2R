@@ -240,3 +240,7 @@ Trail left for other lanes: the same twin scan finds more open groups (e.g. 10 o
 
 Job 1 exception copy ctor group (0x141547104, 0x141547158, 0x1415471DC, 0x141547260, 0x14154729C, 0x14156FA78, 0x14156FAB4):
 _ReadWriteBarrier() after the base vtable store moves the store before `lea rdx,[rbx+8]` and keeps 60 bytes; only diff left is `xorps xmm0,xmm0` sunk after `mov [rbx],rcx` (6 bytes at +0x13). Released with best source.
+
+## Method note: missing headers in verifier units
+
+`<new>`, `<intrin.h>` and `<malloc.h>` all pull in headers that are missing in the verifier units. Do not include them. Use local placement-new declarations, local allocator declarations, and an inline `_InterlockedExchangeAdd` instead.
