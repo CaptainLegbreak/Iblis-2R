@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014135FCF0",
+ "target": "Request_14135FCF0::Complete",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Guard_14135FCF0::Guard_14135FCF0, Guard_14135FCF0::~Guard_14135FCF0"
+ ],
+ "functions_verified": [
+  "0x000000014135FCF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ee2eb474fb8aa1faf727644eb4801737c6f2e2e7bab7e99892cd6180b0305c49",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 02:33:12",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 7,
+ "history": []
+}
