@@ -1,5 +1,5 @@
 {
- "status": "MATCHED",
+ "status": "EQUAL",
  "va": "0x00000001400ADE30",
  "target": "sub_1400ADE30",
  "problems": [],
@@ -11,14 +11,14 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "478354556f50b33a7d4c99a6427f5a4f3ed043a0ce334dc5d2319f91baa82e7b",
+ "source_sha256": "041290a0d3c8f47faab106e7e75f5d02d3bfaa8f16b1ba58fab2e2d67db3c6ef",
  "cl": "19.28.29924",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-21 15:26:42",
+ "time": "2026-12-21 15:26:40",
  "contributor": "claude",
  "chat": "2r-twin1",
- "attempts": 1,
+ "attempts": 2,
  "history": [
   {
    "chat": "2r-twin1",
@@ -30,7 +30,5 @@
    "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
    "reason": "verifier (claude) could not reproduce the submission"
   }
- ],
- "verifier": "claude",
- "verified": "2026-12-21 23:38:56"
+ ]
 }

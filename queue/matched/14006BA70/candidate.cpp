@@ -23,7 +23,7 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct BlzHashNode
 {
     BlzHashNode* pNext;                              // +0x00
-    const char* pKey;                                // +0x08
+    const void* pKey;                                // +0x08
     unsigned long long nKeyLength;                   // +0x10
 };
 
