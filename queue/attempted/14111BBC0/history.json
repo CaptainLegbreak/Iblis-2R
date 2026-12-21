@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "sub_000000014111BBC0: ours is 193 bytes, the original is 186",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:14:35Z",
+  "released": "2026-12-21 05:18:27Z",
+  "reason": "handed back after one compile: the best source already has the verified callees in the unit for their registers, so the route I was testing is done; what is left is ordinary register choice inside the function, as the earlier notes describe",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_000000014111BBC0: ours is 193 bytes, the original is 186"
  }
 ]
