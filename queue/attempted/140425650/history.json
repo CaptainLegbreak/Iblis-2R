@@ -30,5 +30,15 @@
   "compiles": 8,
   "distance": 1010,
   "last_problem": "ACT1Q4_SetMonolithOrder: ours is 421 bytes, the original is 407"
+ },
+ {
+  "chat": "2r-hard01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 07:48:07Z",
+  "released": "2026-12-21 07:49:59Z",
+  "reason": "source structure matches but callee-saved allocation swapped: original uses rsi for pQuestDataEx and rdi for stone; ours uses rdi/rsi; 42 bytes differ after LTCG strip",
+  "compiles": 4,
+  "distance": 1014,
+  "last_problem": "ACT1Q4_SetMonolithOrder: ours is 421 bytes, the original is 407"
  }
 ]
