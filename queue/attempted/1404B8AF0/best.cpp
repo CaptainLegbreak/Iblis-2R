@@ -8,8 +8,8 @@ bool sub_00000001404B8A40(Game* game, Unit_1404B8710* unit, void* value, int que
 // 0x00000001404B8AF0
 bool sub_00000001404B8AF0(Game* pGame, Unit_1404B8710* pUnit, void* pValue, int nQuery)
 {
-    return sub_00000001404B8A40(pGame, pUnit, pValue, nQuery, 0, 0, 0)
-        || sub_00000001404B8A40(pGame, pUnit, pValue, nQuery, 0, 100, 0)
-        || sub_00000001404B8A40(pGame, pUnit, pValue, nQuery, 0, 100, 15)
-        || sub_00000001404B8A40(pGame, pUnit, pValue, nQuery, 0, 100, 1);
+    return sub_00000001404B8A40(pGame, pUnit, pValue, nQuery, (int)(long long)pGame, 0, 0)
+        || sub_00000001404B8A40(pGame, pUnit, pValue, nQuery, (int)(long long)pGame, 100, 0)
+        || sub_00000001404B8A40(pGame, pUnit, pValue, nQuery, (int)(long long)pGame, 100, 15)
+        || sub_00000001404B8A40(pGame, pUnit, pValue, nQuery, (int)(long long)pGame, 100, 1);
 }
