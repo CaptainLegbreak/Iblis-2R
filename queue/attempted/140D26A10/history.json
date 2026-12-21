@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:25:27Z",
+  "released": "2026-12-21 04:28:21Z",
+  "reason": "needs the tagged small-buffer functor holder type; tree walk analysed in NOTES",
+  "compiles": 2,
+  "distance": 1187,
+  "last_problem": "sub_0000000140D26A10: ours is 3 bytes, the original is 190",
+  "best": true
+ }
+]
