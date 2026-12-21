@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 1929,
   "last_problem": "LOGMANAGER_WriteLogV: ours is 3 bytes, the original is 932"
+ },
+ {
+  "chat": "2r-big1",
+  "contributor": "claude",
+  "claimed": "2026-12-21 09:51:56Z",
+  "released": "2026-12-21 10:04:44Z",
+  "reason": "codex draft does not match the rewritten D2R body and compile-fails; full disassembly rebuild needed; see NOTES.md",
+  "compiles": 2,
+  "distance": 1929,
+  "last_problem": "LOGMANAGER_WriteLogV: ours is 3 bytes, the original is 932"
  }
 ]
