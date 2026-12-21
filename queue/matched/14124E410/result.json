@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014124E410",
+ "target": "sub_000000014124E410",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, operator delete, __empty_global_delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtoString_1413B9650::~ProtoString_1413B9650, ProtoString_1413B9650::operator delete, ??_GProtoString_1413B9650@@QEAAPEAXI@Z, Base_1407146B0::~Base_1407146B0, Message_14124E410::~Message_14124E410, ??_GMessage_14124E410@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014124E410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "64f12758744ef86f4290c8a51501d35e8e416054eb4d3bea7205d4eac8fa7356",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 00:47:44",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:05"
+}

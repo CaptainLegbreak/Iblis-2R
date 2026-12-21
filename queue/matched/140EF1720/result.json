@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EF1720",
+ "target": "sub_0000000140EF1720",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EF1720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "939a447b8375e2beb51132310fd3287091fb8e73979545321f7d0ac8ee158c91",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 16:37:56",
+ "contributor": "freebuff-cloud",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 01:02:23",
+   "released": "2026-12-14 01:05:38",
+   "reason": "equal only with a second name at the folded vtable 0x1417AE598, which the checker refuses; see NOTES.md",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  },
+  {
+   "chat": "2r-fc52",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-20 16:30:37",
+   "released": "2026-12-21 00:35:08",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:05"
+}

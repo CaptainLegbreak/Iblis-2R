@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001415705E4",
+ "target": "sub_00000001415705E4",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415705E4"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "62ddebf9a605e497113a108904b08f84425507e6c19c07d61cbbd09719a4be67",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 16:34:35",
+ "contributor": "freebuff-cloud",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:00:41",
+   "released": "2026-12-12 07:03:33",
+   "reason": "Not a target: Microsoft runtime in the 0x141540000-0x1415AFFFF range (EH/RTTI pointer adjust: *pOut = *p; if (desc flag) *pOut = *(*p + desc[5])). Bytes reproduce from best.cpp.",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  },
+  {
+   "chat": "2r-fc52",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-20 16:30:37",
+   "released": "2026-12-21 00:35:08",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:05"
+}

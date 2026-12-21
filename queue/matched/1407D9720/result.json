@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407D9720",
+ "target": "sub_00000001407D9720",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407D9720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "46ce3b2de0606880151dec664abdc8ed48dde25e08ea7ab8ba223237fa07e270",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 16:30:44",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fc52",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 19:50:02",
+   "released": "2026-12-16 20:03:58",
+   "reason": "PRIVATE EQUAL241 but confirmed third-party libwebm mkvparser::ReadID, not AGENTS target. Withheld submission; owner classify middleware. Primary URL inNOTES.",
+   "compiles": 9,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:05"
+}

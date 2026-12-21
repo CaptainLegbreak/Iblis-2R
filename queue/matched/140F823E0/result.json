@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F823E0",
+ "target": "sub_0000000140F823E0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F823E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "09d80edf13cccfa56f34dbdeea7264c76177c3e6733af633f6177cbea4f75a40",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 16:40:21",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fc53",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 14:29:41",
+   "released": "2026-12-14 14:33:44",
+   "reason": "folded vtable alias 0x1417AE598: bytes equal only with a second symbol name, which the tree check refuses",
+   "compiles": 7,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:05"
+}

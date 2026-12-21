@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BC7800",
+ "target": "sub_0000000140BC7800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ComparePrefix"
+ ],
+ "functions_verified": [
+  "0x0000000140BC7800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "CreateDirectoryW": "0x00000001415DCA40"
+ },
+ "source_sha256": "d94ee429cc7377db04e709ea264ffc42f224934c406a75f0a1543d29f2d7787b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 16:55:35",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fc56",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-19 12:51:48",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\fb2r-cloud\\2r-fc12\\work\\_verify\\140BC7800\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'malloc.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:05"
+}

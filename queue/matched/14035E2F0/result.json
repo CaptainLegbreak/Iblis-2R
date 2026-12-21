@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014035E2F0",
+ "target": "sub_000000014035E2F0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014035E2F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ff624fef0f582cadcacb9ba76474e83383322a78950004ecd5bdd619199f9c7d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 16:43:46",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fc54",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\14035E2F0\\candidate.cpp(7): fatal error C1083: Cannot open include file: 'cstring': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:06"
+}

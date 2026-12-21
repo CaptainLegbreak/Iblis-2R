@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140088C10",
+ "target": "sub_0000000140088C10",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140088C10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c5e4a9de3fa966da341fc4dd44189826efaa4172f937be3159201e05a0be93da",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 16:36:19",
+ "contributor": "freebuff-cloud",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:00:41",
+   "released": "2026-12-12 07:03:24",
+   "reason": "EQUAL in shape; held back only on naming unnamed import slot 0x1415DCE30 (WM_SYSCOMMAND/SC_CLOSE to a window: PostMessageW vs SendMessageW can't be told from its 5 callers). See NOTES.md.",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  },
+  {
+   "chat": "2r-fc52",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-20 16:30:37",
+   "released": "2026-12-21 00:35:08",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:06"
+}

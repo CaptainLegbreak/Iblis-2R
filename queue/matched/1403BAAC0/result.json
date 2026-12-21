@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403BAAC0",
+ "target": "sub_00000001403BAAC0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403BAAC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xc8",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8971b29c8e1383414c53bf34b7d17b3539ad5c5bf46cce377435eccaf773dd36",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 16:53:43",
+ "contributor": "freebuff-cloud",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\1403BAAC0\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'cstring': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-fc55",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-20 16:49:27",
+   "released": "2026-12-21 00:51:41",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:05"
+}

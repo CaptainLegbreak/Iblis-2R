@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014035E560",
+ "target": "sub_000000014035E560",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014035E560"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "738cd0221cc338ef9bd3cabaaa175469315b4e653e1aef8fc5a28a5c6b99b967",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 13:54:02",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:06"
+}

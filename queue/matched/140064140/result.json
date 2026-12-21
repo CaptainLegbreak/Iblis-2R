@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140064140",
+ "target": "sub_0000000140064140",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Argv_140064140::Argv_140064140, Argv_140064140::~Argv_140064140"
+ ],
+ "functions_verified": [
+  "0x0000000140064140",
+  "0x000000014064AC10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e814ef15ca7326a64e0695a82f3eebee6c476dc8efb6ead6237a66d2fa45c774",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 22:54:32",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 14:16:40",
+   "released": "2026-12-20 22:25:02",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:06"
+}

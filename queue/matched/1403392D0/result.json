@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403392D0",
+ "target": "sub_00000001403392D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EntryArray_140087380::~EntryArray_140087380, RawArray_140087380::~RawArray_140087380, ??_GObject_140087380@@QEAAPEAXI@Z, Row::operator=, Row::~Row, ??_GRow@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140087380",
+  "0x00000001403392D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f53734de0fca5cfe63a986b3270c30f2935e33b2150f4e073337f5ae8de449dd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 16:57:27",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fc56",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\1403392D0\\candidate.cpp(71): fatal error C1083: Cannot open include file: 'emmintrin.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:06"
+}

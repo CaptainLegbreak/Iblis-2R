@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403BA610",
+ "target": "sub_00000001403BA610",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Send, Send"
+ ],
+ "functions_verified": [
+  "0x00000001403BA610"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xc4",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "791bbb188db2b8322ca5fae3b2c39441eec956253fcb536befec9950a07e4fe8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 16:49:38",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fc55",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\1403BA610\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'intrin.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:05"
+}
