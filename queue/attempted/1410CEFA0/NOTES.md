@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-21 17:31:39Z
-
 # 0x1410CEFA0 polygon clip against a horizontal line (one Sutherland-Hodgman edge)
 
 Best candidate: work/1410CEFA0/candidate.cpp (285 vs 304; the for-loop form with an
