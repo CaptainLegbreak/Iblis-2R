@@ -9,14 +9,16 @@ struct IReleasable_140A363C0
     virtual void Release();                 // 0x10
 };
 
-struct Result_140A363C0
+struct StopResult_140A363C0
 {
-    Result_140A363C0(const Result_140A363C0& tOther);
-    ~Result_140A363C0() {}
-    void* aUnk[2];
+    StopResult_140A363C0() {}
+    void* p00;
 };
 
+struct Object_140A363C0;
+StopResult_140A363C0* GetUnlocked(Object_140A363C0* pThis, StopResult_140A363C0* pResult);   // 0x0000000140A366B0
 void sub_0000000140A370A0(void* pMember);   // 0x0000000140A370A0
+// iblis: differs legacy source spelling; ABI-identical to the verified prototype
 
 extern const char g_0000000141765FD0[];   // 0x0000000141765FD0
 extern const char g_00000001417320E0[];   // 0x00000001417320E0
@@ -31,19 +33,16 @@ struct Object_140A363C0
     void* hHandle;                          // 0x48
     char pad50[0x58 - 0x50];
     char aMember[0x08];                     // 0x58
-
-    Result_140A363C0 GetUnlocked();              // 0x0000000140A366B0
-    void Destroy();
 };
 
-// 0x0000000140A363C0
-void Object_140A363C0::Destroy()
+// 0x140A363C0
+void sub_000000014140A363C0(Object_140A363C0* pThis)
 {
-    Object_140A363C0* pThis = this;
     pThis->pVtbl = g_0000000141765FD0;
     if (pThis->pWorker)
     {
-        pThis->GetUnlocked();
+        StopResult_140A363C0 tResult;
+        GetUnlocked(pThis, &tResult);
         if (pThis->pWorker)
         {
             pThis->pWorker->Release();
