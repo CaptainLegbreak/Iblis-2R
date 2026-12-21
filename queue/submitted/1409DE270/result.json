@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409DE270",
+ "target": "sub_00000001409DE270",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): cff_parse_num"
+ ],
+ "functions_verified": [
+  "0x00000001409DE270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ed8914a6a8690a1e965a084d391439349c9485aa0fdb205e2c66dc64f6732c2b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:44:42",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": []
+}
