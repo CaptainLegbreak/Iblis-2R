@@ -1,3 +1,4 @@
+#include <cstring>
 #include <new>
 
 struct IAllocator_415AEB00;
@@ -13,46 +14,69 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
 
-extern void* g_00000001417CC910[];   // 0x00000001417CC910
-extern void* g_00000001417D2E00[];   // 0x00000001417D2E00
+extern const char g_00000001417CC910[];   // 0x00000001417CC910
 
-// A protobuf message (vtable 0x1417CC910, 0x28 bytes).
+// The generated protobuf message of 0x1410ED3D0.
 struct Value_1410ED3D0
 {
-    void** pVtable;     // 0x00
-    void* p08;          // 0x08
-    void* p10;          // 0x10
-    void* p18;          // 0x18
-    void* p20;          // 0x20
+    const void* pVtbl;                  // 0x00
+    void* _unknown_fields_;             // 0x08
+    unsigned int _has_bits_[1];         // 0x10
+    int _cached_size_;                  // 0x14
+    void* field1_;                      // 0x18
+    void* field2_;                      // 0x20
 
-    Value_1410ED3D0() : pVtable(g_00000001417CC910), p08(0), p10(0), p18(0), p20(0) {}
-    Value_1410ED3D0(const Value_1410ED3D0& tFrom);
+    Value_1410ED3D0(const Value_1410ED3D0& from)
+        : pVtbl(g_00000001417CC910), _unknown_fields_(0)
+    {
+        SharedCtor();
+        MergeFrom(from);
+    }
+    void SharedCtor()
+    {
+        _cached_size_ = 0;
+        field1_ = 0;
+        field2_ = 0;
+        ::memset(_has_bits_, 0, sizeof(_has_bits_));
+    }
+    void MergeFrom(const Value_1410ED3D0& from);   // 0x00000001411943E0
 };
-void sub_00000001411943E0(Value_1410ED3D0* pTo, const Value_1410ED3D0* pFrom);   // 0x00000001411943E0
 
-inline Value_1410ED3D0::Value_1410ED3D0(const Value_1410ED3D0& tFrom)
-    : pVtable(g_00000001417CC910), p08(0), p10(0), p18(0), p20(0)
-{
-    sub_00000001411943E0(this, &tFrom);
-}
+extern const char g_00000001417D2E00[];   // 0x00000001417D2E00
 
-// Another protobuf message (vtable 0x1417D2E00, 0x28 bytes).
+// Another generated message (vtable 0x1417D2E00).
 struct Message_1410EE890
 {
-    void** pVtable;     // 0x00
-    void* p08;          // 0x08
-    void* p10;          // 0x10
-    void* p18;          // 0x18
-    void* p20;          // 0x20
+    const void* pVtbl;                  // 0x00
+    void* _unknown_fields_;             // 0x08
+    unsigned int _has_bits_[1];         // 0x10
+    int _cached_size_;                  // 0x14
+    void* field1_;                      // 0x18
+    void* field2_;                      // 0x20
 
-    Message_1410EE890(const Message_1410EE890& tFrom);
+    Message_1410EE890(const Message_1410EE890& from)
+        : pVtbl(g_00000001417D2E00), _unknown_fields_(0)
+    {
+        SharedCtor();
+        MergeFrom(from);
+    }
+    void SharedCtor()
+    {
+        _cached_size_ = 0;
+        field1_ = 0;
+        field2_ = 0;
+        ::memset(_has_bits_, 0, sizeof(_has_bits_));
+    }
+    void MergeFrom(const Message_1410EE890& from);   // 0x00000001411C5AE0
 };
-void sub_00000001411C5AE0(Message_1410EE890* pTo, const Message_1410EE890* pFrom);   // 0x00000001411C5AE0
 
-inline Message_1410EE890::Message_1410EE890(const Message_1410EE890& tFrom)
-    : pVtable(g_00000001417D2E00), p08(0), p10(0), p18(0), p20(0)
+template <class T>
+inline T* CopyRange_1410EE5F0(const T* pFirst, const T* pLast, T* pDest)
 {
-    sub_00000001411C5AE0(this, &tFrom);
+    const long long nOffset = (const char*)pFirst - (const char*)pDest;
+    for (; (const T*)((const char*)pDest + nOffset) != pLast; ++pDest)
+        new (pDest) T(*(const T*)((const char*)pDest + nOffset));
+    return pDest;
 }
 
 // The callback slot of 0x141314010.
@@ -71,7 +95,8 @@ struct ValueVector_1410EE5F0
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bNotOwned : 1;
 
-    void Reserve(unsigned long long nCount)
+    // Copies [pFirst, pLast) into new storage of exactly that size.
+    __forceinline void Allocate(unsigned long long nCount)
     {
         IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
         void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) =
@@ -80,16 +105,13 @@ struct ValueVector_1410EE5F0
         nCapacity = nCount;
         bNotOwned = 0;
     }
-
-    void Assign(const Value_1410ED3D0* pFirst, const Value_1410ED3D0* pLast)
+    __forceinline void Assign(const Value_1410ED3D0* pFirst, const Value_1410ED3D0* pLast)
     {
-        unsigned long long nCount = pLast - pFirst;
-        Reserve(nCount);
-        for (unsigned long long i = 0; pFirst + i != pLast; ++i)
-            new (&pData[i]) Value_1410ED3D0(pFirst[i]);
+        const unsigned long long nCount = pLast - pFirst;
+        Allocate(nCount);
+        CopyRange_1410EE5F0(pFirst, pLast, pData);
         nSize = nCount;
     }
-
     ValueVector_1410EE5F0(ValueVector_1410EE5F0&& tOther)
         : pData(nullptr), nSize(0), nCapacity(0), bNotOwned(0)
     {
@@ -104,7 +126,8 @@ struct ValueVector_1410EE5F0
         }
         else
         {
-            Assign(tOther.pData, tOther.pData + tOther.nSize);
+            Value_1410ED3D0* pOther = tOther.pData;
+            Assign(pOther, pOther + tOther.nSize);
         }
     }
 };

@@ -9,5 +9,16 @@
   "distance": 1007,
   "last_problem": "Entry_1410EE890::Entry_1410EE890: ours is 377 bytes, the original is 394",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-21 23:00:43Z",
+  "released": "2026-12-21 23:04:57Z",
+  "reason": "pData reload after the capacity store not reproduced (drives the copy loop's addressing and the registers); messages and Assign as in 0x1410EE5F0, see notes",
+  "compiles": 78,
+  "distance": 1001,
+  "last_problem": "Entry_1410EE890::Entry_1410EE890: ours is 375 bytes, the original is 394",
+  "best": true
  }
 ]
