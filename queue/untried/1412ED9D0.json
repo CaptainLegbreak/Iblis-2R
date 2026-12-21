@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-21 04:09:42Z",
+  "reason": "PCRE JIT get_framesize, 693 bytes: not attempted in this session (IPRA via next_opcode 0x1412ECB30 may now be reachable with the anonymous-namespace noinline trick)"
+ }
+]
