@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407F3460",
+ "target": "sub_00000001407F3460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, FreeMemory_00000001407F3460"
+ ],
+ "functions_verified": [
+  "0x00000001407F3460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8d0edf763ea1c491e727a4ceb07609df3f7457bb514bf4755b0222e17abb4e9f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:44:13",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": []
+}
