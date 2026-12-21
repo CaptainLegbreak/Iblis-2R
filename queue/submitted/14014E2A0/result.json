@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014014E2A0",
+ "target": "sub_000000014014E2A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Map_1400A3BB0::Hash, Map_1400A3BB0::Find"
+ ],
+ "functions_verified": [
+  "0x00000001400A3BB0",
+  "0x000000014014E2A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f88e3f61f05b69acd544ffb9e8f003567727d1a943d47cc3431cb5fcbb0f8339",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:47:03",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-13 01:36:47",
+   "released": "2026-12-13 01:41:17",
+   "reason": "LTCG keeps the flag in r11 across a callee",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_000000014014E2A0: ours is 91 bytes, the original is 89",
+   "best": true
+  }
+ ]
+}
