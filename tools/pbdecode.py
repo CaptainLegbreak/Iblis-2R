@@ -1,6 +1,6 @@
 """Drafts a protobuf message's ByteSize, or an out-of-line WireFormatLite::MessageSizeNoVirtual<T>, from its own code.
 
-    python tools/pbdecode.py <VA> [--ipra] [--try]
+    python tools/pbdecode.py <VA> [--ipra] [--nolocal] [--try]
 
 pbsize.py needs the message's parser to know the fields. A size function describes them itself: this emulates it (one
 function, on a made-up object, with Unicorn: pip install unicorn; nothing of the game runs) with one has-bit set at a
@@ -12,6 +12,8 @@ A MessageSizeNoVirtual<T> is the length-prefixed size of T with T's ByteSize inl
 size functions that are called instead of declaring them: LTCG knew which registers they leave alone, and the compiler
 knows that only of a function with internal linkage defined in the unit (google/protobuf/wire_format_ltcg.h does it
 for the library's own). Each is compared at its own address.
+--nolocal leaves the read of default_instance_ in each accessor, as protoc writes it, where the default draft reads it
+once when the image does.
 The draft goes to work/<VA>/pbdecode_draft.cpp; --try copies it to candidate.cpp and compares it in scratch.
 """
 import json, os, re, struct, subprocess, sys
@@ -21,9 +23,22 @@ from common import *
 import capstone
 
 VARINT64, UNKNOWN_SIZE, FIELD_COUNT = 0x140A6BCC0, 0x140A6CFB0, 0x140A6C3E0
-OBJ, SUB, DEF, DSUB, ELEM, ESUB, STACK, STOP = (0x10000000, 0x20000000, 0x30000000, 0x38000000, 0x50000000, 0x51000000,
-                                                0x60000000, 0x70000000)
-SPAN = 0x1000              # the object's size, at most
+OBJ, DEF, STACK, STOP = 0x10000000, 0x30000000, 0x60000000, 0x70000000
+SPAN = 0x1000              # an object's size, at most; also the spacing of the pages its members point to
+DEPTH = 5                  # sub-messages sized inline, one in another, at most
+
+
+def member_page(depth, off):
+    """Where the pointer member at off of the object at this depth points."""
+    return 0x100000000 * (depth + 1) + off // 8 * SPAN
+
+
+def element_array(depth):
+    return 0x100000000 * (depth + 1) + 0x10000000
+
+
+def element_page(depth, k=0):
+    return 0x100000000 * (depth + 1) + 0x11000000 + k * SPAN
 
 _IMG = None
 _MD = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
@@ -57,8 +72,9 @@ class Machine:
         self.globals = []
         uc = self.uc = U.Uc(U.UC_ARCH_X86, U.UC_MODE_64)
         self.pages = set()
-        for base, size in ((OBJ, SPAN), (SUB, SPAN * 0x1000 // 8), (DEF, SPAN), (DSUB, SPAN * 0x1000 // 8), (ELEM, 0x1000),
-                           (ESUB, 0x10000), (STACK, 0x10000), (STOP, 0x1000)):
+        for base, size in [(OBJ, SPAN), (STACK, 0x10000), (STOP, 0x1000)] + [
+                (a, n) for k in range(DEPTH) for a, n in ((member_page(k, 0), SPAN // 8 * SPAN), (element_array(k), SPAN),
+                                                          (element_page(k), 0x10 * SPAN))]:
             uc.mem_map(base, size)
         for i in self.ins:
             m = re.search(r'\[rip ([+-]) (0x[0-9a-f]+)\]', i.op_str)
@@ -67,15 +83,18 @@ class Machine:
                 if i.mnemonic != 'mov' or 'qword ptr' not in i.op_str:
                     raise ValueError('global operand at 0x%X' % i.address)
                 self.need(t, 8)
-                uc.mem_write(t, struct.pack('<Q', DEF))
                 if t not in self.globals:
+                    # a default instance of its own, whose members point to empty objects
+                    base = DEF + len(self.globals) * 0x1000000
+                    uc.mem_map(base, SPAN + SPAN // 8 * SPAN)
+                    uc.mem_write(base, b''.join(struct.pack('<Q', base + SPAN + o // 8 * SPAN) for o in range(0, SPAN, 8)))
+                    uc.mem_write(t, struct.pack('<Q', base))
                     self.globals.append(t)
         self.load(va, self.end - va)
         self.load(VARINT64, 0x100)
         uc.hook_add(U.UC_HOOK_MEM_READ, self._read)
         uc.hook_add(U.UC_HOOK_MEM_WRITE, self._write)
         uc.hook_add(U.UC_HOOK_CODE, self._code)
-        self.fill()
 
     def need(self, a, n):
         for p in range(a & ~0xFFF, a + n, 0x1000):
@@ -87,11 +106,13 @@ class Machine:
         self.need(a, n)
         self.uc.mem_write(a, image().read(a - BASE, n))
 
-    def fill(self):
-        ptrs = b''.join(struct.pack('<Q', SUB + (o // 8) * 0x1000) for o in range(0, SPAN, 8))
-        self.uc.mem_write(OBJ, ptrs)
-        self.uc.mem_write(OBJ, b'\0' * 0x10)
-        self.uc.mem_write(DEF, b''.join(struct.pack('<Q', DSUB + (o // 8) * 0x1000) for o in range(0, SPAN, 8)))
+    def default_of(self, trace):
+        """The global whose default instance's members the trace reads, if any."""
+        for k, g in enumerate(self.globals):
+            base = DEF + k * 0x1000000
+            if any(t[0] == 'r' and base <= t[1] < base + SPAN for t in trace):
+                return g
+        return None
 
     def put(self, a, fmt, v):
         self.uc.mem_write(a, struct.pack(fmt, v))
@@ -115,14 +136,9 @@ class Machine:
             return
         raise RuntimeError('ran to 0x%X' % addr)
 
-    def run(self, bits=(), ret=0):
-        """(size, trace) with the given has-bits set; every other call returns ret."""
+    def run(self):
+        """(size, trace) on the memory as it is; calls that leave the function return self.ret."""
         uc, X = self.uc, self.X
-        words = {}
-        for b in bits:
-            words[b // 32] = words.get(b // 32, 0) | 1 << (b % 32)
-        for w in range(self.nwords):
-            self.put(OBJ + 0x10 + 4 * w, '<I', words.get(w, 0))
         self.trace, self.steps = [], 0
         rsp = STACK + 0x8000 - 8
         self.put(rsp, '<Q', STOP)
@@ -174,7 +190,7 @@ class Machine:
             self.pending = self.calls[addr]
             uc.emu_stop()
 
-    nwords, ret = 1, 0
+    ret = 0
 
 
 WIDTH = {2: (1, 1), 3: (1, 2), 4: (1, 3), 5: (4, 1), 6: (4, 2), 7: (4, 3), 9: (8, 1), 10: (8, 2), 11: (8, 3)}
@@ -186,146 +202,167 @@ SIZEFN = {'int32': 'Int32Size', 'uint32': 'UInt32Size', 'sint32': 'SInt32Size', 
 FIXTYPE = {1: 'bool', 4: 'fixed32', 8: 'fixed64'}
 
 
+def unprefix(size):
+    """The length whose length-prefixed size this is."""
+    for n in range(1, 6):
+        v = size - n
+        if v >= 0 and max(1, (v.bit_length() + 6) // 7) == n:
+            return v
+    raise ValueError('not a length-prefixed size: %d' % size)
+
+
 def decode(va):
     m = Machine(va)
-    # the end of the has-bits: the total is stored right behind them
     m.uc.mem_write(OBJ, b'\0' * SPAN)
-    m.nwords = 0
     size0, tr = m.run()
     if size0 not in (0, 1):
         raise ValueError('an empty message has size %d' % size0)
-    wrapped = size0 == 1
-    writes = [t[1] - OBJ for t in tr if t[0] == 'w' and OBJ <= t[1] < OBJ + SPAN]
+    d = decode_object(m, OBJ, 0, unprefix if size0 else (lambda size: size))
+    d.update(va=va, wrapped=size0 == 1)
+    return d
+
+
+def decode_object(m, obj, depth, total):
+    """What the size of the message at obj is made of. The memory around it is set up so that the function sizes it;
+    total() takes the function's result to this message's size."""
+    if depth >= DEPTH:
+        raise ValueError('sub-messages sized inline %d deep' % depth)
+    zero = b'\0' * SPAN
+
+    def run(ret=0):
+        m.ret = ret
+        size, trace = m.run()
+        return total(size), trace
+
+    # the end of the has-bits: the total is stored right behind them
+    m.uc.mem_write(obj, zero)
+    size0, tr = run()
+    if size0:
+        raise ValueError('an empty message has size %d' % size0)
+    writes = [t[1] - obj for t in tr if t[0] == 'w' and obj <= t[1] < obj + SPAN]
     if not writes:
         raise ValueError('no cached size')
-    cached = writes[-1]
-    m.nwords = (cached - 0x10) // 4
-    if not 1 <= m.nwords <= 16:
+    cached, packed_at = writes[-1], writes[:-1]
+    nwords = (cached - 0x10) // 4
+    if not 1 <= nwords <= 16:
         raise ValueError('cached size at +0x%X' % cached)
     counts = []
     for t in tr:
-        if t[0] == 'r' and t[2] == 4 and cached < t[1] - OBJ < SPAN and t[1] - OBJ not in counts:
-            counts.append(t[1] - OBJ)
-    top = any(t[0] == 'r' and t[1] in m.globals for t in tr)
-    packed_at = writes[:-1]
-    m.fill()
+        if t[0] == 'r' and t[2] == 4 and cached < t[1] - obj < SPAN and t[1] - obj not in counts:
+            counts.append(t[1] - obj)
+    read0 = [t[1] for t in tr if t[0] == 'r' and t[1] in m.globals]
 
-    def clear_counts():
+    def reset(bits=()):
+        """Every member a pointer to an empty object, every repeated field empty, these has-bits set."""
+        m.uc.mem_write(obj, bytes(0x10) + b''.join(struct.pack('<Q', member_page(depth, o)) for o in range(0x10, SPAN, 8)))
+        for w in range(nwords):
+            m.put(obj + 0x10 + 4 * w, '<I', sum(1 << b % 32 for b in bits if b // 32 == w))
         for c in counts:
-            m.put(OBJ + c, '<I', 0)
+            m.put(obj + c, '<I', 0)
 
-    def total(size):
-        if not wrapped:
-            return size
-        for n in range(1, 6):
-            s = size - n
-            if s >= 0 and max(1, (s.bit_length() + 6) // 7) == n:
-                return s
-        raise ValueError('not a length-prefixed size: %d' % size)
-
-    def run(bits=(), ret=0):
-        m.ret = ret
-        s, t = m.run(bits)
-        return total(s), t
-
-    def value32(a, bits, base):
-        """The tag's (or tag's and prefix's) size and the type of a 32-bit varint at address a."""
+    def value32(a, base):
+        """The size of the tag (and of a packed field's length) and the type of the 32-bit varint at address a."""
         m.put(a, '<I', 0)
-        t0 = run(bits)[0]
+        t0 = run()[0]
         m.put(a, '<I', 0xFFFFFFFF)
-        t1 = run(bits)[0]
+        t1 = run()[0]
         kind = {t0 + 9: 'int32', t0 + 4: 'uint32', t0: 'sint32'}.get(t1)
         if not kind:
             raise ValueError('32-bit value at %s: %d for 0, %d for -1' % (base, t0, t1))
-        return t0 - 1, kind
+        return dict(tag=t0 - 1, kind=kind)
 
-    def pointer(a, ptr, tr, bits):
-        """What the 8-byte value at address a (ptr) is, from a run that read it: (kind, tag size, callee)."""
-        sub = [t for t in tr if t[0] == 'r' and ptr <= t[1] < ptr + 0x1000]
+    def pointer(a, ptr):
+        """What the 8-byte value at address a is; ptr: the empty object it points to now."""
+        m.uc.mem_write(ptr, zero)
+        t0, tr = run()
+        inside = [t for t in tr if t[0] in 'rw' and ptr <= t[1] < ptr + SPAN]
         calls = [t for t in tr if t[0] == 'c']
+        if any(t[0] == 'w' for t in inside):
+            tag = t0 - 1
+            sub = decode_object(m, ptr, depth + 1, lambda size: unprefix(total(size) - tag))
+            m.uc.mem_write(ptr, zero)
+            return dict(kind='message', tag=tag, inline=sub, callee=None, prefix=True)
         if calls:
-            if len(calls) != 1 or calls[0][2] != ptr or sub:
+            if len(calls) != 1 or calls[0][2] != ptr or inside:
                 raise ValueError('calls %s' % ' '.join('0x%X' % c[1] for c in calls))
-            t0, t1 = run(bits, 0)[0], run(bits, 200)[0]
-            return ('message', t0 - 1 if t1 - t0 == 201 else t0, calls[0][1], t1 - t0 == 201)
-        if sub:
-            if any(t[1] != ptr + 8 for t in sub):
-                raise ValueError('a sub-message is sized inline')
-            return ('string', run(bits)[0] - 1, None, False)
+            t1 = run(200)[0]
+            return dict(kind='message', tag=t0 - 1 if t1 - t0 == 201 else t0, callee=calls[0][1], prefix=t1 - t0 == 201)
+        if inside:
+            if any(t[1] != ptr + 8 for t in inside):
+                raise ValueError('an object read at %s' % ' '.join('+0x%X' % (t[1] - ptr) for t in inside))
+            return dict(kind='string', tag=t0 - 1)
         m.put(a, '<Q', 0)
-        t0 = run(bits)[0]
+        t0 = run()[0]
         m.put(a, '<Q', 0xFFFFFFFFFFFFFFFF)
-        t1 = run(bits)[0]
+        t1 = run()[0]
         m.put(a, '<Q', ptr)
         kind = {t0 + 9: 'uint64', t0: 'sint64'}.get(t1)
         if not kind:
             raise ValueError('64-bit value: %d for 0, %d for -1' % (t0, t1))
-        return (kind, t0 - 1, None, False)
+        return dict(kind=kind, tag=t0 - 1)
 
-    singular, hoisted = [], set()
-    for b in range(32 * m.nwords):
-        m.fill(); clear_counts()
-        s, tr = run([b])
-        if s == 0 and not any(t[0] == 'c' for t in tr):
+    singular, hoisted, default = [], set(), None
+    for b in range(32 * nwords):
+        reset([b])
+        size, tr = run()
+        if size == 0 and not any(t[0] == 'c' for t in tr):
             continue
-        reads = [t for t in tr if t[0] == 'r' and OBJ + cached < t[1] < OBJ + SPAN and t[1] - OBJ not in counts]
-        if any(t[0] == 'r' and t[1] in m.globals for t in tr):
-            hoisted.add(b // 8)
-        f = dict(index=b)
-        offs = sorted(set((t[1] - OBJ, t[2]) for t in reads))
+        f = dict(index=b, off=None)
+        offs = sorted(set((t[1] - obj, t[2]) for t in tr if t[0] == 'r' and obj + cached < t[1] < obj + SPAN
+                          and t[1] - obj not in counts))
         if not offs:
-            if s not in WIDTH:
-                raise ValueError('has-bit %d adds %d' % (b, s))
-            f['kind'], f['tag'], f['off'] = FIXTYPE[WIDTH[s][0]], WIDTH[s][1], None
+            if size not in WIDTH:
+                raise ValueError('has-bit %d adds %d' % (b, size))
+            f['kind'], f['tag'] = FIXTYPE[WIDTH[size][0]], WIDTH[size][1]
         elif len(offs) > 1:
             raise ValueError('has-bit %d reads %s' % (b, offs))
         else:
             off, w = offs[0]
             f['off'] = off
             if w == 4:
-                f['tag'], f['kind'] = value32(OBJ + off, [b], '+0x%X' % off)
+                f.update(value32(obj + off, '+0x%X' % off))
             elif w == 8:
-                f['kind'], f['tag'], f['callee'], f['prefix'] = pointer(OBJ + off, SUB + off // 8 * 0x1000, tr, [b])
+                f.update(pointer(obj + off, member_page(depth, off)))
             else:
                 raise ValueError('a %d-byte read at +0x%X' % (w, off))
+            if f['kind'] == 'message':
+                m.put(obj + off, '<Q', 0)
+                g = m.default_of(run()[1])
+                if g is None or default not in (None, g):
+                    raise ValueError('no one default instance')
+                default = g
+                if any(t[0] == 'r' and t[1] == g for t in tr):
+                    hoisted.add(b // 8)
         singular.append(f)
     repeated = []
     for c in counts:
-        m.fill(); clear_counts()
-        f = dict(off=c - 8, packed=False)
-        m.put(OBJ + c, '<I', 1)
-        m.put(OBJ + c - 8, '<Q', ELEM)
+        reset()
+        f = dict(off=c - 8, packed=c + 8 in packed_at)
+        array = element_array(depth)
+        m.put(obj + c, '<I', 1)
+        m.put(obj + c - 8, '<Q', array)
         for k in range(0x10):
-            m.put(ELEM + 8 * k, '<Q', ESUB + 0x1000 * k)
+            m.put(array + 8 * k, '<Q', element_page(depth, k))
         s1, tr = run()
-        wr = [t[1] - OBJ for t in tr if t[0] == 'w' and OBJ <= t[1] < OBJ + SPAN and t[1] - OBJ != cached]
-        er = sorted(set((t[1] - ELEM, t[2]) for t in tr if t[0] == 'r' and ELEM <= t[1] < ELEM + 0x1000))
-        after = c + 8
-        f['packed'] = after in packed_at
+        er = sorted(set((t[1] - array, t[2]) for t in tr if t[0] == 'r' and array <= t[1] < array + SPAN))
         if not er:
-            m.put(OBJ + c, '<I', 2)
-            s2 = run()[0]
             if f['packed']:
-                w = s2 - s1
+                m.put(obj + c, '<I', 2)
+                w = run()[0] - s1
                 f['tag'] = s1 - 1 - w
             else:
                 if s1 not in WIDTH:
                     raise ValueError('a repeated field adds %d' % s1)
                 w, f['tag'] = WIDTH[s1]
             f['kind'] = FIXTYPE[w]
-        elif er[0][1] == 4:
-            f['tag'], f['kind'] = value32(ELEM, (), 'an element')
-            if f['packed']:
-                f['tag'] -= 1
         else:
-            f['kind'], f['tag'], f['callee'], f['prefix'] = pointer(ELEM, ESUB, tr, ())
+            f.update(value32(array, 'an element') if er[0][1] == 4 else pointer(array, element_page(depth)))
             if f['packed']:
                 f['tag'] -= 1
         repeated.append(f)
-    if len(m.globals) > 1:
-        raise ValueError('%d globals' % len(m.globals))
-    return dict(va=va, wrapped=wrapped, nwords=m.nwords, cached=cached, singular=singular, repeated=repeated,
-                default=m.globals[0] if m.globals else None, top=top, hoisted=hoisted)
+    reset()
+    return dict(nwords=nwords, cached=cached, singular=singular, repeated=repeated, default=default,
+                top=default is not None and default in read0, hoisted=hoisted)
 
 
 # ---------------------------------------------------------------- the source
@@ -352,8 +389,16 @@ def class_of(callee):
     return m.group(1) if m else 'Message_%X' % callee
 
 
+def type_of(f):
+    return f['type'] if f.get('inline') else class_of(f['callee'])
+
+
+def key_of(f):
+    return f['type'] if f.get('inline') else f['callee']
+
+
 def size_body(d, cls, calls):
-    """ByteSize's body, from 'int total_size'. calls: {callee: expression format for a message of that type}."""
+    """ByteSize's body, from 'int total_size'. calls: {key_of(field): expression format for a message of that type}."""
     out = ['  int total_size = 0;', '']
     local = 'const %s* default_instance = default_instance_;' % cls
     if d['top']:
@@ -368,14 +413,14 @@ def size_body(d, cls, calls):
             if not d['top'] and i // 8 in d['hoisted']:
                 out += ['    // read once for the group, as the image does (LTCG)', '    ' + local]
         last = i
-        out += ['    // optional %s' % (f['kind'] if f['kind'] != 'message' else '.' + class_of(f['callee'])),
+        out += ['    // optional %s' % (f['kind'] if f['kind'] != 'message' else '.' + type_of(f)),
                 '    if (has_%s()) {' % f['name']]
         if f['kind'] in FIXTYPE.values():
             w = {v: k for k, v in FIXTYPE.items()}[f['kind']]
             out.append('      total_size += %d + %d;' % (f['tag'], w))
         elif f['kind'] == 'message':
             arg = 'this->%s(%s)' % (f['name'], 'default_instance' if d['top'] or i // 8 in d['hoisted'] else '')
-            out += ['      total_size += %d +' % f['tag'], '        %s;' % (calls[f['callee']] % arg)]
+            out += ['      total_size += %d +' % f['tag'], '        %s;' % (calls[key_of(f)] % arg)]
         else:
             out += ['      total_size += %d +' % f['tag'],
                     '        %s%s(' % (WFL, SIZEFN[f['kind']]), '          this->%s());' % f['name']]
@@ -385,8 +430,8 @@ def size_body(d, cls, calls):
     for f in d['repeated']:
         nm = f['name']
         if f['kind'] in ('string', 'message'):
-            t = 'string' if f['kind'] == 'string' else '.' + class_of(f['callee'])
-            one = (calls[f['callee']] % ('this->%s(i)' % nm)) if f['kind'] == 'message' else \
+            t = 'string' if f['kind'] == 'string' else '.' + type_of(f)
+            one = (calls[key_of(f)] % ('this->%s(i)' % nm)) if f['kind'] == 'message' else \
                 '%sStringSize(\n      this->%s(i))' % (WFL, nm)
             out += ['  // repeated %s' % t, '  total_size += %d * this->%s_size();' % (f['tag'], nm),
                     '  for (int i = 0; i < this->%s_size(); i++) {' % nm, '    total_size += %s;' % one, '  }', '']
@@ -421,7 +466,7 @@ def class_text(d, cls, bytesize):
         acc.append('    inline bool has_%s() const { return (_has_bits_[%d] & 0x%08xu) != 0; }'
                    % (nm, f['index'] // 32, 1 << f['index'] % 32))
         if f['kind'] == 'message':
-            t = class_of(f['callee'])
+            t = type_of(f)
             acc += ['    inline const %s& %s(%s) const {' % (t, nm, 'const %s* default_instance' % cls if hot else ''),
                     '      return %s_ != NULL ? *%s_ : *%s->%s_;' % (nm, nm, 'default_instance' if hot else 'default_instance_', nm),
                     '    }']
@@ -436,7 +481,7 @@ def class_text(d, cls, bytesize):
         nm = f['name']
         acc.append('    inline int %s_size() const { return %s_.size(); }' % (nm, nm))
         if f['kind'] in ('string', 'message'):
-            t = '::google::protobuf::string' if f['kind'] == 'string' else class_of(f['callee'])
+            t = '::google::protobuf::string' if f['kind'] == 'string' else type_of(f)
             acc.append('    inline const %s& %s(int index) const { return %s_.Get(index); }' % (t, nm, nm))
             mem.append((f['off'], 0x18, '::google::protobuf::RepeatedPtrField< %s > %s_;' % (t, nm)))
         else:
@@ -456,35 +501,60 @@ def class_text(d, cls, bytesize):
     for off, size, text in sorted(mem):
         if off < at:
             raise ValueError('members overlap at +0x%X' % off)
-        if off - at >= 8 or (off - at and off % 8 and size == 4) or (off - at and at % 8 == 0):
+        if off != (at if size == 4 else (at + 7) & ~7):
             out.append('    char aUnknown%03X[0x%X - 0x%X];' % (at, off, at))
         out.append('    %s   // 0x%02X' % (text, off))
         at = off + size
     return out + ['};', '']
 
 
-def name_fields(d):
+def name_fields(d, cls):
     for f in d['singular']:
         f['name'] = 'field_%x' % f['off'] if f['off'] is not None else 'bit%d' % f['index']
     for f in d['repeated']:
         f['name'] = 'field_%x' % f['off']
+    for f in d['singular'] + d['repeated']:
+        if f.get('inline'):
+            f['type'] = '%s_%x' % (cls, f['off'])
 
 
-def draft(va, ipra=False):
+def no_local(d):
+    """protoc's own form: each accessor reads default_instance_."""
+    d['top'], d['hoisted'] = False, set()
+    for f in d['singular'] + d['repeated']:
+        if f.get('inline'):
+            no_local(f['inline'])
+
+
+def draft(va, ipra=False, local=True):
     d = decode(va)
+    if not local:
+        no_local(d)
     out, calls, done = [], {}, {}
 
-    def declare(callee, prefix):
+    def declare_fields(d):
+        fs = [f for f in d['singular'] + d['repeated'] if f['kind'] == 'message']
+        for f in fs:
+            if key_of(f) in calls:
+                continue
+            if f.get('inline'):
+                sub, t = f['inline'], f['type']
+                name_fields(sub, t)
+                declare_fields(sub)
+                out.extend(class_text(sub, t, '    __forceinline int ByteSize() const;'))
+                out.extend(['// sized inline: LTCG inlined this message\'s ByteSize',
+                            '__forceinline int %s::ByteSize() const {' % t] + size_body(sub, t, calls) + ['}', ''])
+                calls[t] = '%sLengthDelimitedSize(\n          %%s.%s::ByteSize())' % (WFL, t)
+            else:
+                declare(f['callee'], f['prefix'], sum(g.get('callee') == f['callee'] for g in fs))
+
+    def declare(callee, prefix, uses):
         """Make calls[callee] usable: a declaration, or (ipra) the definition with internal linkage."""
-        if callee in calls:
-            return
         t = class_of(callee)
         if ipra:
             sub = decode(callee)
-            name_fields(sub)
-            for f in sub['singular'] + sub['repeated']:
-                if f.get('callee'):
-                    declare(f['callee'], f['prefix'])
+            name_fields(sub, t)
+            declare_fields(sub)
             fn = '%s_%X' % ('ByteSize' if prefix else 'MessageSize', callee)
             out.extend(class_text(sub, t, '    __forceinline int ByteSize() const;'))
             out.extend(['__forceinline int %s::ByteSize() const {' % t] + size_body(sub, t, calls) + ['}', ''])
@@ -504,23 +574,20 @@ def draft(va, ipra=False):
             if n and not n.endswith('::ByteSize'):
                 out.append('    // iblis: differs this is the message\'s ByteSize (slot 8 of its vtable), sized here by a direct call')
         out.extend(['};', ''])
-        uses = [f for f in d['singular'] + d['repeated'] if f.get('callee') == callee]
         if not prefix:
             out.append(NS[0] + 'template <>\nint WireFormatLite::MessageSizeNoVirtual<%s>(const %s& value);   // 0x%016X\n'
                        % (t, t, callee) + NS[1])
-        elif len(uses) > 1:
+        elif uses > 1 or any('inline' in f for f in d['singular'] + d['repeated']):
             out.append(NS[0] + 'template <>\n__forceinline int WireFormatLite::MessageSizeNoVirtual<%s>(const %s& value) {\n'
                        '  return LengthDelimitedSize(value.%s::ByteSize());\n}\n' % (t, t, t) + NS[1])
         calls[callee] = WFL + 'MessageSizeNoVirtual(\n          %s)'
 
-    name_fields(d)
-    for f in d['singular'] + d['repeated']:
-        if f.get('callee'):
-            declare(f['callee'], f['prefix'])
     cls = 'Message_%X' % va
     n = registry_name(va) or ''
     if re.match(r'\w+::ByteSize$', n):
         cls = n.split('::')[0]
+    name_fields(d, cls)
+    declare_fields(d)
     head = ['// %s' % ('WireFormatLite::MessageSizeNoVirtual for a protobuf 2.6 generated message, out of line, with its ByteSize inlined'
                        if d['wrapped'] else 'A protobuf 2.6 generated message\'s ByteSize'),
             '// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).']
@@ -545,7 +612,7 @@ def main():
     if len(args) != 1:
         sys.exit(__doc__)
     va = int(args[0], 16)
-    text = draft(va, '--ipra' in sys.argv)
+    text = draft(va, '--ipra' in sys.argv, '--nolocal' not in sys.argv)
     w = os.path.join(ROOT, 'work', '%X' % va)
     os.makedirs(w, exist_ok=True)
     open(os.path.join(w, 'pbdecode_draft.cpp'), 'w').write(text)
