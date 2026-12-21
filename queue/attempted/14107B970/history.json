@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:54:38Z",
+  "released": "2026-12-21 03:58:17Z",
+  "reason": "SIMD exp/pow kernel; looked at only",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_000000014107B970: ours ends after 3 bytes, but the original continues (next byte c9)"
+ }
+]
