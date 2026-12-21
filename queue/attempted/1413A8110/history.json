@@ -9,5 +9,15 @@
   "distance": 15,
   "last_problem": "sub_00000001413A8110: ours is 194 bytes, the original is 187",
   "best": true
+ },
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-21 22:46:54Z",
+  "released": "2026-12-21 22:48:02Z",
+  "reason": "Exact apart from the dropped first argument of 0x140069FB0: the checker now removes our 'mov rcx, rax', but the 3 extra bytes push the early-return je from 127 to 130 bytes, so ours needs a 6-byte je where the original has a 2-byte one. match.py would need to re-shorten jumps after removing a dropped-argument setup. Source passes nHash as the unused argument.",
+  "compiles": 3,
+  "distance": 15,
+  "last_problem": "sub_00000001413A8110: ours is 194 bytes, the original is 187"
  }
 ]
