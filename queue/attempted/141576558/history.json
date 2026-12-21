@@ -38,5 +38,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "sub_0000000141576558: ours ends after 8 bytes, but the original continues (next byte ba)"
+ },
+ {
+  "chat": "2r-iale",
+  "contributor": "claude",
+  "claimed": "2026-12-21 01:56:08Z",
+  "released": "2026-12-21 01:58:13Z",
+  "reason": "The 8-byte leaf from verified 0x141583080 writes the correct global 0x141D66218. The next instruction at 0x141576560 is neither padding nor a surveyed function start. The next listed start is 0x141576570. Please survey the boundary at 0x141576560 or classify this runtime setter.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000141576558: ours ends after 8 bytes, but the original continues (next byte ba)"
  }
 ]
