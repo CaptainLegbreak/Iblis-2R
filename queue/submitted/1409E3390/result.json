@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409E3390",
+ "target": "sub_00000001409E3390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_Get_Module"
+ ],
+ "functions_verified": [
+  "0x00000001409E3390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cc4d235593445f7c7cce9c3d5c515bf79ee5d2ee1cef85a7a2a756a3c5f66197",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:30:50",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": []
+}
