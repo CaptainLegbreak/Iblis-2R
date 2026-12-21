@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B976E0",
+ "target": "sub_0000000140B976E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Curl_share_lock, Curl_share_unlock, Curl_llist_remove, Curl_hash_clean"
+ ],
+ "functions_verified": [
+  "0x0000000140B976E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "89364ae98561130d162765086c0d67388a7304741c9a7cdb5169492335c702e8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:23:44",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
