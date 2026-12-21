@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408B7E80",
+ "target": "sub_00000001408B7E80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, WeakPtr_1408B7E80::WeakPtr_1408B7E80, OptionalByte_1408B7E80::OptionalByte_1408B7E80, Named_1408B7E80::Named_1408B7E80, Tail_1408B7E80::Tail_1408B7E80, Element_1408B7E80::Element_1408B7E80, CopyRange_1408B7E80"
+ ],
+ "functions_verified": [
+  "0x00000001408B7E80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2964d552c6b9d0180631cbef75f168d3173b40a22f62f8fc828c2702bce38688",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 13:43:27",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
