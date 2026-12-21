@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "Map_141332D00::VisitAll: ours is 196 bytes, the original is 193",
   "best": true
+ },
+ {
+  "chat": "2r-lqct",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-21 22:39:02Z",
+  "released": "2026-12-21 22:40:46Z",
+  "reason": "2 branch targets left (scan-exit retest in ctor vs ++); see notes",
+  "compiles": 26,
+  "distance": 2,
+  "last_problem": "Map_141332D00::VisitAll: 2 byte(s) differ, first at +0x55: ours 50 48 8b 3b 48 85 ff 75 / original 11 48 8b 3b 48 85 ff 75",
+  "best": true
  }
 ]

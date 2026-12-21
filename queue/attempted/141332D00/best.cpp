@@ -30,29 +30,28 @@ struct Iterator_141332D00
     Iterator_141332D00(Node_141332D00** ppFirst, Node_141332D00** ppLast) : pNode(*ppFirst), ppBucket(ppFirst), ppEnd(ppLast)
     {
         if (!pNode)
-            NextBucket();
-    }
-    void NextBucket()
-    {
-        for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
-        {
-            pNode = *ppBucket;
-            if (pNode)
-                return;
-        }
-    }
-    void operator++()
-    {
-        pNode = pNode->pNext;
-        if (!pNode)
         {
             for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
             {
                 pNode = *ppBucket;
                 if (pNode)
-                    return;
+                    break;
             }
         }
+    }
+    void operator++()
+    {
+        Node_141332D00* p = pNode->pNext;
+        if (!p)
+        {
+            for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
+            {
+                p = *ppBucket;
+                if (p)
+                    break;
+            }
+        }
+        pNode = p;
     }
 };
 
