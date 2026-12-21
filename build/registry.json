@@ -167918,6 +167918,12 @@
 "source": "declarations in 4 unit(s)",
 "text": "void sub_0000000140C695D0(Lambda_140C6B520* pThis, const char* szFormat, void* pMember, void* pStream, int* pCode);"
 },
+"0x0000000140C69840": {
+"name": "Array_140C69840::sub_0000000140C69840",
+"proto": "Element_140C69840*(Element_140C69840*)",
+"source": "definition in 0x0000000140C69840",
+"text": "Element_140C69840* Array_140C69840::sub_0000000140C69840(Element_140C69840* pWhere);"
+},
 "0x0000000140C6AB60": {
 "name": "sub_0000000140C6AB60",
 "proto": "void(Ctx_140662810*)",

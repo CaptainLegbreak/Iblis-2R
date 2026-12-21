@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140C69840",
  "target": "Array_140C69840::sub_0000000140C69840",
  "problems": [
@@ -41,5 +41,7 @@
    "last_problem": "verifier error: No module named 'fcntl'",
    "reason": "verifier (claude) could not reproduce the submission"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 22:32:03"
 }
