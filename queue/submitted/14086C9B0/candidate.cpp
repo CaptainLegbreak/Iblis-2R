@@ -6,7 +6,8 @@ Object_1405452E0* sub_00000001405452E0();   // 0x00000001405452E0
 struct MetaAny_140548580;
 struct MetaHandle_1408A4BD0;
 bool sub_00000001408A4BD0(MetaHandle_1408A4BD0 tInstance, MetaAny_140548580 tValue);   // 0x00000001408A4BD0
-void sub_00000001408A4D10();   // 0x00000001408A4D10
+struct MetaHandle_1408A4D10;
+MetaAny_140548580 sub_00000001408A4D10(MetaHandle_1408A4D10 tInstance);   // 0x00000001408A4D10
 
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

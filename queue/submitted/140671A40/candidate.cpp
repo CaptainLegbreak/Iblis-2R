@@ -1,5 +1,8 @@
 struct Inner_1405A26B0;
-void Payload_1402A5F60(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
+struct String_140088E90
+{
+    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+};
 
 struct IAllocator_415AEB00
 {
@@ -22,7 +25,7 @@ struct String_140671A40
 
     String_140671A40& operator=(String_140671A40& tRight)
     {
-        Payload_1402A5F60(reinterpret_cast<Inner_1405A26B0*>(this), reinterpret_cast<Inner_1405A26B0*>(&tRight));
+        reinterpret_cast<String_140088E90*>(this)->MoveFrom(*reinterpret_cast<String_140088E90*>(&tRight));
         return *this;
     }
     ~String_140671A40()

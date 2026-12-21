@@ -1,5 +1,8 @@
 struct Inner_1405A26B0;
-void Payload_1402A5F60(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
+struct String_140088E90
+{
+    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+};
 
 struct Entry_140C1A010;
 void sub_0000000140C1A010(Entry_140C1A010* pFirst, Entry_140C1A010* pLast);   // 0x0000000140C1A010
@@ -32,7 +35,7 @@ struct String_140C69840
 
     String_140C69840& operator=(String_140C69840& tRight)
     {
-        Payload_1402A5F60(reinterpret_cast<Inner_1405A26B0*>(this), reinterpret_cast<Inner_1405A26B0*>(&tRight));
+        reinterpret_cast<String_140088E90*>(this)->MoveFrom(*reinterpret_cast<String_140088E90*>(&tRight));
         return *this;
     }
 };

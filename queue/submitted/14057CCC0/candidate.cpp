@@ -3,7 +3,10 @@
 #include <intrin.h>
 
 struct Inner_1405A26B0 { char aData[0xC0]; };
-void Payload_1402A5F60(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
+struct String_140088E90
+{
+    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+};
 
 struct RefCount_14057CCC0
 {
@@ -60,7 +63,7 @@ struct Record_14057CCC0
 // 0x000000014057CCC0
 Record_14057CCC0* Record_14057CCC0::sub_000000014057CCC0(Record_14057CCC0* pOther)
 {
-    Payload_1402A5F60(&tHead, &pOther->tHead);
+    reinterpret_cast<String_140088E90*>(&tHead)->MoveFrom(*reinterpret_cast<String_140088E90*>(&pOther->tHead));
     mTransform = pOther->mTransform;
     b100 = pOther->b100;
     v104 = pOther->v104;
