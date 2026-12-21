@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:48:08Z",
+  "released": "2026-12-21 03:52:13Z",
+  "reason": "binding temp/movups and call match (packed binding with ctor); slot address registers differ (extra nSlot copy, third base reg); see NOTES",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_0000000140150100: ours is 220 bytes, the original is 206",
+  "best": true
+ }
+]
