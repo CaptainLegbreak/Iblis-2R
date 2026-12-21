@@ -1,0 +1,70 @@
+// Registers six generated messages' default instances by name, building them on first use.
+
+struct Deletable_0000000140714120
+{
+    virtual ~Deletable_0000000140714120();
+};
+struct Owned_140718EE0
+{
+    virtual ~Owned_140718EE0();
+};
+
+extern Deletable_0000000140714120* g_0000000141E0F958;   // 0x0000000141E0F958
+// iblis: differs the same default instance; the other unit names it by its own message type
+extern Deletable_0000000140714120* g_0000000141E0F960;   // 0x0000000141E0F960
+// iblis: differs the same default instance; the other unit names it by its own message type
+extern Deletable_0000000140714120* g_0000000141E0F978;   // 0x0000000141E0F978
+// iblis: differs the same default instance; the other unit names it by its own message type
+extern Deletable_0000000140714120* g_0000000141E0F948;   // 0x0000000141E0F948
+// iblis: differs the same default instance; the other unit names it by its own message type
+extern Deletable_0000000140714120* g_0000000141E0F950;   // 0x0000000141E0F950
+// iblis: differs the same default instance; the other unit names it by its own message type
+extern Deletable_0000000140714120* g_0000000141E0F970;   // 0x0000000141E0F970
+// iblis: differs the same default instance; the other unit names it by its own message type
+extern void* g_0000000141F664E0;   // 0x0000000141F664E0
+extern void* g_0000000141F664E8;   // 0x0000000141F664E8
+extern void* g_0000000141F664D8;   // 0x0000000141F664D8
+extern void* g_0000000141F664C8;   // 0x0000000141F664C8
+extern void* g_0000000141F664D0;   // 0x0000000141F664D0
+extern void* g_0000000141F664F8;   // 0x0000000141F664F8
+
+void sub_00000001411926F0(void* p1, void* p2);   // 0x00000001411926F0
+void sub_0000000141192A20();   // 0x0000000141192A20
+void* sub_0000000140A69D80();   // 0x0000000140A69D80
+void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
+
+// 0x0000000141192780
+void* sub_0000000141192780(void* pArg1, void* pArg2)
+{
+    sub_00000001411926F0(pArg1, pArg2);
+    Deletable_0000000140714120* p1 = g_0000000141E0F958;
+    if (!p1) { sub_0000000141192A20(); p1 = g_0000000141E0F958; }
+    void* pN1 = g_0000000141F664E0;
+    void* pReg = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pReg, pN1, reinterpret_cast<Owned_140718EE0*>(p1));
+    Deletable_0000000140714120* p2 = g_0000000141E0F960;
+    if (!p2) { sub_0000000141192A20(); p2 = g_0000000141E0F960; }
+    void* pN2 = g_0000000141F664E8;
+    pReg = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pReg, pN2, reinterpret_cast<Owned_140718EE0*>(p2));
+    Deletable_0000000140714120* p3 = g_0000000141E0F978;
+    if (!p3) { sub_0000000141192A20(); p3 = g_0000000141E0F978; }
+    void* pN3 = g_0000000141F664D8;
+    pReg = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pReg, pN3, reinterpret_cast<Owned_140718EE0*>(p3));
+    Deletable_0000000140714120* p4 = g_0000000141E0F948;
+    if (!p4) { sub_0000000141192A20(); p4 = g_0000000141E0F948; }
+    void* pN4 = g_0000000141F664C8;
+    pReg = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pReg, pN4, reinterpret_cast<Owned_140718EE0*>(p4));
+    Deletable_0000000140714120* p5 = g_0000000141E0F950;
+    if (!p5) { sub_0000000141192A20(); p5 = g_0000000141E0F950; }
+    void* pN5 = g_0000000141F664D0;
+    pReg = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pReg, pN5, reinterpret_cast<Owned_140718EE0*>(p5));
+    Deletable_0000000140714120* p6 = g_0000000141E0F970;
+    if (!p6) { sub_0000000141192A20(); p6 = g_0000000141E0F970; }
+    void* pN6 = g_0000000141F664F8;
+    pReg = sub_0000000140A69D80();
+    return sub_0000000140A6A0B0(pReg, pN6, reinterpret_cast<Owned_140718EE0*>(p6));
+}
