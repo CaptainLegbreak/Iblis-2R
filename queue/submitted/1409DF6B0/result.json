@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409DF6B0",
+ "target": "sub_00000001409DF6B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_mem_free, ft_mem_qrealloc, ft_mem_realloc"
+ ],
+ "functions_verified": [
+  "0x00000001409DF6B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "92818b29d267bb751794684aee31eac8a511807eb4fc55562ae7135a420e6c3f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:35:47",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": []
+}
