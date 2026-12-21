@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014138D370",
+ "target": "sub_000000014138D370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_14138D370::~Function_14138D370, SharedPtr_14138D370::~SharedPtr_14138D370, String_14138D370::~String_14138D370, Array_14138D370::~Array_14138D370, Member_14138D370::~Member_14138D370, Object_14138D370::~Object_14138D370, ??_GObject_14138D370@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014138D370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "41775e8785c7a662e8033f3de78bfa8f8c461f8e12d82771f355a8cbb7232077",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:25:01",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 3,
+ "history": []
+}
