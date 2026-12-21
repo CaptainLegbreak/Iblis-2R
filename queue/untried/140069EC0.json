@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-21 03:17:10Z",
   "reason": "skipped: scheduling/register near-miss with several earlier attempts; left for another chat"
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 03:26:24Z",
+  "reason": "skipped: earlier attempts document register-allocation plateaus; nothing new to try here"
  }
 ]
