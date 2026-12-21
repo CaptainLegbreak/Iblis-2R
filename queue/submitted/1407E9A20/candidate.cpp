@@ -25,20 +25,21 @@ void sub_00000001407E9A20(RefArray_1407E9A20* pArray)
 {
     if (pArray->pData)
     {
-        RefCounted_1407E9A20** pEnd = pArray->pData + pArray->nCount;
-        for (long long i = -(int)pArray->nCount; i < 0; ++i)
+        unsigned int nCount = pArray->nCount;
+        RefCounted_1407E9A20** pEnd = pArray->pData + nCount;
+        for (long long i = -(int)nCount; i < 0; ++i)
         {
             RefCounted_1407E9A20* pItem = pEnd[i];
             if (pItem && _InterlockedExchangeAdd(&pItem->nRefCount, -1) == 1)
                 pItem->Destroy();
         }
-        if (pArray->pData)
-        {
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(pArray->pData, 0);
-            else
-                sub_00000001407E3030(pArray->pData, 0);
-            pArray->pData = nullptr;
-        }
+    }
+    if (pArray->pData)
+    {
+        if (g_0000000141DE7278)
+            g_0000000141DE7278(pArray->pData, 0);
+        else
+            sub_00000001407E3030(pArray->pData, 0);
+        pArray->pData = nullptr;
     }
 }

@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B2F0D0",
+ "target": "sub_0000000140B2F0D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Adapter_140B2F0D0::Adapter_140B2F0D0"
+ ],
+ "functions_verified": [
+  "0x0000000140B2F0D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (86 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "854be12bfe9993bf11e3cb449257262e46e8c26a205fe78582a671eebc295307",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-21 03:18:35",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 09:06:11",
+   "released": "2026-12-14 09:10:51",
+   "reason": "static pointer store folded away by our compiler; original stores it under the guard",
+   "compiles": 3,
+   "distance": 1014,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (72 bytes)): sub_0000000140B2F0D0: ours is 116 bytes, the original is 130",
+   "best": true
+  }
+ ]
+}

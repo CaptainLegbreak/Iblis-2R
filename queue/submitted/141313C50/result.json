@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141313C50",
+ "target": "Owner_141313C50::~Owner_141313C50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_141313C50::~Slot_141313C50, Buffer_141313C50::~Buffer_141313C50, SharedRef_141313C50::~SharedRef_141313C50"
+ ],
+ "functions_verified": [
+  "0x0000000141313C50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1721206b4547827d85213a34caf22015127ad87118d958f3c9e681f93ace9384",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:18:47",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-16 20:49:51",
+   "released": "2026-12-17 06:12:12",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
