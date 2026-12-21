@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140DB1510",
+ "target": "Node_140DB1510::SetScale",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140DB1510"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2e6b39702d7e5f96e55b43976c03d0aede846264760b929f5fe143564084ae8e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:47:31",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": []
+}

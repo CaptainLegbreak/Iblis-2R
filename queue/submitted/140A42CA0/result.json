@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A42CA0",
+ "target": "sub_0000000140A42CA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_140A42CA0::~Slot_140A42CA0, ??_GSlot_140A42CA0@@QEAAPEAXI@Z, Item_140A42CA0::GetHeld"
+ ],
+ "functions_verified": [
+  "0x0000000140A42CA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "14edc513382924ff19d81dbbb8dc5cdc336d82083f50dc3c65511f6818cb2f56",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:47:37",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": []
+}
