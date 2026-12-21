@@ -1505,3 +1505,17 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
 
 - When a copy loop over [first, last) differs only in addressing or registers, put it in an inline template
   `T* CopyRange(const T* first, const T* last, T* dest)` before trying anything else (0x1408B7E80).
+
+## Small levers from chat 2r-8osc (2026-12-21)
+
+- **A 16-byte constant loaded early with `movups` from .rdata into a member** (0x140910780): four floats in a constructor or in
+  braces give four dword stores. Copy a `static const Vector4 g_<VA> = {...};` with the image's address as its marker.
+- **A jump that the compiler threads past the next compare and the original does not** (0x140338B60): `erase(first, last)` tested
+  as `(char*)first - (char*)last` instead of `first != last` keeps the second `cmp`.
+- **remove_if whose scan loop steps with `lea rax, [p + size]` and leaves the function when nothing is found**: written by hand,
+  `for (p...) if (match) { dest = p; while (++p != end) ...; erase(dest, end); return; }`, not find + remove.
+- **The pm_dx11 error result** (0x140A48600): give the 8-byte error struct a do-nothing default constructor and fill it through
+  a pointer (`SetError`); a brace-returned aggregate loads the argument registers in another order.
+- **A cap read twice** (`cmp eax, [r9]` ... `mov eax, [r9]`, 0x14035C2D0, 0x140291B00): a clamp whose second read is volatile. A
+  repeated version check there survives as `(unsigned char)(nVersion - 1) <= 2`.
+- **Failure paths that share one block and reload the pointer** (0x140C9C920): nested ifs with one `return false` at the end.
