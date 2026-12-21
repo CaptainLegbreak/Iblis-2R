@@ -36,6 +36,74 @@
   "0x0000000141582948": {
    "state": "middleware",
    "reason": "UCRT ftell.obj: the char/wchar_t newline counter between common_ftell (0x1415824FC) and common_fseek (0x1415829E4)"
+  },
+  "0x0000000141538980": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
+  },
+  "0x0000000141539280": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
+  },
+  "0x000000014153FBD0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
+  },
+  "0x000000014153FEC0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
+  },
+  "0x00000001415402F0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
+  },
+  "0x0000000141540340": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
+  },
+  "0x0000000141540420": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
+  },
+  "0x0000000141540470": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
+  },
+  "0x00000001415404D0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
+  },
+  "0x00000001415408E0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
+  },
+  "0x0000000141543310": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
+  },
+  "0x00000001415389B0": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX SDK, prebuilt: NVSDK_NGX_D3D12_Init / _Init_Ext / _Init_ProjectID / _Shutdown, with __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4)"
+  },
+  "0x0000000141543860": {
+   "state": "middleware",
+   "reason": "NVIDIA NGX SDK, prebuilt: __GSHandlerCheck_EH (the __CxxFrameHandler3-era cookie handler; this compiler makes __GSHandlerCheck_EH4), in the NGX range"
+  },
+  "0x00000001415AC2D0": {
+   "state": "middleware",
+   "reason": "catch funclet (catch (...) { cleanup; throw; }) of NVIDIA NGX code, with __CxxFrameHandler3 data; its cleanups call the NGX functions 0x1415408E0 and 0x1415428D0"
+  },
+  "0x00000001415AC300": {
+   "state": "middleware",
+   "reason": "catch funclet (catch (...) { cleanup; throw; }) of NVIDIA NGX code, with __CxxFrameHandler3 data; its cleanups call the NGX functions 0x1415408E0 and 0x1415428D0"
+  },
+  "0x00000001415AC320": {
+   "state": "middleware",
+   "reason": "catch funclet (catch (...) { cleanup; throw; }) of NVIDIA NGX code, with __CxxFrameHandler3 data; its cleanups call the NGX functions 0x1415408E0 and 0x1415428D0"
+  },
+  "0x00000001415AC350": {
+   "state": "middleware",
+   "reason": "catch funclet (catch (...) { cleanup; throw; }) of NVIDIA NGX code, with __CxxFrameHandler3 data; its cleanups call the NGX functions 0x1415408E0 and 0x1415428D0"
   }
  }
 }

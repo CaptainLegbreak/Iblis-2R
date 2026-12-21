@@ -52584,8 +52584,8 @@ address,name,source,evidence,module,file,note
 0x0000000141538830,sub_0000000141538830,placeholder,,,,
 0x0000000141538890,sub_0000000141538890,placeholder,,,,
 0x00000001415388F0,sub_00000001415388F0,placeholder,,,,
-0x0000000141538980,sub_0000000141538980,placeholder,,,,
-0x00000001415389B0,sub_00000001415389B0,placeholder,,,,
+0x0000000141538980,sub_0000000141538980,placeholder,,,,"NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
+0x00000001415389B0,sub_00000001415389B0,placeholder,,,,"NVIDIA NGX SDK, prebuilt: NVSDK_NGX_D3D12_Init / _Init_Ext / _Init_ProjectID / _Shutdown, with __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4)"
 0x0000000141538DB0,sub_0000000141538DB0,placeholder,,,,
 0x0000000141538E10,sub_0000000141538E10,placeholder,,,,
 0x0000000141538E70,sub_0000000141538E70,placeholder,,,,
@@ -52598,7 +52598,7 @@ address,name,source,evidence,module,file,note
 0x0000000141539100,sub_0000000141539100,placeholder,,,,
 0x0000000141539220,sub_0000000141539220,placeholder,,,,
 0x0000000141539270,sub_0000000141539270,placeholder,,,,
-0x0000000141539280,sub_0000000141539280,placeholder,,,,
+0x0000000141539280,sub_0000000141539280,placeholder,,,,"NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
 0x0000000141539410,sub_0000000141539410,placeholder,,,,
 0x0000000141539560,sub_0000000141539560,placeholder,,,,
 0x0000000141539640,sub_0000000141539640,placeholder,,,,
@@ -52666,18 +52666,18 @@ address,name,source,evidence,module,file,note
 0x000000014153FB30,sub_000000014153FB30,placeholder,,,,
 0x000000014153FB60,sub_000000014153FB60,placeholder,,,,
 0x000000014153FB90,sub_000000014153FB90,placeholder,,,,
-0x000000014153FBD0,sub_000000014153FBD0,placeholder,,,,
+0x000000014153FBD0,sub_000000014153FBD0,placeholder,,,,"NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
 0x000000014153FC30,sub_000000014153FC30,placeholder,,,,
-0x000000014153FEC0,sub_000000014153FEC0,placeholder,,,,
+0x000000014153FEC0,sub_000000014153FEC0,placeholder,,,,"NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
 0x00000001415401A0,sub_00000001415401A0,placeholder,,,,
-0x00000001415402F0,sub_00000001415402F0,placeholder,,,,
-0x0000000141540340,sub_0000000141540340,placeholder,,,,
+0x00000001415402F0,sub_00000001415402F0,placeholder,,,,"NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
+0x0000000141540340,sub_0000000141540340,placeholder,,,,"NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
 0x0000000141540390,sub_0000000141540390,placeholder,,,,
-0x0000000141540420,sub_0000000141540420,placeholder,,,,
-0x0000000141540470,sub_0000000141540470,placeholder,,,,
-0x00000001415404D0,sub_00000001415404D0,placeholder,,,,
+0x0000000141540420,sub_0000000141540420,placeholder,,,,"NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
+0x0000000141540470,sub_0000000141540470,placeholder,,,,"NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
+0x00000001415404D0,sub_00000001415404D0,placeholder,,,,"NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
 0x0000000141540580,sub_0000000141540580,placeholder,,,,
-0x00000001415408E0,sub_00000001415408E0,placeholder,,,,
+0x00000001415408E0,sub_00000001415408E0,placeholder,,,,"NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
 0x0000000141540910,sub_0000000141540910,placeholder,,,,
 0x0000000141540970,sub_0000000141540970,placeholder,,,,
 0x00000001415409D0,sub_00000001415409D0,placeholder,,,,
@@ -52698,11 +52698,11 @@ address,name,source,evidence,module,file,note
 0x0000000141542A10,sub_0000000141542A10,placeholder,,,,
 0x0000000141542A40,sub_0000000141542A40,placeholder,,,,
 0x0000000141542A80,sub_0000000141542A80,placeholder,,,,
-0x0000000141543310,sub_0000000141543310,placeholder,,,,
+0x0000000141543310,sub_0000000141543310,placeholder,,,,"NVIDIA NGX SDK, prebuilt by NVIDIA: __CxxFrameHandler3 exception data (this compiler's /EHsc makes __CxxFrameHandler4), between and around the NGX functions found by path (0x14153B100..0x14153D600)"
 0x00000001415434C0,sub_00000001415434C0,placeholder,,,,
 0x0000000141543520,sub_0000000141543520,placeholder,,,,
 0x0000000141543720,sub_0000000141543720,placeholder,,,,
-0x0000000141543860,sub_0000000141543860,placeholder,,,,
+0x0000000141543860,sub_0000000141543860,placeholder,,,,"NVIDIA NGX SDK, prebuilt: __GSHandlerCheck_EH (the __CxxFrameHandler3-era cookie handler; this compiler makes __GSHandlerCheck_EH4), in the NGX range"
 0x0000000141544AF0,sub_0000000141544AF0,placeholder,,,,
 0x0000000141544B20,sub_0000000141544B20,placeholder,,,,
 0x0000000141544DC0,sub_0000000141544DC0,placeholder,,,,
@@ -54239,10 +54239,10 @@ address,name,source,evidence,module,file,note
 0x00000001415AC1B0,sub_00000001415AC1B0,placeholder,,,,
 0x00000001415AC220,sub_00000001415AC220,placeholder,,,,
 0x00000001415AC288,sub_00000001415AC288,placeholder,,,,
-0x00000001415AC2D0,sub_00000001415AC2D0,placeholder,,,,
-0x00000001415AC300,sub_00000001415AC300,placeholder,,,,
-0x00000001415AC320,sub_00000001415AC320,placeholder,,,,
-0x00000001415AC350,sub_00000001415AC350,placeholder,,,,
+0x00000001415AC2D0,sub_00000001415AC2D0,placeholder,,,,"catch funclet (catch (...) { cleanup; throw; }) of NVIDIA NGX code, with __CxxFrameHandler3 data; its cleanups call the NGX functions 0x1415408E0 and 0x1415428D0"
+0x00000001415AC300,sub_00000001415AC300,placeholder,,,,"catch funclet (catch (...) { cleanup; throw; }) of NVIDIA NGX code, with __CxxFrameHandler3 data; its cleanups call the NGX functions 0x1415408E0 and 0x1415428D0"
+0x00000001415AC320,sub_00000001415AC320,placeholder,,,,"catch funclet (catch (...) { cleanup; throw; }) of NVIDIA NGX code, with __CxxFrameHandler3 data; its cleanups call the NGX functions 0x1415408E0 and 0x1415428D0"
+0x00000001415AC350,sub_00000001415AC350,placeholder,,,,"catch funclet (catch (...) { cleanup; throw; }) of NVIDIA NGX code, with __CxxFrameHandler3 data; its cleanups call the NGX functions 0x1415408E0 and 0x1415428D0"
 0x00000001415AC3C4,sub_00000001415AC3C4,placeholder,,,,
 0x00000001415AC441,sub_00000001415AC441,placeholder,,,,
 0x00000001415AC4CD,std::locale::_Locimp::?0??_Makeloc::dtor$3,library,runtime-identity,MSVC runtime,,libcpmt.lib locale.obj

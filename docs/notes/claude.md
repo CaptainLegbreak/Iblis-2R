@@ -192,3 +192,34 @@ Settled by the owner (through Claude, chat of 2026-12-20). Each is in the tree n
   replaces the file atomically (`verify.py --jobs N` lost entries before).
 - Left to the lanes, not owner calls: the type-id dispatch family, the vector/array families, and the
   polymorphic-element vtable question (0x14006ABD0).
+
+## 2026-12-20 — where the 320 exception-handling functions come from (with Codex and Resurrected's lessons)
+- **NVIDIA NGX, 17 functions: now `middleware`** (build/curated_states.json). 0x1415389B0 is NVSDK_NGX_D3D12_Init /
+  _Init_Ext / _Init_ProjectID / _Shutdown; it and eleven neighbours (0x141538980..0x141543310) carry
+  __CxxFrameHandler3 data, 0x141543860 has __GSHandlerCheck_EH, and four catch funclets at 0x1415AC2D0..0x1415AC350
+  rethrow from their cleanups. NVIDIA built this library with an older toolset: this compiler's /EHsc makes
+  __CxxFrameHandler4, so `eh:sc` cannot reproduce FH3 code. The survey finds NGX only by path (0x14153B100..
+  0x14153D600); unattributed code around it with NVIDIA's signing checks ("NVIDIA Corporation" root, OpenSCManagerW,
+  certificate OIDs: 0x141539410..0x14153AFE0) is very likely NGX too, but is FH4-free and left for now.
+- **Storm, about 116 (0x140B10000..0x140B3xxxx)**: only SFileAuthenticateArchive (0x140B1F290) and SFileDestroy
+  (0x140B20130) pair with Codex (SFILE.CPP); D2R rewrote most of Storm's file layer. Codex built Storm with /EHsc and
+  found the rule that decides where frames appear: a callee counts as unable to throw when it is `extern "C"`,
+  `throw()` or defined earlier in the same file (Codex docs/per-file-flags.md; Storm's SMem* are `extern "C"`,
+  SSignature's Crypt::RSA methods `throw()`). Under LTCG the compiler sees every body, so here the same thing is a
+  `noexcept` declaration (0x140B1A1D0).
+- **MSVC STL locale/iostream code, about 130 (0x141544000..0x14156FFFF)**: num_get/time_get/money_get strings
+  ("0123456789ABCDEFabcdef-+XxPp", "%m / %d / %y", ":AM:am:PM:pm"). Either instantiations in the game's own
+  objects or libcpmt objects the runtime identity did not place; the pinned MSVC 14.28.29910 headers are the source
+  either way. Check one against `<xlocnum>`/`<xloctime>`/`<xlocmon>` before working the rest.
+- **jsoncpp, about 30 (around 0x141536000..0x141537FFF)**: published source, built here with /EH; neighbours are
+  already verified.
+- **Codex: per-unit, not global.** Codex built whole classic modules with /EHsc (Fog /EHa), but switching D2Game's
+  units over gave two functions frames the original lacks. That is why `eh:` is a unit opt-in here.
+- **Resurrected never had /EH**; it parked at least 7 functions for it, their sources mostly empty starters. Its
+  `sub rsp,0x28; call X; nop; add rsp,0x28; ret` family (every no-/EH shape gave a 5-byte jmp) is the noexcept
+  terminate frame: under `eh:sc` that shape is the expected output.
+- **Tool gap, owner side: funclets are handed out alone.** The linker puts every catch/unwind funclet in one block
+  (0x1415A9630..0x1415AD27x, before the exit-time destructors at 0x1415AD2C0). About 64 of them are game funclets
+  in the queue as if they were functions (all attempted or open; none can match, since the compiler only emits a
+  funclet with its parent). match.py should compare a unit's `?catch$N@...`/`?dtor$N@...` funclets at the addresses
+  the parent's EH tables give, and the survey should then take funclets out of the queue as part of their parent.
