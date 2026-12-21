@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "sub_0000000140C22B60: ours is 617 bytes, the original is 623",
   "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-21 23:56:31Z",
+  "released": "2026-12-21 23:59:42Z",
+  "reason": "r8-r11 part fixed with lane 1 technique, same size; key search loop threading and register naming differ (likely PGO)",
+  "compiles": 8,
+  "distance": 1009,
+  "last_problem": "sub_0000000140C22B60+0x34: sub_0000000140C21D00 is marked 0x140c21d00 but the original uses 0x189c22b89"
  }
 ]
