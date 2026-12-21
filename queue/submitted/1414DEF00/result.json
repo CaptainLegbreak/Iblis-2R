@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414DEF00",
+ "target": "Clock_00000001414DEF00::Get",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Duration_00000001414DEF00::Duration_00000001414DEF00"
+ ],
+ "functions_verified": [
+  "0x00000001414DEF00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "729ed4c3548710d23775efeb4d90cd6d1a5ef8a062fb28bc40c6f2f00e5f9eb0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:48:54",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": []
+}
