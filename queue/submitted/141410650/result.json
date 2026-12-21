@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141410650",
+ "target": "sub_000000014141410650",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141410650"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5695e7ccb4274d702a398628b1c0665741b437a3c090c809d92ddfdb1fb1bf41",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 15:25:54",
+ "contributor": "claude",
+ "chat": "2r-twin4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:30:52",
+   "released": "2026-12-13 06:32:29",
+   "reason": "paused by the user; see notes",
+   "compiles": 5,
+   "distance": 16,
+   "last_problem": "sub_0000000141410650: 16 byte(s) differ, first at +0x41: ours 89 43 38 48 89 43 40 48 / original c7 43 30 00 00 00 00 48",
+   "best": true
+  }
+ ]
+}
