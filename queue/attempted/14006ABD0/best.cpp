@@ -1,3 +1,4 @@
+#include <cstring>
 #include <new>
 
 struct IAllocator_415AEB00
@@ -10,54 +11,84 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
+extern const char g_000000014174A140[];   // 0x000000014174A140
 
-// The protobuf message 0x14006B7E0 destroys (0x30 bytes): a real polymorphic class, so the compiler stores the
-// vptr after the base's fields are cleared.
-struct MessageFields_14006ABD0
+// The generated protobuf message each element starts with (vtable 0x14174A140).
+struct Msg_14006ABD0
 {
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    int nCachedSize;                    // 0x28
-    int nPad2C;                         // 0x2C
+    const void* pVtbl;                  // 0x00
+    void* _unknown_fields_;             // 0x08
+    unsigned int _has_bits_[1];         // 0x10
+    int _cached_size_;                  // 0x14
+    void* field1_;                      // 0x18
+    void* field2_;                      // 0x20
 
-    MessageFields_14006ABD0() : p08(0), p10(0), p18(0), p20(0) {}
+    Msg_14006ABD0()
+        : pVtbl(g_000000014174A140), _unknown_fields_(0)
+    {
+        SharedCtor();
+    }
+    Msg_14006ABD0(const Msg_14006ABD0& from)
+        : pVtbl(g_000000014174A140), _unknown_fields_(0)
+    {
+        SharedCtor();
+        MergeFrom(from);
+    }
+    void SharedCtor()
+    {
+        _cached_size_ = 0;
+        field1_ = 0;
+        field2_ = 0;
+        ::memset(_has_bits_, 0, sizeof(_has_bits_));
+    }
+    void MergeFrom(const Msg_14006ABD0& from);   // 0x000000014071EB40
 };
 
-struct Message_000000014006B7E0 : MessageFields_14006ABD0
+// A ring slot: the message and its status.
+struct Message_000000014006B7E0
 {
-    virtual void Virtual00();   // 0x000000014071E1F0
-    virtual void Virtual01();   // 0x0000000140A69840
-    virtual void Virtual02();   // 0x000000014071E290
-    virtual void Virtual03();   // 0x000000014071E300
-    virtual void Virtual04();   // 0x00000001400A8580
-    virtual void Virtual05();   // 0x0000000140A698A0
-    virtual void Virtual06();   // 0x0000000140A69660
-    virtual void Virtual07();   // 0x000000014071E450
-    virtual void Virtual08();   // 0x000000014071E8F0
-    virtual void Virtual09();   // 0x000000014071E660
-    virtual void Virtual10();   // 0x000000014071E7B0
-    virtual void Virtual11();   // 0x0000000140711E80
-    virtual void Virtual12();   // 0x0000000140713050
-    virtual void Virtual13();   // 0x000000014071EA00
-    virtual void Virtual14();   // 0x0000000140A69960
-    virtual void Virtual15();   // 0x0000000140A69B70
-    virtual void Virtual16();   // 0x0000000140712760
-    virtual void Virtual17();   // 0x0000000140711E60
-    virtual void Virtual18();   // 0x000000014071ECE0
-
-    Message_000000014006B7E0() { nCachedSize = 0; nPad2C = 0; }
-    Message_000000014006B7E0(const Message_000000014006B7E0& tFrom);
+    Msg_14006ABD0 tMessage;  // 0x00
+    int nStatus;                        // 0x28
 };
-
-void sub_000000014071EB40(Message_000000014006B7E0* pTo, const Message_000000014006B7E0* pFrom);   // 0x000000014071EB40
 void sub_000000014006B7E0(Message_000000014006B7E0* pFirst, Message_000000014006B7E0* pLast);   // 0x000000014006B7E0
 
-inline Message_000000014006B7E0::Message_000000014006B7E0(const Message_000000014006B7E0& tFrom)
+template <class T>
+__forceinline void DefaultRange_14006ABD0(T* pFirst, T* pLast)
 {
-    sub_000000014071EB40(this, &tFrom);
-    nCachedSize = tFrom.nCachedSize;
+    for (; pFirst != pLast; ++pFirst)
+        new (pFirst) T();
+}
+template <class T>
+__forceinline T* CopyRange_14006ABD0(const T* pFirst, const T* pLast, T* pDest)
+{
+    for (; pFirst != pLast; ++pFirst, ++pDest)
+        new (pDest) T(*pFirst);
+    return pDest;
+}
+
+template <class T>
+__forceinline void DefaultN_14006ABD0(T* pFirst, unsigned long long n)
+{
+    for (T* pLast = pFirst + n; pFirst != pLast; ++pFirst)
+        new (pFirst) T();
+}
+template <class T>
+__forceinline void DefaultRangeR_14006ABD0(T* const& rFirst, T* const& rLast)
+{
+    for (T* p = rFirst; p != rLast; ++p)
+        new (p) T();
+}
+struct Iter_14006ABD0
+{
+    Message_000000014006B7E0* p;
+    Message_000000014006B7E0& operator*() const { return *p; }
+    Iter_14006ABD0& operator++() { ++p; return *this; }
+    bool operator!=(const Iter_14006ABD0& o) const { return p != o.p; }
+};
+inline void DefaultIter_14006ABD0(Iter_14006ABD0 tFirst, Iter_14006ABD0 tLast)
+{
+    for (; tFirst != tLast; ++tFirst)
+        new (tFirst.p) Message_000000014006B7E0();
 }
 
 struct MessageVector_14006ABD0
@@ -67,6 +98,41 @@ struct MessageVector_14006ABD0
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bNotOwned : 1;
 
+    Message_000000014006B7E0* Begin() { return pData; }
+    Message_000000014006B7E0* End() { return pData + nSize; }
+    __forceinline void Erase(Message_000000014006B7E0* pFirst, Message_000000014006B7E0* pLast)
+    {
+        if (pFirst != pLast)
+        {
+            sub_000000014006B7E0(pFirst, pLast);
+            nSize = pFirst - pData;
+        }
+    }
+    __forceinline void Reserve(unsigned long long nRequired)
+    {
+        if (nRequired > nCapacity)
+        {
+            unsigned long long nGrown = (nCapacity >> 1) + nCapacity;
+            if (nGrown < nRequired)
+                nGrown = nRequired;
+            nCapacity = nGrown;
+            IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
+            void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) =
+                (void* (*)(IAllocator_415AEB00*, unsigned long long, unsigned long long))(*(void***)pAllocator)[1];
+            Message_000000014006B7E0* pNew = (Message_000000014006B7E0*)pfnAllocate(pAllocator, nGrown * sizeof(Message_000000014006B7E0), 16);
+            Message_000000014006B7E0* pDest = pNew;
+            for (Message_000000014006B7E0* p = pData, *pEnd = pData + nSize; p != pEnd; ++p, ++pDest)
+                new (pDest) Message_000000014006B7E0(*p);
+            sub_000000014006B7E0(pData, pData + nSize);
+            if (!bNotOwned)
+            {
+                Message_000000014006B7E0* pOld = pData;
+                sub_0000000140BB4BD0()->Free(pOld);
+            }
+            pData = pNew;
+            bNotOwned = 0;
+        }
+    }
     void Resize(unsigned long long nNewSize);
 };
 
@@ -77,41 +143,13 @@ void MessageVector_14006ABD0::Resize(unsigned long long nNewSize)
 {
     if (nNewSize < nSize)
     {
-        Message_000000014006B7E0* pBegin = pData;
-        Message_000000014006B7E0* pFirst = pBegin + nNewSize;
-        Message_000000014006B7E0* pLast = pBegin + nSize;
-        if (pFirst != pLast)
-        {
-            sub_000000014006B7E0(pFirst, pLast);
-            nSize = pFirst - pData;
-        }
+        Erase(Begin() + nNewSize, End());
         return;
     }
     if (nNewSize <= nSize)
         return;
-    if (nNewSize > nCapacity)
-    {
-        unsigned long long nGrown = (nCapacity >> 1) + nCapacity;
-        if (nGrown < nNewSize)
-            nGrown = nNewSize;
-        nCapacity = nGrown;
-        IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
-        void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) =
-            (void* (*)(IAllocator_415AEB00*, unsigned long long, unsigned long long))(*(void***)pAllocator)[1];
-        Message_000000014006B7E0* pNew = (Message_000000014006B7E0*)pfnAllocate(pAllocator, nGrown * sizeof(Message_000000014006B7E0), 16);
-        Message_000000014006B7E0* pDest = pNew;
-        for (Message_000000014006B7E0* p = pData, *pEnd = pData + nSize; p != pEnd; ++p, ++pDest)
-            new (pDest) Message_000000014006B7E0(*p);
-        sub_000000014006B7E0(pData, pData + nSize);
-        if (!bNotOwned)
-        {
-            Message_000000014006B7E0* pOld = pData;
-            sub_0000000140BB4BD0()->Free(pOld);
-        }
-        pData = pNew;
-        bNotOwned = 0;
-    }
-    for (Message_000000014006B7E0* p = pData + nSize, *pEnd = pData + nNewSize; p != pEnd; ++p)
-        new (p) Message_000000014006B7E0();
+        Reserve(nNewSize);
+    Message_000000014006B7E0* pBase = pData;
+    DefaultRange_14006ABD0(pBase + nSize, pBase + nNewSize);
     nSize = nNewSize;
 }
