@@ -1,5 +1,5 @@
 typedef unsigned long long uint64_t;
-uint64_t sub_0000000140064860(const void* key, uint64_t len);   // 0x0000000140064860
+uint64_t sub_0000000140064860(const char* key, uint64_t len);   // 0x0000000140064860
 
 struct IAllocator_415AEB00
 {
