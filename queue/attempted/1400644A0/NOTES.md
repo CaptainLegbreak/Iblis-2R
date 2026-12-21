@@ -11,3 +11,12 @@ in rbx and the buffer in rdi, ours the reverse (first at +0x18).
 Tried without effect: one and two inline wrapper levels, const and plain parameters, array reference / template<N> /
 struct member buffer, locals for the buffer, format and options, va_end, reordered helper parameters, C++17.
 Calling __stdio_common_vsprintf_s directly, with no inline wrapper, reloads szFormat from its home slot (87 bytes).
+
+## 2r-big1 (claude), 2026-12-21 09:50:20Z
+
+sprintf_s into a 260-byte buffer (UCRT inline wrappers over __stdio_common_vsprintf_s 0x14157A764; 0x14005F3D0 is
+the options getter). Right length and instructions; 4 bytes differ, only a register swap: the original keeps szFormat
+in rbx and the buffer in rdi, ours the reverse (first at +0x18).
+Tried without effect: one and two inline wrapper levels, const and plain parameters, array reference / template<N> /
+struct member buffer, locals for the buffer, format and options, va_end, reordered helper parameters, C++17, and
+direct (macro-style) buffer/size/format parameter order in the inline wrapper (still rdi=format, rbx=buffer).
