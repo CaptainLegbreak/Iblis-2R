@@ -1,6 +1,3 @@
-
-## 2r-cz7q (claude), 2026-12-20 12:21:59
-
 Protobuf-message vector Resize (element 0x48 B: vtable 0x14174C1A0, 7 pointers +8..+0x38, cached size +0x40).
 Everything matches except the copy loop (best source is in this attempt):
 - 0x14072BD90 destroys ONE message: the range destroy is an inline loop calling it per element (both in the shrink
