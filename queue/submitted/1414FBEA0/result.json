@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414FBEA0",
+ "target": "sub_00000001414FBEA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Release_1414FBEA0"
+ ],
+ "functions_verified": [
+  "0x00000001414FBEA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eed2dc7f394277e3b37855647eb7f0a9739118533e690b07fafa1fdc120d8c92",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 02:18:29",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
