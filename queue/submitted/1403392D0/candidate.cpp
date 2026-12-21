@@ -70,7 +70,10 @@ Object_140087380::~Object_140087380()
 
 #include <emmintrin.h>
 // Non-original whole-row extent and composed value boundary, proved by334990 and row stride790.
-struct Value{char bytes[0x780];Value& operator=(const Value&); // 0x0000000140334990
+struct Value
+{
+    char bytes[0x780];
+    Value& operator=(const Value&);   // 0x0000000140334990
 };
 struct Header{int a,b,c,d;};struct Row{Header header;Value value;Row& operator=(const Row& other){header=other.header;value=other.value;return *this;}~Row(){((Object_140087380*)&value)->~Object_140087380();}};struct Array{Row* data;unsigned long long count;};
 // 0x00000001403392D0
