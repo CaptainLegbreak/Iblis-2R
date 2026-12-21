@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "sub_00000001415B8F40: ours is 157 bytes, the original is 162",
   "best": true
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:05:45Z",
+  "released": "2026-12-21 04:07:19Z",
+  "reason": "second look (2r-fr7q): plain loop, inline DestroyRange(first,last), and Element with a Buffer member dtor all give the element-pointer IV (157 vs 162 B); the original walks a pointer to the +8 buffer with no null store. The sibling 1415B6230 (shared refs, no IV issue) matched.",
+  "compiles": 4,
+  "distance": 1005,
+  "last_problem": "sub_00000001415B8F40: ours is 157 bytes, the original is 162"
  }
 ]
