@@ -1,4 +1,4 @@
-#include "/home/claude/scripts/ft/cmap14decl.h"
+#include "FreeType/cmap14decl.h"
 
 // FreeType tt_cmap14_char_var_isdefault (ttcmap.c)
 // 0x00000001409EB7D0

@@ -1,4 +1,4 @@
-#include "/home/claude/scripts/ft/cmap14rec.h"
+#include "FreeType/cmap14rec.h"
 
 // FreeType tt_cmap14_ensure (ttcmap.c)
 FT_Error sub_00000001409EB0C0(TT_CMap14 cmap, FT_UInt32 num_results, FT_Memory memory);   // 0x00000001409EB0C0

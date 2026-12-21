@@ -1,4 +1,4 @@
-#include "/home/claude/scripts/ft/cmap14decl.h"
+#include "FreeType/cmap14decl.h"
 struct FT_MemoryRec_;
 typedef FT_MemoryRec_* FT_Memory;
 

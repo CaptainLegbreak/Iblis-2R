@@ -1,4 +1,4 @@
-#include "/home/claude/scripts/ft/cmap14.h"
+#include "FreeType/cmap14.h"
 
 // FreeType tt_cmap14_find_variant (ttcmap.c)
 // 0x00000001409EB670

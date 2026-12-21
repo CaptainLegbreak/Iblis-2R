@@ -1,5 +1,5 @@
-#include "/home/claude/scripts/ft/cmap14rec.h"
-#include "/home/claude/scripts/ft/ftrealloc.h"
+#include "FreeType/cmap14rec.h"
+#include "FreeType/ftrealloc.h"
 #define FT_RENEW_ARRAY(ptr, curcnt, newcnt) FT_MEM_SET_ERROR((ptr) = (decltype(ptr))ft_mem_realloc(memory, sizeof(*(ptr)), (FT_Long)(curcnt), (FT_Long)(newcnt), (ptr), &error))
 
 // FreeType tt_cmap14_ensure (ttcmap.c)
