@@ -4,8 +4,28 @@
 // runs the second callback over every player.
 struct D2ActiveRoomStrc;
 struct D2UnitStrc{int dwUnitType,cls;unsigned dwUnitId;char padC[0x14c];D2UnitStrc* pListNext;};
-struct D2GameStrc;
-D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);   // 0x0000000140377260
+struct D2GameStrc{char pad[0x2230];D2UnitStrc* pPlayerList[128];D2UnitStrc* pMonsterList[128];D2UnitStrc* pObjectList[128];D2UnitStrc* pItemList[128];D2UnitStrc* pMissileList[128];};
+// The unit list slot for a GUID, kept out of line; internal linkage lets the compiler keep values in volatile
+// registers across the call, as LTCG did.
+static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int,D2GameStrc*,unsigned);
+// 0x0000000140377260
+static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+{
+    switch (nUnitType)
+    {
+    case 0:
+        return &pGame->pPlayerList[nUnitGUID & 0x7F];
+    case 1:
+        return &pGame->pMonsterList[nUnitGUID & 0x7F];
+    case 2:
+        return &pGame->pObjectList[nUnitGUID & 0x7F];
+    case 3:
+        return &pGame->pMissileList[nUnitGUID & 0x7F];
+    case 4:
+        return &pGame->pItemList[nUnitGUID & 0x7F];
+    }
+    return nullptr;
+}
 
 // Real SUNIT_GetServerUnit object lookup, inlined by LTCG.
 inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitGUID)
