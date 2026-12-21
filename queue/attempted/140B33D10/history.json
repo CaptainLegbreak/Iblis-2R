@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 00:10:21",
+  "released": "2026-12-21 00:19:18",
+  "reason": "6 bytes: rdi/rsi swap for the two new arrays; notes",
+  "compiles": 23,
+  "distance": 6,
+  "last_problem": "sub_0000000140B33D10: 6 byte(s) differ, first at +0x5b: ours f0 4c 8b 09 41 ff 51 08 / original f8 4c 8b 09 41 ff 51 08",
+  "best": true
+ }
+]
