@@ -8,7 +8,6 @@
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 
-class ProtoString_1413B9650;
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
 struct RepeatedPtrField_14015C740
 {
@@ -17,8 +16,7 @@ struct RepeatedPtrField_14015C740
     int nAllocated;      // 0x0C
     int nCapacity;       // 0x10
 };
-bool sub_0000000140A7CB80(::google::protobuf::io::CodedInputStream* pInput, ProtoString_1413B9650* pValue);   // 0x0000000140A7CB80
-ProtoString_1413B9650* sub_0000000140690780(RepeatedPtrField_14015C740* pField);   // 0x0000000140690780
+::google::protobuf::string* sub_0000000140690780(RepeatedPtrField_14015C740* pField);   // 0x0000000140690780
 
 // the message whose vtable at slot 0 has 0x00000001407453C0 (its deleting destructor)
 class Object_1407453C0 : public ::google::protobuf::Message
@@ -45,7 +43,11 @@ public:
       }
       return field2_;
     }
-    inline ProtoString_1413B9650* add_field4() { return sub_0000000140690780(&field4_); }
+    inline ::google::protobuf::string* add_field4() { return sub_0000000140690780(&field4_); }
+    inline int field4_size() const { return field4_.nSize; }
+    inline const ::google::protobuf::string& field4(int index) const {
+      return *static_cast<const ::google::protobuf::string*>(field4_.ppElements[index]);
+    }
 
     Object_1407453C0();
 
@@ -119,11 +121,14 @@ bool Object_1407453C0::MergePartialFromCodedStream(::google::protobuf::io::Coded
         break;
       }
 
-      // repeated ProtoString_1413B9650 field4 = 4;
+      // repeated string field4 = 4;
       case 4: {
         if (tag == 34) {
          parse_field4:
-          DO_(sub_0000000140A7CB80(input, add_field4()));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->add_field4()));
+          DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->field4(this->field4_size() - 1), ::google::protobuf::internal::WireFormat::PARSE, "field4"));
         } else {
           goto handle_unusual;
         }
