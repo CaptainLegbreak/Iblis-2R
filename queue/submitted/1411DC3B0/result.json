@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411DC3B0",
+ "target": "sub_00000001411DC3B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_1411DC3B0::UnknownFieldSet_1411DC3B0, Message_1411DC3B0::Message_1411DC3B0, Message_1411DC3B0::SharedCtor, Message_1411DC3B0::operator new"
+ ],
+ "functions_verified": [
+  "0x00000001411DC3B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e019a40111c595cbb838032401df02d7341e5019f8fa1566d38a9a679fdaa94a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:29:52",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c2b4",
+   "contributor": "claude-cloud-c2",
+   "claimed": "",
+   "released": "2026-12-19 10:37:17",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

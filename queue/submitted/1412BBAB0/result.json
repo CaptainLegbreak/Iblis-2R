@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412BBAB0",
+ "target": "Message_1412BBAB0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1412BBAB0::HasFields, WriteVarint32ToArray, WriteTagToArray, RepeatedPtrFieldBase::size, WriteInt32ToArray, USub_1412BBAB0::?$RepeatedPtrField::Get, Message_1412BBAB0::HasBit, Message_1412BBAB0::items_size, Message_1412BBAB0::items, Get"
+ ],
+ "functions_verified": [
+  "0x0000000140713C40",
+  "0x0000000140A6B9B0",
+  "0x0000000140A6BAE0",
+  "0x00000001412BBAB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eef7805979c4cd8ad61454ce1553e74cb6fc463d792c91dd553ae8fd1a803355",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:29:56",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m3sa",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:46:38",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
