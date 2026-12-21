@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415428D0",
+ "target": "sub_00000001415428D0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415428D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bd8669625119aaf325efb8487c6a1294a8388b6f50dde3ce6928fead83e34667",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 16:40:57",
+ "contributor": "freebuff-cloud",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:42:58",
+   "released": "2026-12-12 06:45:55",
+   "reason": "Not a target: Microsoft runtime (0x141540000-0x1415AFFFF range; tail-calls a hook pointer if set, else 0x14157AA04 next to the runtime abort). Bytes reproduce (best.cpp, only a prototype note on 0x14157AA04), but library code should be greyed, not submitted.",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  },
+  {
+   "chat": "2r-fc53",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-20 16:39:33",
+   "released": "2026-12-21 00:41:38",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
