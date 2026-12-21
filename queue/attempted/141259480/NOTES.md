@@ -53,3 +53,13 @@ Defining the writer static noinline in the unit does not help: with a body that 
 and the constant is still emitted; with a tiny body MSVC switches to volatile registers.
 
 Likely needs the parameter gone before register allocation (a real /GL + /LTCG mode).
+
+## 2r-9zy1 (claude), 2026-12-21 23:46:51Z
+
+# 0x141259480
+
+Protobuf 2.6.1 function drafted by tools/pbtoarray.py; what each variant gave:
+- array: DIFF Message_141259500::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_141259500::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59
+- array-helpers: DIFF Message_141259500::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_141259500::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59
+- array-own: DIFF Message_141259480::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_141259480::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59
+- array-own-helpers: DIFF Message_141259480::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_141259480::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59
