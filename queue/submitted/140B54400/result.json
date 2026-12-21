@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B54400",
+ "target": "sub_0000000140B54400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Register_140B54400"
+ ],
+ "functions_verified": [
+  "0x0000000140B54400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1c56cbceb5584b65d629c77dcd1a20de2031f69b9026d7fb08aaee7c4958d934",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:22:48",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": []
+}
