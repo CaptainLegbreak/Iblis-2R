@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A48E30",
+ "target": "sub_0000000140A48E30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Reserve_140A48E30, Erase_140A48E30, Construct_140A48E30"
+ ],
+ "functions_verified": [
+  "0x0000000140A48E30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e5b22f8c5eeeb9d4372ffae85268a6a669c478533b86c0004d822171b1866ffc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:05:01",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
