@@ -1,6 +1,6 @@
 // iblis: std:c++17
 #include <intrin.h>
-#include <new>
+#include <vcruntime_new.h>
 
 using U64 = unsigned long long;
 
@@ -22,6 +22,16 @@ struct Control
     virtual void Destroy();
     volatile long strong;
     volatile long weak;
+
+    void Release()
+    {
+        if (_InterlockedExchangeAdd(&strong, -1) == 1)
+        {
+            Dispose();
+            if (_InterlockedExchangeAdd(&weak, -1) == 1)
+                Destroy();
+        }
+    }
 
     bool Acquire()
     {
@@ -58,7 +68,7 @@ Member20_14057E040* sub_0000000140097000(Member20_14057E040* pThis, Member20_140
 struct PendingObject_140569F00
 {
     char _unk0x00[0x128];
-    bool bReady;
+    unsigned char bReady;
 };
 
 struct Request_140569F00
@@ -70,13 +80,13 @@ struct Request_140569F00
     U64 nKey;
 };
 
-struct Record_140597870
+struct Object_140597870
 {
     PendingObject_140569F00* pObject;
     Control* pControl;
     Request_140569F00* pRequest;
     char _unk0x18[0xD0];
-    Record_140597870(const Record_140597870& tOther);   // 0x0000000140597870
+    Object_140597870(Object_140597870&& tOther);   // 0x0000000140597870
 };
 struct Element_1405458F0;
 struct Array_1405458F0;
@@ -85,29 +95,29 @@ void sub_00000001405458F0(Array_1405458F0* pArray);   // 0x00000001405458F0
 
 struct Vector_14059E450
 {
-    Record_140597870* pData;
+    Object_140597870* pData;
     U64 nSize;
     U64 nCapacity : 63;
     U64 bFixed : 1;
 
     void Reserve(U64 nCount);   // 0x000000014059E450
 
-    void Append(const Record_140597870& tItem)
+    void Append(Object_140597870& tItem)
     {
-        if (nCapacity == nSize)
+        if (nSize == nCapacity)
             Reserve(nCapacity + 1);
-        new (pData + nSize) Record_140597870(tItem);
+        new (pData + nSize) Object_140597870(static_cast<Object_140597870&&>(tItem));
         ++nSize;
     }
 };
 
 struct LocalRecords_140569F00 : Vector_14059E450
 {
-    alignas(8) char aStorage[16 * sizeof(Record_140597870)];
+    alignas(8) char aStorage[16 * sizeof(Object_140597870)];
 
-    void Take(Vector_14059E450& tSource)
+    explicit LocalRecords_140569F00(Vector_14059E450& tSource)
     {
-        pData = reinterpret_cast<Record_140597870*>(aStorage);
+        pData = reinterpret_cast<Object_140597870*>(aStorage);
         nCapacity = 16;
         bFixed = 1;
         if (!tSource.bFixed)
@@ -128,13 +138,13 @@ struct LocalRecords_140569F00 : Vector_14059E450
             U64 nCount = pLast - pFirst;
             if (nCount > nCapacity)
             {
-                pData = static_cast<Record_140597870*>(sub_0000000140BB4BD0()->Allocate(sizeof(Record_140597870) * nCount, 16));
+                pData = static_cast<Object_140597870*>(sub_0000000140BB4BD0()->Allocate(sizeof(Object_140597870) * nCount, 16));
                 nCapacity = nCount;
                 bFixed = 0;
             }
             auto* pOut = pData;
             for (; pFirst != pLast; ++pFirst, ++pOut)
-                new (pOut) Record_140597870(*pFirst);
+                new (pOut) Object_140597870(static_cast<Object_140597870&&>(*pFirst));
             nSize = nCount;
         }
 
@@ -190,7 +200,7 @@ U64* sub_000000014057E710(Queue_57E710* self);   // 0x000000014057E710
 struct Owner_140569F00
 {
     char _unk0x00[0xA0];
-    Vector_14059E450 tRecords;
+    Vector_14059E450 tRecords[1];
     char _unk0xB8[0xE80];
     char aRequests[0x20];
     char aEntries[0x78];
@@ -205,7 +215,7 @@ struct Result_140569F00
     Member20_14057E040 tMember;
 };
 
-Member20_14057E040* sub_00000001405554F0(Owner_140569F00* pThis, Member20_14057E040* pOut, Record_140597870* pItem, bool bReady);   // 0x00000001405554F0
+Member20_14057E040* sub_00000001405554F0(Owner_140569F00* pThis, Member20_14057E040* pOut, Object_140597870* pItem, bool bReady);   // 0x00000001405554F0
 Result_140569F00* sub_000000014057C3E0(void* pMap, U64* pKey);   // 0x000000014057C3E0
 void sub_0000000140568990(Owner_140569F00* pThis, Request_140569F00* pRequest, Member20_14057E040* pResult);   // 0x0000000140568990
 void sub_000000014057B470(Array* pOut, Array* pSource);   // 0x000000014057B470
@@ -218,14 +228,14 @@ void sub_0000000140545500(Array* self);   // 0x0000000140545500
 // 0x0000000140569F00
 void sub_0000000140569F00(Owner_140569F00* pThis)
 {
-    alignas(16) LocalRecords_140569F00 tRecords;
-    tRecords.Take(pThis->tRecords);
+    alignas(16) LocalRecords_140569F00 tRecords(pThis->tRecords[0]);
     auto* pLast = tRecords.pData + tRecords.nSize;
     for (auto* p = tRecords.pData; p != pLast; ++p)
     {
-        if (!p->pObject->bReady)
+        const unsigned char bReady = p->pObject->bReady;
+        if (!bReady)
         {
-            pThis->tRecords.Append(*p);
+            pThis->tRecords[0].Append(*p);
             continue;
         }
 
@@ -233,7 +243,7 @@ void sub_0000000140569F00(Owner_140569F00* pThis)
         sub_00000001405554F0(pThis, &tResult, p, true);
         if (p->pRequest)
         {
-            Result_140569F00 tCopy = {p->pRequest, tResult};
+            Result_140569F00 tCopy = {p->pRequest, {tResult.pValue, tResult.pControl}};
             if (tCopy.tMember.pControl && !tCopy.tMember.pControl->Acquire())
                 tCopy.tMember.pValue = nullptr;
             auto* pSlot = sub_000000014057C3E0(pThis->aRequests, &p->pRequest->nKey);
@@ -247,7 +257,8 @@ void sub_0000000140569F00(Owner_140569F00* pThis)
                 *sub_000000014057E710(&pThis->tKeys) = nKey;
             sub_0000000140568990(pThis, p->pRequest, &tResult);
         }
-        tResult.Release();
+        if (tResult.pControl)
+            tResult.pControl->Release();
     }
     sub_00000001405458F0(reinterpret_cast<Array_1405458F0*>(&tRecords));
 
@@ -267,15 +278,17 @@ void sub_0000000140569F00(Owner_140569F00* pThis)
         }
         Member20_14057E040 tResult;
         sub_000000014055D4E0(pThis, &tResult, p);
-        if (tResult.pValue)
+        void* pValue = tResult.pValue;
+        if (pValue)
         {
             auto* pTarget = sub_000000014057C150(pThis->aEntries, &p->nKey);
-            auto tNew = tResult;
-            if (tNew.pControl && !tNew.pControl->Acquire())
-                tNew.pValue = nullptr;
-            auto tOld = *pTarget;
-            *pTarget = tNew;
-            tOld.Release();
+            if (tResult.pControl && !tResult.pControl->Acquire())
+                pValue = nullptr;
+            pTarget->pValue = pValue;
+            auto* pOld = pTarget->pControl;
+            pTarget->pControl = tResult.pControl;
+            if (pOld)
+                pOld->Release();
         }
         tResult.Release();
     }

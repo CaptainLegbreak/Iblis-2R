@@ -1,6 +1,6 @@
 // iblis: std:c++17
 #include <intrin.h>
-#include <new>
+#include <vcruntime_new.h>
 #include <string.h>
 
 using U64 = unsigned long long;
@@ -56,10 +56,13 @@ struct Payload_1413832F0
 struct Options_140874670
 {
     U64 n0;
-    char _unk0x08[0x58];
-    unsigned short nFlags;
+    void* _unk0x08[11];
+    bool b60;
+    bool b61;
     unsigned char nMode;
-    char _unk0x63[0x95];
+    unsigned char _unk0x63;
+    unsigned int _unk0x64;
+    void* _unk0x68[18];
 };
 Options_140874670* sub_0000000140874670(Options_140874670* p);   // 0x0000000140874670
 
@@ -128,13 +131,16 @@ struct Record_1408BFAD0
     Payload_1413832F0 tSecond;
 
     Record_1408BFAD0(Source_1408DA780* p, void* pDest)
-        : pSource(p), pTarget(pDest), nState(0), aValues{}, tFirst(), tSecond()
+        : pSource(p), pTarget(pDest), nState(0)
     {
         for (int j = 0; j < 4; ++j)
-        {
+            aValues[j] = 0;
+        for (int j = 0; j < 4; ++j)
             tFirst.aData[j] = 0;
+        tFirst.nTag = 1;
+        for (int j = 0; j < 4; ++j)
             tSecond.aData[j] = 0;
-        }
+        tSecond.nTag = 1;
     }
 };
 
@@ -169,12 +175,12 @@ struct Output_1408DA780 : Vector_1408DD040
         nSize = 0;
         nCapacity = 6;
         bFixed = 1;
-        tFirst.nTag = tSecond.nTag = 1;
         for (int j = 0; j < 4; ++j)
-        {
             tFirst.aData[j] = 0;
+        tFirst.nTag = 1;
+        for (int j = 0; j < 4; ++j)
             tSecond.aData[j] = 0;
-        }
+        tSecond.nTag = 1;
         Payload_1413832F0 tB;
         Payload_1413832F0 tA;
         sub_00000001407D6AF0(&tFirst.nTag, &tA.nTag);
@@ -213,6 +219,13 @@ struct Capture_1408DA780
     Source_1408DA780* pSource;
     unsigned int nIndex;
     unsigned int nNext;
+    bool bFlag;
+};
+
+struct Selection_1408DA780
+{
+    Source_1408DA780* pSource;
+    unsigned int nIndex;
 };
 
 // Build the pair of bindings in inline storage. Each binding uses the previous
@@ -225,19 +238,21 @@ Output_1408DA780* sub_00000001408DA780(Output_1408DA780* pOut, Device_1408DA780*
     Options_140874670 tOptions;
     sub_0000000140874670(&tOptions);
     tOptions.n0 = pContext->nKey;
-    tOptions.nFlags = 0x101;
+    tOptions.b60 = true;
+    tOptions.b61 = true;
     tOptions.nMode = 7;
     pOut->Init();
 
-    for (unsigned int nNext = 1; nNext < 3; ++nNext)
+    pTargets += 0x18;
+    for (unsigned int nNext = 1; nNext < 3; ++nNext, pTargets += 0x18)
     {
         const unsigned int nIndex = nNext - 1;
         const bool bFlag = (g_0000000141671F90[pSource->nType] >> 5) & 1;
         String_1408DA780 tName;
         auto* pString = sub_0000000140BC5240(&tName, nIndex);
         sub_000000014005F070(pString, 0, szName, *szName ? strlen(szName) : 0);
-        auto* pRecord = pOut->Append(pSource + nNext, pTargets + nNext * 0x18);
-        Shared_1408DA780 tCopy = *pOwner;
+        auto* pRecord = pOut->Append(pSource + nNext, pTargets);
+        Shared_1408DA780 tCopy = {pOwner->pValue, pOwner->pControl};
         if (tCopy.pControl && !tCopy.pControl->Acquire())
             tCopy.pValue = nullptr;
         auto* pBinding = sub_000000014099C760(pRecord, &tOptions, &tCopy);
@@ -252,17 +267,16 @@ Output_1408DA780* sub_00000001408DA780(Output_1408DA780* pOut, Device_1408DA780*
 
         Payload_1413832F0 tUpdate;
         tUpdate.nTag = reinterpret_cast<U64>(g_000000014175B500);
-        Capture_1408DA780 tCapture = {pSource, nIndex, nNext};
+        Capture_1408DA780 tCapture = {pSource, nIndex, nNext, bFlag};
         memcpy(tUpdate.aData, &tCapture, sizeof(tCapture));
-        tUpdate.aData[2] = bFlag;
         Payload_1413832F0 tClone(tUpdate);
         sub_000000014099CF70(pBinding->aSecond, &tClone);
         tClone.Clear();
 
         Payload_1413832F0 tSelect;
         tSelect.nTag = reinterpret_cast<U64>(g_000000014175B530);
-        tSelect.aData[0] = reinterpret_cast<U64>(pSource);
-        tSelect.aData[1] = nIndex;
+        Selection_1408DA780 tSelection = {pSource, nIndex};
+        memcpy(tSelect.aData, &tSelection, sizeof(tSelection));
         sub_000000014099CA90(reinterpret_cast<Object_99CA90*>(pBinding), reinterpret_cast<Callable_99CA90*>(&tSelect));
         tSelect.Clear();
         tUpdate.Clear();
