@@ -9,5 +9,15 @@
   "distance": 1008,
   "last_problem": "sub_0000000140237810: ours is 131 bytes, the original is 122",
   "best": true
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:15:27Z",
+  "released": "2026-12-21 03:20:18Z",
+  "reason": "capacity-or family: also tried plain |= 0x3F after the span reads with pData[0] written through the member; still a folded movabs (131 vs 122)",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_0000000140237810: ours is 131 bytes, the original is 122"
  }
 ]
