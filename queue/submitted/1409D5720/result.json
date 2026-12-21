@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D5720",
+ "target": "sub_00000001409D5720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_trig_downscale"
+ ],
+ "functions_verified": [
+  "0x00000001409D5720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8150447ab1fd282cc4e7111e369ccb62d12207388a51a1c21fed84d0b42a23f1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:15:15",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": []
+}
