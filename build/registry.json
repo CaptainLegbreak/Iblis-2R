@@ -6681,7 +6681,7 @@
 "0x000000014176C5F0": {
 "name": "g_000000014176C5F0",
 "proto": "char[]",
-"source": "declarations in 594 unit(s)",
+"source": "declarations in 595 unit(s)",
 "text": "extern const char g_000000014176C5F0[];"
 },
 "0x000000014176F7B0": {
@@ -6915,7 +6915,7 @@
 "0x0000000141788AB8": {
 "name": "g_0000000141788AB8",
 "proto": "char[]",
-"source": "declarations in 1866 unit(s)",
+"source": "declarations in 1867 unit(s)",
 "text": "extern const char g_0000000141788AB8[];"
 },
 "0x0000000141788BA8": {
@@ -15291,7 +15291,7 @@
 "0x00000001418065C0": {
 "name": "g_00000001418065C0",
 "proto": "char[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern const char g_00000001418065C0[];"
 },
 "0x0000000141806620": {
@@ -32025,7 +32025,7 @@
 "0x0000000141DEAF58": {
 "name": "g_0000000141DEAF58",
 "proto": "ProtoString_1413B9650*",
-"source": "declarations in 851 unit(s)",
+"source": "declarations in 852 unit(s)",
 "text": "extern ProtoString_1413B9650* g_0000000141DEAF58;"
 },
 "0x0000000141DEAF70": {
@@ -34965,7 +34965,7 @@
 "0x0000000141E106B0": {
 "name": "g_0000000141E106B0",
 "proto": "IProvider*",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern IProvider* g_0000000141E106B0;"
 },
 "0x0000000141E106C0": {
@@ -55761,13 +55761,13 @@
 "0x0000000141F2E6B8": {
 "name": "g_0000000141F2E6B8",
 "proto": "DefaultAllocator",
-"source": "declarations in 1866 unit(s)",
+"source": "declarations in 1867 unit(s)",
 "text": "extern DefaultAllocator g_0000000141F2E6B8;"
 },
 "0x0000000141F2E780": {
 "name": "g_0000000141F2E780",
 "proto": "IAllocator*",
-"source": "declarations in 1866 unit(s)",
+"source": "declarations in 1867 unit(s)",
 "text": "extern IAllocator* g_0000000141F2E780;"
 },
 "0x0000000141F2E788": {
@@ -227235,10 +227235,10 @@
 "text": "Message_13CB7D0* sub_00000001413CB7D0(Message_13CB7D0* p);"
 },
 "0x00000001413CB8F0": {
-"name": "~Object_1413CB890",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "sub_00000001413CB8F0",
+"proto": "void(Message_1413CB8F0*)",
+"source": "definition in 0x00000001413CB8F0",
+"text": "void sub_00000001413CB8F0(Message_1413CB8F0* pThis);"
 },
 "0x00000001413CBAB0": {
 "name": "sub_00000001413CBAB0",
