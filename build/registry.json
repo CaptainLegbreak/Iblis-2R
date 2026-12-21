@@ -23421,7 +23421,7 @@
 "0x0000000141D0CF58": {
 "name": "g_0000000141D0CF58",
 "proto": "ProtobufLogHandler_ProtoMerge*",
-"source": "declarations in 722 unit(s)",
+"source": "declarations in 723 unit(s)",
 "text": "extern ProtobufLogHandler_ProtoMerge* g_0000000141D0CF58;"
 },
 "0x0000000141D0CF90": {
@@ -32175,7 +32175,7 @@
 "0x0000000141DEAF70": {
 "name": "g_0000000141DEAF70",
 "proto": "int",
-"source": "declarations in 722 unit(s)",
+"source": "declarations in 723 unit(s)",
 "text": "extern int g_0000000141DEAF70;"
 },
 "0x0000000141DEAF88": {
@@ -55503,7 +55503,7 @@
 "0x0000000141F25B98": {
 "name": "g_0000000141F25B98",
 "proto": "void*",
-"source": "declarations in 723 unit(s)",
+"source": "declarations in 724 unit(s)",
 "text": "extern void* g_0000000141F25B98;"
 },
 "0x0000000141F25BB8": {
@@ -85895,7 +85895,7 @@
 "0x000000014005F130": {
 "name": "sub_000000014005F130",
 "proto": "void(void*,void*,long long)",
-"source": "declarations in 726 unit(s)",
+"source": "declarations in 727 unit(s)",
 "text": "void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);"
 },
 "0x000000014005F1C0": {
@@ -158645,7 +158645,7 @@
 "0x0000000140A6BF50": {
 "name": "sub_0000000140A6BF50",
 "proto": "void()",
-"source": "declarations in 722 unit(s)",
+"source": "declarations in 723 unit(s)",
 "text": "void sub_0000000140A6BF50();"
 },
 "0x0000000140A6C280": {
@@ -227427,10 +227427,10 @@
 "text": "void sub_00000001413C4360();"
 },
 "0x00000001413C4370": {
-"name": "sub_00000001413C4370",
-"proto": "void()",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001413C4370();"
+"name": "Message_1413C4370::MergeFrom",
+"proto": "void(Message_1413C4370 const&)",
+"source": "definition in 0x00000001413C4370",
+"text": "void Message_1413C4370::MergeFrom(const Message_1413C4370& from);"
 },
 "0x00000001413C44C0": {
 "name": "sub_00000001413C44C0",
@@ -227471,7 +227471,7 @@
 "0x00000001413C47C0": {
 "name": "sub_00000001413C47C0",
 "proto": "void(void*,void const*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void sub_00000001413C47C0(void* pTo, const void* pFrom);"
 },
 "0x00000001413C4A80": {
