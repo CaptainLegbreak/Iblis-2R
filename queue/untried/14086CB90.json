@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 03:30:37Z",
+  "reason": "sibling of 0x14086C9B0 (meta data-node registration): blocked the same way, our compile folds the static node's constant fields into .data; best source in its attempt"
+ }
+]
