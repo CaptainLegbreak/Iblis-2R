@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-21 12:36:49Z
-
 # 0x141335AF0 string trim (returns String by hidden pointer)
 
 Best candidate: work/141335AF0/candidate.cpp (277 vs 303 bytes).
