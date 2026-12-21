@@ -9,5 +9,15 @@
   "distance": 1008,
   "last_problem": "Object_1412B33A0::MergePartialFromCodedStream: ours is 1208 bytes, the original is 1200",
   "best": true
+ },
+ {
+  "chat": "2r-hard01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 07:48:07Z",
+  "released": "2026-12-21 07:51:03Z",
+  "reason": "protobuf MergePartialFromCodedStream ours 1208 vs 1200; after 3 LTCG strips 2 bytes differ (prologue push rsi vs rdi / data )",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "Object_1412B33A0::MergePartialFromCodedStream: ours is 1208 bytes, the original is 1200"
  }
 ]
