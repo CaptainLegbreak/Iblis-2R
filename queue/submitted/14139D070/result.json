@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014139D070",
+ "target": "FileBuf_14139D070::_Init",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FileBuf_14139D070::setp, FileBuf_14139D070::setg, FileBuf_14139D070::_BaseInit, FileBuf_14139D070::_BaseInit"
+ ],
+ "functions_verified": [
+  "0x000000014139D070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c0ce96c3c633babda028d880b975bbeb9ed280e3cc32fc955ace8d8c13feb022",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 00:00:27",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 7,
+ "history": []
+}
