@@ -540,6 +540,24 @@ def unit_eh(src):
     return m[0]
 
 
+FP_LINE = re.compile(r'^\s*//\s*iblis:\s*fp:(\S+)\s*$', re.M)
+
+
+def unit_fp(src):
+    """The floating-point model a unit declares with a line  // iblis: fp:fast  (compiled with /fp:fast), or None: the
+    project flags' /fp:precise. 124 open functions compare floats for equality with no parity branch (ucomiss; je/jne,
+    which /fp:precise never emits) and none of them mixes that with a precise compare, while 242 others do branch on
+    parity: whole files of the image were built /fp:fast. Only models in toolchain.fp_models are accepted. Decided
+    for the owner, 2026-12-21 (docs/notes/claude.md)."""
+    m = FP_LINE.findall(open(src, encoding='utf-8', errors='replace').read())
+    if not m:
+        return None
+    allowed = CFG['toolchain'].get('fp_models', [])
+    if len(set(m)) > 1 or m[0] not in allowed:
+        die('%s: "// iblis: fp:%s" is not one of the accepted models (%s)' % (src, '/'.join(sorted(set(m))), ', '.join(allowed) or 'none'))
+    return m[0]
+
+
 def system_includes():
     """The toolset's own header folders, pinned in build/config.json toolchain.system_headers: MSVC's include folder
     beside cl.exe (<MSVC>/bin/HostX64/x64/cl.exe) and the Windows SDK's ucrt, shared and um, beside the toolset (the
@@ -579,6 +597,9 @@ def compile_unit(src, out_obj, extra=()):
     eh = unit_eh(src)
     if eh:
         extra = list(extra) + ['/EH' + eh]
+    fp = unit_fp(src)
+    if fp:
+        extra = list(extra) + ['/fp:' + fp]
     s = settings()
     wine = s.get('runner') == 'wine'
     # under wine, cl reads '/home/...' as a switch: pass absolute paths through wine's Z: drive

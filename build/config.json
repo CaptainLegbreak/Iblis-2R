@@ -68,7 +68,11 @@
    "s",
    "a"
   ],
-  "eh_models_note": "A unit declaring \"// iblis: eh:<model>\" is compiled with /EH<model>: the functions whose unwind data names __CxxFrameHandler3/4 or __GSHandlerCheck_EH/EH4 were built with exception handling on. The owner's ruling, 2026-12-20."
+  "eh_models_note": "A unit declaring \"// iblis: eh:<model>\" is compiled with /EH<model>: the functions whose unwind data names __CxxFrameHandler3/4 or __GSHandlerCheck_EH/EH4 were built with exception handling on. The owner's ruling, 2026-12-20.",
+  "fp_models": [
+   "fast"
+  ],
+  "fp_models_note": "A unit declaring \"// iblis: fp:fast\" is compiled with /fp:fast: 124 functions compare floats for equality without the parity branch /fp:precise always emits, and none of them mixes the two. Decided for the owner, 2026-12-21."
  },
  "known_symbols": {
   "__security_cookie": "0x000000014198B178",

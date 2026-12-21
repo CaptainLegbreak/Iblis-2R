@@ -228,3 +228,13 @@ Settled by the owner (through Claude, chat of 2026-12-20). Each is in the tree n
 - Runtime band parents of runtime funclets: several attempted functions at 0x141576xxx..0x1415A5xxx own __finally
   funclets the runtime identity names (fflush's `fin$0` at 0x1415ACF39, for example), so they are UCRT code too.
   Marking a parent middleware when its funclet is identified as runtime would take them out of the queue.
+
+## 2026-12-21 (chat 2r-9zy1): /fp:fast units — decided for the owner
+The owner asked the chat to make this call. 124 open functions compare floats for equality with no parity branch
+(`ucomiss; je/jne`, never emitted under the project's /fp:precise); none mixes that with a precise compare, 242 others
+branch on parity, and none of the 124 had ever verified. They sit in 34 address runs, the largest at 0x14102A790 (35
+functions), 0x141049E10 (11) and 0x1408092D0 (8): whole files built /fp:fast. A unit may now declare
+`// iblis: fp:fast` on a line of its own (tools/common.py unit_fp, build/config.json toolchain.fp_models). Checked on
+0x140FC5480: with it the compiler emits the image's bare ucomiss/je and ucomiss/jne. Declare it only where the image
+has such a compare; a float compare with jp/setnp means the file was precise.
+
