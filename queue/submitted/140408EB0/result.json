@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140408EB0",
+ "target": "sub_0000000140408EB0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140408EB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fe1c6e125dc07b0bc93f9a299365d7939a8d0891b3630f1f94d9e3c705b29ea7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 18:25:52",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-15 21:57:11",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
