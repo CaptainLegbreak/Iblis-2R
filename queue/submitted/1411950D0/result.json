@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411950D0",
+ "target": "Message_1411950D0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001411950D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0c51cc44778ba88a32829a7cc4167790e6d44e7ae3298907e715a4c57bc8e1c7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 18:00:44",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:50:49",
+   "released": "2026-12-13 23:52:55",
+   "reason": "protobuf method, reserved rcx home slot family",
+   "compiles": 3,
+   "distance": 1111,
+   "last_problem": "sub_00000001411950D0: ours is 3 bytes, the original is 114",
+   "best": true
+  },
+  {
+   "chat": "2r-c07v",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:21:45",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
