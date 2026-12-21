@@ -20,5 +20,15 @@
   "distance": 2,
   "last_problem": "sub_0000000140C9FEC0: 2 byte(s) differ, first at +0x46: ours 05 00 00 00 00 48 89 06 / original 15 95 37 af 00 48 89 16",
   "best": true
+ },
+ {
+  "chat": "2r-twin1",
+  "contributor": "claude",
+  "claimed": "2026-12-21 17:24:32Z",
+  "released": "2026-12-21 17:40:22Z",
+  "reason": "Callable copy ctor. Only 2 bytes differ at +0x46: final vtable loaded lea rax vs original lea rdx. Tried local vtable pointer, barrier, void* return, pOut local; register stays rax.",
+  "compiles": 7,
+  "distance": 2,
+  "last_problem": "sub_0000000140C9FEC0: ours is 99 bytes, the original is 92"
  }
 ]
