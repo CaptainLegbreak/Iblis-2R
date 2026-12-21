@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-21 22:28:59Z
-
 # 0x1405A3180 array move of 0x58-byte strings into an existing array
 
 Best: work/1405A3180/candidate.cpp (279 vs 282). Instruction sequence matches; only
