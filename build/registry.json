@@ -6723,7 +6723,7 @@
 "0x000000014176C5F0": {
 "name": "g_000000014176C5F0",
 "proto": "char[]",
-"source": "declarations in 610 unit(s)",
+"source": "declarations in 611 unit(s)",
 "text": "extern const char g_000000014176C5F0[];"
 },
 "0x000000014176F7B0": {
@@ -6957,7 +6957,7 @@
 "0x0000000141788AB8": {
 "name": "g_0000000141788AB8",
 "proto": "char[]",
-"source": "declarations in 1890 unit(s)",
+"source": "declarations in 1891 unit(s)",
 "text": "extern const char g_0000000141788AB8[];"
 },
 "0x0000000141788BA8": {
@@ -15669,7 +15669,7 @@
 "0x0000000141807470": {
 "name": "g_0000000141807470",
 "proto": "char[]",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const char g_0000000141807470[];"
 },
 "0x00000001418074D0": {
@@ -32169,7 +32169,7 @@
 "0x0000000141DEAF58": {
 "name": "g_0000000141DEAF58",
 "proto": "ProtoString_1413B9650*",
-"source": "declarations in 884 unit(s)",
+"source": "declarations in 885 unit(s)",
 "text": "extern ProtoString_1413B9650* g_0000000141DEAF58;"
 },
 "0x0000000141DEAF70": {
@@ -55911,13 +55911,13 @@
 "0x0000000141F2E6B8": {
 "name": "g_0000000141F2E6B8",
 "proto": "DefaultAllocator",
-"source": "declarations in 1890 unit(s)",
+"source": "declarations in 1891 unit(s)",
 "text": "extern DefaultAllocator g_0000000141F2E6B8;"
 },
 "0x0000000141F2E780": {
 "name": "g_0000000141F2E780",
 "proto": "IAllocator*",
-"source": "declarations in 1890 unit(s)",
+"source": "declarations in 1891 unit(s)",
 "text": "extern IAllocator* g_0000000141F2E780;"
 },
 "0x0000000141F2E788": {
@@ -229117,6 +229117,12 @@
 "proto": "void*(void*,void*)",
 "source": "definition in 0x00000001413DEB30",
 "text": "void* sub_00000001413DEB30(void* pThis, void* pOut);"
+},
+"0x00000001413DEB60": {
+"name": "sub_00000001413DEB60",
+"proto": "Message_1413DEB60*(Message_1413DEB60*,unsigned int)",
+"source": "definition in 0x00000001413DEB60",
+"text": "Message_1413DEB60* sub_00000001413DEB60(Message_1413DEB60* pMessage, unsigned int nFlags);"
 },
 "0x00000001413DECC0": {
 "name": "sub_00000001413DECC0",
