@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406817C0",
+ "target": "sub_00000001406817C0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140667600",
+  "0x00000001406817C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1ee9ef11a44f5bdb1f06095d7a25a202b172735b4aad946fef336f1d7d4d7408",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:56:17",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:13:00",
+   "released": "2026-12-20 00:16:07",
+   "reason": "LTCG callee register knowledge: this kept in r10 across 0x140667600",
+   "compiles": 2,
+   "distance": 1017,
+   "last_problem": "sub_00000001406817C0: ours is 229 bytes, the original is 246",
+   "best": true
+  }
+ ]
+}
