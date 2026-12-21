@@ -29,5 +29,15 @@
   "compiles": 4,
   "distance": 1002,
   "last_problem": "FONT_BuildFontTablePath: ours is 646 bytes, the original is 642"
+ },
+ {
+  "chat": "2r-hard01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 07:25:47Z",
+  "released": "2026-12-21 07:36:35Z",
+  "reason": "41 bytes after LTCG strip: registers rbp/r14 swapped for table index and allocator vtable, compare bytes differ",
+  "compiles": 7,
+  "distance": 1002,
+  "last_problem": "FONT_BuildFontTablePath: ours is 649 bytes, the original is 642"
  }
 ]
