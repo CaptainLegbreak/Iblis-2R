@@ -2967,7 +2967,7 @@
 "0x00000001417320F0": {
 "name": "g_00000001417320F0",
 "proto": "char[]",
-"source": "declarations in 73 unit(s)",
+"source": "declarations in 74 unit(s)",
 "text": "extern const char g_00000001417320F0[];"
 },
 "0x0000000141732110": {
@@ -6921,7 +6921,7 @@
 "0x0000000141788AB8": {
 "name": "g_0000000141788AB8",
 "proto": "char[]",
-"source": "declarations in 1871 unit(s)",
+"source": "declarations in 1872 unit(s)",
 "text": "extern const char g_0000000141788AB8[];"
 },
 "0x0000000141788BA8": {
@@ -17157,7 +17157,7 @@
 "0x000000014180BB18": {
 "name": "g_000000014180BB18",
 "proto": "void*[]",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_000000014180BB18[];"
 },
 "0x000000014180BB78": {
@@ -55815,13 +55815,13 @@
 "0x0000000141F2E6B8": {
 "name": "g_0000000141F2E6B8",
 "proto": "DefaultAllocator",
-"source": "declarations in 1871 unit(s)",
+"source": "declarations in 1872 unit(s)",
 "text": "extern DefaultAllocator g_0000000141F2E6B8;"
 },
 "0x0000000141F2E780": {
 "name": "g_0000000141F2E780",
 "proto": "IAllocator*",
-"source": "declarations in 1871 unit(s)",
+"source": "declarations in 1872 unit(s)",
 "text": "extern IAllocator* g_0000000141F2E780;"
 },
 "0x0000000141F2E788": {
@@ -232180,9 +232180,9 @@
 },
 "0x00000001414059E0": {
 "name": "sub_00000001414059E0",
-"proto": "void(Pair*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001414059E0(Pair* pOut);"
+"proto": "SharedPtr_1414059E0()",
+"source": "definition in 0x00000001414059E0",
+"text": "SharedPtr_1414059E0 sub_00000001414059E0();"
 },
 "0x0000000141405AA0": {
 "name": "sub_0000000141405AA0",
