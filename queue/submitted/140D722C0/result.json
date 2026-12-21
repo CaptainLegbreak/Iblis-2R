@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D722C0",
+ "target": "Message_140D722C0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtoString_1413B9650::Clear, UnknownFieldSet_140D722C0::ClearFallback, UnknownFieldSet_140D722C0::Clear, Grandchild_140D722C0::HasBit, Grandchild_140D722C0::Clear, Child_140D722C0::Clear, Message_140D722C0::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000140D722C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0f60b24f4faa5f434913d825e84c3ed4a896441f3e7c6dcfe9252979a27b389d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:59:26",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2c0",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 22:59:59",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
