@@ -1,0 +1,70 @@
+// The visited objects: slot 3 takes the two arguments (called through its vcall thunk at 0x140519ED8).
+struct C_140519ED8
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3(void* pFirst, void* pSecond);
+};
+
+struct Node_14130BB60
+{
+    Node_14130BB60* pNext;                  // 0x00
+    C_140519ED8* pValue;                    // 0x08
+};
+
+// A bucket iterator: the node, its bucket and the end of the bucket array.
+struct Iterator_14130BB60
+{
+    Node_14130BB60* pNode;
+    Node_14130BB60** ppBucket;
+    Node_14130BB60** ppEnd;
+
+    Iterator_14130BB60& operator++()
+    {
+        if (pNode)
+        {
+            pNode = pNode->pNext;
+            if (pNode)
+                return *this;
+        }
+        for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
+        {
+            pNode = *ppBucket;
+            if (pNode)
+                break;
+        }
+        return *this;
+    }
+};
+
+struct Group_14130BB60
+{
+    void* pVtbl;                            // 0x00
+    C_140519ED8* pFirst;                    // 0x08
+    unsigned long long nBuckets;            // 0x10
+    Node_14130BB60** ppBuckets;             // 0x18
+};
+
+
+// Passes the two arguments on to the first member and then to every value in the map.
+// 0x000000014130BB60
+void sub_000000014130BB60(Group_14130BB60* pThis, void* pFirst, void* pSecond)
+{
+    void (C_140519ED8::*pfnVisit)(void*, void*) = &C_140519ED8::Slot3;
+    if (pThis->pFirst)
+        (pThis->pFirst->*pfnVisit)(pFirst, pSecond);
+    if (!pThis->ppBuckets)
+        return;
+    Iterator_14130BB60 it;
+    it.ppBucket = pThis->ppBuckets;
+    it.ppEnd = pThis->ppBuckets + pThis->nBuckets;
+    it.pNode = *it.ppBucket;
+    if (!it.pNode)
+        ++it;
+    while (it.pNode)
+    {
+        (it.pNode->pValue->*pfnVisit)(pFirst, pSecond);
+        ++it;
+    }
+}
