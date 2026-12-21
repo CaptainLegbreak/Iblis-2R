@@ -238,3 +238,23 @@ functions), 0x141049E10 (11) and 0x1408092D0 (8): whole files built /fp:fast. A 
 0x140FC5480: with it the compiler emits the image's bare ucomiss/je and ucomiss/jne. Declare it only where the image
 has such a compare; a float compare with jp/setnp means the file was precise.
 
+
+## 2026-12-21 (chat 2r-c104): source shapes that decided a match
+- **Protobuf message in an array** (0x14006A3D0, 0x14006A7D0, 0x1404E9500: `Resize` of {message, int}): the message constructor ends in
+  `memset(&nHasBits, 0, sizeof(nHasBits))`, as protoc's SharedCtor does. With a plain `= 0` two stores swap. The array's erase is the general one
+  (move the tail down, destroy the rest) even when the tail is empty.
+- **/GS stack order.** A struct with an array of more than two elements and no pointers counts as a buffer and moves up the frame. Give a callable
+  scalar members (or a pointer array) when the original keeps it below the strings (0x140D10B40).
+- **A string whose slot is only 8-aligned**: `__declspec(align(8))` on a local of 0x40 bytes or more (0x141328210); `align(4)` for an 8-byte
+  local at a 4-byte offset (0x140299D60).
+- **A one-element array local** (`T t[1]`) does not share its stack slot with other locals (0x140574160).
+- **A callee defined in the unit** as `static __declspec(noinline)` with its verified body and marker: the compiler then knows which registers and
+  memory it leaves alone, as LTCG did (0x140574160, 0x140CC7BB0).
+- **Three separate 16-byte copies through xmm0** are three 16-byte members; one larger struct alternates xmm0 and xmm1 (0x14067AE80).
+- **`subps xmm, [mem]` / `shufps xmm, [mem], n`** needs `_mm_load_ps`; `_mm_loadu_ps` never folds (0x140F1B070, 0x140FB90C0).
+- **`cmp reg,[mem]; cmovbe reg,[mem]`** is a max written as a macro (its winner evaluated twice) (0x140F18C30).
+- **FreeType is in the image near 0x1409D6520** and matches from the published 2.8.1 source with `lang:c`, unchanged except for the names.
+- **Callable arrays**: ten callables destroyed in a row are ten members, not an array (0x1407D6BD0).
+- Dropped first arguments (rcx) not yet in build/ltcg_dropped_args.json, for the owner: 0x140237550 (0 of 7 call sites set it; its entry alone makes
+  0x14060B240 EQUAL). 0x14018B4D0 (0 of 2) and 0x140111770 (rehash of the map at 0x1419E6788) drop it too, but their callers
+  0x14018A740 and 0x140111130 still need source work.
