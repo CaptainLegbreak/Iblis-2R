@@ -9,5 +9,16 @@
   "distance": 10,
   "last_problem": "sub_0000000140B23050: 10 byte(s) differ, first at +0x2d: ours 8d 0d 00 00 00 00 48 89 / original 89 05 35 b6 40 01 48 8d",
   "best": true
+ },
+ {
+  "chat": "2r-twin1",
+  "contributor": "claude",
+  "claimed": "2026-12-21 17:24:32Z",
+  "released": "2026-12-21 17:39:14Z",
+  "reason": "Scalar deleting destructor. Original stores default-allocator vtable before lea rcx,[g_141F2E6B8] and returns pThis with mov rax,rdi before restoring rbx. Adding _ReadWriteBarrier after the vtable store fixes the store/lea order; only 6 bytes remain: epilogue keeps mov rbx,[rsp+0x30] before mov rax,rdi. Tried local return vars, barriers before return, explicit returns in both branches; none reorder the epilogue.",
+  "compiles": 13,
+  "distance": 6,
+  "last_problem": "sub_0000000140B23050: 6 byte(s) differ, first at +0x51: ours 5c 24 30 48 8b c7 48 83 / original c7 48 8b 5c 24 30 48 83",
+  "best": true
  }
 ]
