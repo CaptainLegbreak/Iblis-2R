@@ -1,0 +1,85 @@
+// Flushes the queued 128-slot bindings: records each in the slot table and its bit in the bound mask, hands
+// each run of consecutive slots to the command list in one call, then recomputes the bound range and swaps the queue.
+extern "C" unsigned char _BitScanForward64(unsigned long* pIndex, unsigned long long nMask);
+extern "C" unsigned char _BitScanReverse64(unsigned long* pIndex, unsigned long long nMask);
+#pragma intrinsic(_BitScanForward64)
+#pragma intrinsic(_BitScanReverse64)
+
+void sub_0000000140A5C8FC(void* pTarget, unsigned int nFirst, unsigned int nCount, void* pScratch); // 0x0000000140A5C8FC
+
+struct SlotState_140A4AD70
+{
+    void* pBuffer;                          // 0x00
+    unsigned long long nOffset;             // 0x08
+};
+
+struct Binding_140A4AD70
+{
+    SlotState_140A4AD70 tState;             // 0x00
+    unsigned nSlot;                         // 0x10
+};
+
+struct Range_140A4AD70
+{
+    int nFirst;                             // 0x00
+    int nCount;                             // 0x04
+};
+
+struct Binder_140A4AD70
+{
+    char aUnknown0[0x1800];                 // 0x0000
+    Binding_140A4AD70* pPending;            // 0x1800
+    Binding_140A4AD70* pSpare;              // 0x1808
+    unsigned nPending;                      // 0x1810
+    unsigned nSpare;                        // 0x1814
+    SlotState_140A4AD70 aSlots[128];        // 0x1818
+    unsigned long long nBoundMask;          // 0x2018
+    Range_140A4AD70 tRange;                 // 0x2020
+};
+
+inline void Record_140A4AD70(Binder_140A4AD70* pThis, const Binding_140A4AD70* pBinding)
+{
+    unsigned nSlot = pBinding->nSlot;
+    pThis->aSlots[nSlot] = pBinding->tState;
+    pThis->nBoundMask = (pThis->nBoundMask & ~(1ull << nSlot)) | ((unsigned long long)(pBinding->tState.pBuffer != nullptr) << nSlot);
+}
+
+// 0x0000000140A4AD70
+void sub_0000000140A4AD70(Binder_140A4AD70* pThis, void* pTarget)
+{
+    void* aBuffers[128];
+    Binding_140A4AD70* pBinding = pThis->pPending;
+    while (pBinding != pThis->pPending + pThis->nPending)
+    {
+        Record_140A4AD70(pThis, pBinding);
+        aBuffers[0] = pBinding->tState.pBuffer;
+        unsigned nLast = pBinding->nSlot;
+        unsigned nStart = nLast;
+        unsigned nCount = 1;
+        ++pBinding;
+        while (pBinding != pThis->pPending + pThis->nPending && nLast + 1 == pBinding->nSlot)
+        {
+            Record_140A4AD70(pThis, pBinding);
+            aBuffers[nCount++] = pBinding->tState.pBuffer;
+            nLast = pBinding->nSlot;
+            ++pBinding;
+        }
+        sub_0000000140A5C8FC(pTarget, nStart, nCount, aBuffers);
+    }
+
+    unsigned long long nMask = pThis->nBoundMask;
+    pThis->tRange = Range_140A4AD70{};
+    unsigned long nLow;
+    int nFirst = _BitScanForward64(&nLow, nMask) ? (int)nLow : pThis->tRange.nFirst;
+    pThis->tRange.nFirst = nFirst;
+    unsigned long nHigh;
+    if (_BitScanReverse64(&nHigh, nMask))
+        pThis->tRange.nCount = (int)nHigh - nFirst + 1;
+
+    Binding_140A4AD70* pOld = pThis->pPending;
+    pThis->pPending = pThis->pSpare;
+    unsigned nSpare = pThis->nSpare;
+    pThis->nSpare = 0;
+    pThis->nPending = nSpare;
+    pThis->pSpare = pOld;
+}
