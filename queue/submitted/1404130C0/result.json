@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404130C0",
+ "target": "sub_00000001404130C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, UNITS_GetX, UNITS_GetY, GetCachedSizeX"
+ ],
+ "functions_verified": [
+  "0x00000001404130C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8e436a637dab08cba8565ed75162d8c2749e4552e207864abb5928b0a50e9575",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:18:46",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": []
+}
