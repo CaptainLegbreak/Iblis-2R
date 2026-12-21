@@ -9,5 +9,16 @@
   "distance": 10,
   "last_problem": "sub_0000000140B23E50: 10 byte(s) differ, first at +0x2d: ours 8d 0d 00 00 00 00 48 89 / original 89 05 35 a8 40 01 48 8d",
   "best": true
+ },
+ {
+  "chat": "2r-twin1",
+  "contributor": "claude",
+  "claimed": "2026-12-21 17:24:32Z",
+  "released": "2026-12-21 17:39:34Z",
+  "reason": "Scalar deleting destructor. Same as 140B23050: _ReadWriteBarrier after default-allocator vtable store fixes store/lea order; 6-byte diff remains in epilogue (ours restores rbx before mov rax,rdi, original moves rax first). Tried local return vars and branch returns.",
+  "compiles": 3,
+  "distance": 6,
+  "last_problem": "sub_0000000140B23E50: 10 byte(s) differ, first at +0x2d: ours 8d 0d 00 00 00 00 48 89 / original 89 05 35 a8 40 01 48 8d",
+  "best": true
  }
 ]
