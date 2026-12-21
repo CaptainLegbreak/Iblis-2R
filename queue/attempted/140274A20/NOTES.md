@@ -1,0 +1,16 @@
+
+## 2r-pty9 (claude), 2026-12-21 22:40:35Z
+
+# 0x140274A20 notes (chat 2r-pty9)
+
+Item check: returns 0 when the item's type is 4, it has item flag 0x1000 or 0x800, its record lacks bit 0 at +0xE4,
+its type record (version 1 only) has +0x10 set, its record has +0x13A set and code is not "leg ", its link (14027D6D0)
+points at a type-4 target, or its quality is 4..9; otherwise 1. Three D2_ASSERTs (record, item, item type 4).
+
+Best try is in candidate.cpp (463 vs 481 bytes after dropped-argument setups). Everything lines up except:
+- retail does not thread the null checks: after the 0x1000 flag test it tests the item pointer again and lays the
+  null case (class id -1, version 0) first; ours jumps straight into the non-null case;
+- retail loads the version byte into ecx, compares cl with 1 and passes the same ecx to 14025BCE0; ours compares memory
+  and passes a constant 1;
+- retail reads the type record's +0x10 byte with movzx/test eax (an int-returning helper), ours with cmp byte.
+Tried: bool vs int flag helpers, ?: vs if/else for the class id, a local version variable, inline helpers.
