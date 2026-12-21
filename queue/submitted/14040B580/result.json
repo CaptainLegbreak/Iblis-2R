@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014040B580",
+ "target": "sub_000000014040B580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Find, EnabledQuest"
+ ],
+ "functions_verified": [
+  "0x000000014040B580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e3f28f24f7472f014aaf8c1b75ce495dc20222c90acb8a7e50ef7a2e80062d71",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:49:00",
+ "contributor": "claude",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-iale",
+   "contributor": "claude",
+   "claimed": "2026-12-20 17:46:11",
+   "released": "2026-12-21 01:49:01",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
