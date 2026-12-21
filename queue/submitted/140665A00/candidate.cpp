@@ -6,12 +6,22 @@ struct Item_140665A00
 struct sub_1406659D0_Node
 {
     char pad0[0x10];
-    sub_1406659D0_Node* pNext;              // 0x10
+    sub_1406659D0_Node* pNext;
     Item_140665A00* pItems;                 // 0x18
-    int nCount;                             // 0x20
+    int nCount;
 };
 
-int sub_00000001406659D0(sub_1406659D0_Node* pNode);   // 0x00000001406659D0
+namespace
+{
+// The verified callee, kept in this unit so the compiler knows which registers it leaves alone, as LTCG did.
+// 0x00000001406659D0
+__declspec(noinline) int sub_00000001406659D0(sub_1406659D0_Node* pNode)
+{
+    return pNode->nCount + (pNode->pNext ? sub_00000001406659D0(pNode->pNext) : 0);
+}
+}
+
+
 
 // Inlined copy of 0x1406659D0: items in this node and every node after it.
 inline int CountFrom_140665A00(sub_1406659D0_Node* pNode)
