@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140400A70",
+ "target": "BlessedHammerEx",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner, Total"
+ ],
+ "functions_verified": [
+  "0x0000000140400A70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0ab854a9e35160a27ed0328724d96d601c99b98ca4695a39c0d7fc938383b8ec",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:39:51",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

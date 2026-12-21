@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014045A2A0",
+ "target": "SKILLS_SrvSt17_Poison_CorpseExplosion",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Target, Town"
+ ],
+ "functions_verified": [
+  "0x000000014045A2A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xba",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xe0",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7f1d51613c728a40077f7b2bca0477a79b5960e1502dbf2172f6be5a38835de8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:39:55",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

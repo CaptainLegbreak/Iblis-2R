@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140479800",
+ "target": "MonTeleport",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ai, MinionOwner"
+ ],
+ "functions_verified": [
+  "0x0000000140479800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a171063e1cdaac88c9458fa383aff5b6a87ca44e7490ce1ce060e118516e9fa8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:39:53",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

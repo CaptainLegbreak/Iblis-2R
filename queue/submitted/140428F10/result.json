@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140428F10",
+ "target": "OBJECTS_OperateFunction06_TowerTome",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mode, GetQuest"
+ ],
+ "functions_verified": [
+  "0x0000000140428F10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xc6",
+   "callee": "0x000000014036B470",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, qword ptr [rdi]",
+   "bytes": "488b0f"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "208735fcc53ac345d75a2f25af2509fd47075661a5d961eb74e65aee0b5ecd8c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:39:57",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
