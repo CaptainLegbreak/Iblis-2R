@@ -102,7 +102,6 @@ struct FT_FaceRec_DF2_FT
 typedef FT_FaceRec_DF2_FT* FT_Face;
 
 void sub_00000001409D6740(FT_GlyphSlot slot);   // 0x00000001409D6740
-// iblis: differs FreeType ft_glyphslot_done takes this same slot. The caller models next at 0x10 and generic at 0x20, the callee models internal at 0xF0.
 void sub_00000001409D70E0(FT_Memory memory, void* size, void* driver);   // 0x00000001409D70E0
 // iblis: differs FreeType destroy_size, passed to FT_List_Finalize as its FT_List_Destructor
 void sub_00000001409D7150(FT_Face face, FT_Memory memory);   // 0x00000001409D7150
