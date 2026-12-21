@@ -1,6 +1,3 @@
-
-## 2r-9zy1 (claude), 2026-12-21 22:05:35Z
-
 # 0x140731170
 
 Protobuf 2.6.1 size function, drafted by tools/pbdecode.py (variants: declared callees, --ipra, pbsize.py).
