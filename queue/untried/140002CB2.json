@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-21 22:55:09Z",
+  "reason": "hand-written SIMD assembly (codec), not compiler output; should be middleware"
+ }
+]
