@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Tools\\MSVC\\14.28.29910\\include\\cstdlib(12): fatal error C1083: Cannot open include file: 'math.h': No such file or directory"
+ },
+ {
+  "chat": "2r-hard01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 07:25:47Z",
+  "released": "2026-12-21 07:35:44Z",
+  "reason": "5 bytes: ours reuses end pointer in r8 and emits redundant cmp/cmov sequence; original recomputes end from memory after loop and emits single cmove; loop variants tried",
+  "compiles": 6,
+  "distance": 1005,
+  "last_problem": "sub_00000001402A15D0: ours is 127 bytes, the original is 133"
  }
 ]
