@@ -9,5 +9,16 @@
   "distance": 1006,
   "last_problem": "sub_0000000140CEC390: ours is 132 bytes, the original is 138",
   "best": true
+ },
+ {
+  "chat": "2r-twin4",
+  "contributor": "claude",
+  "claimed": "2026-12-21 19:06:35Z",
+  "released": "2026-12-21 19:29:31Z",
+  "reason": "132 vs 138 bytes: original emits imm32 qword zero stores for +0x1a0/+0x1a8 around the vtable store; ours shares xor ecx + mov [mem],rcx and hoists vtable lea. Tried volatile, per-field memset, inline Init helpers, barriers.",
+  "compiles": 8,
+  "distance": 1004,
+  "last_problem": "sub_0000000140CEC390: ours is 132 bytes, the original is 138",
+  "best": true
  }
 ]
