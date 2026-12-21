@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-21 03:41:13Z",
+  "reason": "same 179-byte mip-extent family as 0x1408C6300: body equal there except a /GS cookie no source shape reproduces; see its notes"
+ }
+]
