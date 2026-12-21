@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_000000014028FAC0: ours is 100 bytes, the original is 96",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:27:47Z",
+  "released": "2026-12-21 03:34:36Z",
+  "reason": "now body-equal except loop layout: nClass must be an int param (movsx/cmp edx,r9d, mov r9d,edx), fixed in candidate. Original is a rotated loop with an entry jmp to the bottom test and a 16-aligned body, which looks like PGO block layout; goto, while-with-condition and continue/break forms all give the unrotated loop (93 vs 96 after the LTCG arg drop)",
+  "compiles": 7,
+  "distance": 1002,
+  "last_problem": "sub_000000014028FAC0: ours is 100 bytes, the original is 96"
  }
 ]
