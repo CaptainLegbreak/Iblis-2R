@@ -340,21 +340,19 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
   static void WriteUInt64  (field_number, uint64 value, output);
   static void WriteSInt32  (field_number,  int32 value, output);
   static void WriteSInt64  (field_number,  int64 value, output);
-  static void WriteFixed32 (field_number, uint32 value, output);
+  static void WriteFixed32 (field_number, uint32 value, output);   // 0x0000000140A7C490
   static void WriteFixed64 (field_number, uint64 value, output);
   static void WriteSFixed32(field_number,  int32 value, output);
   static void WriteSFixed64(field_number,  int64 value, output);
-  static void WriteFloat   (field_number,  float value, output);
+  static void WriteFloat   (field_number,  float value, output);   // 0x0000000140A7C520
   static void WriteDouble  (field_number, double value, output);
   static void WriteBool    (field_number,   bool value, output);
   static void WriteEnum    (field_number,    int value, output);
 
-  static void WriteString(field_number, const string& value, output);
-  static void WriteBytes (field_number, const string& value, output);
-  static void WriteStringMaybeAliased(
-      field_number, const string& value, output);
-  static void WriteBytesMaybeAliased(
-      field_number, const string& value, output);
+  static void WriteString(field_number, const string& value, output);   // 0x0000000140A7C5C0
+  static void WriteBytes (field_number, const string& value, output);   // 0x0000000140A7C8A0
+  static void WriteStringMaybeAliased(field_number, const string& value, output);   // 0x0000000140A7C730
+  static void WriteBytesMaybeAliased(field_number, const string& value, output);   // 0x0000000140A7CA10
 
   static void WriteGroup(
     field_number, const MessageLite& value, output);

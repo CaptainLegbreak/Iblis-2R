@@ -9,6 +9,7 @@ namespace google {
 namespace protobuf {
 namespace io {
 class CodedInputStream;
+class CodedOutputStream;
 }
 class UnknownFieldSet;
 
@@ -30,6 +31,9 @@ class LIBPROTOBUF_EXPORT WireFormat {
   }
 
   static bool SkipField(io::CodedInputStream* input, uint32 tag, UnknownFieldSet* unknown_fields);   // 0x0000000140A6C870
+
+  static void SerializeUnknownFields(const UnknownFieldSet& unknown_fields, io::CodedOutputStream* output);   // 0x0000000140A6CB10
+  static uint8* SerializeUnknownFieldsToArray(const UnknownFieldSet& unknown_fields, uint8* target);   // 0x0000000140A6CCA0
 
   // Out of line at 0x140A6CFB0; wire_format_ltcg.h has the body.
   static inline int ComputeUnknownFieldsSize(const UnknownFieldSet& unknown_fields);

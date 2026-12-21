@@ -652,7 +652,7 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
   inline uint8* GetDirectBufferForNBytesAndAdvance(int size);
 
   // Write raw bytes, copying them from the given buffer.
-  void WriteRaw(const void* buffer, int size);
+  void WriteRaw(const void* buffer, int size);   // 0x0000000140A6B840
   // Like WriteRaw()  but will try to write aliased data if aliasing is
   // turned on.
   void WriteRawMaybeAliased(const void* data, int size);
@@ -687,18 +687,18 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
   // Like WriteLittleEndian32()  but writing directly to the target array.
   static uint8* WriteLittleEndian32ToArray(uint32 value, uint8* target);
   // Write a 64-bit little-endian integer.
-  void WriteLittleEndian64(uint64 value);
+  void WriteLittleEndian64(uint64 value);   // 0x0000000140A6B8F0
   // Like WriteLittleEndian64()  but writing directly to the target array.
   static uint8* WriteLittleEndian64ToArray(uint64 value, uint8* target);
 
   // Write an unsigned integer with Varint encoding.  Writing a 32-bit value
   // is equivalent to casting it to uint64 and writing it as a 64-bit value,
   // but may be more efficient.
-  void WriteVarint32(uint32 value);
+  void WriteVarint32(uint32 value);   // 0x0000000140A6BA30
   // Like WriteVarint32()  but writing directly to the target array.
   static uint8* WriteVarint32ToArray(uint32 value, uint8* target);
   // Write an unsigned integer with Varint encoding.
-  void WriteVarint64(uint64 value);
+  void WriteVarint64(uint64 value);   // 0x0000000140A6BC10
   // Like WriteVarint64()  but writing directly to the target array.
   static uint8* WriteVarint64ToArray(uint64 value, uint8* target);
 
