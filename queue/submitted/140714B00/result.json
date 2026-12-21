@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140714B00",
+ "target": "sub_0000000140714B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WriteUInt64_140714B00, Message_140714B00::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000140714B00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5922e0a609de9d80e733e5d71302db3c0c1458feb0a607be394caa963a8b8da7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 02:57:33",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
