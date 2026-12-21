@@ -9,5 +9,15 @@
   "distance": 1018,
   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (200 bytes)): sub_00000001405452E0: ours is 252 bytes, the original is 270",
   "best": true
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:14:42Z",
+  "released": "2026-12-21 03:16:21Z",
+  "reason": "thread-safe static type description; static-init family, not retried",
+  "compiles": 1,
+  "distance": 1018,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (200 bytes)): sub_00000001405452E0: ours is 252 bytes, the original is 270"
  }
 ]
