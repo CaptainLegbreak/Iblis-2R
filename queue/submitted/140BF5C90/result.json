@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF5C90",
+ "target": "stbi__parse_zlib",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): stbi__zget8, stbi__fill_bits, stbi__zreceive, stbi__parse_zlib_header"
+ ],
+ "functions_verified": [
+  "0x0000000140BF5C90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bed28da36e3d4de3ed36223ae037c8be6945172414eb328794c78996eaecc758",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:28:11",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": []
+}
