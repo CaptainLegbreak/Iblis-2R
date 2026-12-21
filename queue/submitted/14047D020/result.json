@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014047D020",
+ "target": "SKILLS_SrvSt29_Sacrifice",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, SKILLS_GetTargetUnit, UNITS_GetUsedSkill"
+ ],
+ "functions_verified": [
+  "0x000000014047D020"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2ce",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2f4",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9d4b08f47d3da8ddc284926eb5d22cd730fdd561a0bc9684104c693e843d9327",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 20:14:27",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

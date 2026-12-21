@@ -1,0 +1,101 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404401F0",
+ "target": "ACT3Q6_Callback08_MonsterKilled",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Record, Flag, D2GameReturn, OnSoulstonesDropped"
+ ],
+ "functions_verified": [
+  "0x0000000140377260",
+  "0x00000001404401F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x23e",
+   "callee": "0x000000014032CE10",
+   "name": "D2GAME_DropItemAtUnit",
+   "argument": 5,
+   "removed": "mov qword ptr [rsp + 0x20], rbp",
+   "bytes": "48896c2420"
+  },
+  {
+   "at": "+0x236",
+   "callee": "0x000000014032CE10",
+   "name": "D2GAME_DropItemAtUnit",
+   "argument": 6,
+   "removed": "mov dword ptr [rsp + 0x28], 0xffffffff",
+   "bytes": "c7442428ffffffff"
+  },
+  {
+   "at": "+0x297",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2bd",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2e3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x309",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x32f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x355",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a207971b6065be98b0eb4f32eeb749a5200d1670afe0da64bb0227770c7961c3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 20:14:31",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
