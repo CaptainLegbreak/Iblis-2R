@@ -9,5 +9,15 @@
   "distance": 7,
   "last_problem": "sub_0000000140535F70: 7 byte(s) differ, first at +0xa9: ours 4f 08 4b 8d 14 89 4c 8d / original 47 08 4b 8d 14 80 4c 8d",
   "best": true
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-21 17:33:45Z",
+  "released": "2026-12-21 17:34:49Z",
+  "reason": "same 7-byte count/end register swap with the matched sibling's grow shape",
+  "compiles": 2,
+  "distance": 7,
+  "last_problem": "sub_0000000140535F70: 7 byte(s) differ, first at +0xa9: ours 4f 08 4b 8d 14 89 4c 8d / original 47 08 4b 8d 14 80 4c 8d"
  }
 ]
