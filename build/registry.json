@@ -89324,6 +89324,12 @@
 "source": "definition in 0x00000001400AD340",
 "text": "void sub_00000001400AD340();"
 },
+"0x00000001400AD430": {
+"name": "sub_00000001400AD430",
+"proto": "String_140035890*(String_140035890*,char const*)",
+"source": "definition in 0x00000001400AD430",
+"text": "String_140035890* sub_00000001400AD430(String_140035890* pString, const char* pText);"
+},
 "0x00000001400AD4E0": {
 "name": "sub_00000001400AD4E0",
 "proto": "void(Array_1400AD4E0*,unsigned long long)",
