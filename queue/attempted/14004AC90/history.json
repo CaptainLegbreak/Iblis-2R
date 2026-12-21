@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:55:41Z",
+  "released": "2026-12-21 03:59:34Z",
+  "reason": "dynamic initializer of a static map from a 5-entry initializer list (keys 0,1,2,3,5 with values read from .data globals), calls 0x140C35540 then atexit(its destructor); not attempted beyond a starter compile",
+  "compiles": 1,
+  "distance": 1181,
+  "last_problem": "sub_000000014004AC90: ours is 3 bytes, the original is 184",
+  "best": true
+ }
+]
