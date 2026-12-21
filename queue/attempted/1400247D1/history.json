@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:18:24Z",
+  "released": "2026-12-21 04:19:46Z",
+  "reason": "hand-written asm (push rbp frame, home spills of all arg registers)",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_00000001400247D1: ours ends after 3 bytes, but the original continues (next byte e5)"
+ }
+]
