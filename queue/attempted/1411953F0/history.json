@@ -19,5 +19,15 @@
   "compiles": 2,
   "distance": 1005,
   "last_problem": "Message_1411953F0::Serialize: ours is 168 bytes, the original is 163"
+ },
+ {
+  "chat": "2r-iale",
+  "contributor": "claude",
+  "claimed": "2026-12-21 01:56:08Z",
+  "released": "2026-12-21 01:58:33Z",
+  "reason": "Corrected both serializer reference parameters and the default instance type. Even with the verified 0x141196B40 body visible as static noinline (its 184 bytes match), field number 2 is still set at the loop call, 168 vs 163 bytes. The callee hardcodes tag 0x12. The tracked LTCG table lacks dropped argument 0 for 0x141196B40. Revisit once that rule lands.",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "Message141195680::Serialize: ours is 168 bytes, the original is 163"
  }
 ]

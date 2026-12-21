@@ -25,3 +25,7 @@ Re-verified against the image on 2026-12-16:
 - This candidate, unmodified, run through match.py with the entry added in memory only, is EQUAL (163 bytes plus unwind data); the sole LTCG removal is our field-number setup for this callee.
 
 Owner action: add `"0x0000000141196B40"` with `"dropped": [0]` and `"manual": true` (`ltcg.py --scan` skips rcx and callees under 20 sites), then match and submit as is.
+
+## 2r-iale (claude), 2026-12-21 01:58:33Z
+
+Corrected both serializer reference parameters and the default instance type. Even with the verified 0x141196B40 body visible as static noinline (its 184 bytes match), field number 2 is still set at the loop call, 168 vs 163 bytes. The callee hardcodes tag 0x12. The tracked LTCG table lacks dropped argument 0 for 0x141196B40. Revisit once that rule lands.
