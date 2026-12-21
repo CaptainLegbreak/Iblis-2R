@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 6,
   "last_problem": "sub_000000014141547158_Exception::sub_000000014141547158_Exception: 6 byte(s) differ, first at +0x17: ours 8d 53 08 48 89 0b 48 8d / original 89 0b 48 8d 53 08 48 8d"
+ },
+ {
+  "chat": "2r-iale",
+  "contributor": "claude",
+  "claimed": "2026-12-21 16:42:15Z",
+  "released": "2026-12-21 16:46:38Z",
+  "reason": "Both 60 bytes. Six differ at +0x17. The original stores the base vtable before computing the data pointer in RDX. MSVC schedules the pointer calculation first. Tried explicit memset and a volatile vtable pointer on the matched twin.",
+  "compiles": 2,
+  "distance": 6,
+  "last_problem": "sub_0000000141547158_Exception::sub_0000000141547158_Exception: 6 byte(s) differ, first at +0x17: ours 8d 53 08 48 89 0b 48 8d / original 89 0b 48 8d 53 08 48 8d"
  }
 ]
