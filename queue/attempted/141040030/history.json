@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:19:24Z",
+  "released": "2026-12-21 04:26:11Z",
+  "reason": "hand-written SSE: weighted sum of float4s with a masked tail from the 0x1416D1CF0 mask table (scalar scale path when [+0xC]==0); not tried",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000141040030: ours ends after 3 bytes, but the original continues (next byte 00)"
+ }
+]
