@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-21 23:45:51Z",
+  "reason": "runtime library code, not game code: body is byte-identical to libvcruntime frame.obj FH4::TryBlockMap4::TryBlockMap4(const FuncInfo4*, unsigned long long); called only from vcruntime FindHandler copies. Do not match; it belongs on the library list"
+ }
+]
