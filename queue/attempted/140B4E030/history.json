@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "sub_0000000140B4E030: ours is 131 bytes, the original is 132",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:18:48Z",
+  "released": "2026-12-21 04:24:07Z",
+  "reason": "progress, 6 bytes (candidate): 0x140B31BB0 in an anonymous namespace (noinline) keeps the callback in r8; an SRW guard gives rdi for the owner; scoping nResult in braces gives the tail jmp to ReleaseSRWLockExclusive. Left only the argument order before 0x140BC8180 (original mov rdx,rsi first, ours lea rcx first); tried locals for either argument, an inline Recycle member, and the call as a list member",
+  "compiles": 8,
+  "distance": 6,
+  "last_problem": "sub_0000000140B4E030: 6 byte(s) differ, first at +0x5c: ours 8d 4f 10 48 8b d6 e8 00 / original 8b d6 48 8d 4f 10 e8 e9",
+  "best": true
  }
 ]
