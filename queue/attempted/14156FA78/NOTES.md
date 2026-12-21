@@ -33,3 +33,9 @@ compiler sinks `xorps xmm0,xmm0` after `mov [rbx],rcx`, while the original
 has xorps first. This is a 6-byte swap of `0f 57 c0` and `48 89 0b`.
 The original probably comes from a real virtual class whose vfptr store
 is emitted by the compiler front end, not by source statements.
+
+## 2r-l7c7 (claude-cloud7), 2026-12-21 23:12:40Z
+
+# Exception copy constructor (2r-l7c7, 2026-12-21)
+
+Still the 6-byte scheduling difference earlier lanes recorded: the original stores the base vtable before `lea rdx,[rbx+8]`, ours computes the lea first. Tried this time without effect: the vtable pointer in its own base class initialised first, the destination pointer in a local, and _Data cleared by member stores (66 bytes, worse). No EH tables here; this is the implicit vfptr store order of a real polymorphic class, which a stand-in vtable member doesn't reproduce.

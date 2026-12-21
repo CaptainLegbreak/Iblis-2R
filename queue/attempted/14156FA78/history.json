@@ -39,5 +39,15 @@
   "compiles": 5,
   "distance": 6,
   "last_problem": "sub_0000000140B18D70_Exception::sub_0000000140B18D70_Exception: 6 byte(s) differ, first at +0x13: ours 48 89 0b 0f 57 c0 48 8d / original 0f 57 c0 48 89 0b 48 8d"
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-21 23:11:58Z",
+  "released": "2026-12-21 23:12:40Z",
+  "reason": "6-byte vfptr store order (stand-in vtable member can't reproduce it); see NOTES",
+  "compiles": 4,
+  "distance": 6,
+  "last_problem": "Exception_14156FA78::Exception_14156FA78: 6 byte(s) differ, first at +0x17: ours 8d 53 08 48 89 0b 48 8d / original 89 0b 48 8d 53 08 48 8d"
  }
 ]
