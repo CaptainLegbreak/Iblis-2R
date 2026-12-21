@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:19:24Z",
+  "released": "2026-12-21 04:25:51Z",
+  "reason": "logic done: SHA-256 via CryptoAPI (Acquire PROV_RSA_AES 0xF0000040, CreateHash 0x800C, unnamed slot 0x1415DC100 = CryptHashData(hHash, pData, nLen, 0), then 140BB41A0's body inlined). Original has a /GS cookie over the 16-byte {hProv,hHash} local; no single-unit shape gave one (tried char[16] union, whole-struct address)",
+  "compiles": 5,
+  "distance": 1013,
+  "last_problem": "sub_0000000140BB4230: ours is 225 bytes, the original is 238",
+  "best": true
+ }
+]
