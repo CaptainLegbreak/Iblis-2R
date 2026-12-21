@@ -1,3 +1,4 @@
+#include <new>
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -13,7 +14,20 @@ unsigned long long* sub_000000014006B8F0(unsigned long long* pTo, const unsigned
 struct Element_140064AB0
 {
     unsigned long long a[5];
+
+    Element_140064AB0(const Element_140064AB0& other)
+    {
+        sub_000000014006B8F0(a, other.a);
+    }
 };
+
+template <class T>
+inline T* CopyRange_140064AB0(const T* pFirst, const T* pLast, T* pDest)
+{
+    for (; pFirst != pLast; ++pFirst, ++pDest)
+        new (pDest) T(*pFirst);
+    return pDest;
+}
 
 // A vector whose storage is not its own while bit 63 of the capacity is set.
 struct Vector_140064AB0
@@ -23,40 +37,61 @@ struct Vector_140064AB0
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bNotOwned : 1;
 
+    // Copies [pFirst, pLast) into new storage of exactly that size.
+    __forceinline void Assign(const Element_140064AB0* pFirst, const Element_140064AB0* pLast)
+    {
+        unsigned long long nCount = pLast - pFirst;
+        IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
+        void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) =
+            (void* (*)(IAllocator_415AEB00*, unsigned long long, unsigned long long))(*(void***)pAllocator)[1];
+        pData = (Element_140064AB0*)pfnAllocate(pAllocator, nCount * sizeof(Element_140064AB0), 16);
+        nCapacity = nCount;
+        bNotOwned = 0;
+        CopyRange_140064AB0(pFirst, pLast, pData);
+        nSize = nCount;
+    }
+
+    void Take(Vector_140064AB0& other)
+    {
+        if (!other.bNotOwned)
+        {
+            pData = other.pData;
+            nSize = other.nSize;
+            nCapacity = other.nCapacity;
+            bNotOwned = 0;
+    
+            other.nCapacity = 0;
+            other.pData = nullptr;
+            other.nSize = 0;
+        }
+        else
+            Assign(other.pData, other.pData + other.nSize);
+    }
+    static __forceinline void TakeS(Vector_140064AB0* pThis, Vector_140064AB0& other)
+    {
+        pThis->Take(other);
+    }
+    Vector_140064AB0() : pData(nullptr), nSize(0), nCapacity(0), bNotOwned(0) {}
+    Vector_140064AB0(Vector_140064AB0&& other);
 };
 
 // Move constructor: takes over owned storage, or copies the elements into new storage when the other vector does
 // not own its storage.
 // 0x0000000140064AB0
-Vector_140064AB0* sub_0000000140064AB0(Vector_140064AB0* pThis, Vector_140064AB0& other)
+Vector_140064AB0::Vector_140064AB0(Vector_140064AB0&& other)
+    : pData(nullptr), nSize(0), nCapacity(0), bNotOwned(0)
 {
-    pThis->pData = 0;
-    pThis->nSize = 0;
-    pThis->nCapacity = 0;
-    pThis->bNotOwned = 0;
-    Element_140064AB0* pOther = other.pData;
     if (!other.bNotOwned)
     {
-        pThis->pData = pOther;
-        pThis->nSize = other.nSize;
-        pThis->nCapacity = other.nCapacity;
+        pData = other.pData;
+        nSize = other.nSize;
+        nCapacity = other.nCapacity;
+        bNotOwned = 0;
+
         other.nCapacity = 0;
-        other.pData = 0;
+        other.pData = nullptr;
         other.nSize = 0;
     }
     else
-    {
-        Element_140064AB0* pEnd = pOther + other.nSize;
-        unsigned long long nCount = pEnd - pOther;
-        IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
-        void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) =
-            (void* (*)(IAllocator_415AEB00*, unsigned long long, unsigned long long))(*(void***)pAllocator)[1];
-        Element_140064AB0* pDest = (Element_140064AB0*)pfnAllocate(pAllocator, nCount * sizeof(Element_140064AB0), 16);
-        pThis->pData = pDest;
-        pThis->nCapacity = nCount;
-        for (; pOther != pEnd; ++pOther, ++pDest)
-            sub_000000014006B8F0(pDest->a, pOther->a);
-        pThis->nSize = nCount;
-    }
-    return pThis;
+        Assign(other.pData, other.pData + other.nSize);
 }
