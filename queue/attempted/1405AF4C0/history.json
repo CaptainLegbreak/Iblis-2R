@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:41:15Z",
+  "released": "2026-12-21 04:50:19Z",
+  "reason": "3 bytes: translation-lerp animation step (min(time/duration,1), rows copied through a Float4x4 local so the stores stay, history shift when mask 0xFFFFF, removes the component via 14058EE40 when done). Left: the original keeps t and copies it (movaps) before each shufps; plain-float min gives comiss, _mm_min_ss on floats adds xmm7",
+  "compiles": 11,
+  "distance": 1002,
+  "last_problem": "sub_00000001405AF4C0: ours is 239 bytes, the original is 242",
+  "best": true
+ }
+]
