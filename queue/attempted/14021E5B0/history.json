@@ -9,5 +9,16 @@
   "distance": 1007,
   "last_problem": "sub_000000014021E5B0: ours is 144 bytes, the original is 137",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:18:48Z",
+  "released": "2026-12-21 04:25:46Z",
+  "reason": "progress (candidate keeps 0x1400A3BB0 in an anonymous namespace, noinline: r11 can live across the call). Left: the original holds the point packed in one 64-bit register (shl/or, then a split store) while ours keeps it on the stack (plain struct) or fully scalarised (an inline add over const references, 109 B) or loads qwords (by-value add, 118 B). Tried operator+ with a constructor, by-value and by-reference add helpers, fieldwise and struct stores",
+  "compiles": 8,
+  "distance": 1005,
+  "last_problem": "sub_000000014021E5B0: ours is 132 bytes, the original is 137",
+  "best": true
  }
 ]
