@@ -4,25 +4,26 @@ Object_1408890D0* sub_00000001408890D0();   // 0x00000001408890D0
 struct Object_1405452E0;
 Object_1405452E0* sub_00000001405452E0();   // 0x00000001405452E0
 struct MetaAny_140548580;
-struct MetaHandle_1408A9E70;
-bool sub_00000001408A9E70(MetaHandle_1408A9E70 tInstance, MetaAny_140548580 tValue);   // 0x00000001408A9E70
-void sub_00000001408A9FB0();   // 0x00000001408A9FB0
+struct MetaHandle_1408AA460;
+bool sub_00000001408AA460(MetaHandle_1408AA460 tInstance, MetaAny_140548580 tValue);   // 0x00000001408AA460
+struct MetaHandle_1408AA5A0;
+MetaAny_140548580 sub_00000001408AA5A0(MetaHandle_1408AA5A0 tInstance);   // 0x00000001408AA5A0
 
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 
-struct DataNode_14086E730
+struct DataNode_14086E910
 {
     unsigned int nId;                       // 0x00
     Object_1408890D0* pParent;                          // 0x08
-    DataNode_14086E730* pNext;                   // 0x10
+    DataNode_14086E910* pNext;                   // 0x10
     void* pProp;                            // 0x18
     bool bStatic;                           // 0x20
     void* pfnType;                          // 0x28
     void* pfnSet;                           // 0x30
     void* pfnGet;                           // 0x38
 
-    DataNode_14086E730(Object_1408890D0* pParentIn, void* pfnTypeIn, void* pfnSetIn, void* pfnGetIn)
+    DataNode_14086E910(Object_1408890D0* pParentIn, void* pfnTypeIn, void* pfnSetIn, void* pfnGetIn)
     {
         _ReadWriteBarrier();
         nId = 0;
@@ -36,7 +37,7 @@ struct DataNode_14086E730
     }
 };
 
-struct Factory_14086E730
+struct Factory_14086E910
 {
     void** ppProp;                          // 0x00
 };
@@ -44,14 +45,14 @@ struct Factory_14086E730
 // EnTT meta_factory::data: the member's static data node, built once (id 0, parent type, the type/set/get
 // functions), then on every call given the id and pushed onto the parent type's data list; returns a factory on
 // the node's property list.
-// 0x000000014086E730
-Factory_14086E730* sub_000000014086E730(void* pThis, Factory_14086E730* pResult, unsigned int nId)
+// 0x000000014086E910
+Factory_14086E910* sub_000000014086E910(void* pThis, Factory_14086E910* pResult, unsigned int nId)
 {
     Object_1408890D0* pType = sub_00000001408890D0();
-    static DataNode_14086E730 s_tNode(pType, (void*)&sub_00000001405452E0, (void*)&sub_00000001408A9E70, (void*)&sub_00000001408A9FB0);
+    static DataNode_14086E910 s_tNode(pType, (void*)&sub_00000001405452E0, (void*)&sub_00000001408AA460, (void*)&sub_00000001408AA5A0);
     s_tNode.nId = nId;
-    s_tNode.pNext = *(DataNode_14086E730**)((char*)pType + 0x80);
-    *(DataNode_14086E730**)((char*)pType + 0x80) = &s_tNode;
+    s_tNode.pNext = *(DataNode_14086E910**)((char*)pType + 0x80);
+    *(DataNode_14086E910**)((char*)pType + 0x80) = &s_tNode;
     pResult->ppProp = &s_tNode.pProp;
     return pResult;
 }
