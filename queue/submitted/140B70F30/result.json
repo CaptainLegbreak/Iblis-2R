@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B70F30",
+ "target": "sub_0000000140B70F30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Compare_140B70F30"
+ ],
+ "functions_verified": [
+  "0x0000000140B70F30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e7d885d8294d5ce92a63a8343db0afe2ad65719b7517ad9df3c9754eda9d961f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 16:50:25",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fc55",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "",
+   "released": "2026-12-19 14:22:00",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\fb2r-cloud\\2r-fc12\\work\\_verify\\140B70F30\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'string.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
