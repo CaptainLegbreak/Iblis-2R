@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413B9990",
+ "target": "Message_1413B9990::SerializeWithCachedSizes",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001413B9990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a7850ae81e70e4d512821c47a43702e8c15b27539c1574f54584086280961c4e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:32:43",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": []
+}
