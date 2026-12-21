@@ -18723,7 +18723,7 @@
 "0x0000000141998658": {
 "name": "g_0000000141998658",
 "proto": "Holder_0000000140D5E9C0*",
-"source": "declarations in 29 unit(s)",
+"source": "declarations in 32 unit(s)",
 "text": "extern Holder_0000000140D5E9C0* g_0000000141998658;"
 },
 "0x0000000141999868": {
@@ -178184,6 +178184,12 @@
 "source": "declarations in 4 unit(s)",
 "text": "int sub_0000000140D7F250(void* pScene, void* pUnused, Vec3_0000000140D5E3A0* pPosition, int nFlags, void* pOut1, void* pOut2);"
 },
+"0x0000000140D7F5E0": {
+"name": "sub_0000000140D7F5E0",
+"proto": "int(unsigned long long,bool)",
+"source": "definition in 0x0000000140D7F5E0",
+"text": "int sub_0000000140D7F5E0(unsigned long long nHandle, bool bEnabled);"
+},
 "0x0000000140D7F6D0": {
 "name": "sub_0000000140D7F6D0",
 "proto": "int(void*,void*)",
@@ -178208,6 +178214,12 @@
 "source": "definition in 0x0000000140D7FC20",
 "text": "int sub_0000000140D7FC20(unsigned long long nHandle, float fSpeed);"
 },
+"0x0000000140D80140": {
+"name": "sub_0000000140D80140",
+"proto": "int(unsigned long long,unsigned int)",
+"source": "definition in 0x0000000140D80140",
+"text": "int sub_0000000140D80140(unsigned long long nHandle, unsigned int nValue);"
+},
 "0x0000000140D80250": {
 "name": "sub_0000000140D80250",
 "proto": "int(unsigned long long,unsigned int,unsigned int)",
@@ -178225,6 +178237,12 @@
 "proto": "int(unsigned long long,Vector_140D99F20 const*,Vector_140D99F20 const*)",
 "source": "definition in 0x0000000140D80680",
 "text": "int sub_0000000140D80680(unsigned long long nHandle, const Vector_140D99F20* pPosition, const Vector_140D99F20* pVelocity);"
+},
+"0x0000000140D81310": {
+"name": "sub_0000000140D81310",
+"proto": "int(unsigned long long,bool*)",
+"source": "definition in 0x0000000140D81310",
+"text": "int sub_0000000140D81310(unsigned long long nHandle, bool* pResult);"
 },
 "0x0000000140D81400": {
 "name": "sub_0000000140D81400",
@@ -178400,6 +178418,12 @@
 "source": "definition in 0x0000000140D95FF0",
 "text": "int sub_0000000140D95FF0(Object_140D95FF0* pObject, Counter_140D95FF0* pCounter);"
 },
+"0x0000000140D96390": {
+"name": "sub_0000000140D96390",
+"proto": "int(Entry_140D80140*)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_0000000140D96390(Entry_140D80140* pEntry);"
+},
 "0x0000000140D98230": {
 "name": "sub_0000000140D98230",
 "proto": "int(Owner_140D98230*)",
@@ -178411,6 +178435,12 @@
 "proto": "int(bool)",
 "source": "definition in 0x0000000140D982C0",
 "text": "int Playback_140D982C0::UpdateSyncPoints(bool bSeek);"
+},
+"0x0000000140D99270": {
+"name": "sub_0000000140D99270",
+"proto": "int(Entry_140D7F5E0*,bool)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_0000000140D99270(Entry_140D7F5E0* pEntry, bool bEnabled);"
 },
 "0x0000000140D99380": {
 "name": "sub_0000000140D99380",
@@ -178447,6 +178477,12 @@
 "proto": "int(Entry_140D80490*,void*,bool,bool)",
 "source": "declarations in 1 unit(s)",
 "text": "int sub_0000000140D9A170(Entry_140D80490* pEntry, void* pData, bool bFirst, bool bSecond);"
+},
+"0x0000000140D9A490": {
+"name": "sub_0000000140D9A490",
+"proto": "int(Entry_140D81310*,bool*)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_0000000140D9A490(Entry_140D81310* pEntry, bool* pResult);"
 },
 "0x0000000140D9A810": {
 "name": "sub_0000000140D9A810",
