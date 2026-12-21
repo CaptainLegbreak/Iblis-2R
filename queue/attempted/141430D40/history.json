@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:18:24Z",
+  "released": "2026-12-21 04:24:49Z",
+  "reason": "push-style prologue family (see 1413E8800); body matches",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "Message_141430D40::SerializeWithCachedSizes: ours is 200 bytes, the original is 192",
+  "best": true
+ }
+]
