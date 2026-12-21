@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-21 07:23:39Z",
+  "released": "2026-12-21 12:28:36Z",
+  "reason": "Path-table rehash (engine hash map, globals 0x141D0B610..628). Logic and calls match; 78 diff lines left, all from the original homing rcx at entry ('this' folded to the global by LTCG), which shifts home-slot use and register choice. Note: the inline 0x9A-char string buffer must not be a char array or /GS adds a cookie the original lacks.",
+  "compiles": 7,
+  "distance": 1006,
+  "last_problem": "sub_00000001408523E0: ours is 892 bytes, the original is 885",
+  "best": true
+ }
+]
