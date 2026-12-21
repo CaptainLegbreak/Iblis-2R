@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401DADB0",
+ "target": "Owner_1401DADB0::GetLastGroup",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindLink_14021BED0, Max_1401DADB0, Owner_1401DADB0::GetGroups"
+ ],
+ "functions_verified": [
+  "0x00000001401DADB0",
+  "0x000000014021BED0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a093b9da35c9e2434efcd8f53eb8e7268ba70a9c298f321e3b1268c7b3d0fa97",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:13:06",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 7,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:01:16",
+   "released": "2026-12-13 00:05:57",
+   "reason": "LTCG register allocation: the original keeps nCount in r8d across the call to 14021BED0 (the link-time compiler knew that callee leaves r8 alone) and reuses it for (nCount+3)/4, so it needs no saved register. Per-unit compiles must keep it in rbx/rdi (101 vs 77 bytes). Logic: active && nCount > 4 && !sub_14021BED0(unit, ctx, nCount) ? max((nCount+3)/4, 1) - 1 : 0",
+   "compiles": 3,
+   "distance": 1024,
+   "last_problem": "sub_00000001401DADB0: ours is 101 bytes, the original is 77",
+   "best": true
+  }
+ ]
+}
