@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414E9570",
+ "target": "Tree_1414E96D0::Tree_1414E96D0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001414E9570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "633801ff24b80fae247ec69d48b2626c2f3717b903ce9685b85a33c59395efb8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 00:05:48",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": []
+}
