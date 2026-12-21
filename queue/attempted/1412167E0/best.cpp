@@ -5,20 +5,16 @@
 #include "google/protobuf/unknown_field_set.h"
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
+#include "google/protobuf/repeated_field.h"
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 
 class Message_14118E940;
 bool sub_000000014118E940(::google::protobuf::io::CodedInputStream* input, Message_14118E940* value);   // 0x000000014118E940
-// protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
-{
-    void** ppElements;   // 0x00
-    int nSize;           // 0x08
-    int nAllocated;      // 0x0C
-    int nCapacity;       // 0x10
-};
-::google::protobuf::string* sub_0000000140690780(RepeatedPtrField_14015C740* pField);   // 0x0000000140690780
+struct RepeatedPtrField_14015C740;
+class ProtoString_1413B9650;
+ProtoString_1413B9650* sub_0000000140690780(RepeatedPtrField_14015C740* pField);   // 0x0000000140690780
+// iblis: differs ProtoString_1413B9650 is protobuf's string (Blizzard's String_140035890)
 
 // the message whose vtable at slot 0 has 0x00000001412165E0 (its deleting destructor)
 class Object_1412165E0 : public ::google::protobuf::Message
@@ -26,11 +22,9 @@ class Object_1412165E0 : public ::google::protobuf::Message
 public:
     inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
     Message_14118E940* mutable_field1();   // 0x00000001410E8580
-    inline ::google::protobuf::string* add_field2() { return sub_0000000140690780(&field2_); }
-    inline int field2_size() const { return field2_.nSize; }
-    inline const ::google::protobuf::string& field2(int index) const {
-      return *static_cast<const ::google::protobuf::string*>(field2_.ppElements[index]);
-    }
+    inline ::google::protobuf::string* add_field2() { return reinterpret_cast< ::google::protobuf::string*>(sub_0000000140690780(reinterpret_cast<RepeatedPtrField_14015C740*>(&field2_))); }
+    inline int field2_size() const { return field2_.size(); }
+    inline const ::google::protobuf::string& field2(int index) const { return field2_.Get(index); }
 
     Object_1412165E0();
 
@@ -43,7 +37,7 @@ private:
     ::google::protobuf::uint32 _has_bits_[1];
     mutable int _cached_size_;
     Message_14118E940* field1_;
-    RepeatedPtrField_14015C740 field2_;
+    ::google::protobuf::RepeatedPtrField< ::google::protobuf::string> field2_;
     bool field3_;
 };
 
