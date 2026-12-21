@@ -1,5 +1,5 @@
-extern "C" long _InterlockedDecrement(long volatile* pAddend);
-#pragma intrinsic(_InterlockedDecrement)
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+#pragma intrinsic(_InterlockedExchangeAdd)
 
 struct RefCount_00000001415B6050
 {
@@ -8,7 +8,7 @@ struct RefCount_00000001415B6050
     virtual void Destroy();
     virtual void DeleteThis();
     long volatile nUses;               // 0x08
-    unsigned long volatile nWeaks;              // 0x0C
+    long volatile nWeaks;              // 0x0C
 };
 
 extern RefCount_00000001415B6050* g_0000000141E28F08;   // 0x0000000141E28F08
@@ -18,10 +18,11 @@ extern RefCount_00000001415B6050* g_0000000141E28F08;   // 0x0000000141E28F08
 void sub_00000001415B6050()
 {
     RefCount_00000001415B6050* pRep = g_0000000141E28F08;
-    if (pRep && _InterlockedDecrement(&pRep->nUses) == 0)
+    if (pRep && _InterlockedExchangeAdd(&pRep->nUses, -1) == 1)
     {
         pRep->Destroy();
-        if (_InterlockedDecrement((long volatile*)&pRep->nWeaks) == 0)
+        long nWeaks = _InterlockedExchangeAdd(&pRep->nWeaks, -1);
+        if (nWeaks - 1 == 0)
             pRep->DeleteThis();
     }
 }
