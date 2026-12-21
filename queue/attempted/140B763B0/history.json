@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:04:07Z",
+  "released": "2026-12-21 04:07:11Z",
+  "reason": "time stamp (QPC or GetTickCount) into seconds/usec; looked at only",
+  "compiles": 1,
+  "distance": 1232,
+  "last_problem": "sub_0000000140B763B0: ours is 3 bytes, the original is 235",
+  "best": true
+ }
+]
