@@ -39,5 +39,15 @@
   "compiles": 136,
   "distance": 4,
   "last_problem": "sub_0000000140180650+0x26: g_0000000141EDADDD is marked 0x141edaddd but the original uses 0x10ce4c97b"
+ },
+ {
+  "chat": "2r-cm01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 12:51:24Z",
+  "released": "2026-12-21 13:10:05Z",
+  "reason": "close-miss sweep: tried 14 forms; same 4-byte eax/edx cmove swap. See work/scan/close_miss_forms.md",
+  "compiles": 38,
+  "distance": 4,
+  "last_problem": "sub_0000000140180650: 4 byte(s) differ, first at +0x10: ours 15 00 00 00 00 b8 01 00 / original 05 78 a7 d5 01 ba 01 00"
  }
 ]

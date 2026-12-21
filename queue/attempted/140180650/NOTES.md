@@ -34,3 +34,9 @@ Further tries: direct ternary on the volatile global (branch instead of cmove), 
 with bool cast (adds test/setne), unsigned-char locals, bitwise-or forms. Every cmove shape still puts the loaded
 flag in edx and 1 in eax; the original uses eax for the flag and edx for 1. Branch-free shapes other than the
 Pick helper add bytes or tests.
+
+## 2r-cm01 (claude), 2026-12-21 13:10:05Z
+
+## 2r-cm01 (claude), 2026-12-21
+
+Close-miss sweep (see work/scan/close_miss_forms.md). Tried 14 forms (local bool/bool ternary/uchar/int, direct ternary, reversed condition, helper OR/ternary/arg swap, old/new bools, volatile char/int globals, nested if, bool-or). Same 4-byte eax/edx swap; several shapes shorter or relocation-mismatched.
