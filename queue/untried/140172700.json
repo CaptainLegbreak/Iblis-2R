@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-21 04:42:05Z",
+  "reason": "random pick with 10 retries from a 16-byte-entry list using the player unit's seed (low*0x6AC690C5+high), with quest-bit and table checks and three asserts; several unknown inline accessors"
+ }
+]
