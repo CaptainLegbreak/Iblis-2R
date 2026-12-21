@@ -9,5 +9,15 @@
   "distance": 6,
   "last_problem": "Array_140A692E0::Reserve: 6 byte(s) differ, first at +0x53: ours 89 43 10 48 8b c8 b8 08 / original 48 8b c8 89 43 10 b8 08",
   "best": true
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:14:55Z",
+  "released": "2026-12-21 03:16:47Z",
+  "reason": "Tried int/long long/reference temporaries for the new capacity, assignment inside new[], separate pNew: the capacity store always lands before mov rcx,rax.",
+  "compiles": 8,
+  "distance": 6,
+  "last_problem": "Array_140A692E0::Reserve: ours is 227 bytes, the original is 253"
  }
 ]
