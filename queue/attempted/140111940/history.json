@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "sub_0000000140111940: ours is 243 bytes, the original is 252",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:07:38Z",
+  "released": "2026-12-21 05:09:45Z",
+  "reason": "the strlen intrinsic (#pragma intrinsic(strlen)) gives the original's mov rax,-1/inc/cmp loop (243 vs 252 B now). Left is LTCG mod-ref, not register knowledge: the original keeps the object's count and member pointer in rbp/rsi across the StringEqual call (0x14006BE20) without reloading *this, yet still re-tests the found pointer against the recomputed end after the loop. A per-unit compile reloads *this each iteration; the callee in the unit (IPRA) or copying the fields to locals lets MSVC fold the post-loop test away (201-202 B); __declspec(noalias) on the declaration changes nothing.",
+  "compiles": 4,
+  "distance": 1009,
+  "last_problem": "sub_0000000140111940: ours is 243 bytes, the original is 252"
  }
 ]
