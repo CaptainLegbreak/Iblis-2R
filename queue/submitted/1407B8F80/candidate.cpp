@@ -1,5 +1,11 @@
-#include <new>
-#include <utility>
+typedef unsigned long long size_t;
+[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
+
+template <class T>
+inline T&& Move_1407B8F80(T& tOther)
+{
+    return static_cast<T&&>(tOther);
+}
 
 struct String_140237810
 {
@@ -60,7 +66,7 @@ struct Optional_140C520F0
         : bEngaged(other.bEngaged)
     {
         if (bEngaged)
-            new (aStorage) T(std::move(*reinterpret_cast<T*>(other.aStorage)));
+            new (aStorage) T(Move_1407B8F80(*reinterpret_cast<T*>(other.aStorage)));
     }
     Optional_140C520F0(const Optional_140C520F0& other)
         : bEngaged(other.bEngaged)
@@ -107,6 +113,6 @@ struct Record_1407B8F80 : Base_1407B8F80
 // Move constructor; the base has only a copy constructor.
 // 0x00000001407B8F80
 Record_1407B8F80::Record_1407B8F80(Record_1407B8F80&& tOther)
-    : Base_1407B8F80(tOther), t190(std::move(tOther.t190)), t1E8(std::move(tOther.t1E8)), n240(tOther.n240), t248(std::move(tOther.t248))
+    : Base_1407B8F80(tOther), t190(Move_1407B8F80(tOther.t190)), t1E8(Move_1407B8F80(tOther.t1E8)), n240(tOther.n240), t248(Move_1407B8F80(tOther.t248))
 {
 }

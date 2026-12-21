@@ -1,5 +1,7 @@
-#include <intrin.h>
-#include <new>
+typedef unsigned long long size_t;
+[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+#pragma intrinsic(_InterlockedExchangeAdd)
 
 struct String_140237810
 {
