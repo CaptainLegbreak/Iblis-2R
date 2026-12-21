@@ -9,5 +9,15 @@
   "distance": 4,
   "last_problem": "sub_00000001400A3C50: 4 byte(s) differ, first at +0x18: ours fa 48 8d 74 24 60 48 8b / original da 48 8d 74 24 60 48 8b",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:42:50Z",
+  "released": "2026-12-21 03:49:25Z",
+  "reason": "agree: rbx/rdi swap only. Also tried the exact two-level UCRT inline chain (sscanf -> vsscanf -> _vsscanf_l) and the options getter's body in the unit (IPRA then drops the nonvolatile saves: 69 B, so the original did not see that callee)",
+  "compiles": 4,
+  "distance": 4,
+  "last_problem": "sub_00000001400A3C50: 4 byte(s) differ, first at +0x18: ours fa 48 8d 74 24 60 48 8b / original da 48 8d 74 24 60 48 8b"
  }
 ]
