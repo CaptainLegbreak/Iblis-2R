@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 05:33:22Z",
+  "reason": "SSE box/vector shuffle math with a GS cookie (per-lane insert/extract into stack vectors); needs an intrinsics rewrite"
+ }
+]
