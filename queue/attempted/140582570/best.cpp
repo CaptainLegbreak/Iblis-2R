@@ -1,5 +1,7 @@
 // iblis: std:c++17
 #include <new>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 // EnTT meta: meta_getter<Type, &Type::member> for one data member: a meta_any holding a copy of the member, or an
 // empty one when the instance is not a Type. The handle is taken by value and destroyed here.
 struct StringView_140548580
@@ -56,14 +58,16 @@ struct BasicAny_140582570
     void* pStorage10;               // 0x10
 
     __forceinline BasicAny_140582570()
-        : pStorage08(nullptr)
     {
         pfnVtable = (AnyVtable_140548580)&sub_0000000140087430;
+        pStorage08 = nullptr;
     }
     __forceinline explicit BasicAny_140582570(const float& tValue)
         : pStorage08(nullptr)
     {
+        _ReadWriteBarrier();
         pfnVtable = &sub_0000000140549040;
+        _ReadWriteBarrier();
         new (&pStorage08) float(tValue);
     }
 };
@@ -71,7 +75,7 @@ struct BasicAny_140582570
 // meta_any: a basic_any, its own vtable and the meta type node.
 struct MetaAny_140548580 : BasicAny_140582570
 {
-    void* pVtable;                  // 0x18
+    void (*pVtable)();              // 0x18
     TypeNode_140548580* pNode;      // 0x20
 
     __forceinline MetaAny_140548580()
@@ -79,14 +83,15 @@ struct MetaAny_140548580 : BasicAny_140582570
     {
     }
     __forceinline explicit MetaAny_140548580(const float& tValue)
-        : BasicAny_140582570(tValue), pVtable((void*)&sub_000000014005F410),
+        : BasicAny_140582570(tValue), pVtable(&sub_000000014005F410),
           pNode((TypeNode_140548580*)sub_00000001405452E0())
     {
     }
     __forceinline MetaAny_140548580(MetaAny_140548580&& other)
         : MetaAny_140548580()
     {
-        sub_00000001401AE050((Callable_1401AE050*)this, (Callable_1401AE050*)&other);
+        Callable_1401AE050* pOther = (Callable_1401AE050*)&other;
+        sub_00000001401AE050((Callable_1401AE050*)this, pOther);
         Swap_140548580(pVtable, other.pVtable);
         Swap_140548580(pNode, other.pNode);
     }
