@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-21 05:38:33Z",
+  "reason": "handed back unworked by 2r-cl08 at the end of a batch: a mapping copy (per output element, look up a clamped index in a {start,count} table, pick a byte from a buffer or a default, sign-extend it into a strided int output; returns true when the inputs are present)"
+ }
+]
