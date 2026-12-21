@@ -1471,3 +1471,27 @@ compiler also emits that operator out of line and the judge may compare the wron
 - **An allocator call with `mov rcx, rax` before the vtable load** (`mov rcx, rax; ...; mov rax, [rax]; call [rax+8]`)
   is C++17's receiver-before-arguments order: `// iblis: std:c++17` turned 0x140CC23A0 (int vector push_back) from
   45 bytes off to equal.
+
+## Vectors of protobuf messages: Resize (0x1400A3710 and 13 more, chat 2r-8osc)
+
+`{generated message, int status}` elements in the engine's vector. Port a verified one: 0x14006ABD0 (range destroy
+callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015C260 (a RepeatedPtrField). What decided it:
+
+- **A copy loop biased to the middle of the element** (`lea rbx, [rax + 0x14]`, stores at -0x14, -0xc, -4...): the
+  compiler picks its base from how the members are grouped into sub-objects, not from store order. Declare the real
+  nesting. +0x14 is a protobuf 2.6 message's `_cached_size_`, the first thing SharedCtor() sets. Plain structs too:
+  0x1408B7E80 matched when its last three members became one sub-struct.
+- Write the message as protoc does: vptr, `_unknown_fields_`, `_has_bits_[1]`, `_cached_size_`, fields; both
+  constructors call SharedCtor(): `_cached_size_ = 0`, the fields, then `::memset(_has_bits_, 0, sizeof(_has_bits_))`;
+  the copy constructor then calls MergeFrom(from).
+- With string fields SharedCtor() starts with GetEmptyString(): an inline that calls 0x140713320 and returns the global
+  (the load comes before the zero stores). There the memset goes right after `_cached_size_`.
+- `int nStatus = 0;` as a default member initialiser, and `new (p) Element()`: the whole element is zeroed first and the
+  dead zeros are cut around the constructor's stores (odd dword/word/byte leftovers in padding are this).
+- **erase(first, last)** as the shrink path is the library's: if (first != last) move [last, end()) down to first,
+  destroy [new end, end()), set the size. With last == end() the move loop vanishes, but it decides the registers
+  at the very start of the function (nSize in rax). A direct Destroy(first, last) leaves about 50 bytes of register
+  differences that nothing else moves.
+
+- When a copy loop over [first, last) differs only in addressing or registers, put it in an inline template
+  `T* CopyRange(const T* first, const T* last, T* dest)` before trying anything else (0x1408B7E80).
