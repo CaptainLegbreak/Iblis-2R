@@ -1,6 +1,3 @@
-
-## 2r-7iaq (claude), 2026-12-16 21:46:13
-
 # 0x1407408A0 Message ByteSize (protobuf 2.x lite)
 
 candidate.cpp makes the target instruction-for-instruction identical to the image (326 of 326; diff it yourself):
