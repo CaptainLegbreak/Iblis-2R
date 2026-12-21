@@ -60,6 +60,9 @@ class Comparer:
         if '@@' in raw and len(raw.split('@@', 1)[1]) >= 2 and raw.split('@@', 1)[1][0] in 'WOG':
             return self.known.get(raw)
         base = undecorate_base(raw)
+        spec = re.match(r'\?\?\$(\w+)@[VU](\w+)@@@', raw)
+        if spec and 'QUAL:spec:%s<%s>' % spec.groups() in self.refs:
+            return self.refs['QUAL:spec:%s<%s>' % spec.groups()]   # an explicit specialization: exactly this one
         if 'QUAL:' + base in self.refs:
             return self.refs['QUAL:' + base]     # a member marked inside its class: exactly this one
         for table in (self.defs, self.refs):

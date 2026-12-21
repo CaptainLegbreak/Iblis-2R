@@ -103,9 +103,12 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   which our compiler knows only of a function with internal linkage defined in the unit; the header defines them so,
   with their addresses, and each compares equal. A message field is sized by its type's ByteSize, called directly
   (or by an out-of-line `MessageSizeNoVirtual<T>`, declared as an explicit specialization with its address), and
-  read through `default_instance_`. Not reproducible on its own: two or more singular message fields (the image
-  loads `default_instance_` once, as LTCG knew no ByteSize writes it), a value kept in r9-r11 across an out-of-line
-  MessageSizeNoVirtual, and a sub-message ByteSize LTCG inlined whole.
+  read through `default_instance_`. With two
+  or more message fields the image reads `default_instance_` once ahead of the has-bit tests (LTCG knew no ByteSize
+  writes it): read it into a local there and pass it to the accessors (0x1407372F0; pbsize does it). A type sized
+  inline at two sites needs a `__forceinline` specialization of MessageSizeNoVirtual, or our inliner keeps one site
+  a call. Still open: a value kept in r9-r11 across an out-of-line MessageSizeNoVirtual, and a sub-message ByteSize
+  LTCG inlined whole.
 - **A 4x4 float loop that keeps the outer loop** (0x14100CFD0, matrix subtract): nested `for` loops with `unsigned
   int` counters unroll only the inner one, with the original's base/index order; `int` counters swap the SIB
   operands, and a flat 16-float loop is vectorised with an alias check.

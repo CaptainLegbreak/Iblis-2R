@@ -417,6 +417,10 @@ def _ident(decl):
 INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"')
 
 
+# 'MessageSizeNoVirtual<Foo>(': an explicit specialization on one class
+SPECIALIZATION = re.compile(r'(\w+)<(\w+)>\s*\(')
+
+
 def markers(src_path, _seen=None):
     """(definitions, references): name -> address, following #include "..." into Source/Include and the file's folder.
     A '// 0xVA' line alone marks the next definition; a trailing '// 0xVA' marks a declaration of a callee/global.
@@ -456,6 +460,10 @@ def markers(src_path, _seen=None):
             name = _ident(line)
             if name:
                 refs[name] = int(m.group(1), 16)
+                spec = SPECIALIZATION.search(line.split('//')[0])
+                if spec:
+                    # also under its argument, so two explicit specializations of one template keep their own markers
+                    refs['QUAL:spec:%s<%s>' % (spec.group(1), spec.group(2))] = int(m.group(1), 16)
                 scope = _scope_at(lines, i)
                 if scope and '::' not in name:
                     # also under its full name, so two classes' members of one name keep their own markers

@@ -2,8 +2,8 @@
 
     python tools/pbsize.py <VA> [--try]
 
-<VA> is a ByteSize: slot 8 of a generated message's vtable. Its parser (slot 7) must be verified; its unit gives the
-class (fields, members, has-bits) and the field comments pbgen.py wrote (label, type, name, number). The draft goes
+<VA> is a ByteSize: slot 8 of a generated message's vtable. Its parser (slot 7) gives the class: the verified unit, or pbgen.py's draft of
+the parser when that unit has none (fields, members, has-bits) and the field comments pbgen.py wrote (label, type, name, number). The draft goes
 to work/<VA>/pbsize_draft.cpp; --try also copies it to candidate.cpp and compares it in scratch.
 
 ByteSize visits the singular fields in has-bit order, in groups of eight (one test of the has-bit word per group),
@@ -15,7 +15,7 @@ the field's accessor when the field is null) are taken from the image's ByteSize
 parser's unit does not show (a message field's, set inside an out-of-line mutable accessor) is taken from
 field-number order, which must agree with every bit the unit does show.
 """
-import os, re, struct, subprocess, sys
+import contextlib, io, os, re, struct, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
@@ -91,16 +91,24 @@ def verified_unit(va):
     return None
 
 
-def draft(va):
+def draft(va, hoist=None):
     slots = vtable(va)
     parser = slots[7]
     path = verified_unit(parser)
-    if not path:
-        raise ValueError('the parser 0x%X is not verified' % parser)
-    src = open(path).read()
+    src = open(path).read() if path else ''
     m = CLASS.search(src)
-    if not m:
-        raise ValueError('no generated message class in %s' % path)
+    if not m or not FIELD.search(src[m.end():]):
+        # not verified yet, or a unit without the generated class (an older C-style port): pbgen.py's draft of the
+        # parser has the class and the fields; the compare of this ByteSize is what proves them
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                pbgen.generate(parser)
+        except ValueError as e:
+            raise ValueError('no class for the parser 0x%X: %s' % (parser, e))
+        src = open(os.path.join(ROOT, 'work', '%X' % parser, 'pbgen_draft.cpp')).read()
+        m = CLASS.search(src)
+        if not m:
+            raise ValueError('no generated message class in the draft of 0x%X' % parser)
     cls, block = m.group(1), m.group(0)
     head = src[:m.start()]
 
@@ -158,15 +166,17 @@ def draft(va):
     if messages:
         if len(calls) != len(messages):
             raise ValueError('%d message fields but %d calls in the image' % (len(messages), len(calls)))
-        if sum(f['label'] != 'repeated' for f in messages) > 1:
-            # the image reads default_instance_ once, before the first field: LTCG knew no ByteSize writes it,
-            # which a unit compiled on its own cannot know (0x1407372F0)
-            raise ValueError('%d singular message fields: the image loads default_instance_ once (LTCG)'
-                             % sum(f['label'] != 'repeated' for f in messages))
         if any(f['label'] != 'repeated' for f in messages):
             if len(set(loads)) != 1:
                 raise ValueError('message fields, but the image loads %d globals' % len(set(loads)))
             default = loads[0]
+            nsing = sum(f['label'] != 'repeated' for f in messages)
+            ngroups = len(set(f['index'] // 8 for f in messages if f['label'] != 'repeated'))
+            # Two or more message fields: LTCG knew no ByteSize writes default_instance_, so the image reads it once
+            # ahead of the has-bit tests (per group of eight, or once for the function) where protoc's accessors
+            # would read it at each field. A local read at that place says the same thing.
+            if hoist is None:
+                hoist = 'none' if len(loads) >= nsing else 'group' if len(loads) >= ngroups else 'top'
         subs = {}
         for f, c in zip(messages, calls):
             if subs.setdefault(f['type'], c) != c:
@@ -175,9 +185,6 @@ def draft(va):
             # the image keeps a value in r9-r11 across the out-of-line MessageSizeNoVirtual: LTCG knew its
             # registers, which a declaration does not give (0x141217770)
             raise ValueError('an out-of-line MessageSizeNoVirtual, and the image keeps values in r9-r11 (LTCG)')
-        if sum(c < 0 for c in subs.values()) > 1:
-            # two specializations share one name in the marker table (0x1411A4330)
-            raise ValueError('two out-of-line MessageSizeNoVirtual specializations')
         for t, c in subs.items():
             if c < 0:
                 # an out-of-line MessageSizeNoVirtual<t> (its ByteSize inlined into it, 0x14075AC60): declare
@@ -201,6 +208,19 @@ def draft(va):
             head = head[:fwd.start()] + ('class %s : public ::google::protobuf::Message\n{\npublic:\n'
                                          '    int ByteSize() const;   // 0x%016X\n};\n' % (t, c)) + head[fwd.end():]
 
+    # a type sized inline at more than one place: our inliner keeps one of the sites a call to the shared
+    # instantiation, where the image has every site inlined
+    if messages:
+        spec = ''
+        for t, c in subs.items():
+            if c > 0 and sum(f['type'] == t for f in messages) > 1:
+                spec += ('template <>\n__forceinline int WireFormatLite::MessageSizeNoVirtual<%s>(const %s& value) {\n'
+                         '  return LengthDelimitedSize(value.%s::ByteSize());\n}\n' % (t, t, t))
+        if spec:
+            at = re.search(r'\n(?=// the message whose vtable)', head) or re.search(r'\Z', head)
+            head = (head[:at.start()] + '\n\nnamespace google {\nnamespace protobuf {\nnamespace internal {\n' + spec
+                    + '}  // namespace internal\n}  // namespace protobuf\n}  // namespace google\n' + head[at.start():])
+
     # what only the parser uses (its readers, the repeated fields' Add, add_x()) stays in its unit: ByteSize needs
     # none of it, and a declaration that has drifted from its callee's verified one would fail the consistency check
     head = re.sub(r'^[^\n]*\((?:::google::protobuf::io::CodedInputStream\* input|RepeatedPtrField_14015C740\* pField)'
@@ -217,13 +237,15 @@ def draft(va):
             if not re.search(r'const ::google::protobuf::string& %s\(\) const' % nm, block):
                 getters.append('    inline const ::google::protobuf::string& %s() const { return *%s_; }' % (nm, nm))
         elif f['kind'] == 'message':
-            getters.append('    inline const %s& %s() const {' % (f['type'], nm))
+            hoisted = hoist in ('group', 'top')
+            inst = 'default_instance' if hoisted else 'default_instance_'
+            getters.append('    inline const %s& %s(%s) const {' % (f['type'], nm, 'const %s* default_instance' % cls if hoisted else ''))
             if f.get('void'):
                 # the parser's unit declares the member void*
                 getters.append('      return %s_ != NULL ? *static_cast<const %s*>(%s_) : *static_cast<const %s*>('
-                               'default_instance_->%s_);' % (nm, f['type'], nm, f['type'], nm))
+                               '%s->%s_);' % (nm, f['type'], nm, f['type'], inst, nm))
             else:
-                getters.append('      return %s_ != NULL ? *%s_ : *default_instance_->%s_;' % (nm, nm, nm))
+                getters.append('      return %s_ != NULL ? *%s_ : *%s->%s_;' % (nm, nm, inst, nm))
             getters.append('    }')
         elif f['kind'] == 'enum':
             et = f['type'].split()[1]
@@ -259,6 +281,10 @@ def draft(va):
             head = head[:last.end()] + '#include "%s"\n' % inc + head[last.end():]
 
     out = ['', '// 0x%016X' % va, 'int %s::ByteSize() const {' % cls, '  int total_size = 0;', '']
+    msggroups = set(f['index'] // 8 for f in singular if f['kind'] == 'message')
+    local = 'const %s* default_instance = default_instance_;' % cls
+    if msggroups and hoist == 'top':
+        out[-1:] = ['  // read once for the function, as the image does (LTCG)', '  ' + local, '']
     last = -1
     for f in singular:
         i = f['index']
@@ -266,6 +292,8 @@ def draft(va):
             if last >= 0:
                 out.append('  }')
             out.append('  if (_has_bits_[%d / 32] & (0xffu << (%d %% 32))) {' % (i, i))
+            if hoist == 'group' and i // 8 in msggroups:
+                out += ['    // read once for the group, as the image does (LTCG)', '    ' + local]
         last = i
         nm, tag = f['name'], 1 if f['number'] < 16 else 2
         out.append('    // %s %s%s %s = %d;' % (f['label'], '.' if f['kind'] == 'message' else '', f['type'], nm, f['number']))
@@ -275,7 +303,7 @@ def draft(va):
         elif f['kind'] == 'message':
             out += ['      total_size += %d +' % tag,
                     '        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(',
-                    '          this->%s());' % nm]
+                    '          this->%s(%s));' % (nm, 'default_instance' if hoist in ('group', 'top') else '')]
         else:
             out += ['      total_size += %d +' % tag,
                     '        ::google::protobuf::internal::WireFormatLite::%s(' % SIZEFN[f['kind']],
