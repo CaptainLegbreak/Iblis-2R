@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF5390",
+ "target": "stbi__parse_huffman_block",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): stbi__zget8, stbi__fill_bits, stbi__zreceive, stbi__zhuffman_decode"
+ ],
+ "functions_verified": [
+  "0x0000000140BF5390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "15df4ed65c2762d1f1430039e631cc73f7659f634469be4c5949a779b5b10bf6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:29:57",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": []
+}
