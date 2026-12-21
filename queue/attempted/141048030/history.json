@@ -9,5 +9,15 @@
   "distance": 1024,
   "last_problem": "sub_0000000141048030_Curve::GetRange: ours is 47 bytes, the original is 98",
   "best": true
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:50:47Z",
+  "released": "2026-12-21 03:53:44Z",
+  "reason": "re-checked; /GS stack result local (earlier NOTES)",
+  "compiles": 1,
+  "distance": 1024,
+  "last_problem": "sub_0000000141048030_Curve::GetRange: ours is 74 bytes, the original is 98"
  }
 ]
