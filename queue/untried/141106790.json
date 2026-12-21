@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-21 04:16:28Z",
+  "reason": "queues a type-erased task object (inline small-buffer callable, two helper copies, SRW lock + condition wake, cookie); no verified twin for the callable layout"
+ }
+]
