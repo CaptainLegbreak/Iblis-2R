@@ -33435,7 +33435,7 @@
 "0x0000000141E0FCF8": {
 "name": "g_0000000141E0FCF8",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E0FCF8;"
 },
 "0x0000000141E0FD00": {
@@ -33483,7 +33483,7 @@
 "0x0000000141E0FD40": {
 "name": "g_0000000141E0FD40",
 "proto": "Message_1411EA460*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern Message_1411EA460* g_0000000141E0FD40;"
 },
 "0x0000000141E0FD48": {
@@ -33495,7 +33495,7 @@
 "0x0000000141E0FD50": {
 "name": "g_0000000141E0FD50",
 "proto": "void*",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "extern void* g_0000000141E0FD50;"
 },
 "0x0000000141E0FD58": {
@@ -33537,7 +33537,7 @@
 "0x0000000141E0FD88": {
 "name": "g_0000000141E0FD88",
 "proto": "Message_1411E8820*",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "extern Message_1411E8820* g_0000000141E0FD88;"
 },
 "0x0000000141E0FD90": {
@@ -33555,7 +33555,7 @@
 "0x0000000141E0FDA0": {
 "name": "g_0000000141E0FDA0",
 "proto": "Message_1411E99D0*",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "extern Message_1411E99D0* g_0000000141E0FDA0;"
 },
 "0x0000000141E0FDA8": {
@@ -34245,7 +34245,7 @@
 "0x0000000141E10208": {
 "name": "g_0000000141E10208",
 "proto": "Deletable_0000000141262E60*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern Deletable_0000000141262E60* g_0000000141E10208;"
 },
 "0x0000000141E10210": {
@@ -158105,7 +158105,7 @@
 "0x0000000140A6CFB0": {
 "name": "Size",
 "proto": "int(Unknown_14074CA20**)",
-"source": "declarations in 20 unit(s)",
+"source": "declarations in 26 unit(s)",
 "text": "int Size(Unknown_14074CA20**);"
 },
 "0x0000000140A6D260": {
@@ -198119,7 +198119,7 @@
 "0x000000014118E1C0": {
 "name": "sub_000000014118E1C0",
 "proto": "int(void*)",
-"source": "declarations in 12 unit(s)",
+"source": "declarations in 18 unit(s)",
 "text": "int sub_000000014118E1C0(void*);"
 },
 "0x000000014118E2B0": {
@@ -200114,6 +200114,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "int sub_00000001411AD2E0(Sub1_1411E5D00* pMessage);"
 },
+"0x00000001411AD3C0": {
+"name": "sub_00000001411AD3C0",
+"proto": "int(void*)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_00000001411AD3C0(void* pMessage);"
+},
 "0x00000001411AD4B0": {
 "name": "sub_00000001411AD4B0",
 "proto": "bool(CodedInput_14122C5C0*,Message_1411AD4B0*)",
@@ -200147,7 +200153,7 @@
 "0x00000001411ADC60": {
 "name": "sub_00000001411ADC60",
 "proto": "int(void*)",
-"source": "declarations in 8 unit(s)",
+"source": "declarations in 14 unit(s)",
 "text": "int sub_00000001411ADC60(void* pMessage);"
 },
 "0x00000001411ADED0": {
@@ -204308,6 +204314,12 @@
 "source": "definition in 0x00000001411E8CE0",
 "text": "unsigned char* Message_1411E8CE0::Serialize(unsigned char* pTarget);"
 },
+"0x00000001411E8DB0": {
+"name": "Message_1411E8DB0::ByteSize",
+"proto": "int()",
+"source": "definition in 0x00000001411E8DB0",
+"text": "int Message_1411E8DB0::ByteSize();"
+},
 "0x00000001411E8E70": {
 "name": "Message_00000001411E8E70::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -204410,6 +204422,12 @@
 "source": "definition in 0x00000001411E9E90",
 "text": "unsigned char* Message_1411E9E90::Serialize(unsigned char* pTarget);"
 },
+"0x00000001411E9F60": {
+"name": "Message_1411E9F60::ByteSize",
+"proto": "int()",
+"source": "definition in 0x00000001411E9F60",
+"text": "int Message_1411E9F60::ByteSize();"
+},
 "0x00000001411EA020": {
 "name": "Message_00000001411EA020::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -204457,6 +204475,12 @@
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x00000001411EA870",
 "text": "unsigned char* Message_1411EA870::Serialize(unsigned char* pTarget);"
+},
+"0x00000001411EA940": {
+"name": "Message_1411EA940::ByteSize",
+"proto": "int()",
+"source": "definition in 0x00000001411EA940",
+"text": "int Message_1411EA940::ByteSize();"
 },
 "0x00000001411EAA00": {
 "name": "Message_00000001411EAA00::MergeFrom",
@@ -204506,6 +204530,12 @@
 "source": "definition in 0x00000001411EB120",
 "text": "unsigned char* Message_1411EB120::Serialize(unsigned char* pTarget);"
 },
+"0x00000001411EB1F0": {
+"name": "Message_1411EB1F0::ByteSize",
+"proto": "int()",
+"source": "definition in 0x00000001411EB1F0",
+"text": "int Message_1411EB1F0::ByteSize();"
+},
 "0x00000001411EB2B0": {
 "name": "Message_00000001411EB2B0::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -204547,6 +204577,12 @@
 "proto": "unsigned char*(unsigned char*)",
 "source": "definition in 0x00000001411EB9A0",
 "text": "unsigned char* Message_1411EB9A0::Serialize(unsigned char* pTarget);"
+},
+"0x00000001411EBA70": {
+"name": "Message_1411EBA70::ByteSize",
+"proto": "int()",
+"source": "definition in 0x00000001411EBA70",
+"text": "int Message_1411EBA70::ByteSize();"
 },
 "0x00000001411EBB30": {
 "name": "Message_00000001411EBB30::MergeFrom",
@@ -205364,6 +205400,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "unsigned char* sub_00000001411F7C80(int nField, IMessage* pMessage, unsigned char* pTarget);"
 },
+"0x00000001411F7D90": {
+"name": "sub_00000001411F7D90",
+"proto": "int(void*)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_00000001411F7D90(void* pMessage);"
+},
 "0x00000001411F7E80": {
 "name": "sub_00000001411F7E80",
 "proto": "bool(CodedInput_14122C5C0*,Message_1411F7E80*)",
@@ -205375,6 +205417,12 @@
 "proto": "unsigned char*(int,IMessage*,unsigned char*)",
 "source": "declarations in 3 unit(s)",
 "text": "unsigned char* sub_00000001411F80B0(int nField, IMessage* pMessage, unsigned char* pTarget);"
+},
+"0x00000001411F81E0": {
+"name": "sub_00000001411F81E0",
+"proto": "int(void*)",
+"source": "declarations in 2 unit(s)",
+"text": "int sub_00000001411F81E0(void* pMessage);"
 },
 "0x00000001411F8340": {
 "name": "sub_00000001411F8340",
@@ -212132,6 +212180,12 @@
 "source": "definition in 0x0000000141263770",
 "text": "bool Message_141263770::MergePartialFromCodedStream(CodedInputStream* input);"
 },
+"0x0000000141263D40": {
+"name": "Message_141263D40::ByteSize",
+"proto": "int()",
+"source": "definition in 0x0000000141263D40",
+"text": "int Message_141263D40::ByteSize();"
+},
 "0x0000000141263E00": {
 "name": "Message_0000000141263E00::MergeFrom",
 "proto": "void(ProtobufMessage_ProtoMerge const&)",
@@ -212299,6 +212353,12 @@
 "proto": "void**(void*,void**)",
 "source": "definition in 0x00000001412666E0",
 "text": "void** sub_00000001412666E0(void* p1, void** pOut);"
+},
+"0x0000000141266710": {
+"name": "sub_0000000141266710",
+"proto": "int(void*)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_0000000141266710(void* pMessage);"
 },
 "0x0000000141266880": {
 "name": "sub_0000000141266880",
