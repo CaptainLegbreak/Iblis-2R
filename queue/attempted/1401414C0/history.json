@@ -9,5 +9,15 @@
   "distance": 1013,
   "last_problem": "sub_00000001401414C0: ours is 145 bytes, the original is 132",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:15:48Z",
+  "released": "2026-12-21 03:24:53Z",
+  "reason": "agree with the earlier note: the original keeps a value in r11 across a call to a leaf callee (whole-program register knowledge), which a single unit can't reproduce",
+  "compiles": 1,
+  "distance": 1013,
+  "last_problem": "sub_00000001401414C0: ours is 145 bytes, the original is 132"
  }
 ]
