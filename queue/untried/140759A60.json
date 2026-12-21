@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 04:08:43Z",
+  "reason": "protobuf SerializeWithCachedSizes with runtime writer calls; this lane ran out of time for it"
+ }
+]
