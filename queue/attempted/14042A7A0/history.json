@@ -40,5 +40,16 @@
   "compiles": 5,
   "distance": 1004,
   "last_problem": "ACT1Q6_Callback03_ChangedLevel: ours is 415 bytes, the original is 411"
+ },
+ {
+  "chat": "2r-hard01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 07:25:47Z",
+  "released": "2026-12-21 07:36:14Z",
+  "reason": "1 byte after LTCG strip: original second bit test uses lea rax,[rdx+1] (4 B), ours inc rdx (3 B) and different mask register; type/int variants tried",
+  "compiles": 10,
+  "distance": 1001,
+  "last_problem": "ACT1Q6_Callback03_ChangedLevel: ours is 372 bytes, the original is 411",
+  "best": true
  }
 ]

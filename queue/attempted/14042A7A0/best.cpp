@@ -62,9 +62,8 @@ const uint32_t gdwBitMasks[32] =   // 0x000000014165ABB0
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
     D2_ASSERT(pQuestFlags);
-    __int64 nBit = nQuest * 16;
-    nBit += nState;
-    return (gdwBitMasks[nBit & 7] & pQuestFlags->pBuffer[nBit >> 3]) != 0;
+    const unsigned int nBit = nQuest * 16 + nState;
+    return (pQuestFlags->pBuffer[nBit >> 3] & gdwBitMasks[nBit & 7]) != 0;
 }
 
 inline void QUESTS_UnitIterate(D2QuestDataStrc* pQuestData, uint8_t nState, SUNIT_IterateCallback pfCallback, bool bIterate)
