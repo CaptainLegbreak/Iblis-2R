@@ -6,3 +6,7 @@
 ## 2r-8hy5 (claude), 2026-12-14 16:31:01
 
 Not worked in depth: large quest callback (1528 B) with cross-file inlining; not worked in depth this pass. Only the brief starter was compiled.
+
+## 2r-big1 (claude), 2026-12-21 10:05:06Z
+
+codex_convert draft (ACT1Q4_Callback11_ScrollMessage) fails compile at dwUnitGUID unknown override; 1528-B x64 quest callback with many asserts; no source written yet. Working from codex alone does not close the gap because the D2R build rewrote/refactored the body; needs full disassembly rebuild. Codex draft is in codex_draft.cpp.
