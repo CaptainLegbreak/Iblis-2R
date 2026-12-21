@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_0000000140285100: ours is 375 bytes, the original is 369",
   "best": true
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:14:42Z",
+  "released": "2026-12-21 03:18:56Z",
+  "reason": "items load hoisted above the info test; see NOTES",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_0000000140285100+0x59: sub_00000001407D0100 is marked 0x1407d0100 but the original uses 0x194d7f445"
  }
 ]
