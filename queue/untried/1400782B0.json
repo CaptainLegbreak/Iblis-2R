@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-21 03:44:39Z",
+  "reason": "agree with 2r-6yyw: anti-tamper stub (overlapping jumps into the middle of instructions), not compiler output; should go to build/protected.json"
+ }
+]
