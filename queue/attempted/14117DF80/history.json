@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-21 22:07:57Z",
+  "released": "2026-12-21 22:08:37Z",
+  "reason": "protobuf size function, tools/pbdecode.py drafts: plain: DIFF Message_14117DF80::ByteSize: 25 byte(s) differ, first at +0x320: ours 4c 01 00 00 8b c1 c1 e8 / original 4b 01 00 00 8b c1 c1 e8 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, De; ipra: DIFF Message_14117DF80::ByteSize: 25 byte(s) differ, first at +0x320: ours 4c 01 00 00 8b c1 c1 e8 / original 4b 01 00 00 8b c1 c1 e8 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllo",
+  "compiles": 3,
+  "distance": 25,
+  "last_problem": "Message_14117DF80::ByteSize: 25 byte(s) differ, first at +0x320: ours 4c 01 00 00 8b c1 c1 e8 / original 4b 01 00 00 8b c1 c1 e8",
+  "best": true
+ }
+]
