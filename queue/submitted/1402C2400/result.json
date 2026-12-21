@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402C2400",
+ "target": "sub_00000001402C2400",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402C2400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3cfe5fd713d6d95e2535ee548d593f3173f87787af98ea6176b6618fe2d91b65",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:31:36",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:13:59",
+   "released": "2026-12-12 06:16:48",
+   "reason": "FNV-1a string hash (h = (h ^ c) * 0x1000193 per byte): original is an unrotated loop jumping back to the entry (26 bytes); every recursive, while, for and goto form compiles to a rotated, aligned loop (41 bytes)",
+   "compiles": 8,
+   "distance": null,
+   "last_problem": "sub_00000001402C2400: ours ends after 41 bytes, but the original continues (next byte 20)"
+  }
+ ]
+}
