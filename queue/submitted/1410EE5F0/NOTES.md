@@ -1,6 +1,3 @@
-
-## 2r-cz7q (claude), 2026-12-20 10:44:12
-
 # 0x1410EE5F0 (vector of protobuf messages built from a {data, count} span) — chat 2r-cz7q
 
 Settled (best.cpp): zero the three words, n = (first + count - first) / 40 (signed, magic 0x6666666666666667),
