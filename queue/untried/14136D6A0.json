@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 04:39:25Z",
+  "reason": "skipped this pass (SIMD/stack-arg heavy at 240 B)"
+ }
+]
