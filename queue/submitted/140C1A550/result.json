@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C1A550",
+ "target": "sub_0000000140C1A550",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Element_140C1A550::Element_140C1A550"
+ ],
+ "functions_verified": [
+  "0x0000000140C1A550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "909737e6844116f52694f3e0ab708584a91a84e5766ebb0859325ee0bf0cc9a4",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-21 06:06:06",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": []
+}
