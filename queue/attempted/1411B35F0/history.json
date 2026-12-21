@@ -9,5 +9,15 @@
   "distance": 1010,
   "last_problem": "Object_1411B3310::MergePartialFromCodedStream: ours is 453 bytes, the original is 463",
   "best": true
+ },
+ {
+  "chat": "2r-hard01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 07:48:07Z",
+  "released": "2026-12-21 07:50:42Z",
+  "reason": "protobuf MergePartialFromCodedStream ours 485 vs 463; frame/register allocation and inlined helper codegen differ",
+  "compiles": 2,
+  "distance": 1022,
+  "last_problem": "Object_1411B3310::MergePartialFromCodedStream: ours is 485 bytes, the original is 463"
  }
 ]
