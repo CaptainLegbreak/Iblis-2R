@@ -9,5 +9,15 @@
   "distance": 2,
   "last_problem": "data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b",
   "best": true
+ },
+ {
+  "chat": "2r-hard01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 06:53:11Z",
+  "released": "2026-12-21 07:06:26Z",
+  "reason": "2 bytes in data $LN109: pop rbp vs pop rsi in one cold block; rest equal, see ATTEMPTS",
+  "compiles": 4,
+  "distance": 2,
+  "last_problem": "data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b"
  }
 ]
