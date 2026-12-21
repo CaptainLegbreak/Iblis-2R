@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-21 22:32:46Z",
   "reason": "not attempted, 5392 B"
+ },
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "time": "2026-12-21 22:44:42Z",
+  "reason": "5392-byte function, too large to match by hand in this lane"
  }
 ]
