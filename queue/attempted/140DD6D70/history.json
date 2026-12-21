@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 01:13:38",
+  "released": "2026-12-21 01:23:21",
+  "reason": "same code; only the xor edi,edi placement differs",
+  "compiles": 9,
+  "distance": 1158,
+  "last_problem": "sub_0000000140DD6D70+0x28: g_0000000141998658 is marked 0x141998658 but the original uses 0x159977b27",
+  "best": true
+ }
+]
