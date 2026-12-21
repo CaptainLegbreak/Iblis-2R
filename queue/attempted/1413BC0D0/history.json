@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:49:11Z",
+  "released": "2026-12-21 03:52:29Z",
+  "reason": "lite Serialize, sibling of 0x141408C50 (uint64 field 2): repeated WriteMessage loop compiles with this/item in rbx/rdi swapped and a mov-save prologue",
+  "compiles": 1,
+  "distance": 1008,
+  "last_problem": "sub_00000001413BC0D0: ours is 189 bytes, the original is 181",
+  "best": true
+ }
+]
