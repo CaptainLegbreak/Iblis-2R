@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-21 22:26:32Z
-
 # 0x1404CA160 item rating against the active filter (near-miss, 20 bytes)
 
 candidate.cpp is the same length as the original; the only difference is the
