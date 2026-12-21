@@ -40,5 +40,15 @@
   "distance": 1002,
   "last_problem": "ACT2Q6_Callback08_MonsterKilled: ours is 557 bytes, the original is 543",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:26:14Z",
+  "released": "2026-12-21 04:30:37Z",
+  "reason": "not ground further here: the candidate already has the static noinline 0x140377260; remaining differences are elsewhere in the 543-byte body (see the earlier notes)",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "ACT2Q6_Callback08_MonsterKilled: ours is 545 bytes, the original is 543"
  }
 ]
