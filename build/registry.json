@@ -123419,7 +123419,7 @@
 "0x000000014062A0C0": {
 "name": "sub_000000014062A0C0",
 "proto": "Object_14062A0C0*()",
-"source": "declarations in 12 unit(s)",
+"source": "definition in 0x000000014062A0C0",
 "text": "Object_14062A0C0* sub_000000014062A0C0();"
 },
 "0x000000014062A1D0": {
