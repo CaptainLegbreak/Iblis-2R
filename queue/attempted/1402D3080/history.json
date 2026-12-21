@@ -19,5 +19,15 @@
   "distance": 0,
   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
   "best": true
+ },
+ {
+  "chat": "2r-fc52",
+  "contributor": "freebuff-cloud",
+  "claimed": "2026-12-20 16:30:37",
+  "released": "2026-12-21 00:35:08",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
