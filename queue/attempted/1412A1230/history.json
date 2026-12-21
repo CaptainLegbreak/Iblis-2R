@@ -29,5 +29,15 @@
   "compiles": 11,
   "distance": 2,
   "last_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\1412A1230\\candidate.cpp(88): error C2374: 'p': redefinition; multiple initialization"
+ },
+ {
+  "chat": "2r-lf04",
+  "contributor": "claude",
+  "claimed": "2026-12-21 11:31:55Z",
+  "released": "2026-12-21 11:32:33Z",
+  "reason": "jump-table base register differs: original keeps it in rsi, ours in rbp (2 bytes in push/pop); body otherwise instruction-for-instruction equal. Tried for(;;), while(true), tag=0, auto p, C++17 (C++17 changes the body more). Needs a source form that makes the allocator pick rsi instead of rbp.",
+  "compiles": 16,
+  "distance": 2,
+  "last_problem": "data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b"
  }
 ]
