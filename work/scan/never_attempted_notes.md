@@ -2,7 +2,9 @@
 
 Check the address column before claiming a fresh target. This scan excludes jump tables. The smallest fresh function at the start was 161 bytes. None were 64 bytes or shorter.
 
-The table covers 92 distinct addresses. Of these, 78 reached the matched queue, 8 were released after comparison and 6 were released untried. The latest 29 matches used local MSVC 19.28.29924 and passed the target verifier.
+The table covers 137 distinct addresses. Of these, 118 reached the matched queue, 13 were released after comparison and 6 were released untried.
+
+The latest round added 45 addresses. Local MSVC 19.28.29924 and the target verifier confirmed 40 matches across 18 destructors, 3 audio wrappers, 14 serializers and 5 UI handlers. Four container callers and one audio wrapper remain open with saved sources. Byte comparisons below list the compiled value first and the original second.
 
 | Address | Bytes | Behavior | Result |
 | --- | ---: | --- | --- |
@@ -98,3 +100,48 @@ The table covers 92 distinct addresses. Of these, 78 reached the matched queue, 
 | 0x140D80490 | 242 | Resolves the sound handle and calls 0x140D9A170 with a data pointer and flags true and false. | Matched (EQUAL), submitted and verified |
 | 0x140D81400 | 235 | Checks the sound handle and forwards an integer to 0x140D9AEC0. | Matched (EQUAL), submitted and verified |
 | 0x140D814F0 | 235 | Checks the sound handle and forwards an integer to 0x140D9B2A0. | Matched (EQUAL), submitted and verified |
+| 0x1411BE820 | 382 | Destroys three owned strings, a non-default child and message metadata. | Matched (EQUAL), submitted and verified |
+| 0x1413C2860 | 426 | Releases three owned strings and the inline buffer, then conditionally frees the object. | Matched (EQUAL), submitted and verified |
+| 0x1413D69C0 | 465 | Releases four owned strings and the inline buffer, then restores the base vtable. | Matched (EQUAL), submitted and verified |
+| 0x14141E880 | 426 | Releases three owned strings and the inline buffer, then conditionally frees the object. | Matched (EQUAL), submitted and verified |
+| 0x1414322A0 | 465 | Releases four owned strings and the inline buffer, then restores the base vtable. | Matched (EQUAL), submitted and verified |
+| 0x141515450 | 426 | Releases three owned strings and the inline buffer, then conditionally frees the object. | Matched (EQUAL), submitted and verified |
+| 0x14151E880 | 465 | Releases four owned strings and the inline buffer, then restores the base vtable. | Matched (EQUAL), submitted and verified |
+| 0x14073F790 | 474 | Frees four owned strings, a child on non-default instances and metadata. | Matched (EQUAL), submitted and verified |
+| 0x141197790 | 474 | Frees four owned strings, a child on non-default instances and metadata. | Matched (EQUAL), submitted and verified |
+| 0x1413D9120 | 513 | Frees four owned strings and the inline buffer, then conditionally frees the message. | Matched (EQUAL), submitted and verified |
+| 0x1414332D0 | 513 | Frees four owned strings and the inline buffer, then conditionally frees the message. | Matched (EQUAL), submitted and verified |
+| 0x141514610 | 473 | Releases three strings, two non-default children and an inline buffer, then conditionally frees the message. | Matched (EQUAL), submitted and verified |
+| 0x1415159F0 | 513 | Frees four owned strings and the inline buffer, then conditionally frees the message. | Matched (EQUAL), submitted and verified |
+| 0x14152CB10 | 473 | Releases three strings, two non-default children and an inline buffer, then conditionally frees the message. | Matched (EQUAL), submitted and verified |
+| 0x14058C3E0 | 327 | Reserves and appends a 232-byte record with a shared owner and value blocks. | Released with best source. DIFF, 410 vs 327 bytes (+83). At +0x00, 48 vs 40, MSVC saves RBX in its home slot instead of pushing it. The surveyed range ends at a branch to 0x14058C56F, before the reference release and return. |
+| 0x140C00FC0 | 663 | Converts 552-byte records to named entries and appends them via the 600-byte vector. | Released with best source. DIFF, 661 vs 663 bytes (-2). At +0x04, 57 vs 56, MSVC pushes R15 instead of R14. Stack frame 0x300 vs 0x310. |
+| 0x140C01260 | 708 | Converts 504-byte records to named entries and appends them via the 600-byte vector. | Released with best source. DIFF, 707 vs 708 bytes (-1). At +0x03, 55 vs 41, MSVC pushes RBP instead of R14. Stack frame 0x360 vs 0x370. |
+| 0x140C01530 | 663 | Converts 552-byte records to named entries and appends them via the 600-byte vector. | Released with best source. DIFF, 661 vs 663 bytes (-2). At +0x04, 57 vs 56, MSVC pushes R15 instead of R14. Stack frame 0x300 vs 0x310. |
+| 0x140D7F510 | 202 | Validates a sound handle and forwards flags 0x5F to 0x140D98D60. | Released with best source. DIFF, 202 bytes each. One byte differs at +0x19, 44 vs 4C. MSVC copies ECX into R9D where the original copies RCX into R9. A 64-bit handle swaps R9 and R10, differing in six bytes. |
+| 0x140D7F5E0 | 236 | Resolves a sound handle and passes a Boolean flag to 0x140D99270. | Matched (EQUAL), submitted and verified |
+| 0x140D80140 | 259 | Checks the handle and range 0 through 256, stores the value at +0x11C and applies it. | Matched (EQUAL), submitted and verified |
+| 0x140D81310 | 227 | Resolves a sound handle, clears the output flag on lookup failure and otherwise calls 0x140D9A490. | Matched (EQUAL), submitted and verified |
+| 0x141198DA0 | 220 | Writes an optional string, then an optional nested message and unknown fields. | Matched (EQUAL), submitted and verified |
+| 0x1411B9E70 | 220 | Writes an optional nested message, then an optional string and unknown fields. | Matched (EQUAL), submitted and verified |
+| 0x1411EF600 | 220 | Writes an optional string, then an optional nested message and unknown fields. | Matched (EQUAL), submitted and verified |
+| 0x141205540 | 220 | Writes an optional nested message, then an optional string and unknown fields. | Matched (EQUAL), submitted and verified |
+| 0x141253710 | 220 | Writes an optional nested message, then an optional string and unknown fields. | Matched (EQUAL), submitted and verified |
+| 0x140CCA260 | 187 | Stores the selected loot-filter rule and opens the rename dialog. | Matched (EQUAL), submitted and verified |
+| 0x140CCA320 | 187 | Stores the selected loot-filter rule and opens the copy dialog. | Matched (EQUAL), submitted and verified |
+| 0x140CCA3E0 | 187 | Stores the selected loot-filter rule and opens the delete dialog. | Matched (EQUAL), submitted and verified |
+| 0x140CFE9D0 | 183 | Applies a screen calibration setting and closes the screen-space calibration panel. | Matched (EQUAL), submitted and verified |
+| 0x140D08A70 | 198 | Restores saved key bindings and toggles the key-binding menu. | Matched (EQUAL), submitted and verified |
+| 0x140D73EF0 | 231 | Writes a nested message, then an optional 64-bit varint and unknown fields. | Matched (EQUAL), submitted and verified |
+| 0x14123EB70 | 231 | Writes a nested message, then an optional 64-bit varint and unknown fields. | Matched (EQUAL), submitted and verified |
+| 0x141241DB0 | 231 | Writes an optional 64-bit varint, then a nested message and unknown fields. | Matched (EQUAL), submitted and verified |
+| 0x141242E00 | 231 | Writes an optional 64-bit varint, then a nested message and unknown fields. | Matched (EQUAL), submitted and verified |
+| 0x14126B700 | 231 | Writes a nested message, then an optional 64-bit varint and unknown fields. | Matched (EQUAL), submitted and verified |
+| 0x1412AC270 | 231 | Writes an optional 64-bit varint, then a nested message and unknown fields. | Matched (EQUAL), submitted and verified |
+| 0x1412216B0 | 229 | Writes a nested message, then a 32-bit varint and unknown fields. | Matched (EQUAL), submitted and verified |
+| 0x141227D30 | 229 | Writes a 32-bit varint, then a nested message and unknown fields. | Matched (EQUAL), submitted and verified |
+| 0x14128BA90 | 229 | Writes a 32-bit varint, then a nested message and unknown fields. | Matched (EQUAL), submitted and verified |
+| 0x1413B8500 | 483 | Releases four string fields, two arrays of strings and the inline buffer. | Matched (EQUAL), submitted and verified |
+| 0x141407920 | 435 | Cleans up three strings, an element array and an inline buffer, then conditionally frees the message. | Matched (EQUAL), submitted and verified |
+| 0x1414281A0 | 382 | Destroys three strings, a string array and the inline buffer. | Matched (EQUAL), submitted and verified |
+| 0x141526D50 | 476 | Releases three strings, two non-default children and an inline buffer, then conditionally frees the message. | Matched (EQUAL), submitted and verified |
