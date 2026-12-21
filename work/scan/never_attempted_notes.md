@@ -2,9 +2,9 @@
 
 Check the address column before claiming a fresh target. This scan excludes jump tables. The smallest fresh function at the start was 161 bytes. None were 64 bytes or shorter.
 
-The table covers 137 distinct addresses. Of these, 118 reached the matched queue, 13 were released after comparison and 6 were released untried.
+The table covers 151 distinct addresses. Of these, 122 reached the matched queue, 18 were released after comparison and 11 were released untried.
 
-The latest round added 45 addresses. Local MSVC 19.28.29924 and the target verifier confirmed 40 matches across 18 destructors, 3 audio wrappers, 14 serializers and 5 UI handlers. Four container callers and one audio wrapper remain open with saved sources. Byte comparisons below list the compiled value first and the original second.
+The latest round added 14 addresses. Local MSVC 19.28.29924 and the target verifier confirmed 4 matches; 5 were released after comparison with saved sources and 5 were released untried. Byte comparisons below list the compiled value first and the original second.
 
 | Address | Bytes | Behavior | Result |
 | --- | ---: | --- | --- |
@@ -145,3 +145,17 @@ The latest round added 45 addresses. Local MSVC 19.28.29924 and the target verif
 | 0x141407920 | 435 | Cleans up three strings, an element array and an inline buffer, then conditionally frees the message. | Matched (EQUAL), submitted and verified |
 | 0x1414281A0 | 382 | Destroys three strings, a string array and the inline buffer. | Matched (EQUAL), submitted and verified |
 | 0x141526D50 | 476 | Releases three strings, two non-default children and an inline buffer, then conditionally frees the message. | Matched (EQUAL), submitted and verified |
+| 0x140065A60 | 168 | Selects aspect-ratio bounds by comparing low and high aspect values and calls an aspect helper. | Released with best source. DIFF, 168 bytes each, 42 bytes differ from +0x40; low/high aspect registers are swapped; tried many variants. |
+| 0x140D5E210 | 162 | Evaluates a boolean comparison using a branchless setcc sequence. | Released with best source. DIFF, 146 vs 162 bytes; our compiler emits a direct je where the original uses setcc/branch. |
+| 0x140F71CE0 | 162 | Wraps 1407EEF60 and initializes/merges fields at +8 and +C. | Released with best source. DIFF, 163 vs 162 bytes; needs LTCG dropped-argument support for 1407EEF60 and store-merge at +8/+C differs. |
+| 0x1412CC3E0 | 168 | Updates state through a call with a delta memory operand. | Released with best source. DIFF, 167 vs 168 bytes; register allocation differs (rsi/rbp vs rbx/rsi) and the delta memory operand differs. |
+| 0x14121EAF0 | 163 | Protobuf-style size probe calling open 14118F2C0 and middleware protobuf helpers. | Released untried. Protobuf size probes have helper and register mismatches. |
+| 0x1413368C0 | 171 | Stack-cookie wrapper that builds POST text, calls open 141337050 and dispatches a virtual call. | Released untried. Needs exact stack-local and 6-argument call layout for 141337050. |
+| 0x14016A0A0 | 173 | Wraps protected Arxan callees 140073B10/14006DD30 and open 140273980. | Released untried. Calls protected Arxan functions. |
+| 0x140092CC0 | 174 | Critical-section/refcount cleanup calling 140090F10 and open 14007CA910/14007CB8B0/140092D70. | Released untried. Complex cleanup with three open callees. |
+| 0x1401352C0 | 174 | Switches on type/mode fields and selects struct fields; calls open 1400D1BF0. | Released untried. Needs exact struct layout for the switch. |
+| 0x1403AE7F0 | 164 | Dispatches a holder's inner type/id to 1403AE3C0, or queries 140295CA0 and stores a nonzero result. | Matched (EQUAL), submitted and verified |
+| 0x140BA2160 | 166 | Finds the first '?' or '/' after an optional "//" prefix. | Matched (EQUAL), submitted and verified |
+| 0x141434100 | 168 | Allocator callback dispatcher: routes allocate, realloc and free through configured hooks. | Matched (EQUAL), submitted and verified |
+| 0x140603940 | 174 | Appends a C-string suffix to a tagged text pair and copies the result into an output string. | Matched (EQUAL), submitted and verified |
+| 0x1403AEDB0 | 167 | Updates unit state and dispatches to 14029D850 or 14029D1C0 based on type, mode and flags. | Released with best source. DIFF after LTCG strip, 167 bytes each, 37 bytes differ from +0x30; branch layout and registers differ; nested, switch and bool variants gave 165/168/165 bytes. |
