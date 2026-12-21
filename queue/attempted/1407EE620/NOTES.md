@@ -11,3 +11,11 @@ from nFirst - nLast up to 0, reproduces everything else. Tried reference paramet
 reference, and a fourth unused parameter.
 
 Family: stack slot assignment (saved register home slot).
+
+## 2r-whbo (claude), 2026-12-21 03:46:26Z
+
+2r-whbo: drops the shared refs of 16-byte entries [nFirst, nEnd) (count nFirst-nEnd as a negative 64-bit counter,
+release as in 0x140614050). candidate.cpp has the original's instructions in order apart from: the original copies
+nEnd (`mov eax,r8d`) before the sign test and forms the start with `lea rdi,[rax+rsi]`, saves rdi at [rsp+0x40],
+and aligns the loop top with a 4-byte nop (125 vs 133). A plain for loop, a long long index and three pointer
+spellings give the same code.

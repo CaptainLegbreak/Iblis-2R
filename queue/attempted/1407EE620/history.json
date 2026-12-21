@@ -9,5 +9,15 @@
   "distance": 3,
   "last_problem": "sub_00000001407EE620: 3 byte(s) differ, first at +0x1a: ours 38 48 8d 3c 06 48 c1 e7 / original 40 48 8d 3c 30 48 c1 e7",
   "best": true
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:39:32Z",
+  "released": "2026-12-21 03:46:26Z",
+  "reason": "loop setup scheduling and alignment; see NOTES",
+  "compiles": 7,
+  "distance": 1004,
+  "last_problem": "sub_00000001407EE620: ours is 125 bytes, the original is 133"
  }
 ]
