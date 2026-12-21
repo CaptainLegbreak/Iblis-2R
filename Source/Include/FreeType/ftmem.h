@@ -18,3 +18,5 @@ static inline void ft_mem_free(FT_Memory memory, const void* P)
     if (P)
         memory->free(memory, (void*)P);
 }
+#define FT_MEM_FREE(ptr) do { ft_mem_free(memory, (ptr)); (ptr) = 0; } while (0)
+#define FT_FREE(ptr) FT_MEM_FREE(ptr)
