@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140912CD0",
+ "target": "sub_0000000140912CD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Buckets_140912CD0::Buckets_140912CD0, InnerTable_140912CD0::InnerTable_140912CD0, Hash, Find"
+ ],
+ "functions_verified": [
+  "0x0000000140912CD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7942d9996c198f98669469f91de9947fa61560ead6b3c140d2aaea4235268040",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:09:54",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
