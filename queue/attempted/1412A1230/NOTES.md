@@ -24,3 +24,9 @@ the same two epilogues, lea rbp at +0x11). Compiling this draft here needs the W
 dirs because ~/.iblis-2r.json pins 10.0.19041.0 (absent); a temp profile with an include block compiles it.
 Tried without changing rsi/rbp: for(;;) vs while(true), tag init, local tag inside loop, std::pair spelling.
 Also: this candidate includes <google/protobuf/...> headers, so it cannot compile without those includes.
+
+## 2r-cm01 (claude), 2026-12-21 13:08:08Z
+
+## 2r-cm01 (claude), 2026-12-21
+
+Close-miss sweep (see work/scan/close_miss_forms.md). Tried 12 source forms around the loop/switch (while(1), tag type/scope/init/order, bool p.second local, switch int cast, DO_ macro do-while, extra switch temp). Every form that keeps body size still chooses rbp for the jump-table base (2 bytes differ in cold epilogue pops); forms that add/remove a local change function size. Needs allocator to pick rsi instead of rbp under fixed flags.
