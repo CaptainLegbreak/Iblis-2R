@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:48:08Z",
+  "released": "2026-12-21 03:52:49Z",
+  "reason": "original addresses the two slot arrays from __ImageBase with a signed index; ours hoists two rip-relative bases (175/188); see NOTES",
+  "compiles": 4,
+  "distance": 1012,
+  "last_problem": "sub_00000001401501D0: ours is 175 bytes, the original is 188",
+  "best": true
+ }
+]
