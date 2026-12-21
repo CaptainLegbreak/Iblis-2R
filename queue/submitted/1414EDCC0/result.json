@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414EDCC0",
+ "target": "sub_00000001414EDCC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140035890::String_140035890, TreeOwner_1414EDDA0::TreeOwner_1414EDDA0"
+ ],
+ "functions_verified": [
+  "0x00000001414EDCC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bef99e5b46ecdb8f1e274200ded8aaa7a83990467792ddb5d079908495d7847b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 01:32:37",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 7,
+ "history": []
+}
