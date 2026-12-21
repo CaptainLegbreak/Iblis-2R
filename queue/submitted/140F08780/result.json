@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F08780",
+ "target": "sub_0000000140F08780",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F08780",
+  "0x0000000140F088A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d95b1ce0e99fdb4bd2a3bae7ff5eeb82da47f9fc838bc6829df56da98ba9fbe5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:46:11",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:15:25",
+   "released": "2026-12-12 23:18:44",
+   "reason": "LTCG: return pointer kept in volatile r10 across the call",
+   "compiles": 1,
+   "distance": 1007,
+   "last_problem": "sub_0000000140F08780: ours is 73 bytes, the original is 66",
+   "best": true
+  }
+ ]
+}
