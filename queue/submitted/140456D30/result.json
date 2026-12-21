@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140456D30",
+ "target": "sub_0000000140456D30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Stat"
+ ],
+ "functions_verified": [
+  "0x0000000140456D30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "72f873b5e7a051e4ac9abe692c8836a8e11929149136865ba1b4d9010d4e9332",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 18:48:01",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

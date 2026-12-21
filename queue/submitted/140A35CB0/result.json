@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A35CB0",
+ "target": "sub_0000000140A35CB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StopResult_140A35CB0::StopResult_140A35CB0"
+ ],
+ "functions_verified": [
+  "0x0000000140A35CB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "811a2d84faabf32562665461a023ad6317b434b2f6e5b8e662cba7e915fc25d4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 18:48:06",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 09:06:11",
+   "released": "2026-12-14 09:08:22",
+   "reason": "discarded GetUnlocked result lives in the caller's home slots (rsp+0x30)",
+   "compiles": 7,
+   "distance": 0,
+   "last_problem": "Object_140A35CB0::Destroy: 3 byte(s) differ, first at +0x5: ours 30 48 83 79 40 00 48 8d / original 20 48 83 79 40 00 48 8d",
+   "best": true
+  }
+ ]
+}
