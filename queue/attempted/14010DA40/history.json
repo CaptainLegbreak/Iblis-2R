@@ -9,5 +9,16 @@
   "distance": 1038,
   "last_problem": "sub_000000014010DA40: ours is 181 bytes, the original is 143",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:00:56Z",
+  "released": "2026-12-21 04:07:21Z",
+  "reason": "progress, 141 vs 143 (candidate): the verified 0x1401ABE90 in an anonymous namespace (noinline) gives the r9/r10/r11 registers, but then the compiler also sees that the callee writes no memory and keeps the list globals in registers; reading them through volatile accessors restores the reload after the loop. Left: the original reloads only on the paths through the call (the empty-list path reuses rax/rcx), which needs LTCG's 'registers known, memory unknown' view of the callee",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_000000014010DA40: ours is 141 bytes, the original is 143",
+  "best": true
  }
 ]
