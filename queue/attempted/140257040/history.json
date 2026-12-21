@@ -29,5 +29,16 @@
   "compiles": 46,
   "distance": 14,
   "last_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140257040\\try.cpp(3): error C2495: 'f': '__declspec(noinline)' can only be applied to function declarations or definitions"
+ },
+ {
+  "chat": "2r-gB01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 08:30:30Z",
+  "released": "2026-12-21 08:54:57Z",
+  "reason": "group B close byte miss: variant A (int nId=*pId; auto pfn=pCallback->pfn) gets 4-byte diff at +0x2 only; allocator assigns pfn r10/ppArg copy r11 vs original r11/r10 across const, explicit type, member fn, scope, restrict, c++17, local pointer forms; likely LTCG allocator tie-break; no EQUAL",
+  "compiles": 49,
+  "distance": 4,
+  "last_problem": "sub_0000000140257040: 4 byte(s) differ, first at +0x2: ours 51 08 49 8b c0 4d 8b 01 / original 59 08 49 8b c0 4d 8b 01",
+  "best": true
  }
 ]
