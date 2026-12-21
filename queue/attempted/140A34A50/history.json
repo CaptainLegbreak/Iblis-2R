@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-20 22:28:14",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "verifier error: No module named 'fcntl'",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

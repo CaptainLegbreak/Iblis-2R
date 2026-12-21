@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-20 21:53:25",
+ "time": "2026-12-20 22:28:51",
  "files": {
   "tools/board.py": "9aff559a7993be7dc6b0b845c40892b1bc28727caa64e846bccb0d3685b457b9",
   "tools/brief.py": "df9cb53d0a5a43f71658911298a60ce3e20e40335585b79e8a186adcb256a10f",
@@ -40,6 +40,14 @@
   "Source/Include/D2R/Allocator.h": "19e6c585cc8d6b11234576f578536e99ea36051e350cce5688264ffded7834a9",
   "Source/Include/D2R/BlzString.h": "005c25ab243a2cdf78ffd90dd3d7e90c476aa680b9c6c1071e32055cb0441184",
   "Source/Include/D2R/Structs.h": "3c1a7a7b8d4b3572f4aae74d8cd72d3cc9765bd6ed825d95cbc1d4ccae39d3cf",
+  "Source/Include/FreeType/cmap14.h": "f4fd1773451cd3d5cf049a53ff32b0fc5f1a762328c30a239c1c1d256a8995b9",
+  "Source/Include/FreeType/cmap14decl.h": "4e9309b251b49c6c34c63e0d39b466c38829c9b07248758ad7b4ef69b2a7d2f9",
+  "Source/Include/FreeType/cmap14rec.h": "b09b5bf6150bd0e19e4b68f43d932bc99775e88039c5a6497f9033978def75a2",
+  "Source/Include/FreeType/ftmem.h": "79874c87e4a3ad11b6c0922de5c47530606924fd4cd512db53ac91b13e57bf05",
+  "Source/Include/FreeType/ftrealloc.h": "ffa77f32f7eedda7385587bb160651e52c6a138ce8122f2a1daed6fb54a5b7c5",
+  "Source/Include/FreeType/ftstream.h": "377893f510cecfa0cd3a6ca7c7fa690862d072df8622358ad189eaeb4095a94d",
+  "Source/Include/FreeType/ftstream_inl.h": "969f1d2bed639a1e14cfea554eecc3759331e57df58bcedf0f66ccb5d2d4e626",
+  "Source/Include/FreeType/ttstream.h": "f11bd53583893f04bc9322d0a27bdc11b7b3834ea6d945eac8fddd2f2029217f",
   "Source/Include/google/protobuf/generated_message_util.h": "6e715d0900e9cee970802676624c88bd7e2c2ed0b8fa773149cf2698f37f1e42",
   "Source/Include/google/protobuf/io/coded_stream.h": "6c5a07216407bb772d5bc1e13583cc47a57d00b54c679098042d7fd0cb760bc7",
   "Source/Include/google/protobuf/io/coded_stream_ltcg.h": "3e4b4f5e453cb8ef28ab028dc510b41a75bc138ded5bab89a1a955480f8d748e",
