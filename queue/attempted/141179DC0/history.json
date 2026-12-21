@@ -19,5 +19,15 @@
   "compiles": 13,
   "distance": 1004,
   "last_problem": "sub_0000000141179DC0: ours is 104 bytes, the original is 108"
+ },
+ {
+  "chat": "2r-hard01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 07:08:30Z",
+  "released": "2026-12-21 07:12:56Z",
+  "reason": "explicit allocate+if form fixes base-register order but cl 19.28.29924 emits xor edx + reg stores (93 B) where original has immediate-zero qword stores (108 B); tried constructor, placement new, volatile, integer-zero forms",
+  "compiles": 16,
+  "distance": 1004,
+  "last_problem": "sub_0000000141179DC0: ours is 93 bytes, the original is 108"
  }
 ]
