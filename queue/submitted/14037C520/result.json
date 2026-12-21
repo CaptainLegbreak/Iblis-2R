@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014037C520",
+ "target": "sub_000000014037C520",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Node::Node"
+ ],
+ "functions_verified": [
+  "0x000000014037C520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8f0d73eb588318d13c368f1a32574eb745506a340480633a38fe3dca85c06ec1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 16:47:12",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fc54",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\14037C520\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'new': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
