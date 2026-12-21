@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406AFFA0",
+ "target": "sub_00000001406AFFA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0x18e845bf::D2UIPointStrc::D2UIPointStrc, ?A0x18e845bf::D2UIRectStrc::D2UIRectStrc, GetRectInlined_1406AFFA0"
+ ],
+ "functions_verified": [
+  "0x0000000140667940",
+  "0x00000001406AFFA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4dee029582f0b2df466eb5655a42510b643d272a5cfd1279ecb6415619724a2f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:08:27",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 12:31:39",
+   "released": "2026-12-17 12:34:18",
+   "reason": "IPRA: retail keeps the first rect's height/width in r10/r8 across the call to D2UIWidgetStrc::GetRect (0x140667940), which LTCG knows leaves those volatile registers alone, so it needs no callee-saved register or frame. Logic is right (orientation 2 compares heights, else widths, of this widget and the one at +0xD8, inheriting widgets take the parent's size).",
+   "compiles": 5,
+   "distance": 1018,
+   "last_problem": "sub_00000001406AFFA0: ours is 258 bytes, the original is 276",
+   "best": true
+  }
+ ]
+}
