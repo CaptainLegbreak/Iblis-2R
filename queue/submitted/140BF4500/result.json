@@ -1,0 +1,22 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF4500",
+ "target": "stbi__YCbCr_to_RGB_simd",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BF4500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ed25a56827cf7735c1ad5735f9c4c362262c8bde0f58af93440a8cbdbf437359",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:30:54",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": []
+}
