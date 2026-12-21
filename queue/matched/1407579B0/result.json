@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407579B0",
+ "target": "Object_140757530::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0xa482a2a5::ReadVarint32FromArray, Object_140757530::has_field1, Object_140757530::has_field2, Object_140757530::has_field3, Object_140757530::field3, Object_140757530::has_field4, Object_140757530::field4, Object_140757530::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001407579B0",
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "22028118911fd8ddf7dc96ed32e7bd64316eda048df25eb7bfef16b53efb1031",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:12:07",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20"
+}

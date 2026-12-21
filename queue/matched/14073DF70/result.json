@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014073DF70",
+ "target": "Object_14073D6E0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0x0155f6ee::ReadVarint32FromArray, Object_14073D6E0::has_field1, Object_14073D6E0::has_field2, Object_14073D6E0::has_field3, Object_14073D6E0::has_field4, Object_14073D6E0::has_field5, Object_14073D6E0::unknown_fields, Object_14073D6E0::field1, Object_14073D6E0::field2, Object_14073D6E0::field5"
+ ],
+ "functions_verified": [
+  "0x000000014073DF70",
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dd2cd06942747dcc8139d2a967a591350edee818dc4fbf0974fc2343f76aa19a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:08:51",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:47:55",
+   "released": "2026-12-17 03:57:48",
+   "reason": "BCBD60 quaternion raw398vs397 not1-byte parity; m128 mutable-diagonal379 mechanism retained after7 probes.73DF70 length325 blocked privateUnknownSize673/31 gate after2 source/fidelity probes. Precise NOTES; no helper bypass.",
+   "compiles": 2,
+   "distance": 31,
+   "last_problem": "?A0x618f37a9::UnknownFieldsSize: 31 byte(s) differ, first at +0x2: ours 57 41 57 48 83 ec 20 33 / original 56 41 57 48 83 ec 20 33",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20"
+}

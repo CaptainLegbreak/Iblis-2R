@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014142BBB0",
+ "target": "sub_000000014142BBB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, CodedOutput_1413D2BF0::CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::~CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::Refresh, Message_14142BBB0::set_has_field1, Message_14142BBB0::set_has_field2, Message_14142BBB0::set_has_field3, Message_14142BBB0::set_has_field4, Message_14142BBB0::set_has_field5, Message_14142BBB0::set_has_field6, Message_14142BBB0::set_has_field7, Message_14142BBB0::set_has_field8, Message_14142BBB0::mutable_field1, Message_14142BBB0::mutable_field2, Message_14142BBB0::mutable_field3, Message_14142BBB0::mutable_field4, Message_14142BBB0::mutable_field5, Message_14142BBB0::mutable_field7, Message_14142BBB0::mutable_field8, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014142BBB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5085873ceab9091a455b17aff47c3a17bb373420d920d5daca380b65b47739cc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:23:03",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:19"
+}

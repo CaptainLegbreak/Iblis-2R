@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407445C0",
+ "target": "Object_140743E00::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32SignExtended, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::Int32Size, google::protobuf::internal::WireFormatLite::EnumSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0xf9ecad03::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Object_140743E00::has_field1, Object_140743E00::field1, Object_140743E00::has_field2, Object_140743E00::field2, Object_140743E00::has_field3, Object_140743E00::field3, Object_140743E00::has_field4, Object_140743E00::field4, Object_140743E00::has_field5, Object_140743E00::field5, Object_140743E00::has_field6, Object_140743E00::field6, Object_140743E00::unknown_fields, MessageSizeNoVirtual"
+ ],
+ "functions_verified": [
+  "0x00000001407445C0",
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "98281facba43b181a8fe12b69eee4d5824d5fd8653efc57794112abc9fd050bc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:09:19",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20"
+}

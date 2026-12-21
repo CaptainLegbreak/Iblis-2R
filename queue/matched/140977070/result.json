@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140977070",
+ "target": "Builder_140977070::Insert",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_14090FB40::Handle_14090FB40, Handle_14090FB40::~Handle_14090FB40"
+ ],
+ "functions_verified": [
+  "0x0000000140977070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9b8dab5d13f3316dc5ea796232915479bb0e9ef6997d0ecd19fa03d56f422b94",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 23:56:15",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 7,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20"
+}

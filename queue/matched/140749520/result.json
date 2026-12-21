@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140749520",
+ "target": "Object_140748C30::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0x03760af6::ReadVarint32FromArray, Object_140748C30::has_field1, Object_140748C30::field1, Object_140748C30::has_field2, Object_140748C30::has_field3, Object_140748C30::has_field4, Object_140748C30::field4, Object_140748C30::has_field5, Object_140748C30::has_field6, Object_140748C30::field6, Object_140748C30::unknown_fields, Object_140748C30::field2, Object_140748C30::field3, Object_140748C30::field5"
+ ],
+ "functions_verified": [
+  "0x0000000140749520",
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b0484873fff6a2a56cf5a7b02f056f7da8313a60693634b031c283f37fbc9f2a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:09:46",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-17 02:25:17",
+   "released": "2026-12-17 02:32:24",
+   "reason": "logic matches field for field (429 vs 456); original keeps total/this/hasbits in r8/r9/r10 across calls to middleware 0x140A6BCC0 and 0x140A6CFB0 with no saved registers (LTCG register knowledge), same blocker as 0x14118E1C0",
+   "compiles": 2,
+   "distance": 1027,
+   "last_problem": "sub_0000000140749520: ours is 429 bytes, the original is 456",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20"
+}

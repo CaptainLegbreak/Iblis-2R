@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411DB780",
+ "target": "Object_1411DB040::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0xf4189817::ReadVarint32FromArray, Object_1411DB040::has_field1, Object_1411DB040::field1, Object_1411DB040::has_field2, Object_1411DB040::has_field5, Object_1411DB040::field5, Object_1411DB040::has_field6, Object_1411DB040::field6, Object_1411DB040::has_field7, Object_1411DB040::field7, Object_1411DB040::field4_size, Object_1411DB040::field4, Object_1411DB040::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0",
+  "0x00000001411DB780"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x8 -> +0x10, r14 home +0x10 -> +0x18; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "484b6720bd58d09dffec89f7db66e9d2f2b8b5639624d09d74301c6689345660",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:39:15",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20"
+}

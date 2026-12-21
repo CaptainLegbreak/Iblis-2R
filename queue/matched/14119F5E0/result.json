@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014119F5E0",
+ "target": "Message_14119F5E0::~Message_14119F5E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtoString_1413B9650::~ProtoString_1413B9650, ??_GProtoString_1413B9650@@QEAAPEAXI@Z, FreeProtoString"
+ ],
+ "functions_verified": [
+  "0x000000014119F5E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2685c0d8448416b85513d31dde957c3558fc45b82c6da9700018f39312a3784d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 22:40:01",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 14:16:40",
+   "released": "2026-12-20 22:25:02",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20"
+}

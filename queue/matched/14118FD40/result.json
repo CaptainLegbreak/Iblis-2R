@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014118FD40",
+ "target": "sub_000000014118FD40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, ReadPrimitive, google::protobuf::_N::?$RepeatedField::size, google::protobuf::_N::?$RepeatedField::Add, google::protobuf::_N::?$RepeatedField::AddAlreadyReserved, google::protobuf::_N::?$RepeatedField::Capacity"
+ ],
+ "functions_verified": [
+  "0x000000014118FD40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fadd8df4d9971f36f566e6783e7b438e9e095a2b0b0b716be28c3e9daa3cf7ae",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:10:23",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20"
+}

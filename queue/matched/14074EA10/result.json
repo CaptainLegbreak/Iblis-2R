@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014074EA10",
+ "target": "Object_14074D530::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32SignExtended, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::Int32Size, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0x71e96d49::ReadVarint32FromArray, Object_14074D530::has_field1, Object_14074D530::field1, Object_14074D530::has_field2, Object_14074D530::field2, Object_14074D530::has_field3, Object_14074D530::field3, Object_14074D530::has_field4, Object_14074D530::field4, Object_14074D530::has_field5, Object_14074D530::field5, Object_14074D530::has_field6, Object_14074D530::has_field7, Object_14074D530::has_field8, Object_14074D530::field8, Object_14074D530::has_field9, Object_14074D530::field9, Object_14074D530::has_field10, Object_14074D530::field10, Object_14074D530::has_field11, Object_14074D530::has_field12, Object_14074D530::field12, Object_14074D530::has_field13, Object_14074D530::field13, Object_14074D530::has_field14, Object_14074D530::field14, Object_14074D530::has_field15, Object_14074D530::field15, Object_14074D530::has_field16, Object_14074D530::field16, Object_14074D530::has_field17, Object_14074D530::field17, Object_14074D530::has_field18, Object_14074D530::field18, Object_14074D530::has_field19, Object_14074D530::field19, Object_14074D530::has_field20, Object_14074D530::field20, Object_14074D530::has_field21, Object_14074D530::field21, Object_14074D530::has_field22, Object_14074D530::field22, Object_14074D530::has_field23, Object_14074D530::field23, Object_14074D530::has_field24, Object_14074D530::has_field25, Object_14074D530::field25, Object_14074D530::has_field26, Object_14074D530::field26, Object_14074D530::has_field27, Object_14074D530::field27, Object_14074D530::has_field28, Object_14074D530::field28, Object_14074D530::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x000000014074EA10",
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "790564a98b09dbad7674baf144246b444b9c6991b0a8f6215d6e1c69213de8e1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:10:26",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:14:28",
+   "released": "2026-12-20 00:27:42",
+   "reason": "Protobuf ByteSize, same blocker as 0x1407408A0 and 0x140734E60: LTCG keeps r8-r11 live across the varint-size helper 0x140A6CFB0, so it only matches with that helper defined static noinline in the unit, and match.py then compares the helper too. Needs a match.py option to mark such a definition as an uncompared register-allocation stub (raised with the owner). Only a placeholder was compiled; please mark it blocked so the queue stops handing it out.",
+   "compiles": 1,
+   "distance": 2862,
+   "last_problem": "sub_000000014074EA10: ours is 3 bytes, the original is 1865",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014127D220",
+ "target": "Object_1411A8400::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0xbe9be9a0::ReadVarint32FromArray, Object_1411A8400::has_field1, Object_1411A8400::has_field2, Object_1411A8400::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0",
+  "0x000000014127D220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f6510b38ec37e7e1eb45a29d2b6816316d7568969b25971a46d4940e06311cd6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 15:00:20",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-hhbb",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:05:53",
+   "released": "2026-12-13 00:08:48",
+   "reason": "LTCG: original keeps the flag-derived count in r8 and this in r9 across the call to 140A6CFB0 (callee known not to clobber them); a normal compile saves rbx/rdi. Same family as 1411D3010",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "Widget_14127D220::Update: ours is 80 bytes, the original is 77",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20"
+}
