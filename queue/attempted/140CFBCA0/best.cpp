@@ -1,3 +1,7 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+extern "C" void* memset(void*, int, unsigned long long);
+#pragma intrinsic(memset)
 struct sub_00000001406AF190_Heap
 {
     virtual void Slot0();
@@ -26,10 +30,13 @@ Widget_0000000140CFBCA0* sub_0000000140CFBCA0(void* pUnused, void* pArg1, void* 
     {
         sub_000000014066E350(pMemory, pArg1, pArg2);
         Widget_0000000140CFBCA0* pWidget = static_cast<Widget_0000000140CFBCA0*>(pMemory);
+        memset(&pWidget->p168, 0, 8);
+        _ReadWriteBarrier();
         pWidget->pVtbl = g_0000000141799E70;
-        pWidget->p168 = nullptr;
-        pWidget->n170 = 0;
-        return pWidget;
+        Widget_0000000140CFBCA0* pRet = pWidget;
+        _ReadWriteBarrier();
+        memset(&pWidget->n170, 0, 4);
+        return pRet;
     }
     return nullptr;
 }
