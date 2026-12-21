@@ -474,9 +474,9 @@ def generate(va):
             # repeated string or bytes: RepeatedPtrField<string>::Add out of line, ReadString/ReadBytes, and for a
             # string the UTF-8 check on the element just read
             nm = f['name']
-            f['ctype'], f['size'], f['align'] = 'RepeatedPtrField_14015C740', 0x18, 8
+            f['ctype'], f['size'], f['align'] = '::google::protobuf::RepeatedPtrField< ::google::protobuf::string>', 0x18, 8
             f['ptype'] = 'string' if f['reader'] == 0x140A7CB80 else 'bytes'
-            decls.append(REPEATED)
+            decls.append('struct RepeatedPtrField_14015C740;')
             try:
                 aname, atext = registry_decl(f['add'])
                 atype = re.match(r'\s*(\w+)\s*\*', atext).group(1)
@@ -485,16 +485,15 @@ def generate(va):
             if atype not in ('::google::protobuf::string', 'String_140035890'):
                 decls.append(fwd(atype))
             decls.append('%s* %s(RepeatedPtrField_14015C740* pField);   // 0x%016X' % (atype, aname, f['add']))
-            arg = '%s(&%s_)' % (aname, nm)
+            arg = '%s(reinterpret_cast<RepeatedPtrField_14015C740*>(&%s_))' % (aname, nm)
             if atype not in ('::google::protobuf::string', 'String_140035890'):
                 decls.append('// iblis: differs %s is protobuf\'s string (Blizzard\'s String_140035890)' % atype)
                 arg = 'reinterpret_cast< ::google::protobuf::string*>(%s)' % arg
             publics += ['    inline ::google::protobuf::string* add_%s() { return %s; }' % (nm, arg),
-                        '    inline int %s_size() const { return %s_.nSize; }' % (nm, nm),
-                        '    inline const ::google::protobuf::string& %s(int index) const {' % nm,
-                        '      return *static_cast<const ::google::protobuf::string*>(%s_.ppElements[index]);' % nm,
-                        '    }']
+                        '    inline int %s_size() const { return %s_.size(); }' % (nm, nm),
+                        '    inline const ::google::protobuf::string& %s(int index) const { return %s_.Get(index); }' % (nm, nm)]
             incs_extra.add('#include "google/protobuf/generated_message_util.h"')
+            incs_extra.add('#include "google/protobuf/repeated_field.h"')
             f['read'] = ('::google::protobuf::internal::WireFormatLite::%s(\n'
                          '                input, this->add_%s())'
                          % ('ReadString' if f['reader'] == 0x140A7CB80 else 'ReadBytes', nm))

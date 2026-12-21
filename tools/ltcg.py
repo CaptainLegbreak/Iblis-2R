@@ -423,17 +423,19 @@ def strip(obj, fsym, marker_for, drops):
                 continue
             at += ins.size
         # the trial walk above skipped every candidate mov; redo the decision exactly in the real layout below
-    pos, at = {}, fsym['value']
-    out = bytearray(data[:fsym['value']])
+    starts = [ins.address for ins in insns]
+    short = set()
     layout = []
     moved = set(fwd.values())
+    old_slot = {}
+    at = fsym['value']
     for ins in insns:
-        pos[ins.address] = at
+        old_slot[ins.address] = len(layout)
         if ins.address in gone:
             m = fwd.get(ins.address)
             if m is not None:
                 b = bytes(byaddr[m].bytes)
-                layout.append((None, b))   # a label on the moved load stays where its block starts
+                layout.append((ins.address, None, b))   # a label on the moved load stays where its block starts
                 at += len(b)
                 continue
             la = zsites.get(ins.address)
@@ -441,18 +443,19 @@ def strip(obj, fsym, marker_for, drops):
                 b = repl[la]
                 o = at - fsym['value']
                 if want[o:o + len(b)] == b:
-                    layout.append((None, b))
+                    layout.append((ins.address, None, b))
                     at += len(b)
                     moved.add(la)
             continue
         if ins.address in moved:
             continue
         if ins.address in pad:
-            n = -at % (4 if tpad and ins.address == tpad[0] else 16)
-            layout.append((None, NOPS_FOR(n)))
+            align = 4 if tpad and ins.address == tpad[0] else 16
+            layout.append((None, None, ('pad', align)))
+            n = -at % align
             at += n
             for a in pad[ins.address]:
-                pos[a] = pos[ins.address]
+                old_slot[a] = len(layout) - 1
             continue
         if ins.address in bare and want is not None:
             n = -at % 16
@@ -460,18 +463,67 @@ def strip(obj, fsym, marker_for, drops):
             if n and want[o:o + n] == NOPS_FOR(n):
                 if os.environ.get('LTCG_DEBUG'):
                     print('ltcg: padded loop head %#x with %d' % (ins.address, n), file=sys.stderr)
-                layout.append((None, NOPS_FOR(n)))
+                layout.append((None, None, NOPS_FOR(n)))
                 at += n
-                pos[ins.address] = at
+                old_slot[ins.address] = len(layout)
         if ins.address in padded:
             continue
         if ins.address in repl:
-            layout.append((None, repl[ins.address]))
+            layout.append((ins.address, None, repl[ins.address]))
             at += len(repl[ins.address])
             continue
-        layout.append((ins, None))
+        layout.append((ins.address, ins, None))
         at += ins.size
-    pos[end] = at
+
+    # removing dropped-argument bytes can bring a rel32 branch inside the rel8 range; like LTCG, re-layout and
+    # shorten such branches to their shortest form before comparing
+    slot_at = []
+    for _ in range(len(insns) + 2):
+        slot_at = [fsym['value']] * (len(layout) + 1)
+        at = fsym['value']
+        for i, (old, ins, payload) in enumerate(layout):
+            slot_at[i] = at
+            if ins is not None:
+                at += 2 if old in short else ins.size
+            elif isinstance(payload, tuple):
+                at += -at % payload[1]
+            else:
+                at += len(payload)
+        slot_at[len(layout)] = at
+
+        def map_new(off):
+            if off >= end:
+                return off - end + slot_at[len(layout)]
+            if off < fsym['value']:
+                return off
+            k = bisect.bisect_right(starts, off) - 1
+            a = starts[k]
+            v = slot_at[old_slot[a]]
+            if a in gone or a in padded:
+                return v
+            return v + (off - a)
+
+        changed = False
+        for old, ins, payload in layout:
+            if ins is None or old is None or old in short:
+                continue
+            b0 = bytes(ins.bytes)
+            is_jmp = ins.size == 5 and b0[0] == 0xE9
+            is_jcc = ins.size == 6 and b0[0] == 0x0F and 0x80 <= b0[1] <= 0x8F
+            if not (is_jmp or is_jcc) or not ins.operands or ins.operands[0].type != x86.X86_OP_IMM:
+                continue
+            if any(o in rel_at for o in range(ins.address, ins.address + ins.size)):
+                continue
+            nd = map_new(ins.operands[0].imm) - (slot_at[old_slot[old]] + 2)
+            if -128 <= nd < 128:
+                short.add(old)
+                changed = True
+        if not changed:
+            break
+
+    pos = {a: slot_at[old_slot[a]] for a in old_slot}
+    pos[end] = slot_at[len(layout)]
+    at = slot_at[len(layout)]
 
     def new(off):
         """New offset of old offset `off` (an offset inside a removed instruction maps to where it was)."""
@@ -484,17 +536,30 @@ def strip(obj, fsym, marker_for, drops):
         if a in gone or a in padded:
             return pos[a]
         return pos[a] + (off - a)
-    starts = [ins.address for ins in insns]
 
     # rebuild the bytes, fixing every relative branch inside the section that is not relocated
-    for ins, nops in layout:
+    out = bytearray(data[:fsym['value']])
+    at = fsym['value']
+    for old, ins, payload in layout:
         if ins is None:
-            out += nops
+            if isinstance(payload, tuple):
+                payload = NOPS_FOR(-at % payload[1])
+            out += payload
+            at += len(payload)
+            continue
+        relocated = any(o in rel_at for o in range(ins.address, ins.address + ins.size))
+        if old in short:
+            b0 = bytes(ins.bytes)
+            op = 0xEB if b0[0] == 0xE9 else 0x70 + (b0[1] - 0x80)
+            t = ins.operands[0].imm
+            nd = new(t) - (new(old) + 2)
+            if not -128 <= nd < 128:
+                return None, []
+            out += bytes([op, nd & 0xFF])
+            at += 2
             continue
         b = bytearray(ins.bytes)
-        relocated = any(o in rel_at for o in range(ins.address, ins.address + ins.size))
-        if not relocated and (ins.group(capstone.CS_GRP_JUMP) or ins.group(capstone.CS_GRP_CALL)) and ins.operands \
-                and ins.operands[0].type == x86.X86_OP_IMM:
+        if not relocated and (ins.group(capstone.CS_GRP_JUMP) or ins.group(capstone.CS_GRP_CALL)) and ins.operands                 and ins.operands[0].type == x86.X86_OP_IMM:
             t = ins.operands[0].imm
             nd = new(t) - (new(ins.address) + ins.size)
             n = ins.imm_size if ins.imm_size else (1 if ins.size == 2 else 4)
@@ -505,6 +570,7 @@ def strip(obj, fsym, marker_for, drops):
             else:
                 b[-4:] = struct.pack('<i', nd)
         out += b
+        at += len(b)
     out += data[end:]
     o2 = copy.copy(obj)
     o2.sections = [dict(s) for s in obj.sections]
