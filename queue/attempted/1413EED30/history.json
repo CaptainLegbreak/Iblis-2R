@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:25:18Z",
+  "released": "2026-12-21 03:31:45Z",
+  "reason": "make-shared family: 3 bytes, rax/rcx copy before the null test; see NOTES",
+  "compiles": 18,
+  "distance": 1002,
+  "last_problem": "sub_00000001413EED30: ours is 170 bytes, the original is 173",
+  "best": true
+ }
+]
