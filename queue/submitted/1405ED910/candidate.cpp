@@ -1,11 +1,12 @@
-#include <new>
-
 struct Payload_1405ED910
 {
     char aData[0x28];
-
-    Payload_1405ED910(const Payload_1405ED910& other);   // 0x000000014005D060
 };
+namespace String_000000014005D060
+{
+    Payload_1405ED910* String_000000014005D060(Payload_1405ED910* pTo, const Payload_1405ED910* pFrom);   // 0x000000014005D060
+    // iblis: differs the target passes separate destination and source pointers (copy construction); the verified tree names this address as a one-argument constructor
+}
 extern char g_0000000141717B20[];   // 0x0000000141717B20
 extern char g_000000014173AF88[];   // 0x000000014173AF88
 
@@ -25,12 +26,12 @@ struct Event_1405ED910
 
 __forceinline void CopyBound_1405ED910(Bound_1405ED910* pTo, const Bound_1405ED910* pFrom)
 {
-    new (&pTo->tPayload0) Payload_1405ED910(pFrom->tPayload0);
+    String_000000014005D060::String_000000014005D060(&pTo->tPayload0, &pFrom->tPayload0);
     *reinterpret_cast<DoubleBox_1405ED910*>(&pTo->f28) = *reinterpret_cast<const DoubleBox_1405ED910*>(&pFrom->f28);
     pTo->n30 = pFrom->n30;
 }
 
-// Copies the callable into pWhere: the payload through its copy constructor, a double and an int, then sets the final vtable.
+// Copies the callable into pWhere: the payload through its copy helper, a double and an int, then sets the final vtable.
 // 0x00000001405ED910
 Event_1405ED910* sub_00000001405ED910(const Event_1405ED910* pThis, Event_1405ED910* pWhere)
 {
