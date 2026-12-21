@@ -25,19 +25,19 @@ public:
 };
 
 // the message whose vtable at slot 0 has 0x00000001407419A0 (its deleting destructor)
-class Object_1407419A0 : public ::google::protobuf::Message
+class Object_140D6CCC0_1407419A0 : public ::google::protobuf::Message
 {
 public:
     inline bool has_field1() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_140748F50& field1(const Object_1407419A0* default_instance) const {
+    inline const Message_140748F50& field1(const Object_140D6CCC0_1407419A0* default_instance) const {
       return field1_ != NULL ? *field1_ : *default_instance->field1_;
     }
     inline bool has_field2() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const Message_14073D9F0& field2(const Object_1407419A0* default_instance) const {
+    inline const Message_14073D9F0& field2(const Object_140D6CCC0_1407419A0* default_instance) const {
       return field2_ != NULL ? *field2_ : *default_instance->field2_;
     }
     inline bool has_field3() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline const Message_14073FB60& field3(const Object_1407419A0* default_instance) const {
+    inline const Message_14073FB60& field3(const Object_140D6CCC0_1407419A0* default_instance) const {
       return field3_ != NULL ? *field3_ : *default_instance->field3_;
     }
     inline bool has_field4() const { return (_has_bits_[0] & 0x00000008u) != 0; }
@@ -45,13 +45,13 @@ public:
     inline bool has_field5() const { return (_has_bits_[0] & 0x00000010u) != 0; }
     inline ::google::protobuf::uint32 field5() const { return field5_; }
     inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Object_1407419A0* default_instance_;   // 0x0000000141DEB898
+    static Object_140D6CCC0_1407419A0* default_instance_;   // 0x0000000141DEB898
     inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
     Message_140748F50* mutable_field1();   // 0x0000000140718AE0
     Message_14073D9F0* mutable_field2();   // 0x00000001404E56B0
     Message_14073FB60* mutable_field3();   // 0x00000001404E5770
 
-    Object_1407419A0();
+    Object_140D6CCC0_1407419A0();
 
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x0000000140741BA0
     int ByteSize() const;
@@ -71,12 +71,12 @@ private:
 };
 
 // 0x0000000140D6CCC0
-int Object_1407419A0::ByteSize() const {
+int Object_140D6CCC0_1407419A0::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
     // read once for the group, as the image does (LTCG)
-    const Object_1407419A0* default_instance = default_instance_;
+    const Object_140D6CCC0_1407419A0* default_instance = default_instance_;
     // optional .Message_140748F50 field1 = 1;
     if (has_field1()) {
       total_size += 1 +

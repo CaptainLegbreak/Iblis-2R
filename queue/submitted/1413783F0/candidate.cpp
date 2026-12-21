@@ -34,7 +34,7 @@ struct Node_140CA9E50
     char aValueInline[0x10];                // 0x50
 };
 
-unsigned long long sub_0000000140064860(const char* pData, unsigned long long nSize);   // 0x0000000140064860
+unsigned long long sub_0000000140064860(const void* pData, unsigned long long nSize);   // 0x0000000140064860
 Node_140CA9E50** sub_0000000140069FB0(unsigned long long nIndex, Node_140CA9E50** ppBucket, const String_140CA9E50* pKey);   // 0x0000000140069FB0
 
 struct Map_1413783F0
