@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001407E8880: ours is 175 bytes, the original is 176",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:27:47Z",
+  "released": "2026-12-21 03:35:27Z",
+  "reason": "agree: 1 byte, prologue only. The original saves rsi/rdi in the prologue and pushes r14 (only rbx shrink-wrapped); ours pushes rsi and shrink-wraps rdi/r14. Also tried an int loop index and a RefPtr element with an inline dtor called through pEnd[i]: unchanged",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_00000001407E8880: ours is 175 bytes, the original is 176"
  }
 ]
