@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 06:01:19Z",
+  "reason": "SSE-heavy (17 xmm ops) transform; needs an intrinsics rewrite"
+ }
+]
