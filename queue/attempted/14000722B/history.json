@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 02:41:41Z",
+  "released": "2026-12-21 02:42:57Z",
+  "reason": "hand-written asm (codec routine), not compiler output; owner item",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_000000014000722B: ours ends after 3 bytes, but the original continues (next byte e5)"
+ }
+]
