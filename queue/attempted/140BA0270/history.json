@@ -8,5 +8,15 @@
   "compiles": 28,
   "distance": null,
   "last_problem": "sub_0000000140BA0270: ours ends after 129 bytes, but the original continues (next byte 47)"
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:34:07Z",
+  "released": "2026-12-21 03:38:25Z",
+  "reason": "1 byte, register order of the two chars; see NOTES",
+  "compiles": 11,
+  "distance": null,
+  "last_problem": "sub_0000000140BA0270: ours ends after 139 bytes, but the original continues (next byte c3)"
  }
 ]
