@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014126D6F0",
+ "target": "Message_14126D6F0::~Message_14126D6F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator, ProtoString_1413B9650::~ProtoString_1413B9650, ProtoString_1413B9650::operator delete, ??_GProtoString_1413B9650@@QEAAPEAXI@Z, RepeatedPtrField_14126D6F0::~RepeatedPtrField_14126D6F0, RepeatedStringField_14126D6F0::~RepeatedStringField_14126D6F0, Metadata_14126D6F0::~Metadata_14126D6F0, Base_14126D6F0::~Base_14126D6F0, Message_14126D6F0::SharedDtor"
+ ],
+ "functions_verified": [
+  "0x000000014126D6F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3f38bc919831d54ad9a34a3f9261c0f4fbc4e8f06a679afcc9d76ab7b76c9838",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 18:00:44",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-19 02:35:20",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

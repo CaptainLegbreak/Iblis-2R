@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C2D740",
+ "target": "sub_0000000140C2D740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Element_C2D740::Element_C2D740, Element_C2D740::~Element_C2D740, ??_GElement_C2D740@@QEAAPEAXI@Z, DestroyRange_C2D740"
+ ],
+ "functions_verified": [
+  "0x0000000140C2D740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0f5a14cf209ca6f02163f5ef5a721338c8f6e2c42a6906ed32dbc228b7e7480c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 18:00:47",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 10:07:40",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

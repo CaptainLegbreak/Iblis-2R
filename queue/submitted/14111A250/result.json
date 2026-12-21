@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014111A250",
+ "target": "sub_000000014111A250",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_14008F8C0::Get, ClearSlot_14111A250"
+ ],
+ "functions_verified": [
+  "0x000000014111A250"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9bc1565c4b5ce560b01fb4f5cd8ba4b92ba656b52c6818fa3e0185d3d2c24c23",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 18:00:42",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 10:07:40",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
