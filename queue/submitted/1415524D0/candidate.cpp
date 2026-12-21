@@ -1,8 +1,10 @@
+// iblis: opt:s
 // iblis: eh:sc
-// The STL's ctype<wchar_t>::_Getcat: makes the facet for a locale when the caller has none yet, filling its
-// character-class table and its conversion data from a _Locinfo for the locale's name.
+// An STL facet's _Getcat (vtable 0x1415E76E8, category 6): makes the facet from a _Locinfo for the locale's name
+// when the caller has none yet. Same shape as lane 7's 0x14155258C.
 void* sub_0000000140BD1BC0(unsigned long long nSize);   // 0x0000000140BD1BC0
-void sub_00000001405B4DA0(void* pMemory, unsigned long long nSize);   // 0x00000001405B4DA0
+void operator delete(void* pMemory, unsigned long long nSize);   // 0x00000001405B4DA0
+// iblis: differs the sized delete the new-expression cleanup calls with the facet size; the image has one runtime delete at this address
 extern const char g_00000001415E76E8[];   // 0x00000001415E76E8
 extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
@@ -51,8 +53,8 @@ namespace std
     class _Locinfo
     {
     public:
-        explicit _Locinfo(const char* _Pch);
-        ~_Locinfo() noexcept;
+        explicit _Locinfo(const char* _Pch);   // 0x00000001407C2130
+        ~_Locinfo() noexcept;   // 0x00000001407C21A0
 
         _Ctypevec _Getctype() const { return ::_Getctype(); }
         _Cvtvec _Getcvt() const { return ::_Getcvt(); }
@@ -94,7 +96,6 @@ struct Facet_1415524D0
     }
 
     static void* operator new(unsigned long long nSize) { return sub_0000000140BD1BC0(nSize); }
-    static void operator delete(void* pMemory, unsigned long long nSize) { sub_00000001405B4DA0(pMemory, nSize); }
 };
 
 // The STL facet's _Getcat: makes the facet (no locale data kept) when the caller has none yet.
