@@ -30,5 +30,16 @@
   "distance": 1020,
   "last_problem": "D2CMPSpriteBuildPath: ours is 1030 bytes, the original is 1010",
   "best": true
+ },
+ {
+  "chat": "2r-big1",
+  "contributor": "claude",
+  "claimed": "2026-12-21 09:51:56Z",
+  "released": "2026-12-21 10:03:39Z",
+  "reason": "partial: 1014 vs 1010 B, shared FlatPath block and decoded jump tables match; token cmove register and case-4 tail merge still off; see NOTES.md and best.cpp",
+  "compiles": 21,
+  "distance": 1004,
+  "last_problem": "D2CMPSpriteBuildPath: ours is 1014 bytes, the original is 1010",
+  "best": true
  }
 ]

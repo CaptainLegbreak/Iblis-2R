@@ -1,53 +1,142 @@
-// Complete primary D2CMP/SRC/SpriteCache.cpp376..509 plus FlatPath328. This target formats only a local gameplay asset pathname; no asset loading or loader implementation is included.
-// Modern four inputs are Context*,output,U64capacity,name. Matched purefont-path builder1406D6D50 independently proves formatter buffer+size_tcapacity contract; prior void* second was only opaque wrapper view.
-struct Gfx{char unmodeledPrefix[8];unsigned char flags,component;int unitType,unitIndex,mode,overlay;unsigned unitToken,componentToken,armorType,modeToken,wclassToken;const char*name;int frames;void*celFile;int drawFlag;void*cel;int direction;unsigned contextFlags;};
-int sub_00000001400649E0(char*,unsigned long long,const char*,...); // 0x00000001400649E0
-int sub_0000000141575480(const char*,const char*); // 0x0000000141575480
-extern int g_0000000141D1C5DC; // 0x0000000141D1C5DC
-__forceinline int FlatPath(char*out,unsigned long long bound,const char*dir,const char*name,Gfx*context){if(g_0000000141D1C5DC){sub_00000001400649E0(out,bound,"%s\\%s.dcc",dir,name);context->contextFlags|=1;}else sub_00000001400649E0(out,bound,"%s\\%s.dc6",dir,name);return 1;}
+// D2R port of SpriteCache path building (D2CMPSpriteBuildPath, Iblis-Codex 1.14d 0x005FE610
+// Source/D2CMP/SRC/SpriteCache.cpp).  D2R passes the context first and the output size alongside the
+// buffer; all formatted paths go through the common formatter sub_00000001400649E0.
+
+struct D2GfxDataStrc_140C9B6F0
+{
+    char pad00[0x08];
+    int nFlags;                          // 0x08
+    int nUnitType;                       // 0x0C
+    int nUnitIndex;                      // 0x10
+    int nMode;                           // 0x14
+    int nOverlay;                        // 0x18
+    unsigned int dwUnitToken;            // 0x1C
+    unsigned int dwComponentToken;       // 0x20
+    char pad24[0x0C];
+    const char* szName;                  // 0x30
+    char pad38[0x24];
+    unsigned int dwFlags;                // 0x5C
+};
+
+extern int g_0000000141D1C5DC;   // 0x0000000141D1C5DC
+int sub_00000001400649E0(void* pFirst, void* pSecond, const char* szFormat, ...);   // 0x00000001400649E0
+int sub_0000000141575480(const char* szLeft, const char* szRight);   // 0x0000000141575480
+
 // 0x0000000140C9B6F0
-int D2CMPSpriteBuildPath(Gfx*context,char*out,unsigned long long bound,const char*name){
- // Actual modern caller joins the empty-name failure with the same final buffer-clear/return path.
- if(!*name)goto Fail;
- switch(context->unitType){
- case 3:
- if(!context->name)break;
- return FlatPath(out,bound,"data\\global\\missiles",context->name,context);
- case 4:{
- if(!context->name)break;
- const int mode=context->mode;
- if(mode==4){if(context->flags&2){sub_00000001400649E0(out,bound,"%s\\items\\%s.dc6","data\\global",name);return 1;}sub_00000001400649E0(out,bound,"%s\\items\\%s.dc6","data\\global",name);return 1;}
- if(mode==3){sub_00000001400649E0(out,bound,"%s\\items\\%s.dc6","data\\global",name);return 1;}
- break;
- }
- case 6:
- if(!(context->flags&2))break;
- if(context->overlay==0x7A){sub_00000001400649E0(out,bound,"%s\\%s.dc6","data\\global\\overlays",name);return 1;}
- return FlatPath(out,bound,"data\\global\\overlays",name,context);
- default:{
- int dcc=g_0000000141D1C5DC;
- if(dcc&&!sub_0000000141575480(name,"OYTRlitTNhth")){dcc=0;context->contextFlags&=~1;}
- const char*dir;
- switch(context->unitType){
- case 0:dir="data\\global\\CHARS";break;
- case 1:
- dir="data\\global\\monsters";
- switch(context->unitIndex){
- case 0xF3:case 0x11C:case 0x14D:case 0x220:case 0x22F:case 0x23A:case 0x2C1:case 0x2C5:if(!context->mode)dcc=0;break;
- case 0xF2:case 0xFB:case 0x16F:case 0x209:case 0x2C0:dcc=0;break;
- }break;
- case 2:if(context->unitIndex==0x156||context->unitIndex==0x233)dcc=0;dir="data\\global\\objects";break;
- default:goto Fail;
- }
- char token[4];char component[4];token[3]=0;component[3]=0;
- // Modern token fields are unsigned DWORDs; use their actual raw unsigned-byte view before copying unchanged character bytes.
- const char*unitToken=(const char*)&context->unitToken;const char*componentToken=(const char*)&context->componentToken;
- token[0]=unitToken[0]==' '?0:unitToken[0];token[1]=unitToken[1]==' '?0:unitToken[1];token[2]=unitToken[2]==' '?0:unitToken[2];
- component[0]=componentToken[0]==' '?0:componentToken[0];component[1]=componentToken[1]==' '?0:componentToken[1];component[2]=componentToken[2]==' '?0:componentToken[2];
- if(dcc){sub_00000001400649E0(out,bound,"%s\\%s\\%s\\%s.dcc",dir,token,component,name);context->contextFlags|=1;}
- else sub_00000001400649E0(out,bound,"%s\\%s\\%s\\%s.dc6",dir,token,component,name);
- return 1;
- }
- }
- Fail:*out=0;return 0;
+int D2CMPSpriteBuildPath(D2GfxDataStrc_140C9B6F0* pContext, char* szOut, void* pOutSize, const char* szName)
+{
+    if (!*szName)
+        goto Fail;
+
+    const char* szFlatDir;
+    switch (pContext->nUnitType)
+    {
+    case 3:
+        if (!pContext->szName)
+            goto Fail;
+        szFlatDir = "data\global\missiles";
+        szName = pContext->szName;
+        goto FlatPath;
+
+    case 4:
+        if (!pContext->szName)
+            goto Fail;
+        if (pContext->nMode != 3 && pContext->nMode != 4)
+            goto Fail;
+        sub_00000001400649E0(szOut, pOutSize, "%s\items\%s.dc6", "data\global", szName);
+        return 1;
+
+    case 6:
+        if (!(pContext->nFlags & 2))
+            goto Fail;
+        if (pContext->nOverlay == 0x7A)
+        {
+            sub_00000001400649E0(szOut, pOutSize, "%s\%s.dc6", "data\global\overlays", szName);
+            return 1;
+        }
+        szFlatDir = "data\global\overlays";
+        goto FlatPath;
+
+    default:
+    {
+        int bDcc = g_0000000141D1C5DC;
+        if (bDcc && !sub_0000000141575480(szName, "OYTRlitTNhth"))
+        {
+            bDcc = 0;
+            pContext->dwFlags &= ~1;
+        }
+
+        const char* szDir;
+        switch (pContext->nUnitType)
+        {
+        case 0:
+            szDir = "data\global\CHARS";
+            break;
+
+        case 1:
+            szDir = "data\global\monsters";
+            switch (pContext->nUnitIndex)
+            {
+            case 0xF3: case 0x11C: case 0x14D: case 0x220: case 0x22F: case 0x23A: case 0x2C1: case 0x2C5:
+                if (!pContext->nMode)
+                    bDcc = 0;
+                break;
+
+            case 0xF2: case 0xFB: case 0x16F: case 0x209: case 0x2C0:
+                bDcc = 0;
+                break;
+            }
+            break;
+
+        case 2:
+            if (pContext->nUnitIndex == 0x156 || pContext->nUnitIndex == 0x233)
+                bDcc = 0;
+            szDir = "data\global\objects";
+            break;
+
+        default:
+            goto Fail;
+        }
+
+        char szToken[4];
+        char szComponent[4];
+        szToken[3] = 0;
+        szComponent[3] = 0;
+        const char* szUnitToken = (const char*)&pContext->dwUnitToken;
+        const char* szComponentToken = (const char*)&pContext->dwComponentToken;
+        szToken[0] = szUnitToken[0]; if (szUnitToken[0] == ' ') szToken[0] = 0;
+        szToken[1] = szUnitToken[1]; if (szUnitToken[1] == ' ') szToken[1] = 0;
+        szToken[2] = szUnitToken[2]; if (szUnitToken[2] == ' ') szToken[2] = 0;
+        szComponent[0] = szComponentToken[0]; if (szComponentToken[0] == ' ') szComponent[0] = 0;
+        szComponent[1] = szComponentToken[1]; if (szComponentToken[1] == ' ') szComponent[1] = 0;
+        szComponent[2] = szComponentToken[2]; if (szComponentToken[2] == ' ') szComponent[2] = 0;
+
+        if (bDcc)
+        {
+            sub_00000001400649E0(szOut, pOutSize, "%s\%s\%s\%s.dcc", szDir, szToken, szComponent, szName);
+            pContext->dwFlags |= 1;
+        }
+        else
+        {
+            sub_00000001400649E0(szOut, pOutSize, "%s\%s\%s\%s.dc6", szDir, szToken, szComponent, szName);
+        }
+        return 1;
+    }
+    }
+
+FlatPath:
+    if (g_0000000141D1C5DC)
+    {
+        sub_00000001400649E0(szOut, pOutSize, "%s\%s.dcc", szFlatDir, szName);
+        pContext->dwFlags |= 1;
+    }
+    else
+    {
+        sub_00000001400649E0(szOut, pOutSize, "%s\%s.dc6", szFlatDir, szName);
+    }
+    return 1;
+
+Fail:
+    *szOut = 0;
+    return 0;
 }
