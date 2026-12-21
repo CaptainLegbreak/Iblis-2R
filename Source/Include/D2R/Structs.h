@@ -9746,6 +9746,7 @@ struct Object_140FB6CD0;
 struct Object_140FB8930;
 struct Object_140FBB530;
 struct Object_140FBCF60;
+struct Object_140FBDF30;
 struct Object_140FC5720;
 struct Object_140FCBAA0;
 struct Object_140FDF0D0;
@@ -11555,6 +11556,7 @@ struct Range_1406DB060;
 struct Range_14097F5C0;
 struct Range_140982750;
 struct Range_1409FF880;
+struct Range_140A2F4B0;
 struct Range_140A43530;
 struct Range_140A43590;
 struct Range_140B37530;
@@ -12305,6 +12307,7 @@ struct ResourceRef_140A59AD0;
 struct Resource_0000000140A47F50;
 struct Resource_140A2D400;
 struct Resource_140A2F2A0;
+struct Resource_140A2F4B0;
 struct Resource_140A2FE30;
 struct Resource_140A37B10;
 struct Resource_140A42C20;
@@ -13286,6 +13289,7 @@ struct State_1409F33E0;
 struct State_1409F4C40;
 struct State_140A057E0;
 struct State_140A2DF40;
+struct State_140A2F4B0;
 struct State_140A33470;
 struct State_140AEA9A0;
 struct State_140B80F30;
@@ -14331,6 +14335,7 @@ struct Table_1409F6AD0;
 struct Table_140A0CAD0;
 struct Table_140A10120;
 struct Table_140A2F1D0;
+struct Table_140A2F4B0;
 struct Table_140A42C20;
 struct Table_140A43590;
 struct Table_140A4BBD0;
@@ -83852,6 +83857,13 @@ struct Object_140FBCF60
     int m124;                                        // +0x124  0x0000000140FBCF60
 };
 
+struct Object_140FBDF30
+{
+    char _unk0x00[0x8];
+    void* pOwner;                                    // +0x08  0x0000000140FBDF30
+    void* aFields[7];                                // +0x10  0x0000000140FBDF30
+};
+
 struct Object_140FC5720
 {
     char _unk0x00[0x8];
@@ -96490,6 +96502,12 @@ struct Range_1409FF880
     Range_1409FF880* pOverlap;                       // +0x18  0x00000001409FF880
 };
 
+struct Range_140A2F4B0
+{
+    char _unk0x00[0x8];
+    unsigned int nOffset;                            // +0x08  0x0000000140A2F4B0
+};
+
 struct Range_140A43530
 {
     unsigned int nStart;                             // +0x00  0x0000000140A43530
@@ -101289,6 +101307,14 @@ struct Resource_140A2F2A0
 {
     char _unk0x00[0x8];
     void* pData;                                     // +0x08  0x0000000140A2BFA0
+};
+
+struct Resource_140A2F4B0
+{
+    char _unk0x00[0x8];
+    unsigned long long nDescriptor;                  // +0x08  0x0000000140A2F4B0
+    char _unk0x10[0x18];
+    State_140A2F4B0* pState;                         // +0x28  0x0000000140A2F4B0
 };
 
 struct Resource_140A2FE30
@@ -107236,6 +107262,12 @@ struct State_140A2DF40
     void* p38;                                       // +0x38  0x0000000140A2DF40
     char _unk0x40[0x332];
     bool bPending;                                   // +0x372  0x0000000140A2DF40
+};
+
+struct State_140A2F4B0
+{
+    char _unk0x00[0x8];
+    void* pTracked;                                  // +0x08  0x0000000140A2F4B0
 };
 
 struct State_140A33470
@@ -113385,6 +113417,13 @@ struct Table_140A2F1D0
     unsigned int nResources;                         // +0x30  0x0000000140A2F1D0
     char _unk0x34[0x14];
     Resource_140A2F2A0** ppResources;                // +0x48  0x0000000140A2F1D0
+};
+
+struct Table_140A2F4B0
+{
+    Range_140A2F4B0* pRanges;                        // +0x00  0x0000000140A2F4B0
+    char _unk0x08[0x8];
+    unsigned int nBase;                              // +0x10  0x0000000140A2F4B0
 };
 
 struct Table_140A42C20

@@ -136809,6 +136809,20 @@
 "0x0000000140FBCF60"
 ]
 },
+"Object_140FBDF30": {
+"aFields": [
+16,
+56,
+"void* aFields[7];",
+"0x0000000140FBDF30"
+],
+"pOwner": [
+8,
+8,
+"void* pOwner;",
+"0x0000000140FBDF30"
+]
+},
 "Object_140FC5720": {
 "aMember20": [
 32,
@@ -162439,6 +162453,14 @@
 "0x00000001409FF880"
 ]
 },
+"Range_140A2F4B0": {
+"nOffset": [
+8,
+4,
+"unsigned int nOffset;",
+"0x0000000140A2F4B0"
+]
+},
 "Range_140A43530": {
 "nStart": [
 0,
@@ -174199,6 +174221,20 @@
 8,
 "void* pData;",
 "0x0000000140A2BFA0"
+]
+},
+"Resource_140A2F4B0": {
+"nDescriptor": [
+8,
+8,
+"unsigned long long nDescriptor;",
+"0x0000000140A2F4B0"
+],
+"pState": [
+40,
+8,
+"State_140A2F4B0* pState;",
+"0x0000000140A2F4B0"
 ]
 },
 "Resource_140A2FE30": {
@@ -188147,6 +188183,14 @@
 8,
 "Sink_140A2DF40* pSink;",
 "0x0000000140A2DF40"
+]
+},
+"State_140A2F4B0": {
+"pTracked": [
+8,
+8,
+"void* pTracked;",
+"0x0000000140A2F4B0"
 ]
 },
 "State_140A33470": {
@@ -202869,6 +202913,20 @@
 8,
 "Resource_140A2F2A0** ppResources;",
 "0x0000000140A2F1D0"
+]
+},
+"Table_140A2F4B0": {
+"nBase": [
+16,
+4,
+"unsigned int nBase;",
+"0x0000000140A2F4B0"
+],
+"pRanges": [
+0,
+8,
+"Range_140A2F4B0* pRanges;",
+"0x0000000140A2F4B0"
 ]
 },
 "Table_140A42C20": {
