@@ -125422,9 +125422,9 @@
 },
 "0x000000014064D9E0": {
 "name": "sub_000000014064D9E0",
-"proto": "void(void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_000000014064D9E0(void* pValue);"
+"proto": "void(Object_000000014064D9E0*)",
+"source": "definition in 0x000000014064D9E0",
+"text": "void sub_000000014064D9E0(Object_000000014064D9E0* pThis);"
 },
 "0x000000014064DC60": {
 "name": "sub_000000014064DC60",
