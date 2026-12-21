@@ -2,7 +2,42 @@ typedef unsigned char FT_Byte;
 typedef int FT_Int;
 typedef unsigned int FT_UInt;
 typedef int FT_Error;
-#include "/home/claude/scripts/ft/sbitdec.h"
+// FreeType FT_Bitmap
+struct FT_Bitmap_FT
+{
+    unsigned int rows;                      // 0x00
+    unsigned int width;                     // 0x04
+    int pitch;                              // 0x08
+    unsigned char* buffer;                  // 0x10
+    unsigned short num_grays;               // 0x18
+    unsigned char pixel_mode;               // 0x1A
+    unsigned char palette_mode;             // 0x1B
+    void* palette;                          // 0x20
+};
+// FreeType TT_SBit_MetricsRec
+struct TT_SBit_MetricsRec_FT
+{
+    unsigned short height;                  // 0x00
+    unsigned short width;                   // 0x02
+    short horiBearingX;                     // 0x04
+    short horiBearingY;                     // 0x06
+    unsigned short horiAdvance;             // 0x08
+    short vertBearingX;                     // 0x0A
+    short vertBearingY;                     // 0x0C
+    unsigned short vertAdvance;             // 0x0E
+};
+// FreeType TT_SBitDecoderRec
+struct TT_SBitDecoderRec_FT
+{
+    void* face;                             // 0x00
+    void* stream;                           // 0x08
+    FT_Bitmap_FT* bitmap;                   // 0x10
+    TT_SBit_MetricsRec_FT* metrics;         // 0x18
+    unsigned char metrics_loaded;           // 0x20
+    unsigned char bitmap_allocated;         // 0x21
+    unsigned char bit_depth;                // 0x22
+};
+
 typedef TT_SBitDecoderRec_FT* TT_SBitDecoder;
 
 // FreeType tt_sbit_decoder_load_byte_aligned
