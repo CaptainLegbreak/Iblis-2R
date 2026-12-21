@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 06:01:35Z",
+  "reason": "protobuf ByteSize over three optional submessages, each inlined with two optional fields and VarintSize32 ladders (0x80/0x4000/0x200000/0x10000000); a ByteSize generator would help"
+ }
+]
