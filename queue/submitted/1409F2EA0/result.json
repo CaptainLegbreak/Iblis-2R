@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F2EA0",
+ "target": "sub_00000001409F2EA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): skip_comment, skip_spaces, ps_parser_skip_spaces, PS_Conv_ASCIIHexDecode"
+ ],
+ "functions_verified": [
+  "0x00000001409F2EA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0b5aa93826979641a0bcf497ddfae302ba5c7c4fe1f614aa726c0ebfade74957",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:54:13",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": []
+}
