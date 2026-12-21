@@ -297,7 +297,9 @@ game code, operators, EnTT) still hold.
   register usage at the call, as `wire_format_ltcg.h` does for ComputeUnknownFieldsSize. Matched this way:
   0x141216BB0 and 0x14121EAF0 (out-of-line MessageSizeNoVirtual 0x14118F2C0), 0x14042B0C0 (static 0x140377260, as
   0x140422FA0 does), 0x141281080 (use the protobuf headers with wire_format_ltcg.h, not a hand declaration of
-  0x140A6CFB0). X's body is compared too, so it must be X's verified source.
+  0x140A6CFB0). The verifier's rules for every unit that uses it: copy only X's verified body, with its address
+  marker, so the matcher compares the copy with the game; never use it on library code; and never change the copy
+  to make the caller fit.
 - **Store merging**: two adjacent zero ints become one 8-byte store from a zeroed register only in the order the
   original wrote them (0x140382E30: n0, n8, nC, n4).
 - **Argument move order after a getter call** (`call Get; mov edx,ebx; mov rcx,rax; jmp Set`, edx before rcx):
