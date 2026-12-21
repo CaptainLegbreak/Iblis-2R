@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:46:40Z",
+  "released": "2026-12-21 03:49:54Z",
+  "reason": "one instruction swap; see NOTES",
+  "compiles": 13,
+  "distance": 8,
+  "last_problem": "sub_000000014102A460+0x18: g_0000000141822610 is marked 0x141822610 but the original uses 0x13406f58d",
+  "best": true
  }
 ]
