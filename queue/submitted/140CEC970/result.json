@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CEC970",
+ "target": "sub_0000000140CEC970",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140CEC970::Destroy"
+ ],
+ "functions_verified": [
+  "0x0000000140CEC970"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4b1bad85d85bd63b66d6ba151ff75e6f4399e79c4f87ebead4b87b2982d5e2eb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:40:44",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": []
+}
