@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402D74D0",
+ "target": "sub_00000001402D74D0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402D74D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x66",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x8c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b1ce466aef01d83d9f16583e25a953264843f9bb0cbac7057aab7e6495d17e3f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:55:25",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 22:33:57",
+   "released": "2026-12-16 22:38:07",
+   "reason": "normalizer embedded table4B alignment gap: raw208 minus14 assertion bytes gives194 vs192; remaining2B NOP must be repadded away",
+   "compiles": 1,
+   "distance": 1016,
+   "last_problem": "sub_00000001402D74D0: ours is 208 bytes, the original is 192",
+   "best": true
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EFDBD0",
+ "target": "sub_0000000140EFDBD0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EFDBD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "0e01fea68c4179b8b3ce0d8c7eb0ecc2c2720ddcd4351c8aaf917d8e7bafe02a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:55:27",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:32:53",
+   "released": "2026-12-13 07:34:58",
+   "reason": "2 bytes off: original saves rbx at [rsp+0x10] leaving rcx's home slot free (some optimised-away local); negative-index loop over aligned trailing array otherwise exact",
+   "compiles": 7,
+   "distance": 2,
+   "last_problem": "sub_0000000140EFDBD0: ours is 99 bytes, the original is 95",
+   "best": true
+  }
+ ]
+}

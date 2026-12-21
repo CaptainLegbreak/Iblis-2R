@@ -1,0 +1,59 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402EFC30",
+ "target": "sub_00000001402EFC30",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402EFC30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x212",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x235",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x258",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cf2fc6c0f20fea40ec9a94f8cfafffb69f18d5087125fe41162af5a9d07bc874",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:55:26",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:36:04",
+   "released": "2026-12-19 20:50:55",
+   "reason": "exact except jump-table padding: after the 3 FOG_DisplayHalt message setups are stripped the table sits 1 byte short of the original's 4-byte alignment; tools/ltcg.py re-pads only before 16-byte branch targets (same blocker as 0x14027E600); see NOTES.md",
+   "compiles": 8,
+   "distance": 1020,
+   "last_problem": "sub_00000001402EFC30: ours is 760 bytes, the original is 740",
+   "best": true
+  }
+ ]
+}

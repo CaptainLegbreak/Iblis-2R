@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404B1E50",
+ "target": "sub_00000001404B1E50",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404B1E50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7",
+   "callee": "0x0000000140365260",
+   "name": "PLAYERPETS_IteratePets",
+   "argument": 5,
+   "removed": "mov byte ptr [rsp + 0x20], 0",
+   "bytes": "c644242000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "09b11f1173779987b475d140e572d6c3e817c121d387233516598a134dd29022",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:55:26",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:14:25",
+   "released": "2026-12-12 05:15:51",
+   "reason": "LTCG-dropped 5th argument of 0x140365260: with a 5-param callee and 0 passed, only the 8-byte stack-arg store differs; needs the callee in ltcg_dropped_args.json (stack arg); see NOTES.md",
+   "compiles": 2,
+   "distance": 1008,
+   "last_problem": "sub_00000001404B1E50: ours is 32 bytes, the original is 24",
+   "best": true
+  }
+ ]
+}

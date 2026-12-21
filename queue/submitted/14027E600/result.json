@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014027E600",
+ "target": "sub_000000014027E600",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014027E600"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa0",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "164bc4d46814f27020ae12048ab40eb3b18fbdc72ed23f528b694e3347490c62",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:55:25",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 17:39:50",
+   "released": "2026-12-16 17:45:24",
+   "reason": "LTCG normalizer blocker: code matches after dropped7-byte message arg, but embedded jump-table NOP padding stays2B instead1B; table+0xB9 vs+B8, normalized209 vs208. Recompute table alignment4 in ltcg.py; full notes.",
+   "compiles": 2,
+   "distance": 1008,
+   "last_problem": "sub_000000014027E600: ours is 216 bytes, the original is 208",
+   "best": true
+  }
+ ]
+}
