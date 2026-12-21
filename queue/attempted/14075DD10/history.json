@@ -9,5 +9,16 @@
   "distance": 1011,
   "last_problem": "sub_000000014075DD10: ours is 104 bytes, the original is 119",
   "best": true
+ },
+ {
+  "chat": "2r-gA01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 08:04:12Z",
+  "released": "2026-12-21 08:27:15Z",
+  "reason": "group A immediate-zero store family: all source forms tested on 14075DD10 (memset local/fields, aggregate init/assign, small struct assign, base/derived, wrapper ctors, forceinline helpers, c++17) still coalesce zeros to one register or SSE; needs LTCG/PGO or cl 19.28.29914; see work/scan/zero_store_notes.md",
+  "compiles": 17,
+  "distance": 1007,
+  "last_problem": "sub_000000014075DD10: ours is 104 bytes, the original is 119",
+  "best": true
  }
 ]
