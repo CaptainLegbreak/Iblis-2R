@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-21 22:25:27Z",
+  "released": "2026-12-21 22:30:44Z",
+  "reason": "Map erase(key) with value destructor sub_1413A58A0 at node+0x30: one instruction short of EQUAL, same as 0x1413340D0. The original never sets rcx before calling sub_140069FB0 (unused first argument); ours adds mov rcx,rax. Would match with a dropped-argument entry for arg 0 of 0x140069FB0.",
+  "compiles": 2,
+  "distance": 15,
+  "last_problem": "sub_00000001413A8110: ours is 194 bytes, the original is 187",
+  "best": true
+ }
+]
