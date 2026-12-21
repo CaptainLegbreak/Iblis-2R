@@ -1,0 +1,80 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C84210",
+ "target": "sub_0000000140C84210",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeBuffer, Manager_C84210::~Manager_C84210"
+ ],
+ "functions_verified": [
+  "0x0000000140C84210",
+  "0x00000001415D4420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "moved the static guard's initialiser inline at +0x27 (68 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ab3b2ef773a269886c6b99176e9e52c5003c5a83c1e4a2cb7db88efc0fc10b9b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 00:14:10",
+ "contributor": "claude",
+ "chat": "2r-r7k2",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l3q4",
+   "contributor": "claude",
+   "claimed": "2026-12-14 05:16:46",
+   "released": "2026-12-14 13:20:00",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:14:35",
+   "released": "2026-12-19 03:14:46",
+   "reason": "clone_port from twin 0x00000001407C68F0: DIFF:   with the PGO layout (folded _tls_index to 0 at +0xf; moved the static guard's initialiser inline at +0x27 (68 bytes)): sub_0000000140C84210+0x42: Object_00000001407C68F0::Object_00000001407C68F0 is marked 0x140069180 b",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xf; moved the static guard's initialiser inline at +0x27 (68 bytes)): sub_0000000140C84210+0x42: Object_00000001407C68F0::Object_00000001407C68F0 is marked 0x140069180 but the original uses 0x140c857a0"
+  },
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:44:29",
+   "released": "2026-12-19 20:44:43",
+   "reason": "Ported from its shape twin 0x1407C68F0 (same instructions); result DIFF: with the PGO layout (folded _tls_index to 0 at +0xf; moved the static guard's initialiser inline at +0x27 (68 bytes)): ??__Fs_tObject@?1??sub_0000000140C84210@@YAPEAUObject_0000000140C84210@@XZ@YAXXZ:",
+   "compiles": 1,
+   "distance": 1110,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xf; moved the static guard's initialiser inline at +0x27 (68 bytes)): ??__Fs_tObject@?1??sub_0000000140C84210@@YAPEAUObject_0000000140C84210@@XZ@YAXXZ: ours is 32 bytes, the original is 142",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 11:11:59",
+   "released": "2026-12-20 11:25:15",
+   "reason": "getter fine, but the static is another class: ctor 0x140C857A0 and its 142-byte atexit dtor (optional engine array +0x4598/flag +0x46B0, 43x0x28 array +0x3ED8 via 0x140069E80, member +0x68 via 0x140C84290, flag bytes +0x60/+0x50/+0x40). Layout in NOTES",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xf; moved the static guard's initialiser inline at +0x27 (68 bytes)): sub_0000000140C84210+0x42: Object_00000001407C68F0::Object_00000001407C68F0 is marked 0x140069180 but the original uses 0x140c857a0"
+  },
+  {
+   "chat": "2r-fupq",
+   "contributor": "claude",
+   "claimed": "2026-12-20 15:40:16",
+   "released": "2026-12-20 23:43:41",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
