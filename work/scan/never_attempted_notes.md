@@ -218,3 +218,25 @@ Method: `work/scan/round_twins_scan.py` compares every open function with every 
 | 0x14122CBB0 | 194 | Protobuf SerializeWithCachedSizesToArray, one optional submessage | Matched (EQUAL), submitted and verified |
 
 Trail left for other lanes: the same twin scan finds more open groups (e.g. 10 open at twin 0x140FD32A0 was fully closed; open groups worth a look include the 0x14128C200 shape was closed; check `round_twins.json` for the next groups: twin 0x1412A0B00 106 B (2), twin 0x1407BAE50 109 B (2), twin 0x140A35CB0 130 B (2), twin 0x14082E160 135 B (2), twin 0x140839220 133 B (2), twin 0x140CBAC30 133 B (2), twin 0x1414F2370 161 B (2), twin 0x1413BE3F0 173 B (2), twin 0x1408FF8A0 199 B (2), twin 0x140A2ADB0 201 B (2), twin 0x141349680 237 B (2)). Same generators also exist in contrib/families for many of these shapes.
+
+## Round 2r-twin1 job 2, next twin pairs (5 closed, 9 released)
+
+| Address | Bytes | Behavior | Result |
+| --- | ---: | --- | --- |
+| 0x140B23C50 | 77 | Scalar deleting destructor (GetAllocator inlined, /EHsc noexcept). | Matched (EQUAL), submitted and verified |
+| 0x140BC1250 | 77 | Scalar deleting destructor (GetAllocator inlined, /EHsc noexcept). | Matched (EQUAL), submitted and verified |
+| 0x140A363C0 | 130 | Destructor: worker stop, handle close, second release, member destroy (twin 0x140A35CB0, 8-byte StopResult). | Matched (EQUAL), submitted and verified |
+| 0x140A367D0 | 130 | Destructor: worker stop, handle close, second release, member destroy (twin 0x140A35CB0). | Matched (EQUAL), submitted and verified |
+| 0x14082E040 | 135 | Holder constructor: handlers, target notifier, source destroy (twin 0x14082E160). | Matched (EQUAL), submitted and verified |
+| 0x140B23050 | 93 | Scalar deleting destructor; barrier fixes store/lea order; epilogue mov rax before restore rbx remains (6 B). | Released, best 6 |
+| 0x140B23E50 | 93 | Scalar deleting destructor; same 6 B epilogue difference. | Released, best 6 |
+| 0x140CFBCA0 | 137 | Widget factory; order matches with barrier/memset, but immediate-zero stores vs xor register (133 vs 137). | Released, best 133/137 |
+| 0x140C9FE60 | 92 | Callable move ctor; final vtable lea rax vs original lea rdx (2 B). | Released, best 2 |
+| 0x140C9FEC0 | 92 | Callable copy ctor; final vtable lea rax vs original lea rdx (2 B). | Released, best 2 |
+| 0x1411A3350 | 149 | Protobuf New() factory; empty-string load rcx vs original rax (2 B). | Released, best 2 |
+| 0x1411B3490 | 149 | Protobuf New() factory; empty-string load rcx vs original rax (2 B). | Released, best 2 |
+| 0x140CCB270 | 160 | Object factory; vtable lea rcx early and store last vs late lea rax (6 B). | Released |
+| 0x140CF6B50 | 160 | Object factory; same 6 B vtable schedule difference. | Released |
+
+Job 1 exception copy ctor group (0x141547104, 0x141547158, 0x1415471DC, 0x141547260, 0x14154729C, 0x14156FA78, 0x14156FAB4):
+_ReadWriteBarrier() after the base vtable store moves the store before `lea rdx,[rbx+8]` and keeps 60 bytes; only diff left is `xorps xmm0,xmm0` sunk after `mov [rbx],rcx` (6 bytes at +0x13). Released with best source.
