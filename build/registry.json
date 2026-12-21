@@ -6723,7 +6723,7 @@
 "0x000000014176C5F0": {
 "name": "g_000000014176C5F0",
 "proto": "char[]",
-"source": "declarations in 600 unit(s)",
+"source": "declarations in 601 unit(s)",
 "text": "extern const char g_000000014176C5F0[];"
 },
 "0x000000014176F7B0": {
@@ -6957,7 +6957,7 @@
 "0x0000000141788AB8": {
 "name": "g_0000000141788AB8",
 "proto": "char[]",
-"source": "declarations in 1880 unit(s)",
+"source": "declarations in 1881 unit(s)",
 "text": "extern const char g_0000000141788AB8[];"
 },
 "0x0000000141788BA8": {
@@ -15357,7 +15357,7 @@
 "0x00000001418062C0": {
 "name": "g_00000001418062C0",
 "proto": "char[]",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const char g_00000001418062C0[];"
 },
 "0x0000000141806320": {
@@ -32163,7 +32163,7 @@
 "0x0000000141DEAF58": {
 "name": "g_0000000141DEAF58",
 "proto": "ProtoString_1413B9650*",
-"source": "declarations in 874 unit(s)",
+"source": "declarations in 875 unit(s)",
 "text": "extern ProtoString_1413B9650* g_0000000141DEAF58;"
 },
 "0x0000000141DEAF70": {
@@ -35105,6 +35105,12 @@
 "proto": "IProvider*",
 "source": "declarations in 2 unit(s)",
 "text": "extern IProvider* g_0000000141E106B0;"
+},
+"0x0000000141E106B8": {
+"name": "g_0000000141E106B8",
+"proto": "void*",
+"source": "declarations in 1 unit(s)",
+"text": "extern void* g_0000000141E106B8;"
 },
 "0x0000000141E106C0": {
 "name": "g_0000000141E106C0",
@@ -55899,13 +55905,13 @@
 "0x0000000141F2E6B8": {
 "name": "g_0000000141F2E6B8",
 "proto": "DefaultAllocator",
-"source": "declarations in 1880 unit(s)",
+"source": "declarations in 1881 unit(s)",
 "text": "extern DefaultAllocator g_0000000141F2E6B8;"
 },
 "0x0000000141F2E780": {
 "name": "g_0000000141F2E780",
 "proto": "IAllocator*",
-"source": "declarations in 1880 unit(s)",
+"source": "declarations in 1881 unit(s)",
 "text": "extern IAllocator* g_0000000141F2E780;"
 },
 "0x0000000141F2E788": {
@@ -227637,10 +227643,10 @@
 "text": "void* sub_00000001413C76D0(void* pThis, void* pOut);"
 },
 "0x00000001413C7760": {
-"name": "~Object_1413C7700",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "sub_00000001413C7760",
+"proto": "void(Message_1413C7760*)",
+"source": "definition in 0x00000001413C7760",
+"text": "void sub_00000001413C7760(Message_1413C7760* pMessage);"
 },
 "0x00000001413C78A0": {
 "name": "sub_00000001413C78A0",
