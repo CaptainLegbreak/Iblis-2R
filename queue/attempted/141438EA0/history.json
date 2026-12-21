@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:25:39Z",
+  "released": "2026-12-21 03:36:15Z",
+  "reason": "decimal (inlined radix 10) wide formatter, 64 chars max, reversed in place; logic matches, register choice differs (buffer r10 vs r11, digit kept in r8); tried inline radix helper, %= and -= forms",
+  "compiles": 6,
+  "distance": 86,
+  "last_problem": "sub_0000000141438EA0: ours is 180 bytes, the original is 175",
+  "best": true
+ }
+]
