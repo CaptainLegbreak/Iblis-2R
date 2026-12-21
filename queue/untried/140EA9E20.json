@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-21 12:33:18Z",
   "reason": "not started: 5392 bytes, too big for the time left in this batch"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "time": "2026-12-21 22:32:46Z",
+  "reason": "not attempted, 5392 B"
  }
 ]
