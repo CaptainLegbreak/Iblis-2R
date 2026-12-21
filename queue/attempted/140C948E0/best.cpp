@@ -1,3 +1,4 @@
+#include <cstring>
 #include <new>
 
 struct IAllocator_415AEB00
@@ -12,37 +13,48 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 extern const char g_00000001417A5818[];   // 0x00000001417A5818
 
-// The protobuf message 0x140C95810 destroys (0x30 bytes).
-struct Message_140C95810
+// The generated protobuf message each element starts with (vtable 0x1417A5818).
+struct Message_0000000140D74250
 {
     const void* pVtbl;                  // 0x00
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    int nCachedSize;                    // 0x28
-    int nPad2C;                         // 0x2C
+    void* _unknown_fields_;             // 0x08
+    unsigned int _has_bits_[1];         // 0x10
+    int _cached_size_;                  // 0x14
+    void* field1_;                      // 0x18
+    void* field2_;                      // 0x20
 
-    Message_140C95810()
-        : pVtbl(g_00000001417A5818), p08(0), p10(0), p18(0), p20(0), nCachedSize(0), nPad2C(0)
+    Message_0000000140D74250()
+        : pVtbl(g_00000001417A5818), _unknown_fields_(0)
     {
+        SharedCtor();
     }
-    Message_140C95810(const Message_140C95810& tFrom);
+    Message_0000000140D74250(const Message_0000000140D74250& from)
+        : pVtbl(g_00000001417A5818), _unknown_fields_(0)
+    {
+        SharedCtor();
+        MergeFrom(from);
+    }
+    void SharedCtor()
+    {
+        _cached_size_ = 0;
+        field1_ = 0;
+        field2_ = 0;
+        ::memset(_has_bits_, 0, sizeof(_has_bits_));
+    }
+    void MergeFrom(const Message_0000000140D74250& from);   // 0x0000000140D74250
 };
 
-void sub_0000000140D74250(Message_140C95810* pTo, const Message_140C95810* pFrom);   // 0x0000000140D74250
-void sub_0000000140C95810(Message_140C95810* pFirst, Message_140C95810* pLast);   // 0x0000000140C95810
-
-inline Message_140C95810::Message_140C95810(const Message_140C95810& tFrom)
-    : pVtbl(g_00000001417A5818), p08(0), p10(0), p18(0), p20(0)
+// A ring slot: the message and its status.
+struct Element_140C83EB0
 {
-    sub_0000000140D74250(this, &tFrom);
-    nCachedSize = tFrom.nCachedSize;
-}
+    Message_0000000140D74250 tMessage;  // 0x00
+    int nStatus;                        // 0x28
+};
+void sub_0000000140C95810(Element_140C83EB0* pFirst, Element_140C83EB0* pLast);   // 0x0000000140C95810
 
 struct MessageVector_140C948E0
 {
-    Message_140C95810* pData;                   // 0x00
+    Element_140C83EB0* pData;                   // 0x00
     unsigned long long nSize;                   // 0x08
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bNotOwned : 1;
@@ -55,11 +67,10 @@ struct MessageVector_140C948E0
 // 0x0000000140C948E0
 void MessageVector_140C948E0::Resize(unsigned long long nNewSize)
 {
-    Message_140C95810* pBegin = pData;
     if (nNewSize < nSize)
     {
-        Message_140C95810* pFirst = pBegin + nNewSize;
-        Message_140C95810* pLast = pBegin + nSize;
+        Element_140C83EB0* pLast = pData + nSize;
+        Element_140C83EB0* pFirst = pData + nNewSize;
         if (pFirst != pLast)
         {
             sub_0000000140C95810(pFirst, pLast);
@@ -78,20 +89,20 @@ void MessageVector_140C948E0::Resize(unsigned long long nNewSize)
         IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
         void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) =
             (void* (*)(IAllocator_415AEB00*, unsigned long long, unsigned long long))(*(void***)pAllocator)[1];
-        Message_140C95810* pNew = (Message_140C95810*)pfnAllocate(pAllocator, nGrown * sizeof(Message_140C95810), 16);
-        Message_140C95810* pDest = pNew;
-        for (Message_140C95810* p = pData, *pEnd = pData + nSize; p != pEnd; ++p, ++pDest)
-            new (pDest) Message_140C95810(*p);
+        Element_140C83EB0* pNew = (Element_140C83EB0*)pfnAllocate(pAllocator, nGrown * sizeof(Element_140C83EB0), 16);
+        Element_140C83EB0* pDest = pNew;
+        for (Element_140C83EB0* p = pData, *pEnd = pData + nSize; p != pEnd; ++p, ++pDest)
+            new (pDest) Element_140C83EB0(*p);
         sub_0000000140C95810(pData, pData + nSize);
         if (!bNotOwned)
         {
-            Message_140C95810* pOld = pData;
+            Element_140C83EB0* pOld = pData;
             sub_0000000140BB4BD0()->Free(pOld);
         }
         pData = pNew;
         bNotOwned = 0;
     }
-    for (Message_140C95810* p = pData + nSize, *pEnd = pData + nNewSize; p != pEnd; ++p)
-        new (p) Message_140C95810();
+    for (Element_140C83EB0* p = pData + nSize, *pEnd = pData + nNewSize; p != pEnd; ++p)
+        new (p) Element_140C83EB0();
     nSize = nNewSize;
 }
