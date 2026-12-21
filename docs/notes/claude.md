@@ -165,3 +165,30 @@ substituted before generated parse/serialize code can match. Example: 0x1411AC9B
   overlapping qword fill; the original also has a /GS cookie we can't reproduce yet.
 - Still open: the move-into-array family (0x140539C80, 0x14053A380, 0x14091A6D0 added) - original zero/mask
   registers live from entry.
+
+## 2026-12-20 — owner rulings on the calls these notes asked for
+Settled by the owner (through Claude, chat of 2026-12-20). Each is in the tree now; nothing here needs asking again.
+
+- **C++ exception handling is a target, not a release reason.** Units may declare `// iblis: eh:sc` (/EHsc;
+  toolchain.eh_models). About 320 game functions carry __CxxFrameHandler3/4 or __GSHandlerCheck_EH/EH4, and none had
+  matched; 0x140B1A1D0 now matches in code, ip2state and cppxdata (docs/MATCHING_LESSONS.md, "C++ exception
+  handling"). Most are noexcept destructors, not try blocks. The earlier releases with "no /EH" as their reason
+  (0x141551FE4, 0x1415520F4, 0x141531790, 0x140BC0360 and others) are open again on their merits.
+- **Arxan functions the scan missed are `protected`**: 0x1400A01D0, 0x14033F500, 0x14014AC20, set in the new
+  build/curated_states.json (states the owner sets by hand, with a reason; survey.py applies them after detection).
+- **Runtime leftovers are `middleware`**: 0x141575380, 0x141575390 (1-byte ret), 0x140001000 (emms stub),
+  0x14156B610, 0x141570478 (byte getters), 0x141582948 (UCRT ftell.obj's newline counter). The three 5-byte jumps
+  after it were already verified and stay.
+- **Curl_poll (0x140B980A0) stays a target.** libcurl is not under contrib\ or package_cache\, and the rest of the
+  libraries the image bundles the same way (libcurl, TLSF, EnTT, sljit/PCRE, protobuf) have been matched from their
+  published sources; port it from lib/select.c of the matching libcurl release (with Curl_wait_ms inlined) instead
+  of giving it back.
+- **The six zeroed bytes at 0x140A57000 need nothing**: the filled image (config.json since Dec 19) has them, and
+  0x140A56E30 verified on Dec 20. One function still touches a zeroed run (build/missing.json).
+- **`--untried` no longer comes straight back**: release.py records the chat in queue/untried/, and the queue skips
+  it for that chat. Claim and release times are now written in UTC (`...Z`); older stamps are read as local time, as
+  before. The 8-hour expiry was off by the machine's UTC offset where machines differed.
+- **The member-probe cache survives parallel runs**: headers.py merges with what is on disk under a file lock and
+  replaces the file atomically (`verify.py --jobs N` lost entries before).
+- Left to the lanes, not owner calls: the type-id dispatch family, the vector/array families, and the
+  polymorphic-element vtable question (0x14006ABD0).

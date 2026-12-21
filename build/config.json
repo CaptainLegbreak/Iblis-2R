@@ -23,12 +23,12 @@
   "functions_with_source_file": 61,
   "source_files": 13,
   "states": {
-   "middleware": 4967,
+   "middleware": 4973,
    "missing": 1,
    "named_unfiled": 132,
-   "protected": 265,
+   "protected": 268,
    "stub": 49,
-   "unattributed": 51866
+   "unattributed": 51857
   }
  },
  "toolchain": {
@@ -62,7 +62,13 @@
   "languages": [
    "c"
   ],
-  "languages_note": "A unit may declare  // iblis: lang:c  on a line of its own: it is compiled as C (/TC) with the same flags, as Blizzard built the C libraries in the image (sljit/PCRE and the like). Write it as the library publishes it; a C unit takes no // iblis: std: line."
+  "languages_note": "A unit may declare  // iblis: lang:c  on a line of its own: it is compiled as C (/TC) with the same flags, as Blizzard built the C libraries in the image (sljit/PCRE and the like). Write it as the library publishes it; a C unit takes no // iblis: std: line.",
+  "eh_models": [
+   "sc",
+   "s",
+   "a"
+  ],
+  "eh_models_note": "A unit declaring \"// iblis: eh:<model>\" is compiled with /EH<model>: the functions whose unwind data names __CxxFrameHandler3/4 or __GSHandlerCheck_EH/EH4 were built with exception handling on. The owner's ruling, 2026-12-20."
  },
  "known_symbols": {
   "__security_cookie": "0x000000014198B178",

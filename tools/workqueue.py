@@ -11,13 +11,19 @@ attempts each one, and then either submits it (EQUAL) or releases it. A release 
 with the attempt recorded, for another agent to try; the chat that released it is never handed it again. A chat holds
 one batch at a time: it claims the next only when everything it holds is submitted or released.
 
+A chat that gives a function back untried (release.py --untried) is not handed it again either: queue/untried/<VA>.json
+lists those chats. It is not an attempt, so it changes nothing else about the function's place in the queue.
+
+Timestamps are UTC, written with a trailing Z: claims are read on other machines, in other time zones. Older entries
+have no Z and were written in the writer's local time; they are read as this machine's local time, as before.
+
 A claim older than CLAIM_HOURS is stale (its chat died or forgot it): the next claim.py releases it for the chat,
 recording "claim expired", and the function is open again.
 
 A VA is open when it is a target (not library code, not Arxan-protected, not verified) and nobody holds it. Folder
 and file names are the VA's last 9 hex digits (14048FF00 for 0x000000014048FF00).
 """
-import json, os, shutil, time
+import calendar, json, os, shutil, time
 from common import *
 
 CLAIM_SIZE = int(CFG.get('claim_size', 7))
@@ -43,9 +49,49 @@ def best_distance(hist):
     return min(ds) if ds else None
 
 
+def utc_now():
+    """A queue timestamp: UTC, marked with a trailing Z, so every machine reads the same moment."""
+    return time.strftime('%Y-%m-%d %H:%M:%SZ', time.gmtime())
+
+
+def parse_time(s):
+    """Seconds since the epoch for a queue timestamp. UTC when it ends in Z; an older one (no Z) was written in its
+    writer's local time and is read in this machine's, as the tools did before 2026-12-20."""
+    if s.endswith('Z'):
+        return calendar.timegm(time.strptime(s[:-1], '%Y-%m-%d %H:%M:%S'))
+    return time.mktime(time.strptime(s, '%Y-%m-%d %H:%M:%S'))
+
+
+def untried_file(va):
+    return os.path.join(Q, 'untried', short(va) + '.json')
+
+
+def untried_chats():
+    """{VA: [chats that gave it back untried]} from queue/untried/."""
+    d = os.path.join(Q, 'untried')
+    out = {}
+    for f in (os.listdir(d) if os.path.isdir(d) else []):
+        if f.endswith('.json'):
+            try:
+                out[va_key(f[:-5])] = [e.get('chat') for e in json.load(open(os.path.join(d, f)))]
+            except ValueError:
+                pass
+    return out
+
+
+def record_untried(va, chat, who, reason):
+    """Remember that this chat gave the function back untried, so the queue does not hand it back to it."""
+    os.makedirs(os.path.join(Q, 'untried'), exist_ok=True)
+    p = untried_file(va)
+    entries = json.load(open(p)) if os.path.exists(p) else []
+    if not any(e.get('chat') == chat for e in entries):
+        entries.append(dict(chat=chat, contributor=who, time=utc_now(), reason=reason[:300]))
+    json.dump(entries, open(p, 'w'), indent=1)
+
+
 def expired(info, now=None):
     try:
-        t = time.mktime(time.strptime(info['claimed'], '%Y-%m-%d %H:%M:%S'))
+        t = parse_time(info['claimed'])
     except (KeyError, ValueError):
         return False
     return ((now or time.time()) - t) / 3600 > CLAIM_HOURS
@@ -112,6 +158,7 @@ def open_functions(filters, chat=None, order=None):
         for r in csv.DictReader(f):
             names[r['address']] = r
     paired = codex_paired()
+    skipped = untried_chats() if chat else {}
     out = []
     for va, fn in funcs.items():
         if fn['state'] in NOT_TARGETS:
@@ -122,7 +169,7 @@ def open_functions(filters, chat=None, order=None):
         if state == 'claimed' and not expired(info):
             continue
         hist = info.get('history', [])
-        if chat and tried_by(hist, chat):
+        if chat and (tried_by(hist, chat) or chat in skipped.get(va, ())):
             continue
         r = names.get(va, {})
         if filters.get('module') and r.get('module') != filters['module']:
@@ -154,7 +201,7 @@ def open_functions(filters, chat=None, order=None):
 
 def write_claim(va, chat, who, row, size, batch, via=''):
     os.makedirs(os.path.join(Q, 'claimed'), exist_ok=True)
-    json.dump(dict(va=va_key(va), chat=chat, contributor=who, claimed=time.strftime('%Y-%m-%d %H:%M:%S'),
+    json.dump(dict(va=va_key(va), chat=chat, contributor=who, claimed=utc_now(),
                    batch=batch, size=size, name=row.get('name', ''), file=row.get('file', ''), via=via),
               open(claim_file(va), 'w'), indent=1)
 
@@ -193,7 +240,7 @@ def release(va, reason, chat=None, who=None, expired_claim=False):
     hist = json.load(open(hp)) if os.path.exists(hp) else []
     att = dict(compiles=0, distance=None, last_problem='') if expired_claim else this_attempt(va)
     entry = dict(chat=claim.get('chat') or chat, contributor=claim.get('contributor') or who or settings()['name'],
-                 claimed=claim.get('claimed', ''), released=time.strftime('%Y-%m-%d %H:%M:%S'),
+                 claimed=claim.get('claimed', ''), released=utc_now(),
                  reason=reason, **att)
     if not any(h.get('chat') == entry['chat'] and h.get('claimed') == entry['claimed'] for h in hist):
         hist.append(entry)

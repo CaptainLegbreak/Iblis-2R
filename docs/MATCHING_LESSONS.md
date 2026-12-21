@@ -127,6 +127,21 @@ that showed it. Add yours through your submission's or release's NOTES.md.
 - **Leaf functions** (no `.pdata`) are in `build/functions.json` as found from call sites (1,521): their length is
   decoded, not recorded, so a leaf that ends in a jump table or padding may be measured short. Tell the owner.
 
+### C++ exception handling: `// iblis: eh:sc` (0x140B1A1D0)
+
+Functions whose unwind data names `__CxxFrameHandler3/4` or `__GSHandlerCheck_EH/EH4` were compiled with /EH. A unit
+that declares `// iblis: eh:sc` on a line of its own is compiled with /EHsc (toolchain.eh_models in
+build/config.json), and match.py compares the `$ip2state$` and `$cppxdata$` tables it makes against the image's.
+
+- Most of these have no try at all. A destructor is implicitly noexcept, so under /EH it gets a frame that calls
+  std::terminate if anything it calls throws: that frame is the handler, and the `nop` after the last call is its
+  ip-to-state boundary. Write the destructor plainly.
+- The ip2state table starts at the first call the compiler thinks may throw. LTCG knew across modules which callees
+  cannot throw, so when ours starts earlier than the original's (0x20 against 0x3c in 0x140B1A1D0: the allocator
+  getter's call against the virtual Free), declare the earlier callee `noexcept`.
+- 0x140B1A1D0 (`if (nCapacity >= 0) GetAllocator_140BB4BD0()->Free(pData);` in a destructor, pData read into a local
+  before the call) matched all 41 bytes and both tables this way on the third compile.
+
 ## Inherited from Iblis-Resurrected (build 93847)
 
 Everything below was learned on Iblis-Resurrected's D2RLoader image of build 93847: the same compiler and mostly the

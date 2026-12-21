@@ -151,7 +151,10 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   release it with `--untried "zeroed page"` and tell the owner in your notes file.
 - **Unwind handlers.** The brief names each function's handler. `__GSHandlerCheck` is just the stack cookie
   (/GS): an ordinary target, handled automatically (about 9,400 functions). `__CxxFrameHandler3/4` and
-  `__GSHandlerCheck_EH/EH4` are C++ exception handling, which the flags do not enable: release those with that reason.
+  `__GSHandlerCheck_EH/EH4` are C++ exception handling (about 320 game functions): declare `// iblis: eh:sc` on a line
+  of its own and the unit compiles with /EHsc; match.py compares the EH tables (ip2state, cppxdata) as well as the
+  code. A short one with no try is usually a noexcept function (a destructor) whose terminate frame starts at the
+  first call that may throw: declare a callee LTCG proved cannot throw `noexcept` (0x140B1A1D0 is the example).
 - **Imports have no names in this image.** The retail exe's own import table names only a loader module (the protected
   build resolves its Windows functions at run time), and every slot holds a runtime stub, so the brief shows
   `unnamed import slot` until someone names it. Name the function from what the call does (arguments,

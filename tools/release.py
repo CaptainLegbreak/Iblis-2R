@@ -5,7 +5,8 @@ queue/attempted/<VA>/: your best distance and last problem, your reason, your NO
 
   release.py 0x14027EBF0 "the original keeps pUnit in rbx across the call; tried a local, reordering the cases"
   release.py --chat 2r-3f2a --all "batch done"        every function the chat still holds (each needs an attempt)
-  release.py 0x14027EBF0 --untried "wrong batch"      give it back without attempting (not recorded as an attempt)
+  release.py 0x14027EBF0 --untried "wrong batch"      give it back without attempting (not recorded as an attempt;
+                                                     this chat is not handed it again)
 
 A reason should say what differs, where, and what you tried: it is the next agent's starting point. Write longer
 findings in work/<VA>/NOTES.md before releasing; they travel with the function.
@@ -20,7 +21,7 @@ ap.add_argument('va', nargs='?')
 ap.add_argument('reason', nargs='?')
 ap.add_argument('--chat', default=os.environ.get('IBLIS_CHAT'))
 ap.add_argument('--all', metavar='REASON', help='release every function the chat holds, with this reason')
-ap.add_argument('--untried', metavar='REASON', help='give it back unattempted (no history entry)')
+ap.add_argument('--untried', metavar='REASON', help='give it back unattempted (no attempt recorded; this chat is not handed it again)')
 a = ap.parse_args()
 who = settings()['name']
 
@@ -56,7 +57,9 @@ def apply():
         if not os.path.exists(claim_file(va)):
             continue
         if a.untried is not None:
+            held_by = json.load(open(claim_file(va))).get('chat') or a.chat
             os.remove(claim_file(va))
+            record_untried(va, held_by, who, reason.strip())   # not handed back to this chat (2026-12-20)
             out.append((va, None))
         else:
             out.append((va, release(va, reason.strip(), chat=a.chat, who=who)))

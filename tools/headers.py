@@ -54,10 +54,26 @@ def _cache():
 
 
 def _flush_cache():
+    """Write the cache so parallel processes (verify.py --jobs N runs match.py's probes side by side) keep each
+    other's entries: under a lock, merged with what is on disk, written to a temporary file and moved into place, so
+    a reader never sees half a file."""
     global _CACHE_DIRTY
-    if _CACHE_DATA is not None and _CACHE_DIRTY:
-        json.dump(_CACHE_DATA, open(CACHE, 'w'))
-        _CACHE_DIRTY = 0
+    if _CACHE_DATA is None or not _CACHE_DIRTY:
+        return
+    import fcntl
+    with open(CACHE + '.lock', 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        try:
+            disk = json.load(open(CACHE))
+        except (OSError, ValueError):
+            disk = {}
+        disk.update(_CACHE_DATA)
+        _CACHE_DATA.update(disk)
+        tmp = '%s.%d.tmp' % (CACHE, os.getpid())
+        with open(tmp, 'w') as f:
+            json.dump(disk, f)
+        os.replace(tmp, CACHE)
+    _CACHE_DIRTY = 0
 
 
 def probe(src, tag='probe'):

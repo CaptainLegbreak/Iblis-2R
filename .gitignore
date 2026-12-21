@@ -11,4 +11,4 @@ work/
 *.pdb
 *.ilk
 .iblis.lock
-build/.member_probes.json
+build/.member_probes.json*

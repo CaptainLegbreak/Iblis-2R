@@ -1,5 +1,5 @@
 address,name,source,evidence,module,file,note
-0x0000000140001000,sub_0000000140001000,placeholder,,,,
+0x0000000140001000,sub_0000000140001000,placeholder,,,,"assembler stub (emms; ret) at the start of .text, not compiler output"
 0x0000000140001520,sub_0000000140001520,placeholder,,,,
 0x0000000140001770,sub_0000000140001770,placeholder,,,,
 0x00000001400019A7,sub_00000001400019A7,placeholder,,,,
@@ -3798,7 +3798,7 @@ address,name,source,evidence,module,file,note
 0x000000014009FA60,sub_000000014009FA60,placeholder,,,,
 0x000000014009FBE0,sub_000000014009FBE0,placeholder,,,,
 0x000000014009FEC0,sub_000000014009FEC0,placeholder,,,,
-0x00000001400A01D0,sub_00000001400A01D0,placeholder,,,,
+0x00000001400A01D0,sub_00000001400A01D0,placeholder,,,,"Arxan: after its switch, cases call the protected 0x140179E00 and run into Arxan junk (rdtsc, opaque jumps, mov bl,bl); only 266 of its 524 bytes decode as compiler output"
 0x00000001400A03E0,sub_00000001400A03E0,placeholder,,,,
 0x00000001400A0460,sub_00000001400A0460,placeholder,,,,
 0x00000001400A0720,sub_00000001400A0720,placeholder,,,,
@@ -5125,7 +5125,7 @@ address,name,source,evidence,module,file,note
 0x000000014014A7A0,sub_000000014014A7A0,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
 0x000000014014A910,sub_000000014014A910,placeholder,,,,Arxan: 1 reachable byte run(s) that decode to no instruction
 0x000000014014AAC0,sub_000000014014AAC0,placeholder,,,,Arxan: 1 opaque-predicate junk site(s); 2 reachable byte run(s) that decode to no instruction
-0x000000014014AC20,sub_000000014014AC20,placeholder,,,,
+0x000000014014AC20,sub_000000014014AC20,placeholder,,,,"Arxan: byte-equal source up to its call to the protected 0x140146840, then 64 bytes of Arxan filler (+0xA9..+0xE8)"
 0x000000014014AD20,sub_000000014014AD20,placeholder,,,,
 0x000000014014AE80,sub_000000014014AE80,placeholder,,,,
 0x000000014014AF10,sub_000000014014AF10,placeholder,,,,Arxan: 2 reachable byte run(s) that decode to no instruction
@@ -8938,7 +8938,7 @@ address,name,source,evidence,module,file,note
 0x000000014033F330,sub_000000014033F330,placeholder,,,,
 0x000000014033F410,sub_000000014033F410,placeholder,,,,
 0x000000014033F4F0,sub_000000014033F4F0,placeholder,,,,
-0x000000014033F500,sub_000000014033F500,placeholder,,,,
+0x000000014033F500,sub_000000014033F500,placeholder,,,,Arxan: ror/xor/rol byte scrambling through image-base tables at +0x79..+0x141
 0x000000014033F6B0,sub_000000014033F6B0,placeholder,,,,
 0x000000014033F8A0,sub_000000014033F8A0,placeholder,,,,
 0x000000014033F8B0,sub_000000014033F8B0,placeholder,,,,
@@ -53095,7 +53095,7 @@ address,name,source,evidence,module,file,note
 0x000000014156AC9C,std::D::DU?$char_traits::DV?$ostreambuf_iterator::?$money_put::_Putmfld,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
 0x000000014156B534,std::D::DU?$char_traits::DV?$ostreambuf_iterator::?$money_put::_Rep,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
 0x000000014156B5E0,std::D::?$numpunct::do_falsename,library,runtime-identity,MSVC runtime,,libcpmt.lib special_math.obj
-0x000000014156B610,sub_000000014156B610,placeholder,,,,
+0x000000014156B610,sub_000000014156B610,placeholder,,,,"Microsoft runtime leftover in the runtime band: a plain 8-bit load and ret, where the project's compiler emits movzx"
 0x000000014156B614,sub_000000014156B614,placeholder,,,,
 0x000000014156B640,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$money_get::do_get,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
 0x000000014156B74C,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$money_get::do_get,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
@@ -53208,7 +53208,7 @@ address,name,source,evidence,module,file,note
 0x00000001415702D4,__FrameHandler3::CatchTryBlock,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
 0x0000000141570328,FH4::DecompFuncInfo,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
 0x000000014157044C,__FrameHandler3::ExecutionInCatch,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
-0x0000000141570478,sub_0000000141570478,placeholder,,,,
+0x0000000141570478,sub_0000000141570478,placeholder,,,,"Microsoft runtime leftover in the runtime band (mov al,[rdx]; and al,1; ret), next to the C++ EH runtime"
 0x0000000141570480,__FrameHandler3::FrameUnwindToEmptyState,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
 0x00000001415704E4,__FrameHandler4::FrameUnwindToEmptyState,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
 0x0000000141570518,__FrameHandler3::GetEstablisherFrame,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
@@ -53305,8 +53305,8 @@ address,name,source,evidence,module,file,note
 0x00000001415752D0,sub_00000001415752D0,placeholder,,,,
 0x0000000141575300,_CallSettingFrameEncoded,library,runtime-identity,MSVC runtime,,libvcruntime.lib handlers.obj
 0x0000000141575360,sub_0000000141575360,placeholder,,,,
-0x0000000141575380,sub_0000000141575380,placeholder,,,,
-0x0000000141575390,sub_0000000141575390,placeholder,,,,
+0x0000000141575380,sub_0000000141575380,placeholder,,,,Microsoft runtime leftover: a 1-byte ret beside libvcruntime's objects; no C++ body compiles to it (an empty function is ret 0)
+0x0000000141575390,sub_0000000141575390,placeholder,,,,Microsoft runtime leftover: a 1-byte ret beside libvcruntime's objects; no C++ body compiles to it (an empty function is ret 0)
 0x0000000141575394,_LocaleUpdate::_LocaleUpdate,library,runtime-identity,MSVC runtime,,libucrt.lib atof.obj
 0x0000000141575480,sub_0000000141575480,placeholder,,,,
 0x00000001415754C8,_stricmp_l,library,runtime-identity,MSVC runtime,,libucrt.lib stricmp.obj
@@ -53498,7 +53498,7 @@ address,name,source,evidence,module,file,note
 0x0000000141582550,common_ftell_nolock,library,runtime-identity,MSVC runtime,,libucrt.lib ftell.obj
 0x0000000141582680,common_ftell_read_mode_nolock,library,runtime-identity,MSVC runtime,,libucrt.lib ftell.obj
 0x00000001415827CC,common_ftell_translated_utf8_nolock,library,runtime-identity,MSVC runtime,,libucrt.lib ftell.obj
-0x0000000141582948,sub_0000000141582948,placeholder,,,,
+0x0000000141582948,sub_0000000141582948,placeholder,,,,UCRT ftell.obj: the char/wchar_t newline counter between common_ftell (0x1415824FC) and common_fseek (0x1415829E4)
 0x00000001415829CC,sub_00000001415829CC,placeholder,,,,
 0x00000001415829D4,sub_00000001415829D4,placeholder,,,,
 0x00000001415829DC,sub_00000001415829DC,placeholder,,,,

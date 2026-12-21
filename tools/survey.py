@@ -37,6 +37,9 @@ What it finds:
   libraries    paths under contrib\\ and package_cache\\ (FMOD, Granny, bgs-sdk, bsNetwork, Botan) and NVIDIA's NGX
                mark third-party code the same way: state `middleware`, never claimed. The Microsoft runtime is found
                by identity instead (tools/library_identity.py, which needs the compiler).
+  curated      build/curated_states.json: states the owner set by hand, each with its reason, for what detection
+               misses (Arxan code the scan does not see, runtime leftovers library_identity cannot place). They win
+               over the detected state, and the reason becomes the function's note.
 
 The tables hold addresses, lengths, names and paths only: no game bytes.
 """
@@ -297,6 +300,14 @@ def main():
     curated = {}
     if os.path.exists(os.path.join(ROOT, 'build', 'curated_names.csv')):
         curated = {r['address']: r for r in csv.DictReader(open(os.path.join(ROOT, 'build', 'curated_names.csv')))}
+    # build/curated_states.json: states the owner set by hand, with a reason; they win over detection
+    cstates = {}
+    cpath = os.path.join(ROOT, 'build', 'curated_states.json')
+    if os.path.exists(cpath):
+        cstates = {va_key(k): v for k, v in json.load(open(cpath))['functions'].items()}
+        bad = [k for k, v in cstates.items() if v.get('state') not in ('protected', 'middleware', 'missing')]
+        if bad:
+            die('build/curated_states.json: only protected, middleware and missing may be set (%s)' % ', '.join(bad))
     if os.path.exists(os.path.join(ROOT, 'names.csv')):
         for r in csv.DictReader(open(os.path.join(ROOT, 'names.csv'))):
             if r['source'] != 'placeholder' or r.get('note'):
@@ -369,6 +380,10 @@ def main():
             note = 'missing: %d zero-filled page(s) in the image' % len(missing[s])
         elif s in prot and not note:
             note = 'Arxan: ' + prot[s]
+        if va in cstates:
+            state, note = cstates[va]['state'], cstates[va]['reason']
+            if state == 'protected':
+                prot[s] = cstates[va]['reason']
         table.append([va, n, state] + ([name] if source != 'placeholder' else ['leaf'] if not nchain else []))
         rows.append(dict(address=va, name=name, source=source, evidence=o.get('evidence', ''), module=module,
                          file=file, note=note))

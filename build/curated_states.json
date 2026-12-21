@@ -1,0 +1,41 @@
+{
+ "note": "States the owner set by hand, each with its reason, for what tools/survey.py's detection misses. They win over the detected state, and the reason becomes the function's note in names.csv. Only protected, middleware and missing may be set. The owner's ruling, 2026-12-20 (docs/notes/claude.md).",
+ "functions": {
+  "0x00000001400A01D0": {
+   "state": "protected",
+   "reason": "Arxan: after its switch, cases call the protected 0x140179E00 and run into Arxan junk (rdtsc, opaque jumps, mov bl,bl); only 266 of its 524 bytes decode as compiler output"
+  },
+  "0x000000014033F500": {
+   "state": "protected",
+   "reason": "Arxan: ror/xor/rol byte scrambling through image-base tables at +0x79..+0x141"
+  },
+  "0x000000014014AC20": {
+   "state": "protected",
+   "reason": "Arxan: byte-equal source up to its call to the protected 0x140146840, then 64 bytes of Arxan filler (+0xA9..+0xE8)"
+  },
+  "0x0000000141575380": {
+   "state": "middleware",
+   "reason": "Microsoft runtime leftover: a 1-byte ret beside libvcruntime's objects; no C++ body compiles to it (an empty function is ret 0)"
+  },
+  "0x0000000141575390": {
+   "state": "middleware",
+   "reason": "Microsoft runtime leftover: a 1-byte ret beside libvcruntime's objects; no C++ body compiles to it (an empty function is ret 0)"
+  },
+  "0x0000000140001000": {
+   "state": "middleware",
+   "reason": "assembler stub (emms; ret) at the start of .text, not compiler output"
+  },
+  "0x000000014156B610": {
+   "state": "middleware",
+   "reason": "Microsoft runtime leftover in the runtime band: a plain 8-bit load and ret, where the project's compiler emits movzx"
+  },
+  "0x0000000141570478": {
+   "state": "middleware",
+   "reason": "Microsoft runtime leftover in the runtime band (mov al,[rdx]; and al,1; ret), next to the C++ EH runtime"
+  },
+  "0x0000000141582948": {
+   "state": "middleware",
+   "reason": "UCRT ftell.obj: the char/wchar_t newline counter between common_ftell (0x1415824FC) and common_fseek (0x1415829E4)"
+  }
+ }
+}

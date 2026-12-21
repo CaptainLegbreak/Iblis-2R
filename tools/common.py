@@ -393,6 +393,23 @@ def unit_language(src):
     return m[0]
 
 
+EH_LINE = re.compile(r'^\s*//\s*iblis:\s*eh:(\S+)\s*$', re.M)
+
+
+def unit_eh(src):
+    """The exception-handling model a unit declares with a line  // iblis: eh:sc  (compiled with /EHsc), or None: the
+    project flags enable no /EH. The image's code with __CxxFrameHandler3/4 or __GSHandlerCheck_EH/EH4 unwind data was
+    built with /EH (try/catch, or locals destroyed during unwinding); such a unit declares it. Only models in
+    toolchain.eh_models are accepted. The owner's ruling, 2026-12-20."""
+    m = EH_LINE.findall(open(src, encoding='utf-8', errors='replace').read())
+    if not m:
+        return None
+    allowed = CFG['toolchain'].get('eh_models', [])
+    if len(set(m)) > 1 or m[0] not in allowed:
+        die('%s: "// iblis: eh:%s" is not one of the accepted models (%s)' % (src, '/'.join(sorted(set(m))), ', '.join(allowed) or 'none'))
+    return m[0]
+
+
 def system_includes():
     """The toolset's own header folders, pinned in build/config.json toolchain.system_headers: MSVC's include folder
     beside cl.exe (<MSVC>/bin/HostX64/x64/cl.exe) and the Windows SDK's ucrt, shared and um, beside the toolset (the
@@ -429,6 +446,9 @@ def compile_unit(src, out_obj, extra=()):
         extra = list(extra) + ['/std:' + std]
     if unit_language(src) == 'c':
         extra = list(extra) + ['/TC']
+    eh = unit_eh(src)
+    if eh:
+        extra = list(extra) + ['/EH' + eh]
     s = settings()
     wine = s.get('runner') == 'wine'
     # under wine, cl reads '/home/...' as a switch: pass absolute paths through wine's Z: drive

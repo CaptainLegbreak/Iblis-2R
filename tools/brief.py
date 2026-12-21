@@ -82,8 +82,10 @@ def unwind_codes(img, rva):
         if name == '__GSHandlerCheck':
             out.append('handler __GSHandlerCheck: the stack cookie (/GS), handled automatically')
         elif name in ('__CxxFrameHandler3', '__CxxFrameHandler4', '__GSHandlerCheck_EH', '__GSHandlerCheck_EH4'):
-            out.append('handler %s: C++ exception handling (try/catch, or a local with a destructor that must run '
-                       'during unwinding). The project flags do not enable /EH; release this function with that reason' % name)
+            out.append('handler %s: C++ exception handling. Declare `// iblis: eh:sc` (the unit compiles with /EHsc; '
+                       'match.py then compares the ip2state and cppxdata tables too). A small function with this handler '
+                       'and no try is usually noexcept (a destructor): its terminate frame comes from calling a callee '
+                       'that may throw; a callee LTCG knew cannot throw is declared noexcept (docs/MATCHING_LESSONS.md)' % name)
         elif name == '__GSHandlerCheck_SEH':
             out.append('handler __GSHandlerCheck_SEH: structured exception handling (__try/__except) with the stack '
                        'cookie; write the __try block, the flags allow it')
