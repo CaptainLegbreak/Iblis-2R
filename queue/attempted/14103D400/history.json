@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:25:39Z",
+  "released": "2026-12-21 03:36:36Z",
+  "reason": "SSE or-reduction over 16-byte blocks with a tail mask table at 0x1416D1CF0; not attempted beyond a starter compile",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_000000014103D400: ours ends after 3 bytes, but the original continues (next byte 00)"
+ }
+]
