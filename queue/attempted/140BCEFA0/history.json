@@ -9,5 +9,15 @@
   "distance": 2,
   "last_problem": "sub_0000000140BCEFA0: 2 byte(s) differ, first at +0x28: ours 00 48 8d 04 12 48 8b f9 / original 08 48 8d 04 12 48 8b f9",
   "best": true
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:28:26Z",
+  "released": "2026-12-21 03:30:05Z",
+  "reason": "still only the /GS cookie slot ([rbp] vs [rbp+8]); tried by-ref min, out-pointer length, separate alloca size local; see NOTES",
+  "compiles": 4,
+  "distance": 2,
+  "last_problem": "sub_0000000140BCEFA0: 2 byte(s) differ, first at +0x28: ours 00 48 8d 04 12 48 8b f9 / original 08 48 8d 04 12 48 8b f9"
  }
 ]
