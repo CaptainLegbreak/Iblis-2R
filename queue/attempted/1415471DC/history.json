@@ -9,5 +9,15 @@
   "distance": 6,
   "last_problem": "sub_00000001415471DC_Exception::sub_00000001415471DC_Exception: 6 byte(s) differ, first at +0x17: ours 8d 53 08 48 89 0b 48 8d / original 89 0b 48 8d 53 08 48 8d",
   "best": true
+ },
+ {
+  "chat": "2r-twin4",
+  "contributor": "claude",
+  "claimed": "2026-12-21 15:32:45Z",
+  "released": "2026-12-21 15:40:25Z",
+  "reason": "6 bytes differ at +0x17: original stores base vtable (mov [rbx],rcx) before lea rdx,[rbx+8]; ours emits lea rdx first. Tried base/derived classes, member init vs body stores, _ReadWriteBarrier, virtual classes; same order. Likely retail PGO/LTCG instruction scheduling. Best source kept (89/89 bytes equal modulo swap).",
+  "compiles": 1,
+  "distance": 6,
+  "last_problem": "sub_0000000141415471DC_Exception::sub_0000000141415471DC_Exception: 6 byte(s) differ, first at +0x17: ours 8d 53 08 48 89 0b 48 8d / original 89 0b 48 8d 53 08 48 8d"
  }
 ]
