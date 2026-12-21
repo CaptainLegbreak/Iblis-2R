@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_000000014071CC80: ours is 108 bytes, the original is 104",
   "best": true
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:15:27Z",
+  "released": "2026-12-21 03:19:42Z",
+  "reason": "tried again: the gap is LTCG keeping the value in r9 across the library fallback call (MATCHING_LESSONS line 159), not a source issue",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "sub_000000014071CC80: ours is 108 bytes, the original is 104"
  }
 ]
