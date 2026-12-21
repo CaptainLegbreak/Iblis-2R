@@ -5,7 +5,8 @@
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 
-bool sub_0000000141407C00(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141407C00
+class Message_141407C00;
+bool sub_0000000141407C00(Message_141407C00* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141407C00
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
 struct RepeatedPtrField_14015C740
 {
@@ -76,7 +77,7 @@ struct Msg_0000000141407C00
 {
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
     {
-        return sub_0000000141407C00(this, input);
+        return sub_0000000141407C00(reinterpret_cast<Message_141407C00*>(this), input);
     }
 };
 
