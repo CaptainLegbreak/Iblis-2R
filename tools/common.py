@@ -566,6 +566,24 @@ def unit_fp(src):
     return m[0]
 
 
+OPT_LINE = re.compile(r'^\s*//\s*iblis:\s*opt:(\S+)\s*$', re.M)
+
+
+def unit_opt(src):
+    """The optimisation preference a unit declares with a line  // iblis: opt:s  (compiled with /Os added after the
+    project flags, so code is favoured for size while the rest of /O2 stays on), or None: the project flags alone.
+    Only for code the image shows was built for size (an instruction choice /Os makes and /O2 never does), not for a
+    near miss. Combines with eh:, fp: and std:. Only levels in toolchain.opt_levels are accepted. The owner's
+    approval, 2026-12-21."""
+    m = OPT_LINE.findall(open(src, encoding='utf-8', errors='replace').read())
+    if not m:
+        return None
+    allowed = CFG['toolchain'].get('opt_levels', [])
+    if len(set(m)) > 1 or m[0] not in allowed:
+        die('%s: "// iblis: opt:%s" is not one of the accepted levels (%s)' % (src, '/'.join(sorted(set(m))), ', '.join(allowed) or 'none'))
+    return m[0]
+
+
 def system_includes():
     """The toolset's own header folders, pinned in build/config.json toolchain.system_headers: MSVC's include folder
     beside cl.exe (<MSVC>/bin/HostX64/x64/cl.exe) and the Windows SDK's ucrt, shared and um, beside the toolset (the
@@ -608,6 +626,9 @@ def compile_unit(src, out_obj, extra=()):
     fp = unit_fp(src)
     if fp:
         extra = list(extra) + ['/fp:' + fp]
+    opt = unit_opt(src)
+    if opt:
+        extra = list(extra) + ['/O' + opt]
     s = settings()
     wine = s.get('runner') == 'wine'
     # under wine, cl reads '/home/...' as a switch: pass absolute paths through wine's Z: drive

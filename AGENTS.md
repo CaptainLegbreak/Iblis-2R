@@ -205,6 +205,11 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   only under C++17 in Iblis-Resurrected; try the other standard when the order of a virtual call's loads differs).
   Code from a C library (sljit/PCRE and the like) declares `// iblis: lang:c` instead and is compiled as C: write it
   as the library publishes it (C's `!` is an int, so no `(int)!` workarounds).
+- Optimised for size: a unit may declare `// iblis: opt:s` on a line of its own and is compiled with `/Os` after the
+  project flags (it combines with `eh:`, `fp:` and `std:`). Use it only with evidence that the original was built
+  for size: an instruction choice `/Os` makes and `/O2` never does, seen in the image (0x141552414 and 0x141552204,
+  C++ EH code). A near miss alone is not evidence. Results that use it carry the label `opt=Os`. `#pragma optimize`
+  stays forbidden. Approved by the owner, 2026-12-21.
 - Names: keep the name in `names.csv` when the address has one (an Iblis-Codex pair gives Codex's name); otherwise a
   name in Blizzard's format for the file (docs/STYLE.md), D2MOO's, or `sub_<VA>_<Verb>`. Struct offsets come from the
   disassembly (x64 pointers are 8 bytes).
