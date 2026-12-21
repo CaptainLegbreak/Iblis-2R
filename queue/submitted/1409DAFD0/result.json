@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409DAFD0",
+ "target": "sub_00000001409DAFD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_Outline_Transform, FT_Outline_Translate"
+ ],
+ "functions_verified": [
+  "0x00000001409DAFD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "06cc95aa914761132e475f4e8349b59b73e6418c6d2ff4b676ad11599e1b9412",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:55:40",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": []
+}
