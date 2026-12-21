@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BCE010",
+ "target": "sub_0000000140BCE010",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BCA410",
+  "0x0000000140BCE010"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f4830d3095bc9759a2e4a82014d5c1a4f6305c687f20af575eaee952b9981229",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:01:49",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:28:41",
+   "released": "2026-12-12 07:30:26",
+   "reason": "logic EQUAL in shape (terminate at returned length if < size, else at 0) but original keeps rcx/rdx in volatile r10/r11 across the call to 0x140BCA410: LTCG inter-procedural register allocation, not reproducible without /GL; ours saves rbx/rdi (55 vs 43 bytes)",
+   "compiles": 1,
+   "distance": 1012,
+   "last_problem": "sub_0000000140BCE010: ours is 55 bytes, the original is 43",
+   "best": true
+  }
+ ]
+}
