@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141181340",
+ "target": "Message_141181340::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0x91bc4013::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_141181340::has_bit0, Message_141181340::has_bit1, Message_141181340::has_bit2, Message_141181340::has_bit3, Message_141181340::has_field_20, Message_141181340::field_20, Message_141181340::has_bit5, Message_141181340::has_field_48, Message_141181340::field_48, Message_141181340::has_field_40, Message_141181340::field_40, Message_141181340::field_28_size, Message_141181340::field_28, Message_141181340::unknown_fields, VMessage_14118FC60::?$RepeatedPtrField::size, VMessage_14118FC60::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0",
+  "0x0000000141181340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1d4fa8f433959b939461efc70f967f8ab8b4cf45038a02a620db5c7cd77084ce",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:12:15",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}
