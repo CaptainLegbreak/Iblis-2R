@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014046ED70",
+ "target": "SKILLS_SrvSt32_Conversion_Bash_Stun_Concentrate_BearSmite",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetTargetUnit, Target"
+ ],
+ "functions_verified": [
+  "0x000000014046ED70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xc9",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xef",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9285b81687d62e7fde262937c821be3728e123b911779e2643900a26bff7cda2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:47:26",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

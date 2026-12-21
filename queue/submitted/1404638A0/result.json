@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404638A0",
+ "target": "SKILLS_SrvDo130_VineAttack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MissileCount"
+ ],
+ "functions_verified": [
+  "0x00000001404638A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xf4",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d2ccac2820b4ad7e8fdf7e086faaac517da64940c2d8a1d59861c78c29ce793c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:47:30",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

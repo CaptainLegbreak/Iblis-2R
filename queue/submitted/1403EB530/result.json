@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403EB530",
+ "target": "OBJECTS_OperateFunction03_Urn_Basket_Jar",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mode, Random"
+ ],
+ "functions_verified": [
+  "0x00000001403EB530"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xee",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "af5cc72c2fae51711ef4953a46d5d963c94d57a42c69f435c51a7598a821cf1c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:47:29",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

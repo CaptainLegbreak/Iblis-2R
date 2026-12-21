@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404675C0",
+ "target": "SKILLS_SrvDo117_Firestorm",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MissileCount"
+ ],
+ "functions_verified": [
+  "0x00000001404675C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xfb",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "831d9c8045852a856e91bfa60e2f201342a08066ee87a1a8aca4edce7891ba44",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:47:30",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}

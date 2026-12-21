@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140426320",
+ "target": "OBJECTS_InitFunction06_CairnStone",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetQuest, Id"
+ ],
+ "functions_verified": [
+  "0x0000000140426320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "30d59026bf3ef9e3a46087829748415cc984617778a9f8d827f3208ac5749aad",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:47:28",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:52:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ]
+}
