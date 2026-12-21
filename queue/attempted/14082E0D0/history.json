@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_000000014082E0D0+0x12: sub_000000014083A420 is marked 0x14083a420 but the original uses 0x14082e0ee",
   "best": true
+ },
+ {
+  "chat": "2r-twin4",
+  "contributor": "claude",
+  "claimed": "2026-12-21 19:30:47Z",
+  "released": "2026-12-21 19:37:25Z",
+  "reason": "pointer source matches 135 bytes except first two instructions at +0xf swapped: original mov qword [rcx+8],0 then lea rax,handler; ours lea first then qword store. Tried volatile, barrier, comma, inline helper; by-value was 1 byte longer.",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_000000014082E0D0+0x12: sub_000000014083A420 is marked 0x14083a420 but the original uses 0x14082e0ee"
  }
 ]
