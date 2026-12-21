@@ -21939,7 +21939,7 @@
 "0x0000000141A87F18": {
 "name": "g_0000000141A87F18",
 "proto": "char[]",
-"source": "declarations in 303 unit(s)",
+"source": "declarations in 308 unit(s)",
 "text": "extern char g_0000000141A87F18[];"
 },
 "0x0000000141A87F40": {
@@ -53931,7 +53931,7 @@
 "0x0000000141EF6910": {
 "name": "g_0000000141EF6910",
 "proto": "UI*",
-"source": "declarations in 110 unit(s)",
+"source": "declarations in 115 unit(s)",
 "text": "extern UI* g_0000000141EF6910;"
 },
 "0x0000000141EF6918": {
@@ -125353,6 +125353,36 @@
 "proto": "bool(void const*)",
 "source": "definition in 0x0000000140653E70",
 "text": "bool sub_0000000140653E70(const void* pEvent);"
+},
+"0x0000000140653F40": {
+"name": "sub_0000000140653F40",
+"proto": "bool(void const*)",
+"source": "definition in 0x0000000140653F40",
+"text": "bool sub_0000000140653F40(const void* pEvent);"
+},
+"0x0000000140654020": {
+"name": "sub_0000000140654020",
+"proto": "bool(void const*)",
+"source": "definition in 0x0000000140654020",
+"text": "bool sub_0000000140654020(const void* pEvent);"
+},
+"0x0000000140654100": {
+"name": "sub_0000000140654100",
+"proto": "bool(void const*)",
+"source": "definition in 0x0000000140654100",
+"text": "bool sub_0000000140654100(const void* pEvent);"
+},
+"0x00000001406541E0": {
+"name": "sub_00000001406541E0",
+"proto": "bool(void const*)",
+"source": "definition in 0x00000001406541E0",
+"text": "bool sub_00000001406541E0(const void* pEvent);"
+},
+"0x00000001406542C0": {
+"name": "sub_00000001406542C0",
+"proto": "bool(void const*)",
+"source": "definition in 0x00000001406542C0",
+"text": "bool sub_00000001406542C0(const void* pEvent);"
 },
 "0x00000001406548F0": {
 "name": "sub_00000001406548F0",
