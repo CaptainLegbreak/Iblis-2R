@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:59:55Z",
+  "released": "2026-12-21 04:05:10Z",
+  "reason": "colour fill: copy the 4-slot store (owner's or g_142091C90) to a local, pick slot abs(table[setting].nValue)-1, write its 12-byte colour to each item; only the index/counter registers swap (original lea ecx,[rax-1] then xor eax for the counter); tried unsigned locals, an inline Fill helper",
+  "compiles": 1,
+  "distance": 22,
+  "last_problem": "sub_0000000140FCAC00: 22 byte(s) differ, first at +0x68: ours ff c8 48 c1 e0 04 4c 03 / original 8d 48 ff 33 c0 48 c1 e1",
+  "best": true
+ }
+]
