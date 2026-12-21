@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 05:37:05Z",
+  "reason": "dirty-slot flush over a 64-bit mask (bt/btr/bsf/bsr) with two 0x18-byte lists searched by slot and a 16-byte slot reset that copies onto itself; vcall 0x220 per slot; layout needs the owner type first"
+ }
+]
