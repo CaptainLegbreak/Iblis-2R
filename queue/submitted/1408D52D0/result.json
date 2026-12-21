@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408D52D0",
+ "target": "sub_00000001408D52D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsPending_1408D52D0"
+ ],
+ "functions_verified": [
+  "0x00000001408D52D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "703f4f240a5bfeb21dce7da888cf1bb1999a2fdfb36076a88c21df4f7b30809a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 01:37:57",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": []
+}
