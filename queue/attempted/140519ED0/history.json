@@ -9,5 +9,15 @@
   "distance": 4,
   "last_problem": "sub_0000000140519ED0: 4 byte(s) differ, first at +0x3: ours 48 ff 60 08 / original ff 60 08 cc",
   "best": true
+ },
+ {
+  "chat": "2r-hard01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 06:53:11Z",
+  "released": "2026-12-21 07:06:48Z",
+  "reason": "compiler vcall thunk shape (mov rax,[rcx]; jmp [rax+8] without REX.W); marker cannot name a compiler thunk; needs tool convention, see NOTES",
+  "compiles": 3,
+  "distance": 4,
+  "last_problem": "sub_0000000140519ED0: 4 byte(s) differ, first at +0x3: ours 48 ff 60 08 / original ff 60 08 cc"
  }
 ]
