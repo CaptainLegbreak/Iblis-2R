@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D9810",
+ "target": "sub_00000001409D9810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_mem_free, FT_Stream_ExitFrame"
+ ],
+ "functions_verified": [
+  "0x00000001409D9810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c87185bb83707f8fc5950ad6f1f237b80b5c013dc73f231e3cd40b374905f4a1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:02:45",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": []
+}
