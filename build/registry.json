@@ -6723,7 +6723,7 @@
 "0x000000014176C5F0": {
 "name": "g_000000014176C5F0",
 "proto": "char[]",
-"source": "declarations in 601 unit(s)",
+"source": "declarations in 602 unit(s)",
 "text": "extern const char g_000000014176C5F0[];"
 },
 "0x000000014176F7B0": {
@@ -6957,7 +6957,7 @@
 "0x0000000141788AB8": {
 "name": "g_0000000141788AB8",
 "proto": "char[]",
-"source": "declarations in 1881 unit(s)",
+"source": "declarations in 1882 unit(s)",
 "text": "extern const char g_0000000141788AB8[];"
 },
 "0x0000000141788BA8": {
@@ -11399,6 +11399,12 @@
 "proto": "char[]",
 "source": "declarations in 14 unit(s)",
 "text": "extern const char g_00000001417CE390[];"
+},
+"0x00000001417CE428": {
+"name": "g_00000001417CE428",
+"proto": "char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const char g_00000001417CE428[];"
 },
 "0x00000001417CE4C0": {
 "name": "g_00000001417CE4C0",
@@ -32163,7 +32169,7 @@
 "0x0000000141DEAF58": {
 "name": "g_0000000141DEAF58",
 "proto": "ProtoString_1413B9650*",
-"source": "declarations in 875 unit(s)",
+"source": "declarations in 876 unit(s)",
 "text": "extern ProtoString_1413B9650* g_0000000141DEAF58;"
 },
 "0x0000000141DEAF70": {
@@ -55905,13 +55911,13 @@
 "0x0000000141F2E6B8": {
 "name": "g_0000000141F2E6B8",
 "proto": "DefaultAllocator",
-"source": "declarations in 1881 unit(s)",
+"source": "declarations in 1882 unit(s)",
 "text": "extern DefaultAllocator g_0000000141F2E6B8;"
 },
 "0x0000000141F2E780": {
 "name": "g_0000000141F2E780",
 "proto": "IAllocator*",
-"source": "declarations in 1881 unit(s)",
+"source": "declarations in 1882 unit(s)",
 "text": "extern IAllocator* g_0000000141F2E780;"
 },
 "0x0000000141F2E788": {
@@ -158861,7 +158867,7 @@
 "0x0000000140A7CCF0": {
 "name": "sub_0000000140A7CCF0",
 "proto": "void(void*)",
-"source": "declarations in 465 unit(s)",
+"source": "declarations in 466 unit(s)",
 "text": "void sub_0000000140A7CCF0(void* pMember);"
 },
 "0x0000000140A7CDE0": {
@@ -200599,6 +200605,12 @@
 "proto": "void*(void*)",
 "source": "declarations in 3 unit(s)",
 "text": "void* sub_00000001411A45F0(void* pMemory);"
+},
+"0x00000001411A4650": {
+"name": "sub_00000001411A4650",
+"proto": "Message_1411A4650*(Message_1411A4650*,unsigned int)",
+"source": "definition in 0x00000001411A4650",
+"text": "Message_1411A4650* sub_00000001411A4650(Message_1411A4650* pMessage, unsigned int nFlags);"
 },
 "0x00000001411A4750": {
 "name": "sub_00000001411A4750",
