@@ -8,5 +8,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "Object_1407E9E90::~Object_1407E9E90+0x23: sub_00000001407EA830 is marked 0x1407ea830 but the original uses 0xcbc69eb7"
+ },
+ {
+  "chat": "2r-ql9b",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-21 22:42:21Z",
+  "released": "2026-12-21 22:42:56Z",
+  "reason": "needs LTCG strip and home-slot pass together; matcher runs them separately (asked)",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "Object_1407E9E90::~Object_1407E9E90+0x23: sub_00000001407EA830 is marked 0x1407ea830 but the original uses 0xcbc69eb7"
  }
 ]
