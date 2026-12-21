@@ -419,6 +419,7 @@ def run(va, src, img, log=True):
         return dict(status='REJECTED', problems=['%s is not defined in the object (inlined away? make it non-static)' % target])
     status, problems = 'EQUAL', []
     ltcg_removed = []
+    homeslot_both = []
     try:
         c.reference(tsym[0], int(va, 16), 0, 'target')
     except Mismatch as e:
@@ -441,6 +442,23 @@ def run(va, src, img, log=True):
                         '%s %s (arg %d of %s)' % (r['at'], r['removed'], r['argument'], r['name'] or r['callee']) for r in recs)))
                 except Mismatch as e2:
                     problems.append('with %d LTCG dropped-argument setup(s) removed: %s' % (len(recs), e2))
+                    # a function can need both: the dropped setups removed, then the home slots moved
+                    # (tools/homeslot.py); try the home-slot pass on the stripped object before giving up
+                    import homeslot
+                    o3, hnotes = homeslot.normalise(o2, o2.symbols[tsym[0]['idx']], img, int(va, 16))
+                    if o3 is not None:
+                        c3 = Comparer(img, o3, defs, refs)
+                        try:
+                            c3.reference(o3.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
+                            obj, c, ltcg_removed, homeslot_both = o3, c3, recs, hnotes
+                            funcs = obj.functions()
+                            tsym = [obj.symbols[tsym[0]['idx']]]
+                            status, problems = 'EQUAL', []
+                            c.notes.append('  LTCG: removed %d dropped-argument setup(s): %s' % (len(recs), ', '.join(
+                                '%s %s (arg %d of %s)' % (r['at'], r['removed'], r['argument'], r['name'] or r['callee']) for r in recs)))
+                            c.notes.append('  home slots: ' + '; '.join(hnotes))
+                        except Mismatch as e5:
+                            problems.append('with the dropped setups removed and the home slots moved (%s): %s' % ('; '.join(hnotes), e5))
     # the PGO/LTCG build folded the TLS index and put each thread-safe static's initialiser inline (tools/pgo.py)
     pgo_changes = []
     if status == 'DIFF':
@@ -459,7 +477,7 @@ def run(va, src, img, log=True):
                 except Mismatch as e3:
                     problems.insert(0, 'with the PGO layout (%s): %s' % ('; '.join(pnotes), e3))
     # the retail build picked other caller home slots for callee-saved register saves (tools/homeslot.py)
-    homeslot_changes = []
+    homeslot_changes = list(homeslot_both)
     if status == 'DIFF':
         import homeslot
         o2, hnotes = homeslot.normalise(obj, tsym[0], img, int(va, 16))
