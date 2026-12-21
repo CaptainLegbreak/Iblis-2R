@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413F22F0",
+ "target": "Message_1413F22F0::~Message_1413F22F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, DestroyString_1413F22F0"
+ ],
+ "functions_verified": [
+  "0x00000001413F22F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5c3add52886c340f93196486e55106702f7b23d21cff4bf4bdc39ac60a227933",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:18:49",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
