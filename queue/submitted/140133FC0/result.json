@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140133FC0",
+ "target": "sub_0000000140133FC0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140133FC0",
+  "0x0000000140136890"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6f3e90b676f1b10cc1942d3181cf01954f40153dd773e917aa4e290d46f4cd74",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:51:05",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-12 21:53:34",
+   "released": "2026-12-12 21:57:47",
+   "reason": "LTCG register knowledge: original keeps pResult in r8 across the call to the 3-instruction leaf 0x140136890 (adds 0x7D840B173AA3600D); ours saves it in rbx. Same-unit noinline callee does not help under /c",
+   "compiles": 2,
+   "distance": 1003,
+   "last_problem": "sub_0000000140133FC0: ours is 51 bytes, the original is 48",
+   "best": true
+  }
+ ]
+}
