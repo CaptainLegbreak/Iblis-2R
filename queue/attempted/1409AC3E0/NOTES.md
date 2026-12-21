@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-21 17:28:58Z
-
 # 0x1409AC3E0 move constructor, array with four inline 16-byte entries
 
 Best candidate: work/1409AC3E0/candidate.cpp (302 vs 304 bytes, same instruction
