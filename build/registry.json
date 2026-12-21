@@ -112733,7 +112733,7 @@
 "0x00000001405452E0": {
 "name": "sub_00000001405452E0",
 "proto": "Object_1405452E0*()",
-"source": "declarations in 238 unit(s)",
+"source": "definition in 0x00000001405452E0",
 "text": "Object_1405452E0* sub_00000001405452E0();"
 },
 "0x00000001405453F0": {
