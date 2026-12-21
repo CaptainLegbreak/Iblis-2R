@@ -9,5 +9,15 @@
   "distance": 1,
   "last_problem": "sub_000000014059B660: 1 byte(s) differ, first at +0x32: ours 29 44 24 30 f2 0f 11 4c / original 11 44 24 30 f2 0f 11 4c",
   "best": true
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:36:01Z",
+  "released": "2026-12-21 03:36:50Z",
+  "reason": "still the movaps/movups store of the value temp; local copy, Vec3 pair, mixed-width layout, inline forwarder, element-wise copy ctor tried",
+  "compiles": 6,
+  "distance": 1,
+  "last_problem": "sub_000000014059B660: 1 byte(s) differ, first at +0x32: ours 29 44 24 30 f2 0f 11 4c / original 11 44 24 30 f2 0f 11 4c"
  }
 ]
