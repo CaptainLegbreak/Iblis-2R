@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409EBA90",
+ "target": "sub_00000001409EBA90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): tt_cmap14_def_char_count"
+ ],
+ "functions_verified": [
+  "0x00000001409EBA90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9e8c029f927b4da52da8e52b4df522d467b2b06eecdc1e9d242a6da9bfcb71fd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 22:50:40",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 3,
+ "history": []
+}
