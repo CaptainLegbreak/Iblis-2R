@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014117C0C0",
  "target": "Message_14117C0C0::MergePartialFromCodedStream",
  "problems": [
@@ -29,5 +29,7 @@
  "contributor": "claude",
  "chat": "2r-iale",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 09:09:22"
 }
