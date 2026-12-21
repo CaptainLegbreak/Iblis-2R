@@ -7,10 +7,10 @@ struct ProfilerThreadBlock_5C00
     char tField20;                    // +0x20
 };
 
-ProfilerThreadBlock_5C00* sub_0000000141571D88();   // 0x0000000141571D88
+extern "C" ProfilerThreadBlock_5C00* __vcrt_getptd();   // 0x0000000141571D88
 
 // 0x00000001415710A8
 void* sub_00000001415710A8()
 {
-    return &sub_0000000141571D88()->tField20;
+    return &__vcrt_getptd()->tField20;
 }
