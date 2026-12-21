@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-21 05:24:55Z",
+  "reason": "FreeType afm_parse_track_kern (afmparse.c, older form: no stream-length sanity check, NumTrackKern = n + 1 on End*) with afm_parser_read_int, afm_parser_next_key(line=1) and FT_NEW_ARRAY inlined. Not attempted: the original keeps the stream pointer in volatile rcx across its calls to afm_stream_read"
+ }
+]
