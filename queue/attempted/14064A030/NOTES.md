@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-21 12:30:16Z
-
 # 0x14064A030 main light to the renderer (direction + side vector, colour, two values)
 
 Best: candidate.cpp, same length (303), only float register assignment differs.
