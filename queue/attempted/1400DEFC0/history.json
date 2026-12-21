@@ -9,5 +9,15 @@
   "distance": 8,
   "last_problem": "sub_00000001400DEFC0: 8 byte(s) differ, first at +0x11: ours 4d 8b 59 28 49 8b 41 30 / original 49 8b 49 28 49 8b 41 30",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:19:08Z",
+  "released": "2026-12-21 05:23:31Z",
+  "reason": "handed back after one compile with no new idea: the earlier notes already cover the forms I would try for this register/scheduling difference",
+  "compiles": 1,
+  "distance": 8,
+  "last_problem": "sub_00000001400DEFC0: 8 byte(s) differ, first at +0x11: ours 4d 8b 59 28 49 8b 41 30 / original 49 8b 49 28 49 8b 41 30"
  }
 ]
