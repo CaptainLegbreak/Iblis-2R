@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413953E0",
+ "target": "Stream_1413953E0::sub_00000001413953E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CallbackSlot_1413953E0::Get"
+ ],
+ "functions_verified": [
+  "0x00000001413953E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f37a04145df1bf42a6a0482358897c9325c0b177ab1f36ea25a56bbdacd9ba83",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 06:13:35",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": []
+}
