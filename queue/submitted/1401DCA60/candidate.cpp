@@ -57,6 +57,11 @@ __declspec(noinline) bool sub_000000014021BED0()
 }
 }
 
+inline int Max_1401DCA60(int nA, int nB)
+{
+    return nA <= nB ? nB : nA;
+}
+
 struct Size_1401DCA60
 {
     int nWidth;
@@ -71,20 +76,21 @@ struct Owner_1401DCA60
     bool bColumns;                          // 0x6A0
     int nCount;                             // 0x6A4
 
+    // A quarter of the count, rounded up and at least one, when columns are on, there are more than four entries
+    // and the registry flag is off; else one.
+    int GetGroups() const
+    {
+        if (bColumns && nCount > 4 && !sub_000000014021BED0())
+            return Max_1401DCA60((nCount + 3) / 4, 1);
+        return 1;
+    }
+
     Size_1401DCA60 GetGrid() const;
 };
 
-// The grid for the owner's entries: one row, a multiple of four columns (a quarter of the count, rounded up, at least
-// one, times four) when columns are on, there are more than four entries and the registry flag is off; else 4 x 1.
+// The grid for the owner's entries: four columns per group, one row.
 // 0x00000001401DCA60
 Size_1401DCA60 Owner_1401DCA60::GetGrid() const
 {
-    int nGroups = 1;
-    if (bColumns && nCount > 4 && !sub_000000014021BED0())
-    {
-        nGroups = (nCount + 3) / 4;
-        if (nGroups <= 1)
-            nGroups = 1;
-    }
-    return Size_1401DCA60(nGroups * 4, 1);
+    return Size_1401DCA60(GetGroups() * 4, 1);
 }
