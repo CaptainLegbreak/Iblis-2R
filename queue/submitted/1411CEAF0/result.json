@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411CEAF0",
+ "target": "Object_1411CE550::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0x3497e5e8::ReadVarint32FromArray, Object_1411CE550::has_field1, Object_1411CE550::field1, Object_1411CE550::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0",
+  "0x00000001411CEAF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5b1aab97943747f93ad7cbef54940af4b265efea8ef696f4ceebe9b0a7ad6437",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:43:14",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:22:27",
+   "released": "2026-12-13 07:24:15",
+   "reason": "protobuf ByteSizeLong: original keeps the total in r8 across the unknown-fields call (LTCG register knowledge), which MATCHING_LESSONS says to park; rest matches",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "sub_00000001411CEAF0: ours is 102 bytes, the original is 93",
+   "best": true
+  },
+  {
+   "chat": "2r-iale",
+   "contributor": "claude",
+   "claimed": "2026-12-20 17:42:07",
+   "released": "2026-12-21 01:42:28",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}

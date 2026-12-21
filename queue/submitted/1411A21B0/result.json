@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411A21B0",
+ "target": "Object_1411A1E30::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0x0d0bc4ba::ReadVarint32FromArray, Object_1411A1E30::has_field1, Object_1411A1E30::field1, Object_1411A1E30::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0",
+  "0x00000001411A21B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "68b983ee422f47448576c3d55861ab2b2e2fd6ee5e75ce9e37c106389f18fe89",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:43:00",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:20:13",
+   "released": "2026-12-13 07:23:33",
+   "reason": "Protobuf-style ByteSize: has-bit 0 adds 1 + the sub-message size (default instance's +0x18 when unset); a non-empty unknown-field container at +8 adds 0x140A6CFB0(&+8); caches the total at +0x14. The original keeps the running total in r8d across the call to 0x140A6CFB0 (volatile register, whole-program knowledge), and tests the has-bits as test al,al then test al,1; a plain compile saves the total in rbx and folds the tests with setne (103 vs 93 bytes). Same LTCG pattern as 0x140726470.",
+   "compiles": 2,
+   "distance": 1010,
+   "last_problem": "sub_00000001411A21B0: ours is 103 bytes, the original is 93",
+   "best": true
+  },
+  {
+   "chat": "2r-iale",
+   "contributor": "claude",
+   "claimed": "2026-12-20 17:42:07",
+   "released": "2026-12-21 01:42:28",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
