@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:18:51Z",
+  "released": "2026-12-21 05:25:25Z",
+  "reason": "intrinsics-written SSE sum with a mask-table tail",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_000000014103FF20: ours ends after 3 bytes, but the original continues (next byte 00)"
+ }
+]
