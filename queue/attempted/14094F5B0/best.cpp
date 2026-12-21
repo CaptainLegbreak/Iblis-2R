@@ -36,13 +36,28 @@ struct Owner_14094F5B0
     unsigned long long nEntries;        // 0xE8
 };
 
-inline Entry_14094F5B0* End_14094F5B0(Owner_14094F5B0* pThis)
+struct Iter_14094F5B0
 {
-    return pThis->pEntries + pThis->nEntries;
+    Entry_14094F5B0* p;
+    Iter_14094F5B0(Entry_14094F5B0* q) : p(q) {}
+    bool operator==(const Iter_14094F5B0& o) const { return p == o.p; }
+    bool operator!=(const Iter_14094F5B0& o) const { return p != o.p; }
+};
+
+inline Iter_14094F5B0 Begin_14094F5B0(Owner_14094F5B0* pThis)
+{
+    return Iter_14094F5B0(pThis->pEntries);
 }
 
-inline Entry_14094F5B0* LowerBound_14094F5B0(Entry_14094F5B0* pFirst, Entry_14094F5B0* pLast, const unsigned int& nKey)
+inline Iter_14094F5B0 End_14094F5B0(Owner_14094F5B0* pThis)
 {
+    return Iter_14094F5B0(pThis->pEntries + pThis->nEntries);
+}
+
+inline Iter_14094F5B0 LowerBound_14094F5B0(Iter_14094F5B0 tFirst, Iter_14094F5B0 tLast, const unsigned int& nKey)
+{
+    Entry_14094F5B0* pFirst = tFirst.p;
+    Entry_14094F5B0* pLast = tLast.p;
     while (pFirst != pLast)
     {
         Entry_14094F5B0* pMid = pFirst + (pLast - pFirst) / 2;
@@ -51,14 +66,14 @@ inline Entry_14094F5B0* LowerBound_14094F5B0(Entry_14094F5B0* pFirst, Entry_1409
         else
             pLast = pMid;
     }
-    return pFirst;
+    return Iter_14094F5B0(pFirst);
 }
 
-inline Entry_14094F5B0* Find_14094F5B0(Owner_14094F5B0* pThis, const unsigned int& nKey)
+inline Iter_14094F5B0 Find_14094F5B0(Owner_14094F5B0* pThis, const unsigned int& nKey)
 {
-    Entry_14094F5B0* pEnd = End_14094F5B0(pThis);
-    Entry_14094F5B0* pIt = LowerBound_14094F5B0(pThis->pEntries, pEnd, nKey);
-    return (pIt != pEnd && !(nKey < pIt->nKey)) ? pIt : pEnd;
+    Iter_14094F5B0 tEnd = End_14094F5B0(pThis);
+    Iter_14094F5B0 tIt = LowerBound_14094F5B0(Begin_14094F5B0(pThis), tEnd, nKey);
+    return (tIt != tEnd && !(nKey < tIt.p->nKey)) ? tIt : tEnd;
 }
 
 // Waits until the owner is ready (pumping the shared queue), then finds the entry for the key in the sorted table.
@@ -70,6 +85,6 @@ void* sub_000000014094F5B0(Owner_14094F5B0* pThis, const unsigned int* pKey)
         if (!sub_00000001407C1620(nullptr, sub_00000001407C14D0()->pUnknown1A0, nullptr, (char)0xFF))
             Sleep(0);
     }
-    Entry_14094F5B0* pFound = Find_14094F5B0(pThis, *pKey);
-    return pFound == End_14094F5B0(pThis) ? nullptr : pFound->aValue;
+    Iter_14094F5B0 tFound = Find_14094F5B0(pThis, *pKey);
+    return tFound == End_14094F5B0(pThis) ? nullptr : tFound.p->aValue;
 }
