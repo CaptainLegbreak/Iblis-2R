@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001407EEE10",
  "target": "sub_00000001407EEE10",
  "problems": [],
@@ -30,5 +30,7 @@
    "last_problem": "EQUAL",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 23:54:15"
 }
