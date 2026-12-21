@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412764C0",
+ "target": "sub_00000001412764C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Parent_1412764C0::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001412764C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e3bbf9d8fcc88404f21c917adac1e00462f4e6ecd7d6484d60512aba6d7eb7e0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:03:47",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": []
+}
