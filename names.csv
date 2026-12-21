@@ -52916,32 +52916,32 @@ address,name,source,evidence,module,file,note
 0x0000000141551480,sub_0000000141551480,placeholder,,,,
 0x0000000141551514,sub_0000000141551514,placeholder,,,,
 0x0000000141551990,sub_0000000141551990,placeholder,,,,
-0x0000000141551E0C,sub_0000000141551E0C,placeholder,,,,
-0x0000000141551EF8,sub_0000000141551EF8,placeholder,,,,
-0x0000000141551FE4,sub_0000000141551FE4,placeholder,,,,
-0x00000001415520F4,sub_00000001415520F4,placeholder,,,,
-0x0000000141552204,sub_0000000141552204,placeholder,,,,
-0x000000014155230C,sub_000000014155230C,placeholder,,,,
+0x0000000141551E0C,sub_0000000141551E0C,placeholder,,,,Microsoft runtime: owns the funclet GDU_Mbstatet::?$codecvt::?0??_Getcat::dtor$0 (libcpmt.lib ushcerr.obj)
+0x0000000141551EF8,sub_0000000141551EF8,placeholder,,,,Microsoft runtime: owns the funclet GDU_Mbstatet::?$codecvt::?0??_Getcat::dtor$0 (libcpmt.lib ushcerr.obj)
+0x0000000141551FE4,sub_0000000141551FE4,placeholder,,,,Microsoft runtime: owns the funclet std::_W::?$collate::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
+0x00000001415520F4,sub_00000001415520F4,placeholder,,,,Microsoft runtime: owns the funclet std::_W::?$collate::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
+0x0000000141552204,sub_0000000141552204,placeholder,,,,Microsoft runtime: owns the funclet std::G::?$ctype::?0??_Getcat::dtor$0 (libcpmt.lib ushcerr.obj)
+0x000000014155230C,sub_000000014155230C,placeholder,,,,Microsoft runtime: owns the funclet std::G::?$ctype::?0??_Getcat::dtor$0 (libcpmt.lib ushcerr.obj)
 0x0000000141552414,sub_0000000141552414,placeholder,,,,
 0x00000001415524D0,sub_00000001415524D0,placeholder,,,,
 0x000000014155258C,sub_000000014155258C,placeholder,,,,
 0x0000000141552648,sub_0000000141552648,placeholder,,,,
 0x0000000141552704,sub_0000000141552704,placeholder,,,,
 0x00000001415527C0,sub_00000001415527C0,placeholder,,,,
-0x000000014155287C,sub_000000014155287C,placeholder,,,,
-0x0000000141552954,sub_0000000141552954,placeholder,,,,
-0x0000000141552A2C,sub_0000000141552A2C,placeholder,,,,
-0x0000000141552B04,sub_0000000141552B04,placeholder,,,,
+0x000000014155287C,sub_000000014155287C,placeholder,,,,Microsoft runtime: owns the funclet _W$0A::?$moneypunct::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
+0x0000000141552954,sub_0000000141552954,placeholder,,,,Microsoft runtime: owns the funclet _W$0A::?$moneypunct::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
+0x0000000141552A2C,sub_0000000141552A2C,placeholder,,,,Microsoft runtime: owns the funclet _W$0A::?$moneypunct::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
+0x0000000141552B04,sub_0000000141552B04,placeholder,,,,Microsoft runtime: owns the funclet _W$0A::?$moneypunct::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
 0x0000000141552BDC,sub_0000000141552BDC,placeholder,,,,
 0x0000000141552C98,sub_0000000141552C98,placeholder,,,,
 0x0000000141552D54,sub_0000000141552D54,placeholder,,,,
 0x0000000141552E10,sub_0000000141552E10,placeholder,,,,
-0x0000000141552ECC,sub_0000000141552ECC,placeholder,,,,
-0x0000000141552F94,sub_0000000141552F94,placeholder,,,,
-0x000000014155305C,sub_000000014155305C,placeholder,,,,
-0x0000000141553144,sub_0000000141553144,placeholder,,,,
-0x000000014155322C,sub_000000014155322C,placeholder,,,,
-0x000000014155331C,sub_000000014155331C,placeholder,,,,
+0x0000000141552ECC,sub_0000000141552ECC,placeholder,,,,Microsoft runtime: owns the funclet std::D::?$numpunct::?0??_Getcat::dtor$0 (libcpmt.lib special_math.obj)
+0x0000000141552F94,sub_0000000141552F94,placeholder,,,,Microsoft runtime: owns the funclet std::D::?$numpunct::?0??_Getcat::dtor$0 (libcpmt.lib special_math.obj)
+0x000000014155305C,sub_000000014155305C,placeholder,,,,Microsoft runtime: owns the funclet std::_W::_WU?$char_traits::_WV?$istreambuf_iterator::?$time_get::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
+0x0000000141553144,sub_0000000141553144,placeholder,,,,Microsoft runtime: owns the funclet std::_W::_WU?$char_traits::_WV?$istreambuf_iterator::?$time_get::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
+0x000000014155322C,sub_000000014155322C,placeholder,,,,Microsoft runtime: owns the funclet std::_W::_WU?$char_traits::_WV?$ostreambuf_iterator::?$time_put::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
+0x000000014155331C,sub_000000014155331C,placeholder,,,,Microsoft runtime: owns the funclet std::_W::_WU?$char_traits::_WV?$ostreambuf_iterator::?$time_put::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
 0x000000014155340C,std::G::GU?$char_traits::GV?$istreambuf_iterator::?$num_get::_Getffld,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x00000001415544BC,sub_00000001415544BC,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x000000014155556C,sub_000000014155556C,placeholder,,,,missing: 1 zero-filled page(s) in the image
@@ -52961,8 +52961,8 @@ address,name,source,evidence,module,file,note
 0x000000014155C52C,std::_W::?$numpunct::_Init,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014155C69C,sub_000000014155C69C,placeholder,,,,
 0x000000014155CAA4,sub_000000014155CAA4,placeholder,,,,
-0x000000014155CEAC,sub_000000014155CEAC,placeholder,,,,
-0x000000014155DB94,sub_000000014155DB94,placeholder,,,,
+0x000000014155CEAC,sub_000000014155CEAC,placeholder,,,,Microsoft runtime: owns the funclet std::locale::_Locimp::?0??_Makewloc::dtor$3 (libcpmt.lib wlocale.obj)
+0x000000014155DB94,sub_000000014155DB94,placeholder,,,,Microsoft runtime: owns the funclet std::locale::_Locimp::?0??_Makewloc::dtor$3 (libcpmt.lib wlocale.obj)
 0x000000014155E87C,std::_Maklocwcs,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014155E8E8,std::G::GU?$char_traits::GV?$ostreambuf_iterator::?$money_put::_Put,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014155E9A0,std::G::GU?$char_traits::GV?$ostreambuf_iterator::?$num_put::_Put,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
@@ -53057,8 +53057,8 @@ address,name,source,evidence,module,file,note
 0x0000000141566EF0,std::G::?$ctype::do_scan_not,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
 0x0000000141566F6C,sub_0000000141566F6C,placeholder,,,,
 0x0000000141566FC4,sub_0000000141566FC4,placeholder,,,,
-0x000000014156700C,sub_000000014156700C,placeholder,,,,
-0x0000000141567110,sub_0000000141567110,placeholder,,,,
+0x000000014156700C,sub_000000014156700C,placeholder,,,,Microsoft runtime: owns the funclet std::_W::?$collate::?0??do_transform::dtor$0 (libcpmt.lib wlocale.obj)
+0x0000000141567110,sub_0000000141567110,placeholder,,,,Microsoft runtime: owns the funclet std::_W::?$collate::?0??do_transform::dtor$0 (libcpmt.lib wlocale.obj)
 0x0000000141567214,GDU_Mbstatet::?$codecvt::do_unshift,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
 0x00000001415672B8,std::G::?$ctype::do_widen,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
 0x00000001415672FC,std::G::?$ctype::do_widen,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
@@ -53082,10 +53082,10 @@ address,name,source,evidence,module,file,note
 0x000000014156808C,sub_000000014156808C,placeholder,,,,
 0x0000000141568148,sub_0000000141568148,placeholder,,,,
 0x0000000141568204,sub_0000000141568204,placeholder,,,,
-0x00000001415682C0,sub_00000001415682C0,placeholder,,,,
-0x0000000141568398,sub_0000000141568398,placeholder,,,,
+0x00000001415682C0,sub_00000001415682C0,placeholder,,,,Microsoft runtime: owns the funclet _W$0A::?$moneypunct::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
+0x0000000141568398,sub_0000000141568398,placeholder,,,,Microsoft runtime: owns the funclet _W$0A::?$moneypunct::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
 0x0000000141568470,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$time_get::_Getcat,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
-0x0000000141568558,sub_0000000141568558,placeholder,,,,
+0x0000000141568558,sub_0000000141568558,placeholder,,,,Microsoft runtime: owns the funclet std::_W::_WU?$char_traits::_WV?$ostreambuf_iterator::?$time_put::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
 0x0000000141568648,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$time_get::_Getfmt,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
 0x000000014156893C,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$time_get::_Getint,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
 0x0000000141568D44,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$money_get::_Getmfld,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
@@ -53203,8 +53203,8 @@ address,name,source,evidence,module,file,note
 0x000000014156FFFC,sub_000000014156FFFC,placeholder,,,,
 0x0000000141570014,__RTDynamicCast,library,runtime-identity,MSVC runtime,,libvcruntime.lib rtti.obj
 0x000000014157017C,__RTtypeid,library,runtime-identity,MSVC runtime,,libvcruntime.lib rtti.obj
-0x000000014157022C,sub_000000014157022C,placeholder,,,,
-0x0000000141570280,sub_0000000141570280,placeholder,,,,
+0x000000014157022C,sub_000000014157022C,placeholder,,,,Microsoft runtime: owns the funclet V__FrameHandler3::?0???$_CallSETranslator::filt$0 (libvcruntime.lib risctrnsctrl.obj)
+0x0000000141570280,sub_0000000141570280,placeholder,,,,Microsoft runtime: owns the funclet V__FrameHandler4::?0???$_CallSETranslator::filt$0 (libvcruntime.lib risctrnsctrl.obj)
 0x00000001415702D4,__FrameHandler3::CatchTryBlock,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
 0x0000000141570328,FH4::DecompFuncInfo,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
 0x000000014157044C,__FrameHandler3::ExecutionInCatch,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
@@ -53328,8 +53328,8 @@ address,name,source,evidence,module,file,note
 0x0000000141576580,sub_0000000141576580,placeholder,,,,
 0x000000014157658C,_register_thread_local_exe_atexit_callback,library,runtime-identity,MSVC runtime,,libucrt.lib exit.obj
 0x00000001415765C8,exit,library,verified,MSVC runtime,,C runtime exit (called by the retail D2_ASSERT)
-0x00000001415765D4,sub_00000001415765D4,placeholder,,,,
-0x0000000141576614,sub_0000000141576614,placeholder,,,,
+0x00000001415765D4,sub_00000001415765D4,placeholder,,,,Microsoft runtime: owns the funclet ?0???$?RV<lambda_c376a267cfb53b6959b3b692ec76b120>::fin$0 (libucrt.lib fflush.obj)
+0x0000000141576614,sub_0000000141576614,placeholder,,,,Microsoft runtime: owns the funclet ?0???$?RV<lambda_c376a267cfb53b6959b3b692ec76b120>::fin$0 (libucrt.lib fflush.obj)
 0x0000000141576654,sub_0000000141576654,placeholder,,,,
 0x0000000141576820,sub_0000000141576820,placeholder,,,,
 0x00000001415769F4,sub_00000001415769F4,placeholder,,,,
@@ -53577,7 +53577,7 @@ address,name,source,evidence,module,file,note
 0x00000001415868A8,_get_stream_buffer_pointers,library,runtime-identity,MSVC runtime,,libucrt.lib _file.obj
 0x00000001415868F0,sub_00000001415868F0,placeholder,,,,
 0x00000001415868FC,sub_00000001415868FC,placeholder,,,,
-0x0000000141586908,sub_0000000141586908,placeholder,,,,
+0x0000000141586908,sub_0000000141586908,placeholder,,,,Microsoft runtime: owns the funclet ?0???$?RV<lambda_c376a267cfb53b6959b3b692ec76b120>::fin$0 (libucrt.lib fflush.obj)
 0x0000000141586948,<lambda_0bd0bd1e46f8138169959d81163ebf0c>::operator(),library,runtime-identity,MSVC runtime,,libucrt.lib fputs.obj
 0x00000001415869B4,fputs,library,runtime-identity,MSVC runtime,,libucrt.lib fputs.obj
 0x0000000141586ABC,sub_0000000141586ABC,placeholder,,,,
@@ -53609,8 +53609,8 @@ address,name,source,evidence,module,file,note
 0x0000000141587EC4,sub_0000000141587EC4,placeholder,,,,
 0x0000000141587EF4,sub_0000000141587EF4,placeholder,,,,
 0x0000000141587F24,common_dupenv_s,library,runtime-identity,MSVC runtime,,libucrt.lib getenv.obj
-0x0000000141588018,sub_0000000141588018,placeholder,,,,
-0x0000000141588078,sub_0000000141588078,placeholder,,,,
+0x0000000141588018,sub_0000000141588018,placeholder,,,,Microsoft runtime: owns the funclet _W::?0???$common_getenv::fin$0 (libucrt.lib getenv.obj)
+0x0000000141588078,sub_0000000141588078,placeholder,,,,Microsoft runtime: owns the funclet _W::?0???$common_getenv::fin$0 (libucrt.lib getenv.obj)
 0x00000001415880D8,common_getenv_nolock,library,runtime-identity,MSVC runtime,,libucrt.lib getenv.obj
 0x0000000141588164,common_getenv_nolock,library,runtime-identity,MSVC runtime,,libucrt.lib getenv.obj
 0x00000001415881FC,common_getenv_s,library,runtime-identity,MSVC runtime,,libucrt.lib getenv.obj
@@ -53797,8 +53797,8 @@ address,name,source,evidence,module,file,note
 0x0000000141594E20,sub_0000000141594E20,placeholder,,,,
 0x0000000141594E28,_mkdir,library,runtime-identity,MSVC runtime,,libucrt.lib mkdir.obj
 0x0000000141594F08,common_open,library,runtime-identity,MSVC runtime,,libucrt.lib open.obj
-0x0000000141594FB8,sub_0000000141594FB8,placeholder,,,,
-0x000000014159507C,sub_000000014159507C,placeholder,,,,
+0x0000000141594FB8,sub_0000000141594FB8,placeholder,,,,Microsoft runtime: owns the funclet _W::?0???$common_sopen_dispatch::fin$0 (libucrt.lib open.obj)
+0x000000014159507C,sub_000000014159507C,placeholder,,,,Microsoft runtime: owns the funclet _W::?0???$common_sopen_dispatch::fin$0 (libucrt.lib open.obj)
 0x0000000141595140,configure_text_mode,library,runtime-identity,MSVC runtime,,libucrt.lib open.obj
 0x00000001415953D4,decode_options,library,runtime-identity,MSVC runtime,,libucrt.lib open.obj
 0x00000001415955E0,truncate_ctrl_z_if_present,library,runtime-identity,MSVC runtime,,libucrt.lib open.obj
@@ -54130,7 +54130,7 @@ address,name,source,evidence,module,file,note
 0x00000001415A59BC,rand,library,runtime-identity,MSVC runtime,,libucrt.lib rand.obj
 0x00000001415A59E8,wcsncpy,library,runtime-identity,MSVC runtime,,libucrt.lib wcsncpy.obj
 0x00000001415A5A30,fgetpos,library,runtime-identity,MSVC runtime,,libucrt.lib fgetpos.obj
-0x00000001415A5A7C,sub_00000001415A5A7C,placeholder,,,,
+0x00000001415A5A7C,sub_00000001415A5A7C,placeholder,,,,Microsoft runtime: owns the funclet ?0???$?RV<lambda_c376a267cfb53b6959b3b692ec76b120>::fin$0 (libucrt.lib fflush.obj)
 0x00000001415A5ABC,<lambda_b4f66040be5f354a654fb75160c27bfc>::operator(),library,runtime-identity,MSVC runtime,,libucrt.lib setvbuf.obj
 0x00000001415A5BA0,setvbuf,library,runtime-identity,MSVC runtime,,libucrt.lib setvbuf.obj
 0x00000001415A5C3C,fsetpos,library,runtime-identity,MSVC runtime,,libucrt.lib fsetpos.obj
@@ -54185,140 +54185,6 @@ address,name,source,evidence,module,file,note
 0x00000001415AA930,__longjmp_internal,library,runtime-identity,MSVC runtime,,libvcruntime.lib longjmp.obj
 0x00000001415AAA30,__intrinsic_setjmpex,library,runtime-identity,MSVC runtime,,libvcruntime.lib setjmpex.obj
 0x00000001415AAAD0,sub_00000001415AAAD0,placeholder,,,,
-0x00000001415AAAE0,sub_00000001415AAAE0,placeholder,,,,
-0x00000001415AAB10,sub_00000001415AAB10,placeholder,,,,
-0x00000001415AAB9B,sub_00000001415AAB9B,placeholder,,,,
-0x00000001415AAC2C,sub_00000001415AAC2C,placeholder,,,,
-0x00000001415AAE00,sub_00000001415AAE00,placeholder,,,,
-0x00000001415AAE30,sub_00000001415AAE30,placeholder,,,,
-0x00000001415AAE60,sub_00000001415AAE60,placeholder,,,,
-0x00000001415AAEAC,sub_00000001415AAEAC,placeholder,,,,
-0x00000001415AAED0,sub_00000001415AAED0,placeholder,,,,
-0x00000001415AAEF0,sub_00000001415AAEF0,placeholder,,,,
-0x00000001415AAF30,sub_00000001415AAF30,placeholder,,,,
-0x00000001415AAFE0,sub_00000001415AAFE0,placeholder,,,,
-0x00000001415AB05C,sub_00000001415AB05C,placeholder,,,,
-0x00000001415AB0CC,sub_00000001415AB0CC,placeholder,,,,
-0x00000001415AB1C0,sub_00000001415AB1C0,placeholder,,,,
-0x00000001415AB1F0,sub_00000001415AB1F0,placeholder,,,,
-0x00000001415AB220,sub_00000001415AB220,placeholder,,,,
-0x00000001415AB270,sub_00000001415AB270,placeholder,,,,
-0x00000001415AB2C0,sub_00000001415AB2C0,placeholder,,,,
-0x00000001415AB310,sub_00000001415AB310,placeholder,,,,
-0x00000001415AB360,sub_00000001415AB360,placeholder,,,,
-0x00000001415AB3B0,sub_00000001415AB3B0,placeholder,,,,
-0x00000001415AB3EE,sub_00000001415AB3EE,placeholder,,,,
-0x00000001415AB419,sub_00000001415AB419,placeholder,,,,
-0x00000001415AB58C,sub_00000001415AB58C,placeholder,,,,
-0x00000001415AB6FC,sub_00000001415AB6FC,placeholder,,,,
-0x00000001415AB870,sub_00000001415AB870,placeholder,,,,
-0x00000001415AB8C0,sub_00000001415AB8C0,placeholder,,,,
-0x00000001415AB8F0,sub_00000001415AB8F0,placeholder,,,,
-0x00000001415AB910,sub_00000001415AB910,placeholder,,,,
-0x00000001415AB950,sub_00000001415AB950,placeholder,,,,
-0x00000001415AB9A0,sub_00000001415AB9A0,placeholder,,,,
-0x00000001415AB9C0,sub_00000001415AB9C0,placeholder,,,,
-0x00000001415ABA00,sub_00000001415ABA00,placeholder,,,,
-0x00000001415ABA70,sub_00000001415ABA70,placeholder,,,,
-0x00000001415ABA90,sub_00000001415ABA90,placeholder,,,,
-0x00000001415ABAD0,sub_00000001415ABAD0,placeholder,,,,
-0x00000001415ABC5C,sub_00000001415ABC5C,placeholder,,,,
-0x00000001415ABC9C,sub_00000001415ABC9C,placeholder,,,,
-0x00000001415ABCDA,sub_00000001415ABCDA,placeholder,,,,
-0x00000001415ABD3C,sub_00000001415ABD3C,placeholder,,,,
-0x00000001415ABD7A,sub_00000001415ABD7A,placeholder,,,,
-0x00000001415ABDE0,sub_00000001415ABDE0,placeholder,,,,
-0x00000001415ABE10,sub_00000001415ABE10,placeholder,,,,
-0x00000001415ABEDC,sub_00000001415ABEDC,placeholder,,,,
-0x00000001415ABF30,sub_00000001415ABF30,placeholder,,,,
-0x00000001415AC030,sub_00000001415AC030,placeholder,,,,
-0x00000001415AC0FC,sub_00000001415AC0FC,placeholder,,,,
-0x00000001415AC140,sub_00000001415AC140,placeholder,,,,
-0x00000001415AC160,sub_00000001415AC160,placeholder,,,,
-0x00000001415AC189,sub_00000001415AC189,placeholder,,,,
-0x00000001415AC1B0,sub_00000001415AC1B0,placeholder,,,,
-0x00000001415AC220,sub_00000001415AC220,placeholder,,,,
-0x00000001415AC288,sub_00000001415AC288,placeholder,,,,
-0x00000001415AC2D0,sub_00000001415AC2D0,placeholder,,,,"catch funclet (catch (...) { cleanup; throw; }) of NVIDIA NGX code, with __CxxFrameHandler3 data; its cleanups call the NGX functions 0x1415408E0 and 0x1415428D0"
-0x00000001415AC300,sub_00000001415AC300,placeholder,,,,"catch funclet (catch (...) { cleanup; throw; }) of NVIDIA NGX code, with __CxxFrameHandler3 data; its cleanups call the NGX functions 0x1415408E0 and 0x1415428D0"
-0x00000001415AC320,sub_00000001415AC320,placeholder,,,,"catch funclet (catch (...) { cleanup; throw; }) of NVIDIA NGX code, with __CxxFrameHandler3 data; its cleanups call the NGX functions 0x1415408E0 and 0x1415428D0"
-0x00000001415AC350,sub_00000001415AC350,placeholder,,,,"catch funclet (catch (...) { cleanup; throw; }) of NVIDIA NGX code, with __CxxFrameHandler3 data; its cleanups call the NGX functions 0x1415408E0 and 0x1415428D0"
-0x00000001415AC3C4,sub_00000001415AC3C4,placeholder,,,,
-0x00000001415AC441,sub_00000001415AC441,placeholder,,,,
-0x00000001415AC4CD,std::locale::_Locimp::?0??_Makeloc::dtor$3,library,runtime-identity,MSVC runtime,,libcpmt.lib locale.obj
-0x00000001415AC535,GDU_Mbstatet::?$codecvt::?0??_Getcat::dtor$0,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
-0x00000001415AC555,std::_W::?$collate::?0??_Getcat::dtor$0,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415AC572,std::_W::?$collate::?0??_Getcat::dtor$1,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415AC59B,std::G::?$ctype::?0??_Getcat::dtor$0,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
-0x00000001415AC5BB,_W$0A::?$moneypunct::?0??_Getcat::dtor$0,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415AC5DB,std::D::?$numpunct::?0??_Getcat::dtor$1,library,runtime-identity,MSVC runtime,,libcpmt.lib special_math.obj
-0x00000001415AC613,std::D::?$numpunct::?0??_Getcat::dtor$0,library,runtime-identity,MSVC runtime,,libcpmt.lib special_math.obj
-0x00000001415AC633,std::_W::_WU?$char_traits::_WV?$istreambuf_iterator::?$time_get::?0??_Getcat::dtor$0,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415AC65F,std::_W::_WU?$char_traits::_WV?$ostreambuf_iterator::?$time_put::?0??_Getcat::dtor$0,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415AC6A3,std::_W::_WU?$char_traits::_WV?$istreambuf_iterator::?$money_get::?0??_Getmfld::dtor$3,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415AC6D8,std::_W::_WU?$char_traits::_WV?$istreambuf_iterator::?$money_get::?0??_Getmfld::dtor$6,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415AC701,std::_W::_WU?$char_traits::_WV?$istreambuf_iterator::?$money_get::?0??_Getmfld::dtor$7,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415AC72A,std::_W::_WU?$char_traits::_WV?$istreambuf_iterator::?$money_get::?0??_Getmfld::dtor$9,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415AC753,std::_W::_WU?$char_traits::_WV?$istreambuf_iterator::?$money_get::?0??_Getmfld::dtor$10,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415AC77C,std::_W::_WU?$char_traits::_WV?$istreambuf_iterator::?$money_get::?0??_Getmfld::dtor$12,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415AC7ED,std::locale::_Locimp::?0??_Makewloc::dtor$3,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415AC80A,std::locale::_Locimp::?0??_Makewloc::dtor$9,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415AC827,std::locale::_Locimp::?0??_Makewloc::dtor$10,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415AC8E0,std::_W::?$collate::?0??do_transform::dtor$0,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415AC91E,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$money_get::?0??_Getmfld::dtor$3,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
-0x00000001415AC947,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$money_get::?0??_Getmfld::dtor$6,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
-0x00000001415AC970,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$money_get::?0??_Getmfld::dtor$7,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
-0x00000001415AC999,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$money_get::?0??_Getmfld::dtor$9,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
-0x00000001415AC9C2,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$money_get::?0??_Getmfld::dtor$10,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
-0x00000001415AC9EB,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$money_get::?0??_Getmfld::dtor$12,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
-0x00000001415ACA50,__scrt_is_nonwritable_in_current_image$filt$0,library,runtime-identity,MSVC runtime,,libcmt.lib utility.obj
-0x00000001415ACA68,Z$0A::P6AXPEAX::?0???$thread_start::filt$0,library,runtime-identity,MSVC runtime,,libucrt.lib thread.obj
-0x00000001415ACA86,4HA::Z::Z::YAXPEAX_K1P6AX0::?0???_M::fin$0,library,runtime-identity,MSVC runtime,,libcmt.lib ehvecdtr.obj
-0x00000001415ACAB2,?0??__ArrayUnwind::filt$0,library,runtime-identity,MSVC runtime,,libcmt.lib ehvecdtr.obj
-0x00000001415ACB11,4HA::Z::Z2::YAXPEAX_K1P6AX0::?0???_L::fin$0,library,runtime-identity,MSVC runtime,,libcmt.lib ehvecctr.obj
-0x00000001415ACB3D,__RTDynamicCast$filt$0,library,runtime-identity,MSVC runtime,,libvcruntime.lib rtti.obj
-0x00000001415ACB5D,?0??try_walk::filt$0,library,runtime-identity,MSVC runtime,,libucrt.lib heapwalk.obj
-0x00000001415ACB7D,V__FrameHandler3::?0???$_CallSETranslator::filt$0,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
-0x00000001415ACC0E,V__FrameHandler4::?0???$_CallSETranslator::filt$0,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
-0x00000001415ACCAD,__DestructExceptionObject$filt$0,library,runtime-identity,MSVC runtime,,libvcruntime.lib ehhelpers.obj
-0x00000001415ACD43,__FrameHandler3::?0??CxxCallCatchBlock::filt$0,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
-0x00000001415ACD68,__FrameHandler3::?0??CxxCallCatchBlock::fin$1,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
-0x00000001415ACDE0,__FrameHandler4::?0??CxxCallCatchBlock::filt$0,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
-0x00000001415ACE0F,__FrameHandler4::?0??CxxCallCatchBlock::fin$1,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
-0x00000001415ACE92,sub_00000001415ACE92,placeholder,,,,
-0x00000001415ACEA8,sub_00000001415ACEA8,placeholder,,,,
-0x00000001415ACECB,sub_00000001415ACECB,placeholder,,,,
-0x00000001415ACEE1,sub_00000001415ACEE1,placeholder,,,,
-0x00000001415ACF04,sub_00000001415ACF04,placeholder,,,,
-0x00000001415ACF1E,?0???R<lambda_6e4b09c48022b2350581041d5f6b0c4c>::filt$0,library,runtime-identity,MSVC runtime,,libucrt.lib exit.obj
-0x00000001415ACF39,?0???$?RV<lambda_c376a267cfb53b6959b3b692ec76b120>::fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib fflush.obj
-0x00000001415ACF54,clearerr_s$fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib clearerr.obj
-0x00000001415ACF6C,_W::?0???$common_fgets::fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib fgets.obj
-0x00000001415ACF84,?0???$?RV<lambda_886d6c58226a84441f68b9f2b8217b83>::fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib fflush.obj
-0x00000001415ACFA1,_W::?0???$common_fsopen::fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib fopen.obj
-0x00000001415ACFCC,fread_s$fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib fread.obj
-0x00000001415ACFE4,?0???$?RV<lambda_410d79af7f07d98d83a3f525b3859a53>::fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib wsetlocale.obj
-0x00000001415ACFFE,?0???$?RV<lambda_e9338f07fe435327d97d4ef86149e64d>::fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib wsetlocale.obj
-0x00000001415AD01F,_ctrlfp$filt$0,library,runtime-identity,MSVC runtime,,libucrt.lib fpctrl.obj
-0x00000001415AD04B,_tzset$fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib tzset.obj
-0x00000001415AD064,_W::?0???$common_getenv_s::fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib getenv.obj
-0x00000001415AD07D,_W::?0???$common_getenv::fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib getenv.obj
-0x00000001415AD0A2,fputc$fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib fputc.obj
-0x00000001415AD0BC,?0???$?RV<lambda_d6a03b27cb314eb65d447ab85fffcbf2>::fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib stat.obj
-0x00000001415AD0D9,_J::?0???$common_filelength::fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib filelength.obj
-0x00000001415AD0F0,signal$fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib signal.obj
-0x00000001415AD109,raise$fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib signal.obj
-0x00000001415AD12A,sub_00000001415AD12A,placeholder,,,,
-0x00000001415AD141,sub_00000001415AD141,placeholder,,,,
-0x00000001415AD15B,_W::?0???$common_open::fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib open.obj
-0x00000001415AD1A2,_W::?0???$common_sopen_dispatch::fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib open.obj
-0x00000001415AD1F5,__acrt_initialize_lowio$fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib ioinit.obj
-0x00000001415AD20E,fgetc$fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib fgetc.obj
-0x00000001415AD228,fputwc$fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib fputwc.obj
-0x00000001415AD240,_fcloseall$fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib closeall.obj
-0x00000001415AD259,__acrt_update_thread_locale_data$fin$0,library,runtime-identity,MSVC runtime,,libucrt.lib locale_refcounting.obj
-0x00000001415AD272,_free_locale$fin$1,library,runtime-identity,MSVC runtime,,libucrt.lib wsetlocale.obj
-0x00000001415AD28B,sub_00000001415AD28B,placeholder,,,,
 0x00000001415AD2C0,sub_00000001415AD2C0,placeholder,,,,
 0x00000001415AD330,sub_00000001415AD330,placeholder,,,,
 0x00000001415AD370,sub_00000001415AD370,placeholder,,,,

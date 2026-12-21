@@ -81,11 +81,23 @@ def unwind_codes(img, rva):
         name = known.get(h, '')
         if name == '__GSHandlerCheck':
             out.append('handler __GSHandlerCheck: the stack cookie (/GS), handled automatically')
-        elif name in ('__CxxFrameHandler3', '__CxxFrameHandler4', '__GSHandlerCheck_EH', '__GSHandlerCheck_EH4'):
-            out.append('handler %s: C++ exception handling. Declare `// iblis: eh:sc` (the unit compiles with /EHsc; '
-                       'match.py then compares the ip2state and cppxdata tables too). A small function with this handler '
-                       'and no try is usually noexcept (a destructor): its terminate frame comes from calling a callee '
-                       'that may throw; a callee LTCG knew cannot throw is declared noexcept (docs/MATCHING_LESSONS.md)' % name)
+        elif name in ('__CxxFrameHandler4', '__GSHandlerCheck_EH4'):
+            data = u + 4 + ((n + 1) & ~1) * 2 + 4
+            hd = img.read(struct.unpack('<I', img.read(data, 4))[0], 1)[0]
+            model = 'eh:sc' if hd & 32 else 'eh:a'
+            out.append('handler %s: C++ exception handling. Its tables say: built with %s, %s%s%s. Declare `// iblis: %s` '
+                       '(match.py compares the EH tables and every catch/unwind funclet with the code)%s. A callee the '
+                       'original treats as unable to throw (the tables start later than ours) is declared noexcept '
+                       '(docs/MATCHING_LESSONS.md)'
+                       % (name, '/EHs' if hd & 32 else '/EHa (asynchronous: the EHs flag is clear)',
+                          'noexcept' if hd & 64 else 'not noexcept', ', a try block' if hd & 16 else '',
+                          ', an unwind map' if hd & 8 else '', model,
+                          '; the function is noexcept (a destructor already is; declare any other one noexcept)' if hd & 64
+                          else '; do not declare it noexcept'))
+        elif name in ('__CxxFrameHandler3', '__GSHandlerCheck_EH'):
+            out.append('handler %s: C++ exception handling with __CxxFrameHandler3 tables, which this compiler does not '
+                       'make (its /EH emits __CxxFrameHandler4): prebuilt third-party code. Release it with that reason '
+                       'and say so in your notes' % name)
         elif name == '__GSHandlerCheck_SEH':
             out.append('handler __GSHandlerCheck_SEH: structured exception handling (__try/__except) with the stack '
                        'cookie; write the __try block, the flags allow it')

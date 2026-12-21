@@ -126,6 +126,130 @@ class Image:
             self._pstarts = sorted(self._pdata)
         return self._pdata.get(rva)
 
+    def handler(self, rva):
+        """(handler VA, rva of its handler data) from the unwind info of the .pdata entry at rva, or None."""
+        pd = self.unwind(rva)
+        if not pd:
+            return None
+        u = pd[2]
+        hdr = self.read(u, 4)
+        if not (hdr[0] >> 3) & 3:
+            return None
+        at = u + 4 + ((hdr[2] + 1) & ~1) * 2
+        return BASE + struct.unpack('<I', self.read(at, 4))[0], at + 4
+
+    def funclets(self, rva):
+        """The funclets of the function whose .pdata entry starts at rva: [(funclet rva, kind)], kind one of
+        'dtor' (a C++ unwind action), 'catch' (a catch block), 'filter' or 'finally' (__try). The compiler emits
+        each with its parent, and the linker gathers them in .text$x away from it. Read from the parent's
+        __CxxFrameHandler4 tables (also behind __GSHandlerCheck_EH4) and __C_specific_handler scope tables (also
+        behind __GSHandlerCheck_SEH); FH3 tables are read too. Only funclets that have .pdata entries of their own are
+        returned."""
+        h = self.handler(rva)
+        if not h:
+            return []
+        known = {int(v, 16): k for k, v in CFG.get('known_symbols', {}).items()}
+        name, data = known.get(h[0]), h[1]
+        out = []
+        try:
+            if name in ('__CxxFrameHandler4', '__GSHandlerCheck_EH4'):
+                out = self._fh4(struct.unpack('<I', self.read(data, 4))[0])
+            elif name in ('__CxxFrameHandler3', '__GSHandlerCheck_EH'):
+                out = self._fh3(struct.unpack('<I', self.read(data, 4))[0])
+            elif name in ('__C_specific_handler', '__GSHandlerCheck_SEH'):
+                n = struct.unpack('<I', self.read(data, 4))[0]
+                for i in range(min(n, 256)):
+                    b, e, hnd, jt = struct.unpack('<IIII', self.read(data + 4 + 16 * i, 16))
+                    if hnd > 1:
+                        out.append((hnd, 'filter' if jt else 'finally'))
+        except (ValueError, struct.error, IndexError):
+            return []
+        self.unwind(0)
+        seen, res = set(), []
+        for f, kind in out:
+            # a runtime function used as a handler (__std_terminate makes a noexcept frame terminate) is no funclet
+            if f + BASE in known:
+                continue
+            if f in self._pdata and f != rva and f not in seen:
+                seen.add(f)
+                res.append((f, kind))
+        return res
+
+    @staticmethod
+    def _fh4_unsigned(b, p):
+        """FH4's compressed unsigned integer at b[p]: (value, next p). The low bits of the first byte give the length."""
+        neg = (-1, -2, -1, -3, -1, -2, -1, -4, -1, -2, -1, -3, -1, -2, -1, -5)[b[p] & 15]
+        shift = (25, 18, 25, 11, 25, 18, 25, 4, 25, 18, 25, 11, 25, 18, 25, 0)[b[p] & 15]
+        n = -neg
+        if n == 5:
+            return struct.unpack_from('<I', b, p + 1)[0], p + 5
+        raw = int.from_bytes(b[p:p + n] + b'\0' * (4 - n), 'little') << (8 * (4 - n))
+        return (raw & 0xFFFFFFFF) >> shift, p + n
+
+    def _fh4(self, fi):
+        U = self._fh4_unsigned
+        b = self.read(fi, 64)
+        hdr, p = b[0], 1
+        if hdr & 4:                         # BBT flags
+            _, p = U(b, p)
+        out = []
+        unwind = trymap = None
+        if hdr & 8:
+            unwind = struct.unpack_from('<i', b, p)[0]; p += 4
+        if hdr & 16:
+            trymap = struct.unpack_from('<i', b, p)[0]; p += 4
+        if unwind:
+            m = self.read(unwind, 4096)
+            n, q = U(m, 0)
+            for _ in range(min(n, 1024)):
+                nxt, q = U(m, q)
+                kind = nxt & 3
+                if kind in (1, 2):         # the object's own destructor (an ordinary function), on an object
+                    q += 4                 # in the frame (or through a pointer to it): not a funclet
+                    _, q = U(m, q)
+                elif kind == 3:            # an unwind funclet given by its rva
+                    out.append((struct.unpack_from('<i', m, q)[0], 'dtor')); q += 4
+        if trymap:
+            m = self.read(trymap, 4096)
+            n, q = U(m, 0)
+            for _ in range(min(n, 256)):
+                for _f in range(3):        # tryLow, tryHigh, catchHigh
+                    _, q = U(m, q)
+                harr = struct.unpack_from('<i', m, q)[0]; q += 4
+                hm = self.read(harr, 2048)
+                hn, r = U(hm, 0)
+                for _h in range(min(hn, 64)):
+                    hh = hm[r]; r += 1
+                    if hh & 1:
+                        _, r = U(hm, r)    # adjectives
+                    if hh & 2:
+                        r += 4             # dispType
+                    if hh & 4:
+                        _, r = U(hm, r)    # dispCatchObj
+                    out.append((struct.unpack_from('<i', hm, r)[0], 'catch')); r += 4
+                    for _c in range((hh >> 4) & 3):     # continuation addresses
+                        if hh & 8:
+                            r += 4
+                        else:
+                            _, r = U(hm, r)
+        return out
+
+    def _fh3(self, fi):
+        magic, maxstate, punwind, ntry, ptry = struct.unpack('<IiIiI', self.read(fi, 20))
+        if magic & 0xFFFFFFF0 != 0x19930520:
+            return []
+        out = []
+        for i in range(min(maxstate, 1024)):
+            to, action = struct.unpack('<iI', self.read(punwind + 8 * i, 8))
+            if action:
+                out.append((action, 'dtor'))
+        for i in range(min(ntry, 256)):
+            lo, hi, ch, nc, parr = struct.unpack('<iiiiI', self.read(ptry + 20 * i, 20))
+            for j in range(min(nc, 64)):
+                adj, ptype, disp, handler, frame = struct.unpack('<IIiIi', self.read(parr + 20 * j, 20))
+                out.append((handler, 'catch'))
+        return out
+
     def chain_parent(self, u):
         """For an unwind info with UNW_FLAG_CHAININFO, the begin rva of the entry it continues, else None."""
         hdr = self.read(u, 4)
@@ -215,7 +339,13 @@ class Obj:
 
     def functions(self):
         return [s for s in self.symbols.values() if s['type'] == 0x20 and s['sec'] > 0
-                and self.sections[s['sec'] - 1]['name'].startswith('.text')]
+                and self.sections[s['sec'] - 1]['name'].startswith('.text') and not is_funclet_label(s['name'])]
+
+
+def is_funclet_label(name):
+    """'__catch$<parent>$<n>' marks where a catch funclet's body begins, after its prologue: the compiler gives it the
+    function type, but it is a label inside the funclet ?catch$<n>@..., not a function of its own."""
+    return name.startswith('__catch$')
 
 
 # MSVC's codes for special member names: '??2@YA...' is operator new, '??4CFoo@@...' is CFoo::operator=

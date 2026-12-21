@@ -37,6 +37,10 @@ What it finds:
   libraries    paths under contrib\\ and package_cache\\ (FMOD, Granny, bgs-sdk, bsNetwork, Botan) and NVIDIA's NGX
                mark third-party code the same way: state `middleware`, never claimed. The Microsoft runtime is found
                by identity instead (tools/library_identity.py, which needs the compiler).
+  funclets     catch blocks, unwind actions and __try filters/finally blocks are emitted with their parent and
+               gathered by the linker in .text$x: each is listed as a fragment of its parent, never a function of its
+               own (read from the parent's FH4/FH3 and scope tables, Image.funclets).
+               A function whose funclet the runtime identity names is the runtime's too: state `middleware`.
   curated      build/curated_states.json: states the owner set by hand, each with its reason, for what detection
                misses (Arxan code the scan does not see, runtime leftovers library_identity cannot place). They win
                over the detected state, and the reason becomes the function's note.
@@ -78,6 +82,32 @@ def roots(img):
                 r = img.chain_parent(P[r][2])
             frags.append((s, P[s][1] - s, r))
     return out, frags
+
+
+def funclets_to_fragments(img, fns):
+    """Funclets are compiled with their parent and placed by the linker in .text$x, away from it: they have .pdata
+    entries of their own but are no function anyone can write. Each becomes a fragment of its parent (Image.funclets
+    reads the parent's EH or __try tables; a funclet identical code folding shared between parents goes with the
+    lowest one; a funclet of a funclet goes with the outermost parent). match.py compares a funclet when the parent's
+    tables lead to it."""
+    parent = {}
+    for s, n, _ in fns:
+        for f, _kind in img.funclets(s):
+            if f not in parent or s < parent[f]:
+                parent[f] = s
+    def outer(f):
+        seen = set()
+        while f in parent and f not in seen:
+            seen.add(f)
+            f = parent[f]
+        return f
+    keep, frags = [], []
+    for s, n, nchain in fns:
+        if s in parent:
+            frags.append((s, n, outer(s)))
+        else:
+            keep.append((s, n, nchain))
+    return keep, frags
 
 
 def scan(img, fns):
@@ -226,7 +256,12 @@ def main():
         die('the image in your settings is not the one build/config.json names')
     fns, frags = roots(img)
     print('functions: %d root entries, %d bytes; %d stray continuations' % (len(fns), sum(n for _, n, _ in fns), len(frags)))
-    prot, strs, targets = scan(img, fns)
+    fns, fl = funclets_to_fragments(img, fns)
+    frags += fl
+    print('funclets (catch, unwind, __try filter and finally blocks, kept with their parent): %d, %d bytes'
+          % (len(fl), sum(n for _, n, _ in fl)))
+    # funclets are decoded too: what they call (a destructor, a free) is a call target like any other
+    prot, strs, targets = scan(img, fns + [(f, n, 1) for f, n, _ in fl])
     print('protected (Arxan): %d functions, %d bytes' % (len(prot), sum(n for s, n, _ in fns if s in prot)))
     rb = runtime_base(img)
     ptrs = code_pointers(img)
@@ -318,6 +353,16 @@ def main():
     if os.path.exists(lp):
         for r in json.load(open(lp))['functions']:
             runtime[r['va']] = r
+    # a function whose funclet the runtime identity named is the runtime's too (its catch/unwind/__finally block is
+    # in a runtime object): libcpmt's locale facets, UCRT's stdio and getenv, vcruntime's SE translator
+    rt_parent = {}
+    for s_, n_, _ in fns:
+        for f_, kind_ in img.funclets(s_):
+            r_ = runtime.get(va_key(f_ + BASE))
+            if r_:
+                rt_parent[s_] = r_
+                break
+    print('functions that own a runtime funclet (state middleware): %d' % len(rt_parent))
     # Iblis-Codex's names for the paired functions (tools/codex_pairs.py), with Codex's tier
     codex = {}
     cp = os.path.join(ROOT, 'build', 'codex_pairs.json')
@@ -364,6 +409,10 @@ def main():
             state = 'protected'
         elif s in libf or va in runtime or o.get('source') == 'library':
             state = 'middleware'
+        elif s in rt_parent:
+            state = 'middleware'
+            o = dict(o, note=o.get('note') or 'Microsoft runtime: owns the funclet %s (%s %s)'
+                     % (undecorate_base(rt_parent[s]['symbol']), rt_parent[s]['lib'], rt_parent[s]['obj']))
         elif n == 6 and img.read(s, 2) == b'\xff\x25':
             state = 'middleware'        # a linker import thunk (jmp [__imp_X]): made by link.exe, not compiled
             o = dict(o, note=o.get('note') or 'linker import thunk (jmp through an import slot)')

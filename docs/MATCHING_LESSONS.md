@@ -142,6 +142,23 @@ build/config.json), and match.py compares the `$ip2state$` and `$cppxdata$` tabl
 - 0x140B1A1D0 (`if (nCapacity >= 0) GetAllocator_140BB4BD0()->Free(pData);` in a destructor, pData read into a local
   before the call) matched all 41 bytes and both tables this way on the third compile.
 
+### /EHa, and catch funclets (0x140BC01B0)
+
+- **The model is in the tables.** The first byte of a function's FH4 FuncInfo has an EHs bit (built with /EHs or
+  /EHsc) and a NoExcept bit. 290 game functions have EHs set (Storm, the STL locale code, jsoncpp): `eh:sc`. 13 have
+  it clear (the C++/WinRT code around 0x140B30000..0x1414B0000): `eh:a`, the model Codex found for classic Fog. 55
+  have NoExcept. brief.py reads both and says which to declare. Under the wrong model the handler map's flags differ
+  (with /EHsc a `catch (...)` gets an adjectives field /EHa does not write), and the compare then reads a funclet
+  address from the wrong bytes ("would sit at ..., outside the image").
+- **Funclets are compared through the parent.** The catch block's code is a funclet (`?catch$0@?0??Parent...`) the
+  linker puts in .text$x (0x1415A9630..0x1415AD27x); the handler map holds its RVA, so match.py compares it there and
+  lists it in functions_verified. Write the try/catch as it was; there is nothing to mark.
+- 0x140BC01B0 is the C++/WinRT ABI wrapper: `try { call(); return 0; } catch (...) { return to_hresult().value; }`.
+  winrt::hresult has a constructor, so it comes back through a hidden pointer (`lea rcx, [rbp+0x48]` in the
+  funclet); a plain struct comes back in eax. The three unused parameters put the result in the fourth home slot
+  (`[rsp+0x48]`), where the original keeps it. Not noexcept (its tables say so): declaring it noexcept gives the
+  catch funclet a terminate frame of its own. 0x140BC0360 shares the same funclet (identical code folding).
+
 ## Inherited from Iblis-Resurrected (build 93847)
 
 Everything below was learned on Iblis-Resurrected's D2RLoader image of build 93847: the same compiler and mostly the

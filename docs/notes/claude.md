@@ -218,8 +218,13 @@ Settled by the owner (through Claude, chat of 2026-12-20). Each is in the tree n
 - **Resurrected never had /EH**; it parked at least 7 functions for it, their sources mostly empty starters. Its
   `sub rsp,0x28; call X; nop; add rsp,0x28; ret` family (every no-/EH shape gave a 5-byte jmp) is the noexcept
   terminate frame: under `eh:sc` that shape is the expected output.
-- **Tool gap, owner side: funclets are handed out alone.** The linker puts every catch/unwind funclet in one block
-  (0x1415A9630..0x1415AD27x, before the exit-time destructors at 0x1415AD2C0). About 64 of them are game funclets
-  in the queue as if they were functions (all attempted or open; none can match, since the compiler only emits a
-  funclet with its parent). match.py should compare a unit's `?catch$N@...`/`?dtor$N@...` funclets at the addresses
-  the parent's EH tables give, and the survey should then take funclets out of the queue as part of their parent.
+- **Funclets: done (same day).** Image.funclets (tools/common.py) reads a parent's FH4/FH3 tables and __try scope
+  tables; survey.py lists the 134 funclets as fragments of their parent (64 game funclets left the queue: 61 attempted,
+  3 open), and the call graph counts their calls toward the parent. match.py already compared a funclet when the
+  parent's tables led to it (the SEH filters of 0x140B6F380 and others were verified that way); it now also treats
+  the `__catch$...` label inside a catch funclet as a label, not a function end. 0x140BC01B0 verified with its catch
+  funclet 0x1415AB870 (/EHa; docs/MATCHING_LESSONS.md). __std_terminate (0x1415710D0) is in known_symbols: it is the
+  handler noexcept frames share, not a funclet.
+- Runtime band parents of runtime funclets: several attempted functions at 0x141576xxx..0x1415A5xxx own __finally
+  funclets the runtime identity names (fflush's `fin$0` at 0x1415ACF39, for example), so they are UCRT code too.
+  Marking a parent middleware when its funclet is identified as runtime would take them out of the queue.

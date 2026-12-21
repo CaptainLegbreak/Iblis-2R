@@ -17,18 +17,18 @@
   "image": "D2R.exe build 95032 (retail, patch 3.4)"
  },
  "stats": {
-  "total_functions": 57280,
-  "code_bytes": 22313728,
-  "stray_continuations": 170,
+  "total_functions": 57146,
+  "code_bytes": 22307198,
+  "stray_continuations": 304,
   "functions_with_source_file": 61,
   "source_files": 13,
   "states": {
-   "middleware": 4990,
+   "middleware": 4954,
    "missing": 1,
    "named_unfiled": 132,
    "protected": 268,
    "stub": 49,
-   "unattributed": 51840
+   "unattributed": 51742
   }
  },
  "toolchain": {
@@ -84,7 +84,8 @@
   "_tls_index": "0x0000000141D66028",
   "__GSHandlerCheck_EH4": "0x000000014156ED74",
   "__GSHandlerCheck_EH": "0x000000014156EC90",
-  "__C_specific_handler": "0x000000014156F43C"
+  "__C_specific_handler": "0x000000014156F43C",
+  "__std_terminate": "0x00000001415710D0"
  },
  "verifiers": [
   "legbreak",

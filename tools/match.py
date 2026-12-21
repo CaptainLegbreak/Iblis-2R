@@ -222,7 +222,8 @@ class Comparer:
     def function(self, sym, va):
         sec = self.obj.sections[sym['sec'] - 1]
         later = [s['value'] for s in self.obj.symbols.values()
-                 if s['sec'] == sym['sec'] and s['type'] == 0x20 and s['value'] > sym['value']]
+                 if s['sec'] == sym['sec'] and s['type'] == 0x20 and s['value'] > sym['value']
+                 and not is_funclet_label(s['name'])]
         end = min(later) if later else len(sec['data'])
         size = end - sym['value']
         chain = self.img.unwind_chain(va - BASE)
