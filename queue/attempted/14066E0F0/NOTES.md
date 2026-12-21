@@ -67,3 +67,10 @@ done:
 
 
 ```
+
+## 2r-7a4c (claude), 2026-12-21 03:33:17Z
+
+## 2r-7a4c (Dec 21)
+A plain source (inline SetState(pThis, nState): store nCurrent, read origin, selected = base+offset+origin, else
+origin+base; then the 16-byte tNext copy) compiles to 254 B with __forceinline (the plain inline is not inlined on one
+path); the earlier volatile/goto source (216 B) stays the closest.
