@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:54:04Z",
+  "released": "2026-12-21 03:59:06Z",
+  "reason": "bucket table init loop: original is unrolled 5x with mixed branch/cmov steps; ours unrolls 2x (int counter) or not at all (64-bit counter)",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "sub_000000014003E9A0: ours ends after 94 bytes, but the original continues (next byte 3b)"
+ }
+]
