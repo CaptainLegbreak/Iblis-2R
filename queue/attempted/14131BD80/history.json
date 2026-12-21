@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:19:24Z",
+  "released": "2026-12-21 04:21:05Z",
+  "reason": "same instructions as the original except the prologue: the original copies the params (rdi=pValue, rsi=pThis) before loading g_141EBD620; ours loads the global first and swaps rsi/rdi. Tried a member function; volatile global as in sibling 14131C560",
+  "compiles": 4,
+  "distance": 1016,
+  "last_problem": "sub_000000014131BD80+0xd: g_0000000141EBD620 is marked 0x141ebd620 but the original uses 0x18a2348d9",
+  "best": true
+ }
+]
