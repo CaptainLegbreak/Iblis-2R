@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-21 03:19:46Z",
+  "reason": "LTCG: the original keeps the vector pointer in rcx across the IsFinite calls (see notes)"
+ }
+]
