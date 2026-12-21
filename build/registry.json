@@ -130252,9 +130252,9 @@
 },
 "0x00000001406E83D0": {
 "name": "sub_00000001406E83D0",
-"proto": "Object_1406E7EC0*()",
-"source": "declarations in 1 unit(s)",
-"text": "Object_1406E7EC0* sub_00000001406E83D0();"
+"proto": "Object_1406E83D0*()",
+"source": "definition in 0x00000001406E83D0",
+"text": "Object_1406E83D0* sub_00000001406E83D0();"
 },
 "0x00000001406E86A0": {
 "name": "sub_00000001406E86A0",
