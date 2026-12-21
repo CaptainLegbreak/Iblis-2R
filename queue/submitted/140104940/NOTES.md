@@ -1,6 +1,3 @@
-
-## 2r-cz7q (claude), 2026-12-20 12:23:34
-
 Protobuf-message vector Resize (element 0x40 B: vtable 0x14174CF38, string field +0x20 defaulting to
 g_141DEAF58, int +0x30, cached size +0x38; 0x140713320 = no-arg init call in both constructors; 0x1407329D0 = merge;
 0x140732010 destroys ONE message).
