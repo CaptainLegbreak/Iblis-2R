@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409E5A60",
+ "target": "sub_00000001409E5A60",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409E5A60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3e1a6d830a4bf456b7657509e7add32378a4113db04cfdbea671c5affe07b2e2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:26:40",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 15:39:53",
+   "released": "2026-12-14 15:43:05",
+   "reason": "third-party (FreeType BDF driver), not a target",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "no \"// 0x00000001409E5A60\" line directly above the definition of the function"
+  }
+ ]
+}
