@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-21 23:45:14Z",
+  "reason": "inlined shared-pointer release with the weak-count lea eax,[reg-1]; test form"
+ }
+]
