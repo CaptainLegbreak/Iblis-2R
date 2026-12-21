@@ -8,5 +8,15 @@
   "compiles": 7,
   "distance": null,
   "last_problem": "sub_0000000140C80420+0xe: g_0000000141732028 is marked 0x141732028 but the original uses 0x188c8af4d"
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:20:48Z",
+  "released": "2026-12-21 03:25:16Z",
+  "reason": "not attempted beyond a starter compile; virtual-base stream ctor, see the earlier notes",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140C80420: ours ends after 3 bytes, but the original continues (next byte 08)"
  }
 ]
