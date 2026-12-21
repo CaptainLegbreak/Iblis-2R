@@ -9,5 +9,15 @@
   "distance": 1131,
   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (56 bytes)): sub_00000001406DB100: ours is 101 bytes, the original is 232",
   "best": true
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:14:42Z",
+  "released": "2026-12-21 03:16:16Z",
+  "reason": "static ctor stores folded to static data in one unit; no new idea",
+  "compiles": 1,
+  "distance": 1131,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (56 bytes)): sub_00000001406DB100: ours is 101 bytes, the original is 232"
  }
 ]
