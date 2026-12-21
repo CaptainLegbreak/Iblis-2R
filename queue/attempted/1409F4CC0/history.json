@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:53:55Z",
+  "released": "2026-12-21 03:54:20Z",
+  "reason": "meta_getter float family generator (2r-6yyw) gave REJECTED; see candidate",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "no \"// 0x00000001409F4CC0\" line directly above the definition of the function"
+ }
+]
