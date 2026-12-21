@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_000000014029D720: ours is 193 bytes, the original is 167",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:15:48Z",
+  "released": "2026-12-21 03:27:28Z",
+  "reason": "agree with the earlier notes: the word-count accessor (assert + table load) stays inside the loop in the original, as if LTCG inlined it after loop optimisation; a unit always hoists it. Also tried an infinite loop with the bound check first in the body: same hoisted 163 B.",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_000000014029D720: ours is 163 bytes, the original is 167"
  }
 ]
