@@ -9,5 +9,15 @@
   "distance": 5,
   "last_problem": "NameRef_0000000140613F70::NameRef_0000000140613F70: 5 byte(s) differ, first at +0x1e: ours 30 48 89 7c 24 38 e8 00 / original 38 48 89 7c 24 40 e8 67",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:27:47Z",
+  "released": "2026-12-21 03:30:48Z",
+  "reason": "5 bytes, stack slots only (temporary in rdx's home slot, rdi saved in r8's; rcx's slot reserved but unused, as in the 'reserved home slot' family). Also tried the lookup returning by value (named and as an rvalue swapped by an inline helper) and a free function returning the reference by value: same slots",
+  "compiles": 5,
+  "distance": 5,
+  "last_problem": "NameRef_0000000140613F70::NameRef_0000000140613F70: 5 byte(s) differ, first at +0x1e: ours 30 48 89 7c 24 38 e8 00 / original 38 48 89 7c 24 40 e8 67"
  }
 ]
