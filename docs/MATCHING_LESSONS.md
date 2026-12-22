@@ -1971,6 +1971,24 @@ converting constructor and a user-written copy constructor, returned by value fr
 0x140539BB0 and 0x140069FB0 walk a bucket's chain, and their first parameter is never read. Pass the bucket index there: the image then has the index
 in rcx (`lea rcx,[rbx-1]; and rcx,rax`). Where the image has it in rdx, pass null.
 
+### Find a resource, queue a job for it, return the reference (0x14094FC80 and its six copies; 2r-m15k, 2026-12-22)
+
+- **The found pointer stays in one register across later calls, and its null tests are gone**: the lookup returns it through a hidden pointer, and
+  the link saw that the callee keeps none. Declare the lookup `__declspec(noalias)`; without it every use reloads the slot and tests it again.
+- **`movzx eax,byte [rbx+0C8h]; cmp al,4` where ours compares memory**: an atomic load of the engine's own kind, a plain read with `_ReadWriteBarrier()`
+  before and after it. A barrier only after it moves the register save in front; `std::atomic` and volatile make the pointer reload.
+
+### Setting up a library: several objects made one after another (0x1407E7620)
+
+- Where the image keeps the allocated pointer (`mov rbx,rax`) over an out-of-line constructor, wrap the class: a derived struct with an inlined constructor.
+  Calling the constructor directly takes the pointer it returns.
+- Two vtable stores with `lea` repeated for the same address are two tables the linker folded: give each its own `extern` name with the same marker.
+
+### Registers in a find-or-create table (0x140950090, 4 instructions short)
+
+- Two values with each other's registers (rbx and rdi) under a scoped lock: `Guard(T* pIn) : pLock(pIn) { Acquire(pIn); }` against `Acquire(pLock)`.
+- A bucket or node pointer in a one-member struct changed the insert's registers; the plain pointers gave another order.
+
 ### A member's address kept in one register, `lea rbp,[rax+160B8h]`, where ours folds the offset into every use (0x14094EA00)
 
 The original converted a pointer the linker knew to be non-null. Write the conversion with its null test and tell the compiler:
