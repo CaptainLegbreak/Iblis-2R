@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407E4FE0",
+ "target": "sub_00000001407E4FE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Body::Data, Ref::~Ref"
+ ],
+ "functions_verified": [
+  "0x00000001407E4FE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "local(s) moved to the original's home slots (+0x8 -> +0x10; 2 instruction(s))"
+ ],
+ "imports": {},
+ "source_sha256": "1c6ff3571a1a40b9f4595b9f401ae5a8b02449c3accd80cbfde75bece3fdf209",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:42:09",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 04:41:01",
+   "released": "2026-12-17 04:44:48",
+   "reason": "164/164 only2 stack-home bytes: temporary entry+8 versus native entry+10. Full automatic/manual Ref destructor inert, actual ctor170 loses returned-output swap. No invented unused formals/padding.",
+   "compiles": 4,
+   "distance": 2,
+   "last_problem": "sub_00000001407E4FE0: ours is 170 bytes, the original is 164",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:17:57Z",
+   "released": "2026-12-22 05:28:17Z",
+   "reason": "generated drafts: draft: DIFF sub_00000001407E4FE0: 2 byte(s) differ, first at +0x36: ours 30 44 8b 40 10 41 81 e0 / original 38 44 8b 40 10 41 81 e0",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "sub_00000001407E4FE0: 2 byte(s) differ, first at +0x36: ours 30 44 8b 40 10 41 81 e0 / original 38 44 8b 40 10 41 81 e0"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:48:54"
+}
