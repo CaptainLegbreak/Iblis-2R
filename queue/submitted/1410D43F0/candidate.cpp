@@ -50,7 +50,7 @@ bool Words_1410D43F0::Append(Handle_1410D43F0* pHandle)
     unsigned int nCount = *pSrc + 1;
     unsigned int nOld = tWords.nSize;
     if (!Resize_1410D43F0(&tWords, nOld + nCount))
-        return false;
+    return false;
     pHandle->nOffset = (nOld << 2) | 1;
     pHandle->nUnused = 0;
     unsigned int* pDst = (unsigned int*)tWords.pData + nOld;
@@ -59,8 +59,8 @@ bool Words_1410D43F0::Append(Handle_1410D43F0* pHandle)
     unsigned int n = nCount;
     while (n)
     {
-        *pDst++ = *pSrc++;
-        --n;
+    --n;
+    *pDst++ = *pSrc++;
     }
     sub_00000001410D5800(pBegin, pEnd);
     return true;
