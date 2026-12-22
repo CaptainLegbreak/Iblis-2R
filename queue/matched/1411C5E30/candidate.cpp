@@ -1,61 +1,40 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format.h"
-
-class Message_14118E940;
-bool sub_000000014118E940(::google::protobuf::io::CodedInputStream* input, Message_14118E940* value);   // 0x000000014118E940
-
-// the message whose vtable at slot 0 has 0x00000001411C5C80 (its deleting destructor)
-class Object_1411C5C80 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Message_14118E940* mutable_field1();   // 0x00000001410E8580
-    Message_14118E940* mutable_field2();   // 0x000000014111E8B0
-
-    Object_1411C5C80();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_14118E940* field1_;
-    Message_14118E940* field2_;
-};
+// bgs::protocol::Identity::MergePartialFromCodedStream, as protoc wrote it in entity_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#include "bgs/low/pb/client/entity_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/entity_types.ltcg.h"
 
 // 0x00000001411C5E30
-bool Object_1411C5C80::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::Identity::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.Identity)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Message_14118E940 field1 = 1;
+      // optional .bgs.protocol.EntityId account_id = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_000000014118E940(input, mutable_field1()));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_account_id()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_game_account_id;
         break;
       }
 
-      // optional Message_14118E940 field2 = 2;
+      // optional .bgs.protocol.EntityId game_account_id = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
-          DO_(sub_000000014118E940(input, mutable_field2()));
+         parse_game_account_id:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_game_account_id()));
         } else {
           goto handle_unusual;
         }
@@ -77,8 +56,10 @@ bool Object_1411C5C80::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.Identity)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.Identity)
   return false;
 #undef DO_
 }

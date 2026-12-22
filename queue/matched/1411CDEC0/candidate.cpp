@@ -1,110 +1,72 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/generated_message_util.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-
-bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
-
-// the message whose vtable at slot 0 has 0x00000001411CDC90 (its deleting destructor)
-class Object_1411CDC90 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline const ::google::protobuf::string& field2() const { return *field2_; }
-    inline ::google::protobuf::string* mutable_field2() {
-      set_has_field2();
-      if (field2_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        // Blizzard's build: a new string from the game's allocator, null if that fails
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field2_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field2_;
-    }
-
-    Object_1411CDC90();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-    inline void set_has_field4() { _has_bits_[0] |= 0x00000008u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::string* field2_;
-    ::google::protobuf::uint32 field1_;
-    bool field3_;
-    ::google::protobuf::uint64 field4_;
-};
+// bgs::protocol::authentication::v1::VersionInfo::MergePartialFromCodedStream, as protoc wrote it in authentication_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/authentication_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/authentication_service.ltcg.h"
 
 // 0x00000001411CDEC0
-bool Object_1411CDC90::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::authentication::v1::VersionInfo::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.authentication.v1.VersionInfo)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional uint32 field1 = 1;
+      // optional uint32 number = 1;
       case 1: {
         if (tag == 8) {
-          DO_((sub_0000000140711F50(input, &field1_)));
-          set_has_field1();
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &number_)));
+          set_has_number();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_patch;
         break;
       }
 
-      // optional string field2 = 2;
+      // optional string patch = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
+         parse_patch:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
-                input, this->mutable_field2()));
+                input, this->mutable_patch()));
           DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->field2(), ::google::protobuf::internal::WireFormat::PARSE, "field2"));
+            this->patch(), ::google::protobuf::internal::WireFormat::PARSE, "patch"));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(24)) goto parse_field3;
+        if (input->ExpectTag(24)) goto parse_is_optional;
         break;
       }
 
-      // optional bool field3 = 3;
+      // optional bool is_optional = 3;
       case 3: {
         if (tag == 24) {
-         parse_field3:
+         parse_is_optional:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field3_)));
-          set_has_field3();
+                 input, &is_optional_)));
+          set_has_is_optional();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(32)) goto parse_field4;
+        if (input->ExpectTag(32)) goto parse_kick_time;
         break;
       }
 
-      // optional uint64 field4 = 4;
+      // optional uint64 kick_time = 4;
       case 4: {
         if (tag == 32) {
-         parse_field4:
+         parse_kick_time:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field4_)));
-          set_has_field4();
+                 input, &kick_time_)));
+          set_has_kick_time();
         } else {
           goto handle_unusual;
         }
@@ -126,8 +88,10 @@ bool Object_1411CDC90::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.authentication.v1.VersionInfo)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.authentication.v1.VersionInfo)
   return false;
 #undef DO_
 }

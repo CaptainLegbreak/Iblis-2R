@@ -1,73 +1,52 @@
-// A protobuf 2.6 generated message's ByteSize
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-// WireFormatLite::StringSize, which our inliner would leave a call where the image has it inlined twice
-static __forceinline int StringSizeInline(const ::google::protobuf::string& value) {
-  return ::google::protobuf::io::CodedOutputStream::VarintSize32(value.size()) + value.size();
-}
-
-class Message_1411C77B0 : public ::google::protobuf::Message
-{
-public:
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    union { ::google::protobuf::uint64 case2_; ::google::protobuf::string* case4_; ::google::protobuf::string* case5_; ::google::protobuf::uint64 case6_; } union_18_;   // 0x18
-    ::google::protobuf::uint32 union_18_case_;   // 0x20
-};
+// bgs::protocol::v2::Variant::ByteSize, as protoc wrote it in attribute_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/attribute_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001411C77B0
-int Message_1411C77B0::ByteSize() const {
+int bgs::protocol::v2::Variant::ByteSize() const {
   int total_size = 0;
 
-  switch (static_cast<int>(union_18_case_)) {
-    // optional bool = 1;
-    case 1: {
+  switch (type_case()) {
+    // optional bool bool_value = 1;
+    case kBoolValue: {
       total_size += 1 + 1;
       break;
     }
-    // optional uint64 = 2;
-    case 2: {
+    // optional int64 int_value = 2;
+    case kIntValue: {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::UInt64Size(union_18_.case2_);
+        ::google::protobuf::internal::WireFormatLite::Int64Size(
+          this->int_value());
       break;
     }
-    // optional fixed64 = 3;
-    case 3: {
+    // optional double float_value = 3;
+    case kFloatValue: {
       total_size += 1 + 8;
       break;
     }
-    // optional string = 4;
-    case 4: {
+    // optional string string_value = 4;
+    case kStringValue: {
       total_size += 1 +
-        StringSizeInline(*union_18_.case4_);
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->string_value());
       break;
     }
-    // optional string = 5;
-    case 5: {
+    // optional bytes blob_value = 5;
+    case kBlobValue: {
       total_size += 1 +
-        StringSizeInline(*union_18_.case5_);
+        ::google::protobuf::internal::WireFormatLite::BytesSize(
+          this->blob_value());
       break;
     }
-    // optional uint64 = 6;
-    case 6: {
+    // optional uint64 uint_value = 6;
+    case kUintValue: {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::UInt64Size(union_18_.case6_);
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->uint_value());
       break;
     }
-    case 0: {
+    case TYPE_NOT_SET: {
       break;
     }
   }
