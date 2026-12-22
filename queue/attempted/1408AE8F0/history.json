@@ -20,5 +20,15 @@
   "distance": 0,
   "last_problem": "EQUAL",
   "best": true
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:26:30Z",
+  "released": "2026-12-22 12:33:09Z",
+  "reason": "equal; waits for one unused argument's review, see NOTES.md",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): ReserveEntries"
  }
 ]
