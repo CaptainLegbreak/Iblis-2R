@@ -20,5 +20,15 @@
   "distance": 1004,
   "last_problem": "Allocator_140EDE3D0::Acquire: ours is 255 bytes, the original is 259",
   "best": true
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-22 04:53:08Z",
+  "released": "2026-12-22 04:57:12Z",
+  "reason": "retried the best source with the current matcher (home-slot, PGO and dropped-args passes): same difference as the notes describe",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "Allocator_140EDE3D0::Acquire: ours is 255 bytes, the original is 259"
  }
 ]
