@@ -9,5 +9,15 @@
   "distance": 0,
   "last_problem": "bodies not compared (no marker and not used by the target): JsonValue::IsString, JsonValue::GetBool, It::It, It::It, It::It, It::operator!=, It::operator->, Find, MemberEnd, Text_1404E3DE0::~Text_1404E3DE0, GetBool, ReadText",
   "best": true
+ },
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:43:48Z",
+  "released": "2026-12-22 19:46:24Z",
+  "reason": "Equal only with a dropped argument nobody has reviewed: argument 0 of 0x1404E3DE0. best.cpp is byte-equal.",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): JsonValue::IsString, JsonValue::GetBool, It::It, It::It, It::It, It::operator!=, It::operator->, Find, MemberEnd, Text_1404E3DE0::~Text_1404E3DE0, GetBool, ReadText"
  }
 ]
