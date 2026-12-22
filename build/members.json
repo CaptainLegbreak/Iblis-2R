@@ -86977,6 +86977,68 @@
 "0x00000001408C48A0"
 ]
 },
+"Entry_1408C55B0": {
+"bFlag0": [
+292,
+1,
+"bool bFlag0;",
+"0x00000001408C55B0"
+],
+"bFlag1": [
+293,
+1,
+"bool bFlag1;",
+"0x00000001408C55B0"
+],
+"bFlag2": [
+294,
+1,
+"bool bFlag2;",
+"0x00000001408C55B0"
+],
+"nValue0": [
+280,
+4,
+"int nValue0;",
+"0x00000001408C55B0"
+],
+"nValue1": [
+284,
+4,
+"int nValue1;",
+"0x00000001408C55B0"
+],
+"nValue2": [
+288,
+4,
+"int nValue2;",
+"0x00000001408C55B0"
+],
+"nValue3": [
+296,
+4,
+"int nValue3;",
+"0x00000001408C55B0"
+],
+"nValue4": [
+300,
+4,
+"int nValue4;",
+"0x00000001408C55B0"
+],
+"nValue5": [
+304,
+4,
+"int nValue5;",
+"0x00000001408C55B0"
+],
+"tQuad": [
+264,
+16,
+"Quad_1408C55B0 tQuad;",
+"0x00000001408C55B0"
+]
+},
 "Entry_1408D4530": {
 "nKey": [
 0,
@@ -100159,6 +100221,38 @@
 "0x0000000140B3B380"
 ]
 },
+"FieldDesc_140B3BB00": {
+"nFlags": [
+56,
+1,
+"unsigned char nFlags;",
+"0x0000000140B3BB00"
+],
+"nOffset": [
+24,
+8,
+"unsigned long long nOffset;",
+"0x0000000140B3BB00"
+],
+"nType": [
+60,
+1,
+"unsigned char nType;",
+"0x0000000140B3BB00"
+],
+"pfnParse": [
+40,
+8,
+"ParseField_140B3BB00 pfnParse;",
+"0x0000000140B3BB00"
+],
+"szName": [
+0,
+8,
+"const char* szName;",
+"0x0000000140B3BB00"
+]
+},
 "Field_14003D110": {
 "szName": [
 0,
@@ -104649,6 +104743,26 @@
 8,
 "Item_14057EE30* pLast;",
 "0x000000014057EE30"
+]
+},
+"Gap_1405BAFA0": {
+"pAssign": [
+8,
+8,
+"Element_1405C02D0* pAssign;",
+"0x00000001405BAFA0"
+],
+"pFirst": [
+0,
+8,
+"Element_1405C02D0* pFirst;",
+"0x00000001405BAFA0"
+],
+"pLast": [
+16,
+8,
+"Element_1405C02D0* pLast;",
+"0x00000001405BAFA0"
 ]
 },
 "Gap_1405BBB10": {
@@ -109903,6 +110017,14 @@
 4,
 "int nId;",
 "0x0000000140CB6570"
+]
+},
+"Handler_140D12000": {
+"bForce": [
+112,
+1,
+"bool bForce;",
+"0x0000000140D12000"
 ]
 },
 "Handler_140FA6540": {
@@ -125959,6 +126081,20 @@
 "0x0000000140D02900"
 ]
 },
+"Item_140D12000": {
+"bSkip": [
+144,
+1,
+"bool bSkip;",
+"0x0000000140D12000"
+],
+"pHandler": [
+16,
+8,
+"Handler_140D12000* pHandler;",
+"0x0000000140D12000"
+]
+},
 "Item_140D19F40": {
 "bFlag1E0": [
 480,
@@ -132403,6 +132539,14 @@
 "0x0000000140B3B380"
 ]
 },
+"Key_140B3BB00": {
+"nField": [
+16,
+4,
+"unsigned int nField;",
+"0x0000000140B3BB00"
+]
+},
 "Key_140B3C910": {
 "nLow": [
 0,
@@ -133547,6 +133691,14 @@
 8,
 "long long nQuad;",
 "0x00000001413ACDB0"
+]
+},
+"Launcher_141101030": {
+"szProduct": [
+0,
+8,
+"const char* szProduct;",
+"0x0000000141101030"
 ]
 },
 "Layer_140964930": {
@@ -137515,6 +137667,38 @@
 8,
 "Node_14088B500* pPrev;",
 "0x000000014088B500"
+]
+},
+"List_1408C55B0": {
+"aInline": [
+24,
+624,
+"Entry_1408C55B0 aInline[2];",
+"0x00000001408C55B0"
+],
+"bFlag": [
+648,
+1,
+"bool bFlag;",
+"0x00000001408C55B0"
+],
+"nCapacity": [
+16,
+8,
+"unsigned long long nCapacity;",
+"0x00000001408C55B0"
+],
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x00000001408C55B0"
+],
+"pData": [
+0,
+8,
+"Entry_1408C55B0* pData;",
+"0x00000001408C55B0"
 ]
 },
 "List_1408FAE10": {
@@ -247311,6 +247495,32 @@
 "0x0000000140D10AD0"
 ]
 },
+"Owner_140D12000": {
+"bPending": [
+416,
+1,
+"bool bPending;",
+"0x0000000140D12000"
+],
+"bQuiet": [
+417,
+1,
+"bool bQuiet;",
+"0x0000000140D12000"
+],
+"nItems": [
+400,
+8,
+"unsigned long long nItems;",
+"0x0000000140D12000"
+],
+"ppItems": [
+392,
+8,
+"Item_140D12000** ppItems;",
+"0x0000000140D12000"
+]
+},
 "Owner_140D120C0": {
 "nCount": [
 400,
@@ -259645,6 +259855,26 @@
 8,
 "unsigned long long* pRecords;",
 "0x0000000140B3B380"
+]
+},
+"Parser_140B3BB00": {
+"nLine": [
+88,
+4,
+"unsigned int nLine;",
+"0x0000000140B3BB00"
+],
+"nRecords": [
+112,
+4,
+"unsigned int nRecords;",
+"0x0000000140B3BB00"
+],
+"pRecords": [
+104,
+8,
+"char* pRecords;",
+"0x0000000140B3BB00"
 ]
 },
 "Parser_1412EEEF0": {
@@ -350311,6 +350541,14 @@
 "0x00000001410F92A0"
 ]
 },
+"Text_141101030": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x0000000141101030"
+]
+},
 "Text_141101190": {
 "nLength": [
 8,
@@ -369681,6 +369919,20 @@
 "0x00000001405BADA0"
 ]
 },
+"Vector_1405BAFA0": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x00000001405BAFA0"
+],
+"pData": [
+0,
+8,
+"Element_1405C02D0* pData;",
+"0x00000001405BAFA0"
+]
+},
 "Vector_1405BB550": {
 "pBegin": [
 0,
@@ -373405,6 +373657,14 @@
 4,
 "int nCount;",
 "0x00000001410836C0"
+]
+},
+"View_141101030": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x0000000141101030"
 ]
 },
 "View_14131F0A0": {
