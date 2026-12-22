@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014061BCC0",
+ "target": "sub_000000014061BCC0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014061BCC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x48",
+   "callee": "0x0000000140086090",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rbx",
+   "bytes": "488bcb"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7d9509d0d2eae3f505573900f33b269481d1f4f415c5ceb16dbdcda5f9668e21",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:29:43",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:51:14Z",
+   "released": "2026-12-22 05:55:59Z",
+   "reason": "same family as 141324C40/1413A7FB0/140C2D3C0 (operator[] with inline load-factor growth, lookup via 140086090 here). Field-wise key copy and a packed 0xFFFF0001 dword + zero word value give the original's stores; what is left is the family-wide register miss: the original keeps the bucket slot in r14 and the node in rdi (one more callee-saved register than ours), returning lea [node+0x18] at the end; ours keeps &value in rsi. 303 vs 302 bytes after the LTCG strip.",
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "sub_000000014061BCC0: ours is 305 bytes, the original is 302",
+   "best": true
+  }
+ ]
+}
