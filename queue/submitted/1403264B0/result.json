@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403264B0",
+ "target": "StringBuf_1403264B0::Overflow",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::SetSize, String_140035890::PushBack"
+ ],
+ "functions_verified": [
+  "0x00000001403264B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d051ac2d13c8fba740932880f3e09188447336b201db19e39146e38da7881959",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:02:36",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2f5",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:02:23",
+   "released": "2026-12-16 15:16:23",
+   "reason": "2 bytes off: data[size]=c after reserve call gets size in rax/data in rcx; original size in rcx/data in rax. Tried member vs free inline helpers, c++17, pointer/index spellings, locals, char_traits assign, char/uchar/int param. See NOTES",
+   "compiles": 20,
+   "distance": 2,
+   "last_problem": "StringBuf_1403264B0::Overflow: 2 byte(s) differ, first at +0x4d: ours 46 40 48 8b 4e 38 40 88 / original 4e 40 48 8b 46 38 40 88",
+   "best": true
+  }
+ ]
+}
