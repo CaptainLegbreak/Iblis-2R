@@ -1,3 +1,7 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+// non-original: a load that keeps its place, as an atomic load does.
+template<class T> __forceinline T Load_140645170(const T& value) { _ReadWriteBarrier(); return value; }
 struct Index_140536880
 {
     char unk0x00[0x08];
@@ -36,7 +40,7 @@ __forceinline bool INDEX_Contains(const Index_140536880* pIndex, unsigned int nH
     const unsigned long long nPage = (nHandle >> 8) & 0xFFF;
     if (nPage < (unsigned long long)(pIndex->pPagesEnd - pIndex->pPagesBegin))
     {
-        const unsigned int* pSlots = pIndex->pPagesBegin[nPage];
+        const unsigned int* pSlots = Load_140645170(pIndex->pPagesBegin[nPage]);
         if (pSlots && (pSlots[nHandle & 0xFF] & 0xFFFFF) != 0xFFFFF)
             return true;
     }

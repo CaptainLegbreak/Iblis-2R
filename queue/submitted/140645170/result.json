@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140645170",
+ "target": "sub_0000000140645170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): REGISTRY_FindIndex, INDEX_Contains, Load_140645170"
+ ],
+ "functions_verified": [
+  "0x0000000140645170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5e151804535494a36ea7f3d26f6e832da9d64a3ba9ccc82d3d411ac70195a331",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:14:15",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:33:15",
+   "released": "2026-12-20 00:42:09",
+   "reason": "297 vs 295: all logic and layout match; only the slot index register differs (original mov r8,rsi; movzx edx,r8b, ours movzx r8d,r8b). Tried slot locals in both orders, unsigned char casts, % 256, 64-bit handle param, entt-style reversed-arg helper.",
+   "compiles": 10,
+   "distance": 1002,
+   "last_problem": "sub_0000000140645170: ours is 297 bytes, the original is 295",
+   "best": true
+  }
+ ]
+}
