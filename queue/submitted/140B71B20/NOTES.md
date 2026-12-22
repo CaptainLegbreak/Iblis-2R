@@ -1,6 +1,3 @@
-
-## 2r-8osc (claude), 2026-12-20 13:58:16
-
 Writes entry nIndex of two tables of 40-bit big-endian values (5 bytes each, tables at +0x20 and +0x156A, 0x154A
 apart = 1090 entries): stores nIndex at +8, the old values (second table first) at +0x10/+0x18, then mfence; state
 (+0) = 2; mfence; writes the new values byte by byte (low byte last index first, first table then second); mfence;

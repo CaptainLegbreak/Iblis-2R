@@ -16,7 +16,7 @@ struct Table_140B71B20
 inline unsigned long long Read40_140B71B20(const unsigned char* p)
 {
     unsigned long long n = 0;
-    for (int i = 0; i < 5; ++i)
+    for (unsigned int i = 0; i < 5; ++i)
         n = (n << 8) | p[i];
     return n;
 }
