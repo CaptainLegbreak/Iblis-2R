@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 19:32:37Z",
+  "reason": "not attempted by 2r-whbo; the earlier finding (needs a sixth incoming value that the callers never set up) looks like a missing ltcg record, which is for the owner or verifier"
+ }
+]
