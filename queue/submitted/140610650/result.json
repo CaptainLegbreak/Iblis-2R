@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140610650",
+ "target": "sub_0000000140610650",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_140610650::ReleaseLast, RefCount_140610650::Release, OwnerRef_140610650::operator->, OwnerRef_140610650::~OwnerRef_140610650"
+ ],
+ "functions_verified": [
+  "0x0000000140610650"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "59b7e526d4c65ab430d177faf9942d8485e671df1aeba44b3b45ecdf403f7f71",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:23:19",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
