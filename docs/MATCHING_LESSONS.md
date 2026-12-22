@@ -2888,3 +2888,16 @@ Found on the way, for build/ltcg_dropped_args.json (each function named is compl
 - **A temporary of plain data without a stack cookie**: give it an empty user constructor (`T() {}`), or hold a pointer in it.
 - **A growth function that takes the temporary's address makes ours reload it**: `__declspec(noalias)` on `_Emplace_reallocate` (0x1406FB8C0).
 - **A visitor whose entity is loaded before the component's address**: take the entity by `const entt::entity&` (0x140913B50).
+
+- **A saved register one home slot further on than ours (`[rsp+0x10]` where ours has `[rsp+8]`), and nothing ever stored in the free slot**, in a function
+  that sets an optional (`cmp [has],0; mov [value],eax; jne; mov [has],1`): the slot is the temporary of the game's own optional, gone after
+  optimisation. It stays reserved only when the value lives in raw storage and is **constructed in place**: `alignas(int) char aValue[4]; bool bHasValue;`,
+  a constructor `new (&Get()) int(nValue); bHasValue = true;`, and `operator=(const Optional&)` with `if (tOther.bHasValue) { if (bHasValue) Get() = tOther.Get(); else
+  { new (&Get()) int(tOther.Get()); bHasValue = true; } } else bHasValue = false;`. Assign the plain value: `g_t = nValue;`. std::optional leaves an 8-byte copy, a plain
+  struct leaves no slot. 0x1401EF030, 0x140CB6940, 0x1401EFDF0; it also turned rax into r8 in the allocator call at the end of the
+  two deleting destructors. Worth trying wherever a home slot is skipped for no visible reason.
+- **`push rdi` or `rbx` order wrong in a compare written twice**: change which size is read first inside the compare helper (0x1407C4040).
+- **Stores before a loop that ours moves behind the loads of the loop's bounds**: write the loop as a range-for over a small {data, size} struct
+  with `begin()` and `end()` (0x140691A60).
+- **A second read of a pointer and its null test that ours joins with the first** (jump to the second read, not past it): one volatile read, labelled
+  (0x1401CD760).
