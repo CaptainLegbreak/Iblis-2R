@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:40:46Z",
+  "released": "2026-12-22 05:48:43Z",
+  "reason": "nearest widget on the start widget's row (walks forward/back from nStart, |nX - x| smallest). Key find: the original keeps the widget array in r10 across the GetRect call, so GetRect must be visible with internal linkage: work/140CC1CF0/candidate.cpp puts the widget types in an unnamed namespace and defines GetRect there noinline (marker 140667940); count hoisted, array loaded per iteration. Left: the original walks a byte-offset induction variable (step (2b)*8-8 in r14, start offset spilled at rsp+0x20, nX re-read from its home slot); ours uses a scaled index and is 309 vs 350 bytes. An explicit char-offset loop got 321.",
+  "compiles": 12,
+  "distance": 1013,
+  "last_problem": "sub_0000000140CC1CF0: ours is 309 bytes, the original is 350",
+  "best": true
+ }
+]
