@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 10:06:51Z",
+  "reason": "Not attempted: static init of a singleton with two SRW locks and vtables 0x141788AB8/0x14173CBD8, calls 0x14064E7C0 under lock 0x141EF68F8."
+ }
+]
