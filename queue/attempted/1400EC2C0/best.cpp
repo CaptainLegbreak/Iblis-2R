@@ -26,29 +26,39 @@ struct Target_1400EC2C0
     void* pInfo;                    // 0x38
 };
 
-inline bool HasWholeSize_1400EC2C0(int nKind)
+static __forceinline unsigned int Width_1400EC2C0(const Target_1400EC2C0* pTarget)
 {
-    return nKind == 2 || nKind == 4 || nKind == 5;
+    switch (pTarget->nKind)
+    {
+    case 2:
+    case 4:
+    case 5:
+        return ((const Info_1400EC2C0*)pTarget->pInfo)->nWidth;
+    default:
+    {
+        const Info_1400EC2C0* pInfo = (const Info_1400EC2C0*)pTarget->pInfo;
+        return pInfo ? pInfo->nWidth16 : 0;
+    }
+    }
 }
 
-inline unsigned int Width_1400EC2C0(const Target_1400EC2C0* pTarget)
+static __forceinline unsigned int Height_1400EC2C0(const Target_1400EC2C0* pTarget)
 {
-    const Info_1400EC2C0* pInfo = (const Info_1400EC2C0*)pTarget->pInfo;
-    if (HasWholeSize_1400EC2C0(pTarget->nKind))
-        return pInfo->nWidth;
-    return pInfo ? pInfo->nWidth16 : 0;
+    switch (pTarget->nKind)
+    {
+    case 2:
+    case 4:
+    case 5:
+        return ((const Info_1400EC2C0*)pTarget->pInfo)->nHeight;
+    default:
+    {
+        const Info_1400EC2C0* pInfo = (const Info_1400EC2C0*)pTarget->pInfo;
+        return pInfo ? pInfo->nHeight16 : 0;
+    }
+    }
 }
 
-inline unsigned int Height_1400EC2C0(const Target_1400EC2C0* pTarget)
-{
-    const Info_1400EC2C0* pInfo = (const Info_1400EC2C0*)pTarget->pInfo;
-    if (HasWholeSize_1400EC2C0(pTarget->nKind))
-        return pInfo->nHeight;
-    return pInfo ? pInfo->nHeight16 : 0;
-}
-
-struct Owner_1400EC2C0;
-int sub_00000001400EC670(Owner_1400EC2C0* pUnused, Entry_1400EC250* pEntry);   // 0x00000001400EC670
+int sub_00000001400EC670(void* pOwner, Entry_1400EC250* pEntry);   // 0x00000001400EC670
 float sub_00000001400EC3D0(void* pOwner, Entry_1400EC250* pEntry, Vec2_1400EC2C0* pSize, int nValue, int nId);   // 0x00000001400EC3D0
 
 // 0x00000001400EC2C0
@@ -56,19 +66,21 @@ float sub_00000001400EC2C0(void* pOwner, Entry_1400EC250* pEntry, void* pTarget,
 {
     const Target_1400EC2C0* pTyped = (const Target_1400EC2C0*)pTarget;
     Vec2_1400EC2C0 tSize;
-    if (!HasWholeSize_1400EC2C0(pTyped->nKind))
+    switch (pTyped->nKind)
     {
+    case 2:
+    case 4:
+    case 5:
+        tSize.x = (float)Width_1400EC2C0(pTyped);
+        tSize.y = (float)Height_1400EC2C0(pTyped);
+        break;
+    default:
         if (const int* pFixed = (const int*)pTyped->pInfo)
         {
             tSize.x = (float)pFixed[0] * 1.52587890625e-05f;
             tSize.y = (float)pFixed[1] * 1.52587890625e-05f;
         }
+        break;
     }
-    else
-    {
-        tSize.x = (float)Width_1400EC2C0(pTyped);
-        tSize.y = (float)Height_1400EC2C0(pTyped);
-    }
-    Owner_1400EC2C0* pNone;
-    return sub_00000001400EC3D0(pOwner, pEntry, &tSize, sub_00000001400EC670(pNone, pEntry), nId);
+    return sub_00000001400EC3D0(pOwner, pEntry, &tSize, sub_00000001400EC670(pOwner, pEntry), nId);
 }

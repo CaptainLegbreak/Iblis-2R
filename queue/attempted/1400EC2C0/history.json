@@ -9,5 +9,16 @@
   "distance": 1026,
   "last_problem": "sub_00000001400EC2C0: ours is 284 bytes, the original is 258",
   "best": true
+ },
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:06:16Z",
+  "released": "2026-12-22 08:14:34Z",
+  "reason": "one instruction left: image sets rcx = 0 again on the null-info path (mov rcx, rdx at +0x89); see NOTES.md",
+  "compiles": 5,
+  "distance": 83,
+  "last_problem": "sub_00000001400EC2C0: ours is 257 bytes, the original is 258",
+  "best": true
  }
 ]
