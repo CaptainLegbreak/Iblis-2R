@@ -1,0 +1,1 @@
+Callable object Invoke (g150, twin 140C807E0 released by 2r-cl07): best.cpp is 386 bytes vs 372. Same shape as twin: body logic matches, but the original saves rbx/rbp in the rdx/r8 home slots and restores through r11 while ours pushes all seven registers, and one temporary uses a different register.

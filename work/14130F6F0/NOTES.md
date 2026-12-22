@@ -1,0 +1,1 @@
+Listener state with shared handler (g225, twin 14130FCB0 released by 2r-m19c): best.cpp is 751 bytes vs 741. Same shape as twin: rsi and rdi are swapped through the whole function (source argument, old count and list in original rsi; ours in rdi), so the register choice differs, not the logic.

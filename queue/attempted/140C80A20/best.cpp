@@ -1,8 +1,17 @@
 // iblis: std:c++17
+// Calls the stored handler with its context, the two arguments, a copy of the string list and a callable that
+// carries a copy of the stored value.
+#include <new>
+
+typedef unsigned long long size_t;
+
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void* Allocate(size_t nSize, size_t nAlign);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
@@ -14,99 +23,118 @@ union Tagged14005F1C0
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 unsigned long long* sub_000000014006B8F0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014006B8F0
 
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_00000001417929D8[];   // 0x00000001417929D8
-
-class Target_140C80A20
+struct Erased_140C80A20
 {
-public:
     virtual void Destroy(int nFlags);
 };
 
-// Storage of 0x28 bytes: the object itself, or a heap pointer to it with the low bit set (1 alone is empty).
-struct Storage_1400781C0
+// Holds one type-erased object: bit 0 set means a heap pointer, clear means the object lives in the slot itself.
+struct Storage_140C80A20
 {
-    unsigned long long aWords[5];
+    Tagged14005F1C0 tTagged;                // 0x00
+    char aStorage[0x20];                    // 0x08
 
-    Target_140C80A20* Get()
+    Erased_140C80A20* Get()
     {
-        return (*(unsigned char*)this & 1) ? (Target_140C80A20*)(aWords[0] & ~1ULL) : (Target_140C80A20*)this;
+        return (*(const unsigned char*)&tTagged.nValue & 1) ? (Erased_140C80A20*)(tTagged.nValue & ~1ull) : (Erased_140C80A20*)this;
     }
-    ~Storage_1400781C0()
+    ~Storage_140C80A20()
     {
-        if (Target_140C80A20* pTarget = Get())
+        Erased_140C80A20* pObject = Get();
+        if (pObject)
         {
-            pTarget->Destroy(0);
-            sub_000000014005F1C0((Tagged14005F1C0*)this);
+            pObject->Destroy(0);
+            sub_000000014005F1C0(&tTagged);
         }
     }
 };
 
-struct Value_140C80E20
+// A type byte and a type-erased object.
+struct Value_140C80D50
 {
-    unsigned long long nType;               // 0x00
-    Storage_1400781C0 tStorage;             // 0x08
+    unsigned char nType;                    // 0x00
+    Storage_140C80A20 tStorage;             // 0x08
 
-    Value_140C80E20(const Value_140C80E20& other);   // 0x0000000140C80E20
+    Value_140C80D50(const Value_140C80D50& other);   // 0x0000000140C80D50
 };
 
-// The callable that holds the copied value, on the heap.
-struct Impl_140C80A20
+extern void* g_0000000141717548[];   // 0x0000000141717548
+extern void* g_0000000141792A08[];   // 0x0000000141792A08
+
+struct Holder_140C80A20
 {
     void** pVtbl;                           // 0x00
-    unsigned long long nType;               // 0x08
-    unsigned long long tStorage[5];         // 0x10
-};
+    unsigned char nType;                    // 0x08
+    unsigned long long aStorage[5];         // 0x10
 
-struct String_140035890 { char* pData; unsigned long long nSize, nCapacity; char aBuffer[16]; };
-struct Array_6818C0
-{
-    String_140035890* data; String_140035890* end; String_140035890* last;
-    Array_6818C0() { data = nullptr; end = nullptr; last = nullptr; }
-};
-void sub_00000001406818C0(Array_6818C0* p, const String_140035890* begin, const String_140035890* end);   // 0x00000001406818C0
-
-struct Key_140C80A20 { int nValue; ~Key_140C80A20() {} };
-struct Data_140C80A20 { void* pValue; ~Data_140C80A20() {} };
-
-typedef void (*Fn_140C80A20)(void* pContext, int nKey, const Data_140C80A20& tData, Array_6818C0* pArgs, Storage_1400781C0* pCallback);
-
-struct Owner_140C80A20
-{
-    void* pUnknown00;                       // 0x00
-    Fn_140C80A20 pfnCall;                   // 0x08
-    Value_140C80E20 tValue;                 // 0x10
-    unsigned char aUnknown40[0x18];         // 0x40
-    void* pContext;                         // 0x58
-};
-
-struct Strings_140C80A20 { const String_140035890* pData; long long nSize; };
-
-// A callable built from a value: always on the heap, since the holder needs 0x38 bytes.
-struct Callback_140C80A20
-{
-    Storage_1400781C0 tStorage;
-
-    Callback_140C80A20(Value_140C80E20 tValue)
+    Holder_140C80A20(Value_140C80D50&& t)
     {
-        tStorage.aWords[0] = 1;
-        Impl_140C80A20* pImpl = (Impl_140C80A20*)sub_0000000140BB4BD0()->Allocate(0x38, 0x10);
-        if ((void*)pImpl != (void*)&tStorage)
-            tStorage.aWords[0] = (unsigned long long)pImpl | 1;
-        pImpl->pVtbl = g_0000000141717548;
-        pImpl->nType = tValue.nType;
-        sub_000000014006B8F0(pImpl->tStorage, tValue.tStorage.aWords);
-        pImpl->pVtbl = g_00000001417929D8;
+        pVtbl = g_0000000141717548;
+        nType = t.nType;
+        sub_000000014006B8F0(aStorage, &t.tStorage.tTagged.nValue);
+        pVtbl = g_0000000141792A08;
     }
 };
 
-// 0x0000000140C80A20
-void sub_0000000140C80A20(Owner_140C80A20* pOwner, Key_140C80A20 tKey, Data_140C80A20 tData, const Strings_140C80A20* pStrings)
+struct Function_140C80A20
 {
-    void* pContext = pOwner->pContext;
-    Fn_140C80A20 pfnCall = pOwner->pfnCall;
-    Callback_140C80A20 tCallback(Value_140C80E20(pOwner->tValue));
-    Array_6818C0 tArgs;
-    sub_00000001406818C0(&tArgs, pStrings->pData, pStrings->pData + pStrings->nSize);
-    pfnCall(pContext, tKey.nValue, tData, &tArgs, &tCallback.tStorage);
+    Storage_140C80A20 tSlot;                // 0x00
+
+    Function_140C80A20(Value_140C80D50&& t)
+    {
+        tSlot.tTagged.nValue = 1;
+        IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
+        void* (*pfnAlloc)(IAllocator_415AEB00*, size_t, size_t) = (*(void* (***)(IAllocator_415AEB00*, size_t, size_t))pAllocator)[1];
+        void* pWhere = pfnAlloc(pAllocator, sizeof(Holder_140C80A20), 16);
+        if (pWhere != this)
+            tSlot.tTagged.nValue = (unsigned long long)pWhere | 1;
+        new (pWhere) Holder_140C80A20((Value_140C80D50&&)t);
+    }
+};
+
+struct String_140035890 { char* pData; unsigned long long nSize, nCapacity; char aBuffer[16]; };
+
+struct Array_6818C0
+{
+    String_140035890* pData;                // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+
+    ~Array_6818C0();
+};
+void sub_00000001406818C0(Array_6818C0* p, const String_140035890* pBegin, const String_140035890* pEnd);   // 0x00000001406818C0
+
+struct Span_140C80A20
+{
+    const String_140035890* pData;          // 0x00
+    unsigned long long nCount;              // 0x08
+};
+
+inline Array_6818C0 MakeArray_140C80A20(const Span_140C80A20& tSpan)
+{
+    Array_6818C0 tArray{};
+    sub_00000001406818C0(&tArray, tSpan.pData, tSpan.pData + tSpan.nCount);
+    return tArray;
+}
+
+typedef void (*Handler_140C80A20)(void* pContext, int nArg, void* pArg, Array_6818C0 tList, const Function_140C80A20& tFunction);
+
+struct Object_140C80A20
+{
+    void** pVtbl;                           // 0x00
+    Handler_140C80A20 pfnHandler;           // 0x08
+    Value_140C80D50 tValue;                 // 0x10
+    char unk0x40[0x18];                     // 0x40
+    void* pContext;                         // 0x58
+
+    void Invoke(const int& nArg, void* pArg, const Span_140C80A20& tList);
+};
+
+// 0x0000000140C80A20
+void Object_140C80A20::Invoke(const int& nArg, void* pArg, const Span_140C80A20& tList)
+{
+    void* pHandlerContext = pContext;
+    Handler_140C80A20 pfn = pfnHandler;
+    Function_140C80A20 tFunction{ Value_140C80D50(tValue) };
+    pfn(pHandlerContext, nArg, pArg, MakeArray_140C80A20(tList), tFunction);
 }
