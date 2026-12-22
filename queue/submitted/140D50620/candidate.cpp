@@ -12,21 +12,26 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Pair_140D50620
+struct Part00_140D50620
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
+    int n00;
+    int n04;
 
-    Pair_140D50620(const Pair_140D50620& o) : n00(o.n00), n04(o.n04) {}
+    __forceinline Part00_140D50620(const Part00_140D50620& o) : n00(o.n00), n04(o.n04) {}
 };
+struct Part08_140D50620
+{
+    unsigned long long n08;
+    unsigned long long n10;
 
+    __forceinline Part08_140D50620(const Part08_140D50620& o) : n08(o.n08), n10(o.n10) {}
+};
 struct Entry_140D50620
 {
-    Pair_140D50620 t00;                             // 0x00
-    unsigned long long n08;                 // 0x08
-    unsigned long long n10;                 // 0x10
+    Part00_140D50620 t00;   // 0x00
+    Part08_140D50620 t08;   // 0x08
 
-    Entry_140D50620(const Entry_140D50620& o) : t00(o.t00), n08(o.n08), n10(o.n10) {}
+    __forceinline Entry_140D50620(const Entry_140D50620& o) : t00(o.t00), t08(o.t08) {}
 };
 
 struct Vector_140D50620
@@ -47,7 +52,7 @@ struct Vector_140D50620
             Entry_140D50620* pNew = (Entry_140D50620*)sub_0000000140BB4BD0()->Allocate(nNew * sizeof(Entry_140D50620), 0x10);
             Entry_140D50620* pOut = pNew;
             Entry_140D50620* pEnd = pData + nSize;
-            for (Entry_140D50620* p = pData; p != pEnd; ++p, ++pOut)
+            for (Entry_140D50620* p = pData; p != pEnd; ++pOut, ++p)
                 new (pOut) Entry_140D50620(static_cast<Entry_140D50620&&>(*p));
             if (!bNotOwned)
             {
@@ -65,13 +70,13 @@ struct Vector_140D50620
 // 0x0000000140D50620
 void Vector_140D50620::PushBack(const Entry_140D50620& tValue)
 {
-    Entry_140D50620* pFirst = pData;
-    unsigned long long nIndex = &tValue - pFirst;
+    unsigned long long nIndex = &tValue - pData;
     if (nSize == nCapacity)
         Reserve(nCapacity + 1);
+    Entry_140D50620* pTo = pData + nSize;
     if (nIndex < nSize)
-        new (pData + nSize) Entry_140D50620(pData[nIndex]);
+        new (pTo) Entry_140D50620(static_cast<const Entry_140D50620&>(pData[nIndex]));
     else
-        new (pData + nSize) Entry_140D50620(tValue);
+        new (pTo) Entry_140D50620(tValue);
     ++nSize;
 }
