@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:46:18Z",
+  "released": "2026-12-22 09:48:46Z",
+  "reason": "Same size; only rbx's save differs (original saves it in the prologue home slot, ours inside the shrink-wrapped clear-loop block). See NOTES.md for the loop forms that matched.",
+  "compiles": 13,
+  "distance": 38,
+  "last_problem": "Array_140F80270::sub_0000000140F80270: 38 byte(s) differ, first at +0x2: ours 74 24 18 57 48 83 ec 20 / original 5c 24 18 48 89 74 24 20",
+  "best": true
+ }
+]
