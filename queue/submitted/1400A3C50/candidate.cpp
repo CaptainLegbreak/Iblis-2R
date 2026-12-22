@@ -5,7 +5,9 @@ typedef struct __crt_locale_pointers* _locale_t;
 
 extern "C" void __cdecl __va_start(va_list* pArgs, ...);
 
-unsigned long long* sub_00000001400A3C40();   // 0x00000001400A3C40
+// noalias: the link had this function's body and knew that it changes nothing the caller reads
+__declspec(noalias) unsigned long long* sub_00000001400A3C40();   // 0x00000001400A3C40
+// iblis: differs this unit uses the type it needs of it
 
 extern "C" int __cdecl __stdio_common_vsscanf(unsigned long long nOptions, const char* pBuffer, size_t nBufferCount,
                                               const char* pFormat, _locale_t pLocale, va_list pArgs);
