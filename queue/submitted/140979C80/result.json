@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140979C80",
+ "target": "sub_0000000140979C80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vector_140979C80::Vector_140979C80, Pair_140979C80::Pair_140979C80"
+ ],
+ "functions_verified": [
+  "0x0000000140979C80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1c0f6aa3863a29f29c3422e0171f4dcc8efa80130ee946fd9e2085c2667096ca",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:49:43",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 04:38:33",
+   "released": "2026-12-14 04:40:30",
+   "reason": "loop induction-variable choice differs (source addressed from destination), 113 vs 123; see NOTES.md",
+   "compiles": 9,
+   "distance": 1010,
+   "last_problem": "sub_0000000140979C80: ours is 113 bytes, the original is 123",
+   "best": true
+  }
+ ]
+}
