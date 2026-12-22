@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:18:42Z",
+  "released": "2026-12-22 07:25:57Z",
+  "reason": "Logic is right (work/1408BD570/candidate.cpp; callee decls copied from matched 14095A350, args 0/7 LTCG-dropped). Two walls left: (1) the original keeps word [target+0x24] in ecx and tests bits 6 and 5 as 'movzx eax,cl; shr al,6; test al,1' and 'shr cl,5; test cl,1'; every form tried (masks, ushort/bool/uchar bitfields, uchar cast, 2-byte bitfield struct copy) folds to 'test al,0x40'. Looks like a cross-unit inlined bool getter under LTCG. (2) register naming: original saves rbp,rdi,r14 (pArg20 in rbp, nArg30 in r14d); ours rbp,rsi,rdi.",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "Pass_1408BD570::sub_00000001408BD570: ours is 284 bytes, the original is 281",
+  "best": true
+ }
+]
