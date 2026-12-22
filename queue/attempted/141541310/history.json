@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:15:17Z",
+  "released": "2026-12-22 10:18:45Z",
+  "reason": "Near miss (381 vs 373, 8 bytes are alignment nops shifted by one instruction). Sony HID value-caps check (HIDP_VALUE_CAPS stride 0x48: UsagePage +0, ReportID +2, ReportCount +0x14, NotRange.Usage +0x38). Structure is exact with inlined bool search helpers, a result variable initialised to 0, and 'if (!bHasB && !bHasA) return -1; if (bHasA == true) return -1;'. Only difference: orig re-zero-extends the count ('movzx ecx, si' / 'movzx edx, si') before loops 1 and 4 where ours uses 'mov ecx, esi'; tried int/long long/short/unsigned short counts and params. Candidate in work/141541310.",
+  "compiles": 13,
+  "distance": 1008,
+  "last_problem": "sub_0000000141541310: ours is 381 bytes, the original is 373",
+  "best": true
+ }
+]
