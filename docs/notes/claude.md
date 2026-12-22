@@ -306,3 +306,32 @@ has such a compare; a float compare with jp/setnp means the file was precise.
     vptr, captures, derived vptr in that order.
   - **Red-black rebalance** (0x1408DCE50): name the parent and the grandparent once per pass, but read
     `pNode->pParent` again after the inner rotation.
+
+## 2026-12-21, chat 2r-c104: the engine's vector (`{pData, nSize, nCapacity : 63, bNotOwned : 1}`), about 60 functions
+
+One source shape each for Reserve, PushBack, EmplaceBack and Resize matches nearly every instance; only the element differs.
+Port the nearest one and describe the element.
+
+- **PushBack / EmplaceBack** (C++17, `Reserve(nCapacity + 1)` `__forceinline`): 0x1408E74E0, 0x14150CE30 (copied), 0x1407CBC50,
+  0x1407C0E60 (moved), 0x141313EB0, 0x140C525B0 (EmplaceBack, returns the element), 0x1402C7870, 0x1406377A0 (EmplaceBack of a
+  default element). PushBack takes the argument's index before it grows, then has two placement news in an if/else.
+  Levers: `++p, ++pOut` against `++pOut, ++p`; `pTo = pData + nSize` in a local before the if/else.
+- **Reserve alone**: 0x140C2AB80, 0x140C51510, 0x140C71D00. **Resize**: 0x1409BAFF0, 0x140A2CA10 (plain elements: `Erase`
+  is memmove of `End() - pLast` elements, then `nSize = pNewEnd - pData`), 0x140C92DC0 (messages). Resize of ints clears with
+  `memset(pFirst, 0, (pLast - pFirst) * sizeof(int))`, both pointers in locals (0x1409BAE50: that keeps the `and r8, -4`).
+- **A unique pointer's move goes through Release()** (value out, member cleared, then stored): 0x1407C0E60. If the store comes
+  before the clear, it is `p(o.p) { o.p = nullptr; }`: 0x1407CBC50.
+- **Optional<T>**: the flag is copied first, the value if set. The destructor is `if (bHasValue) tValue.~T(); bHasValue = false;`
+  with the clear outside the if (0x140C527A0). A small copy constructor whose callers keep rcx and r8 across it is
+  `static __declspec(noinline)` in the unit with its body (0x140C52400).
+- **The same 8 bytes copied several times in a row** (0x1405F8E20): the implicit copy constructor of a class with an anonymous
+  union copies every union member in turn. Four copies are four members. Bit fields don't do this.
+- **match.py doesn't tell overloads apart by marker**: when a loop moves with one constructor and the append copies with
+  another, declare one of them as a free function returning the element pointer.
+- **A default element** (`new (p) T()` with a defaulted constructor) is zeroed whole first. Order of stores inside a member's
+  constructor decides registers far away: 0x1402C7870 needed size, data pointer, capacity. Three equal zero stores that stay
+  behind the others are a loop over an array (0x1406377A0).
+- **A tag cleared between a pointer's load and its store** (0x1406A8B80): load the pointer into a local, clear, store.
+- **A global vector whose method LTCG specialised** (0x1402DF4D0): go through a reference local, `Vector& t = g_...;`.
+- **Not solved**: 0x140D50620, 0x141127140 (12 bytes: the capacity bit field's merge starts from the old value), 0x1406E8080,
+  0x1406D8D40, 0x1406C1EC0 (index and data pointer registers), 0x1403395C0 (copy loop's base pointers), 0x1407C1970.
