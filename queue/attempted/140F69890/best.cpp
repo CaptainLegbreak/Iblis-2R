@@ -9,18 +9,22 @@ struct Shared_1407EA830
     volatile long nRefs;                    // 0x08
 };
 
-struct Slot_1407EA830
+struct Ref_140F69890
 {
-    char unk0x00[8];
-    Shared_1407EA830* pShared;              // 0x08
+    Shared_1407EA830* pShared;
 
-    Slot_1407EA830(const Slot_1407EA830& o)
+    __forceinline Ref_140F69890(const Ref_140F69890& o) : pShared(o.pShared)
     {
-        *(unsigned long long*)unk0x00 = *(const unsigned long long*)o.unk0x00;
-        pShared = o.pShared;
         if (pShared)
             _InterlockedIncrement(&pShared->nRefs);
     }
+};
+
+struct Slot_1407EA830
+{
+    unsigned long long nKey;                // 0x00
+    Ref_140F69890 tShared;                  // 0x08
+
 };
 
 void sub_00000001407EA830(Slot_1407EA830* pSlots, void* pUnused, int nCount);   // 0x00000001407EA830
@@ -53,8 +57,17 @@ __forceinline void Array_140816520::Assign(const Array_140816520& o)
         return;
     Slot_1407EA830* pDest = pData;
     nCount = nSource;
-    for (unsigned int i = 0; i < nSource; ++i, ++pSource)
-        new (&pDest[i]) Slot_1407EA830(*pSource);
+    int k = 0;
+    if (k < nSource)
+    {
+        int i = 0;
+        do
+        {
+            const Slot_1407EA830& s = pSource[i];
+        new (&pDest[i]) Slot_1407EA830(s);
+            ++i;
+        } while (i < nSource);
+    }
 }
 
 // 0x0000000140F69890
