@@ -4,5 +4,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 07:02:17Z",
   "reason": "weak_ptr lock() then shared_ptr release with the weak count dropped as lock xadd + lea/test: the known blocker (0x14099C760, 0x14133E490, 0x140C70490); also calls open 0x1413A85D0."
+ },
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 07:25:12Z",
+  "reason": "shows both repeating blockers seen in 0x140C70490/0x14133E490: weak-pointer lock CAS loop in the image's form and the weak-count release as lock xadd + lea eax,[rdi-1]; test (ours emits cmp); set aside per the pattern rule"
  }
 ]
