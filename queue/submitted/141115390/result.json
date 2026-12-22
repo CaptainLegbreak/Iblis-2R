@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141115390",
+ "target": "Owner_141115390::sub_0000000141115390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, google::protobuf::MessageLite::MessageLite, google::protobuf::MessageLite::~MessageLite, google::protobuf::Message::Message, google::protobuf::Message::~Message, ??_GMessage@protobuf@google@@UEAAPEAXI@Z, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::~Function_14008F8C0, ??_GFunction_14008F8C0@@QEAAPEAXI@Z, KeptCallback_141115390::KeptCallback_141115390, KeptCallback_141115390::KeptCallback_141115390, KeptCallback_141115390::KeptCallback_141115390, KeptCallback_141115390::~KeptCallback_141115390, UnknownFields_141115390::UnknownFields_141115390, UnknownFields_141115390::~UnknownFields_141115390, FriendRequest_141115390::FriendRequest_141115390, FriendRequest_141115390::FriendRequest_141115390, FriendRequest_141115390::SharedCtor, FriendRequest_141115390::~FriendRequest_141115390, FriendRequest_141115390::set_18, CheckImpl_141115390::CheckImpl_141115390, Pending_141115390::Pending_141115390, Pending_141115390::Pending_141115390, Pending_141115390::~Pending_141115390, PendingImpl_141115390::PendingImpl_141115390, Kept_141115390::Kept_141115390, Call_141115390::Call_141115390, HeldCall_141115390::HeldCall_141115390, HeldCall_141115390::~HeldCall_141115390, CallImpl_141115390::CallImpl_141115390, Lock_141115390::Lock_141115390, Lock_141115390::~Lock_141115390, Jobs_141115390::PushBack, Owner_141115390::WithState, Owner_141115390::AddJob, ?0UPendingImpl_141115390, ?0UCallImpl_141115390"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000140711E00",
+  "0x0000000141115390",
+  "0x00000001412414B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a37286f737b9fa8f12a4234bb64bb056c512fb81249bc3ced289d77eb2d2fd46",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:26:09",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": []
+}
