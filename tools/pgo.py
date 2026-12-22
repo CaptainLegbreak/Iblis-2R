@@ -127,12 +127,13 @@ def _reallocate(insns, k, j, X, B, base, rel, obj, replaced, shift, notes, start
     notes.append('gave the index register to the guard read at +%#x' % (a_ins.address - start))
 
 
-def _epoch_pointer(insns, k, j, B, base, rel, replaced, removed, shift, notes, start):
+def _epoch_pointer(insns, k, j, B, base, rel, replaced, removed, shift, notes, start, sym_name):
     """Two guards in one function share a pointer to the thread's epoch. With the index folded, LTCG adds the slot to the
     offset instead of loading it first, and the offset's own register is gone:
         ours  mov A32, SECREL ; mov B, [base+X*8] ; add B, A
         LTCG  mov B32, SECREL ; add B, [base]
-    Only where A is not used again before it is written, and nothing between the two touches B."""
+    Only where A is not used again before it is written, and nothing between the two touches B. A call may take an
+    argument register's value, except _Init_thread_header, whose one argument is in rcx."""
     at = next((q for q in range(j + 1, min(j + 4, len(insns))) if insns[q].mnemonic == 'add'), None)
     if at is None:
         return False
@@ -167,6 +168,9 @@ def _epoch_pointer(insns, k, j, B, base, rel, replaced, removed, shift, notes, s
         if n.mnemonic == 'call':
             if REG64[A] in (0, 10, 11):
                 continue        # clobbered
+            if REG64[A] in (2, 8, 9) and n.operands[0].type == x86.X86_OP_IMM \
+                    and sym_name(n) == '_Init_thread_header':
+                continue        # clobbered too: the runtime's _Init_thread_header(int*) takes rcx and nothing else
             return False        # an argument register may be the call's argument
         if n.mnemonic == 'ret':
             if REG64[A] not in (1, 2, 8, 9, 10, 11):
@@ -275,7 +279,7 @@ def normalise(obj, fsym):
                 removed.add(ins.address)
                 replaced[n.address] = b
                 notes.append('folded _tls_index to 0 at +%#x' % (ins.address - start))
-                if not _epoch_pointer(insns, k, j, ops[0].reg, ops[1].mem.base, rel, replaced, removed, shift, notes, start):
+                if not _epoch_pointer(insns, k, j, ops[0].reg, ops[1].mem.base, rel, replaced, removed, shift, notes, start, sym_name):
                     _reallocate(insns, k, j, r64, ops[0].reg, ops[1].mem.base, rel, obj, replaced, shift, notes, start)
                 break
             regs_r, regs_w = n.regs_access()

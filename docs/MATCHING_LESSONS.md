@@ -1646,3 +1646,11 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
 - **Protobuf parsers** (`MergePartialFromCodedStream`, 300 to 3,000 bytes): `contrib/pblite/pbparse.py`. A field pointer that is null gets
   `Allocate(size, 16)` and the message's constructor inline; a second inlined sub-message stops our inliner at ReadVarint32's fallback, which
   needs forcing; a declared packed field tests its packed tag first, and its unpacked reader still gets the packed tag (0x1411B0FE0).
+
+- **The epoch pointer across `_Init_thread_header`** (matcher change the owner left to chat 2r-cx7a, 2026-12-21): tools/pgo.py adds the TLS
+  slot to the epoch's offset (`mov B, SECREL; add B, [base]`) also when the offset sat in rdx, r8 or r9 and the next call is
+  `_Init_thread_header`: that function takes one argument, in rcx, so the register is dead there. Any other call still refuses. No
+  solved function's image has the unmerged form, and the 19 that use the merge still match. It opens the static property tables
+  (0x1401F0850 and about 60 more; `contrib/families/near/gen_prop.py`).
+- **Property tables that return nothing**: when the second guard ends in a tail call of `_Init_thread_footer` with no `lea rax` anywhere, the
+  function is `void` (0x1404CDD40).
