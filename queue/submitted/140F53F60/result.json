@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F53F60",
+ "target": "sub_0000000140F53F60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TextBlock_1407E5650::GetLength, TextBlock_1407E5650::GetData, EqualBytes_1407E5650"
+ ],
+ "functions_verified": [
+  "0x00000001407E5650",
+  "0x0000000140F53F60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d90685b15e2fda411a794f0c7e0add20db94a2677294fdd1a3eba563d445a74c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:53:30",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 7,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 06:42:51",
+   "released": "2026-12-14 06:44:31",
+   "reason": "the original keeps both record pointers in r10/r11 across the call to 0x1407E5650 (LTCG knew that leaf spares them), which a standalone unit cannot reproduce (MATCHING_LESSONS: park). Logic otherwise matches; source left as best.",
+   "compiles": 2,
+   "distance": 1012,
+   "last_problem": "sub_0000000140F53F60: ours is 139 bytes, the original is 127",
+   "best": true
+  }
+ ]
+}
