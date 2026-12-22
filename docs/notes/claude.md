@@ -333,5 +333,13 @@ Port the nearest one and describe the element.
   behind the others are a loop over an array (0x1406377A0).
 - **A tag cleared between a pointer's load and its store** (0x1406A8B80): load the pointer into a local, clear, store.
 - **A global vector whose method LTCG specialised** (0x1402DF4D0): go through a reference local, `Vector& t = g_...;`.
-- **Not solved**: 0x140D50620, 0x141127140 (12 bytes: the capacity bit field's merge starts from the old value), 0x1406E8080,
+- **An array with room for N elements inside it** (0x140256E00, 0x14008A7F0): its constructor stores size, data pointer, then the
+  whole capacity word (`N | 1ull << 63`), not the two bit fields. That moves the copy loop's base to the inline storage.
+- **`++nSize` in each branch of PushBack's if/else** (0x14008A7F0): when the argument stays in its own register and the branches
+  join after `mov rdx, ...`, write construct and `++nSize` in both; the compiler merges them, but the registers follow.
+- **An 8-byte constant loaded from .rdata that spells a handle** (`{-1, 0, -1}`, 0x1406471D0): `static const Handle g_<VA> = {...}`
+  with its marker. An `extern const` is reloaded in every loop pass; a defined one is hoisted.
+- **A RapidJSON lookup** (0x1402C5040): iterators as a small class, `if (it == MemberEnd()) return 0; return it->value.IsInt() ? ... : 0;`,
+  with IsInt as `(nFlags >> 5) & 1`. Raw pointers give other registers.
+- **Not solved**: 0x140D50620, 0x141128310, 0x141127140 (12 bytes: the capacity bit field's merge starts from the old value), 0x1406E8080,
   0x1406D8D40, 0x1406C1EC0 (index and data pointer registers), 0x1403395C0 (copy loop's base pointers), 0x1407C1970.
