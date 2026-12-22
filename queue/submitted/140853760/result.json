@@ -1,0 +1,74 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140853760",
+ "target": "Lookup_140853760::Get",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Path::Path, Path::~Path, TextPath::~TextPath, PathIterator_140853760::PathIterator_140853760, End, FindText, Find, SharedLock::Unlock, SharedLock::Lock, ResourcePtr::ResourcePtr, ResourcePtr::ResourcePtr, Find"
+ ],
+ "functions_verified": [
+  "0x0000000140853760"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x63",
+   "callee": "0x0000000140528980",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x7b",
+   "callee": "0x0000000140539BB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x1f6",
+   "callee": "0x0000000140528980",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7614b916dbb3d78ca9302b270d7b6048aa2fc9439aac4666e1b4bdea9aa90423",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:09:21",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 7,
+ "history": [
+  {
+   "chat": "2r-m15k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:51:14Z",
+   "released": "2026-12-22 09:09:15Z",
+   "reason": "one spot left: in the loop's second lookup the bucket index is built in rcx in the image (lea rcx,[rbx-1]; and rcx,rax) and in rax in ours, because ours still has the dropped first argument of 0x140539BB0 holding rcx there; everything else is equal once match.py takes the 4 dropped-argument setups out. The source is a counted-reference lookup with two finds, the second with the path constructor inlined. 1,900 spellings of the hash, mask, bucket and dropped argument tried, automut depth 1 too. A hash that is an unsigned int gives the right register but adds two mov eax,eax. Twin: 0x140853A50",
+   "compiles": 48,
+   "distance": 1001,
+   "last_problem": "Lookup_140853760::Get: ours is 745 bytes, the original is 738",
+   "best": true
+  },
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:18:52Z",
+   "released": "2026-12-22 12:23:56Z",
+   "reason": "code equal without the unused arguments; the unwind info's prolog offsets are not moved with them, see NOTES.md",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "Lookup_140853760::Get: ours is 740 bytes, the original is 738"
+  }
+ ]
+}

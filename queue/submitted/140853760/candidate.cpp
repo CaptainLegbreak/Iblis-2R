@@ -33,7 +33,6 @@ struct Path
     unsigned long long nCapacity;               // 0x10
     char aBuffer[0x9B];                         // 0x18
 
-    Path(const char* pText);     // 0x0000000140069D50
     Path(const Path& other);     // 0x0000000140111C30
     __forceinline Path(const char* pText, int);
     __forceinline ~Path()
@@ -44,6 +43,12 @@ struct Path
             sub_0000000140BB4BD0()->Free(pOld);
         }
     }
+};
+
+// The constructor from text as a class of its own, so each constructor keeps its marker.
+struct TextPath : public Path
+{
+    TextPath(const char* pText);     // 0x0000000140069D50
 };
 
 __forceinline Path::Path(const char* pText, int)
@@ -72,15 +77,16 @@ __forceinline Path::Path(const char* pText, int)
 }
 
 unsigned long long sub_0000000140528980(void* pHash, Path tKey);   // 0x0000000140528980
+// iblis: differs the key is the path type of this unit, the same bytes as Payload_1402A5F60
 
 struct Resource
 {
     long volatile nReferences;      // 0x00
 };
 
-struct Node
+struct Node_1408519A0
 {
-    Node* pNext;                    // 0x00
+    Node_1408519A0* pNext;                    // 0x00
     char aKey[0xB8];                // 0x08
     Resource* pValue;               // 0xC0
 };
@@ -91,41 +97,43 @@ sub_0000000140539BB0_Node* sub_0000000140539BB0(void* pThis, sub_0000000140539BB
 // The map's bucket count.
 extern unsigned long long g_0000000141D0B610;   // 0x0000000141D0B610
 // The map's buckets.
-extern Node** g_0000000141D0B618;   // 0x0000000141D0B618
+extern Node_1408519A0** g_0000000141D0B618;   // 0x0000000141D0B618
 
-struct Iterator
+struct PathIterator_140853760
 {
-    Node* pNode;                    // 0x00
-    Node** ppBucket;                // 0x08
-    Node** ppEnd;                   // 0x10
+    Node_1408519A0* pNode;                    // 0x00
+    Node_1408519A0** ppBucket;                // 0x08
+    Node_1408519A0** ppEnd;                   // 0x10
 
-    __forceinline Iterator(Node* pNodeIn, Node** ppBucketIn, Node** ppEndIn) : pNode(pNodeIn), ppBucket(ppBucketIn), ppEnd(ppEndIn) {}
+    __forceinline PathIterator_140853760(Node_1408519A0* pNodeIn, Node_1408519A0** ppBucketIn, Node_1408519A0** ppEndIn) : pNode(pNodeIn), ppBucket(ppBucketIn), ppEnd(ppEndIn) {}
 };
 
-__forceinline Iterator End()
+__forceinline PathIterator_140853760 End()
 {
-    return Iterator(nullptr, g_0000000141D0B618 + g_0000000141D0B610, g_0000000141D0B618 + g_0000000141D0B610);
+    return PathIterator_140853760(nullptr, g_0000000141D0B618 + g_0000000141D0B610, g_0000000141D0B618 + g_0000000141D0B610);
 }
 
-__forceinline Iterator FindText(const char* pText);
-__forceinline Iterator Find(const Path& tKey)
+__forceinline PathIterator_140853760 FindText(const char* pText);
+template <bool bSearch>
+__forceinline PathIterator_140853760 Find(const Path& tKey)
 {
     if (!g_0000000141D0B618)
         return End();
     unsigned long long nHash = sub_0000000140528980(nullptr, tKey);
-    struct W_ppBuckets_2 { Node** v; }; W_ppBuckets_2 w_ppBuckets; w_ppBuckets.v = g_0000000141D0B618; Node**& ppBuckets = w_ppBuckets.v;
+    Node_1408519A0** ppBuckets = g_0000000141D0B618;
     unsigned long long nBuckets = g_0000000141D0B610;
-    Node** ppHead = &ppBuckets[nHash & (nBuckets - 1)];
-    Node* pNode = ((Node*)sub_0000000140539BB0((void*)ppHead, (sub_0000000140539BB0_Node*)ppHead, (void**)&tKey))->pNext;
+    unsigned long long nIndex = nHash & (nBuckets - 1);
+    Node_1408519A0** ppHead = &ppBuckets[nIndex];
+    Node_1408519A0* pNode = ((Node_1408519A0*)sub_0000000140539BB0(bSearch ? (void*)nIndex : nullptr, (sub_0000000140539BB0_Node*)ppHead, (void**)&tKey))->pNext;
     if (!pNode)
         ppHead = ppBuckets + nBuckets;
-    return Iterator(pNode, ppHead, ppBuckets + nBuckets);
+    return PathIterator_140853760(pNode, ppHead, ppBuckets + nBuckets);
 }
 
-__forceinline Iterator FindText(const char* pText)
+__forceinline PathIterator_140853760 FindText(const char* pText)
 {
-    Path tKey(pText);
-    return Find(tKey);
+    TextPath tKey(pText);
+    return Find<false>(tKey);
 }
 
 struct SharedLock
@@ -166,7 +174,7 @@ struct Lookup_140853760
 // 0x0000000140853760
 ResourcePtr Lookup_140853760::Get(SharedLock& tLock) const
 {
-    Iterator it = FindText(szPath);
+    PathIterator_140853760 it = FindText(szPath);
     while (it.pNode)
     {
         if (it.pNode->pValue)
@@ -174,7 +182,7 @@ ResourcePtr Lookup_140853760::Get(SharedLock& tLock) const
         tLock.Unlock();
         Sleep(0);
         tLock.Lock();
-        it = Find(Path(szPath, 0));
+        it = Find<true>(Path(szPath, 0));
     }
     return ResourcePtr();
 }

@@ -1,6 +1,3 @@
-
-## 2r-m14k (claude), 2026-12-22 12:23:56Z
-
 # 0x140853760 (2r-m14k, 2026-12-22)
 
 Every code byte is equal once the three unused arguments are taken out (0x140528980 twice and 0x140539BB0 once, all reviewed). What is left is the
