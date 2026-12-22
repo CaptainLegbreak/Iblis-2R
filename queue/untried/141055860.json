@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 18:52:34Z",
+  "reason": "SSE intrinsics kernel (squared-distance shell test over a strided float3 stream, 4-wide path with three shuffled loads); left for a chat working that module"
+ }
+]
