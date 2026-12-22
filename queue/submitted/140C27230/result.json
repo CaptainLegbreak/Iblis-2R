@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C27230",
+ "target": "IdObjectMap_140C27230::Emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Release, SharedPtr_140C27230::SharedPtr_140C27230, SharedPtr_140C27230::~SharedPtr_140C27230, Value_140C27230::Value_140C27230, Value_140C27230::~Value_140C27230, Node_140C27230::Node_140C27230, Node_140C27230::~Node_140C27230, ??_GNode_140C27230@@QEAAPEAXI@Z, Hash, FindLink, Iterator_140C27230::Iterator_140C27230, InsertResult_140C27230::InsertResult_140C27230"
+ ],
+ "functions_verified": [
+  "0x0000000140C27230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f16fea59e25ee3acb8671e6b54c8c43c12de378051720439855121ed708dd6d1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:36:48",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": []
+}
