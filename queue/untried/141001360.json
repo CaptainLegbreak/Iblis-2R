@@ -16,5 +16,11 @@
   "contributor": "claude",
   "time": "2026-12-22 12:29:58Z",
   "reason": "in the PopcornFX range (0x140ED0000-0x1410F0000): probably library code, waits for the verifier's marking"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "time": "2026-12-22 14:29:40Z",
+  "reason": "three-octave noise family like 0x141002100: those are right length with one xmm rotation left, so solve one of the smaller ones first"
  }
 ]
