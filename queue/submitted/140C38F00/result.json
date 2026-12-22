@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C38F00",
+ "target": "Map_140C38F00::Insert",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_140C38F00::Iterator_140C38F00, InsertResult_140C38F00::InsertResult_140C38F00, Hash_140C38F00"
+ ],
+ "functions_verified": [
+  "0x0000000140C38F00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e4d8c56d97c46931d4c796796c22edb63621e3242e178ed3819d6a435686b92c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 03:43:28",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": []
+}
