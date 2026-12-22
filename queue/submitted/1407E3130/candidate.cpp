@@ -1,3 +1,4 @@
+// Source by chat 2r-mkh0 (esk), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 extern "C" long _InterlockedExchangeAdd(volatile long*,long);
 extern "C" long _InterlockedIncrement(volatile long*);
 #pragma intrinsic(_InterlockedExchangeAdd,_InterlockedIncrement)

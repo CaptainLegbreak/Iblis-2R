@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407E3130",
+ "target": "sub_00000001407E3130",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407E3130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "local(s) moved to the original's home slots (+0x8 -> +0x18; 2 instruction(s))"
+ ],
+ "imports": {},
+ "source_sha256": "73aeb340bb927e0025156e65cfc401d416d07157b57b781a6cf0e4ed879742df",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:51:20",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 17:55:31",
+   "released": "2026-12-16 18:02:37",
+   "reason": "154B/2diff: temporary string rsp30 vs retailrsp40; byvalue/member copy+dtor,unused formals,volatile,size16,c++17 no fix.",
+   "compiles": 9,
+   "distance": 2,
+   "last_problem": "sub_00000001407E3130: 2 byte(s) differ, first at +0x29: ours 30 48 89 5c 24 38 e8 00 / original 40 48 89 5c 24 38 e8 1c",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:17:57Z",
+   "released": "2026-12-22 05:20:30Z",
+   "reason": "generated drafts: draft: DIFF sub_00000001407E3130: 2 byte(s) differ, first at +0x29: ours 30 48 89 5c 24 38 e8 00 / original 40 48 89 5c 24 38 e8 1c",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "sub_00000001407E3130: 2 byte(s) differ, first at +0x29: ours 30 48 89 5c 24 38 e8 00 / original 40 48 89 5c 24 38 e8 1c"
+  }
+ ]
+}
