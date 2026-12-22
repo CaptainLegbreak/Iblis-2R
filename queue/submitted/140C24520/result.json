@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C24520",
+ "target": "Loader_140C24520::sub_0000000140C24520",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Value_140C24520::Value_140C24520, Value_140C24520::operator new, RefCount_140C24520::Release, Owner_140C24520::Owner_140C24520, Owner_140C24520::operator new, Pointer_140C24520::Pointer_140C24520, Pointer_140C24520::~Pointer_140C24520, Pointer_140C24520::Swap, Pointer_140C24520::Reset"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000140C24520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5f30463c915e0ef660e14c4c372f5d7750fbaf2e814ec67410d0939c9e7ff01c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:30:55",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}
