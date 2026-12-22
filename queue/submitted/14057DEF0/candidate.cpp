@@ -17,7 +17,8 @@ struct Resource_14091E930
 // iblis: differs the image passes the item in rcx here (as in 0x1405975B0 and 0x1405442A0)
 
 struct Record_14057DEF0;
-void sub_000000014057F5E0(Record_14057DEF0* pThis, Record_14057DEF0* pOther);   // 0x000000014057F5E0
+struct Array_14057F5E0;
+void sub_000000014057F5E0(Array_14057F5E0* pThis, Array_14057F5E0* pOther);   // 0x000000014057F5E0
 
 struct Record_14057DEF0
 {
@@ -42,7 +43,7 @@ Record_14057DEF0* sub_000000014057DEF0(Record_14057DEF0* pThis, Record_14057DEF0
             sub_0000000140BB4BD0()->Free(pMemory);
             pThis->pFirst = nullptr;
         }
-        sub_000000014057F5E0(pThis, pOther);
+        sub_000000014057F5E0((Array_14057F5E0*)pThis, (Array_14057F5E0*)pOther);
     }
     if (pThis->pOwned)
         ((Resource_14091E930*)(pThis->pOwned))->Release();
