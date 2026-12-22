@@ -10,5 +10,11 @@
   "contributor": "claude-cloud-l2",
   "time": "2026-12-22 04:54:11Z",
   "reason": "same reflection-table family and blocker as 0x14003DCC0"
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 05:03:53Z",
+  "reason": "dm* reflection table family (MSVC constant-initialises the static), same as 14003EA60"
  }
 ]
