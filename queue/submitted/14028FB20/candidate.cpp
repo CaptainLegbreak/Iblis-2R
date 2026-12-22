@@ -10,7 +10,8 @@ extern _RTL_SRWLOCK g_0000000141E15358;   // 0x0000000141E15358
 
 struct Record_1401B7560;
 Record_1401B7560* sub_000000014006CD90(uint8_t nVersion, int nId);   // 0x000000014006CD90
-void sub_000000014029D1C0(void* pUnit, int nState, int nArg);   // 0x000000014029D1C0
+struct D2UnitStrc;
+void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nArg);   // 0x000000014029D1C0
 struct Unit;
 void sub_000000014028F470(Unit*, int, int);   // 0x000000014028F470
 struct Unit_140290290;
@@ -75,7 +76,7 @@ void sub_000000014028FB20(Unit_14028FB20* pUnit, int nSkillId, int bDecrement)
 
     SkillsTxt_14028FB20* pSkillsTxt = reinterpret_cast<SkillsTxt_14028FB20*>(sub_000000014006CD90(pUnit->nVersion, nSkillId));
     if (pSkillsTxt && pSkillsTxt->nAuraState > 0)
-        sub_000000014029D1C0(pUnit, pSkillsTxt->nAuraState, 0);
+        sub_000000014029D1C0(reinterpret_cast<D2UnitStrc*>(pUnit), pSkillsTxt->nAuraState, 0);
 
     if (pList->pLeftSkill && nSkillId == pList->pLeftSkill->pSkillsTxt->nSkillId && pList->pLeftSkill->nOwnerGUID == -1)
         sub_0000000140290290(reinterpret_cast<Unit_140290290*>(pUnit), 0, kNoOwner_14028FB20);
