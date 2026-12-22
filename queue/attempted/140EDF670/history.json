@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 04:14:23Z",
+  "released": "2026-12-22 04:23:43Z",
+  "reason": "register set and tail-loop layout differ; merge body matches, see NOTES.md",
+  "compiles": 3,
+  "distance": 1028,
+  "last_problem": "Sorter_140EDF670::Merge: ours is 217 bytes, the original is 245",
+  "best": true
+ }
+]
