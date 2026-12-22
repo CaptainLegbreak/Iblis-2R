@@ -1,12 +1,12 @@
 {
- "status": "EQUAL",
- "va": "0x00000001414DC660",
- "target": "sub_00000001414DC660",
+ "status": "MATCHED",
+ "va": "0x00000001414DC4A0",
+ "target": "sub_00000001414DC4A0",
  "problems": [
   "bodies not compared (no marker and not used by the target): mp_clamp, mp_cmp_mag"
  ],
  "functions_verified": [
-  "0x00000001414DC660"
+  "0x00000001414DC4A0"
  ],
  "restored": [],
  "ltcg": [],
@@ -14,7 +14,7 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "907619aef9fffc9378072c3922d6c54648d09fd0a2ebb455a4c969cd1aa89c46",
+ "source_sha256": "2abdff449777023929384de507ab857f638397ab6dcc6f00f73cf462a3c075bc",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
@@ -23,5 +23,7 @@
  "contributor": "claude-lane12",
  "chat": "2r-l12x",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:32:28"
 }

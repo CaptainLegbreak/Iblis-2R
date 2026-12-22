@@ -24399,6 +24399,7 @@ struct Text_1413AB9F0;
 struct Text_1413ABC80;
 struct Text_1414F82B0;
 struct Text_141504040;
+struct Text_1415C35F0;
 struct Text_BD3D70;
 struct TextureDesc_0000000140A20610;
 struct TextureInfo_140A20740;
@@ -55945,9 +55946,9 @@ struct Compiler_1412E8730
 {
     int nError;                                      // +0x00  0x00000001412E92D0
     char _unk0x04[0x64];
-    unsigned long long nSize;                        // +0x68  0x00000001412E8D80
+    unsigned long long nSize;                        // +0x68  0x00000001412E92D0
     char _unk0x70[0x10];
-    int nMode32;                                     // +0x80  0x00000001412E8D80
+    int nMode32;                                     // +0x80  0x00000001412E92D0
     union
     {
         int nLocalSize;                              // +0x84  0x00000001412E92D0
@@ -189390,6 +189391,12 @@ struct Text_1414F82B0
 struct Text_141504040
 {
     char aText[0x40];                                // +0x00  0x0000000141504040
+};
+
+struct Text_1415C35F0
+{
+    char* pData;                                     // +0x00  0x00000001415C35F0
+    unsigned long long nSize;                        // +0x08  0x00000001415C35F0
 };
 
 struct Text_BD3D70

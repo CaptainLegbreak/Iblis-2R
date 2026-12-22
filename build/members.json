@@ -49104,13 +49104,13 @@
 128,
 4,
 "int nMode32;",
-"0x00000001412E8D80"
+"0x00000001412E92D0"
 ],
 "nSize": [
 104,
 8,
 "unsigned long long nSize;",
-"0x00000001412E8D80"
+"0x00000001412E92D0"
 ]
 },
 "Compiler_1412E87B0": {
@@ -336145,6 +336145,20 @@
 64,
 "char aText[0x40];",
 "0x0000000141504040"
+]
+},
+"Text_1415C35F0": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x00000001415C35F0"
+],
+"pData": [
+0,
+8,
+"char* pData;",
+"0x00000001415C35F0"
 ]
 },
 "Text_BD3D70": {
