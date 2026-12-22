@@ -95692,9 +95692,9 @@
 },
 "0x000000014005F130": {
 "name": "sub_000000014005F130",
-"proto": "void(void*,void*,long long)",
-"source": "declarations in 767 unit(s)",
-"text": "void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);"
+"proto": "String_140035890*(String_140035890*,char const*,unsigned long long)",
+"source": "definition in 0x000000014005F130",
+"text": "String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);"
 },
 "0x000000014005F1C0": {
 "name": "sub_000000014005F1C0",
@@ -127415,7 +127415,7 @@
 "0x00000001404C3C50": {
 "name": "sub_00000001404C3C50",
 "proto": "void*(StringView_1401EB9D0 const*)",
-"source": "declarations in 73 unit(s)",
+"source": "declarations in 74 unit(s)",
 "text": "void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);"
 },
 "0x00000001404C4010": {
@@ -171277,6 +171277,12 @@
 "proto": "()",
 "source": "definition in 0x000000014085DFE0",
 "text": "Settings_14085DFE0::Settings_14085DFE0();"
+},
+"0x000000014085E170": {
+"name": "sub_000000014085E170",
+"proto": "void(Object_14085E170*)",
+"source": "definition in 0x000000014085E170",
+"text": "void sub_000000014085E170(Object_14085E170* pThis);"
 },
 "0x000000014085E830": {
 "name": "Owner_14085E830::~Owner_14085E830",
@@ -217435,6 +217441,12 @@
 "proto": "EnumType_000000014014D5A0*()",
 "source": "definition in 0x0000000140D3B980",
 "text": "EnumType_000000014014D5A0* sub_0000000140D3B980();"
+},
+"0x0000000140D3BD40": {
+"name": "sub_0000000140D3BD40",
+"proto": "void(Panel_140D3BD40*)",
+"source": "definition in 0x0000000140D3BD40",
+"text": "void sub_0000000140D3BD40(Panel_140D3BD40* pThis);"
 },
 "0x0000000140D3BE70": {
 "name": "sub_0000000140D3BE70",
