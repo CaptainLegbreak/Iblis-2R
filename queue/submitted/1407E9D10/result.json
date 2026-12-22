@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407E9D10",
+ "target": "sub_00000001407E9D10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Construct_1407E9D10"
+ ],
+ "functions_verified": [
+  "0x00000001407E9D10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3259dd8ad60252fd94e178f6a050aab75dbeac5da840a4a6de294ab03eaa6851",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:43:07",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 22:37:39",
+   "released": "2026-12-16 22:48:51",
+   "reason": "261 B construction: guarded canonical ABI-prefix draft256, two-phase buffer264, custom placement266. Native zeroECX/nodeRBX versus ours persistent zeroEBX/nodeR9 and member-order differences; labelled ABI uncertainties NOTES.",
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "sub_00000001407E9D10: ours is 266 bytes, the original is 261",
+   "best": true
+  }
+ ]
+}
