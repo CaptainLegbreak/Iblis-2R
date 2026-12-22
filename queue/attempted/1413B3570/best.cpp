@@ -56,6 +56,7 @@ struct Payload_1413832F0
     Payload_1413832F0() {}
     Payload_1413832F0(const Payload_1413832F0& other);   // 0x000000014008D6F0
     __forceinline ~Payload_1413832F0() { Clear(); }
+    __forceinline void Swap(Payload_1413832F0& other) { sub_000000014111A250((PayloadSlot_14111A250*)this, (PayloadSlot_14111A250*)&other); }
     __forceinline IPayload_14008F8C0* Get() { return ((Slot_14008F8C0*)this)->Get(); }
     __forceinline void Clear()
     {
@@ -66,6 +67,7 @@ struct Payload_1413832F0
             sub_000000014005F1C0((Tagged14005F1C0*)this);
         }
     }
+    template <typename F> __forceinline Payload_1413832F0& operator=(const F& f);
     __forceinline void Assign(void** pVtbl)
     {
         Payload_1413832F0 tNew;
@@ -116,6 +118,7 @@ struct NewPayload_1413B3570 : Payload_1413832F0
         new (pWhere) HandlerCallable_1413B3570(tFunction);
     }
 };
+template <typename F> __forceinline Payload_1413832F0& Payload_1413832F0::operator=(const F& f) { NewPayload_1413B3570(f).Swap(*this); return *this; }
 __forceinline void SwapIn_1413B3570(Payload_1413832F0* pSlot, const Handler_1413B3570& tFunction)
 {
     NewPayload_1413B3570 tNew(tFunction);
@@ -150,15 +153,20 @@ struct Object_1413B3570
 // 0x00000001413B3570
 void Object_1413B3570::Start(ITransport_1413B3570* transport, Payload_1413832F0& tCallback)
 {
+    IPayload_14008F8C0* callback = tCallback.Get();
+    if (callback)
     {
-        IPayload_14008F8C0* callback = tCallback.Get();
-        RPC_ASSERT(callback, 0x14A);
-    }
-    RPC_ASSERT(transport, 0x14B);
+    if (transport)
+    {
     Handler_1413B3570 tHandler(tCallback, transport);
     tCallback30.Assign(g_00000001418044D8);
     tCallback58.Assign(g_0000000141804498);
-    SwapIn_1413B3570(&tCallback80, tHandler);
+    tCallback80 = tHandler;
     SwapIn_1413B3570(&tCallbackD0, g_0000000141804508);
     SwapIn_1413B3570(&tCallbackF8, g_00000001418045C8);
+    return;
+    }
+    sub_00000001413995E0("ASSERT(transport)", "D:\\jenkins\\workspace\\diablo2_pipeline\\src\\lib\\Rpc\\include\\Rpc\\Transport.h", 0x14B);
+    }
+    sub_00000001413995E0("ASSERT(callback)", "D:\\jenkins\\workspace\\diablo2_pipeline\\src\\lib\\Rpc\\include\\Rpc\\Transport.h", 0x14A);
 }
