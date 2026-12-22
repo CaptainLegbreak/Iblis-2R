@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:14:57Z",
+  "released": "2026-12-22 18:18:17Z",
+  "reason": "near miss 432 vs 431: character stats panel handler; logic and case layout match (noalias hash, nTarget read into a local after the first hash). Left: (1) the call to 0x140CD94E0 sets only rdx in the original: LTCG dropped its first (rcx) argument, which build/ltcg_dropped_args.json does not cover (rcx is excluded), so this needs an owner entry; (2) the C seed sits in r14 in the original, rbp in ours (same rbp-vs-r14 pattern as 0x1401CA790)",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "sub_0000000140CD6A10: ours is 432 bytes, the original is 431",
+  "best": true
+ }
+]
