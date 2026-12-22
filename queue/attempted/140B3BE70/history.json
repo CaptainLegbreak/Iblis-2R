@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:09:49Z",
+  "released": "2026-12-22 05:15:08Z",
+  "reason": "/EHa unit: ours homes this at [rsp+8] and builds the allocator through a placement-new temporary at [rsp+0x30], which the original doesn't; 248 against 233 bytes (NOTES.md)",
+  "compiles": 1,
+  "distance": 1015,
+  "last_problem": "??_GObject_140B3BE70@@UEAAPEAXI@Z: ours is 248 bytes, the original is 233",
+  "best": true
+ }
+]
