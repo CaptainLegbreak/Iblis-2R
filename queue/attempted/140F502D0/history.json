@@ -9,5 +9,15 @@
   "distance": 74,
   "last_problem": "sub_0000000140F502D0: ours ends after 69 bytes, but the original continues (next byte 41)",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:56:32Z",
+  "released": "2026-12-22 08:57:31Z",
+  "reason": "equal under fp:fast (comiss, then maxss for 'if (v > fMax) fMax = v'), which AGENTS allows only where there is a bare ucomiss; owner's call",
+  "compiles": 1,
+  "distance": 74,
+  "last_problem": "sub_0000000140F502D0: 74 byte(s) differ, first at +0x3: ours 01 4c 8b c9 45 33 c0 ba / original 19 4c 8b d1 45 33 c9 41"
  }
 ]
