@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014034FAA0",
+ "target": "sub_000000014034FAA0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014034FAA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x8b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e4d048cfa3c3185cf1c63afdbe5ec9ee4abb2f4e0dc189627dec00bd8bf742ce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:54:36",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:31:58Z",
+   "released": "2026-12-22 07:43:28Z",
+   "reason": "153/162. 13-byte packet handler: D2_ASSERT(size == 13), copy the packet to a local (qword, dword, byte), 0x1403C3C30(unit, *(int*)(p+1)) then 0x1403C0920(ctx, unit, that, *(int*)(p+5), *(int*)(p+9)); returns the result (r == 1 ? 1 : r). Left: the original has a /GS cookie and reads the three ints back from the local copy at +1/+5/+9; ours has no cookie and forwards the first int with shr. Tried a packed struct and a char[13] with an accessor (still no cookie).",
+   "compiles": 2,
+   "distance": 1009,
+   "last_problem": "sub_000000014034FAA0: ours is 153 bytes, the original is 162",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:16:23"
+}

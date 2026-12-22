@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403A8070",
+ "target": "sub_00000001403A8070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindUnit, CheckItem, GetExtraData, GetNextItem, CheckInventory, GetId, GetCorpseId"
+ ],
+ "functions_verified": [
+  "0x0000000140377260",
+  "0x00000001403A8070"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x17d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "960d33b5c4f476245d6c14f8ff044bcc34ca5496fc86a08df9d47450db94e26d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:10:38",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:53:34Z",
+   "released": "2026-12-22 12:58:05Z",
+   "reason": "near miss: counter/id load order and return blocks, 422 vs 404",
+   "compiles": 5,
+   "distance": 1005,
+   "last_problem": "sub_00000001403A8070: ours is 422 bytes, the original is 404",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:16:23"
+}

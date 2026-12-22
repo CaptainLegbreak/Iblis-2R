@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014070BAA0",
+ "target": "sub_000000014070BAA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): fabsf, std::_J::?$numeric_limits::max, operator new, std::_Container_base0::_Orphan_all, entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::meta_any::operator=, entt::swap, swap, swap, entt::meta_handle::meta_handle, entt::meta_handle::~meta_handle, Vec3_14070BAA0::Vec3_14070BAA0, UComponent_14070BAA0::?$allocator::allocate, UComponent_14070BAA0::?$allocator::deallocate, UComponent_14070BAA0::?$allocator::max_size, UComponent_14070BAA0::V?$allocator::?$_Normal_allocator_traits::max_size, UComponent_14070BAA0::?$vector::push_back, UComponent_14070BAA0::?$vector::max_size, UComponent_14070BAA0::?$vector::capacity, UComponent_14070BAA0::?$vector::operator[], UComponent_14070BAA0::?$vector::back, UComponent_14070BAA0::?$vector::_Umove, UComponent_14070BAA0::?$vector::_Umove_if_noexcept1, UComponent_14070BAA0::?$vector::_Umove_if_noexcept, UComponent_14070BAA0::?$vector::_Destroy, UComponent_14070BAA0::?$vector::_Calculate_growth, UComponent_14070BAA0::?$vector::_Change_array, UComponent_14070BAA0::?$vector::_Orphan_range, UComponent_14070BAA0::?$vector::_Getal, UComponent_14070BAA0::?$vector::_Getal, UComponent_14070BAA0::V?$allocator::?$_Compressed_pair::_Get_first, UComponent_14070BAA0::V?$allocator::?$_Compressed_pair::_Get_first, _Uninitialized_move, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], JsonObject_1406E5560::JsonObject_1406E5560, Min, Lesser, Max, Greater, Abs, emplace, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, emplace, emplace, emplace, ?0UComponent_14070BAA0, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), as_const, move, forward, forward, _Unfancy, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], _Destroy_range, vtable_of, move, move, move, _Get_unwrapped, _Copy_memmove, forward, construct, UComponent_14070BAA0::?$reference_wrapper::get, ?0AEAUComponent_14070BAA0, ?0UComponent_14070BAA0, min, emplace_back, _Emplace_back_with_unused_capacity, addressof, ?0AEAUComponent_14070BAA0, forward, ?0AEAUComponent_14070BAA0, vtable_of"
+ ],
+ "functions_verified": [
+  "0x00000001401AE050",
+  "0x000000014070BAA0",
+  "0x00000001407107B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "62f2333f806bcb84e5e2a82a3f66640780a498e6d3b901f8191d4d21b3b2b849",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:59:33",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:16:23"
+}

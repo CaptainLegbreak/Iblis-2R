@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403FF880",
+ "target": "sub_00000001403FF880",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetKind, GetSkill, GetLevel"
+ ],
+ "functions_verified": [
+  "0x00000001403FF880"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f5835554ddef9e1663860cc7add8c43c152f67b2b8aca9c5dcebbd2dcb74e8b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:08:13",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 05:26:29",
+   "released": "2026-12-17 05:30:15",
+   "reason": "296B/12diff only+1A..+25 nullable class branch layout; inverse null guard uses shorter LEA -1 instead of native MOV, five bounded probes.",
+   "compiles": 5,
+   "distance": 12,
+   "last_problem": "sub_00000001403FF880: 12 byte(s) differ, first at +0x1a: ours 74 05 8b 52 04 eb 05 ba / original 75 07 ba ff ff ff ff eb",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 05:56:11",
+   "released": "2026-12-17 06:12:57",
+   "reason": "296 bytes/12 differences only nullable class selection orientation; negative guard/helper/value boundary yields294 via LEA -1 rather than native MOV. All downstream recovered; six bounded compiles, clean inherited source restored.",
+   "compiles": 11,
+   "distance": 12,
+   "last_problem": "sub_00000001403FF880: ours is 294 bytes, the original is 296"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:16:23"
+}

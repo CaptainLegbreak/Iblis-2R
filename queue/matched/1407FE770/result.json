@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407FE770",
+ "target": "sub_00000001407FE770",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_1407FE770::Lock_1407FE770, Lock_1407FE770::~Lock_1407FE770, ArgValue_E"
+ ],
+ "functions_verified": [
+  "0x00000001407FE770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "77f66b84ce4f4d303b05ba6da4c895f1498bf671499c6137bb24686480ba465a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:49:02",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:17:52Z",
+   "released": "2026-12-22 05:21:49Z",
+   "reason": "253 vs 253, 9 bytes: rsi/rdi swap between the worker pointer and saved MXCSR",
+   "compiles": 12,
+   "distance": 9,
+   "last_problem": "sub_00000001407FE770: 9 byte(s) differ, first at +0x18: ours 74 24 40 48 8b f9 8b c6 / original 7c 24 40 48 8b f1 8b c7",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:16:23"
+}

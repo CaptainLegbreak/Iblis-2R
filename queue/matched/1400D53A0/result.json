@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400D53A0",
+ "target": "Unk1400D53A0::Unk1400D53A0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400D53A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d4503af106cdbc3dc63a58362bc4257c741aafa2f5ec2f92f699d4536256d694",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:59:50",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:06:02",
+   "released": "2026-12-12 07:10:55",
+   "reason": "Constructor of {int -1, int 0, float 1,1,1}: the original zeroes eax first and stores the 0 from a register before mov rax,rcx; every form tried (init list, body, NSDMI, sub-structs, bitfield, float 0) stores an immediate. Likely LTCG scheduling.",
+   "compiles": 9,
+   "distance": 32,
+   "last_problem": "Unk1400D53A0::Unk1400D53A0: 36 byte(s) differ, first at +0x0: ours c7 01 ff ff ff ff 48 8b / original 33 c0 c7 01 ff ff ff ff",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:16:23"
+}

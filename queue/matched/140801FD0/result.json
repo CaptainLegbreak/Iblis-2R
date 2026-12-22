@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140801FD0",
+ "target": "Pack_140801FD0::Pack_140801FD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_0000000140614050::Data, Shared_0000000140614050::AddRef, Shared_0000000140614050::Release, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Ref_140801FD0::Ref_140801FD0, Ref_140801FD0::Ref_140801FD0, Ref_140801FD0::~Ref_140801FD0, Ref_140801FD0::operator->, Text_140801FD0::Data, Text_140801FD0::IsEmpty, Text_140801FD0::Writable, Text_140801FD0::EndsWith, Text_140801FD0::Append, Text_140801FD0::operator=, Text_140801FD0::Text_140801FD0, Text_140801FD0::~Text_140801FD0, Text_140801FD0::Text_140801FD0, Tidy, AsFolder, Counted_140801FD0::Counted_140801FD0, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140801FD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e6532d13a178c685baf2fa063a107cffb0172119cce3c87220c8d99529fc1d44",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:01:12",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:16:23"
+}

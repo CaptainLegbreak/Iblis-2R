@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140805AE0",
+ "target": "sub_0000000140805AE0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140805AE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "865213daec5092b89567cc1952b1a9d4ae542bdc6485b0408621e3b977742d03",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:45:21",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 19:32:04",
+   "released": "2026-12-16 19:49:20",
+   "reason": "SSE3wordfill324 B/12 initial pattern operand bytes differ; all downstream bulk/tails recovered. Audited constructors8distinctbodies, stoppedduplicate; receipts outside repo.",
+   "compiles": 22,
+   "distance": 12,
+   "last_problem": "sub_0000000140805AE0: 12 byte(s) differ, first at +0x39: ours 08 41 8b 43 04 89 54 24 / original 04 41 8b 43 08 89 54 24",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:16:23"
+}

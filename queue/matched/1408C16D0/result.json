@@ -1,0 +1,62 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408C16D0",
+ "target": "emplace_back",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, Named_1408C16D0::Named_1408C16D0, UNamed_1408C16D0::?$allocator::allocate, UNamed_1408C16D0::?$allocator::max_size, UNamed_1408C16D0::V?$allocator::?$_Normal_allocator_traits::max_size, UNamed_1408C16D0::?$vector::max_size, UNamed_1408C16D0::?$vector::capacity, UNamed_1408C16D0::?$vector::_Umove, UNamed_1408C16D0::?$vector::_Umove_if_noexcept, UNamed_1408C16D0::?$vector::_Calculate_growth, UNamed_1408C16D0::?$vector::_Change_array, UNamed_1408C16D0::?$vector::_Orphan_range, UNamed_1408C16D0::?$vector::_Getal, UNamed_1408C16D0::?$vector::_Getal, UNamed_1408C16D0::V?$allocator::?$_Compressed_pair::_Get_first, UNamed_1408C16D0::V?$allocator::?$_Compressed_pair::_Get_first, _Emplace_reallocate, forward, construct, min, _Emplace_back_with_unused_capacity, _Unfancy"
+ ],
+ "functions_verified": [
+  "0x00000001408C16D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x142",
+   "callee": "0x00000001408C48A0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x117",
+   "callee": "0x00000001408B7CD0",
+   "name": "",
+   "argument": 1,
+   "hoisted": true,
+   "calls": [
+    "+0x125"
+   ],
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x117",
+   "callee": "0x00000001408C48A0",
+   "name": "",
+   "argument": 1,
+   "hoisted": true,
+   "calls": [
+    "+0x12f"
+   ],
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "739fa884258e19a2cffde18dcf38ff3d1849d8cacb34a96fef8b2edbc6f79d27",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:46:19",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:16:23"
+}
