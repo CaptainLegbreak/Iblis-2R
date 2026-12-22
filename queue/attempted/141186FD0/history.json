@@ -20,5 +20,15 @@
   "distance": 2,
   "last_problem": "Message_141186FD0::ByteSize: 2 byte(s) differ, first at +0x343: ours 51 01 03 d0 41 8b 41 20 / original 50 01 03 d1 41 8b 41 20",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 02:28:01Z",
+  "released": "2026-12-22 02:30:08Z",
+  "reason": "tools/pbdecode.py draft, no mode EQUAL, nothing tried by hand: Message_141186FD0::ByteSize: ours is 1211 bytes, the original is 1195",
+  "compiles": 25,
+  "distance": 2,
+  "last_problem": "Message_141186FD0::ByteSize: ours is 1192 bytes, the original is 1195"
  }
 ]
