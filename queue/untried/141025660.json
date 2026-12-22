@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 07:14:44Z",
   "reason": "over 1 KB, not attempted this pass (chat 2r-c9q2 worked function families)"
+ },
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "time": "2026-12-22 19:00:23Z",
+  "reason": "read only: loop over 12-byte outputs with an optional cache block (header start,count,n,0; 16-byte keys; then index lists); callees 14102AAD0, 141031F50, 14101A6C0, 140FBD770, 140FBD460 are open and 141031F50 keeps r11"
  }
 ]
