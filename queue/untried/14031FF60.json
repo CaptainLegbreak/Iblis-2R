@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 18:29:05Z",
+  "reason": "item placement check calling the open 0x14031A0A0, 0x14031FDB0 and 0x1403206B0; not attempted in this batch."
+ }
+]

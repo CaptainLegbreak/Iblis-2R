@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 18:29:05Z",
+  "reason": "printf-style format scanner with bit-test switch masks and string appends; not attempted in this batch."
+ }
+]

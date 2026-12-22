@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 18:29:05Z",
+  "reason": "calls the open 0x140B68510 (blocked on an unlisted dropped argument of 0x140B68670) and 0x140B72C20; not attempted in this batch."
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:26:21Z",
+  "released": "2026-12-22 18:29:05Z",
+  "reason": "Close (same instruction stream, 349 vs 336 bytes): the queued-packet append matches instruction for instruction with the 0x140104BA0 insert inlined and the time read inlined; only register assignment differs (the original keeps the connection in r15 and the length mask in rbx), which also shifts the loop alignment. Tried offset and member forms for the queue choice, split capacity checks and a separate time local. Candidate in work/.",
+  "compiles": 5,
+  "distance": 1013,
+  "last_problem": "sub_00000001404EE190: ours is 349 bytes, the original is 336",
+  "best": true
+ }
+]
