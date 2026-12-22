@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:24:17Z",
+  "released": "2026-12-22 11:34:00Z",
+  "reason": "3 bytes off. Everything else matches in the candidate: the locked source built straight into the by-value argument (needs std:c++17 plus a declared copy ctor and dtor on the argument type so the prvalue is not copied), the success path (atomic fetch_add then atomic load and compare, 1->2 state cmpxchg), the failure path (state 3 xchg). Only the last increment differs: the original does add rax,0x34; lock xadd [rax],ecx, ours lock xadd [rax+0x34],ecx. Tried fetch_add (seq_cst, relaxed), +=, ++, a reference local, _InterlockedExchangeAdd.",
+  "compiles": 14,
+  "distance": 1003,
+  "last_problem": "sub_0000000140854660: ours is 249 bytes, the original is 252",
+  "best": true
+ }
+]
