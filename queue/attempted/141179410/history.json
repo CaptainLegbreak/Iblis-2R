@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 08:32:23Z",
+  "released": "2026-12-22 08:38:52Z",
+  "reason": "one byte: SIB base/index order of the inlined repeated element load; see NOTES.md",
+  "compiles": 5,
+  "distance": 1,
+  "last_problem": "Message_0000000141179410::MergeFrom: 1 byte(s) differ, first at +0x232: ours 13 e8 00 00 00 00 41 ff / original 1a e8 98 ef ff ff 41 ff",
+  "best": true
+ }
+]
