@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:31:10Z",
+  "released": "2026-12-22 10:32:03Z",
+  "reason": "Same size, scheduling only: swap of two 0x550 records (type byte, float pair, two ints, 8-slot list) through a temporary; 0x1406393A0 for a = b, inline copy for b = tmp (list assign as in that function), list free. The original stores the temp's zero count first, then data/capacity after the field copies, and the float pair's stores late; ours follows source order (without a separate count store our compiler merges count and capacity into one xmm constant store).",
+  "compiles": 3,
+  "distance": 132,
+  "last_problem": "sub_0000000140638830: 132 byte(s) differ, first at +0x20: ours c7 44 24 40 00 00 00 00 / original 69 da 50 05 00 00 49 69",
+  "best": true
+ }
+]
