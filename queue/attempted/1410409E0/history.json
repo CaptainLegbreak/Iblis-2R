@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:28:23Z",
+  "released": "2026-12-22 05:36:45Z",
+  "reason": "near miss: same size, all instructions in order; left is rsi/rdi swapped (original: type id in esi, registry in rdi) and the by-value SharedPtr temp at rsp+0x38 (ours 0x30, so rbp's save slot moves). The temp needs a user copy ctor so it goes by address and the callee destroys it; lazy type id as an inline TypeId() gives the reload order. Reordering the loads, Remove's parameter order, signed id and a slot pointer did not move the registers.",
+  "compiles": 10,
+  "distance": 1001,
+  "last_problem": "sub_00000001410409E0+0x26: g_0000000141DEA0C0 is marked 0x141dea0c0 but the original uses 0x18904d97f",
+  "best": true
+ }
+]
