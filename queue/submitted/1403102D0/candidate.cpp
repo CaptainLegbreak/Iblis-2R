@@ -21,7 +21,9 @@ void sub_00000001403102D0(void* pGame, Unit_1403102D0* pUnit, int* pCount)
             return;
         break;
     case 1:
-        if (!pUnit->nClass || pUnit->nClass == 0xC)
+        if (!pUnit->nClass)
+            return;
+        if (pUnit->nClass == 0xC)
             return;
         break;
     default:

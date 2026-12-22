@@ -1,3 +1,4 @@
+// iblis: std:c++17
 struct Record_14111ED50
 {
     char aUnk00[0x08];
@@ -45,11 +46,13 @@ struct EventSinkHolder
 
 extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
 void sub_000000014114DC20(Target_14111ED50* pTarget, const unsigned long long* pKey);   // 0x000000014114DC20
+// iblis: differs called here on this unit's own target type and the plain 64-bit key
 
 // 0x000000014111ED50
 void sub_000000014111ED50(Object_14111ED50* pThis)
 {
-    Target_14111ED50* pTarget = reinterpret_cast<Registry_14111ED50*>(g_0000000141EBC5B8.pSink)->Find(pThis->pParent->pOwner->pRecord->nId);
+    auto value = pThis->pParent->pOwner->pRecord->nId;
+    Target_14111ED50* pTarget = reinterpret_cast<Registry_14111ED50*>(g_0000000141EBC5B8.pSink)->Find(value);
     if (pTarget)
     {
         Target_14111ED50* pResolved = pTarget->Resolve();
