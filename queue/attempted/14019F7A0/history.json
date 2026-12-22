@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "MonsterHealth_14019F7A0::Refresh: ours is 467 bytes, the original is 466",
   "best": true
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:02:00Z",
+  "released": "2026-12-22 19:03:52Z",
+  "reason": "Now 7 bytes, same size: std:c++17 plus the event built as a temporary in the Send call (Send(&Event(hash ClearInfo, hash MonsterHealth)), ctor takes the event hash first so right-to-left evaluation hashes MonsterHealth first) gives the early vtable load and push r14. Only difference: in the second (ScreenAnchored) block the original keeps the bar in rdi and the wanted type in rbx; ours the other way round (blocks 1 and 3 match). Tried a ReadHealth(parent, int&) helper, if/else instead of ?:, and an AsBar cast helper.",
+  "compiles": 14,
+  "distance": 7,
+  "last_problem": "MonsterHealth_14019F7A0::Refresh: 7 byte(s) differ, first at +0xab: ours d8 48 85 c0 74 39 e8 00 / original f8 48 85 c0 74 39 e8 aa",
+  "best": true
  }
 ]

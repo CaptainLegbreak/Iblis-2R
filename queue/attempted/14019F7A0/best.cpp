@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include "D2R/Allocator.h"
 
 unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
@@ -9,6 +10,18 @@ struct Event_14019F7A0
     unsigned long long nEvent;
     void* pData;
     bool bFlag;
+    Event_14019F7A0(unsigned long long nEventHash, unsigned long long nManagerHash)
+    {
+        pData = nullptr;
+        bFlag = true;
+        nManager = nManagerHash;
+        nEvent = nEventHash;
+    }
+    ~Event_14019F7A0()
+    {
+        if (pData)
+            reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(pData);
+    }
 };
 
 struct EnumType_000000014014D5A0
@@ -94,14 +107,5 @@ void MonsterHealth_14019F7A0::Refresh()
         if (pBar)
             nTargetHealth = pBar->bEmpty ? 0 : pBar->nPercent;
     }
-    auto nManager = sub_00000001400649B0("onsterHealth", 0xaf64004c860229b8ull);
-    auto nEvent = sub_00000001400649B0("learInfo", 0xaf63fe4c86022652ull);
-    Event_14019F7A0 tEvent;
-    tEvent.pData = nullptr;
-    tEvent.bFlag = true;
-    tEvent.nManager = nManager;
-    tEvent.nEvent = nEvent;
-    Send(&tEvent);
-    if (tEvent.pData)
-        reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(tEvent.pData);
+    Send(&Event_14019F7A0(sub_00000001400649B0("learInfo", 0xaf63fe4c86022652ull), sub_00000001400649B0("onsterHealth", 0xaf64004c860229b8ull)));
 }
