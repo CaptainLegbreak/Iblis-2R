@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-n5kt",
+  "contributor": "claude",
+  "claimed": "2026-12-22 22:41:58Z",
+  "released": "2026-12-22 22:47:55Z",
+  "reason": "this sits in another register because of the unused first argument at the calls; see NOTES",
+  "compiles": 2,
+  "distance": 1008,
+  "last_problem": "_Emplace_reallocate: ours is 435 bytes, the original is 427",
+  "best": true
+ }
+]

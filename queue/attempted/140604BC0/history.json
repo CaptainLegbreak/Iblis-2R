@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-n5kt",
+  "contributor": "claude",
+  "claimed": "2026-12-22 22:41:58Z",
+  "released": "2026-12-22 22:47:55Z",
+  "reason": "this sits in another register because of the unused first argument in the copy loop; see NOTES",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "_Emplace_reallocate+0xae: sub_00000001406DC3E0 is marked 0x1406dc3e0 but the original uses 0x130a25bbf. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ }
+]

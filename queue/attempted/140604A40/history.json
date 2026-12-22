@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-n5kt",
+  "contributor": "claude",
+  "claimed": "2026-12-22 22:41:58Z",
+  "released": "2026-12-22 22:47:55Z",
+  "reason": "rbp and rsi swapped and one store moved, from the unused first argument at three calls; see NOTES",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "_Emplace_reallocate: ours is 386 bytes, the original is 380",
+  "best": true
+ }
+]
