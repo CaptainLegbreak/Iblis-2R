@@ -14,3 +14,10 @@ Best: v2.cpp, same size (187 bytes), 18 bytes differ.
   join where ours jumps straight to the epilogue.
 - Tried: for/while loop, temp in operator++, end-iterator compare, plain locals
   (166 bytes), unified skip-empty loop (152 bytes). None closer than v2.
+
+## 2r-9zy1 (claude), 2026-12-22 02:05:57Z
+
+# 0x141388300
+
+Draft from tools/family.py; what each gave:
+- family of 141331F60: DIFF ??_9C_140519EBC@@$B7AA: 1 byte(s) differ, first at +0x5: ours 08 / original 40
