@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C04A40",
+ "target": "sub_0000000140C04A40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashKey_140C0FDC0, GetMessage, std::H$03::?$_Atomic_storage::load, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140C04A40",
+  "0x0000000140C0FDC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "981fdf6078d8a09b0a1aa4655b823e2a50e57e4e68fb96c76230d3d77237d86d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:48:49",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:13:03Z",
+   "released": "2026-12-22 03:14:52Z",
+   "reason": "logic and stores match; the image keeps the manager pointer in r10 across the call to 0x140C0FDC0 (LTCG register allocation: that callee leaves r10 alone), so ours saves rdi instead (1 byte and every later reg). Needs 0x140C0FDC0 (hash lookup, open) verified first, then the noinline-callee-in-unit trick",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "sub_0000000140C04A40: ours is 176 bytes, the original is 175",
+   "best": true
+  }
+ ]
+}
