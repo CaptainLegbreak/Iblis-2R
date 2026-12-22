@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400876C0",
+ "target": "sub_00000001400876C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_1400876C0::Handle_1400876C0, operator new, Move"
+ ],
+ "functions_verified": [
+  "0x00000001400876C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d921b667deeee85a94943a21af7467b4cc05bdc2bf167b8e3a626b9a65e98dfc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:32:17",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 21:27:05",
+   "released": "2026-12-12 21:31:56",
+   "reason": "no tail-forward match: original spills rcx home at entry then builds the moved handle in that slot ([rsp+0x30]); ours uses rdx home, 42 vs 46 bytes; twins 0x14006C9F0/CA40 verified; see notes for 11 shapes tried",
+   "compiles": 13,
+   "distance": 1004,
+   "last_problem": "Outer_1400876C0::Add: ours is 42 bytes, the original is 46",
+   "best": true
+  },
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:36:58Z",
+   "released": "2026-12-22 07:46:59Z",
+   "reason": "Still 42 vs 46 (original homes rcx and reuses that slot for the moved handle). New tries: callee taking Handle&& with a caller temp (52 B), outer taking Handle by value (62 B), callee taking const Handle& (52 B), this through a pointer local read back with *& (42 B).",
+   "compiles": 5,
+   "distance": 1004,
+   "last_problem": "Outer_1400876C0::Add: ours is 42 bytes, the original is 46"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 22:55:33"
+}

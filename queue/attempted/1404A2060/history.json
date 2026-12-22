@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-22 22:55:33",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "the bytes match, but an inline helper of its own reads or writes through a hand-written volatile. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source ",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

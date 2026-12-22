@@ -1,0 +1,114 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140474470",
+ "target": "sub_0000000140474470",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTables, GetVersion, StateBits, EnableState, CheckState, GetSkill, GetPath, GetTarget, GetX, GetY, SetTargetPoint, CanLeap, CanWalk"
+ ],
+ "functions_verified": [
+  "0x0000000140474470"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x27e",
+   "callee": "0x0000000140473240",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, r12",
+   "bytes": "498bcc"
+  },
+  {
+   "at": "+0x3b4",
+   "callee": "0x00000001403B5EB0",
+   "name": "",
+   "argument": 2,
+   "removed": "mov rdx, rdi",
+   "bytes": "488bd7"
+  },
+  {
+   "at": "+0x3fa",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x420",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x446",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x46c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x492",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4b8",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4de",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1902a905cdab4d0c5c6ab509af9b1eea61843d93e81d13aa4c04adc7290e3a14",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:16:42",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 21:36:58",
+   "released": "2026-12-18 21:43:58",
+   "reason": "Wholeprimary+modern source1224normalized/native1221 afterTargetWord,2probes. Actual full4Stun API emits extraRDXsetup; primaryunused2nd known butcallee DIRECT255AD0, no body/privatechain/omission route. Fullsource/asserts retained.",
+   "compiles": 2,
+   "distance": 1052,
+   "last_problem": "SKILLS_SrvSt41_LeapAttack: ours is 1273 bytes, the original is 1221",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 22:55:33"
+}

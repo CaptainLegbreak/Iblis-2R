@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014065F670",
+ "target": "sub_000000014065F670",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Element_14065F670::~Element_14065F670, ??_GElement_14065F670@@QEAAPEAXI@Z, Iterator_14065F670::operator*, Iterator_14065F670::operator++, Iterator_14065F670::operator!=, Deque_14065F670::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014065F670"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "524140590713297eabdb7aa5b64c25f88dc500ec3746b3bf137dc2fdfdac47a1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:11:08",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-20 00:04:00",
+   "released": "2026-12-20 00:12:52",
+   "reason": "3 bytes: loop offset copies scheduled differently",
+   "compiles": 8,
+   "distance": 1003,
+   "last_problem": "sub_000000014065F670: ours is 202 bytes, the original is 199",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 22:55:33"
+}

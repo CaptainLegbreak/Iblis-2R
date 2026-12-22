@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140451BA0",
+ "target": "SKILLS_CreateNova",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetXPosition, UNITS_GetYPosition, UNITS_SetFlagEx, DATATBLS_GetMissilesTxtRecordCount, UNITS_GetOwnerGUID, IsPowerOfTwo, NextPowerOfTwo, Clamp"
+ ],
+ "functions_verified": [
+  "0x0000000140451BA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2b0",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bbc669e01b0f1bd74f41bb40cfe1407ad2a16900b3ac20627b5029e81d10364d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:55:18",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 22:55:33"
+}

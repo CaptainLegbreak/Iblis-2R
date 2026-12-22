@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014059CE40",
+ "target": "emplace_back",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, UElement_14059CE40::?$allocator::allocate, UElement_14059CE40::?$allocator::deallocate, UElement_14059CE40::?$allocator::max_size, UElement_14059CE40::V?$allocator::?$_Normal_allocator_traits::max_size, UElement_14059CE40::?$vector::max_size, UElement_14059CE40::?$vector::capacity, UElement_14059CE40::?$vector::_Umove, UElement_14059CE40::?$vector::_Umove_if_noexcept1, UElement_14059CE40::?$vector::_Umove_if_noexcept, UElement_14059CE40::?$vector::_Destroy, UElement_14059CE40::?$vector::_Calculate_growth, UElement_14059CE40::?$vector::_Change_array, UElement_14059CE40::?$vector::_Orphan_range, UElement_14059CE40::?$vector::_Getal, UElement_14059CE40::?$vector::_Getal, UElement_14059CE40::V?$allocator::?$_Compressed_pair::_Get_first, UElement_14059CE40::V?$allocator::?$_Compressed_pair::_Get_first, _Uninitialized_move, _Emplace_reallocate, move, construct, _Destroy_range, min, _Get_unwrapped, UElement_14059CE40::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, UElement_14059CE40::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, UElement_14059CE40::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, forward, _Emplace_back_with_unused_capacity, _Unfancy"
+ ],
+ "functions_verified": [
+  "0x000000014059CE40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d1dcdeaa6674dc4a30757fbc9eb7f0fc458bd77088e184f8cda3f77c3c7d409e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:25:25",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l14a",
+   "contributor": "claude-cloud-l14",
+   "claimed": "2026-12-22 18:34:26Z",
+   "released": "2026-12-22 18:37:48Z",
+   "reason": "vector<float>::emplace_back; with _mm_load_ss copies it has the right size (406) but uses rcx/rdx where the original has rdx/r8; plain float copies compile to int moves; sources tried: float member, typedef, casts, intrinsics",
+   "compiles": 3,
+   "distance": 24,
+   "last_problem": "Vector_14059CE40::sub_000000014059CE40: 24 byte(s) differ, first at +0x2a: ours 48 04 48 89 4f 08 48 83 / original 50 04 48 89 57 08 48 83",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 22:55:33"
+}

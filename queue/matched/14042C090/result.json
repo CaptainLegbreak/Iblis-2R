@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014042C090",
+ "target": "sub_000000014042C090",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetYPosition, UNITS_GetYPosition, PATH_GetXPosition, UNITS_GetXPosition, MONSTATS2_TestModeFlag, EVENT_FreeEvents, UNITS_GetUnitClassId"
+ ],
+ "functions_verified": [
+  "0x000000014042C090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b14e119ee3f1aced0420bd4fde681b1989127205b1932b34ab5c716009339cb2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:48:13",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 22:55:33"
+}

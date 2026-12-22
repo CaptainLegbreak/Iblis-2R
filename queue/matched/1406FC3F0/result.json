@@ -1,0 +1,103 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406FC3F0",
+ "target": "emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, Table_1406FDD20::Table_1406FDD20, ??_GTable_1406FDD20@@QEAAPEAXI@Z, UTable_1406FDD20::?$allocator::allocate, UTable_1406FDD20::?$allocator::max_size, UTable_1406FDD20::V?$allocator::?$_Normal_allocator_traits::max_size, UTable_1406FDD20::?$vector::max_size, UTable_1406FDD20::?$vector::capacity, UTable_1406FDD20::?$vector::back, UTable_1406FDD20::?$vector::_Umove, UTable_1406FDD20::?$vector::_Umove_if_noexcept, UTable_1406FDD20::?$vector::_Calculate_growth, UTable_1406FDD20::?$vector::_Orphan_range, UTable_1406FDD20::?$vector::_Getal, UTable_1406FDD20::?$vector::_Getal, UTable_1406FDD20::V?$allocator::?$_Compressed_pair::_Get_first, UTable_1406FDD20::V?$allocator::?$_Compressed_pair::_Get_first, _Uninitialized_copy, _Emplace_reallocate, forward, construct, min, _Unfancy, destroy, _Destroy_range, _Get_unwrapped, UTable_1406FDD20::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, UTable_1406FDD20::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, UTable_1406FDD20::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, emplace_back, _Emplace_back_with_unused_capacity, forward, construct"
+ ],
+ "functions_verified": [
+  "0x00000001406FC3F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x26",
+   "callee": "0x00000001406FDD20",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0xb7",
+   "callee": "0x00000001406FDD20",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0xd9",
+   "callee": "0x00000001406FDD20",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0xf8",
+   "callee": "0x00000001405BB6A0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x10f",
+   "callee": "0x00000001405BB6A0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "01dea23a454069b93ab018d648cfe20aa268745b28b3629b94186cc1b731f2fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:35:20",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:56:24Z",
+   "released": "2026-12-22 05:00:56Z",
+   "reason": "Near (331 vs 336 B after dropped-arg setups): std::vector<HashTable(0x20)> emplace_back(copy) at this+0x38 with _Emplace_reallocate inlined (max_size 0xFFFFFFFF, geometric grow, allocator 1406DC3E0 slot 1 with align 8, construct via 1406FDD20, where==last -> inlined copy loop, else 1405BB6A0 twice, then 1406FF030 change_array), then 1405394F0(this, nKey) and return last-1. Needs [[noreturn]] on 1401B4B70 and the capacity taken from the already-loaded end pointer. Remaining diff is register allocation only: the original spills pNew+whereoff to [rsp+0x60] and keeps &value in r15 (pushes r15, 6 pushes, frame 0x28) and the fallback loop walks two pointers; ours keeps it in rsi and fuses the loop to one index. Tried a backout struct for the loop.",
+   "compiles": 5,
+   "distance": 1020,
+   "last_problem": "Owner_1406FC3F0::sub_00000001406FC3F0: ours is 356 bytes, the original is 336",
+   "best": true
+  },
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:07:58Z",
+   "released": "2026-12-22 05:08:55Z",
+   "reason": "Now same size and same shape (spill of new+whereoff at [rsp+0x60], two-pointer fallback loop): written as MSVC _Emplace_reallocate with a separate whereoff, size from pLast, nullptr for the dropped first argument of 1406FDD20/1405BB6A0, loop increment ++dest before ++src, noreturn 1401B4B70 (see the verified sibling 14070A210, emplace_back() of the same vector type, which matched with exactly this). Left: register naming only. The original keeps this in rbp, max (0xFFFFFFFF) in rsi, &value in r15 and pushes r14 without using it (phantom; ours pushes r13/r14 and uses rsi/rbp the other way round). Tried passing this to some or all of the dropped arguments and a reallocation-guard object; neither moved it.",
+   "compiles": 11,
+   "distance": 1009,
+   "last_problem": "Owner_1406FC3F0::sub_00000001406FC3F0: ours is 345 bytes, the original is 336",
+   "best": true
+  },
+  {
+   "chat": "2r-m15k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:53:54Z",
+   "released": "2026-12-22 12:02:30Z",
+   "reason": "one instruction out of place: before the construct call the image has mov r8,r15 where ours has the dropped lea rcx,[rbp+40h], and mov r8,r15 comes two later (9 bytes once match.py takes the setups out). Registers, r14's unused push and frame are the image's now. What did it: the dropped first arguments are not null. The loop's one is a value the compiler hoists into r14 (&nKey, or any address it can rebuild: that is the unused push), the construct call's one is an address (&pLast gives this=rbp, capacity=rsi). Any other value for the construct call puts r8 first but swaps rsi and r14. Tried about 6,000 combinations of the five arguments (this, null, members' addresses, locals, globals), helper layers, element pointer forms",
+   "compiles": 10,
+   "distance": 1009,
+   "last_problem": "Owner_1406FC3F0::sub_00000001406FC3F0: ours is 350 bytes, the original is 336"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 22:55:33"
+}

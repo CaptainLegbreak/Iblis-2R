@@ -1,0 +1,68 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140312DB0",
+ "target": "sub_0000000140312DB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetPlayer, FindClient_140312DB0"
+ ],
+ "functions_verified": [
+  "0x0000000140312DB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x157",
+   "callee": "0x000000014030A120",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rsi",
+   "bytes": "488bce"
+  },
+  {
+   "at": "+0x169",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "471fb3fa8ff72fb2e2ae5acb3ddc2301e5ec489a747dae2ff43254fe501c3fee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:13:47",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:24:28Z",
+   "released": "2026-12-22 18:29:01Z",
+   "reason": "EQUAL with one LTCG dropped argument: argument 0 (pGame, rcx) of 0x14030A120 in this function (0x140312DB0). Needs that entry in build/ltcg_dropped_args.json from the verifier/owner; then work/140312DB0/candidate.cpp submits as is (client loops over game+0x138 with the GetPlayer inline from 0x14030AF50).",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): GetPlayer, FindClient_140312DB0",
+   "best": true
+  },
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:43:48Z",
+   "released": "2026-12-22 19:45:45Z",
+   "reason": "Equal only with a dropped argument nobody has reviewed: argument 0 of 0x14030A120. best.cpp is byte-equal.",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): GetPlayer, FindClient_140312DB0"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 22:55:33"
+}

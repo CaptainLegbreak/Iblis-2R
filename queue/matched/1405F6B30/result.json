@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405F6B30",
+ "target": "emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, UComponent_1405F6B30::?$allocator::allocate, UComponent_1405F6B30::?$allocator::max_size, UComponent_1405F6B30::V?$allocator::?$_Normal_allocator_traits::max_size, UComponent_1405F6B30::?$vector::push_back, UComponent_1405F6B30::?$vector::max_size, UComponent_1405F6B30::?$vector::capacity, UComponent_1405F6B30::?$vector::back, UComponent_1405F6B30::?$vector::_Umove, UComponent_1405F6B30::?$vector::_Umove_if_noexcept1, UComponent_1405F6B30::?$vector::_Umove_if_noexcept, UComponent_1405F6B30::?$vector::_Calculate_growth, UComponent_1405F6B30::?$vector::_Orphan_range, UComponent_1405F6B30::?$vector::_Getal, UComponent_1405F6B30::?$vector::_Getal, UComponent_1405F6B30::V?$allocator::?$_Compressed_pair::_Get_first, UComponent_1405F6B30::V?$allocator::?$_Compressed_pair::_Get_first, _Uninitialized_move, _Emplace_reallocate, forward, construct, move, min, _Unfancy, _Destroy_range, _Get_unwrapped, UComponent_1405F6B30::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, UComponent_1405F6B30::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, UComponent_1405F6B30::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, emplace_back, _Emplace_back_with_unused_capacity"
+ ],
+ "functions_verified": [
+  "0x00000001405F6B30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d6cf8bae4110bf471482d2b667eea1b4a3b7cfc63fc15aff8a16d4daea2f61a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:35:20",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 22:55:33"
+}
