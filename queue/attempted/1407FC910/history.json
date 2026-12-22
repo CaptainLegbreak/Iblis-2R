@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:27:08Z",
+  "released": "2026-12-22 07:38:00Z",
+  "reason": "SharedRef::ToUtf8 (hidden return in rdx): text/length from the shared wide string (null -> 0s), UTF-8 byte count inline (surrogate pair; bad pair -> 0; size chain tests >0xFFFF, >0x7FF, then seta for >0x7F), then the Utf8String ctor 1407FCEA0(text, len, n). Loop and tail match. Left: the original tests [rax+0x10] with 'cmp dword,0' for the text and reloads it with 'mov ebx,[rax+0x10]' for the length; ours CSEs the one load (tried int, union, 30/1/1 bitfields, ternary vs if-assign GetText, call-argument order; the right-to-left form gives the cmp but moves the length read after the loop).",
+  "compiles": 15,
+  "distance": 198,
+  "last_problem": "SharedRef_0000000140614050::sub_00000001407FC910: ours is 285 bytes, the original is 288",
+  "best": true
+ }
+]
