@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:23:53Z",
+  "reason": "protobuf service call family (&reply argument store order), unsolved; see 0x141235630"
+ }
+]
