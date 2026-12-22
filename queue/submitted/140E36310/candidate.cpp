@@ -17,6 +17,13 @@ inline int Vsnprintf_140E36310(char* pBuffer, unsigned long long nCount, const c
     return Format_140E36310(pBuffer, nCount, pFormat, nullptr, args);
 }
 
+inline int SetMessage_140E36310(char* szBuffer, unsigned long long N, const char* pFormat, Args_140E36310 args)
+{
+    int nLength = Vsnprintf_140E36310(szBuffer, N - 1, pFormat, args);
+    szBuffer[N - 1] = 0;
+    return nLength;
+}
+
 struct Error_140E36310
 {
     int nCode;                      // 0x00
@@ -26,13 +33,6 @@ struct Error_140E36310
     char pad5C[0x60 - 0x5C];
     char tJumpBuffer[0x100];        // 0x60
 };
-
-inline int SetMessage_140E36310(Error_140E36310* pError, const char* pFormat, Args_140E36310 args)
-{
-    int nLength = Vsnprintf_140E36310(pError->szMessage, sizeof(pError->szMessage) - 1, pFormat, args);
-    pError->szMessage[sizeof(pError->szMessage) - 1] = 0;
-    return nLength;
-}
 
 // Records an error code and an optional formatted message, then jumps back to the handler if one is set.
 // 0x0000000140E36310
@@ -45,8 +45,9 @@ void sub_0000000140E36310(Error_140E36310* pError, int nCode, const char* pForma
         pError->bHasMessage = 1;
         Args_140E36310 args;
         __va_start(&args, pFormat);
-        SetMessage_140E36310(pError, pFormat, args);
+        SetMessage_140E36310(pError->szMessage, sizeof(pError->szMessage), pFormat, args);
     }
     if (pError->bJump)
         sub_000000014156F810(pError->tJumpBuffer, pError->nCode);
 }
+

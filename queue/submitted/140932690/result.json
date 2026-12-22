@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140932690",
+ "target": "Object_140932690::~Object_140932690",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory, Member_140932690::~Member_140932690, Buffer_140932690::~Buffer_140932690, Array_140932690::~Array_140932690, Table_140932690::~Table_140932690"
+ ],
+ "functions_verified": [
+  "0x0000000140932690"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d3f7b9711331cb4cc98bbfcaf43122a71d2b724e636940fbd7fde550af11e3c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:21:46",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 04:49:17",
+   "released": "2026-12-17 04:51:38",
+   "reason": "150/native164 same932390 save/restore contract: native unused RDI push plus RBX home, source pushesRBX. All operational sequence equal; freeflags helper and real Owner destructor inert.",
+   "compiles": 3,
+   "distance": 1014,
+   "last_problem": "sub_0000000140932690: ours is 150 bytes, the original is 164",
+   "best": true
+  }
+ ]
+}
