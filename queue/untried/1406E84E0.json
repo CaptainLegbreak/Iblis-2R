@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 18:42:21Z",
+  "reason": "same sorted-array insert as 0x140999120 (handed back 5 bytes short, see its notes) for (u32 key, pointer) pairs taken by const reference (two 16-byte copies on the stack)"
+ }
+]
