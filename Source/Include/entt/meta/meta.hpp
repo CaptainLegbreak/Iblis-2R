@@ -257,7 +257,8 @@ public:
     }
 
     /*! @brief Frees the internal storage, whatever it means. */
-    ~meta_any() {
+    // D2R: inlined everywhere by link-time code generation
+    __forceinline ~meta_any() {
         if(node && node->dtor) {
             node->dtor(storage.data());
         }
@@ -577,6 +578,13 @@ private:
 struct meta_handle {
     /*! @brief Default constructor. */
     meta_handle() = default;
+
+    // D2R: the implicit members spelled out so that the destructor can be forced inline, as link-time code generation had it
+    meta_handle(const meta_handle &) = default;
+    meta_handle(meta_handle &&) = default;
+    meta_handle & operator=(const meta_handle &) = default;
+    meta_handle & operator=(meta_handle &&) = default;
+    __forceinline ~meta_handle() {}
 
     /**
      * @brief Creates a handle that points to an unmanaged object.

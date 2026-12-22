@@ -471,6 +471,8 @@ def mangled_spec(raw, qualified=False):
         return ('%s::' % owner.group(1) if qualified and owner else '') + '%s<%s>' % (m.group(1), r[0])
     m = re.match(r'\?(\w+)@\?\$(\w+)@', raw)
     r = _mangled_type(raw[m.end():]) if m else None
+    if r and r[1].startswith('X@'):
+        r = (r[0], r[1][1:])          # a defaulted `typename = void`
     if r and r[1].startswith('@'):
         return '%s<%s>::%s' % (m.group(2), r[0], m.group(1))
     return None

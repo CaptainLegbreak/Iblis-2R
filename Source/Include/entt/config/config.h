@@ -48,6 +48,11 @@
 #endif
 
 
+// D2R: built without the compiler's pretty function names: a type's hash is its sequence number (0x14059A000 is called for
+// both) and its name is empty
+#ifndef ENTT_STANDARD_CPP
+#    define ENTT_STANDARD_CPP
+#endif
 #ifndef ENTT_STANDARD_CPP
 #    if defined __clang__ || defined __GNUC__
 #       define ENTT_PRETTY_FUNCTION __PRETTY_FUNCTION__

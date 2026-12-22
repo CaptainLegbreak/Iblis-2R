@@ -53,6 +53,14 @@ def result(block):
     return ops, node
 
 
+def cast_lines(typ, const, try_, node_seq):
+    """try_cast<Type>'s declaration, or what it uses where it is inlined."""
+    if node_seq:
+        return ('template<> entt::internal::meta_type_node* entt::internal::meta_node<%s>::resolve() noexcept;   // 0x%s\n'
+                'template<> entt::id_type entt::type_seq<%s>::value() noexcept;   // 0x%s' % (typ, A(node_seq[0]), typ, A(node_seq[1])))
+    return 'template<> %s%s* entt::meta_any::try_cast<%s%s>();   // 0x%s' % (const, typ, const, typ, A(try_))
+
+
 HEAD = '''// EnTT 3.6 (MIT) %s
 // iblis: std:c++17
 #include "entt/entt.hpp"
@@ -83,6 +91,8 @@ def value_kinds(size, name):
             out.append(('struct %s\n{\n    float fX;\n    float fY;\n};' % name, name))
             out.append(('struct %s\n{\n    int nX;\n    int nY;\n};' % name, name))
             out.append(('struct %sObject;\nusing %s = %sObject*;' % (name, name, name), name + 'Object*'))
+        for t in plain[size] + ({4: ['unsigned int'], 8: ['__int64']}.get(size, [])):
+            out.append(('using %s = %s;' % (name, t), {'unsigned long long': 'unsigned __int64'}.get(t, t)))
     elif size == 12:
         out.append(('struct %s\n{\n    float aValue[3];\n};' % name, name))
         out.append(('struct %s\n{\n    unsigned long long nFirst;\n    int nSecond;\n};' % name, name))
@@ -93,16 +103,26 @@ def value_kinds(size, name):
     return out
 
 
-def getter(va, L):
+def inlined_try(L):
+    """Where try_cast<Type> is inlined: (the code from its result on, the type's node, its sequence number's function)."""
+    calls = [k for k, x in enumerate(L) if x[1] == 'call']
+    t = [L[k][3] for k in calls]
+    # node, vtable TYPE, value(), value(), vtable CADDR, find_if, vtable CADDR, cast
+    if len(t) < 9 or None in (t[0], t[2], t[3], t[5]) or t[2] != t[3] or t[1] or t[4] or t[6] or t[7] or size_of(t[5]) != 129:
+        raise Shape('neither a getter nor an invoke')
+    return [(L[calls[7]][0], 'call', '', 0)] + L[calls[7] + 1:], t[0], t[2]
+
+
+def getter(va, L, node_seq=None):
     v = '%X' % va
     calls = [k for k, x in enumerate(L) if x[1] == 'call']
     try_ = L[calls[0]][3]
     swap = [k for k in calls if L[k][3] == SWAP][0]
     mid = [k for k in calls[1:] if k < swap]
-    if not try_ or not mid:
+    if try_ is None or not mid:
         raise Shape('a getter with no value')
     if any(L[k][3] is None for k in mid):
-        return heap_getter(va, L, try_, mid)
+        return heap_getter(va, L, try_, mid, node_seq)
     node = L[mid[-1]][3]
     ops = [x[3] for x in L[calls[0]:mid[-1]] if x[1] == 'lea' and x[3] and x[3] not in (EMPTY, EMPTY_META) and va_key(x[3]) in functions()]
     if len(ops) != 1:
@@ -113,18 +133,26 @@ def getter(va, L):
     def unit(what, types, value, ref, tc, data, policy):
         inst = '%s%s' % (tc, typ)
         body = names_for_result(value, ops[0], node, ref) + [
-            'template<> %s* entt::meta_any::try_cast<%s>();   // 0x%s' % (inst, inst, A(try_)), '', '// 0x%s' % A(va),
+            cast_lines(typ, tc, try_, node_seq), '', '// 0x%s' % A(va),
             'template entt::meta_any entt::internal::getter<%s, %s, entt::%s>(entt::meta_handle);' % (typ, data, policy), '']
         return HEAD % ('internal::getter for %s: its value in a meta_any.' % what) + types + '\n\n' + '\n'.join(body)
     if len(mid) == 2:
         f = L[mid[0]][3]
         note = '\n// iblis: differs the accessor as the reflection sees it; the linker folds accessors with the same code'
+        # a const member function: the instance is then cast to const Type
+        for c, ref, pol in (('', '&', 'as_ref_t'), ('const ', ' const&', 'as_cref_t'), ('const ', ' const&', 'as_ref_t')):
+            for tc, q in (('const ', ' const'), ('', '')):
+                drafts.append(unit('an accessor', 'struct %s;\nstruct %s\n{\n    %s%s& sub_%s()%s;   // 0x%s%s\n};' % (
+                    val, typ, c, val, A(f), q, A(f), note), val, ref, tc, '&%s::sub_%s' % (typ, A(f)), pol))
         for c, ref, pol in (('', '&', 'as_ref_t'), ('const ', ' const&', 'as_cref_t')):
             for tc in (('', 'const ') if not c else ('const ', '')):
                 drafts.append(unit('an accessor', 'struct %s;\nstruct %s;\n%s%s& sub_%s(%s%s& tInstance);   // 0x%s' % (
                     val, typ, c, val, A(f), tc, typ, A(f)) + note, val, ref, tc, '&sub_' + A(f), pol))
         for size in (8, 4, 1):
             for decl, sp in value_kinds(size, val):
+                for tc, q in (('const ', ' const'), ('', '')):
+                    drafts.append(unit('an accessor', '%s\nstruct %s\n{\n    %s sub_%s()%s;   // 0x%s%s\n};' % (
+                        decl, typ, val, A(f), q, A(f), note), sp, '', tc, '&%s::sub_%s' % (typ, A(f)), 'as_is_t'))
                 for tc in ('const ', ''):
                     drafts.append(unit('an accessor', '%s\nstruct %s;\n%s sub_%s(%s%s& tInstance);   // 0x%s' % (
                         decl, typ, val, A(f), tc, typ, A(f)) + note, sp, '', tc, '&sub_' + A(f), 'as_is_t'))
@@ -156,7 +184,7 @@ def getter(va, L):
     return drafts
 
 
-def heap_getter(va, L, try_, mid):
+def heap_getter(va, L, try_, mid, node_seq=None):
     """A getter whose value does not fit the any: `new Value{...}` through the game's allocator."""
     v = '%X' % va
     val, typ = 'Value_' + v, 'Type_' + v
@@ -212,7 +240,7 @@ def heap_getter(va, L, try_, mid):
                     '#include "entt/entt.hpp"\n', '#include "D2R/Allocator.h"\n#include "entt/entt.hpp"\n') +
                     'struct %s\n{\n%s\n};\nstruct %s\n{\n%s    %s tValue;                   // 0x%02X\n};\n\n' % (val, b, typ, pad, val, off)
                     + '\n'.join(names_for_result(val, ops[0], node, '') + [
-                        'template<> %s%s* entt::meta_any::try_cast<%s%s>();   // 0x%s' % (tc, typ, tc, typ, A(try_)), '', '// 0x%s' % A(va),
+                        cast_lines(typ, tc, try_, node_seq), '', '// 0x%s' % A(va),
                         'template entt::meta_any entt::internal::getter<%s, &%s::tValue, entt::as_is_t>(entt::meta_handle);' % (typ, typ), '']))
     return out
 
@@ -339,7 +367,8 @@ def drafts(va):
         return invoke(va, L)
     if size_of(calls[0]) == 219:
         return getter(va, L)
-    raise Shape('neither a getter nor an invoke')
+    rest, node, seq = inlined_try(L)
+    return getter(va, rest, (node, seq))
 
 
 def main():
