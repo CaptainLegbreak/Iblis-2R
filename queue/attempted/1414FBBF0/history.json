@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:21:52Z",
+  "released": "2026-12-22 13:28:07Z",
+  "reason": "std::equal over two ranges of a string->string tree (nodes parent/left/right, key String at +0x20, value at +0x48), candidate has the right shape: iterators as a one-pointer struct passed by value (that alone fixed most of the register order), in-place operator++ (child copy taken before the right-subtree test), string compare = memcmp of min(size) when nonzero then (int)(a.size - b.size) (the original's 32-bit size compare; same idiom as 0x140B223F0). Left: first1/first2 come out in rdi/rbx where the original has rbx/rdi, and the final 'return first2 == last2' block layout. Swapping the increment order fixes the iteration blocks but not the compare.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_00000001414FBBF0: ours is 371 bytes, the original is 372",
+  "best": true
+ }
+]
