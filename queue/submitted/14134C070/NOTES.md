@@ -1,0 +1,2 @@
+# 0x14134C070
+EQUAL. Destructor body of a service object: marks it closed (+0xE2) under its critical section, then tears down members in reverse order (array +0x150, owned string +0x130, maps +0x108/+0xB8, bucket table +0xE8, the critical section, three owners +0x78/+0x68/+0x58, two shared references at +0x50 and +0x40 with their two different release forms, entry map +0x8) and restores the base vtable.
