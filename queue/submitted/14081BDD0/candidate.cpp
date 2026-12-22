@@ -1,5 +1,10 @@
 // 0x000000014081BDD0  a socket address as text ("address:port" by sub_14081C900) in a new engine string
 #include <xmmintrin.h>
+
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+// non-original: a load that keeps its place, as an atomic load does.
+template<class T> __forceinline T Load_14081BDD0(const T& value) { const T n = value; _ReadWriteBarrier(); return n; }
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 struct IAllocator_415AEB00
@@ -69,12 +74,12 @@ struct Value_14081C560
 };
 
 struct String_14081BDD0;
-const char* sub_000000014081C900(char* pBuffer, const Value_14081C560& tValue, int nPort); // 0x000000014081C900
+char* sub_000000014081C900(char* pBuffer, const Value_14081C560* pValue, unsigned short nPort); // 0x000000014081C900
 int sub_00000001400649E0(void* pFirst, void* pSecond, const char* szFormat, ...); // 0x00000001400649E0
 
 inline unsigned short Port_14081BDD0(const SockAddr_14081BDD0* pAddr)
 {
-    if (pAddr->nFamily == 2 || pAddr->nFamily == 23)
+    if (pAddr->nFamily == 2 || Load_14081BDD0(pAddr->nFamily) == 23)
         return ntohs(pAddr->nPort);
     return 0;
 }
@@ -83,6 +88,6 @@ inline unsigned short Port_14081BDD0(const SockAddr_14081BDD0* pAddr)
 String_14081BDD0* sub_000000014081BDD0(String_14081BDD0* pOut, void* pUnused, const SockAddr_14081BDD0* pAddr)
 {
     char aBuffer[64];
-    sub_00000001400649E0(pOut, reinterpret_cast<void*>(0x20), "%s", sub_000000014081C900(aBuffer, Value_14081C560(pAddr), Port_14081BDD0(pAddr)));
+    sub_00000001400649E0(pOut, reinterpret_cast<void*>(0x20), "%s", sub_000000014081C900(aBuffer, &(const Value_14081C560&)Value_14081C560(pAddr), Port_14081BDD0(pAddr)));
     return pOut;
 }
