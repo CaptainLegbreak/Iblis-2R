@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C6B420",
+ "target": "sub_0000000140C6B420",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C6B420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "517103a359bc202ae972bd4b47f5b481c5bc9b961cc2ba53d0db5ac342dcc293",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:03:53",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:49:28",
+   "released": "2026-12-13 00:54:52",
+   "reason": "tagged callback: original computes the field address before the low-bit test and loads through it (3 bytes longer); inline helpers fold the address",
+   "compiles": 6,
+   "distance": 1003,
+   "last_problem": "Owner_140C6B420::OnFailed: ours is 83 bytes, the original is 86",
+   "best": true
+  }
+ ]
+}
