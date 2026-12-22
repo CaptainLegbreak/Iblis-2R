@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:46:56Z",
+  "released": "2026-12-22 11:51:23Z",
+  "reason": "2r-c9q2: trade.cpp: rebuilds the global list g_141E14978 (20-byte entries {unit id +8, mode +0xC, page = itemdata+0x55 or 0xFF, x/y words from path +0x38 +0x10/+0x14, flag = itemdata+0x54 or 0}) from the player's inventory (signature 0x1020304, first item +0x10, next via itemdata+0xA0+0x10), keeping items whose mode is 1 or 2, or mode 0 lying on page 0 or 3. Attached logic is right (419 vs 389). Left: the original computes the stored test into al (movzx eax,bpl with ebp=1), then cmove for mode 2 and or with (mode==1); builds the entry on the stack and stores it with movups+dword; caches the count in r8. Ours tail-duplicates the entry build into the branches and keeps it in registers (r12-r15). Note 0x14019B070 (grow) gets a garbage rcx in the original (its first argument was dropped by LTCG); it is not in build/ltcg_dropped_args.json yet.",
+  "compiles": 4,
+  "distance": 1030,
+  "last_problem": "sub_00000001401941B0: ours is 419 bytes, the original is 389",
+  "best": true
+ }
+]
