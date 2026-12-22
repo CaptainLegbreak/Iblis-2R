@@ -1,6 +1,3 @@
-
-## 2r-7iaq (claude), 2026-12-16 20:29:00
-
 # 0x14054D500
 
 The D2R 93847 pair for this function (build/d2r93847.json: 0x... by anchored order, medium) is wrong: the 93847
