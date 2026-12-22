@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B22B00",
+ "target": "Owner_140B22B00::sub_0000000140B22B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Span_140B22B00::Span_140B22B00, Object_140B22B00::operator new, Ptr_140B22B00::Ptr_140B22B00"
+ ],
+ "functions_verified": [
+  "0x0000000140B22B00",
+  "0x00000001415AAEF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6f618f131f4a7569d136d7dc923fe721b88c4ba7d2b75582e6c786683eceb5be",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:14:11",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 19:30:17",
+   "released": "2026-12-14 19:31:09",
+   "reason": "C++ EH handler (__CxxFrameHandler4); project has no /EH",
+   "compiles": 2,
+   "distance": 1015,
+   "last_problem": "sub_0000000140B22B00: ours is 165 bytes, the original is 150",
+   "best": true
+  }
+ ]
+}
