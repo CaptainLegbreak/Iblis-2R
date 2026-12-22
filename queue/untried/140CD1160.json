@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 13:12:31Z",
+  "reason": "2r-fr7q: not retried; the internal-linkage callee trick was already applied by earlier agents (see their notes)"
+ }
+]
