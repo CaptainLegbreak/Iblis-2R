@@ -2,7 +2,7 @@
 // zero-terminated buffer from curl's allocator. Returns CURLE_OK (0), CURLE_OUT_OF_MEMORY (27) or
 // CURLE_BAD_CONTENT_ENCODING (61).
 typedef void* (*CurlMallocFunc)(unsigned long long nSize);
-typedef void(*CurlFreeFunc)(void* pMemory);
+typedef void (*CurlFreeFunc)(void* pMemory);
 extern CurlMallocFunc gpfn_0000000141998558;   // 0x0000000141998558
 extern CurlFreeFunc gpfn_0000000141997548;   // 0x0000000141997548
 
@@ -58,7 +58,7 @@ static size_t decodeQuantum(unsigned char* dest, const char* src)
 }
 
 // 0x0000000140BAC1F0
-int sub_0000000140BAC1F0(const char* src, unsigned char** outptr, size_t* outlen)
+int sub_0000000140BAC1F0(const char* src, unsigned char** __restrict outptr, size_t* outlen)
 {
     size_t srclen = 0;
     size_t length = 0;
