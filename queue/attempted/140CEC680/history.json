@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:55:09Z",
+  "released": "2026-12-22 08:01:40Z",
+  "reason": "Dialog event filter (HashName helper as in 140CEC8A0): close flag = ModalMessage/Dismiss, or InputMessage/ControllerActionBegin with data->n10 == 0x17 (both evaluated, cmove); SystemMessage/InputMethodChanged -> tail CEC8A0(p); flag -> UI->pending(+0xB8)=1 then tail CEC8A0(p); else tail 140675550(p, event). Instruction sequence matches; register naming does not: original flag=bl, const 1=r12d, seed=r15, data=r14, event=rdi (saves rbx home, pushes rsi/rdi/r15); ours flag=dil, 1=r15d, seed=r14, data=rbp, event=rbx. bool/char/int flag types tried.",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "sub_0000000140CEC680: ours is 300 bytes, the original is 297",
+  "best": true
+ }
+]
