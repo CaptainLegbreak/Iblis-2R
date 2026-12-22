@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:43:47Z",
+  "released": "2026-12-22 06:43:58Z",
+  "reason": "42 bytes from +0x74: same length; the original loads the pair's trailing int (+0x28) after the first handle's two words are reloaded for the by-value argument, ours before. Twin 0x1405D08D0 (no int). Same for 0x1405F7DB0. Tried volatile int, explicit copy constructor, C++17.",
+  "compiles": 10,
+  "distance": 42,
+  "last_problem": "sub_00000001405D0A80: 42 byte(s) differ, first at +0x74: ours 41 8b 40 28 48 8b 54 24 / original 48 8b 54 24 38 48 8b 44",
+  "best": true
+ }
+]
