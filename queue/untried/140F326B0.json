@@ -10,5 +10,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 05:02:56Z",
   "reason": "skipped for a later pass: 872 B with four open callees"
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "time": "2026-12-22 05:21:05Z",
+  "reason": "large blz::function/shared-pointer builder; left for a dedicated attempt"
  }
 ]
