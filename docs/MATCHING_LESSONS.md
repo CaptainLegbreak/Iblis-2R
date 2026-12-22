@@ -3576,3 +3576,42 @@ fallback constant is loaded tells which source form to write:
   (`tFirst > tSecond ? tSecond : tFirst`); `std::min` gives the compare the other way round.
 - **An event callback's storage** (0x14039D000) that is zeroed with `movdqu` from two registers: `_mm_set_epi64x(0, 0)` and
   `_mm_set_epi32(0, 0, 0, 0)` stores after the tag. The original spelling is unknown; other callers of 0x1403C9D70 should need the same.
+
+## One member structs, unions and homes: shapes from 0x1400xxxx..0x1410xxxx (2r-cx7a, 2026-12-22, second)
+
+Register choice:
+- **A local in a one-member struct, or in a union with an integer, takes another register** than the plain local, often the
+  original's: the struct for a key, pointer or flag used in several inlined copies (0x1409BD700, 0x140EDB7E0), the union for a value
+  that should end in rax (0x14133AA00).
+- **A callee in the same unit, `static __declspec(noinline)` with its own marker before the caller**, keeps r8..r11 (0x1409BD700; also
+  with the stack cookie in the callee). Its verified source goes in as it is.
+- **A second test of a value already known** (type tested, then tested again in an inlined helper) survives when a `_ReadWriteBarrier()`
+  stands between them and the helper takes the value as a parameter (0x140414850).
+- `volatile` on one read of a field keeps the parameter's register (0x1404A2060, 0x140FEF000). The same on the read of a dword of a
+  returned 16-byte value gives the round trip through the stack (0x1409BD700).
+- A reference taken before a loop gives a saved register that is never used (0x140B3B5D0).
+- `T* pNew = nullptr; if (pMemory) pNew = new (pMemory) T;` makes the zero register before the test (0x141148E40).
+- Consecutive fields assigned as small group structs order the address registers (0x1405F8C70).
+
+Order and layout:
+- **An early `return pOut + 1`**: put `pNext = pOut + 1` in a local before the test when the original computes it before the store
+  (0x1410D2610). There the leaf test also reads one byte (`*(const unsigned char*)pNode & 1`), so the dword is loaded later.
+- **Check where the far `je` goes before blaming layout**: in 0x1409BD700 the first test skipped three assignments, not one.
+- A Mersenne Twister refill (0x1400AE1D0): both loops through one inlined mix with the state pointer in a local, a new index for the
+  second loop, the last element written out as `(first ^ last) & 7FFFFFFFh`, then `^ last`, with barriers around the index reset.
+- A barrier in one of two equal loops keeps their first compares apart; one at the end of a scalar loop stops unrolling
+  (0x140EDB7E0). `#pragma loop(no_vector)` only stops SSE (0x14029D570).
+- `struct { Function f; Layout l; }` orders stack locals (0x1403767C0); `union alignas(16)` for scoped locals that share a slot
+  (0x14013FBD0); text passed as { pointer, length } keeps registers out of the home slots (0x1407FCB90).
+- The loop keeps its own counter when the count is read through a reference behind a barrier (0x140F491E0).
+- An 8-byte coordinate pair is one volatile read, split afterwards (0x14040ECA0, C++17).
+
+Calls:
+- **An allocator call through r9** (`mov rcx,[rax]; mov r9,[rcx+8]; call r9`): take the function from the table into a local and call it
+  (0x1404D5150, 0x14133AA00). C++17 loads the table through rax instead.
+- An id counter: `nOld = _InterlockedExchangeAdd64(...); nId = nOld + 1`.
+- Property setters 0x1407F8xxx..0x1407FA5xx: validate inlined, notify const, the callback's operator() computes its target first.
+- An int compare helper narrowed to `unsigned char` gives the hoisted 1 (0x1405334A0).
+
+Not solved: `cmp rax, 0` (four bytes) where every source gives `test rax, rax` (0x140414850, 0x140361CF0). Reading the field again
+behind a barrier gives `cmp qword ptr [rbx+70h], 0`, so the original looks like that compare with the register put back late.
