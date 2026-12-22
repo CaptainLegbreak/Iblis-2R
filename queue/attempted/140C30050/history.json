@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:46:18Z",
+  "released": "2026-12-22 09:52:56Z",
+  "reason": "314 vs 315: protobuf oneof set_(const char*) is complete; only this/text swap rbp and rsi, and rbx/r14 are saved after the oneof check instead of before. Tried a set_has helper, inline ?: length and a cached string pointer.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "Message_140C30050::sub_0000000140C30050: ours is 314 bytes, the original is 315",
+  "best": true
+ }
+]
