@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140069470",
  "target": "Object_140069470::FindMember",
  "problems": [
@@ -57,5 +57,7 @@
    "last_problem": "Object_140069470::FindMember: 13 byte(s) differ, first at +0x78: ours 48 23 dd 89 44 24 20 48 / original 89 44 24 20 48 23 dd 48",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:38:50"
 }

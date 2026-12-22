@@ -51854,6 +51854,18 @@
 "Game* game;",
 "0x00000001404344A0"
 ],
+"nA8": [
+168,
+4,
+"int nA8;",
+"0x0000000140327DA0"
+],
+"nB4": [
+180,
+4,
+"int nB4;",
+"0x0000000140327DA0"
+],
 "unit": [
 8,
 8,
@@ -77243,6 +77255,56 @@
 24,
 "Buffer tValues;",
 "0x0000000140704180"
+]
+},
+"Element_00000001409C8EF0": {
+"aCallback": [
+48,
+40,
+"unsigned long long aCallback[5];",
+"0x00000001409C8EF0"
+],
+"n20": [
+32,
+4,
+"int n20;",
+"0x00000001409C8EF0"
+],
+"n24": [
+36,
+4,
+"int n24;",
+"0x00000001409C8EF0"
+],
+"n28": [
+40,
+4,
+"int n28;",
+"0x00000001409C8EF0"
+],
+"p00": [
+0,
+8,
+"void* p00;",
+"0x00000001409C8EF0"
+],
+"p08": [
+8,
+8,
+"void* p08;",
+"0x00000001409C8EF0"
+],
+"p10": [
+16,
+8,
+"void* p10;",
+"0x00000001409C8EF0"
+],
+"p18": [
+24,
+8,
+"void* p18;",
+"0x00000001409C8EF0"
 ]
 },
 "Element_0000000140B2D210": {
@@ -110381,6 +110443,14 @@
 "0x00000001402A63C0"
 ]
 },
+"Holder_140327DA0": {
+"pItem": [
+0,
+8,
+"Unit* pItem;",
+"0x0000000140327DA0"
+]
+},
 "Holder_14033E760": {
 "pPath": [
 8,
@@ -119795,6 +119865,26 @@
 8,
 "ItemRecord_140310880* pRecord;",
 "0x0000000140310880"
+]
+},
+"ItemData_140327DA0": {
+"dwFlags": [
+24,
+4,
+"unsigned int dwFlags;",
+"0x0000000140327DA0"
+],
+"wValue48": [
+72,
+2,
+"unsigned short wValue48;",
+"0x0000000140327DA0"
+],
+"wValue4E": [
+78,
+2,
+"unsigned short wValue4E;",
+"0x0000000140327DA0"
 ]
 },
 "ItemData_14032B810": {
@@ -135509,6 +135599,20 @@
 1,
 "bool bBusy;",
 "0x00000001404EDFB0"
+]
+},
+"Lobby_140D2E040": {
+"aTabPanels": [
+416,
+40,
+"String_140035890 aTabPanels[1];",
+"0x0000000140D2E040"
+],
+"nTab": [
+364,
+4,
+"int nTab;",
+"0x0000000140D2E040"
 ]
 },
 "Lobby_140D54FE0": {
@@ -296049,6 +296153,20 @@
 "0x000000014016B140"
 ]
 },
+"Set_140575D60": {
+"nBucketCount": [
+0,
+8,
+"unsigned long long nBucketCount;",
+"0x0000000140575D60"
+],
+"pBuckets": [
+8,
+8,
+"void** pBuckets;",
+"0x0000000140575D60"
+]
+},
 "Set_1406A89D0": {
 "fMaxLoadFactor": [
 24,
@@ -331729,6 +331847,26 @@
 "0x00000001406993F0"
 ]
 },
+"String_14006BE20": {
+"nLength": [
+0,
+4,
+"unsigned int nLength;",
+"0x0000000140069470"
+],
+"nPointer": [
+8,
+8,
+"unsigned long long nPointer;",
+"0x0000000140069470"
+],
+"wFlags": [
+14,
+2,
+"unsigned short wFlags;",
+"0x0000000140069470"
+]
+},
 "String_140085BF0": {
 "aInline": [
 24,
@@ -336717,6 +336855,14 @@
 4,
 "FT_UInt num_glyphs;",
 "0x00000001409E85A0"
+]
+},
+"TabBar_140D2E040": {
+"nSelected": [
+3524,
+4,
+"int nSelected;",
+"0x0000000140D2E040"
 ]
 },
 "Table140B850D0": {

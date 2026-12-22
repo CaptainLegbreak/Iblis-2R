@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140575D60",
  "target": "Owner_140575D60::sub_0000000140575D60",
  "problems": [
@@ -46,5 +46,7 @@
    "distance": 4,
    "last_problem": "Owner_140575D60::sub_0000000140575D60: 4 byte(s) differ, first at +0x43: ours 7e 10 49 8b 5e 08 f3 0f / original 5e 10 49 8b 7e 08 f3 0f"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:38:50"
 }
