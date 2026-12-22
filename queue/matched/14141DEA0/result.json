@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014141DEA0",
  "target": "Message_000000014141DEA0::MergeFrom",
  "problems": [
@@ -21,5 +21,15 @@
  "contributor": "claude",
  "chat": "2r-twin1",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 22:02:32",
+ "compared": [
+  "  data ??_C@_0IE@LPPKPKCA@D?3?2jenkins?2workspace?2diablo2_pi@ -> 0x14180d260 (132 bytes equal)",
+  "  data ??_C@_0CC@HENEHLPK@CHECK?5failed?3?5?$CI?$CGfrom?$CJ?5?$CB?$DN?5?$CIthis?$CJ@ -> 0x1417487e8 (34 bytes equal)",
+  "  data default_instance_ -> 0x141e109f8 (uninitialised)",
+  "  data $LN54 -> 0x14141dea0 (469 bytes equal)",
+  "  data $unwind$?MergeFrom@Message_000000014141DEA0@@QEAAXAEBU1@@Z -> 0x1418a1518 (20 bytes equal)",
+  "  function Message_000000014141DEA0::MergeFrom -> 0x14141dea0 (469 bytes equal, 3 unwind entries)"
+ ]
 }
