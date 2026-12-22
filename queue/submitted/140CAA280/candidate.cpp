@@ -49,11 +49,12 @@ Node_140CAA280* sub_0000000140CAA280(Node_140CAA280* pNode)
     Node_140CAA280* pFound = nullptr;
     for (int i = 0; (unsigned long long)i < pNode->nChildren && !pFound; ++i)
     {
-        Node_140CAA280* pChild = pNode->ppChildren[i];
-        if (IsA_140CAA280(pChild))
-            pFound = pChild;
-        else
-            pFound = sub_0000000140CAA280(pNode->ppChildren[i]);
+        pFound = pNode->ppChildren[i];
+        if (!IsA_140CAA280(pFound))
+        {
+            Node_140CAA280* pChild = pNode->ppChildren[i];
+            pFound = sub_0000000140CAA280(pChild);
+        }
     }
     return pFound;
 }
