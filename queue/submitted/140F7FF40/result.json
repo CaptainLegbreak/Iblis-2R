@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F7FF40",
+ "target": "sub_0000000140F7FF40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Construct_140F7FF40"
+ ],
+ "functions_verified": [
+  "0x0000000140F7FF40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "82415230866a6d427575b2d068b048fbbd0934581650f4fe835859c3b5940297",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:41:31",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:16:21",
+   "released": "2026-12-19 22:25:10",
+   "reason": "same size; store order of the root and body fields differs; notes list tries",
+   "compiles": 9,
+   "distance": 1003,
+   "last_problem": "sub_0000000140F7FF40+0x91: g_0000000141755E98 is marked 0x141755e98 but the original uses 0x18942891d",
+   "best": true
+  }
+ ]
+}
