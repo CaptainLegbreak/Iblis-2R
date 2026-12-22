@@ -37,7 +37,9 @@ struct SharedPtr_140097000
     RefCount_140097000* pRep;               // 0x08
 };
 
-SharedPtr_140097000* sub_0000000140097000(SharedPtr_140097000* pThis, SharedPtr_140097000* pOther);   // 0x0000000140097000
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) SharedPtr_140097000* OwnedPair_14057DE10(SharedPtr_140097000* pThis, SharedPtr_140097000* pOther);   // 0x0000000140097000
+// iblis: differs this unit declares it on its own view of the same types
 
 struct Entry_14059FF10
 {
@@ -57,7 +59,7 @@ struct Entry_14059FF10
     }
     Entry_14059FF10& operator=(Entry_14059FF10&& tOther)
     {
-        sub_0000000140097000(&tObject, &tOther.tObject);
+        OwnedPair_14057DE10(&tObject, &tOther.tObject);
         nValue = tOther.nValue;
         bFirst = tOther.bFirst;
         bSecond = tOther.bSecond;

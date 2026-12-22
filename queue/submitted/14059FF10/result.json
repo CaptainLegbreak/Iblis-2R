@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014059FF10",
+ "target": "sub_000000014059FF10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Entry_14059FF10::Entry_14059FF10, Entry_14059FF10::operator=, Entry_14059FF10::~Entry_14059FF10"
+ ],
+ "functions_verified": [
+  "0x000000014059FF10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3a507d7be7fa50713221d9cfb5f253085456f1a5821bf2de14ab52281e7a8850",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:52:47",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-oahk",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:24:14Z",
+   "released": "2026-12-22 10:34:20Z",
+   "reason": "one load placed later than retail; see NOTES.md",
+   "compiles": 12,
+   "distance": 24,
+   "last_problem": "sub_000000014059FF10: 24 byte(s) differ, first at +0x80: ours 89 47 10 0f b6 44 24 34 / original 48 8b 4c 24 28 89 47 10",
+   "best": true
+  },
+  {
+   "chat": "2r-oahk",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:39:13Z",
+   "released": "2026-12-22 10:40:03Z",
+   "reason": "one load placed later than retail (24 bytes); std::atomic counts don't help; see NOTES.md",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "sub_000000014059FF10: ours is 220 bytes, the original is 222"
+  }
+ ]
+}
