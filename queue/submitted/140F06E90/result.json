@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F06E90",
+ "target": "sub_0000000140F06E90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Ensure_140F06E90"
+ ],
+ "functions_verified": [
+  "0x0000000140F06E90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c528e23bba38d07624f2ae8816580e6e4512c183667e1a657e31543b320d609e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:04:45",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 22:29:14",
+   "released": "2026-12-16 22:37:00",
+   "reason": "Bounded source campaign blocked; precise byte/frame/register evidence and strongest faithful source in NOTES. No flags/tools changed.",
+   "compiles": 7,
+   "distance": 1002,
+   "last_problem": "Array_1407E47E0::Resize: ours is 156 bytes, the original is 158",
+   "best": true
+  }
+ ]
+}

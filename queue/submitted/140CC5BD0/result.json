@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CC5BD0",
+ "target": "sub_0000000140CC5BD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Construct_140CC5BD0"
+ ],
+ "functions_verified": [
+  "0x0000000140CC5BD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "02501dff631b71cf35605e445913558f7bec7ec86788ead119781c5e9edd5088",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:04:47",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:42:18Z",
+   "released": "2026-12-21 03:48:00Z",
+   "reason": "heap factory (base ctor 0x140190540 + three zero fields + empty inline string + vtable): with the string as a member Init() and the vtable store first, only the zero/vtable registers swap (ours zero in rcx, vtable in rax)",
+   "compiles": 11,
+   "distance": 38,
+   "last_problem": "sub_0000000140CC5BD0: 38 byte(s) differ, first at +0x48: ours c9 48 8d 05 00 00 00 00 / original c0 48 8d 0d 50 09 ad 00",
+   "best": true
+  }
+ ]
+}
