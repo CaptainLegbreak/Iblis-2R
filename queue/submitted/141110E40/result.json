@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141110E40",
+ "target": "Message_141110E40::SetText",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator, String_140035890::String_140035890, String_140035890::~String_140035890, String_140035890::operator new, String_140035890::operator delete, String_140035890::operator=, ??_GString_140035890@@QEAAPEAXI@Z, Message_141110E40::ClearValue"
+ ],
+ "functions_verified": [
+  "0x0000000141110E40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c697c91a2f5f9c7f8181a4c62dee0d160e460bd60d20ca583ad615afbd446e37",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:43:22",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": []
+}
