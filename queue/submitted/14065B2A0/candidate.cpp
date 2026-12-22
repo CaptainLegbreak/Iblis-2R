@@ -39,12 +39,15 @@ struct Property_1401F0850
 };
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
-// A string property's kind. The barrier keeps it a run-time value, as the original's call into another file is.
-inline int Kind4() { _ReadWriteBarrier(); return 4; }
-inline int StringKind()
+
+// A property's kind (int 0, bool 1, float 2, string 3). In the original this is a per-type function of another file that
+// the link inlined, after the compiler had moved the constant part of the table to static data: everything from here on
+// is stored at run time. non-original: the test on the next name's address stands for that call and leaves no code.
+__forceinline int RuntimeKind(int nKind, const char* szNext)
 {
-    _ReadWriteBarrier();
-    return 3;
+    if ((unsigned long long)szNext & 3)
+        _ReadWriteBarrier();
+    return nKind;
 }
 
 // The first property's name (and what is 0 before its type) is on a zero-filled page of the image, so it isn't known.
@@ -52,8 +55,8 @@ inline int StringKind()
 EnumType_000000014014D5A0* sub_000000014065B2A0()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, StringKind(), 0x168, nullptr, { 0x28, -1, -1 } },
-        { "style", Kind4(), 0x190, (const void*)sub_0000000140665A70("D2WinFontStyle"), { 0xA0, -1, -1 } },
+        { nullptr, RuntimeKind(3, "style"), 0x168, nullptr, { 0x28, -1, -1 } },
+        { "style", 4, 0x190, (const void*)sub_0000000140665A70("D2WinFontStyle"), { 0xA0, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
     static FatalErrorPanel_000000014065B2A0 s_tType("FatalErrorPanel", sub_0000000140665A70("Panel"), s_aProperties);
