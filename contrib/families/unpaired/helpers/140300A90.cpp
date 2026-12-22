@@ -1,0 +1,15 @@
+#include "D2Assert.h"
+struct D2DataTables;
+struct D2DataTablesSlotStrc
+{
+    D2DataTables* pDataTables;          // 0x00
+    void* pUnused;                          // 0x08
+};
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
+
+// 93847: 0x0000000140300A90 (no function here; every other marker is this build's)
+D2DataTables* DATATBLS_GetDataTables(unsigned char nVersion)
+{
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    return g_aDataTables[nVersion].pDataTables;
+}

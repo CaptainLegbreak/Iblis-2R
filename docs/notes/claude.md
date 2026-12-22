@@ -529,3 +529,7 @@ the register up, and submit.py refuses the match.
   does for the thread-local reads, these five would be equal, and more callers of 0x1403ACFE0 (35 sites) and 0x1403B6D00 with them.
 - 2026-12-22 (chat 2r-cl16), for build/ltcg_dropped_args.json: 0x0000000140847210, argument 0 (rcx): its only call site, in 0x140843A60, leaves a compared key in rcx; the callee uses the global 0x141E4B1F8 directly, writes rcx before it reads it, and reads rdx and r8; already in ltcg_proved_args.json. Makes 0x140843A60 EQUAL (source in queue/attempted, NOTES.md).
 - 2026-12-22 (chat 2r-cl16), for build/ltcg_dropped_args.json: 0x00000001408F4530, argument 0 (rcx): its only call site, in 0x1408E7B20, does not set it; the callee uses the global 0x141E4EC50 directly, writes rcx before it reads it, and reads rdx, r8 and r9; already in ltcg_proved_args.json. Makes 0x1408E7B20 EQUAL (source in queue/attempted, NOTES.md).
+- 2026-12-22 (chat 2r-8osc), for build/ltcg_dropped_args.json: 0x140443020, argument 4 (stack, [rsp+0x20], the missile id in 93847): its one direct call site
+  doesn't store it but keeps the room, the callee never touches the slot. Makes 0x140443360 EQUAL (source in queue/attempted).
+- 2026-12-22 (chat 2r-8osc), for the owner, a second tool limit: 0x140466220, 0x14038EB80 and 0x1413A8110 differ only in a near jump where the original's
+  is short, because the argument setups match.py strips had pushed the target past 127 bytes. Shortening such a jump after the strip would settle them.

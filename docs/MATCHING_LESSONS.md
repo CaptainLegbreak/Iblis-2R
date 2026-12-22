@@ -3089,3 +3089,24 @@ From the regex/address/certificate helpers (0x1403235E0, 0x140323950, 0x14143C4B
   writing it, and its call site in 0x14143E4C0 sets only r8d and rdx.
 - 2026-12-22 (chat 2r-cl12), for build/ltcg_dropped_args.json: 0x0000000141148CC0, argument 0 (rcx): the callee loads its map from the global
   0x141F66210 and never reads rcx; its second call site in 0x141148B70 sets only rdx.
+
+## Porting 93847's unpaired skill functions (2r-8osc, 2026-12-22)
+
+Sixteen game functions of 350 to 2,300 bytes (SKILLS_SrvDo*, SrvSt*) that nobody had solved came out of contrib/families/unpaired/likeness.txt. What it took:
+
+- **The difference is nearly always a missing inlined body, not a register puzzle.** Put the real helper in (contrib/families/unpaired/helpers/) and
+  registers, frame and block order fall into place. A block of 15 instructions the draft lacks is one helper; find it before permuting anything.
+- **Retail has fewer asserts.** `D2_ASSERT(x); if (!x) return 0;` in 93847 is only the `if` here, a helper's `D2_ASSERT(pUnit)` often isn't there, and
+  `NarrowCast<int>(n)` is a plain cast. Drop them one at a time and count the assert blocks at the end of the function.
+- **The data tables grew by 0x38** from the state count on: 93847's +0x298 is +0x2D0 (states), missiles +0x1160, overlays +0x1268, MonStats +0xF98.
+- **A callee with fewer parameters here** (0x140293A70 takes 4, 93847's took 5): believe the verified prototype and drop the argument.
+- **A wrapper paired with its inner function**: a call whose parameter count disagrees with the verified prototype (2 against 3) means the 93847
+  callee was a wrapper that is inlined here: 14048FE20 around 0x140378760, 140490300 around 0x1403772D0, 1404327D0 around 0x1403ACFE0.
+- **A dropped argument still takes part in register allocation.** Its value can't be known, but the choice shows: `-1` for the skill level of 0x1403B6880
+  gives the original's registers where the level itself gives it one use too many. A frame 0x10 bigger than ours with nothing stored there means
+  two more stack parameters (0x1403ACFE0 has ten, pass 0, 1; 0x1402CDA70 has twelve).
+- **Two forms of one lookup**: `if (!pPath) return nullptr; pTarget = pPath->pTarget;` and `pTarget = pPath ? pPath->pTarget : nullptr;` place `xor edi, edi`
+  before or after the test. Try both (0x140470FB0, 0x14046F890).
+- **`if (!p || n <= 0) return 0;` against two separate returns** decides whether the second test jumps on `jg` or `jle` (0x14044EF50).
+- **Signedness of a type or id field decides registers and switch form**: `int dwUnitType` in 0x140459A50, `unsigned int` for the unit id in 0x140470FB0.
+- The sum's order is the call order: `nStat + GetToHit()` calls the stat first; as `nHit = stat; nHit += GetToHit();` it also keeps the register.
