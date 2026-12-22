@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014067DAB0",
+ "target": "sub_000000014067DAB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsConversion, IsFlag, IsLength, FindArgument"
+ ],
+ "functions_verified": [
+  "0x000000014067DAB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0e297465344f9014601ad372f0d4d0a712c0ea5695886c119fd20c49c5f0cb37",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:31:38",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": []
+}
