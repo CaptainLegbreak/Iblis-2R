@@ -1,3 +1,4 @@
+// iblis: fp:fast
 struct D2FloatArrayStrc
 {
     float* pValues;                         // 0x00
