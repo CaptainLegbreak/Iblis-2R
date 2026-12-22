@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CF6B50",
+ "target": "sub_0000000140CF6B50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Construct_140CF6B50"
+ ],
+ "functions_verified": [
+  "0x0000000140CF6B50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "46313dd8e1a9a2f61ea32b8ce631517a4f54a3ae9278c824526a28162dfdf07e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:15:00",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 01:40:45",
+   "released": "2026-12-17 01:43:02",
+   "reason": "Same CCB270160B constructor-vtable phase: native early LEARCX/address and last vptrstore, ours late LEARAX. Strongest shared placement source one baseline; avoid repeating exhausted families.",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140CF6B50+0x76: g_00000001417996A8 is marked 0x1417996a8 but the original uses 0x140cf6d92"
+  },
+  {
+   "chat": "2r-twin1",
+   "contributor": "claude",
+   "claimed": "2026-12-21 17:42:08Z",
+   "released": "2026-12-21 17:55:31Z",
+   "reason": "Factory for 0x1d0-byte object (vtable 0x1417996A8, same code as 140CCB270). Same 6-byte schedule diff after base ctor: original lea rcx early and vptr store last using rcx; ours lea rax after zeros and store before mov rax,rbx. Tried local vtable pointer with barrier, placement-new ctor; same layout.",
+   "compiles": 13,
+   "distance": null,
+   "last_problem": "sub_000000014140CF6B50+0x76: g_00000001417996A8 is marked 0x1417996a8 but the original uses 0x140cf6d92"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:18:01"
+}

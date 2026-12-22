@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014019C350",
+ "target": "sub_000000014019C350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Construct_14019C350"
+ ],
+ "functions_verified": [
+  "0x000000014019C350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dafb8c3823c86a6df685c51875ef540d1c2d061fce13733a82d03b12be052f15",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:13:26",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:18:01"
+}

@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401F2A10",
+ "target": "sub_00000001401F2A10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Construct_1401F2A10"
+ ],
+ "functions_verified": [
+  "0x00000001401F2A10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "028b147e9dcd66ed31c26583d5cf4761cdaf74324b421aca8ca07361f1c18997",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:13:25",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 03:47:15Z",
+   "released": "2026-12-22 03:53:03Z",
+   "reason": "store order and a second zero register for two float fields differ (234 vs 236); see NOTES.md",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "sub_00000001401F2A10: ours is 234 bytes, the original is 236",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:18:01"
+}

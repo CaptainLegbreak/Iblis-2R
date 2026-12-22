@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CC6100",
+ "target": "sub_0000000140CC6100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140CC6100::Init, Construct_140CC6100"
+ ],
+ "functions_verified": [
+  "0x0000000140CC6100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7acb6ef15ef366978cac2ecac0bac3ab1ef1d565532c395b5aa396c7246345fb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:14:13",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-iale",
+   "contributor": "claude",
+   "claimed": "2026-12-21 17:22:00Z",
+   "released": "2026-12-21 21:47:15Z",
+   "reason": "See NOTES.md for the exact mismatch, comparison to the original disassembly, and source variants tested.",
+   "compiles": 90,
+   "distance": 31,
+   "last_problem": "sub_0000000140CC6100: 34 byte(s) differ, first at +0x4f: ours 89 03 48 8d 8b e8 0a 00 / original ba 0f 00 00 00 00 00 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:18:01"
+}
