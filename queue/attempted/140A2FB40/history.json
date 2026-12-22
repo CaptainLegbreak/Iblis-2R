@@ -20,5 +20,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140A2FB40: ours is 137 bytes, the original is 138",
   "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 00:00:00Z",
+  "released": "2026-12-22 00:01:56Z",
+  "reason": "r8-r11 part solved (137 vs 138); combiner loop counts down and array sits in rcx's home slot instead of r8's",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "sub_0000000140A2FB40: ours is 137 bytes, the original is 138"
  }
 ]
