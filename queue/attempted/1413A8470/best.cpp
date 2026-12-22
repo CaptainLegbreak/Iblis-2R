@@ -41,16 +41,17 @@ struct Object_1413A8470
 // 0x00000001413A8470
 void sub_00000001413A8470(Object_1413A8470* pObject)
 {
+    Tagged14005F1C0* pCallback = &pObject->tCallback;
     if (pObject->tSecond.nCapacity >= 0)
     {
         void* pData = pObject->tSecond.pData;
         sub_0000000140BB4BD0()->Free(pData);
     }
-    Callable_1413A8470* pTarget = pObject->tCallback.bHeap ? (Callable_1413A8470*)(pObject->tCallback.nValue & ~1ull) : (Callable_1413A8470*)&pObject->tCallback;
+    Callable_1413A8470* pTarget = pCallback->bHeap ? (Callable_1413A8470*)(pCallback->nValue & ~1ull) : (Callable_1413A8470*)pCallback;
     if (pTarget)
     {
         pTarget->Destroy(false);
-        sub_000000014005F1C0(&pObject->tCallback);
+        sub_000000014005F1C0(pCallback);
     }
     if (pObject->tFirst.nCapacity >= 0)
     {
