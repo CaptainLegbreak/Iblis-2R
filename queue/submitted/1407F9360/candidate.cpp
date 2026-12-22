@@ -34,8 +34,33 @@ struct Array_1407EA450
     {
         if (&tOther != this)
         {
-            unsigned long long* pDest = pData;
             const unsigned long long* pSource = tOther.pData;
+            unsigned long long* pDest = pData;
+            if (pSource != pDest)
+            {
+                nSize = 0;
+                unsigned int nOtherSize;
+                if (pSource && (nOtherSize = tOther.nSize) != 0)
+                {
+                    if (nOtherSize > nCapacity)
+                    {
+                        if (!sub_00000001407EA450(this, nOtherSize))
+                            return;
+                        pDest = pData;
+                    }
+                    nSize = nOtherSize;
+                    memcpy(pDest, pSource, nOtherSize * sizeof(unsigned long long));
+                }
+            }
+        }
+    }
+    // the same with the size read first, as the copy into the empty local has it
+    __forceinline void CopyFrom(const Array_1407EA450& tOther)
+    {
+        if (&tOther != this)
+        {
+            const unsigned long long* pSource = tOther.pData;
+            unsigned long long* pDest = pData;
             unsigned int nOtherSize = tOther.nSize;
             if (pSource != pDest)
             {
@@ -141,10 +166,8 @@ struct Context_1407F9360
     Desc_1407F9360* pDesc;                  // 0x10
 };
 
-// 0x00000001407F9360
-bool sub_00000001407F9360(const Array_1407EA450* pNew, Array_1407EA450* pTarget, Context_1407F9360* pContext)
+static __forceinline bool Validate(const Desc_1407F9360* pDesc, const Array_1407EA450* pNew, Context_1407F9360* pContext)
 {
-    Desc_1407F9360* pDesc = pContext->pDesc;
     if (pDesc->nFlags & 3)
     {
         for (unsigned int i = 0; i < pNew->nSize; ++i)
@@ -155,15 +178,22 @@ bool sub_00000001407F9360(const Array_1407EA450* pNew, Array_1407EA450* pTarget,
     }
     if (pDesc->tValidate.IsSet() && !pDesc->tValidate(pContext->pObject, pNew, true))
         return false;
+    return true;
+}
 
+// 0x00000001407F9360
+bool sub_00000001407F9360(const Array_1407EA450* pNew, Array_1407EA450* pTarget, Context_1407F9360* pContext)
+{
+    Desc_1407F9360* pDesc = pContext->pDesc;
+    if (!Validate(pDesc, pNew, pContext))
+        return false;
     Array_1407EA450 tOld;
-    if (!pDesc->tOnChangedFrom.IsSet() && !pDesc->tOnChanged.IsSet())
-    {
-        sub_00000001407EDA40(pTarget, pNew);
-        return true;
-    }
-    tOld.Assign(*pTarget);
+    const bool bNotify = pDesc->tOnChangedFrom.IsSet() || pDesc->tOnChanged.IsSet();
+    if (bNotify)
+        tOld.CopyFrom(*pTarget);
     sub_00000001407EDA40(pTarget, pNew);
+    if (!bNotify)
+        return true;
     if ((!pDesc->tOnChangedFrom.IsSet() || pDesc->tOnChangedFrom(pContext->pObject, static_cast<const Array_1407EA450*>(&tOld)))
         && (!pDesc->tOnChanged.IsSet() || pDesc->tOnChanged(pContext->pObject)))
         return true;
