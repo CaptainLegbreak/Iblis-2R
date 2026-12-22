@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001413A66B0",
  "target": "Deleter_1413A66B0::Delete",
  "problems": [
@@ -36,5 +36,7 @@
    "last_problem": "Deleter_1413A66B0::Delete: ours is 384 bytes, the original is 386",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:22:18"
 }

@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001413B19B0",
  "target": "DNSServiceProcessResult",
  "problems": [
@@ -23,5 +23,7 @@
  "contributor": "claude-lane12",
  "chat": "2r-l12x",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:22:18"
 }
