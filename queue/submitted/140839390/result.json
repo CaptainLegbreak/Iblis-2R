@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140839390",
+ "target": "Visit_140839390::Visit",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Rows_140839390::Rows_140839390, Component_140839390::Component_140839390, Component_140839390::Component_140839390, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], UComponent_140839390::?$vector::push_back, UComponent_140839390::?$vector::operator[], UComponent_140839390::?$vector::back, UComponent_140839390::?$vector::_Orphan_range, UComponent_140839390::?$vector::_Getal, UComponent_140839390::V?$allocator::?$_Compressed_pair::_Get_first, Registry_1401B15C0::Assure, Table_140839390::End, Span_140839390::begin, Span_140839390::end, Circular, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, emplace, forward, emplace, emplace, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), as_const, move, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, forward, forward, _Unfancy, ?8W4entity, emplace_back, forward, _Emplace_back_with_unused_capacity, construct, ?BW4entity"
+ ],
+ "functions_verified": [
+  "0x0000000140839390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8dc5d08694c113d989c426b82e55018c358aabd9cdb4d87748bd82bc70226bcc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:32:26",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": []
+}
