@@ -50,13 +50,20 @@ struct Panel_140FAEC90
     Handle_0000000140FAFA10 tOwner;         // 0x9C0
 };
 
-// 0x0000000140FAEC90
-void sub_0000000140FAEC90(Panel_140FAEC90* pPanel)
+// The parameter is a small class of its own: that decides which register it is kept in.
+struct PanelParam_140FAEC90
 {
-    Shared_140FAEC90* pResource = pPanel->pResource;
+    Panel_140FAEC90* pPanel;
+    PanelParam_140FAEC90(Panel_140FAEC90* pPanelIn) : pPanel(pPanelIn) {}
+};
+
+// 0x0000000140FAEC90
+void sub_0000000140FAEC90(PanelParam_140FAEC90 tPanel)
+{
+    Shared_140FAEC90* pResource = tPanel.pPanel->pResource;
     if (pResource)
     {
-        pPanel->pResource = nullptr;
+        tPanel.pPanel->pResource = nullptr;
         if (pResource->nRefs-- == 1)
         {
             pResource->Destroy(0);
@@ -66,19 +73,19 @@ void sub_0000000140FAEC90(Panel_140FAEC90* pPanel)
                 sub_00000001407E3030(pResource, 0);
         }
     }
-    Owner_0000000140FAFA10* pOwner = pPanel->tOwner.pOwner;
+    Owner_0000000140FAFA10* pOwner = tPanel.pPanel->tOwner.pOwner;
     if (pOwner)
     {
         Delegate_140FB5CD0 tDelegate;
         tDelegate.pfnCallback = sub_0000000140FAEC80;
-        tDelegate.pObject = sub_00000001403264A0(pPanel);
+        tDelegate.pObject = sub_00000001403264A0(tPanel.pPanel);
         sub_00000001409443A0(pOwner->tListeners, &tDelegate);
         Delegate_140FB5CD0 tOther;
         tOther.pfnCallback = sub_0000000140FAEC80;
-        tOther.pObject = sub_00000001403264A0(pPanel);
-        sub_00000001409443A0(pPanel->tOwner.pOwner->tOtherListeners, &tOther);
+        tOther.pObject = sub_00000001403264A0(tPanel.pPanel);
+        sub_00000001409443A0(tPanel.pPanel->tOwner.pOwner->tOtherListeners, &tOther);
     }
-    sub_0000000140FAFA10(&pPanel->tOwner);
-    pPanel->nFlags &= ~0x10;
-    pPanel->bAttached = false;
+    sub_0000000140FAFA10(&tPanel.pPanel->tOwner);
+    tPanel.pPanel->nFlags &= ~0x10;
+    tPanel.pPanel->bAttached = false;
 }
