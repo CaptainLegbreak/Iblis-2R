@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 11:49:56Z",
+  "reason": "volatile registers kept across calls to an open callee"
+ }
+]
