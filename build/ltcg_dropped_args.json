@@ -1295,6 +1295,51 @@
    "sites": 1,
    "manual": true,
    "evidence": "the single call site (in 0x14101EC90) stores the 5th and 8th stack arguments but never the 6th, 7th or 9th, and the callee reads none of them; the same shape as its sibling 0x141027730"
+  },
+  "0x00000001401453B0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets argument 1, and nothing else refers to the function"
+  },
+  "0x0000000140237550": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 7,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 7 call sites sets argument 0, and nothing else refers to the function"
+  },
+  "0x00000001405EAFA0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 4 call sites sets argument 0, and nothing else refers to the function"
+  },
+  "0x0000000140C18100": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 5,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 5 call sites sets argument 0, and nothing else refers to the function"
+  },
+  "0x0000000140D54EA0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 4 call sites sets argument 0, and nothing else refers to the function"
   }
  }
 }
