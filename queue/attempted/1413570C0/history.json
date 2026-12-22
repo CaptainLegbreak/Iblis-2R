@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:09:16Z",
+  "released": "2026-12-22 08:17:00Z",
+  "reason": "same length and registers; two lea of table addresses scheduled one instruction earlier in ours; see NOTES",
+  "compiles": 84,
+  "distance": 7,
+  "last_problem": "OStringStream_1413570C0::Construct+0x12: g_00000001417FAC48 is marked 0x1417fac48 but the original uses 0x1b03afe1e. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); loo",
+  "best": true
+ }
+]
