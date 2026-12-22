@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140279890",
+ "target": "sub_0000000140279890",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetItemData, IsItem, SetItemFlags, SetItemFlag, SetItemLevel, SetPrefix, SetSuffix, SetRarePrefix, SetRareSuffix, ReadSigned16, AlignToByte"
+ ],
+ "functions_verified": [
+  "0x0000000140279890"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "661ace6026a5f5a742b6e06f9478650b410dc30f39d768f815c0f9e349879a40",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:16:13",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 1,
+ "history": []
+}
