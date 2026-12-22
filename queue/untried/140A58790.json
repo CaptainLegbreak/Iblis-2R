@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 05:08:50Z",
+  "reason": "D3D11 constant-buffer flush over the dirty-slot mask (two paths: Upload+VSSetConstantBuffers / UploadConstants+VSSetConstantBuffers1); not attempted, set aside for a longer pass"
+ }
+]
