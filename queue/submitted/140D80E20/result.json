@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D80E20",
+ "target": "sub_0000000140D80E20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): NextSystem_140D80E20, FindEntry_140D80E20, SetAngle_140D80E20"
+ ],
+ "functions_verified": [
+  "0x0000000140D80E20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1a1009e808151508d2812db5db45c01208e72a51a6e750d08355fcc54d065e03",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:14:32",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:45:42Z",
+   "released": "2026-12-21 05:48:18Z",
+   "reason": "283 of 284; result register and serial register differ",
+   "compiles": 13,
+   "distance": 1001,
+   "last_problem": "sub_0000000140D80E20: ours is 283 bytes, the original is 284",
+   "best": true
+  }
+ ]
+}

@@ -1,23 +1,34 @@
-// Sets the value at +0x284 of the slot a handle names (lookup as in 0x140D81810), when the slot's info allows it
-// (flag 0x10) and the value is between 0 and the limit.
-
-struct Info_140D80E20
+struct Real_140D80E20
 {
-    char pad00[0x48];
-    unsigned char nFlags;           // 0x48
+    // 0x48: capability flags (0x10: has a low-pass gain), 0x4C: mode flags (0x20: needs the DSP update)
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual int IsPlaying(bool* pPlaying);  // +0x78
 };
-
-extern float g_00000001418229D0;   // 0x00000001418229D0
 
 struct Entry_140D80E20
 {
     char pad0x000[0x90];
-    Info_140D80E20* pInfo;          // 0x90
+    Real_140D80E20* pReal;          // 0x90
     char pad0x098[0x78];
     unsigned int nHandle;           // 0x110
-    char pad0x114[0x170];
-    float fValue;                   // 0x284
-    char pad0x288[0x18];
+    unsigned int dwFlags;           // 0x114
+    char pad0x118[0x284 - 0x118];
+    float fAngle;             // 0x284
+    char pad0x288[0x2A0 - 0x288];
 };
 
 struct System_140D80E20
@@ -43,8 +54,9 @@ inline System_140D80E20* NextSystem_140D80E20(System_140D80E20* pSystem)
     return pLink ? (System_140D80E20*)((char*)pLink - 8) : nullptr;
 }
 
-inline int FindEntry_140D80E20(unsigned int nHandle, Entry_140D80E20** ppEntry, Entry_140D80E20** ppEntries)
+inline int FindEntry_140D80E20(unsigned long long nHandle64, Entry_140D80E20** ppEntry)
 {
+    unsigned int nHandle = (unsigned int)nHandle64;
     unsigned int nSerial = nHandle & 0xFFFF;
     unsigned int nIndex = (nHandle >> 16) & 0xFFF;
     unsigned int nType = nHandle >> 28;
@@ -63,10 +75,7 @@ inline int FindEntry_140D80E20(unsigned int nHandle, Entry_140D80E20** ppEntry, 
                 Entry_140D80E20* pEntry = &pEntries[nIndex];
                 if (nSerial != 0xFFFF && pEntry->nHandle != nHandle)
                     return (unsigned int)((pEntry->nHandle & 0xFFFF) - nSerial) >= 2 ? 0xB : 0x24;
-                if (!pEntry->pInfo)
-                    break;
                 *ppEntry = pEntry;
-                *ppEntries = pEntries;
                 return 0;
             }
         }
@@ -74,18 +83,34 @@ inline int FindEntry_140D80E20(unsigned int nHandle, Entry_140D80E20** ppEntry, 
     return 0x24;
 }
 
+struct RealFlags_140D80E20
+{
+    char pad0x00[0x48];
+    unsigned int dwCaps;            // 0x48
+    unsigned int dwMode;            // 0x4C
+};
+
+static inline int SetAngle_140D80E20(Entry_140D80E20* pEntry, float fAngle)
+{
+    RealFlags_140D80E20* pReal = (RealFlags_140D80E20*)pEntry->pReal;
+    if (!pReal)
+        return 0x24;
+    if (!(pReal->dwCaps & 0x10))
+        return 0x2F;
+    if (fAngle < 0.0f || fAngle > 360.0f)
+        return 0x25;
+    pEntry->fAngle = fAngle;
+    return 0;
+}
+
+// Sets the angle (0 to 360) of the channel behind a handle (FMOD-style result codes: 0x24 bad handle,
+// 0x25 bad parameter, 0x2F unsupported).
 // 0x0000000140D80E20
-int sub_0000000140D80E20(unsigned long long nHandle, float fValue)
+int sub_0000000140D80E20(unsigned long long nHandle, float fAngle)
 {
     Entry_140D80E20* pEntry;
-    Entry_140D80E20* pEntries;
-    int nError = FindEntry_140D80E20((unsigned int)nHandle, &pEntry, &pEntries);
-    if (nError != 0)
-        return nError;
-    if (!(pEntry->pInfo->nFlags & 0x10))
-        return 0x2F;
-    if (fValue < 0.0f || fValue > g_00000001418229D0)
-        return 0x25;
-    pEntry->fValue = fValue;
-    return 0;
+    int nResult = FindEntry_140D80E20(nHandle, &pEntry);
+    if (nResult != 0)
+        return nResult;
+    return SetAngle_140D80E20(pEntry, fAngle);
 }
