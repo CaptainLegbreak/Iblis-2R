@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:40:53Z",
+  "released": "2026-12-22 22:32:29Z",
+  "reason": "Right size, 8 bytes differ: the xor r9d,r9d (last argument, 0) of the call that sets stat 210 stands before the second cmp/cmovge of the maximum in the original, after it in ours. Solved: 0x1403CF060 defined static and noinline (life stays in r11), a dropped byte buffer (docs/MATCHING_LESSONS.md) for the pushes and registers. Tried for the rest: min/max macros, std::max, ifs, wrappers for the call, struct and union holders, barriers, 9,000 permuter steps.",
+  "compiles": 5,
+  "distance": 8,
+  "last_problem": "sub_00000001403CF320: 8 byte(s) differ, first at +0xf4: ours 3b ef 0f 4d fd 45 33 c9 / original 45 33 c9 3b ef 0f 4d fd",
+  "best": true
+ }
+]
