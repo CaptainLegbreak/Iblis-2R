@@ -11,7 +11,7 @@ struct AllocatorVTable_140661910
 
 struct Value_140661910
 {
-    unsigned long long a[2];
+    int a[4];
     int n10;
 };
 
@@ -39,7 +39,7 @@ static __forceinline unsigned long long HashKey(long long nKey)
 
 extern char g_0000000141A88740[];   // 0x0000000141A88740
 void sub_0000000140661C50(BlzIntHashTable* pUnused, unsigned long long nRequested);   // 0x0000000140661C50
-void sub_0000000140661B60();   // 0x0000000140661B60
+bool sub_0000000140661B60();   // 0x0000000140661B60
 
 // 0x0000000140661910
 Value_140661910* sub_0000000140661910(BlzIntHashTable* pUnused, const int* pKey)
@@ -56,16 +56,19 @@ Value_140661910* sub_0000000140661910(BlzIntHashTable* pUnused, const int* pKey)
             break;
         ppLink = &pNode->pNext;
     }
-    if (Node_140661910* pFound = *ppLink)
-        return &pFound->tValue;
+    Node_140661910* pFound = *ppLink;
+    if (!pFound)
+    {
     IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
-    Node_140661910* pNode = static_cast<Node_140661910*>(
-        (*reinterpret_cast<AllocatorVTable_140661910**>(pAllocator))->pfAlloc(pAllocator, sizeof(Node_140661910), 16));
+    void* (*pfAlloc)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = (*reinterpret_cast<AllocatorVTable_140661910**>(pAllocator))->pfAlloc;
+    Node_140661910* pNode = static_cast<Node_140661910*>(pfAlloc(pAllocator, sizeof(Node_140661910), 16));
     pNode->pNext = *ppBucket;
     pNode->nKey = *pKey;
     pNode->tValue = Value_140661910();
     *ppBucket = pNode;
     ++pMap->nSize;
     sub_0000000140661B60();
-    return &pNode->tValue;
+    pFound = pNode;
+    }
+    return &pFound->tValue;
 }

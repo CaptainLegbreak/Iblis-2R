@@ -19,8 +19,15 @@ struct Value_1410EFAA0
     char pad14[4];                          // 0x14
     unsigned long long nType;               // 0x18
     unsigned long long nValue;              // 0x20
+    void Set(unsigned int n) { nFlags |= 3; nType = 0x0100000000000000ull; nValue = n; }
 };
 
+struct Message_00000001411C5AE0;
+struct Vector_1410F4660
+{
+    // noalias (non-original): the link-time compiler knew the callee keeps no pointer to the vector.
+    __declspec(noalias) Message_00000001411C5AE0* Add();   // 0x00000001410F4660
+};
 struct ValueVector_1410EFAA0
 {
     Value_1410EFAA0* pData;                 // 0x00
@@ -38,7 +45,6 @@ struct ValueVector_1410EFAA0
             sub_0000000140BB4BD0()->Free(pBegin);
     }
 };
-Value_1410EFAA0* sub_00000001410F4660(ValueVector_1410EFAA0* pValues);   // 0x00000001410F4660
 
 struct Value_1410ED3D0;
 struct ValueSpan_1410F3B00
@@ -49,7 +55,7 @@ struct ValueSpan_1410F3B00
 struct Function_14008F8C0;
 struct Owner_1410EF910
 {
-    void sub_00000001410EF910(const ValueSpan_1410F3B00& tValues, const Function_14008F8C0& tCallback);
+    __declspec(noalias) void sub_00000001410EF910(const ValueSpan_1410F3B00& tValues, const Function_14008F8C0& tCallback);   // 0x00000001410EF910
 };
 
 struct Entry_1410EFAA0
@@ -65,17 +71,21 @@ struct EntrySpan_1410EFAA0
     unsigned long long nCount;
 };
 
+static __forceinline ValueVector_1410EFAA0 Build(const EntrySpan_1410EFAA0& tEntries)
+{
+    ValueVector_1410EFAA0 tValues;
+    for (const Entry_1410EFAA0* p = tEntries.pData, *pEnd = tEntries.pData + tEntries.nCount; p != pEnd;)
+    {
+        Value_1410EFAA0* pValue = reinterpret_cast<Value_1410EFAA0*>(reinterpret_cast<Vector_1410F4660&>(tValues).Add());
+        const unsigned int nId = (p++)->nId;
+        pValue->Set(nId);
+    }
+    return tValues;
+}
+
 // 0x00000001410EFAA0
 void sub_00000001410EFAA0(Owner_1410EF910* pOwner, const EntrySpan_1410EFAA0& tEntries, const Function_14008F8C0& tCallback)
 {
-    ValueVector_1410EFAA0 tValues;
-    for (const Entry_1410EFAA0* p = tEntries.pData, *pEnd = tEntries.pData + tEntries.nCount; p != pEnd; ++p)
-    {
-        Value_1410EFAA0* pValue = sub_00000001410F4660(&tValues);
-        pValue->nFlags |= 3;
-        pValue->nType = 0x0100000000000000ull;
-        pValue->nValue = p->nId;
-    }
     // non-original view: the vector's first two words are the span the job takes
-    pOwner->sub_00000001410EF910(reinterpret_cast<const ValueSpan_1410F3B00&>(tValues), tCallback);
+    pOwner->sub_00000001410EF910(reinterpret_cast<const ValueSpan_1410F3B00&>(static_cast<const ValueVector_1410EFAA0&>(Build(tEntries))), tCallback);
 }
