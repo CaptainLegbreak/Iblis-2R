@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014076CD70",
+ "target": "sub_000000014076CD70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetJoint_14076CD70, FreeSlot_14076CD70"
+ ],
+ "functions_verified": [
+  "0x000000014076CD70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6e51ba8b486bb35864dc0c766317294e2c885f44357d99adb64ee0916f680972",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 14:56:12",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:42:39Z",
+   "released": "2026-12-22 07:48:50Z",
+   "reason": "Joint removal by handle (world<<48 | generation<<32 | slot), pool table g_0x1419966F8 as in matched 0x14076CAC0. The image keeps a 'slot != -1' test after the bounds checks; with an int slot MSVC folds it away (181 bytes), with an unsigned compare on the handle it stays but the free-list store then multiplies the index again instead of reusing the 0xE0 offset (190 bytes vs 186). Callee 0x140782F40 open.",
+   "compiles": 8,
+   "distance": 1004,
+   "last_problem": "sub_000000014076CD70: ours is 190 bytes, the original is 186",
+   "best": true
+  }
+ ]
+}

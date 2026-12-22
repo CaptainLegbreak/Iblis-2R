@@ -47,20 +47,27 @@ inline void FreeSlot_14076CD70(World_14076CD70* pWorld, Joint_14076CD70* pJoint,
     --pWorld->nJoints;
     pWorld->nFreeSlot = nSlot;
 }
+// The parameter is a small class of its own: that decides which register it is kept in.
+struct Handle_14076CD70
+{
+    unsigned long long nHandle;
+    Handle_14076CD70(unsigned long long nHandleIn) : nHandle(nHandleIn) {}
+};
+
 // Removes the joint with handle nHandle (world, generation, slot) when the handle is still current and the world is
 // not locked: tears it down and puts its slot at the head of the free list.
 // 0x000000014076CD70
-void sub_000000014076CD70(unsigned long long nHandle)
+void sub_000000014076CD70(Handle_14076CD70 tHandle)
 {
-    const unsigned short nWorld = (unsigned short)(nHandle >> 48);
+    const unsigned short nWorld = (unsigned short)(tHandle.nHandle >> 48);
     if (2048 > nWorld)
     {
         if (World_14076CD70* pWorld = reinterpret_cast<World_14076CD70*>(g_00000001419966F8[nWorld]))
         {
             if (!pWorld->nLocked)
             {
-                if (Joint_14076CD70* pJoint = GetJoint_14076CD70(pWorld, nHandle))
-                    FreeSlot_14076CD70(pWorld, pJoint, nHandle);
+                if (Joint_14076CD70* pJoint = GetJoint_14076CD70(pWorld, tHandle.nHandle))
+                    FreeSlot_14076CD70(pWorld, pJoint, tHandle.nHandle);
             }
         }
     }
