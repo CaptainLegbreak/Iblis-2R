@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140810790",
+ "target": "sub_0000000140810790",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_140810790::Data, Release, Enum_140810790::FindName, Enum_140810790::FindValue, ReadValue"
+ ],
+ "functions_verified": [
+  "0x0000000140810790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "841187eb7097477c9cf602725d1d143a70030ddc16f9a04ab143301e7e8c8f97",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:27:41",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:35:03Z",
+   "released": "2026-12-22 06:46:25Z",
+   "reason": "near miss 552 vs 559 (best source logged): text-loader enum parser, family of ~22 (callers of 140806280+1407E4980 at 14080DF70..140812310). Only two things differ: the original places the epilogue right after the 'return nUsed' block with three separate 'xor eax,eax; jmp' error returns (looks like PGO cold-block layout), and the strncmp loop swaps rax/rcx for base and index. Keys: temp String built in place by 1407E4980 must be a 16-byte object (else MSVC reuses pTable's dead stack-arg slot), 3rd param's address is the parse output when a table is given, *pOut = nValue in the by-value path",
+   "compiles": 27,
+   "distance": 1004,
+   "last_problem": "sub_0000000140810790: ours is 552 bytes, the original is 559",
+   "best": true
+  },
+  {
+   "chat": "2r-w3zu",
+   "contributor": "claude",
+   "claimed": "2026-12-22 14:49:05Z",
+   "released": "2026-12-22 14:54:42Z",
+   "reason": "558 of 559 bytes by keeping a copy of nIndex next to its parameter (automut set 9); registers still differ from the first loop on (rbp/rsi for the key, count held in ecx vs edi)",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "sub_0000000140810790: ours is 558 bytes, the original is 559",
+   "best": true
+  }
+ ]
+}
