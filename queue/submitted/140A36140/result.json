@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A36140",
+ "target": "CmdQueue_140A36140::FlushInternal",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::_Load_barrier, ErrorInfo_0000000140A2C2B0::ErrorInfo_0000000140A2C2B0, ?A0x4409007e::PEAUPage_140A2B2E0::?$_Atomic_storage::load, ?A0x4409007e::PEAUPage_140A2B2E0::?$_Atomic_storage::compare_exchange_strong, ?A0x4409007e::PEAUPage_140A2B2E0::?$atomic::compare_exchange_weak, ?A0x4409007e::Push, ?A0x4409007e::PageAllocator_140A36140::sub_0000000140A2B2E0, Reset_140A36140::~Reset_140A36140, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_address_as, addressof"
+ ],
+ "functions_verified": [
+  "0x0000000140A36140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "635d6c81b886ccafd3d04a05983b5b0a4e32f7f4068026fdc9ce5f9d1717a69b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:15:57",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": []
+}
