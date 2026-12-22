@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:15:36Z",
+  "released": "2026-12-22 14:31:54Z",
+  "reason": "structure complete; original keeps this in r14 and the 8-element loop in rbx/rdi, ours gives this rbx as soon as the loop is present; see NOTES.md for what was tried",
+  "compiles": 104,
+  "distance": 1002,
+  "last_problem": "CmdListImpl_140A37420::CmdListImpl_140A37420: ours is 877 bytes, the original is 887",
+  "best": true
+ }
+]
