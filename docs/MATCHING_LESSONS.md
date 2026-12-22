@@ -2136,3 +2136,17 @@ Thirty-three functions, one template (widths 1 to 4 of OR, AND, min, max, flag c
 - **Mask the last lanes**: `t = and(vTail, load); vMask = vAll; a = Op(a, t);` keeps the early copy of the mask; doing it in one statement drops it.
 - Open: the float min/max with three calls (frame 0x10 larger, rcx's and r9's homes empty), the integer min/max (which value gets xmm3). Notes in
   work/<VA>/NOTES.md of each.
+
+## A clean-up lambda in a scope guard, and other last bytes (2r-cl12, 2026-12-22)
+
+- **The null test before a clean-up survives although the object was just written through** (`test rbx,rbx; je` on the error path of a
+  `Create...` function, the member address computed again instead of kept, 16 more bytes of frame): the clean-up is a lambda that captures by
+  reference, run by a guard object: `auto tClean = [&] { if (pNew) { pNew->~T(); pAllocator->Free(pNew); } }; Guard<decltype(tClean)>
+  tGuard(tClean); ... tGuard.Dismiss();`. A holder struct, `std::unique_ptr` with any deleter or the code written out all lose the test. Solves
+  0x140A24C70 (pm_dx12::Device::CreateGpuFence); its neighbours in pm_dx12 (0x140A24400, 0x140A23FE0) have the same shape.
+- **`T* p = new (pAllocator->Allocate(sizeof(T), 8)) T()`** with a defaulted constructor and default member values gives the zeroing followed by
+  the member stores, with no null test.
+- **An int index compared as 64-bit after its sign test** (`movsxd rcx,..; test ecx,ecx; js; cmp rcx,14h`): `if (n >= 0) { const unsigned long long i =
+  (unsigned long long)n; if (i < 20) return aTable + i; }` in an inline helper. In one condition the compare is narrowed to 32 bits (0x1402414C0).
+- **A store to an escaped local that ours keeps and the image drops** right before the last call: the last callee is `__declspec(noalias)` (0x140472120).
+- **A weak pointer's lock**: read the control block into a local once, lock that, and store that same local into the result (0x140963B50).
