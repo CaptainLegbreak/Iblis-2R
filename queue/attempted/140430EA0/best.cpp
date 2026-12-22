@@ -1,9 +1,28 @@
-// Non-original minimal unit/path and spawn-config views; the caller's unused third/fourth register slots are observed from its fifth/seventh stack arguments.
-struct Game;struct Room;struct Unit{int type;char pad[0x34];void* path;};struct SpawnConfig;
-extern SpawnConfig g_0000000141D29910; // 0x0000000141D29910
-// Fifth callee slot is genuinely unused: full guarded430A30 overwrites entryRSP+28 viaRBP+70 before any read. Keep ordinary source setup pending owner LTCG map.
-int sub_0000000140430A30(Game*,Room*,int,int,int,int,int,SpawnConfig*,unsigned short); // 0x0000000140430A30
-inline int X(Unit* unit){switch(unit->type){case 2:case 4:case 5:return *(int*)((char*)unit->path+0x10);default:if(unit->path)return *(unsigned short*)((char*)unit->path+2);return 0;}}
-inline int Y(Unit* unit){switch(unit->type){case 2:case 4:case 5:return *(int*)((char*)unit->path+0x14);default:if(unit->path)return *(unsigned short*)((char*)unit->path+6);return 0;}}
+#include "D2Assert.h"
+struct D2ActiveRoomStrc;
+struct Room_1402AB0A0;
+struct D2DynamicPathStrc { unsigned short unknown0; unsigned short nX; unsigned short unknown4; unsigned short nY; char unknown[0x20-8]; D2ActiveRoomStrc* pRoom; };
+struct D2StaticPathStrc { D2ActiveRoomStrc* pRoom; char unknown[8]; int nX; int nY; };
+struct D2UnitStrc { int dwUnitType; char unknown[0x38-4]; union { D2DynamicPathStrc* pDynamicPath; D2StaticPathStrc* pStaticPath; }; char gap[0x124-0x50]; unsigned int dwFlags; };
+// PATH_GetX/YPosition from Codex Path.cpp (006488C0/00648900), inlined by LTCG.
+inline int PATH_GetXPosition(D2DynamicPathStrc* pPath) { D2_ASSERT(pPath); return pPath->nX; }
+inline int PATH_GetYPosition(D2DynamicPathStrc* pPath) { D2_ASSERT(pPath); return pPath->nY; }
+// Coordinate accessors from Codex Units.cpp, preserving their original branches.
+inline int UNITS_GetX(D2UnitStrc* pUnit) { switch(pUnit->dwUnitType) { case 2: case 4: case 5: return pUnit->pStaticPath->nX; default: if (pUnit->pDynamicPath) return PATH_GetXPosition(pUnit->pDynamicPath); return 0; } }
+inline int UNITS_GetY(D2UnitStrc* pUnit) { switch(pUnit->dwUnitType) { case 2: case 4: case 5: return pUnit->pStaticPath->nY; default: if (pUnit->pDynamicPath) return PATH_GetYPosition(pUnit->pDynamicPath); return 0; } }
+extern char g_0000000141D29910[1]; // 0x0000000141D29910
+int sub_0000000140430A30(void* pGame, void* pSource, int nX, int nY, void* pUnknown, int nSkill, int nSize, void* pTable, unsigned short nArg); // 0x0000000140430A30
+// Runs the skill 0x154 handler at the unit's position; returns 0 for any other skill or without a unit.
 // 0x0000000140430EA0
-int sub_0000000140430EA0(Game* game,Room* room,int unused3,int unused4,Unit* target,int id,unsigned short flags){int result=0;if(id==340){if(!target)return 0;int x=X(target),y=Y(target);result=sub_0000000140430A30(game,room,x,y,0,340,8,&g_0000000141D29910,flags);}return result;}
+int sub_0000000140430EA0(void* pGame, void* pSource, void* pUnused3, void* pUnused4, D2UnitStrc* pUnit, int nSkill, unsigned short nArg)
+{
+    int nResult = 0;
+    if (nSkill == 0x154)
+    {
+        if (!pUnit)
+            return 0;
+        int nX = UNITS_GetX(pUnit);
+        nResult = sub_0000000140430A30(pGame, pSource, nX, UNITS_GetY(pUnit), pSource, 0x154, 8, g_0000000141D29910, nArg);
+    }
+    return nResult;
+}
