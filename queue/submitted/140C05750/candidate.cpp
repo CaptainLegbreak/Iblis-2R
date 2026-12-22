@@ -40,7 +40,7 @@ struct List_140C05750
     unsigned long long nCount;                  // 0x08
 };
 
-extern List_140C05750 g_00000001420BDB88;   // 0x00000001420BDB88
+static List_140C05750 g_00000001420BDB88;   // 0x00000001420BDB88
 
 // 0x0000000140C05750
 void sub_0000000140C05750()
