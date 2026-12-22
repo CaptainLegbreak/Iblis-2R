@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:06:08Z",
+  "released": "2026-12-22 11:11:10Z",
+  "reason": "frame layout and a merged 16-byte digest copy (movups vs 4 dword moves); see NOTES.md",
+  "compiles": 5,
+  "distance": 1012,
+  "last_problem": "sub_0000000140B6B820: ours is 288 bytes, the original is 300",
+  "best": true
+ }
+]
