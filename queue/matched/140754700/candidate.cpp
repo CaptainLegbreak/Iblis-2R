@@ -1,57 +1,31 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern char g_00000001417511C0[];   // 0x00000001417511C0
+// Blizzard::Telemetry::Fenway::Client::MemoryDetails::New, as protoc wrote it in settings_system_memory.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "settings_system_memory.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::MemoryDetails::SharedCtor() {
+  _cached_size_ = 0;
+  total_memory_gb_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_140754700
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned char n10, n11, n12, n13;   // 0x10
-    unsigned int n14, n18;   // 0x14
-    char pad1C[0x4];
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::MemoryDetails::MemoryDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.MemoryDetails)
+}
 
-    Object_140754700()
-    {
-        pVtbl = g_00000001417511C0;
-        n08 = 0;
-        n14 = 0;
-        n18 = 0;
-        n10 = 0;
-        n11 = 0;
-        n12 = 0;
-        n13 = 0;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::MemoryDetails::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::MemoryDetails::~MemoryDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.MemoryDetails)
+  SharedDtor();
+}
 
-// Allocates the object on the default allocator and constructs it in place; null when the allocation fails.
 // 0x0000000140754700
-Object_140754700* sub_0000000140754700()
-{
-    return new (GetAllocator()->Allocate(0x20, 0x10)) Object_140754700;
+Blizzard::Telemetry::Fenway::Client::MemoryDetails* Blizzard::Telemetry::Fenway::Client::MemoryDetails::New() const {
+  return new MemoryDetails;
 }

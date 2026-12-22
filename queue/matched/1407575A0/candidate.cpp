@@ -1,63 +1,34 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern char g_0000000141751838[];   // 0x0000000141751838
+// Blizzard::Telemetry::Fenway::Client::GameplaySettings::New, as protoc wrote it in settings_game_gameplay.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "settings_game_gameplay.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GameplaySettings::SharedCtor() {
+  _cached_size_ = 0;
+  auto_collect_gold_ = false;
+  combat_feedback_text_ = false;
+  selected_default_key_bindings_ = 0u;
+  item_drop_spacing_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_1407575A0
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    unsigned short n18;   // 0x18
-    char pad1A[0x2];
-    unsigned char n1C, n1D, n1E, n1F, n20, n21, n22, n23;   // 0x1C
-    char pad24[0x4];
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GameplaySettings::GameplaySettings()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GameplaySettings)
+}
 
-    Object_1407575A0()
-    {
-        pVtbl = g_0000000141751838;
-        n08 = 0;
-        n10 = 0;
-        n18 = 0;
-        n1C = 0;
-        n1D = 0;
-        n1E = 0;
-        n1F = 0;
-        n20 = 0;
-        n21 = 0;
-        n22 = 0;
-        n23 = 0;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GameplaySettings::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GameplaySettings::~GameplaySettings() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GameplaySettings)
+  SharedDtor();
+}
 
-// Member of the alloc-and-construct null-return family (on hold): placement new on the default allocator.
 // 0x00000001407575A0
-Object_1407575A0* sub_00000001407575A0()
-{
-    return new (GetAllocator()->Allocate(0x28, 0x10)) Object_1407575A0;
+Blizzard::Telemetry::Fenway::Client::GameplaySettings* Blizzard::Telemetry::Fenway::Client::GameplaySettings::New() const {
+  return new GameplaySettings;
 }

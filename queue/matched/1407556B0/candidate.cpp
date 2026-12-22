@@ -1,75 +1,40 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it (drafted by
-// tools/pbserialize.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Object_1407552E0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_1c() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline bool field_1c() const { return field_1c_; }
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline ::google::protobuf::uint32 field_18() const { return field_18_; }
-    inline bool has_field_1d() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline bool field_1d() const { return field_1d_; }
-    inline bool has_field_1e() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline bool field_1e() const { return field_1e_; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline ::google::protobuf::uint32 field_20() const { return field_20_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint32 field_18_;   // 0x18
-    bool field_1c_;   // 0x1C
-    bool field_1d_;   // 0x1D
-    bool field_1e_;   // 0x1E
-    ::google::protobuf::uint32 field_20_;   // 0x20
-};
+// Blizzard::Telemetry::Fenway::Client::AccessibilitySettings::SerializeWithCachedSizes, as protoc wrote it in settings_game_accessibility.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "settings_game_accessibility.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001407556B0
-void Object_1407552E0::SerializeWithCachedSizes(
+void Blizzard::Telemetry::Fenway::Client::AccessibilitySettings::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
-  // optional bool field_1c = 1;
-  if (has_field_1c()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      1, this->field_1c(), output);
+  // @@protoc_insertion_point(serialize_start:Blizzard.Telemetry.Fenway.Client.AccessibilitySettings)
+  // optional bool low_vision_mode_enabled = 1;
+  if (has_low_vision_mode_enabled()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(1, this->low_vision_mode_enabled(), output);
   }
 
-  // optional uint32 field_18 = 2;
-  if (has_field_18()) {
-    ::google::protobuf::internal::WireFormatLite::WriteUInt32(
-      2, this->field_18(), output);
+  // optional uint32 color_blind_mode = 2;
+  if (has_color_blind_mode()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->color_blind_mode(), output);
   }
 
-  // optional bool field_1d = 3;
-  if (has_field_1d()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      3, this->field_1d(), output);
+  // optional bool subtitles_enabled = 3;
+  if (has_subtitles_enabled()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(3, this->subtitles_enabled(), output);
   }
 
-  // optional bool field_1e = 4;
-  if (has_field_1e()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      4, this->field_1e(), output);
+  // optional bool npc_greetings_subtitles_enabled = 4;
+  if (has_npc_greetings_subtitles_enabled()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(4, this->npc_greetings_subtitles_enabled(), output);
   }
 
-  // optional uint32 field_20 = 5;
-  if (has_field_20()) {
-    ::google::protobuf::internal::WireFormatLite::WriteUInt32(
-      5, this->field_20(), output);
+  // optional uint32 color_blind_strength = 5;
+  if (has_color_blind_strength()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(5, this->color_blind_strength(), output);
   }
 
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Blizzard.Telemetry.Fenway.Client.AccessibilitySettings)
 }

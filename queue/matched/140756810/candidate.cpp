@@ -1,75 +1,41 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it (drafted by
-// tools/pbserialize.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Message_1407569E0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline ::google::protobuf::uint32 field_18() const { return field_18_; }
-    inline bool has_field_1c() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline ::google::protobuf::uint32 field_1c() const { return field_1c_; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline const ::google::protobuf::string& field_20() const { return *field_20_; }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline ::google::protobuf::uint64 field_28() const { return field_28_; }
-    inline bool has_field_30() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline float field_30() const { return field_30_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint32 field_18_;   // 0x18
-    ::google::protobuf::uint32 field_1c_;   // 0x1C
-    ::google::protobuf::string* field_20_;   // 0x20
-    ::google::protobuf::uint64 field_28_;   // 0x28
-    float field_30_;   // 0x30
-};
+// Blizzard::Telemetry::Fenway::Client::GpuDetails::SerializeWithCachedSizes, as protoc wrote it in settings_system_gpu.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "settings_system_gpu.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000140756810
-void Message_1407569E0::SerializeWithCachedSizes(
+void Blizzard::Telemetry::Fenway::Client::GpuDetails::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
-  // optional uint32 field_18 = 1;
-  if (has_field_18()) {
-    ::google::protobuf::internal::WireFormatLite::WriteUInt32(
-      1, this->field_18(), output);
+  // @@protoc_insertion_point(serialize_start:Blizzard.Telemetry.Fenway.Client.GpuDetails)
+  // optional uint32 vendor_id = 1;
+  if (has_vendor_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(1, this->vendor_id(), output);
   }
 
-  // optional uint32 field_1c = 2;
-  if (has_field_1c()) {
-    ::google::protobuf::internal::WireFormatLite::WriteUInt32(
-      2, this->field_1c(), output);
+  // optional uint32 device_id = 2;
+  if (has_device_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->device_id(), output);
   }
 
-  // optional string field_20 = 3;
-  if (has_field_20()) {
+  // optional string device_name = 3;
+  if (has_device_name()) {
     ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      3, this->field_20(), output);
+      3, this->device_name(), output);
   }
 
-  // optional uint64 field_28 = 4;
-  if (has_field_28()) {
-    ::google::protobuf::internal::WireFormatLite::WriteUInt64(
-      4, this->field_28(), output);
+  // optional uint64 driver_version = 4;
+  if (has_driver_version()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(4, this->driver_version(), output);
   }
 
-  // optional float field_30 = 6;
-  if (has_field_30()) {
-    ::google::protobuf::internal::WireFormatLite::WriteFloat(
-      6, this->field_30(), output);
+  // optional float video_memory_size_gb = 6;
+  if (has_video_memory_size_gb()) {
+    ::google::protobuf::internal::WireFormatLite::WriteFloat(6, this->video_memory_size_gb(), output);
   }
 
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Blizzard.Telemetry.Fenway.Client.GpuDetails)
 }

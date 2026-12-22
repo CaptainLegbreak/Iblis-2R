@@ -1,108 +1,77 @@
-// A protobuf 2.6 generated message's ByteSize
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Message_14075E900 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_bit0() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline bool has_bit1() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline bool has_bit2() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline bool has_bit3() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline bool has_bit4() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline bool has_bit5() const { return (_has_bits_[0] & 0x00000020u) != 0; }
-    inline bool has_bit6() const { return (_has_bits_[0] & 0x00000040u) != 0; }
-    inline bool has_bit7() const { return (_has_bits_[0] & 0x00000080u) != 0; }
-    inline bool has_bit8() const { return (_has_bits_[0] & 0x00000100u) != 0; }
-    inline bool has_bit9() const { return (_has_bits_[0] & 0x00000200u) != 0; }
-    inline bool has_bit10() const { return (_has_bits_[0] & 0x00000400u) != 0; }
-    inline bool has_bit11() const { return (_has_bits_[0] & 0x00000800u) != 0; }
-    inline bool has_bit12() const { return (_has_bits_[0] & 0x00001000u) != 0; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-};
+// Blizzard::Telemetry::Fenway::Client::UniqueBonusState::ByteSize, as protoc wrote it in common_attacker_state.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "common_attacker_state.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014075E900
-int Message_14075E900::ByteSize() const {
+int Blizzard::Telemetry::Fenway::Client::UniqueBonusState::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional bool
-    if (has_bit0()) {
+    // optional bool aura_enchanted = 1;
+    if (has_aura_enchanted()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit1()) {
+    // optional bool cursed = 2;
+    if (has_cursed()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit2()) {
+    // optional bool cold_enchanted = 3;
+    if (has_cold_enchanted()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit3()) {
+    // optional bool extra_fast = 4;
+    if (has_extra_fast()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit4()) {
+    // optional bool fire_enchanted = 5;
+    if (has_fire_enchanted()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit5()) {
+    // optional bool lightning_enchanted = 6;
+    if (has_lightning_enchanted()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit6()) {
+    // optional bool magic_resistant = 7;
+    if (has_magic_resistant()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit7()) {
+    // optional bool mana_burn = 8;
+    if (has_mana_burn()) {
       total_size += 1 + 1;
     }
 
   }
   if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
-    // optional bool
-    if (has_bit8()) {
+    // optional bool multi_shot = 9;
+    if (has_multi_shot()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit9()) {
+    // optional bool spectral_hit = 10;
+    if (has_spectral_hit()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit10()) {
+    // optional bool stone_skin = 11;
+    if (has_stone_skin()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit11()) {
+    // optional bool extra_strong = 12;
+    if (has_extra_strong()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit12()) {
+    // optional bool teleport = 13;
+    if (has_teleport()) {
       total_size += 1 + 1;
     }
 

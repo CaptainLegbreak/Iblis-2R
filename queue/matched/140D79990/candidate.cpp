@@ -1,47 +1,28 @@
-#include "D2R/Allocator.h"
-#include <cstring>
-#include <new>
+// Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate::New, as protoc wrote it in game_quest_reward_update.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#include "game_quest_reward_update.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-typedef unsigned long long size_t;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate::SharedCtor() {
+  _cached_size_ = 0;
+  user_data_ = NULL;
+  quest_reward_details_ = NULL;
+  inventory_state_ = NULL;
+  skill_state_ = NULL;
+  character_details_ = NULL;
+  game_context_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-extern const char g_00000001417A68D0[];   // 0x00000001417A68D0
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate::QuestRewardUpdate()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate)
+}
 
-struct Object_140D79990
-{
-    Object_140D79990()
-    {
-        pVtbl = g_00000001417A68D0;
-        q08 = 0;
-        q28 = 0;
-        q30 = 0;
-        d38 = 0;
-        q10 = 0;
-        q18 = 0;
-        q20 = 0;
-        q40 = 0;
-        q48 = 0;
-        q50 = 0;
-        q58 = 0;
-    }
-
-    const void* pVtbl;                      // 0x00
-    unsigned long long q08;                 // 0x08
-    unsigned long long q10;                 // 0x10
-    unsigned long long q18;                 // 0x18
-    unsigned long long q20;                 // 0x20
-    unsigned long long q28;                 // 0x28
-    unsigned long long q30;                 // 0x30
-    int d38;                                // 0x38
-    unsigned long long q40;                 // 0x40
-    unsigned long long q48;                 // 0x48
-    unsigned long long q50;                 // 0x50
-    unsigned long long q58;                 // 0x58
-};
-
-// Allocates and constructs an empty object (0x60 bytes, 16-aligned).
 // 0x0000000140D79990
-Object_140D79990* sub_0000000140D79990()
-{
-    void* pMemory = GetAllocator()->Allocate(0x60, 0x10);
-    return pMemory ? new (pMemory) Object_140D79990() : 0;
+Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate* Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate::New() const {
+  return new QuestRewardUpdate;
 }

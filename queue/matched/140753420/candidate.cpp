@@ -1,91 +1,32 @@
-
-#include <cstring>
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct ProtoString_1413B9650
-{
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
-
-    void Clear()
-    {
-        pData[0] = 0;
-        nSize = 0;
-    }
-};
-
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-
-struct Message_140753420
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int nHasBits;
-    int nCachedSize;
-    ProtoString_1413B9650* pName;
-    int aValues[2];
-    bool aFlags[3];
-
-    void Clear();
-};
+// Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings::Clear, as protoc wrote it in settings_game_online_creation.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "settings_game_online_creation.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000140753420
-void Message_140753420::Clear()
-{
-    if (nHasBits & 0x3F)
-    {
-        memset(aValues, 0, sizeof(aValues) + sizeof(aFlags));
-        if ((nHasBits & 1) && pName != g_0000000141DEAF58)
-            pName->Clear();
+void Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<OnlineGameCreationSettings*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 63) {
+    ZR_(max_number_of_players_, automatically_accept_party_invites_);
+    if (has_difficulty()) {
+      if (difficulty_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        difficulty_->clear();
+      }
     }
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

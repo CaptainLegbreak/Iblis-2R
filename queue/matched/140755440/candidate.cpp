@@ -1,126 +1,87 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "D2R/Allocator.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-
-bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
-
-class Object_1407552E0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-
-    Object_1407552E0();
-    virtual ~Object_1407552E0() {}
-
-    Object_1407552E0* New() const;   // 0x0000000140755350
-    void Clear();   // 0x00000001407553C0
-    bool IsInitialized() const;   // 0x00000001400A8580
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-    int ByteSize() const;   // 0x00000001407558A0
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001407556B0
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001407557D0
-    int GetCachedSize() const;   // 0x0000000140711E80
-    void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-    void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001407559A0
-    void SetCachedSize(int size) const;   // 0x0000000140712760
-    ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140755CA0
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-    inline void set_has_field4() { _has_bits_[0] |= 0x00000008u; }
-    inline void set_has_field5() { _has_bits_[0] |= 0x00000010u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint32 field2_;
-    bool field1_;
-    bool field3_;
-    bool field4_;
-    ::google::protobuf::uint32 field5_;
-};
+// Blizzard::Telemetry::Fenway::Client::AccessibilitySettings::MergePartialFromCodedStream, as protoc wrote it in settings_game_accessibility.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "settings_game_accessibility.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "settings_game_accessibility.ltcg.h"
 
 // 0x0000000140755440
-bool Object_1407552E0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool Blizzard::Telemetry::Fenway::Client::AccessibilitySettings::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:Blizzard.Telemetry.Fenway.Client.AccessibilitySettings)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional bool field1 = 1;
+      // optional bool low_vision_mode_enabled = 1;
       case 1: {
         if (tag == 8) {
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field1_)));
-          set_has_field1();
+                 input, &low_vision_mode_enabled_)));
+          set_has_low_vision_mode_enabled();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(16)) goto parse_field2;
+        if (input->ExpectTag(16)) goto parse_color_blind_mode;
         break;
       }
 
-      // optional uint32 field2 = 2;
+      // optional uint32 color_blind_mode = 2;
       case 2: {
         if (tag == 16) {
-         parse_field2:
-          DO_((sub_0000000140711F50(input, &field2_)));
-          set_has_field2();
+         parse_color_blind_mode:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &color_blind_mode_)));
+          set_has_color_blind_mode();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(24)) goto parse_field3;
+        if (input->ExpectTag(24)) goto parse_subtitles_enabled;
         break;
       }
 
-      // optional bool field3 = 3;
+      // optional bool subtitles_enabled = 3;
       case 3: {
         if (tag == 24) {
-         parse_field3:
+         parse_subtitles_enabled:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field3_)));
-          set_has_field3();
+                 input, &subtitles_enabled_)));
+          set_has_subtitles_enabled();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(32)) goto parse_field4;
+        if (input->ExpectTag(32)) goto parse_npc_greetings_subtitles_enabled;
         break;
       }
 
-      // optional bool field4 = 4;
+      // optional bool npc_greetings_subtitles_enabled = 4;
       case 4: {
         if (tag == 32) {
-         parse_field4:
+         parse_npc_greetings_subtitles_enabled:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field4_)));
-          set_has_field4();
+                 input, &npc_greetings_subtitles_enabled_)));
+          set_has_npc_greetings_subtitles_enabled();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(40)) goto parse_field5;
+        if (input->ExpectTag(40)) goto parse_color_blind_strength;
         break;
       }
 
-      // optional uint32 field5 = 5;
+      // optional uint32 color_blind_strength = 5;
       case 5: {
         if (tag == 40) {
-         parse_field5:
-          DO_((sub_0000000140711F50(input, &field5_)));
-          set_has_field5();
+         parse_color_blind_strength:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &color_blind_strength_)));
+          set_has_color_blind_strength();
         } else {
           goto handle_unusual;
         }
@@ -142,8 +103,10 @@ bool Object_1407552E0::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:Blizzard.Telemetry.Fenway.Client.AccessibilitySettings)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:Blizzard.Telemetry.Fenway.Client.AccessibilitySettings)
   return false;
 #undef DO_
 }

@@ -1,87 +1,26 @@
-
-#include <cstring>
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Item_1407245B0
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void Reset();
-};
-
-struct List_1407245B0
-{
-    Item_1407245B0** ppItems;   // 0x00
-    int nCount;                 // 0x08
-};
-struct Message_14075A140
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int nHasBits;
-    int nCachedSize;
-    int aValues[4];
-    List_1407245B0 tItems;
-
-    void Clear();
-};
+// Blizzard::Telemetry::Fenway::Client::SkillState::Clear, as protoc wrote it in common_skill_state.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "common_skill_state.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014075A140
-void Message_14075A140::Clear()
-{
-    memset(aValues, 0, sizeof(aValues));
-    for (int i = 0; i < tItems.nCount; ++i)
-        tItems.ppItems[i]->Reset();
-    tItems.nCount = 0;
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+void Blizzard::Telemetry::Fenway::Client::SkillState::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<SkillState*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  ZR_(skill_points_used_, skill_points_available_);
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  skills_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

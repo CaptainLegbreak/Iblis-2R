@@ -1,65 +1,40 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-
-class Message_140748F50;
-bool sub_00000001407130C0(::google::protobuf::io::CodedInputStream* input, Message_140748F50* value);   // 0x00000001407130C0
-
-// the message whose vtable at slot 0 has 0x0000000140D73C30 (its deleting destructor)
-class Object_140D73C30 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Message_140748F50* mutable_field1();   // 0x0000000140718AE0
-
-    Object_140D73C30();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_140748F50* field1_;
-    ::google::protobuf::uint64 field2_;
-};
+// Blizzard::Telemetry::Fenway::Client::LobbyActivityChanged::MergePartialFromCodedStream, as protoc wrote it in frontend_lobby_activity_changed.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "frontend_lobby_activity_changed.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "frontend_lobby_activity_changed.ltcg.h"
 
 // 0x0000000140D73DC0
-bool Object_140D73C30::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool Blizzard::Telemetry::Fenway::Client::LobbyActivityChanged::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:Blizzard.Telemetry.Fenway.Client.LobbyActivityChanged)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Message_140748F50 field1 = 1;
+      // optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_00000001407130C0(input, mutable_field1()));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_user_data()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(16)) goto parse_field2;
+        if (input->ExpectTag(16)) goto parse_duration_spent_ms;
         break;
       }
 
-      // optional uint64 field2 = 2;
+      // optional uint64 duration_spent_ms = 2;
       case 2: {
         if (tag == 16) {
-         parse_field2:
+         parse_duration_spent_ms:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field2_)));
-          set_has_field2();
+                 input, &duration_spent_ms_)));
+          set_has_duration_spent_ms();
         } else {
           goto handle_unusual;
         }
@@ -81,8 +56,10 @@ bool Object_140D73C30::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:Blizzard.Telemetry.Fenway.Client.LobbyActivityChanged)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:Blizzard.Telemetry.Fenway.Client.LobbyActivityChanged)
   return false;
 #undef DO_
 }

@@ -1,38 +1,33 @@
-#include "D2R/Allocator.h"
-#include <new>
+// Blizzard::Telemetry::Fenway::Client::InventoryState::New, as protoc wrote it in common_inventory_state.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "common_inventory_state.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_0000000141752258[];   // 0x0000000141752258
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::InventoryState::SharedCtor() {
+  _cached_size_ = 0;
+  gold_carried_ = GOOGLE_ULONGLONG(0);
+  gold_bank_ = GOOGLE_ULONGLONG(0);
+  charm_count_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-struct Object_14075C5F0
-{
-    Object_14075C5F0()
-    {
-        pVtbl = g_0000000141752258;
-        pFirst = 0;
-        pThird = 0;
-        pFourth = 0;
-        nFifth = 0;
-        pSecond = 0;
-        pSixth = 0;
-        pSeventh = 0;
-        nEighth = 0;
-    }
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::InventoryState::InventoryState()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.InventoryState)
+}
 
-    const void* pVtbl;                      // 0x00
-    void* pFirst;                           // 0x08
-    void* pSecond;                          // 0x10
-    void* pThird;                           // 0x18
-    void* pFourth;                          // 0x20
-    int nFifth;                             // 0x28
-    void* pSixth;                           // 0x30
-    void* pSeventh;                         // 0x38
-    int nEighth;                            // 0x40
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::InventoryState::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-// Allocates a 0x48-byte object through the default allocator and initialises it with its vtable and zeroed fields.
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::InventoryState::~InventoryState() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.InventoryState)
+  SharedDtor();
+}
+
 // 0x000000014075C5F0
-Object_14075C5F0* sub_000000014075C5F0()
-{
-    void* pMemory = GetAllocator()->Allocate(0x48, 16);
-    return pMemory ? new (pMemory) Object_14075C5F0() : nullptr;
+Blizzard::Telemetry::Fenway::Client::InventoryState* Blizzard::Telemetry::Fenway::Client::InventoryState::New() const {
+  return new InventoryState;
 }

@@ -1,14 +1,48 @@
-#define IBLIS_NOINLINE __declspec(noinline)
-namespace {
-// 0x0000000140A6BCC0
-static IBLIS_NOINLINE int UnknownVar64_11AD2E0(unsigned long long value){if(value<0x800000000ull){if(value<0x80)return 1;if(value<0x4000)return 2;if(value<0x200000)return 3;return value<0x10000000?4:5;}if(value<0x40000000000ull)return 6;if(value<0x2000000000000ull)return 7;if(value<0x100000000000000ull)return 8;return value<0x8000000000000000ull?9:10;}
-}
-struct Unknown_14074CA20{void* data;unsigned long long size;};
-int Size(Unknown_14074CA20**); // 0x0000000140A6CFB0
-struct Child_14075A570;
-int sub_000000014075AC60(Child_14075A570*); // 0x000000014075AC60
-struct Message_14075A570{void* vtable;Unknown_14074CA20* unknown;unsigned flags;mutable int cached;unsigned long long first,second;Child_14075A570** children;int count; int ByteSize() const; Child_14075A570* At(int i)const{return children[i];}};
-// Inferred generated-message size calculation. Actual private Varint64 body retains flags across its call.
-// 0x000000014075A570
-int Message_14075A570::ByteSize() const{auto self=this;int total=0;unsigned flags=self->flags;if((unsigned char)flags){if(flags&1)total=UnknownVar64_11AD2E0(self->first)+1;flags>>=1;if((unsigned char)flags&1)total+=UnknownVar64_11AD2E0(self->second)+1;}total+=self->count;for(int i=0;i<self->count;++i)total+=sub_000000014075AC60(self->At(i));if(self->unknown&&self->unknown->size)total+=Size(const_cast<Unknown_14074CA20**>(&self->unknown));self->cached=total;return total;}
+// Blizzard::Telemetry::Fenway::Client::SkillState::ByteSize, as protoc wrote it in common_skill_state.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "common_skill_state.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "common_skill_state.ltcg.h"
 
+// 0x000000014075A570
+int Blizzard::Telemetry::Fenway::Client::SkillState::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint64 skill_points_used = 1;
+    if (has_skill_points_used()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->skill_points_used());
+    }
+
+    // optional uint64 skill_points_available = 2;
+    if (has_skill_points_available()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->skill_points_available());
+    }
+
+  }
+  // repeated .Blizzard.Telemetry.Fenway.Client.Skill skills = 3;
+  total_size += 1 * this->skills_size();
+  for (int i = 0; i < this->skills_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->skills(i));
+  }
+
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}

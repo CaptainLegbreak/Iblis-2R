@@ -1,109 +1,72 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "D2R/Allocator.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-
-bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
-
-class Object_140757530 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-
-    Object_140757530();
-    virtual ~Object_140757530() {}
-
-    Object_140757530* New() const;   // 0x00000001407575A0
-    void Clear();   // 0x0000000140752410
-    bool IsInitialized() const;   // 0x00000001400A8580
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-    int ByteSize() const;   // 0x00000001407579B0
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140757810
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140757900
-    int GetCachedSize() const;   // 0x0000000140711E80
-    void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-    void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140757AA0
-    void SetCachedSize(int size) const;   // 0x0000000140712760
-    ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140757D80
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-    inline void set_has_field4() { _has_bits_[0] |= 0x00000008u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    bool field1_;
-    bool field2_;
-    ::google::protobuf::uint32 field3_;
-    ::google::protobuf::uint32 field4_;
-};
+// Blizzard::Telemetry::Fenway::Client::GameplaySettings::MergePartialFromCodedStream, as protoc wrote it in settings_game_gameplay.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "settings_game_gameplay.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "settings_game_gameplay.ltcg.h"
 
 // 0x0000000140757610
-bool Object_140757530::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool Blizzard::Telemetry::Fenway::Client::GameplaySettings::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:Blizzard.Telemetry.Fenway.Client.GameplaySettings)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional bool field1 = 1;
+      // optional bool auto_collect_gold = 1;
       case 1: {
         if (tag == 8) {
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field1_)));
-          set_has_field1();
+                 input, &auto_collect_gold_)));
+          set_has_auto_collect_gold();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(16)) goto parse_field2;
+        if (input->ExpectTag(16)) goto parse_combat_feedback_text;
         break;
       }
 
-      // optional bool field2 = 2;
+      // optional bool combat_feedback_text = 2;
       case 2: {
         if (tag == 16) {
-         parse_field2:
+         parse_combat_feedback_text:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field2_)));
-          set_has_field2();
+                 input, &combat_feedback_text_)));
+          set_has_combat_feedback_text();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(24)) goto parse_field3;
+        if (input->ExpectTag(24)) goto parse_selected_default_key_bindings;
         break;
       }
 
-      // optional uint32 field3 = 3;
+      // optional uint32 selected_default_key_bindings = 3;
       case 3: {
         if (tag == 24) {
-         parse_field3:
-          DO_((sub_0000000140711F50(input, &field3_)));
-          set_has_field3();
+         parse_selected_default_key_bindings:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &selected_default_key_bindings_)));
+          set_has_selected_default_key_bindings();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(32)) goto parse_field4;
+        if (input->ExpectTag(32)) goto parse_item_drop_spacing;
         break;
       }
 
-      // optional uint32 field4 = 4;
+      // optional uint32 item_drop_spacing = 4;
       case 4: {
         if (tag == 32) {
-         parse_field4:
-          DO_((sub_0000000140711F50(input, &field4_)));
-          set_has_field4();
+         parse_item_drop_spacing:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &item_drop_spacing_)));
+          set_has_item_drop_spacing();
         } else {
           goto handle_unusual;
         }
@@ -125,8 +88,10 @@ bool Object_140757530::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:Blizzard.Telemetry.Fenway.Client.GameplaySettings)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:Blizzard.Telemetry.Fenway.Client.GameplaySettings)
   return false;
 #undef DO_
 }

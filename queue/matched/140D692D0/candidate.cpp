@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// Blizzard::Telemetry::Fenway::Client::CompletedRespec::GetMetadata, as protoc wrote it in game_completed_respec.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "game_completed_respec.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_0000000140D67620(void* p1, void* p2);   // 0x0000000140D67620
-extern void* g_0000000141F64C78;   // 0x0000000141F64C78
-extern void* g_0000000141F64C60;   // 0x0000000141F64C60
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+extern const ::google::protobuf::Descriptor* CompletedRespec_descriptor_;   // 0x0000000141F64C78
+extern const ::google::protobuf::internal::GeneratedMessageReflection* CompletedRespec_reflection_;   // 0x0000000141F64C60
+void protobuf_AssignDescriptorsOnce();   // 0x0000000140D67620
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
 // 0x0000000140D692D0
-void** sub_0000000140D692D0(void* p1, void** pOut)
-{
-    sub_0000000140D67620(p1, pOut);
-    pOut[0] = g_0000000141F64C78;
-    pOut[1] = g_0000000141F64C60;
-    return pOut;
+::google::protobuf::Metadata Blizzard::Telemetry::Fenway::Client::CompletedRespec::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = CompletedRespec_descriptor_;
+  metadata.reflection = CompletedRespec_reflection_;
+  return metadata;
 }

@@ -1,147 +1,80 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it (drafted by
-// tools/pbserialize.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Message_14075E900 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline bool field_18() const { return field_18_; }
-    inline bool has_field_19() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline bool field_19() const { return field_19_; }
-    inline bool has_field_1a() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline bool field_1a() const { return field_1a_; }
-    inline bool has_field_1b() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline bool field_1b() const { return field_1b_; }
-    inline bool has_field_1c() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline bool field_1c() const { return field_1c_; }
-    inline bool has_field_1d() const { return (_has_bits_[0] & 0x00000020u) != 0; }
-    inline bool field_1d() const { return field_1d_; }
-    inline bool has_field_1e() const { return (_has_bits_[0] & 0x00000040u) != 0; }
-    inline bool field_1e() const { return field_1e_; }
-    inline bool has_field_1f() const { return (_has_bits_[0] & 0x00000080u) != 0; }
-    inline bool field_1f() const { return field_1f_; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000100u) != 0; }
-    inline bool field_20() const { return field_20_; }
-    inline bool has_field_21() const { return (_has_bits_[0] & 0x00000200u) != 0; }
-    inline bool field_21() const { return field_21_; }
-    inline bool has_field_22() const { return (_has_bits_[0] & 0x00000400u) != 0; }
-    inline bool field_22() const { return field_22_; }
-    inline bool has_field_23() const { return (_has_bits_[0] & 0x00000800u) != 0; }
-    inline bool field_23() const { return field_23_; }
-    inline bool has_field_24() const { return (_has_bits_[0] & 0x00001000u) != 0; }
-    inline bool field_24() const { return field_24_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    bool field_18_;   // 0x18
-    bool field_19_;   // 0x19
-    bool field_1a_;   // 0x1A
-    bool field_1b_;   // 0x1B
-    bool field_1c_;   // 0x1C
-    bool field_1d_;   // 0x1D
-    bool field_1e_;   // 0x1E
-    bool field_1f_;   // 0x1F
-    bool field_20_;   // 0x20
-    bool field_21_;   // 0x21
-    bool field_22_;   // 0x22
-    bool field_23_;   // 0x23
-    bool field_24_;   // 0x24
-};
+// Blizzard::Telemetry::Fenway::Client::UniqueBonusState::SerializeWithCachedSizes, as protoc wrote it in common_attacker_state.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "common_attacker_state.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014075E4B0
-void Message_14075E900::SerializeWithCachedSizes(
+void Blizzard::Telemetry::Fenway::Client::UniqueBonusState::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
-  // optional bool field_18 = 1;
-  if (has_field_18()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      1, this->field_18(), output);
+  // @@protoc_insertion_point(serialize_start:Blizzard.Telemetry.Fenway.Client.UniqueBonusState)
+  // optional bool aura_enchanted = 1;
+  if (has_aura_enchanted()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(1, this->aura_enchanted(), output);
   }
 
-  // optional bool field_19 = 2;
-  if (has_field_19()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      2, this->field_19(), output);
+  // optional bool cursed = 2;
+  if (has_cursed()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(2, this->cursed(), output);
   }
 
-  // optional bool field_1a = 3;
-  if (has_field_1a()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      3, this->field_1a(), output);
+  // optional bool cold_enchanted = 3;
+  if (has_cold_enchanted()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(3, this->cold_enchanted(), output);
   }
 
-  // optional bool field_1b = 4;
-  if (has_field_1b()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      4, this->field_1b(), output);
+  // optional bool extra_fast = 4;
+  if (has_extra_fast()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(4, this->extra_fast(), output);
   }
 
-  // optional bool field_1c = 5;
-  if (has_field_1c()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      5, this->field_1c(), output);
+  // optional bool fire_enchanted = 5;
+  if (has_fire_enchanted()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(5, this->fire_enchanted(), output);
   }
 
-  // optional bool field_1d = 6;
-  if (has_field_1d()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      6, this->field_1d(), output);
+  // optional bool lightning_enchanted = 6;
+  if (has_lightning_enchanted()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(6, this->lightning_enchanted(), output);
   }
 
-  // optional bool field_1e = 7;
-  if (has_field_1e()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      7, this->field_1e(), output);
+  // optional bool magic_resistant = 7;
+  if (has_magic_resistant()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(7, this->magic_resistant(), output);
   }
 
-  // optional bool field_1f = 8;
-  if (has_field_1f()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      8, this->field_1f(), output);
+  // optional bool mana_burn = 8;
+  if (has_mana_burn()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(8, this->mana_burn(), output);
   }
 
-  // optional bool field_20 = 9;
-  if (has_field_20()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      9, this->field_20(), output);
+  // optional bool multi_shot = 9;
+  if (has_multi_shot()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(9, this->multi_shot(), output);
   }
 
-  // optional bool field_21 = 10;
-  if (has_field_21()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      10, this->field_21(), output);
+  // optional bool spectral_hit = 10;
+  if (has_spectral_hit()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(10, this->spectral_hit(), output);
   }
 
-  // optional bool field_22 = 11;
-  if (has_field_22()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      11, this->field_22(), output);
+  // optional bool stone_skin = 11;
+  if (has_stone_skin()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(11, this->stone_skin(), output);
   }
 
-  // optional bool field_23 = 12;
-  if (has_field_23()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      12, this->field_23(), output);
+  // optional bool extra_strong = 12;
+  if (has_extra_strong()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(12, this->extra_strong(), output);
   }
 
-  // optional bool field_24 = 13;
-  if (has_field_24()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      13, this->field_24(), output);
+  // optional bool teleport = 13;
+  if (has_teleport()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(13, this->teleport(), output);
   }
 
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Blizzard.Telemetry.Fenway.Client.UniqueBonusState)
 }

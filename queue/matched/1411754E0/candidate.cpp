@@ -1,57 +1,31 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern void* g_00000001417CBD98[];   // 0x00000001417CBD98
+// bgs::protocol::account::v1::AccountId::New, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHCTOR void bgs::protocol::account::v1::AccountId::SharedCtor() {
+  _cached_size_ = 0;
+  id_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_1411754E0
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned char n10, n11, n12, n13;   // 0x10
-    unsigned int n14, n18;   // 0x14
-    char pad1C[0x4];
+IBLIS_CTOR bgs::protocol::account::v1::AccountId::AccountId()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.AccountId)
+}
 
-    Object_1411754E0()
-    {
-        pVtbl = g_00000001417CBD98;
-        n08 = 0;
-        n14 = 0;
-        n18 = 0;
-        n10 = 0;
-        n11 = 0;
-        n12 = 0;
-        n13 = 0;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::account::v1::AccountId::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR bgs::protocol::account::v1::AccountId::~AccountId() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.AccountId)
+  SharedDtor();
+}
 
-// Allocates the object on the default allocator and constructs it in place; null when the allocation fails.
 // 0x00000001411754E0
-Object_1411754E0* sub_00000001411754E0()
-{
-    return new (GetAllocator()->Allocate(0x20, 0x10)) Object_1411754E0;
+bgs::protocol::account::v1::AccountId* bgs::protocol::account::v1::AccountId::New() const {
+  return new AccountId;
 }
