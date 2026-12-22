@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "time": "2026-12-22 07:49:50Z",
+  "reason": "same shape as 0x140EABF20 with subps; blocked on the same prologue and tail-call difference (notes there)"
+ }
+]
