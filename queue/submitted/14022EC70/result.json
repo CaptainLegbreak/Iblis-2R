@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014022EC70",
+ "target": "sub_000000014022EC70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnitVersion, Version, Stat"
+ ],
+ "functions_verified": [
+  "0x000000014022EC70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bfa7a19e0554313515cf285bc8dcd6f6f0c016585b56fdb0631e34be51ca3776",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:53:54",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 10:15:00",
+   "released": "2026-12-17 10:22:38",
+   "reason": "292B/1byte opcode39: XORCL (32) vsnativeXORECX (33). Common-returnversion fixes13baselinebytes; widenedreturn293/extrazeroNV CSE regression. Protectedcallees onlydeclared.",
+   "compiles": 3,
+   "distance": 1,
+   "last_problem": "sub_000000014022EC70: ours is 293 bytes, the original is 292",
+   "best": true
+  }
+ ]
+}

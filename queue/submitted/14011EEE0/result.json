@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014011EEE0",
+ "target": "MISSILE_CltDoSubMissiles",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, ClassId, GetRecord, Level, GetOwner, UnitType, FramesLeft, Remaining, Common, Stamp, ResetLight, DefaultBody, Count, Dispatch"
+ ],
+ "functions_verified": [
+  "0x000000014011EEE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8a71644509339f7f3734141f31c9c0d7a20245ed02bf4eebbffa4c04cb48af68",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:53:54",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 18:59:25",
+   "released": "2026-12-19 19:16:52",
+   "reason": "Actual nullable ClassId helper at lookup+formula restores840B ONLY1byte: XOR CL vs nativeECX at1AA. Complete supported formula3B4A90 explicitly uchar dataset; getter promotion inert, no dishonest API widening. Full source retained.",
+   "compiles": 5,
+   "distance": 1,
+   "last_problem": "MISSILE_CltDoSubMissiles: 1 byte(s) differ, first at +0x1aa: ours 32 c9 eb c6 3b f8 7d 16 / original 33 c9 eb c6 3b f8 7d 16",
+   "best": true
+  }
+ ]
+}

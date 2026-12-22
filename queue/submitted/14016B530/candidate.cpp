@@ -7,7 +7,7 @@ struct Unit_14027D6D0;
 struct Record_14025BCE0
 {
     char pad000[0x13A];
-    bool bBlocked;                          // 0x13A
+    bool nFlag13A;                          // 0x13A
     char pad13B[0x1C0 - 0x13B];
 };
 
@@ -34,7 +34,7 @@ struct PlayerView_14016B530
 struct Settings_077F30
 {
     char pad00[0x5C];
-    uint8_t nMode;                          // 0x5C
+    uint8_t n5C;                          // 0x5C
 };
 
 struct Request_14016B530
@@ -48,7 +48,7 @@ struct Result_14016B530
     long long nValue;                       // 0x00
 };
 
-extern int g_0000000141EBE5EC;   // 0x0000000141EBE5EC
+extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 extern Settings_077F30* g_0000000141E11688;   // 0x0000000141E11688
 
 Unit* sub_0000000140073B10(int nId);   // 0x0000000140073B10
@@ -59,20 +59,28 @@ int sub_000000014027F560(D2UnitStrc* pUnit, unsigned char nForm, int bFlag);   /
 void* sub_000000014027D6D0(Unit_14027D6D0* pUnit);   // 0x000000014027D6D0
 int sub_0000000140286420(void* pContext, Unit* pTarget, int nValue, Result_14016B530* pOutA, Result_14016B530* pOutB, uint8_t nSlot);   // 0x0000000140286420
 
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_14016B530(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
+
 // 0x000000014016B530
 bool sub_000000014016B530(uint8_t nSlot, Unit* pTarget, Request_14016B530* pRequest)
 {
+    DroppedBuffer_14016B530(3);
     bool bResult = false;
     bool bAllowed;
     if (pRequest->bPending)
     {
-        PlayerView_14016B530* pPlayer = (PlayerView_14016B530*)sub_0000000140073B10(g_0000000141EBE5EC);
+        PlayerView_14016B530* pPlayer = (PlayerView_14016B530*)sub_0000000140073B10(g_PlayerIndex);
         uint32_t nIndex = (uint32_t)-1;
         if (pTarget)
             nIndex = ((UnitView_14016B530*)pTarget)->nId;
-        int nVersion = !pPlayer ? 0 : pPlayer->nVersion;
-        Record_14025BCE0* pRecord = sub_000000014025BCE0(nVersion, nIndex);
-        bAllowed = !pRecord || !pRecord->bBlocked;
+        Record_14025BCE0* pRecord = sub_000000014025BCE0(!pPlayer ? (unsigned char)0 : pPlayer->nVersion, nIndex);
+        bAllowed = !pRecord || !pRecord->nFlag13A;
     }
     else
     {
@@ -81,16 +89,16 @@ bool sub_000000014016B530(uint8_t nSlot, Unit* pTarget, Request_14016B530* pRequ
 
     if (pTarget && !sub_00000001400C5B40(pTarget))
     {
-        UnitView_14016B530* pView = (UnitView_14016B530*)pTarget;
+        struct W_pView_5 { UnitView_14016B530* v; }; W_pView_5 w_pView; w_pView.v = (UnitView_14016B530*)pTarget; UnitView_14016B530*& pView = w_pView.v;
         uint8_t nBodyLoc = (pView->nType == 4 && pView->pItemData) ? pView->pItemData->nBodyLoc : 0xFF;
         if (nBodyLoc != nSlot && bAllowed)
         {
-            Unit* pUnit = pRequest->bPending ? sub_000000014006DD30(pRequest->nUnitId, 0) : sub_0000000140073B10(g_0000000141EBE5EC);
+            Unit* pUnit = pRequest->bPending ? sub_000000014006DD30(pRequest->nUnitId, 0) : sub_0000000140073B10(g_PlayerIndex);
             Settings_077F30* pSettings = g_0000000141E11688;
-            int nValue = sub_000000014027F560((D2UnitStrc*)pUnit, nSlot, pSettings ? pSettings->nMode != 1 : 1);
-            void* pContext = sub_000000014027D6D0((Unit_14027D6D0*)pUnit);
+            int nValue = sub_000000014027F560((D2UnitStrc*)pUnit, nSlot, pSettings ? pSettings->n5C != 1 : 1);
+
             Result_14016B530 tResult;
-            bResult = sub_0000000140286420(pContext, pTarget, nValue, &tResult, &tResult, nSlot) != 0;
+            bResult = sub_0000000140286420((sub_000000014027D6D0((Unit_14027D6D0*)pUnit)), pTarget, nValue, &tResult, &tResult, nSlot) != 0;
         }
     }
     pRequest->bPending = false;

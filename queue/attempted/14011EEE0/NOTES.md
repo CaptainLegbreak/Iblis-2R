@@ -1,6 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-19 19:16:52
-
-Full primary4507/746/5839 port. First classic conditional record lookup763 was WRONG current nullable behavior, corrected unconditional lookup852. Argument snapshot test832 dropped nullable ClassId semantics and is diagnostic only. Actual nullable ClassId helper at BOTH record/formula boundaries recovers full840B with ONLY1 byte DIFF at+1AA: source XOR CL,CL/native XOR ECX,ECX. Version getter promotion to unsigned alone is inert. Formula2C1B20 is positively identified ordinary MISSILE_EvaluateMissileFormula (full CommonMissile1141), retained SIX inputs: dataset uchar, missile pointer, owner pointer, unsignedcalc, id, level. No widening opaque API to force byte without ABI proof. Owner-null skips Stamp; owner-valid Stamp after all handlers. All direct known gameplay APIs opaque; no body/clobber claims. Candidate current has explicit labelled unsigned Version value view, samebyte values. No EQUAL.
-
-Source-only ABI audit found COMPLETE refs/d2r93847/unpaired/1403B4A90.cpp and six independent callers explicitly leading unsigned char dataset. Do NOT widen API to force XOR ECX. Getter-return promotion inert and removed; retained original nullablebyte helper in final source.

@@ -12,7 +12,7 @@ struct Record_1400DD730{char a[0x32];short sound;char a34[0xC];short sub[3];char
 Record_1400DD730*sub_00000001400DD730(unsigned char,int); // 0x00000001400DD730
 struct Record_1401B7560{char a[0x190];int calc0;char a194[0x24];int params[4];};
 Record_1401B7560*sub_000000014006CD90(unsigned char,int); // 0x000000014006CD90
-inline unsigned Version(D2UnitStrc*u){if(!u)return 0;return u->version;}
+inline unsigned char Version(D2UnitStrc*u){return !u?(unsigned char)0:u->version;}
 inline unsigned Owner(D2UnitStrc*u){if(!u)return ~0u;return u->owner;}
 inline unsigned ClassId(D2UnitStrc*u){if(!u)return ~0u;return u->cls;}
 inline Record_1400DD730*GetRecord(unsigned char version,D2UnitStrc*u){return sub_00000001400DD730(version,ClassId(u));}
@@ -36,7 +36,8 @@ inline void SetDirection(Path*p,unsigned char direction){if(p){const unsigned ma
 // Complete actual Path803/859 semantics, current float storage80/84 and low6-bit direction clipping.
 extern "C" float ceilf(float); // 0x00000001415A72F8
 
-struct Object140128690;void sub_00000001401300B0(Object140128690*,float); // 0x00000001401300B0
+struct Object140128690;
+void sub_00000001401300B0(Object140128690*,float); // 0x00000001401300B0
 inline int UnitType(D2UnitStrc*u){if(!u)return 6;return int(u->type);}
 __forceinline int FramesLeft(D2UnitStrc*u){if(!u||UnitType(u)!=3)return 0;auto d=u->data;if(!d)return 0;return int(ceilf(d->current/40.f));}
 __forceinline int Remaining(D2UnitStrc*u){if(!u||UnitType(u)!=3)return 0;auto d=u->data;if(!d)return 0;int left=FramesLeft(u);return d->total-left;}
@@ -45,14 +46,16 @@ inline void Stamp(D2UnitStrc*u){int value=Remaining(u);if(u&&UnitType(u)==3){aut
 // Full supported3BB0F0/3BB1E0/3BD340 operation chain: data18 is elapsed-frame stamp. Only actualcurrent assertions are used; stamp placement is audited per callback, never assumed unconditional.
 struct Unit_0000000140130B20;struct sub_0000000140098180_State;
 void sub_0000000140130B20(Unit_0000000140130B20*); // 0x0000000140130B20
-void*sub_00000001401414C0(Unit_0000000140130B20*,int); // 0x00000001401414C0
-void sub_000000014010D840(void*,Unit_0000000140130B20*,int); // 0x000000014010D840
+struct Item_1401414C0;struct Owner_1401414C0;struct Unit_14010D840;
+Item_1401414C0*sub_00000001401414C0(Owner_1401414C0*,int); // 0x00000001401414C0
+void sub_000000014010D840(void*,Unit_14010D840*,int); // 0x000000014010D840
 void sub_0000000140098180(sub_0000000140098180_State*); // 0x0000000140098180
 void sub_000000014006EEE0(int,int); // 0x000000014006EEE0
 void sub_000000014006EE70(unsigned,int); // 0x000000014006EE70
+// iblis: differs the unit type is passed as the full register it was loaded into; the verified view narrows it to a byte
 // Complete matched130B20: actual full DWORD type passed, canonical old byte view would narrow observed real input.
 inline Light*ResetLight(D2UnitStrc*u){D2_ASSERT(u);auto p=u->light;u->light=nullptr;return p;}
-__forceinline void DefaultBody(D2UnitStrc*u){if(!u)return;auto row=sub_00000001400DD730(u->version,int(u->cls));if(row&&row->sound>=0){auto h=sub_00000001401414C0(reinterpret_cast<Unit_0000000140130B20*>(u),row->sound);if(h)sub_000000014010D840(h,reinterpret_cast<Unit_0000000140130B20*>(u),0);}auto p=ResetLight(u);if(p)sub_0000000140098180(reinterpret_cast<sub_0000000140098180_State*>(p));if(u->flags&0x200000)sub_000000014006EEE0(int(u->id),u->type);else sub_000000014006EE70(u->id,u->type);}
+__forceinline void DefaultBody(D2UnitStrc*u){if(!u)return;auto row=sub_00000001400DD730(u->version,int(u->cls));if(row&&row->sound>=0){auto h=sub_00000001401414C0(reinterpret_cast<Owner_1401414C0*>(u),row->sound);if(h)sub_000000014010D840(h,reinterpret_cast<Unit_14010D840*>(u),0);}auto p=ResetLight(u);if(p)sub_0000000140098180(reinterpret_cast<sub_0000000140098180_State*>(p));if(u->flags&0x200000)sub_000000014006EEE0(int(u->id),u->type);else sub_000000014006EE70(u->id,u->type);}
 inline void DefaultOpaque(D2UnitStrc*u){sub_0000000140130B20(reinterpret_cast<Unit_0000000140130B20*>(u));}
 // Both are same proven ordinary Default implementation; explicit source inline/opaque boundaries model observed LTCG decisions, no body/check/argument changes.
 inline unsigned Roll(D2UnitStrc*u){unsigned long long n=0x6AC690C5ull*u->seed.low+u->seed.high;u->seed.value=n;return unsigned(n);}
@@ -62,14 +65,14 @@ inline int TargetX(D2UnitStrc*u){auto p=TargetWord(u,0x30);return p?*p:0;}
 // Defined Win64 unsigned address projection retains actual data-null and adjusted-member-wrap guards; no null-derived C++ pointer arithmetic.
 inline int TargetY(D2UnitStrc*u){auto p=TargetWord(u,0x34);return p?*p:0;}
 inline void SetTargetY(D2UnitStrc*u,int value){auto p=TargetWord(u,0x34);if(p)*p=value;}
-int sub_00000001402C1B20(unsigned char,D2UnitStrc*,D2UnitStrc*,unsigned,int,int); // 0x00000001402C1B20
+int MISSILE_EvaluateMissileFormula(unsigned char,D2UnitStrc*,D2UnitStrc*,unsigned,int,int); // 0x00000001402C1B20
 // Full Common/UNITS/Missile.cpp1141 EvaluateMissileFormula: TWO real Unit pointer inputs (missile,owner), unsignedcalc,id,level plus currentleadingdataset. Second is NOT a fictitious unused scalar. All6slots retained.
 void sub_000000014011E800(D2UnitStrc*,D2UnitStrc*,int,int,int); // 0x000000014011E800
 D2UnitStrc*sub_000000014011D560(D2UnitStrc*,D2UnitStrc*,int,int); // 0x000000014011D560
 void sub_000000014011EAF0(D2UnitStrc*,D2UnitStrc*,int,int); // 0x000000014011EAF0
 // Whole primary6610Periodic5,4476SubMissile4,5839Dispatch->SpawnMissileInRadius4 exact argument flows identify these ordinaryopaque APIs; modernSubMissile order(owner,source,id,spread) retained.
 void SCMD_StartTimedEffect(int,int,int,int); // 0x0000000140152B90
-__forceinline int Count(D2UnitStrc*u,D2UnitStrc*owner,Record_1400DD730*row,int frame){if(frame<30)return 1;if(frame<85)return(frame-15)/4;int range=sub_00000001402C1B20(Version(u),u,owner,unsigned(row->rangeCalc),int(ClassId(u)),Level(u));int start=range-50;if(frame<start)return 12;if(frame<range)return 12-(frame-start)/4;return 1;}
+__forceinline int Count(D2UnitStrc*u,D2UnitStrc*owner,Record_1400DD730*row,int frame){if(frame<30)return 1;if(frame<85)return(frame-15)/4;int range=MISSILE_EvaluateMissileFormula(Version(u),u,owner,unsigned(row->rangeCalc),int(ClassId(u)),Level(u));int start=range-50;if(frame<start)return 12;if(frame<range)return 12-(frame-start)/4;return 1;}
 inline void Dispatch(D2UnitStrc*owner,D2UnitStrc*u,int missile,int frame){if(unsigned(frame)-201u<=23u){sub_000000014011EAF0(owner,u,missile,6);sub_000000014011EAF0(owner,u,missile,6);return;}if(!(frame%4))sub_000000014011EAF0(owner,u,missile,20);}
 // Complete primaryMissile4507SubMissiles/746Count/5839Dispatch. Current range formula replaces classicstaticrange; unsigned time products match independently exact119890 localview effect; no math/runtimebody reconstruction.
 // 0x000000014011EEE0
