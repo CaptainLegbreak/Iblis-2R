@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 08:43:32
-
-Four scratch probes. Ordinary3formal source +two uninitialized int outputs gives170normalized/native170 withonly2bytesdifferent: out pointers home+48/+58 swapped. Reversing declarations inty,x inert. Labelled8B incoming Act-carrier union fixes the desired output home but introduces5B incomingRDXhome store (callee opaque mayreadexisting output); explicit placement-new int scratch lifetime inert. Both carrier models discarded; restored honest two-local best. All3retail asserts usefullmacro and normalize21B droppedmessage setup correctly; no branchrelaxissue here. Native output intslots are incoming shadowhomes, but source allocationorder alone hasn'tmatched. Fullactual2E5B40 source without-only knowledge mayremove carrierhomestore, not inventedcontract.
