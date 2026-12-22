@@ -48,7 +48,7 @@ struct Visit_1408BC5A0
     {
         __m128 vMin = _mm_loadu_ps(&t1.vMin.x);
         __m128 vMax = _mm_loadu_ps(&t1.vMax.x);
-        if (t2.nMask == 0)
+        if (const bool c_ = (t2.nMask == 0); c_)
             return;
         if (!sub_00000001409163B0(pClip, t1.vMin, t1.vMax))
             return;
