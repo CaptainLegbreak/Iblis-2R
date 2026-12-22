@@ -1,36 +1,91 @@
-#include <intrin.h>
-// Actual complete verified TimeUnit mapping body, kept private/noinline to expose its genuinely unused RCX input without inventing clobbers.
-void sub_0000000140BD1C10(const char* szCategory, int nLevel, const char* szFunction, int nLine, const char* szFormat, ...);   // 0x0000000140BD1C10
-static __declspec(noinline) int sub_0000000140D59830(void*,int);
-// 0x0000000140D59830
-static int sub_0000000140D59830(void* pUnused, int nTimeUnit)
+
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// std::atomic as the compiler sees it: a plain access and a barrier the compiler may not move memory accesses across.
+template<class T> struct Atomic
 {
-    switch (nTimeUnit)
+    T tValue;
+
+    __forceinline operator T() const
     {
-    case 0:
-        break;
-    case 1:
-        return 2;
-    case 2:
-        return 4;
-    default:
-        sub_0000000140BD1C10("SoundEngine", 4, "<>", 0, "%s %s", "INTERNAL", "Attempted to get invalid TimeUnit!");
-        break;
+        _ReadWriteBarrier();
+        const T t = tValue;
+        _ReadWriteBarrier();
+        return t;
     }
-    return 1;
-}
+    __forceinline T operator=(T t)
+    {
+        _ReadWriteBarrier();
+        tValue = t;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T volatile* operator&() { return &tValue; }
+    __forceinline T const volatile* operator&() const { return &tValue; }
+};
+struct Data_140D5C1B0
+{
+    char pad0[8];
+    Atomic<long> nCount;                    // 0x08
+};
 
-struct State{void*prefix;unsigned count;};struct Backend{void**table;char gap8[0x1B8];unsigned kind;};
-struct Resource{char gap[0x10];Backend*backend;};struct Node{void*prefix;State*state;void*active;void*unused;Resource*resource;};
-// non-original: snapshot publication boundary retains actual emptiness materialization before reloading the owner handle.
-inline unsigned char Empty(State*state){unsigned char result=1;if(state)result=state->count==0;_ReadWriteBarrier();return result;}
-// non-original: ordinary result-bearing backend accessor retains actual error54 and virtual slotC0, without guessing unrelated interface entries.
-inline int ReadPosition(Backend*self,void*out,int unit){if(self->kind!=0&&self->kind!=7)return 54;using Fn=int(*)(Backend*,void*,int);return reinterpret_cast<Fn>(self->table[0x18])(self,out,unit);}
+struct Resource_140D5C1B0
+{
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+    virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual int GetLength(unsigned int* pLength, int nUnit);   // 0xC0
+    char pad08[0x1C0 - 0x08];
+    int nState;                             // 0x1C0
+
+    int ReadLength(unsigned int* pLength, int nUnit) { return nState == 0 || nState == 7 ? GetLength(pLength, nUnit) : 0x36; }
+};
+
+struct Holder_140D5C1B0
+{
+    char pad00[0x10];
+    Resource_140D5C1B0* pResource;                // 0x10
+};
+
+struct Source_140D5C1B0
+{
+    void* pHandle;                          // 0x00
+};
+
+struct Entry_140D5C1B0
+{
+    char pad0[8];
+    Data_140D5C1B0* pData;                        // 0x08
+    Source_140D5C1B0* pSource;                    // 0x10
+    char pad18[8];
+    Holder_140D5C1B0* pHolder;                    // 0x20
+};
+
+// A reference to an entry.
+struct EntryRef_140D5C1B0
+{
+    Entry_140D5C1B0* pEntry;
+
+    bool IsEmpty() const { return pEntry->pData ? pEntry->pData->nCount == 0 : true; }
+    Source_140D5C1B0* GetSource() const { return pEntry->pSource; }
+};
+
+struct Owner_140D593E0;
+struct EntryRef_140D593E0;
+bool sub_0000000140D593E0(Owner_140D593E0* pOwner, EntryRef_140D593E0* pRef, int nMode);   // 0x0000000140D593E0
+int sub_0000000140D59830(void* pUnused, int nTimeUnit);   // 0x0000000140D59830
+
+// Reads the length of the entry's resource in the given time unit.
 // 0x0000000140D5C1B0
-bool sub_0000000140D5C1B0(void*unused,Node**handle,void*out,int unit){if(!*handle||Empty((*handle)->state)||!(*handle)->active)return false;auto backend=(*handle)->resource->backend;if(!backend)return false;int mapped=sub_0000000140D59830(nullptr,unit);return ReadPosition(backend,out,mapped)==0;}
-
-
-
-
-
-
+bool sub_0000000140D5C1B0(Owner_140D593E0* pOwner, EntryRef_140D5C1B0* pRef, unsigned int* pLength, int nTimeUnit)
+{
+    if (!pRef->pEntry || pRef->IsEmpty())
+        return false;
+    if (!pRef->GetSource())
+        return false;
+    Resource_140D5C1B0* pResource = pRef->pEntry->pHolder->pResource;
+    if (!pResource)
+        return false;
+    const int nUnit = sub_0000000140D59830(nullptr, nTimeUnit);
+    return pResource->ReadLength(pLength, nUnit) == 0;
+}
