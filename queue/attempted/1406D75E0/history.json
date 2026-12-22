@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:29:46Z",
+  "released": "2026-12-22 09:34:53Z",
+  "reason": "exact except for its static copy of the decoder 0x140BC9980, whose own body is 140 of 151 instructions, see NOTES",
+  "compiles": 2,
+  "distance": 1007,
+  "last_problem": "sub_00000001406D75E0: ours is 223 bytes, the original is 216",
+  "best": true
+ }
+]
