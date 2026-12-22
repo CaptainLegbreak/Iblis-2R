@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 00:19:24Z",
+  "reason": "already tried with the r8-r11 technique by 2r-38pl (best.cpp, 141 vs 143); left is the compiler re-reading the list after the call, which the internal copy changes; nothing new from me"
+ }
+]
