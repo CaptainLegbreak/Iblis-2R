@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 05:50:19Z",
+  "reason": "569-byte name compare with SSO strings and memcmp; set aside for a coordinator-assigned family."
+ }
+]
