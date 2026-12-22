@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403667B0",
+ "target": "sub_00000001403667B0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403667B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xdf",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a5fde264abfb90f0e7441ae3093be6e5efbe4fdcbc06086c9eec6bd0c03cfc88",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:18:04",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 07:58:45",
+   "released": "2026-12-17 08:02:09",
+   "reason": "Three probes243normalized/native246: actual QuestArgs union fixes frame68; next-pointer native RAX temporary +MOV RBX vs source directRBX load remains3B. Member GetNext inert.",
+   "compiles": 3,
+   "distance": 1004,
+   "last_problem": "sub_00000001403667B0: ours is 250 bytes, the original is 246",
+   "best": true
+  }
+ ]
+}
