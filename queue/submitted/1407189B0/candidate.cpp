@@ -26,6 +26,7 @@ private:
     ::google::protobuf::uint32 _has_bits_[1];
     mutable int _cached_size_;
     ::google::protobuf::int32 field_18_;   // 0x18
+    char aUnknown01C[0x20 - 0x1C];
     ::google::protobuf::uint32 field_20_;   // 0x20
 };
 
