@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:48:03Z",
+  "released": "2026-12-22 06:51:04Z",
+  "reason": "294 vs 290: key compare and node store order; static rehash copy fixes the unset rcx; notes in NOTES.md",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_000000014003A100: ours is 294 bytes, the original is 290",
+  "best": true
+ }
+]
