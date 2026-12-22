@@ -1,7 +1,7 @@
 struct IAllocator
 {
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
     virtual void Slot2();
     virtual void Slot3();
     virtual void Free(void* pMemory);
@@ -14,6 +14,7 @@ extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
 extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
 
+// Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
     if (!g_0000000141F2E780)
@@ -23,26 +24,21 @@ inline IAllocator* GetAllocator()
     }
     return g_0000000141F2E780;
 }
-struct Object_1414F8790
-{
-    char _unk0x0[0x90];
-};
-void sub_00000001414F85C0(Object_1414F8790* pObject);   // 0x00000001414F85C0
 
-// Scalar deleting destructor reached through a secondary base at +0x90: destroys the full object, then frees it when bit 0 is set.
-// 0x00000001414F8790
-Object_1414F8790* sub_00000001414F8790(char* pThis, unsigned int nFlags)
+void sub_0000000141356EB0(void* pMember);   // 0x0000000141356EB0
+
+// Scalar deleting destructor (compiler-made in the original): entered through the base at +0x90: runs the
+// object's destructor body, then frees the object when asked to.
+// 0x0000000141358240
+void* sub_0000000141358240(void* pBase, unsigned int nFlags)
 {
-    Object_1414F8790* pObject = reinterpret_cast<Object_1414F8790*>(pThis - 0x90);
-    sub_00000001414F85C0(pObject);
+    pBase = reinterpret_cast<char*>(pBase) - 0x90;
+    sub_0000000141356EB0(pBase);
     if (nFlags & 1)
     {
         IAllocator* pAllocator = GetAllocator();
-        if (pObject != nullptr)
-        {
-            void** pVtbl = *(void***)pAllocator;
-            ((void (*)(IAllocator*, void*))pVtbl[4])(pAllocator, pObject);
-        }
+        if (pBase)
+            pAllocator->Free(pBase);
     }
-    return pObject;
+    return pBase;
 }
