@@ -104,6 +104,7 @@ struct MetaHandle_1406EF1C0
 struct Reader_1406EF1C0 { void* pReader; };
 struct Value_1406EF1C0 { const void* pValue; };
 void sub_00000001406E5560(MetaHandle_1406EF1C0 tInstance, Reader_1406EF1C0 tReader, const Value_1406EF1C0& tValue);   // 0x00000001406E5560
+// iblis: differs the last parameter is a class with a copy constructor there, so it travels as a pointer too; the handle and the type are one physical slot each
 
 struct Registry_14070E0C0;
 Component_14070E0C0* sub_000000014070E0C0(Registry_14070E0C0* pRegistry, unsigned int nEntity);   // 0x000000014070E0C0
