@@ -7,48 +7,54 @@ struct Resource_14090D6F0
     void Release();   // 0x000000014090D6F0
 };
 
+#pragma pack(push, 4)
 struct Block_14059A7F0
 {
     long long a0;
     long long a8;
+    int n10;
 
     Block_14059A7F0(const Block_14059A7F0& o) { memcpy(this, &o, sizeof(*this)); }
     Block_14059A7F0& operator=(const Block_14059A7F0& o) { memcpy(this, &o, sizeof(*this)); return *this; }
+};
+#pragma pack(pop)
+
+struct Owned_14059A7F0
+{
+    Resource_14090D6F0* p;
+
+    Owned_14059A7F0(Owned_14059A7F0&& t) : p(t.p) { t.p = nullptr; }
+    Owned_14059A7F0& operator=(Owned_14059A7F0&& t)
+    {
+        Resource_14090D6F0* pNew = t.p;
+        t.p = nullptr;
+        if (p)
+            p->Release();
+        p = pNew;
+        return *this;
+    }
+    ~Owned_14059A7F0()
+    {
+        if (p)
+            p->Release();
+    }
 };
 
 struct Entry_14059A7F0
 {
     Block_14059A7F0 tBlock;                 // 0x00
-    int n10;                                // 0x10
     bool b14;                               // 0x14
     bool b15;                               // 0x15
-    Resource_14090D6F0* pResource;          // 0x18
+    Owned_14059A7F0 tOwned;                 // 0x18
 
-    Entry_14059A7F0(Entry_14059A7F0&& t) : tBlock(t.tBlock)
-    {
-        b14 = t.b14;
-        b15 = t.b15;
-        n10 = t.n10;
-        pResource = t.pResource;
-        t.pResource = nullptr;
-    }
+    Entry_14059A7F0(Entry_14059A7F0&& t) : tBlock(t.tBlock), b14(t.b14), b15(t.b15), tOwned(static_cast<Owned_14059A7F0&&>(t.tOwned)) {}
     Entry_14059A7F0& operator=(Entry_14059A7F0&& t)
     {
         tBlock = t.tBlock;
-        n10 = t.n10;
         b14 = t.b14;
         b15 = t.b15;
-        Resource_14090D6F0* p = t.pResource;
-        t.pResource = nullptr;
-        if (pResource)
-            pResource->Release();
-        pResource = p;
+        tOwned = static_cast<Owned_14059A7F0&&>(t.tOwned);
         return *this;
-    }
-    ~Entry_14059A7F0()
-    {
-        if (pResource)
-            pResource->Release();
     }
 };
 
