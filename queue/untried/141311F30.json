@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:09:47Z",
   "reason": "Not tried: builds two ref-counted objects with the engine allocator (0x28 with vtables 1417320F0/1417F6E50, then 0x18) and wires them up; GS frame, 721 B."
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "time": "2026-12-22 05:20:38Z",
+  "reason": "large blz::function/shared-pointer builder; left for a dedicated attempt"
  }
 ]
