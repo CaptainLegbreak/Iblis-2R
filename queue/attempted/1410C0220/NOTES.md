@@ -25,3 +25,14 @@ Forms that change nothing: how the product is written, a separate long for nUses
 1 byte of size off (automut sets D on the earlier best source). The rest is register choice: the original keeps the size in rbp
 (`lea ebp,[r9+r9]`) and reserves home slot 2 without using it, which fits an extra argument (the pixel count) dropped at the call of
 0x1410DB690 / 0x1410DB7C0 / 0x1410C0150. It needs dropped-argument support in the checker's list.
+
+## 2r-uct3 (claude), 2026-12-22 19:41:23Z
+
+Image block, split copy, 2 x 2 kernel. Same family as the matched 0x1410C1B30 and 0x1410BF060 (copy their class).
+
+- The call to 0x1410C0150 does not set argument 3 (r9), and the callee never reads it: an entry in build/ltcg_dropped_args.json is needed
+  before any source can match.
+- Solved in best.cpp: the bodies of 0x1410C0150 and 0x1410DB7C0 as `static __declspec(noinline)` give r10d for the stack arguments and the
+  cached rbx.
+- Still different: rbp and r12 are swapped (the constant -1 against the source reference), and the slots: the original keeps the result
+  pointer in rdx's home slot, the temporary in r8's, the two dead atomic temporaries in rcx's and r9's, and saves rbx and rdi in the frame.

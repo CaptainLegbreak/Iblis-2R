@@ -20,5 +20,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001410C0220: ours is 427 bytes, the original is 426",
   "best": true
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:18:08Z",
+  "released": "2026-12-22 19:41:23Z",
+  "reason": "needs argument 3 (r9) of 0x1410C0150 in the dropped list; then only rbp/r12 and the stack slots differ",
+  "compiles": 34,
+  "distance": 1001,
+  "last_problem": "sub_00000001410C0220: ours is 447 bytes, the original is 426"
  }
 ]
