@@ -1,5 +1,6 @@
-extern "C" long _InterlockedDecrement(long volatile* pTarget);
-#pragma intrinsic(_InterlockedDecrement)
+
+extern "C" long _InterlockedExchangeAdd(volatile long* pAddend, long nValue);
+#pragma intrinsic(_InterlockedExchangeAdd)
 
 struct IAllocator_415AEB00
 {
@@ -11,52 +12,51 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct RefCount_140C3BB30
+struct RefCount_0000000140C3BB30
 {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long nUses;   // 0x08
+    volatile long nUses;    // 0x08
     volatile long nWeaks;   // 0x0C
-
-    void Decref()
-    {
-        if (_InterlockedDecrement(&nUses) == 0)
-        {
-            Destroy();
-            if (_InterlockedDecrement(&nWeaks) == 0)
-            {
-                DeleteThis();
-            }
-        }
-    }
 };
 
-struct Object_140C3BB30
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+
+struct Object_0000000140C3BB30
 {
-    void* pShared;   // 0x00
-    RefCount_140C3BB30* pRep;   // 0x08
-    char pad10[0x20 - 0x10];
-    void* pBuffer;   // 0x20
-    char pad28[0x30 - 0x28];
-    long long nBufferHandle;   // 0x30
-    char pad38[0x50 - 0x38];
-    bool bActive;   // 0x50
+    void* pShared;
+    RefCount_0000000140C3BB30* pRep;
+    char pad10[0x10];
+    void* pData;
+    char padCount[0x8];
+    long long nCapacity;
+    char pad38[0x18];
+    volatile bool bActive;   // 0x50
 };
 
-// Marks the object inactive, frees its buffer through the allocator when the handle is valid, then drops the shared reference.
+// Destructor: clears the flag, frees the owned buffer at +0x20, then drops the shared reference at +0x00.
 // 0x0000000140C3BB30
-void sub_0000000140C3BB30(Object_140C3BB30* pThis)
+void sub_0000000140C3BB30(Object_0000000140C3BB30* pThis)
 {
     pThis->bActive = false;
-    if (pThis->nBufferHandle >= 0)
+    _ReadWriteBarrier();
+    if (pThis->nCapacity >= 0)
     {
-        void* pBuffer = pThis->pBuffer;
-        sub_0000000140BB4BD0()->Free(pBuffer);
+        void* pMemory = pThis->pData;
+        sub_0000000140BB4BD0()->Free(pMemory);
     }
-    if (pThis->pRep)
+    RefCount_0000000140C3BB30* pRep = pThis->pRep;
+    if (pRep)
     {
-        pThis->pRep->Decref();
+        if (_InterlockedExchangeAdd(&pRep->nUses, -1) == 1)
+        {
+            pRep->Destroy();
+            long nWeaks = _InterlockedExchangeAdd(&pRep->nWeaks, -1);
+            if (nWeaks - 1 == 0)
+                pRep->DeleteThis();
+        }
     }
 }

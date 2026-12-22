@@ -8,3 +8,7 @@ Two differences left:
 1. The original stores byte +0x50 before the cmp of +0x30; ours compares first.
 2. The weak decrement: original `lock xadd [rbx+0xc],edi; lea eax,[rdi-1]; test eax,eax; jne` (new value kept), ours folds to `cmp edi,1`.
 Tried for 2: _InterlockedDecrement ==0 and !, ExchangeAdd -1 ==1 and -1 ==0, a named local, a separate Decwref(), unsigned long counters cast as in the MSVC STL. All fold to cmp 1.
+
+## 2r-cx7a (claude), 2026-12-22 06:43:14Z
+
+7 bytes at +0xa: the original clears the byte at +0x50 before 'mov rdi, rcx', ours after it (order kept with _ReadWriteBarrier; without it the capacity compare comes first). Tried volatile byte, volatile capacity (2 bytes longer), _WriteBarrier, bit-and.

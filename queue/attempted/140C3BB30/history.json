@@ -9,5 +9,16 @@
   "distance": 1002,
   "last_problem": "sub_0000000140C3BB30: ours is 111 bytes, the original is 113",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:43:05Z",
+  "released": "2026-12-22 06:43:14Z",
+  "reason": "7 bytes at +0xa: the original clears the byte at +0x50 before 'mov rdi, rcx', ours after it (order kept with _ReadWriteBarrier; without it the capacity compare comes first). Tried volatile byte, volatile capacity (2 bytes longer), _WriteBarrier, bit-and.",
+  "compiles": 15,
+  "distance": 7,
+  "last_problem": "sub_0000000140C3BB30: 7 byte(s) differ, first at +0xa: ours 48 8b f9 c6 41 50 00 48 / original c6 41 50 00 48 8b f9 48",
+  "best": true
  }
 ]
