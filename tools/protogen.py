@@ -179,6 +179,7 @@ def load_paths():
 load_paths()
 IMG = None
 DTORS = {}      # message -> its destructor's matching variant, for New (main runs the destructors first)
+TRIES = 0       # variants to try per function (--tries); 0: all
 HINTS = {}      # va -> the variants to try first (--hints)
 
 
@@ -207,7 +208,7 @@ def work(va):
         subs = [c for c in callees(va) if c in BY_CLASS][:4]
         jobs += [(v, pick) for v in variants for n in range(1, len(subs) + 1) for pick in itertools.combinations(subs, n)]
     order = sorted(range(len(jobs)), key=lambda i: i not in HINTS.get(va, ()))
-    for i in order:
+    for i in order[:TRIES or None]:
         v, inline = jobs[i]
         try:
             text = draft(va, v, inline)
@@ -256,6 +257,7 @@ def candidates(kind=None):
 
 
 def main():
+    global TRIES
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('va', nargs='*')
     ap.add_argument('--all', action='store_true')
@@ -265,9 +267,11 @@ def main():
     ap.add_argument('--out', help='write the results as JSON here')
     ap.add_argument('--hints', help='a JSON file of the variants to try first, by address; only its functions are drafted')
     ap.add_argument('--again', action='store_true', help='forget what earlier runs found')
+    ap.add_argument('--tries', type=int, default=0, help='variants to try per function (default: all)')
     ap.add_argument('--retry', action='store_true', help='try again what did not match in earlier runs')
     ap.add_argument('--commit', action='store_true')
     a = ap.parse_args()
+    TRIES = a.tries
     todo = a.va or list(candidates(a.kind))
     if a.hints:
         HINTS.update({va_key(k): v for k, v in json.load(open(a.hints)).items()})
