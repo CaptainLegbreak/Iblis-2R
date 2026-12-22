@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014083D9E0",
+ "target": "sub_000000014083D9E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Items_000000014083CF80::begin, Items_000000014083CF80::end, ReverseIt_14083D9E0::operator*, ReverseIt_14083D9E0::operator+, PushHeap_14083D9E0"
+ ],
+ "functions_verified": [
+  "0x000000014083CF80",
+  "0x000000014083D9E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d499173f0da65e35ec6a71be7a4e2ae22c27dc81d3ba6cc92c1dbad07f89c14b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:19:25",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:22:47Z",
+   "released": "2026-12-22 03:30:56Z",
+   "reason": "heap pop-hole over reverse_iterator<uint*> with a 16-byte functor (sub_14083CF80): 325 vs 321; original picks the child with cmove after the call, ours branches; source in work/",
+   "compiles": 4,
+   "distance": 1004,
+   "last_problem": "sub_000000014083D9E0: ours is 325 bytes, the original is 321",
+   "best": true
+  }
+ ]
+}
