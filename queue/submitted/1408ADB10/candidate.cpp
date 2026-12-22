@@ -1,5 +1,5 @@
 struct Context_1408ADAC0;
-union Key_1408ADB10
+union Key_140587E00
 {
     struct
     {
@@ -9,7 +9,7 @@ union Key_1408ADB10
     unsigned long long nRaw;
 };
 
-struct Binding_1408ADB10
+struct Binding_140587E00
 {
     unsigned int nHigh;     // 0x00
     void (*pfnHandler)(Context_1408ADAC0*);   // 0x08
@@ -19,13 +19,13 @@ struct Binding_1408ADB10
 extern void* g_0000000141E29410;   // 0x0000000141E29410
 int sub_00000001405BA470();   // 0x00000001405BA470
 void sub_00000001408ADAC0(Context_1408ADAC0* pOwner);   // 0x00000001408ADAC0
-void sub_00000001406E84E0(void** pRegistry, const Key_1408ADB10* pKey, const Binding_1408ADB10* pBinding);   // 0x00000001406E84E0
+void sub_00000001406E84E0(void** pRegistry, const Key_140587E00* pKey, const Binding_140587E00* pBinding);   // 0x00000001406E84E0
 
 // The key and the binding, laid out as one block of locals (the original frame holds 0x30 bytes here).
 struct Args_1408ADB10
 {
-    Binding_1408ADB10 tBinding;     // 0x00
-    Key_1408ADB10 tKey;             // 0x10
+    Binding_140587E00 tBinding;     // 0x00
+    Key_140587E00 tKey;             // 0x10
     void* pPad18;
     void* pPad20;
     void* pPad28;
