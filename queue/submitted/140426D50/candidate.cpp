@@ -13,11 +13,11 @@ struct D2QuestDataStrc
     char unk0x10[0x11 - 0x10];
     bool bNotIntro;                         // 0x11
     char unk0x12[0x14 - 0x12];
-    uint8_t nState;                         // 0x14
+    uint8_t nInitNo;                         // 0x14
     char unk0x15[0x18 - 0x15];
     int nLinkedQuest;                       // 0x18
     char unk0x1C[0x308 - 0x1C];
-    QUESTCALLBACK_140426D50 pfCallback;     // 0x308
+    QUESTCALLBACK_140426D50 pfnCallback;     // 0x308
     D2QuestDataStrc* next;                 // 0x310
 };
 
@@ -56,7 +56,7 @@ inline D2QuestDataStrc* QUESTS_GetQuest_140426D50(int nQuest, D2GameStrc* pGame)
 // 0x0000000140426D50
 bool sub_0000000140426D50(D2QuestDataStrc* pQuest)
 {
-    if (pQuest->nState == 0)
+    if (pQuest->nInitNo == 0)
     {
         if (pQuest->bNotIntro == 1)
         {
@@ -66,7 +66,7 @@ bool sub_0000000140426D50(D2QuestDataStrc* pQuest)
             return true;
         }
     }
-    else if (pQuest->nState == 6)
+    else if (pQuest->nInitNo == 6)
     {
         goto Linked;
     }
@@ -77,5 +77,5 @@ Linked:
     D2QuestDataStrc* pOther = QUESTS_GetQuest_140426D50(pQuest->nLinkedQuest, pQuest->pGame);
     if (!pOther)
         return false;
-    return pOther->pfCallback(pOther, pQuest->nLinkedQuest);
+    return pOther->pfnCallback(pOther, pQuest->nLinkedQuest);
 }
