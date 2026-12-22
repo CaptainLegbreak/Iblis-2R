@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:07:36Z",
+  "released": "2026-12-22 09:15:04Z",
+  "reason": "only the order of the rbx/rdi restores at both exits differs; helper bodies 0x140E0B020 and 0x140E0AD60 are equal, see NOTES",
+  "compiles": 13,
+  "distance": 8,
+  "last_problem": "sub_00000001404E1DB0: ours is 200 bytes, the original is 203",
+  "best": true
+ }
+]
