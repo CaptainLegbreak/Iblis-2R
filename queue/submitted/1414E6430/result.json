@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414E6430",
+ "target": "sub_00000001414E6430",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringPair_1414E6430::StringPair_1414E6430, StringPair_1414E6430::Set, AllocNode_1414E6430"
+ ],
+ "functions_verified": [
+  "0x00000001414E6430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3378be041b2c66b7a307aa8b895a12cf9eda2f9bf57e4ee365e6c4e4327f7850",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:26:08",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:30:18",
+   "released": "2026-12-19 23:33:37",
+   "reason": "Same size and registers with the forceinline CloneNode helper; only diff: original loads the bucket head into rcx after the alloc call (rbx saved but unused), ours loads it into rbx before the call. Head passed by reference or read after alloc drops to 215 bytes (no rbx/r12). Tried loop shapes, split alloc/construct helpers, arg and store order.",
+   "compiles": 15,
+   "distance": 1002,
+   "last_problem": "sub_00000001414E6430+0x77: sub_0000000140BB4BD0 is marked 0x140bb4bd0 but the original uses 0x1414ebd65",
+   "best": true
+  }
+ ]
+}

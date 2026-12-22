@@ -8,11 +8,34 @@ struct String_140035890
     char aBuffer[16];               // 0x18
 };
 
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
+
+struct StringPair_1414E6430
+{
+    String_140035890 tKey;             // 0x00
+    String_140035890 tValue;           // 0x28
+
+    StringPair_1414E6430(const StringPair_1414E6430& tOther)
+    {
+        Set(tKey, tOther.tKey);
+        Set(tValue, tOther.tValue);
+    }
+    static void Set(String_140035890& tTo, const String_140035890& tFrom)
+    {
+        sub_000000014005CDA0(&tTo, tFrom.pData, tFrom.nSize);
+    }
+};
+
+inline void* operator new(unsigned long long, void* pWhere) noexcept
+{
+    return pWhere;
+}
+
 struct StringPairNode_1414E6430
 {
     StringPairNode_1414E6430* pNext;   // 0x00
-    String_140035890 tKey;             // 0x08
-    String_140035890 tValue;           // 0x30
+    StringPair_1414E6430 tPair;        // 0x08
+
 };
 
 struct StringHashNode_14133F8B0;
@@ -43,19 +66,16 @@ struct DamageAllocator
 
 struct IAllocator_415AEB00;
 
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 void sub_000000014133F8B0(StringHashTable_14133F8B0* pMap, unsigned long long nRequested);   // 0x000000014133F8B0
 
-static __forceinline StringPairNode_1414E6430* CloneNode_1414E6430(const StringPairNode_1414E6430* pSource, StringPairNode_1414E6430* pNext)
+typedef StringPairNode_1414E6430 Node;
+
+inline Node* AllocNode_1414E6430()
 {
     DamageAllocator* pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140BB4BD0());
     void* (*pfAlloc)(DamageAllocator*, unsigned long long, unsigned long long) = pAllocator->pVTable->pfAlloc;
-    StringPairNode_1414E6430* pNode = static_cast<StringPairNode_1414E6430*>(pfAlloc(pAllocator, sizeof(StringPairNode_1414E6430), 16));
-    pNode->pNext = pNext;
-    sub_000000014005CDA0(&pNode->tKey, pSource->tKey.pData, pSource->tKey.nSize);
-    sub_000000014005CDA0(&pNode->tValue, pSource->tValue.pData, pSource->tValue.nSize);
-    return pNode;
+    return static_cast<Node*>(pfAlloc(pAllocator, sizeof(Node), 16));
 }
 
 // 0x00000001414E6430
@@ -71,10 +91,14 @@ StringHashTable_14133F8B0* sub_00000001414E6430(StringHashTable_14133F8B0* pMap,
     {
         for (unsigned long long i = 0; i < pMap->nBucketCount; ++i)
         {
-            for (const StringPairNode_1414E6430* pSource = ((StringPairNode_1414E6430**)pOther->ppBuckets)[i]; pSource; pSource = pSource->pNext)
+            Node** ppBuckets = (Node**)pMap->ppBuckets;
+            const Node* pSource = ((Node**)pOther->ppBuckets)[i];
+            for (; pSource; pSource = pSource->pNext)
             {
-                StringPairNode_1414E6430** ppBucket = &((StringPairNode_1414E6430**)pMap->ppBuckets)[i];
-                *ppBucket = CloneNode_1414E6430(pSource, *ppBucket);
+                Node* pNode = AllocNode_1414E6430();
+                pNode->pNext = ppBuckets[i];
+                pNode->tPair.StringPair_1414E6430::StringPair_1414E6430(pSource->tPair);
+                ppBuckets[i] = pNode;
             }
         }
     }
