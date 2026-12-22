@@ -1,3 +1,73 @@
+namespace {
+struct sub_000000014102A1F0_Pair
+{
+    void* pFirst;
+    void* pSecond;
+};
+
+struct sub_000000014102A1F0_State
+{
+    float fSquared;
+    float fInverse;
+    sub_000000014102A1F0_Pair tPair;
+    char _18[0x10];
+    int n28;
+    int n2C;
+    char _30[0x3C];
+    int n6C;
+};
+
+// 0x000000014102A1F0
+static __declspec(noinline) void sub_000000014102A1F0(sub_000000014102A1F0_State* pState, float fValue, int nValue)
+{
+    pState->n28 = 0;
+    pState->n2C = 0;
+    pState->n6C = nValue;
+    pState->fSquared = fValue * fValue;
+    pState->fInverse = 1.0f / fValue;
+    pState->tPair = {};
+}
+}
+namespace {
+struct Slot_14102A220
+{
+    void* pObject;
+
+    Slot_14102A220() : pObject(nullptr) {}
+};
+
+struct Block_14102A220
+{
+    Slot_14102A220 aSlots[5];
+};
+
+struct Object_14102A220
+{
+    Block_14102A220 tBlock;  // 0x00
+    void* pCurrent;         // 0x28
+    void* pArg1;            // 0x30
+    void* pArg2;            // 0x38
+    void* pArg3;            // 0x40
+    void* pArg4;            // 0x48
+    int nArg5;              // 0x50
+    void* pArg6;            // 0x58
+    void* pArg7;            // 0x60
+    int nCount;             // 0x68
+    int nIndex;             // 0x6C
+
+    Object_14102A220(void* pA1, void* pA2, void* pA3, void* pA4, int nA5, void* pA6, void* pA7);
+};
+
+// 0x000000014102A220
+__declspec(noinline) Object_14102A220::Object_14102A220(void* pA1, void* pA2, void* pA3, void* pA4, int nA5, void* pA6, void* pA7)
+    : pCurrent(nullptr), pArg1(pA1), pArg2(pA2), pArg3(pA3), pArg4(pA4), nArg5(nA5), pArg6(pA6), pArg7(pA7), nCount(0), nIndex(-1)
+{
+}
+struct Here {};
+__forceinline void* operator_new_dummy() { return 0; }
+}
+__forceinline void* operator new(unsigned long long, void* p, Here) noexcept { return p; }
+__forceinline void operator delete(void*, void*, Here) noexcept {}
 struct Index_141029640 { int nValue; };
 extern Index_141029640 g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the "not found" index is an index object, not a plain int
@@ -97,8 +167,11 @@ struct Nearest_141029640
     char unk0x28[0x40];
     void* pUnknown;                         // 0x68: aligns the whole
 
-    Nearest_141029640(const Shape_141029640* pShape, const Weights_141029640* pWeights, const Other_141029640* pOther, void* pTransforms, Index_141029640 nIndex, Value_141029640* pValues, int* pCounts);   // 0x000000014102A220
-    void Reset(float fRadius, int nId);   // 0x000000014102A1F0
+    __forceinline Nearest_141029640(const Shape_141029640* pShape, const Weights_141029640* pWeights, const Other_141029640* pOther, void* pTransforms, Index_141029640 nIndex, Value_141029640* pValues, int* pCounts)
+    {
+        new (this, Here()) Object_14102A220((void*)pShape, (void*)pWeights, (void*)pOther, pTransforms, nIndex.nValue, pValues, pCounts);
+    }
+    __forceinline void Reset(float fRadius, int nId) { sub_000000014102A1F0((sub_000000014102A1F0_State*)this, fRadius, nId); }
 };
 void sub_0000000141030830(const Shape_141029640* pShape, const Position_141029640* pPoint, float fRadius, Nearest_141029640* pNearest);   // 0x0000000141030830
 
@@ -115,6 +188,7 @@ inline Index_141029640 FindId_141029640(const Table_141029640* pTable, Id_141029
     return g_0000000141D38140;
 }
 
+template <class T> struct W_141029640 { T v; };
 // 0x0000000141029640
 bool sub_0000000141029640(Span_141029640<Value_141029640>* pOut, const Samplers_141029640* pSamplers, const Span_141029640<const Position_141029640>* pPositions, const Span_141029640<const float>* pRadii, const Weights_141029640* pWeights, Id_141029640 nId, const Ids_141029640* pIds, const Other_141029640* pOther, bool bSecond)
 {
@@ -134,20 +208,19 @@ bool sub_0000000141029640(Span_141029640<Value_141029640>* pOut, const Samplers_
     int aCounts[64];
     Value_141029640* pTo = pOut->pData;
     Value_141029640* const pEnd = pOut->End();
-    const float* pRadius = pRadii->pData;
     const Position_141029640* pFrom = pPositions->pData;
-    const int* pId = [&] { return pIds; }()->pValues;
-    Nearest_141029640 tNearest(pShape, [&] { return pWeights; }(), [&] { return pOther; }(), pTransforms, nIndex, aValues, aCounts);
-    const Value_141029640* pFound = (const Value_141029640*)(bSecond ? tNearest.aSecond : tNearest.aFirst);
+    const float* pRadius = pRadii->pData;
+    W_141029640<const int*> pId = {[&] { return pIds; }()->pValues};
+    Nearest_141029640 tNearest(pShape, pWeights, pOther, pTransforms, nIndex, aValues, aCounts);
     while (pTo < pEnd)
     {
-        tNearest.Reset(*pRadius, *pId);
+        tNearest.Reset(*pRadius, *pId.v);
         sub_0000000141030830(pShape, pFrom, *pRadius, &tNearest);
-        *pTo = *pFound;
+        *pTo = *(const Value_141029640*)(bSecond ? tNearest.aSecond : tNearest.aFirst);
         ++pTo;
         pFrom = Advance_141029640(pFrom, pPositions->nStride);
         pRadius = Advance_141029640(pRadius, pRadii->nStride);
-        ++pId;
+        ++pId.v;
     }
     return true;
 }

@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141029850",
+ "target": "sub_0000000141029850",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Plain_141029850::Plain_141029850, Nearest_141029850::Nearest_141029850, Nearest_141029850::Reset, FindId_141029850, UValue_141029850::?$Span_141029850::End, Advance_141029850, Advance_141029850"
+ ],
+ "functions_verified": [
+  "0x0000000141029850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "02a84732c79f9a6c9a50411f75d3ba9de6a8da0621a3b183daf161e9a34b2835",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:56:28",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}
