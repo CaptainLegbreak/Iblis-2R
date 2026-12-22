@@ -1,3 +1,4 @@
+static __forceinline bool Check(bool b) { return b; }
 struct Message_00000001412549E0
 {
     virtual void Slot0();
@@ -28,13 +29,13 @@ bool sub_00000001412549E0(Owner_00000001412549E0* pThis)
 {
     for (long long i = pThis->nItems - 1; i >= 0; --i)
     {
-        if (!pThis->ppItems[i]->IsInitialized())
+        if (Check(!pThis->ppItems[i]->IsInitialized()))
             return false;
     }
-    if ((pThis->nHasBits >> 1) & 1)
+    if (Check((pThis->nHasBits >> 1) & 1))
     {
         Message_00000001412549E0* pSub = pThis->pSub ? pThis->pSub : g_0000000141E10140->pSub;
-        if (!pSub->IsInitialized())
+        if (Check(!pSub->IsInitialized()))
             return false;
     }
     return true;
