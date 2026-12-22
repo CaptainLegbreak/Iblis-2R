@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:36:42Z",
+  "released": "2026-12-22 18:44:48Z",
+  "reason": "2r-c9q2: health-bar life percent (93847 0x140097490, CUnit.cpp). All instructions are there; only block placement differs: the original keeps the not-shown path (xor dil; test rbx; jne back to the shared mov ecx,[rbx+8]/call 0x1401160D0, else ecx=-1, call, jmp back) as a cold block after the returns, and the final xor eax,eax return one block later. Keys: the party call is made unconditionally before testing the flag; bool bShown = false then set true under the condition (15 lines); IsTown switch on 1/40/75/103/109; nMax replaced by 0x8000 for units other than the player.",
+  "compiles": 13,
+  "distance": 1018,
+  "last_problem": "sub_0000000140077F70: ours is 301 bytes, the original is 326",
+  "best": true
+ }
+]
