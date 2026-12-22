@@ -362,3 +362,28 @@ Port the nearest one and describe the element.
 `python contrib/families/protobuf_adddesc.py 1413F1CA0` and submit work/adddesc/1413F1CA0.cpp: it matches on its own.
 Still open: 0x14074D230 (3 bytes), 0x140A956B0, 0x141192A20, 0x14119BDC0 (6 bytes), 0x14124C8F0 (7 bytes), 0x141297DF0,
 0x1412A0470 (3 bytes), 0x14141C670.
+
+## Vectors, later lessons (2026-12-22)
+
+- **The capacity merge's operand order depends on numbering.** `nCapacity : 63` stored as `old ^ ((old ^ new) & mask)`
+  starts from the old value (`mov rax, old; ...; xor rax, new`) or the new one, for the same source. What decides is how
+  many locals and inlined by-value parameters the compiler has numbered in the function: each function has a window
+  (from some minimum to several hundred more). Growth spellings, names, headers and other functions in the file don't
+  move it. Write the vector with the layers a real container library has: `ConstructAt` (std::addressof, std::forward),
+  an allocator's `Construct`/`Destroy`, allocator traits with a tag. That alone solved 0x1406D8D40. An accessor
+  without arguments counts nothing, a named local 1, a construct layer 5 to 10. Still open for want of more layers:
+  0x141127140, 0x141128310, 0x140C502F0, 0x140C50860 (EQUAL only with padding locals, which is not source: not submitted).
+- **A constant argument LTCG propagated** (`InsertGap(position, n)` called with 1 only, 0x14008AA90): define the member
+  `__declspec(noinline)` with its real parameter list and add the one caller that passes the constant. Writing `n = 1`
+  as a local gives different code (18 spots against 1).
+- **The larger of two through a reference**: `const unsigned long long& nMax = nGrown >= nNew ? nGrown : nNew;` (as
+  std::max returns it) turns the merge above to start from the new value where the plain ternary starts from the old
+  one, when the result stays in the same register (0x14008AA90).
+- **PushBack's own element through `operator[]`** (`(*this)[nIndex]`) gives the original's `[base + index]` addressing
+  and register choice (0x1414E5F90, 0x1406C1EC0, 0x1406E8080, 0x1406D8D40).
+- **InsertGap** (0x1400BCE40): the result is a named `tGap` filled member by member, index first, `nSize += n;
+  nNew = nSize;`, growth `nGrown >= nNew ? nGrown : nNew`.
+- An element zeroed whole and then set by default member initialisers, arrays of slots included (0x1402C74F0).
+- An optional's storage as `char aStorage[]` gives its owner the /GS cookie; as a union it doesn't. The local can be
+  `alignas(16)` when the frame is 8 bytes larger than ours (0x140C502F0; its sibling 0x140C50860 needs nothing extra).
+- **match.py keeps `work/<VA>/best.cpp` up to date from scratch runs**: copy the source you generate variants from first.
