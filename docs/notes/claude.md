@@ -292,3 +292,6 @@ has such a compare; a float compare with jp/setnp means the file was precise.
   - **Float code** (0x1409AC510): changing the parameters in place, a separate local after std::min, and writing powers as
     t*t*t instead of reusing t*t each move registers; try these before fp:fast.
   - **Shared pointer copy**: on a dead control block only the object pointer is nulled (0x14055E330, still open).
+- 2026-12-21 (chat 2r-9zy1): the best.cpp released with 0x14053A910 (EnTT assure, family of 11) is 578 bytes against 573,
+  not the form its release reason describes (same size, only rsi and rdi swapped), which was not kept. That form came
+  from the published header with the static type index written out inline in the unit instead of called.
