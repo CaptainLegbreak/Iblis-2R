@@ -85,7 +85,8 @@ struct Map_141507730
     U64 nUnknown18;
     U64 nCount;                             // 0x20
 
-    Position_141507730 sub_00000001407C4040(const Text_141507730* pKey);   // 0x00000001407C4040
+    // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+    __declspec(noalias) Position_141507730 sub_00000001407C4040(const Text_141507730* pKey);   // 0x00000001407C4040
     InnerMap_141507730& sub_0000000141507730(const Text_141507730* pKey);
 };
 

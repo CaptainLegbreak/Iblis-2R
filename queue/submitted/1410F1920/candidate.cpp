@@ -24,7 +24,8 @@ struct Found_1410F1920
 
 struct Table_1410F1920
 {
-    void Find(Found_1410F1920* pFound, Key_1410F1920* pKey);   // 0x00000001411368D0
+    // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+    __declspec(noalias) void Find(Found_1410F1920* pFound, Key_1410F1920* pKey);   // 0x00000001411368D0
 };
 
 struct Owner_1410F1920
