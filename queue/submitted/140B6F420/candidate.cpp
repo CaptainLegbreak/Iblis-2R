@@ -100,7 +100,7 @@ struct KeyTable_140B6F420
 };
 
 // The captures of the lambda that reads the whole table.
-struct ReadTable_140B6F420
+struct ReadTable_140B6F690
 {
     KeyTable_140B6F420* pTable;         // 0x00
     unsigned long long* pSize;          // 0x08
@@ -109,7 +109,7 @@ struct ReadTable_140B6F420
 
 SystemError_140B6F420 sub_0000000140BD02D0(MappedRegion_140B6F420* pRegion, File_140B6F420* pFile);   // 0x0000000140BD02D0
 // iblis: differs the error code is a small struct here, and this caller sets no third or fourth argument
-int sub_0000000140B6F690(ReadTable_140B6F420* pThis);   // 0x0000000140B6F690
+int sub_0000000140B6F690(ReadTable_140B6F690* pThis);   // 0x0000000140B6F690
 int sub_0000000140B6F8E0(KeyTable_140B6F420* pThis);   // 0x0000000140B6F8E0
 
 // Loads the key mapping table: its own copy in memory in mode 2, otherwise the file mapped.
@@ -123,7 +123,7 @@ int sub_0000000140B6F420(KeyTable_140B6F420* pThis, File_140B6F420* pFile)
         sub_0000000140BD1C10("casc", 4, "<>", 0, "Invalid KMT file size '%llu'.", nSize);
         return 9;
     }
-    ReadTable_140B6F420 tRead = { pThis, &nSize, pFile };
+    ReadTable_140B6F690 tRead = { pThis, &nSize, pFile };
     if (pThis->nMode == 2)
     {
         const int nResult = sub_0000000140B6F690(&tRead);
