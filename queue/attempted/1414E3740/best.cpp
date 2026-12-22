@@ -21,11 +21,13 @@ struct Node_1414E3350
 };
 
 unsigned long long sub_00000001414FB3E0(const Key_1414E3350* pKey);   // 0x00000001414FB3E0
-bool sub_00000001414FBBF0(Descriptor_1414E3740* pLeft, Descriptor_1414E3740** ppLeft, Descriptor_1414E3740* pRight, Descriptor_1414E3740** ppRight);   // 0x00000001414FBBF0
+// The library's equal(first1, last1, first2, last2, predicate, category1, category2) over two ordered maps: the last three
+// are empty classes the callee never reads (it takes them at [rsp+0x20..0x30]); link-time code generation dropped their set-up.
+bool sub_00000001414FBBF0(Descriptor_1414E3740* pLeft, Descriptor_1414E3740** ppLeft, Descriptor_1414E3740* pRight, Descriptor_1414E3740** ppRight, char tPredicate, char tCategoryLeft, char tCategoryRight);   // 0x00000001414FBBF0
 
-static inline int CompareNames_1414E3740(const char* pLeft, unsigned long long nLeft, const char* pRight, unsigned long long nRight)
+static inline int CompareNames_1414E3740(const char* pLeft, const unsigned long long& nLeft, const char* pRight, const unsigned long long& nRight)
 {
-    unsigned long long nCount = nLeft < nRight ? nLeft : nRight;
+    unsigned long long nCount = nRight < nLeft ? nRight : nLeft;
     if (nCount != 0)
     {
         int nResult = memcmp(pLeft, pRight, nCount);
@@ -40,7 +42,7 @@ static inline bool KeysEqual_1414E3740(const Key_1414E3350* pLeft, const Key_141
     return sub_00000001414FB3E0(pLeft) == sub_00000001414FB3E0(pRight)
         && pLeft->nKind == pRight->nKind
         && CompareNames_1414E3740(pLeft->pName, pLeft->nNameLength, pRight->pName, pRight->nNameLength) == 0
-        && sub_00000001414FBBF0(pLeft->ppType[1], pLeft->ppType, pRight->ppType[1], pRight->ppType);
+        && sub_00000001414FBBF0(pLeft->ppType[1], pLeft->ppType, pRight->ppType[1], pRight->ppType, 0, 0, 0);
 }
 
 // 0x00000001414E3740
