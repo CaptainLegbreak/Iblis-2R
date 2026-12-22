@@ -93,10 +93,11 @@ struct Scheduler_140C84010
     // Runs pending steps, at most once a second and five at a time; drops the tasks that are done.
     void Update()
     {
-        unsigned long long nNow = TIME_GetNanoseconds();
-        if ((unsigned long long)((long long)(nNow - nLastRun) / 1000000) < 1000 || !tPending.nCount)
+        struct { unsigned long long v; } nNowHeld;   // non-original: a one-member struct decides the register
+    nNowHeld.v = TIME_GetNanoseconds();
+        if ((unsigned long long)((long long)(nNowHeld.v - nLastRun) / 1000000) < 1000 || !tPending.nCount)
             return;
-        nLastRun = nNow;
+        nLastRun = nNowHeld.v;
         unsigned long long nSteps = 0;
         Iterator_140518110 it;
         it = tPending.Begin();
@@ -118,22 +119,22 @@ struct Manager_C84210
 {
     char aPad0[0x68];                        // 0x00
     Scheduler_140C84010 tManager;            // 0x68
-    void* pLock;                             // 0x3ED0
+    void* tLock;                             // 0x3ED0
 };
 Manager_C84210* sub_0000000140C84210();   // 0x0000000140C84210
 
 struct LockGuard_140C84010
 {
-    void* pLock;
+    void* tLock;
 
     LockGuard_140C84010(void* pSRWLock)
-        : pLock(pSRWLock)
+        : tLock(pSRWLock)
     {
-        AcquireSRWLockExclusive(pLock);
+        AcquireSRWLockExclusive(tLock);
     }
     ~LockGuard_140C84010()
     {
-        ReleaseSRWLockExclusive(pLock);
+        ReleaseSRWLockExclusive(tLock);
     }
 };
 
@@ -142,8 +143,8 @@ struct LockGuard_140C84010
 void sub_0000000140C84010()
 {
     Manager_C84210* pManager = sub_0000000140C84210();
-    void* pLock = &pManager->pLock;
-    AcquireSRWLockExclusive(pLock);
+    void* tLock = &pManager->tLock;
+    AcquireSRWLockExclusive(tLock);
     pManager->tManager.Update();
-    ReleaseSRWLockExclusive(pLock);
+    ReleaseSRWLockExclusive(tLock);
 }
