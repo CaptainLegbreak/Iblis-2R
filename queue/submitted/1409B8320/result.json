@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409B8320",
+ "target": "sub_00000001409B8320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefPtr_1409B8320::~RefPtr_1409B8320, ??_GRefPtr_1409B8320@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001409B8320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "940c55764292a0cb2179e510c8eb2c65de8df304392d61681b5a1c8e5b709b44",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:17:01",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
