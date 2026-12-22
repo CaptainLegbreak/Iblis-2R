@@ -10,9 +10,11 @@ struct Widget
     virtual WidgetClass140D0AD30* GetClass();
 };
 struct D2Object140D33A80Strc;
+// Two functions carry this name in the tree; the one that looks among a panel's own children stands in a namespace here.
+namespace Panel {
 void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*); // 0x140667550
-Widget* sub_0000000140667600(Widget*, const char*); // 0x140667600
-// iblis: differs the tree gives 0x140667550 the same name; one unit cannot hold both under one name
+}
+Widget* UI_FindDescendantByName(Widget*, const char*); // 0x140667600
 WidgetClass140D0AD30* sub_0000000140672D80();   // 0x0000000140672D80
 // iblis: differs returns the class descriptor this cast checks against
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
@@ -54,10 +56,10 @@ static __forceinline TextWidget_140CD63E0* AsText_140CD63E0(Widget* pWidget)
 
 static __forceinline void CopyTooltip_140CD63E0(Panel_140CD63E0* pPanel, const char* szName, String_140CD63E0* pString)
 {
-    Widget* pStats = (Widget*)UI_FindDescendantByName((D2Object140D33A80Strc*)pPanel, szName);
+    Widget* pStats = (Widget*)Panel::UI_FindDescendantByName((D2Object140D33A80Strc*)pPanel, szName);
     if (pStats)
     {
-        TextWidget_140CD63E0* pTooltip = AsText_140CD63E0(sub_0000000140667600(pStats, "Tooltip"));
+        TextWidget_140CD63E0* pTooltip = AsText_140CD63E0(UI_FindDescendantByName(pStats, "Tooltip"));
         if (pTooltip)
             sub_0000000140069E00(pString, pTooltip->pText, pTooltip->nLength);
     }

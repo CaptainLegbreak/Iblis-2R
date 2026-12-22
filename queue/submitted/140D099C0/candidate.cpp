@@ -10,9 +10,11 @@ struct Widget
     virtual WidgetClass140D0AD30* GetClass();
 };
 struct D2Object140D33A80Strc;
+// Two functions carry this name in the tree; the one that looks among a panel's own children stands in a namespace here.
+namespace Panel {
 void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*); // 0x140667550
-Widget* sub_0000000140667600(Widget*, const char*); // 0x140667600
-// iblis: differs the tree gives 0x140667550 the same name; one unit cannot hold both under one name
+}
+Widget* UI_FindDescendantByName(Widget*, const char*); // 0x140667600
 WidgetClass140D0AD30* sub_0000000140658580();   // 0x0000000140658580
 // iblis: differs returns the class descriptor this cast checks against
 
@@ -54,9 +56,9 @@ static __forceinline Widget* AsListContainer_140D099C0(Widget* pWidget)
 // 0x0000000140D099C0
 void sub_0000000140D099C0(ChatPanel_140D099C0* pPanel)
 {
-    pPanel->pGlobalList = AsListContainer_140D099C0((Widget*)UI_FindDescendantByName((D2Object140D33A80Strc*)pPanel, "GlobalChatListContainer"));
-    pPanel->pQuickList = AsListContainer_140D099C0((Widget*)UI_FindDescendantByName((D2Object140D33A80Strc*)pPanel, "QuickChatListContainer"));
-    pPanel->pBackground = sub_0000000140667600((Widget*)pPanel, "MessageBackground");
+    pPanel->pGlobalList = AsListContainer_140D099C0((Widget*)Panel::UI_FindDescendantByName((D2Object140D33A80Strc*)pPanel, "GlobalChatListContainer"));
+    pPanel->pQuickList = AsListContainer_140D099C0((Widget*)Panel::UI_FindDescendantByName((D2Object140D33A80Strc*)pPanel, "QuickChatListContainer"));
+    pPanel->pBackground = UI_FindDescendantByName((Widget*)pPanel, "MessageBackground");
     bool enabled = g_0000000141EF6910 ? g_0000000141EF6910->bEnabled : g_0000000141EDE590 > 0.0f;
     if (!enabled)
         sub_0000000140D09C60((Widget*)pPanel);
