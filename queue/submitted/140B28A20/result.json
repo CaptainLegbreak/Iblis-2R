@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B28A20",
+ "target": "sub_0000000140B28A20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_140B28A20::Destroy"
+ ],
+ "functions_verified": [
+  "0x0000000140B28A20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8bffefb434b0bde42c60153551f3c05527268e7c22357e2336135f2ebc634bb0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:09:40",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:03:52",
+   "released": "2026-12-13 23:04:04",
+   "reason": "C++ exception handling unwind handler: not a target under the fixed flags (no /EH)",
+   "compiles": 1,
+   "distance": 1110,
+   "last_problem": "sub_0000000140B28A20: ours is 3 bytes, the original is 113",
+   "best": true
+  }
+ ]
+}
