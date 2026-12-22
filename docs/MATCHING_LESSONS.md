@@ -2139,6 +2139,14 @@ difference turned out to be:
 
 - **An unnamed namespace works for member functions too** (0x1406809B0): put the solved class method there and the caller learns
   which registers it leaves alone.
+- **Near misses finished by hand from there** (contrib/automut.py brings them to 1 to 4 bytes, one of these does the rest): `movsxd` against
+  `mov r8d` and `shl r10d` against `shl r10` are the operand's type, so put the value in an `unsigned int` local or cast it to 64 bits before the
+  shift (0x1407F7DC0, 0x140525560); `mov rdi,[x]; test rdi; mov rdi,[rdi]` where ours goes through rax is `return p->a ? p->a->b : nullptr;`
+  (0x1404413D0); `jl` against `jb` on a byte offset is a signed loop over the offset, `for (int n = 0; n < sizeof(a); n += sizeof(a[0]))` (0x140160170).
+- **0x140293F90 (ConvertMode) lost its sixth argument too** (file and line; the table has only the fifth). No one of its 86 call sites stores
+  [rsp+0x28], and the callee reads neither slot. It explains the 0x38 frame of 0x1400DD6C0, 0x1400DD5D0, 0x1400DD640, 0x140140DF0, 0x140140E60 and
+  0x140140EC0: with two `int` arguments more, frame and home slots are the image's. What stays is the order in which the last store and the
+  leas are scheduled once the two stores are gone (17 bytes in 0x1400DD6C0; 900 spellings tried). The table is unchanged.
 - **One or two unread parameters more** (`T* Construct(T* pThis, long long u1_, long long u2_)`) change which register each local gets,
   and which home slot a saved register goes to, where the body is right and only rbx/rsi are exchanged: the constructor family
   0x140F5D0D0, 0x140F5D170, 0x140F5D210, 0x140F5D2B0, 0x140F07F10 (8 bytes to equal), also 0x1410E0E50 and 0x140648B30. Say in a comment

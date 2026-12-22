@@ -9,7 +9,7 @@ written as while / do, an argument through a temporary. tools/match.py's own com
 home-slot passes count. Each function's best result is a line in <results.jsonl> (best 0 = bytes equal, "src" its source).
 
 It claims nothing: claim a hit (claim.py --va) before you use it, check that its meaning is unchanged, then match.py
-and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5 or any of them together (which sets, 12), JOBS=<processes> (4).
+and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7 or any of them together (which sets, 12), JOBS=<processes> (4).
 """
 import subprocess,sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
 if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
@@ -420,10 +420,126 @@ def muts5(s,va):
     for k,t in out:
         if t not in seen: seen.add(t); r.append((k,t))
     return r
+_HOLD='''
+template<class T> __forceinline T Hold1(T v) { T r = v; T& q = r; return q; }
+template<class T> __forceinline T Hold2(const T& v) { T r = v; const T& q = r; return q; }
+template<class T> struct HoldS { T v; };
+template<class T> __forceinline T Hold3(T v) { HoldS<T> s; s.v = v; const HoldS<T>& r = s; return r.v; }
+template<class T> __forceinline bool Hold4(T v) { bool b = !!v; bool& q = b; return q; }
+template<class T> __forceinline int Hold5(T v) { int n = (int)v; int& q = n; return q; }
+'''
+def muts6(s,va):
+    """A sixth set: any value of the target or of an inlined helper held in a local that is read through a reference."""
+    out=[]
+    mk=[x for x in re.finditer(r'^\s*//\s*0x0*([0-9A-Fa-f]+)[^\n]*\n',s,re.M) if int(x.group(1),16)==va]
+    if not mk: return out
+    h=0
+    for m in re.finditer(r'^(#[^\n]*|\s*//[^\n]*|\s*)\n',s,re.M):
+        if m.start()!=h: break
+        h=m.end()
+    for m in re.finditer(r'^#include[^\n]*\n',s,re.M): h=max(h,m.end())
+    # the function bodies: the target's, and those of helpers without a marker
+    spans=[]; b=s.find('{',mk[-1].end())
+    if b>0: spans.append((b,scope_end(s,b+1)))
+    for m in re.finditer(r'^[^\n;{}#/]*\b(?:inline|__forceinline)\b[^;{}]*\)[^;{}]*\{',s,re.M): spans.append((m.end()-1,scope_end(s,m.end())))
+    E=[]
+    def ok(a): return a>=h and any(x<a<y for x,y in spans) and not s[s.rfind('\n',0,a)+1:a].lstrip().startswith(('//','#','case'))
+    CH=r'(?<![\w.>&])(?<!\+\+)(?<!--)(?:\w+(?:\[[^\[\]\n]*\])?(?:->|\.))+\w+(?:\[[^\[\]\n]*\])?(?![\w.(\[]|->|\s*(?:=[^=]|[+\-*/|&^]=|<<=|>>=|\+\+|--))'
+    for m in re.finditer(CH,s):
+        if ok(m.start()): E.append((m.start(),m.end()))
+    for m in re.finditer(r'(?<=[(!&|= ,])\((?=[^()\n]* (?:&|\+|-|\*|\||==|!=|<|>|>>|<<) )[^()\n]*\)',s):
+        if ok(m.start()) and not re.search(r'\b(if|while|for|switch|sizeof)\s*$',s[max(0,m.start()-8):m.start()]): E.append((m.start(),m.end()))
+    for m in re.finditer(r'\bif \(([^()\n]*(?:\([^()\n]*\)[^()\n]*)*)\)',s):
+        if not ok(m.start()) or ';' in m.group(1): continue
+        # the parts of the condition, and the whole
+        a=m.start(1); E.append((a,m.end(1)))
+        d=0; st=0; c=m.group(1); i=0
+        parts=[]
+        while i<len(c):
+            if c[i]=='(': d+=1
+            elif c[i]==')': d-=1
+            elif d==0 and c[i:i+2] in('&&','||'): parts.append((st,i)); st=i+2; i+=1
+            i+=1
+        if parts:
+            parts.append((st,len(c)))
+            for x,y in parts:
+                t=c[x:y]; l=len(t)-len(t.lstrip()); r=len(t.rstrip()); E.append((a+x+l,a+x+r))
+    # calls whose value is used
+    for m in re.finditer(r'(?<=[=(,!] )[\w:]+\([^()\n]*\)(?=[;,) ])',s):
+        if ok(m.start()): E.append((m.start(),m.end()))
+    seen=set()
+    for q,(a,b_) in enumerate(E):
+        if (a,b_) in seen or not s[a:b_].strip(): continue
+        seen.add((a,b_)); x=s[a:b_]
+        for f in '12345': out.append((f'hold{f}_{q}', s[:h]+_HOLD.lstrip('\n')+s[h:a]+f'Hold{f}({x})'+s[b_:]))
+    return out
+def muts7(s,va):
+    """A seventh set: a local of eight bytes or less kept in a parameter's home slot, the parameter read or not."""
+    out=[]
+    mk=[x for x in re.finditer(r'^\s*//\s*0x0*([0-9A-Fa-f]+)[^\n]*\n',s,re.M) if int(x.group(1),16)==va]
+    if not mk: return out
+    t0=mk[-1].end(); b=s.find('{',t0); sig=re.match(r'[^{};()]*\(([^(){};]*)\)',s[t0:b+1])
+    if not sig or b<0: return out
+    e=scope_end(s,b+1); ps=sig.group(1).strip(); L=[] if ps in('','void') else [p.split('=')[0].strip() for p in ps.split(',')]
+    L=[p for p in L if not re.fullmatch(r'long long u\d_',p)] if not re.search(r'\bu\d_\b',s[b:e]) else L; ps=', '.join(L); names=[(re.search(r'(\w+)$',p) or [''])[0] for p in L]
+    k0,k1=t0+sig.start(1),t0+sig.end(1)
+    LOC=re.compile(r'^([ \t]+)((?:const )?(?:unsigned |signed )?(?:long long|int|char|short|long|float|double|bool|[A-Za-z_]\w*)(?: ?\*+)?) ?(\w+)(?: = ([^;{}]+)|( ?\{[^;{}]*\}))?;[ \t]*(?://[^\n]*)?$',re.M)
+    for q,m in enumerate(x for x in LOC.finditer(s,b,e)):
+        ind,ty,nm,ex,br=m.groups()
+        if ty in('return','goto','delete','else','using','typedef','case','break','continue'): continue
+        if q>11: break
+        tyv=re.sub(r'^const ','',ty) if '*' not in ty else ty
+        for extra in range(0,4):
+            n=len(L)+extra
+            if n>4 and extra: break
+            tgt=[(i,x) for i,x in enumerate(names) if x] if extra==0 else [(n-1,f'u{n-1}_')]
+            for i,p in tgt:
+                sg=ps if extra==0 else ', '.join([x for x in L]+[f'long long u{j}_' for j in range(len(L),n)])
+                st=f'{ind}{tyv}& {nm} = *({tyv}*)&{p};'
+                if ex: st+=f' {nm} = {ex};'
+                elif br: st+=f' {nm} = {tyv}{br.strip()};'
+                out.append((f'home{extra}_{i}:{nm}', s[:k0]+sg+s[k1:m.start()]+st+s[m.end():]))
+                # the parameter kept in a local first
+                if extra==0 and len(re.findall(r'\b'+p+r'\b',s[b:e]))>0:
+                    pt=re.sub(r'\s*\w+$','',L[i]); body=sub_name(s[b+1:m.start()],p,'k_'+p); tail=sub_name(s[m.end():e],p,'k_'+p)
+                    st2=st if not ex else st.replace(f' {nm} = {ex};',f' {nm} = {sub_name(ex,p,"k_"+p)};')
+                    out.append((f'homek_{i}:{nm}', s[:b+1]+f' {pt} k_{p} = {p};'+body+st2+tail+s[e:]))
+    # every address-taken local at once, each in a home of its own
+    import itertools
+    al=[]
+    for m in LOC.finditer(s,b,e):
+        ind,ty,nm,ex,br=m.groups()
+        if ty not in('return','goto','delete','else','using','typedef') and re.search(r'&'+nm+r'\b',s[m.end():e]): al.append(m)
+    al=al[:4]
+    for k in range(2,len(al)+1):
+        for sub in itertools.combinations(al,k):
+            for n in range(max(k,len(L)),5):
+                hs=[x or f'u{i}_' for i,x in enumerate(names)]+[f'u{j}_' for j in range(len(L),n)]
+                if any(not x for x in names): continue
+                sg=', '.join(list(L)+[f'long long u{j}_' for j in range(len(L),n)])
+                for pm in itertools.permutations(range(n),k):
+                    if n>len(L) and n-1 not in pm: continue
+                    t=s[:k0]+sg+s[k1:b+1]; kept={hs[i] for i in pm if i<len(L)}
+                    body=s[b+1:e]; off=b+1; pieces=[]; at=off
+                    for m,i in zip(sub,pm):
+                        ind,ty,nm,ex,br=m.groups(); tyv=re.sub(r'^const ','',ty) if '*' not in ty else ty
+                        pieces.append(s[at:m.start()]); pieces.append(('H',f'{ind}{tyv}& {nm} = *({tyv}*)&{hs[i]};'+(f' {nm} = ' if ex else ''),(ex+';') if ex else (f' {nm} = {tyv}{br.strip()};' if br else ''))); at=m.end()
+                    pieces.append(s[at:e])
+                    def kp(x):
+                        for p in kept: x=sub_name(x,p,'k_'+p)
+                        return x
+                    for p in kept: t+=f' {re.sub(r"[ ]*"+p+"$","",[x for x in L if x.endswith(p)][0])} k_{p} = {p};'
+                    for x in pieces: t+=kp(x) if isinstance(x,str) else x[1]+kp(x[2])
+                    out.append(('homes_%s:%s'%(''.join(map(str,pm)),'+'.join(m.group(3) for m in sub)),t+s[e:]))
+                    if len(out)>420: break
+    seen=set(); r=[]
+    for k,t in out:
+        if t not in seen: seen.add(t); r.append((k,t))
+    return r
 _muts1=muts
 def muts(s,va):
     m=os.environ.get('MSET','12')
-    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5)) if k in m for x in f(s,va)]
+    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7)) if k in m for x in f(s,va)]
 TMP=os.path.join(tempfile.gettempdir(),'iblis_automut')
 _img=None
 def judge(va,f):
