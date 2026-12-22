@@ -599,3 +599,7 @@ the register up, and submit.py refuses the match.
   register elsewhere" also fires on a plain load of a frame local into that register after its save (`mov rsi,[rsp+20h]`, home offset below the return address).
   Such a load is no restore: its slot is inside the fixed frame, never a home slot. Skipping it when the home offset is 0 or less and the register is the
   destination, on both sides alike, makes 0x140D63A60 and 0x14133ADF0 EQUAL (sources in queue/attempted). Everything else in the pass stays as it is.
+- 2026-12-22 (chat 2r-cl16): **right except for operand order or one register pair? Run `python contrib/vecgen/vars.py <VA> contrib/vecgen/vanish.py`** (about
+  150 compiles, one or two minutes). It tries a small loop that is optimised away at every statement; the extra optimizer round swaps operands that no spelling of
+  the expression can. Solved 0x141371FD0 and 0x140C79A50 after thousands of other variants. See "A loop that vanishes" in docs/MATCHING_LESSONS.md. 2r-cl16 is running it
+  over the released functions within 16 bytes, closest first; no need to repeat that sweep, but do use it on what you hold.
