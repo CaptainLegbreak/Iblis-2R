@@ -23,7 +23,7 @@ struct D2UnitStaticPathStrc
 struct D2SkillsTxt
 {
     char unk0x00[0x6E];
-    short nSrvOverlay;                      // 0x06E
+    short wSrvOverlay;                      // 0x06E
     char unk0x70[0x120];
     int dwCalc190;                          // 0x190
 };
@@ -52,7 +52,7 @@ struct D2GameStrc
 struct D2DataTablesStrc
 {
     char unk0x00[0x1268];
-    int nOverlayCount;                      // 0x1268
+    int nRecords_1268;                      // 0x1268
 };
 struct D2DataTablesSlotStrc
 {
@@ -75,16 +75,20 @@ struct AiCommand
     int unk0x0C;
     int nCommand;                           // 0x10
     int nTargetType;                        // 0x14
-    int nTargetGUID;                        // 0x18
-    int nExpireFrame;                       // 0x1C
+    int y;                                  // 0x18 the target's id in this order
+    int nKind;                              // 0x1C the frame this order ends on
     void* unk0x20;
     void* unk0x28;
 };
-const D2SkillsTxt* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
-int sub_00000001402C1610(unsigned char nVersion, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
+struct Record_1401B7560;
+struct Object_1402019A0;
+Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
+int sub_00000001402C1610(unsigned char nVersion, Object_1402019A0* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
 void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
-void sub_00000001403399D0(D2GameStrc* pGame, D2UnitStrc* pUnit, AiCommand* pCommand);   // 0x00000001403399D0
+// noalias (non-original): the link had this body and knew that it keeps no pointer to the command
+__declspec(noalias) void sub_00000001403399D0(D2GameStrc* pGame, D2UnitStrc* pUnit, AiCommand* pCommand);   // 0x00000001403399D0
 void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);   // 0x0000000140281300
+// iblis: differs its third argument is left out: the link dropped it and no code sets it here
 
 inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
@@ -100,7 +104,7 @@ inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
 // 0x0000000140462C90
 int sub_0000000140462C90(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
-    const D2SkillsTxt* pSkillsTxtRecord = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkillId);
+    const D2SkillsTxt* pSkillsTxtRecord = reinterpret_cast<const D2SkillsTxt*>(sub_000000014006CD90(pGame->nItemsTxtVersion, nSkillId));
     if (!pSkillsTxtRecord)
         return 0;
     D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
@@ -112,11 +116,11 @@ int sub_0000000140462C90(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     const int nCalc = pSkillsTxtRecord->dwCalc190;
     tCommand.nTargetType = pTarget->dwUnitType;
     tCommand.nCommand = 1;
-    tCommand.nTargetGUID = pTarget->id;
-    const int nLength = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, nCalc, nSkillId, nSkillLevel);
-    tCommand.nExpireFrame = (nLength < 1 ? 1 : nLength) + pGame->frame;
+    tCommand.y = pTarget->id;
+    const int nLength = sub_00000001402C1610(pGame->nItemsTxtVersion, reinterpret_cast<Object_1402019A0*>(pUnit), nCalc, nSkillId, nSkillLevel);
+    tCommand.nKind = (nLength < 1 ? 1 : nLength) + pGame->frame;
     sub_00000001403399D0(pGame, pUnit, &tCommand);
-    if (pSkillsTxtRecord->nSrvOverlay > 0 && pSkillsTxtRecord->nSrvOverlay < DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nOverlayCount)
-        UNITS_SetOverlay(pTarget, pSkillsTxtRecord->nSrvOverlay);
+    if (pSkillsTxtRecord->wSrvOverlay > 0 && pSkillsTxtRecord->wSrvOverlay < DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nRecords_1268)
+        UNITS_SetOverlay(pTarget, pSkillsTxtRecord->wSrvOverlay);
     return 1;
 }

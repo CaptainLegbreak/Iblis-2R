@@ -21,7 +21,8 @@ struct Vector_140105440
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
 
-    Gap_140105440 InsertGap(Entry_140105440* pPosition, unsigned long long n);   // 0x0000000140105440
+// noalias (non-original): the link had the bodies of the callees marked so and knew what they leave alone.
+    __declspec(noalias) Gap_140105440 InsertGap(Entry_140105440* pPosition, unsigned long long n);   // 0x0000000140105440
 
     __forceinline void Append(const Entry_140105440* pFrom, const Entry_140105440* pEnd)
     {
@@ -64,7 +65,10 @@ void sub_00000001400FBD10(Packet_1400FBD10* pPacket)
     if (pPacket->nPart == 1)
         g_0000000141E11688->tEntries.nSize = 0;
     if (pPacket->nCount)
-        g_0000000141E11688->tEntries.Append(&pPacket->aEntries[0], &pPacket->aEntries[pPacket->nCount]);
+    {
+        const Entry_140105440* pEnd = &pPacket->aEntries[pPacket->nCount];
+        g_0000000141E11688->tEntries.Append(&pPacket->aEntries[0], pEnd);
+    }
     if (pPacket->nPart == pPacket->nParts)
         sub_00000001400FB800();
 }
