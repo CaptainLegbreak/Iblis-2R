@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:34:27Z",
+  "released": "2026-12-22 11:36:40Z",
+  "reason": "prologue save form and iterator registers",
+  "compiles": 6,
+  "distance": 1011,
+  "last_problem": "sub_0000000140603340: ours is 286 bytes, the original is 301",
+  "best": true
+ }
+]
