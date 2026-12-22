@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:06:25Z",
+  "released": "2026-12-22 05:13:03Z",
+  "reason": "Same shape as matched 140C1D7B0 on the registry singleton (140C062C0()+0x516430), handle+1, GS cookie. 30 bytes off, scheduling only: the image does 'cmp [rcx+0x18],-1' between the buffer-byte store and the pData store; ours after the capacity store. Tried handle in a local before/after the result, inline getter, string ctor store order.",
+  "compiles": 5,
+  "distance": 30,
+  "last_problem": "sub_0000000141440DF0: 30 byte(s) differ, first at +0x44: ours 8d 44 24 50 48 89 44 24 / original 83 79 18 ff 48 8d 44 24",
+  "best": true
+ }
+]
