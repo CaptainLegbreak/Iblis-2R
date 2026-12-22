@@ -698,32 +698,37 @@ def system_includes():
     return out
 
 
-def compile_unit(src, out_obj, extra=()):
-    """Compile one candidate with the project flags (plus /std:<x> if the unit declares one). Returns (ok, compiler output)."""
+def unit_flags(src):
+    """The switches a unit's own directives add to the project flags (raises DirectiveRefused)."""
+    extra = []
     std = unit_standard(src)
     if std:
-        extra = list(extra) + ['/std:' + std]
+        extra += ['/std:' + std]
     if unit_language(src) == 'c':
-        extra = list(extra) + ['/TC']
+        extra += ['/TC']
     eh = unit_eh(src)
     if eh:
-        extra = list(extra) + ['/EH' + eh]
+        extra += ['/EH' + eh]
     fp = unit_fp(src)
     if fp:
-        extra = list(extra) + ['/fp:' + fp]
-    try:
-        opt = unit_opt(src)
-    except DirectiveRefused as e:
-        return False, 'error: %s' % e
+        extra += ['/fp:' + fp]
+    opt = unit_opt(src)
     if opt:
-        extra = list(extra) + ['/O' + opt]
+        extra += ['/O' + opt]
+    return extra
+
+
+def run_cl(srcs, out, extra):
+    """One run of the compiler over `srcs` (one folder) with the project flags and `extra`; `out` is /Fo's value.
+    Returns (exit code, output)."""
     s = settings()
     wine = s.get('runner') == 'wine'
     # under wine, cl reads '/home/...' as a switch: pass absolute paths through wine's Z: drive
     p = (lambda x: 'Z:' + os.path.abspath(x).replace('/', '\\')) if wine else os.path.abspath
     inc = os.path.join(ROOT, 'Source', 'Include')
-    srcdir = os.path.dirname(os.path.abspath(src))
-    args = flags() + list(extra) + ['/I' + p(inc), '/Fo' + p(out_obj), p(src)]
+    srcdir = os.path.dirname(os.path.abspath(srcs[0]))
+    fo = p(out) + (('\\' if wine else os.sep) if os.path.isdir(out) else '')
+    args = flags() + list(extra) + ['/I' + p(inc), '/Fo' + fo] + [p(x) for x in srcs]
     if wine:
         env = {'HOME': os.path.expanduser('~'), 'PATH': '/usr/bin:/bin', 'WINEDEBUG': '-all',
                'WINEPREFIX': s.get('wineprefix', os.path.expanduser('~/.wine'))}
@@ -737,14 +742,45 @@ def compile_unit(src, out_obj, extra=()):
         env['INCLUDE'] = ';'.join(inc_dirs)
     if not wine:
         r = subprocess.run(cmd, cwd=srcdir, env=env, capture_output=True, text=True, errors='replace')
-        return r.returncode == 0 and os.path.exists(out_obj), (r.stdout + r.stderr).strip()
+        return r.returncode, (r.stdout + r.stderr).strip()
     # a file, not a pipe: the first compile starts wine's services, which inherit the pipe and keep it open for as long
     # as any other compile keeps them alive, and the reader would wait for them
     with tempfile.TemporaryFile() as f:
         r = subprocess.run(cmd, cwd=srcdir, env=env, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
         f.seek(0)
-        out = f.read().decode(errors='replace').strip()
-    return r.returncode == 0 and os.path.exists(out_obj), out
+        return r.returncode, f.read().decode(errors='replace').strip()
+
+
+def compile_unit(src, out_obj, extra=()):
+    """Compile one candidate with the project flags (plus /std:<x> if the unit declares one). Returns (ok, compiler output)."""
+    try:
+        extra = list(extra) + unit_flags(src)
+    except DirectiveRefused as e:
+        return False, 'error: %s' % e
+    code, out = run_cl([src], out_obj, extra)
+    return code == 0 and os.path.exists(out_obj), out
+
+
+def compile_units(srcs):
+    """Compile several candidates of one folder at once, each to <name>.obj beside it: one compiler start for all that
+    take the same switches. For searches over variants of a source; match.py still judges the one that is submitted.
+    Returns {src: object path, or None where it did not compile}."""
+    groups = {}
+    for x in srcs:
+        try:
+            groups.setdefault(tuple(unit_flags(x)), []).append(x)
+        except DirectiveRefused:
+            pass
+    done = {}
+    for extra, xs in groups.items():
+        for x in xs:
+            if os.path.exists(os.path.splitext(x)[0] + '.obj'):
+                os.remove(os.path.splitext(x)[0] + '.obj')
+        run_cl(xs, os.path.dirname(os.path.abspath(xs[0])), extra)
+        for x in xs:
+            o = os.path.splitext(x)[0] + '.obj'
+            done[x] = o if os.path.exists(o) else None
+    return {x: done.get(x) for x in srcs}
 
 
 # ---------------------------------------------------------------- the repo lock and git
