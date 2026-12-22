@@ -1863,6 +1863,15 @@ All but 0x14119BDC0 are submitted. The rules that decided them, most useful firs
   through a hidden pointer; released many times as "register choice and loop shape"). The source is the one for a variable
   count (0x1400BCE40) with the count as an ordinary, **not const**, local: `unsigned long long n = 1;`. The original
   function takes n, and LTCG replaced it by the value every caller passes.
+- **When the parameter's register is still saved at entry** (`mov [rsp+20h], r9` with nothing reading it, 0x140918530): keep the
+  parameter and assign it, `n = 1;`. The dead store and the use of its home slot for spills both come out.
+- **The whole family is done** (0x1400E3DF0, 0x14008AA90, 0x1408C1AF0, 0x1409A6D00, 0x140982060, 0x140918530 and copies): one source shape,
+  `nIndex` read before or after `nOldSize` as the image loads them. Take any of them as the model.
+- **A SIB's base and index the other way round** (`[rsi+rax]` against our `[rax+rsi]`, one byte): it follows how the operands reach the
+  expression, not how it is written. Taking an inlined helper's arguments **by const reference** (copied to locals inside), or naming
+  `T& t = *p;` before using it, turned them round in 0x140918530 where every spelling of the sum did nothing.
+- **The capacity store's xor order**: `mov rax, new; xor rax, old` wants `nCap = nWanted; nCap = BlzMax(nCap, nGrown); nCapacity = nCap;`
+  with `nWanted` a reference to the new size (0x1400E3DF0); `mov rax, old; xor rax, new` wants the plain `nNew = nMax; nCapacity = nNew;`.
 - **Why it matters elsewhere.** With `const n = 1`, a literal 1 or an inline getter, our front end folds
   `pData + (nOldSize - n)` into `pEnd - 8` at once. LTCG's constant arrived later, after the address arithmetic was split
   up, which is what a plain local does. Signs of it: `lea rdx, [rbp-1]; lea rdx, [r9+rdx*8]` beside an `[r9+rbp*8]`
