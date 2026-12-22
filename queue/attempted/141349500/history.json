@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:44:25Z",
+  "released": "2026-12-22 03:47:59Z",
+  "reason": "u64-keyed chained hash map operator[] (fmix64, alloc 0x20 node, load-factor doubling via 14134A150): layout matches; register choice differs (original keeps key in rsi, bucket in r14 and shrink-wraps rdi for the node), 359 vs 373; twin 141357A80 likely same template",
+  "compiles": 3,
+  "distance": 1014,
+  "last_problem": "sub_0000000141349500: ours is 359 bytes, the original is 373",
+  "best": true
+ }
+]
