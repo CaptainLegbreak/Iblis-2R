@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413BE720",
+ "target": "sub_00000001413BE720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, Object1_1413BE720::Object1_1413BE720, Object1_1413BE720::operator new, Object2_1413BE720::Object2_1413BE720, Object2_1413BE720::operator new, Object3_1413BE720::Object3_1413BE720, Object3_1413BE720::operator new, Object4_1413BE720::Object4_1413BE720, Object4_1413BE720::operator new, Links1_1413BE720::InitAsDefaultInstance, Links2_1413BE720::InitAsDefaultInstance, Links3_1413BE720::InitAsDefaultInstance, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x00000001413BE720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3cc45d97db0217b32941275d12b52ff0826cd563c46da4b5258dba578eaebfe9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:52:20",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:57:42"
+}

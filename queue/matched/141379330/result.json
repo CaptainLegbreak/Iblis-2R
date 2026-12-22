@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141379330",
+ "target": "AddressHash_141379330::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): fmix64"
+ ],
+ "functions_verified": [
+  "0x0000000141379330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c284997548a0b7c653fa3e7d2964c8d1d1168bdbfa0c4fe8ea2044c7796d8057",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:49:58",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:57:42"
+}

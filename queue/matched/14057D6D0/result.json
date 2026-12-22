@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014057D6D0",
+ "target": "sub_000000014057D6D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WeakPtr_14057D6D0::operator="
+ ],
+ "functions_verified": [
+  "0x000000014057D6D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eba6bc16f32be315bd7ef2b060f731d697de3fa5177b80c37ae3607f2e91d629",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:46:12",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:57:42"
+}
