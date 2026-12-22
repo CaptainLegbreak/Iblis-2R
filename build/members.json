@@ -106733,6 +106733,14 @@
 "0x00000001409809B0"
 ]
 },
+"Hash": {
+"nValue": [
+0,
+4,
+"unsigned int nValue;",
+"0x0000000140603470"
+]
+},
 "HashBucket_140B764E0": {
 "pHead": [
 0,
@@ -349190,6 +349198,12 @@
 ]
 },
 "UHashtable": {
+"allocated": [
+73,
+1,
+"signed char allocated;",
+"0x0000000141434CA0"
+],
 "count": [
 48,
 4,
@@ -349214,6 +349228,24 @@
 "float highWaterRatio;",
 "0x0000000141434BB0"
 ],
+"keyComparator": [
+16,
+8,
+"void* keyComparator;",
+"0x0000000141434CA0"
+],
+"keyDeleter": [
+32,
+8,
+"void* keyDeleter;",
+"0x0000000141434CA0"
+],
+"keyHasher": [
+8,
+8,
+"void* keyHasher;",
+"0x0000000141434CA0"
+],
 "length": [
 52,
 4,
@@ -349237,6 +349269,18 @@
 1,
 "signed char primeIndex;",
 "0x0000000141434BB0"
+],
+"valueComparator": [
+24,
+8,
+"void* valueComparator;",
+"0x0000000141434CA0"
+],
+"valueDeleter": [
+40,
+8,
+"void* valueDeleter;",
+"0x0000000141434CA0"
 ]
 },
 "UI": {
