@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:47:16Z",
+  "reason": "LTCG IPRA: original keeps pWhere in r11 across the leaf call 0x1405BEB00; a /c compile saves it in rbx. Not reachable from source per the earlier notes."
+ }
+]
