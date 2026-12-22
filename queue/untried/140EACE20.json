@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 07:52:59Z",
+  "reason": "divide twin of 140EAC920 (mulps->divps, tail calls 0x140EAFD60 for a-scalar and 0x140EAFD90 for b-scalar). Port the 140EAC920 candidate notes once that one matches; its blocker (no tail calls with our frame) applies here too."
+ }
+]
