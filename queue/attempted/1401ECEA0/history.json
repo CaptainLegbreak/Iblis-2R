@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:28:02Z",
+  "released": "2026-12-22 13:36:47Z",
+  "reason": "near miss, see notes",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_00000001401ECEA0+0x26: sub_00000001400A03E0 is marked 0x1400a03e0 but the original uses 0x1402089c9"
+ }
+]
