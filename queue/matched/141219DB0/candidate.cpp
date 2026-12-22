@@ -1,109 +1,33 @@
-// A submessage reached through its scalar deleting destructor in slot 0.
-struct Owned_141219DB0
-{
-    virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-};
+// bgs::protocol::account::v1::GameAccountNotification::~GameAccountNotification, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Message_141219DB0;
-extern const char g_00000001417DF1A8[];   // 0x00000001417DF1A8
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern Message_141219DB0* g_0000000141E0FEF0;   // 0x0000000141E0FEF0
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-struct Array_140724520;
-void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GameAccountNotification* GameAccountNotification_default_instance_;   // 0x0000000141E0FEF0
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
 
-// A member with an out-of-line destructor.
-struct Member08_141219DB0
-{
-    unsigned long long nFirst;
-
-    ~Member08_141219DB0()
-    {
-        sub_0000000140A7CCF0((void*)this);
-    }
-};
-
-// A member with an out-of-line destructor.
-struct Member18_141219DB0
-{
-    unsigned long long nFirst;
-
-    ~Member18_141219DB0()
-    {
-        sub_0000000140724520((Array_140724520*)this);
-    }
-};
-
-// The base message: its destructor leaves the base vtable.
-struct Base_141219DB0
-{
-    const void* pVtbl;   // 0x00
-
-    ~Base_141219DB0()
-    {
-        pVtbl = g_000000014176C5F0;
-    }
-};
-
-// A generated message with 1 owned submessage(s).
-struct Message_141219DB0 : Base_141219DB0
-{
-    Member08_141219DB0 tMember08;   // 0x8
-    char aPad10[0x8];
-    Member18_141219DB0 tMember18;   // 0x18
-    char aPad20[0x18];
-    Owned_141219DB0* pOwned38;   // 0x38
-
-    // Deletes the submessages unless this is the default instance; the members and the base follow.
-    ~Message_141219DB0()
-    {
-        // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-        if ((void*)this != (void*)g_0000000141E0FEF0)
-        {
-            pVtbl = g_00000001417DF1A8;
-            if (pOwned38)
-                pOwned38->DeletingDestructor(1);
-        }
-        else
-            pVtbl = g_00000001417DF1A8;
-    }
-};
-
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-
-// The inlined operator delete: installs the default allocator on first use.
-inline IAllocator* GetAllocator_141219DB0()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHDTOR void bgs::protocol::account::v1::GameAccountNotification::SharedDtor() {
+  if (this != GameAccountNotification_default_instance_) {
+    delete account_tags_;
+  }
 }
 
-// The scalar deleting destructor: destroys the message and frees it when bit 0 of nFlags is set.
-// 0x0000000141219DB0
-Message_141219DB0* sub_0000000141219DB0(Message_141219DB0* pMessage, unsigned int nFlags)
-{
-    pMessage->~Message_141219DB0();
-    if (nFlags & 1)
-    {
-        GetAllocator_141219DB0()->Free(pMessage);
-    }
-    return pMessage;
+IBLIS_DTOR bgs::protocol::account::v1::GameAccountNotification::~GameAccountNotification() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.GameAccountNotification)
+  SharedDtor();
 }
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::account::v1::GameAccountNotification::GameAccountNotification() {}
+
+// 0x0000000141219DB0 thunk vdtor:bgs::protocol::account::v1::GameAccountNotification

@@ -1,98 +1,38 @@
-#include "D2R/Allocator.h"
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// bgs::protocol::notification::v2::client::SendNotificationOptions::~SendNotificationOptions, as protoc wrote it in notification_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/api/client/v2/notification_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// A heap string: its storage goes back to the engine allocator unless the capacity is negative.
-struct ProtoString_1413B9650
-{
-    char* pData;   // 0x00
-    long long nSize;   // 0x08
-    long long nCapacity;   // 0x10
+namespace bgs {
+namespace protocol {
+namespace notification {
+namespace v2 {
+namespace client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static SendNotificationOptions* SendNotificationOptions_default_instance_;   // 0x0000000141E10108
+}  // namespace client
+}  // namespace v2
+}  // namespace notification
+}  // namespace protocol
+}  // namespace bgs
 
-    ~ProtoString_1413B9650()
-    {
-        if (nCapacity >= 0)
-        {
-            void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
-    }
-
-    static void operator delete(void* pMemory)
-    {
-        GetAllocator()->Free(pMemory);
-    }
-};
-
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417E57D0[];   // 0x00000001417E57D0
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-struct SubMessage_14124D7F0
-{
-    virtual void* Delete(unsigned int nFlags);
-};
-struct Settings_14124E340;
-extern Settings_14124E340* g_0000000141E10108;   // 0x0000000141E10108
-struct Array_140724520;
-void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-
-// The base message: its destructor leaves the base vtable.
-struct Base_14124D7F0
-{
-    const void* pVtbl;   // 0x00
-    char aMetadata[0x10];   // 0x08
-
-    ~Base_14124D7F0()
-    {
-        sub_0000000140A7CCF0((void*)aMetadata);
-        pVtbl = g_000000014176C5F0;
-    }
-};
-
-// A generated message.
-struct Message_14124D7F0 : Base_14124D7F0
-{
-    ProtoString_1413B9650* p18;   // 0x18
-    char aPad20[0x8];
-    SubMessage_14124D7F0* p28;   // 0x28
-    char a30[8];   // 0x30
-
-    ~Message_14124D7F0()
-    {
-        // non-original: the class's vtable store, written once per branch so it stays after the first string check
-        if (p18 != g_0000000141DEAF58)
-        {
-            pVtbl = g_00000001417E57D0;
-            delete p18;
-        }
-        else
-            pVtbl = g_00000001417E57D0;
-        if ((void*)this != (void*)g_0000000141E10108)
-        {
-            if (p28)
-                p28->Delete(1);
-        }
-        sub_0000000140724520((Array_140724520*)a30);
-    }
-};
-
-// The scalar deleting destructor: destroys the message and frees it when bit 0 of nFlags is set.
-// 0x000000014124D7F0
-Message_14124D7F0* sub_000000014124D7F0(Message_14124D7F0* pMessage, unsigned int nFlags)
-{
-    pMessage->~Message_14124D7F0();
-    if (nFlags & 1)
-    {
-        GetAllocator()->Free(pMessage);
-    }
-    return pMessage;
+IBLIS_SHDTOR void bgs::protocol::notification::v2::client::SendNotificationOptions::SharedDtor() {
+  if (type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete type_;
+  }
+  if (this != SendNotificationOptions_default_instance_) {
+    delete filter_;
+  }
 }
+
+IBLIS_DTOR bgs::protocol::notification::v2::client::SendNotificationOptions::~SendNotificationOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.notification.v2.client.SendNotificationOptions)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::notification::v2::client::SendNotificationOptions::SendNotificationOptions() {}
+
+// 0x000000014124D7F0 thunk vdtor:bgs::protocol::notification::v2::client::SendNotificationOptions

@@ -1,49 +1,33 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+// bgs::protocol::notification::v1::Notification::~Notification, as protoc wrote it in notification_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/notification_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHDTOR void bgs::protocol::notification::v1::Notification::SharedDtor() {
+  if (type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete type_;
+  }
+  if (sender_battle_tag_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete sender_battle_tag_;
+  }
+  if (target_battle_tag_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete target_battle_tag_;
+  }
+  if (this != default_instance_) {
+    delete sender_id_;
+    delete target_id_;
+    delete sender_account_id_;
+    delete target_account_id_;
+    delete forwarding_identity_;
+  }
 }
 
-extern const char g_00000001417E6B28[];   // 0x00000001417E6B28
-void sub_0000000141254B10(void* p0);   // 0x0000000141254B10
-void sub_0000000140724520(void* p0);   // 0x0000000140724520
-void sub_0000000140A7CCF0(void* p0);   // 0x0000000140A7CCF0
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-
-// Scalar deleting destructor (compiler-made in the original): runs the destructor body, then frees the object when
-// asked to.
-// 0x0000000141254A90
-void* sub_0000000141254A90(void* pObject, unsigned int nFlags)
-{
-    *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_00000001417E6B28;
-    sub_0000000141254B10(pObject);
-    sub_0000000140724520(reinterpret_cast<char*>(pObject) + 0x30);
-    sub_0000000140A7CCF0(reinterpret_cast<char*>(pObject) + 0x8);
-    *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_000000014176C5F0;
-    if (nFlags & 1)
-    {
-        GetAllocator()->Free(pObject);
-    }
-    return pObject;
+IBLIS_DTOR bgs::protocol::notification::v1::Notification::~Notification() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.notification.v1.Notification)
+  SharedDtor();
 }
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::notification::v1::Notification::Notification() {}
+
+// 0x0000000141254A90 thunk vdtor:bgs::protocol::notification::v1::Notification
