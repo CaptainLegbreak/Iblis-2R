@@ -2476,6 +2476,24 @@
    "sites": 2,
    "manual": true,
    "evidence": "Reviewed by the verifier: none of the 2 call sites sets r9 for the call and the body never reads it."
+  },
+  "0x000000014097EB00": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 3 call sites sets r9 for the call and the body never reads it."
+  },
+  "0x000000014097E8E0": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets r9 for the call and the body never reads it."
   }
  }
 }
