@@ -9,5 +9,16 @@
   "distance": 1088,
   "last_problem": "sub_00000001405C7160: ours is 412 bytes, the original is 500",
   "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 05:03:11Z",
+  "released": "2026-12-22 05:03:34Z",
+  "reason": "string-and-members heap manager; right size, copy case scheduled differently",
+  "compiles": 14,
+  "distance": 28,
+  "last_problem": "data $LN4: 28 byte(s) differ, first at +0x56: ours 33 c0 89 4e 58 f2 0f 10 / original 89 4e 58 f2 0f 10 43 5c",
+  "best": true
  }
 ]
