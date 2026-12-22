@@ -1226,6 +1226,75 @@
    "sites": 4,
    "manual": true,
    "evidence": "none of its 4 call sites (0x140A2A3DE, 0x140A2C75D, 0x140A412F1, 0x140A42D7E) sets rcx; the callee loads rcx before reading it; lane 4 found it, the verifier checked the call sites, user approved the standing process 2026-12-21"
+  },
+  "0x0000000141024BD0": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "its one call site (in 0x14101E3F0) never sets the eighth argument (stack rsp+0x38) between setting the seventh and the ninth, as in its siblings 0x141025110, 0x141025BA0 and 0x141026770"
+  },
+  "0x0000000141025660": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "its one call site (in 0x14101E570) never sets the eighth argument (stack rsp+0x38) between setting the seventh and the ninth, as in its siblings 0x141025110, 0x141025BA0 and 0x141026770"
+  },
+  "0x00000001410260E0": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "its one call site (in 0x14101E6F0) never sets the eighth argument (stack rsp+0x38) between setting the seventh and the ninth, as in its siblings 0x141025110, 0x141025BA0 and 0x141026770"
+  },
+  "0x0000000141026CB0": {
+   "name": "",
+   "dropped": [
+    7
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "its one call site (in 0x14101E870) never sets the eighth argument (stack rsp+0x38) between setting the seventh and the ninth, as in its siblings 0x141025110, 0x141025BA0 and 0x141026770"
+  },
+  "0x0000000141027E30": {
+   "name": "",
+   "dropped": [
+    5,
+    6,
+    8
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "the single call site (in 0x14101EB70) stores the 5th and 8th stack arguments but never the 6th, 7th or 9th, and the callee reads none of them; the same shape as its sibling 0x141027730"
+  },
+  "0x0000000141028050": {
+   "name": "",
+   "dropped": [
+    5,
+    6,
+    8
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "the single call site (in 0x14101EBD0) stores the 5th and 8th stack arguments but never the 6th, 7th or 9th, and the callee reads none of them; the same shape as its sibling 0x141027730"
+  },
+  "0x00000001410283D0": {
+   "name": "",
+   "dropped": [
+    5,
+    6,
+    8
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "the single call site (in 0x14101EC90) stores the 5th and 8th stack arguments but never the 6th, 7th or 9th, and the callee reads none of them; the same shape as its sibling 0x141027730"
   }
  }
 }
