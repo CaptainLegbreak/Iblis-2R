@@ -1,6 +1,4 @@
-#include <array>
 #include <tuple>
-#include <utility>
 #include <cstring>
 #include <new>
 
@@ -14,16 +12,12 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
+#pragma pack(push, 4)
 struct Entry_140533D80
 {
-    std::tuple<bool, std::array<int, 2> > t;
+    void* a; float b;
 };
-
-__forceinline void Copy(Entry_140533D80* p, Entry_140533D80* pEnd, Entry_140533D80* pOut)
-{
-    for (; p != pEnd; ++pOut, ++p)
-        new (pOut) Entry_140533D80(std::move(*p));
-}
+#pragma pack(pop)
 
 struct Vector_0000000140533D80
 {
@@ -49,7 +43,10 @@ void Vector_0000000140533D80::Reserve(unsigned long long nRequired)
         void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) =
             (void* (*)(IAllocator_415AEB00*, unsigned long long, unsigned long long))(*(void***)pAllocator)[1];
         Entry_140533D80* pNew = (Entry_140533D80*)pfnAllocate(pAllocator, nNew * sizeof(Entry_140533D80), 16);
-        Copy(pData, pData + nSize, pNew);
+        Entry_140533D80* pOut = pNew;
+        Entry_140533D80* pEnd = pData + nSize;
+        for (Entry_140533D80* p = pData; p != pEnd; ++pOut, ++p)
+            { pOut->a = p->a; pOut->b = p->b; }
         if (!bNotOwned)
         {
             void* pMemory = pData;
