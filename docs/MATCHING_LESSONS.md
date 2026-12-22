@@ -1872,3 +1872,20 @@ All but 0x14119BDC0 are submitted. The rules that decided them, most useful firs
   at an 8-aligned slot in the original, which also turns our `movdqa` into its `movdqu`.
 - **contrib/vary.py** compiles every combination of the choices in a template (`{{a||b}}`), about 40 a second, and ranks
   them by differing instructions: 500 to 700 shapes in under 20 seconds. It found the lesson above.
+
+## A hash map's range handed to a by-value loop (2r-5fe7, 2026-12-22)
+
+- **An iterator kept in memory** (`{node, bucket, end}` built at [rsp+20h], advanced there, copied to [rsp+40h] with
+  `movups` + `movsd` on one path, built at [rsp+40h] on the other, then `movaps`): the range goes to an inlined function
+  that takes the iterators **by value** (`template <class F> __forceinline void Each(Iterator it, Iterator e, F f)`, or
+  a map's `Insert(Iterator it, Iterator e)`), and `Begin()` is `if (ppBuckets) { Iterator it(*ppBuckets, ppBuckets,
+  ppEnd); if (!it.pNode) it.SkipEmpty(); return it; } return Iterator(nullptr, ppEnd, ppEnd);`. A loop written in the
+  function itself keeps the iterator in registers (about 120 bytes short) whatever `Begin()` looks like.
+- Where the loop keeps a second `test node,node` after the call, all of the iterator's tests are ordering ones: the loop
+  runs while `it.pNode > e.pNode`, and `Next()` is `if (pNode > (Node*)0) pNode = pNode->pNext; if (pNode <= (Node*)0)
+  SkipEmpty();`. Where it does not, they are the plain ones (0x141145560). Solved 0x1414DEFC0, 0x1414F4180, 0x141145560
+  and 0x141339030 (a string map's `operator=`: clear, then insert the other's range).
+- **SRW lock calls and registers**: an RAII guard gives the lock's address its own local, which takes a register early.
+  When everything is equal but the registers (or a callee-saved register is pushed and never used), try the plain
+  `AcquireSRWLockExclusive(&tLock); ...; ReleaseSRWLockExclusive(&tLock);` (0x140567BE0, 0x1414DEFC0). The other way
+  round is known too (0x141386EF0).
