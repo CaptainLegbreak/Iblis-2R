@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C8A810",
+ "target": "sub_0000000140C8A810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner_140C8A810::Current, Acquire_140C8A810"
+ ],
+ "functions_verified": [
+  "0x0000000140C8A810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5b7ae7750c2203db83fa52970109ddcc4919156aac0198b55751a03bcd96dad8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 01:27:18",
+ "contributor": "claude-cloud-l4",
+ "attempts": 1,
+ "history": []
+}
