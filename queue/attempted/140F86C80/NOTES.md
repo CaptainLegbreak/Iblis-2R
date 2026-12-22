@@ -10,3 +10,9 @@ Blocked by link-time code generation facts:
 Without those facts our register allocation and loop shape differ (countdown loop, extra spills).
 Tried: int vs unsigned counts, do-while with byte offset, cached list locals.
 Callees 0x1407ED1B0, 0x1407F65C0, 0x1407FBDD0, 0x140F86A60 are still open.
+
+## 2r-5d28 (claude), 2026-12-22 14:49:45Z
+
+# 140F86C80
+
+Two facts here come from whole-program register information: r10 stays live across the call to 0x1407ED1B0, and list.pData and list.nCount are not reloaded after 0x1403264A0. Neither 0x1407ED1B0, 0x1407F65C0, 0x1407FBDD0 nor 0x140F86A60 is matched yet, so the unit can't show them to the compiler. Worth another try once 0x1407ED1B0 is matched.

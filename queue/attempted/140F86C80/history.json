@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "sub_0000000140F86C80: ours is 302 bytes, the original is 295",
   "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:29:58Z",
+  "released": "2026-12-22 14:49:45Z",
+  "reason": "needs register facts of unmatched callee 0x1407ED1B0 (r10 live across it) and no reload after 0x1403264A0",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_0000000140F86C80: ours is 302 bytes, the original is 295"
  }
 ]
