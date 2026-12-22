@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014131A250",
  "target": "sub_000000014131A250",
  "problems": [
@@ -56,5 +56,7 @@
    "distance": 14,
    "last_problem": "sub_000000014131A250: 14 byte(s) differ, first at +0x13: ours 02 48 85 db 0f 84 ad 00 / original 12 48 85 db 0f 84 ad 00"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:55:28"
 }

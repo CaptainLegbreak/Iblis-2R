@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014011EEE0",
  "target": "MISSILE_CltDoSubMissiles",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "MISSILE_CltDoSubMissiles: 1 byte(s) differ, first at +0x1aa: ours 32 c9 eb c6 3b f8 7d 16 / original 33 c9 eb c6 3b f8 7d 16",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:55:28"
 }
