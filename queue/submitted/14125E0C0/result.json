@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014125E0C0",
+ "target": "Handler_14125E0C0::sub_000000014125E0C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, String_140035890::String_140035890, String_140035890::~String_140035890, Error_14125E0C0::Error_14125E0C0, Error_14125E0C0::Error_14125E0C0, Error_14125E0C0::~Error_14125E0C0, Metadata_14125E0C0::Metadata_14125E0C0, Metadata_14125E0C0::~Metadata_14125E0C0, Repeated_14125E0C0::Repeated_14125E0C0, Repeated_14125E0C0::~Repeated_14125E0C0, Response_14125E0C0::Response_14125E0C0, Response_14125E0C0::~Response_14125E0C0, Header_14125E0C0::HasDetail, XUError_14125E0C0::?$Function_14125E0C0::Get, XUError_14125E0C0::?$Function_14125E0C0::operator(), _NPEAXUResponse_14125E0C0::?$Function_14125E0C0::Get, _NPEAXUResponse_14125E0C0::?$Function_14125E0C0::operator()"
+ ],
+ "functions_verified": [
+  "0x000000014125E0C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "630a10230fd24b7238fb07043bd152834a99a0e88b5c2f04278732fca3fbeeca",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:38:42",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
