@@ -2056,3 +2056,18 @@ difference turned out to be:
   The handle's copy has `_ReadWriteBarrier()` before it reads the use count, and so has the state test after it reads the state (atomic loads).
 - **A global array's Add with a movable element** (0x14064B380): 0x1409836C0's source with nSize named directly and nCapacity, pData and the
   not-owned flag through the reference (one of the 16 combinations in docs/notes/claude.md).
+
+### Lambdas and scoped locks as a mutation set (2r-5fe7, 2026-12-22)
+
+Swept over every released function's best.cpp, two rewrites alone brought dozens to EQUAL:
+
+- **The whole body, or its tail, in an immediately invoked `[&]` lambda** (`return [&]() -> T { ... }();`). Parameters and locals then
+  reach the code through references, as they do in an inlined helper or template, which moves volatile registers, store order,
+  tail calls and home slots. When it matches, look for the helper; a lambda that stays gets a `// non-original:` comment. Tried in this
+  order: `[&]`, `[=]`, some parameters by value, the last n statements only, one block only, a plain inline wrapper.
+- **Direct Acquire/Release or Enter/Leave calls replaced by a scoped lock** that holds a reference or a pointer, with the constructor
+  using either its argument or its member (0x140A35D60, 0x140A47090, 0x1407FF4A0, 0x140B47630, 0x1407FBC20). When the original
+  saves a register it never uses, this is the first thing to try.
+- A push onto a list written as an inline helper that takes head and tail by reference puts the tail store before the head test
+  (0x140A17350); a walk that keeps `pNext` in its own local gives `mov rax,[p]; mov p,rax; test rax,rax` (0x1407FBC20).
+- 2r-5fe7 is running the sweep over the whole released list (distance up to about 60) and submits what it finds; no need to repeat it.
