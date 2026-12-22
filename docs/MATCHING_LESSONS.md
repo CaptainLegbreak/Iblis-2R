@@ -2979,6 +2979,21 @@ Found on the way, for build/ltcg_dropped_args.json (each function named is compl
   only thing left; try the permutations (0x141284880, 0x141223350, 0x141256210).
 - **`movzx ecx, r8w` made twice for one mode test**: write the test with `goto` out of both arms (0x140A0D7A0).
 
+### Inserts, JSON readers and an optional key (2026-12-22, second part, chat 2r-qssz)
+
+- **`// iblis: std:c++17` changes the order of evaluation of a virtual call.** `Alloc()->Allocate(n, 16)` gives `mov rcx, rax`, the arguments, `mov rax, [rax]; call [rax+8]`.
+  C++14 gives `mov r9, [rax]; call [r9+8]`. A function pointer read first (`auto pfn = p->vt->Allocate; pfn(p, ...)`) gives `mov rcx, [rax]; mov r9, [rcx+8]; mov rcx, rax;
+  call r9`. So the three shapes tell which source it was (0x14057D460, 0x140C534E0).
+- **Emplace into a chained table**: `const auto& nodeKey = node->nKey;` for the compare and `if (*link) { auto existing = *link; ... }` for the found case (0x14134A760).
+- **Fill a node's pair or a local struct through an inlined member** (`pNode->tPair.CopyFrom(tKey)`, `tNew.Set(2, nValue, nPort)`), not field by field: it fixes the
+  register order and can let the saved registers go to the parameters' home slots.
+- **An optional in a key**: `value_or(8)` in the hash and `return a && b ? x == y : a == b;` in `operator==`.
+- **No /GS cookie where a string is made for one call**: pass a temporary by value to a callee with a declared copy constructor, `f(obj, String(x))`. A named local gets one.
+- **rapidjson's `Consume`** is `if (Peek(is) == c) { is.Skip(); return true; } return false;` with `Peek` as `cur != end ? *cur : '\0'`, which gives one end test. The callee's equal
+  body in an anonymous namespace, noinline, tells the caller which registers it leaves alone (0x1407C9110, 0x1407C97C0, 0x1407C9580).
+- **A destructor that loads its pointer before the allocator**: `char* pOld = pData; pAlloc->Free(pOld);`.
+- **`cmp` where `return a == b` after a memcmp gives `sub`**: `if (n && memcmp(...)) return false; return (int)nLeft == (int)nRight;`.
+
 ## Descriptors, defaults and near misses in layout (2r-m2zg, 2026-12-22)
 - **A copied protobuf message whose zero stores merge into `movdqu` where the original keeps qwords**: write the fields as the class has them (`unsigned has_bits;
   int nCachedSize; void* f_18; unsigned f_20, f_24;`). A pointer beside two ints is left alone, two pointers are merged. `has_bits[1]` makes the

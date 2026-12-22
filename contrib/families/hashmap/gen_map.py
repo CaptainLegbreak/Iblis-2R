@@ -24,6 +24,9 @@ Inserts that return {iterator, inserted} are the other shape: start from 0x14116
 Written by 2r-qssz, 2026-12-22.
 """
 import os, re, sys
+def c(s,a,b):
+    assert a in s, a
+    return s.replace(a,b)
 AL='''struct IAllocator_415AEB00;
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct AllocatorVtbl_@@
