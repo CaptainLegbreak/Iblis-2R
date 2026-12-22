@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-17 07:20:25
-
-Compatibility: authenticated original through mandatory guarded runner; recovered pages excluded. Faithful typed lookup normalizes via official PGO to166B with exactly2 TLS scratch register bytes different: source MOV ECX,[thread+18]/CMP guard,ECX; native EDX for both. Entire preceding lookup register shuffle, conditional static atomic old-ID, fieldtype10 compare and virtual fallback exact. FC6D30 tested local static, TypeId helper and IsType helper3compiles, allsame2; two sibling targets only1 baseline each to avoid redundant search. Counter1EBB248 independently resolved from all3 LOCK XADD references, canonical volatilelong declaration retained. Static guard/ID addresses compiler mapped, no manual guard. No normalizer patch or fake ABI/clobber/flags/settings/image edits. Need actual static/helper scope/register-allocation mechanism or owner-reviewed tool support; cannot submit2diff.
