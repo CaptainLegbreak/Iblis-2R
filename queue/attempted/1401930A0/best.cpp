@@ -1,38 +1,37 @@
 struct Node_1401930A0
 {
-    Node_1401930A0* pNext;
-    int nKey;                               // 0x08
+    Node_1401930A0* pNext;          // 0x00
+    unsigned int nKey;              // 0x08
+    int nValue;                     // 0x0C
 };
-struct Map_1401930A0
-{
-    int* Lookup(const int* pKey);   // 0x000000014019B180
-};
-extern Node_1401930A0** g_00000001419EB810;   // 0x00000001419EB810
-extern unsigned long long g_00000001419EB808;   // 0x00000001419EB808
-extern Map_1401930A0 g_00000001419EB800;   // 0x00000001419EB800
 
-inline unsigned long long Hash_1401930A0(unsigned int nKey)
+struct Node;
+extern Node** g_00000001419EB810;   // 0x00000001419EB810
+extern unsigned long long g_00000001419EB808;   // 0x00000001419EB808
+
+inline unsigned long long Mix_1401930A0(unsigned long long nKey)
 {
-    unsigned long long n = nKey * 0xFF51AFD7ED558CCDull;
-    n = (n ^ (n >> 33)) * 0xC4CEB9FE1A85EC53ull;
-    return n ^ (n >> 33);
+    nKey ^= nKey >> 33;
+    nKey *= 0xFF51AFD7ED558CCDull;
+    nKey ^= nKey >> 33;
+    nKey *= 0xC4CEB9FE1A85EC53ull;
+    nKey ^= nKey >> 33;
+    return nKey;
 }
 
-// Looks the key up in the table; gives the mapped value or -1 when the key is not there.
+int* sub_000000014019B180(void* pMap, const unsigned int* pKey);   // 0x000000014019B180
+
+// Looks nKey up in the global hash table and, when it is there, returns the value kept for it; -1 otherwise.
 // 0x00000001401930A0
-int sub_00000001401930A0(int nKey)
+int sub_00000001401930A0(unsigned int nKey)
 {
-    if (g_00000001419EB810)
-    {
-        Node_1401930A0** ppSlot = &g_00000001419EB810[Hash_1401930A0(nKey) & (g_00000001419EB808 - 1)];
-        Node_1401930A0* pNode = *ppSlot;
-        while (pNode && pNode->nKey != nKey)
-        {
-            ppSlot = &pNode->pNext;
-            pNode = pNode->pNext;
-        }
-        if (*ppSlot)
-            return *g_00000001419EB800.Lookup(&nKey);
-    }
-    return -1;
+    Node_1401930A0** aBuckets = (*(Node_1401930A0***)&g_00000001419EB810);
+    if (!aBuckets)
+        return -1;
+
+    Node_1401930A0** ppNode = &aBuckets[Mix_1401930A0(nKey) & (g_00000001419EB808 - 1)];
+    for (Node_1401930A0* pNode = *ppNode; pNode && nKey != pNode->nKey; pNode = pNode->pNext)
+        ppNode = &pNode->pNext;
+
+    return *ppNode ? *sub_000000014019B180(&g_00000001419EB808, &nKey) : -1;
 }

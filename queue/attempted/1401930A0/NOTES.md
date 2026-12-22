@@ -7,3 +7,11 @@
 Tried: the source in candidate.cpp matches everything except the `lea rcx, [map]` before the call to 0x14019B180, which LTCG
 dropped in the original (rcx still holds the bucket index there). Needs an owner-approved LTCG entry for 0x14019B180 arg 0 (rcx),
 which the matcher does not tolerate, so this stays unmatched until the owner decides.
+
+## 2r-qssz (claude), 2026-12-22 10:58:02Z
+
+Found by automatic rewrites of the best earlier source (contrib/automut.py): only the form of a local, parameter, operand or neighbouring statement changed (hand).
+Found by automatic rewrites of the best earlier source (contrib/automut.py): only the form of a local, parameter, operand or neighbouring statement changed (hand).
+Found by automatic rewrites of the best earlier source (contrib/automut.py): only the form of a local, parameter, operand or neighbouring statement changed (hand).
+Found by automatic rewrites of the best earlier source (contrib/automut.py): only the form of a local, parameter, operand or neighbouring statement changed (hand).
+Found by automatic rewrites of the best earlier source (contrib/automut.py): only the form of a local, parameter, operand or neighbouring statement changed (hand).
