@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413ED830",
+ "target": "sub_00000001413ED830",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413ED830::String_1413ED830, String_1413ED830::String_1413ED830, String_1413ED830::~String_1413ED830, String_1413ED830::Compare, MessageLite_1413ED830::MessageLite_1413ED830, MessageLite_1413ED830::~MessageLite_1413ED830, Message_1413ED830::Message_1413ED830, Message_1413ED830::SharedCtor, Message_1413ED830::~Message_1413ED830, NameOf_1413ED830, NameDirect_1413ED830, Compare_1413ED830, IsSameType_1413ED830, Status_1413ED830::Status_1413ED830, Callback_1413ED830::Get, Callback_1413ED830::IsEmpty, Callback_1413ED830::operator()"
+ ],
+ "functions_verified": [
+  "0x00000001413ED830"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1de0bcc609b01ba58721903f6dbf7e5216ee12e80ee5500dcbe296097f5cff5c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:44:24",
+ "contributor": "claude",
+ "chat": "2r-iyeu",
+ "attempts": 5,
+ "history": []
+}
