@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404E0BD0",
+ "target": "sub_00000001404E0BD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1404E0BD0::operator=, GetWeightCode"
+ ],
+ "functions_verified": [
+  "0x00000001404E0BD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d0baab004ae772f66a2290423730f1f84a850643823f5ac8c0877d2848a0b680",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 14:18:40",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": []
+}
