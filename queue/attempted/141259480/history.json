@@ -60,5 +60,15 @@
   "compiles": 9,
   "distance": 1005,
   "last_problem": "Message_141259480::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115"
+ },
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:51:31Z",
+  "released": "2026-12-22 03:54:41Z",
+  "reason": "generated drafts: array: DIFF Message_141259500::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_141259500::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59; plain: NODRAFT no cached size; array-helpers: DIFF Message_141259500::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_141259500::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7",
+  "compiles": 13,
+  "distance": 1005,
+  "last_problem": "Message_141259480::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115"
  }
 ]
