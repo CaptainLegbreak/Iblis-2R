@@ -74,7 +74,7 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
 
 inline int DUNGEON_IsRoomInRoomList(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc* pOther)
 {
-    unsigned int i = 0;
+    int i = 0;
     const unsigned int nNumRooms = pRoom->nNumRooms;
     D2ActiveRoomStrc** ppRoomList = pRoom->ppRoomList;
     if (nNumRooms)

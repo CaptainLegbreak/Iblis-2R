@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #include "D2Assert.h"
 
 struct IdList_14042B550
@@ -60,6 +62,8 @@ bool sub_000000014042B550(State_14042B550* pState, short nSkill, Unit_14042B550*
     {
         if (pState->tList20.Contains1(nId))
             return true;
+        // non-original: compiler barrier, keeps the original order of the statements around it
+        _ReadWriteBarrier();
         D2_ASSERT(pHolder);
         const unsigned char nFlags = pHolder->pInfo->nFlags;
         if ((nFlags & 1) || pState->n14 != 1 || (nFlags & 2))

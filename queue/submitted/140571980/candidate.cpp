@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #include "D2Assert.h"
 
 typedef unsigned char uint8_t;
@@ -48,6 +50,8 @@ int sub_0000000140571980(const int* pDefault, Item_14026E580* pItem)
     if (pItem && pItem->nUnitType == 4 && pItem->pItemData)
     {
         unsigned int dwFlags = CheckItemFlag_140571980(pItem, 0x400000);
+        // non-original: compiler barrier, keeps the original order of the statements around it
+        _ReadWriteBarrier();
         if (!dwFlags)
             return nResult;
         Record_14025BCE0* pRecord = sub_000000014025BCE0(pItem->nVersion, pItem->nClassId);

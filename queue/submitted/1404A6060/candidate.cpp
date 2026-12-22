@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #include "D2Assert.h"
 struct StatList {char padding[0x1C];int flags;char gap20[0xB30-0x20];unsigned int StatFlags[2];};
 struct Unit {int type;char padding[0x84];StatList* stats;char gap90[0x1BD-0x90];unsigned char tableIndex;};
@@ -23,6 +25,8 @@ void sub_0000000140441530(Game* pGame, Unit* pUnit, Event_1404A6060* pEvent, int
 void sub_00000001404A6060(Game* pGame, Unit* pUnit, Args_1404A6060* pArgs)
 {
     Event_1404A6060* pEvent = pArgs->pEvent;
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
     if (pUnit) {
         switch (pUnit->type) {
         case 0: case 1: case 3: {

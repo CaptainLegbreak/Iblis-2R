@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #include "D2Assert.h"
 
 struct D2GameStrc;
@@ -113,6 +115,8 @@ void sub_0000000140367870(Owner_140367870* pOwner, int nState, void* pArg, UnitC
         int nIndex = GetKindIndex(pOwner->nKind);
         if (nIndex == pOwner->pGame->nPending)
             pOwner->pGame->nPending = -1;
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
     }
 
     pOwner->nState = (unsigned char)nState;

@@ -25,6 +25,7 @@ extern List_1405EABA0 g_0000000141A03E68;   // 0x0000000141A03E68
 
 struct Registry_140A15F10;
 extern Registry_140A15F10 g_0000000141D0C9E8;   // 0x0000000141D0C9E8
+// iblis: differs the listener registry that 0x140A15F10 works on; the other units only take its address as bytes
 void sub_0000000140A15F10(Registry_140A15F10* pRegistry, int nKind, void* pResource);   // 0x0000000140A15F10
 
 struct Resource_140663DD0
@@ -41,6 +42,7 @@ struct Array_1405EB170;
 void sub_00000001405EB170(void* pUnused, Array_1405EB170* pEntry);   // 0x00000001405EB170
 void sub_00000001405E89F0(int nArg);   // 0x00000001405E89F0
 void sub_00000001405EA580(void* pObject);   // 0x00000001405EA580
+// iblis: differs releases an owner handle of unknown type here
 
 // A pending release: the resource whose last reference went away.
 struct PendingNode_140663DD0
@@ -55,8 +57,8 @@ struct Ref_140663DD0
     void* pOwner;                           // 0x08
 };
 
-// Drops the reference: a registered resource is unregistered and released at once; otherwise the last reference
-// queues it on the pending list. Then releases the owner and clears the reference.
+// Drops the reference: a registered resource is unregistered and released at once; otherwise it gives up one reference,
+// and the last one queues it on the pending list. Then releases the owner and clears the reference.
 // 0x0000000140663DD0
 void sub_0000000140663DD0(Ref_140663DD0* pThis)
 {
@@ -68,17 +70,20 @@ void sub_0000000140663DD0(Ref_140663DD0* pThis)
             sub_0000000140A15F10(&g_0000000141D0C9E8, 11, pResource->pHandle);
             sub_00000001405EB170(nullptr, reinterpret_cast<Array_1405EB170*>(pResource));
         }
-        else if (pResource->nRefs != 0 && --pResource->nRefs == 0)
+        else if (pResource->nRefs != 0)
         {
-            EngineAllocator_140663DD0* pAllocator = sub_0000000140BB4BD0();
-            auto pfnAlloc = pAllocator->pVtbl->pfnAlloc;
-            PendingNode_140663DD0* pNode = (PendingNode_140663DD0*)pfnAlloc(pAllocator, 0x18, 0x10);
-            pNode->pResource = pResource;
-            pNode->tLink.pNext = g_0000000141A03E68.head.pNext;
-            pNode->tLink.pPrev = &g_0000000141A03E68.head;
-            g_0000000141A03E68.head.pNext = &pNode->tLink;
-            pNode->tLink.pNext->pPrev = &pNode->tLink;
-            ++g_0000000141A03E68.nCount;
+            if (--pResource->nRefs == 0)
+            {
+                EngineAllocator_140663DD0* pAllocator = sub_0000000140BB4BD0();
+                auto pfnAlloc = pAllocator->pVtbl->pfnAlloc;
+                PendingNode_140663DD0* pNode = (PendingNode_140663DD0*)pfnAlloc(pAllocator, 0x18, 0x10);
+                pNode->pResource = pResource;
+                pNode->tLink.pNext = g_0000000141A03E68.head.pNext;
+                pNode->tLink.pPrev = &g_0000000141A03E68.head;
+                g_0000000141A03E68.head.pNext = &pNode->tLink;
+                pNode->tLink.pNext->pPrev = &pNode->tLink;
+                ++g_0000000141A03E68.nCount;
+            }
             sub_00000001405E89F0(0);
         }
     }
