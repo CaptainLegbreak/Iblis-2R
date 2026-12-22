@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 18:32:00Z",
+  "reason": "obfuscated: junk instructions after the call to 0x141368310 (clc; jae/jge/jl into other code, junk arithmetic); the byte code is an anti-tamper stub, not compiler output"
+ }
+]
