@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413F1CA0",
+ "target": "protobuf_AddDesc_1413F1CA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, Constructed_1413F2210::operator new, LiteString_1413F1CA0::LiteString_1413F1CA0, Object1_1413F1CA0::Object1_1413F1CA0, Object1_1413F1CA0::operator new, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x00000001413F1CA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "the run-once test at +0x22 before the temporaries' flag is cleared, as the profile-guided build has it"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0133a2b488e411ec98b74f89ed5d509fb9f5654aced6407380f6454cd44ef8c4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:20:44",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}
