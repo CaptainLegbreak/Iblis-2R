@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:07:17Z",
+  "released": "2026-12-22 19:16:07Z",
+  "reason": "Close, 362 vs 354, candidate in work/1406D3570 (types from the verified caller 0x1406D3E90). Code: if sub_1406D1840(font, glyph, outline, scale, style, sub_1406D0A10(glyph->nFont)) and glyph+0x45, then *outline = Outline() (move-assign 0x1406D3740; the temp has both inline arrays plus nWidth/nHeight zeroed, so the Outline ctor here sets them to 0) and sub_1406D1840(..., sub_1406D0A10(2)). Left: ours keeps the 64-bit zero in a saved r14 across the move-assign call (cmp/stores with r14, plus the save/restore); the original uses imm 0 for the span nSize store, the post-call compare and the pData = 0 store, and rax for the rest. Tried an init-list ctor, a named temp, nested ifs, and volatile on the span nSize and pData stores. Value-initialising without a ctor brings in memsets.",
+  "compiles": 8,
+  "distance": 1007,
+  "last_problem": "sub_00000001406D3570: ours is 362 bytes, the original is 354",
+  "best": true
+ }
+]
