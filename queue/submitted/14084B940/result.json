@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014084B940",
+ "target": "sub_000000014084B940",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_0000000140847080::IncrefNz, Handle_14084B940::Handle_14084B940, Handle_14084B940::Handle_14084B940"
+ ],
+ "functions_verified": [
+  "0x000000014084B940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "597d4df4969b3c1eb7e900ba36e9cb817f8d9d32967f675d12f91e052adb856f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:18:53",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": []
+}
