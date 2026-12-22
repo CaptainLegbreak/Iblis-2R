@@ -101,7 +101,7 @@ void sub_0000000140989A40(Self_140989A40* pSelf, Source_140989A40* pSource, Targ
     void* pHandle = pSelf->pMiddle->pInner->pHandle;
     Entry_140989A40* pEntry = GetEntry_140989A40(pTarget);
     pEntry->pHandle = pHandle;
-    pEntry->nKindA = 1;
+    [&]() { pEntry->nKindA = 1; }();
     pEntry->nStateA = NextState_140989A40(pEntry->nStateA);
     pHandle = pSelf->pMiddle->pInner->pHandle;
     pEntry = GetEntry_140989A40(pTarget);

@@ -23,8 +23,10 @@ struct SteamClient_1407C5730
 };
 
 extern SteamClient_1407C5730* g_0000000141F40E20;   // 0x0000000141F40E20
+// iblis: differs this unit's own view of the types; same registers and sizes
 extern char g_0000000141D32F78[];                    // 0x0000000141D32F78
 extern SteamContext_1407C5730 g_0000000141D32F88;    // 0x0000000141D32F88
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 // One achievement's progress: a mask of the steps done and the mask of steps that completes it.
 struct Achievement_1407C5730
@@ -58,14 +60,17 @@ void sub_00000001407C5730(void* pThis, unsigned char nId, unsigned char nStep)
     else
         pContext = &g_0000000141D32F88;
     pContext->pUserStats->GetAchievement(szName, &bAchieved);
-    if (bAchieved)
-        return;
-    Achievement_1407C5730* pAchievement = &g_0000000141EFA140[nId];
-    unsigned long long nDone = pAchievement->nDone;
-    unsigned long long nBit = 1ull << nStep;
-    if ((nDone & nBit) && (pAchievement->nRequired & nDone) != pAchievement->nRequired)
-        return;
-    nDone |= nBit;
-    pAchievement->nDone = nDone;
-    sub_00000001407C5550(nStep, pAchievement);
+    [&]() -> void
+    {
+        if (bAchieved)
+            return;
+        Achievement_1407C5730* pAchievement = &g_0000000141EFA140[nId];
+        unsigned long long nDone = pAchievement->nDone;
+        unsigned long long nBit = 1ull << nStep;
+        if ((nDone & nBit) && (pAchievement->nRequired & nDone) != pAchievement->nRequired)
+            return;
+        nDone |= nBit;
+        pAchievement->nDone = nDone;
+        sub_00000001407C5550(nStep, pAchievement);
+    }();
 }

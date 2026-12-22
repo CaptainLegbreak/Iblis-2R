@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407C5730",
+ "target": "sub_00000001407C5730",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_06fddd8d106858f131fb0e8dd2808617>::operator(), <lambda_06fddd8d106858f131fb0e8dd2808617>::<lambda_06fddd8d106858f131fb0e8dd2808617>"
+ ],
+ "functions_verified": [
+  "0x00000001407C5730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9bbad102821bb24ee9693fb9fa3fd1f19c9372cfb7c94655770e079e986ccc6d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:56:58",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-20 01:52:46",
+   "released": "2026-12-20 02:00:36",
+   "reason": "LTCG register choice: callee 0x1407C5550 reads only rdx, others look like dropped args; 5 bytes off",
+   "compiles": 6,
+   "distance": 1,
+   "last_problem": "sub_00000001407C5730: 1 byte(s) differ, first at +0xa4: ours c8 74 0d 48 8b 42 10 49 / original c1 74 0d 48 8b 42 10 49",
+   "best": true
+  }
+ ]
+}
