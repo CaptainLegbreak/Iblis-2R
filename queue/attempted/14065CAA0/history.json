@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:12:10Z",
+  "released": "2026-12-22 19:14:49Z",
+  "reason": "Same size (556), byte-equal to +0xBC. Focus navigation by keys/controller. What worked: the reset-action test in an inline IsReset(action) (gives action in rsi, message in rdi), action read into a local after the reset call, GetKeyState declared short with (x & 0x8000) ? 5 : 4. Left: the merged 'direction = 2' block (keyboard Left and controller 0x11) sits right after the Down block, before Tab, in the original; ours puts it at the end, which shifts everything after. Case order in either switch does not move it.",
+  "compiles": 19,
+  "distance": 1001,
+  "last_problem": "sub_000000014065CAA0+0xbc: import GetKeyState, but the original uses 0x14065dc19",
+  "best": true
+ }
+]
