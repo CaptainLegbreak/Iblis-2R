@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 17:35:00Z",
+  "released": "2026-12-22 17:46:07Z",
+  "reason": "right code; the original saves all four registers in the home slots, ours pushes two (source in lane13/fix)",
+  "compiles": 9,
+  "distance": 1017,
+  "last_problem": "sub_00000001407C6650: ours is 544 bytes, the original is 487",
+  "best": true
+ }
+]

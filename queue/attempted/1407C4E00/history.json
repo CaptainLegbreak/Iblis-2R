@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 17:35:00Z",
+  "released": "2026-12-22 17:46:07Z",
+  "reason": "right code with an atomic read of the mount's state; the unused argument's setup moves one store (source in lane13/fix)",
+  "compiles": 16,
+  "distance": 1004,
+  "last_problem": "sub_00000001407C4E00: ours is 546 bytes, the original is 528",
+  "best": true
+ }
+]
