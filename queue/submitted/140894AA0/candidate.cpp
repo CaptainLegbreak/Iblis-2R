@@ -50,7 +50,7 @@ struct MetaAny_140548580
 };
 
 // meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_140547D90
+struct MetaHandle_140894AA0
 {
     MetaAny_140548580 tAny;
 };
@@ -78,15 +78,15 @@ struct String_1404D4AF0;
 struct StringView_1404D4AF0;
 String_1404D4AF0* sub_00000001404D4AF0(String_1404D4AF0* pString, const StringView_1404D4AF0* pSource);   // 0x00000001404D4AF0
 
-struct StringCopy_140547D90 : String_140088E90
+struct StringCopy_140894AA0 : String_140088E90
 {
     char aBuffer[0x88];             // 0x18
 
-    __forceinline explicit StringCopy_140547D90(const void* pSource)
+    __forceinline explicit StringCopy_140894AA0(const void* pSource)
     {
         sub_00000001404D4AF0((String_1404D4AF0*)this, (const StringView_1404D4AF0*)pSource);
     }
-    __forceinline ~StringCopy_140547D90()
+    __forceinline ~StringCopy_140894AA0()
     {
         if (!(nCapacity & 0x8000000000000000ull))
         {
@@ -104,19 +104,19 @@ struct Any_1408C2510;
 const void* sub_00000001408C2510(const Any_1408C2510* pAny);   // 0x00000001408C2510
 
 // The class as this setter sees it: the member at 0x228.
-struct Class_140547D90
+struct Class_140894AA0
 {
     char unk0x00[0x228];
     String_140088E90 tMember;       // 0x228
 };
 
 // 0x0000000140894AA0
-bool sub_0000000140894AA0(MetaHandle_140547D90 tInstance, MetaAny_140548580 tValue)
+bool sub_0000000140894AA0(MetaHandle_140894AA0 tInstance, MetaAny_140548580 tValue)
 {
-    Class_140547D90* pClass = (Class_140547D90*)sub_00000001408B9870(reinterpret_cast<const Any_1408B9870*>(&tInstance.tAny));
+    Class_140894AA0* pClass = (Class_140894AA0*)sub_00000001408B9870(reinterpret_cast<const Any_1408B9870*>(&tInstance.tAny));
     if (pClass && sub_00000001408B9A30(reinterpret_cast<MetaAny_1408B9A30*>(&tValue)))
     {
-        StringCopy_140547D90 tCopy(sub_00000001408C2510(reinterpret_cast<const Any_1408C2510*>(&tValue)));
+        StringCopy_140894AA0 tCopy(sub_00000001408C2510(reinterpret_cast<const Any_1408C2510*>(&tValue)));
         pClass->tMember.MoveFrom(tCopy);
         return true;
     }
