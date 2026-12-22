@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:59:52Z",
+  "released": "2026-12-22 08:17:57Z",
+  "reason": "same instructions except frame size (0x40, original 0x50 with rcx/r9 homes empty), pData register in the uniform arm, one lea operand order; shape and tries in NOTES.md",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_000000014103E2A0+0x51: sub_0000000140EDB560 is marked 0x140edb560 but the original uses 0x12ad64ddd. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs",
+  "best": true
+ }
+]
