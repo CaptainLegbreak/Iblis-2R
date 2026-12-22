@@ -1,5 +1,7 @@
 // Returns an image of 4-byte pixels built from a pixel buffer: when the caller holds the only reference the buffer is
 // converted in place (0x1410DB760), otherwise into a new buffer; 0x1410BEC20 builds the image from the buffer.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" long _InterlockedIncrement(long volatile* pValue);
 extern "C" long _InterlockedExchangeAdd(long volatile* pValue, long nAdd);
 #pragma intrinsic(_InterlockedIncrement, _InterlockedExchangeAdd)
@@ -86,7 +88,7 @@ ImageRef_1410BF060* sub_00000001410BF060(ImageRef_1410BF060* pResult, BufferRef_
         sub_00000001410DB760(tSource.p->pData, tSource.p->pData, nCount * 4);
         sub_00000001410BEC20(pResult, tSource, tDims, 4, n5, p6);
         return pResult;
-    }
+    } { void* q_; if (tSource.p->nRefs) q_ = 0; else q_ = (void*)(tSource.p->nRefs); if (q_) { _ReadWriteBarrier(); } }
     Buffer_1410BF060* pBuffer = Buffer_1410BF060::Create(nCount * 4);
     if (!pBuffer)
     {

@@ -20,5 +20,16 @@
   "distance": 1003,
   "last_problem": "Owner_1405FC9C0::sub_00000001405FC9C0: ours is 263 bytes, the original is 257",
   "best": true
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:15:36Z",
+  "released": "2026-12-22 14:30:05Z",
+  "reason": "everything equal but the home slot of rbx ([rsp+8] in the original, ours [rsp+0x18]); see NOTES.md: homeslot.py refuses it because rbx is also stored to a local, which needs an owner decision",
+  "compiles": 40,
+  "distance": 2,
+  "last_problem": "Owner_1405FC9C0::sub_00000001405FC9C0: 2 byte(s) differ, first at +0x4: ours 18 57 48 81 ec b0 00 00 / original 08 57 48 81 ec b0 00 00",
+  "best": true
  }
 ]

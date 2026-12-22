@@ -9,5 +9,16 @@
   "distance": 1037,
   "last_problem": "sub_00000001410BF060: ours is 368 bytes, the original is 405",
   "best": true
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:15:36Z",
+  "released": "2026-12-22 14:30:05Z",
+  "reason": "near miss, unchanged: 1,500 random rewrites and all single rewrites (noalias subsets, barriers, unsigned/int, uses that leave no code) gave no closer source; the original reads the pointer's count before the extent product and saves rbx/rsi to home slots",
+  "compiles": 2,
+  "distance": 1004,
+  "last_problem": "sub_00000001410BF060+0x3c: sub_00000001410DB760 is marked 0x1410db760 but the original uses 0x1410c85a4",
+  "best": true
  }
 ]

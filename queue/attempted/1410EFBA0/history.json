@@ -9,5 +9,16 @@
   "distance": 1009,
   "last_problem": "Owner_1410EF910::sub_00000001410EFBA0: ours is 280 bytes, the original is 303",
   "best": true
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:15:36Z",
+  "released": "2026-12-22 14:30:05Z",
+  "reason": "near miss, unchanged: 1,500 random rewrites (noalias callees, volatile/wrapped locals, barriers, declaration swaps) and all single rewrites gave no closer source; order of the zero stores and the register of the list pointer remain",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "Owner_1410EF910::sub_00000001410EFBA0+0x56: sub_00000001410F4660 is marked 0x1410f4660 but the original uses 0x1601dfdfa. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one)",
+  "best": true
  }
 ]

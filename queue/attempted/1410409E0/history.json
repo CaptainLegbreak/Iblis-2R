@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001410409E0+0x26: g_0000000141DEA0C0 is marked 0x141dea0c0 but the original uses 0x18904d97f",
   "best": true
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:15:36Z",
+  "released": "2026-12-22 14:30:05Z",
+  "reason": "near miss, unchanged: single rewrites (noalias subsets, barriers, uses that leave no code) did not swap esi (type id) and rdi (registry), nor move the by-value pointer from rsp+0x30 to 0x38",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_00000001410409E0: ours is 370 bytes, the original is 369"
  }
 ]

@@ -1,5 +1,7 @@
 // iblis: std:c++17
 // Turns each source entry into a message value (one per entry; filled only when its three ids are set and the kind fits a byte), queues them with the callback, then frees the list.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 typedef unsigned long long size_t;
 
 struct IAllocator_415AEB00;
@@ -109,7 +111,7 @@ void Owner_1410EF910::sub_00000001410EFBA0(const SourceSpan_1410EFBA0& tSources,
             pValue->nOwner = pSource->nOwner;
             pValue->aHasBits[0] |= 1;
             pValue->nId = tId.nRaw;
-        }
+        } { void* q_; if (pValue->aHasBits) q_ = 0; else q_ = (void*)(pValue->aHasBits); if (q_) { _ReadWriteBarrier(); } }
     }
     sub_00000001410EF910(*(const ValueSpan_1410F3B00*)&tValues, tCallback);
 }
