@@ -1,5 +1,7 @@
 // 0x000000014045C470: hireling gear components: the armour tier row (level capped at 10) sets the body
 // components, the weapon table (or a random 0..3) sets both hand slots, then the monster's gfx is marked dirty.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #include "D2Assert.h"
 
 #pragma pack(push,4)
@@ -34,7 +36,9 @@ void sub_000000014045C470(D2UnitStrc*pSeedUnit,D2UnitStrc*pUnit,int nWeapon,int 
     {
         int c;
         if((unsigned)nWeapon>12||(c=g_000000014164E3B0[nWeapon])==-1)c=RandomSeed(GetSeed(pSeedUnit))&3;
-        for(int i=11;i<=12;++i)SetComponent(pUnit,i,(unsigned char)c);
+        // non-original: compiler barrier, keeps the original order of the statements around it
+        _ReadWriteBarrier();
+        { auto t_2349 = (unsigned char)c; for(int i=11;i<=12;++i)SetComponent(pUnit, i, t_2349); }
         if(pUnit&&pUnit->type==1&&pUnit->monsterData&&pUnit->monsterData->pGfx)pUnit->monsterData->pGfx->nDirty=1;
     }
     else SetComponent(pUnit,5,*(volatile const unsigned char*)&g_000000014164E3F0[nLevel].nComp[8]);

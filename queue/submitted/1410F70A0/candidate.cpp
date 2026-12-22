@@ -1,6 +1,8 @@
 // 0x00000001410F70A0: blz chained_hash_table::rehash for a set keyed by three ints (boost hash_combine of fmix64
 // per int): minimum bucket count from size and load factor, power of two from 8, zeroed buckets, nodes moved,
 // old block freed (BC_ASSERT on max_bucket_count compiled out in retail).
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct DamageAllocator;
 struct DamageAllocatorVTable
 {
@@ -15,6 +17,7 @@ struct DamageAllocator
     const DamageAllocatorVTable* pVTable;
 };
 DamageAllocator* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// iblis: differs this unit declares it on its own view of the same types
 
 struct Node_1410F70A0
 {
@@ -43,7 +46,10 @@ static __forceinline unsigned long long Mix(unsigned long long k)
 
 static __forceinline void Combine(unsigned long long& nSeed, unsigned long long nValue)
 {
-    nSeed ^= nValue + 0x9E3779B9 + (nSeed << 6) + (nSeed >> 2);
+    // non-original: the two shifts as named values, which gives the original's register for each
+    unsigned long long nLow = nSeed >> 2;
+    unsigned long long nHigh = nSeed << 6;
+    nSeed ^= nValue + 0x9E3779B9 + nHigh + nLow;
 }
 
 static __forceinline unsigned long long HashKey(const unsigned int* pKey)
@@ -86,6 +92,8 @@ void sub_00000001410F70A0(Set_1410F70A0* pMap, unsigned long long nRequested)
                 Node_1410F70A0* pNext = pNode->pNext;
                 pNode->pNext = *ppBucket;
                 *ppBucket = pNode;
+                // non-original: compiler barrier, keeps the original order of the statements around it
+                _ReadWriteBarrier();
                 pNode = pNext;
             }
         }
