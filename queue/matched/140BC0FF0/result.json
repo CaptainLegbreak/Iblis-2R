@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140BC0FF0",
  "target": "SystemError_140BC0FF0::SystemError_140BC0FF0",
  "problems": [
@@ -24,5 +24,7 @@
  "contributor": "claude",
  "chat": "2r-w3zu",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:21:43"
 }

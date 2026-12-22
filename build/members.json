@@ -25287,6 +25287,26 @@
 "0x00000001413BFB70"
 ]
 },
+"Buffer_14143BF70": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x000000014143BF70"
+],
+"nUsed": [
+24,
+8,
+"unsigned long long nUsed;",
+"0x000000014143BF70"
+],
+"pData": [
+0,
+8,
+"char* pData;",
+"0x000000014143BF70"
+]
+},
 "Buffer_14143C150": {
 "nCapacity": [
 8,
@@ -57166,7 +57186,7 @@
 720,
 4,
 "int nFlagCount;",
-"0x0000000140295640"
+"0x000000014016B140"
 ],
 "nItemTypesEquivStride": [
 4992,
@@ -106420,13 +106440,13 @@
 0,
 8,
 "unsigned long long nBuckets;",
-"0x000000014016B260"
+"0x000000014016B140"
 ],
 "ppBuckets": [
 8,
 8,
 "Node_14016E920** ppBuckets;",
-"0x000000014016B260"
+"0x000000014016B140"
 ]
 },
 "HashMap_140615710": {
@@ -116596,7 +116616,7 @@
 0,
 4,
 "int nValue;",
-"0x000000014016B260"
+"0x000000014016B140"
 ]
 },
 "Inner_1401B0520": {
@@ -183920,13 +183940,13 @@
 8,
 8,
 "unsigned long long nKey;",
-"0x000000014016B260"
+"0x000000014016B140"
 ],
 "pNext": [
 0,
 8,
 "Node_140167010* pNext;",
-"0x000000014016B260"
+"0x000000014016B140"
 ]
 },
 "Node_14016E2B0": {
@@ -183948,19 +183968,19 @@
 8,
 8,
 "unsigned long long nKey;",
-"0x000000014016B260"
+"0x000000014016B140"
 ],
 "pNext": [
 0,
 8,
 "Node_14016E920* pNext;",
-"0x000000014016B260"
+"0x000000014016B140"
 ],
 "pValue": [
 16,
 8,
 "Value_14016E920* pValue;",
-"0x000000014016B260"
+"0x000000014016B140"
 ]
 },
 "Node_140188480": {
@@ -256213,6 +256233,20 @@
 "0x00000001401587E0"
 ]
 },
+"PlayerData_14016B140": {
+"dwFlags": [
+2888,
+4,
+"unsigned int dwFlags;",
+"0x000000014016B140"
+],
+"n1C": [
+28,
+4,
+"int n1C;",
+"0x000000014016B140"
+]
+},
 "PlayerData_14017FEB0": {
 "aTalk": [
 456,
@@ -284526,13 +284560,13 @@
 4,
 1,
 "bool bPending;",
-"0x000000014016B530"
+"0x000000014016B140"
 ],
 "nUnitId": [
 0,
 4,
 "int nUnitId;",
-"0x000000014016B530"
+"0x000000014016B140"
 ]
 },
 "Request_14016D1F0": {
@@ -286914,17 +286948,41 @@
 ]
 },
 "Request_14143C820": {
+"nInSize": [
+8,
+8,
+"unsigned long long nInSize;",
+"0x000000014143BF70"
+],
 "nInUsed": [
 32,
 8,
 "unsigned long long nInUsed;",
-"0x000000014143C820"
+"0x000000014143BF70"
+],
+"nOutSize": [
+24,
+8,
+"unsigned long long nOutSize;",
+"0x000000014143BF70"
 ],
 "nOutUsed": [
 40,
 8,
 "unsigned long long nOutUsed;",
-"0x000000014143C820"
+"0x000000014143BF70"
+],
+"pIn": [
+0,
+8,
+"char* pIn;",
+"0x000000014143BF70"
+],
+"pOut": [
+16,
+8,
+"char* pOut;",
+"0x000000014143BF70"
 ]
 },
 "Requirement_140290910": {
@@ -294620,7 +294678,7 @@
 0,
 8,
 "unsigned long long nBuckets;",
-"0x000000014016B260"
+"0x000000014016B140"
 ]
 },
 "Set_1406A89D0": {
@@ -328411,6 +328469,20 @@
 "0x000000014143C2A0"
 ]
 },
+"Stream_14143C820": {
+"nInSize": [
+168,
+8,
+"unsigned long long nInSize;",
+"0x000000014143BF70"
+],
+"nInUsed": [
+176,
+8,
+"unsigned long long nInUsed;",
+"0x000000014143BF70"
+]
+},
 "Stream_14143EE30": {
 "pEnd": [
 24,
@@ -349137,6 +349209,26 @@
 "0x00000001400FDF10"
 ]
 },
+"UnitView_14016B140": {
+"nType": [
+0,
+4,
+"int nType;",
+"0x000000014016B140"
+],
+"nVersion": [
+445,
+1,
+"unsigned char nVersion;",
+"0x000000014016B140"
+],
+"pData": [
+136,
+8,
+"PlayerData_14016B140* pData;",
+"0x000000014016B140"
+]
+},
 "UnitView_14016B530": {
 "nId": [
 4,
@@ -354434,7 +354526,7 @@
 16,
 8,
 "Inner_14016E920* pInner;",
-"0x000000014016B260"
+"0x000000014016B140"
 ]
 },
 "Value_1401EDBE0": {

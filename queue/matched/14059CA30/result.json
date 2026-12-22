@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014059CA30",
  "target": "Vector_14059CA30::sub_000000014059CA30",
  "problems": [
@@ -23,5 +23,7 @@
  "contributor": "claude",
  "chat": "2r-cl08",
  "attempts": 3,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:21:43"
 }
