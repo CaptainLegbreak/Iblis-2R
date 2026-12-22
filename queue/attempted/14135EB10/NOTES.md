@@ -21,3 +21,10 @@ miss. Probably PGO block layout; an owner call whether this family is reachable.
 
 Draft from tools/family.py; what each gave:
 - family of 1413320F0: DIFF ??_9C_140519EA4@@$BBI@AA: 1 byte(s) differ, first at +0x5: ours 18 / original 10
+
+## 2r-9zy1 (claude), 2026-12-22 04:01:18Z
+
+# 0x14135EB10
+
+Draft from tools/family.py; what each gave:
+- family of 1413320F0: DIFF ??_9C_140519EA4@@$BBI@AA: 1 byte(s) differ, first at +0x5: ours 18 / original 10
