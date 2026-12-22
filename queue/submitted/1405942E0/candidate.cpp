@@ -64,7 +64,8 @@ struct Component_14055C660
 };
 struct Registry_14053B080;
 Component_14055C660* sub_000000014055C660(Registry_14053B080* pRegistry, Entity nEntity);   // 0x000000014055C660
-void sub_000000014091A030(unsigned int* pFlags);   // 0x000000014091A030
+struct Filter_14091A030;
+void sub_000000014091A030(Filter_14091A030* pFilter);   // 0x000000014091A030
 
 struct Event_1405942E0
 {
@@ -90,7 +91,7 @@ __forceinline void SetShared_1405942E0(unsigned int* pSharedFlags, bool bSet)
         if (nOld != nNew)
         {
             *pSharedFlags = nNew;
-            sub_000000014091A030(pSharedFlags);
+            sub_000000014091A030((Filter_14091A030*)pSharedFlags);
         }
     }
     else
@@ -99,7 +100,7 @@ __forceinline void SetShared_1405942E0(unsigned int* pSharedFlags, bool bSet)
         if (nOld != nNew)
         {
             *pSharedFlags = nNew;
-            sub_000000014091A030(pSharedFlags);
+            sub_000000014091A030((Filter_14091A030*)pSharedFlags);
         }
     }
 }
