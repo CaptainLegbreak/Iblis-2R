@@ -1,0 +1,60 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412201A0",
+ "target": "sub_00000001412201A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_1412201A0::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001412201A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "d0f8dd86d7c07f110bfef68087dc0eaae2ffbbc6014c784543c3aa35e91f3f1b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:19:10",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:36:22",
+   "released": "2026-12-19 21:40:42",
+   "reason": "has-bit load width and rbx home slot not reproduced; body identical",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001412201A0+0x1f: g_0000000141E0FF60 is marked 0x141e0ff60 but the original uses 0x1001f9dc8"
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:38:53Z",
+   "released": "2026-12-22 05:39:02Z",
+   "reason": "Same source as 0x14121F890, which matches: required sub-message (bit 0), repeated elements, optional sub-message (bit 3). Everything is equal except rbx's home slot (+0x8 ours, +0x10 the original's, 4 bytes); tools/homeslot.py moves it for 0x14121F890 but not here.",
+   "compiles": 4,
+   "distance": 4,
+   "last_problem": "sub_00000001412201A0: 4 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 8b 41 / original 10 57 48 83 ec 20 8b 41",
+   "best": true
+  },
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-22 07:10:48Z",
+   "released": "2026-12-22 07:11:18Z",
+   "reason": "ported from look-alike 14121F890; differs",
+   "compiles": 3,
+   "distance": 4,
+   "last_problem": "sub_00000001412201A0: 4 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 8b 41 / original 10 57 48 83 ec 20 8b 41"
+  }
+ ]
+}
