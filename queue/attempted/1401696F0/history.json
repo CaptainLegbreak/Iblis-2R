@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 06:40:59Z",
+  "released": "2026-12-22 06:52:36Z",
+  "reason": "Player's linked unit (type 7 link, state 0) handed to open 0x14026E900 and 0x1401697D0. Shrink-wrap reproduced with an inline helper; left: player/list register swap (rcx/rax) and the final bool (setne vs test/je, 205 vs 209). Source at d2r/lane1-near/1401696F0.cpp.",
+  "compiles": 7,
+  "distance": 1004,
+  "last_problem": "sub_00000001401696F0: ours is 205 bytes, the original is 209",
+  "best": true
+ }
+]
