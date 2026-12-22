@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:18:47Z",
+  "released": "2026-12-22 06:25:16Z",
+  "reason": "Storm TSHashTable::InternalNewNode (vtbl +8 InternalNew(slotlist), fulllist +8, fillrate +0x20, slot array +0x28, slotmask +0x40, max +0x44). Candidate is 402/416: everything lines up except the slot-fullness loop. Original keeps Head()'s terminator test as an int flag + cmove (same shape as 140239E10) and then a top-tested loop (test cl,1 / test rcx) with the next pointer read before ++fillrate; ours threads Head into the loop and rotates it. Tried int/bool flag, nested TSLink::IsTerminator/Next, while/for/for(;;) break shapes, c++17. best.cpp has the full layout.",
+  "compiles": 9,
+  "distance": 46,
+  "last_problem": "HashTable::InternalNewNode: ours is 402 bytes, the original is 416",
+  "best": true
+ }
+]
