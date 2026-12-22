@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "Message_14117BC20::ByteSize: ours is 347 bytes, the original is 344",
   "best": true
+ },
+ {
+  "chat": "2r-23xb",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 00:01:15Z",
+  "released": "2026-12-22 00:06:51Z",
+  "reason": "3 instructions out of order around the default-instance reload",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "Message_14117BC20::ByteSize+0xc7: Message_14117BC20::default_instance_ is marked 0x141e0f928 but the original uses 0xcc647dee"
  }
 ]
