@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:09:04Z",
   "reason": "Not tried: render setup (980 B) that keeps rdx/rax/r10 across three calls to 0x1400C7050 (a colour conversion LTCG knew): define 1400C7050's verified body static noinline in the unit first (MATCHING_LESSONS, value kept in r8-r11 across a call)."
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 05:25:57Z",
+  "reason": "980-byte vertex/colour batching loop (stack cookie, float table lookups) that calls two still-open functions (0x140FEC100, 0x140805AE0); better done after those match."
  }
 ]
