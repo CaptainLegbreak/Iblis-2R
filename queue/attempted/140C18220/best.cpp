@@ -11,7 +11,8 @@ struct Head_140C0BEC0
 };
 
 struct Pool_140C0BEC0;
-Pool_140C0BEC0* sub_0000000140C0BEC0(Pool_140C0BEC0* pThis, void* pUnused, unsigned long long nBlockSize);   // 0x0000000140C0BEC0
+Pool_140C0BEC0* sub_0000000140C0BEC0(Pool_140C0BEC0* pThis, void* pUnused, unsigned long long nBlockSize, unsigned long long nAlignment, unsigned long long nBlockCount);   // 0x0000000140C0BEC0
+// iblis: differs the alignment and the block count: link-time code generation put the two constants every caller passes into the callee and dropped both arguments, but the last one's slot is still in every caller's frame
 
 struct Obj_140C1A7F0;
 struct Node_140C1A7F0;
@@ -37,7 +38,8 @@ struct Queue_140C18220
 // 0x0000000140C18220
 Queue_140C18220::Queue_140C18220(void* pArg)
 {
-    sub_0000000140C0BEC0(reinterpret_cast<Pool_140C0BEC0*>(aPool), pArg, 0x70);
+    // non-original: the last two values. The link dropped both arguments, so the calls do not show them; these give the original order.
+    sub_0000000140C0BEC0(reinterpret_cast<Pool_140C0BEC0*>(aPool), nullptr, 0x70, 0x1000, (unsigned long long)pArg);
     Node_140C0BEC0* pDummy = reinterpret_cast<Node_140C0BEC0*>(sub_0000000140C1A7F0(reinterpret_cast<Obj_140C1A7F0*>(this)));
     Store_140C0BEC0(reinterpret_cast<Head_140C0BEC0*>(pDummy), nullptr, 0);
     Store_140C0BEC0(&tTail, pDummy, 0);
