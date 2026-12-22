@@ -1,5 +1,7 @@
 // Reports the state of a read to the owner's callback: in state 3 the bytes that are still unread are copied into a
 // buffer handed along with it and count as read.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001415714E0
 
 struct IAllocator_415AEB00
@@ -19,15 +21,15 @@ struct ByteRange_140104BA0
     unsigned char* pLast;    // 0x10
 };
 
-struct ByteVector_140104BA0
+struct Vector_140105660
 {
     unsigned char* pData;                   // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bExternal : 1;
 
-    ByteVector_140104BA0() : pData(nullptr), nSize(0), nCapacity(0), bExternal(0) {}
-    ~ByteVector_140104BA0()
+    Vector_140105660() : pData(nullptr), nSize(0), nCapacity(0), bExternal(0) {}
+    ~Vector_140105660()
     {
         if (!bExternal)
         {
@@ -35,10 +37,10 @@ struct ByteVector_140104BA0
             sub_0000000140BB4BD0()->Free(pOld);
         }
     }
-    ByteRange_140104BA0 sub_0000000140105660(unsigned char* pWhere, unsigned long long nCount);   // 0x0000000140105660
+    ByteRange_140104BA0 InsertGap(unsigned char* pWhere, unsigned long long nCount);   // 0x0000000140105660
     void Insert(unsigned char* pWhere, const unsigned char* pFirst, const unsigned char* pLast)
     {
-        ByteRange_140104BA0 tGap = sub_0000000140105660(pWhere, pLast - pFirst);
+        ByteRange_140104BA0 tGap = InsertGap(pWhere, pLast - pFirst);
         unsigned char* pMid = tGap.pEnd;
         unsigned long long nAssigned = pMid - tGap.pBegin;
         if (nAssigned)
@@ -68,7 +70,7 @@ struct Result_14143C980
 struct FunctionImpl_14143C980
 {
     virtual void Destroy(int nFlags);
-    virtual void Invoke(const Result_14143C980* pResult, ByteVector_140104BA0* pData);
+    virtual void Invoke(const Result_14143C980* pResult, Vector_140105660* pData);
 };
 
 // Bit 0 set: the slot holds a heap pointer (1 alone is empty); clear: the object lives in the slot itself.
@@ -102,7 +104,7 @@ struct Function_14143C980
         }
     }
     FunctionImpl_14143C980* Get() { return tSlot.Get(); }
-    void operator()(const Result_14143C980& tResult, ByteVector_140104BA0& tData) { if (Get()) Get()->Invoke(&tResult, &tData); }
+    void operator()(const Result_14143C980& tResult, Vector_140105660& tData) { if (Get()) Get()->Invoke(&tResult, &tData); }
 };
 
 struct Reader_14143C980
@@ -121,7 +123,11 @@ struct Reader_14143C980
 // 0x000000014143C980
 void Reader_14143C980::sub_000000014143C980(int nState)
 {
-    ByteVector_140104BA0 tData;
+    Vector_140105660 tData;
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
     if (nState == 3)
     {
         unsigned char* pB = pBuffer;
