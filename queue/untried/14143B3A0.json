@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 19:28:20Z",
+  "reason": "Constructor (vtbl 1418129A0) with a run of local-buffer strings (+0x10, +0x38, +0x60, +0x88, +0xB0...) and the default allocator install; store scheduling of string inits likely the hard part. Not tried."
+ }
+]
