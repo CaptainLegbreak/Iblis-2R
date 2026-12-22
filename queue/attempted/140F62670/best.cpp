@@ -20,12 +20,17 @@ struct Registry_140F62670
 extern Registry_140F62670* g_0000000141E0ED90;   // 0x0000000141E0ED90
 extern unsigned int g_0000000141D38140;   // 0x0000000141D38140
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+static __forceinline bool Eq(const char* a, const char* b) { long long d; do { d = *(const long long*)a - *(const long long*)b; if (d) break; d = (long long)*(const unsigned int*)(a + 8) - (long long)*(const unsigned int*)(b + 8); if (d) break; d = (long long)(unsigned char)a[12] - (long long)(unsigned char)b[12]; } while (0); _ReadWriteBarrier(); return d == 0; }
 inline unsigned int FindType_140F62670(Registry_140F62670* pRegistry, const char* szName, int nLength)
 {
-    for (unsigned int i = 0; i < pRegistry->nCount; ++i)
+    unsigned int nCount = pRegistry->nCount;
+    Type_140F62670** ppTypes = pRegistry->ppTypes;
+    for (unsigned int i = 0; i < nCount; ++i)
     {
-        const char* szType = pRegistry->ppTypes[i]->szName;
-        if (szType && (int)strlen(szType) == nLength && __builtin_memcmp(szName, szType, nLength) == 0)
+        const char* szType = ppTypes[i]->szName;
+        if (szType && (int)strlen(szType) == nLength && Eq(szName, szType))
             return i;
     }
     return g_0000000141D38140;
@@ -35,6 +40,12 @@ inline unsigned int GetComponentIndex_140F62670()
 {
     Registry_140F62670* pRegistry = g_0000000141E0ED90;
     return pRegistry->nBase + FindType_140F62670(pRegistry, "ConnectedPins", 13);
+}
+
+inline unsigned int StaticIndex_140F62670()
+{
+    static unsigned int s_nIndex = GetComponentIndex_140F62670();
+    return s_nIndex;
 }
 
 struct Components_140F62670
@@ -57,6 +68,6 @@ struct Node_140F62670
 // 0x0000000140F62670
 bool Node_140F62670::sub_0000000140F62670(void* pArg)
 {
-    static unsigned int s_nIndex = GetComponentIndex_140F62670();
-    return sub_00000001407F65C0(this, GetComponents()->ppComponents[s_nIndex], pArg) != 0;
+    unsigned int nIndex = StaticIndex_140F62670();
+    return sub_00000001407F65C0(this, GetComponents()->ppComponents[nIndex], pArg) != 0;
 }
