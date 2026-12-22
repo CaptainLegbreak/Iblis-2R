@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:02:03Z",
+  "released": "2026-12-22 12:04:37Z",
+  "reason": "Near miss, 11 bytes: work/140233CD0/candidate.cpp (two copies of 0x1401E0C00's grid-unit setter, grid_them mode 1 then grid_us mode 2). Only the first block's vtable register differs: the image loads it into rdx, ours r8 (second block already rdx). Inline helper, written-out blocks, a cast helper and extern name strings all give the same.",
+  "compiles": 4,
+  "distance": 11,
+  "last_problem": "sub_0000000140233CD0: 11 byte(s) differ, first at +0x3d: ours 4c 8b 03 48 8b cb 48 8b / original 48 8b 13 48 8b cb 48 8b",
+  "best": true
+ }
+]
