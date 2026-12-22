@@ -10,5 +10,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 05:40:44Z",
   "reason": "Same container template as 0x140982060 (gap insert in an array with a 63-bit capacity and a not-owned bit; see its near-miss source), here for 24-byte {key, shared_ptr} elements with n=1: LTCG propagated the count (r9 is still spilled to its home slot), move-assign is 0x140534AF0, storage from 0x140"
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "time": "2026-12-22 05:52:51Z",
+  "reason": "not attempted this round (vector insert / blz::function builders)"
  }
 ]
