@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402CB720",
+ "target": "Vector_1402CB720::InsertGap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_1402CB720::CopyRange, Vector_1402CB720::MoveBackward"
+ ],
+ "functions_verified": [
+  "0x00000001402CB720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "59a3e7b751976b316e56b96db1cb9a72a32a0a7b1e1d29e3d428f202cb4640c4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:25:12",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": []
+}
