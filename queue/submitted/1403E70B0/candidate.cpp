@@ -1,10 +1,13 @@
 #include "D2Assert.h"
 struct Room;struct Unit;struct Seed{union{struct{unsigned low,high;};unsigned long long whole;};};struct Game{char u0[0x106];unsigned char version;char u107[0x20c9];Seed*objects;};struct Context{Game*game;Unit*object;Unit*player;Seed*seed;int index;};
 struct Tables{char u0[0xf98];int count;};struct Slot{Tables*tables;void*other;};extern Slot g_aDataTables[]; // 0x0000000141E14C40
+// iblis: differs the same object under the type this unit uses
 Room* UNITS_GetRoom(Unit*); // 0x000000014027EBF0
 // iblis: differs same actual gameplay Unit/Room pointer prefixes, partial names only; canonical physical pointer ABI unchanged.
-unsigned short TrapId(Context*); // 0x0000000140336F00
-void SpawnTrap(Context*,short); // 0x00000001403E6F90
+// noalias: the link had this function's body and knew that it changes nothing the caller reads
+__declspec(noalias) unsigned short TrapId(Context*); // 0x0000000140336F00
+// iblis: differs the same object under the type this unit uses
+__declspec(noalias) void SpawnTrap(Context*,short); // 0x00000001403E6F90
 // Actual canonical submittedSpawnTrap two-input ABI embeds mode8; full ordinary source body remainsopaque.
 inline unsigned long long Random(Seed*s){unsigned long long n=s->high+0x6ac690c5ull*s->low;s->high=(unsigned)(n>>32);s->low=(unsigned)n;return n;}
 inline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables->count;}

@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403E70B0",
+ "target": "D2GAME_OBJECTS_TrapHandler8_9",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Random, Count"
+ ],
+ "functions_verified": [
+  "0x00000001403E70B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xcb",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f2d6f636330b8ae3ad8262245e1ad80f258efcfcf62eaf6b1ca8f6d6ccb7fec1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:11:45",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 23:07:33",
+   "released": "2026-12-18 23:10:00",
+   "reason": "Full actual40B Op/sourceintloop, 4 grounded probes226normalized/native226 but25 RNG/nullableplayer initialization phase bytes; no fakeclobber/extraops/flags",
+   "compiles": 4,
+   "distance": 1007,
+   "last_problem": "D2GAME_OBJECTS_TrapHandler8_9: ours is 233 bytes, the original is 226",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 23:57:17",
+   "released": "2026-12-18 23:59:00",
+   "reason": "Fresh full64 actualSeed union213normalized, equivalent split-high226/24phase, meaningful Context constructor226/31phase; three grounded new bodies, native null-player/seed publication interleave persists. No barriers/extraops or dropped ABI.",
+   "compiles": 7,
+   "distance": 1006,
+   "last_problem": "D2GAME_OBJECTS_TrapHandler8_9: ours is 233 bytes, the original is 226",
+   "best": true
+  }
+ ]
+}
