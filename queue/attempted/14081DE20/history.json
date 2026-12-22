@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:27:43Z",
+  "released": "2026-12-22 10:36:37Z",
+  "reason": "block placement of the shared pool tail and the vtable register; 264 vs 263",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "Messages_14081DE20::Create: ours is 264 bytes, the original is 263",
+  "best": true
+ }
+]
