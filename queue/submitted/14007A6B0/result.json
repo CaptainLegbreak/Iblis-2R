@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014007A6B0",
+ "target": "sub_000000014007A6B0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014007A6B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x50",
+   "callee": "0x00000001401553B0",
+   "name": "",
+   "argument": 2,
+   "removed": "mov edx, dword ptr [rsp + 0x30]",
+   "bytes": "8b542430",
+   "tail": true
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1251fe13cd70fe9e58e4804ef9c1dbdb05603c37f40538481608c84518d28e4f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:47:21",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:04:30",
+   "released": "2026-12-13 07:08:46",
+   "reason": "table scan matches up to the tail call; the original tail-calls with rcx=entry, r8=0 and leaves rdx holding the loop end pointer, i.e. the callee's second argument is not set at all (LTCG dead-argument elimination, cf. 0x140B6DDB0's differs note). Tried: empty tag by value (loads a home-slot byte), uninitialised int/float, passing the end pointer",
+   "compiles": 4,
+   "distance": 1004,
+   "last_problem": "sub_000000014007A6B0: ours is 98 bytes, the original is 92",
+   "best": true
+  }
+ ]
+}
