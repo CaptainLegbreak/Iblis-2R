@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014097B2E0",
+ "target": "sub_000000014097B2E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Ref_14097B2E0::Ref_14097B2E0, RefArray_14097B2E0::RefArray_14097B2E0, RefArray_14097B2E0::Assign, Entry_14097B2E0::Entry_14097B2E0"
+ ],
+ "functions_verified": [
+  "0x000000014097B2E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4ffcd551fec692dfab73ca16b74d98580dcacfb9b0d7c4ab0cfd1b5877805fea",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 20:41:03",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 12:57:16",
+   "released": "2026-12-20 13:03:49",
+   "reason": "needs std:c++17; inner loop + tail match with offset-form dest; left: count/end computation order (orig shl nSize then lea [rbx+r12], sar). See NOTES.",
+   "compiles": 26,
+   "distance": 1002,
+   "last_problem": "sub_000000014097B2E0+0x79: sub_0000000140BB4BD0 is marked 0x140bb4bd0 but the original uses 0xcde1b380",
+   "best": true
+  }
+ ]
+}

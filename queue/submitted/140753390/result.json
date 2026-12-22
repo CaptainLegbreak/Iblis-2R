@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140753390",
+ "target": "sub_0000000140753390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Msg_0000000140753390::Msg_0000000140753390"
+ ],
+ "functions_verified": [
+  "0x0000000140753390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0332843b2c76748bdf72309f236e6234e9b87482cfde47bc06cc40dac6766fcc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:41:02",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 18:50:50",
+   "released": "2026-12-14 18:54:17",
+   "reason": "imm32 zero stores and merged has-bits store (154 vs 144)",
+   "compiles": 3,
+   "distance": 1010,
+   "last_problem": "sub_0000000140753390: ours is 154 bytes, the original is 144",
+   "best": true
+  }
+ ]
+}
