@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140293C10",
+ "target": "sub_0000000140293C10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_ApplyRatio"
+ ],
+ "functions_verified": [
+  "0x0000000140293C10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1a4",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "021086dbca7fb6c0740d69013a305bb6b2102fbc151cad81ab2869ed2298410a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:33:04",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 6,
+ "history": []
+}
