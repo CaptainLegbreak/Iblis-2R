@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 09:46:13Z",
+  "reason": "Not attempted: growable 0xE0-element array with small-array temps, callees 0x140F54710/0x140F54560/0x1407EE620/0x1407ECC80, no matched sibling."
+ }
+]
