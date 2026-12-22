@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:45:20Z",
+  "released": "2026-12-22 18:47:34Z",
+  "reason": "485 vs 469 after match.py's PGO layout. Static: a function-local array of four 0x28-byte names whose constructor only calls 0x14005CDA0 (prefix stores fold to static data) and whose destructor is 0x14005CBF0, as the atexit thunk 0x1415D7BD0 shows. Gaps: the original builds the lengths as lea r8d,[rdi+0x12] from the zero in edi (ours mov r8d,imm), and selects with cmove eax,edi (state==1 -> 0) where ours gives cmovne edx,eax (tried unsigned char, bool and int locals, if and ternary forms).",
+  "compiles": 6,
+  "distance": 1016,
+  "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x7f (149 bytes); padded the loop heads again for their new place): sub_0000000140D4D490: ours is 485 bytes, the original is 469",
+  "best": true
+ }
+]
