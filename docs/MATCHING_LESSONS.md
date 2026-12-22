@@ -2304,3 +2304,10 @@ one expression does not. (0x1410C1AD0 and seven siblings.)
   `long nOld = _InterlockedExchangeAdd(&g, 1); return nOld + 1;`, used as the default member value (0x140A24FF0, 0x140A24DA0).
 - **A loop pointer that starts at the last field of an array element** (`lea rbx,[rsp+3Ch]`): `View& t = aViews[i];` and then the fields (0x140A2F820).
 - `Min(a, b) { return a < b ? a : b; }` and `Max(a, b) { return a > b ? a : b; }` **by value** are the pm_dx12 helpers, not std::min/std::max (0x140A24510).
+- **Registers pushed on entry where ours saves rbx/rsi/rdi into home slots, in a function with a stack cookie** (0x140F326B0): a local needs /GS
+  protection. That is a plain aggregate larger than 8 bytes with no pointer member, no constructor of any kind, no destructor and no default
+  member initialiser, and it must still be in the final frame. Such a local sits next to the cookie, so look at what the original keeps there and make
+  it a plain struct with an integer-typed address (`unsigned long long nData; unsigned nCount, nStride;`). Pass it by `const T&`; by value adds 16-byte copies.
+- **SSE operand order that no rewording changes** (0x140F326B0): the compiler treats all plain expressions alike, but reference parameters and struct
+  members differ. Write the helpers as inline functions that take `const __m128&` and fill a `struct { __m128 x, y, z; }`, and name the first estimate of a
+  reciprocal through a reference, `const __m128& vEstimate = vFirst;`. Repeating `_mm_load_ps(p)` in each subtraction gives memory operands.
