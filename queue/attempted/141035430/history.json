@@ -20,5 +20,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000141035430: ours is 96 bytes, the original is 98",
   "best": true
+ },
+ {
+  "chat": "2r-qssz",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:44:16Z",
+  "released": "2026-12-22 07:48:23Z",
+  "reason": "92 vs 98 bytes: original saves rcx/rdx in r10/r11 and uses rcx as the index temp; 25 more spellings incl. matched sibling 141038630's by-value row, offsetof size, inline wrappers, static noinline callee; see NOTES",
+  "compiles": 25,
+  "distance": 1001,
+  "last_problem": "sub_0000000141035430: ours is 92 bytes, the original is 98"
  }
 ]

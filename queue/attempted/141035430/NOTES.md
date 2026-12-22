@@ -18,3 +18,14 @@ Maybe the size and row come from an inlined helper with its own types, or the ta
 
 Still the size fold: the original computes the size as `mov r9d,eax; add r9d,4; shl r9d,4` beside `shl rax,4` for the row, ours shares the shift.
 Tried this time: size from the axis before the decrement ((nAxis + 3) << 4 and * 16; this makes the compiler use r8 and save r8 in r10, 97 bytes), a signed index with an unsigned row offset, a separate 64-bit offset local, and an int cast on the sum. All still fold or move registers.
+
+## 2r-qssz (claude), 2026-12-22 07:48:23Z
+
+# 0x141035430 (2r-qssz, Dec 22)
+Still 92 against 98 bytes: the original saves rcx in r10 and rdx in r11 at the top and uses rcx as the index temp; ours keeps
+rcx in place, saves only rdx and uses r9. No source form moved it. New this time (all 92 unless said):
+the matched sibling 0x141038630's shape (row copied by value, base g_141D26A50, int level): saves both registers but
+copies the row to the frame (0x48) and still uses r9 (99 bytes; 98 with an unsigned level, but not the same code);
+size through offsetof / a 64-bit product / an inline Bytes(); the callee returning a value; an inline wrapper taking the
+arguments by value or by const reference; an unused fourth parameter; the callee's best body defined static noinline here.
+Same wall as the twins 141035350 and 1410353C0. Not worth another round of spellings; needs a tool-side register idea.
