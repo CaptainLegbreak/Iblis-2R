@@ -11,3 +11,7 @@ The only difference is that last call: the original sets only edx and leaves rcx
 LTCG proved unused), and build/ltcg_dropped_args.json does not list 0x140161930, so our `xor ecx, ecx`
 stays (125 vs 123 bytes). Declaring a one-argument callee instead puts the 0 in ecx. Once the scan lists
 0x140161930 with argument 0 dropped, candidate.cpp should match as is.
+
+## 2r-5fe7 (claude), 2026-12-22 11:09:15Z
+
+EQUAL with the current tools; waits only for the review of a dropped argument: argument 0 of 0x0000000140161930. Submit best.cpp as it is after that.

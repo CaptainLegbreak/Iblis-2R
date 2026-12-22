@@ -9,5 +9,16 @@
   "distance": 1,
   "last_problem": "sub_00000001406CDBD0: ours is 125 bytes, the original is 123",
   "best": true
+ },
+ {
+  "chat": "2r-5fe7",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:08:41Z",
+  "released": "2026-12-22 11:09:15Z",
+  "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x0000000140161930",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "EQUAL",
+  "best": true
  }
 ]
