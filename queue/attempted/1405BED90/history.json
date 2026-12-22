@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 05:14:13Z",
+  "released": "2026-12-22 05:24:51Z",
+  "reason": "Near miss 420 vs 455, logic done: job made on the pool (like 0x140574160), n2B=1, then job->tCallable = std::move(lambda) through a by-value operator= (assignment evaluates the right side first, so the job pointer is reloaded after the lambda copy, as in the original). Lambda = {shared ref moved, shared ref copied with Incref_nz lock}; ~Lambda is 0x14054B4E0. Left: the original keeps the locked member's pointer and count in rsi/rbx across the vcalls (6 nonvolatile regs, push rdi/r14/r15); ours re-reads them from the temp. Best in work/1405BED90/candidate.cpp.",
+  "compiles": 6,
+  "distance": 1013,
+  "last_problem": "Scheduler_1405BED90::Submit: ours is 420 bytes, the original is 455",
+  "best": true
+ }
+]
