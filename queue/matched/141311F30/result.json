@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141311F30",
+ "target": "Registry_141311F30::sub_0000000141311F30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Slot_141314010::Slot_141314010, Slot_141314010::Slot_141314010, Slot_141314010::Slot_141314010, Slot_141314010::~Slot_141314010, Slot_141314010::operator=, Slot_141314010::Get, MakeCallback, RefCount_141313C50::RefCount_141313C50, RefCount_141313C50::IncrementIfNonZero, RefCount_141313C50::Release, Service_141311F30::Service_141311F30, UService_141311F30::?$SharedRef::?$SharedRef, UService_141311F30::?$SharedRef::?$SharedRef, UService_141311F30::?$SharedRef::~?$SharedRef, UService_141311F30::?$SharedRef::Swap, UService_141311F30::?$SharedRef::operator=, Holder_141311F30::Holder_141311F30, Holder_141311F30::~Holder_141311F30, Text_141313CF0::~Text_141313CF0, ObjectRef_141311F30::ObjectRef_141311F30, UHolder_141311F30::?$SharedRef::?$SharedRef, UHolder_141311F30::?$SharedRef::?$SharedRef, UHolder_141311F30::?$SharedRef::~?$SharedRef, Owner_141313C50::Owner_141313C50, MakeShared, MakeShared, ?0$$V, ?0$$V"
+ ],
+ "functions_verified": [
+  "0x0000000141311F30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d4d34b68e88ac5924f6559343ad1112eb795a58ecd0987e4361d81e15bb76b51",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:16:59",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:59:50Z",
+   "released": "2026-12-22 06:07:46Z",
+   "reason": "737 vs 721: all blocks present; vtbl address CSE into r12 shifts registers, tail duplication differs; see NOTES.md",
+   "compiles": 11,
+   "distance": 1016,
+   "last_problem": "Owner_141311F30::Add: ours is 737 bytes, the original is 721",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:21:33"
+}

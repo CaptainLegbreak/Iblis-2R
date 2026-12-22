@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410EC3D0",
+ "target": "Session_1410EC3D0::OnReply",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Settings_1410EC3D0::first, Settings_1410EC3D0::second, Reply_1410EC3D0::settings, Status_1410EC3D0::Status_1410EC3D0, Function_1410EC3D0::Function_1410EC3D0, Function_1410EC3D0::~Function_1410EC3D0, Function_1410EC3D0::Get, ??BFunction_1410EC3D0@@QEAA_NXZ, Function_1410EC3D0::Clear, Function_1410EC3D0::operator()"
+ ],
+ "functions_verified": [
+  "0x00000001410EC3D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "838ed309636a34f5c8cf4e2560effbfb47295f672b05159730d8ec2972798bc6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:19:44",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 5,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:21:33"
+}

@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411215E0",
+ "target": "Owner_1411215E0::sub_00000001411215E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14008F8C0, Function_14008F8C0::Get, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::~Function_14008F8C0, ??_GFunction_14008F8C0@@QEAAPEAXI@Z, Message_0000000141175800::Message_0000000141175800, Message_0000000141175800::~Message_0000000141175800, String_000000014005CDA0::String_000000014005CDA0, KeptCallback_1411215E0::KeptCallback_1411215E0, KeptCallback_1411215E0::~KeptCallback_1411215E0, TupleCallback_1411215E0::TupleCallback_1411215E0, TupleCallback_1411215E0::~TupleCallback_1411215E0, TupleSecondName_1411215E0::TupleSecondName_1411215E0, TupleSecondName_1411215E0::~TupleSecondName_1411215E0, TupleSecond_1411215E0::TupleSecond_1411215E0, TupleSecond_1411215E0::~TupleSecond_1411215E0, TupleName_1411215E0::TupleName_1411215E0, TupleFirst_1411215E0::TupleFirst_1411215E0, TupleFirst_1411215E0::~TupleFirst_1411215E0, TupleOwner_1411215E0::TupleOwner_1411215E0, TupleOwner_1411215E0::~TupleOwner_1411215E0, Bound_1411215E0::Bound_1411215E0, Bound_1411215E0::~Bound_1411215E0, ?0UFunctionImpl_1411215E0"
+ ],
+ "functions_verified": [
+  "0x00000001411215E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "41a7c2fce0d95f8d2f1c4d7b35325a678fa37d55e3a9b958f974ccb63a4d7eb9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:12:14",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:21:33"
+}
