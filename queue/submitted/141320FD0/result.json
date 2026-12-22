@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141320FD0",
+ "target": "sub_0000000141320FD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Accumulate"
+ ],
+ "functions_verified": [
+  "0x0000000141320FD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d3f5e634a6ba24ec6efb368035f99a2f9910cb596a6adc83d7c5993fa52dacdf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:43:51",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 12:05:05",
+   "released": "2026-12-13 12:10:11",
+   "reason": "running stats: 105/105, only the average store and minimum load are swapped; see NOTES",
+   "compiles": 5,
+   "distance": 10,
+   "last_problem": "sub_0000000141320FD0: 10 byte(s) differ, first at +0x26: ours 10 52 08 66 0f 2f d0 f2 / original 11 0a f2 0f 10 52 08 66",
+   "best": true
+  }
+ ]
+}

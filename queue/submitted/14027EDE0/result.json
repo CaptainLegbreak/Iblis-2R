@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014027EDE0",
+ "target": "sub_000000014027EDE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetMaps, GetMap, Hash"
+ ],
+ "functions_verified": [
+  "0x000000014027EDE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "800abb29e700ce1ed904c34e956089b2bc9788d0ba579a487b5093bcdd2061b5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:44:00",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 02:12:12",
+   "released": "2026-12-17 02:17:10",
+   "reason": "Four source probes/five compiles best266B12diff solely nullable player-map base CMOV/register setup; hash/search/delete and lazy saves exact; failed264B carrier removed",
+   "compiles": 5,
+   "distance": 12,
+   "last_problem": "sub_000000014027EDE0: 12 byte(s) differ, first at +0xf: ours 41 10 33 c9 48 89 7c 24 / original 49 10 48 89 7c 24 40 33",
+   "best": true
+  }
+ ]
+}
