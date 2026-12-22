@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:01:09Z",
+  "released": "2026-12-22 08:02:56Z",
+  "reason": "Recursive walk (child IsA 0x140672D80 class -> clear +0x459, recurse with GetChild(i) and false). Logic and block order match; 1 byte off from register use: MSVC keeps the zero-extended index in r15 (extra save) and the count in rdx, where the image redoes 'mov eax, ebx' for each bounds check and keeps the count in rcx. GetChild spelled with || / && / ternary / unsigned temp all differ the same or worse.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_0000000140D11F40: ours is 189 bytes, the original is 190",
+  "best": true
+ }
+]
