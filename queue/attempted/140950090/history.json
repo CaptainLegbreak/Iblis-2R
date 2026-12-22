@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:53:50Z",
+  "released": "2026-12-22 10:08:31Z",
+  "reason": "4 of 195 instructions differ, registers only: the bucket pointer of the insert sits in rdi here and in r13 in the image (lea r13,[rdi+rcx*8]), so something else was live in rdi there when registers were given out. Settled: the guard locks through its parameter (pIn), not the member; the bucket pointer in a one-member struct; the found path's text pointer kept for the release; zeroing of 0xD0-0xE0 through volatile. Tried without effect: iterator and pair returns of the insert, Pair/Construct layering, every guard form, automut depth 1 and 2. 1406395C0 has the same shape",
+  "compiles": 30,
+  "distance": 133,
+  "last_problem": "Table::FindOrMake: ours is 794 bytes, the original is 796",
+  "best": true
+ }
+]
