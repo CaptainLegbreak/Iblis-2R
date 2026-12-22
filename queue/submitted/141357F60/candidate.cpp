@@ -13,8 +13,8 @@ struct AllocatorRaw_141357F60
     AllocatorVtbl_141357F60* pVtbl;         // 0x00
 };
 
-struct sub_000000014098D230_Object;
-void sub_00000001400F9220(sub_000000014098D230_Object* pObject, unsigned long long nValue);   // 0x00000001400F9220
+struct U64HashTable_1400F9220;
+void sub_00000001400F9220(U64HashTable_1400F9220* pObject, unsigned long long nValue);   // 0x00000001400F9220
 struct Hash_14057E9E0;
 bool sub_000000014057E9E0(Hash_14057E9E0* pHash);   // 0x000000014057E9E0
 
@@ -57,7 +57,7 @@ struct Map_141357F60
 Object_1413526D0* Map_141357F60::sub_0000000141357F60(const unsigned long long& nKeyRef)
 {
     if (!ppBuckets)
-        sub_00000001400F9220((sub_000000014098D230_Object*)this, nBucketCount);
+        sub_00000001400F9220((U64HashTable_1400F9220*)this, nBucketCount);
     Node_141357F60** ppBucket = &ppBuckets[Hash_141357F60(nKeyRef) & (nBucketCount - 1)];
     Node_141357F60** ppSlot = ppBucket;
     for (Node_141357F60* pCur = *ppSlot; pCur; pCur = *ppSlot)

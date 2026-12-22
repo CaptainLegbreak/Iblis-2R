@@ -33,7 +33,8 @@ struct String_140CA9E50
     unsigned long long nSize;               // 0x08
 };
 struct Map_140095090;
-String_140088E90* sub_0000000140095090(Map_140095090* pMap, String_140CA9E50* pKey);   // 0x0000000140095090
+struct String_140095090;
+String_140095090* sub_0000000140095090(Map_140095090* pMap, const String_140CA9E50* pKey);   // 0x0000000140095090
 
 struct LocalString_1413A6F10 : String_140035890
 {
@@ -80,7 +81,7 @@ int Setter_1413A6F10::sub_00000001413A6F10(const char* pText, unsigned long long
     char* pEnd = pName->pData + pName->nSize;
     for (char* pc = pName->pData; pc != pEnd; ++pc)
         *pc = (char)tolower((unsigned char)*pc);
-    String_140088E90* pValue = sub_0000000140095090(pMap, pName);
+    String_140088E90* pValue = (String_140088E90*)sub_0000000140095090(pMap, pName);
     pValue->MoveFrom(tValue);
     return 0;
 }

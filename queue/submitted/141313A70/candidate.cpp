@@ -13,8 +13,8 @@ struct AllocatorRaw_141313A70
     AllocatorVtbl_141313A70* pVtbl;         // 0x00
 };
 
-struct sub_000000014098D230_Object;
-void sub_00000001400F9220(sub_000000014098D230_Object* pObject, unsigned long long nValue);   // 0x00000001400F9220
+struct U64HashTable_1400F9220;
+void sub_00000001400F9220(U64HashTable_1400F9220* pObject, unsigned long long nValue);   // 0x00000001400F9220
 
 struct Node_141313A70
 {
@@ -64,7 +64,7 @@ struct Set_141313A70
 InsertResult_141313A70 Set_141313A70::sub_0000000141313A70(const unsigned long long& nKeyRef)
 {
     if (!ppBuckets)
-        sub_00000001400F9220((sub_000000014098D230_Object*)this, nBucketCount);
+        sub_00000001400F9220((U64HashTable_1400F9220*)this, nBucketCount);
     unsigned long long nKey = nKeyRef;
     unsigned long long nCount = nBucketCount;
     Node_141313A70** ppBucket = &ppBuckets[Hash_141313A70(nKey) & (nCount - 1)];
@@ -88,7 +88,7 @@ InsertResult_141313A70 Set_141313A70::sub_0000000141313A70(const unsigned long l
     ++nSize;
     if ((float)nSize / (float)nBucketCount > fMaxLoadFactor)
     {
-        sub_00000001400F9220((sub_000000014098D230_Object*)this, nBucketCount * 2);
+        sub_00000001400F9220((U64HashTable_1400F9220*)this, nBucketCount * 2);
         ppBucket = &ppBuckets[Hash_141313A70(nKeyRef) & (nBucketCount - 1)];
     }
     return InsertResult_141313A70(Iterator_141313A70(pNode, ppBucket, ppBuckets + nBucketCount), true);
