@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 03:47:15Z",
+  "released": "2026-12-22 03:49:18Z",
+  "reason": "register allocation only (r14/r15/rdi vs ours rbx/rsi/rdi), 220 vs 219; see NOTES.md",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_00000001409842A0: ours is 220 bytes, the original is 219",
+  "best": true
+ }
+]
