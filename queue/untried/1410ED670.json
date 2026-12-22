@@ -10,5 +10,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 05:56:14Z",
   "reason": "Same request-plus-callable pattern as 0x141113EF0 (a message on the stack, a callable wrapping this), but the capture's move and destroy are the still-open 0x1410EE890 and 0x1410ED610; do those first."
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "time": "2026-12-22 11:27:41Z",
+  "reason": "in the PopcornFX range (0x140ED0000-0x1410F0000): probably library code, waits for the verifier's marking"
  }
 ]
