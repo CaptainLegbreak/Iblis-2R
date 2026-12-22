@@ -2993,6 +2993,7 @@ Found on the way, for build/ltcg_dropped_args.json (each function named is compl
   visitor by reference (0x14095BA40).
 - **`and edx, ebp` / a 4x loop / a compare's registers**: three open near misses with notes in queue/attempted: 0x140431230, 0x140787A40, 0x140F9ACC0 (2 bytes).
 
+
 ## Temporaries, views by value and slot order (2026-12-22, chat 2r-cl12)
 
 From the regex/address/certificate helpers (0x1403235E0, 0x140323950, 0x14143C4B0, 0x1413A95B0):
@@ -3010,3 +3011,25 @@ From the regex/address/certificate helpers (0x1403235E0, 0x140323950, 0x14143C4B
   the inline helper places the stream ahead of the digest; writing both in one body swaps them.
 - A thread-safe static whose initialiser holds a temporary with a conditional free is laid out in two cold parts.
   `tools/pgo.py` moves only a single one, so such a function (0x14135D950) cannot be reached yet.
+
+## What finished near misses this afternoon (2r-m15k, 2026-12-22)
+
+- **Judge a source with match.py, not with a byte count of your own.** 24 released sources were EQUAL as they stood: the tools have since learnt dropped arguments and
+  home slots. Run `match.py --scratch --src` over a function's old best source before you work on it.
+- **A register swap, `movsxd` against `mov`, or one home slot further**: make one parameter a one-member struct by value and copy it out, use it through a reference, or
+  read the parameter through a reference (`Widget*& r = p;`). Try each parameter in turn. It settled about 25 functions (0x1409CBB60, 0x1401ADF30, 0x1403C85C0,
+  0x1402AABA0, 0x14023C850); a `[&]` lambda around the whole body did it for 0x14035A930 and 0x141148A00. Label the form non-original.
+- **An entry store of a parameter nobody reads, whose slot a local uses later**: the parameter is a one-pointer struct by value (an iterator) and the code uses its member
+  through a reference (0x1400EDAF0).
+- **`cmp byte [rbx+r8], 0` where ours has `[r8+rbx]`** is the intrinsic `strlen`: `*sz ? strlen(sz) : 0`, not a written-out loop (0x140692720, 0x1407D9440, 0x14064E370).
+  With a literal the compiler folds it, so pass the string as `extern const char g_...[]`.
+- **A generated serializer's repeated string, one byte off in the SIB**: protoc writes `WireFormat::VerifyUTF8String(this->x(i).data(), this->x(i).length(), SERIALIZE)`
+  before the write; it is empty in a release build, but it decides the order (0x1413D0260). `data()[index]` in another field's accessor did it in 0x1413CC770.
+- **A hash step's `shl 6` and `shr 2` in each other's registers**: name the two shifted values first (0x1410F4B10, 0x1410F70A0).
+- **`je` to a place a few bytes on, after the free in a destructor**: the pointer is cleared inside the `if`, not after it (0x140BB4C90, one byte).
+- **`sub ebx, 1` for `cmp ebx, 1` in a switch**: the last case and `default` are both written out (0x140BB4C90).
+- **Two stores or loads swapped**: move one statement to another place *and* put a barrier beside it, both at once; neither alone does it (0x14143EAE0, 0x141186FD0,
+  0x1402C9E60).
+- `int n = (int)(long long)p; if (p) n = p->x;` when a null pointer is reused as the zero with a `cdqe` where the two ways meet (0x1403D33F0).
+- `for (...; ++nIndex, ++i, ++p)`: the order of the increments in the image is the order they are written in (0x14018A2F0).
+
