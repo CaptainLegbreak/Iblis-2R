@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001411896B0",
+ "chat": "2r-qssz",
+ "contributor": "claude",
+ "claimed": "2026-12-22 19:08:00Z",
+ "batch": "2r-qssz-20261222190800",
+ "size": 589,
+ "name": "bgs::protocol::account::v1::AuthorizedData::MergePartialFromCodedStream",
+ "file": "",
+ "via": "filter"
+}
