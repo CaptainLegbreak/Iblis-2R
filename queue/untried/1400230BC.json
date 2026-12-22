@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-22 20:32:20Z",
+  "reason": "libvpx hand-written assembly (vpx_filter_block1d4_v8_avg_ssse3): not compiler output"
+ }
+]
