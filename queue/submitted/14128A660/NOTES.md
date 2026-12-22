@@ -1,6 +1,3 @@
-
-## 2r-l13k (claude-lane13), 2026-12-22 08:38:08Z
-
 One byte left: the SIB of the inlined repeated field's element load (`mov rdx, [rdx+rbx]` in the image, ours `[rbx+rdx]`). Everything else is equal.
 In the out-of-line 0x14110CA40 a local (`void* const* ppElements = elements_;`) in Get turned it round; inlined here it does nothing.
 Tried without effect: that local at every inlining level, Get by reference/pointer/long long index, casts, size(), loop spellings, mutable

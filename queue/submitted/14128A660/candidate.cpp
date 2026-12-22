@@ -170,7 +170,7 @@ void sub_000000014113B8F0(Message_14113B8F0* pThis, const ProtoString_1413B9650*
 void sub_000000014113B9A0(Message_14113B9A0* pThis, const ProtoString_1413B9650* pValue);   // 0x000000014113B9A0
 Message_14113D6E0* sub_000000014113D6E0(RepeatedPtrField_14113D6E0* pField);   // 0x000000014113D6E0
 
-// google::protobuf::RepeatedPtrField<T> (2.6), its MergeFrom inlined here.
+// google::protobuf::RepeatedPtrField<T> (2.6).
 struct RepeatedField_14128A660_20
 {
     void** elements_;               // 0x00
@@ -178,16 +178,22 @@ struct RepeatedField_14128A660_20
     int allocated_size_;            // 0x0C
     int total_size_;                // 0x10
 
-    const Message_000000014127B2B0& Get(int nIndex) const { return *static_cast<Message_000000014127B2B0*>(elements_[nIndex]); }
+    static Message_000000014127B2B0* cast(void* element) { return reinterpret_cast<Message_000000014127B2B0*>(element); }
+    static void Merge(const Message_000000014127B2B0& from, Message_000000014127B2B0* to) { to->MergeFrom(from); }
+    const Message_000000014127B2B0& Get(int index) const { return *cast(elements_[index]); }
+    Message_000000014127B2B0* Add() { return reinterpret_cast<Message_000000014127B2B0*>(sub_000000014113D6E0(reinterpret_cast<RepeatedPtrField_14113D6E0*>(this))); }
+    void Reserve(int new_size) { reinterpret_cast<Array_140A692E0*>(this)->Reserve(new_size); }
 
-    void MergeFrom(const RepeatedField_14128A660_20& other)
+    void MergeFrom(const RepeatedField_14128A660_20& other) { MergeFromBase(other); }
+
+    void MergeFromBase(const RepeatedField_14128A660_20& other)
     {
 #line 923 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\protobuf_blz\\2.6.0.31\\include\\google\\protobuf\\repeated_field.h"
         GOOGLE_CHECK_NE(&other, this);
-        ((Array_140A692E0*)this)->Reserve((int)current_size_ + other.current_size_);
+        Reserve(current_size_ + other.current_size_);
         for (int i = 0; i < other.current_size_; i++)
         {
-            ((Message_000000014127B2B0*)sub_000000014113D6E0((RepeatedPtrField_14113D6E0*)this))->MergeFrom(other.Get(i));
+            Merge(other.Get(i), Add());
         }
     }
 };
@@ -235,11 +241,13 @@ void Message_000000014128A660::MergeFrom(const Message_000000014128A660& from)
         }
         if (from.has_40())
         {
-            sub_000000014113B8F0((Message_14113B8F0*)this, (const ProtoString_1413B9650*)from.f_40);
+            auto pValue = (const ProtoString_1413B9650*)from.f_40;
+            sub_000000014113B8F0((Message_14113B8F0*)this, pValue);
         }
         if (from.has_48())
         {
-            sub_000000014113B9A0((Message_14113B9A0*)this, (const ProtoString_1413B9650*)from.f_48);
+            auto pValue = (const ProtoString_1413B9650*)from.f_48;
+            sub_000000014113B9A0((Message_14113B9A0*)this, pValue);
         }
         if (from.has_50())
         {
