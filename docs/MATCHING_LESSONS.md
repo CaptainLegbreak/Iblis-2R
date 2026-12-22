@@ -2040,3 +2040,19 @@ difference turned out to be:
   them the other way round (0x140C1C950).
 - **Setting accessors** have two more members: an apply callback at +0x140 (moved in place) and a validity test at +0x118, asked
   before a stored value is kept (0x1400A91F0).
+
+## Solved callees put in by machine, and the resource loader's callers (2r-cl16, 2026-12-22)
+
+- **`contrib/splice_callees.py <VA>...`** does what "What the caller knows about its callee" above describes: it copies the source of each solved
+  callee into the near miss, in an unnamed namespace of its own, and judges it. It turned given-back "register choice" functions
+  into matches as they stood (0x1410033F0, 0x141003470, 0x14031B110, 0x140293800). Run it after a callee of a near miss gets solved.
+  A cast function pointer to the copy (`(Ret(*)(...))&copy`) loses what the compiler knows; call the copy directly, casting the arguments.
+- **`__declspec(noalias)` on a declaration** (label it non-original) is the other half, for a callee that is not solved: the compiler then keeps
+  values it loaded from memory the callee cannot reach. Write it out on the declaration; behind a macro the consistency check reads it as a type.
+- **Callers of the resource loader 0x1407B9E10** (about 50) are one shape; 0x1406092D0, 0x140CA0D30, 0x1408E13C0 and 0x14064F5D0 are templates:
+  `Load` is a noalias method that returns `{handle, bool}` by value; `Handle tResource(loader()->LoadNow(Request(path)))` with
+  `LoadNow` inline (`const Loaded t = Load(r, nMode); return t.tResource;`) when the first handle is released before the file is read, and
+  a named `Loaded` when it lives to the end. `Request(path)` as an argument has the loader fetched first; a named request has it fetched after.
+  The handle's copy has `_ReadWriteBarrier()` before it reads the use count, and so has the state test after it reads the state (atomic loads).
+- **A global array's Add with a movable element** (0x14064B380): 0x1409836C0's source with nSize named directly and nCapacity, pData and the
+  not-owned flag through the reference (one of the 16 combinations in docs/notes/claude.md).
