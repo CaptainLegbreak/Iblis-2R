@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m19c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:04:24Z",
+  "released": "2026-12-22 19:13:16Z",
+  "reason": "source complete; needs two dropped stack arguments reviewed (0x140385130 arg 6, 0x14033DA50 arg 4), see NOTES.md",
+  "compiles": 86,
+  "distance": 1011,
+  "last_problem": "sub_000000014033DC20: ours is 287 bytes, the original is 261",
+  "best": true
+ }
+]
