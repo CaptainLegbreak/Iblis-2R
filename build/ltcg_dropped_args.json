@@ -3361,6 +3361,24 @@
    "sites": 1,
    "manual": true,
    "evidence": "The only call site, 0x14038477A in 0x1403846E0, sets rdx and leaves rcx as the call to 0x1403841A0 just before it left it. The callee never reads rcx before it writes it (0x140384007, 0x14038403F or 0x140384095, whichever comes first). Counted over the whole image: 1 call, no jumps, no address taken."
+  },
+  "0x0000000140432AB0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "read by hand 2026-12-22 (2r-c104), owner's yes to this pattern: rcx is only spilled to its home slot, whose 8 bytes are overwritten on every path before the slot's address is passed on; the register is written before it is read (the assert path first calls 0x1407C0760, which takes no argument); neither the call at 0x140433BA9 nor the tail call at 0x140432D85 sets it"
+  },
+  "0x000000014010CF60": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "read by hand 2026-12-22 (2r-c104), owner's yes to this pattern: rdx is only spilled to its home slot, which holds the new node before anything reads it; the register is written before it is read on every path; both call sites (0x14010B9A5, 0x1401854BE) leave a division's remainder in it"
   }
  }
 }
