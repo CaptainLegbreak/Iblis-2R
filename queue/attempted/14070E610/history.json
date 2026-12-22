@@ -9,5 +9,15 @@
   "distance": 6,
   "last_problem": "sub_000000014070E610: 6 byte(s) differ, first at +0x50: ours 49 b8 10 00 00 00 00 00 / original 48 ba 10 00 00 00 00 00",
   "best": true
+ },
+ {
+  "chat": "2r-n5kt",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:28:12Z",
+  "released": "2026-12-22 22:19:38Z",
+  "reason": "equal with meta_any::operator= forced inline in the EnTT header (one word, waits for the go-ahead); source and explanation in NOTES.md, lane 15 submits it then",
+  "compiles": 1,
+  "distance": 1094,
+  "last_problem": "sub_000000014070E610: ours is 463 bytes, the original is 557"
  }
 ]

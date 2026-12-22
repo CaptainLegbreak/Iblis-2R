@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001406F3280: ours is 546 bytes, the original is 545",
   "best": true
+ },
+ {
+  "chat": "2r-n5kt",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:28:12Z",
+  "released": "2026-12-22 22:19:38Z",
+  "reason": "equal with meta_any::operator= forced inline in the EnTT header (one word, waits for the go-ahead); source and explanation in NOTES.md, lane 15 submits it then",
+  "compiles": 1,
+  "distance": 1089,
+  "last_problem": "sub_00000001406F3280: ours is 456 bytes, the original is 545"
  }
 ]
