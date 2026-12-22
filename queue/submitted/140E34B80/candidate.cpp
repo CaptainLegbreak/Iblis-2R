@@ -7,7 +7,8 @@ struct Model_140E34B80
     int nPeriod;                            // 0x8BC
 };
 
-void sub_0000000140E33D50(Model_140E34B80* pModel);   // 0x0000000140E33D50
+struct Model_140E33D50;
+void sub_0000000140E33D50(Model_140E33D50* pModel);   // 0x0000000140E33D50
 
 // 0x0000000140E34B80
 void sub_0000000140E34B80(Model_140E34B80* pModel, unsigned long long nSymbol)
@@ -15,13 +16,17 @@ void sub_0000000140E34B80(Model_140E34B80* pModel, unsigned long long nSymbol)
     pModel->nPeriod = 0x400;
     pModel->aFrequency[nSymbol] += 0x2D5;
     int nSum = 0;
-    unsigned short* pFrequency = pModel->aFrequency;
-    for (int i = 0; i < 300; ++i)
+
     {
-        int nFrequency = pFrequency[i];
-        pFrequency[i] = 1;
-        nSum += nFrequency;
-        pModel->aAverage[i] += (nSum - pModel->aAverage[i]) >> 1;
+        int i = 0;
+        for (;
+        i < 300; ++i) {
+            int nFrequency = pModel->aFrequency[i];
+
+            nSum += nFrequency;
+            pModel->aAverage[i] += (nSum - pModel->aAverage[i]) >> 1;
+            pModel->aFrequency[i] = 1;
+        }
     }
-    sub_0000000140E33D50(pModel);
+    sub_0000000140E33D50((Model_140E33D50*)pModel);
 }

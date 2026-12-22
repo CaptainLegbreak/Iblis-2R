@@ -36,57 +36,57 @@ struct Message_141294CC0
 
 __forceinline bool Message_141294CC0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
 {
-  Message_141294CC0* pThis = this;
+
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
-  ::google::protobuf::uint32 tag;
-  for (;;) {
-    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
-    tag = p.first;
-    if (!p.second) goto handle_unusual;
-    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // field 1 (msg)
-      case 1: {
-        if (tag == 10) {
-          DO_(sub_0000000141295DC0(input, pThis->mutable_field1()));
-        } else {
-          goto handle_unusual;
-        }
-        if (input->ExpectTag(16)) goto parse_field2;
-        break;
-      }
+    ::google::protobuf::uint32 tag;
+    for (;;) {
+        ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+        tag = p.first;
+        if (!p.second) goto handle_unusual;
+        switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+            // field 1 (msg)
+            case 1: {
+                if (tag == 10) {
+                    DO_(sub_0000000141295DC0(input, (this)->mutable_field1()));
+                } else {
+                    goto handle_unusual;
+                }
+                if (input->ExpectTag(16)) goto parse_field2;
+                break;
+            }
 
-      // field 2 (prim)
-      case 2: {
-        if (tag == 16) {
-         parse_field2:
-          DO_((sub_0000000141191DE0(1, 16, input, &pThis->field2_)));
-        } else if (tag == 18) {
-          DO_((sub_000000014118F600(input, &pThis->field2_)));
-        } else {
-          goto handle_unusual;
-        }
-        if (input->ExpectTag(16)) goto parse_field2;
-        if (input->ExpectAtEnd()) goto success;
-        break;
-      }
+            // field 2 (prim)
+            case 2: {
+                if (tag == 16) {
+                    parse_field2:
+                    DO_((sub_0000000141191DE0(1, 16, input, &(this)->field2_)));
+                } else if (tag == 18) {
+                    DO_((sub_000000014118F600(input, &(this)->field2_)));
+                } else {
+                    goto handle_unusual;
+                }
+                if (input->ExpectTag(16)) goto parse_field2;
+                if (input->ExpectAtEnd()) goto success;
+                break;
+            }
 
-      default: {
-      handle_unusual:
-        if (tag == 0 ||
-            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          goto success;
+            default: {
+                handle_unusual:
+                if (tag == 0 ||
+                    ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+                    ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+                    goto success;
+                }
+                DO_(::google::protobuf::internal::WireFormat::SkipField(
+                    input, tag, &(this)->_unknown_fields_));
+                break;
+            }
         }
-        DO_(::google::protobuf::internal::WireFormat::SkipField(
-              input, tag, &pThis->_unknown_fields_));
-        break;
-      }
     }
-  }
-success:
-  return true;
-failure:
-  return false;
+    success:
+    return true;
+    failure:
+    return false;
 #undef DO_
 }
 

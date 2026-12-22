@@ -59,7 +59,7 @@ long sub_0000000140A1EBD0(Slot_140A1EBD0* pSlot)
         _InterlockedAnd64(&pSlot->ppOwners[i]->aUsed[pSlot->nIndex >> 6], ~(1ull << (pSlot->nIndex & 0x3F)));
     unsigned int nIndex = pSlot->nIndex;
     unsigned int nWord = nIndex >> 6;
-    unsigned char nShift = nIndex & 0x3F;
+    int nShift = nIndex & 0x3F;
     unsigned long long nBit = 1ull << nShift;
     {
         ScopedLock_140A1EBD0 tLock(&pSlot->pPool->tLock);

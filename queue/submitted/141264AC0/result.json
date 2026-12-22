@@ -1,0 +1,68 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141264AC0",
+ "target": "sub_0000000141264AC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, Message_141264AC0::mutable_field1, Message_141264AC0::mutable_field3, Message_141264AC0::set_has_field4, Message_141264AC0::add_field5, ?0I_N$0A, ?4U?$pair, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A, forward"
+ ],
+ "functions_verified": [
+  "0x0000000141264AC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1d7",
+   "callee": "0x0000000141191DE0",
+   "name": "",
+   "argument": 1,
+   "removed": "lea ecx, [rdx - 0x2f]",
+   "bytes": "8d4ad1"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0232487ba88892da58c1858e62a02e7befa9ef1a59cc2701b548ca4dda6ea64d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:55:57",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:51:58Z",
+   "released": "2026-12-22 02:53:35Z",
+   "reason": "generator draft only: Z:\\home\\claude\\iblis-2r\\work\\141264AC0\\candidate.cpp(322): error C2664: 'bool sub_000000014118DE90(CodedInput_14122C5C0 *,Helper_0000000140C60AA0 *)': cannot convert argument 2 fro",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\141264AC0\\candidate.cpp(322): error C2664: 'bool sub_000000014118DE90(CodedInput_14122C5C0 *,Helper_0000000140C60AA0 *)': cannot convert argument 2 from 'Message_141191AD0 *' to 'Helper_0000000140C60AA0 *'"
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:20:10Z",
+   "released": "2026-12-22 03:20:31Z",
+   "reason": "protoc-form draft: sub_0000000141264AC0: ours is 550 bytes, the original is 547",
+   "compiles": 4,
+   "distance": 1003,
+   "last_problem": "sub_0000000141264AC0: ours is 550 bytes, the original is 547",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:57:50Z",
+   "released": "2026-12-22 03:58:16Z",
+   "reason": "protoc-form draft: sub_0000000141264AC0: ours is 550 bytes, the original is 547",
+   "compiles": 7,
+   "distance": 1003,
+   "last_problem": "sub_0000000141264AC0: ours is 550 bytes, the original is 547"
+  }
+ ]
+}

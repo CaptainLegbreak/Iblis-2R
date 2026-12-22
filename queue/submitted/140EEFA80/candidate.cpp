@@ -49,8 +49,9 @@ void System_0000000140EEFA80::Update(Request_0000000140EEFA80* pRequest)
 {
     unsigned int nFirst = pRequest->nFirst;
     Element_0000000140EEFA80* pCurrent = Buffers()[pRequest->nFrame & 1].pData + nFirst;
-    Element_0000000140EEFA80* pPrevious = Buffers()[(pRequest->nFrame - 1) & 1].pData + nFirst;
     unsigned int nCount = pRequest->nCount;
+    Element_0000000140EEFA80* pPrevious = Buffers()[(pRequest->nFrame - 1) & 1].pData + nFirst;
+
     sub_0000000140F32330(this, nFirst, nCount, Span_0000000140EEFA80(pCurrent, nCount));
     sub_0000000140EEFDE0(pCurrent, (Element_0000000140EEFA80*)((char*)pCurrent + (unsigned int)(nCount * sizeof(Element_0000000140EEFA80))), pPrevious);
 }

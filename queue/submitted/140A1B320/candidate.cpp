@@ -94,22 +94,22 @@ struct Window_140A1B320
 Display_140A1B320* sub_0000000140A1B320(Device_140A1B0F0* pThis, Window_140A1B320* pWindow)
 {
     IDXGIOutput* pOutput = sub_0000000140A1B0F0(pThis, pWindow->hWnd);
-    if (!pOutput)
-        return nullptr;
-    DXGI_OUTPUT_DESC tDesc;
-    pOutput->GetDesc(&tDesc);
-    Adapter_140A1B320** ppAdapterEnd = pThis->ppAdapters + pThis->nAdapters;
-    for (Adapter_140A1B320** ppAdapter = pThis->ppAdapters; ppAdapter != ppAdapterEnd; ++ppAdapter)
-    {
-        Adapter_140A1B320* pAdapter = *ppAdapter;
-        Display_140A1B320** ppDisplayEnd = pAdapter->ppDisplays + pAdapter->nDisplays;
-        for (Display_140A1B320** ppDisplay = pAdapter->ppDisplays; ppDisplay != ppDisplayEnd; ++ppDisplay)
+    if (pOutput) {
+        DXGI_OUTPUT_DESC tDesc;
+        pOutput->GetDesc(&tDesc);
+        Adapter_140A1B320** ppAdapterEnd = pThis->ppAdapters + pThis->nAdapters;
+        for (Adapter_140A1B320** ppAdapter = pThis->ppAdapters; ppAdapter != ppAdapterEnd; ++ppAdapter)
         {
-            Display_140A1B320* pDisplay = *ppDisplay;
-            if (pDisplay->hMonitor == tDesc.Monitor)
-                return pDisplay;
+            Adapter_140A1B320* pAdapter = *ppAdapter;
+            Display_140A1B320** ppDisplayEnd = pAdapter->ppDisplays + pAdapter->nDisplays;
+            for (Display_140A1B320** ppDisplay = pAdapter->ppDisplays; ppDisplay != ppDisplayEnd; ++ppDisplay)
+            {
+                Display_140A1B320* pDisplay = *ppDisplay;
+                if (pDisplay->hMonitor == tDesc.Monitor)
+                    return pDisplay;
+            }
         }
-    }
-    pOutput->Release();
-    return nullptr;
+        pOutput->Release();
+        return nullptr;
+    } return nullptr;
 }
