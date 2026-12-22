@@ -1083,7 +1083,7 @@
 "0x0000000141658BC0": {
 "name": "g_0000000141658BC0",
 "proto": "void const*",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "extern void const* g_0000000141658BC0;"
 },
 "0x0000000141658C90": {
@@ -113135,7 +113135,7 @@
 "0x000000014027F320": {
 "name": "UNITS_ChangeAnimMode",
 "proto": "void(Unit*,int)",
-"source": "declarations in 85 unit(s)",
+"source": "declarations in 86 unit(s)",
 "text": "void UNITS_ChangeAnimMode(Unit*, int);"
 },
 "0x000000014027F4D0": {
@@ -119099,7 +119099,7 @@
 "0x0000000140336310": {
 "name": "Event",
 "proto": "void(Game*,Unit*,int,unsigned int,void*,int,int,int)",
-"source": "declarations in 56 unit(s)",
+"source": "declarations in 57 unit(s)",
 "text": "void Event(Game*, Unit*, int, unsigned int, void*, int, int, int);"
 },
 "0x0000000140336660": {
@@ -120428,6 +120428,12 @@
 "source": "definition in 0x000000014036BB80",
 "text": "void sub_000000014036BB80(Unit* unit,int mode,unsigned char /* LTCG-specialized nAct */);"
 },
+"0x000000014036BC40": {
+"name": "sub_000000014036BC40",
+"proto": "D2UnitStrc*(D2GameStrc*,int,int,D2ActiveRoomStrc*,int,short)",
+"source": "declarations in 3 unit(s)",
+"text": "D2UnitStrc* sub_000000014036BC40(D2GameStrc* pGame, int nX, int nY, D2ActiveRoomStrc* pRoom, int bQuest, short nMonster);"
+},
 "0x000000014036BF40": {
 "name": "sub_000000014036BF40",
 "proto": "int(D2GameStrc*,D2UnitStrc*,int,int)",
@@ -121472,11 +121478,23 @@
 "source": "definition in 0x000000014038B1D0",
 "text": "void sub_000000014038B1D0(Game* game, Unit* player);"
 },
+"0x000000014038B570": {
+"name": "sub_000000014038B570",
+"proto": "void(QuestArg_14038B570*)",
+"source": "definition in 0x000000014038B570",
+"text": "void sub_000000014038B570(QuestArg_14038B570* pArg);"
+},
 "0x000000014038B700": {
 "name": "sub_000000014038B700",
 "proto": "void(Event*)",
 "source": "definition in 0x000000014038B700",
 "text": "void sub_000000014038B700(Event* event);"
+},
+"0x000000014038B7A0": {
+"name": "sub_000000014038B7A0",
+"proto": "void(QuestArg_14038B7A0*)",
+"source": "definition in 0x000000014038B7A0",
+"text": "void sub_000000014038B7A0(QuestArg_14038B7A0* pArg);"
 },
 "0x000000014038B890": {
 "name": "sub_000000014038B890",
@@ -121515,10 +121533,10 @@
 "text": "void sub_000000014038BBD0(Event* event);"
 },
 "0x000000014038BC50": {
-"name": "Spawn",
-"proto": "bool(D2GameStrc*,D2QuestDataStrc*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool Spawn(D2GameStrc*,D2QuestDataStrc*);"
+"name": "sub_000000014038BC50",
+"proto": "bool(D2GameStrc*,Quest_14038BC50*)",
+"source": "definition in 0x000000014038BC50",
+"text": "bool sub_000000014038BC50(D2GameStrc* pGame, Quest_14038BC50* pQuest);"
 },
 "0x000000014038BE00": {
 "name": "OBJECTS_OperateFunction67_FrozenAnya",
@@ -148832,6 +148850,12 @@
 "source": "definition in 0x000000014063C5B0",
 "text": "void sub_000000014063C5B0(Object_14063C5B0* pThis);"
 },
+"0x000000014063C640": {
+"name": "sub_000000014063C640",
+"proto": "Record_14063C640*(void*,Record_14063C640*,Record_14063C640*,Record_14063C640*)",
+"source": "declarations in 1 unit(s)",
+"text": "Record_14063C640* sub_000000014063C640(void*, Record_14063C640*, Record_14063C640*, Record_14063C640*);"
+},
 "0x000000014063C6C0": {
 "name": "sub_000000014063C6C0",
 "proto": "Entry_14063C6C0*(void*,Entry_14063C6C0*,Entry_14063C6C0*,Entry_14063C6C0*)",
@@ -148891,6 +148915,12 @@
 "proto": "void const*(Any_14063CEB0 const*)",
 "source": "definition in 0x000000014063CEB0",
 "text": "const void* sub_000000014063CEB0(const Any_14063CEB0* pAny);"
+},
+"0x000000014063CF90": {
+"name": "sub_000000014063CF90",
+"proto": "void(void*,Record_14063D040*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_000000014063CF90(void*, Record_14063D040*);"
 },
 "0x000000014063D260": {
 "name": "sub_000000014063D260",
@@ -157031,7 +157061,7 @@
 "0x00000001406DC3E0": {
 "name": "sub_00000001406DC3E0",
 "proto": "IAllocator_14053D7B0*()",
-"source": "declarations in 499 unit(s)",
+"source": "declarations in 504 unit(s)",
 "text": "IAllocator_14053D7B0* sub_00000001406DC3E0();"
 },
 "0x00000001406DC480": {

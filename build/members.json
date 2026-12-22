@@ -432,6 +432,12 @@
 ]
 },
 "AiControl": {
+"pMapAi": [
+120,
+8,
+"MapAi* pMapAi;",
+"0x000000014038B570"
+],
 "state": [
 68,
 4,
@@ -141873,6 +141879,14 @@
 "0x0000000140B3FEB0"
 ]
 },
+"MapAi": {
+"pPosition": [
+8,
+8,
+"void* pPosition;",
+"0x000000014038B570"
+]
+},
 "MapNode_1409B2EE0": {
 "bBlack": [
 24,
@@ -271313,6 +271327,70 @@
 "0x0000000140434DD0"
 ]
 },
+"QuestArg_14038B570": {
+"nX": [
+40,
+4,
+"int nX;",
+"0x000000014038B570"
+],
+"nY": [
+44,
+4,
+"int nY;",
+"0x000000014038B570"
+],
+"pGame": [
+0,
+8,
+"D2GameStrc* pGame;",
+"0x000000014038B570"
+],
+"pPlayer": [
+8,
+8,
+"D2UnitStrc* pPlayer;",
+"0x000000014038B570"
+],
+"pRoom": [
+16,
+8,
+"D2ActiveRoomStrc* pRoom;",
+"0x000000014038B570"
+]
+},
+"QuestArg_14038B7A0": {
+"nX": [
+40,
+4,
+"int nX;",
+"0x000000014038B7A0"
+],
+"nY": [
+44,
+4,
+"int nY;",
+"0x000000014038B7A0"
+],
+"pGame": [
+0,
+8,
+"D2GameStrc* pGame;",
+"0x000000014038B7A0"
+],
+"pPlayer": [
+8,
+8,
+"D2UnitStrc* pPlayer;",
+"0x000000014038B7A0"
+],
+"pRoom": [
+16,
+8,
+"D2ActiveRoomStrc* pRoom;",
+"0x000000014038B7A0"
+]
+},
 "QuestArgs": {
 "first": [
 11,
@@ -272475,6 +272553,186 @@
 140,
 "D2Act5Quest3Strc tAct5Quest3;",
 "0x000000014038A6A0"
+]
+},
+"Quest_14038B570": {
+"bFlagA7": [
+167,
+1,
+"bool bFlagA7;",
+"0x000000014038B570"
+],
+"bMapAiMoved": [
+312,
+1,
+"bool bMapAiMoved;",
+"0x000000014038B570"
+],
+"bPlayerSeen": [
+257,
+1,
+"bool bPlayerSeen;",
+"0x000000014038B570"
+],
+"bSpawned": [
+177,
+1,
+"bool bSpawned;",
+"0x000000014038B570"
+],
+"nMonsterId": [
+180,
+4,
+"int nMonsterId;",
+"0x000000014038B570"
+],
+"nPlayerId": [
+260,
+4,
+"int nPlayerId;",
+"0x000000014038B570"
+],
+"nQuestId": [
+0,
+4,
+"int nQuestId;",
+"0x000000014038B570"
+],
+"nState": [
+164,
+4,
+"int nState;",
+"0x000000014038B570"
+],
+"nX": [
+264,
+4,
+"int nX;",
+"0x000000014038B570"
+],
+"nY": [
+268,
+4,
+"int nY;",
+"0x000000014038B570"
+],
+"pMapAi": [
+296,
+8,
+"MapAi* pMapAi;",
+"0x000000014038B570"
+],
+"pNext": [
+784,
+8,
+"Quest_14038B570* pNext;",
+"0x000000014038B570"
+]
+},
+"Quest_14038B7A0": {
+"bMapAiMoved": [
+313,
+1,
+"bool bMapAiMoved;",
+"0x000000014038B7A0"
+],
+"bSpawned": [
+179,
+1,
+"bool bSpawned;",
+"0x000000014038B7A0"
+],
+"nMonsterId": [
+188,
+4,
+"int nMonsterId;",
+"0x000000014038B7A0"
+],
+"nPlayerId": [
+316,
+4,
+"int nPlayerId;",
+"0x000000014038B7A0"
+],
+"nQuestId": [
+0,
+4,
+"int nQuestId;",
+"0x000000014038B7A0"
+],
+"nState": [
+168,
+4,
+"int nState;",
+"0x000000014038B7A0"
+],
+"pMapAi": [
+304,
+8,
+"MapAi* pMapAi;",
+"0x000000014038B7A0"
+],
+"pNext": [
+784,
+8,
+"Quest_14038B7A0* pNext;",
+"0x000000014038B7A0"
+]
+},
+"Quest_14038BC50": {
+"bMapAiMoved": [
+312,
+1,
+"bool bMapAiMoved;",
+"0x000000014038BC50"
+],
+"bSpawned": [
+176,
+1,
+"bool bSpawned;",
+"0x000000014038BC50"
+],
+"bWaiting": [
+288,
+1,
+"bool bWaiting;",
+"0x000000014038BC50"
+],
+"nMonsterId": [
+184,
+4,
+"int nMonsterId;",
+"0x000000014038BC50"
+],
+"nObjectId": [
+284,
+4,
+"int nObjectId;",
+"0x000000014038BC50"
+],
+"nObjectState": [
+172,
+4,
+"int nObjectState;",
+"0x000000014038BC50"
+],
+"nX": [
+272,
+4,
+"int nX;",
+"0x000000014038BC50"
+],
+"nY": [
+276,
+4,
+"int nY;",
+"0x000000014038BC50"
+],
+"pMapAi": [
+296,
+8,
+"MapAi* pMapAi;",
+"0x000000014038BC50"
 ]
 },
 "Quest_14038F080": {

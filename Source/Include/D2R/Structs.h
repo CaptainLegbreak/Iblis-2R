@@ -11586,6 +11586,7 @@ struct Manager_140FF1FB0;
 struct Manager_C84210;
 struct Mangled_141083170;
 struct Manifest_140B3FEB0;
+struct MapAi;
 struct MapNode_1409B2EE0;
 struct MapNode_1409B79D0;
 struct MapNode_1409C11C0;
@@ -19487,6 +19488,8 @@ struct Query_14101A300;
 struct Quest;
 struct Quest23;
 struct Quest24;
+struct QuestArg_14038B570;
+struct QuestArg_14038B7A0;
 struct QuestArgs;
 struct QuestContext;
 struct QuestControl;
@@ -19544,6 +19547,9 @@ struct Quest_140367B80;
 struct Quest_140368A40;
 struct Quest_140386D10;
 struct Quest_14038A6A0;
+struct Quest_14038B570;
+struct Quest_14038B7A0;
+struct Quest_14038BC50;
 struct Quest_14038F080;
 struct Quest_14038F110;
 struct Quest_14038F1A0;
@@ -30301,6 +30307,8 @@ struct AiControl
 {
     char _unk0x00[0x44];
     int state;                                       // +0x44  0x00000001404B1D30
+    char _unk0x48[0x30];
+    MapAi* pMapAi;                                   // +0x78  0x000000014038B570
 };
 
 struct AiControl_140379B10
@@ -103584,6 +103592,12 @@ struct Manifest_140B3FEB0
     unsigned int nEntries;                           // +0x30  0x0000000140B3FEB0
 };
 
+struct MapAi
+{
+    char _unk0x00[0x8];
+    void* pPosition;                                 // +0x08  0x000000014038B570
+};
+
 struct Object_1409B4C60
 {
     char _unk0x00[0x150];                           // size only, from 0x00000001409B2EE0
@@ -163232,6 +163246,26 @@ struct Quest24
     Quest24* next;                                   // +0x310  0x0000000140434DD0
 };
 
+struct QuestArg_14038B570
+{
+    D2GameStrc* pGame;                               // +0x00  0x000000014038B570
+    D2UnitStrc* pPlayer;                             // +0x08  0x000000014038B570
+    D2ActiveRoomStrc* pRoom;                         // +0x10  0x000000014038B570
+    char _unk0x18[0x10];
+    int nX;                                          // +0x28  0x000000014038B570
+    int nY;                                          // +0x2C  0x000000014038B570
+};
+
+struct QuestArg_14038B7A0
+{
+    D2GameStrc* pGame;                               // +0x00  0x000000014038B7A0
+    D2UnitStrc* pPlayer;                             // +0x08  0x000000014038B7A0
+    D2ActiveRoomStrc* pRoom;                         // +0x10  0x000000014038B7A0
+    char _unk0x18[0x10];
+    int nX;                                          // +0x28  0x000000014038B7A0
+    int nY;                                          // +0x2C  0x000000014038B7A0
+};
+
 struct QuestArgs
 {
     int id;                                          // +0x00  0x0000000140418070
@@ -163718,6 +163752,68 @@ struct Quest_14038A6A0
     D2Act5Quest3Strc tAct5Quest3;                    // +0x20  0x000000014038A6A0
     char _unk0xAC[0x244];
     int nQuestFilter;                                // +0x2F0  0x000000014038A6A0
+};
+
+struct Quest_14038B570
+{
+    int nQuestId;                                    // +0x00  0x000000014038B570
+    char _unk0x04[0xA0];
+    int nState;                                      // +0xA4  0x000000014038B570
+    // overlapping member at 0xA7: bool bFlagA7; (from 0x000000014038B570)
+    char _unk0xA8[0x9];
+    bool bSpawned;                                   // +0xB1  0x000000014038B570
+    char _unk0xB2[0x2];
+    int nMonsterId;                                  // +0xB4  0x000000014038B570
+    char _unk0xB8[0x49];
+    bool bPlayerSeen;                                // +0x101  0x000000014038B570
+    char _unk0x102[0x2];
+    int nPlayerId;                                   // +0x104  0x000000014038B570
+    int nX;                                          // +0x108  0x000000014038B570
+    int nY;                                          // +0x10C  0x000000014038B570
+    char _unk0x110[0x18];
+    MapAi* pMapAi;                                   // +0x128  0x000000014038B570
+    char _unk0x130[0x8];
+    bool bMapAiMoved;                                // +0x138  0x000000014038B570
+    char _unk0x139[0x1D7];
+    Quest_14038B570* pNext;                          // +0x310  0x000000014038B570
+};
+
+struct Quest_14038B7A0
+{
+    int nQuestId;                                    // +0x00  0x000000014038B7A0
+    char _unk0x04[0xA4];
+    int nState;                                      // +0xA8  0x000000014038B7A0
+    char _unk0xAC[0x7];
+    bool bSpawned;                                   // +0xB3  0x000000014038B7A0
+    char _unk0xB4[0x8];
+    int nMonsterId;                                  // +0xBC  0x000000014038B7A0
+    char _unk0xC0[0x70];
+    MapAi* pMapAi;                                   // +0x130  0x000000014038B7A0
+    char _unk0x138[0x1];
+    bool bMapAiMoved;                                // +0x139  0x000000014038B7A0
+    char _unk0x13A[0x2];
+    int nPlayerId;                                   // +0x13C  0x000000014038B7A0
+    char _unk0x140[0x1D0];
+    Quest_14038B7A0* pNext;                          // +0x310  0x000000014038B7A0
+};
+
+struct Quest_14038BC50
+{
+    char _unk0x00[0xAC];
+    int nObjectState;                                // +0xAC  0x000000014038BC50
+    bool bSpawned;                                   // +0xB0  0x000000014038BC50
+    char _unk0xB1[0x7];
+    int nMonsterId;                                  // +0xB8  0x000000014038BC50
+    char _unk0xBC[0x54];
+    int nX;                                          // +0x110  0x000000014038BC50
+    int nY;                                          // +0x114  0x000000014038BC50
+    char _unk0x118[0x4];
+    int nObjectId;                                   // +0x11C  0x000000014038BC50
+    bool bWaiting;                                   // +0x120  0x000000014038BC50
+    char _unk0x121[0x7];
+    MapAi* pMapAi;                                   // +0x128  0x000000014038BC50
+    char _unk0x130[0x8];
+    bool bMapAiMoved;                                // +0x138  0x000000014038BC50
 };
 
 struct Quest_14038F080
