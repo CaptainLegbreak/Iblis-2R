@@ -1,5 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-18 15:50:49
-
-Source identity: Codex Source/D2Game/Quests/a1q4.cpp00592D50 ACT1Q4_OpenPortalToTristram, positively corroborated by object GUID60, flags64/65, room and portal38/object60 permanent call. Current entry receives extension directly. Anya compiled hint is false. Ordinary opaque CreatePortal ten-formal declaration is grounded in complete93847 unpaired140432CE0.cpp, not reconstructed here. Actual private377260 body independently112B EQUAL in every receipt. No protected-body work.
-Four fresh compiles: raw340/normalized333 versus336. Original Y getter returns EAX and immediately LEA EBP,[RAX+4] before X getter; ours retains Y in EBX then ADD EBX,4 after X, swaps outer owner/extension nonvolatiles. Explicit Y/X snapshots inert. Non-original PortalPosition value constructor with x,y declaration gives335 normalized; y,x returns333. Removed wrappers, restored first full faithful body. No fabricated padding/unused formals/flags/check modifications. Normalizer only unchanged assert-message setup. New full source solved source identity but coordinate IR/lifetime phase remains.
