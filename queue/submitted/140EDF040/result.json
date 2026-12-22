@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EDF040",
+ "target": "Allocator_140EDF040::sub_0000000140EDF040",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Alloc_140EDF040, Lock_140EDF040::Lock_140EDF040, Lock_140EDF040::~Lock_140EDF040, FreeSlots_140EDF040::Pop, Pool_140EDF150::Pop, Ref_140EDF040::Ref_140EDF040"
+ ],
+ "functions_verified": [
+  "0x0000000140EDF040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6f3bead92ae68da871cac33d4099507a2956670bb337dd5ecded185fe6e56b55",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:44:57",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cz7q",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:05:01",
+   "released": "2026-12-20 02:08:12",
+   "reason": "261/259 B: structure settled (do/while + forceinline Pop + shared found tail); left register allocation (original pool rsi, idx edi, unused rbx save => one more inlined member call). NOTES.md",
+   "compiles": 9,
+   "distance": 1002,
+   "last_problem": "Allocator_140EDF040::Allocate: ours is 261 bytes, the original is 259",
+   "best": true
+  }
+ ]
+}

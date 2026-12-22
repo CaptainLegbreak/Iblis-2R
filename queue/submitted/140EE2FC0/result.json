@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EE2FC0",
+ "target": "Allocator_140EE2FC0::sub_0000000140EE2FC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Alloc_140EE2FC0, Lock_140EE2FC0::Lock_140EE2FC0, Lock_140EE2FC0::~Lock_140EE2FC0, FreeSlots_140EE2FC0::Pop, Pool_140EE30D0::Pop, Ref_140EE2FC0::Ref_140EE2FC0"
+ ],
+ "functions_verified": [
+  "0x0000000140EE2FC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "faec816575fb370baed02d5fb697a8589ba0b5217b608e29e4355afd7bb171cf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:44:57",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:59:36Z",
+   "released": "2026-12-21 05:01:09Z",
+   "reason": "pool slot Acquire family (16-slot blocks, 0x848 allocs, sub_EDE4E0-style ctor): rbx is saved and restored but never used (LTCG family, 'rbx saved but unused'); logic drafted in work/140EDE3D0",
+   "compiles": 1,
+   "distance": 1256,
+   "last_problem": "sub_0000000140EE2FC0: ours is 3 bytes, the original is 259",
+   "best": true
+  }
+ ]
+}
