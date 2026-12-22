@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407F2F30",
+ "target": "SmallArray_1407F2F30::sub_00000001407F2F30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_1407F2F30, AllocMemory_1407F2F30, ReallocMemory_1407F2F30, SmallArray_1407F2F30::Inline, SmallArray_1407F2F30::Count, SmallArray_1407F2F30::Elements"
+ ],
+ "functions_verified": [
+  "0x00000001407F2F30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f6f07e7d11d2c4743405f4e6c7efd5f5448c305eff6ae308b0022d54f3baedd6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:31:43",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": []
+}
