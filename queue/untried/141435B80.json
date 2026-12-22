@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 10:09:28Z",
+  "reason": "This looks like ICU's utf8_prevCharSafeBody (third-party library code, decodes a UTF-8 sequence backwards, 0xFFFD on errors, table g_14170A680 of minimum values); left alone as library code, probably the owner's call whether ICU is set aside like curl."
+ }
+]
