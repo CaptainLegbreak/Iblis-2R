@@ -1,3 +1,4 @@
+#include <intrin.h>
 // A node of an entry's key list.
 struct KeyNode_14010DA40
 {
@@ -9,9 +10,9 @@ struct KeyNode_14010DA40
 struct Entry_140610610
 {
     char pad00[0x04];
-    int nId;                            // 0x04
+    int nRecord;                          // 0x04
     char pad08[0x24];
-    KeyNode_14010DA40* pKeys;           // 0x2C
+    KeyNode_14010DA40* pPlayback;         // 0x2C
     char pad34[0x08];
     int nState;                         // 0x3C
 };
@@ -46,6 +47,7 @@ namespace
 // 0x00000001401ABE90
 __declspec(noinline) bool sub_00000001401ABE90(int nId)
 {
+    _ReadWriteBarrier();   // non-original: hides that the check writes no memory, so the caller reloads the entry list after it as LTCG did
     DataTables_1400AB780* pTables = g_0000000141E14C70;
     int nRecords = pTables->nRecords;
     if (!nRecords || nId < 0 || nId >= nRecords)
@@ -63,21 +65,21 @@ __declspec(noinline) bool sub_00000001401ABE90(int nId)
 }
 }
 
-// The entry list, read afresh at each use: the id check is only known by its registers, not by what it may change.
+// The entry list and its count.
 inline Entry_140610610** Entries_14010DA40()
 {
-    return *const_cast<Entry_140610610** volatile*>(&g_0000000141E122A0);
+    return g_0000000141E122A0;
 }
 
 inline unsigned long long EntryCount_14010DA40()
 {
-    return *const_cast<volatile unsigned long long*>(&g_0000000141E122A8);
+    return g_0000000141E122A8;
 }
 
 // Whether the entry's key list holds the key.
 inline bool HasKey(Entry_140610610* pEntry, void* pKey)
 {
-    for (KeyNode_14010DA40* pNode = pEntry->pKeys; pNode; pNode = pNode->pNext)
+    for (KeyNode_14010DA40* pNode = pEntry->pPlayback; pNode; pNode = pNode->pNext)
     {
         if (pNode->pKey == pKey)
             return true;
@@ -89,8 +91,9 @@ inline bool HasKey(Entry_140610610* pEntry, void* pKey)
 // 0x000000014010DA40
 Entry_140610610* sub_000000014010DA40(void* pKey, Entry_140610610* pExclude)
 {
+    unsigned long long nEntries = EntryCount_14010DA40();
     Entry_140610610** pEntry = Entries_14010DA40();
-    Entry_140610610** pEnd = pEntry + EntryCount_14010DA40();
+    Entry_140610610** pEnd = pEntry + nEntries;
     for (; pEntry != pEnd; ++pEntry)
     {
         Entry_140610610* pCurrent = *pEntry;
@@ -98,10 +101,11 @@ Entry_140610610* sub_000000014010DA40(void* pKey, Entry_140610610* pExclude)
             continue;
         if (pKey && !HasKey(pCurrent, pKey))
             continue;
-        if (sub_00000001401ABE90(pCurrent->nId))
+        if (sub_00000001401ABE90(pCurrent->nRecord))
             break;
     }
-    if (pEntry == Entries_14010DA40() + EntryCount_14010DA40())
+    unsigned long long nCount = EntryCount_14010DA40();
+    if (pEntry == Entries_14010DA40() + nCount)
         return 0;
     return *pEntry;
 }
