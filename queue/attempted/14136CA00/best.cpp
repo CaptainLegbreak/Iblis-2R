@@ -1,57 +1,71 @@
-void sub_0000000140A5C87C(void* pValue, void* pVisitor, void* pContext);   // 0x0000000140A5C87C
-// iblis: differs the other unit only takes the function's address; called here with the value and the visitor
-
-struct Node_000000014136CA00
+// The visited objects: slot 3 takes the arguments (called through its vcall thunk at 0x140A5C87C).
+struct C_140A5C87C
 {
-    Node_000000014136CA00* pNext;           // 0x00
-    void* pValue;                           // 0x08
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3(void* pFirst, void* pSecond);
 };
 
-struct Table_000000014136CA00
+struct Node_14136CA00
 {
-    void* pVtbl;                            // 0x00
-    void* pFirst;                           // 0x08
-    unsigned long long nBuckets;            // 0x10
-    Node_000000014136CA00** ppBuckets;      // 0x18
+    Node_14136CA00* pNext;                  // 0x00
+    C_140A5C87C* pValue;                    // 0x08
 };
 
-struct Iterator_000000014136CA00
+// A bucket iterator: the node, its bucket and the end of the bucket array.
+struct Iterator_14136CA00
 {
-    Node_000000014136CA00* pNode;
-    Node_000000014136CA00** ppBucket;
-    Node_000000014136CA00** ppEnd;
+    Node_14136CA00* pNode;
+    Node_14136CA00** ppBucket;
+    Node_14136CA00** ppEnd;
 
-    Iterator_000000014136CA00(Node_000000014136CA00** ppFirst, Node_000000014136CA00** ppLast)
-        : pNode(*ppFirst), ppBucket(ppFirst), ppEnd(ppLast)
-    {
-        if (!pNode)
-            NextBucket();
-    }
-    void NextBucket()
+    void SkipEmpty()
     {
         for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
         {
             pNode = *ppBucket;
             if (pNode)
-                return;
+                break;
         }
     }
-    void operator++()
+    Iterator_14136CA00& operator++()
     {
-        pNode = pNode->pNext;
+        if (pNode)
+            pNode = pNode->pNext;
         if (!pNode)
-            NextBucket();
+            SkipEmpty();
+        return *this;
     }
 };
 
-// Visits the first value and then every value of the chained hash table.
-// 0x000000014136CA00
-void sub_000000014136CA00(Table_000000014136CA00* pThis, void* pVisitor, void* pContext)
+struct Group_14136CA00
 {
+    void* pVtbl;                            // 0x00
+    C_140A5C87C* pFirst;                    // 0x08
+    unsigned long long nBuckets;            // 0x10
+    Node_14136CA00** ppBuckets;             // 0x18
+};
+
+// Passes the arguments on to the first member and then to every value in the map.
+// 0x000000014136CA00
+void sub_000000014136CA00(Group_14136CA00* pThis, void* pFirst, void* pSecond)
+{
+    void (C_140A5C87C::*pfnVisit)(void*, void*) = &C_140A5C87C::Slot3;
     if (pThis->pFirst)
-        sub_0000000140A5C87C(pThis->pFirst, pVisitor, pContext);
+        (pThis->pFirst->*pfnVisit)(pFirst, pSecond);
     if (!pThis->ppBuckets)
         return;
-    for (Iterator_000000014136CA00 it(pThis->ppBuckets, pThis->ppBuckets + pThis->nBuckets); it.pNode; ++it)
-        sub_0000000140A5C87C(it.pNode->pValue, pVisitor, pContext);
+    Iterator_14136CA00 it;
+    it.pNode = *pThis->ppBuckets;
+    it.ppBucket = pThis->ppBuckets;
+    it.ppEnd = pThis->ppBuckets + pThis->nBuckets;
+    // the scan may leave the node null, which the compiler must not see (docs/MATCHING_LESSONS.md, null tests)
+    if (it.pNode <= (Node_14136CA00*)0)
+        it.SkipEmpty();
+    while (it.pNode)
+    {
+        (it.pNode->pValue->*pfnVisit)(pFirst, pSecond);
+        ++it;
+    }
 }
