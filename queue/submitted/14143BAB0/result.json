@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014143BAB0",
+ "target": "sub_000000014143BAB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Element_14143BAB0::Element_14143BAB0, MoveIterator_14143BAB0::MoveIterator_14143BAB0, MoveIterator_14143BAB0::operator*, MoveIterator_14143BAB0::operator++, MoveIterator_14143BAB0::operator!=, MoveIterator_14143BAB0::operator-, CopyRange, Assign"
+ ],
+ "functions_verified": [
+  "0x000000014143BAB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2dc3598b8d68ce2844c88f1a6861429ab3794a4d6d28d09977e74f4f5f178e82",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:56:10",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:04:54",
+   "released": "2026-12-20 02:07:29",
+   "reason": "sequence matches; only a hoisted zero register differs (original xor ebp at entry, cmp [rdx+0x10],rbp, null stores via rbp; ours imm compare + per-branch zero, so rdi/rsi swap). See NOTES.",
+   "compiles": 7,
+   "distance": null,
+   "last_problem": "sub_000000014143BAB0+0x97: sub_0000000140BB4BD0 is marked 0x140bb4bd0 but the original uses 0x155d1064a"
+  }
+ ]
+}
