@@ -1,3 +1,4 @@
+// Source by chat 2r-uct3 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 struct sub_0000000140D2ABA0_Child
 {
     virtual void Slot0();

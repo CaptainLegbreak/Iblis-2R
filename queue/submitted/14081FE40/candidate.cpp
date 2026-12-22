@@ -1,3 +1,4 @@
+// Source by chat 2r-s48u (claude-cloud-l2), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) int __stdcall send(unsigned long long nSocket, const char* pBuffer, int nLength, int nFlags);

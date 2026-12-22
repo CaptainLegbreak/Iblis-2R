@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D2ABA0",
+ "target": "sub_0000000140D2ABA0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D2ABA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "58df3eb0bb3a7c7b43a39e518d18043bdba9244eda35388237d5a6425a3822a7",
+ "cl": "19.28.29924",
+ "build": "ltcg",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:00:57",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:54:25",
+   "released": "2026-12-13 00:55:54",
+   "reason": "flag compare scheduled before the global store",
+   "compiles": 6,
+   "distance": 37,
+   "last_problem": "sub_0000000140D2ABA0: 37 byte(s) differ, first at +0x4: ours 0f b6 41 51 c6 05 00 00 / original 80 79 51 00 c6 05 a0 e2",
+   "best": true
+  }
+ ]
+}
