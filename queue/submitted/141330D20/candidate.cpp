@@ -1,3 +1,5 @@
+// Holds one value; the original keeps the iterator behind one more level of struct.
+template <class T> struct OneMember { T v; };
 struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(_RTL_SRWLOCK* SRWLock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(_RTL_SRWLOCK* SRWLock);
@@ -16,16 +18,16 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 union Tagged14005F1C0
@@ -99,20 +101,20 @@ struct Map_141330D20
 
     Iterator_141330D20 Begin()
     {
-        Iterator_141330D20 tIt;
+        OneMember<Iterator_141330D20> tIt;
         if (!ppBuckets)
         {
-            tIt.pNode = nullptr;
-            tIt.ppBucket = ppBuckets + nBuckets;
-            tIt.ppEnd = ppBuckets + nBuckets;
-            return tIt;
+            tIt.v.pNode = nullptr;
+            tIt.v.ppBucket = ppBuckets + nBuckets;
+            tIt.v.ppEnd = ppBuckets + nBuckets;
+            return tIt.v;
         }
-        tIt.pNode = *ppBuckets;
-        tIt.ppBucket = ppBuckets;
-        tIt.ppEnd = ppBuckets + nBuckets;
-        if (!tIt.pNode)
-            ++tIt;
-        return tIt;
+        tIt.v.pNode = *ppBuckets;
+        tIt.v.ppBucket = ppBuckets;
+        tIt.v.ppEnd = ppBuckets + nBuckets;
+        if (!tIt.v.pNode)
+            ++tIt.v;
+        return tIt.v;
     }
 };
 
