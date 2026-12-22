@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 07:56:29Z",
+  "reason": "protobuf lite RPC: virtual +8 on [this+0x20] (begin), vcall +0x20, else calls [this+0x48]->+0x40(arg,12); otherwise builds a temp message (vtable 17FB418, see 14136CC40) plus a tagged callback (vtable 17FB328), calls 0x1413FC350 on this+8, destroys both; ends with virtual +0x10. /GS frame. Not start"
+ }
+]
