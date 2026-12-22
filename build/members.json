@@ -33629,6 +33629,14 @@
 "0x0000000140913500"
 ]
 },
+"Class_140CEDBD0": {
+"pParent": [
+16,
+8,
+"Class_140CEDBD0* pParent;",
+"0x0000000140CEDBD0"
+]
+},
 "ClearedRecord": {
 "aSlots": [
 8,
@@ -120841,6 +120849,20 @@
 "0x00000001406D4E10"
 ]
 },
+"Node_1406FDD20": {
+"pNext": [
+0,
+8,
+"Node_1406FDD20* pNext;",
+"0x00000001406FDD20"
+],
+"tElement": [
+16,
+80,
+"Element_1406FDD20 tElement;",
+"0x00000001406FDD20"
+]
+},
 "Node_1406FDE10": {
 "pNext": [
 0,
@@ -156303,6 +156325,20 @@
 "0x0000000140CD5290"
 ]
 },
+"Owner_140CEDBD0": {
+"nWidgets": [
+96,
+8,
+"unsigned long long nWidgets;",
+"0x0000000140CEDBD0"
+],
+"ppWidgets": [
+88,
+8,
+"Widget_140CEDBD0** ppWidgets;",
+"0x0000000140CEDBD0"
+]
+},
 "Owner_140CF17B0": {
 "pPending": [
 1408,
@@ -168018,25 +168054,25 @@
 32,
 8,
 "unsigned long long nCount;",
-"0x0000000141147DC0"
+"0x00000001409B2B90"
 ],
 "pLeftmost": [
 8,
 8,
 "RBNode_140820CD0* pLeftmost;",
-"0x0000000141147DC0"
+"0x00000001409B2B90"
 ],
 "pRightmost": [
 16,
 8,
 "RBNode_140820CD0* pRightmost;",
-"0x0000000141147DC0"
+"0x00000001409B2B90"
 ],
 "pRoot": [
 0,
 8,
 "RBNode_140820CD0* pRoot;",
-"0x0000000141147DC0"
+"0x00000001409B2B90"
 ]
 },
 "RBTree_141501C00": {
@@ -186529,6 +186565,20 @@
 "0x000000014103CFA0"
 ]
 },
+"Size_1410C16C0": {
+"nHeight": [
+4,
+4,
+"int nHeight;",
+"0x00000001410C16C0"
+],
+"nWidth": [
+0,
+4,
+"int nWidth;",
+"0x00000001410C16C0"
+]
+},
 "Size_1410C18B0": {
 "nHeight": [
 4,
@@ -190049,6 +190099,20 @@
 8,
 "Stage_140CD5290* pStage;",
 "0x0000000140CD5290"
+]
+},
+"Source_140CEDBD0": {
+"nId": [
+8,
+4,
+"int nId;",
+"0x0000000140CEDBD0"
+],
+"nKind": [
+0,
+4,
+"int nKind;",
+"0x0000000140CEDBD0"
 ]
 },
 "Source_140D4F390": {
@@ -209075,6 +209139,32 @@
 "0x000000014068BC20"
 ]
 },
+"Table_1406FDD20": {
+"fMaxLoadFactor": [
+24,
+4,
+"float fMaxLoadFactor;",
+"0x00000001406FDD20"
+],
+"nBuckets": [
+0,
+8,
+"unsigned long long nBuckets;",
+"0x00000001406FDD20"
+],
+"nSize": [
+16,
+8,
+"unsigned long long nSize;",
+"0x00000001406FDD20"
+],
+"ppBuckets": [
+8,
+8,
+"Node_1406FDD20** ppBuckets;",
+"0x00000001406FDD20"
+]
+},
 "Table_1406FDE10": {
 "fMaxLoadFactor": [
 24,
@@ -219077,12 +219167,34 @@
 "0x00000001410EE5F0"
 ]
 },
+"ValueSpan_1410F3B00": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x00000001410F3B00"
+],
+"pData": [
+0,
+8,
+"const Value_1410ED3D0* pData;",
+"0x00000001410F3B00"
+]
+},
 "ValueVector_1410EE5F0": {
 "pData": [
 0,
 8,
 "Value_1410ED3D0* pData;",
 "0x00000001410EE5F0"
+]
+},
+"ValueVector_1410F3B00": {
+"pData": [
+0,
+8,
+"Value_1410ED3D0* pData;",
+"0x00000001410F3B00"
 ]
 },
 "Value_000000014010AE30": {
@@ -226201,6 +226313,26 @@
 8,
 "Object* pTarget;",
 "0x0000000140CCA720"
+]
+},
+"Widget_140CEDBD0": {
+"nSourceId": [
+1476,
+4,
+"int nSourceId;",
+"0x0000000140CEDBD0"
+],
+"nSourceKind": [
+1480,
+4,
+"int nSourceKind;",
+"0x0000000140CEDBD0"
+],
+"pSource": [
+1488,
+8,
+"Source_140CEDBD0* pSource;",
+"0x0000000140CEDBD0"
 ]
 },
 "Widget_140DE9DF0": {
