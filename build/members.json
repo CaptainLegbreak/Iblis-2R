@@ -16361,6 +16361,14 @@
 "0x00000001410C1B30"
 ]
 },
+"Block_1410C1D20": {
+"pPayload": [
+16,
+8,
+"unsigned char* pPayload;",
+"0x00000001410C1D20"
+]
+},
 "Block_1410CC110": {
 "nCount": [
 48,
@@ -53547,6 +53555,14 @@
 "0x0000000140B34B60"
 ]
 },
+"Context_140B34C20": {
+"pQueue": [
+2560,
+8,
+"IJobQueue_140B34C20* pQueue;",
+"0x0000000140B34C20"
+]
+},
 "Context_140B34CF0": {
 "aPending": [
 2192,
@@ -55858,7 +55874,7 @@
 8,
 8,
 "unsigned long long nFrames;",
-"0x0000000140BB5EF0"
+"0x0000000140BB5D70"
 ],
 "nRate": [
 24,
@@ -55869,8 +55885,8 @@
 "pCursors": [
 0,
 8,
-"void** pCursors;",
-"0x0000000140BB5EF0"
+"HICON__** pCursors;",
+"0x0000000140BB5D70"
 ]
 },
 "CursorState": {
@@ -56092,6 +56108,12 @@
 ]
 },
 "CycleStep_140299D60": {
+"n04": [
+4,
+4,
+"int n04;",
+"0x000000014029A0A0"
+],
 "nAngle": [
 0,
 4,
@@ -88345,6 +88367,32 @@
 "0x000000014113AF80"
 ]
 },
+"Entry_14113B180": {
+"b5C": [
+92,
+1,
+"bool b5C;",
+"0x000000014113B180"
+],
+"n58": [
+88,
+4,
+"int n58;",
+"0x000000014113B180"
+],
+"tCallback": [
+48,
+40,
+"Slot_14113B180 tCallback;",
+"0x000000014113B180"
+],
+"tMessage": [
+0,
+48,
+"Message_0000000141227730 tMessage;",
+"0x000000014113B180"
+]
+},
 "Entry_141148A00": {
 "nFlags": [
 152,
@@ -88781,6 +88829,12 @@
 4,
 "float fTime;",
 "0x0000000140299D60"
+],
+"n04": [
+4,
+4,
+"int n04;",
+"0x000000014029A0A0"
 ],
 "nBlue": [
 30,
@@ -92259,6 +92313,14 @@
 4,
 "int y;",
 "0x00000001403C9BB0"
+]
+},
+"Event_1403E1290": {
+"pUnit": [
+8,
+8,
+"D2UnitStrc* pUnit;",
+"0x00000001403E1290"
 ]
 },
 "Event_1403E3710": {
@@ -128915,6 +128977,14 @@
 "0x0000000140C79A50"
 ]
 },
+"LARGE_INTEGER": {
+"QuadPart": [
+0,
+8,
+"long long QuadPart;",
+"0x0000000140C798F0"
+]
+},
 "Label": {
 "length": [
 8,
@@ -136669,6 +136739,14 @@
 8,
 "void* p0D0;",
 "0x00000001401560B0"
+]
+},
+"Manager_1401562B0": {
+"p0D0": [
+208,
+8,
+"void* p0D0;",
+"0x00000001401562B0"
 ]
 },
 "Manager_140156580": {
@@ -212835,6 +212913,20 @@
 "0x0000000140B1B110"
 ]
 },
+"Object_140B1BF20": {
+"nRefs": [
+24,
+4,
+"volatile long nRefs;",
+"0x0000000140B1BF20"
+],
+"pNext": [
+8,
+8,
+"Object_140B1BF20* volatile pNext;",
+"0x0000000140B1BF20"
+]
+},
 "Object_140B22330": {
 "pHandle": [
 136,
@@ -239751,6 +239843,20 @@
 40,
 "CRITICAL_SECTION tLock;",
 "0x0000000140B34B60"
+]
+},
+"Owner_140B34C20": {
+"nPending": [
+268,
+4,
+"long volatile nPending;",
+"0x0000000140B34C20"
+],
+"pContext": [
+0,
+8,
+"Context_140B34C20* pContext;",
+"0x0000000140B34C20"
 ]
 },
 "Owner_140B34CF0": {
@@ -280121,6 +280227,14 @@
 "0x00000001410C1B30"
 ]
 },
+"Ref_1410C1D20": {
+"pBlock": [
+0,
+8,
+"Block_1410C1D20* pBlock;",
+"0x00000001410C1D20"
+]
+},
 "Ref_14131F0A0": {
 "pControl": [
 8,
@@ -286099,6 +286213,38 @@
 16,
 "Link_140B34B60 tLink;",
 "0x0000000140B34B60"
+]
+},
+"Request_140B34C20": {
+"nFlags": [
+84,
+1,
+"unsigned char nFlags;",
+"0x0000000140B34C20"
+],
+"nKind": [
+81,
+1,
+"unsigned char nKind;",
+"0x0000000140B34C20"
+],
+"pItem": [
+120,
+8,
+"void* pItem;",
+"0x0000000140B34C20"
+],
+"pOwnItem": [
+72,
+8,
+"void* pOwnItem;",
+"0x0000000140B34C20"
+],
+"pOwner": [
+0,
+8,
+"Owner_140B34C20* pOwner;",
+"0x0000000140B34C20"
 ]
 },
 "Request_140B34CF0": {
@@ -351073,6 +351219,26 @@
 "0x00000001401560B0"
 ]
 },
+"Unit_1401562B0": {
+"nFlags": [
+292,
+4,
+"unsigned int nFlags;",
+"0x00000001401562B0"
+],
+"nMode": [
+12,
+4,
+"int nMode;",
+"0x00000001401562B0"
+],
+"nType": [
+0,
+4,
+"int nType;",
+"0x00000001401562B0"
+]
+},
 "Unit_140156580": {
 "nFlags": [
 292,
@@ -368577,6 +368743,26 @@
 "0x0000000140BB5890"
 ]
 },
+"WindowData_140BB5E20": {
+"bAnimatedCursor": [
+189,
+1,
+"bool bAnimatedCursor;",
+"0x0000000140BB5E20"
+],
+"nCursorFrame": [
+176,
+8,
+"unsigned long long nCursorFrame;",
+"0x0000000140BB5E20"
+],
+"pCursorFrames": [
+168,
+8,
+"CursorSet_140BB5EF0* pCursorFrames;",
+"0x0000000140BB5E20"
+]
+},
 "WindowData_140BB5EF0": {
 "bAnimated": [
 189,
@@ -368689,6 +368875,26 @@
 8,
 "char tSurface[0x08];",
 "0x0000000140A5DAD0"
+]
+},
+"Window_140BB5D70": {
+"bCustomCursor": [
+189,
+1,
+"bool bCustomCursor;",
+"0x0000000140BB5D70"
+],
+"nCursor": [
+176,
+8,
+"unsigned long long nCursor;",
+"0x0000000140BB5D70"
+],
+"pCursors": [
+168,
+8,
+"CursorSet_140BB5EF0* pCursors;",
+"0x0000000140BB5D70"
 ]
 },
 "Window_140D5D540": {
@@ -394709,6 +394915,20 @@
 8,
 "unsigned char* pData;",
 "0x0000000140F1D510"
+]
+},
+"tagPOINT": {
+"x": [
+0,
+4,
+"long x;",
+"0x0000000140BB5E20"
+],
+"y": [
+4,
+4,
+"long y;",
+"0x0000000140BB5E20"
 ]
 },
 "tagRECT": {
