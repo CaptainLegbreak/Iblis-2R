@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 00:48:56Z",
+  "released": "2026-12-22 00:49:34Z",
+  "reason": "protobuf draft from tools/pbtoarray.py, all modes: ValueError: no default instance for the member at 0x30",
+  "compiles": 5,
+  "distance": 1278,
+  "last_problem": "sub_00000001411F6450: ours is 3 bytes, the original is 281",
+  "best": true
+ }
+]
