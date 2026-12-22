@@ -63,7 +63,7 @@ CharVector_140A60160* sub_0000000140A60160(CharVector_140A60160* pThis, const Ch
         {
             Size nOldSize = pThis->nSize;
             char* pData = pThis->pData;
-            memcpy(pData, pOther->pData, nOldSize);
+            memcpy(pData, pOther->pData, (pThis->nSize));
             ConstructRange(pOther->pData + pThis->nSize, pOther->pData + pOther->nSize, pData + nOldSize);
             pThis->nSize = pOther->nSize;
         }
