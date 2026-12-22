@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140B58480",
  "target": "sub_0000000140B58480",
  "problems": [
@@ -42,5 +42,7 @@
    "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x30; gave the index register to the guard read at +0x41; moved the static guard's initialiser inline at +0x53 (47 bytes)): sub_0000000140B58480: 13 byte(s) differ, first at +0x30: ours 49 8b f1 48 8b bc 24 00 / original 48 8b bc 24 00 02 00 00",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:11:28"
 }

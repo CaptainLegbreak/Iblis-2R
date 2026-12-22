@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140650700",
  "target": "sub_0000000140650700",
  "problems": [
@@ -39,5 +39,7 @@
    "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x2d; moved the static guard's initialiser inline at +0x4a (89 bytes)): sub_0000000140650700+0x31: _Init_thread_epoch is marked 0x14182cc88 but the original uses 0x21c0e1470. That is outside the image: not a real target, but other bytes read at our off",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:11:28"
 }
