@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include <atomic>
 #include <new>
 
@@ -54,6 +56,8 @@ struct Array_140F97C40
                             ++n;
                         } while (n < nNew);
                     }
+                    if ((int)nNew)              // non-original: one more use of the count, which leaves no code
+                        _ReadWriteBarrier();
                 }
             }
         }
