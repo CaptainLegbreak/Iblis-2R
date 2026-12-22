@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:06:58Z",
+  "released": "2026-12-22 11:09:58Z",
+  "reason": "skill value roll (bounds from two calc calls, seed = position y + unit id, high 666): 10 bytes, only r12/r13 swapped (level vs seed) and the seed add's operand order. Tried seed before/after the calls, signed/unsigned, GetUnitId helper, level copy",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "sub_00000001401C4ED0: ours is 350 bytes, the original is 343",
+  "best": true
+ }
+]
