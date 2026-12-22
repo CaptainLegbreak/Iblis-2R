@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A0DBE0",
+ "target": "sub_0000000140A0DBE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TT_DotFix14"
+ ],
+ "functions_verified": [
+  "0x0000000140A0DBE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "21f71c5655a5ed966b499701e323984edc337fe785137e3f9e206cfd632b522c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:23:47",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 02:29:18Z",
+   "released": "2026-12-21 02:34:49Z",
+   "reason": "hand-emulated 64-bit fixed-point multiply (sibling of 140A0DB30); not attempted",
+   "compiles": 6,
+   "distance": 1160,
+   "last_problem": "sub_0000000140A0DBE0: ours is 3 bytes, the original is 163",
+   "best": true
+  }
+ ]
+}
