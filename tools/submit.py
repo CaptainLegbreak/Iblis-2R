@@ -5,6 +5,9 @@
   submit.py VA VA ...            several in one commit: each is checked the same way; one that fails a check is
                                  reported and left out, the rest are submitted
 
+Only a function your chat has claimed can be submitted; the chat is --chat or IBLIS_CHAT, as in claim.py. One the verifier
+sent back is open again: claim it again first (claim.py --va).
+
 Not EQUAL after your attempt? Release it instead (tools/release.py): another agent picks it up from your best.
 """
 import argparse, json, os, sys
@@ -15,6 +18,7 @@ import ltcg
 
 ap = argparse.ArgumentParser()
 ap.add_argument('va', nargs='+')
+ap.add_argument('--chat', default=os.environ.get('IBLIS_CHAT'), help='your chat id (default: IBLIS_CHAT); a claim of another chat is refused')
 a = ap.parse_args()
 
 
@@ -49,10 +53,14 @@ def check(va, queue=None, funcs=None):
                       'from 0, and this function) for the verifier\'s check; submit once they are in '
                       'build/ltcg_dropped_args.json' % (va, ', '.join('argument %d of %s' % (p, k) for k, p in open_entries)))
     held = (queue_state() if queue is None else queue).get(va, (None, {}))
-    if held[0] == 'claimed' and held[1].get('contributor') != settings()['name']:
-        return None, '%s is claimed by %s (chat %s): only the holder submits it' % (va, held[1].get('contributor'), held[1].get('chat'))
     if held[0] in ('submitted', 'matched'):
         return None, '%s is already %s' % (va, held[0])
+    if held[0] != 'claimed':
+        return None, ('%s is not claimed: claim it first (tools/claim.py --chat <your chat> --va %s), then submit again; work/ is '
+                      'kept' % (va, va))
+    if held[1].get('contributor') != settings()['name'] or (a.chat and held[1].get('chat') != a.chat):
+        return None, '%s is claimed by %s (chat %s), not by you%s: only the holder submits it' % (
+            va, held[1].get('contributor'), held[1].get('chat'), ' (chat %s)' % a.chat if a.chat else '')
     if last.get('source_sha256') != sha256(cand):
         return None, 'candidate.cpp changed since the EQUAL run: run tools/match.py %s again' % va
     return last, None

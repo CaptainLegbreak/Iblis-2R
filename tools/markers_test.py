@@ -23,7 +23,7 @@ if 0x140000040 in refs.values():
 if not any('0x0000000140000040' in w for w in MARKER_WARNINGS) or len(MARKER_WARNINGS) != 1:
     fails.append('1: expected one warning, for the stray marker: %r' % MARKER_WARNINGS)
 
-sys.argv = ['submit.py', '0x0']   # submit.py parses its arguments when its definitions load
+sys.argv = ['submit.py', '0x0', '--chat', '2r-test']   # submit.py parses its arguments when its definitions load
 src = open(os.path.join(HERE, 'submit.py')).read()
 ns = {'__file__': os.path.join(HERE, 'submit.py')}
 exec(compile(src[:src.index('vas = list(dict.fromkeys')], 'submit.py', 'exec'), ns)
@@ -35,7 +35,7 @@ try:
     open(cand, 'w').write('// submit guard test\n')
     for build, ok in (('unit', True), ('ltcg', False)):
         json.dump(dict(status='EQUAL', build=build, source_sha256=sha256(cand)), open(os.path.join(wd, 'last_compare.json'), 'w'))
-        last, why = ns['check'](va)
+        last, why = ns['check'](va, {va: ('claimed', dict(contributor=settings()['name'], chat='2r-test'))})
         if bool(last) != ok:
             fails.append('2: a %s result was %s: %s' % (build, 'refused' if ok else 'accepted', why))
 finally:

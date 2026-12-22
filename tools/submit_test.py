@@ -10,12 +10,16 @@ is touched.
 3. submit.py refuses (2) from the removal records alone, as an older match.py wrote them, and takes a result with none.
 4. An equal result for a function that build/functions.json marks as library, anti-tamper or missing code is refused,
    with the way out; any other state is taken ("stub" there only means a known source file with a placeholder name).
+5. Only the chat that holds the claim submits: unclaimed, given back, sent back by the verifier, held by another chat or
+   another contributor, submitted and verified are refused with the reason; a claim made again after a send-back and a
+   rework's claim are taken, and so is the contributor's own claim when the chat id isn't given. The states come from
+   queue_state() on a queue folder of the test's own.
 """
 import json, os, shutil, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from common import *
-import ltcg, match as M
+import common, ltcg, match as M
 
 VA = '1400CDBC0'
 fails = []
@@ -24,21 +28,25 @@ img = Image(settings()['image'])
 cand = os.path.join(tmp, 'candidate.cpp')
 shutil.copyfile(os.path.join(ROOT, 'queue', 'matched', VA, 'candidate.cpp'), cand)
 
-sys.argv = ['submit.py', '0x0']   # submit.py parses its arguments when its definitions load
+sys.argv = ['submit.py', '0x0', '--chat', '2r-test']   # submit.py parses its arguments when its definitions load
 src = open(os.path.join(HERE, 'submit.py')).read()
 ns = {'__file__': os.path.join(HERE, 'submit.py')}
 exec(compile(src[:src.index('vas = list(dict.fromkeys')], 'submit.py', 'exec'), ns)
 
 
-def submits(res, state=None):
-    """submit.py's check of a function nobody holds whose last result is `res`: (accepted, reason)."""
+CHAT = ns['a'].chat
+MINE = ('claimed', dict(contributor=settings()['name'], chat=CHAT))
+
+
+def submits(res, state=None, held=MINE):
+    """submit.py's check of a function held as `held` whose last result is `res`: (accepted, reason)."""
     va = '0x00000001DEADBEE0'
     wd = os.path.join(WORK, short(va))
     os.makedirs(wd, exist_ok=True)
     try:
         shutil.copyfile(cand, os.path.join(wd, 'candidate.cpp'))
         json.dump(res, open(os.path.join(wd, 'last_compare.json'), 'w'))
-        last, why = ns['check'](va, {}, {va: dict(state=state)})
+        last, why = ns['check'](va, {va: held} if held else {}, {va: dict(state=state)})
         return bool(last), why or ''
     finally:
         shutil.rmtree(wd)
@@ -86,10 +94,45 @@ try:
     for state in ('unattributed', 'named_unfiled', 'stub', 'reconstructed'):
         if not submits(clean, state)[0]:
             fails.append('4: a %s function was refused: %s' % (state, submits(clean, state)[1]))
+
+    # 5: the queue folders as the tools leave them
+    va, f = '0x00000001DEADBEE0', short('0x00000001DEADBEE0')
+
+    def put(q, path, value):
+        os.makedirs(os.path.dirname(os.path.join(q, path)), exist_ok=True)
+        json.dump(value, open(os.path.join(q, path), 'w'))
+    claim = dict(va=va, **MINE[1])
+    back = ('attempted/%s/history.json' % f, [dict(chat=CHAT, reason='verifier (x) could not reproduce the submission')])
+    done = ('matched/%s/result.json' % f, dict(status='MATCHED'))
+    held_by = 'claimed/%s.json' % f
+    for name, entries, chat, want in (
+            ('unclaimed', [], CHAT, 'is not claimed: claim it first'),
+            ('unclaimed, no chat id', [], None, 'is not claimed: claim it first'),
+            ('sent back by the verifier', [back], CHAT, 'is not claimed: claim it first'),
+            ('sent back, then claimed again', [back, (held_by, claim)], CHAT, None),
+            ('claimed', [(held_by, claim)], CHAT, None),
+            ('claimed, no chat id', [(held_by, claim)], None, None),
+            ('rework of a verified one', [done, (held_by, dict(claim, via='rework'))], CHAT, None),
+            ('claimed by another chat', [(held_by, dict(claim, chat='2r-else'))], CHAT, 'only the holder'),
+            ('claimed by another contributor', [(held_by, dict(claim, contributor='someone else'))], None, 'only the holder'),
+            ('submitted', [('submitted/%s/result.json' % f, {})], CHAT, 'is already submitted'),
+            ('verified', [done], CHAT, 'is already matched')):
+        q = tempfile.mkdtemp(dir=tmp)
+        for path, value in entries:
+            put(q, path, value)
+        real_q, common.Q = common.Q, q
+        try:
+            held = common.queue_state().get(va)
+        finally:
+            common.Q = real_q
+        ns['a'].chat = chat
+        ok, why = submits(clean, held=held)
+        if ok != (want is None) or (want or '') not in why:
+            fails.append('5: %s: %s %s' % (name, 'taken' if ok else 'refused', why))
 finally:
     ltcg.TABLE, ltcg.PROVED = saved
     shutil.rmtree(tmp)
 if fails:
     print('\n'.join('FAIL ' + f for f in fails))
     sys.exit(1)
-print('ok: reviewed entries submit; unreviewed ones and functions that are not targets are refused')
+print('ok: reviewed entries submit; unreviewed ones, functions that are not targets and ones the chat does not hold are refused')
