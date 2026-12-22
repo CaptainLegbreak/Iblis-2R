@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 11:40:48Z",
   "reason": "only ran contrib/asmclimb.py on the best source; no match"
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 13:05:12Z",
+  "reason": "2r-fr7q: still blocked: callee 0x140A36970 is open. Once it is solved, define it here in an anonymous namespace with __declspec(noinline) and the compiler keeps r11 as the image does (that fixed 0x1410448B0, 0x1405D0A50, 0x140A607F0)."
  }
 ]
