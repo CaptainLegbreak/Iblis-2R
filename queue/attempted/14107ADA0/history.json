@@ -9,5 +9,15 @@
   "distance": 6,
   "last_problem": "sub_000000014107ADA0: 6 byte(s) differ, first at +0xc4: ours 89 6f 2c 48 8b c5 48 89 / original 8b c5 48 89 6f 2c 48 89",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:59:07Z",
+  "released": "2026-12-22 04:02:16Z",
+  "reason": "6 bytes in the tail (mov rax,rbp vs mov [rdi+2c],rbp); tail struct copy, not tried further this pass",
+  "compiles": 1,
+  "distance": 6,
+  "last_problem": "sub_000000014107ADA0: 6 byte(s) differ, first at +0xc4: ours 89 6f 2c 48 8b c5 48 89 / original 8b c5 48 89 6f 2c 48 89"
  }
 ]
