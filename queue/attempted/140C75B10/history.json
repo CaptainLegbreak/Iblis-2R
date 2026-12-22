@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:12:19Z",
+  "released": "2026-12-22 11:25:18Z",
+  "reason": "3 bytes long, register choice only: logic matches (create-game RPC handler: weak-expiry check, then the request's result gets the error or none, the RPC error text, the two numbers, the reinterpret log when null, status 9 on error, done flag; modelled on 0x140C6EE40/0x140C6EA00 with OnResult forceinlined). The image pushes rbx and moves this into it at entry and reads the counter through rdx; ours shrink-wraps the rbx save and works from rcx/rax, which shifts the rest. Tried const and plain status copies, a nested if instead of the early return, and the zero branch built from the same shift-or (vary).",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "Handler_140C75B10::OnResponse: ours is 243 bytes, the original is 240",
+  "best": true
+ }
+]
