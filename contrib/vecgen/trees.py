@@ -14,7 +14,7 @@ def forests(n):
     return F(0,n)
 def name(f): return ''.join(str(x) if isinstance(x,int) else '('+name(x)+')' for x in f)
 def off(x,mem): return mem[x][2] if isinstance(x,int) else off(x[0],mem)
-def tgrp(pre,mem,post='',maxn=400,default=False,ctor=False,want=None):
+def tgrp(pre,mem,post='',maxn=400,default=False,ctor=False,want=None,copy=False):
     # default: leave the move constructors implicit; ctor: give each struct a defaulted default constructor
     out={}
     for f in forests(len(mem)):
@@ -30,6 +30,7 @@ def tgrp(pre,mem,post='',maxn=400,default=False,ctor=False,want=None):
             if not default:
                 bn=lambda n:n.split(' = ')[0]
                 x+='    __forceinline %s(%s&& t) : '%(me,me)+', '.join('%s(%s)'%(bn(n),'t.'+bn(n) if k=='v' else 'static_cast<%s&&>(t.%s)'%(t,bn(n))) for t,n,o,k in ms)+' {}\n'
+            if copy: x+='    %s(const %s& t) = default;\n'%(me,me)
             s.append(x+'};\n'); return me,'t%02X'%b,b-base,'c'
         top=[decl(c,0) for c in f]
         out[nm.replace('(','L').replace(')','J')]=''.join(s)+'struct Item\n{\n'+''.join('    %-40s// 0x%02X\n'%('%s %s;'%(t,n),o) for t,n,o,k in top)+'};\n'+post

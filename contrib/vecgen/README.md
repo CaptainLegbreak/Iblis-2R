@@ -5,7 +5,7 @@ address from the element described in `elements.py`, tries the spellings that ma
 to `work/<VA>/candidate.cpp`, and an equal one (with its consistency notes settled) to `$READY` (default `/tmp/ready`).
 
 - `R(va, kind, element text, comment, Ts={name: element text}, option=value ...)`; kinds: `push`, `emplace`, `reserve`,
-  `resize`, `gap`. In the text `Item` is the element and `_@` becomes `_<VA>`.
+  `resize`, `gap`, `place` (find or add in a sorted table), `insert` (the same, saying whether it is new). In the text `Item` is the element and `_@` becomes `_<VA>`.
 - Options: `xmove` / `xdtor` range move and range destroy called from outside, `reloc` one outside call that does both and
   frees, `plain` trivially copied, `mem='cea'` the allocator at g_0000000141D0CEA0, `align`, `glob` the array is a global,
   `copy`, `app`, `params`, `ret` how an element is moved, appended, and what comes back, `mv` push by moving,
@@ -16,3 +16,7 @@ to `work/<VA>/candidate.cpp`, and an equal one (with its consistency notes settl
   vtable pointer that starts at zero. **Which nesting it is shows in the loop's base offset** (see MATCHING_LESSONS.md,
   "Growing arrays: the element's nesting").
 - `ax.py VA` prints a function compactly, with the grow and free blocks folded.
+- `ownf(code, pre)` as `xf` makes the member inline and puts a function of its own after the class: most larger functions with a
+  push built in are one `R` with a few lines of code this way (0x1403334A0, 0x1408FE020, 0x140536F30).
+- `amx.py VA SECS [FROM.cpp]` runs `contrib/automut.py` again and again from the best source so far; it finishes most of the ones
+  that are a few bytes off. `merge.py` puts a solved gap opener's body into the function that calls it.

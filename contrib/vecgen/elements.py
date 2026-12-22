@@ -1,4 +1,5 @@
 # python3 contrib/vecgen/elements.py <VA> (9 digits): element descriptions, one R(...) an array function; read README.md first
+import os
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from vec2 import *
 from trees import tgrp
 sel=sys.argv[1:]
@@ -843,8 +844,9 @@ struct Weak_@
     __forceinline Weak_@(Weak_@&& t) : pObject(t.pObject), pCount(t.pCount) { t.pCount = nullptr; }
     __forceinline ~Weak_@()
     {
-        if (pCount && _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&pCount->nWeaks), -1) == 1)
-            pCount->DeleteThis();
+        Count_@* const p = pCount;
+        if (p && _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&p->nWeaks), -1) == 1)
+            p->DeleteThis();
     }
 };
 struct Four_@
@@ -901,11 +903,12 @@ struct Shared_@
     __forceinline Shared_@(Shared_@&& t) : pObject(t.pObject), pCount(t.pCount) { t.pObject = nullptr; t.pCount = nullptr; }
     __forceinline ~Shared_@()
     {
-        if (pCount && _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&pCount->nUses), -1) == 1)
+        Count_@* const p = pCount;
+        if (p && _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&p->nUses), -1) == 1)
         {
-            pCount->Destroy();
-            if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&pCount->nWeaks), -1) == 1)
-                pCount->DeleteThis();
+            p->Destroy();
+            if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&p->nWeaks), -1) == 1)
+                p->DeleteThis();
         }
     }
 };
@@ -929,20 +932,16 @@ def i138(k):
     if k[1]=='3': base+=P('Rest_@','    Half_@ tSecond;                         // 0x00\n    String_000000014005D060 tText;          // 0x38\n    int n98;                                // 0x60\n')
     if k[1]=='4': base+=P('Last_@','    String_000000014005D060 tText;          // 0x00\n    int n28;                                // 0x28\n')
     return base+P('Item',tail+'\n    Item(Item&& t) = default;\n')+'Item* sub_0000000141382B90(Item* pTo, const Item* pFrom);   // 0x0000000141382B90\nvoid sub_0000000141382AF0(Item* pFirst, Item* pLast);   // 0x0000000141382AF0\n'
-R('141382430','push','',PU,Ts={k:i138(k) for k in ('a1','a2','a3','a4','b1','b2','b3','b4','c1','c2','c3','c4')},xdtor='sub_0000000141382AF0',one=[1,2],app='sub_0000000141382B90(%s, &%s);',al=['p','v'])
-R('1407C1970','push','','appends an element by moving it in; it may be one of the array\'s own',Ts={'a':'''extern "C" __declspec(noreturn) void sub_000000014157AA18();   // 0x000000014157AA18
+R('141382430','push','',PU,Ts={k:i138(k) for k in ('a1',)},xdtor='sub_0000000141382AF0',one=[1,2],app='sub_0000000141382B90(%s, &%s);',al=['p','v'])
+R('1407C1970','push','','appends an element by moving it in; it may be one of the array\'s own',Ts={'a':'''extern "C" [[noreturn]] void abort();   // 0x000000014157AA18
 extern "C" void _mm_pause();
 #pragma intrinsic(_mm_pause)
 struct Slot_@
 {
     void* pThread;                          // 0x00
 
-    __forceinline Slot_@(Slot_@&& t) : pThread(t.pThread) { t.pThread = nullptr; }
-    __forceinline ~Slot_@()
-    {
-        if (pThread)
-            sub_000000014157AA18();
-    }
+    __forceinline Slot_@(Slot_@&& t) : pThread(t.Release()) {}
+    __forceinline void* Release() { void* const p = pThread; pThread = nullptr; return p; }
 };
 struct Gate_@
 {
@@ -962,6 +961,722 @@ struct Item
     void* p10;                              // 0x10
 
     __forceinline Item(Item&& t) : tSlot(static_cast<Slot_@&&>(t.tSlot)), p10(nullptr) {}
-    __forceinline ~Item() { if (tSlot.pThread) sub_000000014157AA18(); }
+    __forceinline ~Item() { if (tSlot.pThread) abort(); }
 };
 '''},mv=1,al=['v','p'])
+R('1405EA960','push','',PU,Ts={'a':'struct Item\n{\n    void* a00[15];                          // 0x00\n};\n'},plain=1,al=['v','p'],copy='new (pTo) Item(*p);',glob='141A49640')
+WK2=WK.replace("    __forceinline Weak_@(Weak_@&& t)","    __forceinline Weak_@(const Weak_@& t) : pObject(t.pObject), pCount(t.pCount)\n    {\n        if (pCount)\n            _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&pCount->nWeaks), 1);\n    }\n    __forceinline Weak_@(Weak_@&& t)").replace('float a[4];','void* a[5];')
+R('140928F30','push','',PU,Ts={k+x:v for x,pre in takev(WK2).items() for k,v in tgrp(pre,[('Weak_@','tOwner',0,'c'),('int','n10',0x10,'v'),('bool','b14',0x14,'v'),('bool','b15',0x15,'v'),('Four_@','t18',0x18,'v')],copy=True,want=['01234','0(1234)','(01234)','0(123)4','(0123)4','(01)234','(01)(234)','((01)234)','0(12)34','0(1(23))4'] if x else None).items()},al=['v','p'])
+GG='''struct Name_@
+{
+    void* a00[2];                           // 0x00
+};
+void sub_0000000140097000(Name_@* pTo, Name_@* pFrom);   // 0x0000000140097000
+'''+TRI+'''struct Pair_@
+{
+    int x;
+    int y;
+};
+struct Item
+{
+    int a00[4];                             // 0x00
+    int n10;                                // 0x10
+    Pair_@ t14;                             // 0x14
+    Triple_@ t1C;                           // 0x1C
+    int n28;                                // 0x28
+    int n2C;                                // 0x2C
+    int n30;                                // 0x30
+
+    __forceinline Item& operator=(Item&& t)
+    {
+        sub_0000000140097000(reinterpret_cast<Name_@*>(this), reinterpret_cast<Name_@*>(&t));
+        n10 = t.n10;
+        t14 = t.t14;
+        t1C = t.t1C;
+        n28 = t.n28;
+        n2C = t.n2C;
+        n30 = t.n30;
+        return *this;
+    }
+};
+'''+rng('00000001401ADF30','00000001401ADEB0')
+R('1401ADC60','gap',GG,GA2,xmove='sub_00000001401ADF30',xdtor='sub_00000001401ADEB0',al=['p','v'],glob='1419EBAE0',cntp=1)
+VT='''extern const void* const g_00000001417A6FB8[];   // 0x00000001417A6FB8
+struct Item
+{
+    const void* const* pVtbl;               // 0x00
+    void* a08[21];                          // 0x08
+
+    __forceinline Item() : pVtbl(g_00000001417A6FB8)%s {}
+    Item(Item&& t);   // 0x0000000140C95930
+    ~Item();   // 0x0000000140D7B3B0
+};
+'''
+R('140C92980','resize','',SZ,Ts={'a':VT%', a08{}','b':VT.replace('void* a08[21];                          // 0x08',''.join('void* p%02X;\n    '%(8*i) for i in range(1,22)))%''.join(', p%02X(nullptr)'%(8*i) for i in range(1,22)),
+ 'c':VT.replace('void* a08[21];                          // 0x08',''.join('void* p%02X = nullptr;\n    '%(8*i) for i in range(1,22)))%''},al=['p','v'])
+PL='finds the element with this key in the sorted table, or adds one in its place'
+R('1405A19B0','place','',PL,Ts={'a':'struct Item\n{\n    unsigned int n00 = 0;                   // 0x00\n    void* p08 = nullptr;                    // 0x08\n    void* p10 = nullptr;                    // 0x10\n};\n',
+ 'b':'struct Pair_@\n{\n    void* a;\n    void* b;\n};\nstruct Item\n{\n    unsigned int n00;                       // 0x00\n    Pair_@ t08;                             // 0x08\n};\n',
+ 'c':'struct Pair_@\n{\n    void* a;\n    void* b;\n};\nstruct Item\n{\n    unsigned int n00;                       // 0x00\n    Pair_@ t08;                             // 0x08\n\n    __forceinline Item() : n00(0), t08() {}\n};\n','d':'struct Pair_@\n{\n    void* a;\n    void* b;\n};\nstruct Item\n{\n    unsigned int n00;                       // 0x00\n    Pair_@ t08;                             // 0x08\n\n    __forceinline Item() : n00(0), t08() {}\n    __forceinline Item(const Item& t) : n00(t.n00), t08(t.t08) {}\n    __forceinline Item& operator=(const Item& t) { n00 = t.n00; t08 = t.t08; return *this; }\n};\n'},key='unsigned int',gapfn='sub_00000001405BBB10',plain=1,copy='new (pTo) Item(*p);',al=['v','p'])
+R('1409AB8F0','place','',PL,Ts={k:'''struct List_@
+{
+    void* pItems;                           // 0x00
+    unsigned long long nCount;              // 0x08
+    long long nRoom;                        // 0x10, top bit: not its own memory
+
+    void sub_00000001401EBDB0(List_@* pOther);   // 0x00000001401EBDB0
+    __forceinline List_@() : pItems(nullptr), nCount(0), nRoom(0) {}
+    __forceinline ~List_@()
+    {
+        if (nRoom >= 0)
+            sub_0000000140BB4BD0()->Free(pItems);
+    }
+    __forceinline void Free()
+    {
+        if (nRoom >= 0)
+        {
+            void* const pOld = pItems;
+            sub_0000000140BB4BD0()->Free(pOld);
+%s        }
+    }
+    __forceinline List_@& operator=(List_@&& t)
+    {
+        if (this != &t)
+        {
+            %s
+            sub_00000001401EBDB0(&t);
+        }
+        return *this;
+    }
+};
+struct Item
+{
+    int n00;                                // 0x00
+    List_@ tList;                           // 0x08
+
+    __forceinline Item() : n00(0) {}
+    __forceinline Item& operator=(Item&& t) { n00 = t.n00; tList = static_cast<List_@&&>(t.tList); return *this; }
+};
+'''%x+rng('00000001409AC360','0000000140979C10') for k,x in {'a':('            pItems = nullptr;\n','Free();'),'b':('','if (nRoom >= 0)\n            {\n                void* const pOld = pItems;\n                sub_0000000140BB4BD0()->Free(pOld);\n                pItems = nullptr;\n            }')}.items()},gapfn='sub_00000001409ABD60',xmove='sub_00000001409AC360',xdtor='sub_0000000140979C10',mem='cea',align=8,pre=GET)
+IN='adds an element to the sorted table unless its key is there; says where it is and whether it is new'
+def ins_items(V,extra='',only=None):
+    r={}
+    for n,c in {'a':'','b':'    __forceinline Item(const Item& t) : n00(t.n00), tValue(t.tValue) {}\n','c':'    __forceinline Item(const Item& t) : n00(t.n00), tValue(t.tValue) {}\n    __forceinline Item& operator=(const Item& t) { n00 = t.n00; tValue = t.tValue; return *this; }\n','d':'    Item(const Item& t) = default;\n    __forceinline Item& operator=(const Item& t) { n00 = t.n00; tValue = t.tValue; return *this; }\n','e':'    Item(const Item& t) = default;\n    __forceinline Item(Item&& t) : n00(t.n00), tValue(t.tValue) {}\n    __forceinline Item& operator=(const Item& t) { n00 = t.n00; tValue = t.tValue; return *this; }\n'}.items():
+        r[n]=V+'struct Item\n{\n    unsigned int n00;                       // 0x00\n    Value_@ tValue;                         // 0x%02X\n\n    __forceinline Item(const unsigned int& n, const Value_@& t) : n00(n), tValue(t) {}\n'%(4 if 'int a[4]' in V else 8)+c+'};\n'
+    if only: return {k:r[k] for k in only}
+    return r
+R('1408FC970','insert','',IN,Ts=ins_items('struct Value_@\n{\n    void* a[3];                             // 0x00\n};\n',only='e'),gapfn='sub_00000001408FD470',params='const unsigned int& nKey, const Value_@& tValue',plain=1,al=['p','v'])
+SH2='''struct Shared_@
+{
+    void* pObject;                          // 0x00
+    void* pCount;                           // 0x08
+
+    __forceinline Shared_@() : pObject(nullptr), pCount(nullptr) {}
+    __forceinline Shared_@(Shared_@&& t) : pObject(t.pObject), pCount(t.pCount) { t.pObject = nullptr; t.pCount = nullptr; }
+};
+'''
+R('1407052A0','gap','',GA,Ts=tgrp(SH2,[('int','n00',0,'v'),('Shared_@','tOwner',8,'c')],post='struct Handle_0000000140705080\n{\n    void* a00[3];                           // 0x00\n\n    Handle_0000000140705080& operator=(Handle_0000000140705080&& other);   // 0x0000000140705080\n};\nvoid sub_00000001405381C0(Item* pFirst, Item* pLast);   // 0x00000001405381C0\n'),els='new (pTo) Item(static_cast<Item&&>(*p));',elsw='all',assign='*reinterpret_cast<Handle_0000000140705080*>(--pTo) = static_cast<Handle_0000000140705080&&>(*reinterpret_cast<Handle_0000000140705080*>(--pLast));',xdtor='sub_00000001405381C0',gm=[0],al=['p','v'])
+R('140D1BC60','gap','''struct Item
+{
+    void* a00[61];                          // 0x00
+};
+void sub_0000000140D1B2C0(Item* pTo, Item* pFrom);   // 0x0000000140D1B2C0
+void sub_0000000140D1C4E0(Item* pTo, Item* pFrom);   // 0x0000000140D1C4E0
+void sub_0000000140CB9220(Item* pFirst, Item* pLast);   // 0x0000000140CB9220
+''',GA2,els='sub_0000000140D1B2C0(pTo, p);',elsw='all',assign='sub_0000000140D1C4E0(--pTo, --pLast);',xdtor='sub_0000000140CB9220',cntp=1,gm=[0],al=['p','v'])
+R('14051DAD0','gap',LA('sub_00000001401EBDB0')+'''struct String_140088E90
+{
+    void* a00[11];                          // 0x00
+
+    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+};
+struct Item
+{
+    String_140088E90 tPart;                 // 0x00
+    List_@ tList;                           // 0x58
+
+    __forceinline Item& operator=(Item&& t)
+    {
+        tPart.MoveFrom(t.tPart);
+        tList = static_cast<List_@&&>(t.tList);
+        return *this;
+    }
+};
+void sub_000000014051E6F0(Item* pTo, Item* pFrom);   // 0x000000014051E6F0
+void sub_000000014051E470(Item* pFirst, Item* pLast);   // 0x000000014051E470
+''',GA,els='sub_000000014051E6F0(pTo, p);',elsw='all',xdtor='sub_000000014051E470',home=1,gm=[0],al=['p','v'])
+R('140690080','gap','''struct Pool_@
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+extern Pool_@* g_0000000141A87F18;   // 0x0000000141A87F18
+struct Object_@
+{
+    virtual void Destroy(unsigned int nFlags);
+};
+struct Item
+{
+    Object_@* pObject;                      // 0x00
+
+    __forceinline Item(Item&& t) : pObject(t.Release()) {}
+    __forceinline Object_@* Release() { Object_@* const p = pObject; pObject = nullptr; return p; }
+    __forceinline void Reset(Object_@* pNew)
+    {
+        Object_@* const pOld = pObject;
+        pObject = pNew;
+        if (pOld)
+        {
+            pOld->Destroy(0);
+            reinterpret_cast<Pool_@*>(&g_0000000141A87F18)->Free(pOld);
+        }
+    }
+    __forceinline Item& operator=(Item&& t) { Reset(t.Release()); return *this; }
+};
+void sub_00000001406683D0(Item* pFirst, Item* pLast);   // 0x00000001406683D0
+''',GA,els='new (pTo) Item(static_cast<Item&&>(*p));',elsw='all',xdtor='sub_00000001406683D0',gm=[0],al=['p','v'])
+SF2=SFULL
+R('140704220','place','',PL,Ts={'a':SFULL.replace('    __forceinline ~Shared_@()','    __forceinline void Swap(Shared_@& t) { void* const a = pObject; Count_@* const b = pCount; pObject = t.pObject; pCount = t.pCount; t.pObject = a; t.pCount = b; }\n    __forceinline Shared_@& operator=(Shared_@&& t) { Shared_@(static_cast<Shared_@&&>(t)).Swap(*this); return *this; }\n    __forceinline ~Shared_@()')+'''struct Item
+{
+    int n00;                                // 0x00
+    Shared_@ tOwner;                        // 0x08
+
+    __forceinline Item() : n00(0) {}
+    __forceinline Item(Item&& t) : n00(t.n00), tOwner(static_cast<Shared_@&&>(t.tOwner)) {}
+    __forceinline Item& operator=(Item&& t)
+    {
+        n00 = t.n00;
+        tOwner = static_cast<Shared_@&&>(t.tOwner);
+        return *this;
+    }
+};
+void sub_00000001405381C0(Item* pFirst, Item* pLast);   // 0x00000001405381C0
+'''},gapfn='sub_00000001407052A0',xdtor='sub_00000001405381C0',al=['p','v'])
+SWP=SFULL.replace('    __forceinline ~Shared_@()','    __forceinline void Swap(Shared_@& t) { void* const a = pObject; Count_@* const b = pCount; pObject = t.pObject; pCount = t.pCount; t.pObject = a; t.pCount = b; }\n    __forceinline Shared_@& operator=(Shared_@&& t) { Shared_@(static_cast<Shared_@&&>(t)).Swap(*this); return *this; }\n    __forceinline ~Shared_@()')
+H7='struct Handle_0000000140705080\n{\n    void* a00[3];                           // 0x00\n\n    Handle_0000000140705080& operator=(Handle_0000000140705080&& other);   // 0x0000000140705080\n};\n'
+R('140921D20','gap','',GA,Ts=tgrp(SFULL,[('int','n00',0,'v'),('Shared_@','tOwner',8,'c')],post=H7),els='new (pTo) Item(static_cast<Item&&>(*p));',elsw='all',assign='*reinterpret_cast<Handle_0000000140705080*>(--pTo) = static_cast<Handle_0000000140705080&&>(*reinterpret_cast<Handle_0000000140705080*>(--pLast));',home=1,gm=[0],al=['p','v'])
+R('1409219D0','gap','',GA,Ts=tgrp(SFULL,[('__int64','n00',0,'v'),('Shared_@','tOwner',8,'c')],post='void sub_0000000140920E40(Item* pTo, Item* pFrom);   // 0x0000000140920E40\n'),els='new (pTo) Item(static_cast<Item&&>(*p));',elsw='all',assign='sub_0000000140920E40(--pTo, --pLast);',home=1,gm=[0],al=['p','v'])
+D54='void sub_0000000140548190(Item* pFirst, Item* pLast);   // 0x0000000140548190\n'
+def swv(k):
+    sw={'0':'void* const a = pObject; Count_@* const b = pCount; pObject = t.pObject; pCount = t.pCount; t.pObject = a; t.pCount = b;',
+        '1':'void* const a = pObject; pObject = t.pObject; t.pObject = a; Count_@* const b = pCount; pCount = t.pCount; t.pCount = b;',
+        '2':'void* const a = t.pObject; Count_@* const b = t.pCount; t.pObject = pObject; t.pCount = pCount; pObject = a; pCount = b;',
+        '3':'void* const a = t.pObject; t.pObject = pObject; pObject = a; Count_@* const b = t.pCount; t.pCount = pCount; pCount = b;',
+        '4':'Count_@* const b = pCount; pCount = t.pCount; t.pCount = b; void* const a = pObject; pObject = t.pObject; t.pObject = a;',
+        '5':'Count_@* const b = t.pCount; t.pCount = pCount; pCount = b; void* const a = t.pObject; t.pObject = pObject; pObject = a;'}[k[0]]
+    op={'a':'Shared_@(static_cast<Shared_@&&>(t)).Swap(*this);','b':'Shared_@ tNew(static_cast<Shared_@&&>(t)); Swap(tNew);','c':'Shared_@ tNew(static_cast<Shared_@&&>(t)); tNew.Swap(*this);'}[k[1]]
+    x=SFULL.replace('    __forceinline ~Shared_@()','    __forceinline void Swap(Shared_@& t) { %s }\n    __forceinline Shared_@& operator=(Shared_@&& t) { %s return *this; }\n    __forceinline ~Shared_@()'%(sw,op))
+    return x.replace('Shared_@','Item')+D54 if k[2]=='0' else x+'struct Item\n{\n    Shared_@ tOwner;                        // 0x00\n\n    __forceinline Item(Item&& t) : tOwner(static_cast<Shared_@&&>(t.tOwner)) {}\n    __forceinline Item& operator=(Item&& t) { tOwner = static_cast<Shared_@&&>(t.tOwner); return *this; }\n};\n'+D54
+R('14057EE30','gap','',GA2,els='new (pTo) Item(static_cast<Item&&>(*p));',elsw='all',Ts={a+b+c:swv(a+b+c) for a in '012345' for b in 'abc' for c in '01'},xdtor='sub_0000000140548190',cntp=1,gm=[0],al=['p','v'])
+M3='struct Item\n{\n    __m128 a00[3];                          // 0x00\n};\n'
+R('140644D30','gap','',GA2,els='*pTo = *p;',elsw='all',assign='*--pTo = *--pLast;',Ts={'a':'#include <xmmintrin.h>\n'+M3,'b':'#include <xmmintrin.h>\nstruct Item\n{\n    __m128 v00;                             // 0x00\n    __m128 v10;                             // 0x10\n    __m128 v20;                             // 0x20\n};\n'},cntp=1,plain=1,al=['p','v'])
+def tasg(D):   # give each part a memberwise move assignment beside its move constructor
+    def f(m):
+        L=re.findall(r'(\w+)\((static_cast<[\w:]+@?&&>\(t\.\w+\)|t\.\w+)\)',m[2])
+        return m[0]+'\n    __forceinline %s& operator=(%s&& t)\n    {\n'%(m[1],m[1])+''.join('        %s = %s;\n'%x for x in L)+'        return *this;\n    }'
+    return {k:re.sub(r'    __forceinline (Part\d+_@)\(\1&& t\) : (.*) \{\}',f,v) for k,v in D.items()}
+def f21(k):
+    H='struct Item\n{\n    int n00;                                // 0x00\n    int n04;                                // 0x04\n    float f08;                              // 0x08\n'
+    a={'a':'n00(t.n00), n04(t.n04), f08(t.f08)','b':'n00(t.n00), n04(t.n04)','c':'n00(t.n00)','d':''}[k[0]]
+    r={'a':'','b':' f08 = t.f08; ','c':' n04 = t.n04; f08 = t.f08; ','d':' n00 = t.n00; n04 = t.n04; f08 = t.f08; '}[k[0]]
+    if k[1]=='1': a=a.replace('f08(t.f08)','f08(t.F())'); r=r.replace('t.f08','t.F()')
+    if k[1]=='2': r=r.replace('f08 = t.f08;','const float f = t.f08; f08 = f;')
+    if k[1]=='3': a=a.replace('f08(t.f08)','f08(static_cast<float&&>(t.f08))'); r=r.replace('t.f08','static_cast<float&&>(t.f08)')
+    return H+('\n    __forceinline float F() const { return f08; }\n' if k[1]=='1' else '\n')+'    __forceinline Item(Item&& t)%s {%s}\n    __forceinline Item& operator=(Item&& t) { n00 = t.n00; n04 = t.n04; %s return *this; }\n};\n'%(' : '+a if a else '',r,'f08 = t.F();' if k[1]=='1' else 'const float f = t.f08; f08 = f;' if k[1]=='2' else 'f08 = t.f08;')
+def f21b(k):
+    w={'a':'struct Weight_@\n{\n    float f;                                // 0x00\n\n    __forceinline Weight_@(float v) : f(v) {}\n    __forceinline operator float() const { return f; }\n    __forceinline Weight_@& operator=(float v) { f = v; return *this; }\n};\n',
+       'b':'struct Weight_@\n{\n    float f;                                // 0x00\n\n    __forceinline Weight_@(Weight_@&& t) { Set(t.f); }\n    __forceinline void Set(float v) { f = v; }\n    __forceinline Weight_@& operator=(Weight_@&& t) { Set(t.f); return *this; }\n};\n',
+       'c':'struct Weight_@\n{\n    __m128 Load() const { return _mm_load_ss(&f); }\n    float f;                                // 0x00\n\n    __forceinline Weight_@(Weight_@&& t) { _mm_store_ss(&f, _mm_load_ss(&t.f)); }\n    __forceinline Weight_@& operator=(Weight_@&& t) { _mm_store_ss(&f, _mm_load_ss(&t.f)); return *this; }\n};\n',
+       'd':'struct Weight_@\n{\n    volatile float f;                       // 0x00\n\n    __forceinline Weight_@(Weight_@&& t) { f = t.f; }\n    __forceinline Weight_@& operator=(Weight_@&& t) { f = t.f; return *this; }\n};\n'}[k[0]]
+    c='static_cast<float>(t.f08)' if k[0]=='a' else 'static_cast<Weight_@&&>(t.f08)'
+    return ('#include <xmmintrin.h>\n' if k[0]=='c' else '')+w+'struct Item\n{\n    int n00;                                // 0x00\n    int n04;                                // 0x04\n    Weight_@ f08;                           // 0x08\n\n    __forceinline Item(Item&& t) : n00(t.n00), n04(t.n04), f08(%s) {}\n    __forceinline Item& operator=(Item&& t) { n00 = t.n00; n04 = t.n04; f08 = %s; return *this; }\n};\n'%(c,c)
+R('140921220','gap','',GA,Ts={a:f21b(a) for a in 'c'},els='new (pTo) Item(static_cast<Item&&>(*p));',elsw='all',al=['p','v'])
+R('14051EA50','gap',"",GA,Ts=tasg(tgrp("""struct Text_@
+{
+    void* pData;                            // 0x00
+    __int64 nSize;                          // 0x08
+    unsigned long long nRoom : 63;          // 0x10
+    unsigned long long bBorrowed : 1;
+    char aLocal[0x20];                      // 0x18
+
+    Text_@(Text_@&& other);   // 0x0000000140237940
+    void MoveFrom(Text_@& tOther);   // 0x0000000140088E90
+    __forceinline Text_@& operator=(Text_@&& t) { MoveFrom(t); return *this; }
+    __forceinline ~Text_@()
+    {
+        if (!bBorrowed)
+        {
+            void* const pOld = pData;
+            sub_0000000140BB4BD0()->Free(pOld);
+        }
+    }
+};
+""",[('int','n00',0,'v'),('Text_@','tText',8,'c')])),els='new (pTo) Item(static_cast<Item&&>(*p));',elsw='all',home=1,gm=[0],al=['p','v'])
+R('140535320','gap',"""struct Item
+{
+    void* pData;                            // 0x00
+    __int64 nSize;                          // 0x08
+    unsigned long long nRoom : 63;          // 0x10
+    unsigned long long bBorrowed : 1;
+    void* a18[20];                          // 0x18
+
+    Item(Item&& other);   // 0x00000001402A5050
+    void MoveFrom(Item& tOther);   // 0x0000000140088E90
+    __forceinline ~Item()
+    {
+        if (!bBorrowed)
+        {
+            void* const pOld = pData;
+            sub_0000000140BB4BD0()->Free(pOld);
+        }
+    }
+};
+""",GA,els='new (pTo) Item(static_cast<Item&&>(*p));',elsw='all',Ts={},assign='(--pTo)->MoveFrom(*--pLast);',home=1,gm=[0],al=['p','v'])
+
+R('1407C5FA0','gap',"",GA2,Ts=tasg(tgrp("""struct Text_@
+{
+    void* pData;                            // 0x00
+    __int64 nSize;                          // 0x08
+    unsigned long long nRoom : 63;          // 0x10
+    unsigned long long bBorrowed : 1;
+    char aLocal[0x100];                     // 0x18
+
+    Text_@(Text_@&& other);   // 0x000000014008D9D0
+    void MoveFrom(Text_@& tOther);   // 0x0000000140088E90
+    __forceinline Text_@& operator=(Text_@&& t) { MoveFrom(t); return *this; }
+    __forceinline ~Text_@()
+    {
+        if (!bBorrowed)
+        {
+            void* const pOld = pData;
+            sub_0000000140BB4BD0()->Free(pOld);
+        }
+    }
+};
+""",[('Text_@','tText',0,'c'),('__int64','n118',0x118,'v'),('__int64','n120',0x120,'v')])),els='new (pTo) Item(static_cast<Item&&>(*p));',elsw='all',cntp=1,gm=[0],al=['p','v'])
+R('140C10180','gap',"",GA2,Ts={k:"""struct Name_@
+{
+    void* a00[5];                           // 0x00
+};
+struct Text_@
+{
+    void* a00[10];                          // 0x00
+};
+struct Tail_@
+{
+    void* a00[52];                          // 0x00
+};
+struct View_@
+{
+    const char* pData;                      // 0x00
+    __int64 nSize;                          // 0x08
+};
+void sub_000000014005CDA0(Name_@* pTo, const char* pFrom, __int64 nLength);   // 0x000000014005CDA0
+void sub_0000000140C02510(Text_@* pTo, const Text_@* pFrom);   // 0x0000000140C02510
+void sub_0000000140C05880(Tail_@* pTo, const Tail_@* pFrom);   // 0x0000000140C05880
+struct Maybe_@
+{
+    Text_@ tText;                           // 0x00
+    bool bThere;                            // 0x50
+
+    __forceinline Maybe_@(const Maybe_@& t)%s
+    {
+        %sif (%s)
+            sub_0000000140C02510(&tText, &t.tText);
+    }
+};
+struct Item
+{
+    Name_@ tName;                           // 0x00
+    Maybe_@ tMaybe;                         // 0x28
+    __int64 n80;                            // 0x80
+    Tail_@ tTail;                           // 0x88
+
+    __forceinline Item(const Item& t) : tMaybe(t.tMaybe), n80(t.n80) { sub_0000000140C05880(&tTail, &t.tTail); }
+};
+Item* sub_0000000140C103E0(Item* pFirst, Item* pLast, Item* pTo);   // 0x0000000140C103E0
+void sub_0000000140C0D090(Item* pTo, Item* pFrom);   // 0x0000000140C0D090
+void sub_00000001406AEC90(Item* pFirst, Item* pLast);   // 0x00000001406AEC90
+"""%v for k,v in {'a':(' : bThere(t.bThere)','','bThere'),'b':(' : bThere(t.bThere)','','t.bThere')}.items()},xmove='sub_0000000140C103E0',xdtor='sub_00000001406AEC90',assign='sub_0000000140C0D090(--pTo, --pLast);',els='sub_000000014005CDA0(&pTo->tName, *reinterpret_cast<const char* const*>(p), reinterpret_cast<const __int64*>(p)[1]);\n            new (&pTo->tMaybe) Maybe_@(p->tMaybe);\n            pTo->n80 = p->n80;\n            sub_0000000140C05880(&pTo->tTail, &p->tTail);',elsw='else',cntp=1,gm=[0],al=['p','v'])
+def lst8(k):
+    d={'a':'pData(nullptr), nSize(0), nBits(0)','b':'','c':'pData(nullptr), nSize(0)'}[k[0]]
+    b={'a':'','b':' pData = nullptr; nSize = 0; nBits = 0; ','c':' nBits = 0; '}[k[0]]
+    it={'0':'    __forceinline Item(Item&& t) : n00(t.n00), tList(static_cast<List_@&&>(t.tList)) {}\n','1':'    __forceinline Item(Item&& t) : n00(t.n00) { tList.sub_00000001408FDCB0(&t.tList); }\n','2':'    __forceinline Item(Item&& t) { n00 = t.n00; tList.sub_00000001408FDCB0(&t.tList); }\n','3':'    __forceinline Item(Item&& t) : tList(static_cast<List_@&&>(t.tList)) { n00 = t.n00; }\n','4':'    Item(Item&& t) = default;\n'}[k[2]]
+    c={'0':'    __forceinline List_@(List_@&& t) : List_@() { sub_00000001408FDCB0(&t); }\n','1':'    __forceinline List_@(List_@&& t)%s {%s sub_00000001408FDCB0(&t); }\n'%(' : '+d if d else '',b)}[k[1]]
+    return '''struct List_@
+{
+    void* pData;                            // 0x00
+    __int64 nSize;                          // 0x08
+    unsigned long long nBits;               // 0x10
+
+    void sub_00000001408FDCB0(List_@* pOther);   // 0x00000001408FDCB0
+    __forceinline List_@()'''+(' : '+d if d else '')+' {'+b+'}\n'+c+'''    __forceinline List_@& operator=(List_@&& t)
+    {
+        if (this != &t)
+        {
+            if (static_cast<__int64>(nBits) >= 0)
+            {
+                void* const pOld = pData;
+                sub_0000000140BB4BD0()->Free(pOld);
+                pData = nullptr;
+            }
+            sub_00000001408FDCB0(&t);
+        }
+        return *this;
+    }
+};
+struct Item
+{
+    int n00;                                // 0x00
+    List_@ tList;                           // 0x08
+
+'''+it+'''    __forceinline Item& operator=(Item&& t) { n00 = t.n00; tList = static_cast<List_@&&>(t.tList); return *this; }
+};
+void sub_00000001408B5140(Item* pFirst, Item* pLast);   // 0x00000001408B5140
+'''
+ELS=['new (&pTo->n00) int(p->n00);\n            new (&pTo->tList) List_@(static_cast<List_@&&>(p->tList));','int* const pKey = &pTo->n00;\n            List_@* const pList = &pTo->tList;\n            *pKey = p->n00;\n            new (pList) List_@(static_cast<List_@&&>(p->tList));','List_@* const pList = &pTo->tList;\n            pTo->n00 = p->n00;\n            pList->pData = nullptr;\n            pList->nSize = 0;\n            pList->nBits = 0;\n            pList->sub_00000001408FDCB0(&p->tList);'][int(os.environ.get('E','0'))]
+K9='struct Key_@\n{\n    int n;                                  // 0x00\n\n    __forceinline Key_@(const Key_@& t) : n(t.n) {}\n    __forceinline Key_@& operator=(const Key_@& t) { n = t.n; return *this; }\n};\n'
+def key9(x,k): return (K9 if k else K9.replace('\n\n    __forceinline Key_@(const Key_@& t) : n(t.n) {}\n    __forceinline Key_@& operator=(const Key_@& t) { n = t.n; return *this; }',''))+x.replace('    int n00;                                // 0x00','    Key_@ n00;                              // 0x00')
+R('1408FD9B0','gap',"",GA,Ts={a+b+c+str(k):key9(lst8(a+b+c),k)  for a in 'abc' for b in '01' for c in '04' for k in (0,1)},els='new (pTo) Item(static_cast<Item&&>(*p));',elsw='all',xdtor='sub_00000001408B5140',home=1,gm=[0],al=['p','v'])
+def own(code,pre='',head=''):
+    # keep PushBack as an inline member and put a function of its own after the class; $V the array type, $I the element type
+    def f(s,o=None):
+        m=re.search(r'\n// (0x\w+)\nvoid (Vector_\w+)::PushBack\((.*?)\)\n',s); V=m[2]; va=V[7:]
+        s=s.replace(m[0],'\n__forceinline void %s::PushBack(%s)\n'%(V,m[3])).rstrip().replace('    void PushBack(','    __forceinline void PushBack(')
+        I='Entry_'+va if 'Entry_'+va in s else 'Item_'+va
+        fx=lambda x:x.replace('$V',V).replace('$I',I).replace('@',va)
+        s=s.replace('#include <new>\n','#include <new>\n'+fx(head),1)
+        return s+'\n\n'+fx(pre)+'\n// '+m[1]+'\n'+fx(code)
+    return f
+PT='struct Item\n{\n    void* p00;                              // 0x00\n};\n'
+R('1405EA580','push',PT,'adds a pointer to the list kept for the whole program, when there is one to add',plain=1,al=['p','v'],xf=own('''void AddItemUnlessNull(void* pItem)
+{
+    if (!pItem)
+        return;
+    g_0000000141A455F0.PushBack(reinterpret_cast<const $I&>(pItem));
+}
+''','extern $V g_0000000141A455F0;   // 0x0000000141A455F0\n// iblis: differs the same global, seen as the array it is\n'))
+PV="typedef void* Item;\n"
+R('140A35F40','push','','takes a client in: files it under its number and in both tables, under the lock',Ts={'a':'typedef void* Item;\n'},nm='Entry_140A35F40',plain=1,copy='*pTo = *p;',app='*(%s) = %s;',one=[0,1,2],al=['p','v'],xf=own('''void Owner_@::Add(Client_@* pClient)
+{
+    AcquireSRWLockExclusive(aLock);
+    unsigned long long nKey = pClient->nId;
+    sub_0000000140A2C8D0(&aById, &nKey);
+    tClients.PushBack(reinterpret_cast<void*&>(pClient));
+    sub_0000000140A2C8D0(&aByName, &pClient->aName);
+    ReleaseSRWLockExclusive(aLock);
+}
+''','''struct Client_@
+{
+    void* a00[6];                           // 0x00
+    unsigned long long nId;                 // 0x30
+    void* a38[4];                           // 0x38
+    void* aName;                            // 0x58
+};
+struct Owner_@
+{
+    void* a00[5];                           // 0x00
+    void* aLock[6];                         // 0x28
+    void* aById[3];                         // 0x58
+    void* aByName[3];                       // 0x70
+    $V tClients;                            // 0x88
+
+    void Add(Client_@* pClient);
+};
+void* sub_0000000140A2C8D0(void* pMap, void* pKey);   // 0x0000000140A2C8D0
+''','extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(void* pLock);\nextern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(void* pLock);\n'))
+R('1408FE020','push','struct Item\n{\n    int n00;                                // 0x00\n    void* p08;                              // 0x08\n};\n','closes the open run: keeps it when it holds anything, otherwise gives the slot back',plain=1,al=['p','v'],xf=own('''void Owner_@::Close()
+{
+    if (nCount)
+    {
+        $I tRun;
+        tRun.n00 = nCount;
+        tRun.p08 = pRun;
+        tRuns.PushBack(tRun);
+        nCount = 0;
+    }
+    else
+        sub_0000000140A15F10(pHost + 0x13B8, 0xE, pRun);
+    pRun = nullptr;
+    sub_00000001409010A0(pHost + 0x348, pSlot);
+    pSlot = nullptr;
+}
+''','''struct Owner_@
+{
+    char* pHost;                            // 0x00
+    void* p08;                              // 0x08
+    void* pRun;                             // 0x10
+    void* pSlot;                            // 0x18
+    void* p20;                              // 0x20
+    int nCount;                             // 0x28
+    $V tRuns;                               // 0x30
+
+    void Close();
+};
+void sub_0000000140A15F10(void* pTable, int nKind, void* pRun);   // 0x0000000140A15F10
+void sub_00000001409010A0(void* pPool, void* pItem);   // 0x00000001409010A0
+'''))
+def ownf(code,pre='',head=''):
+    # the same for any member: Add, Resize, ... becomes inline and the function of its own follows the class
+    def f(s,o=None):
+        m=re.search(r'\n// (0x\w+)\n(\S+) (Vector_\w+)::(\w+)\((.*?)\)\n',s); V=m[3]; va=V[7:]
+        s=s.replace(m[0],'\n__forceinline %s %s::%s(%s)\n'%(m[2],V,m[4],m[5])).rstrip()
+        s=re.sub(r'\n    (\S+ %s\()'%m[4],r'\n    __forceinline \1',s,1)
+        fx=lambda x:x.replace('$V',V).replace('$I','Item_'+va).replace('@',va)
+        s=s.replace('#include <new>\n','#include <new>\n'+fx(head),1)
+        return s+'\n\n'+fx(pre)+'\n// '+m[1]+'\n'+fx(code)
+    return f
+R('1403334A0','emplace',"""struct Item
+{
+    char* pData = nullptr;                  // 0x00
+    unsigned long long nSize = 0;           // 0x08
+    unsigned long long nBits = 0;           // 0x10
+
+    void sub_000000014024D890(char* pWhere, const char* pFrom, const char* pEnd);   // 0x000000014024D890
+};
+""",'adds text to the last part of the entry with this number, or to a new part; false when there is no such entry or the part is over its size',reloc='sub_0000000140333C40',al=['p','v'],ret=0,xf=ownf("""bool AddText(int nId, const char* pText, unsigned long long nLength, bool bNewPart)
+{
+    Entry_@* p = g_0000000141EDDBE0[static_cast<unsigned char>(nId)];
+    while (p && p->nId != nId)
+        p = p->pNext;
+    if (!p)
+        return false;
+    $V& t = p->tParts;
+    if (bNewPart)
+        t.Add();
+    if (!t.nSize)
+        return false;
+    $I& tLast = t.pData[t.nSize - 1];
+    tLast.sub_000000014024D890(tLast.pData + tLast.nSize, pText, pText + nLength);
+    if (t.pData[t.nSize - 1].nSize > 0x4000 && (t.nSize == 1 || *reinterpret_cast<int*>(t.pData[t.nSize - 1].pData) == static_cast<int>(0xAA55AA55)))
+        return false;
+    if (!nLength)
+        p->nFlags |= 8;
+    return true;
+}
+""","""struct Entry_@
+{
+    int nId;                                // 0x000
+    char a004[0x2AC];                       // 0x004
+    $V tParts;                              // 0x2B0
+    char a2C8[0x248];                       // 0x2C8
+    unsigned int nFlags;                    // 0x510
+    char a514[0x14C];                       // 0x514
+    Entry_@* pNext;                         // 0x660
+};
+extern Entry_@* g_0000000141EDDBE0[];   // 0x0000000141EDDBE0
+"""))
+R('140667050','push',"""struct Object_@
+{
+    virtual void Destroy(unsigned int nFlags);
+};
+struct Heap_@
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+extern Heap_@ g_0000000141A87F18;   // 0x0000000141A87F18
+struct Item
+{
+    Object_@* p;                            // 0x00
+
+    __forceinline Item(Object_@* t) : p(t) {}
+    __forceinline Item(Item&& t) : p(t.Release()) {}
+    __forceinline Object_@* Release()
+    {
+        Object_@* const pOut = p;
+        p = nullptr;
+        return pOut;
+    }
+    __forceinline ~Item()
+    {
+        if (p)
+        {
+            p->Destroy(0);
+            reinterpret_cast<Heap_@*>(&g_0000000141A87F18)->Free(p);
+        }
+    }
+};
+void sub_00000001406683D0(Item* pFirst, Item* pLast);   // 0x00000001406683D0
+""",'takes an object into the list, when there is one',xdtor='sub_00000001406683D0',al=['p','v'],mv=1,sel=['new (pTo) Item(nIndex < nSize ? pData[nIndex].Release() : tValue.Release());','Object_@* const pTaken = nIndex < nSize ? pData[nIndex].Release() : tValue.Release();\n    new (pTo) Item(pTaken);','pData[nSize].p = nIndex < nSize ? pData[nIndex].Release() : tValue.Release();'],one=[0,1,2],slot=[1,2],xf=ownf("""void Owner_@::Take(Object_@* pObject)
+{
+    if (!pObject)
+        return;
+    $I tNew(pObject);
+    tItems.PushBack(static_cast<$I&&>(tNew));
+}
+""","""struct Owner_@
+{
+    void* a00[11];                          // 0x00
+    $V tItems;                              // 0x58
+
+    void Take(Object_@* pObject);
+};
+"""))
+R('1402B2400','emplace','','adds an empty part to the list of the given kind',Ts={'a': 'struct Item\n{\n    int n00 = 0;                            // 0x00\n    int n04 = 0;                            // 0x04\n    int n08 = 0;                            // 0x08\n    int n0C = 0;                            // 0x0C\n    int n10 = 0;                            // 0x10\n    int n14 = 0;                            // 0x14\n    int n18 = 0;                            // 0x18\n    int n1C = 0;                            // 0x1C\n    int n20 = -1;                           // 0x20\n    short n24 = 0;                          // 0x24\n    short a26[4] = {};                      // 0x26\n    short a2E[5];                           // 0x2E\n    void* p38 = nullptr;                    // 0x38\n    void* p40 = nullptr;                    // 0x40\n    void* p48 = nullptr;                    // 0x48\n};\n', 'b': 'struct Item\n{\n    int n00 = 0;                            // 0x00\n    int a04[7] = {};                        // 0x04\n    int n20 = -1;                           // 0x20\n    short n24 = 0;                          // 0x24\n    short a26[4] = {};                      // 0x26\n    short a2E[5];                           // 0x2E\n    void* p38 = nullptr;                    // 0x38\n    void* p40 = nullptr;                    // 0x40\n    void* p48 = nullptr;                    // 0x48\n};\n', 'c': 'struct Part_@\n{\n    int n04 = 0;                            // 0x04\n    int n08 = 0;                            // 0x08\n    int n0C = 0;                            // 0x0C\n    int n10 = 0;                            // 0x10\n    int n14 = 0;                            // 0x14\n    int n18 = 0;                            // 0x18\n    int n1C = 0;                            // 0x1C\n};\nstruct Item\n{\n    int n00 = 0;                            // 0x00\n    Part_@ t04;                             // 0x04\n    int n20 = -1;                           // 0x20\n    short n24 = 0;                          // 0x24\n    short a26[4] = {};                      // 0x26\n    short a2E[5];                           // 0x2E\n    void* p38 = nullptr;                    // 0x38\n    void* p40 = nullptr;                    // 0x40\n    void* p48 = nullptr;                    // 0x48\n};\n', 'd': 'struct Part_@\n{\n    int n04 = 0;                            // 0x04\n    int n08 = 0;                            // 0x08\n    int n0C = 0;                            // 0x0C\n    int n10 = 0;                            // 0x10\n    int n14 = 0;                            // 0x14\n    int n18 = 0;                            // 0x18\n    int n1C = 0;                            // 0x1C\n};\nstruct Item\n{\n    int n00 = 0;                            // 0x00\n    Part_@ t04;                             // 0x04\n    int n20 = -1;                           // 0x20\n    short n24 = 0;                          // 0x24\n    char a26[8] = {};                       // 0x26\n    char a2E[10];                           // 0x2E\n    void* p38 = nullptr;                    // 0x38\n    void* p40 = nullptr;                    // 0x40\n    void* p48 = nullptr;                    // 0x48\n};\n', 'e': 'struct Part_@\n{\n    int n04 = 0;                            // 0x04\n    int n08 = 0;                            // 0x08\n    int n0C = 0;                            // 0x0C\n    int n10 = 0;                            // 0x10\n    int n14 = 0;                            // 0x14\n    int n18 = 0;                            // 0x18\n    int n1C = 0;                            // 0x1C\n};\nstruct Item\n{\n    unsigned int bA : 8 = 0;                // 0x00\n    unsigned int bB : 24 = 0;\n    Part_@ t04;                             // 0x04\n    int n20 = -1;                           // 0x20\n    short n24 = 0;                          // 0x24\n    short a26[4] = {};                      // 0x26\n    short a2E[5];                           // 0x2E\n    void* p38 = nullptr;                    // 0x38\n    void* p40 = nullptr;                    // 0x40\n    void* p48 = nullptr;                    // 0x48\n};\n'},reloc='sub_00000001402BE6D0',al=['p','v'],ret=0,xf=ownf("""void AddPart(char nKind)
+{
+    if (static_cast<unsigned char>(nKind - 1) > 2)
+    {
+        sub_00000001407C0350(6, "", sub_00000001407C0760(), 0);
+        exit(-1);
+    }
+    Entry_@* const p = g_0000000141E14C40[static_cast<unsigned char>(nKind)].p;
+    sub_00000001407D3330(p->pDA8, 0, 0);
+    p->tParts.Add();
+}
+""","""struct Entry_@
+{
+    char a000[0xDA8];                       // 0x000
+    void* pDA8;                             // 0xDA8
+    $V tParts;                              // 0xDB0
+};
+struct Slot_@
+{
+    Entry_@* p;                             // 0x00
+    void* p08;                              // 0x08
+};
+extern Slot_@ g_0000000141E14C40[];   // 0x0000000141E14C40
+void sub_00000001407D3330(void* p, int n, int m);   // 0x00000001407D3330
+const char* sub_00000001407C0760();   // 0x00000001407C0760
+void sub_00000001407C0350(int nCategory, const char* szMessage, const char* pReturnAddress, int nLine);   // 0x00000001407C0350
+[[noreturn]] void exit(int nCode);   // 0x00000001415765C8
+"""))
+INS='''struct Inserter_@
+{
+    $V* pVector;                            // 0x00
+
+    __forceinline explicit Inserter_@($V* p) : pVector(p) {}
+    __forceinline Inserter_@& operator=(const $I& t) { pVector->PushBack(t); return *this; }
+    __forceinline Inserter_@& operator*() { return *this; }
+    __forceinline Inserter_@& operator++() { return *this; }
+};
+'''
+R('140536F30','push','struct Item\n{\n    void* pKey;                             // 0x00\n    void* pValue;                           // 0x08\n\n    __forceinline Item(void* a, void* b) : pKey(a), pValue(b) {}\n    __forceinline Item(const Item& t) : pKey(t.pKey), pValue(t.pValue) {}\n};\n','lists each entry of a range by its key and the place of its value',plain=1,al=['p','v'],copy='new (pTo) Item(*p);',xf=ownf('''Inserter_@ ListEntries(Entry_@* p, Entry_@* pEnd, Inserter_@ tOut)
+{
+    for (; p != pEnd; ++p)
+        tOut.pVector->PushBack($I(p->pKey, p->aValue));
+    return tOut;
+}
+''',INS+'''struct Entry_@
+{
+    void* pKey;                             // 0x00
+    void* aValue[8];                        // 0x08
+};
+'''))
+R('140536930','push','struct Item\n{\n    void* p00;                              // 0x00\n    bool b08;                               // 0x08\n\n    __forceinline Item(const Item& t) : p00(t.p00), b08(t.b08) {}\n};\n','runs a range through a function and appends what it gives',plain=1,al=['p','v'],copy='new (pTo) Item(*p);',xf=ownf('''Inserter_@ Transform(void** p, void** pEnd, Inserter_@ tOut, Function_@& tFunction)
+{
+    for (; p != pEnd; ++p)
+        tOut.pVector->PushBack(tFunction.sub_000000014052EF10(*p));
+    return tOut;
+}
+''',INS+'''struct Function_@
+{
+    $I sub_000000014052EF10(void* p);   // 0x000000014052EF10
+};
+'''))
+R('140D1E860','push','''extern const void* const g_000000014179CD28[];   // 0x000000014179CD28
+extern const void* const g_000000014179CDF8[];   // 0x000000014179CDF8
+struct Base_@
+{
+    const void* const* pVtbl;               // 0x00
+    bool b08;                               // 0x08
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
+    bool b28;                               // 0x28
+    void* p30;                              // 0x30
+    void* p38;                              // 0x38
+
+    __forceinline Base_@(const Base_@& t) : pVtbl(g_000000014179CD28), b08(t.b08), p10(t.p10), p18(t.p18), p20(t.p20), b28(t.b28), p30(t.p30), p38(t.p38) {}
+};
+struct Item : Base_@
+{
+    void* p40;                              // 0x40
+    bool b48;                               // 0x48
+    int n4C;                                // 0x4C
+    bool b50;                               // 0x50
+
+    __forceinline Item(const Item& t) : Base_@(t), p40((pVtbl = g_000000014179CDF8, t.p40)), b48(t.b48), n4C(t.n4C), b50(t.b50) {}
+    __forceinline ~Item() { reinterpret_cast<void (*)(Item*, unsigned int)>(const_cast<void*>(pVtbl[0]))(this, 0); }
+};
+void sub_0000000140D1F0B0(Item* pFirst, Item* pLast, Item* pTo);   // 0x0000000140D1F0B0
+''',PU,xmove='sub_0000000140D1F0B0',al=['p','v'])
+R('1402BD400','resize','',"sets the length of the array; new elements are empty",Ts={k:'#include <string.h>\nstruct Item\n{\n'+v+'};\n' for k,v in {'a':'    void* p00 = nullptr;                    // 0x00\n    int n08 = 0xFFFF;                       // 0x08\n    short n0C = 0;                          // 0x0C\n    short a0E[6] = {};                      // 0x0E\n    short n1A;                              // 0x1A\n','b':'    int n00 = 0;                            // 0x00\n    int n04 = 0;                            // 0x04\n    int n08 = 0xFFFF;                       // 0x08\n    short n0C = 0;                          // 0x0C\n    short a0E[6] = {};                      // 0x0E\n    short n1A;                              // 0x1A\n','c':'    int n00 = 0;                            // 0x00\n    int n04 = 0;                            // 0x04\n    int n08 = 0xFFFF;                       // 0x08\n    short n0C = 0;                          // 0x0C\n    char a0E[12] = {};                      // 0x0E\n    short n1A;                              // 0x1A\n'}.items()},plain=1,al=['p','v'])
+_s=open(os.path.abspath(__file__)).read(); _i=_s.index("R('140D1E860'"); VB=_s[_s.index("'''",_i)+3:_s.index("''',PU",_i)]
+_f=['b08','p10','p18','p20','b28','p30','p38']; _g=['p40','b48','n4C','b50']
+VB=VB.replace("p38(t.p38) {}\n","p38(t.p38) {}\n    __forceinline Base_@& operator=(const Base_@& t)\n    {\n"+''.join('        %s = t.%s;\n'%(x,x) for x in _f)+"        return *this;\n    }\n").replace("b50(t.b50) {}\n","b50(t.b50) {}\n    __forceinline Item& operator=(const Item& t)\n    {\n        Base_@::operator=(t);\n"+''.join('        %s = t.%s;\n'%(x,x) for x in _g)+"        return *this;\n    }\n").replace("void sub_0000000140D1F0B0","Item* sub_0000000140D1F0B0")
+R('140D26FA0','gap','',GA,Ts={k:VB.replace(a,b) for k,(a,b) in {'a':('@@@','@@@'),'b':('        Base_@::operator=(t);\n        p40','        Base_@::operator=(static_cast<const Base_@&>(t));\n        p40'),'c':('        Base_@::operator=(t);\n',''.join('        %s = t.%s;\n'%(x,x) for x in _f))}.items()},xmove='sub_0000000140D1F0B0',assign='*--pTo = *--pLast;',al=['p','v'])
+def t139(k):
+    P0='struct Item\n{\n    Text_@ tFirst;                          // 0x00\n    int n28;                                // 0x28\n    Text_@ tSecond;                         // 0x30\n    int n58;                                // 0x58\n    short n5C;                              // 0x5C\n    Text_@ tThird;                          // 0x60\n\n    Item(Item&& t) = default;\n    Item(const Item& t) = default;\n};\n'
+    T0=T139
+    a='struct A_@\n{\n    Text_@ tText;                           // 0x00\n    int n28;                                // 0x28\n\n    A_@(A_@&& t) = default;\n    A_@(const A_@& t) = default;\n};\n'
+    b='struct B_@\n{\n    int n00;                                // 0x00\n    short n04;                              // 0x04\n    Text_@ tText;                           // 0x08\n\n    B_@(B_@&& t) = default;\n    B_@(const B_@& t) = default;\n};\n'
+    c='struct C_@\n{\n    int n00;                                // 0x00\n    short n04;                              // 0x04\n\n    C_@(C_@&& t) = default;\n    C_@(const C_@& t) = default;\n};\n'
+    I=lambda m:'struct Item\n{\n'+m+'\n    Item(Item&& t) = default;\n    Item(const Item& t) = default;\n};\n'
+    X={'a':P0,'b':a+I('    A_@ t00;                                // 0x00\n    A_@ t30;                                // 0x30\n    Text_@ t60;                             // 0x60\n'),
+       'c':b+I('    Text_@ t00;                             // 0x00\n    int n28;                                // 0x28\n    Text_@ t30;                             // 0x30\n    B_@ t58;                                // 0x58\n'),
+       'd':c+I('    Text_@ t00;                             // 0x00\n    int n28;                                // 0x28\n    Text_@ t30;                             // 0x30\n    C_@ t58;                                // 0x58\n    Text_@ t60;                             // 0x60\n'),
+       'e':a+b+I('    A_@ t00;                                // 0x00\n    Text_@ t30;                             // 0x30\n    B_@ t58;                                // 0x58\n'),
+       'f':a+c+I('    A_@ t00;                                // 0x00\n    Text_@ t30;                             // 0x30\n    C_@ t58;                                // 0x58\n    Text_@ t60;                             // 0x60\n')}
+    b2=c+'struct B_@\n{\n    C_@ t00;                                // 0x00\n    Text_@ tText;                           // 0x08\n\n    B_@(B_@&& t) = default;\n    B_@(const B_@& t) = default;\n};\n'
+    X['g']=X['c'].replace(b,b2); X['h']=X['e'].replace(b,b2)
+    return T0+X[k]+'void sub_000000014133FAF0(Item* pFirst, Item* pLast);   // 0x000000014133FAF0\n'
+T139='''struct Text_@
+{
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    void* a10[3];                           // 0x10
+
+    void sub_000000014005CDA0(const char* pFrom, unsigned long long nLength);   // 0x000000014005CDA0
+    Text_@(Text_@&& other);   // 0x000000014005D060
+    __forceinline Text_@(const Text_@& t) { sub_000000014005CDA0(t.pData, t.nSize); }
+};
+'''
+R('14006ADF0','resize','','sets the length of the array; new elements are empty',Ts={'a':'''extern const void* const g_0000000141749DB0[];   // 0x0000000141749DB0
+struct Item;
+void sub_000000014071AD10(Item* pItem);   // 0x000000014071AD10
+struct Item
+{
+    const void* const* pVtbl = g_0000000141749DB0;   // 0x00
+    void* p08 = nullptr;                    // 0x08
+    void* p10 = nullptr;                    // 0x10
+    void* p18 = nullptr;                    // 0x18
+    void* p20 = nullptr;                    // 0x20
+    void* p28 = nullptr;                    // 0x28
+    void* p30 = nullptr;                    // 0x30
+    void* p38 = nullptr;                    // 0x38
+    void* p40 = nullptr;                    // 0x40
+    void* p48 = nullptr;                    // 0x48
+    void* p50 = nullptr;                    // 0x50
+    void* p58 = nullptr;                    // 0x58
+    void* p60 = nullptr;                    // 0x60
+    void* p68 = nullptr;                    // 0x68
+    void* p70 = nullptr;                    // 0x70
+    void* p78 = nullptr;                    // 0x78
+    void* p80 = nullptr;                    // 0x80
+    void* p88;                              // 0x88
+
+
+    __forceinline ~Item() { sub_000000014071AD10(this); }
+};
+Item* sub_000000014006B870(Item* pTo, const Item* pFrom);   // 0x000000014006B870
+'''},copy='sub_000000014006B870(pTo, p);',al=['p','v'])
+_x=''.join('    void* p%02X;                              // 0x%02X\n'%(o,o) for o in range(8,0x90,8))
+R_=''
+
+def expl(x):   # write out the defaulted move and copy constructors of every struct, memberwise and inline
+    def f(m):
+        me=m[1]; b=m[2].replace('/*','//'); L=re.findall(r'\n    (?!__force)([\w@]+[*]?) (\w+);',b)
+        mv=', '.join('%s(%s)'%(n,'static_cast<%s&&>(t.%s)'%(t,n) if t.endswith('_@') else 't.'+n) for t,n in L); cp=', '.join('%s(t.%s)'%(n,n) for t,n in L)
+        return m[0].replace('    %s(%s&& t) = default;'%(me,me),'    __forceinline %s(%s&& t) : %s {}'%(me,me,mv)).replace('    %s(const %s& t) = default;'%(me,me),'    __forceinline %s(const %s& t) : %s {}'%(me,me,cp))
+    return re.sub(r'struct ([\w@]+)\n\{(.*?)\n\};',f,x,flags=re.S)
+def full(D):   # both constructors written out for the element too
+    return {k:expl(re.sub(r'(struct Item\n\{.*?)\n\};',r'\1\n\n    Item(Item&& t) = default;\n    Item(const Item& t) = default;\n};',v,1,re.S)) for k,v in D.items()}
+_m=[('Text_@','tFirst',0,'c'),('int','n28',0x28,'v'),('Text_@','tSecond',0x30,'c'),('int','n58',0x58,'v'),('short','n5C',0x5C,'v'),('Text_@','tThird',0x60,'c')]
+R('14139ABB0','push','',PU,Ts=full(tgrp(T139,_m,copy=True,post='void sub_000000014133FAF0(Item* pFirst, Item* pLast);   // 0x000000014133FAF0\n')),xdtor='sub_000000014133FAF0',one=[0],incr=[0,1],mv=[0],al=['p','v'])

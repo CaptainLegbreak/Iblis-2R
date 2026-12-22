@@ -21,11 +21,11 @@ PFN='''struct MemoryTable_@
     void* (*pAllocate)(IMemory_@* pThis, unsigned long long nSize, unsigned long long nAlignment);
 };
 '''
-AX=dict(pf=[1,0],one=[0,1,2],v17=[1,0],inc=['++p, ++pTo','++pTo, ++p'],mr=[1,0],dt=['r','e','p'],grow=['max','step','ge'],old=[1,0],half=['/ 2','>> 1'],ord=[0,1],al=['v','p'],
-  slot=[1,0,2],incr=[0,1],idx=[0,1],ref=[0,1],er=[0,1,2],rl=[0,1],gi=[0,1,2,3,4,5,6,7],gn=[0,1,2],gm=[0,1],gb=[0,1,2],gq=[0,1],gl=[0,1,2],mo=[0,1,2,3,4,5],gw=[0,1,2,3,4,5,6,7,8,9])
-USE=dict(push=['v17','pf','inc','mr','dt','grow','old','half','ord','al','slot','incr','idx','one','mo'],reserve=['v17','pf','mo','inc','mr','dt','grow','old','half','ord','al'],
-  emplace=['v17','pf','mo','inc','mr','dt','grow','old','half','ord','al','slot','ref'],resize=['v17','pf','mo','inc','mr','dt','grow','old','half','ord','al','er','rl'],gap=['v17','dt','old','half','ord','al','gi','gn','gm','gb','gw','gq','gl'])
-def unit(va,T,desc,o):
+AX=dict(wr=[0,1,2,3],af=[0,1],it=[0,1,2,3,4,5,6,7],sc=[0,1],hd=[0,1,2,3,4,5,6],ap=[0,1,2],mm=[0,1],tn=[0,1,2,3,4],tl=[0,1],off=[0,1],wh=[0,1],gc=[16],pf=[1,0],one=[0,1,2],v17=[1,0],inc=['++p, ++pTo','++pTo, ++p'],mr=[1,0],dt=['r','e','p'],grow=['max','step','ge'],old=[1,0],half=['/ 2','>> 1'],ord=[0,1],al=['v','p'],
+  slot=[1,0,2],incr=[0,1],idx=[0,1],ref=[0,1],er=[0,1,2,3,4,5],rl=[0,1],gi=[0,1,2,3,4,5,6,7],gn=[0,1,2],gm=[0,1],gb=[0,1,2],gq=[0,1],gl=[0,1,2],mo=[0,1,2,3,4,5],gw=[0,1,2,3,4,5,6,7,8,9])
+USE=dict(insert=['v17','pf','mo','inc','mr','dt','grow','old','half','ord','al','hd','it','sc','wh','ap','mm','tn'],place=['v17','pf','mo','inc','mr','dt','grow','old','half','ord','al','hd','tl','off','wh','sc'],push=['v17','pf','inc','mr','dt','grow','old','half','ord','al','slot','incr','idx','one','mo'],reserve=['v17','pf','mo','inc','mr','dt','grow','old','half','ord','al'],
+  emplace=['v17','pf','mo','inc','mr','dt','grow','old','half','ord','al','slot','ref'],resize=['v17','pf','mo','inc','mr','dt','grow','old','half','ord','al','er','rl'],gap=['v17','dt','old','half','ord','al','gi','gn','gm','gb','gw','gq','gl','wr','af'])
+def unit0(va,T,desc,o):
     k=o['kind']; mem=o.get('mem','get'); cea=mem=='cea'
     M='g_0000000141D0CEA0' if cea else 'sub_0000000140BB4BD0()'
     FREE='reinterpret_cast<IMemory_@*>(&g_0000000141D0CEA0)->Free(%s)' if cea else 'sub_0000000140BB4BD0()->Free(%s)'
@@ -121,7 +121,8 @@ struct Vector_@
         if o['slot']: s+='    Item* const pTo = pData + nSize;\n' if o['slot']==1 else '    Item* pAt = pData + nSize;\n    Item*& pTo = pAt;\n'; at='pTo'
         own='(*this)[nIndex]' if o['idx'] else 'pData[nIndex]'
         a,b=app%(at,m(own)),app%(at,m('tValue'))
-        if o['one']:
+        if o.get('sel'): s+='    '+(o['sel'] if isinstance(o['sel'],str) else o['sel'][o['one']])+'\n    ++nSize;\n}\n'
+        elif o['one']:
             x=('const ' if not o.get('mv') else '')+'Item'
             s+=(('    '+x+'* const pFrom = nIndex < nSize ? pData + nIndex : &tValue;\n') if o['one']==1 else '    '+x+'& tFrom = nIndex < nSize ? pData[nIndex] : tValue;\n')+'    '+app%(at,m('*pFrom' if o['one']==1 else 'tFrom'))+'\n    ++nSize;\n}\n'
         elif o['incr']: s+='    if (nIndex < nSize)\n    {\n        %s\n        ++nSize;\n    }\n    else\n    {\n        %s\n        ++nSize;\n    }\n}\n'%(a,b)
@@ -140,8 +141,12 @@ struct Vector_@
             memmove(pFirst, pLast, (pEnd - pLast) * sizeof(Item));
             nSize = pFirst + (pEnd - pLast) - pData;
 '''}[1 if o.get('plain') else 0]
+        if o.get('plain') and o['er']>2: EB='''            const unsigned long long nBytes = (pData + nSize - pLast) * sizeof(Item);
+            memmove(pFirst, pLast, nBytes);
+            nSize = reinterpret_cast<Item*>(reinterpret_cast<char*>(pFirst) + nBytes) - pData;
+'''
         s+=('    __forceinline void Erase(Item* pFirst, Item* pLast)\n    {\n        if (pFirst != pLast)\n        {\n%s        }\n    }\n'%EB)
-        er=o.get('erase') or ['        Erase(pData + nCount, pData + nSize);\n','        Erase(&pData[nCount], &pData[nSize]);\n','        Item* const pLast = pData + nSize;\n        Item* const pFirst = pData + nCount;\n        Erase(pFirst, pLast);\n'][o['er']]
+        er=o.get('erase') or ['        Erase(pData + nCount, pData + nSize);\n','        Erase(&pData[nCount], &pData[nSize]);\n','        Item* const pLast = pData + nSize;\n        Item* const pFirst = pData + nCount;\n        Erase(pFirst, pLast);\n'][o['er']%3]
         s+='''    void Resize(unsigned long long nCount);
 };
 
@@ -163,6 +168,133 @@ void Vector_@::Resize(unsigned long long nCount)
     }
 }
 '''
+    if k=='place':
+        g=o['gapfn']; K=o.get('key','int'); F=o.get('kf','n00'); mk=o.get('make','new (%s) Item();'); asg=o.get('assign','*%s = Item();')
+        s=s.replace('struct Vector_@\n','''// Where new elements go: [pFirst, pAssign) holds old elements to assign over, [pAssign, pLast) is raw memory.
+struct Gap_@
+{
+    Item* pFirst;                           // 0x00
+    Item* pAssign;                          // 0x08
+    Item* pLast;                            // 0x10
+};
+
+struct Vector_@
+''',1)
+        H=['''    Item* pLower = pData;
+    Item* const pEnd = pData + nSize;
+    Item* pLast = pLower + nSize;
+''','''    Item* pLower = pData;
+    Item* const pBegin = pLower;
+    Item* pLast = pLower + nSize;
+    Item* const pEnd = pBegin + nSize;
+''','''    Item* const pBegin = pData;
+    Item* const pEnd = pBegin + nSize;
+    Item* pLower = pBegin;
+    Item* pLast = pEnd;
+'''][o['hd']%3]
+        off=['        const long long nAt = pLower - pData;\n','        const long long nAt = reinterpret_cast<char*>(pLower) - reinterpret_cast<char*>(pData);\n'][o['off']]
+        res=['pData + nAt','reinterpret_cast<Item*>(reinterpret_cast<char*>(pData) + nAt)'][o['off']]
+        gp=off+(['''        const Gap_@ tGap = %s(pLower);
+        Item* const pLive = tGap.pFirst;
+        Item* const pRaw = tGap.pAssign;
+''','''        Item* pLive;
+        Item* pRaw;
+        {
+            const Gap_@ tGap = %s(pLower);
+            pLive = tGap.pFirst;
+            pRaw = tGap.pAssign;
+        }
+'''][o['sc']]+'''        if (pLive == pRaw)
+            %s
+        else
+            %s
+''')%(g,mk%'pRaw',asg%'pLive')
+        add='''        if (nSize == nCapacity)
+            Reserve(nCapacity + 1);
+        Item* const pNew = pData + nSize;
+        %s
+        ++nSize;
+'''%(mk%'pNew')
+        if o['tl']==0: T1='    if (pLower == pEnd)\n    {\n'+add+'        return pNew;\n    }\n    if (nKey >= pLower->%s)\n        return pLower;\n'%F+re.sub(r'(?m)^    ','',gp)+'    return %s;\n'%res
+        else: T1='    Item* pWhere;\n    if (pLower == pEnd)\n    {\n'+add+'        pWhere = pNew;\n    }\n    else if (pWhere = pLower, nKey < pLower->%s)\n    {\n'%F+gp+'        pWhere = %s;\n    }\n    return pWhere;\n'%res
+        s+='    Gap_@ %s(Item* pWhere);   // 0x%s\n    Item* Place(const %s& nKey);\n};\n\n// 0x@@\nItem* Vector_@::Place(const %s& nKey)\n{\n'%(g,g[4:],K,K)+H+'''    while (pLower != pLast)
+    {
+        Item*%s pMiddle = pLower + (pLast - pLower) / 2;
+        if (pMiddle->%s < nKey)
+            pLower = pMiddle + 1;
+        else
+            pLast = pMiddle;
+    }
+'''%(' const' if o['wh'] else '',F)+T1+'}\n'
+    if k=='insert':
+        g=o['gapfn']; F=o.get('kf','n00'); P=o['params']; IT=o['it']
+        s=s.replace('struct Vector_@\n','''// Where new elements go: [pFirst, pAssign) holds old elements to assign over, [pAssign, pLast) is raw memory.
+struct Gap_@
+{
+    Item* pFirst;                           // 0x00
+    Item* pAssign;                          // 0x08
+    Item* pLast;                            // 0x10
+};
+struct Result_@
+{
+    Item* pItem;                            // 0x00
+    bool bNew;                              // 0x08
+};
+
+struct Vector_@
+''',1)
+        H=['''    Item* pLower = pData;
+    Item* const pEnd = pData + nSize;
+    Item* pLast = pLower + nSize;
+''','''    Item* pLower = pData;
+    Item* const pBegin = pLower;
+    Item* pLast = pLower + nSize;
+    Item* const pEnd = pBegin + nSize;
+''','''    Item* const pBegin = pData;
+    Item* const pEnd = pBegin + nSize;
+    Item* pLower = pBegin;
+    Item* pLast = pEnd;
+''','','','',''][o['hd']]
+        K='tNew.'+F if not IT&4 else 'nKey'
+        mv=['static_cast<Item&&>(tNew)','tNew'][o['mm']]
+        app=o.get('app') or '''        if (nSize == nCapacity)
+            Reserve(nCapacity + 1);
+%s        ++nSize;
+'''%['        new (pData + nSize) Item(%s);\n'%mv,'        Item* pAt = pData + nSize;\n        Item*& pTo = pAt;\n        new (pTo) Item(%s);\n'%mv,'        Item* const pTo = pData + nSize;\n        new (pTo) Item(%s);\n'%mv][o['ap']]
+        gap=(['''        const Gap_@ tGap = %s(pLower);
+        Item* const pLive = tGap.pFirst;
+        Item* const pRaw = tGap.pAssign;
+''','''        Item* pLive;
+        Item* pRaw;
+        {
+            const Gap_@ tGap = %s(pLower);
+            pLive = tGap.pFirst;
+            pRaw = tGap.pAssign;
+        }
+'''][o['sc']])%g+'''        if (pLive == pRaw)
+            new (pRaw) Item(%s);
+        else
+            *pLive = %s;
+'''%(mv,mv)
+        LP='''    while (pLower != pLast)
+    {
+        Item*%s pMiddle = pLower + (pLast - pLower) / 2;
+        if (pMiddle->%s < %s)
+            pLower = pMiddle + 1;
+        else
+            pLast = pMiddle;
+    }
+'''%(' const' if o['wh'] else '',F,K)
+        KT=o.get('key','unsigned int')
+        if o['hd']>2:
+            s+='    static __forceinline Item* LowerBound(Item* pLower, Item* pLast, const '+KT+'& nFind)\n    {\n'+re.sub(r'(?m)^(?=.)','    ',LP).replace(K+')','nFind)')+'        return pLower;\n    }\n'
+            LP=['    Item* const pEnd = pData + nSize;\n    Item* const pLower = LowerBound(pData, pEnd, %s);\n','    Item* const pBegin = pData;\n    Item* const pEnd = pBegin + nSize;\n    Item* const pLower = LowerBound(pBegin, pEnd, %s);\n','    Item* const pLower = LowerBound(pData, pData + nSize, %s);\n    Item* const pEnd = pData + nSize;\n','    Item* const pBegin = pData;\n    Item* const pLower = LowerBound(pBegin, pBegin + nSize, %s);\n    Item* const pEnd = pBegin + nSize;\n'][o['hd']-3]%K
+        idx='const long long nAt = pLower - pData;'
+        if IT&3==0: B='    '+idx+'\n    if (pLower == pEnd)\n    {\n'+app+'    }\n    else if (!(%s < pLower->%s))\n    {\n        return { pLower, false };\n    }\n    else\n    {\n'%(K,F)+gap+'    }\n    return { pData + nAt, true };\n'
+        elif IT&3==1: B='    if (pLower == pEnd)\n    {\n        '+idx+'\n'+app+'        return { pData + nAt, true };\n    }\n    if (!(%s < pLower->%s))\n        return { pLower, false };\n    {\n        '%(K,F)+idx+'\n'+gap+'        return { pData + nAt, true };\n    }\n'
+        elif IT&3==2: B='    if (pLower != pEnd && !(%s < pLower->%s))\n        return { pLower, false };\n    '%(K,F)+idx+'\n    if (pLower == pEnd)\n    {\n'+app+'    }\n    else\n    {\n'+gap+'    }\n    return { pData + nAt, true };\n'
+        else: B='    Result_@ tResult;\n    '+idx+'\n    if (pLower == pEnd)\n    {\n'+app+'        tResult.pItem = pData + nAt;\n        tResult.bNew = true;\n    }\n    else if (!(%s < pLower->%s))\n    {\n        tResult.pItem = pLower;\n        tResult.bNew = false;\n    }\n    else\n    {\n'%(K,F)+gap+'        tResult.pItem = pData + nAt;\n        tResult.bNew = true;\n    }\n    return tResult;\n'
+        s+='    Gap_@ %s(Item* pWhere);   // 0x%s\n    Result_@ Insert(%s);\n};\n\n// 0x@@\nResult_@ Vector_@::Insert(%s)\n{\n'%(g,g[4:],P,P)+(lambda t:''.join(t[:o['tn']]+['    Item tNew(nKey, tValue);\n']+t[o['tn']:]))((H+LP).splitlines(True))+B+'}\n'
     if k=='gap':
         a=s.index('    __forceinline void Reserve('); s=s[:a]
         s=s.replace('struct Vector_@\n','''// Where new elements go: [pFirst, pAssign) holds old elements to assign over, [pAssign, pLast) is raw memory.
@@ -244,10 +376,18 @@ struct Vector_@
         if o['gm']: s+=mb+'    Gap_@ InsertGap(Item* pWhere);\n    __forceinline Gap_@ OpenGap(Item* pWhere, unsigned long long nCount);\n};\nGap_@ Vector_@::OpenGap(Item* pWhere, unsigned long long nCount)\n{\n    Gap_@ tGap;\n'+gb+'\n// 0x@@\nGap_@ Vector_@::InsertGap(Item* pWhere)\n{\n    unsigned long long n = 1;\n    return OpenGap(pWhere, n);\n}\n'
         elif o.get('glob'):
             G='g_0000000'+o['glob']
-            s+=mb+'    __forceinline Gap_@ OpenGap(Item* pWhere, unsigned long long nCount);\n};\nextern Vector_@ '+G+';   // 0x0000000'+o['glob']+'\nGap_@ Vector_@::OpenGap(Item* pWhere, unsigned long long nCount)\n{\n    Gap_@ tGap;\n'+gb+'\nstruct Table_@\n{\n    Gap_@ InsertGap(Item* pWhere);\n};\n\n// 0x@@\nGap_@ Table_@::InsertGap(Item* pWhere)\n{\n    unsigned long long n = 1;\n    return '+G+'.OpenGap(pWhere, n);\n}\n'
+            if o['gc']<16:
+                def fs(x):
+                    for b,f in enumerate(('nSize','nCapacity','pData','bNotOwned')): x=re.sub(r'(?<![\w.>])%s\b'%f,('%s.%s'%(G,f) if o['gc']>>b&1 else 't.'+f),x)
+                    return re.sub(r'(?<![\w.:>])(Allocate|MoveBackward|CopyRange|CopyTo|Larger)\(',r'Vector_@::\1(',x)
+                hd='' if o.get('cntp') else '    unsigned long long nCount = 1;\n'
+                pr='Item* pWhere, unsigned long long nCount' if o.get('cntp') else 'Item* pWhere'
+                s+=mb+'};\nextern Vector_@ '+G+';   // 0x0000000'+o['glob']+'\nstruct Table_@\n{\n    Gap_@ InsertGap(%s);\n};\n\n// 0x@@\nGap_@ Table_@::InsertGap(%s)\n{\n'%(pr,pr)+hd+'    Vector_@& t = '+G+';\n    Gap_@ tGap;\n'+fs(gb)
+            else:
+                s+=mb+'    __forceinline Gap_@ OpenGap(Item* pWhere, unsigned long long nCount);\n};\nextern Vector_@ '+G+';   // 0x0000000'+o['glob']+'\nGap_@ Vector_@::OpenGap(Item* pWhere, unsigned long long nCount)\n{\n    Gap_@ tGap;\n'+gb+'\nstruct Table_@\n{\n    Gap_@ InsertGap(Item* pWhere);\n};\n\n// 0x@@\nGap_@ Table_@::InsertGap(Item* pWhere)\n{\n    unsigned long long n = 1;\n    return '+G+'.OpenGap(pWhere, n);\n}\n'
         else: s+=mb+'    Gap_@ InsertGap(Item* pWhere);\n};\n\n// 0x@@\nGap_@ Vector_@::InsertGap(Item* pWhere)\n{\n    unsigned long long nCount = 1;\n    Gap_@ tGap;\n'+gb
     if o.get('cntp') and k=='gap':
-        s=s.replace('InsertGap(Item* pWhere)','InsertGap(Item* pWhere, unsigned long long nCount)').replace('    unsigned long long nCount = 1;\n','')
+        s=s.replace('InsertGap(Item* pWhere)','InsertGap(Item* pWhere, unsigned long long nCount)').replace('    unsigned long long nCount = 1;\n','').replace('    unsigned long long n = 1;\n    return %s.OpenGap(pWhere, n);'%('g_0000000'+o.get('glob','')),'    return %s.OpenGap(pWhere, nCount);'%('g_0000000'+o.get('glob','')))
     if o.get('home') and k=='gap':
         s=s.replace('InsertGap(Item* pWhere)','InsertGap(Item* pWhere, unsigned long long nWanted)').replace('    unsigned long long nCount = 1;\n','    unsigned long long nCount = 1;\n    if (nWanted != nCount)\n        __assume(0);   // every caller asks for one\n')
     s=s.replace('@@','0000000'+va).replace('@',va)
@@ -268,10 +408,22 @@ struct Vector_@
         s=head+'// 0x0000000%s\n%s sub_0000000%s(%s%s)\n{\n    %s& t = %s;\n'%(va,rt,va,'void* pThis' if not o.get('nothis') else '',(', ' if not o.get('nothis') else '')+ps if ps else '',V,g)+sub(body)
     if o.get('xf'): s=o['xf'](s)
     return re.sub(r'\bItem\b',o.get('nm') or 'Item_'+va,s)
+def unit(va,T,desc,o):
+    if o['kind']=='gap' and '\n' in (o.get('els') or '') and not o['els'].startswith('{'): o=dict(o,els='{\n                '+o['els'].replace('            ','                ')+'\n            }')
+    s=unit0(va,T,desc,o)
+    if o.get('af') and o['kind']=='gap':   # the place after the gap is worked out twice
+        s,n=re.subn(r'\n *Item_\w+\* const pAfter = (pFirst \+ [^;]*);','',s)
+        if n: s=re.sub(r'\bpAfter\b','pFirst + nCount',s)
+    if o.get('wr') and o['kind']=='gap':   # the place is read through a reference (1), a reference to a copy (2), or a copy (3)
+        i=s.index('::InsertGap('); i=s.index('\n{\n',i)+3; I='Item_%s'%va
+        s=s[:i]+['','    %s*& pAt = pWhere;\n','    %s* pHere = pWhere;\n    %s*& pAt = pHere;\n'.replace('%s*& ','%s*& '),'    %s* const pAt = pWhere;\n'][o['wr']].replace('%s',I)+re.sub(r'\bpWhere\b','pAt',s[i:])
+    return s
+
 def run(va,kind,T,desc,Ts=None,**fix):
     os.makedirs(f'/tmp/vars/{va}',exist_ok=True); Ts=Ts or {'':T}
     ax={k:AX[k] for k in USE[kind]}; oth={}
     if fix.get('glob') and kind!='gap': ax={'gc':[0,3,2,1,4,5,6,7,8,9,10,11,12,13,14,15],**ax}
+    if fix.get('glob') and kind=='gap': ax={'gc':[16,0,15,4,11,2,8,1,3,5,6,7,9,10,12,13,14],**ax}
     for k,x in fix.items():
         if k in ax: ax[k]=x if isinstance(x,list) else [x]
         else: oth[k]=x
@@ -306,4 +458,4 @@ def run(va,kind,T,desc,Ts=None,**fix):
     open(f'work/{va}/candidate.cpp','w').write(open(f'/tmp/vars/{va}/{n}.cpp').read())
     if R[0][0][0]==0:
         open(f'/tmp/fc/{va}.cpp','w').write(open(f'/tmp/vars/{va}/{n}.cpp').read())
-        print(subprocess.run(['python3',os.path.dirname(os.path.abspath(__file__))+'/fixcons.py',va],capture_output=True,text=True,env=dict(os.environ,F='/tmp/fc')).stdout.strip())
+        print(subprocess.run(['python3',os.path.join(os.path.dirname(os.path.abspath(__file__)),'fixcons.py'),va],capture_output=True,text=True,env=dict(os.environ,F='/tmp/fc')).stdout.strip())

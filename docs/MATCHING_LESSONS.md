@@ -2624,6 +2624,23 @@ About fifty push / emplace / reserve / resize / gap functions of the engine's ar
   (0x14097A290, 0x1409B3110, 0x1409ABD60).
 - **Resize that returns a flag**: a separate inline `Extend(n)` returning bool and a chain of if / else if in the caller
   give the exit that can never be taken (0x1409C53C0, still 23 bytes off in the copy loop).
+- **A new element whose unset field is cleared before all the others** (`mov [rax+1Ah],r8w` first, then the rest in order, or a
+  second zeroed register just for it): `new (p) T()` on a struct with member initialisers but no written constructor clears the
+  whole element first, and only the fields without an initialiser keep that clear. Leave exactly those fields without one, or write
+  `T() = default;` when another constructor hides it (0x1402BD400, 0x14006ADF0).
+- **The place read through a reference**: one `lea` in a gap opener with base and index swapped, or two registers traded, goes away
+  with `Item*& pAt = pWhere;` (or a reference to a copy of it) used everywhere in the body (0x140535320, 0x140921D20, 0x1409219D0).
+- **The end of the gap worked out twice** (`pFirst + nCount` written both times, no local) fixes a multiply that lands before the
+  address it is added to (0x1407C5FA0).
+- **Two swaps, not one**: `pObject` exchanged whole and then `pCount` (std::swap on each) trades rax and rcx in a shared pointer's
+  move assignment (0x14057EE30).
+- **A shared pointer's destructor reads its count into a local first**; without it the destroy loop counts from +8 (0x140928F30).
+- **A store that has to come before the loads of the next call's arguments**: bind those arguments to references first,
+  `char* const& pAt = pHost; void* const& pItem = pSlot;` (0x1408FE020).
+- **A frame where the returned gap and a temporary share a slot** means the gap opener was not inlined but known: put its body in the
+  unit, noinline (`contrib/vecgen/merge.py`, 0x1409AB8F0).
+- **An inserter passed in a register and returned through a pointer** is a struct with a constructor and no copy constructor of its own
+  (0x140536F30).
 
 ## An allocated object's pointer passed through a struct (2r-m19c, 2026-12-22)
 
