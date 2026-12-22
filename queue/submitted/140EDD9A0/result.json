@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EDD9A0",
+ "target": "Listener_140EDD9A0::Register",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reallocate, ListenerArray_140EDD9A0::SetCapacity, ListenerArray_140EDD9A0::Add"
+ ],
+ "functions_verified": [
+  "0x0000000140EDD9A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b09298e3b83442d2cdfac44c93b9eaa3d99b989b151c8761f6f5d3f548ada712",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:25:34",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": []
+}
