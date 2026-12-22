@@ -33,20 +33,24 @@ struct Iterator_14065F670
     unsigned long long nOffset;
 
     Element_14065F670& operator*() const;
-    Iterator_14065F670& operator++()
+    Iterator_14065F670 operator++()
     {
         ++nOffset;
         return *this;
     }
-    bool operator!=(const Iterator_14065F670& tOther) const { return nOffset != tOther.nOffset; }
+    bool operator!=(Iterator_14065F670 tOther) const { return nOffset != tOther.nOffset; }
 };
 
 inline void DestroyRange_14065F670(Iterator_14065F670 tFirst, Iterator_14065F670 tLast)
 {
-    for (; tFirst != tLast; ++tFirst)
+    if (tFirst != tLast)
     {
-        Element_14065F670* pElement = &*tFirst;
-        pElement->~Element_14065F670();
+        Iterator_14065F670 tCurrent = tFirst;
+        do
+        {
+            (*tCurrent).~Element_14065F670();
+            tCurrent = ++tFirst;
+        } while (tFirst != tLast);
     }
 }
 
@@ -58,12 +62,20 @@ struct Deque_14065F670
     unsigned long long nOffset;                 // 0x18
     unsigned long long nSize;                   // 0x20
 
-    unsigned long long GetBlock(unsigned long long nOff) const { return (nOff / 8) & (nMapSize - 1); }
     Iterator_14065F670 Begin() const { Iterator_14065F670 t = { this, nOffset }; return t; }
     Iterator_14065F670 End() const { Iterator_14065F670 t = { this, nOffset + nSize }; return t; }
     void Clear()
     {
-        DestroyRange_14065F670(Begin(), End());
+        Iterator_14065F670 it = { this, nOffset }, itEnd = { this, nOffset + nSize };
+        if (it != itEnd)
+        {
+            Iterator_14065F670 tCurrent = it;
+            do
+            {
+                (*tCurrent).~Element_14065F670();
+                tCurrent = ++it;
+            } while (it != itEnd);
+        }
         nOffset = 0;
         nSize = 0;
     }
@@ -71,9 +83,7 @@ struct Deque_14065F670
 
 inline Element_14065F670& Iterator_14065F670::operator*() const
 {
-    unsigned long long nBlock = pOwner->GetBlock(nOffset);
-    unsigned long long nOff = nOffset % 8;
-    return pOwner->ppMap[nBlock][nOff];
+    return pOwner->ppMap[(nOffset >> 3) & (pOwner->nMapSize - 1)][nOffset & 7];
 }
 
 struct Owner_14065F670
