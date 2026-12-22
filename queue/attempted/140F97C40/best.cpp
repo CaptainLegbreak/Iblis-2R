@@ -1,62 +1,78 @@
-// Copy-constructs an object holding a shared reference and an array of shared references: adds a reference for the
-// head and for each copied element.
-extern "C" long _InterlockedIncrement(long volatile* pAddend);
-#pragma intrinsic(_InterlockedIncrement)
+#include <atomic>
+#include <new>
 
-struct Shared_140F97C40
+struct Counted_1407E6130
 {
-    virtual void Destroy(int nFlags);
-    volatile long nRefs;                    // 0x08
+    virtual ~Counted_1407E6130();
+    long volatile nRefs;                    // 0x08
 };
+void sub_00000001407E6130(Counted_1407E6130** ppItems, int nFirst, int nEnd);   // 0x00000001407E6130
 
-struct Ref_140F97C40
+// A shared reference: takes a reference when copied.
+struct Element_140F97C40
 {
-    Shared_140F97C40* p;
+    Counted_1407E6130* pShared;
 
-    Ref_140F97C40(const Ref_140F97C40& o) : p(o.p)
+    __forceinline Element_140F97C40(const Element_140F97C40& tOther) : pShared(tOther.pShared)
     {
-        if (p)
-            _InterlockedIncrement(&p->nRefs);
+        if (pShared)
+            ++*(std::atomic<int>*)&pShared->nRefs;
     }
 };
 
-struct Array_1407E61B0
-{
-    Ref_140F97C40* pData;                   // 0x00
-    unsigned int nSize;                     // 0x08
-    unsigned int nCapacity;                 // 0x0C
-};
-void sub_00000001407E6130(Ref_140F97C40* pData, void* pUnused, int nCount);   // 0x00000001407E6130
+struct Array_1407E61B0;
 bool sub_00000001407E61B0(Array_1407E61B0* pArray, unsigned int nCount);   // 0x00000001407E61B0
 
-inline void* operator new(unsigned long long, void* p) { return p; }
+struct Array_140F97C40
+{
+    Element_140F97C40* pData;               // 0x00
+    unsigned int nCount;                    // 0x08
+    unsigned int nCapacity;                 // 0x0C
+
+    __forceinline void Assign(const Element_140F97C40* pSource, unsigned int nNew)
+    {
+        Element_140F97C40* pDest = pData;
+        if (pSource != pDest)
+        {
+            sub_00000001407E6130((Counted_1407E6130**)pData, 0, nCount);
+            nCount = 0;
+            if (pSource && nNew)
+            {
+                if (nNew <= nCapacity || sub_00000001407E61B0((Array_1407E61B0*)this, nNew))
+                {
+                    pDest = pData;
+                    nCount = nNew;
+                    int i = 0;
+                    if (i < nNew)
+                    {
+                        int n = 0;
+                        do
+                        {
+                            Element_140F97C40* p = pDest + n;
+                            if (p)
+                                new (p) Element_140F97C40(pSource[n]);
+                            ++n;
+                        } while (n < nNew);
+                    }
+                }
+            }
+        }
+    }
+
+    __forceinline Array_140F97C40(const Array_140F97C40& tOther) : pData(nullptr), nCount(0), nCapacity(0) { Assign(tOther.pData, tOther.nCount); }
+};
 
 struct Object_140F97C40
 {
-    Ref_140F97C40 tHead;                    // 0x00
-    Array_1407E61B0 tArray;                 // 0x08
+    Element_140F97C40 tHead;                       // 0x00
+    Array_140F97C40 tArray;                        // 0x08
 
-    Object_140F97C40(const Object_140F97C40& o);
+    Object_140F97C40(const Object_140F97C40& tOther);
 };
 
+// Copy constructor: a shared reference and an array of them; every copy takes a reference.
 // 0x0000000140F97C40
-Object_140F97C40::Object_140F97C40(const Object_140F97C40& o) : tHead(o.tHead)
+Object_140F97C40::Object_140F97C40(const Object_140F97C40& tOther) : tHead(tOther.tHead), tArray(tOther.tArray)
 {
-    tArray.pData = nullptr;
-    tArray.nSize = 0;
-    tArray.nCapacity = 0;
-    const Ref_140F97C40* pSource = o.tArray.pData;
-    unsigned int nSource = o.tArray.nSize;
-    if (!pSource)
-        return;
-    sub_00000001407E6130(tArray.pData, (void*)&o.tArray, tArray.nSize);
-    tArray.nSize = 0;
-    if (nSource == 0)
-        return;
-    if (nSource > tArray.nCapacity && !sub_00000001407E61B0(&tArray, nSource))
-        return;
-    Ref_140F97C40* pDest = tArray.pData;
-    tArray.nSize = nSource;
-    for (unsigned int i = 0; i < nSource; ++i)
-        new (&pDest[i]) Ref_140F97C40(pSource[i]);
 }
+
