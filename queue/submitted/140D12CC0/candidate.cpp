@@ -14,7 +14,9 @@ struct State_140158B10
 extern State_140158B10* g_00000001419EB828;   // 0x00000001419EB828
 
 void* sub_00000001400AAAE0();   // 0x00000001400AAAE0
+// iblis: differs this unit's own types for the same values
 void* sub_00000001400AAC00();   // 0x00000001400AAC00
+// iblis: differs this unit's own types for the same values
 unsigned char sub_0000000140823E40(void* pObject);   // 0x0000000140823E40
 // iblis: differs this caller compares only al with 2, so the result is a byte here; other units declare int
 void sub_00000001400A34A0();   // 0x00000001400A34A0
@@ -42,9 +44,9 @@ void sub_0000000140D12CC0(Watcher_140D12CC0* pWatcher)
     bool bChanged = false;
     if (sub_0000000140823E40(sub_00000001400AAAE0()) == 2)
     {
-        long long nInterval = pWatcher->nIntervalMs * 1000000ll;
+        struct { long long v; } nInterval = { pWatcher->nIntervalMs * 1000000ll };
         long long nNow = Now_140D12CC0();
-        if (nNow - pWatcher->nFirstStart >= nInterval)
+        if (nNow - pWatcher->nFirstStart >= nInterval.v)
         {
             g_00000001419EB828->b00 = false;
             bChanged = true;
@@ -52,9 +54,9 @@ void sub_0000000140D12CC0(Watcher_140D12CC0* pWatcher)
     }
     if (sub_0000000140823E40(sub_00000001400AAC00()) == 2)
     {
-        long long nInterval = pWatcher->nIntervalMs * 1000000ll;
+        struct { long long v; } nInterval = { pWatcher->nIntervalMs * 1000000ll };
         long long nNow = Now_140D12CC0();
-        if (nNow - pWatcher->nSecondStart >= nInterval)
+        if (nNow - pWatcher->nSecondStart >= nInterval.v)
         {
             g_00000001419EB828->bActive = false;
             bChanged = true;
