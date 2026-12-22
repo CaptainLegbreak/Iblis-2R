@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:12:06Z",
+  "released": "2026-12-22 13:19:32Z",
+  "reason": "1 to 4 instructions off, see notes",
+  "compiles": 2,
+  "distance": 2,
+  "last_problem": "sub_000000014019FF50: 2 byte(s) differ, first at +0x48: ours c0 89 07 83 fb 1c 74 22 / original d0 89 17 83 fb 1c 74 22",
+  "best": true
+ }
+]
