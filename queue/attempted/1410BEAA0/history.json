@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:15:46Z",
+  "released": "2026-12-22 19:17:55Z",
+  "reason": "376 vs 380 bytes: load order of the size product, r10 for argument 6, and the null path's place",
+  "compiles": 58,
+  "distance": 1002,
+  "last_problem": "sub_00000001410BEAA0: ours is 376 bytes, the original is 380",
+  "best": true
+ }
+]
