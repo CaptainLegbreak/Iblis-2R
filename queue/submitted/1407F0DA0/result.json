@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407F0DA0",
+ "target": "Factory_1407F0DA0::Find",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_0000000140614050::Data, Shared_0000000140614050::Length, Shared_0000000140614050::AddRef, Shared_0000000140614050::Release, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Name_1407F0DA0::Name_1407F0DA0, Name_1407F0DA0::~Name_1407F0DA0, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407F0DA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8f667fa3d219db0d2299e1f07bd97c356f2d5d7e54e62f6028ebfd19aa2a1045",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:09:16",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": []
+}
