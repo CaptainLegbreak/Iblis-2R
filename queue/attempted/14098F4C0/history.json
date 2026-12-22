@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:59:09Z",
+  "released": "2026-12-22 08:06:36Z",
+  "reason": "three load/store pairs swapped by the scheduler (store of the load action vs. read of the store action); see NOTES.md",
+  "compiles": 3,
+  "distance": 24,
+  "last_problem": "PassWriter_14098F4C0::sub_000000014098F4C0: 24 byte(s) differ, first at +0x92: ours 80 7a 11 02 41 8b c0 c6 / original c6 42 10 01 41 8b c0 80",
+  "best": true
+ }
+]
