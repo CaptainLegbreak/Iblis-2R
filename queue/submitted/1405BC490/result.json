@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405BC490",
+ "target": "Array_1405BC490::Array_1405BC490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Element_1405BC490::Element_1405BC490, MoveIterator_1405BC490::MoveIterator_1405BC490, MoveIterator_1405BC490::operator*, MoveIterator_1405BC490::operator++, MoveIterator_1405BC490::operator!=, MoveIterator_1405BC490::operator-, CopyRange, Assign"
+ ],
+ "functions_verified": [
+  "0x00000001405BC490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c390704b5860e468824189b6a2cd7522885652de1a9791a9a5bbb685518e433d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:22:11",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-19 22:30:11",
+   "released": "2026-12-19 22:33:06",
+   "reason": "rsi/rdi rename and copy-loop iterators; same family as 14057F120 (see NOTES.md)",
+   "compiles": 4,
+   "distance": 43,
+   "last_problem": "sub_00000001405BC490: 43 byte(s) differ, first at +0x5: ours 57 48 83 ec 20 48 8b f9 / original 56 48 83 ec 20 48 8b f1",
+   "best": true
+  }
+ ]
+}
