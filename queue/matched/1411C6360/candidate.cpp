@@ -1,14 +1,23 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::Identity::GetMetadata, as protoc wrote it in entity_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/entity_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_00000001411C5170(void* p1, void* p2);   // 0x00000001411C5170
-extern void* g_0000000141F66970;   // 0x0000000141F66970
-extern void* g_0000000141F66978;   // 0x0000000141F66978
+namespace bgs {
+namespace protocol {
+extern const ::google::protobuf::Descriptor* Identity_descriptor_;   // 0x0000000141F66970
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Identity_reflection_;   // 0x0000000141F66978
+void protobuf_AssignDescriptorsOnce();   // 0x00000001411C5170
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x00000001411C6360
-void** sub_00000001411C6360(void* p1, void** pOut)
-{
-    sub_00000001411C5170(p1, pOut);
-    pOut[0] = g_0000000141F66970;
-    pOut[1] = g_0000000141F66978;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::Identity::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = Identity_descriptor_;
+  metadata.reflection = Identity_reflection_;
+  return metadata;
 }

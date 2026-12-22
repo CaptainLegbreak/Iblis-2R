@@ -1,14 +1,29 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::game_utilities::v2::client::ProcessTaskRequest::GetMetadata, as protoc wrote it in game_utilities_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/game_utilities_service.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_00000001411C3060(void* p1, void* p2);   // 0x00000001411C3060
-extern void* g_0000000141F66918;   // 0x0000000141F66918
-extern void* g_0000000141F66938;   // 0x0000000141F66938
+namespace bgs {
+namespace protocol {
+namespace game_utilities {
+namespace v2 {
+namespace client {
+extern const ::google::protobuf::Descriptor* ProcessTaskRequest_descriptor_;   // 0x0000000141F66918
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ProcessTaskRequest_reflection_;   // 0x0000000141F66938
+void protobuf_AssignDescriptorsOnce();   // 0x00000001411C3060
+}  // namespace client
+}  // namespace v2
+}  // namespace game_utilities
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x00000001411C3D90
-void** sub_00000001411C3D90(void* p1, void** pOut)
-{
-    sub_00000001411C3060(p1, pOut);
-    pOut[0] = g_0000000141F66918;
-    pOut[1] = g_0000000141F66938;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::game_utilities::v2::client::ProcessTaskRequest::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = ProcessTaskRequest_descriptor_;
+  metadata.reflection = ProcessTaskRequest_reflection_;
+  return metadata;
 }

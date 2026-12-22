@@ -1,53 +1,25 @@
-// Protobuf 2.6 ByteSize, ported from 0x0000000140D71DE0.
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Child_1411CF670;
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-int WireFormatLite::MessageSizeNoVirtual<Child_1411CF670>(const Child_1411CF670& value);   // 0x00000001411CF670
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-// Slot 0 of this message's vtable is its deleting destructor at 0x00000001411CE550.
-class Object_1411CE550 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field1() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Child_1411CF670& field1() const {
-      return field1_ != NULL ? *field1_ : *default_instance_->field1_;
-    }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Object_1411CE550* default_instance_;   // 0x0000000141E0FBC8
-    int ByteSize() const;
-
-private:
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Child_1411CF670* field1_;
-};
+// bgs::protocol::authentication::v1::VersionInfoNotification::ByteSize, as protoc wrote it in authentication_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/authentication_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/authentication_service.ltcg.h"
 
 // 0x00000001411CEAF0
-int Object_1411CE550::ByteSize() const {
+int bgs::protocol::authentication::v1::VersionInfoNotification::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional .Child_1411CF670 field1 = 1;
-    if (has_field1()) {
+    // optional .bgs.protocol.authentication.v1.VersionInfo version_info = 1;
+    if (has_version_info()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field1());
+          this->version_info());
     }
+
   }
   if (!unknown_fields().empty()) {
     total_size +=

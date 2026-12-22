@@ -1,83 +1,47 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it..
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Object_1411D5150 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline ::google::protobuf::uint64 field_18() const { return field_18_; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const ::google::protobuf::string& field_20() const { return *field_20_; }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline ::google::protobuf::uint32 field_28() const { return field_28_; }
-    inline bool has_field_2c() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline ::google::protobuf::uint32 field_2c() const { return field_2c_; }
-    inline int field_30_size() const { return field_30_.size(); }
-    inline const ::google::protobuf::Message& field_30(int index) const { return field_30_.Get(index); }
-    inline bool has_field_48() const { return (_has_bits_[0] & 0x00000020u) != 0; }
-    inline ::google::protobuf::uint64 field_48() const { return field_48_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint64 field_18_;   // 0x18
-    ::google::protobuf::string* field_20_;   // 0x20
-    ::google::protobuf::uint32 field_28_;   // 0x28
-    ::google::protobuf::uint32 field_2c_;   // 0x2c
-    ::google::protobuf::RepeatedPtrField< ::google::protobuf::Message > field_30_;   // 0x30
-    ::google::protobuf::uint64 field_48_;   // 0x48
-};
+// bgs::protocol::friends::v2::client::SentInvitation::SerializeWithCachedSizes, as protoc wrote it in friends_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/friends_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001411D5150
-void Object_1411D5150::SerializeWithCachedSizes(
+void bgs::protocol::friends::v2::client::SentInvitation::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
-  // optional uint64 field_18 = 1;
-  if (has_field_18()) {
-    ::google::protobuf::internal::WireFormatLite::WriteUInt64(
-      1, this->field_18(), output);
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.friends.v2.client.SentInvitation)
+  // optional uint64 id = 1;
+  if (has_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(1, this->id(), output);
   }
 
-  // optional string field_20 = 2;
-  if (has_field_20()) {
+  // optional string target_name = 2;
+  if (has_target_name()) {
     ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      2, this->field_20(), output);
+      2, this->target_name(), output);
   }
 
-  // optional uint32 field_28 = 3;
-  if (has_field_28()) {
-    ::google::protobuf::internal::WireFormatLite::WriteUInt32(
-      3, this->field_28(), output);
+  // optional uint32 level = 3;
+  if (has_level()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(3, this->level(), output);
   }
 
-  // optional fixed32 field_2c = 4;
-  if (has_field_2c()) {
-    ::google::protobuf::internal::WireFormatLite::WriteFixed32(
-      4, this->field_2c(), output);
+  // optional fixed32 program = 4;
+  if (has_program()) {
+    ::google::protobuf::internal::WireFormatLite::WriteFixed32(4, this->program(), output);
   }
 
-  // repeated message field_30 = 5;
-  for (int i = 0; i < this->field_30_size(); i++) {
+  // repeated .bgs.protocol.v2.Attribute attributes = 5;
+  for (int i = 0; i < this->attributes_size(); i++) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      5, this->field_30(i), output);
+      5, this->attributes(i), output);
   }
 
-  // optional uint64 field_48 = 6;
-  if (has_field_48()) {
-    ::google::protobuf::internal::WireFormatLite::WriteUInt64(
-      6, this->field_48(), output);
+  // optional uint64 creation_time_s = 6;
+  if (has_creation_time_s()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(6, this->creation_time_s(), output);
   }
 
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.friends.v2.client.SentInvitation)
 }

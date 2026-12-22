@@ -1,65 +1,40 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-
-class Helper_0000000140C60AA0;
-bool sub_000000014118DE90(::google::protobuf::io::CodedInputStream* input, Helper_0000000140C60AA0* value);   // 0x000000014118DE90
-
-// the message whose vtable at slot 0 has 0x00000001411BBC40 (its deleting destructor)
-class Object_1411BBC40 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Helper_0000000140C60AA0* mutable_field1();   // 0x0000000140C60AA0
-
-    Object_1411BBC40();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Helper_0000000140C60AA0* field1_;
-    bool field2_;
-};
+// bgs::protocol::session::v1::GetSessionStateRequest::MergePartialFromCodedStream, as protoc wrote it in session_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/session_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/session_service.ltcg.h"
 
 // 0x00000001411BBDC0
-bool Object_1411BBC40::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::session::v1::GetSessionStateRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.session.v1.GetSessionStateRequest)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Helper_0000000140C60AA0 field1 = 1;
+      // optional .bgs.protocol.account.v1.GameAccountHandle handle = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_000000014118DE90(input, mutable_field1()));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_handle()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(16)) goto parse_field2;
+        if (input->ExpectTag(16)) goto parse_include_billing_disabled;
         break;
       }
 
-      // optional bool field2 = 2;
+      // optional bool include_billing_disabled = 2 [default = false];
       case 2: {
         if (tag == 16) {
-         parse_field2:
+         parse_include_billing_disabled:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field2_)));
-          set_has_field2();
+                 input, &include_billing_disabled_)));
+          set_has_include_billing_disabled();
         } else {
           goto handle_unusual;
         }
@@ -81,8 +56,10 @@ bool Object_1411BBC40::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.session.v1.GetSessionStateRequest)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.session.v1.GetSessionStateRequest)
   return false;
 #undef DO_
 }

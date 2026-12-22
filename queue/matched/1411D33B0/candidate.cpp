@@ -1,99 +1,25 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct ProtoString_1413B9650
-{
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
-
-    void Clear()
-    {
-        pData[0] = 0;
-        nSize = 0;
-    }
-};
-
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-
-struct Message_1411D33B0
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int nHasBits;
-    int nCachedSize;
-    long long nValue;
-    ProtoString_1413B9650* pField1;
-    ProtoString_1413B9650* pField2;
-
-    bool HasBit(int nBit) const
-    {
-        return (nHasBits >> nBit) & 1;
-    }
-
-    void Clear();
-};
+// bgs::protocol::friends::v2::client::UserDescription::Clear, as protoc wrote it in friends_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/api/client/v2/friends_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001411D33B0
-void Message_1411D33B0::Clear()
-{
-    if (nHasBits & 0x7)
-    {
-        auto* pEmpty = g_0000000141DEAF58;
-        nValue = 0;
-        if (HasBit(1) && pField1 != pEmpty)
-            pField1->Clear();
-        if (HasBit(2) && pField2 != pEmpty)
-            pField2->Clear();
+void bgs::protocol::friends::v2::client::UserDescription::Clear() {
+  if (_has_bits_[0 / 32] & 7) {
+    account_id_ = GOOGLE_ULONGLONG(0);
+    if (has_battle_tag()) {
+      if (battle_tag_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        battle_tag_->clear();
+      }
     }
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+    if (has_full_name()) {
+      if (full_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        full_name_->clear();
+      }
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }
