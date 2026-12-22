@@ -3,8 +3,8 @@ extern "C" int __cdecl atexit(void (__cdecl* pfn)(void));
 struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void __stdcall InitializeSRWLock(_RTL_SRWLOCK* pLock);
 
-struct Hash_1405BBDA0;
-void sub_0000000140086D30(Hash_1405BBDA0* pHash, unsigned long long nBuckets);   // 0x0000000140086D30
+struct Set_140086D30;
+void sub_0000000140086D30(Set_140086D30* pMap, unsigned long long nRequested);   // 0x0000000140086D30
 
 extern _RTL_SRWLOCK g_0000000141D22698;   // 0x0000000141D22698
 extern char g_0000000141D226A0[];   // 0x0000000141D226A0
@@ -32,6 +32,6 @@ int sub_0000000140053760()
     g_0000000141D226D0 = 0;
     g_0000000141D226D8 = 0x300;
     g_0000000141D226E0 = 0x40;
-    sub_0000000140086D30(reinterpret_cast<Hash_1405BBDA0*>(g_0000000141D226A0), 0x340);
+    sub_0000000140086D30(reinterpret_cast<Set_140086D30*>(g_0000000141D226A0), 0x340);
     return atexit(sub_00000001415D4590);
 }
