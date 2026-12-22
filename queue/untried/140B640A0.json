@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 10:46:56Z",
+  "reason": "callee 0x140B65140 gets no rdx argument and has no build/ltcg_dropped_args.json entry"
+ }
+]
