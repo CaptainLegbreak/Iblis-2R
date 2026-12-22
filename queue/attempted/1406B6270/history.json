@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:05:16Z",
+  "released": "2026-12-22 10:12:38Z",
+  "reason": "scroll ratio: 2 bytes of add order and two out slots",
+  "compiles": 20,
+  "distance": 1002,
+  "last_problem": "ScrollBar_1406B6270::GetRatio: ours is 230 bytes, the original is 228",
+  "best": true
+ }
+]
