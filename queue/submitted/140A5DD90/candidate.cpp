@@ -51,16 +51,16 @@ struct View_140A5DD90
     static void* GetFirst(Entry_140A5DD90* p)
     {
         void* pResult = nullptr;
-        if (p->tFirst.pValue)
-            pResult = &p->tFirst;
+        if (!(p->tFirst.pValue)) return pResult;
+        pResult = &p->tFirst;
         return pResult;
     }
 
     static void* GetSecond(Entry_140A5DD90* p)
     {
         void* pResult = nullptr;
-        if (p->tSecond.pValue)
-            pResult = &p->tSecond;
+        if (!(p->tSecond.pValue)) return pResult;
+        pResult = &p->tSecond;
         return pResult;
     }
 };
