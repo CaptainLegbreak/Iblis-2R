@@ -151,15 +151,15 @@ inline bool IsStartupProtobufLibraryStarted() { return g_0000000141DEAADA; }
 inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
 
-struct Object_140719220;
-struct Object_140719220
+struct Owned_140718EE0;
+struct Owned_140718EE0
 {
-    static Object_140719220* default_instance_;   // 0x0000000141DDCD28
+    static Owned_140718EE0* default_instance_;   // 0x0000000141DDCD28
 };
 void sub_0000000140818DA0();   // 0x0000000140818DA0
-void sub_0000000140748950();   // 0x0000000140748950
+void protobuf_AddDesc_140748950();   // 0x0000000140748950
 extern const char g_00000001417493E0[];   // 0x00000001417493E0
-void* sub_0000000140718E90(void* p1, void* p2);   // 0x0000000140718E90
+void* sub_0000000140718E90(void* pFirst, void* pSecond);   // 0x0000000140718E90
 extern const char g_0000000141749538[];   // 0x0000000141749538
 extern void* g_0000000141DDCE50;   // 0x0000000141DDCE50
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
@@ -186,7 +186,8 @@ struct Object1_140718F20
 {
     const void* pVtbl;
     void* p08;
-    void* p10;
+    unsigned aHasBits[1];
+    int nCachedSize;
     void* p18;
     void* p20;
     void* p28;
@@ -195,7 +196,8 @@ struct Object1_140718F20
     {
         pVtbl = g_0000000141749538;
         p08 = nullptr;
-        p10 = nullptr;
+        nCachedSize = 0;
+        memset(aHasBits, 0, sizeof(aHasBits));
         p18 = nullptr;
         p20 = nullptr;
         p28 = nullptr;
@@ -209,7 +211,7 @@ struct Links1_140718F20
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &sub_0000000140748950);
+        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &protobuf_AddDesc_140748950);
     }
 };
 
@@ -226,10 +228,10 @@ void protobuf_AddDesc_140718F20()
 #line 91
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140818DA0();
-    sub_0000000140748950();
+    protobuf_AddDesc_140748950();
     sub_0000000140A808C0(g_00000001417493E0, 338);
     InternalRegisterGeneratedFile("network_d2rservices_login_attempt.proto", (void (*)(void*, void*))&sub_0000000140718E90);
-    Object_140719220::default_instance_ = (Object_140719220*)new Object1_140718F20;
-    ((Links1_140718F20*)Object_140719220::default_instance_)->InitAsDefaultInstance();
+    Owned_140718EE0::default_instance_ = (Owned_140718EE0*)new Object1_140718F20;
+    ((Links1_140718F20*)Owned_140718EE0::default_instance_)->InitAsDefaultInstance();
     sub_0000000140A6C280(&sub_0000000140718EE0);
 }
