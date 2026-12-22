@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400AF630",
+ "target": "sub_00000001400AF630",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400AF630"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "be5889adc115739e1517a3777dae550bba77bcc74dbc09a4ce42b120477f60dc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:35:30",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-hhbb",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:51:49",
+   "released": "2026-12-13 00:54:59",
+   "reason": "handle move: same code, but the original keeps the out pointer in rbx and the key in edi; ours swaps them (register allocation only). Best source in work/1400AF630.",
+   "compiles": 13,
+   "distance": 12,
+   "last_problem": "Registry_1400AF630::Take: 12 byte(s) differ, first at +0xc: ours 18 48 8b fa 41 c7 00 00 / original 38 48 8b da 41 c7 00 00",
+   "best": true
+  }
+ ]
+}

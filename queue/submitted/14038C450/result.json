@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014038C450",
+ "target": "sub_000000014038C450",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindHandler_14038C450"
+ ],
+ "functions_verified": [
+  "0x000000014038C450"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x73",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "408f2f2b2d124f05bf9f0dc2d06b0c66285771ef6f0e2268a9c9d9903d0d493d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:35:30",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ij91",
+   "contributor": "Codex",
+   "claimed": "2026-12-13 22:05:18",
+   "released": "2026-12-13 22:07:05",
+   "reason": "Three quest traversal implementations compiled. The closest normalized candidate remained ten bytes longer.",
+   "compiles": 3,
+   "distance": 1017,
+   "last_problem": "QUESTS_AdvanceQuestChain: ours is 155 bytes, the original is 138",
+   "best": true
+  }
+ ]
+}
