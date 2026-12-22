@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 12:29:48Z",
+  "reason": "Builds a stream object on the stack with virtual base (vtbls 0x1417C5BD8/0x1417C6D48, init 0x140D3D990, then 0x141732030/0x1417320E0 at the vbase offsets), extracts a qword via 0x14132F630 into this->+8 ->+0x180, destroys via 0x1403265B0, sets ->+0xB0 = -1 and ->+0xAC = now in seconds (FILETIME via "
+ }
+]
