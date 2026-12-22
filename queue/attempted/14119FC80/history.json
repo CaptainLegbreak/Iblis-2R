@@ -9,5 +9,15 @@
   "distance": 2,
   "last_problem": "Message_14119FC80::SerializeWithCachedSizes: 2 byte(s) differ, first at +0xe7: ours 41 8b 14 06 e8 00 00 00 / original 42 8b 14 30 e8 c0 bc 8c",
   "best": true
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 02:01:00Z",
+  "released": "2026-12-22 02:01:08Z",
+  "reason": "protobuf 2.6.1 SerializeWithCachedSizes drafted from the code (141E0F9B0 1:msg:18 2:str:20 3:str:28 4:pu32@40:30 5:rmsg:48 6:u64:60): ['DIFF']",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "Object_14119FC80::SerializeWithCachedSizes: 2 byte(s) differ, first at +0xe7: ours 41 8b 14 06 e8 00 00 00 / original 42 8b 14 30 e8 c0 bc 8c"
  }
 ]
