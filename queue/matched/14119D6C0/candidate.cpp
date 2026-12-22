@@ -1,75 +1,44 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/generated_message_util.h"
-#include "google/protobuf/wire_format.h"
-
-bool sub_0000000140753F60(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140753F60
-
-// the message whose vtable at slot 0 has 0x000000014119D540 (its deleting destructor)
-class Object_14119D540 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline const ::google::protobuf::string& field3() const { return *field3_; }
-    inline ::google::protobuf::string* mutable_field3() {
-      set_has_field3();
-      if (field3_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        // Blizzard's build: a new string from the game's allocator, null if that fails
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field3_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field3_;
-    }
-
-    Object_14119D540();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000002u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::string* field3_;
-    ::google::protobuf::uint32 field2_;
-};
+// bgs::protocol::channel::v2::UniqueChannelType::MergePartialFromCodedStream, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v2/channel_types.ltcg.h"
 
 // 0x000000014119D6C0
-bool Object_14119D540::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::channel::v2::UniqueChannelType::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.channel.v2.UniqueChannelType)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional fixed32 field2 = 2;
+      // optional fixed32 program = 2;
       case 2: {
         if (tag == 21) {
-          DO_((sub_0000000140753F60(input, &field2_)));
-          set_has_field2();
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_FIXED32>(
+                 input, &program_)));
+          set_has_program();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(26)) goto parse_field3;
+        if (input->ExpectTag(26)) goto parse_channel_type;
         break;
       }
 
-      // optional string field3 = 3;
+      // optional string channel_type = 3;
       case 3: {
         if (tag == 26) {
-         parse_field3:
+         parse_channel_type:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
-                input, this->mutable_field3()));
+                input, this->mutable_channel_type()));
           DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->field3(), ::google::protobuf::internal::WireFormat::PARSE, "field3"));
+            this->channel_type(), ::google::protobuf::internal::WireFormat::PARSE, "channel_type"));
         } else {
           goto handle_unusual;
         }
@@ -91,8 +60,10 @@ bool Object_14119D540::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.channel.v2.UniqueChannelType)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.channel.v2.UniqueChannelType)
   return false;
 #undef DO_
 }

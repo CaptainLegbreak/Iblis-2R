@@ -1,95 +1,36 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-// protobuf's release GOOGLE_DCHECK (stubs/common.h): its dead LogFinisher/LogMessage temporaries keep rcx's home slot.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField_1411832F0
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields_1411832F0
-{
-    UnknownField_1411832F0* pData;   // 0x00
-    unsigned long long nSize;        // 0x08
-};
-
-struct UnknownFieldSet_1411832F0
-{
-    UnknownFields_1411832F0* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Message_1411845B0;
-void sub_00000001411845B0(Message_1411845B0* pMessage);   // 0x00000001411845B0
-struct Message_141189E70;
-void sub_0000000141189E70(Message_141189E70* pMessage);   // 0x0000000141189E70
-
-struct Message_1411832F0
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_1411832F0 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    Message_1411845B0* pChild1;
-    unsigned char aValues[7];
-    bool bFlag;
-    unsigned long long nValue;
-    Message_141189E70* pChild6;
-    int nCount;
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+// bgs::protocol::account::v1::GameSessionInfo::Clear, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001411832F0
-void Message_1411832F0::Clear()
-{
-    if (aHasBits[0] & 0xFF)
-    {
-        memset(aValues, 0, sizeof(aValues));
-        if (HasBit(1) && pChild1)
-            sub_00000001411845B0(pChild1);
-        nValue = 0;
-        if (HasBit(6) && pChild6)
-            sub_0000000141189E70(pChild6);
-        nCount = 0;
+void bgs::protocol::account::v1::GameSessionInfo::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<GameSessionInfo*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 255) {
+    ZR_(start_time_, parental_controls_active_);
+    if (has_location()) {
+      if (location_ != NULL) location_->::bgs::protocol::account::v1::GameSessionLocation::Clear();
     }
-    bFlag = 0;
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    start_time_sec_ = GOOGLE_ULONGLONG(0);
+    if (has_igr_id()) {
+      if (igr_id_ != NULL) igr_id_->::bgs::protocol::account::v1::IgrId::Clear();
+    }
+    platform_id_ = 0u;
+  }
+  igr_paid_ = false;
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

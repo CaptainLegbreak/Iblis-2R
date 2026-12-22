@@ -1,94 +1,19 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Item_1407245B0;
-struct List_1407245B0
-{
-    Item_1407245B0** ppItems;
-    int nCount;
-    int nAllocated;
-    int nCapacity;
-};
-
-void sub_00000001407245B0(List_1407245B0* pThis);   // 0x00000001407245B0
-
-struct Message_141179810
-{
-    void Clear();   // 0x0000000141179810
-};
-
-struct Message_141195850
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int aHasBits[1];
-    int nCachedSize;
-    Message_141179810* pSub;
-    List_1407245B0 tList;
-    bool bValue;
-
-    void Clear();
-};
+// bgs::protocol::presence::v1::ChannelState::Clear, as protoc wrote it in presence_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_REPEATED_CLEAR __declspec(noinline)
+#include "bgs/low/pb/client/presence_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141195850
-void Message_141195850::Clear()
-{
-    if (aHasBits[0] & 5)
-    {
-        if ((aHasBits[0] & 1) && pSub)
-            pSub->Clear();
-        bValue = false;
+void bgs::protocol::presence::v1::ChannelState::Clear() {
+  if (_has_bits_[0 / 32] & 5) {
+    if (has_entity_id()) {
+      if (entity_id_ != NULL) entity_id_->::bgs::protocol::EntityId::Clear();
     }
-    sub_00000001407245B0(&tList);
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    healing_ = false;
+  }
+  field_operation_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

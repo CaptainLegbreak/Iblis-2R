@@ -1,61 +1,45 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+// bgs::protocol::presence::v1::PresenceState::New, as protoc wrote it in presence_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/presence_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+namespace bgs {
+namespace protocol {
+namespace presence {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static PresenceState* PresenceState_default_instance_;   // 0x0000000141E0F950
+}  // namespace v1
+}  // namespace presence
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::presence::v1::PresenceState::SharedCtor() {
+  _cached_size_ = 0;
+  entity_id_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417CC9A8[];   // 0x00000001417CC9A8
+IBLIS_CTOR bgs::protocol::presence::v1::PresenceState::PresenceState()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.presence.v1.PresenceState)
+}
 
-struct sub_0000000141195050_Object
-{
-    const void* pVtbl;   // 0x00
-    void* p08;
-    void* p10;
-    void* p18;
-    void* p20;
-    void* p28;
-    int n30;
+IBLIS_SHDTOR void bgs::protocol::presence::v1::PresenceState::SharedDtor() {
+  if (this != PresenceState_default_instance_) {
+    delete entity_id_;
+  }
+}
 
-    sub_0000000141195050_Object()
-        : pVtbl(g_00000001417CC9A8), p08(0)
-    {
-        p20 = 0;
-        p28 = 0;
-        n30 = 0;
-        p10 = 0;
-        p18 = 0;
-    }
-    // The class's allocation through the default allocator; it returns null on failure.
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_DTOR bgs::protocol::presence::v1::PresenceState::~PresenceState() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.presence.v1.PresenceState)
+  SharedDtor();
+}
 
-// Creates the object in memory from the default allocator (a factory's create).
 // 0x0000000141195050
-sub_0000000141195050_Object* sub_0000000141195050()
-{
-    return new sub_0000000141195050_Object;
+bgs::protocol::presence::v1::PresenceState* bgs::protocol::presence::v1::PresenceState::New() const {
+  return new PresenceState;
 }

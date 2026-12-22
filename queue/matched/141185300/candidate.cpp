@@ -1,52 +1,31 @@
-extern const char g_00000001417D5A60[];   // 0x00000001417CA9E0
+// bgs::protocol::account::v1::GameAccountList::New, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Allocates a message object from the default allocator and constructs it empty.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
-struct Object_1411D9920
-{
-    Object_1411D9920() : pVtbl(g_00000001417D5A60), p08(0)
-    {
-        p18 = 0;
-        p20 = 0;
-        n28 = 0;
-        p10 = 0;
-        n30 = 0;
-    }
+IBLIS_SHCTOR void bgs::protocol::account::v1::GameAccountList::SharedCtor() {
+  _cached_size_ = 0;
+  region_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-    const void* pVtbl;                      // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-    int n28;                                // 0x28
-    char pad2C[0x4];
-    int n30;                                // 0x30
-};
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
+IBLIS_CTOR bgs::protocol::account::v1::GameAccountList::GameAccountList()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.GameAccountList)
+}
+
+IBLIS_SHDTOR void bgs::protocol::account::v1::GameAccountList::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+IBLIS_DTOR bgs::protocol::account::v1::GameAccountList::~GameAccountList() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.GameAccountList)
+  SharedDtor();
+}
 
 // 0x0000000141185300
-Object_1411D9920* sub_0000000141185300()
-{
-    IAllocator* pAllocator = g_0000000141F2E780;
-    if (!pAllocator)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        pAllocator = (IAllocator*)&g_0000000141F2E6B8;
-        g_0000000141F2E780 = pAllocator;
-    }
-    return new (pAllocator->Alloc(0x38, 0x10)) Object_1411D9920();
+bgs::protocol::account::v1::GameAccountList* bgs::protocol::account::v1::GameAccountList::New() const {
+  return new GameAccountList;
 }
