@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 03:50:59Z
-
 # 0x140161C50 — constructor: four small hash sets plus zeroed members; returns this
 
 Best source: candidate.cpp (constructor with in-class initializers; 325 vs 334 bytes, 33 diff lines).
