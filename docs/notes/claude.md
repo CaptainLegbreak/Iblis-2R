@@ -480,3 +480,29 @@ For build/ltcg_dropped_args.json, argument 0 (rcx) of the callee, all but 0x1405
 The padding rule: with the setup taken out, the last loop head would need 12 bytes of padding. tools/ltcg.py puts them in; the compiler (and the
 image) leaves such a head unaligned. Where the pad would be 12 bytes or more and the image has none there, it should be dropped. With that rule
 in a scratch copy the three functions marked "yes" are equal. The sources are the released candidates, ready to submit.
+
+## Dropped arguments waiting for review (2r-qssz, 2026-12-22)
+
+Every open function whose last note names an unreviewed dropped argument was compiled again (222 of them). These are byte-equal with it and wait for
+nothing else. For each callee: argument 0 (rcx) is read on no path of the callee, or of what it calls, before it is written, a later argument is read, and
+no direct call site writes the register between the previous call or branch and the call (tools/ltcg_prove.py's test, run for these callees alone).
+
+- 0x140161930 argument 0: 0 of 6 direct call sites set it; frees 0x1406CDBD0
+- 0x14019B180 argument 0: 0 of 3 direct call sites set it; frees 0x1401930A0
+- 0x140239990 argument 0: 0 of 2 direct call sites set it; frees 0x140238C50
+- 0x14037EBD0 argument 0: 0 of 18 direct call sites set it; frees 0x140416160, 0x140416680
+- 0x14055CB90 argument 0: 0 of 8 direct call sites set it; frees 0x140559CD0
+- 0x1405C6B50 argument 0: 0 of 4 direct call sites set it; frees 0x1405BCB80
+- 0x1405C7B50 argument 0: 0 of 4 direct call sites set it; frees 0x1405BDCE0
+- 0x1405C7F80 argument 0: 0 of 4 direct call sites set it; frees 0x1405BE1F0
+- 0x140710190 argument 0: 0 of 2 direct call sites set it; frees 0x1408AE8F0
+- 0x1408C55B0 argument 0: 0 of 5 direct call sites set it; frees 0x1408C3110
+- 0x140BC0B70 argument 0: 0 of 3 direct call sites set it; frees 0x140BBA000
+- 0x140D59830 argument 0: 0 of 7 direct call sites set it; frees 0x140D5C1B0, 0x140D5BFE0, 0x140D5C360
+
+Sources: `queue/attempted/<VA>/best.cpp`; for 0x140416160, 0x140416680 and 0x1406CDBD0 run `contrib/splice_callees.py <VA> --write` on it first.
+A callee's body as `static __declspec(noinline)` in the unit does not free such a function: the compiler still sets
+the register up, and submit.py refuses the match.
+
+**Two functions with one name in the tree** (0x140667550 and 0x140667600 are both `UI_FindDescendantByName`): put one declaration in a namespace,
+`namespace Panel { void* UI_FindDescendantByName(...); // 0x140667550 }`. match.py and the consistency check take both (0x140CD63E0, 0x140D099C0).
