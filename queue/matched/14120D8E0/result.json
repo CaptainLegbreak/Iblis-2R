@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014120D8E0",
+ "target": "protobuf_AddDesc_14120D8E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, InternalRegisterGeneratedFile, Object1_14120D8E0::Object1_14120D8E0, Object1_14120D8E0::operator new, Object2_14120D8E0::Object2_14120D8E0, Object2_14120D8E0::operator new, Object3_14120D8E0::Object3_14120D8E0, Object3_14120D8E0::operator new, Object4_14120D8E0::Object4_14120D8E0, Object4_14120D8E0::operator new, Object5_14120D8E0::Object5_14120D8E0, Object5_14120D8E0::operator new, Object6_14120D8E0::Object6_14120D8E0, Object6_14120D8E0::operator new, Object7_14120D8E0::Object7_14120D8E0, Object7_14120D8E0::operator new, Object8_14120D8E0::Object8_14120D8E0, Object8_14120D8E0::operator new, Object9_14120D8E0::Object9_14120D8E0, Object9_14120D8E0::operator new, Object10_14120D8E0::Object10_14120D8E0, Object10_14120D8E0::operator new, Object11_14120D8E0::Object11_14120D8E0, Object11_14120D8E0::operator new, Object12_14120D8E0::Object12_14120D8E0, Object12_14120D8E0::operator new, Object13_14120D8E0::Object13_14120D8E0, Object13_14120D8E0::operator new, Object14_14120D8E0::Object14_14120D8E0, Object14_14120D8E0::operator new, Object15_14120D8E0::Object15_14120D8E0, Object15_14120D8E0::operator new, Object16_14120D8E0::Object16_14120D8E0, Object16_14120D8E0::operator new, Object17_14120D8E0::Object17_14120D8E0, Object17_14120D8E0::operator new, Object18_14120D8E0::Object18_14120D8E0, Object18_14120D8E0::operator new, Object19_14120D8E0::Object19_14120D8E0, Object19_14120D8E0::operator new, Object20_14120D8E0::Object20_14120D8E0, Object20_14120D8E0::operator new, Object21_14120D8E0::Object21_14120D8E0, Object21_14120D8E0::operator new, Object22_14120D8E0::Object22_14120D8E0, Object22_14120D8E0::operator new, Object23_14120D8E0::Object23_14120D8E0, Object23_14120D8E0::operator new, Object24_14120D8E0::Object24_14120D8E0, Object24_14120D8E0::operator new, Object25_14120D8E0::Object25_14120D8E0, Object25_14120D8E0::operator new, Object26_14120D8E0::Object26_14120D8E0, Object26_14120D8E0::operator new, Object27_14120D8E0::Object27_14120D8E0, Object27_14120D8E0::operator new, Object28_14120D8E0::Object28_14120D8E0, Object28_14120D8E0::operator new, Object29_14120D8E0::Object29_14120D8E0, Object29_14120D8E0::operator new, Links1_14120D8E0::InitAsDefaultInstance, Links2_14120D8E0::InitAsDefaultInstance, Links3_14120D8E0::InitAsDefaultInstance, Links4_14120D8E0::InitAsDefaultInstance, Links5_14120D8E0::InitAsDefaultInstance, Links6_14120D8E0::InitAsDefaultInstance, Links7_14120D8E0::InitAsDefaultInstance, Links8_14120D8E0::InitAsDefaultInstance, Links9_14120D8E0::InitAsDefaultInstance, Links10_14120D8E0::InitAsDefaultInstance, Links11_14120D8E0::InitAsDefaultInstance, Links12_14120D8E0::InitAsDefaultInstance, Links13_14120D8E0::InitAsDefaultInstance, Links14_14120D8E0::InitAsDefaultInstance, Links15_14120D8E0::InitAsDefaultInstance, Links16_14120D8E0::InitAsDefaultInstance, Links17_14120D8E0::InitAsDefaultInstance, Links18_14120D8E0::InitAsDefaultInstance, Links19_14120D8E0::InitAsDefaultInstance, Links20_14120D8E0::InitAsDefaultInstance, Links21_14120D8E0::InitAsDefaultInstance, Links22_14120D8E0::InitAsDefaultInstance, Links23_14120D8E0::InitAsDefaultInstance, Links24_14120D8E0::InitAsDefaultInstance, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014120D8E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "715ce682b1fe504fc29e38ab6fd08ef3164e72a57025f158fb4edf671cddff86",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:24:27",
+ "contributor": "claude",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:52:45Z",
+   "released": "2026-12-22 06:53:19Z",
+   "reason": "generated drafts: draft: DIFF protobuf_AddDesc_14120D8E0: ours is 4381 bytes, the original is 4287",
+   "compiles": 1,
+   "distance": 1094,
+   "last_problem": "protobuf_AddDesc_14120D8E0: ours is 4381 bytes, the original is 4287",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 07:09:03",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:29:27"
+}

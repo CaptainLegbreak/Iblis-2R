@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014057DF90",
+ "target": "Element_14057DF90::~Element_14057DF90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_14057DF90::Decwref, RefCount_14057DF90::Decref, Owned_14057DF90::~Owned_14057DF90, Shared_14057DF90::~Shared_14057DF90, SharedArray_14057DF90::~SharedArray_14057DF90"
+ ],
+ "functions_verified": [
+  "0x000000014057DF90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3cd114e6de2f1bec1a9d8bb812f5622e86a9762346fb692d0c23acf421539fea",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:21:19",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:29:27"
+}
