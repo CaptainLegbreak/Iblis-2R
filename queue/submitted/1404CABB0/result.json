@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404CABB0",
+ "target": "sub_00000001404CABB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Assign, Entry_1404CA600::operator="
+ ],
+ "functions_verified": [
+  "0x00000001404CABB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "95ce8d93967f17c4fafbd5327b1a6057949e243a3f6a28eec08f83ee8f9fc089",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 15:29:58",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": []
+}
