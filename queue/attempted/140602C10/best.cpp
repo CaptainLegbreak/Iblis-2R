@@ -1,8 +1,12 @@
-// Sets the timing of a registered id's slot on the owner's target: when the id's record is active and the target is
-// alive, the slot takes the record's base value and either the scale 1/duration or, for a zero duration, the base as
-// its rate.
-#include <intrin.h>
+// Sets a value on the target's matching item: finds the entry for the key, locks the weak reference to the target
+// and, when the entry is enabled and the target is alive, gives the target item with the entry's id the entry's value,
+// either at once (no duration) or as a goal with a rate of 1/duration.
 #include <math.h>
+
+extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
+#pragma intrinsic(_InterlockedCompareExchange)
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+#pragma intrinsic(_InterlockedExchangeAdd)
 
 struct RefCount_140602C10
 {
@@ -10,10 +14,10 @@ struct RefCount_140602C10
     virtual void Slot1();
     virtual void Destroy();
     virtual void DeleteThis();
-    long volatile nUses;                    // 0x08
-    long volatile nWeaks;                   // 0x0C
+    volatile long nUses;                    // 0x08
+    volatile long nWeaks;                   // 0x0C
 
-    __forceinline bool IncrefNz()
+    bool IncrementIfNonZero()
     {
         long nCount;
         do
@@ -26,121 +30,109 @@ struct RefCount_140602C10
     }
 };
 
-struct Slot_140602C10
+struct Item_140602C10
 {
-    char pad00[0x10];
-    float fRate;                            // 0x10
-    float fBase;                            // 0x14
-    float fScale;                           // 0x18
+    char unk0x00[0x10];
+    float fCurrent;                         // 0x10
+    float fTarget;                          // 0x14
+    float fRate;                            // 0x18
     int nId;                                // 0x1C
-    bool bPending;                          // 0x20
-    char pad21[0x0F];
-    void* pRequest;                         // 0x30
-    char pad38[0x08];
-    bool bRequested;                        // 0x40
-    char pad41[0x07];
+    char unk0x20[0x48 - 0x20];
 };
 
 struct Target_140602C10
 {
-    char pad00[0x30];
-    Slot_140602C10* pSlots;                 // 0x30
-    unsigned long long nSlots;              // 0x38
+    char unk0x00[0x30];
+    Item_140602C10* pItems;                 // 0x30
+    unsigned long long nItems;              // 0x38
 };
 
-struct Record_140602C10
+template <class T> struct SharedPtr_140602C10
 {
-    int nId;                                // 0x00
-    char pad04[0x04];
-    float fBase;                            // 0x08
-    char pad0C[0x01];
-    bool bActive;                           // 0x0D
-    char pad0E[0x02];
-};
-
-struct SharedPtr_140602C10
-{
-    Target_140602C10* pObject;
+    T* pObject;
     RefCount_140602C10* pRep;
 
-    __forceinline ~SharedPtr_140602C10()
+    ~SharedPtr_140602C10()
     {
-        if (pRep)
+        if (pRep && _InterlockedExchangeAdd(&pRep->nUses, -1) == 1)
         {
-            if (_InterlockedExchangeAdd(&pRep->nUses, -1) == 1)
-            {
-                pRep->Destroy();
-                long nWeaks = _InterlockedExchangeAdd(&pRep->nWeaks, -1);
-                if (nWeaks - 1 == 0)
-                    pRep->DeleteThis();
-            }
+            pRep->Destroy();
+            long nWeaks = _InterlockedExchangeAdd(&pRep->nWeaks, -1);
+            if (nWeaks - 1 == 0)
+                pRep->DeleteThis();
         }
     }
 };
 
-struct WeakPtr_140602C10
+template <class T> struct WeakPtr_140602C10
 {
-    Target_140602C10* pObject;
+    T* pObject;
     RefCount_140602C10* pRep;
 
-    __forceinline SharedPtr_140602C10 Lock() const
+    SharedPtr_140602C10<T> Lock() const
     {
-        SharedPtr_140602C10 tShared;
-        tShared.pObject = nullptr;
-        RefCount_140602C10* pOtherRep = pRep;
-        tShared.pRep = pOtherRep;
-        if (pOtherRep)
+        SharedPtr_140602C10<T> tResult;
+        tResult.pObject = nullptr;
+        tResult.pRep = pRep;
+        if (tResult.pRep)
         {
-            if (pOtherRep->IncrefNz())
-                tShared.pObject = pObject;
+            if (tResult.pRep->IncrementIfNonZero())
+                tResult.pObject = pObject;
             else
-                tShared.pRep = nullptr;
+                tResult.pRep = nullptr;
         }
-        return tShared;
+        return tResult;
     }
+};
+
+struct Entry_140602C10
+{
+    int nKey;                               // 0x00
+    char unk0x04[0x08 - 0x04];
+    float fValue;                           // 0x08
+    char unk0x0C[0x0D - 0x0C];
+    bool bEnabled;                          // 0x0D
+    char unk0x0E[0x10 - 0x0E];
 };
 
 struct Owner_140602C10
 {
-    Record_140602C10* pRecords;             // 0x00
-    unsigned long long nRecords;            // 0x08
-    char pad10[0x48];
-    WeakPtr_140602C10 tTarget;              // 0x58
+    Entry_140602C10* pEntries;              // 0x00
+    unsigned long long nEntries;            // 0x08
 
-    void sub_0000000140602C10(const int* pId, float fDuration);
-
-    Record_140602C10* FindRecord(const int* pId)
+    Entry_140602C10* FindEntry(const int& nKey)
     {
-        for (Record_140602C10* pIt = pRecords, *pEnd = pRecords + nRecords; pIt != pEnd; ++pIt)
+        for (Entry_140602C10* pIt = pEntries, *pEnd = pEntries + nEntries; pIt != pEnd; ++pIt)
         {
-            if (*pId == pIt->nId)
+            if (nKey == pIt->nKey)
                 return pIt;
         }
         return nullptr;
     }
+
+    char unk0x10[0x58 - 0x10];
+    WeakPtr_140602C10<Target_140602C10> tTarget;   // 0x58
 };
 
 // 0x0000000140602C10
-void Owner_140602C10::sub_0000000140602C10(const int* pId, float fDuration)
+void sub_0000000140602C10(Owner_140602C10* pOwner, const int& nKey, float fDuration)
 {
-    Record_140602C10* pRecord = FindRecord(pId);
+    Entry_140602C10* pEntry = pOwner->FindEntry(nKey);
 
-    SharedPtr_140602C10 tLocked = tTarget.Lock();
-    if (pRecord && pRecord->bActive && tLocked.pObject)
+    SharedPtr_140602C10<Target_140602C10> tTarget = pOwner->tTarget.Lock();
+    if (pEntry && pEntry->bEnabled && tTarget.pObject)
     {
-        float fScale = fabsf(fDuration) > 1.17549435e-35f ? 1.0f / fDuration : 0.0f;
-        Slot_140602C10* pIt = tLocked.pObject->pSlots;
-        Slot_140602C10* pEnd = pIt + tLocked.pObject->nSlots;
-        float fBase = pRecord->fBase;
-        for (; pIt != pEnd; ++pIt)
+        const float fRate = fabsf(fDuration) > 1.17549435e-35f ? 1.0f / fDuration : 0.0f;
+        const float fValue = pEntry->fValue;
+        for (Item_140602C10* pIt = tTarget.pObject->pItems, *pEnd = tTarget.pObject->pItems + tTarget.pObject->nItems; pIt != pEnd; ++pIt)
         {
-            if (pIt->nId == pRecord->nId)
+            if (pIt->nId == pEntry->nKey)
             {
-                pIt->fBase = fBase;
-                if (fScale <= 0.0f)
-                    pIt->fRate = fBase;
+                pIt->fTarget = fValue;
+                if (0.0f >= fRate)
+                    pIt->fCurrent = fValue;
                 else
-                    pIt->fScale = fScale;
+                    pIt->fRate = fRate;
                 break;
             }
         }

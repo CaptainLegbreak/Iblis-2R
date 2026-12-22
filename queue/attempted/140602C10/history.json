@@ -9,5 +9,16 @@
   "distance": 59,
   "last_problem": "Owner_140602C10::sub_0000000140602C10: 59 byte(s) differ, first at +0x10: ours 0f 28 ca 48 c1 e0 04 4c / original 4c 8b d1 48 c1 e0 04 49",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:43:28Z",
+  "released": "2026-12-22 06:43:37Z",
+  "reason": "10 bytes from +0xa4: the item loop's end pointer is in r9 in the original, rax in ours; all else equal. Entry has the value at +0x08. Tried locals for the id, value, target and begin/end pointers, and the compare the other way round.",
+  "compiles": 11,
+  "distance": 10,
+  "last_problem": "sub_0000000140602C10: 10 byte(s) differ, first at +0xa4: ours 48 8d 04 ca 48 3b d0 74 / original 4c 8d 0c ca 49 3b d1 74",
+  "best": true
  }
 ]
