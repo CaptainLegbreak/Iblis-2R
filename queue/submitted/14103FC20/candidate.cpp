@@ -75,14 +75,21 @@ static __forceinline void Reduce(Block& v, const float* p, const float* pEnd)
     }
 }
 
+static __forceinline int Mask(int x) { return x ? -1 : 0; }
+static __forceinline Value_14103FC20 Uniform(const Flags_14103FC20& f_, unsigned int n)
+{
+    const int y = f_.y, z = f_.z, w = f_.w, x = f_.x;
+    return Value_14103FC20(Mask(x) & n, Mask(y) & n, Mask(z) & n, Mask(w) & n);
+}
 // 0x000000014103FC20
 Value_14103FC20 sub_000000014103FC20(const Stream_14103FC20* pStream)
 {
     if (!pStream->nStride)
-        return Value_14103FC20(Ch(pStream->pData->x, pStream->nCount, 0), Ch(pStream->pData->y, pStream->nCount, 0), Ch(pStream->pData->z, pStream->nCount, 0), Ch(pStream->pData->w, pStream->nCount, 0));
+        return Uniform(*pStream->pData, pStream->nCount);
     Block v = { _mm_setzero_si128(), _mm_setzero_si128(), _mm_setzero_si128() };
-    const float* pEnd = (const float*)pStream->End();
+    const unsigned long long nCount = pStream->nCount;
     const float* p = (const float*)pStream->Begin();
+    const float* pEnd = (const float*)((const Flags_14103FC20*)p + nCount);
     Reduce(v, p, pEnd);
     __m128i r = Op(Op(v.r[0], v.r[1]), v.r[2]);
     return *(const Value_14103FC20*)&r;
