@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:24:26Z",
+  "released": "2026-12-22 10:29:34Z",
+  "reason": "Body matches except the prologue and frame: the image pushes rbx and rdi (sub rsp,0x38), keeps rsi in the frame at +0x30 and saves rbp in a home slot only around the shared_ptr release; ours saves rbx/rsi/rbp in home slots and pushes rdi (7 bytes longer), and the string's four init stores are scheduled differently. The shared_ptr dtor (local copy of the rep for Destroy and the weak ExchangeAdd, DeleteThis through the member) and has_token() as an inline bool member both match.",
+  "compiles": 7,
+  "distance": 1003,
+  "last_problem": "Session_1414FE660::Serialize: ours is 210 bytes, the original is 203",
+  "best": true
+ }
+]
