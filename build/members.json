@@ -13195,6 +13195,50 @@
 "0x00000001414D6AD0"
 ]
 },
+"Binder_140A493F0": {
+"aSlots": [
+3096,
+1024,
+"SlotState_140A493F0 aSlots[64];",
+"0x0000000140A493F0"
+],
+"nBoundMask": [
+4120,
+8,
+"unsigned long long nBoundMask;",
+"0x0000000140A493F0"
+],
+"nPending": [
+3088,
+4,
+"unsigned nPending;",
+"0x0000000140A493F0"
+],
+"nSpare": [
+3092,
+4,
+"unsigned nSpare;",
+"0x0000000140A493F0"
+],
+"pPending": [
+3072,
+8,
+"Binding_140A493F0* pPending;",
+"0x0000000140A493F0"
+],
+"pSpare": [
+3080,
+8,
+"Binding_140A493F0* pSpare;",
+"0x0000000140A493F0"
+],
+"tRange": [
+4128,
+8,
+"Range_140A493F0 tRange;",
+"0x0000000140A493F0"
+]
+},
 "Binder_140A49B40": {
 "aSlots": [
 6168,
@@ -13963,6 +14007,20 @@
 8,
 "Resource_140A42C20* pResource;",
 "0x0000000140A42C20"
+]
+},
+"Binding_140A493F0": {
+"nSlot": [
+16,
+4,
+"unsigned nSlot;",
+"0x0000000140A493F0"
+],
+"tState": [
+0,
+16,
+"SlotState_140A493F0 tState;",
+"0x0000000140A493F0"
 ]
 },
 "Binding_140A49B40": {
@@ -74321,6 +74379,22 @@
 8,
 "DeviceVtbl* pVtbl;",
 "0x0000000140522D40"
+]
+},
+"DeviceContextVtbl_140A493F0": {
+"aSlots": [
+0,
+272,
+"void* aSlots[34];",
+"0x0000000140A493F0"
+]
+},
+"DeviceContext_140A493F0": {
+"pVtbl": [
+0,
+8,
+"const DeviceContextVtbl_140A493F0* pVtbl;",
+"0x0000000140A493F0"
 ]
 },
 "DeviceDesc_140A2A930": {
@@ -138873,6 +138947,24 @@
 1,
 "bool bFlag;",
 "0x00000001404D5CA0"
+],
+"n00": [
+0,
+8,
+"unsigned long long n00;",
+"0x00000001406B8720"
+],
+"n08": [
+8,
+8,
+"unsigned long long n08;",
+"0x00000001406B8720"
+],
+"pBuffer": [
+16,
+8,
+"void* pBuffer;",
+"0x00000001406B8720"
 ]
 },
 "MessageVector_140C4FFB0": {
@@ -264963,6 +265055,20 @@
 "0x0000000140A43590"
 ]
 },
+"Range_140A493F0": {
+"nCount": [
+4,
+4,
+"unsigned int nCount;",
+"0x0000000140A493F0"
+],
+"nFirst": [
+0,
+4,
+"unsigned int nFirst;",
+"0x0000000140A493F0"
+]
+},
 "Range_140A49B40": {
 "nCount": [
 4,
@@ -280771,6 +280877,52 @@
 8,
 "Settings_1410EC3D0* pSettings;",
 "0x00000001410EC3D0"
+]
+},
+"ReportPanel_1406B8720": {
+"bShowThanks": [
+416,
+1,
+"bool bShowThanks;",
+"0x00000001406B8720"
+],
+"pSpinner": [
+496,
+8,
+"char* pSpinner;",
+"0x00000001406B8720"
+],
+"szName": [
+8,
+8,
+"const char* szName;",
+"0x00000001406B8720"
+],
+"tOnResult": [
+424,
+32,
+"MessageOptions_140D4BA40 tOnResult;",
+"0x00000001406B8720"
+]
+},
+"ReportResult_1406B8720": {
+"bSucceeded": [
+8,
+1,
+"bool bSucceeded;",
+"0x00000001406B8720"
+],
+"pPanel": [
+0,
+8,
+"ReportPanel_1406B8720* pPanel;",
+"0x00000001406B8720"
+],
+"pszError": [
+16,
+8,
+"const char* pszError;",
+"0x00000001406B8720"
 ]
 },
 "Report_140BD36B0": {
@@ -299421,6 +299573,14 @@
 8,
 "D2UnitStrc* pUnit;",
 "0x00000001403E5120"
+]
+},
+"SlotState_140A493F0": {
+"pBuffer": [
+0,
+8,
+"void* pBuffer;",
+"0x0000000140A493F0"
 ]
 },
 "SlotState_140A49B40": {
