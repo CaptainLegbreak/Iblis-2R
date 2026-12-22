@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410EFBA0",
+ "target": "sub_00000001410EFBA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ValueVector_1410EFBA0::ValueVector_1410EFBA0, ValueVector_1410EFBA0::~ValueVector_1410EFBA0, MakeId_1410EFBA0, Build"
+ ],
+ "functions_verified": [
+  "0x00000001410EFBA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2e8395aee06617e5f5e2daf4ff6c29c4d446391da7720fca064b15dcf7766a13",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:19:30",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:45:12Z",
+   "released": "2026-12-22 04:50:08Z",
+   "reason": "Near: builds a protobuf value list (local blz vector, Add=1410F4660 per source entry), fills owner (+0x20) and id (+0x18, hasbits|=3) when kind<0x100 and kind/low/owner nonzero, queues via 1410EF910, then inline vector dtor (virtual Destroy(0) per 0x28 element, free unless bit 63). Everything lines up (separate continue checks give the 32-bit loads, |=3 merge, single-pass end pointers) EXCEPT the id: the original keeps ((u64)kind<<32 | low) & 0x00FFFFFFFFFFFFFF | 2<<56 with both constants hoisted into r14/r15; MSVC here folds the mask to and ecx,0xffffff before the shift. Tried 56/8 bitfield, union of two u32, plain ops; all fold.",
+   "compiles": 7,
+   "distance": 1009,
+   "last_problem": "Owner_1410EF910::sub_00000001410EFBA0: ours is 280 bytes, the original is 303",
+   "best": true
+  },
+  {
+   "chat": "2r-w3zu",
+   "contributor": "claude",
+   "claimed": "2026-12-22 14:15:36Z",
+   "released": "2026-12-22 14:30:05Z",
+   "reason": "near miss, unchanged: 1,500 random rewrites (noalias callees, volatile/wrapped locals, barriers, declaration swaps) and all single rewrites gave no closer source; order of the zero stores and the register of the list pointer remain",
+   "compiles": 2,
+   "distance": 1003,
+   "last_problem": "Owner_1410EF910::sub_00000001410EFBA0+0x56: sub_00000001410F4660 is marked 0x1410f4660 but the original uses 0x1601dfdfa. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one)",
+   "best": true
+  }
+ ]
+}
