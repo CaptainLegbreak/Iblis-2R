@@ -595,3 +595,7 @@ the register up, and submit.py refuses the match.
 - 0x14033DA50, argument 4 ([rsp+0x20]): neither of its 2 call sites stores it (0x14033DC74, 0x14033EE92); both store [rsp+0x28] and [rsp+0x30].
 - They free 0x14033DC20 and 0x14033EE50 once tools/stackargs.py also takes argument stores written through r11 (`mov [r11-0x38], rcx`, a frame
   whose prologue starts with `mov r11, rsp`). Sources in queue/attempted.
+- 2026-12-22 (chat 2r-5fe7), for the owner: one more case for tools/homeslot.py, not changed on main. In `normalise()`, the check "saves or restores a paired
+  register elsewhere" also fires on a plain load of a frame local into that register after its save (`mov rsi,[rsp+20h]`, home offset below the return address).
+  Such a load is no restore: its slot is inside the fixed frame, never a home slot. Skipping it when the home offset is 0 or less and the register is the
+  destination, on both sides alike, makes 0x140D63A60 and 0x14133ADF0 EQUAL (sources in queue/attempted). Everything else in the pass stays as it is.
