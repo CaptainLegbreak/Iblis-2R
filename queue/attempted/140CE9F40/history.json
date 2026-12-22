@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:27:18Z",
+  "released": "2026-12-22 18:28:53Z",
+  "reason": "near miss 439 vs 442: stat button controller handler (UseSkillPoint message with an 8-byte {stat, amount} buffer, flag false); logic matches. Left: block placement only: the original puts the button-0 branch (amount 2) after the shared send code and jumps back, so its jumps are long; ours keeps it inline (if/else, goto and inline-helper forms all give our layout; likely PGO)",
+  "compiles": 8,
+  "distance": 1003,
+  "last_problem": "sub_0000000140CE9F40: ours is 439 bytes, the original is 442",
+  "best": true
+ }
+]
