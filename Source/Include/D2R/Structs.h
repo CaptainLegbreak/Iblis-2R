@@ -1827,6 +1827,7 @@ struct Callback_140FD3880;
 struct Callback_140FD3960;
 struct Callback_140FD3A40;
 struct Callback_140FD3B20;
+struct Callback_1410FD550;
 struct Callback_141127990;
 struct Callback_1413586F0;
 struct Callbacks_1409CCAB0;
@@ -4389,6 +4390,7 @@ struct EntryBuffer_1407ED940;
 struct EntryList_1401D9420;
 struct EntryList_1408FA780;
 struct EntryList_140CC9B90;
+struct EntryMap_141386F30;
 struct EntryPool_1401D9420;
 struct EntryVector_1407D9130;
 struct Entry_0000000140085F80;
@@ -5415,6 +5417,7 @@ struct Handle_140CA7240;
 struct Handle_140D56D90;
 struct Handle_140D5C8A0;
 struct Handle_140E36250;
+struct Handle_1410FD550;
 struct Handle_14110F080;
 struct Handle_141325F00;
 struct Handle_141325FD0;
@@ -5547,9 +5550,11 @@ struct HeapDesc_140A2AE80;
 struct HeapDesc_140A2B040;
 struct HeapDesc_140A2B110;
 struct HeapNode_140797CF0;
+struct HeapStorage_1405C7650;
 struct HeapStorage_14063E590;
 struct HeapStorage_1406FCE40;
 struct HeapStorage_1408C8BE0;
+struct HeapStorage_1408C8D90;
 struct HeapVtbl;
 struct Heap_14064B570;
 struct Heap_140797CF0;
@@ -5707,6 +5712,7 @@ struct IAllocator_140B6F3D0;
 struct IAllocator_141383C60;
 struct IAllocator_415AEB00;
 struct IBuffer_141078A80;
+struct ICallback_141386F30;
 struct IClock_1414EC3D0;
 struct IContext_140887A70;
 struct IControl_140887B10;
@@ -5738,6 +5744,7 @@ struct IFree_140B2F8E0;
 struct IFreer_140A3B220;
 struct IHandler_141299BA0;
 struct IHandler_141372A80;
+struct IHandles_141386F30;
 struct IItem_1413E84F0;
 struct IListener_14092FA30;
 struct IListener_140BCE970;
@@ -5879,6 +5886,7 @@ struct IOwner_140C2AFF0;
 struct IOwner_140C344F0;
 struct IOwner_14131B700;
 struct IOwner_14132B3B0;
+struct IOwner_141386F30;
 struct IOwner_1413FC1D0;
 struct IOwner_1414012D0;
 struct IRangeChild_140DB15D0;
@@ -6540,6 +6548,7 @@ struct Link_140783330;
 struct Link_140787980;
 struct Link_140A1F350;
 struct Link_140A335B0;
+struct Link_140B1DD10;
 struct Link_140B27CC0;
 struct Link_140B34810;
 struct Link_140B3EBB0;
@@ -12846,6 +12855,7 @@ struct Record_1411022E0;
 struct Record_14133F750;
 struct Record_141347450;
 struct Record_14136ACE0;
+struct Record_141386F30;
 struct Record_1413CE480;
 struct Record_1413CE9F0;
 struct Record_1413DE820;
@@ -13230,6 +13240,7 @@ struct Registry_140C82170;
 struct Registry_140EFB5A0;
 struct Registry_140F799B0;
 struct Registry_1410C4C30;
+struct Registry_1410FD550;
 struct Registry_1413323B0;
 struct Registry_141333860;
 struct Registry_141333C60;
@@ -13634,6 +13645,7 @@ struct Service_14064B280;
 struct Service_14123A930;
 struct Session_14035FA10;
 struct Session_140C7B740;
+struct Session_141386F30;
 struct Session_14138CFE0;
 struct SetIterator_0000000140EE9210;
 struct SetIterator_0000000140EF7EF0;
@@ -13851,6 +13863,7 @@ struct Shared_140905830;
 struct Shared_140953080;
 struct Shared_1409549F0;
 struct Shared_1409C9100;
+struct Shared_140B1DD10;
 struct Shared_140B33880;
 struct Shared_140B38480;
 struct Shared_140BC01D0;
@@ -15858,6 +15871,7 @@ struct Timing_1401B94F0;
 struct Tlv_140BB13E0;
 struct Toggle_140DE4200;
 struct Toggle_140DE8740;
+struct Token_1410FD550;
 struct Token_1414EC340;
 struct Token_141535440;
 struct Tracker140387DE0;
@@ -16449,6 +16463,7 @@ struct Value_1408C6C50;
 struct Value_1408C7D20;
 struct Value_1408C8260;
 struct Value_1408C8BE0;
+struct Value_1408C8D90;
 struct Value_1408C90F0;
 struct Value_1408CAEE0;
 struct Value_1408F6520;
@@ -32563,6 +32578,11 @@ struct Callback_140FD3B20
 {
     char _unk0x00[0x8];
     int nAdjust;                                     // +0x08  0x0000000140FD3B20
+};
+
+struct Callback_1410FD550
+{
+    unsigned long long aPayload[5];                  // +0x00  0x00000001410FD550
 };
 
 struct Callback_141127990
@@ -48841,6 +48861,11 @@ struct EntryList_140CC9B90
     unsigned long long nCount;                       // +0x08  0x0000000140CC9B90
 };
 
+struct EntryMap_141386F30
+{
+    char _unk0x00[0x18];                           // size only, from 0x0000000141386F30
+};
+
 struct Entry_1401D9420
 {
     int nUnknown00;                                  // +0x00  0x00000001401D9420
@@ -54982,6 +55007,17 @@ struct Handle_140E36250
     State_140E36250* pState;                         // +0x30  0x0000000140E36250
 };
 
+struct Token_1410FD550
+{
+    char _unk0x00[0x10];                           // size only, from 0x00000001410FD550
+};
+
+struct Handle_1410FD550
+{
+    const void* pVtbl;                               // +0x00  0x00000001410FD550
+    Token_1410FD550 tToken;                          // +0x08  0x00000001410FD550
+};
+
 struct Handle_14110F080
 {
     char _unk0x00[0x8];
@@ -55771,6 +55807,12 @@ struct HeapNode_140797CF0
     float fKey;                                      // +0x04  0x0000000140797CF0
 };
 
+struct HeapStorage_1405C7650
+{
+    void* pfManager;                                 // +0x00  0x00000001405C7650
+    Record_57D790* pValue;                           // +0x08  0x00000001405C7650
+};
+
 struct HeapStorage_14063E590
 {
     void* pfManager;                                 // +0x00  0x000000014063E590
@@ -55787,6 +55829,12 @@ struct HeapStorage_1408C8BE0
 {
     void* pfManager;                                 // +0x00  0x00000001408C8BE0
     Value_1408C8BE0* pValue;                         // +0x08  0x00000001408C8BE0
+};
+
+struct HeapStorage_1408C8D90
+{
+    void* pfManager;                                 // +0x00  0x00000001408C8D90
+    Value_1408C8D90* pValue;                         // +0x08  0x00000001408C8D90
 };
 
 struct Heap_14064B570
@@ -56750,6 +56798,11 @@ struct IAllocator_1409D7150
 struct IAllocator_415AEB00
 {
     IAllocatorVtbl_85FD60* pVtbl;                    // +0x00  0x000000014005CEC0
+};
+
+struct ICallback_141386F30
+{
+    char _unk0x00[0x8];                           // size only, from 0x0000000141386F30
 };
 
 struct IControl_140887B10
@@ -60666,6 +60719,11 @@ struct Link_140A335B0
     Sink_140A335B0* pSink;                           // +0x30  0x0000000140A335B0
     char _unk0x38[0x8];
     void* pPending;                                  // +0x40  0x0000000140A335B0
+};
+
+struct Link_140B1DD10
+{
+    char _unk0x00[0x10];                           // size only, from 0x0000000140B1DD10
 };
 
 struct Link_140B27CC0
@@ -100951,7 +101009,7 @@ struct PolyStorage_140591F40
 
 struct PolyStorage_1405922D0
 {
-    char _unk0x00[0x20];                           // size only, from 0x000000014058E5E0
+    char _unk0x00[0x20];                           // size only, from 0x000000014058E3D0
 };
 
 struct PolyStorage_140592570
@@ -101813,8 +101871,8 @@ struct PoolData_140591F40
 
 struct PoolData_1405922D0
 {
-    PolyStorage_1405922D0 tPoly;                     // +0x00  0x000000014058E5E0
-    Pool_1405922D0* pPool;                           // +0x20  0x000000014058E5E0
+    PolyStorage_1405922D0 tPoly;                     // +0x00  0x000000014058E3D0
+    Pool_1405922D0* pPool;                           // +0x20  0x000000014058E3D0
 };
 
 struct PoolData_140592570
@@ -105275,6 +105333,11 @@ struct Record_14136ACE0
     OptionalText_14136ACE0 tAlias;                   // +0x60  0x000000014136ACE0
 };
 
+struct Record_141386F30
+{
+    char _unk0x00[0x80];                           // size only, from 0x0000000141386F30
+};
+
 struct Record_1413CE480
 {
     char _unk0x00[0x8];
@@ -107326,6 +107389,14 @@ struct Registry_1410C4C30
 {
     char _unk0x00[0x138];
     char tListeners[0x08];                           // +0x138  0x00000001410C4C30
+};
+
+struct Registry_1410FD550
+{
+    int nNextId;                                     // +0x00  0x00000001410FD550
+    char _unk0x04[0x4];
+    HashSet_1410FD660 tCallbacks;                    // +0x08  0x00000001410FD550
+    _RTL_CRITICAL_SECTION tLock;                     // +0x28  0x00000001410FD550
 };
 
 struct Registry_1413323B0
@@ -109943,6 +110014,26 @@ struct Session_140C7B740
     unsigned long long nGameAccountLow;              // +0x40  0x0000000140C7B740
 };
 
+struct Session_141386F30
+{
+    char _unk0x00[0x38];
+    IOwner_141386F30* pOwner;                        // +0x38  0x0000000141386F30
+    char _unk0x40[0x8];
+    IHandles_141386F30* pHandles;                    // +0x48  0x0000000141386F30
+    char _unk0x50[0x8];
+    ICallback_141386F30 tCallback;                   // +0x58  0x0000000141386F30
+    char _unk0x60[0x28];
+    bool bArmed;                                     // +0x88  0x0000000141386F30
+    char _unk0x89[0x7];
+    Record_141386F30 tRecord;                        // +0x90  0x0000000141386F30
+    void* pHandleA;                                  // +0x110  0x0000000141386F30
+    void* pHandleB;                                  // +0x118  0x0000000141386F30
+    char _unk0x120[0x8];
+    unsigned long long nPending;                     // +0x128  0x0000000141386F30
+    char _unk0x130[0x8];
+    EntryMap_141386F30 tEntries;                     // +0x138  0x0000000141386F30
+};
+
 struct Session_14138CFE0
 {
     char _unk0x00[0xA8];
@@ -111223,6 +111314,13 @@ struct Shared_1409C9100
 {
     char _unk0x00[0x8];
     long volatile nRefs;                             // +0x08  0x00000001409C9100
+};
+
+struct Shared_140B1DD10
+{
+    Link_140B1DD10 tLink;                            // +0x00  0x0000000140B1DD10
+    char _unk0x10[0x8];
+    volatile long nRefs;                             // +0x18  0x0000000140B1DD10
 };
 
 struct Shared_140B33880
