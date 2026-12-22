@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141434CA0",
+ "target": "_uhash_create",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): uprv_malloc, uprv_free, _uhash_init"
+ ],
+ "functions_verified": [
+  "0x0000000141434CA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fe470b4eb487b23b45e6c450e1af3fc2fb40a74f3f93134f101cfca777d4e414",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:31:05",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": []
+}
