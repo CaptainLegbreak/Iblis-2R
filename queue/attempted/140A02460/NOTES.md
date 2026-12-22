@@ -1,6 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-17 02:36:14
-
-Original-image compatibility: mandatory runner original dump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c only; no game/flags/recovered pages.
-
-216 B target. First218 B roundbytes allocator implementation, outergrow-only guard/sharedreturn206 B, realBits member206 B inert. Native has otherwise-unused deferredRBXsave; ours usesRBXdata and fewerpushednonvolatiles vsnative dataRDI/ownerR15/countRSI/oldcountEBP. Correct rounded32-bit bit→byte counts androunded8-byte growth; bytes0 pathfreeold. Native allocatefailure storesNULL, resizefailure preservesolddata, bothreturn64 withoutcapacitychange. Successzeroesnewtailonly andsetsdatathencapacitybits. Candidate exactsame transitions; ordinary callbacktable slotsAllocate8/Free10/Resize18 withselftableRCX, old/newu32counts andoldptrR9. No virtualtable extraindirection. NativeunusedRBXsave suggests lifetime/lateinlinephase, no fakeunusedformal/access introduced. Best218 B retained toshowclosest size, alternatives intries; next owner shouldseekactualallocator/result-helper phase ratherthanregister permutations. Types/interfaces explicitinferred/non-original; no vendoridentityestablished.
