@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l10m",
+  "contributor": "claude-lane10",
+  "claimed": "2026-12-22 07:47:00Z",
+  "released": "2026-12-22 08:19:46Z",
+  "reason": "Same length as the original (37 bytes differ, two LTCG-dropped message arguments removed). All that is left is register choice: pGame in rsi and the entry count in rdi (original: rdi and rsi), and in the second roll the seed's high word goes through ecx, loaded first (original: eax, loaded after the imul). Rolling separately in each arm of SEED_RollLimited (`r = SEED_Roll(p) % n;",
+  "compiles": 41,
+  "distance": 1001,
+  "last_problem": "sub_00000001403BB960: ours is 509 bytes, the original is 495",
+  "best": true
+ }
+]
