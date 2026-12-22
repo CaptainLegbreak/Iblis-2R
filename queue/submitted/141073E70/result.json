@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141073E70",
+ "target": "sub_0000000141073E70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AsFloat_141073E70, CeilToInt_141073E70"
+ ],
+ "functions_verified": [
+  "0x00000001400C7050",
+  "0x0000000141073E70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "95d0d1a95fb30e4825704e0c00ccfb06188052ef5ce78d71a4e07e1795e829c9",
+ "cl": "19.28.29924",
+ "build": "ltcg",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:36:17",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 3,
+ "history": []
+}
