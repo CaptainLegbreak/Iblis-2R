@@ -8412,6 +8412,7 @@ struct Gap_140D1BA40;
 struct Gap_140D1BC60;
 struct Gap_140D215D0;
 struct Gap_140D24090;
+struct Gate_140B4E0C0;
 struct GeneratedMessage;
 struct GeneratedMessageReflection_140712050;
 struct Generator_00000001410553E0;
@@ -19695,6 +19696,7 @@ struct RawRef_1406DAE40;
 struct Raw_1401EBBA0;
 struct Raw_140BBECB0;
 struct Ray_1410E0910;
+struct ReadLock_140B4E0C0;
 struct ReadTable_140B6F690;
 struct ReadWriteLock_1407F3760;
 struct Reader140B0E730;
@@ -19780,6 +19782,7 @@ struct Record_14013FE40;
 struct Record_140140B20;
 struct Record_140140E60;
 struct Record_140142370;
+struct Record_140178A30;
 struct Record_1401A5D10;
 struct Record_1401ABF00;
 struct Record_1401B7560;
@@ -23238,6 +23241,7 @@ struct State_1400E35C0;
 struct State_14013FD80;
 struct State_14014E2A0;
 struct State_140158B10;
+struct State_140178A30;
 struct State_1402A2EF0;
 struct State_1403846E0;
 struct State_140387020;
@@ -24040,6 +24044,7 @@ struct Store_140B4D940;
 struct Store_140B4DCF0;
 struct Store_140B4DDB0;
 struct Store_140B4DE70;
+struct Store_140B4E0C0;
 struct Store_140C0CEA0;
 struct Store_140C43270;
 struct Store_140DD3CB0;
@@ -24747,6 +24752,7 @@ struct TT_Size_Metrics;
 struct TT_TableRec_FT;
 struct TT_ValidatorRec_FT;
 struct TabBar_140D2E040;
+struct Table;
 struct Table100_14031B110;
 struct Table140B850D0;
 struct Table140B8C3A0;
@@ -62167,7 +62173,10 @@ struct D2DataTablesStrc
     int skillMask;                                   // +0x14F4  0x00000001403C8AA0
     char _unk0x14F8[0x8];
     int* pLimit_1500;                                // +0x1500  0x00000001400F15F0
-    char _unk0x1508[0x70];
+    char _unk0x1508[0x28];
+    Record_140178A30* p1530;                         // +0x1530  0x0000000140178A30
+    int n1538;                                       // +0x1538  0x0000000140178A30
+    char _unk0x153C[0x3C];
     Record_1402E1B10* pRecords1578;                  // +0x1578  0x00000001402E1B10
     char _unk0x1580[0x28];
     InventoryRecord* pRecords_15A8;                  // +0x15A8  0x0000000140286F10
@@ -164441,6 +164450,11 @@ struct Ray_1410E0910
     Vec3_1410E0910 tDirection;                       // +0x0C  0x00000001410E0910
 };
 
+struct ReadLock_140B4E0C0
+{
+    Gate_140B4E0C0* pGate;                           // +0x00  0x0000000140B4E0C0
+};
+
 struct ReadTable_140B6F690
 {
     KeyTable_140B6F690* pTable;                      // +0x00  0x0000000140B6F690
@@ -165054,6 +165068,12 @@ struct Record_140142370
     int nSound;                                      // +0x68  0x0000000140142370
     char _unk0x6C[0x4];
     int aOthers[3];                                  // +0x70  0x0000000140142460
+};
+
+struct Record_140178A30
+{
+    char _unk0x00[0x2];
+    char szName[0x10E - 2];                          // +0x02  0x0000000140178A30
 };
 
 struct Record_1401A5D10
@@ -185220,6 +185240,17 @@ struct State_140158B10
     bool bActive;                                    // +0x01  0x00000001400A35F0
 };
 
+struct State_140178A30
+{
+    char _unk0x00[0x4];
+    int nChosen;                                     // +0x04  0x0000000140178A30
+    char _unk0x08[0xD0];
+    Table* pFirst;                                   // +0xD8  0x0000000140178A30
+    Table* pSecond;                                  // +0xE0  0x0000000140178A30
+    char _unk0xE8[0x90];
+    void* pOwner;                                    // +0x178  0x0000000140178A30
+};
+
 struct State_1402A2EF0
 {
     char _unk0x00[0xB8];
@@ -190525,6 +190556,15 @@ struct Store_140B429F0
     Array_140B305F0 tArchives;                       // +0xD0  0x0000000140B429F0
     char _unk0xE8[0x70];
     Array_140B305F0 tPatchArchives;                  // +0x158  0x0000000140B429F0
+};
+
+struct Store_140B4E0C0
+{
+    char _unk0x00[0x58];
+    char tTable[0x68 - 0x58];                        // +0x58  0x0000000140B4E0C0
+    bool bOpen;                                      // +0x68  0x0000000140B4E0C0
+    char _unk0x69[0x9CF];
+    Gate_140B4E0C0* pGate;                           // +0xA38  0x0000000140B4E0C0
 };
 
 struct Store_140C43270
