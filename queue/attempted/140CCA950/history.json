@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:48:16Z",
+  "released": "2026-12-22 06:48:32Z",
+  "reason": "6 bytes, scheduling only, at +0x70: the original stores the first string's data pointer (lea rcx) before 'lea rax, [rbx+0x1a8]', ours after. From contrib/families/near/fmake.py. Tried all 36 member orders of the first and later string initialisers, volatile vtable, vtable first/last.",
+  "compiles": 159,
+  "distance": 6,
+  "last_problem": "sub_0000000140CCA950: 6 byte(s) differ, first at +0x70: ours 8d 83 a8 01 00 00 48 89 / original 89 8b 68 01 00 00 48 8d",
+  "best": true
+ }
+]
