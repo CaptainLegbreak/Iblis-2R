@@ -1,4 +1,32 @@
-void sub_0000000140085E30(char* pThis);   // 0x0000000140085E30
+namespace { struct IAllocator_415AEB00; }
+IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
+// non-original: verified 0x140085E30 kept in this unit (internal linkage, noinline) so the compiler knows what it touches, as LTCG did.
+namespace {
+struct IAllocator_415AEB00 { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void*); };
+struct D2BucketNode { D2BucketNode* pNext; };
+struct D2BucketTable { unsigned long long nBucketCount; D2BucketNode** pBuckets; };
+__declspec(noinline)
+// 0x0000000140085E30
+void Member_140079D20(D2BucketTable* pTable)
+{
+    if (pTable->pBuckets)
+    {
+        for (unsigned long long i=0; i<pTable->nBucketCount; ++i)
+        {
+            D2BucketNode* pNode = pTable->pBuckets[i];
+            while (pNode)
+            {
+                D2BucketNode* pNext = pNode->pNext;
+                sub_0000000140BB4BD0()->Free(pNode);
+                pNode = pNext;
+            }
+        }
+        auto* pBuckets = pTable->pBuckets;
+        sub_0000000140BB4BD0()->Free(pBuckets);
+        pTable->pBuckets = nullptr;
+    }
+}
+}
 
 struct Entry_0000000140575CA0
 {
@@ -15,7 +43,7 @@ struct Entry_0000000140575CA0
     }
     Entry_0000000140575CA0& operator=(Entry_0000000140575CA0&& tOther)
     {
-        sub_0000000140085E30(reinterpret_cast<char*>(this));
+        Member_140079D20(reinterpret_cast<D2BucketTable*>(this));
         fValue = tOther.fValue;
         pKey = tOther.pKey;
         pExtra = tOther.pExtra;
@@ -24,7 +52,7 @@ struct Entry_0000000140575CA0
         tOther.pData = nullptr;
         return *this;
     }
-    ~Entry_0000000140575CA0() { sub_0000000140085E30(reinterpret_cast<char*>(this)); }
+    ~Entry_0000000140575CA0() { Member_140079D20(reinterpret_cast<D2BucketTable*>(this)); }
 };
 
 struct Owner_0000000140575CA0
