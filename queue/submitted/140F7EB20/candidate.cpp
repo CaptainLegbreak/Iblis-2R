@@ -1,6 +1,4 @@
-extern "C" long _InterlockedExchangeAdd(long volatile* pDest, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
-
+#include <atomic>
 typedef void (*Free_140F7EB20)(void* pMemory, int nFlags);
 extern Free_140F7EB20 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
@@ -9,12 +7,14 @@ void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 extern void* g_00000001417B3338[];   // 0x00000001417B3338
 
 void* sub_00000001403264A0(void* pValue);   // 0x00000001403264A0
-void sub_0000000140F7EE30(void* pObject);   // 0x0000000140F7EE30
+class Object_140F7EE30;
+struct Arg_140F7EE30;
+void sub_0000000140F7EE30(Object_140F7EE30* pObject, Arg_140F7EE30* pArg);   // 0x0000000140F7EE30
 
 struct Delegate_140F7FC20
 {
     void* pObject;                          // 0x00
-    void (*pfnCall)(void*);                 // 0x08
+    void (*pfnCall)(Object_140F7EE30*, Arg_140F7EE30*);                 // 0x08
 };
 struct Event_140F7FC20;
 Event_140F7FC20* sub_0000000140F7FC20(Event_140F7FC20* pThis, const Delegate_140F7FC20* pHandler);   // 0x0000000140F7FC20
@@ -29,7 +29,7 @@ void sub_0000000140FA2F70(Object_0000000140FA2F70* pThis);   // 0x0000000140FA2F
 struct Shared_140F7EB20
 {
     virtual void Destroy(int nFlags);
-    long volatile nRefs;   // 0x08
+    std::atomic<int> nRefs;   // 0x08
 };
 
 static __forceinline void Free_140F7EB20_(void* p)
@@ -55,25 +55,33 @@ struct Object_140F7EAC0
     void* pBufferB;                         // 0x2A0
 };
 
+static __forceinline void Unhook(Object_140F7EAC0* pThis)
+{
+    Delegate_140F7FC20 tHandler;
+    tHandler.pfnCall = sub_0000000140F7EE30;
+    tHandler.pObject = sub_00000001403264A0(pThis);
+    sub_0000000140F7FC20((Event_140F7FC20*)pThis->tEvent, &tHandler);
+}
+
 // The destructor: unhooks this object's handler from the event, frees its two buffers, drops the shared object
 // (destroying and freeing it on the last reference), destroys its members and runs the base destructor.
 // 0x0000000140F7EB20
 void sub_0000000140F7EB20(Object_140F7EAC0* pThis)
 {
     pThis->pVtbl = g_00000001417B3338;
-    Delegate_140F7FC20 tHandler;
-    tHandler.pfnCall = sub_0000000140F7EE30;
-    tHandler.pObject = sub_00000001403264A0(pThis);
-    sub_0000000140F7FC20((Event_140F7FC20*)pThis->tEvent, &tHandler);
-    void* const pNull = 0;
+    Unhook(pThis);
     if (pThis->pBufferB)
+    {
         Free_140F7EB20_(pThis->pBufferB);
-    pThis->pBufferB = pNull;
+        pThis->pBufferB = 0;
+    }
     if (pThis->pBufferA)
+    {
         Free_140F7EB20_(pThis->pBufferA);
-    pThis->pBufferA = pNull;
+        pThis->pBufferA = 0;
+    }
     Shared_140F7EB20* pShared = pThis->pShared;
-    if (pShared && _InterlockedExchangeAdd(&pShared->nRefs, -1) == 1)
+    if (pShared && pShared->nRefs-- == 1)
     {
         pShared->Destroy(0);
         Free_140F7EB20_(pShared);

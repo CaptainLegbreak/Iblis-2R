@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F7EB20",
+ "target": "sub_0000000140F7EB20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::H$03::?$_Atomic_integral::operator--, Free_140F7EB20_, Unhook, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140F7EB20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "21ad266256d52859c941d7c56b5640cb4ee2663764c548a92e73e2757d6eb314",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:05:17",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:18:09Z",
+   "released": "2026-12-22 06:23:45Z",
+   "reason": "same size, near miss: ~Object_140F7EAC0 written as a function (vptr g_17B3338 stored by hand). Unhooking the delegate {identity(this) via 1403264A0, 0x140F7EE30} from the event at +0x1C0 inside a forceinline helper restores the tail call to 140FA2F70. Left: original saves rbx at rsp+0x10 (not +8) and zeroes edi before the first buffer test; ours later. A second dummy parameter did not move the slot.",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_0000000140F7EB20+0x4d: g_0000000141DE7278 is marked 0x141de7278 but the original uses 0xc7fcf0fc",
+   "best": true
+  }
+ ]
+}
