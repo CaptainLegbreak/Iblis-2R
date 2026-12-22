@@ -1975,3 +1975,20 @@ All but 0x14119BDC0 are submitted. The rules that decided them, most useful firs
   as the first run-time element keeps the guard and the `movdqa` of a constant with `movdqu`. Label it as not original.
 - **Leading constant elements of such a table are static data**, and the pinned image's .data is all zero, so that function
   compares unequal in those bytes whatever the source (0x141287E90: 3, 0x14141BFE0: 1). 0x1411C6390's table is all run-time.
+
+### Event broadcast: collect ids under a lock, then call each listener (2r-5fe7, 2026-12-22)
+
+Twelve functions matched from one template: 0x1410E81C0, 0x1410EC550, 0x1410EC780, 0x1410F3CD0, 0x1410FCFD0, 0x1410FD220, 0x14110BD90,
+0x141118ED0, 0x14111F8F0, 0x1411269F0, 0x141126C40, 0x141126E90. What carried over:
+
+- **A local array's fields stay in registers although its address went to a callee** (`xor r14d,r14d; mov [rsp+20],r14`, the pointer
+  spilled to a slot of its own, the capacity tested with `bt r15,3Fh` at the end): LTCG knew the callees only write through their
+  arguments. Declare those callees `__declspec(noalias)`; all of them, one missing brings the reloads back.
+- **A callee-saved register is pushed and never used, and the values sit one register further on**: a scoped lock that keeps a pointer.
+  `Lock(Section& t) : pSection(&t) { t.Enter(); } ~Lock() { pSection->Leave(); }` gives the unused register its low priority;
+  `pSection->Enter()` in the constructor gives it rbx and shifts everything, and an `if (pSection)` in the destructor changes the code.
+- A guard inside the function that returns the array by value (`Array Collect() { Lock l(..); Array a; ...; return a; }`) puts the array's
+  zeroing after the lock call and folds the first capacity test to `test rdx,rdx`.
+- `for (int n : tArray)` and a pointer loop differ in the registers of the loop; the range-based form was the original here.
+- Listener arguments taken by value are copied to a stack slot at the call: the callable's `operator()(int n)` passes `n` to a virtual
+  `Invoke(const int&)`; reference arguments go through as they are.
