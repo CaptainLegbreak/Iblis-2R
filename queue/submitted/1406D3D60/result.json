@@ -1,0 +1,66 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406D3D60",
+ "target": "sub_00000001406D3D60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsHd"
+ ],
+ "functions_verified": [
+  "0x00000001406D3D60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9c",
+   "callee": "0x000000014067ACF0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0xb3",
+   "callee": "0x0000000140661910",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1ea89bd311c88957d9a1c89b60948a82424fe657a828cac615596c965831b586",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:57:39",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:52:24Z",
+   "released": "2026-12-22 10:01:31Z",
+   "reason": "Text colour RGBA. Candidate in work/ is EQUAL (295 bytes) once the LTCG-dropped rcx setups are removed, but submit refuses it: it drops argument 0 of 0x140661910, which is not in build/ltcg_dropped_args.json (0x14067ACF0's arg 0 is). The original never sets rcx before the 0x140661910 call either. Needs that entry reviewed/added by the owner or verifier; then this source submits as is. Key forms: index sign-extended after the HD test, int key copies for the two table lookups, switch with an explicit case 3.",
+   "compiles": 10,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): IsHd",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:47:44Z",
+   "released": "2026-12-22 10:50:06Z",
+   "reason": "EQUAL, waits for the review of a dropped argument",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): IsHd"
+  }
+ ]
+}
