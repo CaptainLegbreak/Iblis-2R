@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-22 16:56:48Z",
+  "released": "2026-12-22 17:16:49Z",
+  "reason": "one register differs (the state is loaded into edx in ours, ecx in the image); source saved by lane 12",
+  "compiles": 2,
+  "distance": 1009,
+  "last_problem": "sub_0000000140C02AF0+0x70: g_00000001417CBF80 is marked 0x1417cbf80 but the original uses 0xc8f04fb8. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]
