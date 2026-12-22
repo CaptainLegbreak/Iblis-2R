@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:12:47Z",
+  "released": "2026-12-22 18:13:27Z",
+  "reason": "near miss: game-create result, sibling of 0x1404D5850 (same GoGame/UnloadAll/error-box source plus the registry's console-play flag cleared). Left: scheduling of the five global stores around the first hash's arguments (xor esi placement), and the same tail jump to the heap Free at the end of the failure path that 0x1404D5850 misses",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_00000001404D5600+0x23: g_0000000141D706AC is marked 0x141d706ac but the original uses 0xf0cc5bf2. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ }
+]
