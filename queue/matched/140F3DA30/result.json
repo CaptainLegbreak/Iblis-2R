@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F3DA30",
+ "target": "sub_0000000140F3DA30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SseStrlen, TextLength"
+ ],
+ "functions_verified": [
+  "0x0000000140F3DA30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "68599bbcb004465f0ddd3732e8bb4264f90f5e40b800d26b1c92dde8f4cf8f45",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:05:04",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:18:14"
+}

@@ -1,0 +1,66 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A01950",
+ "target": "sub_0000000140A01950",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A01950"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x5a",
+   "callee": "0x0000000140A01810",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x75",
+   "callee": "0x0000000140A01810",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "323e4d643a7b7ed441033c7312ef4390315b1bae68fdd95c1e1028a83f188658",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:12:59",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:07:58Z",
+   "released": "2026-12-22 18:19:11Z",
+   "reason": "EQUAL with target passed as nullptr; submit once 0x140A01810 arg 0 is in ltcg_dropped_args.json (filed in docs/notes/claude.md)",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  },
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:46:35Z",
+   "released": "2026-12-22 19:47:09Z",
+   "reason": "Equal only with a dropped argument nobody has reviewed: argument 0 of 0x140A01810. best.cpp is byte-equal.",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "EQUAL"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:18:14"
+}

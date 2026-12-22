@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F73010",
+ "target": "sub_0000000140F73010",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocateObject, operator new, ClassInfo::ClassInfo, NewClassInfo, MemberInfo::MemberInfo, MemberInfo::SetKind, Storage::Storage, Traits78::Traits78, TypeMemberBase::TypeMemberBase, TypeMember::TypeMember, AddFirst, Add, Add, Add"
+ ],
+ "functions_verified": [
+  "0x0000000140F73010"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b169f58fbb32dbcfcebcdd2d78554eb1cf8aaab6354ca13c46cacc9eabe2d920",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:55:32",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:18:14"
+}
