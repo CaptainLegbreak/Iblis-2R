@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141434EA0",
+ "target": "_uhash_rehash",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): uprv_free"
+ ],
+ "functions_verified": [
+  "0x0000000141434EA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f7801ebbb93b68e154e06c617c3e0d4a227d84721825fe6ecd150d4e9b6da112",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:36:53",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": []
+}
