@@ -10,3 +10,9 @@
 - Tried, no change: inline non-virtual Sputn wrapper, pBuf in a local, member-function form (`this`).
   Worse: C++17 (154 B), int count with a long long copy (169 B).
 - Untried: different Write parameter types (unsigned size, char*), a const member, Write in a base streambuf class.
+
+## 2r-l4k9 (claude-cloud-l4), 2026-12-22 01:41:33Z
+
+## 2r-l4k9 (lane 4)
+
+Still the vtable register (r9 against rax). Also tried, no change: Write as (char*, long long), (unsigned long long, unsigned long long), (const void*, long long), const member; the written count in a local; the free-function form exactly like the verified 0x14143F040; a non-variadic declaration of 0x1400E7CB0 (test only).
