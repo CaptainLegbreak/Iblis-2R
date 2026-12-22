@@ -10,5 +10,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 05:11:50Z",
   "reason": "set aside for a longer pass (999 B)"
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 05:36:00Z",
+  "reason": "Not tried in this pass (left for a fuller attempt)."
  }
 ]
