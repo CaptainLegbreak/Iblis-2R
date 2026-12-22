@@ -7,6 +7,7 @@ struct StringView_1401EB9D0
 };
 __declspec(noalias) void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+// iblis: differs this unit's own types for the same values
 
 struct Control;
 void sub_000000014066E050(Control* pControl);   // 0x000000014066E050
@@ -20,6 +21,7 @@ struct StateName_140CBEC00
     void* pUnused;
 };
 extern const StateName_140CBEC00 g_00000001416B2D10[8];   // 0x00000001416B2D10
+// iblis: differs this unit's own types for the same values
 
 inline unsigned long long Length_140CBEC00(const char* psz)
 {
@@ -48,6 +50,7 @@ struct Label_140CBEC00
 struct Object;
 void sub_000000014066CD70(Object* pObject);   // 0x000000014066CD70
 void sub_0000000140CBECD0(Label_140CBEC00* pLabel, int nState);   // 0x0000000140CBECD0
+// iblis: differs this unit's own types for the same values
 
 // Sets the label's state and its text from the state's name; state 3 also shows the label unless that is turned off.
 inline void SetState_140CBEC00(Label_140CBEC00* pLabel, int nState)
