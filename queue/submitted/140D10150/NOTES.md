@@ -1,0 +1,1 @@
+An optional's value kept as aligned byte storage and copied with placement new (`new (aStorage) int(*(const int*)tOther.aStorage)`) gives the original's unused 0x10 of frame and the uninitialised read of [rsp+20h]; an int member, a union or a destructor do not. The array's destroy loop reads the count before the pointer: pass `pData, pData + nSize` to an inline DestroyRange.
