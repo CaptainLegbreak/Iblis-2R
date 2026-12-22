@@ -8,5 +8,15 @@
   "compiles": 2,
   "distance": null,
   "last_problem": "sub_0000000140EFF310+0x46: sub_00000001407E47E0 is marked 0x1407e47e0 but the original uses 0xc5ef81ae"
+ },
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:33:51Z",
+  "released": "2026-12-22 10:42:15Z",
+  "reason": "Structure is right (free-list Add at +0x20, Get(n)=ppBlocks[n>>9][n&0x1FF], shared reference reset to g_141EBB118, --nUsed). Only register choice is left: original this=r14, id=ebx, new count=esi; ours this=rsi, id=r14, new=ebx. About 20 forms tried (member functions on sub-objects, locals for id/count, order of the decrement, reference vs pointer elements).",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Table_140EFF310::Remove+0x46: sub_00000001407E47E0 is marked 0x1407e47e0 but the original uses 0xc5ef81ae. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fi"
  }
 ]
