@@ -1,3 +1,7 @@
+extern "C" void* memset(void*, int, unsigned long long);
+extern "C" void* memcpy(void*, const void*, unsigned long long);
+#pragma intrinsic(memset, memcpy)
+struct Caches_14111CE40;
 struct Node_140167010
 {
     Node_140167010* pNext;                  // 0x00
@@ -23,10 +27,10 @@ struct Set_140167010
     {
         if (!pBuckets)
             return 0;
-        struct W_ppSlot_0 { Node_140167010** v; }; W_ppSlot_0 w_ppSlot; w_ppSlot.v = &pBuckets[Hash(nKey) & (nBuckets - 1)];
-        for (Node_140167010* pNode = *w_ppSlot.v; pNode && nKey != pNode->nKey; pNode = pNode->pNext)
-            w_ppSlot.v = &pNode->pNext;
-        return *w_ppSlot.v;
+        Node_140167010** ppSlot = &pBuckets[Hash(nKey) & (nBuckets - 1)];
+        for (Node_140167010* pNode = *ppSlot; pNode && nKey != pNode->nKey; pNode = pNode->pNext)
+            ppSlot = &pNode->pNext;
+        return *ppSlot;
     }
 };
 // 0x0000000140167010
@@ -49,7 +53,7 @@ struct Object_141145BF0
 
     void Reset(Object_141145B90* pNew)
     {
-        Object_141145B90* pOld = child;
+        struct W_pOld_1 { Object_141145B90* v; }; W_pOld_1 w_pOld; w_pOld.v = child; Object_141145B90*& pOld = w_pOld.v;   // non-original: decides a register
         child = pNew;
         if (pOld)
             sub_0000000141145B90(this, pOld);
@@ -72,9 +76,13 @@ struct Object_141145BF0
     }
 };
 Object_141145BF0 sub_0000000141145BF0();   // 0x0000000141145BF0
-#define Make sub_0000000141145BF0
+// iblis: differs its own unit writes the returned object as the first parameter
 
-void sub_00000001411191B0(void* pTable, void* pMessage);   // 0x00000001411191B0
+struct Message_00000001411D4940;
+struct Map_00000001411191B0
+{
+    bool Add(const Message_00000001411D4940& tMessage);   // 0x00000001411191B0
+};
 
 struct Kind_14111CE40
 {
@@ -87,6 +95,8 @@ struct Messages_14111CE40
     char aUnk00[0x18];
     void** ppMessages;                      // 0x18
     int nMessages;                          // 0x20
+
+    __forceinline const Message_00000001411D4940& Get(int n) const { return *(const Message_00000001411D4940*)ppMessages[n]; }
 };
 
 struct Response_14111CE40
@@ -96,20 +106,25 @@ struct Response_14111CE40
     Messages_14111CE40* pMessages;          // 0x10
 };
 
-struct Raw_14111CE40 { Object_141145BF0* Get() { return (Object_141145BF0*)this; } void* p; };
+struct Caches_14111CE40
+{
+    char tFirst[0x20];                      // 0x00
+    Map_00000001411191B0 tSecond;           // 0x20
+};
 
 // Adds the messages of a response to the cache for its kind, making the cache on first use.
 // 0x000000014111CE40
 void sub_000000014111CE40(Response_14111CE40* pResponse, Set_140167010* pCaches)
-{ 
+{
     Messages_14111CE40* pMessages = pResponse->pMessages;
+    char aBuffer[16];
+    aBuffer[0] = 0;   // non-original: a buffer the optimizer drops; the locals then stay out of the parameters' home slots
     const unsigned long long nKey = pResponse->pKind->nId;
     if (!sub_0000000140167010(pCaches, nKey))
     {
-        *(Object_141145BF0*)((Map_1403CEE60*)pCaches)->sub_00000001403CEE60(nKey) = Make();
+        *(Object_141145BF0*)((Map_1403CEE60*)pCaches)->sub_00000001403CEE60(nKey) = sub_0000000141145BF0();
     }
-    char* pCache = (char*)pCaches->Find(nKey)->pValue;
+    Map_00000001411191B0& tMap = ((Caches_14111CE40*)pCaches->Find(nKey)->pValue)->tSecond;
     for (int i = 0; i < pMessages->nMessages; ++i)
-        sub_00000001411191B0(pCache + 0x20, pMessages->ppMessages[i]);
-
+        tMap.Add(*(const Message_00000001411D4940*)pMessages->ppMessages[i]);
 }
