@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-22 22:01:59Z",
+  "released": "2026-12-22 22:21:01Z",
+  "reason": "same shape and block order; registers differ (this is in rdi and the value in rsi in the original, ours r15 and rdi) and the allocator call loads rcx first; tried 60 spellings of the bucket, link walk, compare and result. 0x140CB02A0 is the matched int-key sibling.",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "Map_140CE9100::sub_0000000140CE9100: ours is 445 bytes, the original is 448",
+  "best": true
+ }
+]

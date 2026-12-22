@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-22 22:01:59Z",
+  "released": "2026-12-22 22:21:01Z",
+  "reason": "every instruction equal except where rsi and rdi are saved: the original pushes them and leaves the third and fourth argument slots empty, ours saves them there; needs whatever keeps those two slots reserved (tried by-value, span, optional, id structs, lambdas). The member-by-member copy of the 12-byte part is right.",
+  "compiles": 3,
+  "distance": 1027,
+  "last_problem": "sub_0000000140393B80: ours is 423 bytes, the original is 396",
+  "best": true
+ }
+]
