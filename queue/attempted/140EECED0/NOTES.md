@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 09:40:53Z
-
 About 700 compiles. The kept source gives the original's instructions in the original's order; what is left is which
 saved register holds which value, two alignment nops that follow from it, and `mov rcx, this` before the last call.
 
