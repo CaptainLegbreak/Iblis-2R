@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CBAD30",
+ "target": "sub_0000000140CBAD30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Initializer_0000000140CBAD30::Initializer_0000000140CBAD30"
+ ],
+ "functions_verified": [
+  "0x0000000140CBAD30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x103",
+  "moved the static guard's initialiser inline at +0x11b (50 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cfcdfecd6aa443ec607f77eb43d4837f6c3570eb6e4feab7a497bca9f2d3fa98",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:27:03",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": []
+}
