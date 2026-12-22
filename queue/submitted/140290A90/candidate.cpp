@@ -12,12 +12,12 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused;                          // 0x08
 };
-extern D2DataTablesSlotStrc g_0000000141E14C40[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
 struct D2UnitStrc
 {
     char aUnk00[0x1BD];
-    unsigned char nTableVersion;            // 0x1BD
+    unsigned char tableIndex;            // 0x1BD
 };
 struct SkillsTxt_140290A90
 {
@@ -34,8 +34,8 @@ unsigned int sub_000000014029D380(D2UnitStrc* pUnit, int nIndex);   // 0x0000000
 
 __forceinline int InShiftStates_140290A90(D2UnitStrc* pUnit)
 {
-    D2_ASSERT(pUnit->nTableVersion >= 1 && pUnit->nTableVersion <= 3);
-    return sub_000000014029D720((Unit_1402844D0*)pUnit, g_0000000141E14C40[pUnit->nTableVersion].pDataTables->p390);
+    D2_ASSERT(pUnit->tableIndex >= 1 && pUnit->tableIndex <= 3);
+    return sub_000000014029D720((Unit_1402844D0*)pUnit, g_aDataTables[pUnit->tableIndex].pDataTables->p390);
 }
 
 // 0x0000000140290A90
