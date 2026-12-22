@@ -3329,3 +3329,25 @@ lock, copy the callable in, unlock, wake. What decided the matches (0x140C1CFE0 
 - **A stored function built from a closure** (0x14111BD10): the constructor takes the closure by value, so the closure lies first and the
   function last in the frame. `~Function` is `if (p) { p->Destroy(0); sub_000000014005F1C0(this); }` with `alignas(8) char aStorage[0x28]`;
   pass it on as `Function&&`. Placement new must come from `<new>`: a hand-written one adds a null check.
+
+### Write the class, not the vtable store (2r-9ydx, 2026-12-22)
+
+About 220 near misses set a `g_` vtable by hand. Rewriting one as the real class took a few minutes and solved 15 of the first 40:
+
+- **Constructor**: `struct Base { virtual void Slot0(); char a[..]; Base(args); }; struct X : Base { members; void Slot0() override; X(args); };`
+  Declare only slot 0, marked with the address in the image's vtable; the judge compares the slots ours has. The vptr store then lands where the
+  original has it, among the member stores (0x140CBE440, 0x1401F2170, 0x1406C7010, 0x140225C50, 0x140D3D990, 0x140D4F630). Members set through
+  the initializer list, strings as `pData(aBuffer), nSize(0), nCapacity(..) { pData[0] = 0; }`.
+- **Destructor**: give each destroyed member its own type with a destructor, arrays too (`Ref aRefs[3]`), and leave the body empty. A
+  hand-written loop over the array moves the vtable store (0x140856570, 0x140856810).
+- **A zero built in its own register for the last member** (`xor eax, eax; mov [rbx+180h], rax; mov byte [rbx+188h], al`) is a small packed
+  aggregate value-initialized in the list, `t180()` (0x140D4F630).
+- **A 24-byte tail as `movups` + `mov`** is one array cleared with `a()`, not two members (0x1401F2170).
+- **`movaps` loads where ours has `movups`**: read the 16-byte aligned member through a method, `const T& Get() const { return *this; }`
+  on an `alignas(16)` type (0x14097C010).
+- **Order of three or four loads and stores in a small move constructor**: try every order by machine; the last member first was right in
+  0x14144A030.
+- **`_ReadWriteBarrier();` after `pVtbl = ..; pExtra = nullptr;`** and the list head written through itself (`pHead->pNext = nullptr`) gave
+  the context-node makers 0x140F789B0, 0x140F7FF40, 0x1407E9C00 and 0x1407E9D10, which differ only in kind and size.
+- Exception deleting destructors 0x14132BD70 and 0x1413529D0 need `eh:a` with an unwind state that starts at the vtable store; one `nop` is
+  missing in every form tried.
