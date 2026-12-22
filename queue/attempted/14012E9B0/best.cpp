@@ -33,10 +33,8 @@ int sub_000000014012E9B0(Unit_14012E9B0* pUnit)
 {
     unsigned char version; unsigned classId; if(!pUnit){version=0;classId=~0u;}else{version=pUnit->nVersion;classId=(unsigned)pUnit->dwClassId;}
     Record_1400DD730* pRecord = sub_00000001400DD730(version,(int)classId);
-    if (pRecord && pRecord->nSkill >= 0)
-    {
-        int nLevel = MaxValue(pRecord->nLevel,1);
-        sub_0000000140122C10(pUnit, pRecord->nSkill, nLevel, 2, 0);
-    }
+    if (!(pRecord && pRecord->nSkill >= 0)) return 1;
+    int nLevel = MaxValue(pRecord->nLevel,1);
+    sub_0000000140122C10(pUnit, pRecord->nSkill, nLevel, 2, 0);
     return 1;
 }
