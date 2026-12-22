@@ -12,9 +12,9 @@ inline unsigned long long TIME_GetNanoseconds()
     QueryPerformanceCounter(&tCounter);
     const unsigned long long nCounter = tCounter.QuadPart;
     const unsigned long long nFrequency = g_0000000141D1CA38();
-    const unsigned long long nWhole = nCounter / nFrequency;
+    const struct { unsigned long long v; } nWhole = { nCounter / nFrequency };
     const unsigned long long nPart = nCounter % nFrequency;
-    return nWhole * 1000000000 + nPart * 1000000000 / nFrequency;
+    return nWhole.v * 1000000000 + nPart * 1000000000 / nFrequency;
 }
 
 struct WidgetType
@@ -44,8 +44,8 @@ struct Button_140D3DFD0 : Widget
     char pad0x008[0x718 - 0x8];
     char tRedraw[0x7A0 - 0x718];      // 0x718
     char tText[0x990 - 0x7A0];        // 0x7A0
-    void* pDefault;                   // 0x990
-    void* pDefaultEnd;                // 0x998
+    const char* szDefault;                // 0x990
+    unsigned long long nDefault;            // 0x998
 };
 
 struct Panel_140D3DFD0 : Widget
@@ -62,12 +62,14 @@ extern const char g_000000014171EA38[];   // 0x000000014171EA38
 Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x0000000140667600
 WidgetType* sub_000000014066C0A0();   // 0x000000014066C0A0
 // iblis: differs this caller compares the returned type pointer with each widget ancestor; the void wrapper ignores it
-void sub_0000000140069E00(void* pText, void* pBegin, void* pEnd);   // 0x0000000140069E00
+void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+// iblis: differs it assigns a text of a given length to a string (rdx is the text, r8 its length)
 struct Panel_1406770C0
 {
     void sub_00000001406770C0();   // 0x00000001406770C0
 };
 void sub_0000000140675870(Panel_140D3DFD0* pPanel);   // 0x0000000140675870
+// iblis: differs this unit's own types for the same values
 
 template <WidgetType* (*pfnType)()>
 inline Widget* FindTyped_140D3DFD0(Panel_140D3DFD0* pPanel, const char* szName)
@@ -75,10 +77,10 @@ inline Widget* FindTyped_140D3DFD0(Panel_140D3DFD0* pPanel, const char* szName)
     Widget* pChild = UI_FindDescendantByName(pPanel, szName);
     if (pChild)
     {
-        WidgetType* pExpected = pfnType();
-        for (WidgetType* pType = pChild->type(); pType; pType = pType->parent)
+        struct { WidgetType* v; } pExpected = { pfnType() };
+        for (struct { WidgetType* v; } pType = { pChild->type() }; pType.v; pType.v = pType.v->parent)
         {
-            if (pType == pExpected)
+            if (pType.v == pExpected.v)
                 return pChild;
         }
     }
@@ -92,7 +94,7 @@ void sub_0000000140D3DFD0(Panel_140D3DFD0* pPanel)
     if (pConfirm)
     {
         pPanel->pConfirm = pConfirm;
-        sub_0000000140069E00(pConfirm->tText, pConfirm->pDefault, pConfirm->pDefaultEnd);
+        sub_0000000140069E00(pConfirm->tText, pConfirm->szDefault, pConfirm->nDefault);
         ((Panel_1406770C0*)pConfirm->tRedraw)->sub_00000001406770C0();
     }
     else
