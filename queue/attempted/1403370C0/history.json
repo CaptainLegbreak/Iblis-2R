@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:15:41Z",
+  "released": "2026-12-22 21:25:46Z",
+  "reason": "the unit flag tests at +0xC8, +0xE4..+0x11C: the original loads the flags into a register and masks a copy (mov ecx; mov eax,ecx; and eax,1), ours tests the byte; it also pushes rbx and rbp where ours saves them in the home slots. Everything else is equal",
+  "compiles": 4,
+  "distance": 1020,
+  "last_problem": "SUNIT_UpdateUnitForClient: ours is 450 bytes, the original is 430",
+  "best": true
+ }
+]
