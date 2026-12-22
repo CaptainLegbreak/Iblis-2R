@@ -26,7 +26,7 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 
-struct D2AllocatorStrc
+struct IAllocator_415AEB00
 {
     virtual void Slot0();
     virtual void* Alloc(size_t nSize, size_t nAlignment);
@@ -60,9 +60,10 @@ struct D2ArchiveFileStrc
 };
 
 extern "C" void* __cdecl memset(void* pDest, int nValue, size_t nSize);
-D2AllocatorStrc* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 D2ArchiveFileStrc* sub_00000001407C3200(const char* szFile);   // 0x00000001407C3200
-extern D2DataTablesSlotStrc g_0000000141E14C40[];   // 0x0000000141E14C40
+// iblis: differs opens the file by its path and is used here through the type it returns; the other unit uses raw pointers
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
 extern D2PalShiftEntryStrc* gpPalShiftEntries;   // 0x0000000141ED2288
 extern void* gpPalShiftList;   // 0x0000000141ED2280
 extern uint8_t gabGlobalPalShifts[0x1E00];   // 0x0000000141ED0470
@@ -72,7 +73,7 @@ extern uint8_t* gpBloodRemap;   // 0x0000000141ED2278
 inline D2DataTablesSlotStrc* DATATBLS_GetDataTablesSlot(uint8_t nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    return &g_0000000141E14C40[nVersion];
+    return &g_aDataTables[nVersion];
 }
 
 // 0x00000001400C64D0
@@ -80,7 +81,7 @@ void PALSHIFT_AllocPalShiftEntries(uint8_t nVersion)
 {
     D2DataTablesSlotStrc* pSlot = DATATBLS_GetDataTablesSlot(nVersion);
 
-    int nSize = pSlot->pDataTables->nMonStatsTxtRecordCount * sizeof(D2PalShiftEntryStrc);
+    int nSize = (DATATBLS_GetDataTablesSlot(nVersion))->pDataTables->nMonStatsTxtRecordCount * sizeof(D2PalShiftEntryStrc);
     D2PalShiftEntryStrc* pEntries = (D2PalShiftEntryStrc*)sub_0000000140BB4BD0()->Alloc(nSize, 16);
     gpPalShiftEntries = pEntries;
     memset(pEntries, 0, nSize);

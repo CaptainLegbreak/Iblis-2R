@@ -9,12 +9,12 @@ Record_1401B7560*sub_000000014006CD90(unsigned char,int); // 0x000000014006CD90
 struct Object_1402019A0;
 int sub_00000001402C1610(unsigned char,Object_1402019A0*,int,int,int); // 0x00000001402C1610
 int sub_00000001401B7730(D2UnitStrc*,int*,int*); // 0x00000001401B7730
-// iblis: differs same proved actual Unit prefix as canonical target-position helper.
 struct Tables{char a[0x1160];int missileCount;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
+// iblis: differs same proved actual Unit prefix as canonical target-position helper.
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
 __forceinline Tables*GetTables(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables;}
 inline unsigned char Version(D2UnitStrc*u){if(!u)return 0;return u->version;}
-inline int Owner(D2UnitStrc*u){int value=-1;if(u)value=u->owner;return value;}
+inline int Owner(D2UnitStrc*u){unsigned int value=-1;if(u)value=u->owner;return value;}
 inline int PathX(DynamicPath*p){D2_ASSERT(p);return p->x;}inline int PathY(DynamicPath*p){D2_ASSERT(p);return p->y;}
 inline int X(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->x;default:if(u->dynamicPath)return PathX(u->dynamicPath);return 0;}}
 inline int Y(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->y;default:if(u->dynamicPath)return PathY(u->dynamicPath);return 0;}}
@@ -32,6 +32,7 @@ struct Unit_140076480;struct Room_140076480;
 Room_140076480*sub_0000000140076480(Unit_140076480*); // 0x0000000140076480
 // Canonical legacy Room label preserved; independent full exact callers establish actual returned Unit pointer, same-address projection only.
 void PARTICLE_ResetGfxMotion(D2UnitStrc*); // 0x00000001400C9BA0
+// iblis: differs the other unit declares the unit under its own struct name; the same single pointer argument
 void GFX_GetUnitCelOffsets(D2UnitStrc*,unsigned char,int*,int*); // 0x00000001400E2BD0
 // Complete ordinary source Particle.cpp24/Gfx.cpp3543 role and exact full caller corroboration, bodies remain opaque.
 inline D2UnitStrc*CreateTarget(D2UnitStrc*u,int missile,int id,int level){return sub_00000001401B7910(u,missile,id,level,Owner(u));}
