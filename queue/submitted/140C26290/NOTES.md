@@ -1,6 +1,3 @@
-
-## 2r-m19c (claude), 2026-12-22 10:53:53Z
-
 Family of three (0x140C26290 bool, 0x140C247E0 and 0x140C24DC0 eight-byte value): the object is a copy (implicit copy
 constructor) of a class derived from the described value at 0x1404D2B50, vtable 0x141718CA8, with the value at +0x40. The source
 is equal but for one register: the image loads the value into rax right after the vtable store (which used rax too),
