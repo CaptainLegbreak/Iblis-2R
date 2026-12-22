@@ -9,5 +9,16 @@
   "distance": 1254,
   "last_problem": "sub_00000001405FC9C0: ours is 3 bytes, the original is 257",
   "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:21:31Z",
+  "released": "2026-12-22 12:27:46Z",
+  "reason": "every instruction is the image's, only the frame differs: the image keeps the converted position first (+0x20) and saves rbx in rcx's home, ours has it last (+0x90) and rbx in the third home. Both are the signs of a callee LTCG knew (docs, 0x140817CF0): 0x1405FC830, whose code is not readable in the image. The command is {vtable 0x14173B338, {this, from, to}, 0x18 zeroed bytes, held flag, 7 zeroed bytes}; its sibling 0x1405FC700 sends the same kind of command",
+  "compiles": 8,
+  "distance": 1003,
+  "last_problem": "Owner_1405FC9C0::sub_00000001405FC9C0: ours is 263 bytes, the original is 257",
+  "best": true
  }
 ]
