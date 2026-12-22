@@ -1,4 +1,8 @@
 #include <new>
+
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T LoadB(const T& r) { _ReadWriteBarrier(); const T n = r; _ReadWriteBarrier(); return n; }
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -14,7 +18,7 @@ struct Element_1408DC7E0
 {
     unsigned long long n00;
     unsigned long long n08;
-    Element_1408DC7E0(const Element_1408DC7E0& t) : n00(t.n00), n08(t.n08) {}
+    Element_1408DC7E0(const Element_1408DC7E0& t) : n00(LoadB(t.n00)), n08(t.n08) {}
 };
 
 struct Capacity_1408DC8A0
