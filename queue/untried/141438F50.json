@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "time": "2026-12-22 09:23:20Z",
+  "reason": "library code: ICU's offsetTOCPrefixBinarySearch (ucmndata.cpp), a prefix binary search over the common data's table of contents; not a target"
+ }
+]
