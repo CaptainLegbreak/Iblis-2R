@@ -1,0 +1,58 @@
+// 0x0000000140C84EA0  writes the milliseconds since the last call (nanoseconds from the performance
+// counter) into a submessage reached through the context's +0x9B0 object
+
+typedef __int64 (*FrequencyGetter)();
+extern FrequencyGetter g_0000000141D1CA38; // 0x0000000141D1CA38
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64*);
+
+struct sub_0000000140C84EA0_Message
+{
+    char _unk0x00[0x10];
+    unsigned int nHasBits;                           // +0x10
+    char _unk0x14[0x4];
+    __int64 nElapsedMs;                              // +0x18
+};
+
+char* sub_0000000140C84210();                                       // 0x0000000140C84210
+// iblis: differs this unit's own view of the types; same registers and sizes
+void* sub_0000000140085B40(void* pObject);                          // 0x0000000140085B40
+// iblis: differs this unit's own view of the types; same registers and sizes
+sub_0000000140C84EA0_Message* sub_0000000140078720(void* pOwner);   // 0x0000000140078720
+// iblis: differs this unit's own view of the types; same registers and sizes
+
+struct sub_0000000140C84EA0_Time
+{
+    unsigned __int64 nNanoseconds;
+    sub_0000000140C84EA0_Time(unsigned __int64 n) : nNanoseconds(n) {}
+};
+
+struct Start_140C84EA0
+{
+    char pad00[0x20];
+    sub_0000000140C84EA0_Time tStart;                // +0x20
+};
+
+inline sub_0000000140C84EA0_Time sub_0000000140C84EA0_Now()
+{
+    __int64 counter;
+    QueryPerformanceCounter(&counter);
+    unsigned __int64 nCount = counter;
+    unsigned __int64 nFrequency = g_0000000141D1CA38();
+    unsigned __int64 nWhole = nCount / nFrequency;
+    unsigned __int64 nPart = nCount % nFrequency;
+    return sub_0000000140C84EA0_Time(nWhole * 1000000000 + nPart * 1000000000 / nFrequency);
+}
+
+inline sub_0000000140C84EA0_Time operator-(const sub_0000000140C84EA0_Time& a, const sub_0000000140C84EA0_Time& b) { return sub_0000000140C84EA0_Time(a.nNanoseconds - b.nNanoseconds); }
+inline sub_0000000140C84EA0_Time ToMs(const sub_0000000140C84EA0_Time& t) { return sub_0000000140C84EA0_Time((__int64)t.nNanoseconds / 1000000); }
+
+// 0x0000000140C84EA0
+void sub_0000000140C84EA0(Start_140C84EA0* pStart)
+{
+    sub_0000000140C84EA0_Time now = sub_0000000140C84EA0_Now();
+    sub_0000000140C84EA0_Time tMs = ToMs(now - pStart->tStart);
+    sub_0000000140C84EA0_Message* pMessage = sub_0000000140078720(sub_0000000140085B40(sub_0000000140C84210() + 0x9B0));
+    pMessage->nHasBits |= 1;
+    pMessage->nElapsedMs = tMs.nNanoseconds;
+    pStart->tStart = now;
+}

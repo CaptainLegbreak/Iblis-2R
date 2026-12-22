@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141329460",
+ "target": "sub_0000000141329460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): callee_14131FEE0::Accumulate, NowSeconds_141329460, ReadValue_141329460"
+ ],
+ "functions_verified": [
+  "0x000000014131FEE0",
+  "0x0000000141329460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "local(s) moved to the original's home slots (+0x18 -> +0x10; 3 instruction(s))"
+ ],
+ "imports": {},
+ "source_sha256": "7314b7046910db89bb87282a023ea54eede5f62fc7b15da5b9e5c52fd3089290",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:41:39",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:26:55Z",
+   "released": "2026-12-22 08:27:12Z",
+   "reason": "Known family (0x141328650 and 0x141328E70 are solved; 0x1413290D0 is stuck at the same place). After the apply call the original loads the state into rcx, stores -1 at +0xB0, then does lea rcx for the clock call; ours loads it into rax and moves the lea up. A compiler barrier after the store (std::atomic_signal_fence) fixes the order and leaves the register and the two clock slots. Tried: std::atomic, volatile, struct, memset, placement-new and setter forms of the -1, five forms of the clock helper.",
+   "compiles": 8,
+   "distance": 8,
+   "last_problem": "sub_0000000141329460: 8 byte(s) differ, first at +0x52: ours 43 08 c7 80 b0 00 00 00 / original 4b 08 c7 81 b0 00 00 00",
+   "best": true
+  }
+ ]
+}

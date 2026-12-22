@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C84EA0",
+ "target": "sub_0000000140C84EA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_0000000140C84EA0_Time::sub_0000000140C84EA0_Time, sub_0000000140C84EA0_Now, operator-, ToMs"
+ ],
+ "functions_verified": [
+  "0x0000000140C84EA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "968494f4f53b609b652958ef5f2add2f299ccfcff134dfd6542b76b4f1e18da8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:41:39",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 10:30:23",
+   "released": "2026-12-17 10:35:06",
+   "reason": "Balanced weak-lock baseline191/169 afterthree source models, orQPC166/169 multiply/divide scheduling3probes; exact evidence in NOTES",
+   "compiles": 3,
+   "distance": 1003,
+   "last_problem": "sub_0000000140C84EA0: ours is 166 bytes, the original is 169",
+   "best": true
+  }
+ ]
+}
