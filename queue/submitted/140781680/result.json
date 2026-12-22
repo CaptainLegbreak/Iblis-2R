@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140781680",
+ "target": "sub_0000000140781680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_140781680, Buffer_140781680::Release, OptionalBuffer_140781680::Release"
+ ],
+ "functions_verified": [
+  "0x0000000140781680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1796f04789b4a045b76855f9b825da72143a02be2cd622a874e53eb2c1c97442",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:03:05",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 4,
+ "history": []
+}
