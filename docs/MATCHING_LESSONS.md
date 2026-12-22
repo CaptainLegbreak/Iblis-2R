@@ -2379,6 +2379,11 @@ is settled there; what differs from one function to the next is only what link-t
   `mov eax,[x+8]; movsd xmm0,[x]` are a struct of three floats.
 - **A callee-saved register saved and never used around the destruction of a node** (0x1414E3410): a pointer to the node's first member taken before
   the shared pointer behind it is released.
+- **A protobuf merge of a submessage** (`MergeFrom(from.field())` after an inline `mutable_field()`): keep the target in a named local
+  (`Sub* pTo = mutable_field(); pTo->MergeFrom(from.get_field());`), or C++14 reads the source field first (0x1413CDEC0, 0x1413D1900, 0x1411AACC0).
+- **Empty pairs cleared with `movdqu` from xmm0, xmm1, xmm0, xmm0** (0x140F66BD0): `const __m128i tNone = {};` per pair and `_mm_storeu_si128`; two pairs
+  that share a register share the constant.
+- **A temporary that takes 8 bytes more of the frame than its type** (0x14082AAB0): derive a local struct from it with two unused ints.
 
 ## A saved register nobody uses is an inlined member's `this` (2r-cl12, 2026-12-22)
 
