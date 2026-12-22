@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140968890",
+ "target": "sub_0000000140968890",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140968890"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x76",
+   "callee": "0x00000001408DACB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x91",
+   "callee": "0x00000001408DACB0",
+   "name": "",
+   "argument": 8,
+   "removed": "mov qword ptr [rsp + 0x38], rbx",
+   "bytes": "48895c2438"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dddb35316ff79f8e1146389e4ec32e4371d70649eb7c9621beb8ae2519377fad",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:10:17",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 6,
+ "history": []
+}
