@@ -3566,3 +3566,13 @@ fallback constant is loaded tells which source form to write:
 - **`test byte ptr [..], 80h`** for a bool-like flag helper: a signed char field with `(nFlags & 0x80) != 0` returned as int
   (0x140396CA0); an unsigned char gives `cmp ..., 0` with `jge`.
 - **The seed's two stores**: high half first in the source when the original shifts a copy in rcx after storing the low half (0x1403D2A50).
+- **Player pets (0x1403621F0..0x140363DA0)**: 0x140362DC0, 0x140362F70 and 0x140363DA0 matched as written from the disassembly; their entry
+  lookup, table accessor and structures are the ones to reuse for the rest of the file.
+- **Freeing a member array**: when the original loads the pointer after 0x1407D0100, the helper takes the slot by reference
+  (`T* const& pSlot`), not the pointer (0x140362F70).
+- **Bit mask tables**: `or byte ptr [..], 1` for state 0 and image-relative table reads need both tables defined in the unit with their
+  markers (0x14165ABB0, 0x14165AC60), not declared extern; clearing takes the buffer pointer into a local first (0x140421740).
+- **Experience limit** (0x14039D000): `cmp ebp, [mem]; cmova ebp, [mem]` is a minimum taken by const reference
+  (`tFirst > tSecond ? tSecond : tFirst`); `std::min` gives the compare the other way round.
+- **An event callback's storage** (0x14039D000) that is zeroed with `movdqu` from two registers: `_mm_set_epi64x(0, 0)` and
+  `_mm_set_epi32(0, 0, 0, 0)` stores after the tag. The original spelling is unknown; other callers of 0x1403C9D70 should need the same.
