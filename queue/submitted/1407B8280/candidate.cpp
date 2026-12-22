@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // Appends a pointer to an array, growing it by half (at least one slot) when full; a value that lives inside the
 // array is re-read from its new place after the grow.
 struct IAllocator_415AEB00
@@ -27,7 +28,8 @@ struct Array_1407B8280
             nCapacity = nNew;
             void** pNew = static_cast<void**>(sub_0000000140BB4BD0()->Alloc(nNew * sizeof(void*), 8));
             void** pSrc = pData;
-            void** pEnd = pData + nCount;
+            void** pEndLocal = pData + nCount;
+    void**& pEnd = pEndLocal;
             void** pDest = pNew;
             while (pSrc != pEnd)
                 *pDest++ = *pSrc++;

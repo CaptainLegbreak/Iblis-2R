@@ -72,7 +72,8 @@ void Owner_140670EA0::sub_0000000140670EA0(const Update_140670EA0* pUpdate)
 {
     if (pUpdate->nCount <= 0)
         return;
-    EntryVector_140670EA0* pEntries = &tEntries;
+    EntryVector_140670EA0* pEntriesLocal = &tEntries;
+    EntryVector_140670EA0*& pEntries = pEntriesLocal;
     Entry_140670EA0* pEntry = pEntries->Find(pUpdate);
     if (pEntry != pEntries->end())
     {
@@ -81,7 +82,8 @@ void Owner_140670EA0::sub_0000000140670EA0(const Update_140670EA0* pUpdate)
     else
     {
         sub_0000000140671B30(pEntries, pUpdate);
-        Entry_140670EA0* pBegin = pEntries->pData;
+        Entry_140670EA0* pBeginLocal = pEntries->pData;
+    Entry_140670EA0*& pBegin = pBeginLocal;
         long long nBytes = (long long)(pEntries->nCount << 6);
         sub_00000001406720D0(pBegin, (Entry_140670EA0*)((char*)pBegin + nBytes), nBytes >> 6, this);
     }

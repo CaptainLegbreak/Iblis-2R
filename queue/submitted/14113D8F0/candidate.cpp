@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // Move-constructs a record of a small-buffer payload slot and one more word: the payload is moved into this slot
 // (in place when it fits and can move, otherwise by taking over the other's heap block), then the word is copied.
 typedef unsigned long long size_t;
@@ -52,7 +53,8 @@ struct Slot_14008F8C0
             pObject->GetInfo(&tInfo);
             if (tInfo.bInline)
             {
-                size_t nSize = tInfo.nSize;
+                size_t nSizeLocal = tInfo.nSize;
+    size_t& nSize = nSizeLocal;
                 size_t nAlign = tInfo.nAlign;
                 if (nSize <= 0x28 && nAlign <= 8 || !(pOther->nValue & 1))
                 {

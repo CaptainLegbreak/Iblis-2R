@@ -50,29 +50,29 @@ struct State_140933480
 // it through the free hook when this was the last reference) and restores the limits.
 // 0x0000000140933480
 void sub_0000000140933480(State_140933480* pState)
-{
-    if (pState->nSize)
+{ State_140933480*& l_pState = pState;
+    if (l_pState->nSize)
     {
-        pState->nSize = 0;
-        pState->pData = 0;
+        l_pState->nSize = 0;
+        l_pState->pData = 0;
     }
-    pState->aDefaults[0] = g_0000000141D38140;
-    pState->aDefaults[1] = g_0000000141D38140;
-    pState->aDefaults[2] = g_0000000141D38140;
-    pState->n28 = 0;
-    pState->n30 = 0;
-    pState->p38 = 0;
-    pState->n36 = 0;
-    pState->p40 = 0;
-    pState->p48 = 0;
-    Flags_140933480* pFlags = &pState->tFlags;
+    l_pState->aDefaults[0] = g_0000000141D38140;
+    l_pState->aDefaults[1] = g_0000000141D38140;
+    l_pState->aDefaults[2] = g_0000000141D38140;
+    l_pState->n28 = 0;
+    l_pState->n30 = 0;
+    l_pState->p38 = 0;
+    l_pState->n36 = 0;
+    l_pState->p40 = 0;
+    l_pState->p48 = 0;
+    Flags_140933480* pFlags = &l_pState->tFlags;
     if (pFlags)
         new (pFlags) Flags_140933480();
-    pState->nMode = 3;
-    Shared_140933480* pShared = pState->pShared;
+    l_pState->nMode = 3;
+    Shared_140933480* pShared = l_pState->pShared;
     if (pShared)
     {
-        pState->pShared = 0;
+        l_pState->pShared = 0;
         if (_InterlockedExchangeAdd(&pShared->nRefs, -1) == 1)
         {
             pShared->Destroy(0);
@@ -82,10 +82,10 @@ void sub_0000000140933480(State_140933480* pState)
                 sub_00000001407E3030(pShared, 0);
         }
     }
-    pState->n60 = 0;
-    pState->aLimits[0] = g_0000000141D38140;
-    pState->aLimits[1] = g_0000000141D38140;
-    pState->aLimits[2] = g_0000000141D38140;
-    pState->aLimits[3] = g_0000000141D38140;
-    pState->aLimits[4] = g_0000000141D38140;
+    l_pState->n60 = 0;
+    l_pState->aLimits[0] = g_0000000141D38140;
+    l_pState->aLimits[1] = g_0000000141D38140;
+    l_pState->aLimits[2] = g_0000000141D38140;
+    l_pState->aLimits[3] = g_0000000141D38140;
+    l_pState->aLimits[4] = g_0000000141D38140;
 }
