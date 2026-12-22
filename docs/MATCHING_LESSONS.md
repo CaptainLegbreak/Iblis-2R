@@ -2557,6 +2557,10 @@ parameter. Label it non-original. Worth trying before any park for "register cho
   a count of zero that skips the count's store is stored inside the range helper's non-empty branch (0x1405C6B50).
 - **A callee whose argument registers survive the call** has to be in the unit: define its verified body in an anonymous namespace (0x140A364F0
   with 0x140A20FD0). A lock-free push is `for (;;) { pPage->pNext = pOld; if (rHead.compare_exchange_weak(pOld, pPage)) break; }`.
+- **One `_ReadWriteBarrier()` can settle a whole function** that looks far off: 0x1403263E0 (24 instructions), 0x140C1D290 (19) and
+  0x1402F6090 (index in the wrong register, two stores merged). Of 2,819 stuck best sources, one barrier at the right statement got 335
+  closer and three equal, so try every statement once (`contrib/climb.py`, barrier family) before restructuring.
+- **A constant loaded from .rdata** can be a `static const X g = {...};` in the unit instead of an extern (0x140861A50).
 
 ## Growable arrays: move assignment, move construction, shrink, and unloading data tables (2r-m2zg, 2026-12-22)
 
