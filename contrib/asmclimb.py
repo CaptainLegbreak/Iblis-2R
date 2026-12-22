@@ -58,7 +58,7 @@ def barrier_forms(s,va):
         out.append(('bar@%d'%s.count('\n',0,g),t[:k]+H+t[k:]))
     return out
 def one(a):
-    va,src=a; t0=time.time(); D=tempfile.mkdtemp(prefix='clb_%s_'%va[-9:],dir=A.TMP); rnd=random.Random(va)
+    va,src=a; t0=time.time(); D=tempfile.mkdtemp(prefix='clb_%s_'%va[-9:],dir=A.TMP); rnd=random.Random(va+src)
     LIM=int(os.environ.get('LIM','260')); SECS=float(os.environ.get('SECS','300')); pre={}
     A.consistency.check=lambda *x,**k: []; A.headers.probe=lambda *x,**k: []
     def cu(s,o,extra=()):
