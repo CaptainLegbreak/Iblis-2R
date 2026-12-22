@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140105D10",
+ "target": "sub_0000000140105D10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Less_140105D10::operator(), ?A0x73893513::AdjustHeap_140105D10, MakeHeap_140105D10, SortHeap_140105D10"
+ ],
+ "functions_verified": [
+  "0x0000000140105D10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "404700682af7e71f411137558912fb90e1c22c58e9c08bce7c1a222b67592253",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:01:38",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 6,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:05:16"
+}

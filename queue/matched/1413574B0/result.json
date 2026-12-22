@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413574B0",
+ "target": "Stringbuf_1413574B0::overflow",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Stringbuf_1413574B0::eback, Stringbuf_1413574B0::gptr, Stringbuf_1413574B0::pptr, Stringbuf_1413574B0::epptr, Stringbuf_1413574B0::_Pninc, Stringbuf_1413574B0::setp, Stringbuf_1413574B0::setg"
+ ],
+ "functions_verified": [
+  "0x00000001413574B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8cf1b71597d3c07e0a9fe9bf1b2cefd4681f9cc28a7ab00f5f30fc3402a5ff89",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:00:56",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:05:16"
+}

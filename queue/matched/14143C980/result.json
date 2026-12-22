@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014143C980",
+ "target": "Reader_14143C980::sub_000000014143C980",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_140105660::Vector_140105660, Vector_140105660::~Vector_140105660, Vector_140105660::Insert, Slot_14143C980::Get, Function_14143C980::Function_14143C980, Function_14143C980::~Function_14143C980, Function_14143C980::Get, Function_14143C980::operator()"
+ ],
+ "functions_verified": [
+  "0x000000014143C980"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "12d13242dd7cc2ddf8df1274a5e8540a6b5bfa2f71ab34907a11e3f97e20ba81",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:01:55",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l11q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:09:52Z",
+   "released": "2026-12-22 08:29:16Z",
+   "reason": "41 bytes, only the register for pBuffer at the gap call (0x140105660): rcx in the original, r8 in ours, and this moves from rcx to rbp earlier. 72 forms of the insert plus 900 automatic edits tried; the rest is byte-equal (see NOTES)",
+   "compiles": 6,
+   "distance": 41,
+   "last_problem": "Reader_14143C980::sub_000000014143C980: 41 byte(s) differ, first at +0x44: ours 4c 8b 81 90 00 00 00 49 / original 48 8b 89 90 00 00 00 49",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:05:16"
+}
