@@ -10,7 +10,7 @@ struct D2QuestDataStrc
     unsigned char nState;                   // 0x13
     unsigned char nInitNo;                  // 0x14
     char unk0x15[0x28 - 0x15];
-    struct D2ActiveRoomStrc* pRoom;         // 0x28
+    struct D2ActiveRoomStrc* pRoom_28;         // 0x28
     char unk0x30[0x310 - 0x30];
     D2QuestDataStrc* next;                  // 0x310
 };
@@ -100,7 +100,7 @@ int sub_000000014040FA10(D2GameStrc* pGame, D2UnitStrc* pPlayer)
     D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pGame, 12);
     D2_ASSERT(pQuestData);
     int bNear = 0;
-    if (pRoom == pQuestData->pRoom)
+    if (pRoom == pQuestData->pRoom_28)
     {
         bNear = 1;
     }
@@ -108,7 +108,7 @@ int sub_000000014040FA10(D2GameStrc* pGame, D2UnitStrc* pPlayer)
     {
         D2ActiveRoomStrc* pPlayerRoom = UNITS_GetRoom(pPlayer);
         D2_ASSERT(pPlayerRoom);
-        if (DUNGEON_IsRoomInRoomList(pPlayerRoom, pQuestData->pRoom))
+        if (DUNGEON_IsRoomInRoomList(pPlayerRoom, pQuestData->pRoom_28))
             bNear = 1;
     }
     D2_ASSERT(pQuestFlags);

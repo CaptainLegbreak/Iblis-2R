@@ -1,0 +1,63 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014040FA10",
+ "target": "sub_000000014040FA10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, QUESTS_GetQuestData, DUNGEON_IsRoomInRoomList"
+ ],
+ "functions_verified": [
+  "0x000000014040FA10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xed",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x113",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x139",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "63684ed19a6edd0745e085004fde3db6f6bb4b782901ad12c6959e05a95f314d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:19:04",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 11:18:27",
+   "released": "2026-12-13 11:22:22",
+   "reason": "body identical instruction for instruction; only diff is jump size: the assert's dropped szMessage lea rdx (7 B x3) pushes the pQuestFlags assert past short-jump range (je rel32 vs rel8 at +0xa8, 322 vs 318 B after dropped-arg removal). Needs the matcher to allow branch relaxation from dropped args",
+   "compiles": 5,
+   "distance": 1025,
+   "last_problem": "sub_000000014040FA10: ours is 343 bytes, the original is 318",
+   "best": true
+  }
+ ]
+}
