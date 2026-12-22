@@ -1551,3 +1551,32 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
   `// 0x... instance:meta_any::basic_vtable<void>` does the same.
 - An argument's kind shows in the order the call sets its arguments up: a small class passed by value (even one that fits a
   register) is set up before the ones that go through a pointer; an enum or a plain pointer after them.
+
+## Protobuf descriptors, callables, small arrays (chat 2r-cx7a, 2026-12-21)
+
+- **protobuf_AssignDesc** (0x140712050 and 116 more; `contrib/families/pbassign`). The reflection's constructor takes the
+  descriptor, default instance and pool by `const&`, so each global is read where it is stored, not at the call; it
+  stores the descriptor and default instance first, reads the pool, then stores the vtable. When the original computes the
+  next message's descriptor before it stores the reflection, keep both in locals and store them afterwards. Offset
+  tables that several empty messages share at one address need a name each, or the compiler reads the address once.
+- **A member argument that a call's result comes before** (`Merge(from.Get(i), Add())`): in C++17,
+  `Add()->MergeFrom(other.Get(i))` reads the element after the call. A plain-function version of the same line was one
+  byte off in the SIB order (0x140724610).
+- **`movzx eax,[string]; neg al; sbb r8,r8; and r8d,N`** is `*szText ? strlen(szText) : 0` on a literal LTCG saw too late
+  to fold. Declare the literal as `extern const char g_...[N + 1];` with its marker and take the length from the array
+  (0x140C3C750).
+- **Callables held in a 40-byte slot** (0x1413B4DE0, 0x1413B5280): assignment builds a temporary, clears the slot,
+  moves; `Swap` (0x14111A250) builds a temporary and swaps. A function object with captures goes in by value to the
+  constructor that allocates; that is what lets its slot be shared the way the original does.
+- **An empty string beside zeroed members**: write the capacity as a 63-bit and a 1-bit field, as in 0x140237890. A plain
+  64-bit store is merged with the size into one 16-byte constant (0x1413B4CD0).
+- **meta_getter of a type that needs the heap** (0x14082FC80): take the member's address into a local before the vtable
+  store, and put the new object in a local before it goes into the any. The size of the string's buffer is in the
+  allocation and, for the setters (0x140547D90), in the stack frame.
+- **SmallArray::SetCapacity** (0x1407EE740, 0x1407F3920): count and heap flag share one word. Read the word into a local
+  and test the flag from it once; the element pointer tests the word again. The bytes are copied by index, and the
+  size is worked out inside the copy helper.
+- **One class name, one layout.** Copies of a function over different classes need a class name each. Fifteen setters
+  with equal bytes were sent back because all of them said `Class_140547D90` with the member at a different offset.
+- Open: two `GOOGLE_CHECK`s in one function, each with its own stack slot (0x141427E40, 14 functions; probably also the
+  788 and 792 byte ones). Ours share a slot whatever the scoping, types or helpers; everything else is equal.
