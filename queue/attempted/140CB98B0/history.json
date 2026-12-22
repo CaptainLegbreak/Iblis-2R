@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:07:18Z",
+  "released": "2026-12-22 09:11:39Z",
+  "reason": "Near miss in work/140CB98B0/candidate.cpp: member returning a 16-byte result; copies the 0x258-byte default settings g_141A883D0 into this+0x6C0, forces mode (+0x760) to 1 while count (+0x968) < limit (+0x96C), then returns sub_1402124E0(source, m960, m964, count, ?, mode). Blocker: the original never sets 1402124E0's stack argument 5 ([rsp+0x28]) and writes arg 6 at [rsp+0x30], so LTCG dropped arg 4 (0-based) of 0x1402124E0; build/ltcg_dropped_args.json has no entry for it. Also make the result type non-trivial so the return writes straight into the hidden pointer.",
+  "compiles": 1,
+  "distance": 1016,
+  "last_problem": "View_140CB98B0::sub_0000000140CB98B0: ours is 271 bytes, the original is 255",
+  "best": true
+ }
+]
