@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:06:27Z",
+  "released": "2026-12-22 04:12:26Z",
+  "reason": "near miss (295 vs 296 B): optional<{shared_ptr, u64}>::swap on the 0x140095950 types: nested ifs (this engaged: swap via temp with move-assign 0x140097000 = SharedPtr operator=(&&), or move-construct into right + reset(this) through 0x140095950; else if right engaged: the mirror). Left: the original re-reads right.bHasValue in each branch (cmp byte [rdx+0x18],0) and keeps right in rbx/this in rdi; mine loads the flag once into al and swaps the two registers. Note 0x140097000 is still open.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "OptionalShared_140095950::Swap: ours is 295 bytes, the original is 296",
+  "best": true
+ }
+]
