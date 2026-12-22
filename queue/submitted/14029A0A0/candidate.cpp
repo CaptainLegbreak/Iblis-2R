@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct CycleStep_140299D60
 {
     int nAngle;                             // 0x00
@@ -31,7 +33,7 @@ void sub_000000014029A0A0(Environment_140299D60* pEnv, int nAct, float fDelta)
     if (!pEnv->bEclipse)
     {
         if (nAct == 3)
-            pEnv->fTime += fDelta * 14.0f;
+            pEnv->fTime += fDelta * 15.0f;
         else if (g_00000001419EEA80[pEnv->nStep].n04 == 2)
         {
             pEnv->fTime += fDelta;
@@ -70,6 +72,8 @@ void sub_000000014029A0A0(Environment_140299D60* pEnv, int nAct, float fDelta)
         fElapsed = pEnv->fTime - (float)(nStart * nUnits);
     else
         fElapsed = (float)((360 - nStart) * nUnits) + pEnv->fTime;
+    // non-original: the original has something here that keeps the compiler from moving memory accesses across.
+    _ReadWriteBarrier();
     int nEnd = pNext->nAngle;
     int nSpan = nStart <= nEnd ? nEnd - nStart : nEnd - nStart + 360;
     if (fElapsed > (float)(nSpan * nUnits))

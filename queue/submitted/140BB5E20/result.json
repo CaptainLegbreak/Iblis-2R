@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BB5E20",
+ "target": "sub_0000000140BB5E20",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BB5E20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6e13e683a0053ac35afd227e3c44616b99c69f5695627f2bc203eadf0b571dc7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:29:41",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 06:07:47Z",
+   "released": "2026-12-21 06:14:25Z",
+   "reason": "199 vs 203: dead lea before frame load and POINT slot; see NOTES.md",
+   "compiles": 9,
+   "distance": 1004,
+   "last_problem": "sub_0000000140BB5E20: ours is 199 bytes, the original is 203",
+   "best": true
+  }
+ ]
+}
