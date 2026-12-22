@@ -1,7 +1,9 @@
 #include <new>
 
-struct Inner_1405A26B0;
-void Payload_1402A5F60(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
+struct String_140088E90
+{
+    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+};
 
 struct String_140C04FA0
 {
@@ -9,7 +11,7 @@ struct String_140C04FA0
 
     String_140C04FA0& operator=(String_140C04FA0& tRight)
     {
-        Payload_1402A5F60(reinterpret_cast<Inner_1405A26B0*>(this), reinterpret_cast<Inner_1405A26B0*>(&tRight));
+        reinterpret_cast<String_140088E90*>(this)->MoveFrom(reinterpret_cast<String_140088E90&>(tRight));
         return *this;
     }
 };
@@ -20,7 +22,7 @@ struct ShortString_140C04FA0
 
     ShortString_140C04FA0& operator=(ShortString_140C04FA0& tRight)
     {
-        Payload_1402A5F60(reinterpret_cast<Inner_1405A26B0*>(this), reinterpret_cast<Inner_1405A26B0*>(&tRight));
+        reinterpret_cast<String_140088E90*>(this)->MoveFrom(reinterpret_cast<String_140088E90&>(tRight));
         return *this;
     }
 };
@@ -79,10 +81,19 @@ struct Record_140C04FA0
     int n11C;                               // 0x11C
 };
 
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_140C04FA0(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
+
 // The record's compiler-generated copy assignment.
 // 0x0000000140C04FA0
 Record_140C04FA0* sub_0000000140C04FA0(Record_140C04FA0* pThis, Record_140C04FA0* pRight)
 {
+    DroppedBuffer_140C04FA0(3);
     *pThis = *pRight;
     return pThis;
 }

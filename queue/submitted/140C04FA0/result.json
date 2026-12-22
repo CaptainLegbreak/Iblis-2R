@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C04FA0",
+ "target": "sub_0000000140C04FA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140C04FA0::operator=, ShortString_140C04FA0::operator=, _J::?$Optional_140C04FA0::operator=, Record_140C04FA0::operator=, DroppedBuffer_140C04FA0"
+ ],
+ "functions_verified": [
+  "0x0000000140C04FA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "85173fc3be3751085621e9f683b2d4d6bde6311830cdc68d23abf626796e5ad9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:51:34",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:44:05Z",
+   "released": "2026-12-21 05:50:00Z",
+   "reason": "same length: record copy-assign with two strings (0x58), a short string (0x30) and two optionals; the optional assign with an uninitialised temp gives the original branch shape, but ours keeps that temp in the caller's home slot (frame 0x20) where the original reserves a local (frame 0x30)",
+   "compiles": 9,
+   "distance": 98,
+   "last_problem": "sub_0000000140C04FA0: 98 byte(s) differ, first at +0x4: ours 10 57 48 83 ec 20 48 8b / original 18 57 48 83 ec 30 48 8b",
+   "best": true
+  }
+ ]
+}

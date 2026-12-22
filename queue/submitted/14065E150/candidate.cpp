@@ -77,10 +77,19 @@ struct Record_14065E150
     bool b2E0;                              // 0x2E0
 };
 
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_14065E150(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
+
 // The record's move assignment (the compiler-made one, written out member by member).
 // 0x000000014065E150
 Record_14065E150* sub_000000014065E150(Record_14065E150* pThis, Record_14065E150* pRight)
 {
+    DroppedBuffer_14065E150(3);
     pThis->tName = static_cast<Text_14065E150<0x218>&&>(pRight->tName);
     pThis->n218 = pRight->n218;
     pThis->tFirst = static_cast<Text_14065E150<0x28>&&>(pRight->tFirst);

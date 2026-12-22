@@ -1,4 +1,5 @@
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+// iblis: differs the result is unused and the length is a plain integer here
 
 struct String_140088E90
 {
@@ -103,9 +104,18 @@ __forceinline void AssignText(Text_1407B9060& tDest, const Text_1407B9060& tSrc)
         sub_0000000140069E00(&tDest, tSrc.pText, tSrc.nLength);
 }
 
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_1407B9060(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
+
 // 0x00000001407B9060
 Record_1407B9060& Record_1407B9060::Assign(Record_1407B9060& tOther)
 {
+    DroppedBuffer_1407B9060(3);
     nKind = tOther.nKind;
     AssignText(tFirst, tOther.tFirst);
     AssignText(tSecond, tOther.tSecond);

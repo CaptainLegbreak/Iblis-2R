@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407B9060",
+ "target": "Record_1407B9060::Assign",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): H::?$Opt_1407B9060::?$Opt_1407B9060, _J::?$Opt_1407B9060::?$Opt_1407B9060, AssignText, DroppedBuffer_1407B9060, AssignOpt, AssignOpt, SwapOpt, SwapOpt"
+ ],
+ "functions_verified": [
+  "0x00000001407B9060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bb3629f29ffa4f451b13872bc21a8e6378c6186d01144681d3e9560cd04ac666",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:51:35",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:42:22Z",
+   "released": "2026-12-22 10:52:11Z",
+   "reason": "record copy-assign: body is byte-identical apart from the frame; the original gives the optional copy-and-swap temporary its own 0x10 stack slot (sub rsp,0x30, rbx saved at +0x18) where ours puts it in the home space (sub rsp,0x20). Tried plain/union optional, ctor/dtor, separate swap",
+   "compiles": 8,
+   "distance": 12,
+   "last_problem": "Record_1407B9060::Assign: 12 byte(s) differ, first at +0x4: ours 10 57 48 83 ec 20 0f b6 / original 18 57 48 83 ec 30 0f b6",
+   "best": true
+  }
+ ]
+}

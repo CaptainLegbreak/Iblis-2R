@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014065E150",
+ "target": "sub_000000014065E150",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): $0CBI::?$Text_14065E150::operator=, $0CI::?$Text_14065E150::operator=, _J::?$Optional_14065E150::operator=, DroppedBuffer_14065E150"
+ ],
+ "functions_verified": [
+  "0x000000014065E150"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "97c10e259cff0abe07818fd85fa538de70fbf5f34600ea60d7e356dae60e1c2b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:51:35",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:44:05Z",
+   "released": "2026-12-21 05:57:00Z",
+   "reason": "18 B, frame only: body is identical (record move-assign, four optionals with an uninitialised temp), but ours keeps the temp in the caller's home slot (sub rsp,0x20) while the original reserves a local (sub rsp,0x30); same frame issue as 140C04FA0 and the serialize family, likely an owner/toolchain item",
+   "compiles": 9,
+   "distance": 18,
+   "last_problem": "sub_000000014065E150: 18 byte(s) differ, first at +0x4: ours 10 57 48 83 ec 20 48 8b / original 18 57 48 83 ec 30 48 8b",
+   "best": true
+  }
+ ]
+}

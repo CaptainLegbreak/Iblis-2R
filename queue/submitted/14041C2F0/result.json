@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014041C2F0",
+ "target": "sub_000000014041C2F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::_Load_barrier, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_integral::fetch_add, std::J::?$_Atomic_integral_facade::_Negate, std::J::?$_Atomic_integral_facade::fetch_sub, IncrementIfNonZero_14027D6D0, Release_14027D6D0, Ref_14027D6D0::~Ref_14027D6D0, InventoryObject, Slot, DroppedBuffer_14041C2F0, _Atomic_address_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014041C2F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x20 -> +0x10, rdi home +0x18 -> +0x8; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "d1f50f2a048cfb672305aa2bccd06d87809a42a6ec62a3275014955420dde000",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:51:35",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 12:04:05",
+   "released": "2026-12-17 12:09:18",
+   "reason": "Winddown:3 probes323/299, actual atomicgetter+slot loop body operations/registers align; differentNVhome/push prologue addsframe/alignment24B. Fullnotes sourcepreserved, no newclaims.",
+   "compiles": 3,
+   "distance": 1024,
+   "last_problem": "sub_000000014041C2F0: ours is 323 bytes, the original is 299",
+   "best": true
+  }
+ ]
+}

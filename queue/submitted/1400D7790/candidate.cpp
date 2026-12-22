@@ -56,10 +56,19 @@ struct Settings_1400D7790
     Block_1400D7790 t8C;                    // 0x8C
 };
 
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_1400D7790(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
+
 // Copy assignment (memberwise; the two optional ints assign through their own operator=).
 // 0x00000001400D7790
 Settings_1400D7790* sub_00000001400D7790(Settings_1400D7790* pThis, const Settings_1400D7790* pOther)
 {
+    DroppedBuffer_1400D7790(3);
     *pThis = *pOther;
     return pThis;
 }
