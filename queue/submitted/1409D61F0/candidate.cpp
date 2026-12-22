@@ -25,7 +25,7 @@ void sub_00000001409D61F0(Object_1409D61F0* pObject)
 {
     if (!pObject)
         return;
-    int nCount = pObject->n60;
+    int nCount = *(short volatile*)&pObject->n60;
     int nOffset = pObject->n1A;
     pObject->n1A = nOffset + pObject->n62;
     pObject->n18 += pObject->n60;

@@ -12,10 +12,11 @@ struct Handle_1406471D0 { short nSerial; short nPad; int nIndex; };
 struct Element_1401B1C30 { char aData[0x28]; };
 struct Block_140539DF0 { unsigned long long aData[0xC8 / 8]; };
 
-static const Handle_1406471D0 g_0000000141658BC0 = { -1, 0, -1 };   // 0x0000000141658BC0
+static const Handle_1406471D0 g_0000000141658BC0 = { -1, -1, (int)0xFFFF0000 };   // 0x0000000141658BC0
 void sub_00000001401B1C30(Element_1401B1C30* pFirst, Element_1401B1C30* pLast);   // 0x00000001401B1C30
 struct Array_1405393F0;
 void sub_0000000140539C80(Array_1405393F0* pThis, Array_1405393F0* pOther);   // 0x0000000140539C80
+// iblis: differs this unit declares it on its own view of the same types
 void sub_0000000140539DF0(Block_140539DF0* pThis, Block_140539DF0* pOther);   // 0x0000000140539DF0
 
 // A handle that is emptied when it is moved from.
@@ -78,10 +79,13 @@ struct Object_1405393F0
     Array_1405393F0 t108;               // 0x108
 };
 
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param1_1405393F0 { Object_1405393F0* value; };
 // Move assignment.
 // 0x00000001405393F0
-Object_1405393F0* sub_00000001405393F0(Object_1405393F0* pThis, Object_1405393F0* pOther)
+Object_1405393F0* sub_00000001405393F0(Object_1405393F0* pThis, Param1_1405393F0 pOther_p)
 {
+    Object_1405393F0* pOther = pOther_p.value;
     pThis->n000 = pOther->n000;
     pThis->n008 = pOther->n008;
     pThis->tHandles = static_cast<Pair_1405393F0&&>(pOther->tHandles);

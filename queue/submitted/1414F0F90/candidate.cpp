@@ -11,7 +11,7 @@ struct String_140088E90
     unsigned long long bLocal : 1;
     char aBuffer[16];                       // 0x18
 
-    void MoveFrom(String_140088E90& tOther);
+    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
 };
 
 static inline int Compare_1414F0F90(const String_140088E90& left, const String_140088E90& right)
@@ -31,9 +31,12 @@ static inline bool Less_1414F0F90(const String_140088E90* pLeft, const String_14
     return Compare_1414F0F90(*pLeft, *pRight) < 0;
 }
 
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param0_1414F0F90 { String_140088E90** value; };
 // 0x00000001414F0F90
-void sub_00000001414F0F90(String_140088E90** ppFirst, long long nHole, long long nBottom, String_140088E90* pValue)
+void sub_00000001414F0F90(Param0_1414F0F90 ppFirst_p, long long nHole, long long nBottom, String_140088E90* pValue)
 {
+    String_140088E90** ppFirst = ppFirst_p.value;
     long long nIdx = 2 * nHole + 2;
     const long long nTop = nHole;
     for (; nIdx < nBottom; nIdx = 2 * nIdx + 2)

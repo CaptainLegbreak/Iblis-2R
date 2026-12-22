@@ -5,6 +5,7 @@ struct Record_1403DDAC0
     int nLimit;                             // 0x04
 };
 Record_1403DDAC0* sub_00000001402C4160(unsigned char nId1, unsigned char nId2);   // 0x00000001402C4160
+// iblis: differs this unit declares it on its own view of the same types
 
 struct Object_1403DDB40
 {
@@ -23,9 +24,12 @@ struct List_1403DDB40
     unsigned long long nEntries;            // 0x60
 };
 
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param2_1403DDB40 { int value; };
 // 0x00000001403DDB40
-Entry_1403DDB40* sub_00000001403DDB40(Object_1403DDB40* pThis, List_1403DDB40* pList, int nIndex)
+Entry_1403DDB40* sub_00000001403DDB40(Object_1403DDB40* pThis, List_1403DDB40* pList, Param2_1403DDB40 nIndex_p)
 {
+    int& nIndex = nIndex_p.value;
     Record_1403DDAC0* pRecord = sub_00000001402C4160(pThis->nId1, pThis->nId2);
     if (!pRecord || pRecord->nLimit <= 0 || nIndex <= 0)
         return 0;

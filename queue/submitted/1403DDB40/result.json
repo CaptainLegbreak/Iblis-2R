@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403DDB40",
+ "target": "sub_00000001403DDB40",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403DDB40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d4333fd572aa8fce18bb2dc2ed6de09cf9643f8c1f5548ebfdf2c279c6a26f68",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:35:46",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 11:30:21",
+   "released": "2026-12-13 11:33:29",
+   "reason": "entry n-1 clamped to the record limit and the list's last entry (0xE0-byte entries): everything matches except the index widening: the original sign-extends (movsxd rax, ebx), ours zero-extends (mov eax, ebx) because MSVC knows n > 0; a 64-bit local and an inline helper do the same",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_00000001403DDB40: ours is 115 bytes, the original is 116",
+   "best": true
+  }
+ ]
+}
