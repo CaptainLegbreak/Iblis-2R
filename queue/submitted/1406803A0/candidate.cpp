@@ -2,7 +2,7 @@ struct WidgetType {
     unsigned char reserved[16];
     WidgetType* parent;
 };
-struct Widget {
+struct Widget_1406803A0 {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
     virtual void slot2() = 0;
@@ -15,22 +15,20 @@ struct Widget {
     virtual void slot9() = 0;
     virtual void slot10() = 0;
     virtual WidgetType* type() = 0;
-};
-struct Container_1406803A0 {
-    unsigned char reserved[0x58];
-    Widget** children;           // 0x58
-    unsigned long long count;    // 0x60
+    unsigned char reserved[0x50];
+    Widget_1406803A0** children;                      // 0x58
+    unsigned long long childCount;          // 0x60
 };
 WidgetType* sub_00000001406B29F0(); // 0x1406B29F0
 // iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
 
-// Returns the container's first child if it is of the expected widget type (or derives from it).
 // 0x1406803A0
-Widget* sub_00000001406803A0(Container_1406803A0* container)
+Widget_1406803A0* sub_00000001406803A0(Widget_1406803A0* root)
 {
-    if (!(container->count > 0))
-        return nullptr;
-    Widget* child = container->children[0];
+    Widget_1406803A0* first = nullptr;
+    if (root->childCount > 0)
+        first = root->children[0];
+    Widget_1406803A0*& child = first;
     if (!child)
         return nullptr;
     WidgetType* expected = sub_00000001406B29F0();

@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406803A0",
+ "target": "sub_00000001406803A0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406803A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f86e2b65530e617345b03bcb1f79c681df745dbf882d085312b578cad2cca6bd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:36:11",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:06:23",
+   "released": "2026-12-13 07:10:31",
+   "reason": "3 bytes from equal (best source left): same widget-type walk as matched 14018B0C0, but here the child comes from children[0] in memory and this compiler loads the vtable into rax after saving the expected type to rbx; the original loads it into rdx first. Tried while/for, inline kind-of and cast helpers, a pointer-to-member call",
+   "compiles": 9,
+   "distance": 3,
+   "last_problem": "sub_00000001406803A0: 3 byte(s) differ, first at +0x24: ours d8 48 8b cf 48 8b 07 ff / original 17 48 8b cf 48 8b d8 ff",
+   "best": true
+  }
+ ]
+}
