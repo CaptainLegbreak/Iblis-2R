@@ -1,4 +1,8 @@
-// FreeType 2.9.1 (src/pshinter/pshmod.c): ps_hinter_init.
+// ps_hinter_init from the published source of FreeType 2.9.1 (src/pshinter/pshmod.c, src/pshinter/pshrec.c, src/pshinter/pshglob.c),
+// with its record types cut down to the fields used here. It is FreeType's own code, not a reconstruction.
+// Copyright 2001-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// This file is part of the FreeType project, and may only be used, modified, and distributed under the terms of the
+// FreeType project license (NOTICE-FreeType.txt).
 
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 
