@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:55:42Z",
+  "released": "2026-12-22 13:06:07Z",
+  "reason": "Visible panel names report, logic complete in candidate: slot = 0x14068FF20(manager+0x70); names = &0x14068BB60(slot)->+0x30 (RepeatedPtrField<string>); Clear (each string data[0]=0,size=0; size=0); Reserve((int)count +0x60); for each child (+0x58): skip if name(+8) equals \"FocusManager\" or \"GlobalData\" or !child+0x51, else 0x140069E00(Add(names) [0x140690780], name, *name?strlen:0); slot->state(+0x30)=2; tail call 0x140C95A90(0). The name compare is an inline index loop (form 'd' in candidate: ca=a[0],cb=b[0]; for i=1; while ca: if ca!=cb false; ca=a[i],cb=b[i]; return ca==cb), which gives the original's [r9+rdx] shape. Left: register allocation and saves (original pushes rbp/rsi/rdi/r14/r15, keeps &names in rsi, zero in r15, literals in r12/r13 saved lazily; ours differs throughout).",
+  "compiles": 2,
+  "distance": 1022,
+  "last_problem": "sub_000000014068C7E0: ours is 393 bytes, the original is 371",
+  "best": true
+ }
+]
