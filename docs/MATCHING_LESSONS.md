@@ -3148,3 +3148,12 @@ Sixteen game functions of 350 to 2,300 bytes (SKILLS_SrvDo*, SrvSt*) that nobody
   member copies, put the store in the first member's initialiser, `tValue((pVtbl = g_..., tText))`.
 - **An atomic load at the head of a try-add-reference loop**: `_ReadWriteBarrier();` just before `long n = p->nUses;` keeps the load after the
   copies of the pointers (0x14131FBD0).
+- **An argument that follows a by-value string built in place**: pass it as `const Flags&` and make the copy at the call,
+  `F(pFirst, pSecond, tName, Flags(tValue).n)`. The value is then loaded after the string's own arguments (0x141324230).
+- **A frame 16 bytes too small with a string argument in it**: the string class has its inline buffer (`long long aInline[3];`), used or not
+  (0x141324230).
+- **An `xorps` that zeroes a register just before the next load, where the original loads first**: read the sample as an atomic load,
+  `const unsigned char n = *p; _ReadWriteBarrier(); return n;` (0x1413205C0).
+- **`[rdx+rbx]` against `[rbx+rdx]`, one byte off and nothing else**: the operand order hangs on things far away. A class copy or an inline
+  accessor around an argument of another call turned it round in 0x140737610, where no change to the expression itself did.
+- **contrib/vary.py**: a choice that ends in `}` needs a space before `}}`; for `||` inside a choice use `#define OR CAT(|,|)`.
