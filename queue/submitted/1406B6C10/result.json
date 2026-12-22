@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406B6C10",
+ "target": "sub_00000001406B6C10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindTyped_1406B6C10, FindTyped_1406B6C10, FindTyped_1406B6C10, FindTyped_1406B6C10"
+ ],
+ "functions_verified": [
+  "0x00000001406B6C10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1864a8d27334c29b94471c78fb91ca2590d97e18dfd83f9738f119dc8bf02fd8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:07:59",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}

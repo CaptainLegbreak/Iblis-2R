@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014110B140",
+ "target": "Owner_14110B140::sub_000000014110B140",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::~Function_14008F8C0, Callback_14110B140::Get, Callback_14110B140::Callback_14110B140, Callback_14110B140::~Callback_14110B140, Message_14110B140::Message_14110B140, Callable_14110B140::Callable_14110B140, Callable_14110B140::Callable_14110B140, Callable_14110B140::~Callable_14110B140, FunctionImpl_14110B140::FunctionImpl_14110B140, EntityId_14110B140::EntityId_14110B140, EntityId_14110B140::~EntityId_14110B140, EntityId_14110B140::operator==, ?0UFunctionImpl_14110B140"
+ ],
+ "functions_verified": [
+  "0x000000014110B140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0054454903c3dfe572cc82435897df9a1d8397aa24a2d11a007bac1810573a46",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:07:44",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 2,
+ "history": []
+}
