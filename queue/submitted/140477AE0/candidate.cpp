@@ -5,12 +5,14 @@ struct D2UnitStrc{int type;char p4[0x38-4];Path*path;char p40[0x12C-0x40];unsign
 void Validate(D2GameStrc*,D2UnitStrc*); // 0x140378760
 // iblis: differs full positively identified SUnit.cpp718/754 validation call has both game and unit; weak one-formal matched caller declaration discarded the second physical slot.
 void Drain(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,unsigned char); // 0x14039B150
+// iblis: differs the same object under the type this unit uses
 void FreeCombat(D2GameStrc*,D2UnitStrc*,D2UnitStrc*); // 0x140398F00
 int StartSkill(D2GameStrc*,D2UnitStrc*,int,int,int); // 0x1403B1AA0
 inline D2UnitStrc* Target(D2GameStrc*g,D2UnitStrc*u){Validate(g,u);D2_ASSERT(u);D2_ASSERT(u->type!=5);auto p=u->path;if(!p)return nullptr;auto target=p->target;return target!=u?target:nullptr;}
 struct SkillRecord{char p[0x68];short missile;};struct Tables{char p[0x1160];int missileCount;};struct D2DataTablesSlotStrc{Tables*pDataTables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x141E14C40
 void* sub_000000014006CD90(unsigned char,int); // 0x14006CD90
+// iblis: differs the same object under the type this unit uses
 int ModeMissile(D2UnitStrc*,int); // 0x140297DB0
 D2UnitStrc* sub_00000001403AF750(D2GameStrc*,int,D2UnitStrc*,int,int,int,int,int,int,int,int); // 0x1403AF750
 inline int MissileCount(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].pDataTables->missileCount;}
