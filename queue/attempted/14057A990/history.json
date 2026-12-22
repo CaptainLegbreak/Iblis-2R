@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:50:51Z",
+  "released": "2026-12-22 06:57:11Z",
+  "reason": "std::swap of two 0x60-byte entries (tmp(move(a)); a = move(b) via 14057E0B0; b = move(tmp); weak ref released). candidate.cpp has the right instructions: the pair at +4 needs a pack(4) double (movsd), the floats at 0x38/0x3C/0x40 go one by one, the weak ref moves with only its rep cleared. Left: instruction scheduling of the temp copy (original loads +4 and +0x3C early and stores them late; ours stores in order). Tried member-init, body assignments, = default with a pack(4) layout, a Vec3 struct at 0x38; none reproduce the order.",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "List_14057A990::sub_000000014057A990: ours is 293 bytes, the original is 291",
+  "best": true
+ }
+]
