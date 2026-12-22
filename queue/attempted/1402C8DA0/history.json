@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:40:55Z",
+  "released": "2026-12-22 10:46:02Z",
+  "reason": "Near miss (register allocation). Move ctor of an array of 0x3E0-byte entries {int id; small array of 15 x 64-byte elements, inline cap word 0x800000000000000F}: steal when the source owns its storage, else allocate count*0x3E0 and move each entry (inner array moved via 0x1402C71E0). Write the capacity word whole (count & 0x7FFF...) and call the allocator through a local function pointer. Orig keeps this in r15, zero in r12, and separate src/dest/inline-buffer pointers; ours uses one delta induction variable and 'rex push rbp' first. Candidate in work/1402C8DA0; 1402C4830 is the matching Reserve.",
+  "compiles": 2,
+  "distance": 1016,
+  "last_problem": "Array_1402C8DA0::Array_1402C8DA0+0x9a: sub_0000000140BB4BD0 is marked 0x140bb4bd0 but the original uses 0x1886c76ff. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); loo",
+  "best": true
+ }
+]
