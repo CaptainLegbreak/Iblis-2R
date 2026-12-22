@@ -6,7 +6,7 @@ struct D2DataTablesSlotStrc
 };
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 bool sub_00000001402C0CA0(unsigned char nVersion, void* p2, void* p3, int n4, int n5, int n6, int n7, void* pfnRead, void* pTable);   // 0x00000001402C0CA0
-void sub_00000001402C1F00();   // 0x00000001402C1F00
+int sub_00000001402C1F00(unsigned char nType, const char* szText, int* pValue, int nArg4, int nArg5, int nArg6, void* pTable);   // 0x00000001402C1F00
 
 // Loads one data table for data version 1 to 3 (args 5 to 7 are unused; LTCG dropped their stores in the original).
 // 0x00000001402C2040

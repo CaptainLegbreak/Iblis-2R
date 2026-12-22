@@ -25,8 +25,9 @@ struct Owner_140D12000
     bool bQuiet;                        // 0x1A1
 };
 
-void sub_00000001408241E0(Handler_140D12000* pHandler);   // 0x00000001408241E0
-void sub_00000001407CC450(int nValue);   // 0x00000001407CC450
+struct Object_1408241E0;
+void sub_00000001408241E0(Object_1408241E0* pObject);   // 0x00000001408241E0
+bool sub_00000001407CC450(int nValue);   // 0x00000001407CC450
 void sub_0000000140D121D0(Owner_140D12000* pThis, void* pArg);   // 0x0000000140D121D0
 
 // Flushes pending work: prepares each item's handler when needed, runs the ready ones, then passes on to 0x140D121D0.
@@ -41,7 +42,7 @@ void sub_0000000140D12000(Owner_140D12000* pThis, void* pArg)
             if ((*ppItem)->pHandler)
             {
                 if ((*ppItem)->pHandler->bForce || (!pThis->bQuiet && !(*ppItem)->bSkip))
-                    sub_00000001408241E0((*ppItem)->pHandler);
+                    sub_00000001408241E0(reinterpret_cast<Object_1408241E0*>((*ppItem)->pHandler));
                 if ((*ppItem)->pHandler->IsReady())
                     (*ppItem)->pHandler->Run();
             }

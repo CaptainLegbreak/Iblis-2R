@@ -4,7 +4,7 @@ struct D2UnitStrc
 {
     char unk0x000[0x124];
     unsigned int dwFlagEx;                  // 0x124
-    unsigned int dwFlagEx2;                 // 0x128
+    unsigned int secondaryFlags;                 // 0x128
     int dwOwnerGUID;                        // 0x12C
     char unk0x130[0x1BD - 0x130];
     unsigned char tableIndex;               // 0x1BD
@@ -59,7 +59,7 @@ __forceinline Tables* DATATBLS_Get(unsigned char nVersion)
 int sub_00000001401FF7E0(D2UnitStrc* pUnit, int nSkill, int nLevel)
 {
     D2UnitStrc*& rUnit = pUnit;
-    if (!rUnit || !(rUnit->dwFlagEx2 & 0x20000000))
+    if (!rUnit || !(rUnit->secondaryFlags & 0x20000000))
         return 1;
     unsigned char nVersion = UNITS_GetVersion(rUnit);
     unsigned int dwOldFlags = rUnit->dwFlagEx;
