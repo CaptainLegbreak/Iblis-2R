@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:31:05Z",
+  "released": "2026-12-22 08:49:12Z",
+  "reason": "check pair solved with a barrier; left: byte in r8b/base in r9, list address taken early, second empty test (NOTES)",
+  "compiles": 102,
+  "distance": 1001,
+  "last_problem": "sub_0000000140089B40: ours is 409 bytes, the original is 408",
+  "best": true
+ }
+]
