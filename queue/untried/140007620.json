@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:35:06Z",
   "reason": "hand-written assembler (rbp frame spilling args to home slots); SSE kernel family"
+ },
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 05:48:45Z",
+  "reason": "hand-written SSE2 16x16 block copy (frame-pointer asm, every argument spilled): not C++; likely libvpx asm"
  }
 ]
