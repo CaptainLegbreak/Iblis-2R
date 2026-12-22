@@ -14,34 +14,40 @@ struct Allocator_140BCF100
 // length follow the allocator.
 struct String_140BCF100
 {
-    unsigned long long nTagged;             // 0x00
+    unsigned long long nTagged; // 0x00
     union
     {
         struct
         {
-            char* pData;                    // 0x08
-            unsigned int nSize;             // 0x10
+            char* pData;        // 0x08
+            unsigned int nSize; // 0x10
         };
         struct
         {
-            char aLocal[23];                // 0x08
-            unsigned char nLocalRemain;     // 0x1F
+            char aLocal[23];            // 0x08
+            unsigned char nLocalRemain; // 0x1F
         };
     };
 
-    bool IsLocal() const { return (nTagged & 1) != 0; }
-    Allocator_140BCF100* GetAllocator() const { return (Allocator_140BCF100*)(nTagged & ~1ull); }
+    bool IsLocal() const
+    {
+        return (nTagged & 1) != 0;
+    }
+    Allocator_140BCF100* GetAllocator() const
+    {
+        return (Allocator_140BCF100*)(nTagged & ~1ull);
+    }
 
     void Assign(const char* pText, unsigned int nLength);
 };
 
-void sub_0000000140BCF2F0(String_140BCF100* pString, unsigned int nCapacity);   // 0x0000000140BCF2F0
+void sub_0000000140BCF2F0(String_140BCF100* pString, unsigned int nCapacity); // 0x0000000140BCF2F0
 
 // Assigns nLength characters (the text may lie inside this string).
 // 0x0000000140BCF100
 void String_140BCF100::Assign(const char* pText, unsigned int nLength)
-{
-    if (nLength == 0)
+{ unsigned int k_nLength = nLength;
+    if (k_nLength == 0)
     {
         if (IsLocal())
         {
@@ -57,31 +63,31 @@ void String_140BCF100::Assign(const char* pText, unsigned int nLength)
         }
         return;
     }
-    if (nLength <= 23)
+    if (k_nLength <= 23)
     {
         if (IsLocal())
         {
-            unsigned int nCurrent = 23 - nLocalRemain;
-            if (nLength < nCurrent)
-                memmove(aLocal, pText, nLength);
+            unsigned int& nCurrent = *(unsigned int*)&nLength; nCurrent = 23 - nLocalRemain;
+            if (k_nLength < nCurrent)
+                memmove(aLocal, pText, k_nLength);
             else
-                memcpy(aLocal, pText, nLength);
+                memcpy(aLocal, pText, k_nLength);
         }
         else
         {
             GetAllocator()->Free(pData);
-            memcpy(aLocal, pText, nLength);
+            memcpy(aLocal, pText, k_nLength);
         }
         nTagged |= 1;
-        aLocal[nLength] = 0;
-        nLocalRemain = (unsigned char)(23 - nLength);
+        aLocal[k_nLength] = 0;
+        nLocalRemain = (unsigned char)(23 - k_nLength);
     }
     else
     {
-        sub_0000000140BCF2F0(this, nLength);
-        memcpy(pData, pText, nLength);
+        sub_0000000140BCF2F0(this, k_nLength);
+        memcpy(pData, pText, k_nLength);
         nTagged &= ~1ull;
-        pData[nLength] = 0;
-        nSize = nLength;
+        pData[k_nLength] = 0;
+        nSize = k_nLength;
     }
 }

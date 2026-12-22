@@ -10,9 +10,9 @@ struct sub_000000014120A2F0_Callback
 
 // 0x000000014120A2F0
 void sub_000000014120A2F0(sub_000000014120A2F0_Callback* pCallback, void** ppArg)
-{
-    sub_000000014120A2F0_Fn pfnInvoke = pCallback->pfnInvoke;
-    int nContext = pCallback->nContext;
+{ sub_000000014120A2F0_Callback* k_pCallback = pCallback;
+    sub_000000014120A2F0_Fn& pfnInvoke = *(sub_000000014120A2F0_Fn*)&pCallback; pfnInvoke = k_pCallback->pfnInvoke;
+    int nContext = k_pCallback->nContext;
     void* pArg = *ppArg;
     pfnInvoke(nContext, pArg);
 }
