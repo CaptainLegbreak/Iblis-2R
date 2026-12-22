@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "time": "2026-12-22 19:09:45Z",
+  "reason": "EnTT view begin/end built inline (iterator copies, sparse-set page lookup) with four open callees (0x140532CB0, 0x140533CB0, 0x1406DB100, 0x140872F80); needs those first"
+ }
+]
