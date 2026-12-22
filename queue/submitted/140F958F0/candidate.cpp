@@ -1,3 +1,4 @@
+// Source by chat 2r-mkh0 (esk), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // non-original: volatile initialization views preserve separate observed scalar stores and vtable-store order.
 
 struct CRITICAL_SECTION{void* DebugInfo;long LockCount,RecursionCount;void* OwningThread;void* LockSemaphore;unsigned long long SpinCount;};
