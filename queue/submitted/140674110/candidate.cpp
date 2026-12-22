@@ -8,10 +8,10 @@ void sub_000000014010F530(int, void*, void*, void*, bool);   // 0x000000014010F5
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 extern unsigned char g_0000000141EDADCD;   // 0x0000000141EDADCD
 
-struct Group_14065D360;
+struct PanelGroup;
 struct Panel_14065D360 { char pad00[0x28]; };
-void sub_000000014065D360(Group_14065D360* pGroup, void* pSelection);   // 0x000000014065D360
-struct UI { void** table; char pad08[0xB0]; bool pending; char pad0B9[0x17]; Group_14065D360* pGroup; };
+void sub_000000014065D360(PanelGroup* pGroup, void* pSelection);   // 0x000000014065D360
+struct UI { void** table; char pad08[0xB0]; bool pending; char pad0B9[0x17]; PanelGroup* pGroup; };
 static UI* g_0000000141EF6910;   // 0x0000000141EF6910
 
 struct Size_140674110 { int nCount; int nOther; };
