@@ -74,6 +74,6 @@ void sub_0000000141407B40(Message_141407B40* pThis)
         }
     }
     sub_00000001407245B0(&pThis->tList);
-    pThis->nHasBits = 0;
+    memset(&pThis->nHasBits, 0, 4);
     pThis->tUnknown.Clear();
 }
