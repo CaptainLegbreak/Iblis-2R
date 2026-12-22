@@ -1,5 +1,6 @@
 // iblis: std:c++17
 
+static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0; i < n; ++i) r += i; return r; }
 namespace {
 struct D2UIPointStrc {int nX,nY;D2UIPointStrc()=default;D2UIPointStrc(int x,int y):nX(x),nY(y){}};
 struct D2UIRectStrc {D2UIPointStrc tPosition,tSize;D2UIRectStrc()=default;D2UIRectStrc(int x,int y,int w,int h):tPosition(x,y),tSize(w,h){}};
@@ -19,7 +20,7 @@ struct D2UIWidgetStrc
     char _unk0x08[0x28];
     D2UIWidgetStrc* pParent;                // +0x30
     char _unk0x38[0x18];
-    bool bActive;                           // +0x50
+    bool bFlag50;                           // +0x50
     bool bVisible;                          // +0x51
     bool bFitToParent;                      // +0x52
     char _unk0x53[0x5];
@@ -63,11 +64,11 @@ struct Frame_1406BCFA0 : D2UIWidgetStrc
 // 0x00000001406BCFA0
 void Frame_1406BCFA0::Layout()
 {
-    if (bActive)
+    if (bFlag50)
     {
         for (D2UIWidgetStrc **pp = ppChildren, **ppEnd = ppChildren + nChildren; pp != ppEnd; ++pp)
         {
-            if ((*pp)->bActive)
+            if ((*pp)->bFlag50)
                 (*pp)->Refresh();
         }
     }
@@ -76,12 +77,16 @@ void Frame_1406BCFA0::Layout()
         SetShown(true);
         D2UIPointStrc tPos;
         tPos.nX = nPadLeft;
-        D2UIWidgetStrc* pChild = ppChildren[0];
+        D2UIWidgetStrc* o_pChild = ppChildren[0];
+        D2UIWidgetStrc*& pChild = o_pChild;
         tPos.nY = nPadTop;
         const float fScale = pChild->fScale;
+            // non-original: a loop that vanishes; it only changes how the optimizer orders what is around it
+            if (VanishingLoop(0)) *reinterpret_cast<volatile char*>(3) = 0;
         pChild->tRect.tPosition.nX = tPos.nX;
         pChild->tRect.tPosition.nY = tPos.nY;
-        const bool bFit = pChild->bFitToParent;
+        bool o_bFit = pChild->bFitToParent;
+        bool& bFit = o_bFit;
         const int nWidth = (int)(RectOf(pChild, bFit).tSize.nX * fScale);
         const int nHeight = (int)(RectOf(pChild, bFit).tSize.nY * fScale);
         tRect.tSize.nX = nPadRight + nPadLeft + Clamp_1406BCFA0(nWidth, nMinWidth, nMaxWidth);
