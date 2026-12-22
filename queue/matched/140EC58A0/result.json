@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EC58A0",
+ "target": "sub_0000000140EC58A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Set, IsInf, IsZero, FastCbrt::FastCbrt, FastCbrt::operator(), CbrtStrided"
+ ],
+ "functions_verified": [
+  "0x0000000140EC58A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "15d9c1de1bc079000dd6c78344d204938e937d61e1a5ba51b33f66b84fa045f7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:25:51",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:23:23"
+}

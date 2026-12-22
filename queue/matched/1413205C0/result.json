@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413205C0",
+ "target": "sub_00000001413205C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AtomicLoad, Accumulate"
+ ],
+ "functions_verified": [
+  "0x00000001413205C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d703163b16560149981e23dd1a773ab025951f7aa86392145bcddbc85abfb434",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 14:22:54",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l10k",
+   "contributor": "claude",
+   "claimed": "2026-12-13 19:52:29",
+   "released": "2026-12-14 00:12:30",
+   "reason": "6 bytes: original loads fAverage (movsd xmm1,[rdx]) before xorps xmm3,xmm3; rest matches with if/else count and += then *= 0.5 average. Tried 0.0==x, !x, swapped branches, /2, locals, refs, c++17, int sample local",
+   "compiles": 18,
+   "distance": 6,
+   "last_problem": "sub_00000001413205C0: 6 byte(s) differ, first at +0x3: ours 0f 57 db f2 0f 10 0a 66 / original f2 0f 10 0a 0f 57 db 66",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:23:23"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CF8AC0",
+ "target": "sub_0000000140CF8AC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Base_140CF8AC0::Base_140CF8AC0, Object_140CF8AC0::Object_140CF8AC0"
+ ],
+ "functions_verified": [
+  "0x0000000140CF8AC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3327427fc79230ff2dc46aad2b581fbf4180c94a410187f5425b5b51d6019cf2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:21:39",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 04:59:06Z",
+   "released": "2026-12-22 05:14:07Z",
+   "reason": "scheduling: 0x158 store vs vtable lea; see NOTES.md",
+   "compiles": 21,
+   "distance": 29,
+   "last_problem": "sub_0000000140CF8AC0+0x83: g_00000001417999F0 is marked 0x1417999f0 but the original uses 0x142340f0e",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:23:23"
+}
