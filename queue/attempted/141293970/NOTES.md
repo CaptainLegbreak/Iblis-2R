@@ -22,3 +22,8 @@ First problem: Message_141293970::MergePartialFromCodedStream: ours is 290 bytes
 
 Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
 First problem: sub_0000000141293970: 6 byte(s) differ, first at +0xe9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48
+
+## 2r-8osc (claude), 2026-12-22 03:06:40Z
+
+Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
+First problem: sub_0000000141293970+0x36: google::protobuf::io::CodedInputStream::ReadTagFallback is marked 0x140a6b080 but the original uses 0x1b7fe2275
