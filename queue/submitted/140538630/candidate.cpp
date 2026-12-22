@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern void const* g_0000000141658BC0;   // 0x0000000141658BC0
 
 struct SmallVec4_140538630
@@ -31,6 +33,7 @@ struct SmallVec10_140538630
 };
 
 void sub_000000014053A380(SmallVec4_140538630* pThis, SmallVec4_140538630* pOther);   // 0x000000014053A380
+// iblis: differs this unit declares it on its own view of the same types
 void sub_0000000140539C80(SmallVec10_140538630* pThis, SmallVec10_140538630* pOther);   // 0x0000000140539C80
 
 struct Payload_140538630
@@ -61,11 +64,16 @@ Object_140538630* sub_0000000140538630(Object_140538630* pThis, Object_140538630
 {
     pThis->p00 = pOther->p00;
     pThis->pFirst = pOther->pFirst;
-    void const* pEmpty = g_0000000141658BC0;
-    pOther->pFirst = pEmpty;
+    // non-original: held in a one-member struct, which gives the original's register choice
+    struct Holder_pEmpty { void const* value; };
+    Holder_pEmpty t_pEmpty;
+    t_pEmpty.value = g_0000000141658BC0;
+    pOther->pFirst = t_pEmpty.value;
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
     void const* pSecond = pOther->pSecond;
-    pOther->pSecond = pEmpty;
     pThis->pSecond = pSecond;
+    pOther->pSecond = t_pEmpty.value;
     pThis->p18 = pOther->p18;
     pThis->tValues = pOther->tValues;
     pThis->n30 = pOther->n30;

@@ -1,6 +1,9 @@
+// iblis: std:c++17
 // Copies an object made of a small vector of 0xD0-byte entries (eight stored inline) and
 // one shared reference: allocates when more than eight entries are needed, copies each
 // entry (taking new references) and then the trailing reference.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
@@ -65,7 +68,7 @@ static __forceinline void CopyEntries_1405C6B50(const Entry_1405C6B50* pBegin, c
         new (pOut) Entry_1405C6B50(*pBegin);
 }
 
-static __forceinline long long AssignRange_1405C6B50(Object_1405C6B50* pDest, const Entry_1405C6B50* pBegin, const Entry_1405C6B50* pEnd)
+static __forceinline void AssignRange_1405C6B50(Object_1405C6B50* pDest, const Entry_1405C6B50* pBegin, const Entry_1405C6B50* pEnd)
 {
     long long nCount = pEnd - pBegin;
     if (nCount != 0)
@@ -77,8 +80,8 @@ static __forceinline long long AssignRange_1405C6B50(Object_1405C6B50* pDest, co
             pDest->bNotOwned = 0;
         }
         CopyEntries_1405C6B50(pBegin, pEnd, pDest->pData);
+        pDest->nCount = nCount;
     }
-    return nCount;
 }
 
 // 0x00000001405C6B50
@@ -88,7 +91,8 @@ void sub_00000001405C6B50(void* pUnused, Object_1405C6B50* pDest, const Object_1
     pDest->bNotOwned = 1;
     pDest->pData = pDest->aInline;
     pDest->nCount = 0;
-    long long nCount = AssignRange_1405C6B50(pDest, pSource->pData, pSource->pData + pSource->nCount);
-    pDest->nCount = nCount;
+    AssignRange_1405C6B50(pDest, pSource->pData, pSource->pData + pSource->nCount);
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
     new (&pDest->rShared) RefPtr_1405C6B50(pSource->rShared);
 }

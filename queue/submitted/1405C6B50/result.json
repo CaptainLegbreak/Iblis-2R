@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405C6B50",
+ "target": "sub_00000001405C6B50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, RefPtr_1405C6B50::RefPtr_1405C6B50, Entry_1405C6B50::Entry_1405C6B50, CopyEntries_1405C6B50, AssignRange_1405C6B50"
+ ],
+ "functions_verified": [
+  "0x00000001405C6B50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ed6fe684fc90690503121d05ecf0c7802016267f21d454529693dbe960b254bb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:18:22",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:30:52",
+   "released": "2026-12-19 23:40:26",
+   "reason": "near: allocate-call vtable load order differs; layout and helpers in notes",
+   "compiles": 13,
+   "distance": 89,
+   "last_problem": "sub_00000001405C6B50: 89 byte(s) differ, first at +0x76: ours b0 00 00 00 49 83 fe 08 / original b4 00 00 00 49 83 fe 08",
+   "best": true
+  }
+ ]
+}

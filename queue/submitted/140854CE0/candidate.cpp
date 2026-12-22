@@ -2,8 +2,14 @@
 // non-original: strcmp's comparison loop
 inline int StrCmp_140854CE0(const char* szLeft, const char* szRight)
 {
-    int nLeft = (unsigned char)*szLeft++;
-    int nRight = (unsigned char)*szRight++;
+    // non-original: held in a one-member struct, which gives the original's register choice
+    struct Holder_nLeft { int value; };
+    Holder_nLeft t_nLeft;
+    t_nLeft.value = (unsigned char)*szLeft++; int nLeft = t_nLeft.value;
+    // non-original: held in a one-member struct, which gives the original's register choice
+    struct Holder_nRight { int value; };
+    Holder_nRight t_nRight;
+    t_nRight.value = (unsigned char)*szRight++; int nRight = t_nRight.value;
     while (nLeft && nLeft == nRight)
     {
         nLeft = (unsigned char)*szLeft++;

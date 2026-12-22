@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct TypeNode_14068EE90
 {
     char pad00[0x10];
@@ -20,7 +22,7 @@ struct UI
 {
     char pad00[0x88];
     char tChildren[0x48];               // 0x88
-    Widget* pFocusManager;              // 0xD0
+    Widget* group;              // 0xD0
 };
 
 Widget* sub_000000014068FC60(UI* pUI, const char* szName);   // 0x000000014068FC60
@@ -52,8 +54,12 @@ void sub_000000014068EE90(UI* pThis)
     {
         Widget* pNew = sub_000000014068EFF0(pUI, "FocusManager");
         if (pNew)
+        {
             sub_00000001402CA6E0(reinterpret_cast<List_1402C9FC0*>(pUI->tChildren), reinterpret_cast<Entry_1402C9FC0* const*>(&pNew));
-        pWidget = pNew;
+            // non-original: compiler barrier, keeps the original order of the statements around it
+            _ReadWriteBarrier();
+            pWidget = pNew;
+        }
     }
     if (pWidget)
     {
@@ -62,10 +68,11 @@ void sub_000000014068EE90(UI* pThis)
         {
             if (pType == pWanted)
             {
-                pUI->pFocusManager = pWidget;
+                // non-original: volatile store, keeps the original order of the statements around it
+                *(decltype(pUI->group) volatile*)&pUI->group = pWidget;
                 return;
             }
         }
     }
-    pUI->pFocusManager = nullptr;
+    pUI->group = nullptr;
 }
