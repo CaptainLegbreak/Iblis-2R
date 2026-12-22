@@ -1,0 +1,56 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402837E0",
+ "target": "sub_00000001402837E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AnimModeNoSeq, AnimMode, BaseId, ValidateId"
+ ],
+ "functions_verified": [
+  "0x00000001402837E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xc7",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xed",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8d1181724059f92741e422c6b1e8e9252b01e053630c0c559848f9f59d34145a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:26:47",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 10,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 20:32:16",
+   "released": "2026-12-16 20:37:42",
+   "reason": "UNITS_IsInMovingMode Codex00622D00:253B normalized five bytes monsterModeEDX vsEAX. Literal boolreturns fixed301->253. Realnonnull/null animgetters256B, notbetter. Fullbestsource+16bitvalidatorproofinNOTES.",
+   "compiles": 4,
+   "distance": 1014,
+   "last_problem": "sub_00000001402837E0: ours is 270 bytes, the original is 253",
+   "best": true
+  }
+ ]
+}
