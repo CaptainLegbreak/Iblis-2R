@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "time": "2026-12-22 11:24:59Z",
+  "reason": "EnTT traverse (functor by address: bool* pDone, out ref, __m128 point at +0x10) keeps r8-r11 across 0x140BCCD20 (matrix inverse), so that callee has to be matched and defined in the unit first"
+ }
+]
