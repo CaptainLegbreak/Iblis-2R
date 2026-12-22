@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140156580",
+ "target": "sub_0000000140156580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName_140156580, Event_140156580::Event_140156580, Event_140156580::~Event_140156580, Initializer_140156580::Initializer_140156580, SetPanel_140156580, IsReady_140156580"
+ ],
+ "functions_verified": [
+  "0x0000000140156580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x16",
+  "moved the static guard's initialiser inline at +0x2e (54 bytes)",
+  "padded the loop heads again for their new place"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "125e44e700b905ffc80e4de4e90cd89f6fc1d7c25cfc45117279be1a207d423e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:05:17",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

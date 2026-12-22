@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014012E9B0",
+ "target": "sub_000000014012E9B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MaxValue"
+ ],
+ "functions_verified": [
+  "0x000000014012E9B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7dc953c0d4606b29a6c55216004e04edaba8022c8ca15d13232e0885a163b2c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 01:40:55",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 13:51:30",
+   "released": "2026-12-13 13:54:54",
+   "reason": "same size; rbx/rdi swap and version-byte load placement differ",
+   "compiles": 7,
+   "distance": 32,
+   "last_problem": "sub_000000014012E9B0: ours is 130 bytes, the original is 125",
+   "best": true
+  },
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 17:58:48",
+   "released": "2026-12-19 18:00:17",
+   "reason": "Fresh unsigned-local null-first fixes prior unsafe unconditional null version read; safe125/native125 with14 RBX/RDI operand-role bytes. ConstrefMax inert; keep safe source, reject prior unsafe best.",
+   "compiles": 2,
+   "distance": 14,
+   "last_problem": "sub_000000014012E9B0: 14 byte(s) differ, first at +0x1: ours 57 48 83 ec 30 48 8b f9 / original 53 48 83 ec 30 48 8b d9",
+   "best": true
+  },
+  {
+   "chat": "2r-l18v",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:58:10Z",
+   "released": "2026-12-22 09:02:08Z",
+   "reason": "byte-equal or close, needs settling: COMPILE_ERROR   Z:\\home\\claude\\iblis-2r\\work\\14012E9B0\\candidate.cpp(39): error C2664: 'void sub_0000000140122C10(sub_0000000140123110_Unit *,int,int,int,int)': cannot convert argument 1 from 'Unit_14012E9B0 *' to 'sub_0000000140123110_Unit *'",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\14012E9B0\\candidate.cpp(39): error C2664: 'void sub_0000000140122C10(sub_0000000140123110_Unit *,int,int,int,int)': cannot convert argument 1 from 'Unit_14012E9B0 *' to 'sub_0000000140123110_Unit *'",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

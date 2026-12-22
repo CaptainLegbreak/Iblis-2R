@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400EBCC0",
+ "target": "sub_00000001400EBCC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CheckItemFlag_1400EBCC0"
+ ],
+ "functions_verified": [
+  "0x00000001400EBCC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x10c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f8d074a2f5abd864c5a2d9bd5bbc4f903041d7131c3d7f85ab3ed63e011698cb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:02:47",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

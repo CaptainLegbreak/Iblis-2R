@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400DF620",
+ "target": "sub_00000001400DF620",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Coords_1400DF620::Get, HasMode"
+ ],
+ "functions_verified": [
+  "0x00000001400DF620"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x11a",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9119bba24894cbfaf27d3bd1d945c7b49d05a3d000e4cd927dfca04fe8668e06",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:00:23",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:48:54Z",
+   "released": "2026-12-22 11:53:12Z",
+   "reason": "frame 16 bytes larger and mask and/test; both look link-time",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "sub_00000001400DF620: ours is 312 bytes, the original is 305",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

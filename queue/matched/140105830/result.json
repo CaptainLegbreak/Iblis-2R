@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140105830",
+ "target": "sub_0000000140105830",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, MoveIterator_140105830::MoveIterator_140105830, MoveIterator_140105830::operator*, MoveIterator_140105830::operator++, MoveIterator_140105830::operator!=, MoveIterator_140105830::operator-, CopyRange, Assign"
+ ],
+ "functions_verified": [
+  "0x0000000140105830"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8c3e6dcaa166e0a187b4c49a9a43fd0733f0f4ee84e826a2f471a4f0abc9d77b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:33:42",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:02:46",
+   "released": "2026-12-17 03:08:17",
+   "reason": "Bounded source hypotheses exhausted; individual NOTES: string twins8E7980/7B9370 212vs233 initial bitfield RMW folded; byte-buffer105830 240B/16 role bytes with clean CopyRange. Actual helper/type boundaries tested; no padding.",
+   "compiles": 8,
+   "distance": 16,
+   "last_problem": "sub_0000000140105830: 16 byte(s) differ, first at +0x5: ours 57 48 83 ec 20 48 83 7a / original 56 48 83 ec 20 48 83 7a",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

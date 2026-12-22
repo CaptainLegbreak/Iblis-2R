@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401C2FA0",
+ "target": "SKILLS_CastMissileBurst",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTables, Version, Owner"
+ ],
+ "functions_verified": [
+  "0x00000001401C2FA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x16b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7d3037388168131b442176afa248cf8fe1015d86094c751e1fff9a7107fca23a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:35:50",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 16:49:49",
+   "released": "2026-12-19 16:58:59",
+   "reason": "Full primary385/native386, sole Owner(null) LEAECX,[R13-2] vsMOVECX,-1; actual10 Burst args retained. One substantive baseline,no steering toforce sentinelopcode.",
+   "compiles": 1,
+   "distance": 1006,
+   "last_problem": "SKILLS_CastMissileBurst: ours is 392 bytes, the original is 386",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

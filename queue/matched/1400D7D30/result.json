@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400D7D30",
+ "target": "sub_00000001400D7D30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator_1400D7D30, OwnedObjectPtr::OwnedObjectPtr, OwnedObjectPtr::Release, OwnedObjectPtr::~OwnedObjectPtr, OwnedObjectVector::Reserve, OwnedObjectVector::PushBack, Object_1400D7D30::Object_1400D7D30, Object_1400D7D30::operator new"
+ ],
+ "functions_verified": [
+  "0x00000001400D7D30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "26f39eee8d798ddbdb397df122168a18feb59685314078d84acc1a22e536f7dd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:48:46",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-17 10:02:45",
+   "released": "2026-12-17 10:21:02",
+   "reason": "Same size, one commuted xor operand in the inlined reserve's capacity-bitfield store (orig old^new, ours new^old). Needs std:c++17, scalar locals before new, Reserve(nCapacity + 1); see NOTES.md.",
+   "compiles": 22,
+   "distance": 12,
+   "last_problem": "sub_00000001400D7D30: 12 byte(s) differ, first at +0x161: ours 48 0f 43 da 49 03 d9 48 / original 49 8b c2 48 0f 43 da 49",
+   "best": true
+  },
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:03:31Z",
+   "released": "2026-12-22 04:05:26Z",
+   "reason": "store-order pass (2r-6yyw): recompiled the best once, unchanged; its remaining difference is not a store-order case, so the barrier/volatile fixes do not apply",
+   "compiles": 1,
+   "distance": 12,
+   "last_problem": "sub_00000001400D7D30: 12 byte(s) differ, first at +0x161: ours 48 0f 43 da 49 03 d9 48 / original 49 8b c2 48 0f 43 da 49"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

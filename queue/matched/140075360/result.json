@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140075360",
+ "target": "sub_0000000140075360",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTables_140075360, IsBaseId_140075360, GetVersion_140075360"
+ ],
+ "functions_verified": [
+  "0x0000000140075360"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xeb",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ca63c6cb0c06d226cfa07429c763f9fe36218dd816bbef30daf03217e968f3e9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:33:28",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

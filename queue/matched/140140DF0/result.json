@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140140DF0",
+ "target": "sub_0000000140140DF0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140140DF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3a",
+   "callee": "0x0000000140293F90",
+   "name": "",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], 1",
+   "bytes": "c744242001000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f9403ee2475ba091e25f25a35ca0915f84ef02fbb83483f2ac2c7cabc0c925de",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:49:59",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 09:28:10",
+   "released": "2026-12-13 09:31:00",
+   "reason": "LTCG dropped the 5th (stack) argument of sub_140293F90: original frame 0x38 with nothing stored at [rsp+0x20]. candidate.cpp declares the callee with an unused 5th int and passes an uninitialised local: every other byte is equal (8 extra bytes = load + store of that arg). Needs matcher tolerance for dropped stack-argument stores, same as 0x14101E9F0.",
+   "compiles": 5,
+   "distance": 1005,
+   "last_problem": "sub_0000000140140DF0: ours is 107 bytes, the original is 99",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

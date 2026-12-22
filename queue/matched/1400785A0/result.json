@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400785A0",
+ "target": "sub_00000001400785A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashBools"
+ ],
+ "functions_verified": [
+  "0x00000001400785A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c5712cc76aedb4a35b2fde907ecc20036d9c83219658354707dbae54ff61da2d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:43:20",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:29:24",
+   "released": "2026-12-13 00:34:20",
+   "reason": "4 bytes off: LTCG left a spill of a constant-propagated second argument; see NOTES.md",
+   "compiles": 10,
+   "distance": 27,
+   "last_problem": "sub_00000001400785A0: ours is 78 bytes, the original is 82",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

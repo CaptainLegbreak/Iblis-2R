@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140030C80",
+ "target": "sub_0000000140030C80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory, NameArray_140171370::~NameArray_140171370, NameArray_140171370::Assign, String_140035890::String_140035890, String_140035890::~String_140035890, Add, ?0$02"
+ ],
+ "functions_verified": [
+  "0x0000000140030C80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "abbb397c7484bb9788e754c59821d8490e9c0a257e4bd4334a30861e4c1d9419",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:59:44",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

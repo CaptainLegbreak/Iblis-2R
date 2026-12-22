@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401592F0",
+ "target": "sub_00000001401592F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsBound"
+ ],
+ "functions_verified": [
+  "0x00000001401592F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6f53b982d6fb70767d814ce3de637230e5a5b9aaada4de911293a75aedb34c0e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:46:49",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:03:10Z",
+   "released": "2026-12-22 03:17:24Z",
+   "reason": "near miss (571 vs 570 B): key-binding loader (version 0x25 + 138 x 10-byte D2UnknownStrc, defaults fill, actions 0..68 bound, no duplicate key). Everything matches except the size check: the original computes the remainder eagerly ('sub ecx,eax' before 'cmp ebp,2; jb', then 'test ecx,ecx'), mine gets 'cmp ecx,eax' after the branch (tried %, n-q*10, separate ifs, nested positive if); r10 vs r11 for the 0xFFFF constant follows from that. Needed: the action check as a forceinline helper with early return (a break/j==138 form unrolls 6x), key compares written nKey == b[j].n4, element pointer in the defaults loop, Release+false as the single tail.",
+   "compiles": 14,
+   "distance": 1001,
+   "last_problem": "sub_00000001401592F0: ours is 571 bytes, the original is 570",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

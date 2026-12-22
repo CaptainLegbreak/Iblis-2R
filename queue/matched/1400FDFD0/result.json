@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400FDFD0",
+ "target": "sub_00000001400FDFD0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400FDFD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a067fa7c59439be4caa148b6a353a2fe5ccfbd52a894eaa584d50d7f39fd2cdd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:33:49",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:49:39",
+   "released": "2026-12-12 23:52:36",
+   "reason": "see NOTES.md",
+   "compiles": 3,
+   "distance": 1028,
+   "last_problem": "sub_00000001400FDFD0: ours is 47 bytes, the original is 75",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

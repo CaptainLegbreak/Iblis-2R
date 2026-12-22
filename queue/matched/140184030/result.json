@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140184030",
+ "target": "sub_0000000140184030",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Name_140184030::Assign"
+ ],
+ "functions_verified": [
+  "0x0000000140184030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "83b55c959f20c133d0074bd012d6dddfc0c6df7e350ac3dec12ef1fdf7d7dcae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:57:34",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-19 23:41:16",
+   "released": "2026-12-19 23:43:33",
+   "reason": "unused rsi save in the original (LTCG artifact?), 5 bytes short; see NOTES.md",
+   "compiles": 6,
+   "distance": 1005,
+   "last_problem": "sub_0000000140184030: ours is 187 bytes, the original is 182",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

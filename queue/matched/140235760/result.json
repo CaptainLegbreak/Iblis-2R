@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140235760",
+ "target": "sub_0000000140235760",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140235760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "41b3a287e7e12a9a932dc8f37bb32bd4e29dd7e891bfe8006ecea5bf31dd5f7f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:57:51",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 11:24:34",
+   "released": "2026-12-17 11:27:15",
+   "reason": "Two source probes258 then243/11RA operandbytes. count>0 guard and cached outputelement recover allotherbytes; native outputR15/countRBP/offsetR14 vs sourceR14/R15/RBP. Realrecursive treeappend recovered.",
+   "compiles": 2,
+   "distance": 11,
+   "last_problem": "sub_0000000140235760: 11 byte(s) differ, first at +0x5: ours 56 48 83 ec 20 48 83 b9 / original 57 48 83 ec 20 48 83 b9",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

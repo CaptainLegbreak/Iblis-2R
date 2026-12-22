@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401B4590",
+ "target": "sub_00000001401B4590",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001401B4590"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9864f31e3889f6645cf39e12bb1adf81c94ac0fe52d7ffdf5b741ed2cb647a4d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:46:15",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:24:42",
+   "released": "2026-12-13 23:29:17",
+   "reason": "2 bytes: bitfield store's final xor commuted (original xor rcx,rax; ours xor rax,rcx)",
+   "compiles": 13,
+   "distance": 2,
+   "last_problem": "sub_00000001401B4590: 2 byte(s) differ, first at +0x45: ours c1 48 89 05 00 00 00 00 / original c8 48 89 0d 23 04 c6 01",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

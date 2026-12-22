@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140117B40",
+ "target": "sub_0000000140117B40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MissileData, SetElapsed, Remaining"
+ ],
+ "functions_verified": [
+  "0x0000000140117B40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "942380bfbeb6436dd338b76d31ab25fbc923d7383bdb8e46de584b52abd1bf0f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:49:29",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 18:10:20",
+   "released": "2026-12-19 18:13:15",
+   "reason": "Actual fullRemainingFrames boundary improves219 to189/native189; only1 JE displacement at+69 skips equivalent nullData setter path differently. Combined/Data getter inert; no branch/check forcing.",
+   "compiles": 4,
+   "distance": 1,
+   "last_problem": "sub_0000000140117B40: 1 byte(s) differ, first at +0x69: ours 21 f3 0f 10 47 14 f3 0f / original 39 f3 0f 10 47 14 f3 0f",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

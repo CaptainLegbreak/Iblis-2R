@@ -1,0 +1,68 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400FFA10",
+ "target": "sub_00000001400FFA10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetContext, GetDataTables"
+ ],
+ "functions_verified": [
+  "0x00000001400FFA10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xeb",
+   "callee": "0x00000001407C5730",
+   "name": "",
+   "argument": 1,
+   "removed": "lea rcx, [rip]",
+   "bytes": "488d0d00000000"
+  },
+  {
+   "at": "+0x12f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "187b83bf3ee78be897cba6b1a7de45089b62367cd95d2366579195d2a9016523",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:57:05",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:11:19Z",
+   "released": "2026-12-22 09:36:19Z",
+   "reason": "EQUAL with argument 0 (rcx) of 0x1407C5730 dropped, not in build/ltcg_dropped_args.json yet: the callee never reads it and none of its call sites (0x14008F020, 0x1400FFA10) sets rcx. Add the entry, then submit best.cpp as it is.",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): GetContext, GetDataTables",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:47:44Z",
+   "released": "2026-12-22 10:49:55Z",
+   "reason": "EQUAL, waits for the review of a dropped argument",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): GetContext, GetDataTables"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

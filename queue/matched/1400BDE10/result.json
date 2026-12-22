@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400BDE10",
+ "target": "sub_00000001400BDE10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetLeftHandItem, GetRightHandItem"
+ ],
+ "functions_verified": [
+  "0x00000001400BDE10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5d234e2db11fd2e68a902c2aadfd9c3c1abf4eb696eadc8edbadadc237586477",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:54:52",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

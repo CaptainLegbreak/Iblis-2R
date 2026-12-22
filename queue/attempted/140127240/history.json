@@ -1,0 +1,33 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:42:51",
+  "released": "2026-12-19 17:44:00",
+  "reason": "First full source353/native353 only16 initial nullable version/class lookup branch-layout bytes differ; every subsequent operation and full152B descriptor/GS frame exact. No broad repeat null-CFG steering.",
+  "compiles": 1,
+  "distance": 16,
+  "last_problem": "sub_0000000140127240: 16 byte(s) differ, first at +0x35: ours 74 0c 0f b6 89 bd 01 00 / original 75 04 8b d6 eb 0a 0f b6",
+  "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 17:54:03",
+  "released": "2026-12-19 17:54:46",
+  "reason": "Fresh unsigned-local null-first mechanism from exact Hit2/10 tested twice, both361/native353; prior353/16 initial lookup CFG source restored. No repeat grammar.",
+  "compiles": 3,
+  "distance": 16,
+  "last_problem": "sub_0000000140127240: ours is 361 bytes, the original is 353"
+ },
+ {
+  "chat": "2r-qssz",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-22 12:15:39",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

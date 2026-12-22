@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401B05F0",
+ "target": "sub_00000001401B05F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, MoveIterator_1401B05F0::MoveIterator_1401B05F0, MoveIterator_1401B05F0::operator*, MoveIterator_1401B05F0::operator++, MoveIterator_1401B05F0::operator!=, MoveIterator_1401B05F0::operator-, CopyRange, Assign"
+ ],
+ "functions_verified": [
+  "0x00000001401B05F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "09701f0ef419381a6b8eeaaa764954403b70cb117b3b4f3297ccee922ef49efc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:32:33",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:27:08Z",
+   "released": "2026-12-22 07:35:19Z",
+   "reason": "Move-construct-in-place of a 0x70-element array (pData,nSize,63-bit capacity + top bit 'not owned'): steal when owned, else nSize=0 and copy [begin,end) with the elements' copy ctor 1408F88A0, allocating unless the external storage is big enough. A void member (not a ctor: no rax=this). Instruction order matches (pData load before 'bNotOwned = 0'); only register naming is left: original this=r14, mask=rsi, end=rdi, count=rbp; ours this=rsi, mask=rdi, end=rbp, count=r14 (+12 bytes REX). Tried for-loop scope, while loop, unsigned count, inverted condition, separate Reserve: no change.",
+   "compiles": 9,
+   "distance": 1012,
+   "last_problem": "Array_1401B05F0::MoveFrom: ours is 294 bytes, the original is 282",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}
