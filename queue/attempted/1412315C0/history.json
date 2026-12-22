@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:22:15Z",
+  "released": "2026-12-22 04:29:20Z",
+  "reason": "only the &reply argument store order is left; map and forms in NOTES",
+  "compiles": 14,
+  "distance": 1001,
+  "last_problem": "Owner_1412315C0::sub_00000001412315C0+0x21: g_00000001417DB5C8 is marked 0x1417db5c8 but the original uses 0x18ee3499d",
+  "best": true
+ }
+]
