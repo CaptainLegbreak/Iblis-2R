@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408A1400",
+ "target": "sub_00000001408A1400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::meta_any::operator=, entt::swap, swap, swap, entt::meta_handle::meta_handle, entt::meta_handle::~meta_handle, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UComponent_1408A1400::?$vector::operator[], JsonObject_1406E5560::JsonObject_1406E5560, emplace, entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, emplace, emplace, ?0UComponent_1408A1400, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), as_const, forward, forward, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], vtable_of, move, move, move, UComponent_1408A1400::?$reference_wrapper::get, ?0AEAUComponent_1408A1400, ?0UComponent_1408A1400, addressof, ?0AEAUComponent_1408A1400, forward, ?0AEAUComponent_1408A1400, vtable_of"
+ ],
+ "functions_verified": [
+  "0x00000001401AE050",
+  "0x00000001408A1400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3febb483092dca144bc1e37b33a8df2673e389b50d99303d3ebdecccf9028f7c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:42:05",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "wider3",
+   "contributor": "claude",
+   "claimed": "2026-12-22 21:30:22Z",
+   "released": "2026-12-22 21:39:15",
+   "reason": "Twin list walk with paired callees: 1408A1400 calls 1408BB760/1408BB970 and uses element stride 0x2c; 140587380 calls 14058F5A0/1405A4970 and uses stride 0xd8; rest normalized shape identical (98 tokens).",
+   "best": true,
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
