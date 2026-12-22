@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:25:20Z",
+  "released": "2026-12-22 11:29:51Z",
+  "reason": "Near miss (252 vs 254, same instructions except registers): work/1409D0770/candidate.cpp. Keys found: GetIndex with 'if (nCount <= 0) return 0' gives the ja; float in a local before taking tAlloc.pCpu gives the frame; per-arm stores in an inline Binding::Write give the branch (not cmov). Left: the image keeps the shader in rbx and constants in r10, reads binding+0x18 before shader+0x16C, and aligns the loop with a 1-byte nop; ours has shader in r10, base read first. 1408C61F0 is the same family (0x140901700 upload alloc, vcall +0x248).",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "Pass_1409D0770::Bind: ours is 252 bytes, the original is 254",
+  "best": true
+ }
+]
