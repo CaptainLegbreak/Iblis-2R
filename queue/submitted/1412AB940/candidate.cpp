@@ -167,7 +167,11 @@ inline void LogMessage_ProtoMerge::Finish()
 // google::protobuf (2.6): descriptors and the generated messages' reflection.
 struct Descriptor_140712050
 {
-    char unk0x00[0x38];
+    char unk0x00[0x50];
+    const Descriptor_140712050* nested_types_;      // 0x50
+    char unk0x58[0x30];
+
+    const Descriptor_140712050* nested_type(int nIndex) const { return nested_types_ + nIndex; }
 };
 struct FileDescriptor_140712050
 {
@@ -255,13 +259,16 @@ struct GeneratedMessageReflection_140712050
 
 // protobuf_AddDesc of the file.
 void sub_00000001412ABCC0();   // 0x00000001412ABCC0
-// the message's descriptor, reflection, default instance and field offsets
+// the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141EF8548;   // 0x0000000141F67D68
 extern void* g_0000000141F67D70;   // 0x0000000141F67D70
-extern void* g_0000000141DDCE70;   // 0x0000000141E104C0
-extern const int g_000000014174A138[];   // 0x000000014174A138
+struct Message_141E104C0
+{
+    static void* default_instance_;   // 0x0000000141E104C0
+};
+extern int g_000000014174A138[];   // 0x000000014174A138
 
-// protobuf_AssignDesc: finds the file's descriptor and makes its message's reflection.
+// protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
 // 0x00000001412AB940
 void sub_00000001412AB940()
 {
@@ -271,6 +278,6 @@ void sub_00000001412AB940()
     GOOGLE_CHECK(file != NULL);
     g_0000000141EF8548 = (void*)file->message_type(0);
     g_0000000141F67D70 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EF8548, (Message_140712050* const&)g_0000000141DDCE70, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)g_0000000141EF8548, (Message_140712050* const&)Message_141E104C0::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
 }
