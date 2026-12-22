@@ -1,6 +1,3 @@
-
-## 2r-m14k (claude), 2026-12-22 18:23:48Z
-
 # 0x1407CCD80 (2r-m14k, 2026-12-22)
 
 Three bytes, all in the guard read of the settings static: the original has `mov edx, SECREL; mov rcx, [rax]; mov eax, [rdx+rcx]`, ours after the PGO layout ecx and rdx the other way
