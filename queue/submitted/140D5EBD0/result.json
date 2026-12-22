@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D5EBD0",
+ "target": "Array_140D5EBD0::Reserve",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_000000014005D060::~String_000000014005D060, Record_140D5EBD0::~Record_140D5EBD0, Record_140D5EBD0::Record_140D5EBD0, ??_GRecord_140D5EBD0@@QEAAPEAXI@Z, DestroyRange"
+ ],
+ "functions_verified": [
+  "0x0000000140D5EBD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3ef2b53429e437c6628e84c4d02514be5d9bbfb400a302b32b9e160e96e2368f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:50:13",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 2,
+ "history": []
+}
