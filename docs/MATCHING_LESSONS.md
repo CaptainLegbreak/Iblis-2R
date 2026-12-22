@@ -3219,3 +3219,16 @@ Each of these finished at least one function that had only registers or a few mo
 - **A string whose constructor writes the size, the pointer, the capacity and then the zero byte through the pointer**:
   `{ nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000F; pData[nSize] = 0; }`.
 - **A branch that ours turns into `cmov`**: a volatile read or `_ReadWriteBarrier()` in one arm keeps it, but look for the optional above first.
+
+## EnTT views from the published header, and factories (2r-m15k, 2026-12-22)
+
+- **`basic_registry::view<Component...>(exclude<Exclude...>) const`** (type index calls, `imul` by 0x6666666666666667, zeroes for the empty view, a `cmovae` loop for the smallest
+  pool) is one explicit instantiation of the header in Source/Include: specialise `entt::type_seq<T>` for each component with the function that returns its index, components
+  `const`. The calls run from the last exclude to the first component. How many are components and how many are excluded can't be read off at once: try 1, 2, 3...
+  (0x1408B4770, 0x140965290, 0x14098BE70, 0x140962860, 0x1408D27A0, first compile).
+- **The function object inside it as a function of its own** (tests eight or more pointer arguments, then the same tail): a struct with `View operator()(Storage<const C>*...) const`
+  and the header's body (0x140963070, 0x140963610, 0x140959DC0, 0x1408B4530). Its caller sets no rcx: a review of argument 0 is needed.
+- **A make_shared factory whose object is value-initialised** (six `movups` of zero, then the members again): real classes with compiler-made vtables, the block's member as
+  `tObject()` in its constructor, `__declspec(novtable)` on the count base. A lone `xor edx, edx` for one of many zero stores is a member of its own struct type
+  cleared with `{}` (0x140C27070, 0x140C26FA0).
+- **A hash map copy with rbx saved for nothing**: the node's pair is copied by its own copy constructor (0x1414E6430).

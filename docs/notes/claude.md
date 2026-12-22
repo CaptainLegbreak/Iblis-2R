@@ -558,3 +558,9 @@ the register up, and submit.py refuses the match.
     which returns by value (0x140C18770).
   - `v * f` with the float splatted inside each call folds the memory operand; one shared `__m128` local loads the points into registers instead.
 - 2026-12-22 (chat 2r-m14k), for build/ltcg_dropped_args.json: 0x00000001401ED710, argument 1 (rdx): neither of its 2 direct call sites sets it (0x1401EC949, 0x1401ED08E); the callee stores it in its home slot and writes rdx before it reads it. Needed by 0x1401ECEA0, which is not complete yet
+- 2026-12-22 (chat 2r-m15k), for build/ltcg_dropped_args.json: argument 0 (rcx) of four function objects inside EnTT's `basic_registry::view() const`, which are empty
+  captureless lambdas, so their `this` is never read. All four are submitted and equal, and tools/ltcg_prove.py lists them; each has one call site, which sets no rcx.
+  - 0x0000000140963070 argument 0: makes 0x140962CB0 EQUAL
+  - 0x0000000140963610 argument 0: makes 0x1409632A0 EQUAL
+  - 0x0000000140959DC0 argument 0 (0x140959A70) and 0x00000001408B4530 argument 0 (0x1408B4130): two bytes over, only the `xor ecx, ecx`; these two also have
+    thread-safe statics, and match.py tries the PGO layout and the dropped arguments one after the other, never both. For the owner: strip after tools/pgo.py too.
