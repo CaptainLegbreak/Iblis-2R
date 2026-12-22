@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141106FA0",
+ "target": "Owner_141106FA0::sub_0000000141106FA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::~Function_14008F8C0, Message_141106FA0::Message_141106FA0, Callable_141106FA0::Callable_141106FA0, Callable_141106FA0::Callable_141106FA0, Callable_141106FA0::~Callable_141106FA0, FunctionImpl_141106FA0::FunctionImpl_141106FA0, ?0UFunctionImpl_141106FA0"
+ ],
+ "functions_verified": [
+  "0x0000000141106FA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d55e126dcf8038dc041b88dd8bc7e47cf3d644664f5f428fe1af0b2fb78482e6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:46:30",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-21 06:10:01Z",
+   "released": "2026-12-21 14:14:52Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
