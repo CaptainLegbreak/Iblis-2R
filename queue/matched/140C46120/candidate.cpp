@@ -24,7 +24,7 @@ struct Optional_140C516A0
 
     __forceinline Optional_140C516A0() : bHasValue(false) {}
     Optional_140C516A0(const Optional_140C516A0&);
-    Optional_140C516A0& operator=(const Record_140C0B2C0& tFrom);   // 0x0000000140069E00
+    Optional_140C516A0& operator=(const Record_140C0B2C0& tFrom);   // 0x0000000140C50C50
 };
 
 struct UnknownFields_140C46120
