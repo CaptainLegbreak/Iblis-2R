@@ -44,3 +44,10 @@ function-pointer Allocate and a pOld local before Free): the member form gives t
 loop's registers still differ (original: source in r8, element temp rcx; ours: source rcx, temp rdx). Also tried in
 the member form: Copy helpers (first,last,dest) and (dest,first,last), a pFirst local, {int,int,int} (258 B) and
 {void*, unsigned} elements.
+
+## 2r-c104 (claude), 2026-12-22 04:14:50Z
+
+Third attempt (2r-c104): same result, only the copy loop's registers differ (source r8 / temp rcx in the original).
+No effect: elements as std::tuple<int, Point> (the form that matched the sibling 0x14091FAE0 with
+std::tuple<float, int, int>), std::pair<Point, int>, float or int points, std::array, copy or move; the loop as an inline
+Copy/Relocate helper, range-for, std::uninitialized_copy (nearest: end moves to r9, dest r8), index loop (different code).

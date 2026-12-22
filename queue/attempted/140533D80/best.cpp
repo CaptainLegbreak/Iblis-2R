@@ -1,3 +1,9 @@
+#include <array>
+#include <tuple>
+#include <utility>
+#include <cstring>
+#include <new>
+
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -8,55 +14,48 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-#include <new>
-
-// A 12-byte element.
-#pragma pack(push, 4)
-struct Element_140533D80
+struct Entry_140533D80
 {
-    unsigned long long nValue0;         // 0x00
-    int nValue8;                        // 0x08
-
-    Element_140533D80(const Element_140533D80& tOther) : nValue0(tOther.nValue0), nValue8(tOther.nValue8) {}
-};
-#pragma pack(pop)
-
-// A vector; the top bit of the capacity word says the vector does not own its storage.
-struct Vector_140533D80
-{
-    Element_140533D80* pData;                   // 0x00
-    unsigned long long nSize;                   // 0x08
-    unsigned long long nCapacity : 63;          // 0x10
-    unsigned long long bNotOwned : 1;
+    std::tuple<bool, std::array<int, 2> > t;
 };
 
-inline void Move_140533D80(Element_140533D80* pFirst, Element_140533D80* pLast, Element_140533D80* pDest)
+__forceinline void Copy(Entry_140533D80* p, Entry_140533D80* pEnd, Entry_140533D80* pOut)
 {
-    for (; pFirst != pLast; ++pFirst, ++pDest)
-        new (pDest) Element_140533D80(*pFirst);
+    for (; p != pEnd; ++pOut, ++p)
+        new (pOut) Entry_140533D80(std::move(*p));
 }
 
-// Grows the storage to hold at least nRequired elements (by half again at least).
-// 0x0000000140533D80
-void sub_0000000140533D80(Vector_140533D80* pVector, unsigned long long nRequired)
+struct Vector_0000000140533D80
 {
-    if (nRequired > pVector->nCapacity)
+    Entry_140533D80* pData;                  // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity : 63;      // 0x10
+    unsigned long long bNotOwned : 1;
+
+    void Reserve(unsigned long long nRequired);
+};
+
+// Grows the vector to hold at least nRequired elements: copies them into a new block, then destroys the old ones.
+// 0x0000000140533D80
+void Vector_0000000140533D80::Reserve(unsigned long long nRequired)
+{
+    if (nRequired > nCapacity)
     {
-        unsigned long long nCapacity = (pVector->nCapacity >> 1) + pVector->nCapacity;
-        if (nCapacity < nRequired)
-            nCapacity = nRequired;
-        pVector->nCapacity = nCapacity;
+        unsigned long long nNew = nCapacity + nCapacity / 2;
+        if (nNew < nRequired)
+            nNew = nRequired;
+        nCapacity = nNew;
         IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
         void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) =
             (void* (*)(IAllocator_415AEB00*, unsigned long long, unsigned long long))(*(void***)pAllocator)[1];
-        Element_140533D80* pData = static_cast<Element_140533D80*>(pfnAllocate(pAllocator, nCapacity * sizeof(Element_140533D80), 16));
-        Move_140533D80(pVector->pData, pVector->pData + pVector->nSize, pData);
-        if (!pVector->bNotOwned)
+        Entry_140533D80* pNew = (Entry_140533D80*)pfnAllocate(pAllocator, nNew * sizeof(Entry_140533D80), 16);
+        Copy(pData, pData + nSize, pNew);
+        if (!bNotOwned)
         {
-            Element_140533D80* pOld = pVector->pData;
-            sub_0000000140BB4BD0()->Free(pOld);
+            void* pMemory = pData;
+            sub_0000000140BB4BD0()->Free(pMemory);
         }
-        pVector->pData = pData;
-        pVector->bNotOwned = 0;
+        pData = pNew;
+        bNotOwned = 0;
     }
 }
