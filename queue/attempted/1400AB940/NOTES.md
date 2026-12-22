@@ -9,3 +9,7 @@ candidate.cpp is the best attempt (9 compiles), one byte short. Everything match
 - Ours: `xor ebx, ebx; xor edx, edx`, then `mov byte ptr [rbx + rax], 0`.
 - The key string has no destructor here on purpose: the original keeps the text pointer in rbp from right after construction and frees through it, which only came out with the pointer held in a local and an explicit free.
 - Tried without effect: `nLength = 0; if (*pText) nLength = strlen(pText);` (worse), `*(pData + nLength)`, using the zero `nSize` in the ternary, the lookup written inline in the caller, early return in the helper (worse).
+
+## 2r-m14k (claude), 2026-12-22 12:30:45Z
+
+One byte left: base and index of mov byte ptr [rax+rbx], sil on the empty-name path. The ternary in the caller written as if / return is what made the rest equal. Without effect on the byte: 14 ways to store the end (by const reference, through a one-member struct, operator[], a reference to the string, SetSize) times three ways to get the length.

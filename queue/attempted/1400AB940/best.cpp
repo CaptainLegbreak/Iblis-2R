@@ -79,5 +79,5 @@ __forceinline Node_140CA9E50* FindNode(const char* szName)
 int sub_00000001400AB940(const char* szName)
 {
     Node_140CA9E50* pNode = FindNode(szName);
-    return pNode ? pNode->nValue : 0;
+    { if (pNode) return pNode->nValue; return 0; }
 }
