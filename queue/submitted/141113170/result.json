@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141113170",
+ "target": "Record_141113170::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetHeld_141113170, DroppedBuffer_141113170"
+ ],
+ "functions_verified": [
+  "0x0000000141113170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2ada2e0d3e9a7344b707e2f04502f4f71c476caf52c1ef24711b11da34e51bea",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:41:52",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:51:55",
+   "released": "2026-12-19 20:58:32",
+   "reason": "frame only: original keeps the uninitialised temporary in a 0x30 frame, ours in the home slot (1 byte)",
+   "compiles": 15,
+   "distance": 1001,
+   "last_problem": "Record_141113170::operator=: ours is 152 bytes, the original is 153",
+   "best": true
+  },
+  {
+   "chat": "2r-cl12",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:19:50Z",
+   "released": "2026-12-22 10:32:57Z",
+   "reason": "13 instructions: a 16-byte temporary (original has a frame of 0x30 and reads the unset value from it, ours puts it in a home slot); optional and slot as members with their own operator= now",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "Record_141113170::operator=: ours is 152 bytes, the original is 153"
+  }
+ ]
+}

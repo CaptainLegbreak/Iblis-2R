@@ -30,10 +30,19 @@ struct Record_141113170
     Record_141113170& operator=(const Record_141113170& other);
 };
 
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_141113170(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
+
 // Copy-assigns the record: the optional value, the slot (destroying what it held first) and the trailing value.
 // 0x0000000141113170
 Record_141113170& Record_141113170::operator=(const Record_141113170& other)
 {
+    DroppedBuffer_141113170(3);
     long long nOther;
     if (other.bHasValue)
     {
