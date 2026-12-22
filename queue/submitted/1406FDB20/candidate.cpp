@@ -29,26 +29,23 @@ struct StringView_140548BD0
     unsigned long long nSize;               // 0x08
 };
 String_140548BD0* sub_0000000140548BD0(String_140548BD0* pString, const StringView_140548BD0* pSource);   // 0x0000000140548BD0
-struct Pair_1406FDB20
+struct Point_1406FDB20
 {
     float x, y;
+    int n;
 };
 struct Value_1406FDB20
 {
     String_140548BD0 tName;                 // 0x00
-    unsigned char aUnknown28[0x20];   // 0x28
-    Pair_1406FDB20 tPair48;   // 0x48
-    int nValue50;   // 0x50
-    Pair_1406FDB20 tPair54;   // 0x54
-    int nValue5C;   // 0x5C
+    unsigned char aUnknown28[0x20];         // 0x28
+    Point_1406FDB20 tFirst;                 // 0x48
+    Point_1406FDB20 tSecond;                // 0x54
 
     Value_1406FDB20(const Value_1406FDB20& o)
     {
         sub_0000000140548BD0(&tName, reinterpret_cast<const StringView_140548BD0*>(&o));
-        tPair48 = o.tPair48;
-        nValue50 = o.nValue50;
-        tPair54 = o.tPair54;
-        nValue5C = o.nValue5C;
+        tFirst = o.tFirst;
+        tSecond = o.tSecond;
     }
 };
 int sub_000000014053F380();   // 0x000000014053F380
