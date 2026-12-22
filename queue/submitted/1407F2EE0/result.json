@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407F2EE0",
+ "target": "sub_00000001407F2EE0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407F2EE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x29",
+   "callee": "0x00000001407E7F60",
+   "name": "",
+   "argument": 5,
+   "removed": "mov qword ptr [rsp + 0x20], 0",
+   "bytes": "48c744242000000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "be4a26990721a6b80f8cd1f37b18bc37c6616e4ac507508a38b5a7751259ee74",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:36:38",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:30:30",
+   "released": "2026-12-12 23:32:25",
+   "reason": "LTCG dropped 5th arg of 0x1407E7F60 at all 11 sites; matches if that callee is added to ltcg_dropped_args.json",
+   "compiles": 5,
+   "distance": 1009,
+   "last_problem": "sub_00000001407F2EE0: ours is 79 bytes, the original is 70",
+   "best": true
+  }
+ ]
+}
