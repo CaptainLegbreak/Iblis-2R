@@ -9,7 +9,7 @@ written as while / do, an argument through a temporary. tools/match.py's own com
 home-slot passes count. Each function's best result is a line in <results.jsonl> (best 0 = bytes equal, "src" its source).
 
 It claims nothing: claim a hit (claim.py --va) before you use it, check that its meaning is unchanged, then match.py
-and submit.py as usual. Settings: LIM=<rewrites a function> (170), MSET=1|2|3 or any of them together (which sets, 12), JOBS=<processes> (4).
+and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4 or any of them together (which sets, 12), JOBS=<processes> (4).
 """
 import subprocess,sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
 if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
@@ -257,10 +257,78 @@ def muts3(s,va):
     for k,t in out:
         if t not in seen: seen.add(t); r.append((k,t))
     return r
+_AT='''
+template<class T, class I> __forceinline T& At1(T* p, I i) { return p[i]; }
+template<class T, class I> __forceinline T& At2(I i, T* p) { return p[i]; }
+template<class T, class I> __forceinline T& At3(T* const& p, const I& i) { return p[i]; }
+template<class T, class I> __forceinline T& At4(T* p, I i) { return *(T*)((unsigned long long)p + i * sizeof(T)); }
+template<class T, class I> __forceinline T& At5(T* p, I i) { return *(T*)(i * sizeof(T) + (unsigned long long)p); }
+template<class T, class I> __forceinline T& At6(T* p, I i) { T* q = p; q += i; return *q; }
+template<class T, class I> __forceinline T& At7(T* p, I i) { const unsigned long long n = i * sizeof(T); return *(T*)((char*)p + n); }
+template<class T, class I> __forceinline T& At8(T* p, I i) { const long long n = (long long)i; T* const q = p; return *(n + q); }
+template<class T> struct AtS { T* b; __forceinline T& operator[](unsigned long long i) const { return b[i]; } };
+template<class T, class I> __forceinline T& At9(T* p, I i) { AtS<T> s = { p }; return s[i]; }
+template<class T, class I> __forceinline T& AtA(T* p, I i) { AtS<T> s; s.b = p; const AtS<T>& r = s; return r[(long long)i]; }
+template<class T, class I> __forceinline T& AtB(T* p, I i) { long long n = (long long)i; long long& r = n; return p[r]; }
+template<class T, class I> __forceinline T& AtC(T* p, I i) { T* q = p; T*& r = q; return r[i]; }
+template<class T, class I> __forceinline T& AtD(T* p, I i) { const T* q = p + i; return *(T*)q; }
+template<class T, class I> __forceinline T& AtE(T* p, I i) { return *(T*)((char*)p - (-(long long)i * (long long)sizeof(T))); }
+template<class T, class I> __forceinline T& AtF(T* p, I i) { union { T* q; unsigned long long n; } u; u.q = p; u.n += i * sizeof(T); return *u.q; }
+template<class T, class I> __forceinline T& AtG(T* const& p, const I& i) { T* q = p; I n = i; return q[n]; }
+template<class T, class I> __forceinline T& AtH(T* const& p, const I& i) { I n = i; T* q = p; return q[n]; }
+template<class T, class I> struct AtP { T* b; I n; };
+template<class T, class I> struct AtQ { I n; T* b; };
+template<class T, class I> __forceinline T& AtI(T* p, I i) { AtP<T, I> s; s.b = p; s.n = i; const AtP<T, I>& r = s; return r.b[r.n]; }
+template<class T, class I> __forceinline T& AtJ(T* p, I i) { AtQ<T, I> s; s.n = i; s.b = p; const AtQ<T, I>& r = s; return r.b[r.n]; }
+template<class T, class I> __forceinline T& AtK(T* p, I i) { AtS<I> s; I n = i; s.b = &n; return p[*s.b]; }
+template<class T, class I> __forceinline T& AtL(T* p, I i) { AtS<T> s; s.b = p; AtS<T>& r = s; r.b += i; return *r.b; }
+template<class T, class I> __forceinline T& AtM(T* p, I i) { AtS<T> s; s.b = p; const AtS<T>& r = s; const long long n = (long long)i; const long long& k = n; return r.b[k]; }
+template<class T, class I> __forceinline T& AtN(T* p, I i) { T* const* pp = &p; const I* pi = &i; return (*pp)[*pi]; }
+template<class T, class I> __forceinline T& AtO(T* p, I i) { AtS<T> s; s.b = p; const AtS<T>* r = &s; return *(T*)((unsigned long long)i * sizeof(T) + (unsigned long long)r->b); }
+template<class T, class I> __forceinline T& AtR(T* p, I i) { AtS<T> s; s.b = p; T*& r = s.b; return r[i]; }
+'''
+def muts4(s,va):
+    """A fourth set: the ways to write one address (the base/index order of a load, store or lea)."""
+    out=[]
+    mk=[x for x in re.finditer(r'^\s*//\s*0x0*([0-9A-Fa-f]+)[^\n]*\n',s,re.M) if int(x.group(1),16)==va]
+    if not mk: return out
+    # the helpers go after the last #include / directive, before the first other line
+    h=0
+    for m in re.finditer(r'^(#[^\n]*|\s*//[^\n]*|\s*)\n',s,re.M):
+        if m.start()!=h: break
+        h=m.end()
+    for m in re.finditer(r'^#include[^\n]*\n',s,re.M): h=max(h,m.end())
+    pre=lambda t: t[:h]+_AT.lstrip('\n')+t[h:]
+    sites=[]
+    BAD=r'(?:return|const|case|sizeof|else|char|int|short|long|float|double|bool|void|struct|unsigned)$'
+    for m in re.finditer(r'(?<![\w.>\])])((?:\w+(?:->|\.|::))*\w+)\[([^\[\]\n]+)\]',s):
+        ls=s.rfind('\n',0,m.start())+1; line=s[ls:s.find('\n',m.end())]
+        if re.fullmatch(r'\d+|0x[0-9A-Fa-f]+',m.group(2)) or line.lstrip().startswith(('extern','//','#')): continue
+        if re.search(r'[\w*>] +\*?$',s[ls:m.start()]) and not re.search(r'\b(return|else|case)\s+\*?$',s[ls:m.start()]) and not re.search(r'[=+\-*/<>&|] \*?$',s[ls:m.start()]): continue
+        sites.append((m,m.group(1),m.group(2),''))
+    for m in re.finditer(r'(?<![\w.>\])])((?:\w+(?:->|\.))*\w+) \+ ((?:\w+(?:->|\.))*\w+)(?![\w.(\[]|->)',s):
+        if m.start()<h or re.fullmatch(BAD,m.group(1)): continue
+        ls=s.rfind('\n',0,m.start())+1
+        if s[ls:m.start()].lstrip().startswith(('//','#')): continue
+        if not re.fullmatch(r'\d+|0x[0-9A-Fa-f]+',m.group(2)): sites.append((m,m.group(1),m.group(2),'&'))
+        if not re.fullmatch(r'\d+|0x[0-9A-Fa-f]+',m.group(1)) and re.match(r'(p|sz|str)[A-Z]|.*(->|\.)(p|sz)[A-Z]',m.group(2)): sites.append((m,m.group(2),m.group(1),'&'))
+    for m in re.finditer(r'((?:static|reinterpret)_cast<[^<>()]+>\([\w.\->]+\)|\(\([\w: ]+\*+\)[\w.\->]+\))\[([^\[\]\n]+)\]',s): sites.append((m,m.group(1),m.group(2),''))
+    sites=sorted((x for x in sites if x[0].start()>=h),key=lambda x:x[0].start())[-10:]
+    for q,(m,p,i,a) in enumerate(sites):
+        for f in '123456789ABCDEFGHIJKLMNOR':
+            c=f'At2({i}, {p})' if f=='2' else f'At{f}({p}, {i})'
+            out.append((f'at{f}_{q}', pre(s[:m.start()]+(f'(&{c})' if a else c)+s[m.end():])))
+    ix=[x for x in sites if not x[3]]
+    if len(ix)>1:
+        for f in '123456789ABCDEFGHIJKLMNOR':
+            t=s
+            for m,p,i,a in sorted(ix,key=lambda x:-x[0].start()): t=t[:m.start()]+(f'At2({i}, {p})' if f=='2' else f'At{f}({p}, {i})')+t[m.end():]
+            out.append((f'at{f}_all',pre(t)))
+    return out
 _muts1=muts
 def muts(s,va):
     m=os.environ.get('MSET','12')
-    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3)) if k in m for x in f(s,va)]
+    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4)) if k in m for x in f(s,va)]
 TMP=os.path.join(tempfile.gettempdir(),'iblis_automut')
 _img=None
 def judge(va,f):
@@ -322,6 +390,28 @@ def one(a):
         return res
     try:
         b=ev([('base',src)],'b')[0]
+        if os.environ.get('WALK'):
+            # WALK=n: n random chains of two to four rewrites, going on from the best one found so far
+            rnd=random.Random(va); best=b; n=0; tried=set(); cur=src; stop=time.time()+float(os.environ.get('SECS','600'))
+            while n<int(os.environ['WALK']) and best[0]>0 and time.time()<stop:
+                items=[]; miss=0
+                while len(items)<50 and miss<200:
+                    t=cur; ks=[]
+                    for _ in range(rnd.choice((2,2,3,4))):
+                        M=muts(t,int(va,16))
+                        # each kind of rewrite gets the same chance, however many places it applies to
+                        kinds={}
+                        for k,x in M: kinds.setdefault(re.match(r'[a-z]+',k)[0],[]).append((k,x))
+                        if not kinds: break
+                        k,t=rnd.choice(kinds[rnd.choice(sorted(kinds))]); ks.append(k)
+                    if t in tried or t==cur: miss+=1; continue
+                    tried.add(t); items.append(('+'.join(ks),t))
+                if not items: break
+                r=ev(items,'w%d_'%n); n+=len(items); r.sort(key=lambda x:x[0])
+                for q in list(pre): pre.pop(q)
+                if r[0][0]<best[0]: best=(r[0][0],(best[1]+'+' if best is not b else '')+r[0][1],r[0][2],r[0][3]); cur=best[2]
+            shutil.rmtree(D,ignore_errors=True)
+            return dict(va=va,base=b[0],best=best[0],how=best[1],n=n,t=round(time.time()-t0,1),src=best[2] if best[0]<b[0] else None,msg=best[3])
         M=muts(src,int(va,16))
         random.seed(1)
         if len(M)>limit: M=random.sample(M,limit)

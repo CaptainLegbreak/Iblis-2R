@@ -1890,6 +1890,10 @@ All but 0x14119BDC0 are submitted. The rules that decided them, most useful firs
 - **A SIB's base and index the other way round** (`[rsi+rax]` against our `[rax+rsi]`, one byte): it follows how the operands reach the
   expression, not how it is written. Taking an inlined helper's arguments **by const reference** (copied to locals inside), or naming
   `T& t = *p;` before using it, turned them round in 0x140918530 where every spelling of the sum did nothing.
+  When the same element is read twice and only one of the two loads is turned round, read both through one inlined accessor that
+  holds the base in a one-member struct and indexes through a reference to it: `S<T> s; s.b = p; const S<T>& r = s; return r.b[i];`
+  (0x1407C03C0, 0x1407ECE20). Names, other code in the file and extra locals have no effect. `contrib/automut.py` tries
+  these forms with MSET=4, and `== / !=` against `<= / >` on unsigned values (`jbe`, `ja` for our `je`, `jne`) with MSET=3.
 - **The capacity store's xor order, solved** (a `nCapacity : 63` bit field after growing by half; 10 near misses became equal, sizes
   114 to 624 B). The order follows how the new capacity was computed. The spellings, in the order to try:
   1. `nNew = nCapacity + (nCapacity + nCapacity / 2 >= nWanted ? nCapacity / 2 : nWanted - nCapacity);` for `mov rax,old; xor rax,new`
