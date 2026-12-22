@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:21:52Z",
+  "released": "2026-12-22 13:30:29Z",
+  "reason": "Close (378 vs 373), whole body matches past the lock: Handler::OnResult(const status&) for CreateCharactersFromTemplatesResponse. Candidate: status copied to a local; weak owner lock by hand (not std::weak_ptr, whose 16.9 loop differs): do { n = ref->uses; if (!n) return; } while (_InterlockedCompareExchange(&uses, n+1, n) != n); alive = this->ptr(+8); release (uses: xadd -1 == 1 -> Destroy slot2; weaks: -> DeleteThis slot3); if (!alive) return; then the 0 status / error status paths on request(+0x18)->result(+0x40) and +0x60 = 1, the error path building and dropping an RpcError {volatile vtbl 0x141808828, String, 0} like 0x140C2B970. Left: (1) self kept in r14 and alive in rbp in the original (ours swapped, so pushes rbx/rdi/r14 vs rbx/rbp/rdi); (2) the weaks decrement is 'lock xadd; lea eax,[rsi-1]; test' in the original, ours 'cmp esi,1' for _InterlockedDecrement; (3) every local sits 8 bytes higher in the original (an unused 8-byte slot at [rsp+0x20], cookie at 0x68).",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "Handler_140C73F90::OnResult: ours is 378 bytes, the original is 373",
+  "best": true
+ }
+]
