@@ -29,19 +29,19 @@ struct Backoff_140B47C90
 // 0x0000000140B47C90
 void sub_0000000140B47C90(Backoff_140B47C90* pThis, double dScale)
 {
-    long long nDelay = 5000000000ll;
+    struct W_nDelay_4 { long long v; }; W_nDelay_4 w_nDelay; w_nDelay.v = 5000000000ll;
     long long nMax = 120000000000ll;
     unsigned int i = 0;
     while (i < pThis->nAttempts)
     {
-        nDelay *= 2;
-        if (nDelay > nMax)
+        w_nDelay.v *= 2;
+        if (w_nDelay.v > nMax)
             break;
         ++i;
     }
     pThis->nLastTime = TIME_GetNanoseconds();
-    if (nDelay < nMax)
-        nMax = nDelay;
+    if (w_nDelay.v < nMax)
+        nMax = w_nDelay.v;
     ++pThis->nAttempts;
     pThis->nDelay = (long long)((double)nMax * dScale);
 }
