@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407333C0",
+ "target": "sub_00000001407333C0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407333C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d6bcecac2d3af7413505f29864d854c3752a3f239f9edc2cd66c801559b79e1d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:32:04",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:52:27",
+   "released": "2026-12-13 01:30:44",
+   "reason": "zero register choice: the original zeroes ecx before the default store and a separate eax for the field at 0x10; every shape tried uses one register",
+   "compiles": 9,
+   "distance": 1002,
+   "last_problem": "sub_00000001407333C0: ours is 85 bytes, the original is 87",
+   "best": true
+  }
+ ]
+}
