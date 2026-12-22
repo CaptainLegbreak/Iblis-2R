@@ -1,0 +1,72 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140378EF0",
+ "target": "sub_0000000140378EF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): STATES_CheckState, UNITS_GetNextPlayer"
+ ],
+ "functions_verified": [
+  "0x0000000140378EF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x161",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x187",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1ad",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1d3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "adae86fa2441051bc10529d7a82fae697d2019d5c6cb47f511261d86ea5e67fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:47:51",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-16 21:30:39",
+   "released": "2026-12-16 21:36:23",
+   "reason": "1 byte off: jne at +0x6E (first inlined STATES_CheckState's type test) targets the second copy's null check (+0xAF) where the original skips it (+0xB4). Everything else equal; see NOTES.md for the forms tried.",
+   "compiles": 8,
+   "distance": 1023,
+   "last_problem": "sub_0000000140378EF0: ours is 497 bytes, the original is 469",
+   "best": true
+  }
+ ]
+}

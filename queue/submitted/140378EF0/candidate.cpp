@@ -5,32 +5,32 @@
 struct StatList
 {
     char _unk0x00[0x1C];
-    int dwFlags;                                     // +0x1C  (negative: an extended stat list)
+    int flags; // +0x1C  (negative: an extended stat list)
     char _unk0x20[0xB10];
-    unsigned int StatFlags[1];                       // +0xB30  one bit per states.txt row
+    unsigned int StatFlags[1]; // +0xB30  one bit per states.txt row
 };
 
 struct D2UnitStrc
 {
-    int dwUnitType;                                  // +0x00
+    int dwUnitType; // +0x00
     char _unk0x04[0x84];
-    StatList* stats;                                 // +0x88
+    StatList* stats; // +0x88
     char _unk0x90[0xC8];
-    D2UnitStrc* pListNext;                           // +0x158
+    D2UnitStrc* pListNext; // +0x158
     char _unk0x160[0x5D];
-    unsigned char tableIndex;                        // +0x1BD
+    unsigned char tableIndex; // +0x1BD
 };
 
 struct D2GameStrc
 {
     char _unk0x0000[0x2230];
-    D2UnitStrc* pPlayerList[128];                    // +0x2230
+    D2UnitStrc* pPlayerList[128]; // +0x2230
 };
 
 struct D2DataTablesStrc
 {
     char _unk0x000[0x2D0];
-    int nFlagCount;                                  // +0x2D0  states.txt rows
+    int nFlagCount; // +0x2D0  states.txt rows
 };
 
 struct D2DataTablesSlotStrc
@@ -39,13 +39,13 @@ struct D2DataTablesSlotStrc
     void* pUnused08;
 };
 
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
 
 // D2MOO's STATES_CheckState (MIT), inlined here by LTCG. The retail code tests the bit with a constant mask: the
 // mask table (g_dwBitMasks) was folded at link time, so it is written as a shift.
 inline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
 {
-    if (!pUnit)
+    if (pUnit <= 0)
     {
         return 0;
     }
@@ -61,7 +61,7 @@ inline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
             if (nState < g_aDataTables[nVersion].pDataTables->nFlagCount)
             {
                 StatList* pStatList = pUnit->stats;
-                if (pStatList && pStatList->dwFlags < 0)
+                if (pStatList && pStatList->flags < 0)
                 {
                     return (pStatList->StatFlags[nState >> 5] & (1 << (nState & 31))) != 0;
                 }
