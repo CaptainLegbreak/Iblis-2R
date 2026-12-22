@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:05:14Z",
+  "released": "2026-12-22 13:20:07Z",
+  "reason": "near miss 404/411: logic and loop shapes complete, register allocation and folded xor differ",
+  "compiles": 13,
+  "distance": 1004,
+  "last_problem": "sub_00000001407987C0: ours is 404 bytes, the original is 411",
+  "best": true
+ }
+]
