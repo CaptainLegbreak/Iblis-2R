@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014117EC10",
+ "target": "sub_000000014117EC10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_14117EC10::Object_14117EC10, operator new"
+ ],
+ "functions_verified": [
+  "0x000000014117EC10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6291393d0be43994be6511fdfe75959338bf34e4f03ca3111fbe0f5fceb0f31d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:53:08",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:46:21",
+   "released": "2026-12-13 23:52:49",
+   "reason": "104 vs 114: allocator New() of a message. The original writes the zero members as immediates (mov qword ptr [rax+8],0 before the vtable, then [rax+0x10], dword [rax+0x18]) and has two epilogues; MSVC 16.9 always shares one xor ecx zero. Tried plain stores, early return, placement new with ctor body, base ctor init-list plus SharedCtor. Same family as 141183F10.",
+   "compiles": 6,
+   "distance": 1010,
+   "last_problem": "sub_000000014117EC10: ours is 104 bytes, the original is 114",
+   "best": true
+  }
+ ]
+}

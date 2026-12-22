@@ -1,10 +1,9 @@
+// Allocates and constructs a 0x20-byte object from the default allocator (installed on first use); null when the
+// allocation fails.
 struct IAllocator
 {
     virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
 struct DefaultAllocator
 {
@@ -13,9 +12,8 @@ struct DefaultAllocator
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
 extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern const char g_00000001417CAC80[];   // 0x00000001417CAC80
 
-// Installs the default allocator on first use.
+// The inlined operator new: installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
     if (!g_0000000141F2E780)
@@ -26,29 +24,29 @@ inline IAllocator* GetAllocator()
     return g_0000000141F2E780;
 }
 
-struct Object_14117AA50
+extern const char g_00000001417CC018[];   // 0x00000001417CC018
+
+struct Object_141179DC0
 {
     const void* pVtbl;              // 0x00
     void* p08;                      // 0x08
     void* p10;                      // 0x10
-    int n18;                        // 0x18
-    bool b1C;                       // 0x1C
+    unsigned char a18[8];
 
-    Object_14117AA50() : p08(nullptr)
+    Object_141179DC0() : p08(nullptr)
     {
-        pVtbl = g_00000001417CAC80;
+        pVtbl = g_00000001417CC018;
         p10 = nullptr;
-        n18 = 0;
-        b1C = false;
+        for (int i = 0; i < 8; ++i)
+            a18[i] = 0;
     }
 };
 
 inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
 
-// Creates an empty object (0x20 bytes, 16-byte aligned) from the default allocator; null when it fails.
-// 0x000000014117AA50
-Object_14117AA50* sub_000000014117AA50()
+// 0x0000000141179DC0
+Object_141179DC0* sub_0000000141179DC0()
 {
-    void* pMemory = GetAllocator()->Allocate(0x20, 0x10);
-    return pMemory ? new (pMemory) Object_14117AA50() : nullptr;
+    void* pMemory = GetAllocator()->Alloc(0x20, 0x10);
+    return pMemory ? new (pMemory) Object_141179DC0() : nullptr;
 }

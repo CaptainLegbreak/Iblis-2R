@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014117AA50",
+ "target": "sub_000000014117AA50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_14117AA50::Object_14117AA50, operator new"
+ ],
+ "functions_verified": [
+  "0x000000014117AA50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2d737b1f67ed98be3de84bd50aa2fe5bcaae6e0498a5f00bda6a95243d6a4c84",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:53:08",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 16:44:28",
+   "released": "2026-12-13 16:46:45",
+   "reason": "Plain-null allocate-and-construct (0x1411D2D70 form) with FOUR zero stores (q08 before the vtable, q10, d18, b1C) as immediates. Every form tried (init list + body, plain and noexcept placement new, base class split) makes MSVC zero a register for 4 stores; the matched siblings have 3. 27 functions share this tail; 11 attempted so far.",
+   "compiles": 5,
+   "distance": 1008,
+   "last_problem": "sub_000000014117AA50: ours is 103 bytes, the original is 111",
+   "best": true
+  }
+ ]
+}
