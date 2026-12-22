@@ -1,3 +1,4 @@
+// Source by chat 2r-whbo (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // Walks the units of every room near pUnit's room and returns the first non-null result of pfnCallback
 // (pUnit, the room unit, pArg1, pArg2), or null.
 #include "D2Assert.h"
