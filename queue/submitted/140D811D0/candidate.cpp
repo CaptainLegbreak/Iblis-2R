@@ -43,8 +43,9 @@ inline System_140D811D0* NextSystem_140D811D0(System_140D811D0* pSystem)
     return pLink ? (System_140D811D0*)((char*)pLink - 8) : nullptr;
 }
 
-inline int FindEntry_140D811D0(unsigned int nHandle, Entry_140D811D0** ppEntry, Entry_140D811D0** ppEntries)
+inline int FindEntry_140D811D0(void* pHandle, Entry_140D811D0** ppEntry, Entry_140D811D0** ppEntries)
 {
+    unsigned int nHandle = (unsigned int)(unsigned long long)pHandle;
     unsigned int nSerial = nHandle & 0xFFFF;
     unsigned int nIndex = (nHandle >> 16) & 0xFFF;
     unsigned int nType = nHandle >> 28;
@@ -75,11 +76,11 @@ inline int FindEntry_140D811D0(unsigned int nHandle, Entry_140D811D0** ppEntry, 
 // Resolves the handle to its slot and reads the slot's value, which needs the slot's object to be ready (flag 0x10);
 // a failed lookup also clears *pValue.
 // 0x0000000140D811D0
-int sub_0000000140D811D0(unsigned int nHandle, int* pValue)
+int sub_0000000140D811D0(void* pHandle, int* pValue)
 {
     Entry_140D811D0* pEntry;
     Entry_140D811D0* pEntries;
-    int nResult = FindEntry_140D811D0(nHandle, &pEntry, &pEntries);
+    int nResult = FindEntry_140D811D0(pHandle, &pEntry, &pEntries);
     if (nResult != 0)
     {
         if (pValue)
