@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 03:55:52Z
-
 # 0x141038870 — selection sort of 32-byte entries by their first float, largest moved to the back
 
 Best source: candidate.cpp (319 vs 334 bytes, 29 diff lines; remainder loop and swap equal).
