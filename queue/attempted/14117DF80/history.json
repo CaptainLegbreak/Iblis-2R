@@ -9,5 +9,15 @@
   "distance": 25,
   "last_problem": "Message_14117DF80::ByteSize: 25 byte(s) differ, first at +0x320: ours 4c 01 00 00 8b c1 c1 e8 / original 4b 01 00 00 8b c1 c1 e8",
   "best": true
+ },
+ {
+  "chat": "2r-23xb",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 00:27:01Z",
+  "released": "2026-12-22 00:37:56Z",
+  "reason": "best.cpp (protoc 2.6.1 ByteSize) is right but for the last field 0x78 (2 + LengthDelimitedSize of an inlined sub-message ByteSize): MSVC adds it as (total+varint)+(size+2), the original as total+2+(varint+size). 3 instructions, 1 byte longer, so later jumps shift. Tried MessageSizeNoVirtual, a local for the size, explicit VarintSize32+size, swapped operands",
+  "compiles": 6,
+  "distance": 25,
+  "last_problem": "Message_14117DF80::ByteSize: 25 byte(s) differ, first at +0x320: ours 4c 01 00 00 8b c1 c1 e8 / original 4b 01 00 00 8b c1 c1 e8"
  }
 ]
