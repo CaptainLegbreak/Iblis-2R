@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:57:04Z",
+  "released": "2026-12-22 11:59:10Z",
+  "reason": "scrolling dialog text handler: logic and calls equal; the hoisted hash seed 0xaf640e4c86024182 (shared by ScrollingTextEnd and ScrollController) sits in rbp in the original and rsi here (23 bytes, all that register). Same rbp-over-rsi choice as 0x140CB6670",
+  "compiles": 2,
+  "distance": 23,
+  "last_problem": "DialogText_140D06130::OnMessage: 23 byte(s) differ, first at +0x7: ours 74 24 10 57 48 83 ec 20 / original 6c 24 10 57 48 83 ec 20",
+  "best": true
+ }
+]
