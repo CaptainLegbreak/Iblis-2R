@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410C1790",
+ "target": "sub_00000001410C1790",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Dims_1410C1790::Count"
+ ],
+ "functions_verified": [
+  "0x00000001410C1790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dc657014eb54b52cf75c3af5211732521eb033890e125c2009c29286aa6e034f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:35:30",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-hhbb",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:05:53",
+   "released": "2026-12-13 00:08:13",
+   "reason": "image fill: same body, but the original scales the byte count with lea r8d,[r8*4] (8-byte form) after n0*(h*w) in eax; ours uses shl and multiplies in r8 (72 vs 77)",
+   "compiles": 4,
+   "distance": 1005,
+   "last_problem": "sub_00000001410C1790: ours is 72 bytes, the original is 77",
+   "best": true
+  },
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 06:15:55Z",
+   "released": "2026-12-22 06:18:32Z",
+   "reason": "5 bytes: multiply chain and lea scaling",
+   "compiles": 13,
+   "distance": 1005,
+   "last_problem": "sub_00000001410C1790: ours is 72 bytes, the original is 77"
+  }
+ ]
+}
