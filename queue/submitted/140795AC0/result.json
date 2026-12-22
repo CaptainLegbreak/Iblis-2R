@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140795AC0",
+ "target": "sub_0000000140795AC0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140795AC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "354fef39648866637189f1a93295d32a94152537148a0b14e9558e98fd56b4cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:39:45",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:32:46",
+   "released": "2026-12-17 03:35:20",
+   "reason": "163/163B ordinary31diff at five zero stores/next B8 load/RCXstack setup phase. Barrier29/member29/qualifiedfields28 allmiss; removed extra qualifiers/barrier, ordinary source retained. Four bounded compiles; NOTES precise.",
+   "compiles": 4,
+   "distance": 28,
+   "last_problem": "sub_0000000140795AC0: 28 byte(s) differ, first at +0x47: ours 48 8b 97 b8 00 00 00 33 / original 33 c0 48 8b cb 48 89 47",
+   "best": true
+  }
+ ]
+}

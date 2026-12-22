@@ -18,34 +18,35 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct Control_140BBD210;
 void* sub_0000000140BBD990(Control_140BBD210* pControl, size_t nAlign, size_t nSize);   // 0x0000000140BBD990
 extern void* g_0000000141D0B0F0;   // 0x0000000141D0B0F0
-extern char g_0000000141D0B0F8[];   // 0x0000000141D0B0F8
+extern _RTL_SRWLOCK g_0000000141D0B0F8;   // 0x0000000141D0B0F8
 
 struct Owner_14006B3A0;
-Owner_14006B3A0* sub_00000001407C8F40(void* pMemory);   // 0x00000001407C8F40
+struct Object_1407C8F40;
+Object_1407C8F40* sub_00000001407C8F40(Object_1407C8F40* pMemory);   // 0x00000001407C8F40
 
 inline void* PoolAllocate(size_t nSize)
 {
     if (!nSize)
         return nullptr;
-    AcquireSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B0F8);
+    AcquireSRWLockExclusive((_RTL_SRWLOCK*)((char*)&g_0000000141D0B0F8));
     void* pMemory = sub_0000000140BBD990(reinterpret_cast<Control_140BBD210*>(g_0000000141D0B0F0), 1, nSize);
-    ReleaseSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B0F8);
+    ReleaseSRWLockExclusive((_RTL_SRWLOCK*)((char*)&g_0000000141D0B0F8));
     return pMemory;
 }
 
@@ -73,7 +74,8 @@ void* sub_000000014006B3A0(Arena_14006B3A0* pArena, size_t nSize)
 {
     if (!nSize)
         return nullptr;
-    Chunk_14006B3A0* pChunk = pArena->pHead;
+    Chunk_14006B3A0* pChunkLocal = pArena->pHead;
+    Chunk_14006B3A0*& pChunk = pChunkLocal;
     size_t nAligned = (nSize + 7) & ~(size_t)7;
     if (!pChunk || pChunk->nUsed + nAligned > pChunk->nCapacity)
     {
@@ -81,7 +83,7 @@ void* sub_000000014006B3A0(Arena_14006B3A0* pArena, size_t nSize)
         if (!pArena->pOwner)
         {
             void* pMemory = GetAllocator()->Allocate(1, 0x10);
-            Owner_14006B3A0* pOwner = pMemory ? sub_00000001407C8F40(pMemory) : nullptr;
+            Owner_14006B3A0* pOwner = pMemory ? ((Owner_14006B3A0*)sub_00000001407C8F40((Object_1407C8F40*)pMemory)) : nullptr;
             pArena->pOwner = pOwner;
             pArena->pOwnerCopy = pOwner;
         }
@@ -93,7 +95,8 @@ void* sub_000000014006B3A0(Arena_14006B3A0* pArena, size_t nSize)
         pChunk->pNext = pArena->pHead;
         pArena->pHead = pChunk;
     }
-    size_t nUsed = pChunk->nUsed;
+    size_t nUsedLocal = pChunk->nUsed;
+    size_t& nUsed = nUsedLocal;
     pChunk->nUsed = nUsed + nAligned;
     return pChunk->aData + nUsed;
 }

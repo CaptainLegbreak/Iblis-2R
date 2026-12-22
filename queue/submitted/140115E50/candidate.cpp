@@ -20,7 +20,8 @@ struct RecordTableSlot_140115E50
     void* pUnknown08;
 };
 
-extern RecordTableSlot_140115E50 g_0000000141E14C40[];   // 0x0000000141E14C40
+struct D2DataTablesSlotStrc;
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
 
 struct Entry_140115E50
 {
@@ -32,7 +33,8 @@ struct Entry_140115E50
     Entry_140115E50* pNext;             // 0x30
 };
 
-extern Entry_140115E50* g_0000000141ED9CA8;   // 0x0000000141ED9CA8
+struct sub_0000000140CEDC90_Link;
+extern sub_0000000140CEDC90_Link* g_0000000141ED9CA8;   // 0x0000000141ED9CA8
 
 struct Unit_140115E50
 {
@@ -46,7 +48,7 @@ inline Record_140115E50* GetRecord_140115E50(unsigned char nType, int nIndex)
 {
     if (nIndex < 0)
         return nullptr;
-    RecordTable_140115E50* pTable = g_0000000141E14C40[nType].pTable;
+    RecordTable_140115E50* pTable = ((RecordTableSlot_140115E50*)g_aDataTables)[nType].pTable;
     long long nAt = nIndex;
     if ((unsigned long long)nAt >= pTable->nRecords)
         return nullptr;
@@ -58,17 +60,17 @@ inline Record_140115E50* GetRecord_140115E50(unsigned char nType, int nIndex)
 // 0x0000000140115E50
 int sub_0000000140115E50(Unit_140115E50* pUnit, int nIndex, bool bSameGroup)
 {
-    Entry_140115E50* pEntry = g_0000000141ED9CA8;
+    Entry_140115E50* pEntry = (*(Entry_140115E50**)&g_0000000141ED9CA8);
     if (!pUnit)
         goto halt;
     {
-    unsigned char nType = pUnit->nType;
+
     int nUnitId = pUnit->nUnitId;
     int nCount = 0;
     int nGroup = 0;
-    if ((unsigned char)(nType - 1) > 2)
+    if ((unsigned char)((pUnit->nType) - 1) > 2)
         goto halt;
-    Record_140115E50* pRecord = GetRecord_140115E50(nType, nIndex);
+    Record_140115E50* pRecord = GetRecord_140115E50((pUnit->nType), nIndex);
     if (pRecord)
         nGroup = pRecord->nGroup;
     for (; pEntry; pEntry = pEntry->pNext)
@@ -83,7 +85,7 @@ int sub_0000000140115E50(Unit_140115E50* pUnit, int nIndex, bool bSameGroup)
         }
         if (!bSameGroup || !nGroup)
             continue;
-        Record_140115E50* pOther = GetRecord_140115E50(nType, nEntryIndex);
+        Record_140115E50* pOther = GetRecord_140115E50((pUnit->nType), nEntryIndex);
         if (pOther && pOther->nGroup == nGroup)
             ++nCount;
     }

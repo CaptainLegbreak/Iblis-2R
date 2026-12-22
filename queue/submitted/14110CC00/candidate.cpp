@@ -1,5 +1,6 @@
+// iblis: std:c++17
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_00000001417BEC88[];   // 0x00000001417BEC88
+extern char g_00000001417BEC88[];   // 0x00000001417BEC88
 
 struct Layout_14110CC00
 {
@@ -22,7 +23,8 @@ struct IAllocator_140BB4BD0
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-IAllocator_140BB4BD0* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+struct IAllocator_415AEB00;
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Erased_14110CC00
 {
@@ -53,7 +55,7 @@ __forceinline void CopyErased_14110CC00(Erased_14110CC00* pTo, const Erased_1411
         pWhere = pTo;
     else
     {
-        pWhere = sub_0000000140BB4BD0()->Alloc(nSize, 0x10);
+        pWhere = ((IAllocator_140BB4BD0*)sub_0000000140BB4BD0())->Alloc(nSize, 0x10);
         if (pWhere != pTo)
             pTo->nTagged = (unsigned long long)pWhere | 1;
     }
@@ -66,6 +68,6 @@ Event14110CC00* sub_000000014110CC00(const Event14110CC00* pThis, Event14110CC00
 {
     pWhere->pVTable = g_0000000141717548;
     CopyErased_14110CC00(&pWhere->tValue, &pThis->tValue);
-    pWhere->pVTable = g_00000001417BEC88;
+    pWhere->pVTable = ((void**)g_00000001417BEC88);
     return pWhere;
 }

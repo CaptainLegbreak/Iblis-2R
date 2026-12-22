@@ -6,7 +6,7 @@ struct D2UnitStrc
 {
     int dwUnitType;                             // +0x00
     unsigned int dwClassId;                     // +0x04
-    int dwUnitId;                               // +0x08
+    int id;                               // +0x08
     char _unk0x0C[0x14C];
     D2UnitStrc* pListNext;                      // +0x158
 };
@@ -20,7 +20,7 @@ struct QuestControl_140367B80 { Quest_140367B80* first; };
 struct D2GameStrc
 {
     char _unk0x000[0x106];
-    unsigned char nDataSet;                     // +0x106
+    unsigned char nItemsTxtVersion;                 // +0x106
     char _unk0x107[0x20D1];
     QuestControl_140367B80* control;            // +0x21D8
     char _unk0x21E0[0x50];
@@ -34,7 +34,7 @@ struct D2GameStrc
 struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                          // +0x00
-    int nEvent;                                 // +0x08
+    int nEventType;                             // +0x08
     D2UnitStrc* pTarget;                        // +0x10
     D2UnitStrc* pPlayer;                        // +0x18
     void* _unk0x20;                             // +0x20
@@ -76,7 +76,7 @@ static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsig
     return nullptr;
 }
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-unsigned char ActNo(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
+unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
 
 inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, int nUnitGUID)
 {
@@ -88,7 +88,7 @@ inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, int nUn
         return nullptr;
     for (D2UnitStrc* pUnit = *ppBucket; pUnit; pUnit = pUnit->pListNext)
     {
-        if (pUnit->dwUnitId == nUnitGUID)
+        if (pUnit->id == nUnitGUID)
             return pUnit;
     }
     return nullptr;
@@ -99,7 +99,7 @@ void sub_0000000140367B80(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nNpcGUID, 
 {
     D2QuestArgStrc tArg;
     tArg.pGame = pGame;
-    tArg.nEvent = 11;
+    tArg.nEventType = 11;
     tArg.pPlayer = pPlayer;
     tArg.nNPCNo = 0;
     D2UnitStrc* pNpc = SUNIT_GetServerUnit(pGame, 1, nNpcGUID);
@@ -110,14 +110,15 @@ void sub_0000000140367B80(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nNpcGUID, 
     QuestControl_140367B80* pControl = tArg.pGame->control;
     if (!pControl)
         return;
-    Quest_140367B80* pQuest = pControl->first;
+    Quest_140367B80* pQuestLocal = pControl->first;
+    Quest_140367B80*& pQuest = pQuestLocal;
     unsigned char nAct = 0xFF;
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pPlayer);
     if (pRoom)
-        nAct = ActNo(tArg.pGame->nDataSet, pRoom->roomEx->level->id);
+        nAct = DATATBLS_GetActFromLevel(tArg.pGame->nItemsTxtVersion, pRoom->roomEx->level->id);
     for (; pQuest; pQuest = pQuest->next)
     {
-        QUESTCALLBACK_140367B80 pfCallback = pQuest->pfCallback[tArg.nEvent];
+        QUESTCALLBACK_140367B80 pfCallback = pQuest->pfCallback[tArg.nEventType];
         if (pfCallback && (nAct == 0xFF || nAct == pQuest->nActNo))
             pfCallback(pQuest, &tArg);
     }

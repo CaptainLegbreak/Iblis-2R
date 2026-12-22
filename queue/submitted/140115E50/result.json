@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140115E50",
+ "target": "sub_0000000140115E50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetRecord_140115E50"
+ ],
+ "functions_verified": [
+  "0x0000000140115E50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xf5",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "435dbb5f7c32a8981cc029caaf2fe8a2c35363d5178b3114dcc503376093a2f0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:39:45",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cz7q",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:23:37",
+   "released": "2026-12-20 02:28:07",
+   "reason": "273/268 B: structure + shared assert site settled (goto to one trailing D2_ASSERT); left register allocation (bool kept in r8b, type in esi, type*16 not hoisted). NOTES.md",
+   "compiles": 8,
+   "distance": 1003,
+   "last_problem": "sub_0000000140115E50: ours is 280 bytes, the original is 268",
+   "best": true
+  }
+ ]
+}
