@@ -8,7 +8,8 @@
 
 int sub_00000001401B4200();   // 0x00000001401B4200
 int sub_000000014059BEB0();   // 0x000000014059BEB0
-int sub_00000001405BA770();   // 0x00000001405BA770
+unsigned long long sub_00000001405BA770();   // 0x00000001405BA770
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Packed_1408B0E30
 {

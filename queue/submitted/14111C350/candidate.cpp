@@ -76,12 +76,16 @@ static inline Node_0000000141145A50* Find_14111C350(const Map_0000000141145A50* 
 // 0x000000014111C350
 void sub_000000014111C350(Closure_14111C350* pThis, const Map_0000000141145A50* pMaps)
 {
-    const Map_0000000141145A50* pMap = (const Map_0000000141145A50*)sub_0000000141145A50(pMaps, pThis->pContext->nId);
-    if (pMap)
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    [=]() mutable -> void
     {
-        Node_0000000141145A50* pNode = Find_14111C350(pMap, *pThis->pKey);
-        if (pNode && pNode->pValue)
-            return;
-    }
-    *pThis->pFound = false;
+        const Map_0000000141145A50* pMap = (const Map_0000000141145A50*)sub_0000000141145A50(pMaps, pThis->pContext->nId);
+        if (pMap)
+        {
+            Node_0000000141145A50* pNode = Find_14111C350(pMap, *pThis->pKey);
+            if (pNode && pNode->pValue)
+                return;
+        }
+        *pThis->pFound = false;
+    }();
 }

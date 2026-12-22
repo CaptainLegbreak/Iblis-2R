@@ -1,6 +1,7 @@
 typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlign, int nFlags);
 extern AllocHook_1407E3940 g_0000000141DE7268; // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2F70
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Object_0000000140F771D0
 {
@@ -26,21 +27,25 @@ extern const char g_00000001417B1AC0[];   // 0x00000001417B1AC0
 // 0x0000000140F771D0
 Object_0000000140F771D0* sub_0000000140F771D0()
 {
-    Object_0000000140F771D0* pObject = (Object_0000000140F771D0*)(g_0000000141DE7268 ? g_0000000141DE7268(0x60, 8, 0) : sub_00000001407E2F70(0x60, 8, 0));
-    if (pObject)
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    return [&]() -> Object_0000000140F771D0*
     {
-    sub_0000000140F76E60(pObject);
-    pObject->nRefs = 0;
-    pObject->nWeakRefs = 0;
-    pObject->n18 = 0;
-    pObject->n10 = 0;
-    pObject->n14 = 0;
-    pObject->p38 = 0;
-    pObject->pVtbl = g_00000001417B1AC0;
-    pObject->p40 = 0;
-    pObject->p48 = 0;
-    pObject->p50 = 0;
-    return pObject;
-    }
-    return nullptr;
+        Object_0000000140F771D0* pObject = (Object_0000000140F771D0*)(g_0000000141DE7268 ? g_0000000141DE7268(0x60, 8, 0) : sub_00000001407E2F70(0x60, 8, 0));
+        if (pObject)
+        {
+        sub_0000000140F76E60(pObject);
+        pObject->nRefs = 0;
+        pObject->nWeakRefs = 0;
+        pObject->n18 = 0;
+        pObject->n10 = 0;
+        pObject->n14 = 0;
+        pObject->p38 = 0;
+        pObject->pVtbl = g_00000001417B1AC0;
+        pObject->p40 = 0;
+        pObject->p48 = 0;
+        pObject->p50 = 0;
+        return pObject;
+        }
+        return nullptr;
+    }();
 }
