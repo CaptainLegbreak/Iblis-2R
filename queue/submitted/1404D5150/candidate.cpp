@@ -32,8 +32,6 @@ template<class T, class I> __forceinline T& AtM(T* p, I i) { AtS<T> s; s.b = p; 
 template<class T, class I> __forceinline T& AtN(T* p, I i) { T* const* pp = &p; const I* pi = &i; return (*pp)[*pi]; }
 template<class T, class I> __forceinline T& AtO(T* p, I i) { AtS<T> s; s.b = p; const AtS<T>* r = &s; return *(T*)((unsigned long long)i * sizeof(T) + (unsigned long long)r->b); }
 template<class T, class I> __forceinline T& AtR(T* p, I i) { AtS<T> s; s.b = p; T*& r = s.b; return r[i]; }
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 // Copy assignment of a vector of 0x78-byte records: assigns over what is there and constructs or destroys the rest, or
 // starts again with new storage when the old is too small.
 struct IAllocator_415AEB00
@@ -69,7 +67,7 @@ struct String_1404D5150
         if (nCapacity >= 0)
         {
             void* pMemory = pText;
-            sub_0000000140BB4BD0()->Free(pMemory); _ReadWriteBarrier();
+            sub_0000000140BB4BD0()->Free(pMemory); 
         }
     }
 };
