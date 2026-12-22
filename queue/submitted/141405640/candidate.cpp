@@ -8,21 +8,22 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
-extern const char g_0000000141791380[];   // 0x0000000141791380
+extern const char g_00000001417FF078[];   // 0x00000001417FF078
+// iblis: differs this unit's own view of the types; same registers and sizes
 struct ProtoString_1413B9650;
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
@@ -32,43 +33,41 @@ void sub_0000000140713320();   // 0x0000000140713320
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 
 // The unknown fields, kept as a string with a 16-byte inline buffer.
-struct LiteString_1413F3A10
+struct LiteString_141405640
 {
     char* pData;
     unsigned long long nSize;
     unsigned long long nCapacity;
     char aBuffer[16];
 
-    LiteString_1413F3A10()
+    LiteString_141405640()
     {
         nSize = 0;
         pData = aBuffer;
         nCapacity = 0x800000000000000full;
-        *(unsigned long long*)aBuffer = 0;
-        *(unsigned long long*)(aBuffer + 8) = 0;
-        *(volatile char*)pData = 0;
+        *pData = 0;
     }
 };
 
 // A generated protobuf (2.x) message, 0x40 bytes.
-struct Message_1413F3A10
+struct Message_141405640
 {
     const void* pVtbl;                         // 0x00
-    LiteString_1413F3A10 tUnknownFields;  // 0x08
+    LiteString_141405640 tUnknownFields;  // 0x08
     unsigned int aHasBits[1];                  // 0x30
     int nCachedSize;                           // 0x34
-    void* n38;
+    void* p38;                                 // 0x38
 
-    Message_1413F3A10()
-        : pVtbl(g_0000000141791380)
+    Message_141405640()
     {
         SharedCtor();
+        pVtbl = g_00000001417FF078;
     }
     void SharedCtor()
     {
         nCachedSize = 0;
+        p38 = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
-        n38 = 0;
     }
     static void* operator new(unsigned long long nSize) noexcept
     {
@@ -80,34 +79,35 @@ extern const char g_00000001417320F0[];   // 0x00000001417320F0
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 // The make_shared control block: counts, then the message in place.
-struct RefCountObj_1413F3A10
+struct RefCountObj_141405640
 {
     const void* pVtbl;            // 0x00
     volatile long nUses;          // 0x08
     volatile long nWeaks;         // 0x0C
-    union { Message_1413F3A10 tObject; };   // 0x10
+    union { Message_141405640 tObject; };   // 0x10
 
-    RefCountObj_1413F3A10()
+    RefCountObj_141405640()
     {
         nUses = 1;
         nWeaks = 1;
         pVtbl = g_00000001417320F0;
-        tObject.Message_1413F3A10::Message_1413F3A10();
+        memset(&tObject, 0, sizeof(tObject));
+        tObject.Message_141405640::Message_141405640();
     }
 };
-struct SharedPtr_1413F3A10
+struct SharedPtr_141405640
 {
     void* pObject;
-    RefCountObj_1413F3A10* pRep;
+    RefCountObj_141405640* pRep;
 };
 
 // make_shared: allocates the control block with the message inside it and returns the shared pointer.
-// 0x00000001413F3A10
-SharedPtr_1413F3A10 sub_00000001413F3A10()
+// 0x0000000141405640
+SharedPtr_141405640 sub_0000000141405640()
 {
     void* pMemory = GetAllocator()->Allocate(0x50, 0x10);
-    RefCountObj_1413F3A10* pRep = new (pMemory) RefCountObj_1413F3A10;
-    SharedPtr_1413F3A10 tResult;
+    RefCountObj_141405640* pRep = new (pMemory) RefCountObj_141405640;
+    SharedPtr_141405640 tResult;
     tResult.pRep = pRep;
     tResult.pObject = &pRep->tObject;
     return tResult;

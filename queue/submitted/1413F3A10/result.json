@@ -1,0 +1,60 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413F3A10",
+ "target": "sub_00000001413F3A10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, LiteString_1413F3A10::LiteString_1413F3A10, Message_1413F3A10::Message_1413F3A10, Message_1413F3A10::SharedCtor, operator new, RefCountObj_1413F3A10::RefCountObj_1413F3A10"
+ ],
+ "functions_verified": [
+  "0x00000001413F3A10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2f389cd83fc07008090f3463559053220ed1b93bb0623ffbc9c72f0c71c8860e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:13:58",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:36:53Z",
+   "released": "2026-12-21 03:41:14Z",
+   "reason": "make-shared family (control block 0x1417320F0 + object with an empty inline string): hand-written Construct gets the layout, but our build drops the byte store to the zeroed inline buffer (and a barrier forces a reload); likely needs the real std::make_shared/_Ref_count_obj2 classes",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_00000001413F3A10: ours is 173 bytes, the original is 178",
+   "best": true
+  },
+  {
+   "chat": "2r-twin4",
+   "contributor": "claude",
+   "claimed": "2026-12-21 16:20:31Z",
+   "released": "2026-12-21 16:42:25Z",
+   "reason": "closest source 177 vs 178 bytes: object vtable store [rcx+0x10] scheduled early before inline-string stores; original stores it late between object+0x30 and object+0x38 clears. Tried Message/SharedCtor, flat Object, Inline16 member, explicit qword clears, volatile byte and barrier; see work/1413F3A10/NOTES.md",
+   "compiles": 38,
+   "distance": 1001,
+   "last_problem": "sub_00000001413F3A10: ours is 177 bytes, the original is 178",
+   "best": true
+  },
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:08:59Z",
+   "released": "2026-12-22 09:11:43Z",
+   "reason": "177 vs 178: tried a _ReadWriteBarrier before or after the message vtable store in a body-only constructor (174 bytes: the barrier also swaps rax/rcx for the control block); the volatile-member trick of 0x1408275C0 is the next thing to try on the vtable/n38 pair",
+   "compiles": 6,
+   "distance": 1001,
+   "last_problem": "sub_00000001413F3A10: ours is 177 bytes, the original is 178"
+  }
+ ]
+}
