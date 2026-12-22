@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014080BCC0",
+ "target": "sub_000000014080BCC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Key_14080BCC0::operator==, Rows_14080BCC0::operator[], Find_14080BCC0"
+ ],
+ "functions_verified": [
+  "0x000000014080BCC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a7b9094bb4599b784ee9f51b6625445baa8fe8b30d66d04965cc6eb5c331acce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:05:15",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 10:07:52",
+   "released": "2026-12-17 10:10:14",
+   "reason": "Known keylookup159/169 indexroles or ownerdelete164/169 native nullguard optimizedaway; bounded1/3probes preciseNOTES",
+   "compiles": 1,
+   "distance": 1010,
+   "last_problem": "sub_000000014080BCC0: ours is 159 bytes, the original is 169",
+   "best": true
+  }
+ ]
+}

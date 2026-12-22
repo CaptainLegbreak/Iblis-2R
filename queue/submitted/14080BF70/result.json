@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014080BF70",
+ "target": "sub_000000014080BF70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Key_14080BF70::operator==, Rows_14080BF70::operator[], Find_14080BF70"
+ ],
+ "functions_verified": [
+  "0x000000014080BF70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2d0a67567484e92b2f6d07dbb141a67b4fadc6b40e082abe0b20f7fb6c52135c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:05:16",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-15 08:27:05",
+   "released": "2026-12-15 08:33:49",
+   "reason": "Float compare is ucomiss+jne with no jp (fast-float semantics); every form under the fixed flags adds jp. #pragma float_control(precise,off) removes it but no verified source uses it. Register roles also differ; details in NOTES.md.",
+   "compiles": 4,
+   "distance": 1011,
+   "last_problem": "sub_000000014080BF70: ours is 162 bytes, the original is 145",
+   "best": true
+  }
+ ]
+}
