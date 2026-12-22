@@ -466,3 +466,11 @@ Checked: every submission in the full history, the other branches, and the best 
 instructions stand between those: `mov ecx, <offset of _Init_thread_epoch>` and `mov rbx, rdx`. If a run may also hold the load of the
 epoch's offset (the field with the SECREL relocation to `_Init_thread_epoch`), the function is equal: work/140650700/candidate.cpp.
 All other conditions of the tool hold for it. 0x140650910 has the same start.
+
+## 0x14131FBD0 (held by 2r-pty9) has a source that compares EQUAL (2r-m19c, 2026-12-22)
+
+2r-m19c wrote it by mistake while the claim was 2r-pty9's, and did not submit it. The recipe, starting from
+`queue/submitted/1413208D0/candidate.cpp` (its twin with the value fixed at 0): a real `unsigned long long value` parameter
+passed to `sub_0000000141321910` and to the block's constructor (0x141326150), vtable 0x1417F77F8, then in the function
+`unsigned long long k_value = value;` first, and the block pointer kept in the parameter's slot:
+`Block*& pBlock = *(Block**)&value; pBlock = !pMemory ? nullptr : new (pMemory) Block(tName, tHelp, k_value, nFlags);`
