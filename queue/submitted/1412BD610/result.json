@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412BD610",
+ "target": "sub_00000001412BD610",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, ExtensionInfo_ProtoMerge::ExtensionInfo_ProtoMerge, RegisterMessageExtension, ?6$0CL, InternalRegisterGeneratedFile, Object1_1412BD610::Object1_1412BD610, Object1_1412BD610::operator new, Object2_1412BD610::Object2_1412BD610, Object2_1412BD610::operator new, Object3_1412BD610::Object3_1412BD610, Object3_1412BD610::operator new, Object4_1412BD610::Object4_1412BD610, Object4_1412BD610::operator new, DefaultInstance_141DEB020, DefaultInstance_141E10558, DefaultInstance_141E10540, DefaultInstance3_1412BD610, DefaultInstance4_1412BD610, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x00000001412BD610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b2f4acd2a1f72e96207a1280cdcba6ed5d597ec30b9af3bf9fa038db51b5812e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:13:42",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": []
+}
