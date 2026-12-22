@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:05:00Z",
+  "released": "2026-12-22 07:10:18Z",
+  "reason": "Removes a name (string view) from the 0x28-byte string list at +0x268 (erase via 14133F7F0) when both scenes (+0xF8, +0xE8) are active (+0x179); before each check a debug thread check: if scene and bit 4 of +0xA8 and g_141EBD620, GetCurrentThreadId(). candidate.cpp has the logic; left: the bit test (original mov eax,[+0xA8]; shr eax,4; test al,1, ours test byte [+0xA8],0x10 with a plain shift-and or a bitfield), and the find loop's register naming.",
+  "compiles": 1,
+  "distance": 1015,
+  "last_problem": "Owner_14133EA50::sub_000000014133EA50: ours is 283 bytes, the original is 298",
+  "best": true
+ }
+]
