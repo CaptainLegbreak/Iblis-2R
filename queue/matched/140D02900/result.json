@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D02900",
+ "target": "sub_0000000140D02900",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::~String_140035890, Length_140D02900, GetText_140D02900"
+ ],
+ "functions_verified": [
+  "0x0000000140D02900"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "582afb6599173c4f5e08b6311c64d2be69324296a4bf9532dd7975788ad33a6b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:03:09",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:24:26Z",
+   "released": "2026-12-22 10:35:23Z",
+   "reason": "Same length; written from 0x140D142A0 (Localize a StringView, String via 0x14005CDA0, 0x140670C80 text 2), with the key picked by if/else on the group's +0xA88 flag (length stored in each branch, pointer at the join). Only the schedule differs: the image computes lea rcx,[rsp+0x20] (the view's address) before the flag test, ours after the join. Tried a pointer to the view taken first and per-field ternaries (270 bytes).",
+   "compiles": 5,
+   "distance": 1010,
+   "last_problem": "data ??_C@_0BJ@GNAIEBHI@LootFilterExpandCategory@ would sit at 0xce183bd5, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

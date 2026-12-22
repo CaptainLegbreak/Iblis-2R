@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140565450",
+ "target": "Fader_140565450::StartFade",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Min_140565450"
+ ],
+ "functions_verified": [
+  "0x0000000140565450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e5b5164817a55275bdae2dea2bb45316cb9675063503e0935523c5fb102590cc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:55:23",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 00:41:39",
+   "released": "2026-12-21 00:46:33",
+   "reason": "8 bytes: store order in fade-out branch; notes",
+   "compiles": 14,
+   "distance": 8,
+   "last_problem": "Fader_140565450::StartFade: 8 byte(s) differ, first at +0x6f: ours 52 0c 48 89 42 10 0f 28 / original 4a 18 48 89 42 10 0f 28",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

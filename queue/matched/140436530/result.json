@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140436530",
+ "target": "sub_0000000140436530",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTS_GetQuestData, UNITS_GetClassId"
+ ],
+ "functions_verified": [
+  "0x0000000140436530"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xbd",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4adc9ff8b2846b6165043aa4a927f28c96821df83af4bb7cedeb1ec9c63c7b3a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:32:54",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 10:26:21",
+   "released": "2026-12-13 10:29:18",
+   "reason": "null target: retail keeps the -1 and compares, ours jumps straight out (5 bytes); body otherwise equal",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_0000000140436530: ours is 214 bytes, the original is 212",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D5C0E0",
+ "target": "sub_0000000140D5C0E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??B?$Atomic@J@@QEBAJXZ, EntryRef_140D5C0E0::IsEmpty, EntryRef_140D5C0E0::GetSource, ReadPosition"
+ ],
+ "functions_verified": [
+  "0x0000000140D5C0E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3d4fc8080251d2cd8c6d5ba2c3c96423098b8fb8b03b4b55429ce130e068603f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:01:28",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:32:26Z",
+   "released": "2026-12-22 10:40:49Z",
+   "reason": "track empty check reloads the handle (LTCG inline); see NOTES.md",
+   "compiles": 7,
+   "distance": 1014,
+   "last_problem": "sub_0000000140D5C0E0+0x59: sub_0000000140D59830 is marked 0x140d59830 but the original uses 0x117c7a96d. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

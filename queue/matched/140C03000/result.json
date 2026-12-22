@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C03000",
+ "target": "sub_0000000140C03000",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, String_140035890::String_140035890, String_140035890::~String_140035890"
+ ],
+ "functions_verified": [
+  "0x0000000140C03000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c29b82caf3184e8c4bf82946e5f1be42290629e713cedb2cfe2a08bc84c99598",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:03:06",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:58:28Z",
+   "released": "2026-12-22 10:03:39Z",
+   "reason": "9 bytes, rbx/rdi swap only (original keeps the 1e9 result in rbx, the manager and freed pointers in rdi). Shape matched: empty value string, inlined 0x140C02F60-style setting lookup, strtoll-like 0x140BCE330(text,&end,10,0), clamp as a ?: (gives cmovg), *1e6 when positive. Tried moving the result declaration, a manager local, a bool local, a helper, unsigned result, a text local.",
+   "compiles": 11,
+   "distance": 9,
+   "last_problem": "sub_0000000140C03000: 9 byte(s) differ, first at +0x36: ours bf 00 ca 9a 3b 48 b8 0f / original bb 00 ca 9a 3b 48 b8 0f",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

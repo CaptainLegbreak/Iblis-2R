@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140565790",
+ "target": "World_140565790::OnUnitAdded",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140565790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1d3b6ae755cc003fb507617dc5529b63494275f9127126c4b6c7728a8e7ce5da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 02:31:51",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:36:26Z",
+   "released": "2026-12-22 09:48:26Z",
+   "reason": "same instructions; the transform copy's load/store interleave and one lea's position differ; see NOTES",
+   "compiles": 7,
+   "distance": 53,
+   "last_problem": "World_140565790::OnUnitAdded: 53 byte(s) differ, first at +0x21: ours c7 44 24 20 00 00 00 00 / original 48 8d 94 24 a0 00 00 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

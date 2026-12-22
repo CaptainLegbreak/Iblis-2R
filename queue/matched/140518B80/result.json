@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140518B80",
+ "target": "Callback_140518B80::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Callback_140518B80::Callback_140518B80, Callback_140518B80::~Callback_140518B80, Callback_140518B80::Reset, Callback_140518B80::MoveAssign, Callback_140518B80::Callback_140518B80, move"
+ ],
+ "functions_verified": [
+  "0x0000000140518B80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cd03b732a80f3d541a943a37ca199ad5a556a71b5e59dde6ed9b4ea94e500811",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:57:18",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cz7q",
+   "contributor": "claude",
+   "claimed": "2026-12-20 12:43:58",
+   "released": "2026-12-20 12:46:30",
+   "reason": "4 bytes: xmm0/xmm1 swapped in the 0x20-byte functor copy; rest equal (copy-and-swap callback, see notes)",
+   "compiles": 2,
+   "distance": 4,
+   "last_problem": "Callback_140518B80::operator=: 4 byte(s) differ, first at +0x1a: ours 02 48 8b d9 48 8d 05 00 / original 0a 48 8b d9 48 8d 05 a3",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

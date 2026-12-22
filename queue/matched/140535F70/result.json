@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140535F70",
+ "target": "Vector_140535F70::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Shared_140535F70::Shared_140535F70, Shared_140535F70::Shared_140535F70, Item_140535F70::Item_140535F70, Item_140535F70::Item_140535F70, Vector_140535F70::Allocate, Vector_140535F70::MoveRange, Vector_140535F70::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140535F70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b4152b28afc84dee62e1a4a7f2b21ed8ae5eb7d07ddd46eb183b08c2c4c33c49",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:39:22",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:00:54Z",
+   "released": "2026-12-21 04:15:54Z",
+   "reason": "7-byte near-miss: count/end registers r8/r9 swapped around the move loop; see NOTES.md",
+   "compiles": 42,
+   "distance": 7,
+   "last_problem": "sub_0000000140535F70: 7 byte(s) differ, first at +0xa9: ours 4f 08 4b 8d 14 89 4c 8d / original 47 08 4b 8d 14 80 4c 8d",
+   "best": true
+  },
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-21 17:33:45Z",
+   "released": "2026-12-21 17:34:49Z",
+   "reason": "same 7-byte count/end register swap with the matched sibling's grow shape",
+   "compiles": 2,
+   "distance": 7,
+   "last_problem": "sub_0000000140535F70: 7 byte(s) differ, first at +0xa9: ours 4f 08 4b 8d 14 89 4c 8d / original 47 08 4b 8d 14 80 4c 8d"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

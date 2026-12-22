@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140538630",
+ "target": "sub_0000000140538630",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SmallVec4_140538630::Init, SmallVec10_140538630::Init"
+ ],
+ "functions_verified": [
+  "0x0000000140538630"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "67f9b4bcba8e42c8836e1f398f9ab75a235f1b0fa980577e90ba653158b183d7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:18:21",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-20 01:02:39",
+   "released": "2026-12-20 01:09:29",
+   "reason": "7 bytes: rax/r8 swap for the empty value and the second pointer; rest matches",
+   "compiles": 13,
+   "distance": 7,
+   "last_problem": "sub_0000000140538630: ours is 216 bytes, the original is 209",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

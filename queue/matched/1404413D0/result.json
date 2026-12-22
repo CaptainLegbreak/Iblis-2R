@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404413D0",
+ "target": "sub_00000001404413D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Base, Allowed, SelectOverride"
+ ],
+ "functions_verified": [
+  "0x00000001404413D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7c194fb3f7a77c78ddcd7bd5de3b456d3567cc118e475ce25b8fbae4be40f3a8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:45:10",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 08:56:42",
+   "released": "2026-12-17 09:02:09",
+   "reason": "Three probes187B/14diff aftercorrectAllowedguard: selected0/inputmode RSI/RBXswap +initialzero/saveorder vsnativeRBX/RSI. Namedselector inertremoved; ordinarysecondproberestored. NOTES.",
+   "compiles": 3,
+   "distance": 14,
+   "last_problem": "sub_00000001404413D0: 14 byte(s) differ, first at +0xa: ours 48 89 74 24 40 8b da 33 / original 33 db 48 89 74 24 40 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140426D50",
+ "target": "sub_0000000140426D50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_GetQuest_140426D50"
+ ],
+ "functions_verified": [
+  "0x0000000140426D50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa7",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fef0ab8e61ba239b21442426c451cd00baa97937a4601a42861acf17baf7cd5a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 01:15:31",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:08:51Z",
+   "released": "2026-12-21 04:23:25Z",
+   "reason": "quest start/linked-quest dispatch: logic reproduced (LogQuest 'Started quest', QUESTS_StateDebug 1, linked quest search at game+0x21D8 via +0x310 with tail call of +0x308); 26 B differ in load order (original reads +0x18 before +0x08) and the following block",
+   "compiles": 5,
+   "distance": 1007,
+   "last_problem": "sub_0000000140426D50: ours is 197 bytes, the original is 190",
+   "best": true
+  },
+  {
+   "chat": "2r-l18v",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:53:58Z",
+   "released": "2026-12-22 08:56:53Z",
+   "reason": "byte-equal or close, needs settling: INCONSISTENT   the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):     D2QuestDataStrc::nState sits at 0x14 here but at 0x13 in the verified tree (0x00000001403865A0): fix the layout     D2QuestDataStrc::pfCallback sits at 0x308 here but at 0x280 in the verifi",
+   "compiles": 6,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

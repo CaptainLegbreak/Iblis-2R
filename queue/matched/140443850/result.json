@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140443850",
+ "target": "sub_0000000140443850",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Position_140443850::Position_140443850, Position_140443850::~Position_140443850"
+ ],
+ "functions_verified": [
+  "0x0000000140443850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d57d389744fdfe65a39e31a690d29ea20f1f26e6281e163f1f5deb87b8d2bd33",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:09:30",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 05:52:57",
+   "released": "2026-12-17 05:59:50",
+   "reason": "165/16511 stack/frame bytes only: source20 frame/home outputs vsnative30/local20/24. Scalarpair/real8B Position/lifetime/qualified read allinert; no invented16Balignment/padding/formals.",
+   "compiles": 4,
+   "distance": 11,
+   "last_problem": "sub_0000000140443850: 11 byte(s) differ, first at +0xe: ours 20 48 8b f1 48 8b fa 48 / original 30 48 8b f1 48 8b fa 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

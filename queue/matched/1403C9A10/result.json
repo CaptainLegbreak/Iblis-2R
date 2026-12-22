@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403C9A10",
+ "target": "sub_00000001403C9A10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashKey, <lambda_6e1742494dcf991bcefb952768cd0de6>::operator(), <lambda_6e1742494dcf991bcefb952768cd0de6>::<lambda_6e1742494dcf991bcefb952768cd0de6>"
+ ],
+ "functions_verified": [
+  "0x00000001403C9A10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4547dabc207f89bbb29b3b98eaa0dd0247df6cf9bb653e80105741079b403e6c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:59:02",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 10:48:52",
+   "released": "2026-12-17 10:58:29",
+   "reason": "Identity DWORD hash410B/12operand bytes in bucketcounter/mask and next-keyload order.7scratch incl minimizedreceipt; actual097460 template reused.",
+   "compiles": 7,
+   "distance": 12,
+   "last_problem": "sub_00000001403C9A10: 12 byte(s) differ, first at +0x121: ours d2 4c 39 16 76 45 66 0f / original c9 4c 39 0e 76 45 66 0f",
+   "best": true
+  },
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:23:59Z",
+   "released": "2026-12-22 05:25:00Z",
+   "reason": "Near miss, 12 bytes: blz chained_hash_table rehash with an unsigned int key and identity hash (same source as 14110C450/141334FF0, submitted Dec 22). Only the inner loop differs: the original reads the key before next and uses r9 for the index, r10 for the mask; ours swaps both. Tried next-first, index local, forceinline hash, hoisted mask, empty-bucket skip.",
+   "compiles": 7,
+   "distance": 12,
+   "last_problem": "sub_00000001403C9A10: 12 byte(s) differ, first at +0x121: ours d2 4c 39 16 76 45 66 0f / original c9 4c 39 0e 76 45 66 0f"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

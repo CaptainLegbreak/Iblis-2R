@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D5CE50",
+ "target": "sub_0000000140D5CE50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??B?$Atomic@J@@QEBAJXZ, EntryRef_140D5CE50::IsEmpty, EntryRef_140D5CE50::GetSource"
+ ],
+ "functions_verified": [
+  "0x0000000140D5CE50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9f672d6519da02cd18e0881d9fc597995a96ca039205b07dd7108a113b31a5fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:03:04",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 10:38:51",
+   "released": "2026-12-17 10:49:52",
+   "reason": "Bounded provider169B2homebytes; channel160/169 expiration/materialization phases; or7EEF60 private142Bexact stillignored-formalsetup callerblocker; fullNOTES",
+   "compiles": 6,
+   "distance": null,
+   "last_problem": "sub_0000000140D5CE50: ours ends after 160 bytes, but the original continues (next byte ca)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

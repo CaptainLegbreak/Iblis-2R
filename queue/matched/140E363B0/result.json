@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E363B0",
+ "target": "sub_0000000140E363B0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E363B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d5b23cec9d0d3dd8ac5bda9381a90497873f4a89e1207ed1548a26ab3643ea38",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:03:08",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 02:50:18Z",
+   "released": "2026-12-22 02:58:07Z",
+   "reason": "type stores: original stores the type in each branch, ours sinks them into one store at the join; rest equal (see NOTES.md)",
+   "compiles": 3,
+   "distance": 37,
+   "last_problem": "sub_0000000140E363B0: 37 byte(s) differ, first at +0x8: ours 1d 85 c0 41 b9 18 00 00 / original 1f 85 c0 41 b9 18 00 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

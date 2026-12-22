@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403CDAD0",
+ "target": "sub_00000001403CDAD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetDataSet, DATATBLS_GetLowQualityItemsTable, STATLIST_GetUnitBaseStat, ITEMS_GetItemSeed, UNITS_GetSeed, Roll, SEED_RollLimitedRandomNumber, ClassId"
+ ],
+ "functions_verified": [
+  "0x00000001403CDAD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x434",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "188842710876dbc15438e6ea547058247808cdc0bce75fa69e8439108f2b7ffd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:04:21",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 16:56:35",
+   "released": "2026-12-18 16:59:55",
+   "reason": "Full supported LegacyLowQuality source:1119normalized/native1099 after forceinline realLimitedRandom (initial1040 lackedinlining). FiveNV vsnativefour, dataset/maxdurability/one roles. Result0snapshot/canonicalnames inert. Whole primary flow/knownordinarydeps/source preserved.",
+   "compiles": 5,
+   "distance": 1027,
+   "last_problem": "sub_00000001403CDAD0: ours is 1126 bytes, the original is 1099",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 17:01:15",
+   "released": "2026-12-18 17:03:11",
+   "reason": "Fresh actualClassIdassert helper from exactmodern sibling fixes20B/extraNV:1099normalized/native1099,29 RSI/RDI operandbytes only. One newsourceprobe, fullactuallegacybody and canonicalABI, no prior resulttiming/grammarrepeat. Need newgenuine RA sourceboundary.",
+   "compiles": 6,
+   "distance": 1007,
+   "last_problem": "sub_00000001403CDAD0: ours is 1106 bytes, the original is 1099",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}
