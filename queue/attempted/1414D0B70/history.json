@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 04:37:16Z",
+  "released": "2026-12-22 04:49:19Z",
+  "reason": "sibling of 0x1412C4760, same tail-loop and register blocker",
+  "compiles": 1,
+  "distance": 1019,
+  "last_problem": "sub_00000001414D0B70: ours is 230 bytes, the original is 211",
+  "best": true
+ }
+]
