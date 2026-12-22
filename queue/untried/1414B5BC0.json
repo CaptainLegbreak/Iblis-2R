@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 11:11:01Z",
+  "reason": "Not a target, most likely Botan: it sits among Botan-marked functions (0x1414B5090 to 0x1414B5900), calls Botan's 0x1414B5900, and is an EMSA-style verify (output length from a virtual call, encode into a secure_vector, memcmp, then zero and free the vector). Its library mark is missing; nothing wri"
+ }
+]
