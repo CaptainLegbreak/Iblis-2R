@@ -40,5 +40,15 @@
   "compiles": 5,
   "distance": 1005,
   "last_problem": "Message_1411BB7F0::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115"
+ },
+ {
+  "chat": "2r-23xb",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 00:10:44Z",
+  "released": "2026-12-22 00:14:53Z",
+  "reason": "protobuf SerializeWithCachedSizesToArray, repeated message field 1 via 1411C27D0 (dropped nField) + unknown fields; same length, 16 bytes differ: original keeps this in rsi and the element offset in rdi, MSVC 19.28 swaps them. Tried uint/while/direct RepeatedPtrField/ref/non-const variants. candidate.cpp kept",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "Message_1411BB770::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115"
  }
 ]
