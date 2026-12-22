@@ -630,20 +630,28 @@ def unit_fp(src):
 
 
 OPT_LINE = re.compile(r'^\s*//\s*iblis:\s*opt:(\S+)\s*$', re.M)
+DEFINED_VA_LINE = re.compile(r'^\s*//\s*0x([0-9A-Fa-f]{16})\s*$', re.M)
 
 
 def unit_opt(src):
     """The optimisation preference a unit declares with a line  // iblis: opt:s  (compiled with /Os added after the
-    project flags, so code is favoured for size while the rest of /O2 stays on), or None: the project flags alone.
-    Only for code the image shows was built for size (an instruction choice /Os makes and /O2 never does), not for a
-    near miss. Combines with eh:, fp: and std:. Only levels in toolchain.opt_levels are accepted. The owner's
-    approval, 2026-12-21."""
-    m = OPT_LINE.findall(open(src, encoding='utf-8', errors='replace').read())
+    project flags), or None: the project flags alone. Closed to new use (owner, 2026-12-22): the directive is accepted
+    only in a unit whose every defined function (its `// 0x<VA>` lines) is one of toolchain.opt_levels_units, the four
+    Microsoft-library functions recorded with it before it was withdrawn and the cleanup they verify. Any other unit
+    that declares it is refused."""
+    text = open(src, encoding='utf-8', errors='replace').read()
+    m = OPT_LINE.findall(text)
     if not m:
         return None
     allowed = CFG['toolchain'].get('opt_levels', [])
     if len(set(m)) > 1 or m[0] not in allowed:
         die('%s: "// iblis: opt:%s" is not one of the accepted levels (%s)' % (src, '/'.join(sorted(set(m))), ', '.join(allowed) or 'none'))
+    units = {int(v, 16) for v in CFG['toolchain'].get('opt_levels_units', [])}
+    defined = {int(v, 16) for v in DEFINED_VA_LINE.findall(text)}
+    if not defined or not defined <= units:
+        die('%s: "// iblis: opt:%s" is closed to new use (owner, 2026-12-22); it is kept only for the units already '
+            'recorded with it (%s). Remove the line and match the function with the project flags.'
+            % (src, m[0], ', '.join('0x%016X' % v for v in sorted(units)) or 'none'))
     return m[0]
 
 
