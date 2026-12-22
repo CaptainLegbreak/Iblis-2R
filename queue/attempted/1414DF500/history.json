@@ -9,5 +9,16 @@
   "distance": 1031,
   "last_problem": "sub_00000001414DF500: ours is 303 bytes, the original is 339",
   "best": true
+ },
+ {
+  "chat": "2r-5fe7",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:58:50Z",
+  "released": "2026-12-22 08:01:32Z",
+  "reason": "all 93 instructions equal, only the frame differs: original 0x68 with rsi saved in rcx's home slot, ours 0x78 with both shrink-wrapped saves in the frame; forms tried in NOTES.md",
+  "compiles": 11,
+  "distance": 1003,
+  "last_problem": "sub_00000001414DF500: ours is 336 bytes, the original is 339",
+  "best": true
  }
 ]

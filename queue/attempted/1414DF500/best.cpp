@@ -1,4 +1,5 @@
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 
 union Tagged14005F1C0
 {
@@ -16,43 +17,84 @@ struct Callable_1414DF500
 // A small-buffer callable: word 0 is the vtable of an inline target, or a heap pointer tagged with bit 0.
 struct Function_1414DF500
 {
-    unsigned long long aWords[2];
+    unsigned long long nWord;
+    unsigned long long nCapture;
+    char aStorage[0x18];
 
     Function_1414DF500(const Function_1414DF500& tOther)
     {
-        aWords[0] = 1;
-        sub_00000001400781C0(aWords, tOther.aWords);
-    }
-    Callable_1414DF500* Target() const
-    {
-        return ((Tagged14005F1C0*)this)->bHeap ? (Callable_1414DF500*)(aWords[0] & ~1ull) : (Callable_1414DF500*)this;
+        nWord = 1;
+        sub_00000001400781C0((Storage_1400781C0*)this, (Storage_1400781C0*)&tOther);
     }
     ~Function_1414DF500()
     {
-        Callable_1414DF500* pTarget = Target();
+        Callable_1414DF500* pTarget = (nWord & 1) ? (Callable_1414DF500*)(nWord & ~1ull) : (Callable_1414DF500*)this;
         if (pTarget)
         {
             pTarget->Destroy(false);
             sub_000000014005F1C0((Tagged14005F1C0*)this);
         }
     }
+    void Call(void*& pFirst, void*& pSecond, bool& b) const
+    {
+        Callable_1414DF500* pTarget = (nWord & 1) ? (Callable_1414DF500*)(nWord & ~1ull) : (Callable_1414DF500*)this;
+        bool bCopy = b;
+        pTarget->Invoke(pFirst, pSecond, static_cast<bool&&>(bCopy));
+    }
+    void Call2(void* pFirst, void* pSecond, bool b) const
+    {
+        Callable_1414DF500* pTarget = Get();
+        pTarget->Invoke(pFirst, pSecond, static_cast<bool&&>(b));
+    }
+    void Call3(void* const& pFirst, void* const& pSecond, bool b) const
+    {
+        Get()->Invoke(pFirst, pSecond, static_cast<bool&&>(b));
+    }
+    Callable_1414DF500* Get() const { return (nWord & 1) ? (Callable_1414DF500*)(nWord & ~1ull) : (Callable_1414DF500*)this; }
     void operator()(void* pFirst, void* pSecond, bool bFlag) const
     {
-        Target()->Invoke(pFirst, pSecond, static_cast<bool&&>(bFlag));
+        Callable_1414DF500* pTarget = (nWord & 1) ? (Callable_1414DF500*)(nWord & ~1ull) : (Callable_1414DF500*)this;
+        pTarget->Invoke(pFirst, pSecond, static_cast<bool&&>(bFlag));
     }
+};
+
+struct H { void* p; operator void*() const { return p; } };
+struct B { bool b; operator bool() const { return b; } };
+
+struct Entry_1414DF500
+{
+    unsigned long long nKey;                // 0x00
+    Function_1414DF500 tValue;              // 0x08
 };
 
 struct Node_1414DF500
 {
     Node_1414DF500* pNext;                  // 0x00
-    unsigned long long nKey;                // 0x08
-    Function_1414DF500 tValue;              // 0x10
+    Entry_1414DF500 tEntry;                 // 0x08
 };
 
-struct Entry_1414DF500
+struct Iterator_1414DF500
 {
-    unsigned long long nKey;
-    Function_1414DF500 tValue;
+    Node_1414DF500* pNode;
+    Node_1414DF500** ppBucket;
+    Node_1414DF500** ppEnd;
+
+    void SkipEmpty()
+    {
+        for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
+        {
+            pNode = *ppBucket;
+            if (pNode)
+                return;
+        }
+    }
+    void Next()
+    {
+        if (pNode > (Node_1414DF500*)0)
+            pNode = pNode->pNext;
+        if (pNode <= (Node_1414DF500*)0)
+            SkipEmpty();
+    }
 };
 
 struct Table_1414DF500
@@ -60,53 +102,27 @@ struct Table_1414DF500
     char pad0[0x38];
     unsigned long long nBucketCount;        // 0x38
     Node_1414DF500** ppBuckets;             // 0x40
-
-    struct Iterator
-    {
-        Node_1414DF500** ppBucket;
-        Node_1414DF500** ppEnd;
-        Node_1414DF500* pNode;
-
-        void SkipEmpty()
-        {
-            while (!pNode && ++ppBucket < ppEnd)
-                pNode = *ppBucket;
-        }
-    };
+    void sub_00000001414DF500(void* pFirst, void* pSecond, bool bFlag);
 };
 
 // Calls every registered callback with the two arguments and the flag.
 // 0x00000001414DF500
 void sub_00000001414DF500(Table_1414DF500* pTable, void* pFirst, void* pSecond, bool bFlag)
 {
-    Node_1414DF500** ppBucket = pTable->ppBuckets;
-    if (!ppBucket)
+    
+    
+    if (!pTable->ppBuckets)
         return;
-    Node_1414DF500** ppEnd = ppBucket + pTable->nBucketCount;
-    Node_1414DF500* pNode = *ppBucket;
-    if (!pNode)
+    
+    Iterator_1414DF500 it;
+    it.pNode = *pTable->ppBuckets;
+    it.ppBucket = pTable->ppBuckets;
+    it.ppEnd = pTable->ppBuckets + pTable->nBucketCount;
+    if (!it.pNode)
+        it.SkipEmpty();
+    for (; it.pNode; it.Next())
     {
-        while (++ppBucket < ppEnd)
-        {
-            pNode = *ppBucket;
-            if (pNode)
-                break;
-        }
-    }
-    while (pNode)
-    {
-        Entry_1414DF500 tEntry = { pNode->nKey, pNode->tValue };
+        Entry_1414DF500 tEntry = it.pNode->tEntry;
         tEntry.tValue(pFirst, pSecond, bFlag);
-        if (pNode)
-            pNode = pNode->pNext;
-        if (!pNode)
-        {
-            while (++ppBucket < ppEnd)
-            {
-                pNode = *ppBucket;
-                if (pNode)
-                    break;
-            }
-        }
     }
 }
