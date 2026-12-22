@@ -24,11 +24,25 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+// iblis: differs the string this copies into is this unit's own type
 
-struct Registry_140670C80;
+struct Registry_140670C80
+{
+    struct Group
+    {
+        char aUnk00[0x68];
+        int nKey;                           // 0x68
+        char aUnk6C[0x1C8 - 0x6C];
+    };
+    Group aGroups[1];
+};
 extern Registry_140670C80 g_0000000141F892A0;   // 0x0000000141F892A0
-extern int g_0000000141EBE5EC;   // 0x0000000141EBE5EC
+// iblis: differs the registry of input bindings, by its layout
+extern int g_PlayerIndex;   // 0x0000000141EBE5EC
+int sub_0000000140162490(Registry_140670C80* pRegistry, int nKey);   // 0x0000000140162490
+// iblis: differs the owner is the registry this unit lays out
 int sub_00000001401620A0(Registry_140670C80* pRegistry, int nGroup, int nValue);   // 0x00000001401620A0
+// iblis: differs the owner is the registry this unit lays out
 
 struct StringView_140670C80
 {
@@ -61,28 +75,38 @@ struct String_140670C80
 
 struct Request_140670C80
 {
-    int nId = 0;                            // 0x00
-    int n04 = 0;                            // 0x04
+    struct Ids { int nId; int nBaseId; } tIds = {};  // 0x00
     int nKind = 0;                          // 0x08
     String_140670C80 sName;                 // 0x10
     void* p38 = nullptr;                    // 0x38
 
-    explicit Request_140670C80(const StringView_140670C80* pName)
-        : sName(pName->pData, pName->nSize)
+    __forceinline Request_140670C80(int nValue, bool bBase, const StringView_140670C80& tName)
+        : sName(tName.pData, tName.nSize)
     {
+        static Initializer_0000000140157A00 s_tInit;
+        const unsigned int nGroup = g_PlayerIndex;
+        const int nFound = sub_00000001401620A0(&g_0000000141F892A0, nGroup, nValue);
+        if (bBase)
+        {
+            tIds.nId = sub_0000000140162490(&g_0000000141F892A0, g_0000000141F892A0.aGroups[nGroup].nKey);
+            tIds.nBaseId = nFound;
+            nKind = 2;
+        }
+        else
+        {
+            tIds.nId = nFound;
+            nKind = 1;
+        }
     }
 };
 
 struct Handler_140670C80;
 void sub_0000000140670EA0(Handler_140670C80* pThis, Request_140670C80* pRequest);   // 0x0000000140670EA0
 
-// Sends a kind-1 request named by the view, with the id the registry gives the value.
+// Sends the request for the value, named by the view.
 // 0x0000000140670C80
 void sub_0000000140670C80(Handler_140670C80* pThis, int nValue, const StringView_140670C80* pName)
 {
-    Request_140670C80 tRequest(pName);
-    static Initializer_0000000140157A00 s_tInit;
-    tRequest.nId = sub_00000001401620A0(&g_0000000141F892A0, g_0000000141EBE5EC, nValue);
-    tRequest.nKind = 1;
+    Request_140670C80 tRequest(nValue, false, *pName);
     sub_0000000140670EA0(pThis, &tRequest);
 }

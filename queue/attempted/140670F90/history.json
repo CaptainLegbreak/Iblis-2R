@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:05:04Z",
+  "released": "2026-12-22 19:08:59Z",
+  "reason": "everything but the home slot of the first save (rsp+10h in the original, rsp+18h in ours) and rbx/rdi swapped, under a /GS cookie; see NOTES.md",
+  "compiles": 1,
+  "distance": 10,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x57; gave the index register to the guard read at +0x66; moved the static guard's initialiser inline at +0x81 (54 bytes)): sub_0000000140670F90: 10 byte(s) differ, first at +0x4: ours 18 57 48 81 ec 90 00 00 / original 10 57 48 81 ec 90 00 00",
+  "best": true
+ }
+]
