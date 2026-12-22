@@ -7,9 +7,7 @@ struct Vector3_1400D4D60
     Vector3_1400D4D60() {}
     Vector3_1400D4D60(float x, float y, float z) : fX(x), fY(y), fZ(z) {}
     Vector3_1400D4D60 operator+(const Vector3_1400D4D60& o) const { return Vector3_1400D4D60(fX + o.fX, fY + o.fY, fZ + o.fZ); }
-    Vector3_1400D4D60 operator-(const Vector3_1400D4D60& o) const { return Vector3_1400D4D60(fX - o.fX, fY - o.fY, fZ - o.fZ); }
     Vector3_1400D4D60 operator*(float f) const { return Vector3_1400D4D60(fX * f, fY * f, fZ * f); }
-    float Dot(const Vector3_1400D4D60& o) const { return fX * o.fX + fY * o.fY + fZ * o.fZ; }
 };
 
 struct Vec3_1408D8650
@@ -24,7 +22,7 @@ struct Vec3_1408D8650
 inline Vec3_1408D8650 operator+(const Vec3_1408D8650& l, const Vec3_1408D8650& r) { Vec3_1408D8650 t; for (int i = 0; i < 3; ++i) t.a[i] = l.a[i] + r.a[i]; return t; }
 inline Vec3_1408D8650 operator-(const Vec3_1408D8650& l, const Vec3_1408D8650& r) { Vec3_1408D8650 t; for (int i = 0; i < 3; ++i) t.a[i] = l.a[i] - r.a[i]; return t; }
 inline Vec3_1408D8650 operator*(const Vec3_1408D8650& l, float f) { Vec3_1408D8650 t; for (int i = 0; i < 3; ++i) t.a[i] = l.a[i] * f; return t; }
-inline float Dot(const Vec3_1408D8650& l, const Vec3_1408D8650& r) { float f = 0.0f; for (int i = 0; i < 3; ++i) f += l.a[i] * r.a[i]; return f; }
+inline float Dot(const Vec3_1408D8650& l, const Vec3_1408D8650& r) { return l.a[0] * r.a[0] + l.a[1] * r.a[1] + l.a[2] * r.a[2]; }
 
 struct Quaternion_1400D4D60
 {
@@ -34,7 +32,23 @@ struct Quaternion_1400D4D60
     float fW;
 };
 
-Vector3_1400D4D60 sub_00000001400D4D60(const Quaternion_1400D4D60& tQuat, const Vector3_1400D4D60& tVector);   // 0x00000001400D4D60
+inline Vector3_1400D4D60 Cross_1400D4D60(const Vector3_1400D4D60& a, const Vector3_1400D4D60& b)
+{
+    return Vector3_1400D4D60(a.fY * b.fZ - a.fZ * b.fY, a.fZ * b.fX - a.fX * b.fZ, a.fX * b.fY - a.fY * b.fX);
+}
+
+namespace {
+// Rotates a vector by a unit quaternion: v + 2 * (q x (q x v + w * v)).
+// 0x00000001400D4D60
+__declspec(noinline) Vector3_1400D4D60 sub_00000001400D4D60(const Quaternion_1400D4D60& tQuat, const Vector3_1400D4D60& tVector)
+{
+    Vector3_1400D4D60 tAxis(tQuat.fX, tQuat.fY, tQuat.fZ);
+    Vector3_1400D4D60 tCross = Cross_1400D4D60(tAxis, tVector) + tVector * tQuat.fW;
+    Vector3_1400D4D60 tResult;
+    tResult = Cross_1400D4D60(tAxis, tCross) * 2.0f + tVector;
+    return tResult;
+}
+}
 
 extern const Vector3_1400D4D60 g_000000014165BD90;   // 0x000000014165BD90
 extern const Vec3_1408D8650 g_000000014165BDB0;   // 0x000000014165BDB0
@@ -57,13 +71,14 @@ Vec3_1408D8650 Camera_1408D8650::GroundPoint() const
     if (bOverride)
         return tOverride;
     Vec3_1408D8650 tOrigin = tPosition;
-    Vec3_1408D8650 tDirection;
-    tDirection = sub_00000001400D4D60(tRotation, g_000000014165BD90);
+    Vec3_1408D8650 tResult = g_000000014165BDB0;
+    Vector3_1400D4D60 tRotated;
+    tRotated = sub_00000001400D4D60(tRotation, g_000000014165BD90);
+    Vec3_1408D8650 tDirection = tRotated;
     Vec3_1408D8650 tNormal(0.0f, 1.0f, 0.0f);
     Vec3_1408D8650 tPlane(0.0f, 0.0f, 0.0f);
-    Vec3_1408D8650 tResult = g_000000014165BDB0;
     float fDenominator = Dot(tDirection, tNormal);
-    if (fDenominator < 0.0f)
+    if (!(fDenominator >= 0.0f))
     {
         float fT = Dot(tPlane - tOrigin, tNormal) / fDenominator;
         tResult = tDirection * fT + tOrigin;
