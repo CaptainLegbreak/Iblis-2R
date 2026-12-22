@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 20:42:17Z",
+  "released": "2026-12-22 21:02:49Z",
+  "reason": "2 instructions: the first range compare (+0x15B) loads the range into ecx in the original and eax in ours",
+  "compiles": 9,
+  "distance": 1004,
+  "last_problem": "sub_00000001403D2A50: ours is 632 bytes, the original is 625",
+  "best": true
+ }
+]
