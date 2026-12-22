@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:18:35Z",
+  "released": "2026-12-22 10:23:16Z",
+  "reason": "Path ctor (Path_140B1AA90(StringView, int nBase)): empty view -> empty inline string (cap 0x800000000000009A) and zero fields at 0xB8/0xC0/0xC8; absolute path (/ or \\ or X:/ X:\\) -> B1A2E0(this, view, 0, 0x80000000); else FNV-1a hash of the text seeded with (long long)nBase -> B1A2E0(this, view, hash, nBase). 60 bytes off: MSVC here jump-threads the c==0 drive-letter exit past the hash loop (duplicating its prologue), the original sends it to the shared 'lea rcx,[rdx+1]; mov r8,r10; test al,al' block; also the empty-init store order. Tried several IsAbsolute/hash loop forms.",
+  "compiles": 8,
+  "distance": 60,
+  "last_problem": "Path_140B1AA90::Path_140B1AA90: 60 byte(s) differ, first at +0x2a: ours 1d 80 7a 01 3a 75 17 0f / original 14 80 7a 01 3a 75 0e 0f",
+  "best": true
+ }
+]
