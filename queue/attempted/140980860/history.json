@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "sub_0000000140980860: ours is 332 bytes, the original is 326",
   "best": true
+ },
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:35:09Z",
+  "released": "2026-12-22 12:36:12Z",
+  "reason": "only re-checked: the rejected submission is 332 of 326 bytes; the image frames with rbp",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "sub_0000000140980860: ours is 332 bytes, the original is 326"
  }
 ]
