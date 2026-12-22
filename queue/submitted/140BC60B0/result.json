@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BC60B0",
+ "target": "sub_0000000140BC60B0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BC60B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "711e8542ee30009476a5d4844c68381bdd44711a8ff3059b0f21bdccfbccf0d4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:27:00",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-16 20:49:51",
+   "released": "2026-12-17 06:12:12",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:15:16Z",
+   "released": "2026-12-21 03:19:12Z",
+   "reason": "hex encoder: logic and layout equal; only pOut/nNeeded swap between rbx and r11 (1 byte from the REX on the final store); tried 7 forms",
+   "compiles": 9,
+   "distance": 1001,
+   "last_problem": "sub_0000000140BC60B0: ours is 167 bytes, the original is 168",
+   "best": true
+  }
+ ]
+}
