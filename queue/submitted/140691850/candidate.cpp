@@ -1,7 +1,4 @@
-// Allocates the 0x1C0-byte widget from the shared allocator, runs the base constructor with the two arguments, then
-// sets the derived class's vtable and its fields (scales 1.0 and 2.0, a 6,000,000,000 limit, a count of 1). Null
-// when the allocation fails.
-struct Allocator_14018B820
+struct Allocator_140691850
 {
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
@@ -9,23 +6,23 @@ struct Allocator_14018B820
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_0000000141741278[];   // 0x0000000141741278
 void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+// iblis: differs the caller passes the constructor its two arguments, which its body may never read
 
+struct Tail_140691850 { float f0; float f4; int n8; };
 #pragma pack(push, 4)
 struct Object_140691850
 {
-    const void* pVtbl;                      // 0x000
+    const void* volatile pVtbl;             // 0x000 (volatile: the original keeps the order of this store and the members set after it)
     char unk0x008[0x168 - 0x8];
     void* p168;                             // 0x168
-    float f170;                             // 0x170
-    float f174;                             // 0x174
-    int n178;                               // 0x178
-    char unk0x17C[0x180 - 0x17C];
+    Tail_140691850 t170;                    // 0x170
+    char unk0x17C[4];
     void* p180;                             // 0x180
-    long long n188;                         // 0x188
-    long long n190;                         // 0x190
+    unsigned long long n188;                // 0x188
+    unsigned long long n190;                // 0x190
     char unk0x198[0x1B8 - 0x198];
     int n1B8;                               // 0x1B8
-    char unk0x1BC[0x1C0 - 0x1BC];
+    int n1BC;                               // 0x1BC
 };
 #pragma pack(pop)
 
@@ -35,18 +32,18 @@ inline Object_140691850* Construct_140691850(Object_140691850* pThis, void* pFir
     pThis->pVtbl = g_0000000141741278;
     pThis->p168 = 0;
     pThis->p180 = 0;
-    pThis->n1B8 = 0;
-    pThis->n178 = 0;
-    pThis->f170 = 1.0f;
-    pThis->f174 = 2.0f;
-    pThis->n188 = 6000000000ll;
+    pThis->t170 = { 1.0f, 2.0f, 0 };
+    pThis->n188 = 0x165A0BC00;
+    *(int volatile*)&pThis->n1B8 = 0;
     pThis->n190 = 1;
     return pThis;
 }
 
+// Allocates the 0x1C0-byte object from the shared allocator, runs the base constructor with the two arguments, then sets
+// the derived class's vtable and members. Null when the allocation fails.
 // 0x0000000140691850
 Object_140691850* sub_0000000140691850(void* pUnused, void* pFirst, void* pSecond)
 {
-    void* pMemory = reinterpret_cast<Allocator_14018B820*>(g_0000000141A87F18)->Alloc(0x1C0, 4);
+    void* pMemory = reinterpret_cast<Allocator_140691850*>(g_0000000141A87F18)->Alloc(0x1C0, 4);
     return pMemory ? Construct_140691850((Object_140691850*)pMemory, pFirst, pSecond) : 0;
 }
