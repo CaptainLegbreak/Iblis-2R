@@ -1,5 +1,8 @@
 extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
 #pragma intrinsic(memcpy)
+extern "C" unsigned long long __cdecl strlen(const char* sz);
+#pragma intrinsic(strlen)
+extern const char g_0000000141658B34[];   // 0x0000000141658B34
 
 struct IAllocator_14064E370;
 struct IAllocator_14064E370VTable
@@ -46,10 +49,7 @@ inline String_14064E370::String_14064E370(const char* pText)
     nSize = 0;
     pData = aBuffer;
     aBuffer[0] = '\0';
-    unsigned long long n = (unsigned long long)-1;
-    do
-        ++n;
-    while (pText[n]);
+    unsigned long long n = strlen(pText);
     nCapacity = 0x1F;
     bNotOwned = 1;
     sub_000000014005CEC0(reinterpret_cast<String_14005CEC0*>(this), n);
@@ -86,6 +86,6 @@ template <class T> inline const T& Clamp_14064E370(const T& tValue, const T& tLo
 void sub_000000014064E370(int nVolume)
 {
     float fClamped = Clamp_14064E370((float)nVolume / 255.0f, 0.0f, 1.0f);
-    String_14064E370 tBus("master");
+    String_14064E370 tBus(g_0000000141658B34);
     sub_0000000140650590(&tBus, fClamped);
 }

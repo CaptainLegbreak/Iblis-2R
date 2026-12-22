@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140692720",
+ "target": "sub_0000000140692720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Length_140692720"
+ ],
+ "functions_verified": [
+  "0x0000000140692720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "69f5972056171c5d27fca33da0daeb26a5938fa75c7d74ef96a4c502e23b5478",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:01:33",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 06:41:28",
+   "released": "2026-12-17 06:44:55",
+   "reason": "Six bounded string-length/index boundary variants; best166B2bytes only commutative CMP SIB/REX [R8+RBX] versus native[RBX+R8]. Positiveif length fixes allotherbytes.",
+   "compiles": 6,
+   "distance": 2,
+   "last_problem": "sub_0000000140692720: 2 byte(s) differ, first at +0x73: ours 41 80 3c 18 00 75 f6 eb / original 42 80 3c 03 00 75 f6 eb",
+   "best": true
+  }
+ ]
+}

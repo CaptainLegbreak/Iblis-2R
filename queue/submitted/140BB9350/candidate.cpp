@@ -7,9 +7,15 @@ static inline const float& Clamp_140BB9350(const float& fValue, const float& fLo
     return fValue < fLow ? fLow : (fHigh < fValue ? fHigh : fValue);
 }
 
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param3_140BB9350 { short value; };
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param2_140BB9350 { short value; };
 // 0x0000000140BB9350
-void sub_0000000140BB9350(short nX, short nY, short nUnused1, short nUnused2, float* pX, float* pY)
+void sub_0000000140BB9350(short nX, short nY, Param2_140BB9350 nUnused1_p, Param3_140BB9350 nUnused2_p, float* pX, float* pY)
 {
+    Param2_140BB9350 nUnused1_c = nUnused1_p;
+    Param3_140BB9350 nUnused2_c = nUnused2_p;
     *pX = nX;
     *pY = nY;
     float fLength = sqrtf(*pX * *pX + *pY * *pY);

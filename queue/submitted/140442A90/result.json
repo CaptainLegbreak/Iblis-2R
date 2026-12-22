@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140442A90",
+ "target": "sub_0000000140442A90",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140442A90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8fa7f5e8a42a3ce1c89cf8f96f88c295bd2bc0d9a963bd9c9512e803e5de319e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:01:28",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:10:03",
+   "released": "2026-12-12 05:13:45",
+   "reason": "tail call through stored fn ptr at +8: original loads it first (mov r9,[rcx+8]; jmp r9); plain/member/virtual/inline-helper forms give jmp [r9+8] (15 B); volatile read gives jmp reg with rax/r9 swapped (8 B)",
+   "compiles": 10,
+   "distance": 8,
+   "last_problem": "sub_0000000140442A90: 8 byte(s) differ, first at +0x0: ours 48 8b 41 08 4c 8b ca 41 / original 4c 8b 49 08 48 8b c2 41",
+   "best": true
+  },
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:34:47",
+   "released": "2026-12-12 06:37:01",
+   "reason": "register-jump callback family (pfn loaded into r9 first); plain call, typedef and inline template helper give jmp [r9+8]; see NOTES.md",
+   "compiles": 4,
+   "distance": 15,
+   "last_problem": "sub_0000000140442A90: 15 byte(s) differ, first at +0x0: ours 48 8b c2 4c 8b c9 41 8b / original 4c 8b 49 08 48 8b c2 41"
+  }
+ ]
+}
