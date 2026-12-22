@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:47:07Z",
+  "released": "2026-12-22 03:52:54Z",
+  "reason": "register assignment only; same length",
+  "compiles": 8,
+  "distance": 63,
+  "last_problem": "sub_000000014057F360: 63 byte(s) differ, first at +0x2: ours 5c 24 20 55 48 83 ec 20 / original 6c 24 20 56 48 83 ec 20",
+  "best": true
+ }
+]
