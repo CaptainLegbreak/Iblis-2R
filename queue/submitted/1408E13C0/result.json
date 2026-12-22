@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408E13C0",
+ "target": "sub_00000001408E13C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Path_1408E13C0::Path_1408E13C0, Path_1408E13C0::~Path_1408E13C0, Function_1408E13C0::Function_1408E13C0, Function_1408E13C0::~Function_1408E13C0, RefCount_0000000140847080::IncrefNz, Handle_1408E13C0::Handle_1408E13C0, Handle_1408E13C0::~Handle_1408E13C0, Loaded_1407B9E10::~Loaded_1407B9E10, Loader_1407B9990::LoadNow, GetLoader, Request_1408E13C0::Request_1408E13C0, Request_1408E13C0::~Request_1408E13C0, SharedPtr_1408E13C0::SharedPtr_1408E13C0, SharedPtr_1408E13C0::~SharedPtr_1408E13C0"
+ ],
+ "functions_verified": [
+  "0x00000001408E13C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2d7f7cd57ab63b46313f70defc56aeb8f36a3324b286c8b6eb3e8a6038859343",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:17:10",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": []
+}
