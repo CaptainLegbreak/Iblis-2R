@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "time": "2026-12-22 07:50:21Z",
+  "reason": "hand-written MMX assembly (libvpx bilinear predict 8x8); third-party, no C++ source reproduces it"
+ }
+]
