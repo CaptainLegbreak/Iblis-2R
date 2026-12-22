@@ -1,6 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-18 19:43:51
-
-Source identity independently anchored SkillSrvDo133; full actual SkillAss.cpp433/005D2250, supported586D20 andreal CanImpregnate target/callback source read. All directdeps ordinary known; no protected/networkbody. Full Target Validate+retailnull/type5 assertions retained, actual48B ParamsExpire1C=-1/state24=110/callback28.
-Five bounded probes: first raw307/normalized293/native303; simple sourceTarget causes targetloadedRDI, CMPself+JE then TESTnonnull, native loadsRAX and XOR EDI/CMOVNE RDI,RAX beforeTEST. Paramszeroing also differs: source XOR EAX twozero stores thencallbackLEA; nativecallbackLEA first +twoimmediateDWORD0 stores. No EQUAL.
-Actual nullableTarget result-join source327raw/313norm worse; directaggregatecomplete48BParams spelling291raw/277norm worse; actual PathTarget helper +supportedopaquevoid*callback323raw/309norm worse; labelledpartialzero constructor (onlyduration/flags, allotherfieldsassignedbeforeApply)307raw/293norm inert. Restored whole primary-like baseline in candidate, other meaningfulsource artifacts/tries retained. Neither shortlength difference nor2removedassertmessages means exact. No fakeclobbers/flags/omittedformals/alteredasserts orchecker. Future actual target-return/nullfact andrecordconstructorphase evidence required, not broadgrammar.
