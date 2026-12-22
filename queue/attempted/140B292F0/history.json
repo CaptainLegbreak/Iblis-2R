@@ -9,5 +9,16 @@
   "distance": 1006,
   "last_problem": "sub_0000000140B292F0: ours is 170 bytes, the original is 164",
   "best": true
+ },
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:21:40Z",
+  "released": "2026-12-22 19:22:04Z",
+  "reason": "4 bytes: the saved path pointer sits in the home slot at +0x48 instead of +0x40, and the buffer address goes through rax instead of rdx",
+  "compiles": 309,
+  "distance": 4,
+  "last_problem": "File_140B292F0::File_140B292F0: 4 byte(s) differ, first at +0x36: ours 48 48 c7 43 08 00 00 00 / original 40 48 c7 43 08 00 00 00",
+  "best": true
  }
 ]
