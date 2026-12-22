@@ -12,3 +12,7 @@ before `mov rdi, rcx; dec r10`, ours after. Needed to get this close: byte-width
 (`(unsigned char)(bLong & (unsigned char)~(unsigned char)p)`), _mm_storeu_ps on the cast vector (movups rather than
 movdqu), and moving the end pointer in place while a copy (pStop) is kept for the tail. Tried for the tail: count in
 a local, byte difference, a shift, an inline helper.
+
+## 2r-m14k (claude), 2026-12-22 12:16:32Z
+
+Only the place of movzx eax, dx before rep stosw is left; build settings, statement orders and argument wrappers don't move it (bulk scans of 2026-12-22).
