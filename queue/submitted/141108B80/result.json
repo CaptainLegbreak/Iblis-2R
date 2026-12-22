@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141108B80",
+ "target": "Owner_141108B80::sub_0000000141108B80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::~Function_14008F8C0, ??_GFunction_14008F8C0@@QEAAPEAXI@Z, Metadata_141108B80::Metadata_141108B80, Metadata_141108B80::~Metadata_141108B80, Message_00000001411765B0::Message_00000001411765B0, Message_00000001411765B0::~Message_00000001411765B0, Message_00000001411765B0::CopyFrom, Message_00000001411765B0::Equals, Message_000000014119D330::Message_000000014119D330, Message_000000014119D330::CopyFrom, Message_00000001411EA160::Message_00000001411EA160, Message_00000001411EA160::mutable_18, Message_00000001411EA160::mutable_20, Message_00000001411EA160::mutable_28, Message_00000001411EA160::~Message_00000001411EA160, Request_141108B80::~Request_141108B80, Request_141108B80::Request_141108B80, Kept_141108B80::Kept_141108B80, Kept_141108B80::Kept_141108B80, Lock_141108B80::Lock_141108B80, Lock_141108B80::~Lock_141108B80, KeptCallback_141108B80::KeptCallback_141108B80, KeptCallback_141108B80::KeptCallback_141108B80, KeptCallback_141108B80::~KeptCallback_141108B80, Callable_141108B80::Callable_141108B80, Callable_141108B80::Callable_141108B80, Callable_141108B80::~Callable_141108B80, FunctionImpl_141108B80::FunctionImpl_141108B80, Owner_141108B80::HasAccount, ?0UFunctionImpl_141108B80"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000141108B80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b3ae4b5e4577da418060d3ee9b737a535ed015fa8b3803d634fb8c9808220a94",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:09:33",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}
