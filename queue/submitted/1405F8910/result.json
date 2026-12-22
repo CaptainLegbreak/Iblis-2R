@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405F8910",
+ "target": "sub_00000001405F8910",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): List_1405F8910::Clear, List_1405F8910::~List_1405F8910, Vector_1405F8910::~Vector_1405F8910, Entries_1405F8910::~Entries_1405F8910, Object_1405F8910::~Object_1405F8910, ??_GObject_1405F8910@@QEAAPEAXI@Z, FreeItems"
+ ],
+ "functions_verified": [
+  "0x00000001405F8910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "89eaa05a6ab83fbca24db0caaa536e9eabb2e580741c8748a8dc2bcd11af9ff8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:14:02",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 2,
+ "history": []
+}
