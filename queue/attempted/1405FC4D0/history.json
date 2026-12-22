@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:16:16Z",
+  "released": "2026-12-22 07:26:16Z",
+  "reason": "39 bytes: registry/pool register swap; layout and GS match; notes in NOTES.md",
+  "compiles": 8,
+  "distance": 39,
+  "last_problem": "sub_00000001405FC4D0: 39 byte(s) differ, first at +0x21: ours 48 8b e9 e8 00 00 00 00 / original 4c 8b f1 e8 67 c4 f4 ff",
+  "best": true
+ }
+]
