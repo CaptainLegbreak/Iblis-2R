@@ -10,3 +10,7 @@ candidate.cpp has the same instructions in the same order; only the register spl
 keeps the table in rdi and the index in ebp and saves r14 without ever using it; ours uses rbp/r14 and saves rdi.
 Tried: resize as a forceinline free function and as an array member, a local array pointer/reference, four outer
 control-flow forms.
+
+## 2r-cx7a (claude), 2026-12-22 03:01:19Z
+
+208 of 207 bytes. The original saves r14 at [rsp+50h] and never uses it (as 0x14093F770 and 0x1413B3570 do), so a value was dropped after register allocation; without it ours puts this in rbp instead of rdi and the index in r14d. The logic and the resize helper are right: SetSize(n) { old = nSize; if (n > old && !Reserve(n)) return false; nSize = n; fill from old }.

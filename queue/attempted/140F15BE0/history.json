@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140F15BE0: ours is 208 bytes, the original is 207",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:01:11Z",
+  "released": "2026-12-22 03:01:19Z",
+  "reason": "208 of 207 bytes. The original saves r14 at [rsp+50h] and never uses it (as 0x14093F770 and 0x1413B3570 do), so a value was dropped after register allocation; without it ours puts this in rbp instead of rdi and the index in r14d. The logic and the resize helper are right: SetSize(n) { old = nSize; if (n > old && !Reserve(n)) return false; nSize = n; fill from old }.",
+  "compiles": 13,
+  "distance": 1001,
+  "last_problem": "sub_0000000140F15BE0: ours is 208 bytes, the original is 207"
  }
 ]
