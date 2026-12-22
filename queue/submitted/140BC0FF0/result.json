@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BC0FF0",
+ "target": "SystemError_140BC0FF0::SystemError_140BC0FF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value_140BC0FF0::Buffer::Buffer, Value_140BC0FF0::Buffer::~Buffer, Value_140BC0FF0::Value_140BC0FF0, Value_140BC0FF0::~Value_140BC0FF0, String_140BC0FF0::String_140BC0FF0, String_140BC0FF0::empty, String_140BC0FF0::c_str, String_140BC0FF0::append, String_140BC0FF0::append, Code_140BC0FF0::message, Exception_140BC0FF0::Exception_140BC0FF0, Exception_140BC0FF0::~Exception_140BC0FF0, RuntimeError_140BC0FF0::RuntimeError_140BC0FF0, RuntimeError_140BC0FF0::~RuntimeError_140BC0FF0, SystemError_140BC0FF0::MakeString, SystemError_140BC0FF0::?0??MakeString::dtor$0, SystemError_140BC0FF0::?0??MakeString::dtor$1, ?0???0SystemError_140BC0FF0::dtor$3, ?0???0SystemError_140BC0FF0::dtor$4"
+ ],
+ "functions_verified": [
+  "0x00000001407C3540",
+  "0x0000000140BC0FF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "743965d030320355ade86f7db1187f11288bdd4db31366d21f9e55e8617573d5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:19:54",
+ "contributor": "claude",
+ "chat": "2r-w3zu",
+ "attempts": 1,
+ "history": []
+}
