@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:38:08Z",
+  "released": "2026-12-22 10:46:42Z",
+  "reason": "2 bytes at +0xda. The second lookup (inside the inlined insert) is 'mov rax,[rax]; test rax,rax' in the original; ours is 'cmp [rax],r15' (3 bytes shorter) from every plain source, or 'mov rcx,[rax]; test rcx,rcx' with _ReadWriteBarrier after the load (this source: 2 bytes). The frame needs 0x30 bytes for iterators although 0x141136C60 fills 0x18: probably a second, dead iterator (an end() or a returned one); this source gets the size with two padding members. Tried: end() comparisons by value and by reference, named, copied, sliced and assigned iterators, inserts returning pair/iterator/pointer/reference, volatile reads, barriers, automut.",
+  "compiles": 16,
+  "distance": 2,
+  "last_problem": "sub_00000001410F3120: 2 byte(s) differ, first at +0xda: ours 08 48 85 c9 75 69 48 8b / original 00 48 85 c0 75 69 48 8b",
+  "best": true
+ }
+]
