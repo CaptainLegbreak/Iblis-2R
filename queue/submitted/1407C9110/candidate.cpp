@@ -35,12 +35,16 @@ struct Stream_1407C9110
     unsigned long long Tell() { return pCursor->pCur - pCursor->pBegin; }
 };
 
-static __forceinline bool Consume_1407C9110(Stream_1407C9110& is, unsigned char c)
+static __forceinline char PeekAt_1407C9110(Stream_1407C9110& is)
 {
     Cursor_1404C5F20* p = is.pCursor;
-    if (p->pCur != p->pEnd && *p->pCur == c)
+    return p->pCur != p->pEnd ? (char)*p->pCur : '\0';
+}
+static __forceinline bool Consume_1407C9110(Stream_1407C9110& is, char c)
+{
+    if (PeekAt_1407C9110(is) == c)
     {
-        ++p->pCur;
+        is.Skip();
         return true;
     }
     return false;
@@ -72,21 +76,19 @@ void Reader_1407C9110::SkipWhitespaceAndComments(Stream_1407C9110& is)
         {
             while (true)
             {
-                Cursor_1404C5F20* p = is.pCursor;
                 if (is.Peek() == 0)
                 {
-                    nErrorOffset = p->pCur - p->pBegin;
+                    nErrorOffset = is.Tell();
                     nErrorCode = 17;
                     return;
                 }
-                else if (p->pCur != p->pEnd && *p->pCur == '*')
+                else if (Consume_1407C9110(is, '*'))
                 {
-                    ++p->pCur;
                     if (Consume_1407C9110(is, '/'))
                         break;
                 }
-                else if (p->pCur != p->pEnd)
-                    ++p->pCur;
+                else
+                    is.Skip();
             }
         }
         else if (Consume_1407C9110(is, '/'))
