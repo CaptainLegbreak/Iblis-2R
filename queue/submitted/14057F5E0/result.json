@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014057F5E0",
+ "target": "sub_000000014057F5E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, OwnedPtr_14057F5E0::OwnedPtr_14057F5E0, Element_14057F5E0::Element_14057F5E0, MoveIterator_14057F5E0::MoveIterator_14057F5E0, MoveIterator_14057F5E0::operator*, MoveIterator_14057F5E0::operator++, MoveIterator_14057F5E0::operator!=, MoveIterator_14057F5E0::operator-, CopyRange, Assign"
+ ],
+ "functions_verified": [
+  "0x000000014057F5E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f04b7e2f83a308cf96864112f802f915ac3bd037bb1cab58f2aebc8a2d1c7e36",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:44:52",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-20 03:01:20",
+   "released": "2026-12-20 03:07:40",
+   "reason": "lane stopped; see NOTES.md",
+   "compiles": 1,
+   "distance": 1336,
+   "last_problem": "sub_000000014057F5E0: ours is 3 bytes, the original is 339",
+   "best": true
+  }
+ ]
+}
