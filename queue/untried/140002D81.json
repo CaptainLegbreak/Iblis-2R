@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "time": "2026-12-22 07:47:28Z",
+  "reason": "hand-written SSE2 assembly (libvpx vp8 6-tap filter: args spilled above push rbp, xmm6/xmm7 saved with movdqa at rsp); third-party, no C++ source reproduces it"
+ }
+]
