@@ -1681,3 +1681,18 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
   shared (0x1413B54B0).
 - **push_back of an element that may live in the array**: grow with `Reserve(nCapacity + 1)`, not `nSize + 1`, and construct in an `if`/`else`
   (one placement new per arm) after naming the slot; a `?:` selects the address first (0x14082D670).
+
+## Aliasing, EnTT accessors and home slots (2r-9zy1, 2026-12-21)
+
+- **A register swap that no reordering moves can be aliasing.** `__restrict` on the object parameter solved the generated
+  message destructors (family of 11, 0x1411CF260) that had been released eleven times over `this` and the string in
+  rdi/rsi. Try it on every pointer parameter before giving up on a swap.
+- **EnTT try_get** (`registry.try_get<T>(entity)`) comes from the published header: `#define ENTT_PAGE_SIZE 1024`, include
+  entt/entity/storage.hpp, cast what the out-of-line assure returns to `entt::basic_storage<Entity, T>*` and write
+  `pPool->contains(e) ? &pPool->get(e) : nullptr`. The header repeats the sparse page load as the original does; a
+  hand-written lookup keeps it in a register. sizeof(T) is the factor of the index (0x14054BED0 and 24 more).
+- **The renderer's class registry** (`CLayer...` names, 0x1407ECE20): statements of the form
+  `pLast = pLast->Add<T>("Name", &field);`, not one chained expression (0x140F6EF40).
+- **A local in another home slot** than ours is accepted now, under the rules tools/homeslot.py states (0x1407E8220).
+- **An allocation-tracked constructor** (0x1407EEF60): reference counts are volatile, so they stay two dword stores.
+>>>>>>> theirs

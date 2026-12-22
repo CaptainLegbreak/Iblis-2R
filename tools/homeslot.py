@@ -20,6 +20,11 @@ original's slots when all of this holds:
     every other save or restore of that register agrees with it;
   * no other instruction on either side touches a slot the pairing involves.
 
+A local or temporary the compiler keeps in a home slot moves the same way (0x1407E8220: a string temporary in r8's home,
+ours in rdx's). When the differing instructions are not saves or restores, normalise() accepts them instead if every
+rsp access to a home slot, on every instruction of the function, follows one one-to-one renaming of whole slots (the
+offset inside a slot unchanged), no slot that moves holds a callee-saved register, and nothing else differs. Home slots hold nothing at entry, so such a renaming cannot change what the function does.
+
 It then rewrites those displacements and the matching UWOP_SAVE_NONVOL offsets in our unwind info, and match.py
 compares again. Nothing else in the function, its relocations or its unwind info is relaxed. match.py tries it only
 after a plain compare, the LTCG and the PGO passes have failed, and records what it changed in the result.
@@ -87,6 +92,40 @@ def _depths(insns):
     return out, frame
 
 
+def _locals(ours, orig, od, rd, containing):
+    """The slot renaming {our slot: original's} when only locals in home slots moved, or (None, reason)."""
+    ren = {}
+    saves = [{(_rsp_mem(i) - d) // 8 for i, d in zip(insns, depth) if _save_restore(i) and i.operands[0].type == x86.X86_OP_MEM}
+             for insns, depth in ((ours, od), (orig, rd))]
+    for k, (a, b) in enumerate(zip(ours, orig)):
+        da, db = _rsp_mem(a), _rsp_mem(b)
+        if (da is None) != (db is None):
+            return None, 'an rsp access on one side only'
+        if da is None:
+            if k in containing:
+                return None, 'a differing instruction does not use a home slot'
+            continue
+        ho, hr = da - od[k], db - rd[k]
+        home = 8 <= ho < 40, 8 <= hr < 40
+        if home[0] != home[1] or (not home[0] and ho != hr):
+            return None, 'a displacement is not a home slot on both sides'
+        if not home[0]:
+            if k in containing:
+                return None, 'a differing instruction does not use a home slot'
+            continue
+        if ho % 8 != hr % 8 or ren.setdefault(ho // 8, hr // 8) != hr // 8:
+            return None, 'the home slots are not renamed one for one'
+        if k in containing:
+            if ho // 8 in saves[0] or hr // 8 in saves[1]:
+                return None, 'a differing instruction uses a slot that holds a callee-saved register'
+            if not a.disp_size or (a.disp_offset, a.disp_size) != (b.disp_offset, b.disp_size) or any(
+                    not a.address + a.disp_offset <= i < a.address + a.disp_offset + a.disp_size for i in containing[k]):
+                return None, 'bytes other than the displacement differ'
+    if len(set(ren.values())) != len(ren):
+        return None, 'the slot renaming is not one to one'
+    return ren, ''
+
+
 def normalise(obj, fsym, img, va):
     """A copy of `obj` with the function's callee-saved register saves in the original's home slots.
     Returns (new obj, [notes]) or (None, [reason])."""
@@ -130,6 +169,20 @@ def normalise(obj, fsym, img, va):
         while a not in at:
             a -= 1
         containing.setdefault(at[a], []).append(i)
+    ren, why = _locals(ours, orig, od, rd, containing)
+    if ren is None and any(not (_save_restore(ours[k]) and _save_restore(orig[k])) for k in containing):
+        return None, [why]
+    if ren is not None:
+        out = bytearray(data)
+        for k in containing:
+            lo = start + ours[k].address + ours[k].disp_offset
+            n = ours[k].disp_size
+            out[lo:lo + n] = orig_b[lo - start:lo - start + n]
+        o2 = copy.copy(obj)
+        o2.sections = [dict(s) for s in obj.sections]
+        o2.sections[sec_i]['data'] = bytes(out)
+        return o2, ['local(s) moved to the original\'s home slots (%s; %d instruction(s))' % (
+            ', '.join('+%#x -> +%#x' % (8 * x, 8 * y) for x, y in sorted(ren.items()) if x != y), len(containing))]
     pairing = {}   # reg -> (our home offset, original home offset)
     changed = []
     for k, bytes_ in sorted(containing.items()):
