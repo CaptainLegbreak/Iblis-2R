@@ -22,5 +22,11 @@
   "contributor": "claude-cloud-l4",
   "time": "2026-12-22 06:28:11Z",
   "reason": "Arxan-protected: the fall-through path is opaque-predicate junk (brief hint); the protected list is lane 2's"
+ },
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 06:34:01Z",
+  "reason": "Arxan junk bytes inside the body after the protected call 0x140105ED0; not compilable"
  }
 ]
