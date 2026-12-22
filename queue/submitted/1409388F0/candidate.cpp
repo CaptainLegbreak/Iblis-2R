@@ -1,4 +1,3 @@
-#pragma strict_gs_check(on)
 #include <new>
 
 extern int g_0000000141D38140;   // 0x0000000141D38140
@@ -19,51 +18,54 @@ struct Array_140941650;
 struct Ref_140941650;
 Index_140941650* sub_0000000140941650(Array_140941650* pArray, Index_140941650* pIndex, const Ref_140941650* pRef);   // 0x0000000140941650
 
-struct Vector3_140937BD0
+#include <xmmintrin.h>
+struct Vector3_1409388F0
 {
     float a[3];
+
+    Vector3_1409388F0(float x, float y, float z) { a[0] = x; a[1] = y; a[2] = z; }
+    Vector3_1409388F0(const Vector3_1409388F0& t) { for (int i = 0; i < 3; ++i) a[i] = t.a[i]; }
 };
+inline float MinOf(const float& a, const float& b) { return _mm_cvtss_f32(_mm_min_ss(_mm_load_ss(&a), _mm_set_ss(b))); }
+inline float MaxOf(const float& a, const float& b) { return _mm_cvtss_f32(_mm_max_ss(_mm_load_ss(&a), _mm_set_ss(b))); }
 
-inline Vector3_140937BD0 Min_140937BD0(const Vector3_140937BD0& v1, const Vector3_140937BD0& v2)
+inline Vector3_1409388F0 Min_1409388F0(const Vector3_1409388F0& a, const Vector3_1409388F0& b)
 {
-    Vector3_140937BD0 r;
-    r.a[0] = v1.a[0] < v2.a[0] ? v1.a[0] : v2.a[0];
-    r.a[1] = v1.a[1] < v2.a[1] ? v1.a[1] : v2.a[1];
-    r.a[2] = v1.a[2] < v2.a[2] ? v1.a[2] : v2.a[2];
-    return r;
+    float r[3];
+    for (int i = 0; i < 3; ++i)
+        r[i] = MinOf(a.a[i], b.a[i]);
+    return Vector3_1409388F0(r[0], r[1], r[2]);
+}
+inline Vector3_1409388F0 Max_1409388F0(const Vector3_1409388F0& a, const Vector3_1409388F0& b)
+{
+    float r[3];
+    for (int i = 0; i < 3; ++i)
+        r[i] = MaxOf(a.a[i], b.a[i]);
+    return Vector3_1409388F0(r[0], r[1], r[2]);
 }
 
-inline Vector3_140937BD0 Max_140937BD0(const Vector3_140937BD0& v1, const Vector3_140937BD0& v2)
-{
-    Vector3_140937BD0 r;
-    r.a[0] = v1.a[0] > v2.a[0] ? v1.a[0] : v2.a[0];
-    r.a[1] = v1.a[1] > v2.a[1] ? v1.a[1] : v2.a[1];
-    r.a[2] = v1.a[2] > v2.a[2] ? v1.a[2] : v2.a[2];
-    return r;
-}
-
-struct Bounds_140937BD0
+struct Bounds_1409388F0
 {
     char unk0x00[0x08];
-    Vector3_140937BD0 vMin;                 // 0x08
-    Vector3_140937BD0 vMax;                 // 0x14
+    Vector3_1409388F0 vMin;                 // 0x08
+    Vector3_1409388F0 vMax;                 // 0x14
 };
 
-struct Item_140937BD0
+struct Item_1409388F0
 {
     char unk0x00[0x04];
     int nCount;                             // 0x04
-    Bounds_140937BD0* pBounds;              // 0x08
+    Bounds_1409388F0* pBounds;              // 0x08
 };
 
 // A growable pointer array: grown by half plus 8 when full.
-struct ItemArray_140937BD0
+struct ItemArray_1409388F0
 {
-    Item_140937BD0** pData;                 // 0x00
+    Item_1409388F0** pData;                 // 0x00
     unsigned int nSize;                     // 0x08
     unsigned int nCapacity;                 // 0x0C
 
-    __forceinline int Add(Item_140937BD0* pItem)
+    __forceinline int Add(Item_1409388F0* pItem)
     {
         unsigned int nIndex = nSize;
         if (nIndex >= nCapacity)
@@ -82,28 +84,28 @@ struct ItemArray_140937BD0
                 return g_0000000141D38140;
         }
         nSize = nIndex + 1;
-        Item_140937BD0** pSlot = &pData[nIndex];
+        Item_1409388F0** pSlot = &pData[nIndex];
         if (pSlot)
             *pSlot = pItem;
         return nIndex;
     }
 };
 
-struct Batch_140937BD0
+struct Batch_1409388F0
 {
-    char unk0x000[0x270];
-    ItemArray_140937BD0 tItems;             // 0x270
-    char tRefs[0x10];                       // 0x280  Array_140941650
-    char unk0x290[0x314 - 0x290];
-    int nTotal;                             // 0x314
-    Vector3_140937BD0 vMin;                 // 0x318
-    Vector3_140937BD0 vMax;                 // 0x324
-    unsigned int nLimit;                    // 0x330  -1 for no limit
+    char unk0x000[0x410];
+    ItemArray_1409388F0 tItems;             // 0x410
+    char tRefs[0x10];                       // 0x420  Array_140941650
+    char unk0x430[0x4B4 - 0x430];
+    int nTotal;                             // 0x4B4
+    Vector3_1409388F0 vMin;                 // 0x4B8
+    Vector3_1409388F0 vMax;                 // 0x4C4
+    unsigned int nLimit;                    // 0x4D0  -1 for no limit
 };
 
 // Adds an item (and its reference) unless the batch is full, then grows the batch's count and bounds by it.
-// 0x0000000140937BD0
-bool sub_0000000140937BD0(Batch_140937BD0* pThis, Item_140937BD0* pItem, const Ref_140941650* pRef)
+// 0x00000001409388F0
+bool sub_00000001409388F0(Batch_1409388F0* pThis, Item_1409388F0* pItem, const Ref_140941650* pRef)
 {
     if (pThis->nLimit != (unsigned int)-1 && pThis->tItems.nSize >= pThis->nLimit)
         return false;
@@ -113,8 +115,9 @@ bool sub_0000000140937BD0(Batch_140937BD0* pThis, Item_140937BD0* pItem, const R
     if (pThis->tItems.Add(pItem) == g_0000000141D38140)
         return false;
     pThis->nTotal += pItem->nCount;
-    Bounds_140937BD0* pBounds = pItem->pBounds;
-    pThis->vMin = Min_140937BD0(pThis->vMin, pBounds->vMin);
-    pThis->vMax = Max_140937BD0(pThis->vMax, pBounds->vMax);
+    Bounds_1409388F0* pBounds = pItem->pBounds;
+    pThis->vMin = Min_1409388F0(pThis->vMin, pBounds->vMin);
+    pThis->vMax = Max_1409388F0(pThis->vMax, pBounds->vMax);
     return true;
 }
+
