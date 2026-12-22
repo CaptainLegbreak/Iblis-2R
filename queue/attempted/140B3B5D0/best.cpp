@@ -30,21 +30,26 @@ inline IAllocator* GetAllocator()
     return g_0000000141F2E780;
 }
 
-struct Member_140B3DC00
+// An array of pointers with its allocator.
+struct Array_140B1B2C0
 {
-    void* p0;
+    IAllocator* pAllocator;                 // 0x00
     void** pData;                           // 0x08
     unsigned int nCount;                    // 0x10
     unsigned int n14;
-    ~Member_140B3DC00() noexcept;           // 0x0000000140B1B2C0
-};
 
-struct Buffer_140B3B5D0
-{
-    IAllocator* pAllocator;
-    void* pMemory;
-    ~Buffer_140B3B5D0() noexcept { pAllocator->Free(pMemory); }
+    void** begin() { return pData; }
+    void** end() { return pData + nCount; }
+    inline void Destroy();
+    void FreeAll(IAllocator*& pOwner)
+    {
+        for (void **p = pData, **pEnd = p + nCount; p != pEnd; ++p)
+            pOwner->Free(*p);
+    }
+    void Free() { pAllocator->Free(pData); }
 };
+void sub_0000000140B1B2C0(Array_140B1B2C0* pArray);   // 0x0000000140B1B2C0
+inline void Array_140B1B2C0::Destroy() { sub_0000000140B1B2C0(this); }
 
 extern const char g_00000001417765B0[];   // 0x00000001417765B0
 extern const char g_0000000141777FE8[];   // 0x0000000141777FE8
@@ -53,30 +58,51 @@ struct Base_140B3B5D0
 {
     const void* pVtbl;                      // 0x00
     IAllocator* pAllocator;                 // 0x08
-    Member_140B3DC00 tFirst;                // 0x10
-    Member_140B3DC00 tSecond;               // 0x28
-    Member_140B3DC00 tThird;                // 0x40
-    ~Base_140B3B5D0() noexcept { pVtbl = g_00000001417765B0; }
+    Array_140B1B2C0 aFirst;                 // 0x10
+    Array_140B1B2C0 aSecond;                // 0x28
+    Array_140B1B2C0 aThird;                 // 0x40
+
+    // ~Base_140B3B5D0
+    ~Base_140B3B5D0() noexcept
+    {
+        pVtbl = g_00000001417765B0;
+        sub_0000000140B1B2C0(&aThird);
+        sub_0000000140B1B2C0(&aSecond);
+        sub_0000000140B1B2C0(&aFirst);
+    }
 };
 
-struct Object_140B3B5D0 : Base_140B3B5D0
+struct Object_140B3B5D0
 {
+    const void* pVtbl;                      // 0x00
+    IAllocator* pAllocator;                 // 0x08
+    char pad10[0x48];
     char pad58[8];
-    Buffer_140B3B5D0 tBuffer;               // 0x60
-    char pad70[8];
-    Member_140B3DC00 tList;                 // 0x78
-    ~Object_140B3B5D0() noexcept
+    Array_140B1B2C0 aBuffer;                // 0x60
+    Array_140B1B2C0 aList;                  // 0x78
+
+    void FreeAll(Array_140B1B2C0& list)
+    {
+        for (void **p = list.pData, **pEnd = p + list.nCount; p != pEnd; ++p)
+            pAllocator->Free(*p);
+    }
+    // ~Object_140B3B5D0
+    void Destroy()
     {
         pVtbl = g_0000000141777FE8;
-        for (void **p = tList.pData, **pEnd = p + tList.nCount; p != pEnd; ++p)
+        Array_140B1B2C0& list = aList;
+        for (void **p = list.pData, **pEnd = p + list.nCount; p != pEnd; ++p)
             pAllocator->Free(*p);
+        sub_0000000140B1B2C0(&aList);
+        aBuffer.Free();
+        reinterpret_cast<Base_140B3B5D0*>(this)->~Base_140B3B5D0();
     }
 };
 
 // 0x0000000140B3B5D0
-Object_140B3B5D0* sub_0000000140B3B5D0(Object_140B3B5D0* pObject, unsigned int nFlags) noexcept
+Object_140B3B5D0* sub_0000000140B3B5D0(Object_140B3B5D0* pObject, unsigned int nFlags)
 {
-    pObject->~Object_140B3B5D0();
+    pObject->Destroy();
     if (nFlags & 1)
     {
         IAllocator* pAllocator = GetAllocator();
