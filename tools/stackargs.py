@@ -27,8 +27,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import ltcg
 
-# match.py leaves this pass out until the verifier has reviewed it and sets this to True. For the review: IBLIS_STACKARGS=1
-ENABLED = False or os.environ.get('IBLIS_STACKARGS') == '1'
+# match.py runs this pass while this is True. The verifier reviewed it, and the owner left the decision to the coordinator, who
+# accepted it on Dec 22, 2026.
+ENABLED = True
 
 NOT_CODE = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
 # an argument that does nothing when it isn't evaluated: a literal, a name, null, or a cast of one
