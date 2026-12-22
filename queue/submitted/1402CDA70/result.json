@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402CDA70",
+ "target": "sub_00000001402CDA70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value, GetItemSeed, Roll, Limited, RollRange"
+ ],
+ "functions_verified": [
+  "0x0000000140256800",
+  "0x00000001402CDA70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x200",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "85459738c0f6e4285e93f652a842c52ed9f78d129c9bfb16cca23f262b50672b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 16:57:14",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": []
+}
