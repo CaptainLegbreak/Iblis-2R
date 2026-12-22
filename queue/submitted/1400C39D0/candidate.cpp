@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Record_14025BCE0
 {
     char pad000[0x144];
@@ -30,13 +32,8 @@ struct Unit_1400C39D0
 // 0x00000001400C39D0
 bool sub_00000001400C39D0(Unit_1400C39D0* pUnit)
 {
-    unsigned char nVersion = 0;
-    unsigned int nClassId = (unsigned int)-1;
-    if (pUnit)
-    {
-        nVersion = pUnit->nVersion;
-        nClassId = pUnit->nClassId;
-    }
+    const unsigned char nVersion = !pUnit ? 0 : pUnit->nVersion;
+    const unsigned int nClassId = !pUnit ? -1 : pUnit->nClassId;
     Record_14025BCE0* pRecord = sub_000000014025BCE0(nVersion, nClassId);
     if (pRecord->nPanel < 10)
     {

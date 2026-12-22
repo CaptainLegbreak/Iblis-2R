@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 typedef unsigned long long uint64_t;
 uint64_t sub_0000000140064860(const void* key, uint64_t len);   // 0x0000000140064860
@@ -14,7 +16,9 @@ extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620
 struct Settings_141383150
 {
     char pad000[0xA8];
-    unsigned int nFlags;                    // 0xA8
+    unsigned int nFlagsLow : 4;             // 0xA8
+    unsigned int bFlag : 1;                 // 0xA8 bit 4
+    unsigned int nFlagsHigh : 27;                    // 0xA8
     char pad0AC[0x17C - 0xAC];
     int nRetries;                           // 0x17C
 };
@@ -55,6 +59,8 @@ void sub_0000000141383150(Request_141383150* pThis, unsigned int* pValue)
     pThis->pContext->nValue = *pValue >> 1;
     Context_141383150* pContext = pThis->pContext;
     String_140CA9E50* pKey = pThis->pKey;
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
     if (!Contains_141383150(pContext, pKey))
     {
         if (--pContext->nRetries > 0)
@@ -64,7 +70,7 @@ void sub_0000000141383150(Request_141383150* pThis, unsigned int* pValue)
         }
     }
     Context_141383150* pCurrent = pThis->pContext;
-    if (pCurrent->pSettings && (pCurrent->pSettings->nFlags >> 4) & 1 && g_0000000141EBD620)
+    if (pCurrent->pSettings && (bool)pCurrent->pSettings->bFlag && g_0000000141EBD620)
         GetCurrentThreadId();
     pThis->pContext->nRetries = pCurrent->pSettings->nRetries;
 }

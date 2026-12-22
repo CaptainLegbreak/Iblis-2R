@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014008EF90",
+ "target": "sub_000000014008EF90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetInterfaceSlot_14008EF90"
+ ],
+ "functions_verified": [
+  "0x000000014008EF90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6cccce4943d5a309dedec96cc68ba603f1f794ef77eb0cdbe7aeb5818b6a3fd0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:17:44",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:33:33",
+   "released": "2026-12-13 23:41:07",
+   "reason": "Matches except one register: the GUID temp lands in r8d instead of ecx (original: mov ecx,-1; test rdx; je; mov ecx,[rdx+8]). Tried ternary, if-assign, helper, unsigned, swapped compare.",
+   "compiles": 12,
+   "distance": 1001,
+   "last_problem": "sub_000000014008EF90: ours is 143 bytes, the original is 140",
+   "best": true
+  }
+ ]
+}

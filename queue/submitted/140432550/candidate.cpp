@@ -61,6 +61,7 @@ struct D2UnitCountStrc
 void sub_0000000140310270(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitCountStrc* pCount);   // 0x0000000140310270
 // iblis: differs the count record is the tree's Count, named here for what it holds
 void sub_0000000140378EF0(D2GameStrc* pGame, void (*pfCallback)(D2GameStrc*, D2UnitStrc*, D2UnitCountStrc*), D2UnitCountStrc* pCount);   // 0x0000000140378EF0
+// iblis: differs this unit declares it on its own view of the same types
 void sub_000000014036AF00(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);   // 0x000000014036AF00
 // iblis: differs takes the quest tree's D2QuestDataStrc and D2QuestArgStrc, the records its definition calls Quest and Event
 
@@ -70,32 +71,35 @@ void sub_000000014036AF00(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
 // sub_0000000140431F20 on every player and sets that flag.
 // 0x0000000140432550
 void sub_0000000140432550(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
-{
-    if (pQuestArg->nMessage == 103)
+{ D2QuestDataStrc* l_pQuestData = pQuestData;
+    const int nMessage = pQuestArg->nMessage;
+    if (nMessage == 103)
     {
-        sub_000000014036AF00(pQuestData, pQuestArg);
-        if (pQuestData->nInitNo != 2)
+        sub_000000014036AF00(l_pQuestData, pQuestArg);
+        if (l_pQuestData->nInitNo != 2)
             return;
-        const int nQuest = pQuestData->nQuest;
+        const int nQuest = l_pQuestData->nQuest;
         D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pQuestArg->pGame, pQuestArg->pPlayer);
         D2_ASSERT(pQuestFlags);
         if (QUESTRECORD_GetQuestState(pQuestFlags, nQuest, 0))
             return;
-        QUESTS_StateDebug(pQuestData, 3);
-        SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_0000000140431820);
-        if (!pQuestData->nState)
+        QUESTS_StateDebug(l_pQuestData, 3);
+        SUNIT_IterateUnitsOfType(l_pQuestData->pGame, 0, nullptr, sub_0000000140431820);
+        if (!l_pQuestData->nState)
         {
-            pQuestData->nStatusFlags = 0;
-            pQuestData->nState = 1;
+            l_pQuestData->nStatusFlags = 0;
+            l_pQuestData->nState = 1;
         }
         return;
     }
-    if (pQuestArg->nMessage != 105 || pQuestData->nState < 4 || pQuestData->b33)
+    if (nMessage != 105 || l_pQuestData->nState < 4 || l_pQuestData->b33)
         return;
-    D2UnitCountStrc tCount = { 105, 0 };
+    D2UnitCountStrc tCount = {};
+     
+    tCount.nLevelId = nMessage;
     sub_0000000140378EF0(pQuestArg->pGame, sub_0000000140310270, &tCount);
     if (tCount.nUnits)
         return;
     SUNIT_IterateUnitsOfType(pQuestArg->pGame, 0, nullptr, sub_0000000140431F20);
-    pQuestData->b33 = true;
+    l_pQuestData->b33 = true;
 }

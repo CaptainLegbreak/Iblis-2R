@@ -1,3 +1,4 @@
+// iblis: std:c++17
 struct sub_00000001407B6C00_Client
 {
     char unk0x00[0x58];                                              // +0x00
@@ -13,9 +14,10 @@ extern sub_00000001407B6C00_ClientPtr g_0000000141F40E20;   // 0x0000000141F40E2
 
 extern char g_000000014198BDE8[];   // 0x000000014198BDE8
 extern void* g_000000014198BDF8;   // 0x000000014198BDF8
+// iblis: differs this unit declares it on its own view of the same types
 extern unsigned char g_0000000141EC1681;   // 0x0000000141EC1681
 extern unsigned char g_0000000141EC1682;   // 0x0000000141EC1682
-extern int g_0000000141EBE5EC;   // 0x0000000141EBE5EC
+extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 
 struct Unit;
 struct Unit_14008EF90
@@ -52,12 +54,12 @@ void sub_000000014008EF90(Request_14008EF90* pRequest)
         return;
     if (!g_0000000141EC1682 || !g_0000000141EC1681)
         return;
-    const int nUnitId = g_0000000141EBE5EC;
+    const int nUnitId = g_PlayerIndex;
     Unit_14008EF90* pPlayer = (Unit_14008EF90*)sub_0000000140073B10(nUnitId);
     if (!pPlayer)
         return;
     Unit_14008EF90* pTarget = pRequest->pTarget;
-    if ((pTarget ? pTarget->nUnitGUID : -1) != pPlayer->nUnitGUID)
+    if ((!pTarget ? -1 : pTarget->nUnitGUID) != pPlayer->nUnitGUID)
         return;
     sub_000000014008F300(nUnitId, pTarget, pRequest->nValue1, pRequest->nValue2);
 }

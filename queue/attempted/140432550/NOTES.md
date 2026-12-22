@@ -1,4 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-18 17:47:37
-
-Complete primary a4q1.cpp1102 ACT4Q1ChangedLevel plus currentordinaryLivingPlayers branch. Freshactual full privateQuickRemove helper independently108B EQUAL; canonical two-formal soundcallback431F20 corrected with explicitgenericadapter (no inventedformal). ActualCount8B source matched310270 + ordinaryLivingPlayers sourceSUnit.cpp922 oldmap490D00/378EF0. Baseline269normalized due oldcombinedCountinit/intbitgetter. Correct real64-bit bitindex signextension and CountQWORDzero then actualoldlevel field restores273B main, only6 stackhome displacement bytes differ: Count38/RSI30 vsnativeCount30/RSI38. Genuine8B zero-viewCountconstructor inert and removed. Three boundedsource probes; no repeated declaration/branch grammar. Actualprivatehelper hasno new fix for this isolated homeallocationfamily.
