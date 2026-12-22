@@ -1,14 +1,23 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::Role::GetMetadata, as protoc wrote it in role_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/role_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_00000001412B2E60(void* p1, void* p2);   // 0x00000001412B2E60
-extern void* g_0000000141F67DC8;   // 0x0000000141F67DC8
-extern void* g_0000000141F67DE8;   // 0x0000000141F67DE8
+namespace bgs {
+namespace protocol {
+extern const ::google::protobuf::Descriptor* Role_descriptor_;   // 0x0000000141F67DC8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Role_reflection_;   // 0x0000000141F67DE8
+void protobuf_AssignDescriptorsOnce();   // 0x00000001412B2E60
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x00000001412B4460
-void** sub_00000001412B4460(void* p1, void** pOut)
-{
-    sub_00000001412B2E60(p1, pOut);
-    pOut[0] = g_0000000141F67DC8;
-    pOut[1] = g_0000000141F67DE8;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::Role::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = Role_descriptor_;
+  metadata.reflection = Role_reflection_;
+  return metadata;
 }

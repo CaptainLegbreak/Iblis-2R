@@ -1,0 +1,14 @@
+// Written by port/gen3.py from the disassembly.
+
+void sub_00000001412C2D30(void* p1, void* p2);   // 0x00000001412C2D30
+extern void* g_0000000141F67F18;   // 0x0000000141F67F18
+extern void* g_0000000141F67F10;   // 0x0000000141F67F10
+
+// 0x00000001412C34B0
+void** sub_00000001412C34B0(void* p1, void** pOut)
+{
+    sub_00000001412C2D30(p1, pOut);
+    pOut[0] = g_0000000141F67F18;
+    pOut[1] = g_0000000141F67F10;
+    return pOut;
+}

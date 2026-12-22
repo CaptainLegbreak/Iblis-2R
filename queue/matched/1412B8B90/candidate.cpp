@@ -1,14 +1,29 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::recent_players::v1::client::RecentPlayersRemovedNotification::GetMetadata, as protoc wrote it in recent_players_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v1/recent_players_listener.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_00000001412B7E70(void* p1, void* p2);   // 0x00000001412B7E70
-extern void* g_0000000141F67E18;   // 0x0000000141F67E18
-extern void* g_0000000141F67E08;   // 0x0000000141F67E08
+namespace bgs {
+namespace protocol {
+namespace recent_players {
+namespace v1 {
+namespace client {
+extern const ::google::protobuf::Descriptor* RecentPlayersRemovedNotification_descriptor_;   // 0x0000000141F67E18
+extern const ::google::protobuf::internal::GeneratedMessageReflection* RecentPlayersRemovedNotification_reflection_;   // 0x0000000141F67E08
+void protobuf_AssignDescriptorsOnce();   // 0x00000001412B7E70
+}  // namespace client
+}  // namespace v1
+}  // namespace recent_players
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x00000001412B8B90
-void** sub_00000001412B8B90(void* p1, void** pOut)
-{
-    sub_00000001412B7E70(p1, pOut);
-    pOut[0] = g_0000000141F67E18;
-    pOut[1] = g_0000000141F67E08;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::recent_players::v1::client::RecentPlayersRemovedNotification::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = RecentPlayersRemovedNotification_descriptor_;
+  metadata.reflection = RecentPlayersRemovedNotification_reflection_;
+  return metadata;
 }

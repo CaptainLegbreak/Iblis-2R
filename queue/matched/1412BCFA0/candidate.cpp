@@ -1,35 +1,13 @@
-class Message
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool IsInitialized() const;
-};
-
-struct Holder
-{
-    void* pVtable;
-    void* pMetadata;
-    unsigned int nHasBits;
-    unsigned int nCachedSize;
-    Message* pFirst;
-    Message* pSecond;
-};
-
-extern Holder* g_0000000141E10528;   // 0x0000000141E10528
+// bgs::protocol::channel::v2::ActiveChannelDescription::IsInitialized, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/server/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001412BCFA0
-bool sub_00000001412BCFA0(const Holder* pHolder)
-{
-    if ((bool)((pHolder->nHasBits >> 1) & 1))
-    {
-        const Message* pMessage = pHolder->pSecond ? pHolder->pSecond : g_0000000141E10528->pSecond;
-        if (!pMessage->IsInitialized())
-        {
-            return false;
-        }
-    }
-    return true;
+bool bgs::protocol::channel::v2::ActiveChannelDescription::IsInitialized() const {
+
+  if (has_channel_id()) {
+    if (!this->channel_id().IsInitialized()) return false;
+  }
+  return true;
 }

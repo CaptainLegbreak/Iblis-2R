@@ -1,14 +1,23 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::BGSMethodOptions::GetMetadata, as protoc wrote it in method_options.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/global_extensions/method_options.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_00000001412BF1F0(void* p1, void* p2);   // 0x00000001412BF1F0
-extern void* g_0000000141F67EC8;   // 0x0000000141F67EC8
-extern void* g_0000000141F67EC0;   // 0x0000000141F67EC0
+namespace bgs {
+namespace protocol {
+extern const ::google::protobuf::Descriptor* BGSMethodOptions_descriptor_;   // 0x0000000141F67EC8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* BGSMethodOptions_reflection_;   // 0x0000000141F67EC0
+void protobuf_AssignDescriptorsOnce();   // 0x00000001412BF1F0
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x00000001412C0CD0
-void** sub_00000001412C0CD0(void* p1, void** pOut)
-{
-    sub_00000001412BF1F0(p1, pOut);
-    pOut[0] = g_0000000141F67EC8;
-    pOut[1] = g_0000000141F67EC0;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::BGSMethodOptions::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = BGSMethodOptions_descriptor_;
+  metadata.reflection = BGSMethodOptions_reflection_;
+  return metadata;
 }

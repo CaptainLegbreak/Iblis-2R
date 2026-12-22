@@ -1,55 +1,32 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern char g_0000000141810198[];   // 0x0000000141810198
+// classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam::New, as protoc wrote it in limited_time_event_common.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "rpc_external/v1/limited_time_event_common.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHCTOR void classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam::SharedCtor() {
+  _cached_size_ = 0;
+  value_integer_ = GOOGLE_LONGLONG(0);
+  value_param_ = GOOGLE_LONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_14141E120
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    unsigned long long n18;   // 0x18
-    unsigned char n20[8];   // 0x20
+IBLIS_CTOR classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam::LimitedTimeEventIntegerParam()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.common_client.v1.limited_time_event.LimitedTimeEventIntegerParam)
+}
 
-    Object_14141E120()
-    {
-        pVtbl = g_0000000141810198;
-        n08 = 0;
-        n10 = 0;
-        n18 = 0;
-        for (int i = 0; i < 8; ++i)
-            n20[i] = 0;
-    }
-};
+IBLIS_SHDTOR void classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam::~LimitedTimeEventIntegerParam() {
+  // @@protoc_insertion_point(destructor:classic.protocol.common_client.v1.limited_time_event.LimitedTimeEventIntegerParam)
+  SharedDtor();
+}
 
-// Allocates the object on the default allocator and constructs it in place; null when the allocation fails.
 // 0x000000014141E120
-Object_14141E120* sub_000000014141E120()
-{
-    return new (GetAllocator()->Allocate(0x28, 0x10)) Object_14141E120;
+classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam* classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam::New() const {
+  return new LimitedTimeEventIntegerParam;
 }

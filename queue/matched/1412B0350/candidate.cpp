@@ -1,50 +1,41 @@
-struct Unknown_14074CA20
-{
-    void* p0;                               // 0x00
-    void* p8;                               // 0x08 (non-null when there are unknown fields)
-};
+// bgs::protocol::block_list::v1::client::BlockedPlayerAddedNotification::ByteSize, as protoc wrote it in block_list_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v1/block_list_listener.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v1/block_list_listener.ltcg.h"
 
-struct Item_1412B0350;
-
-struct RepeatedPtr_1412B0350
-{
-    void** ppElements;                      // 0x00
-    int nCurrentSize;                       // 0x08
-    int nAllocatedSize;                     // 0x0C
-    int nTotalSize;                         // 0x10
-
-    int size() const { return nCurrentSize; }
-    Item_1412B0350* Get(int nIndex) const { return static_cast<Item_1412B0350*>(ppElements[nIndex]); }
-};
-
-struct Message_1412B0350
-{
-    void* pVtbl;                            // 0x00
-    Unknown_14074CA20* pUnknown;            // 0x08
-    unsigned int nHasBits;                  // 0x10
-    int nCachedSize;                        // 0x14
-    unsigned long long nValue;              // 0x18
-    RepeatedPtr_1412B0350 tItems;           // 0x20
-};
-
-unsigned VarintSize64(unsigned long long nValue);   // 0x0000000140A6BCC0
-int sub_000000014122B250(Item_1412B0350* pItem);   // 0x000000014122B250
-int Size(Unknown_14074CA20** ppUnknown);   // 0x0000000140A6CFB0
-
-// Computes the serialized size (the optional string, then each repeated sub-message, then unknown fields) and caches it at +0x14.
 // 0x00000001412B0350
-int sub_00000001412B0350(Message_1412B0350* pThis)
-{
-    int nSize = 0;
-    unsigned int nBits = pThis->nHasBits;
-    bool bAny = (nBits & 0xFF) != 0;
-    if (bAny & static_cast<unsigned char>(nBits))
-        nSize = VarintSize64(pThis->nValue) + 1;
-    nSize += 1 * pThis->tItems.size();
-    for (int i = 0; i < pThis->tItems.size(); ++i)
-        nSize += sub_000000014122B250(pThis->tItems.Get(i));
-    if (pThis->pUnknown && pThis->pUnknown->p8)
-        nSize += Size(&pThis->pUnknown);
-    pThis->nCachedSize = nSize;
-    return nSize;
+int bgs::protocol::block_list::v1::client::BlockedPlayerAddedNotification::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint64 agent_account_id = 1;
+    if (has_agent_account_id()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->agent_account_id());
+    }
+
+  }
+  // repeated .bgs.protocol.block_list.v1.client.BlockedPlayer player = 2;
+  total_size += 1 * this->player_size();
+  for (int i = 0; i < this->player_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->player(i));
+  }
+
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
 }

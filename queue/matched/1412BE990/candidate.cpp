@@ -1,55 +1,33 @@
-// Allocates and constructs a 0x20-byte object from the default allocator (installed on first use); null when the
-// allocation fails.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+// bgs::protocol::SDKServiceOptions::New, as protoc wrote it in service_options.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/global_extensions/service_options.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// The inlined operator new: installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHCTOR void bgs::protocol::SDKServiceOptions::SharedCtor() {
+  _cached_size_ = 0;
+  inbound_ = false;
+  outbound_ = false;
+  use_client_id_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417F5598[];   // 0x00000001417F5598
+IBLIS_CTOR bgs::protocol::SDKServiceOptions::SDKServiceOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.SDKServiceOptions)
+}
 
-struct Object_1412BE990
-{
-    const void* pVtbl;              // 0x00
-    void* p08;                      // 0x08
-    void* p10;                      // 0x10
-    bool b18;                       // 0x18
-    bool b19;                       // 0x19
-    bool b1A;                       // 0x1A
+IBLIS_SHDTOR void bgs::protocol::SDKServiceOptions::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Object_1412BE990() : p08(nullptr)
-    {
-        pVtbl = g_00000001417F5598;
-        p10 = nullptr;
-        b18 = false;
-        b19 = false;
-        b1A = false;
-    }
-};
-
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
+IBLIS_DTOR bgs::protocol::SDKServiceOptions::~SDKServiceOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.SDKServiceOptions)
+  SharedDtor();
+}
 
 // 0x00000001412BE990
-Object_1412BE990* sub_00000001412BE990()
-{
-    void* pMemory = GetAllocator()->Alloc(0x20, 0x10);
-    return pMemory ? new (pMemory) Object_1412BE990() : nullptr;
+bgs::protocol::SDKServiceOptions* bgs::protocol::SDKServiceOptions::New() const {
+  return new SDKServiceOptions;
 }

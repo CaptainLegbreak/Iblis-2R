@@ -1,96 +1,18 @@
-// Ported by tools/clone_port.py from the verified 0x0000000141251750 (Message_141251750::Clear): the same code once relocations are masked.
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;                     // 0x00
-    unsigned long long nSize;                // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void sub_00000001412BCA40()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct SubA_141251750;
-struct SubB_141251750;
-struct Message_14073EF30
-{
-    void Message_14073EF30::Clear();   // 0x000000014073EF30
-};
-struct Message_14119CD90
-{
-    void Message_14119CD90::Clear();   // 0x000000014119CD90
-};
-
-struct Message_141251750
-{
-    void* pVtable;                           // 0x00
-    UnknownFieldSet tUnknown;                // 0x08
-    unsigned int nHasBits;                   // 0x10
-    int nCachedSize;                         // 0x14
-    SubA_141251750* pA;                      // 0x18
-    SubB_141251750* pB;                      // 0x20
-
-    void sub_00000001412BCA40();
-};
+// bgs::protocol::channel::v2::ActiveChannelDescription::Clear, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/server/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001412BCA40
-void Message_141251750::sub_00000001412BCA40()
-{
-    if (nHasBits & 3)
-    {
-        if ((nHasBits & 1) != 0)
-        {
-            if (pA)
-                ((Message_14073EF30*)(pA))->Clear();
-        }
-        const bool bHasB = ((nHasBits >> 1) & 1) != 0;
-        if (bHasB)
-        {
-            if (pB)
-                ((Message_14119CD90*)(pB))->Clear();
-        }
+void bgs::protocol::channel::v2::ActiveChannelDescription::Clear() {
+  if (_has_bits_[0 / 32] & 3) {
+    if (has_type()) {
+      if (type_ != NULL) type_->::bgs::protocol::channel::v2::UniqueChannelType::Clear();
     }
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.sub_00000001412BCA40();
+    if (has_channel_id()) {
+      if (channel_id_ != NULL) channel_id_->::bgs::protocol::channel::v2::ChannelId::Clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

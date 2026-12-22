@@ -1,142 +1,92 @@
-// A protobuf 2.6 generated message's ByteSize
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Message_1412C0880 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline ::google::protobuf::uint32 field_18() const { return field_18_; }
-    inline bool has_field_1c() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline ::google::protobuf::int32 field_1c() const { return field_1c_; }
-    inline bool has_bit2() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline const ::google::protobuf::string& field_20() const { return *field_20_; }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline const ::google::protobuf::string& field_28() const { return *field_28_; }
-    inline bool has_bit5() const { return (_has_bits_[0] & 0x00000020u) != 0; }
-    inline bool has_bit6() const { return (_has_bits_[0] & 0x00000040u) != 0; }
-    inline bool has_field_38() const { return (_has_bits_[0] & 0x00000080u) != 0; }
-    inline const ::google::protobuf::string& field_38() const { return *field_38_; }
-    inline bool has_bit8() const { return (_has_bits_[0] & 0x00000100u) != 0; }
-    inline bool has_bit9() const { return (_has_bits_[0] & 0x00000200u) != 0; }
-    inline bool has_field_50() const { return (_has_bits_[0] & 0x00000400u) != 0; }
-    inline ::google::protobuf::int32 field_50() const { return field_50_; }
-    inline bool has_field_40() const { return (_has_bits_[0] & 0x00000800u) != 0; }
-    inline const ::google::protobuf::string& field_40() const { return *field_40_; }
-    inline bool has_field_48() const { return (_has_bits_[0] & 0x00001000u) != 0; }
-    inline const ::google::protobuf::string& field_48() const { return *field_48_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint32 field_18_;   // 0x18
-    ::google::protobuf::int32 field_1c_;   // 0x1C
-    ::google::protobuf::string* field_20_;   // 0x20
-    ::google::protobuf::string* field_28_;   // 0x28
-    char aUnknown030[0x38 - 0x30];
-    ::google::protobuf::string* field_38_;   // 0x38
-    ::google::protobuf::string* field_40_;   // 0x40
-    ::google::protobuf::string* field_48_;   // 0x48
-    ::google::protobuf::int32 field_50_;   // 0x50
-};
+// bgs::protocol::BGSMethodOptions::ByteSize, as protoc wrote it in method_options.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/global_extensions/method_options.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001412C0880
-int Message_1412C0880::ByteSize() const {
+int bgs::protocol::BGSMethodOptions::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional uint32
-    if (has_field_18()) {
+    // optional uint32 id = 1;
+    if (has_id()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt32Size(
-          this->field_18());
+          this->id());
     }
 
-    // optional int32
-    if (has_field_1c()) {
+    // optional .bgs.protocol.ClientIdentityRoutingType client_identity_routing = 2;
+    if (has_client_identity_routing()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::Int32Size(
-          this->field_1c());
+        ::google::protobuf::internal::WireFormatLite::EnumSize(this->client_identity_routing());
     }
 
-    // optional bool
-    if (has_bit2()) {
+    // optional bool enable_fanout = 3;
+    if (has_enable_fanout()) {
       total_size += 1 + 1;
     }
 
-    // optional string
-    if (has_field_20()) {
+    // optional string legacy_fanout_replacement = 4;
+    if (has_legacy_fanout_replacement()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field_20());
+          this->legacy_fanout_replacement());
     }
 
-    // optional string
-    if (has_field_28()) {
+    // optional string forward_key = 5;
+    if (has_forward_key()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field_28());
+          this->forward_key());
     }
 
-    // optional bool
-    if (has_bit5()) {
+    // optional bool idempotent = 6;
+    if (has_idempotent()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit6()) {
+    // optional bool handle_destination_unreachable = 7;
+    if (has_handle_destination_unreachable()) {
       total_size += 1 + 1;
     }
 
-    // optional string
-    if (has_field_38()) {
+    // optional string custom_region_resolver = 8;
+    if (has_custom_region_resolver()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field_38());
+          this->custom_region_resolver());
     }
 
   }
   if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
-    // optional bool
-    if (has_bit8()) {
+    // optional bool explicit_region_routing = 9;
+    if (has_explicit_region_routing()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit9()) {
+    // optional bool obsolete = 10;
+    if (has_obsolete()) {
       total_size += 1 + 1;
     }
 
-    // optional int32
-    if (has_field_50()) {
+    // optional .bgs.protocol.ClientRegisterMethodType client_register_type = 11;
+    if (has_client_register_type()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::Int32Size(
-          this->field_50());
+        ::google::protobuf::internal::WireFormatLite::EnumSize(this->client_register_type());
     }
 
-    // optional string
-    if (has_field_40()) {
+    // optional string forward_key_proto_file = 12;
+    if (has_forward_key_proto_file()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field_40());
+          this->forward_key_proto_file());
     }
 
-    // optional string
-    if (has_field_48()) {
+    // optional string forward_shard_name = 13;
+    if (has_forward_shard_name()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field_48());
+          this->forward_shard_name());
     }
 
   }

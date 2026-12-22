@@ -1,14 +1,23 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::SDKServiceOptions::GetMetadata, as protoc wrote it in service_options.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/global_extensions/service_options.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_00000001412BD420(void* p1, void* p2);   // 0x00000001412BD420
-extern void* g_0000000141F67EA8;   // 0x0000000141F67EA8
-extern void* g_0000000141F67EB0;   // 0x0000000141F67EB0
+namespace bgs {
+namespace protocol {
+extern const ::google::protobuf::Descriptor* SDKServiceOptions_descriptor_;   // 0x0000000141F67EA8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SDKServiceOptions_reflection_;   // 0x0000000141F67EB0
+void protobuf_AssignDescriptorsOnce();   // 0x00000001412BD420
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x00000001412BEF60
-void** sub_00000001412BEF60(void* p1, void** pOut)
-{
-    sub_00000001412BD420(p1, pOut);
-    pOut[0] = g_0000000141F67EA8;
-    pOut[1] = g_0000000141F67EB0;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::SDKServiceOptions::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = SDKServiceOptions_descriptor_;
+  metadata.reflection = SDKServiceOptions_reflection_;
+  return metadata;
 }
