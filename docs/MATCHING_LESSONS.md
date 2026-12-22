@@ -2978,3 +2978,17 @@ Found on the way, for build/ltcg_dropped_args.json (each function named is compl
 - **Functions that build a reply on the stack and hand it to a client** ("Client::Run" shape): the order of the constructor's zeroing statements is the
   only thing left; try the permutations (0x141284880, 0x141223350, 0x141256210).
 - **`movzx ecx, r8w` made twice for one mode test**: write the test with `goto` out of both arms (0x140A0D7A0).
+
+## Descriptors, defaults and near misses in layout (2r-m2zg, 2026-12-22)
+- **A copied protobuf message whose zero stores merge into `movdqu` where the original keeps qwords**: write the fields as the class has them (`unsigned has_bits;
+  int nCachedSize; void* f_18; unsigned f_20, f_24;`). A pointer beside two ints is left alone, two pointers are merged. `has_bits[1]` makes the
+  whole callable a /GS buffer and moves it past the job's slot; a scalar with `memset(&has_bits, 0, sizeof(has_bits))` keeps `xor eax,eax; mov [..],eax` (0x14110A230).
+- **`Target t(p + i++ * nStride, n, 8)` with the pointer in the wrong register, stored too late**: name the product, `const unsigned nOffset = i++ * nStride;`. The record
+  needs a constructor, one record per block; a two-argument constructor leaves the last field of the block that does not store it (0x140FE0B40).
+- **`call; xor edi, edi; mov ecx, 1; test al, al; cmovne edi, ecx`** at the end of an if chain: `unsigned n = 0; if (A()) n = 4; else if (B()) n = 3; ...` in the inline
+  function, not early returns (0x1407C00F0).
+- **A copy assignment that keeps the other array's count in a saved register**: read it into a local, use it for the two comparisons and the first copy, and read it again
+  after the Free (0x14097BE80; the global allocator's variant, 0x140908520, has no such local).
+- **push_back with a jump round the second store**: `if (nIndex < nCount) *pTo = pData[nIndex]; else *pTo = nValue;`; the EnTT loop's callback takes the entity by value and the
+  visitor by reference (0x14095BA40).
+- **`and edx, ebp` / a 4x loop / a compare's registers**: three open near misses with notes in queue/attempted: 0x140431230, 0x140787A40, 0x140F9ACC0 (2 bytes).
