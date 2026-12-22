@@ -16,5 +16,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 05:59:40Z",
   "reason": "Looks like the same ring advance as 0x140C8F380 (see its near-miss note) for 96-byte slots; port from it once it matches."
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:32:46Z",
+  "reason": "ring buffer rotate of 0x60-byte objects with virtual moves; set aside for a longer session"
  }
 ]
