@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402BAB40",
+ "target": "sub_00000001402BAB40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory, FreeLinkTable, ShrinkEmpty, CopyRange"
+ ],
+ "functions_verified": [
+  "0x00000001402BAB40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x155",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e78b7129d746c8fff0dd2f05022e5271ac8ffe9ce8f7b65e56b704cf67a089c5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:54:49",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:38:43Z",
+   "released": "2026-12-22 09:44:32Z",
+   "reason": "Near miss (359 vs 364). Data-table unload: clear vector at +0x1190, free header at +0x11A8 (HeapInit_1407D0100, Map_140069240 on hdr+0x18, free data if hdr+0x10>=0, free hdr via g_141D0B100 vtable +0x20), then vector at +0x11B0. Ours folds the size-vs-capacity test into 'test r14,rax; jbe'; orig keeps 'mov rcx,cap; and rax,r14; cmp rbp,rax; jae' and saves r15 to the stack. Candidate in work/1402BAB40; idioms from matched 1402CBD90.",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_00000001402BAB40: ours is 359 bytes, the original is 364",
+   "best": true
+  }
+ ]
+}

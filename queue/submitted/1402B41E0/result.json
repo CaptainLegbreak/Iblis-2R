@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402B41E0",
+ "target": "sub_00000001402B41E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory, FreeLinkTable, ShrinkEmpty, CopyRange"
+ ],
+ "functions_verified": [
+  "0x00000001402B41E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x10d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1f2a6adfa6249c6d7d14caf7c5b7bdda4b5f580aeedbf0dbff9c11d5d37fe137",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:54:48",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 02:32:23",
+   "released": "2026-12-17 02:37:22",
+   "reason": "Two source families same276norm/292, direct cleanup and SetCapacity helper; native capacity mask retained across free versus folded TEST, body diversity flat",
+   "compiles": 2,
+   "distance": 1009,
+   "last_problem": "sub_00000001402B41E0: ours is 283 bytes, the original is 292",
+   "best": true
+  }
+ ]
+}
