@@ -258,3 +258,24 @@ has such a compare; a float compare with jp/setnp means the file was precise.
 - Dropped first arguments (rcx) not yet in build/ltcg_dropped_args.json, for the owner: 0x140237550 (0 of 7 call sites set it; its entry alone makes
   0x14060B240 EQUAL). 0x14018B4D0 (0 of 2) and 0x140111770 (rehash of the map at 0x1419E6788) drop it too, but their callers
   0x14018A740 and 0x140111130 still need source work.
+- 2026-12-22 (chat 2r-c104), what matched the last batches:
+  - **Home space reserved, saves one slot higher than expected** (`mov [rsp+0x10], rbx` first): an inline helper that
+    copies its by-value parameter to a local keeps the slot (`inline int ISSPACE(char c) { unsigned char u = c; ... }`,
+    0x140B994F0). `return table[u] & 8;` through an int function also gives `movzx/and` where a macro gives `test`.
+  - **A register saved and restored but never used**: a reference to a member (`Table& t = tRequests;`) used in a loop
+    gives it (0x141101A60, still open on registers).
+  - **/GS parameter copies**: in a function with a char buffer the compiler copies pointer parameters to registers or
+    locals. If the original re-reads one from its home slot at every use, the callee that gets it was known: put the
+    callee's verified body in the unit as `static __declspec(noinline)` (0x1408176E0).
+  - **Two exits instead of a merged one**: in an inline function `*pValue = 0; if (empty) return nullptr;` first, then
+    the loop, instead of if/else (0x1408176E0).
+  - **Inline helpers LTCG inlined twice need __forceinline**; the frame count helper matched only with one result
+    variable (`int n = 1; ... return n;`), not with a return per branch (0x14067C100).
+  - `n > 0 ? n - 1 : 0` into a second variable gives `lea ecx, [rax-1]`; into the same one gives `mov; dec` (0x140BD0520).
+  - **UI widgets**: GetRect's outer level is inlined with the out-of-line body noinline in the unit, everything in an
+    unnamed namespace (IPRA), SetPosition/SetSize taking a point by value, GetX() with two returns (0x14066B180).
+  - EnTT: remove_if_exists (0x1405A3CD0, 0x140648190) needs check, listener loop and erase in one member of the pool,
+    called as `return pRegistry->Assure().RemoveIf(pRegistry, nEntity);` with std::vector members, C++17 and a virtual
+    SwapAndPop. meta_func::invoke (0x14061FC90): C++17, a move constructor with `_ReadWriteBarrier` in its base.
+  - curl's Curl_sspi_strerror (0x140B7B3F0) came straight from the disassembly: the name strings give the case order,
+    the two jump tables the values. Do the same for other error-name switches.
