@@ -9,5 +9,16 @@
   "distance": 1015,
   "last_problem": "sub_00000001404C52A0: ours is 216 bytes, the original is 201",
   "best": true
+ },
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:54:51Z",
+  "released": "2026-12-22 09:58:16Z",
+  "reason": "one byte: the switch default jumps to the loop's top instead of its test, see NOTES",
+  "compiles": 95,
+  "distance": 1,
+  "last_problem": "sub_00000001404C52A0: ours is 217 bytes, the original is 201",
+  "best": true
  }
 ]
