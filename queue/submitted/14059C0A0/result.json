@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014059C0A0",
+ "target": "sub_000000014059C0A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Inner_14051EDB0::~Inner_14051EDB0, Inner_14051EDB0::operator=, Pair_14059C0A0::Pair_14059C0A0, Pair_14059C0A0::operator=, Entry_14059C0A0::Entry_14059C0A0, Entry_14059C0A0::operator=, Entry_14059C0A0::~Entry_14059C0A0"
+ ],
+ "functions_verified": [
+  "0x000000014059C0A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5f853cd914249ff35d2c8abbf67dbee06b42988cc3fc67cdc985dbc7446e959a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:32:35",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 02:58:49Z",
+   "released": "2026-12-22 03:09:08Z",
+   "reason": "8-byte value at +0x5C copied with movsd in both ctor and assign in the original; no tried type does both (float pair, ints, double, struct; see NOTES.md)",
+   "compiles": 8,
+   "distance": 1002,
+   "last_problem": "sub_000000014059C0A0: ours is 224 bytes, the original is 226",
+   "best": true
+  },
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:38:02Z",
+   "released": "2026-12-22 12:40:52Z",
+   "reason": "2r-c9q2: the 8 bytes at +0x5C come out as movsd when the 12 bytes +0x5C..+0x68 are one pack(4) struct copied by a memcpy copy ctor/assign (attached; 8-byte memcpy gives GPR moves). Now every instruction is right and the size is equal; left is the order of the loads and stores in the move ctor (original: n58 load, movsd load, n58 store, n64 load, n64 store, movsd store) and in the last assignment. Tried all 6 assignment orders and two body-form ctor orders.",
+   "compiles": 11,
+   "distance": 60,
+   "last_problem": "sub_000000014059C0A0: 60 byte(s) differ, first at +0x42: ours 89 44 24 78 48 8b cb f2 / original f2 0f 10 43 5c 48 8b cb",
+   "best": true
+  }
+ ]
+}

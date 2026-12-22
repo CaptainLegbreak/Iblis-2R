@@ -5,12 +5,12 @@
 // so the thread can move.
 #include <windows.h>
 
-typedef DWORD (WINAPI* GetActiveProcessorCountFn)(WORD nGroup);
-typedef BOOL (WINAPI* SetThreadGroupAffinityFn)(HANDLE hThread, const GROUP_AFFINITY* pAffinity,
+typedef DWORD (WINAPI* GetActiveProcessorCount_t)(WORD nGroup);
+typedef BOOL (WINAPI* SetThreadGroupAffinity_t)(HANDLE hThread, const GROUP_AFFINITY* pAffinity,
                                                 PGROUP_AFFINITY pPrevious);
 
-extern GetActiveProcessorCountFn g_0000000141DEA0A0;   // 0x0000000141DEA0A0
-extern SetThreadGroupAffinityFn g_0000000141DEA088;    // 0x0000000141DEA088
+extern GetActiveProcessorCount_t g_0000000141DEA0A0;   // 0x0000000141DEA0A0
+static SetThreadGroupAffinity_t g_0000000141DEA088;    // 0x0000000141DEA088
 
 // Gives the thread the affinity of the processor's group, where Windows has processor groups.
 inline bool SetGroupAffinity(HANDLE hThread, unsigned int nProcessor, unsigned int& nIdeal)
@@ -24,8 +24,12 @@ inline bool SetGroupAffinity(HANDLE hThread, unsigned int nProcessor, unsigned i
         nIndex -= nCount;
     tAffinity.Mask = 1ull << nIndex;
     BOOL bResult = g_0000000141DEA088(hThread, &tAffinity, nullptr);
-    nIdeal = bResult ? nIndex : nProcessor;
-    return bResult != 0;
+    const bool bOk = bResult != 0;
+    if (bResult)
+        nIdeal = nIndex;
+    else
+        nIdeal = nProcessor;
+    return bOk;
 }
 
 // 0x00000001407FE420

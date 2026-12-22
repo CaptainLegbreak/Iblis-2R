@@ -9,7 +9,8 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// non-original: stands for what the original build knew about this function: it leaves the memory of its callers alone.
+__declspec(noalias) IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 // A string with a 16-character buffer of its own; the capacity's top bit marks that the buffer is in use.
 struct String_140088E90
@@ -20,7 +21,8 @@ struct String_140088E90
     unsigned long long bLocal : 1;
     char aBuffer[16];                       // 0x18
 
-    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+    // non-original: stands for what the original build knew about this function: it leaves the memory of its callers alone.
+    __declspec(noalias) void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
 };
 
 // A string with a 64-byte buffer inside it; the capacity's high bit marks the inline buffer.
@@ -32,12 +34,13 @@ struct Inner_14051EDB0
     unsigned long long bLocal : 1;
     char aBuffer[0x40];                 // 0x18
 
-    Inner_14051EDB0(Inner_14051EDB0&& tOther);   // 0x000000014051EDB0
+  // non-original: stands for what the original build knew about this function: it leaves the memory of its callers alone.
+  __declspec(noalias)   Inner_14051EDB0(Inner_14051EDB0&& tOther);   // 0x000000014051EDB0
     ~Inner_14051EDB0()
     {
         if (!bLocal)
         {
-            void* pMemory = pData;
+            void* pMemory = *(void* volatile*)&pData;
             sub_0000000140BB4BD0()->Free(pMemory);
         }
     }

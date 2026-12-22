@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407EC6C0",
+ "target": "sub_00000001407EC6C0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407EC6C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cd38142fa6f2346c248269297b9f413b44a514ca2040c7863543a69e8dad838b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:32:34",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:08:03",
+   "released": "2026-12-13 00:12:06",
+   "reason": "Matches except the bit-6 flag test: the original keeps shr 6 before the virtual call and and 1 after it; all tried forms fold to test 0x40. See NOTES.",
+   "compiles": 9,
+   "distance": 1001,
+   "last_problem": "sub_00000001407EC6C0: ours is 80 bytes, the original is 78",
+   "best": true
+  }
+ ]
+}

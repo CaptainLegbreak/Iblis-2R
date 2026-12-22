@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -65,8 +67,10 @@ bool sub_00000001401767A0(void* pUnused)
         return true;
     }
     unsigned short nId = g_0000000141EDAEA8;
-    sub_0000000140138340(sub_0000000140172100(), nId, sub_0000000140172D20);
+    { auto t_2748 = sub_0000000140172100(); sub_0000000140138340(t_2748, nId, sub_0000000140172D20); }
     g_0000000141EDAFF0.Push(g_0000000141EDAEA8);
+    // non-original: the original has something here that keeps the compiler from moving memory accesses across.
+    _ReadWriteBarrier();
     if (g_0000000141EDAEAA == 0xFFFF)
     {
         g_0000000141EDAEA4 = 0;
