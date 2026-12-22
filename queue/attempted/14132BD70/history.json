@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_000000014132BD70: ours is 102 bytes, the original is 103",
   "best": true
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:18:08Z",
+  "released": "2026-12-22 19:41:16Z",
+  "reason": "eh:sc code is equal byte for byte; only the exception tables' model differs (needs an /EHa terminate state)",
+  "compiles": 95,
+  "distance": 1001,
+  "last_problem": "??_GExc_14132BD70@@UEAAPEAXI@Z: ours is 103 bytes, the original is 102"
  }
 ]
