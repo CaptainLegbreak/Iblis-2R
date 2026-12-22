@@ -39,5 +39,15 @@
   "compiles": 41,
   "distance": 6,
   "last_problem": "sub_0000000141547104_Exception::sub_0000000141547104_Exception: 6 byte(s) differ, first at +0x13: ours 48 89 0b 0f 57 c0 48 8d / original 0f 57 c0 48 89 0b 48 8d"
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:15:49Z",
+  "released": "2026-12-22 04:16:35Z",
+  "reason": "6 bytes, base vtable store vs lea rdx. Also tried (2r-6yyw): zero vector from _mm_setzero_ps before the vtable store + barrier + _mm_storeu_ps through &_Data (xorps still sinks after the store, 9 bytes), volatile vtable with those, &_Data taken first. The barrier/volatile fixes that matched 0x14110F5E0 and 0x1408275C0 do not reach the xorps placement",
+  "compiles": 7,
+  "distance": 6,
+  "last_problem": "sub_0000000141547104_Exception::sub_0000000141547104_Exception: 6 byte(s) differ, first at +0x17: ours 8d 53 08 48 89 0b 48 8d / original 89 0b 48 8d 53 08 48 8d"
  }
 ]
