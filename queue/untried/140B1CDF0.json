@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 19:12:20Z",
+  "reason": "it calls 0x140BD36B0 without setting r8, so that callee's third argument (pUnused) is dropped but not listed in ltcg_dropped_args.json"
+ }
+]
