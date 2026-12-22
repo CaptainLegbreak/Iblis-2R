@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B44310",
+ "target": "sub_0000000140B44310",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ErrorText_140B44310, CopyLiteral_140B44310, CopyLiteral_140B44310, CopyLiteral_140B44310, SocketArray_140B44310::Push, MultiAssign_140B44310, NewSocket_140B44310, FreeSocket_140B44310"
+ ],
+ "functions_verified": [
+  "0x0000000140B44310"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "ioctlsocket": "0x00000001415DD090"
+ },
+ "source_sha256": "28d9fed318fa1dd625c1e3f621a66ef9e9db63deb177d95d2a9e3ae33ad49731",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:29:14",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": []
+}
