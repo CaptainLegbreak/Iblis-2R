@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408C3E20",
+ "target": "_Emplace_reallocate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, std::_Container_base0::_Orphan_all, OptionalVec4_140899CB0::OptionalVec4_140899CB0, OptionalVec4_140899CB0::~OptionalVec4_140899CB0, Component_140899CB0::~Component_140899CB0, Component_140899CB0::Component_140899CB0, ??_GComponent_140899CB0@@QEAAPEAXI@Z, UComponent_140899CB0::?$allocator::allocate, UComponent_140899CB0::?$allocator::deallocate, UComponent_140899CB0::?$allocator::max_size, UComponent_140899CB0::V?$allocator::?$_Normal_allocator_traits::max_size, UComponent_140899CB0::?$vector::max_size, UComponent_140899CB0::?$vector::capacity, UComponent_140899CB0::?$vector::_Umove, UComponent_140899CB0::?$vector::_Umove_if_noexcept1, UComponent_140899CB0::?$vector::_Umove_if_noexcept, UComponent_140899CB0::?$vector::_Destroy, UComponent_140899CB0::?$vector::_Calculate_growth, UComponent_140899CB0::?$vector::_Change_array, UComponent_140899CB0::?$vector::_Getal, UComponent_140899CB0::?$vector::_Getal, UComponent_140899CB0::V?$allocator::?$_Compressed_pair::_Get_first, UComponent_140899CB0::V?$allocator::?$_Compressed_pair::_Get_first, _Uninitialized_move, _Get_unwrapped, move, UComponent_140899CB0::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, UComponent_140899CB0::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, UComponent_140899CB0::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, _Unfancy, forward, construct, _Destroy_range, min, destroy"
+ ],
+ "functions_verified": [
+  "0x00000001408C3E20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d4b1ed118b5fe54d9e54a91ff8fb3ea06b4430200c3e57fbceb7bfd17de3082b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:20:01",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 1,
+ "history": []
+}
