@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408BF750",
+ "target": "_Emplace_reallocate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, Array_1408BF750::Array_1408BF750, Pair_1408BF750::~Pair_1408BF750, Pair_1408BF750::Pair_1408BF750, ??_GPair_1408BF750@@QEAAPEAXI@Z, UPair_1408BF750::?$allocator::allocate, UPair_1408BF750::?$allocator::deallocate, UPair_1408BF750::?$allocator::max_size, UPair_1408BF750::V?$allocator::?$_Normal_allocator_traits::max_size, UPair_1408BF750::?$vector::max_size, UPair_1408BF750::?$vector::capacity, UPair_1408BF750::?$vector::_Umove, UPair_1408BF750::?$vector::_Umove_if_noexcept, UPair_1408BF750::?$vector::_Destroy, UPair_1408BF750::?$vector::_Calculate_growth, UPair_1408BF750::?$vector::_Change_array, UPair_1408BF750::?$vector::_Getal, UPair_1408BF750::?$vector::_Getal, UPair_1408BF750::V?$allocator::?$_Compressed_pair::_Get_first, UPair_1408BF750::V?$allocator::?$_Compressed_pair::_Get_first, _Unfancy, forward, construct, _Destroy_range, min, destroy"
+ ],
+ "functions_verified": [
+  "0x00000001408BF750"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x125",
+   "callee": "0x00000001408B7FF0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x131",
+   "callee": "0x00000001408C1A50",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rdi",
+   "bytes": "488bcf"
+  },
+  {
+   "at": "+0x144",
+   "callee": "0x00000001408C1A50",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rdi",
+   "bytes": "488bcf"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "874f3f04f974d730cf84d6e38e28dbdee5bfbec9431b52ca0b4e3a24302b9445",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:46:19",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}
