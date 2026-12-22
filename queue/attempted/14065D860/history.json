@@ -9,5 +9,16 @@
   "distance": 23,
   "last_problem": "sub_000000014065D860: ours is 137 bytes, the original is 135",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:37:05Z",
+  "released": "2026-12-22 05:37:19Z",
+  "reason": "Same factory as 0x140CB1A80 and 0x140D05C90 with members p168 (8 bytes, zero) and a float at 0x170 = 2.0f; object size 0x178. Source is right in content; the difference is only the order at +0x5a: the original does mov rax,rbx before the store of 0x40000000 to [rbx+170h], ours after it (11 bytes). Without a barrier our compiler stores the zero as an immediate (137 bytes). Tried: float, int and four-byte forms of the last member, vtable store in three places, _ReadWriteBarrier between the members, a separate result pointer.",
+  "compiles": 17,
+  "distance": 11,
+  "last_problem": "sub_000000014065D860: 11 byte(s) differ, first at +0x5a: ours c7 83 70 01 00 00 00 00 / original 48 8b c3 c7 83 70 01 00",
+  "best": true
  }
 ]
