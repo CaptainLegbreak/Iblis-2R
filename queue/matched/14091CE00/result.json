@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014091CE00",
+ "target": "sub_000000014091CE00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1402A5050::String_1402A5050, String_1402A5050::~String_1402A5050, Lambda_14091CE00::Lambda_14091CE00, Lambda_14091CE00::Lambda_14091CE00, Lambda_14091CE00::~Lambda_14091CE00, move, Callable_14091CE00::Callable_14091CE00, move, Function_14091CE00::Function_14091CE00, Function_14091CE00::Reset, Function_14091CE00::~Function_14091CE00, Function_14091CE00::Set, Request_14091CE00::Request_14091CE00, Request_14091CE00::~Request_14091CE00, RefCount_0000000140847080::IncrefNz, Handle_14091CE00::Handle_14091CE00, Handle_14091CE00::~Handle_14091CE00, Loaded_1407B9E10::~Loaded_1407B9E10"
+ ],
+ "functions_verified": [
+  "0x000000014091CE00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b9108f73d939792ac515b1bbe213386cf97aa5453f51c2b1ab12d4c46ac8cba3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 07:58:07",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CC8750",
+ "target": "sub_0000000140CC8750",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Rep_140CC8750::Release, Ref_140CC8750::~Ref_140CC8750"
+ ],
+ "functions_verified": [
+  "0x0000000140CC8750"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "04332bcb39fde8b7a9ace4693fc6320403a26e6134b29f09bb1a88836de58ce6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:29:57",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:51:59",
+   "released": "2026-12-17 03:55:00",
+   "reason": "161/163B sole finalweakcount LEA(Edi-1)/TEST versus CMP EDI1 known2Bfamily. Genuine Rep::Release stabilizes controlptr and fixes entireprefix from166. Index>-1 matches nativeCMP. Two compiles; prior exhausted atomicspelling families not repeated; NOTES preserved.",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "sub_0000000140CC8750: ours is 161 bytes, the original is 163",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

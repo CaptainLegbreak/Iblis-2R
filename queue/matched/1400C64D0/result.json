@@ -1,0 +1,89 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400C64D0",
+ "target": "PALSHIFT_AllocPalShiftEntries",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTablesSlot"
+ ],
+ "functions_verified": [
+  "0x00000001400C64D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x19b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f3a417dc29992c13b2210e3cd224d82d715c835ab6d664169948b3f712749b8a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:30:15",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 17:43:50",
+   "released": "2026-12-11 17:49:06",
+   "reason": "c++17 + LTCG: same size; only the table lea is scheduled before the register saves in ours (original: after movzx edi,cl, into rcx); tried 8 accessor shapes; see NOTES.md",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "PALSHIFT_AllocPalShiftEntries: ours is 441 bytes, the original is 434",
+   "best": true
+  },
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:26:10",
+   "released": "2026-12-12 06:32:58",
+   "reason": "only the table lea is scheduled before the register saves (into rax; original after movzx edi,cl into rcx). Also tried g+n, n[g], byte-offset cast, u64 index local, accessor returning pDataTables. Likely LTCG scheduling",
+   "compiles": 7,
+   "distance": 1007,
+   "last_problem": "PALSHIFT_AllocPalShiftEntries: ours is 441 bytes, the original is 434"
+  },
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 12:52:39",
+   "released": "2026-12-17 12:56:43",
+   "reason": "Gameplay supported Codex source:post-validation boundary fixes LEA position; normalized434 B now only2 operand bytes table base RAX vsRCX. Selector/stdnext/stdarray inert, minimized candidate restored; no EQUAL.",
+   "compiles": 5,
+   "distance": 1007,
+   "last_problem": "PALSHIFT_AllocPalShiftEntries: ours is 441 bytes, the original is 434"
+  },
+  {
+   "chat": "2r-hard01",
+   "contributor": "claude",
+   "claimed": "2026-12-21 07:25:47Z",
+   "released": "2026-12-21 07:35:14Z",
+   "reason": "7 bytes (LTCG stripped): ours hoists lea rax,[g_aDataTables] before prologue saves; original computes lea rcx after movzx/shl, relocation at +0x17 differs; helper/inline variants unchanged",
+   "compiles": 13,
+   "distance": 1007,
+   "last_problem": "PALSHIFT_AllocPalShiftEntries: ours is 441 bytes, the original is 434"
+  },
+  {
+   "chat": "2r-gB01",
+   "contributor": "claude",
+   "claimed": "2026-12-21 08:30:30Z",
+   "released": "2026-12-21 08:55:59Z",
+   "reason": "group B close byte miss: baseline 441 raw fails post-LTCG relocation at +0x17; inline assert, cast compare, pointer accessor variants same; prologue hoists lea rax before saves vs original after saves; no EQUAL",
+   "compiles": 5,
+   "distance": 1007,
+   "last_problem": "PALSHIFT_AllocPalShiftEntries: ours is 441 bytes, the original is 434"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

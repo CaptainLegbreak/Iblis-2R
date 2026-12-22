@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CFEBE0",
+ "target": "sub_0000000140CFEBE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CalibrationPanel_0000000140CFEBE0::CalibrationPanel_0000000140CFEBE0, CalibrationPanel_0000000140CFEBE0::~CalibrationPanel_0000000140CFEBE0, RuntimeKind"
+ ],
+ "functions_verified": [
+  "0x0000000140CFEBE0",
+  "0x00000001415D5F60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15",
+  "moved the static guard's initialiser inline at +0x29 (315 bytes)",
+  "moved the static guard's initialiser inline at +0x37 (111 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3e2197014da8d2ba3fc9ade7040f1aa6743021b15383f5d63bd7e26dd6ee589e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:22:36",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

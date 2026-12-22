@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A17350",
+ "target": "sub_0000000140A17350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Guard_140A17350::Guard_140A17350, Guard_140A17350::~Guard_140A17350"
+ ],
+ "functions_verified": [
+  "0x0000000140A17350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9d0efe5756ab05e56caa1d4952b0d947e8d0101a3bd4b39c1f066b459bc95dcb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:31:40",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:14:54Z",
+   "released": "2026-12-22 07:24:44Z",
+   "reason": "register rotation rbx/rdi/rsi + one hoisted load; logic and layout equal",
+   "compiles": 5,
+   "distance": 37,
+   "last_problem": "sub_0000000140A17350: 37 byte(s) differ, first at +0xb: ours 5c 24 10 57 48 83 ec 20 / original 74 24 10 57 48 83 ec 20",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

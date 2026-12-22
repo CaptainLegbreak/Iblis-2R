@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C50DD0",
+ "target": "sub_0000000140C50DD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Payload_1413832F0::~Payload_1413832F0, Payload_1413832F0::Get, Payload_1413832F0::operator(), Vector_140C52210::Insert, Find_140C50DD0"
+ ],
+ "functions_verified": [
+  "0x0000000140C50DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "99ad9aa3c214e81fad0c1021a17aa2f80af640cc5e2bb09108ad9b9f1ace935a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:59:48",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

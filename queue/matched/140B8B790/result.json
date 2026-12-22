@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B8B790",
+ "target": "sub_0000000140B8B790",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SetSslBackend, ElapsedMicroseconds, Now_140B98730, PgrsTimeAppConnect, SslPrefsCheck"
+ ],
+ "functions_verified": [
+  "0x0000000140B8B790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e22b5da6ab4ade897d2b084bc489582c7427b247229ed856420101740c71e628",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:53:22",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F58BE0",
+ "target": "Object_140F58BE0::Object_140F58BE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsTrackerActive, Registered_140F58BE0::Registered_140F58BE0"
+ ],
+ "functions_verified": [
+  "0x0000000140F58BE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x57",
+   "callee": "0x00000001407EEF60",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "22becaaa9ed3aca0ca2cb2fbc5dca4273e38ab941bdb93293c5d3f9ba16628a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:12:20",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

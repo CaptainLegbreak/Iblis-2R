@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B80FF0",
+ "target": "chop_write",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Curl_set_in_callback"
+ ],
+ "functions_verified": [
+  "0x0000000140B80FF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "388958e2cf818e3413251d3c48a44cc34de4984ab9eda63bc3d8c1803f83c077",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:53:22",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

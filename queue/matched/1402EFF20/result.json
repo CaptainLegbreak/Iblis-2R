@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402EFF20",
+ "target": "sub_00000001402EFF20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AddLinks, HasMap, Roll, Distance, Direction"
+ ],
+ "functions_verified": [
+  "0x00000001402EFF20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "134b6fc4fc2dcecdaf3da292ffc5f7e5cb0c7246f30b3d867c1d34a37eff9c8b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:22:02",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-20 00:20:41",
+   "released": "2026-12-20 00:22:38",
+   "reason": "Fullprimary MergeMazeRooms417/native417 sole15headbytes/3groups levelRAXbeforelazyNVs vslevelRBXafter; first/maze loadorder. CompleteactualCoord/Distance/Direction/HasMap+alllinks retained; firstRoom snapshot inert.2boundedbodies,nopadding/qualifiers/clobbers.",
+   "compiles": 2,
+   "distance": 15,
+   "last_problem": "sub_00000001402EFF20: 15 byte(s) differ, first at +0x1f: ours 89 5c 24 30 48 8b 99 90 / original 8b 81 90 00 00 00 48 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

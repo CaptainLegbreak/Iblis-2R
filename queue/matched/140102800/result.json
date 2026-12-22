@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140102800",
+ "target": "sub_0000000140102800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HasNode, FindMember_140102800"
+ ],
+ "functions_verified": [
+  "0x0000000140102800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2c3ccc981ff4e3bd0896b334f96f423008233a240e5e2d5129c15f7c39af2537",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:29:56",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 00:42:58Z",
+   "released": "2026-12-22 00:46:38Z",
+   "reason": "logic and order right (214 vs 217); register colouring left: percentage in r8d and list in rcx in the original. NOTES.md",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_0000000140102800: ours is 214 bytes, the original is 217",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

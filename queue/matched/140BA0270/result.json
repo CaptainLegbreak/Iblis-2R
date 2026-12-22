@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BA0270",
+ "target": "sub_0000000140BA0270",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): raw_toupper"
+ ],
+ "functions_verified": [
+  "0x0000000140BA0270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d8102621cc029a0988fe437d30a3966d223e120954243dd21db6f7a01c686a70",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:17:26",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 10:26:00",
+   "released": "2026-12-14 10:28:31",
+   "reason": "case-folded string equality: tail matches, but in the loop MSVC branches on the second char's fold instead of the original's two cmova folds; 21 variants tried",
+   "compiles": 28,
+   "distance": null,
+   "last_problem": "sub_0000000140BA0270: ours ends after 129 bytes, but the original continues (next byte 47)"
+  },
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:34:07Z",
+   "released": "2026-12-21 03:38:25Z",
+   "reason": "1 byte, register order of the two chars; see NOTES",
+   "compiles": 11,
+   "distance": null,
+   "last_problem": "sub_0000000140BA0270: ours ends after 139 bytes, but the original continues (next byte c3)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

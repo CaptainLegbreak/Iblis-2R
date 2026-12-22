@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A47090",
+ "target": "Worker_0000000140A47090::WaitAll",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Guard_140A47090::Guard_140A47090, Guard_140A47090::~Guard_140A47090"
+ ],
+ "functions_verified": [
+  "0x0000000140A47090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "beae2ee8e13b9c63073d2ecb98b8600a0813979f4059d8bc361da519bc3107e5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:30:34",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 15:41:49",
+   "released": "2026-12-14 15:44:24",
+   "reason": "register allocation: this in rdi vs rbx; unnamed import fits SleepConditionVariableSRW",
+   "compiles": 5,
+   "distance": 16,
+   "last_problem": "Worker_0000000140A47090::WaitAll: 16 byte(s) differ, first at +0x1: ours 53 48 83 ec 20 8b 81 14 / original 57 48 83 ec 20 8b 81 14",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

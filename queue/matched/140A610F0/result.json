@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A610F0",
+ "target": "sub_0000000140A610F0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A610F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "50fcf0bfa56384e1941aee349c101a4cf6fab1427949df5d85019e6d9366dd25",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:15:42",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-19 23:59:15",
+   "released": "2026-12-20 00:07:19",
+   "reason": "decode register order at entry; see NOTES",
+   "compiles": 5,
+   "distance": 175,
+   "last_problem": "no \"// 0x0000000140A610F0\" line directly above the definition of the function",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

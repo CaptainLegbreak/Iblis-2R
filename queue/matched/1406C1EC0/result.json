@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406C1EC0",
+ "target": "Vector_1406C1EC0::PushBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Optional_1406C1EC0::Optional_1406C1EC0, Optional_1406C1EC0::~Optional_1406C1EC0, Entry_1406C1EC0::Entry_1406C1EC0, Entry_1406C1EC0::~Entry_1406C1EC0, ??_GEntry_1406C1EC0@@QEAAPEAXI@Z, Vector_1406C1EC0::operator[], Vector_1406C1EC0::Reserve"
+ ],
+ "functions_verified": [
+  "0x00000001406C1EC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6772adbe214d7ee4126527d153ee2f5044d7d9e7407695310c1317aa3bde3b0e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:30:07",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:33:30Z",
+   "released": "2026-12-22 04:40:46Z",
+   "reason": "registers: the element index and the data pointer are swapped against the original (r14 and rsi/rbp) from +0x05 on; same instructions otherwise apart from what NOTES lists. Shape settled, see NOTES",
+   "compiles": 46,
+   "distance": 1005,
+   "last_problem": "Vector_1406C1EC0::PushBack: ours is 438 bytes, the original is 443",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

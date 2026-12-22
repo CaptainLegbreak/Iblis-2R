@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B3EBF0",
+ "target": "Object_140B3EBF0::Attach",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OwnerRef_140B3EBF0::~OwnerRef_140B3EBF0"
+ ],
+ "functions_verified": [
+  "0x0000000140B3EBF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f6c3f0e578de39a230c5c2ed4f704bcd6c02f90a97ca8af5e2b565db05596ff9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:19:18",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:25:02",
+   "released": "2026-12-14 00:33:27",
+   "reason": "LTCG escape analysis: owner kept in rdi across the virtual call, 9 bytes",
+   "compiles": 6,
+   "distance": 1009,
+   "last_problem": "Object_140B3EBF0::Attach: ours is 108 bytes, the original is 117",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

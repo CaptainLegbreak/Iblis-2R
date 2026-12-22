@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409CA400",
+ "target": "Object_1409C94B0::~Object_1409C94B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_1409CA400::~Array_1409CA400, Block_1409CA400::~Block_1409CA400, Callbacks_1409CCAB0::RunAll, Callbacks_1409CCAB0::~Callbacks_1409CCAB0, CallbackList_1409CCA40::~CallbackList_1409CCA40, PointerArray_1409CC9D0::~PointerArray_1409CC9D0, Resource_1409CA400::~Resource_1409CA400"
+ ],
+ "functions_verified": [
+  "0x00000001409CA400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1ed5acd4a2b7519f8788726bc367386e075347a654cae3813bf67d32d6b2b004",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:53:22",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}
