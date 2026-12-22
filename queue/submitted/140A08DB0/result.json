@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A08DB0",
+ "target": "sub_0000000140A08DB0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A08DB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "48c088c2ab5041cb25522439695350ffef824e66e0deabe43c47e0eb161b9aca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:08:47",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-20 01:51:58",
+   "released": "2026-12-20 02:03:41",
+   "reason": "not attempted, see NOTES.md",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140A08DB0: ours ends after 3 bytes, but the original continues (next byte 81)"
+  }
+ ]
+}
