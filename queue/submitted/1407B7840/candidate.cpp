@@ -18,17 +18,18 @@ struct Channel_00000001401643F0
 extern Channel_00000001401643F0 g_0000000141D1C820[8];   // 0x0000000141D1C820
 extern void* g_0000000141F26598;   // 0x0000000141F26598
 
-// A growable byte list with room for 8 bytes in place; the capacity's top bit marks storage it doesn't own.
+// A growable byte list with room for 8 bytes in place; the flag marks that storage, which is not freed.
 struct ByteList_1407B7840
 {
     char* pData;
     unsigned long long nSize;
-    unsigned long long nCapacity;
+    unsigned long long nCapacity : 63;
+    unsigned long long bInPlace : 1;
     char aBuffer[8];
-    ByteList_1407B7840() : pData(aBuffer), nSize(0), nCapacity(0x8000000000000008ull) {}
+    ByteList_1407B7840() : pData(aBuffer), nSize(0), nCapacity(8), bInPlace(1) {}
     ~ByteList_1407B7840()
     {
-        if (!(nCapacity & 0x8000000000000000ull))
+        if (!bInPlace)
         {
             char* p = pData;
             sub_0000000140BB4BD0()->Free(p);
@@ -39,7 +40,8 @@ struct ByteList_1407B7840
 // noalias: the link had this function's body and knew that it changes nothing the caller reads
 __declspec(noalias) void sub_0000000140BB91D0(Channel_00000001401643F0* pChannels, ByteList_1407B7840* pList);   // 0x0000000140BB91D0
 // iblis: differs this unit uses the type it needs of it
-void sub_0000000140BB57A0(void* pSystem, int nType, int nEvent, int nFlags, void* pData);   // 0x0000000140BB57A0
+void sub_0000000140BB57A0(void* hWindow, unsigned int nMessage, unsigned long long wParam, long long lParam, void* pResult);   // 0x0000000140BB57A0
+// iblis: differs a window procedure (it reads GWLP_USERDATA of its first argument): it keeps all 64 bits of r8 and r9, and this caller passes 64
 
 static inline Channel_00000001401643F0* Channel_1407B7840(unsigned char nChannel)
 {
@@ -62,7 +64,7 @@ void sub_00000001407B7840()
     sub_0000000140BB91D0(g_0000000141D1C820, &tChannels);
     if (tChannels.nSize)
     {
-        long long nChannel = tChannels.pData[0];
+        const int nChannel = tChannels.pData[0];
         if ((unsigned char)nChannel <= 7)
         {
             g_0000000141D1C820[nChannel].nDeviceId = 0;

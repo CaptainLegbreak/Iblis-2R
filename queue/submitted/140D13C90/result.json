@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D13C90",
+ "target": "sub_0000000140D13C90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Length_140D13C90, Localize_140D13C90, FindTyped_140D13C90"
+ ],
+ "functions_verified": [
+  "0x0000000140D13C90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7243a69c5beb41d64123d6ea20ee390988aa607d455211ec66cc33e24da9eff5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:36:02",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:55:32Z",
+   "released": "2026-12-22 11:03:50Z",
+   "reason": "29 bytes, one instruction placed differently: same length and instructions, but the image computes the string's address (lea rcx,[rbp+0x178]) before restoring rsi and before the inlined strlen, ours after the loop. Logic and every other instruction match (typed find of TimerLabel as in 0x1406B6C10, localize LordofTerrordied, assign, two label calls with false). Tried a length local, a destination local, three strlen forms (header, extern intrinsic, hand loops), SetText helpers taking the view or text, a member Assign (vary, 18 variants).",
+   "compiles": 8,
+   "distance": 29,
+   "last_problem": "sub_0000000140D13C90: 29 byte(s) differ, first at +0x81: ours 8b 74 24 48 38 18 74 10 / original 8d 8d 78 01 00 00 48 8b",
+   "best": true
+  }
+ ]
+}
