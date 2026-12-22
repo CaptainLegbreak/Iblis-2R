@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:05:20Z",
+  "released": "2026-12-22 07:18:35Z",
+  "reason": "6 bytes: in the two single-field oneof default stores (+0xCA8 and the next one) the original has the oneof pointer in rcx and the value in rax, ours the other way round (NOTES.md)",
+  "compiles": 216,
+  "distance": 6,
+  "last_problem": "sub_000000014119BDC0: 6 byte(s) differ, first at +0xca8: ours 05 00 00 00 00 48 8b 0d / original 0d cb 9b dc 00 48 8b 05",
+  "best": true
+ }
+]
