@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "sub_0000000140A4AD70: ours is 470 bytes, the original is 471",
   "best": true
+ },
+ {
+  "chat": "2r-iyeu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:22:50Z",
+  "released": "2026-12-22 09:23:23Z",
+  "reason": "Three instructions out of order after the first record; everything else equal",
+  "compiles": 27,
+  "distance": 12,
+  "last_problem": "sub_0000000140A4AD70: ours is 472 bytes, the original is 471",
+  "best": true
  }
 ]

@@ -21,8 +21,8 @@ struct Binding_140A4AD70
 
 struct Range_140A4AD70
 {
-    int nFirst;                             // 0x00
-    int nCount;                             // 0x04
+    unsigned int nFirst;                    // 0x00
+    unsigned int nCount;                    // 0x04
 };
 
 struct Binder_140A4AD70
@@ -52,29 +52,31 @@ void sub_0000000140A4AD70(Binder_140A4AD70* pThis, void* pTarget)
     while (pBinding != pThis->pPending + pThis->nPending)
     {
         Record_140A4AD70(pThis, pBinding);
-        aBuffers[0] = pBinding->tState.pBuffer;
+        void* pBuffer = pBinding->tState.pBuffer;
         unsigned nLast = pBinding->nSlot;
         unsigned nStart = nLast;
-        unsigned nCount = 1;
+        aBuffers[0] = pBuffer;
         ++pBinding;
+        unsigned nCount = 1;
         while (pBinding != pThis->pPending + pThis->nPending && nLast + 1 == pBinding->nSlot)
         {
             Record_140A4AD70(pThis, pBinding);
-            aBuffers[nCount++] = pBinding->tState.pBuffer;
             nLast = pBinding->nSlot;
+            aBuffers[nCount++] = pBinding->tState.pBuffer;
             ++pBinding;
         }
         sub_0000000140A5C8FC(pTarget, nStart, nCount, aBuffers);
     }
 
-    unsigned long long nMask = pThis->nBoundMask;
-    pThis->tRange = Range_140A4AD70{};
-    unsigned long nLow;
-    int nFirst = _BitScanForward64(&nLow, nMask) ? (int)nLow : pThis->tRange.nFirst;
-    pThis->tRange.nFirst = nFirst;
-    unsigned long nHigh;
-    if (_BitScanReverse64(&nHigh, nMask))
-        pThis->tRange.nCount = (int)nHigh - nFirst + 1;
+    pThis->tRange.nFirst = 0;
+    pThis->tRange.nCount = 0;
+    const unsigned long long nMask = pThis->nBoundMask;
+    unsigned long nFirst;
+    if (_BitScanForward64(&nFirst, nMask))
+        pThis->tRange.nFirst = nFirst;
+    unsigned long nLast;
+    if (_BitScanReverse64(&nLast, nMask))
+        pThis->tRange.nCount = nLast - pThis->tRange.nFirst + 1;
 
     Binding_140A4AD70* pOld = pThis->pPending;
     pThis->pPending = pThis->pSpare;
