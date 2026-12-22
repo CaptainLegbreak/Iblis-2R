@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C58B50",
+ "target": "sub_0000000140C58B50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_140C58B50::operator=, Less_140C58B50::operator()"
+ ],
+ "functions_verified": [
+  "0x0000000140C58B50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b120f0d37eab419cf22c3d8f905cff6f39753b0acb00c4649c405421068bb2b8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:33:57",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:58:54Z",
+   "released": "2026-12-22 04:01:30Z",
+   "reason": "register assignment only; same length",
+   "compiles": 7,
+   "distance": 50,
+   "last_problem": "sub_0000000140C58B50: 50 byte(s) differ, first at +0xd: ours 4c 8d 1c 55 02 00 00 00 / original 48 8d 1c 55 02 00 00 00",
+   "best": true
+  }
+ ]
+}
