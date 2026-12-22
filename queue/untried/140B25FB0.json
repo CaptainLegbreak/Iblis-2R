@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 18:49:31Z",
+  "reason": "Huffman/bit-reader decode step (16-bit refill, 7-bit fast table at +0x58C8); skipped this round"
+ }
+]
