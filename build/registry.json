@@ -3849,7 +3849,7 @@
 "0x00000001417320E0": {
 "name": "g_00000001417320E0",
 "proto": "char[]",
-"source": "declarations in 126 unit(s)",
+"source": "declarations in 127 unit(s)",
 "text": "extern const char g_00000001417320E0[];"
 },
 "0x00000001417320F0": {
@@ -7161,7 +7161,7 @@
 "0x0000000141755EA8": {
 "name": "g_0000000141755EA8",
 "proto": "char[]",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "extern const char g_0000000141755EA8[];"
 },
 "0x00000001417560E8": {
@@ -38415,7 +38415,7 @@
 "0x0000000141DE7268": {
 "name": "g_0000000141DE7268",
 "proto": "void*(*)(unsigned long long,unsigned long long,int)",
-"source": "declarations in 186 unit(s)",
+"source": "declarations in 187 unit(s)",
 "text": "extern AllocHook_1407E3940 g_0000000141DE7268;"
 },
 "0x0000000141DE7270": {
@@ -61539,7 +61539,7 @@
 "0x0000000141EBE5EC": {
 "name": "g_PlayerIndex",
 "proto": "int",
-"source": "declarations in 153 unit(s)",
+"source": "declarations in 154 unit(s)",
 "text": "extern int g_PlayerIndex;"
 },
 "0x0000000141EC15F0": {
@@ -96035,7 +96035,7 @@
 "0x0000000140069470": {
 "name": "FindMember",
 "proto": "JsonMember**(JsonObject*,JsonMember**,void const*)",
-"source": "declarations in 18 unit(s)",
+"source": "declarations in 20 unit(s)",
 "text": "JsonMember** sub_0000000140069470(JsonObject* pObject, JsonMember** ppOut, const void* pName);"
 },
 "0x0000000140069570": {
@@ -96635,7 +96635,7 @@
 "0x0000000140073B10": {
 "name": "sub_0000000140073B10",
 "proto": "Unit*(int)",
-"source": "declarations in 137 unit(s)",
+"source": "declarations in 138 unit(s)",
 "text": "Unit* sub_0000000140073B10(int nId);"
 },
 "0x0000000140074DD0": {
@@ -101377,6 +101377,12 @@
 "proto": "void(Unk1400FBE10Packet const*)",
 "source": "definition in 0x00000001400FBE10",
 "text": "void sub_00000001400FBE10(const Unk1400FBE10Packet* pPacket);"
+},
+"0x00000001400FC380": {
+"name": "sub_00000001400FC380",
+"proto": "void(void*,EventData_1400FC380 const*)",
+"source": "definition in 0x00000001400FC380",
+"text": "void sub_00000001400FC380(void* pContext, const EventData_1400FC380* pEvent);"
 },
 "0x00000001400FC450": {
 "name": "sub_00000001400FC450",
@@ -114458,6 +114464,12 @@
 "source": "definition in 0x00000001402C2B20",
 "text": "float sub_00000001402C2B20(JsonObject* pObject, const void* pName);"
 },
+"0x00000001402C2B80": {
+"name": "sub_00000001402C2B80",
+"proto": "String_1402C6800(JsonObject*,char const*)",
+"source": "declarations in 1 unit(s)",
+"text": "String_1402C6800 sub_00000001402C2B80(JsonObject* pObject, const char* szName);"
+},
 "0x00000001402C2CA0": {
 "name": "sub_00000001402C2CA0",
 "proto": "void()",
@@ -114530,6 +114542,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "unsigned long long sub_00000001402C5210(void*,JsonValue*,unsigned long long);"
 },
+"0x00000001402C5D60": {
+"name": "Reader_1402C5D60::Read",
+"proto": "void(JsonObject*)",
+"source": "definition in 0x00000001402C5D60",
+"text": "void Reader_1402C5D60::Read(JsonObject* pObject);"
+},
 "0x00000001402C6620": {
 "name": "sub_00000001402C6620",
 "proto": "void(Context*,JsonObject*,Values*)",
@@ -114541,6 +114559,12 @@
 "proto": "void(JsonLoad6730*,JsonObject*,Modes6730*)",
 "source": "definition in 0x00000001402C6730",
 "text": "void sub_00000001402C6730(JsonLoad6730* loader,JsonObject* object,Modes6730* modes);"
+},
+"0x00000001402C6800": {
+"name": "Reader_1402C6800::Read",
+"proto": "void(JsonObject*)",
+"source": "definition in 0x00000001402C6800",
+"text": "void Reader_1402C6800::Read(JsonObject* pObject);"
 },
 "0x00000001402C6DE0": {
 "name": "Object::Object",
@@ -165874,9 +165898,9 @@
 },
 "0x00000001407E9D10": {
 "name": "sub_00000001407E9D10",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"proto": "Node_1407E9D10*(Owner_140F06F30*,void*,void*)",
+"source": "definition in 0x00000001407E9D10",
+"text": "Node_1407E9D10* sub_00000001407E9D10(Owner_140F06F30* pOwner, void* pName, void* pSource);"
 },
 "0x00000001407E9E20": {
 "name": "sub_00000001407E9E20",
@@ -166138,9 +166162,9 @@
 },
 "0x00000001407ECCF0": {
 "name": "sub_00000001407ECCF0",
-"proto": "void(void*)",
-"source": "declarations in 56 unit(s)",
-"text": "void sub_00000001407ECCF0(void* pMember);"
+"proto": "void(SmallArray_00000001407ECC80*,int)",
+"source": "definition in 0x00000001407ECCF0",
+"text": "void sub_00000001407ECCF0(SmallArray_00000001407ECC80* pArray, int nUnused);"
 },
 "0x00000001407ECD90": {
 "name": "sub_00000001407ECD90",
