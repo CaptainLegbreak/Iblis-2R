@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 1099,
   "last_problem": "sub_0000000141287E90: ours is 1026 bytes, the original is 1125"
+ },
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 22:48:27Z",
+  "released": "2026-12-22 22:55:56Z",
+  "reason": "on hold for lane 13, please leave it: equal only with a compiler barrier that keeps the oneof offsets table from folding, which isn't allowed; also needs the pgo.py changes in d2r/lane13/oneof-statics. Pointer, integer and index forms of the offsets, a file-local instance pointer, member pointers and C++17 all fold",
+  "compiles": 8,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_Pro",
+  "best": true
  }
 ]
