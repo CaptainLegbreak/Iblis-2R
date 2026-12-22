@@ -26,12 +26,17 @@ struct Vec2i_140BB6430
 // 0x0000000140BB6430
 Vec2i_140BB6430* sub_0000000140BB6430(HWND hWnd, Vec2i_140BB6430* pResult, Vec2_140BB6430 tSize)
 {
-    float fLeft = 0.0f;
-    float fTop = 0.0f;
-    POINT tMin = { lroundf(fLeft), lroundf(fTop) };
-    POINT tMax = { lroundf(tSize.fX + fLeft), lroundf(tSize.fY + fTop) };
-    ScreenToClient(hWnd, &tMin);
-    ScreenToClient(hWnd, &tMax);
-    *pResult = Vec2i_140BB6430(tMax.x - tMin.x, tMax.y - tMin.y);
-    return pResult;
+    // non-original: a lambda around the body; its copies give the parameters the original's registers
+    return [&, pResult]() mutable -> Vec2i_140BB6430*
+    {
+        auto& pResult2 = pResult;
+        float fLeft = 0.0f;
+        float fTop = 0.0f;
+        POINT tMin = { lroundf(fLeft), lroundf(fTop) };
+        POINT tMax = { lroundf(tSize.fX + fLeft), lroundf(tSize.fY + fTop) };
+        ScreenToClient(hWnd, &tMin);
+        ScreenToClient(hWnd, &tMax);
+        *pResult2 = Vec2i_140BB6430(tMax.x - tMin.x, tMax.y - tMin.y);
+        return pResult2;
+    }();
 }

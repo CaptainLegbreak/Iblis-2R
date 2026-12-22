@@ -25,12 +25,17 @@ struct Timer_1400E7970
 // 0x00000001400E7970
 bool sub_00000001400E7970(Timer_1400E7970* pTimer)
 {
-    if ((long long)GetTickCount64() > pTimer->nNextTick)
+    // non-original: a lambda around the body; its copies give the parameters the original's registers
+    return [&, pTimer]() mutable -> bool
     {
-        if (SEED_RollRandomNumber(&pTimer->tSeed) % 100 < 10)
-            sub_000000014010F530(0x9C9, pTimer, nullptr, nullptr, false);
-        unsigned long long nNow = GetTickCount64();
-        pTimer->nNextTick = nNow + SEED_RollRandomNumber(&pTimer->tSeed) % 60 * 1000;
-    }
-    return true;
+        auto& pTimer2 = pTimer;
+        if ((long long)GetTickCount64() > pTimer2->nNextTick)
+        {
+            if (SEED_RollRandomNumber(&pTimer2->tSeed) % 100 < 10)
+                sub_000000014010F530(0x9C9, pTimer2, nullptr, nullptr, false);
+            unsigned long long nNow = GetTickCount64();
+            pTimer2->nNextTick = nNow + SEED_RollRandomNumber(&pTimer2->tSeed) % 60 * 1000;
+        }
+        return true;
+    }();
 }
