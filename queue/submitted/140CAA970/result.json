@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CAA970",
+ "target": "sub_0000000140CAA970",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140CAA970::Init, Construct_140CAA970"
+ ],
+ "functions_verified": [
+  "0x0000000140CAA970"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7f4d813101fa98b11b771e843809f12feb9579453359a825060cd41b344fd23f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:14:14",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
