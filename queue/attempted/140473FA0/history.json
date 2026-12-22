@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 22:13:45Z",
+  "released": "2026-12-22 22:14:14Z",
+  "reason": "everything agrees but the frame: 0x1403ACFE0 is called without its arguments 8 and 9 (reviewed), and with them left out our frame is 0x10 smaller, which changes which locals are reached from rsp and which from rbp, so tools/stackargs.py room() can't move them in place",
+  "compiles": 11,
+  "distance": 1010,
+  "last_problem": "SKILLS_SrvDo077_Leap: ours is 747 bytes, the original is 737",
+  "best": true
+ }
+]
