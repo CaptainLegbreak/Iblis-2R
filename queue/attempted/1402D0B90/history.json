@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "ITEMMODS_CanItemHaveMagicAffix: ours is 592 bytes, the original is 594",
   "best": true
+ },
+ {
+  "chat": "2r-n5kt",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:11:38Z",
+  "released": "2026-12-22 18:27:53Z",
+  "reason": "580 of 594 without the unused arguments; one repeated null check before the throwable check is missing, see NOTES.md",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "ITEMMODS_CanItemHaveMagicAffix: ours is 592 bytes, the original is 594"
  }
 ]

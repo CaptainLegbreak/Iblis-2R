@@ -9,5 +9,16 @@
   "distance": 23,
   "last_problem": "sub_000000014026E7D0: ours is 285 bytes, the original is 295",
   "best": true
+ },
+ {
+  "chat": "2r-n5kt",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:11:38Z",
+  "released": "2026-12-22 18:27:53Z",
+  "reason": "295 of 295, 9 bytes differ: rax/rcx and ecx/eax swapped for the selected unit and its type, see NOTES.md",
+  "compiles": 1,
+  "distance": 9,
+  "last_problem": "sub_000000014026E7D0: 9 byte(s) differ, first at +0x91: ours 0b 48 8b c3 83 f9 04 49 / original 03 48 8b cb 83 f8 04 49",
+  "best": true
  }
 ]
