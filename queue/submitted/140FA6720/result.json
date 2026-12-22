@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FA6720",
+ "target": "Object_140FA6720::Update",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FA6720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c20ae183844835397c6fedfa9dcae29c6e80c64dc49728d60f3a7e0c497eff60",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:33:05",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 4,
+ "history": []
+}
