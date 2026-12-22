@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014125F2A0",
+ "target": "protobuf_AddDesc_14125F2A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, InternalRegisterGeneratedFile, Object1_14125F2A0::Object1_14125F2A0, Object1_14125F2A0::operator new, Object2_14125F2A0::Object2_14125F2A0, Object2_14125F2A0::operator new, Object3_14125F2A0::Object3_14125F2A0, Object3_14125F2A0::operator new, Object4_14125F2A0::Object4_14125F2A0, Object4_14125F2A0::operator new, Object5_14125F2A0::Object5_14125F2A0, Object5_14125F2A0::operator new, Object6_14125F2A0::Object6_14125F2A0, Object6_14125F2A0::operator new, Object7_14125F2A0::Object7_14125F2A0, Object7_14125F2A0::operator new, Links1_14125F2A0::InitAsDefaultInstance, Links2_14125F2A0::InitAsDefaultInstance, Links3_14125F2A0::InitAsDefaultInstance, Links4_14125F2A0::InitAsDefaultInstance, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014125F2A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5eb38749f566cf38f338ec3cbb0036fd010026440db8fba5af8b1e2ed4154f4a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:24:11",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:27:11"
+}
