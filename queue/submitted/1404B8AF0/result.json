@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404B8AF0",
+ "target": "sub_00000001404B8AF0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404B8AF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2d, +0x4f, +0x71, +0x93",
+   "callee": "0x00000001404B8A40",
+   "name": "sub_00000001404B8A40",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d8ed15ade88051c2fe06b91068e634b2896dd9a98a3a3afe9a6846ec4713d35b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 14:06:03",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-20 01:43:09",
+   "released": "2026-12-20 01:51:00",
+   "reason": "needs dropped-args entry: arg 4 of 0x1404B8A40 (never stored by the original)",
+   "compiles": 1,
+   "distance": 1025,
+   "last_problem": "sub_00000001404B8AF0: ours is 204 bytes, the original is 179",
+   "best": true
+  },
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-21 22:43:08Z",
+   "released": "2026-12-21 22:45:00Z",
+   "reason": "dropped-args entry works; 24 bytes of store order around the removed fifth-argument stores remain, needs a matcher tolerance",
+   "compiles": 13,
+   "distance": 1016,
+   "last_problem": "sub_00000001404B8AF0: ours is 204 bytes, the original is 179",
+   "best": true
+  }
+ ]
+}
