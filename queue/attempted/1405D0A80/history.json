@@ -9,5 +9,15 @@
   "distance": 42,
   "last_problem": "sub_00000001405D0A80: 42 byte(s) differ, first at +0x74: ours 41 8b 40 28 48 8b 54 24 / original 48 8b 54 24 38 48 8b 44",
   "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:21:31Z",
+  "released": "2026-12-22 12:28:16Z",
+  "reason": "a barrier before the call leaves 4 instructions; the image loads the pair's int (+0x28) into r8d after the first handle's two words were reloaded for the by-value argument",
+  "compiles": 3,
+  "distance": 42,
+  "last_problem": "sub_00000001405D0A80: 42 byte(s) differ, first at +0x74: ours 41 8b 40 28 89 44 24 50 / original 48 8b 54 24 38 48 8b 44"
  }
 ]
