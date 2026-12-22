@@ -19,5 +19,15 @@
   "compiles": 3,
   "distance": 14,
   "last_problem": "sub_0000000140B22FB0: 14 byte(s) differ, first at +0xa: ours 48 8b f9 8b da 48 83 c1 / original 8b da 48 8b f9 48 83 c1"
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:04:42Z",
+  "released": "2026-12-22 09:11:32Z",
+  "reason": "Still the prologue copy order (mov ebx,edx before mov rdi,rcx). New tries: this as void* cast to a local (the trick that fixed 140B2C6D0), flags copied to a local, a bool from the flags first, flags as unsigned char/unsigned long long (98 B), const params, an array pointer local, an inline destructor, the 14006CA70 spelling (void* callee, char[1] member). No change.",
+  "compiles": 11,
+  "distance": 14,
+  "last_problem": "sub_0000000140B22FB0: 14 byte(s) differ, first at +0xa: ours 48 8b f9 8b da 48 83 c1 / original 8b da 48 8b f9 48 83 c1"
  }
 ]
