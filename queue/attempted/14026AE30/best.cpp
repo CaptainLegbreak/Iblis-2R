@@ -22,7 +22,7 @@ __forceinline int Hammer(Path*path,Seed*seed){
  unsigned x=(int)(Cos(angle)*fRadius)+center.x;
  unsigned y=(int)(Sin(angle)*fRadius)+center.y;
  if((unsigned short)(x>>16)!=(unsigned short)(previous.x>>16)||(unsigned short)(y>>16)!=(unsigned short)(previous.y>>16)){
-  previous.x=x;previous.y=y;path->points[count].x=(unsigned short)(x>>16);path->points[count].y=(unsigned short)(y>>16);++count;
+  previous.x=x;const unsigned newY=y;previous.y=newY;path->points[count].x=(unsigned short)(x>>16);path->points[count].y=(unsigned short)(newY>>16);++count;
  }
  }while(count<77);path->count=count;return count;
 }
