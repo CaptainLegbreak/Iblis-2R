@@ -19,13 +19,13 @@ struct Capacity_1401B4590
     unsigned long long bNotOwned : 1;
 };
 
-extern Capacity_1401B4590 g_0000000141E14A00;   // 0x0000000141E14A00
+static long long g_0000000141E14A00;   // 0x0000000141E14A00
 
 // Grows the global array's capacity by half (at least to the requested count) and allocates that many 0x28-byte elements.
 // 0x00000001401B4590
 void* sub_00000001401B4590(void* pUnused, unsigned long long nRequired)
 {
-    Capacity_1401B4590* pCapacity = &g_0000000141E14A00;
+    Capacity_1401B4590* pCapacity = (Capacity_1401B4590*)&g_0000000141E14A00;
     unsigned long long nCapacity = (pCapacity->nCapacity >> 1) + pCapacity->nCapacity;
     if (nCapacity < nRequired)
         nCapacity = nRequired;

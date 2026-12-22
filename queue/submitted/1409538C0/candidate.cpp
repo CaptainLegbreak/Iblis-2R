@@ -28,6 +28,7 @@ struct Delegate_1409538C0
     void* pObject;                          // 0x00
     void (*pfnCall)(void*);                 // 0x08
 
+    void Clear() { pObject = nullptr; pfnCall = nullptr; }
     bool IsSet() const { return pObject || pfnCall; }
     bool operator==(const Delegate_1409538C0& t) const { return pObject == t.pObject && pfnCall == t.pfnCall; }
 };
@@ -44,19 +45,19 @@ struct Array_1409538C0
     {
         for (unsigned int i = nSize; i;)
         {
-            --i;
-            if (pData[i] == tValue)
+            const Element& tElement = pData[--i];
+            if (tElement == tValue)
                 return i;
         }
         return g_0000000141D38140;
     }
 
-    __forceinline void RemoveAt(unsigned int nIndex)
+    __forceinline void RemoveRange(const unsigned int& nFirst, const unsigned int& nLast)
     {
-        unsigned int nTail = nSize - (nIndex + 1);
+        unsigned int nTail = nSize - nLast;
         if (nTail)
-            sub_00000001407E7E40(&pData[nIndex], &pData[nIndex + 1], (long long)nTail * sizeof(Element));
-        nSize = nIndex + nTail;
+            sub_00000001407E7E40(&pData[nFirst], &pData[nLast], (long long)nTail * sizeof(Element));
+        nSize = nTail + nFirst;
     }
 };
 
@@ -90,11 +91,10 @@ void Connection_1409538C0::Disconnect()
             int nIndex = pTarget->tHandlers.FindLast(tHandler);
             if (nIndex != g_0000000141D38140)
             {
-                pTarget->tHandlers.RemoveAt(nIndex);
+                pTarget->tHandlers.RemoveRange(nIndex, nIndex + 1);
                 ++pTarget->nVersion;
             }
         }
     }
-    tHandler.pObject = nullptr;
-    tHandler.pfnCall = nullptr;
+    tHandler.Clear();
 }

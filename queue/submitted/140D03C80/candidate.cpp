@@ -24,14 +24,15 @@ TimeLeft_140D03C80 sub_0000000140D03C80(unsigned long long nTarget)
     long long nanos = (long long)(stamp.QuadPart * 100ull + 0x5e6684f4b3960000ull);
     unsigned long long nLeft = nTarget - (unsigned long long)(nanos / 1000000000ll);
 
+    int nDaySeconds = 86400, nHourSeconds = 3600;   // plain locals: folded into the subtractions later than a literal
     int nDays = 0;
-    if (nLeft > 86400)
-        nDays = (int)(nLeft / 86400);
-    nLeft -= (long long)nDays * 86400;
+    if (nLeft > nDaySeconds)
+        nDays = (int)(nLeft / nDaySeconds);
+    nLeft -= (long long)nDays * nDaySeconds;
     int nHours = 0;
-    if (nLeft > 3600)
-        nHours = (int)(nLeft / 3600);
-    nLeft -= (long long)nHours * 3600;
+    if (nLeft > nHourSeconds)
+        nHours = (int)(nLeft / nHourSeconds);
+    nLeft -= (long long)nHours * nHourSeconds;
     int nMinutes = 0;
     if (nLeft > 60)
         nMinutes = (int)(nLeft / 60);
