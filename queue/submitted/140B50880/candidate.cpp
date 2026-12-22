@@ -27,9 +27,9 @@ bool sub_0000000140B50880(const char** ppCursor, const char* pEnd, unsigned char
 {
     while (*ppCursor < pEnd && IsSpace_140B50880(**ppCursor))
         ++*ppCursor;
-    const char* pText = *ppCursor;
-    if (pText >= pEnd)
+
+    if ((*ppCursor) >= pEnd)
         return false;
-    *ppCursor += ParseHex16_140B50880(pText, pEnd - pText, pOut);
+    *ppCursor += ParseHex16_140B50880((*ppCursor), pEnd - (*ppCursor), pOut);
     return true;
 }

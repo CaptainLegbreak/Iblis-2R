@@ -23,7 +23,8 @@ void sub_000000014017DDC0();   // 0x000000014017DDC0
 // 0x000000014017DE20
 void sub_000000014017DE20()
 {
-    unsigned int nNow = GetTickCount();
+    unsigned int nNowLocal = GetTickCount();
+    unsigned int& nNow = nNowLocal;
     unsigned int nNext;
     if (nNow - g_0000000141EDAE5C > 1000)
     {

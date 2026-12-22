@@ -42,11 +42,11 @@ struct Backout_1405D1240
 // Moves [pFirst, pLast) into the raw storage at pDest and returns its end.
 // 0x00000001405D1240
 Element_140597430* sub_00000001405D1240(void* pUnused, Element_140597430* pFirst, Element_140597430* pLast, Element_140597430* pDest)
-{
+{ Element_140597430* l_pFirst = pFirst;
     Backout_1405D1240 tBackout(pDest);
-    for (; pFirst != pLast; ++pFirst)
+    for (; l_pFirst != pLast; ++l_pFirst)
     {
-        MoveConstruct_1405D1240(tBackout.pLast, pFirst);
+        MoveConstruct_1405D1240(tBackout.pLast, l_pFirst);
         ++tBackout.pLast;
     }
     return tBackout.Release();

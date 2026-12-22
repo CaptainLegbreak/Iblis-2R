@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407ECE20",
+ "target": "sub_00000001407ECE20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AtA, PEAUChild_1407ECE20::?$AtS::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001407ECE20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6cab88bf347b61371725c00fb85d4f1d120f9bc91281ef43a26e7daa2cf2d7ff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:58:02",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:23:47Z",
+   "released": "2026-12-22 05:34:56Z",
+   "reason": "2 bytes: base/index order of the child loads (same family as 140EDE1C0)",
+   "compiles": 10,
+   "distance": 2,
+   "last_problem": "sub_00000001407ECE20: 2 byte(s) differ, first at +0x84: ours 39 e8 00 00 00 00 48 8b / original 0f e8 46 00 00 00 48 8b",
+   "best": true
+  }
+ ]
+}
