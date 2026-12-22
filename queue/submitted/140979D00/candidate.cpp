@@ -1,30 +1,32 @@
 // 0x0000000140979D00  copies a range of {int, vector} pairs into uninitialized storage, returns the end of the destination
+#include <new>
+
+
+struct D2TxtRowVector;
+void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther);   // 0x0000000140267810
 
 struct Vector_140979D00
 {
     void* pFirst;                                    // +0x00
     void* pLast;                                     // +0x08
     void* pEnd;                                      // +0x10
+
+    Vector_140979D00(const Vector_140979D00& tOther) : pFirst(nullptr), pLast(nullptr), pEnd(nullptr)
+    {
+        D2TxtRowVector_MoveFrom(reinterpret_cast<D2TxtRowVector*>(this), reinterpret_cast<D2TxtRowVector*>(const_cast<Vector_140979D00*>(&tOther)));
+    }
 };
 
 struct Pair_140979D00
 {
     int nKey;                                        // +0x00
-    Vector_140979D00 tValue;                              // +0x08
+    Vector_140979D00 tValue;                         // +0x08
 };
-
-void sub_0000000140267810(Vector_140979D00* pDest, const Vector_140979D00* pSource);   // 0x0000000140267810
 
 // 0x0000000140979D00
 Pair_140979D00* sub_0000000140979D00(const Pair_140979D00* pFirst, const Pair_140979D00* pLast, Pair_140979D00* pDest)
 {
     for (; pFirst != pLast; ++pFirst, ++pDest)
-    {
-        pDest->nKey = pFirst->nKey;
-        pDest->tValue.pFirst = nullptr;
-        pDest->tValue.pLast = nullptr;
-        pDest->tValue.pEnd = nullptr;
-        sub_0000000140267810(&pDest->tValue, &pFirst->tValue);
-    }
+        ::new (static_cast<void*>(pDest)) Pair_140979D00(*pFirst);
     return pDest;
 }
