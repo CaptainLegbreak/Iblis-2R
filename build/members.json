@@ -15739,6 +15739,20 @@
 "0x0000000141501100"
 ]
 },
+"Buffer_141508E30": {
+"nCapacity": [
+16,
+8,
+"long long nCapacity;",
+"0x0000000141508E30"
+],
+"pData": [
+0,
+8,
+"void* pData;",
+"0x0000000141508E30"
+]
+},
 "Buffer_1415ADA70": {
 "nCapacity": [
 16,
@@ -27843,6 +27857,26 @@
 8,
 "void* pTag;",
 "0x0000000140A16EB0"
+]
+},
+"ClassInfo": {
+"nSize": [
+24,
+4,
+"int nSize;",
+"0x00000001407E9790"
+],
+"szCategory": [
+8,
+8,
+"const char* szCategory;",
+"0x0000000140F6EF40"
+],
+"szName": [
+0,
+8,
+"const char* szName;",
+"0x00000001407E9790"
 ]
 },
 "ClassRecord_0000000140130B20": {
@@ -52277,6 +52311,14 @@
 "0x0000000140568030"
 ]
 },
+"Delegate_140593530": {
+"pInstance": [
+8,
+8,
+"const void* pInstance;",
+"0x0000000140593530"
+]
+},
 "Delegate_14059C370": {
 "pContext": [
 8,
@@ -54173,6 +54215,86 @@
 8,
 "Inner_140E385D0* pInner;",
 "0x0000000140E385D0"
+]
+},
+"Device_141508E30": {
+"bComInit": [
+40,
+1,
+"volatile bool bComInit;",
+"0x0000000141508E30"
+],
+"bComInitOk": [
+41,
+1,
+"volatile bool bComInitOk;",
+"0x0000000141508E30"
+],
+"bOwnsFirst": [
+43,
+1,
+"volatile bool bOwnsFirst;",
+"0x0000000141508E30"
+],
+"bOwnsSecond": [
+42,
+1,
+"volatile bool bOwnsSecond;",
+"0x0000000141508E30"
+],
+"bRunning": [
+44,
+1,
+"volatile bool bRunning;",
+"0x0000000141508E30"
+],
+"pFirst": [
+24,
+8,
+"IUnknown_141508E30* pFirst;",
+"0x0000000141508E30"
+],
+"pRep": [
+16,
+8,
+"RefCount_141508E30* pRep;",
+"0x0000000141508E30"
+],
+"pSecond": [
+32,
+8,
+"IUnknown_141508E30* pSecond;",
+"0x0000000141508E30"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000141508E30"
+],
+"tEntries": [
+136,
+24,
+"Array_14005CC30 tEntries;",
+"0x0000000141508E30"
+],
+"tFirstBuffer": [
+48,
+24,
+"Buffer_141508E30 tFirstBuffer;",
+"0x0000000141508E30"
+],
+"tLock": [
+88,
+8,
+"_RTL_SRWLOCK tLock;",
+"0x0000000141508E30"
+],
+"tSecondBuffer": [
+96,
+24,
+"Buffer_141508E30 tSecondBuffer;",
+"0x0000000141508E30"
 ]
 },
 "Direction_14066BB00": {
@@ -62325,6 +62447,20 @@
 "0x00000001407BC5B0"
 ]
 },
+"Event_140944480": {
+"nLock": [
+16,
+4,
+"long volatile nLock;",
+"0x0000000140944480"
+],
+"tHandlers": [
+0,
+16,
+"Array_140944480 tHandlers;",
+"0x0000000140944480"
+]
+},
 "Event_140A21350": {
 "nType": [
 88,
@@ -70233,6 +70369,48 @@
 4,
 "int nIndex;",
 "0x0000000140797CF0"
+]
+},
+"HeapStorage_14063E590": {
+"pValue": [
+8,
+8,
+"Value_14063E590* pValue;",
+"0x000000014063E590"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x000000014063E590"
+]
+},
+"HeapStorage_1406FCE40": {
+"pValue": [
+8,
+8,
+"Value_1406FCE40* pValue;",
+"0x00000001406FCE40"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001406FCE40"
+]
+},
+"HeapStorage_1408C8BE0": {
+"pValue": [
+8,
+8,
+"Value_1408C8BE0* pValue;",
+"0x00000001408C8BE0"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001408C8BE0"
 ]
 },
 "Heap_14064B570": {
@@ -98157,6 +98335,14 @@
 "0x00000001411E2150"
 ]
 },
+"Message_1411E2C40": {
+"_unknown_fields_": [
+8,
+8,
+"::google::protobuf::UnknownFieldSet _unknown_fields_;",
+"0x00000001411E2C40"
+]
+},
 "Message_1411E2D80": {
 "nHasBits": [
 16,
@@ -102969,6 +103155,20 @@
 "0x0000000141297070"
 ]
 },
+"Message_1412986F0": {
+"_extensions_": [
+8,
+40,
+"ExtensionSet_1412A5CC0 _extensions_;",
+"0x00000001412986F0"
+],
+"_unknown_fields_": [
+48,
+8,
+"::google::protobuf::UnknownFieldSet _unknown_fields_;",
+"0x00000001412986F0"
+]
+},
 "Message_14129C7C0": {
 "pString18": [
 24,
@@ -106461,6 +106661,20 @@
 8,
 "const void* pVtbl;",
 "0x00000001413DD7A0"
+]
+},
+"Message_1413DE660": {
+"pMetadata": [
+8,
+8,
+"void* pMetadata;",
+"0x00000001413DE660"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x00000001413DE660"
 ]
 },
 "Message_1413DECC0": {
@@ -178833,6 +179047,14 @@
 "0x00000001414FBEA0"
 ]
 },
+"RefCount_141508E30": {
+"nWeaks": [
+12,
+4,
+"volatile long nWeaks;",
+"0x0000000141508E30"
+]
+},
 "RefCounted_14054B660": {
 "nRefs": [
 12,
@@ -212601,6 +212823,20 @@
 1,
 "FT_Bool valid;",
 "0x00000001409EA910"
+]
+},
+"TT_CMap14Rec_FT": {
+"num_selectors": [
+40,
+4,
+"FT_ULong num_selectors;",
+"0x00000001409EB960"
+],
+"results": [
+48,
+8,
+"FT_UInt32* results;",
+"0x00000001409EB960"
 ]
 },
 "TT_CMap4Rec_FT": {
