@@ -2311,9 +2311,33 @@ one expression does not. (0x1410C1AD0 and seven siblings.)
 - **SSE operand order that no rewording changes** (0x140F326B0): the compiler treats all plain expressions alike, but reference parameters and struct
   members differ. Write the helpers as inline functions that take `const __m128&` and fill a `struct { __m128 x, y, z; }`, and name the first estimate of a
   reciprocal through a reference, `const __m128& vEstimate = vFirst;`. Repeating `_mm_load_ps(p)` in each subtraction gives memory operands.
+<<<<<<< Updated upstream
 - **`Clear()` of a lite message**: `ProtoString* pEmpty = <file-local empty string>` read once at the top; where a sub-message's Clear is called first,
   compare with the global each time instead (0x14152CD50). `HasBit` returns `(unsigned char)(nBits >> n) & 1`. All open ones are done (0x1415223D0,
   0x1413CBB10, 0x141524520 and four more, first compile).
 - **`RepeatedField::data()[i]` for `Get(i)`** swaps base and index in `mov edx, [rax+r14]` (0x14119FC80). It did not help 0x14129D110, 0x14121DF20,
   0x1412B3B10 or 0x1412B4BE0, which differ in the same way.
 - What does not pay: every one-step edit of a near miss (swapped statements, operands, types, up to 150 each) matched 2 of 470 functions.
+=======
+
+## Barriers, and what a constructor stores first (2r-cx7a, 2026-12-22)
+
+- **The original's instructions in another order, nothing else different: try `contrib/barriers.py`.** `_ReadWriteBarrier();` between two
+  statements makes no code and stops our compiler from moving stores and loads over it. The tool tries one after every statement of
+  the target and of what is inlined into it, keeps the best place and goes on (100 to 300 compiles, 5 to 30 seconds a function).
+  0x1401EDA70 needed four, 0x1406B37A0 one. Label them not original.
+- **A widget's constructor (`new (pMemory) Object(a, b)`, base constructor call, vtable, then members)**: put the vtable store in a base class of
+  its own between the base and the object, and give the members default initialisers in layout order. 0x1401F1CB0 and 0x140CC0440 matched
+  at once that way after 180 compiles of statement orders had failed; assigned in one flat function the members move in front of the
+  vtable.
+- **A second zero register** (`xor eax,eax` and `xor ecx,ecx`, both stored as 8 bytes): the rcx ones are the tail of a memset or a `= {}` (an array of five
+  pointers, an 8-byte struct), the rax ones plain `= nullptr`.
+- **`xorps xmm0,xmm0` ahead of the vtable store**, used much later: a `const __m128 tZero = _mm_setzero_ps();` at the top and `_mm_storeu_ps` where the
+  zeros are stored (0x1406B37A0).
+- **EnTT swaps through a temporary** (0x140704F20, 0x14059F850): the scalars after the string are loaded together and the destructor's capacity test comes
+  before they are stored. LTCG knew the string functions touch nothing but their strings: `__declspec(noalias)` on their declarations. The
+  destructor then reads the string's pointer too late: read it through `*static_cast<void* volatile*>(&pData)`. Twelve bytes copied as
+  `mov eax,[x+8]; movsd xmm0,[x]` are a struct of three floats.
+- **A callee-saved register saved and never used around the destruction of a node** (0x1414E3410): a pointer to the node's first member taken before
+  the shared pointer behind it is released.
+>>>>>>> Stashed changes

@@ -1,4 +1,7 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include <new>
+#include <xmmintrin.h>
 #include <string.h>
 
 struct Allocator_1406B37A0
@@ -63,17 +66,20 @@ struct Object_1406B37A0 : Derived_1406B37A0
     int n120;                               // 0x120
     int n124;                               // 0x124
 
-    Object_1406B37A0(void* pFirst, void* pSecond) : Derived_1406B37A0(pFirst, pSecond) 
+    Object_1406B37A0(void* pFirst, void* pSecond) : Derived_1406B37A0(pFirst, pSecond)
     {
+        const __m128 tZero = _mm_setzero_ps();
         n0B4 = 0;
+        // not original: keeps the constant stores below behind the vtable store, where the original has them
+        _ReadWriteBarrier();
         f0B8 = 1.0f;
-        n0C4 = 0;
         f0BC = 1.0f;
         n0C0 = 0;
+        n0C4 = 0;
         n0C8 = -1;
         b0CC = false;
-        b0CE = false;
         b0CD = true;
+        b0CE = false;
         n0D0 = 0;
         b0D4 = false;
         n088 = 0;
@@ -87,7 +93,8 @@ struct Object_1406B37A0 : Derived_1406B37A0
         n0A8 = 255;
         n0AC = 255;
         n0B0 = 0;
-        memset(a0E0, 0, sizeof(a0E0));
+        _mm_storeu_ps((float*)&a0E0[0], tZero);
+        _mm_storeu_ps((float*)&a0E0[2], tZero);
         p0D8 = 0;
         p100 = 0;
         n108 = 0;
