@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B19040",
+ "target": "sub_0000000140B19040",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Block_140B19040::Release"
+ ],
+ "functions_verified": [
+  "0x0000000140B19040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9fc2eaf7f7ae862239daf6c9d472189859b532a0268bc0fc125bccef349424e8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:05:22",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 17:10:53",
+   "released": "2026-12-14 17:12:05",
+   "reason": "__CxxFrameHandler4 handler (project builds without /EH)",
+   "compiles": 3,
+   "distance": 1135,
+   "last_problem": "sub_0000000140B19040: ours is 3 bytes, the original is 138",
+   "best": true
+  }
+ ]
+}
