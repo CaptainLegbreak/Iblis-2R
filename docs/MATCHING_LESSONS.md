@@ -2603,3 +2603,16 @@ About fifty push / emplace / reserve / resize / gap functions of the engine's ar
   (0x14097A290, 0x1409B3110, 0x1409ABD60).
 - **Resize that returns a flag**: a separate inline `Extend(n)` returning bool and a chain of if / else if in the caller
   give the exit that can never be taken (0x1409C53C0, still 23 bytes off in the copy loop).
+
+## An allocated object's pointer passed through a struct (2r-m19c, 2026-12-22)
+
+- **After `new`, ours loads the constructor's values through rcx (or r8) and never rax, the image uses rax each time** (`lea rax,[vtable]; mov
+  [rbx],rax; mov rax,[rsi+40h]; mov [rbx+40h],rax`): our compiler ties the object's pointer to rax, where the allocator returned it, for as long as the
+  object is used. Put the result of `new` into a one-member struct and pass that member on: `Fresh t; t.p = new T(..); tValue.Reset(t.p);`. A plain
+  local, a reference, a holder with a constructor, or a struct around the raw memory do not do it; an early `return` when the allocation failed does.
+  Label it non-original. Solved ten copies of one shape (0x140C24670 to 0x140C26290: make a copy of a described value, hand it to a shared pointer).
+- When that is right and only `this` and a parameter still have each other's registers, `// iblis: std:c++17` settled it in five of the ten.
+- **Opening a gap for one element** (0x140539880): the general `Open(pWhere, const size_t& nCount)`, forced inline and called with 1, not a copy with the 1 written
+  in; the folded arithmetic (`add rcx,-20h` before `shl rbx,5`) comes from that. The element's key is a struct, which keeps its store ahead of the zeroes.
+- **A value cleared whole and then partly again** (`mov [rdi+30h],rax; mov [rdi+34h],eax`, 0x1413680A0): a union of the 8-byte whole and its two halves,
+  with `nAll(0)` in the constructor's list and the second half set in its body.
