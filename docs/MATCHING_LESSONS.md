@@ -1877,8 +1877,16 @@ All but 0x14119BDC0 are submitted. The rules that decided them, most useful firs
 - **A SIB's base and index the other way round** (`[rsi+rax]` against our `[rax+rsi]`, one byte): it follows how the operands reach the
   expression, not how it is written. Taking an inlined helper's arguments **by const reference** (copied to locals inside), or naming
   `T& t = *p;` before using it, turned them round in 0x140918530 where every spelling of the sum did nothing.
-- **The capacity store's xor order**: `mov rax, new; xor rax, old` wants `nCap = nWanted; nCap = BlzMax(nCap, nGrown); nCapacity = nCap;`
-  with `nWanted` a reference to the new size (0x1400E3DF0); `mov rax, old; xor rax, new` wants the plain `nNew = nMax; nCapacity = nNew;`.
+- **The capacity store's xor order, solved** (a `nCapacity : 63` bit field after growing by half; 10 near misses became equal, sizes
+  114 to 624 B). The order follows how the new capacity was computed. The spellings, in the order to try:
+  1. `nNew = nCapacity + (nCapacity + nCapacity / 2 >= nWanted ? nCapacity / 2 : nWanted - nCapacity);` for `mov rax,old; xor rax,new`
+     (0x1400D7D30, 0x141127140, 0x140C502F0, 0x140C50860); as a `const unsigned long long&` for `mov rax,new; xor rax,old` with the
+     same `cmovae; add` (0x140980A30).
+  2. `nNew = nWanted; nNew = BlzMax(nNew, nGrown); nCapacity = nNew;` for `mov rax,new; xor rax,old` (0x1408D1D80, 0x140A2C8D0; with nWanted a
+     reference to the new size in 0x1400E3DF0). BlzMax takes and returns const references: `b >= a ? b : a`.
+  3. `nNew = nMax; nCapacity = nNew;` (0x14023D3A0).
+  4. The array is one global (LTCG filled in `this`): declare its capacity word `static long long g_...;` instead of extern and cast it. The last
+     xor then goes into the other register (0x1401B4590, as in 0x14099FEC0).
 - **Why it matters elsewhere.** With `const n = 1`, a literal 1 or an inline getter, our front end folds
   `pData + (nOldSize - n)` into `pEnd - 8` at once. LTCG's constant arrived later, after the address arithmetic was split
   up, which is what a plain local does. Signs of it: `lea rdx, [rbp-1]; lea rdx, [r9+rdx*8]` beside an `[r9+rbp*8]`
@@ -1886,6 +1894,17 @@ All but 0x14119BDC0 are submitted. The rules that decided them, most useful firs
   count, a flag or an element size looks like a parameter that had one value.
 - **`__declspec(align(8))` on a callable passed to a blz::function** (0x141106FA0): a capture struct of 0x40 bytes or more sits
   at an 8-aligned slot in the original, which also turns our `movdqa` into its `movdqu`.
+- **A constant LTCG passed into a function that was then inlined**: write the member with its parameters, `__forceinline`, and let the compared
+  function be an outer one that calls it with a plain local, `unsigned long long n = 1; return g_tTable.InsertGap(pPosition, n);`. It gave
+  the four pointers of a move loop that `n = 1` inside one function folds into two (0x1409A0060, 1007 to 18 bytes).
+- **A constant kept apart from the arithmetic** (`imul rcx,rax,15180h; sub rbx,rcx` where ours multiplies by the negative and adds): put
+  the constant in a plain local, `int nDaySeconds = 86400;` (0x140D03C80).
+- **An erase in an unsigned-count array** (0x1409538C0: `edx = i; dec ebx`, `size - edx`, `tail + ebx`): `RemoveRange(const unsigned int& nFirst, const
+  unsigned int& nLast)` called with `(nIndex, nIndex + 1)`. By value, or as RemoveAt(nIndex), our front end folds it to size - 1.
+- **Several temporaries in home slots passed to one hash each** (0x1400785A0): one helper that takes all the values by const reference
+  (`HashBools(h, n == 1, n == 2, ...)`), not nested calls. The parameter it replaces is assigned first, `nKind = 1;`, which leaves its spill.
+- **Two zeroing stores as immediates, one shared tail** (where ours keeps a zero register and duplicates the tail): a member `Clear()`
+  (0x1409538C0).
 - **contrib/vary.py** compiles every combination of the choices in a template (`{{a||b}}`), about 40 a second, and ranks
   them by differing instructions: 500 to 700 shapes in under 20 seconds. It found the lesson above.
 - **Only the stack slots' order is wrong** (bytes and size equal but for rbp/rsp offsets). What moved slots, in the order to try:
