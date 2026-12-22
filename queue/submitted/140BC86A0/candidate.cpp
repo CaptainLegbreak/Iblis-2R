@@ -15,11 +15,13 @@ struct DateTime_140BC86A0
 // Days before a date in its year; the March-based month formula, then January and February's days.
 static __forceinline int DayOfYear(int nYear, int nMonth, int nDay)
 {
-    int nDays = ((nMonth >= 2 ? -2 : 10) + nMonth) * 153;
+    int nMonthIndex = nMonth;
+    int nDays = ((nMonthIndex >= 2 ? -2 : 10) + nMonthIndex) * 153;
     nDays = (nDays + 2) / 5 + nDay;
-    if (nDays > 306)
-        return nDays - 307;
-    return nDays + ((nYear % 4 == 0 && (nYear % 100 != 0 || nYear % 400 == 0)) ? 59 : 58);
+    const int& nDaysRef = nDays;
+    if (nDaysRef > 306)
+        return nDaysRef - 307;
+    return nDaysRef + ((nYear % 4 == 0 && (nYear % 100 != 0 || nYear % 400 == 0)) ? 59 : 58);
 }
 
 // Nanoseconds since 1970 for a broken-down time.
