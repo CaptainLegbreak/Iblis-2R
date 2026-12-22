@@ -157,7 +157,7 @@ void Registry_14055E330::RemoveMember(unsigned int nId)
             SharedPtr<Group_14055E330> tGroup(pGroupNode->tValue.tGroup);
             IdArray_14055E330& tIds = tGroup.pObject->tMembers;
             Id* pEnd = tIds.pData + tIds.nSize;
-            for (Id* p = tIds.pData; p != pEnd; ++p)
+            for (Id* p = tIds.pData; p != (tIds.pData + tIds.nSize); ++p)
             {
                 if (p->n == nId)
                 {

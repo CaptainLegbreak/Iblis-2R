@@ -28,7 +28,8 @@ void sub_00000001402D77D0(Unit_1402D77D0*,const Target_1402D77D0*); // 0x1402D77
 struct Context{void* unused;Target_1402D77D0* target;bool active;char pad[7];Unit_1402D77D0* owner;};
 inline MissileData_1402D77D0* GetData(Unit_1402D77D0* unit){if(unit&&unit->dwUnitType==3)return unit->pMissileData;return nullptr;}
 // non-original: integer field-address views retain the observed nullable adjusted-address guards without C++ null-member arithmetic.
-inline void SetField(Unit_1402D77D0* unit,uintptr_t offset,int value){if(!unit||unit->dwUnitType!=3)return;auto data=unit->pMissileData;if(!data)return;auto field=reinterpret_cast<int*>(reinterpret_cast<uintptr_t>(data)+offset);if(field)*field=value;}
-inline int GetType(Unit_1402D77D0* unit){int result=6;if(unit)result=unit->dwUnitType;return result;}
+inline void SetField(Unit_1402D77D0* unit,uintptr_t offset,int value){auto local1 = !unit||unit->dwUnitType!=3;
+if(local1)return;auto data=unit->pMissileData;if(data == 0)return;auto field=reinterpret_cast<int*>(reinterpret_cast<uintptr_t>(data)+offset);if(field)*field=value;}
+__forceinline int GetType(Unit_1402D77D0* unit){int result=6;if(unit)result=unit->dwUnitType;return result;}
 // 0x140405F80
 void sub_0000000140405F80(Context* context,Unit_1402D77D0** input){auto unit=*input;sub_00000001402D77D0(unit,context->target);if(context->active){auto owner=context->owner;auto data=GetData(unit);if(data){if(owner){data->ownerType=owner->dwUnitType;data->ownerId=*reinterpret_cast<int*>(reinterpret_cast<char*>(owner)+8);}else{data->ownerType=0;data->ownerId=-1;}}int type=GetType(context->owner);SetField(unit,0x30,type);int id=-1;if(context->owner)id=*reinterpret_cast<int*>(reinterpret_cast<char*>(context->owner)+8);SetField(unit,0x34,id);}}

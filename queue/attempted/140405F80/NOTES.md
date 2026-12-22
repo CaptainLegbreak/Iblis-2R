@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 03:25:54
-
-Missile target/owner context callback192B. Canonical2D77D0 target helper declared from exactsource, unit version field1BD. Owner snapshot fields28/2C, secondary source30/34. Observed adjusted nullable field addresses modelled with labelled uintptr addition, avoiding null-member arithmetic UB. Returning nullable fieldpointer generatedCMOV207B. Inline voidSetField with explicit guards195B, fixes native ADD+JE for30/34. Remaining3B extra MOV RAX,RCX: native loads owner intoRAX before type-default6 then GetData usesRCX; ours ownerRCX and laterMOVRAXRCX, GetDataR9. Explicit GetTypehelper195 identical; ternary197, restored195. First ownerpair and whole finalsourceID tail otherwise exactshape. Four compiles, no exact claim. Prefix views incomplete original types; labels retained.
