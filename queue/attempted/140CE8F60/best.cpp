@@ -140,12 +140,12 @@ struct Map_140CE8F60
     Node_140CE8F60** ppBuckets;                   // 0x08
     unsigned long long nSize;               // 0x10
 
-    __forceinline Node_140CE8F60** FindLink(Node_140CE8F60** ppLink, Node_140CE8F60* pNew, unsigned long long nLength)
+    __forceinline Node_140CE8F60** FindLink(Node_140CE8F60** ppLink, Node_140CE8F60* pFirst, Node_140CE8F60* pNew, unsigned long long nLength)
     {
         Held_140CE8F60<Node_140CE8F60**> tLink;
         tLink.v = ppLink;
         Held_140CE8F60<Node_140CE8F60*> tNode;
-        { tNode.v = *tLink.v; if ( tNode.v) do
+        { tNode.v = pFirst; if ( tNode.v) do
         {
             if (Compare2(pNew->tKey.pData, nLength, tNode.v->tKey) == 0)
                 break;
@@ -183,8 +183,9 @@ struct Map_140CE8F60
 
 // Puts a value under the name unless there is one already; says where the entry is and whether it is new.
 // 0x0000000140CE8F60
-Inserted_140CE8F60 Map_140CE8F60::Insert(const char* pName, void* const& pValue)
+Inserted_140CE8F60 Map_140CE8F60::Insert(const char* pName_p, void* const& pValue)
 {
+    const char* pName = pName_p;
     if (!ppBuckets)
         sub_0000000140086D30((Set_140086D30*)this, nBucketCount);
     IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
@@ -195,8 +196,11 @@ Inserted_140CE8F60 Map_140CE8F60::Insert(const char* pName, void* const& pValue)
     pNode->pValue = pValue;
     const String_140035890& tKey = pNode->tKey;
     unsigned long long nLength = tKey.nSize;
-    Node_140CE8F60** ppBucket = Bucket(tKey.pData, nLength);
-    Node_140CE8F60** ppLink = FindLink(ppBucket, pNode, nLength);
+    unsigned long long nBucket = sub_0000000140064860(tKey.pData, nLength);
+    nBucket &= nBucketCount - 1;
+    Node_140CE8F60* pFirst = ppBuckets[nBucket];
+    Node_140CE8F60** ppBucket = &ppBuckets[nBucket];
+    Node_140CE8F60** ppLink = FindLink(ppBucket, pFirst, pNode, nLength);
     Node_140CE8F60* pFound = *ppLink;
     if (pFound)
     {

@@ -32,8 +32,9 @@ struct WindowData_140BB6060
 // Resizes a windowed window so its client area is the given size, refreshes the cached client rectangle and, when
 // cursor clipping is on and the window is in front, clips the cursor to the clip rectangle.
 // 0x0000000140BB6060
-void sub_0000000140BB6060(HWND hWnd, tagSIZE tSize)
+void sub_0000000140BB6060(HWND hWnd, tagSIZE tSize_p)
 {
+    tagSIZE tSize = tSize_p;
     if (((WindowData_140BB6060*)GetWindowLongPtrW(hWnd, -21))->bFullscreen != 0)
         return;
     unsigned long nStyle = GetWindowLongW(hWnd, -16);
