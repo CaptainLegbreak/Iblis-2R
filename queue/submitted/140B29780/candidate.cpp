@@ -12,7 +12,8 @@ struct sub_0000000140B29780_Callback
 void sub_0000000140B29780(sub_0000000140B29780_Callback* pCallback, void* pUnused, void* pKey)
 {
     int nExtra = 0;
-    int nResult = sub_0000000140B75820(g_0000000141DEB0B8, pKey, &nExtra) != 0;
+    struct { int v; } nResultHeld;   // non-original: a one-member struct decides the register
+    nResultHeld.v = sub_0000000140B75820(g_0000000141DEB0B8, pKey, &nExtra) != 0;
     if (pCallback && pCallback->pfnDone)
-        pCallback->pfnDone(nResult + 1, pCallback->pContext);
+        pCallback->pfnDone(nResultHeld.v + 1, pCallback->pContext);
 }

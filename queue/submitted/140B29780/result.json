@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B29780",
+ "target": "sub_0000000140B29780",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B29780"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ea948edee3044d1762c1a30ce117b091ba4bdd4666a7349e5d341e78af4b4e62",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:19:34",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:04:29",
+   "released": "2026-12-13 00:12:15",
+   "reason": "rbx/rdi swap between callback and result; sequence otherwise equal",
+   "compiles": 13,
+   "distance": 1001,
+   "last_problem": "sub_0000000140B29780: ours is 78 bytes, the original is 77",
+   "best": true
+  }
+ ]
+}

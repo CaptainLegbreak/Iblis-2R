@@ -53,14 +53,15 @@ struct Owner_1410FFDD0
 // 0x00000001410FFDD0
 void sub_00000001410FFDD0(Owner_1410FFDD0* pOwner, int nReason)
 {
-    Listener_1410FFDD0* pListener = pOwner->pListener;
-    if (!pListener || !nReason)
+    struct { Listener_1410FFDD0* v; } pListenerHeld;   // non-original: a one-member struct decides the register
+    pListenerHeld.v = pOwner->pListener;
+    if (!pListenerHeld.v || !nReason)
         return;
     pOwner->pListener = nullptr;
-    NotifyFn_1410FFDD0 pfnNotify = pListener->pVtbl->pfnNotify;
+    NotifyFn_1410FFDD0 pfnNotify = pListenerHeld.v->pVtbl->pfnNotify;
     {
         String_140035890 tText(g_00000001415F6C40, 0);
-        pfnNotify(pListener, pOwner->nId, nReason, &tText);
+        pfnNotify(pListenerHeld.v, pOwner->nId, nReason, &tText);
     }
-    pListener->pVtbl->pfnDeletingDestructor(pListener, 1);
+    pListenerHeld.v->pVtbl->pfnDeletingDestructor(pListenerHeld.v, 1);
 }

@@ -26,8 +26,9 @@ int sub_0000000140BD02D0(MappedRegion_140BD02D0* pRegion, HANDLE* phFile, int nU
         return ERROR_INVALID_PARAMETER;
     if (!GetFileSizeEx(*phFile, (LARGE_INTEGER*)&nSize))
         return ERROR_INVALID_PARAMETER;
-    unsigned long long nFileSize = nSize;
-    if (!nFileSize)
+    struct { unsigned long long v; } nFileSizeHeld;   // non-original: a one-member struct decides the register
+    nFileSizeHeld.v = nSize;
+    if (!nFileSizeHeld.v)
         return ERROR_INVALID_PARAMETER;
     if (g_0000000141D334B8 < 0)
     {
@@ -35,12 +36,12 @@ int sub_0000000140BD02D0(MappedRegion_140BD02D0* pRegion, HANDLE* phFile, int nU
         GetSystemInfo(&tInfo);
         g_0000000141D334B8 = tInfo.dwAllocationGranularity;
     }
-    pRegion->nSize = nFileSize;
+    pRegion->nSize = nFileSizeHeld.v;
     pRegion->nOffset = 0;
-    pRegion->hMapping = CreateFileMappingW(*phFile, nullptr, PAGE_READWRITE, (DWORD)(nFileSize >> 32), (DWORD)nFileSize, nullptr);
+    pRegion->hMapping = CreateFileMappingW(*phFile, nullptr, PAGE_READWRITE, (DWORD)(nFileSizeHeld.v >> 32), (DWORD)nFileSizeHeld.v, nullptr);
     if (pRegion->hMapping)
     {
-        char* pView = (char*)MapViewOfFile(pRegion->hMapping, FILE_MAP_WRITE, 0, 0, nFileSize);
+        char* pView = (char*)MapViewOfFile(pRegion->hMapping, FILE_MAP_WRITE, 0, 0, nFileSizeHeld.v);
         pRegion->pView = pView;
         if (!pView)
         {
