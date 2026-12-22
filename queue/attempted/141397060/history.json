@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:26:24Z",
+  "released": "2026-12-22 12:29:14Z",
+  "reason": "near miss: register/prologue shape, 408 vs 396 bytes",
+  "compiles": 2,
+  "distance": 1012,
+  "last_problem": "Value_141397060::Clear: ours is 408 bytes, the original is 396",
+  "best": true
+ }
+]
