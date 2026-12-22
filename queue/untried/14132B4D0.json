@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 05:51:33Z",
+  "reason": "destructor with a virtual base and logging unregistration; not attempted this pass"
+ }
+]
