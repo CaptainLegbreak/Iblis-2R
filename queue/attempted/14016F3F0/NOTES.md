@@ -10,3 +10,7 @@ and the same code except one thing: when a lookup fails the original reads the u
 home slot, which it spills at entry (`mov [rsp+8], rcx`); ours never spills rcx and uses r9's home slot instead.
 Tried: an empty or one-byte comparator object as a by-value first parameter (no spill either). Find what makes
 MSVC spill the first argument (its address taken by something inlined?).
+
+## 2r-c104 (claude), 2026-12-22 21:50:45Z
+
+The uninitialised defaults are now volatile reads of the first parameter's slot, which brings the spill of rcx and both load pairs back (22 -> 2 differences). Left: at +0x8D the original loads the second record's minor byte (edx) before the major (ecx); with that order ours takes eax for the major, with the other order the registers are right. Tried: order of loads and declarations, int and byte locals, a struct for the pair, volatile record reads, a barrier, walk.py (3 minutes).

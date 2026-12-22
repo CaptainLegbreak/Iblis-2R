@@ -20,5 +20,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140B19AA0: ours is 159 bytes, the original is 147",
   "best": true
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:50:29Z",
+  "released": "2026-12-22 21:50:45Z",
+  "reason": "two unread arguments of 0x140B1A620 (3 and 5) and the guard state; the spilled fourth parameter is solved, see NOTES.md",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_0000000140B19AA0: ours is 150 bytes, the original is 147"
  }
 ]

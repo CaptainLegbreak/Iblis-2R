@@ -18,9 +18,14 @@ Record_14025BCE0* sub_000000014025BCE0(unsigned char nVersion, unsigned int nInd
 
 // Orders item ids by their records' (+0x11F, +0x11E) bytes, larger first. An id with no item record compares
 // with whatever is in the locals, as the original leaves them uninitialised.
+struct Tier
+{
+    unsigned char nMajor;
+    unsigned char nMinor;
+};
 struct CompareItems_14016F3F0
 {
-    unsigned char nUnused;
+    void* pUnused;
 };
 
 // 0x000000014016F3F0
@@ -29,27 +34,33 @@ bool sub_000000014016F3F0(CompareItems_14016F3F0 tPred, const int& nItemA, const
     Unit* pItemA = sub_000000014006DD30(nItemA, 4);
     Unit* pItemB = sub_000000014006DD30(nItemB, 4);
 
-    unsigned char nMajorA, nMinorA;
-    if (pItemA && pItemA->dwUnitType == 4)
+    Tier tA;
+    Record_14025BCE0* pRecordA;
+    if (pItemA && pItemA->dwUnitType == 4 && (pRecordA = sub_000000014025BCE0(pItemA->nVersion, pItemA->dwClassId)) != nullptr)
     {
-        if (Record_14025BCE0* pRecord = sub_000000014025BCE0(pItemA->nVersion, pItemA->dwClassId))
-        {
-            nMinorA = pRecord->nMinor;
-            nMajorA = pRecord->nMajor;
-        }
+        tA.nMinor = pRecordA->nMinor;
+        tA.nMajor = pRecordA->nMajor;
+    }
+    else
+    {
+        tA.nMajor = *reinterpret_cast<volatile unsigned char*>(&tPred);
+        tA.nMinor = *reinterpret_cast<volatile unsigned char*>(&tPred);
     }
 
-    unsigned char nMajorB, nMinorB;
-    if (pItemB && pItemB->dwUnitType == 4)
+    Tier tB;
+    Record_14025BCE0* pRecordB;
+    if (pItemB && pItemB->dwUnitType == 4 && (pRecordB = sub_000000014025BCE0(pItemB->nVersion, pItemB->dwClassId)) != nullptr)
     {
-        if (Record_14025BCE0* pRecord = sub_000000014025BCE0(pItemB->nVersion, pItemB->dwClassId))
-        {
-            nMinorB = pRecord->nMinor;
-            nMajorB = pRecord->nMajor;
-        }
+        const Tier tRead = { pRecordB->nMajor, pRecordB->nMinor };
+        tB = tRead;
+    }
+    else
+    {
+        tB.nMajor = *reinterpret_cast<volatile unsigned char*>(&tPred);
+        tB.nMinor = *reinterpret_cast<volatile unsigned char*>(&tPred);
     }
 
-    if (nMajorA != nMajorB)
-        return nMajorA > nMajorB;
-    return nMinorA > nMinorB;
+    if (tA.nMajor != tB.nMajor)
+        return tA.nMajor > tB.nMajor;
+    return tA.nMinor > tB.nMinor;
 }
