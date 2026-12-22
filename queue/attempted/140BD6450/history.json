@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:50:09Z",
+  "released": "2026-12-22 09:58:32Z",
+  "reason": "Stack walk to the first kernel32.dll frame. candidate.cpp has the logic and nearly every instruction. Left: (1) 0x140BD4DF0 never reads its nModuleSize argument (r8) and the original does not set it; it is not in build/ltcg_dropped_args.json, so our mov r8d,0x104 stays (owner entry needed: arg index 2). (2) our build pads the inner basename loop with a 4-byte nop; the original aligns only the outer loop.",
+  "compiles": 3,
+  "distance": 1015,
+  "last_problem": "sub_0000000140BD6450: ours is 247 bytes, the original is 230",
+  "best": true
+ }
+]
