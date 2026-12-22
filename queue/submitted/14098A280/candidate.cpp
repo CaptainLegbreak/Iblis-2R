@@ -16,10 +16,10 @@ struct Commands_14098A280
 struct Link_140527EC0
 {
     char pad0[0x10];
-    Commands_14098A280* pCommands;      // 0x10
+    Commands_14098A280* pTarget;      // 0x10
 };
 
-struct Game_140527EC0
+struct Instance_1415BB0D0
 {
     char pad0[0x2DB8];
     Link_140527EC0* pLink;              // 0x2DB8
@@ -30,7 +30,7 @@ struct Game_140527EC0
     void* pHandle15E60;                 // 0x15E60
 };
 
-Game_140527EC0* sub_000000014085BA30();   // 0x000000014085BA30
+Instance_1415BB0D0* sub_000000014085BA30();   // 0x000000014085BA30
 
 extern void* g_0000000141F17F38;   // 0x0000000141F17F38
 
@@ -54,7 +54,7 @@ void sub_000000014098A280(Pass_14098A280* pPass, Owner_14098A280* pOwner)
 {
     if (!g_0000000141F17F38)
         return;
-    Game_140527EC0* pGame = sub_000000014085BA30();
+    Instance_1415BB0D0* pGame = sub_000000014085BA30();
     void* pTarget20 = pPass->pTarget20;
     {
         void* aHandles[2] =
@@ -64,8 +64,8 @@ void sub_000000014098A280(Pass_14098A280* pPass, Owner_14098A280* pOwner)
         void* pHandle = pGame->pHandle15E60;
 
         Link_140527EC0* pLink = pGame->pLink;
-        pLink->pCommands->Bind(pTarget20, 0, 0, 2, aHandles);
-        pGame->pLink->pCommands->Bind(pTarget28, 0, 0, 1, &pHandle);
+        pLink->pTarget->Bind(pTarget20, 0, 0, 2, aHandles);
+        pGame->pLink->pTarget->Bind(pTarget28, 0, 0, 1, &pHandle);
         void* pShared = g_0000000141F17F38;
         pOwner->pCommands->Bind(pPass->pTarget20, 0, 3, 1, &pShared);
     }

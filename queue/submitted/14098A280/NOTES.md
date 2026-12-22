@@ -1,6 +1,3 @@
-
-## 2r-cz7q (claude), 2026-12-20 01:48:33
-
 # 0x14098A280 (three slot-31 binds through the game singleton) — chat 2r-cz7q
 
 Closest source (best.cpp, C++17): same size and frame as the original (push rbp/rsi, rbx in rcx's home, rdi at
