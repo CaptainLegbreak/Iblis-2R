@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 02:07:41Z",
+  "released": "2026-12-22 02:08:14Z",
+  "reason": "compare of a handle type left; see NOTES.md",
+  "compiles": 2,
+  "distance": 1040,
+  "last_problem": "sub_00000001406FE660: ours is 228 bytes, the original is 268",
+  "best": true
+ }
+]
