@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014091C340",
+ "target": "Resource_14091C340::Release",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, Name_14091C340::Name_14091C340, Name_14091C340::~Name_14091C340, Node_14091C340::~Node_14091C340, ??_GNode_14091C340@@QEAAPEAXI@Z, Map_14091C340::Erase, Lock_14091C340::Lock_14091C340, Lock_14091C340::~Lock_14091C340, Pool_14091C340::Free, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014091C340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0c48f55802b5c98cec7a03ee588dff53e1023ff7a4f45becac27ea6100eeb8a4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:18:11",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": []
+}

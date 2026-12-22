@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409A4E90",
+ "target": "sub_00000001409A4E90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): List_1409A51E0::Clear, List_1409A51E0::Free, List_1409A51E0::Take, Entry_1409A51E0::Clear, Entry_1409A51E0::Take, ?A0x38827537::Table_1409A51E0::Open, ?A0x38827537::Table_1409A51E0::Place, DestroyRange, MoveRange, MoveBackward, NewEntry_1409A4E90::NewEntry_1409A4E90, NewEntry_1409A4E90::~NewEntry_1409A4E90"
+ ],
+ "functions_verified": [
+  "0x00000001409A4E90",
+  "0x00000001409A51E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a159efcaa78cadb76055e9bea965831c1b0fb41201236517185a6778a89f6278",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:18:10",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": []
+}
