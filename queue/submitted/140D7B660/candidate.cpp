@@ -11,6 +11,11 @@
 #include "google/protobuf/wire_format.h"
 #include <assert.h>
 
+struct Message_140C82D80
+{
+    void* MutableChild();   // 0x0000000140C82D80
+    // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
+};
 struct Msg_140724C10;
 bool sub_0000000140724C10(::google::protobuf::io::CodedInputStream* input, Msg_140724C10* value);   // 0x0000000140724C10
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
@@ -33,8 +38,6 @@ void* sub_000000014072B5C0(void* pMessage);   // 0x000000014072B5C0
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
 struct Msg_140717910;
 bool sub_0000000140717910(::google::protobuf::io::CodedInputStream* input, Msg_140717910* value);   // 0x0000000140717910
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-void* sub_0000000140C82D80(void* pMessage);   // 0x0000000140C82D80
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
 bool sub_0000000140753F60(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140753F60
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
@@ -84,7 +87,7 @@ struct Message_140D7B660
     inline Msg_140716E00* mutable_field2() { return static_cast<Msg_140716E00*>(sub_000000014072B450(this)); }
     inline Msg_140716F20* mutable_field3() { return static_cast<Msg_140716F20*>(sub_000000014072B500(this)); }
     inline Msg_140717040* mutable_field4() { return static_cast<Msg_140717040*>(sub_000000014072B5C0(this)); }
-    inline Msg_140717910* mutable_field5() { return static_cast<Msg_140717910*>(sub_0000000140C82D80(this)); }
+    inline Msg_140717910* mutable_field5() { return static_cast<Msg_140717910*>(reinterpret_cast<Message_140C82D80*>(this)->MutableChild()); }
     inline void set_has_field6() { _has_bits_[0] |= 0x00000020u; }
     inline void set_has_field7() { _has_bits_[0] |= 0x00000040u; }
     inline void set_has_field8() { _has_bits_[0] |= 0x00000080u; }

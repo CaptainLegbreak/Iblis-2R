@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D7B660",
+ "target": "sub_0000000140D7B660",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::WireFormatLite::DecodeFloat, google::protobuf::io::?A0x05f72c61::ReadVarint32FromArray, ReadPrimitive, ReadPrimitive, ReadFloat, Message_140D7B660::mutable_field1, Message_140D7B660::mutable_field2, Message_140D7B660::mutable_field3, Message_140D7B660::mutable_field4, Message_140D7B660::mutable_field5, Message_140D7B660::set_has_field6, Message_140D7B660::set_has_field7, Message_140D7B660::set_has_field8, Message_140D7B660::set_has_field9, Message_140D7B660::set_has_field10, Message_140D7B660::set_has_field11, Message_140D7B660::set_has_field12, Message_140D7B660::set_has_field13, Message_140D7B660::set_has_field14, Message_140D7B660::set_has_field15, Message_140D7B660::set_has_field16, Message_140D7B660::set_has_field17, Message_140D7B660::set_has_field18, Message_140D7B660::set_has_field19, Message_140D7B660::set_has_field20, Message_140D7B660::set_has_field21, Message_140D7B660::set_has_field22, Message_140D7B660::set_has_field23, Message_140D7B660::set_has_field24, Message_140D7B660::set_has_field25, Message_140D7B660::set_has_field26, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x0000000140D7B660"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6a971192814f21986fb953932e386aa1d5a1390cb425daf297c7ee8d36a43e2b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:51:05",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:00:02Z",
+   "released": "2026-12-22 03:01:02Z",
+   "reason": "generator draft only: Message_140D7B660::MergePartialFromCodedStream: ours is 2524 bytes, the original is 2788",
+   "compiles": 2,
+   "distance": 1264,
+   "last_problem": "Message_140D7B660::MergePartialFromCodedStream: ours is 2524 bytes, the original is 2788",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:43:55Z",
+   "released": "2026-12-22 03:44:18Z",
+   "reason": "protoc-form draft:",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}
