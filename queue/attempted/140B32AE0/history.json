@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:41:47Z",
+  "released": "2026-12-22 07:46:17Z",
+  "reason": "Path resolver: '.tact:' prefix (inline strncmp loop as in 140904990) -> tail call 140B33730(this, path+6, info); other paths -> 140B32F10(this, path, info, SharedRef()) with the ref temp in rdx's home slot (pass an rvalue temporary to a SharedRef&& param); no path -> copy the defaults at (*this)+0x1A8 (two 20-byte keys, small-string text, kind 0x10). Body matches except: (1) original frame is sub rsp,0x30 (ours 0x20; maybe a 5-arg callee?), (2) the release is 'lock xadd [rcx+8],edx; lea ecx,[rdx-1]; test ecx,ecx' where every Decrement/ExchangeAdd form I tried gives 'cmp edx,1'.",
+  "compiles": 8,
+  "distance": 1002,
+  "last_problem": "Resolver_140B32AE0::sub_0000000140B32AE0: ours is 268 bytes, the original is 270",
+  "best": true
+ }
+]
