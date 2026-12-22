@@ -1,5 +1,5 @@
 struct Owner_1405888E0;
-union Key_140588A50
+union Key_140587E00
 {
     struct
     {
@@ -9,7 +9,7 @@ union Key_140588A50
     unsigned long long nRaw;
 };
 
-struct Binding_140588A50
+struct Binding_140587E00
 {
     unsigned int nHigh;     // 0x00
     void (*pfnHandler)(Owner_1405888E0*);   // 0x08
@@ -19,13 +19,13 @@ struct Binding_140588A50
 extern void* g_0000000141E29410;   // 0x0000000141E29410
 int sub_0000000140599F10();   // 0x0000000140599F10
 void sub_00000001405888E0(Owner_1405888E0* pOwner);   // 0x00000001405888E0
-void sub_00000001406E84E0(void** pRegistry, const Key_140588A50* pKey, const Binding_140588A50* pBinding);   // 0x00000001406E84E0
+void sub_00000001406E84E0(void** pRegistry, const Key_140587E00* pKey, const Binding_140587E00* pBinding);   // 0x00000001406E84E0
 
 // The key and the binding, laid out as one block of locals (the original frame holds 0x30 bytes here).
 struct Args_140588A50
 {
-    Binding_140588A50 tBinding;     // 0x00
-    Key_140588A50 tKey;             // 0x10
+    Binding_140587E00 tBinding;     // 0x00
+    Key_140587E00 tKey;             // 0x10
     void* pPad18;
     void* pPad20;
     void* pPad28;
