@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411C99F0",
+ "target": "protobuf_AddDesc_1411C99F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, Constructed_1411CA020::operator new, Message_1411CB960::operator new, InternalRegisterGeneratedFile, Object3_1411C99F0::Object3_1411C99F0, Object3_1411C99F0::operator new, Object4_1411C99F0::Object4_1411C99F0, Object4_1411C99F0::operator new, Object5_1411C99F0::Object5_1411C99F0, Object5_1411C99F0::operator new, Object6_1411C99F0::Object6_1411C99F0, Object6_1411C99F0::operator new, Object7_1411C99F0::Object7_1411C99F0, Object7_1411C99F0::operator new, Object8_1411C99F0::Object8_1411C99F0, Object8_1411C99F0::operator new, Object9_1411C99F0::Object9_1411C99F0, Object9_1411C99F0::operator new, Object10_1411C99F0::Object10_1411C99F0, Object10_1411C99F0::operator new, Links1_1411C99F0::InitAsDefaultInstance, Links2_1411C99F0::InitAsDefaultInstance, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x00000001411C99F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e307d2b2f27f8f5ce8c1dfed4cb6c9071ef33519a8fbd798f400a5f9b2a20779",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:24:15",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}
