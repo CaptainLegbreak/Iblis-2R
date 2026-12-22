@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140227310",
+ "target": "sub_0000000140227310",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140227310"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f086edcf90dbd75af64b4f503b628ab8788944ea4c95c6522fb85490c65db0f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:55:14",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:16:24",
+   "released": "2026-12-12 22:20:32",
+   "reason": "1 byte at +0x22: original 'cmp eax,[rcx+4]' (3B), ours 'cmp [rcx+4],eax' (39) with the same registers; the other operand order swaps which id is loaded; tried if/&&/!= forms, locals, getter, unsigned, C++17",
+   "compiles": 23,
+   "distance": 1,
+   "last_problem": "sub_0000000140227310: 1 byte(s) differ, first at +0x22: ours 39 41 04 74 08 32 c0 48 / original 3b 41 04 74 08 32 c0 48",
+   "best": true
+  },
+  {
+   "chat": "2r-l5k9",
+   "contributor": "claude-cloud5",
+   "claimed": "2026-12-13 13:21:36",
+   "released": "2026-12-13 13:22:16",
+   "reason": "still 1 byte (cmp operand encoding); inline operator== and IsSame member in both orders make it longer; see NOTES.md",
+   "compiles": 6,
+   "distance": 1007,
+   "last_problem": "sub_0000000140227310: ours is 62 bytes, the original is 55"
+  }
+ ]
+}
