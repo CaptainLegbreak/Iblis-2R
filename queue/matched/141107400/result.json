@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141107400",
+ "target": "Owner_141107400::sub_0000000141107400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::~Function_14008F8C0, ??_GFunction_14008F8C0@@QEAAPEAXI@Z, Metadata_141107400::Metadata_141107400, Metadata_141107400::~Metadata_141107400, Message_00000001411765B0::Message_00000001411765B0, Message_00000001411765B0::~Message_00000001411765B0, Message_00000001411765B0::CopyFrom, Message_00000001411765B0::Equals, Message_000000014119D330::Message_000000014119D330, Message_000000014119D330::CopyFrom, Third_141107400::Third_141107400, Message_00000001411E8FB0::Message_00000001411E8FB0, Message_00000001411E8FB0::mutable_18, Message_00000001411E8FB0::mutable_20, Message_00000001411E8FB0::mutable_28, Message_00000001411E8FB0::~Message_00000001411E8FB0, Request_141107400::~Request_141107400, Request_141107400::Request_141107400, Kept_141107400::Kept_141107400, Kept_141107400::Kept_141107400, Lock_141107400::Lock_141107400, Lock_141107400::~Lock_141107400, KeptCallback_141107400::KeptCallback_141107400, KeptCallback_141107400::KeptCallback_141107400, KeptCallback_141107400::~KeptCallback_141107400, Callable_141107400::Callable_141107400, Callable_141107400::Callable_141107400, Callable_141107400::~Callable_141107400, FunctionImpl_141107400::FunctionImpl_141107400, Owner_141107400::HasAccount, ?0UFunctionImpl_141107400"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000141107400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "38e47d518573da4977ed98827a2a5af3894b66b89b983462819dec7105670c5c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:09:33",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:19:44"
+}

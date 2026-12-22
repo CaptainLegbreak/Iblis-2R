@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014104E230",
+ "target": "sub_000000014104E230",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vector3::Vector3, MinFloat, MaxFloat, Block::Block, View_14104E230::Set"
+ ],
+ "functions_verified": [
+  "0x0000000140943F50",
+  "0x0000000140943F90",
+  "0x000000014104E230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f7f95973d975d7b02fd578c709c41187e874d442dce532abbd80b81008d58b3a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:20:43",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:20:53",
+   "released": "2026-12-20 00:23:44",
+   "reason": "241 vs 260: logic complete; original has a /GS cookie and loads all fields first, see NOTES",
+   "compiles": 9,
+   "distance": 1009,
+   "last_problem": "sub_000000014104E230: ours is 241 bytes, the original is 260",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:19:44"
+}
