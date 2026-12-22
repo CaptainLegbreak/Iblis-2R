@@ -11,8 +11,11 @@ struct Store_0000000140A43BF0
     bool bFlushFirst;   // 0x4D8
 };
 
-void sub_0000000140A47090(Store_0000000140A43BF0* pThis);   // 0x0000000140A47090
-// iblis: differs the same function, seen through the types this unit names
+// The worker side of the same object.
+struct Worker_0000000140A47090
+{
+    void WaitAll();   // 0x0000000140A47090
+};
 struct Unused_0000000140A43BF0 {};
 void sub_0000000140A193D0(Unused_0000000140A43BF0 tUnused, char* p2, void* p3);   // 0x0000000140A193D0
 // iblis: differs the first and fourth arguments are never read by the callee, and this caller leaves them unset
@@ -22,7 +25,7 @@ void sub_0000000140A43BF0(Store_0000000140A43BF0* pThis, char* pEntry, void* pVa
 {
     if (pThis->bFlushFirst)
     {
-        sub_0000000140A47090(pThis);
+        reinterpret_cast<Worker_0000000140A47090*>(pThis)->WaitAll();
     }
     AcquireSRWLockExclusive(&pThis->tLock);
     Unused_0000000140A43BF0 tUnused;
