@@ -27,58 +27,58 @@ inline void* Reallocate(void* pMemory, unsigned long long nSize)
     return sub_00000001407E2E00(pMemory, nSize, 8, 0);
 }
 
-struct Vector3_140938EA0
+#include <xmmintrin.h>
+struct Vector3_140939F10
 {
     float a[3];
-    Vector3_140938EA0(float x, float y, float z) { a[0] = x; a[1] = y; a[2] = z; }
-    Vector3_140938EA0(const Vector3_140938EA0& t) { for (int i = 0; i < 3; ++i) a[i] = t.a[i]; }
+
+    Vector3_140939F10(float x, float y, float z) { a[0] = x; a[1] = y; a[2] = z; }
+    Vector3_140939F10(const Vector3_140939F10& t) { for (int i = 0; i < 3; ++i) a[i] = t.a[i]; }
 };
+inline float MinOf(const float& a, const float& b) { return _mm_cvtss_f32(_mm_min_ss(_mm_load_ss(&a), _mm_set_ss(b))); }
+inline float MaxOf(const float& a, const float& b) { return _mm_cvtss_f32(_mm_max_ss(_mm_load_ss(&a), _mm_set_ss(b))); }
 
-inline float MinOf(float a, float b) { return a < b ? a : b; }
-inline float MaxOf(float a, float b) { return a > b ? a : b; }
-
-inline Vector3_140938EA0 Min(const Vector3_140938EA0& a, const Vector3_140938EA0& b)
+inline Vector3_140939F10 Min(const Vector3_140939F10& a, const Vector3_140939F10& b)
 {
     float r[3];
-    for (int i = 0; i < 3; ++i) r[i] = MinOf(a.a[i], b.a[i]);
-    return Vector3_140938EA0(r[0], r[1], r[2]);
+    for (int i = 0; i < 3; ++i)
+        r[i] = MinOf(a.a[i], b.a[i]);
+    return Vector3_140939F10(r[0], r[1], r[2]);
 }
-
-inline Vector3_140938EA0 Max(const Vector3_140938EA0& a, const Vector3_140938EA0& b)
+inline Vector3_140939F10 Max(const Vector3_140939F10& a, const Vector3_140939F10& b)
 {
     float r[3];
-    for (int i = 0; i < 3; ++i) r[i] = MaxOf(a.a[i], b.a[i]);
-    return Vector3_140938EA0(r[0], r[1], r[2]);
+    for (int i = 0; i < 3; ++i)
+        r[i] = MaxOf(a.a[i], b.a[i]);
+    return Vector3_140939F10(r[0], r[1], r[2]);
 }
-
-struct Box_140938EA0
+struct Box_140939F10
 {
-    Vector3_140938EA0 tMin;                 // 0x00
-    Vector3_140938EA0 tMax;                 // 0x0C
+    Vector3_140939F10 tMin;                 // 0x00
+    Vector3_140939F10 tMax;                 // 0x0C
 
-    void Add(const Box_140938EA0& tOther)
+    void Add(const Box_140939F10& tOther)
     {
         tMin = Min(tMin, tOther.tMin);
         tMax = Max(tMax, tOther.tMax);
     }
 };
-
-struct Shape_140938EA0
+struct Shape_140939F10
 {
     char pad0x00[0x08];
-    Box_140938EA0 tBox;                     // 0x08
+    Box_140939F10 tBox;                     // 0x08
 };
 
-struct Item_140938EA0
+struct Item_140939F10
 {
     int n0x00;
     int nCount;                             // 0x04
-    Shape_140938EA0* pShape;                // 0x08
+    Shape_140939F10* pShape;                // 0x08
 };
 
-struct Array_140938EA0
+struct Array_140939F10
 {
-    Item_140938EA0** pData;                 // 0x00
+    Item_140939F10** pData;                 // 0x00
     unsigned int nSize;                     // 0x08
     unsigned int nCapacity;                 // 0x0C
 
@@ -87,12 +87,12 @@ struct Array_140938EA0
         void* pNew = Reallocate(pData, (unsigned long long)nCount * 8);
         if (!pNew)
             return false;
-        pData = (Item_140938EA0**)pNew;
+        pData = (Item_140939F10**)pNew;
         nCapacity = nCount;
         return true;
     }
 
-    int Add(Item_140938EA0* pItem)
+    int Add(Item_140939F10* pItem)
     {
         unsigned int nIndex = nSize;
         if (nIndex >= nCapacity)
@@ -111,7 +111,7 @@ struct Array_140938EA0
                 return g_0000000141D38140;
         }
         nSize = nIndex + 1;
-        Item_140938EA0** ppSlot = &pData[nIndex];
+        Item_140939F10** ppSlot = &pData[nIndex];
         if (ppSlot)
             *ppSlot = pItem;
         return nIndex;
@@ -123,15 +123,15 @@ struct Index_14092FA30
     char pad0x00[0x08];
 };
 
-struct Group_140938EA0
+struct Group_140939F10
 {
-    char pad0x00[0x270];
-    Array_140938EA0 tItems;                 // 0x270
-    Index_14092FA30 tIndex;                 // 0x280
-    char pad0x288[0x31C - 0x288];
-    int nCount;                             // 0x31C
-    Box_140938EA0 tBounds;                  // 0x320
-    unsigned int nMaxItems;                 // 0x338; -1: no limit
+    char pad0x00[0x518];
+    Array_140939F10 tItems;                 // 0x518
+    Index_14092FA30 tIndex;                 // 0x528
+    char pad0x530[0x5B4 - 0x530];
+    int nCount;                             // 0x5B4
+    Box_140939F10 tBounds;                  // 0x5B8
+    unsigned int nMaxItems;                 // 0x5D0; -1: no limit
 };
 
 int* sub_0000000140941650(Index_14092FA30* pIndex, int* pId, void* pKey);   // 0x0000000140941650
@@ -139,8 +139,8 @@ int* sub_0000000140941650(Index_14092FA30* pIndex, int* pId, void* pKey);   // 0
 
 // Adds an item under its key and grows the group's count and bounds by the item's. False when the group is full or
 // memory runs out.
-// 0x0000000140938EA0
-bool sub_0000000140938EA0(Group_140938EA0* pThis, Item_140938EA0* pItem, void* pKey)
+// 0x0000000140939F10
+bool sub_0000000140939F10(Group_140939F10* pThis, Item_140939F10* pItem, void* pKey)
 {
     if (pThis->nMaxItems != (unsigned int)-1 && pThis->tItems.nSize >= pThis->nMaxItems)
         return false;
@@ -153,7 +153,9 @@ bool sub_0000000140938EA0(Group_140938EA0* pThis, Item_140938EA0* pItem, void* p
         return false;
 
     pThis->nCount += pItem->nCount;
-    const Shape_140938EA0* pShape = pItem->pShape;
+    const Shape_140939F10* pShape = pItem->pShape;
     pThis->tBounds.Add(pShape->tBox);
     return true;
 }
+
+

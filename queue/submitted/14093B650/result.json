@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014093B650",
+ "target": "sub_000000014093B650",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reallocate, Vector3_14093B650::Vector3_14093B650, MinOf, MaxOf, Min, Max, Box_14093B650::Add, Array_14093B650::SetCapacity, Array_14093B650::Add"
+ ],
+ "functions_verified": [
+  "0x000000014093B650"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c58ad9db72739e3791a51861b24de1286b899401a83b42437b78e0e8c7f3b6b5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:44:56",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": []
+}
