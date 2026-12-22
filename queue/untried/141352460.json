@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "time": "2026-12-22 08:04:17Z",
+  "reason": "Arxan-protected: from +0x40 the code is anti-tamper junk (test/shl/jae, call and jumps into other functions, pops without pushes); should be state protected"
+ }
+]
