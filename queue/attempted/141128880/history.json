@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:57:47Z",
+  "released": "2026-12-22 13:07:27Z",
+  "reason": "shape right, volatile registers dealt differently: size in rdx, text pointer and byte count in r8 in the original, ours size r9 and pointer/count rdx, so one more saved register; the callee body must be in the unit and the flag read into a local after the empty test",
+  "compiles": 158,
+  "distance": 1001,
+  "last_problem": "sub_0000000141128880: ours is 406 bytes, the original is 408",
+  "best": true
+ }
+]
