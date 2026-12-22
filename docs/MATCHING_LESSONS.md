@@ -3702,3 +3702,19 @@ The verifier now refuses `_ReadWriteBarrier()` and hand-written volatile accesse
 
 - `contrib/vecgen/vanish.py` and `contrib/permute/walk.py` no longer make the refused forms (`LEVERS=1` brings them back for diagnosis).
 - `contrib/permute/clean.py OUT.jsonl` takes them out of the kept sources (461 had one) and scores what is left; `IN=OUT.jsonl walk.py LIST OUT2` goes on from there.
+
+## PopcornFX class registration, the callers of 0x1407ECE20 (2r-l11q, 2026-12-22)
+
+Each one allocates a 0x40 byte class record, names it, adds one 0xA0 to 0xD8 byte member after another and hands it to 0x1407ECE20.
+Seen so far in 0x140F73B50, 0x140F71980, 0x140F70F50, 0x140F73010, 0x140F73470, 0x140FB6110 and 0x140F8C4D0; about 40 are open.
+
+- **The first member and the later ones use two constructors.** The class of the first is known (no null test on its category): a plain init list
+  in member order, with the index as a small struct of its own. A later member reads the class from the one before it and assigns in the body:
+  table, kind, value, name, settings, class, index, category. The kind is set in a nested inline `SetKind(kind, bList)` with an `if`/`else`; storing it
+  directly changes the order of the block. Which of kind and value comes first differs between functions, try both.
+- **The same table loaded twice**: every member type had its own table and the linker folded them. Give each member class an `extern` of its own
+  (`g_..._Second`, same address in the marker); with one name the compiler keeps the address in a register (0x140F73B50, 23 lines off to 7).
+- **A list's count and capacity** zeroed in one struct with its own constructor become one 8 byte store that reuses the loop counter's zero.
+- **The class pointer and the zero have rbx and rdi swapped** (0x140F8C4D0): hold the class pointer in an aggregate, `Holder<ClassInfo*> tClass = { NewClassInfo() };`.
+- **Settings joined with 0x1407EED70** need that function's verified body copied into the unit (its registers are used across the call), and the settings passed as a temporary.
+- Compiling a few hundred variants as namespaces of one unit takes seconds instead of minutes, which is what found the constructor orders above.
