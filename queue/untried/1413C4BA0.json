@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 04:44:18Z",
+  "reason": "inlined lite ByteSize + length prefix; map in NOTES, child 0x1413C4940 first"
+ }
+]
