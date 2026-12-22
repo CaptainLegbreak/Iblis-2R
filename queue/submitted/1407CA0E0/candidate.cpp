@@ -1,7 +1,7 @@
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* pLock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* pLock);
 void sub_00000001407C33B0(char* szPath);   // 0x00000001407C33B0
-void sub_0000000140BC6E70(char* szOut, int nSize, const char* szBase, const char* szPath);   // 0x0000000140BC6E70
+void sub_0000000140BC6E70(char* szOut, unsigned long long nSize, const char* szBase, const char* szPath);   // 0x0000000140BC6E70
 unsigned long sub_0000000140BC6340(const char* szPath);   // 0x0000000140BC6340
 
 struct SaveFile_1407CA0E0
