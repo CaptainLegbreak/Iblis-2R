@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 04:53:10Z",
+  "reason": "prologue saves r15 which the body never uses (LTCG unused-saved-register family); callee 140F45DE0 still open"
+ }
+]
