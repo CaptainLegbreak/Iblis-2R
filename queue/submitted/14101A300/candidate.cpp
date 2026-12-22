@@ -72,18 +72,18 @@ struct Cursor_14101A300
 
 inline bool Run_14101A300(Stream_14101A300* pOut, Evaluator_14101A300* pEvaluator, const Stream_14101A300* pFirst, const Stream_14101A300* pSecond)
 {
-    char* pDst = pOut->pData;
+    struct { char* v; } pDst = { pOut->pData };
     unsigned int nSize = pOut->nCount ? pOut->nCount * pOut->nStride : 4;
     Cursor_14101A300 tA(pFirst);
     Cursor_14101A300 tB(pSecond);
-    for (char* pEnd = pDst + nSize; pDst < pEnd; pDst += 4)
+    for (char* pEnd = pDst.v + nSize; pDst.v < pEnd; pDst.v += 4)
     {
-        float f = tB.Float();
-        Query_14101A300 tQuery;
-        tQuery.nResult = 0;
-        tQuery.fValue = f * f;
-        pEvaluator->sub_000000014101CFC0(tA.p, f, &tQuery);
-        *(int*)pDst = tQuery.nResult;
+        struct { float v; } f = { tB.Float() };
+        struct { Query_14101A300 v; } tQuery;
+        tQuery.v.nResult = 0;
+        tQuery.v.fValue = f.v * f.v;
+        pEvaluator->sub_000000014101CFC0(tA.p, f.v, &tQuery.v);
+        *(int*)pDst.v = tQuery.v.nResult;
         tA.Next();
         tB.Next();
     }

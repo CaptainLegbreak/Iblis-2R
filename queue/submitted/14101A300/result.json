@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014101A300",
+ "target": "sub_000000014101A300",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetEvaluator, Cursor_14101A300::Cursor_14101A300, Cursor_14101A300::Float, Cursor_14101A300::Next, Run_14101A300"
+ ],
+ "functions_verified": [
+  "0x000000014101A300"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ba7bd09d9020c632de95d703e712728a87d30ec3bb3d841177784de80c0a8c0c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:20:58",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:43:58Z",
+   "released": "2026-12-22 09:51:51Z",
+   "reason": "Evaluate node over two streams into an int stream. Candidate in work/ is 282 vs 283 and otherwise in shape: 14101CFC0's third parameter is a float (the value, in xmm2, dropped by LTCG but still loaded) and the query gets value*value. Left: register permutation of the loop pointers (original first input rsi, second rbp, end rdi; ours rdi/rsi/rbp), which also costs the original's 1-byte disp on [rbp]. Tried local declaration orders and a cursor struct.",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_000000014101A300: ours is 282 bytes, the original is 283",
+   "best": true
+  }
+ ]
+}
