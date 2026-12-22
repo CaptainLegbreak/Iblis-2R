@@ -58,6 +58,8 @@ struct Owner_14091E620
 // 0x000000014091E620
 void sub_000000014091E620(Owner_14091E620* pThis, unsigned int nKey, unsigned int nSubKey, Handle_14091E620* pResult)
 {
+    [pThis, &nKey, &nSubKey, &pResult]() mutable -> void
+    {
     Array_140920C00* pSlots = &pThis->tSlots;
     Key_14091E620 tKey = { nKey, nSubKey };
     Slot_14091E620* pEnd = reinterpret_cast<Slot_14091E620*>(pSlots->pData + pSlots->nCount);
@@ -78,4 +80,5 @@ void sub_000000014091E620(Owner_14091E620* pThis, unsigned int nKey, unsigned in
         if (nWeaks - 1 == 0)
             pRep->DeleteThis();
     }
+}();
 }
