@@ -1,55 +1,66 @@
-struct Buffer_1410E3310;
-bool sub_00000001410E3610(void* pStorage, unsigned int nCapacity); // 0x00000001410e3610
-void sub_00000001410E3030(Buffer_1410E3310* pBuffer, int nStart, void* pFill); // 0x00000001410e3030
-extern char g_0000000142091C90;
-
-struct Buffer_1410E3310
+struct Block_1410E3310
 {
-    char aPad[0x20];
-    unsigned int nSize;                     // 0x20
-    char aPad24[0x4];
-    char aStorage[0x8];                     // 0x28
-    unsigned int nCapacity;                 // 0x30
-    unsigned int nMax;                      // 0x34
+    char pad0x00[0x40];
 };
 
-static inline bool Reserve(Buffer_1410E3310* pBuffer, unsigned int nWanted)
+struct Array_1410E3310;
+bool sub_00000001410E3610(Array_1410E3310* pArray, unsigned int nCount);   // 0x00000001410E3610
+
+// A growable array: grown by half plus 8 when full.
+struct Array_1410E3310
 {
-    if (nWanted <= pBuffer->nCapacity)
+    typedef Block_1410E3310 Element;
+
+    Element* pData;                         // 0x00
+    unsigned int nSize;                     // 0x08
+    unsigned int nCapacity;                 // 0x0C
+
+    __forceinline bool SetCapacity(unsigned int nCount)
     {
-        pBuffer->nCapacity = nWanted;
-        return true;
+        return sub_00000001410E3610(this, nCount);
     }
-    unsigned int nNew;
-    if (pBuffer->nMax == 0)
-        nNew = nWanted;
-    else
+
+    __forceinline bool Reserve(unsigned int nNewSize)
     {
-        if (nWanted <= pBuffer->nMax)
-        {
-            pBuffer->nCapacity = nWanted;
+        unsigned int nGrow;
+        if (!nCapacity)
+            nGrow = nNewSize;
+        else if (nNewSize <= nCapacity)
             return true;
-        }
-        if (nWanted == 0)
-            nNew = nWanted + 8;
+        else if (!nNewSize)
+            nGrow = nNewSize + 8;
         else
         {
-            nNew = nWanted + 8 + (nWanted >> 1);
-            if (nNew < nWanted)
+            nGrow = nNewSize + 8 + (nNewSize >> 1);
+            if (nGrow < nNewSize)
                 return false;
         }
+        return SetCapacity(nGrow);
     }
-    void* pStorage = pBuffer->aStorage;
-    if (!sub_00000001410E3610(pStorage, nNew))
-        return false;
-    pBuffer->nCapacity = nWanted;
-    return true;
-}
 
-// 0x00000001410E3310
-void sub_00000001410E3310(Buffer_1410E3310* pBuffer)
+    __forceinline void SetSize(unsigned int nNewSize)
+    {
+        if (nNewSize > nSize && !Reserve(nNewSize))
+            return;
+        nSize = nNewSize;
+    }
+};
+
+struct Owner_1410E3310
 {
-    Reserve(pBuffer, pBuffer->nSize);
-    if (pBuffer->nCapacity != 0)
-        sub_00000001410E3030(pBuffer, 0, &g_0000000142091C90);
+    char pad0x00[0x20];
+    unsigned int nBlocks;                   // 0x20
+    Array_1410E3310 tBlocks;                // 0x28
+};
+
+extern int g_0000000142091C90;   // 0x0000000142091C90
+void sub_00000001410E3030(Owner_1410E3310* pThis, int nFirst, void* pValue);   // 0x00000001410E3030
+
+// Sizes the blocks to the owner's count and, when there are any, sets them from the default.
+// 0x00000001410E3310
+void sub_00000001410E3310(Owner_1410E3310* pThis)
+{
+    pThis->tBlocks.SetSize(pThis->nBlocks);
+    if (pThis->tBlocks.nSize)
+        sub_00000001410E3030(pThis, 0, &g_0000000142091C90);
 }
