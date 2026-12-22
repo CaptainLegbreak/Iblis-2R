@@ -145,6 +145,9 @@ void Visit_1406FAE30::Visit(const Item_1406FAE30& tItem) const
     const Component_1406FAE30& tComponent = tItem.tComponent;
     const int nKey = tItem.nKey;
     Entry_1406FAE30* const pHint = *ppHint;
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    { void* pNone; if (pTable) pNone = 0; else pNone = (void*)(pTable); if (pNone) { _ReadWriteBarrier(); } }
+
     Entry_1406FAE30* const pEnd = t.end();
     Entry_1406FAE30* pEntry = Circular(t.begin(), pEnd, pHint, nKey, p, t.nSize);
     if (pEntry != pEnd)

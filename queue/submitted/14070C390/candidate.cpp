@@ -1,5 +1,7 @@
 // 0x000000014070C390  reads one component from the data file: adds it to the entity, then loads its fields through EnTT meta
 // iblis: std:c++17
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Registry_14070E0C0;
 struct Component_14070E0C0
 {
@@ -114,6 +116,9 @@ void sub_000000014070C390(Registry_14070E0C0* pRegistry, unsigned int nEntity, R
     sub_00000001406E5560(MetaHandle_1406EF1C0(tComponent), tReader, Value_1406EF1C0{ pValue });
     float fMin = tComponent.fMin < tComponent.fMax ? tComponent.fMin : tComponent.fMax;
     float fMax = tComponent.fMin > tComponent.fMax ? tComponent.fMin : tComponent.fMax;
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    { void* pNone; if (tValue.pValue) pNone = 0; else pNone = (void*)(tValue.pValue); if (pNone) { _ReadWriteBarrier(); } }
+
     tComponent.fMin = fMin;
     tComponent.fMax = fMax;
 }

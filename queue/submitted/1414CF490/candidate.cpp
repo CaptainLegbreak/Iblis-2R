@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include <new>
 
 void* sub_00000001407C3B00(unsigned long long nBytes);   // 0x00000001407C3B00
@@ -24,7 +26,10 @@ struct Backout_1414CF490
     String_14136BD90* pFirst;
     String_14136BD90* pLast;
 
-    explicit Backout_1414CF490(String_14136BD90* pDest) : pFirst(pDest), pLast(pDest) {}
+    explicit Backout_1414CF490(String_14136BD90* pDest) : pFirst(pDest), pLast(pDest) {
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    if (pDest) { _ReadWriteBarrier(); }
+}
     ~Backout_1414CF490() { sub_000000014136BD90(pFirst, pLast); }
 
     void EmplaceBack(const String_14136BD90& tValue)

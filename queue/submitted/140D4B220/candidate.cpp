@@ -1,4 +1,6 @@
 // 0x1400649B0's body, in the unit because link-time code generation knew what it does with its arguments and registers
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 namespace callee_1400649B0 { namespace {
 // FNV-1a over a NUL-terminated string, continuing from the given hash.
 
@@ -39,7 +41,7 @@ struct Control
 struct Widget;
 void sub_0000000140675550(Widget* pThis, Message_140CC74C0* pMessage);   // 0x0000000140675550
 // iblis: differs the base handler's message, seen here with its third word as the input action's data
-extern bool g_0000000141EBE4B7;   // 0x0000000141EBE4B7
+extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 
 struct Panel_140D4B220
 {
@@ -55,6 +57,9 @@ struct Panel_140D4B220
 // 0x0000000140D4B220
 void Panel_140D4B220::sub_0000000140D4B220(Message_140CC74C0* pMessage)
 {
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    { void* pNone; if (pMessage->nAction) pNone = 0; else pNone = (void*)(pMessage->nAction); if (pNone) { _ReadWriteBarrier(); } }
+
     if (pMessage->nTarget != 0x4ae067c6248b6042ull)
     {
         if (pMessage->nTarget == 0xf4128a1af2e23199ull

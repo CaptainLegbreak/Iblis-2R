@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include <string.h>
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
@@ -65,14 +67,16 @@ struct Owner_140C46460
     Entry_140C46460* pEntries;              // 0x1E188
 };
 
-void sub_0000000140C44300(void* pContext, Owner_140C46460* pOwner);   // 0x0000000140C44300
+struct Guard_140C44300;
+struct Lock_140C44300;
+bool sub_0000000140C44300(Guard_140C44300* pGuard, Lock_140C44300* pLock);   // 0x0000000140C44300
 bool sub_0000000140C4AEA0(Owner_140C46460* pOwner, Key_140C46460* pKey, long long* pIndex, void* pUnused, void* pContext);   // 0x0000000140C4AEA0
 
 // Looks up the "ISO" entry for the info's value; when it is valid and enabled, copies its value into the result.
 // 0x0000000140C46460
 bool sub_0000000140C46460(Owner_140C46460* pThis, Info_140C46460* pInfo, Result_140C46460* pResult, void* pContext)
 {
-    sub_0000000140C44300(pContext, pThis);
+    sub_0000000140C44300(reinterpret_cast<Guard_140C44300*>(pContext), reinterpret_cast<Lock_140C44300*>(pThis));
 
     long long nIndex;
     bool bFound;
@@ -90,6 +94,9 @@ bool sub_0000000140C46460(Owner_140C46460* pThis, Info_140C46460* pInfo, Result_
         if (pEntry->bValid && pEntry->bEnabled)
         {
             pResult->SetValue(pEntry->nValue);
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    if (pEntry->bEnabled) { _ReadWriteBarrier(); }
+
             return true;
         }
     }

@@ -1,4 +1,6 @@
 // 0x0000000140CF2080  selects an entry in a list panel: stores it, refreshes the panel and passes its text on
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -57,7 +59,8 @@ void sub_0000000140D1D2B0(Selection_140CF2080* pSelection);   // 0x0000000140D1D
 struct Label_140CF2080;
 void sub_0000000140682400(Label_140CF2080* pLabel, const StringView_140CF2080* pText);   // 0x0000000140682400
 struct List_140CF2080;
-void sub_000000014066A700(List_140CF2080* pList, int nIndex, int nFlags);   // 0x000000014066A700
+struct Widget;
+void sub_000000014066A700(Widget* pList, int nIndex, int nFlags);   // 0x000000014066A700
 
 struct sub_0000000140CF21A0_Obj;
 void sub_0000000140CF21A0(sub_0000000140CF21A0_Obj* pThis);   // 0x0000000140CF21A0
@@ -92,13 +95,16 @@ void Panel_140CF2080::Select(Entry_140CF2080* pEntry, int nIndex)
     if (!pCurrent || !pEntry)
         return;
     pCurrent->pEntry = pEntry;
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    if (nIndex) { _ReadWriteBarrier(); }
+
     sub_0000000140D1D2B0(pCurrent);
     sub_0000000140CF28B0(nIndex);
     sub_0000000140CF21A0(reinterpret_cast<sub_0000000140CF21A0_Obj*>(this));
     SetLabel(pEntry);
     if (pList)
     {
-        sub_000000014066A700(pList, nIndex, 0);
+        sub_000000014066A700(reinterpret_cast<Widget*>(pList), nIndex, 0);
         sub_0000000140CF2200(0);
         sub_0000000140CF2200(1);
     }
