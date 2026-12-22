@@ -1,0 +1,162 @@
+// iblis: std:c++17
+#include <new>
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier, _InterlockedExchangeAdd, _InterlockedCompareExchange)
+
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+
+// A string held by value: a negative capacity means the storage is not owned.
+struct String_140111C30
+{
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    long long nCapacity;                    // 0x10
+    char aBuffer[0x10];                     // 0x18
+
+    String_140111C30(const char* pText);   // 0x0000000140111C30
+    ~String_140111C30()
+    {
+        if (nCapacity >= 0)
+        {
+            void* p = pData;
+            sub_0000000140BB4BD0()->Free(p);
+        }
+    }
+};
+
+struct Target_140916C50
+{
+    virtual void Destroy(int bFree);
+};
+union Tagged14005F1C0
+{
+    unsigned char bHeap : 1;
+    unsigned long long nValue;
+};
+void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
+extern void* g_000000014175C958[];   // 0x000000014175C958
+
+// A callable kept inline behind its vtable, capturing the table's path.
+struct Callback_140916C50
+{
+    unsigned long long aWords[10];
+
+    Callback_140916C50(struct Table_140916C50* pTable)
+    {
+        aWords[0] = (unsigned long long)g_000000014175C958;
+        aWords[1] = (unsigned long long)pTable;
+    }
+    ~Callback_140916C50()
+    {
+        Target_140916C50* pTarget = (*reinterpret_cast<const unsigned char*>(aWords) & 1)
+            ? reinterpret_cast<Target_140916C50*>(aWords[0] & ~1ull)
+            : reinterpret_cast<Target_140916C50*>(this);
+        if (pTarget)
+        {
+            pTarget->Destroy(0);
+            sub_000000014005F1C0(reinterpret_cast<Tagged14005F1C0*>(this));
+        }
+    }
+};
+
+// A request to load one data table: its path, a priority and what to call once loaded.
+struct TableRequest_140916C50
+{
+    String_140111C30 sPath;                 // 0x00
+    char _unk0x28[0xB8 - 0x28];
+    unsigned char nPriority;                // 0xB8
+    Callback_140916C50 tOnLoaded;           // 0xC0
+
+    TableRequest_140916C50(Table_140916C50* pTable);
+};
+
+class RefCount_0000000140847080
+{
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Destroy();
+    virtual void DeleteThis();
+
+    long volatile nUses;                    // 0x08
+    long volatile nWeaks;                   // 0x0C
+
+    bool IncrefNz()
+    {
+        _ReadWriteBarrier();                // an atomic load
+        long nCount = nUses;
+        while (nCount != 0)
+        {
+            const long nOld = _InterlockedCompareExchange(&nUses, nCount + 1, nCount);
+            if (nOld == nCount)
+                return true;
+            nCount = nOld;
+        }
+        return false;
+    }
+};
+
+struct Handle_140916C50
+{
+    void* pObject;                          // 0x00
+    RefCount_0000000140847080* pRefCount;   // 0x08
+
+    Handle_140916C50(const Handle_140916C50& t) : pObject(t.pObject), pRefCount(t.pRefCount)
+    {
+        if (pRefCount && !pRefCount->IncrefNz())
+            pObject = nullptr;
+    }
+    __forceinline ~Handle_140916C50()
+    {
+        if (pRefCount && _InterlockedExchangeAdd(&pRefCount->nUses, -1) == 1)
+        {
+            RefCount_0000000140847080* pCount = pRefCount;
+            pCount->Destroy();
+            const long nLeft = _InterlockedExchangeAdd(&pCount->nWeaks, -1);
+            if (nLeft - 1 == 0)
+                pRefCount->DeleteThis();
+        }
+    }
+};
+
+// What a load returns: the resource and a flag.
+struct Loaded_1407B9E10
+{
+    Handle_140916C50 tResource;             // 0x00
+    bool bFlag;                             // 0x10
+};
+
+struct Loader_1407B9990
+{
+    // noalias (non-original): link-time code generation knew that Load keeps no pointer to its result.
+    __declspec(noalias) Loaded_1407B9E10 Load(const TableRequest_140916C50& tRequest, int nMode);   // 0x00000001407B9E10
+};
+void* sub_00000001407B9990();   // 0x00000001407B9990
+
+// A table: its name for the loader, at 0x08.
+struct Table_140916C50
+{
+    void* pVtbl;                            // 0x00
+    char szPath[1];                         // 0x08
+};
+
+inline TableRequest_140916C50::TableRequest_140916C50(Table_140916C50* pTable) : sPath(pTable->szPath), nPriority(100), tOnLoaded(pTable) {}
+
+// Loads the table's file now.
+// 0x0000000140916C50
+void sub_0000000140916C50(Table_140916C50* pTable)
+{
+    TableRequest_140916C50 tRequest(pTable);
+    const Loaded_1407B9E10 tLoaded = static_cast<Loader_1407B9990*>(sub_00000001407B9990())->Load(tRequest, 0);
+    Handle_140916C50 tHandle(tLoaded.tResource);
+}

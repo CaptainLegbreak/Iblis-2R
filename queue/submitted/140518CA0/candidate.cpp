@@ -14,74 +14,83 @@ union Tagged14005F1C0
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 
 // The callable a callback holds (inline, or on the heap with bit 0 of the first word set).
-struct Target_140518B80
+struct Target_140518CA0
 {
     virtual void Destroy(int bFree);
 };
 
-// The functor this callback is assigned: 0x20 bytes of captures.
-struct Functor_140518B80
+struct Half_140518CA0
 {
-    unsigned long long a[4];
+    unsigned long long a[2];
+};
+
+// The functor this callback is assigned: 0x20 bytes of captures.
+struct Functor_140518CA0
+{
+    Half_140518CA0 t00;                     // 0x00
+    Half_140518CA0 t10;                     // 0x10
 };
 
 // The functor stored inline in a callback, behind the vtable of its holder.
-struct Holder_140518B80
+struct Holder_140518CA0
 {
     const void* pVtbl;
-    Functor_140518B80 tFunctor;
+    Functor_140518CA0 tFunctor;
 };
-extern const char g_0000000141737D48[];   // 0x0000000141737D48
+extern void* g_0000000141737CE8[];   // 0x0000000141737CE8
 
 // A type-erased callback: 0x28 bytes of storage, copied by 0x1400781C0 and moved by 0x14008F8C0.
-struct Callback_140518B80 : Storage_1400781C0
+struct Callback_140518CA0 : Storage_1400781C0
 {
-    Callback_140518B80(const Callback_140518B80& tSource)
+    Callback_140518CA0(const Callback_140518CA0& tSource)
     {
         aWords[0] = 1;
-        sub_00000001400781C0(this, const_cast<Callback_140518B80*>(&tSource));
+        sub_00000001400781C0(this, const_cast<Callback_140518CA0*>(&tSource));
     }
-    Callback_140518B80(Callback_140518B80&& tSource)
+    Callback_140518CA0(Callback_140518CA0&& tSource)
     {
         aWords[0] = 1;
         sub_000000014008F8C0(aWords, tSource.aWords);
     }
-    ~Callback_140518B80()
+    ~Callback_140518CA0()
     {
         Reset();
     }
     void Reset()
     {
-        Target_140518B80* pTarget = (*reinterpret_cast<unsigned char*>(this) & 1)
-            ? reinterpret_cast<Target_140518B80*>(aWords[0] & ~1ull)
-            : reinterpret_cast<Target_140518B80*>(this);
+        Target_140518CA0* pTarget = (*reinterpret_cast<unsigned char*>(this) & 1)
+            ? reinterpret_cast<Target_140518CA0*>(aWords[0] & ~1ull)
+            : reinterpret_cast<Target_140518CA0*>(this);
         if (pTarget)
         {
             pTarget->Destroy(0);
             sub_000000014005F1C0(reinterpret_cast<Tagged14005F1C0*>(this));
         }
     }
-    __forceinline Callback_140518B80& MoveAssign(Callback_140518B80&& tSource)
+    __forceinline Callback_140518CA0& MoveAssign(Callback_140518CA0&& tSource)
     {
         Reset();
         sub_000000014008F8C0(aWords, tSource.aWords);
         return *this;
     }
-    Callback_140518B80()
+    Callback_140518CA0()
     {
     }
-    Callback_140518B80& operator=(Functor_140518B80 tFunctor);
+    Callback_140518CA0& operator=(const Functor_140518CA0& tFunctor);
 };
 
 // Assigns a functor: builds a callback holding it, then swaps it in.
-// 0x0000000140518B80
-Callback_140518B80& Callback_140518B80::operator=(Functor_140518B80 tFunctor)
+// 0x0000000140518CA0
+Callback_140518CA0& Callback_140518CA0::operator=(const Functor_140518CA0& tFunctor)
 {
-    Callback_140518B80 tCopy;
-    Holder_140518B80* pHolder = reinterpret_cast<Holder_140518B80*>(tCopy.aWords);
-    pHolder->pVtbl = g_0000000141737D48;
-    pHolder->tFunctor = tFunctor;
-    Callback_140518B80 tTemp(std::move(tCopy));
+    Callback_140518CA0 tCopy;
+    Holder_140518CA0* pHolder = reinterpret_cast<Holder_140518CA0*>(tCopy.aWords);
+    Functor_140518CA0 tLocal;
+    tLocal.t00 = tFunctor.t00;
+    tLocal.t10 = tFunctor.t10;
+    pHolder->tFunctor = tLocal;
+    pHolder->pVtbl = g_0000000141737CE8;
+    Callback_140518CA0 tTemp(std::move(tCopy));
     tCopy.MoveAssign(std::move(*this));
     MoveAssign(std::move(tTemp));
     return *this;
