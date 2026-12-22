@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 09:11:43Z",
+  "reason": "library code: this is ICU's uenum_unextDefault (next() into len, _getBuffer((len+1)*2), U_MEMORY_ALLOCATION_ERROR 7 / U_UNSUPPORTED_ERROR 16, u_charsToUChars widening), and AGENTS.md counts ICU as prebuilt middleware. It is not marked middleware in build/functions.json yet; the owner may want to mar"
+ }
+]
