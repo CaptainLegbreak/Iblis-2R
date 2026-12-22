@@ -1,64 +1,91 @@
 // iblis: std:c++17
-// EnTT-style registry view over two components with a third: the three pools, and the smaller of the first two to iterate.
-#include <initializer_list>
+// EnTT: basic_registry::view<...>(exclude<...>) const for two components and one excluded component: the pools that
+// exist make the view, and the smaller of the two component pools drives the iteration. A missing pool gives an empty view.
 #include <algorithm>
+#include <memory>
+#include <tuple>
+#include <vector>
+
+int sub_00000001405BA0B0();   // 0x00000001405BA0B0
+int sub_00000001401B4200();   // 0x00000001401B4200
+int sub_00000001405BA770();   // 0x00000001405BA770
 
 struct Packed_1408B0CB0
 {
-    char unk0x00[0x20];
-    unsigned int* pPackedBegin;   // 0x20
-    unsigned int* pPackedEnd;     // 0x28
-    unsigned long long Size() const { return pPackedEnd - pPackedBegin; }
+    int* pBegin;
+    int* pEnd;
+    int* pCapacity;
+    unsigned long long size() const { return (unsigned long long)(pEnd - pBegin); }
 };
-
-struct Pool_1408B0CB0
+// entt::basic_sparse_set
+struct SparseSet_1408B0CB0
 {
-    char unk0x00[0x20];
-    Packed_1408B0CB0* pStorage;   // 0x20
+    void* pVtbl;                    // 0x00
+    void* aSparse[3];               // 0x08
+    Packed_1408B0CB0 packed;        // 0x20
+
+    unsigned long long size() const { return packed.size(); }
 };
-
-struct Registry_1408B0CB0
+struct PoolA_1408B0CB0 : SparseSet_1408B0CB0
 {
-    Pool_1408B0CB0* pPoolsBegin;  // 0x00
-    Pool_1408B0CB0* pPoolsEnd;    // 0x08
+    static unsigned int TypeIndex() { return sub_00000001405BA0B0(); }
+};
+struct PoolB_1408B0CB0 : SparseSet_1408B0CB0
+{
+    static unsigned int TypeIndex() { return sub_00000001401B4200(); }
+};
+struct PoolC_1408B0CB0 : SparseSet_1408B0CB0
+{
+    static unsigned int TypeIndex() { return sub_00000001405BA770(); }
 };
 
 struct View_1408B0CB0
 {
-    Packed_1408B0CB0* pFirst = nullptr;    // 0x00
-    Packed_1408B0CB0* pSecond = nullptr;   // 0x08
-    Packed_1408B0CB0* pThird = nullptr;    // 0x10
-    Packed_1408B0CB0* pView = nullptr;     // 0x18
+    const std::tuple<const PoolA_1408B0CB0*, const PoolB_1408B0CB0*> pools;   // 0x00
+    const std::tuple<const PoolC_1408B0CB0*> filter;                          // 0x10
+    const SparseSet_1408B0CB0* const view;                                    // 0x18
 
-    View_1408B0CB0() = default;
-    View_1408B0CB0(Packed_1408B0CB0* pA, Packed_1408B0CB0* pB, Packed_1408B0CB0* pC)
-        : pFirst(pA), pSecond(pB), pThird(pC),
-          pView(std::min({ pB, pA }, [](const Packed_1408B0CB0* a, const Packed_1408B0CB0* b) { return a->Size() < b->Size(); }))
+    const SparseSet_1408B0CB0* candidate() const
+    {
+        return (std::min)({ static_cast<const SparseSet_1408B0CB0*>(std::get<const PoolA_1408B0CB0*>(pools)),
+                            static_cast<const SparseSet_1408B0CB0*>(std::get<const PoolB_1408B0CB0*>(pools)) },
+                          [](const auto* lhs, const auto* rhs) { return lhs->size() < rhs->size(); });
+    }
+
+    View_1408B0CB0() noexcept : view{} {}
+    View_1408B0CB0(const PoolA_1408B0CB0& a, const PoolB_1408B0CB0& b, const PoolC_1408B0CB0& c) noexcept
+        : pools{ &a, &b }, filter{ &c }, view{ candidate() }
     {
     }
 };
 
-int sub_00000001401B4200();   // 0x00000001401B4200
-int sub_00000001405BA0B0();   // 0x00000001405BA0B0
-int sub_00000001405BA770();   // 0x00000001405BA770
-
-inline Packed_1408B0CB0* Find_1408B0CB0(Registry_1408B0CB0* pRegistry, unsigned int nType)
+struct PoolData_1408B0CB0
 {
-    if ((unsigned long long)nType < (unsigned long long)(pRegistry->pPoolsEnd - pRegistry->pPoolsBegin))
+    void* aPoly[4];                 // 0x00
+    SparseSet_1408B0CB0* pPool;     // 0x20
+};
+
+struct Registry_1408B0CB0
+{
+    PoolData_1408B0CB0* pBegin;     // 0x00
+    PoolData_1408B0CB0* pEnd;       // 0x08
+    PoolData_1408B0CB0* pCapacity;  // 0x10
+
+    unsigned long long size() const { return pEnd - pBegin; }
+
+    template <typename Pool>
+    const Pool* assure() const
     {
-        if (Packed_1408B0CB0* pStorage = pRegistry->pPoolsBegin[nType].pStorage)
-            return pStorage;
+        const auto index = Pool::TypeIndex();
+        return (!(index < size()) || !pBegin[index].pPool) ? nullptr : static_cast<const Pool*>(pBegin[index].pPool);
     }
-    return nullptr;
-}
+
+    View_1408B0CB0 View() const;
+};
 
 // 0x00000001408B0CB0
-View_1408B0CB0 sub_00000001408B0CB0(Registry_1408B0CB0* pRegistry)
+View_1408B0CB0 Registry_1408B0CB0::View() const
 {
-    Packed_1408B0CB0* pThird = Find_1408B0CB0(pRegistry, sub_00000001405BA770());
-    Packed_1408B0CB0* pFirst = Find_1408B0CB0(pRegistry, sub_00000001401B4200());
-    Packed_1408B0CB0* pSecond = Find_1408B0CB0(pRegistry, sub_00000001405BA0B0());
-    if (pSecond && pFirst && pThird)
-        return View_1408B0CB0(pFirst, pSecond, pThird);
-    return View_1408B0CB0();
+    return [](auto*... cpools) { return (cpools && ...) ? View_1408B0CB0{ *cpools... } : View_1408B0CB0{}; }(
+        assure<PoolA_1408B0CB0>(), assure<PoolB_1408B0CB0>(), assure<PoolC_1408B0CB0>());
 }

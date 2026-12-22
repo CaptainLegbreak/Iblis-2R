@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "sub_00000001408B0CB0: ours is 402 bytes, the original is 382",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:58:52Z",
+  "released": "2026-12-22 09:03:11Z",
+  "reason": "382 = 382, only rsi/rdi swapped (26 bytes): EnTT view<A,B>(exclude<C>) from the verified 0x1408B0FB0; twin 0x1408B0E30 stops at the same place. The two-component views 0x1408B0440.. matched with the same template",
+  "compiles": 4,
+  "distance": 26,
+  "last_problem": "Registry_1408B0CB0::View: 26 byte(s) differ, first at +0x33: ours 37 33 ff 44 8b c8 4c 2b / original 3f 33 f6 44 8b c8 4c 2b",
+  "best": true
  }
 ]
