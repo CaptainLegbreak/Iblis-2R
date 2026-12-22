@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 05:14:49Z",
+  "released": "2026-12-22 05:30:01Z",
+  "reason": "register allocation (xmm7, sqrt register); see NOTES.md",
+  "compiles": 13,
+  "distance": 1012,
+  "last_problem": "Shape_1410750C0::GetAxes: ours is 236 bytes, the original is 252",
+  "best": true
+ }
+]
