@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:49:10Z",
+  "released": "2026-12-22 12:53:33Z",
+  "reason": "near miss 351 vs 355: whole structure matches (Items dropdown cast, OptionSelected message, owner, cached size). Left: tail size copy uses ecx where the original uses r8d (4 REX bytes), and the original loads the old message data [rsi+0xf0] after the two hash stores",
+  "compiles": 12,
+  "distance": 1004,
+  "last_problem": "sub_00000001406C6350: ours is 351 bytes, the original is 355",
+  "best": true
+ }
+]
