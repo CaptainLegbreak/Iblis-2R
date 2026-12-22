@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 03:59:57Z",
+  "released": "2026-12-22 04:02:29Z",
+  "reason": "two zeroed pointers merged into one movdqu store by our compiler; all else matches, see NOTES.md",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000140034FA0+0x2c: g_0000000141E15E60 is marked 0x141e15e60 but the original uses 0x188052d67"
+ }
+]
