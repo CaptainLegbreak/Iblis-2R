@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A1CF80",
+ "target": "Device_140A1CF80::Set",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Result_140A1CF80::Result_140A1CF80"
+ ],
+ "functions_verified": [
+  "0x0000000140A1CF80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d942612a2f8d73b839d22b02d23692db5951952281d26122840bba0e97d39ff3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 03:51:01",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": []
+}
