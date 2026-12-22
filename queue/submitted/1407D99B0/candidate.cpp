@@ -1,7 +1,6 @@
 // Reads a big-endian 4- or 8-byte floating-point value from a stream as a double. Bad arguments and values that
 // are infinite or not a number give -2; a failed read gives the stream's error.
 #include <math.h>
-#include <float.h>
 
 struct Stream_1407D99B0;
 struct StreamVtbl_1407D99B0
@@ -45,7 +44,7 @@ int sub_00000001407D99B0(Stream_1407D99B0* pStream, long long nOffset, unsigned 
         *(unsigned long long*)pValue = nBits;
         dValue = *pValue;
     }
-    if (isinf(dValue) || _isnan(dValue))
+    if (isinf(dValue) || isnan(dValue))
         return -2;
     return 0;
 }
