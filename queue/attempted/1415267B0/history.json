@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 02:53:55Z",
+  "released": "2026-12-22 02:54:21Z",
+  "reason": "generator draft only: Message_1415267B0::MergePartialFromCodedStream: ours is 423 bytes, the original is 575",
+  "compiles": 2,
+  "distance": 1152,
+  "last_problem": "Message_1415267B0::MergePartialFromCodedStream: ours is 423 bytes, the original is 575",
+  "best": true
+ }
+]
