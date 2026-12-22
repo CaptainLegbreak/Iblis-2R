@@ -36351,7 +36351,7 @@
 "0x0000000141D38140": {
 "name": "g_0000000141D38140",
 "proto": "int",
-"source": "declarations in 238 unit(s)",
+"source": "declarations in 239 unit(s)",
 "text": "extern int g_0000000141D38140;"
 },
 "0x0000000141D38160": {
@@ -61671,7 +61671,7 @@
 "0x0000000141EF6910": {
 "name": "g_0000000141EF6910",
 "proto": "UI*",
-"source": "declarations in 261 unit(s)",
+"source": "declarations in 262 unit(s)",
 "text": "extern UI* g_0000000141EF6910;"
 },
 "0x0000000141EF6918": {
@@ -146843,8 +146843,8 @@
 "0x00000001406718F0": {
 "name": "sub_00000001406718F0",
 "proto": "bool(Widget*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001406718F0(Widget*);"
+"source": "definition in 0x00000001406718F0",
+"text": "bool sub_00000001406718F0(Widget* pWidget);"
 },
 "0x0000000140671A40": {
 "name": "Array_140671A40::sub_0000000140671A40",
@@ -148217,7 +148217,7 @@
 "0x000000014068FC60": {
 "name": "sub_000000014068FC60",
 "proto": "Widget*(UI*,char const*)",
-"source": "declarations in 51 unit(s)",
+"source": "declarations in 52 unit(s)",
 "text": "Widget* sub_000000014068FC60(UI* pUI, const char* szName);"
 },
 "0x000000014068FDA0": {
@@ -177667,6 +177667,12 @@
 "proto": "bool(D2UnknownStrc*)",
 "source": "definition in 0x0000000140931B00",
 "text": "bool sub_0000000140931B00(D2UnknownStrc* pThis);"
+},
+"0x0000000140931B20": {
+"name": "sub_0000000140931B20",
+"proto": "bool(void*,void*,Entry_140931B20 const*,Param3_140931B20)",
+"source": "definition in 0x0000000140931B20",
+"text": "bool sub_0000000140931B20(void* pUnused1, void* pUnused2, const Entry_140931B20* pLeft, Param3_140931B20 pRight_p);"
 },
 "0x0000000140931BF0": {
 "name": "sub_0000000140931BF0",
@@ -236775,10 +236781,10 @@
 "text": "InsertResult_1410FD660 HashSet_1410FD660::sub_00000001410FD660(const Entry_1410FD660& tEntry);"
 },
 "0x00000001410FE430": {
-"name": "sub_00000001410FE430",
-"proto": "void(Owner_141101190*,void*,Deletable_141101190**)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001410FE430(Owner_141101190* pThis, void* pArg, Deletable_141101190** ppPending);"
+"name": "Owner_1410FE430::sub_00000001410FE430",
+"proto": "void(Values_1410FE430 const&,OwnedPointer_1410FE430&&)",
+"source": "definition in 0x00000001410FE430",
+"text": "void Owner_1410FE430::sub_00000001410FE430(const Values_1410FE430& tValues, OwnedPointer_1410FE430&& tObject);"
 },
 "0x00000001410FE5D0": {
 "name": "sub_00000001410FE5D0",
@@ -255757,6 +255763,12 @@
 "proto": "void()",
 "source": "definition in 0x000000014121DC20",
 "text": "void Message_14121DC20::Clear();"
+},
+"0x000000014121DF20": {
+"name": "bgs::protocol::presence::v1::SubscribeRequest::SerializeWithCachedSizes",
+"proto": "void(:: google :: protobuf :: io :: CodedOutputStream*) const",
+"source": "definition in 0x000000014121DF20",
+"text": "void bgs::protocol::presence::v1::SubscribeRequest::SerializeWithCachedSizes( ::google::protobuf::io::CodedOutputStream* output) const;"
 },
 "0x000000014121E160": {
 "name": "Message_14121E2A0::SerializeWithCachedSizesToArray",

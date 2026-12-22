@@ -6516,6 +6516,7 @@ struct Entry_140920C00;
 struct Entry_140920C90;
 struct Entry_140920ED0;
 struct Entry_14092F600;
+struct Entry_140931B20;
 struct Entry_140934D90;
 struct Entry_14093F830;
 struct Entry_14093FC90;
@@ -7557,6 +7558,7 @@ struct Floats_14107A750;
 struct FocusState;
 struct Focus_1401F6AC0;
 struct Focus_1404E87E0;
+struct Focus_1406718F0;
 struct Focus_1406C2650;
 struct Focus_140CB4C00;
 struct Focus_140CD13C0;
@@ -9711,6 +9713,7 @@ struct JobPtr_14090D890;
 struct JobQueue_1407FF4A0;
 struct JobQueue_1410EF910;
 struct JobQueue_1410F03A0;
+struct JobQueue_1410FE430;
 struct JobQueue_141106FA0;
 struct JobQueue_14110A230;
 struct JobQueue_14110AF90;
@@ -16361,6 +16364,7 @@ struct Owner_1410F91A0;
 struct Owner_1410F9220;
 struct Owner_1410FAD80;
 struct Owner_1410FCEB0;
+struct Owner_1410FE430;
 struct Owner_1410FEE90;
 struct Owner_1410FFDD0;
 struct Owner_141101190;
@@ -16783,6 +16787,7 @@ struct Pair_1408C5750;
 struct Pair_1408D1190;
 struct Pair_1408D72B0;
 struct Pair_140919F20;
+struct Pair_140931B20;
 struct Pair_140995920;
 struct Pair_1409A1C20;
 struct Pair_140A0D620;
@@ -16934,6 +16939,7 @@ struct Param2_1403DDB40;
 struct Param2_1404AE460;
 struct Param2_140B1EE20;
 struct Param3_1402AABA0;
+struct Param3_140931B20;
 struct ParameterList_1409A9990;
 struct ParameterValue_1409AB770;
 struct Parameter_14097D780;
@@ -23304,6 +23310,7 @@ struct Text_1408181D0;
 struct Text_14083BB30;
 struct Text_140846540;
 struct Text_14084B560;
+struct Text_140931B20;
 struct Text_1409B6ED0;
 struct Text_140A509E0;
 struct Text_140A50A90;
@@ -28853,7 +28860,7 @@ struct Widget
     const char* name;                                // +0x08  0x00000001401EF8C0
     Widget* pNext;                                   // +0x10  0x0000000140D2CAE0
     char _unk0x18[0x18];
-    Widget* pParent;                                 // +0x30  0x0000000140D39AC0
+    Widget* pParent;                                 // +0x30  0x00000001406718F0
     char _unk0x38[0x18];
     bool active;                                     // +0x50  0x000000014014D730
     bool visible;                                    // +0x51  0x000000014007F6D0
@@ -70651,6 +70658,20 @@ struct Entry_14092F600
     void* pValue;                                    // +0x08  0x000000014092F600
 };
 
+struct Entry_140931B20
+{
+    char _unk0x00[0x10];
+    char tKey[0x10];                                 // +0x10  0x0000000140931B20
+    Pair_140931B20* pPairs;                          // +0x20  0x0000000140931B20
+    unsigned int nPairs;                             // +0x28  0x0000000140931B20
+    char _unk0x2C[0xC];
+    int n38;                                         // +0x38  0x0000000140931B20
+    char _unk0x3C[0x14];
+    Text_140931B20* pName;                           // +0x50  0x0000000140931B20
+    int n58;                                         // +0x58  0x0000000140931B20
+    int n5C;                                         // +0x5C  0x0000000140931B20
+};
+
 struct Entry_140934D90
 {
     char _unk0x00[0x8];
@@ -77259,6 +77280,12 @@ struct Focus_1404E87E0
 {
     char _unk0x00[0x188];
     Owner_1404E80C0* pFocused;                       // +0x188  0x00000001404E87E0
+};
+
+struct Focus_1406718F0
+{
+    char _unk0x00[0x188];
+    Widget* pFocused;                                // +0x188  0x00000001406718F0
 };
 
 struct Focus_1406C2650
@@ -88911,6 +88938,14 @@ struct JobQueue_1410F03A0
     unsigned char tJobs[0x20];                       // +0x08  0x00000001410F03A0
     _RTL_SRWLOCK tLock;                              // +0x28  0x00000001410F03A0
     _RTL_CONDITION_VARIABLE tWake;                   // +0x30  0x00000001410F03A0
+};
+
+struct JobQueue_1410FE430
+{
+    char _unk0x00[0x8];
+    unsigned char tJobs[0x20];                       // +0x08  0x00000001410FE430
+    _RTL_SRWLOCK tLock;                              // +0x28  0x00000001410FE430
+    _RTL_CONDITION_VARIABLE tWake;                   // +0x30  0x00000001410FE430
 };
 
 struct JobQueue_141106FA0
@@ -140407,6 +140442,12 @@ struct Owner_1410FCEB0
     Callback_1410FCEB0 tPending;                     // +0x158  0x00000001410FCEB0
 };
 
+struct Owner_1410FE430
+{
+    char _unk0x00[0x8];
+    JobQueue_1410FE430* pQueue;                      // +0x08  0x00000001410FE430
+};
+
 struct Worker_1410FEE90
 {
     char _unk0x00[0x8];                           // size only, from 0x00000001410FEE90
@@ -144638,6 +144679,11 @@ struct Param2_140B1EE20
 struct Param3_1402AABA0
 {
     int value;                                       // +0x00  0x00000001402AABA0
+};
+
+struct Param3_140931B20
+{
+    const Entry_140931B20* value;                    // +0x00  0x0000000140931B20
 };
 
 struct ParameterList_1409A9990
