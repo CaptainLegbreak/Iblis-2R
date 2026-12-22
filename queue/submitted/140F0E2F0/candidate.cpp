@@ -1,9 +1,11 @@
 // Destructor of {shared ref, inline-or-heap array} twice (+0x00/+0x08 and +0x58/+0x60), in reverse member order;
 // the last reference destroys and frees the object.
+#include <atomic>
+#include <intrin.h>
 struct Array_00000001407FD010
 {
-    unsigned int nHeader;   // count, top bit set when the elements are on the heap
-    void* pHeap;   // 0x08
+    unsigned int nHeader; // count, top bit set when the elements are on the heap
+    void* pHeap;          // 0x08
 
     void* Data()
     {
@@ -11,17 +13,16 @@ struct Array_00000001407FD010
     }
 };
 
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 typedef void (*Free_00000001407EC470)(void* pMemory, int nFlags);
-extern Free_00000001407EC470 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+extern Free_00000001407EC470 g_0000000141DE7278;      // 0x0000000141DE7278
+void sub_00000001407E3030(void* pMemory, int nFlags); // 0x00000001407E3030
 // iblis: differs called through the same two-argument free hook signature as g_141DE7278
 
 struct Shared_140F0E2F0
 {
     virtual void Destroy(int nFlags);
-    volatile long nRefs;                    // 0x08
+    volatile long nRefs; // 0x08
 };
 
 struct SharedRef_140F0E2F0
@@ -31,7 +32,7 @@ struct SharedRef_140F0E2F0
     ~SharedRef_140F0E2F0()
     {
         Shared_140F0E2F0* p = pShared;
-        if (p && _InterlockedExchangeAdd(&p->nRefs, -1) == 1)
+        if (p && ((*(std::atomic<int>*)(&p->nRefs))--) == 1)
         {
             p->Destroy(0);
             if (g_0000000141DE7278)
@@ -42,8 +43,9 @@ struct SharedRef_140F0E2F0
     }
 };
 
-void sub_00000001407EE620(void* pData, int nFirst, unsigned int nCount);   // 0x00000001407EE620
-void sub_00000001407ECC80(Array_00000001407FD010* pArray);   // 0x00000001407ECC80
+struct Slot_1407EE620;
+void sub_00000001407EE620(Slot_1407EE620* pData, int nFirst, int nCount);   // 0x00000001407EE620
+void sub_00000001407ECC80(Array_00000001407FD010* pArray);               // 0x00000001407ECC80
 // iblis: differs the verified callers 0x1407FD010 and 0x1415BA540 pass the same array type to it
 
 struct OwnedArray_140F0E2F0
@@ -60,7 +62,7 @@ struct OwnedArray_140F0E2F0
         if (Data())
         {
             unsigned int nCount = tArray.nHeader & 0x7FFFFFFF;
-            sub_00000001407EE620(Data(), 0, nCount);
+            sub_00000001407EE620((Slot_1407EE620*)(Data()), 0, (int)nCount);
         }
         sub_00000001407ECC80(&tArray);
     }
@@ -68,11 +70,11 @@ struct OwnedArray_140F0E2F0
 
 struct Object_140F0E2F0
 {
-    SharedRef_140F0E2F0 tFirstShared;       // 0x00
-    OwnedArray_140F0E2F0 tFirst;            // 0x08
+    SharedRef_140F0E2F0 tFirstShared; // 0x00
+    OwnedArray_140F0E2F0 tFirst;      // 0x08
     char unk0x18[0x40];
-    SharedRef_140F0E2F0 tSecondShared;      // 0x58
-    OwnedArray_140F0E2F0 tSecond;           // 0x60
+    SharedRef_140F0E2F0 tSecondShared; // 0x58
+    OwnedArray_140F0E2F0 tSecond;      // 0x60
 
     ~Object_140F0E2F0();
 };

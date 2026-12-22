@@ -1,11 +1,11 @@
-struct Element_140F5D0D0
+struct Element_140F5D170
 {
-    unsigned char unk0x00[4];
+    unsigned char unk0x00[3];
 };
 
-void* sub_00000001403264A0(void* pElement);   // 0x00000001403264A0
+void* sub_00000001403264A0(void* pElement); // 0x00000001403264A0
 
-struct Obj_140F5D0D0
+struct Obj_140F5D170
 {
     int n00;
     long long n08;
@@ -20,13 +20,14 @@ struct Obj_140F5D0D0
     int n50;
     long long n58;
     long long* p60;
-    Element_140F5D0D0 aItems[2];
-    char unk_pad[8];
+    Element_140F5D170 aItems[2];
+    char unk_pad[10];
     long long aTail[2];
 };
 
-// 0x0000000140F5D0D0
-Obj_140F5D0D0* sub_0000000140F5D0D0(Obj_140F5D0D0* pThis)
+// The parameters named u<n>_ are never read: they are inferred from the register choice alone.
+// 0x0000000140F5D170
+Obj_140F5D170* sub_0000000140F5D170(Obj_140F5D170* pThis, long long u1_, long long u2_)
 {
     long long* pTail = pThis->aTail;
     pThis->n00 = 0;
@@ -42,7 +43,7 @@ Obj_140F5D0D0* sub_0000000140F5D0D0(Obj_140F5D0D0* pThis)
     pThis->n50 = 0;
     pThis->n58 = 0;
     pThis->p60 = pTail;
-    Element_140F5D0D0* pElement = pThis->aItems;
+    Element_140F5D170* pElement = pThis->aItems;
     unsigned long long nCount = 2;
     while (nCount--)
     {

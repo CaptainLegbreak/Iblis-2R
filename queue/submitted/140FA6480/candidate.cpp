@@ -1,11 +1,11 @@
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-extern "C" long _InterlockedIncrement(long volatile* pAddend);
+#include <atomic>
+#include <intrin.h>
 #pragma intrinsic(_InterlockedExchangeAdd)
 #pragma intrinsic(_InterlockedIncrement)
 
 typedef void (*Free_0000000140FA6480)(void* pMemory, int nFlags);
-extern Free_0000000140FA6480 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+extern Free_0000000140FA6480 g_0000000141DE7278;      // 0x0000000141DE7278
+void sub_00000001407E3030(void* pMemory, int nFlags); // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
 struct Shared_0000000140FA6480
@@ -23,7 +23,7 @@ struct RefHolder_140FA6480
     ~RefHolder_140FA6480()
     {
         Shared_0000000140FA6480* pOld = pShared;
-        if (pOld && _InterlockedExchangeAdd(&pOld->nRefs, -1) == 1)
+        if (pOld && ((*(std::atomic<int>*)(&pOld->nRefs))--) == 1)
         {
             pOld->Destroy(0);
             if (g_0000000141DE7278)
@@ -40,35 +40,43 @@ struct Source_140FA6480
     virtual void Load(void* pState);
 };
 
-struct Owner_140FA7000
+struct Owner_140FA7000_140FA6480
 {
     char _unk0x000[0x140];
-    Source_140FA6480 tSource;                     // +0x140
+    Source_140FA6480 tSource; // +0x140
     char _unk0x148[0x158 - 0x148];
-    char tState[0x216 - 0x158];                   // +0x158
-    bool bUpdating;                               // +0x216
+    char tState[0x216 - 0x158]; // +0x158
+    bool bUpdating;             // +0x216
     char _unk0x217[0x238 - 0x217];
-    char pTarget[0x08];                           // +0x238
+    char pTarget[0x08]; // +0x238
 };
 
-void sub_000000014104E780(void* pMember);   // 0x000000014104E780
-RefHolder_140FA6480* sub_0000000140FA7240(Owner_140FA7000* pOwner, RefHolder_140FA6480* pOut);   // 0x0000000140FA7240
+void sub_000000014104E780(void* pMember);                                                      // 0x000000014104E780
+RefHolder_140FA6480* sub_0000000140FA7240(Owner_140FA7000_140FA6480* pOwner, RefHolder_140FA6480* pOut); // 0x0000000140FA7240
 // iblis: differs this unit only sees the part of the type it uses
-void sub_0000000140FA80C0(void* pMember, RefHolder_140FA6480* pValue);            // 0x0000000140FA80C0
-void sub_0000000140FA7D20(Owner_140FA7000* pOwner);                               // 0x0000000140FA7D20
+struct RefHolder_140FA7170;
+void sub_0000000140FA80C0(void* pMember, RefHolder_140FA7170* pValue);   // 0x0000000140FA80C0
+void sub_0000000140FA7D20(Owner_140FA7000_140FA6480* pOwner);                    // 0x0000000140FA7D20
 // iblis: differs this unit only sees the part of the type it uses
 
 struct Updating_140FA6480
 {
-    Owner_140FA7000* pOwner;
+    Owner_140FA7000_140FA6480* pOwner;
 
-    __forceinline Updating_140FA6480(Owner_140FA7000* p) : pOwner(p) { pOwner->bUpdating = true; }
-    __forceinline ~Updating_140FA6480() { pOwner->bUpdating = false; }
+    __forceinline Updating_140FA6480(Owner_140FA7000_140FA6480* p)
+        : pOwner(p)
+    {
+        pOwner->bUpdating = true;
+    }
+    __forceinline ~Updating_140FA6480()
+    {
+        pOwner->bUpdating = false;
+    }
 };
 
 // Refreshes the owner: loads its state from the source at +0x140 with the updating flag set, stores a freshly built shared value at +0x238, then finishes the update.
 // 0x0000000140FA6480
-void sub_0000000140FA6480(Owner_140FA7000* pOwner)
+void sub_0000000140FA6480(Owner_140FA7000_140FA6480* pOwner)
 {
     pOwner->bUpdating = true;
     Source_140FA6480* pSource = &pOwner->tSource;
@@ -79,7 +87,7 @@ void sub_0000000140FA6480(Owner_140FA7000* pOwner)
     }
     {
         RefHolder_140FA6480 tValue;
-        sub_0000000140FA80C0(pOwner->pTarget, sub_0000000140FA7240(pOwner, &tValue));
+        sub_0000000140FA80C0(pOwner->pTarget, (RefHolder_140FA7170*)(sub_0000000140FA7240(pOwner, &tValue)));
     }
     sub_0000000140FA7D20(pOwner);
 }
