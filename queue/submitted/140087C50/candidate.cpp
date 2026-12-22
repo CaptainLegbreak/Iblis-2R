@@ -15,12 +15,18 @@ void sub_0000000140087C50(const char* szName)
     if (sub_0000000140BC6280(szPath))
     {
         bool bOpened = (long long)ShellExecuteA(nullptr, "open", szPath, szPath, nullptr, 1) > 32;
-        sub_00000001400B07D0(bOpened ? "Opening file \"%s\"" : "Failed to open file \"%s\"", szPath);
+        if (bOpened)
+            sub_00000001400B07D0("Opening file \"%s\"", szPath);
+        else
+            sub_00000001400B07D0("Failed to open file \"%s\"", szPath);
     }
     else if (sub_0000000140BC7740(szPath))
     {
         bool bOpened = (long long)ShellExecuteA(nullptr, "open", szPath, szPath, nullptr, 1) > 32;
-        sub_00000001400B07D0(bOpened ? "Opening directory \"%s\"" : "Failed to open directory \"%s\"", szPath);
+        if (bOpened)
+            sub_00000001400B07D0("Opening directory \"%s\"", szPath);
+        else
+            sub_00000001400B07D0("Failed to open directory \"%s\"", szPath);
     }
     else
         sub_00000001400B07D0("Could not find \"%s\"", szPath);
