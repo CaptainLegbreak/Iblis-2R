@@ -9,5 +9,16 @@
   "distance": 1013,
   "last_problem": "sub_0000000140A42D60: ours is 72 bytes, the original is 59",
   "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 00:36:15Z",
+  "released": "2026-12-22 00:37:15Z",
+  "reason": "EQUAL apart from rcx setup; needs dropped-args entry 0x140A185A0 arg 0 (proposed to verifier)",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_0000000140A42D60: ours is 62 bytes, the original is 59",
+  "best": true
  }
 ]

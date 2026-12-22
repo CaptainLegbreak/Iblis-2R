@@ -1,34 +1,51 @@
-struct sub_0000000140A42D60_Sink
+struct Resource_0000000140A47F50
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Release();
+};
+
+struct Target_0000000140A47F50
+{
+    char pad0[0x98];
+    Resource_0000000140A47F50* pFirst;     // 0x98
+    char padA0[0x20];
+    Resource_0000000140A47F50* pSecond;    // 0xC0
+    char padC8[0x28];
+    Resource_0000000140A47F50* pThird;     // 0xF0
+    char padF8[0x10];
+    Resource_0000000140A47F50* pFourth;    // 0x108
+};
+
+struct Owner_0000000140A47F50
+{
+    void ReleaseResources(Target_0000000140A47F50* pTarget);   // 0x0000000140A47F50
+};
+
+struct Sink_140A42D60
 {
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
-    virtual void Add(void* pItem);
+    virtual void Add(Target_0000000140A47F50* pItem);
 };
 
-struct sub_0000000140A42D60_Object
+struct Object_140A42D60 : Owner_0000000140A47F50
 {
     unsigned char aUnknown00[0x10];
-    sub_0000000140A42D60_Sink* pSink;
+    Sink_140A42D60* pSink;                  // 0x10
 };
 
-struct sub_0000000140A42D60_Item
-{
-    void* pUnknown00;
-    unsigned char aKey[8];
-};
+void sub_0000000140A185A0(void* pUnused, void* pEntry);   // 0x0000000140A185A0
 
-void* sub_0000000140A47F50(sub_0000000140A42D60_Object* pObject);   // 0x0000000140A47F50
-void sub_0000000140A185A0(void* pTable, void* pKey);   // 0x0000000140A185A0
-
+// Releases the item's four resources, passes the entry at +8 to 0x140A185A0, then adds the item to the sink.
 // 0x0000000140A42D60
-void sub_0000000140A42D60(sub_0000000140A42D60_Object* pObject, sub_0000000140A42D60_Item* pItem)
+void sub_0000000140A42D60(Object_140A42D60* pObject, Target_0000000140A47F50* pItem)
 {
     if (pItem == nullptr)
-    {
         return;
-    }
-    sub_0000000140A185A0(sub_0000000140A47F50(pObject), pItem->aKey);
+    pObject->ReleaseResources(pItem);
+    sub_0000000140A185A0(pObject, (char*)pItem + 8);
     pObject->pSink->Add(pItem);
 }
