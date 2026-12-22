@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140945330",
+ "target": "Owner_140945330::AddEntry",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ConstSpan_140945330::ConstSpan_140945330, Array_140945330::ToSpan, EntryArray_14093F9D0::Back"
+ ],
+ "functions_verified": [
+  "0x0000000140945330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "37951c23978721705c3dbb1b98d62786ee040f9916e8c608bee74467873fe9a2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:51:35",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-20 01:02:39",
+   "released": "2026-12-20 01:06:57",
+   "reason": "35 bytes of register choice (entry in rdx, both reference fields loaded first); instruction order matches",
+   "compiles": 4,
+   "distance": 35,
+   "last_problem": "sub_0000000140945330: 35 byte(s) differ, first at +0x3d: ours c8 68 48 03 0f 48 89 59 / original d0 68 48 03 17 48 89 5a",
+   "best": true
+  }
+ ]
+}
