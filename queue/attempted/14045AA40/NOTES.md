@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 07:11:44
-
-Three probes. Actual source identity found: byte-verified Iblis-Codex Source/D2Game/SKILLS/SkillNec.cpp005C3540 SKILLS_ApplyResistanceImmunityPenalty; D2MOO same function. Owned guarded switch data proves active IDs36,37,39,41,43,45. Native player/monster hireling exemption lookup and base-stat accessors recovered; initialflatbody and meaningful actualHireling/BaseStat helpers identical. Codex uses break-to-finalreturn vsD2MOO earlyreturn; restored exactCodex shape, inert. Tool reports first data section$LN4 five operand bytes differ (valueEDI vsnativeESI). This is NOT a measured5-byte total target difference: primaryprologue andotheruses also statESI/valueEDI vsnative statEDI/valueESI; inspect all normalized extents before claim. Native/raw lengths256 exact. No assertion/header normalization blocker. First formal opaque unused pointer view unproved, do not arbitrarily change it solely for allocator.
