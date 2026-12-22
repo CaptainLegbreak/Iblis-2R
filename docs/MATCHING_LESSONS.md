@@ -3450,3 +3450,16 @@ Its place matters (inside the growth branch, before the call, ...), and so does 
 It leaves no instruction behind. First solved with it: 0x141371FD0 (3 bytes for two days, about 2,000 variants before) and 0x140C79A50 (11 bytes). Together with
 the local copy of the capacity word (section above) it covers every operand order seen in the growing arrays so far.
 
+
+## Two instances the linker folded, and a string a helper returns
+- **Two destructor tails the original keeps apart where ours merges them**: the two objects have different types, whose helpers the linker folded into one address
+  (two signatures of `blz::function`, both ending in 0x14005F1C0). With one name for both, the compiler joins the tails; declare the second instance as an overload with the
+  same marker and `// iblis: differs the instance for the other signature, folded with the first by the linker` (0x1410FF6A0, 0x1410FF4E0).
+- **A saved register that nothing uses, or the loop's base in the wrong one**: read the element through the container's own `operator[]` and a view (`tItems[i].View()`) and
+  append with an inline member of the container, `Add(const View&)`, instead of indexing by hand (0x1411014B0).
+- **A flag for a conditional temporary that is set only after other temporaries are destroyed**: the temporary is what an inline helper returns by value (NRVO), and the
+  others are the helper's own (0x141101030).
+- **A frame 0x10 larger than its calls need, with nothing in the extra slots**: the callee has a fifth and sixth argument whose constants link-time code generation folded
+  into it. Declare them and file them for build/ltcg_dropped_args.json (0x141101030 and 0x141133390).
+- **`std::bind` with placeholders**: `tuple<Function, _1, _2, Owner*>` from last argument to first, each empty placeholder taking a slot of its own; pass the
+  placeholders as references to constants, and take the functor by value in the `blz::function` constructor (0x141100D60).
