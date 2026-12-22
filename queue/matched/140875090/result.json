@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140875090",
+ "target": "sub_0000000140875090",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_140875090::Decref, SharedPtr_140875090::Reset, Loader_140875090::Reset"
+ ],
+ "functions_verified": [
+  "0x0000000140875090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e4010ee35794f4db2f9d3952532fdbdf0bfe222ef795ea4ecc832e47b4fd03e6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:22:05",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20"
+}

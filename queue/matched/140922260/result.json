@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140922260",
+ "target": "sub_0000000140922260",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, sub_0000000140922260_RefCount::IncrefNz, sub_0000000140922260_RefCount::Decwref, sub_0000000140922260_RefCount::Decref, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140922260"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f41804d36a98ec20f8a086e6e9045359fb779a5dadc643a17dcc50f714ace4c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:53:00",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l6q7",
+   "contributor": "claude",
+   "claimed": "2026-12-14 15:13:12",
+   "released": "2026-12-14 20:11:58",
+   "reason": "weak lock + read: body equal except rbx/rsi saved one home slot higher (entry+0x18/+0x10) and weak decref as lea edx,[rsi-1];test instead of cmp esi,1. Tried unused 2nd param, by-value pair, Decrement vs ExchangeAdd-1.",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_0000000140922260: ours is 133 bytes, the original is 135",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20"
+}

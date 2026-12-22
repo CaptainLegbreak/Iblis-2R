@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141399D10",
+ "target": "sub_0000000141399D10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_141399D10::~String_141399D10, WideString_141399D10::~WideString_141399D10, <lambda_6997277c2667b9ddf9ccc40dc21bd6cd>::operator(), <lambda_6997277c2667b9ddf9ccc40dc21bd6cd>::<lambda_6997277c2667b9ddf9ccc40dc21bd6cd>"
+ ],
+ "functions_verified": [
+  "0x0000000141399D10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8dd32fa6dbe7b0af0262e264f00f69d60263d5513a47617c128cf4c6e5d198e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:34:49",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:25:43Z",
+   "released": "2026-12-22 09:29:36Z",
+   "reason": "7 bytes off: stack slots of the two string temps swapped (orig narrow temp at 0x20, wide at 0x48). Rest matches; see NOTES.md",
+   "compiles": 9,
+   "distance": 7,
+   "last_problem": "sub_0000000141399D10: 7 byte(s) differ, first at +0x2e: ours 58 e8 00 00 00 00 48 8b / original 20 e8 0c fd ff ff 48 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20"
+}

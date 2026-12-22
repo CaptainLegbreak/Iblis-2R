@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140933190",
+ "target": "sub_0000000140933190",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_GObject_1409B4C60@@QEAAPEAXI@Z, Array_140933190::Clear, Value_140933190::Destroy"
+ ],
+ "functions_verified": [
+  "0x0000000140933190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "94dfbc221647d19b4312737602727788dece209bd908256c455f1f4d2ceb654d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:12:06",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 07:03:05",
+   "released": "2026-12-14 07:07:15",
+   "reason": "dead save (rdi pushed, unused)",
+   "compiles": 5,
+   "distance": 4,
+   "last_problem": "sub_0000000140933190: 4 byte(s) differ, first at +0x1f: ours fa 48 c7 82 80 01 00 00 / original f2 48 c7 82 80 01 00 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20"
+}

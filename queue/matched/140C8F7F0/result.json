@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C8F7F0",
+ "target": "Ring_140C8F7F0::sub_0000000140C8F7F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Msg_140C8F7F0::SharedCtor, Msg_140C8F7F0::MergeFrom, Msg_140C8F7F0::Msg_140C8F7F0, Msg_140C8F7F0::operator=, Msg_140C8F7F0::~Msg_140C8F7F0, Element_140C8F7F0::~Element_140C8F7F0, Element_140C8F7F0::Element_140C8F7F0, Element_140C8F7F0::operator=, Vector_140C8F7F0::begin, Vector_140C8F7F0::end, Vector_140C8F7F0::resize, Swap, Rotate, Ring_140C8F7F0::Next"
+ ],
+ "functions_verified": [
+  "0x0000000140C8F7F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "82a690f19e2c1cb566921c251bc71fe5d3fb52e0b4fe4ee5aaddf16ed38b7e54",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 02:40:38",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20"
+}

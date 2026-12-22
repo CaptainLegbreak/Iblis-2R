@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014092F130",
+ "target": "sub_000000014092F130",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): J::?$Atomic::operator&, SharedRef_14092F130::SharedRef_14092F130, SharedRef_14092F130::~SharedRef_14092F130, F::?$Atomic::operator&, ??B?$Atomic@_N@@QEBA_NXZ"
+ ],
+ "functions_verified": [
+  "0x000000014092F130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "0897ebdb8150c759b4f2655af97524ed0c5c5ad57ee6f2102a8dcbddbff95d3b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:49:08",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-20 01:02:39",
+   "released": "2026-12-20 01:11:54",
+   "reason": "6 bytes: saves skip rcx's home slot (home-slot family); body matches",
+   "compiles": 6,
+   "distance": 6,
+   "last_problem": "sub_000000014092F130: 6 byte(s) differ, first at +0x4: ours 08 48 89 74 24 10 57 48 / original 10 48 89 74 24 18 57 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20"
+}

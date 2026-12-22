@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141179410",
+ "target": "Message_0000000141179410::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, RepeatedField_141179410_58::Get, RepeatedField_141179410_58::MergeFrom, ?6$0CD, Message_0000000141179410::has_54, Message_0000000141179410::has_50, Message_0000000141179410::has_1C, Message_0000000141179410::has_18, Message_0000000141179410::set_18, Message_0000000141179410::set_1C, Message_0000000141179410::set_50, Message_0000000141179410::set_54, ?6$0CC, <lambda_1538d47f5a9e053fadf8bd4394cd67dd>::operator(), <lambda_1538d47f5a9e053fadf8bd4394cd67dd>::<lambda_1538d47f5a9e053fadf8bd4394cd67dd>"
+ ],
+ "functions_verified": [
+  "0x0000000141179410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ead47d3625ee491a86db3cd2301d3f13703815c300d43ddbee7c4b0b76ff0e02",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:34:48",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l13k",
+   "contributor": "claude-lane13",
+   "claimed": "2026-12-22 08:32:23Z",
+   "released": "2026-12-22 08:38:52Z",
+   "reason": "one byte: SIB base/index order of the inlined repeated element load; see NOTES.md",
+   "compiles": 5,
+   "distance": 1,
+   "last_problem": "Message_0000000141179410::MergeFrom: 1 byte(s) differ, first at +0x232: ours 13 e8 00 00 00 00 41 ff / original 1a e8 98 ef ff ff 41 ff",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20"
+}

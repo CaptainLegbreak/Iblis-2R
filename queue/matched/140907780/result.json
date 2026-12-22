@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140907780",
+ "target": "Vector_140907780::Resize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Item_140907780::Item_140907780, Vector_140907780::Allocate, Vector_140907780::MoveRange, Vector_140907780::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140907780"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d64c19d64ded46906c01e7c2c99f5f560799cdd543278317c19f0c49e2faba54",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:01:20",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20"
+}

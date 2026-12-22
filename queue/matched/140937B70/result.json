@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140937B70",
+ "target": "sub_0000000140937B70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedRef_140937B70::SharedRef_140937B70, SharedRef_140937B70::~SharedRef_140937B70"
+ ],
+ "functions_verified": [
+  "0x0000000140937B70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8106f3766a6d67c37ff9c4f550ea2a626715d39cc6b55c4318f5f68da9868ac5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:57:04",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:07:38",
+   "released": "2026-12-13 07:10:39",
+   "reason": "LTCG cross-unit inlining keeps a redundant null test; see NOTES.md",
+   "compiles": 3,
+   "distance": 1005,
+   "last_problem": "sub_0000000140937B70: ours is 87 bytes, the original is 92",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20"
+}

@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408B0E30",
+ "target": "Registry_1408B0E30::View",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::$$V::?$tuple::?$tuple, Packed_1408B0E30::size, SparseSet_1408B0E30::size, PoolA_1408B0E30::TypeIndex, PoolB_1408B0E30::TypeIndex, PoolX_1408B0E30::TypeIndex, PEBUPoolB_1408B0E30::?$tuple::?$tuple, PEBUPoolB_1408B0E30::?$_Tuple_val::?$_Tuple_val, PEBUPoolA_1408B0E30::?$tuple::?$tuple, PEBUPoolA_1408B0E30::?$_Tuple_val::?$_Tuple_val, PEBUPoolX_1408B0E30::?$tuple::?$tuple, PEBUPoolX_1408B0E30::?$_Tuple_val::?$_Tuple_val, View_1408B0E30::candidate, View_1408B0E30::View_1408B0E30, View_1408B0E30::View_1408B0E30, ?0PEBUPoolA_1408B0E30, ?0PEBUPoolX_1408B0E30, View_1408B0E30::View_1408B0E30, get, get, min, PEBUSparseSet_1408B0E30::?$initializer_list::?$initializer_list, PEBUSparseSet_1408B0E30::?$initializer_list::begin, PEBUSparseSet_1408B0E30::?$initializer_list::end, ?0PEBUPoolA_1408B0E30, ?0PEBUPoolX_1408B0E30, Registry_1408B0E30::size, assure, assure, assure, ?R$$CBUPoolA_1408B0E30, ?0PEBUPoolB_1408B0E30, _Pass_fn, _Min_element_unchecked, forward, forward, ?0U_Exact_args_t, forward, ?0U_Exact_args_t, ?RUSparseSet_1408B0E30, ?0U_Exact_args_t, ?0PEBUPoolA_1408B0E30, ?0U_Exact_args_t, ?0PEBUPoolX_1408B0E30, ?0PEBUPoolB_1408B0E30"
+ ],
+ "functions_verified": [
+  "0x00000001408B0E30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d906f1e185251f398faad0cef3f094f5dffc2b1dc3308f4f9d04215e41223f77",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:04:45",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l12x",
+   "contributor": "claude-lane12",
+   "claimed": "2026-12-22 07:46:18Z",
+   "released": "2026-12-22 07:51:53Z",
+   "reason": "26 bytes: one register swap only (excluded pool in rdi and the null/smallest view in rsi, ours swapped); see NOTES for the forms tried",
+   "compiles": 45,
+   "distance": 26,
+   "last_problem": "Registry_1408B0E30::View: ours is 366 bytes, the original is 382",
+   "best": true
+  },
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:50:11Z",
+   "released": "2026-12-22 08:57:22Z",
+   "reason": "382 = 382, only rsi/rdi swapped: EnTT view<A,B>(exclude<C>) built from the verified 0x1408B0FB0; see NOTES.md",
+   "compiles": 6,
+   "distance": 26,
+   "last_problem": "Registry_1408B0E30::View: 26 byte(s) differ, first at +0x33: ours 37 33 ff 44 8b c8 4c 2b / original 3f 33 f6 44 8b c8 4c 2b"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20"
+}

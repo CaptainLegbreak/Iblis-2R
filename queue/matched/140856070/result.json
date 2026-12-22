@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140856070",
+ "target": "sub_0000000140856070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, FreeArray_140856070"
+ ],
+ "functions_verified": [
+  "0x0000000140856070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1e80fc4da0871810a57e8e520e9aa30a6b58a399b3253a4d45a82f5c432a0d92",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:36:44",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 13:13:33",
+   "released": "2026-12-14 13:18:45",
+   "reason": "scheduling only: the original stores the vtable before the capacity compare (cmp after mov esi,edx); our build hoists the compare to the top, shifting 13 bytes. Same shape as 0x1406DC570, which matched with the buffer at 0x10. Tried a member buffer with its own dtor, int flags, a member-function form.",
+   "compiles": 11,
+   "distance": null,
+   "last_problem": "sub_0000000140856070+0xe: g_0000000141759CA8 is marked 0x141759ca8 but the original uses 0x178a9d50b"
+  },
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-22 07:27:44Z",
+   "released": "2026-12-22 07:28:22Z",
+   "reason": "ported from look-alike 1406DC570; differs (draft kept)",
+   "compiles": 3,
+   "distance": 18,
+   "last_problem": "sub_0000000140856070: 18 byte(s) differ, first at +0x7: ours 83 79 20 00 48 8d 05 00 / original 8d 05 2b 3c f0 00 48 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20"
+}

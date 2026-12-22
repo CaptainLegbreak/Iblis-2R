@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140839ED0",
+ "target": "sub_0000000140839ED0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_051010b6c4f19283f0b6be85135fead3>::operator(), <lambda_051010b6c4f19283f0b6be85135fead3>::<lambda_051010b6c4f19283f0b6be85135fead3>"
+ ],
+ "functions_verified": [
+  "0x0000000140839ED0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9a45f3ffc8f7bfac1817b86e6126334ab1ca08ca7b88f7a710337340ad14ce92",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:03:39",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 13:38:51",
+   "released": "2026-12-13 13:43:10",
+   "reason": "loop strength reduction differs (one biased pointer plus fixed offset in retail); logic settled, see NOTES",
+   "compiles": 3,
+   "distance": 1034,
+   "last_problem": "sub_0000000140839ED0: ours is 143 bytes, the original is 109",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20"
+}
