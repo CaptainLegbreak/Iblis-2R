@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140603470",
+ "target": "sub_0000000140603470",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue::IsString, JsonValue::GetString, It::It, It::operator==, It::operator->, MemberEnd, Lower, HashText, Hash::Hash, Find"
+ ],
+ "functions_verified": [
+  "0x0000000140603470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "23ad5870881dafe14668e2b867bf191f76f2a1c08eb3f9964955172677aa01bb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:30:49",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-22 07:03:29Z",
+   "released": "2026-12-22 07:06:35Z",
+   "reason": "RapidJSON string member -> case-insensitive FNV-1a (1400DD590 inlined one level). 207 vs 206: same instructions, but the image keeps the hash in eax (constant set before the cmova; empty-string tail stores eax) and the found member in rax with the string pointer apart in r8. Source at d2r/lane1-near/140603470.cpp.",
+   "compiles": 12,
+   "distance": 1001,
+   "last_problem": "sub_0000000140603470: ours is 207 bytes, the original is 206",
+   "best": true
+  }
+ ]
+}
