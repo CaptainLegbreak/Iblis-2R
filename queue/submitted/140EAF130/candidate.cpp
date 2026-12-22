@@ -3,12 +3,19 @@ struct Quad_140EAF130
     int a[4];
 };
 
-void sub_0000000140EA9E20(int nA, int* pBase, int* pRow, const Quad_140EAF130* pFirst, int nFirstStride, const Quad_140EAF130* pSecond, int nSecondStride);   // 0x0000000140EA9E20
+void sub_0000000140EA9E20(int nCount, float* pDest, const float* pEnd, const float* pFirst, int nFirstStep, const float* pSecond, int nSecondStep);   // 0x0000000140EA9E20
+
+// The parameter is a small class of its own: that decides which register it is kept in.
+struct FirstPerPlane_140EAF130
+{
+    int bFirstPerPlane;
+    FirstPerPlane_140EAF130(int bFirstPerPlaneIn) : bFirstPerPlane(bFirstPerPlaneIn) {}
+};
 
 // For 16-wide blocks only: passes the row nRow of pBase on, with each of the two quad tables either as given (one per
 // plane, 0x30 bytes apart) or, when only one quad is given, repeated for the three planes.
 // 0x0000000140EAF130
-void sub_0000000140EAF130(int nA, int* pBase, int nWidth, unsigned int nRow, const Quad_140EAF130* pFirst, int bFirstPerPlane, const Quad_140EAF130* pSecond, int bSecondPerPlane)
+void sub_0000000140EAF130(int nA, int* pBase, int nWidth, unsigned int nRow, const Quad_140EAF130* pFirst, FirstPerPlane_140EAF130 tFirstPerPlane, const Quad_140EAF130* pSecond, int bSecondPerPlane)
 {
     if (nWidth != 16)
         return;
@@ -19,7 +26,7 @@ void sub_0000000140EAF130(int nA, int* pBase, int nWidth, unsigned int nRow, con
     } __declspec(align(32)) tCopies;
     Quad_140EAF130* aFirst = tCopies.aFirst;
     Quad_140EAF130* aSecond = tCopies.aSecond;
-    if (!bFirstPerPlane)
+    if (!tFirstPerPlane.bFirstPerPlane)
     {
         Quad_140EAF130 tQuad = *pFirst;
         aFirst[0] = tQuad;
@@ -35,5 +42,5 @@ void sub_0000000140EAF130(int nA, int* pBase, int nWidth, unsigned int nRow, con
         aSecond[2] = tQuad;
         pSecond = aSecond;
     }
-    sub_0000000140EA9E20(nA, pBase, pBase + nRow * 4, pFirst, bFirstPerPlane ? 0x30 : 0, pSecond, bSecondPerPlane ? 0x30 : 0);
+    sub_0000000140EA9E20(nA, (float*)pBase, (const float*)(pBase + nRow * 4), (const float*)pFirst, tFirstPerPlane.bFirstPerPlane ? 0x30 : 0, (const float*)pSecond, bSecondPerPlane ? 0x30 : 0);
 }
