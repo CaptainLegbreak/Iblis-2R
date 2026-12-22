@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A5BA30",
+ "target": "sub_0000000140A5BA30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SetConstantBuffers_140A5BA30"
+ ],
+ "functions_verified": [
+  "0x0000000140A5BA30",
+  "0x0000000140A5C81C",
+  "0x0000000140A5C84C"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6651d80d5164cb7eb5e50add3772e4be466d699bae790723a0ee21af2e39ccb7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:59:38",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": []
+}
