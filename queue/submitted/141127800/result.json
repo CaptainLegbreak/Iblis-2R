@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141127800",
+ "target": "Map_141127800::~Map_141127800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Head_141127800::~Head_141127800, Tail_141127800::~Tail_141127800, Value_141127800::~Value_141127800, ??_GValue_141127800@@QEAAPEAXI@Z, Function_141127800::~Function_141127800, Table_141127800::~Table_141127800, Iterator_141127800::Iterator_141127800, Iterator_141127800::SkipEmpty, Iterator_141127800::Next, Map_141127800::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000141127800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cae44f6bc5db2ee6065ac0ca8bcbcbc34546d3702e6dabe8889af28db98d3c34",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:59:37",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 10,
+ "history": []
+}
