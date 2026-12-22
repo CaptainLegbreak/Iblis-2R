@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014097C010",
+ "target": "sub_000000014097C010",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Capture_14097C010::Get"
+ ],
+ "functions_verified": [
+  "0x000000014097C010"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cfe43937c54664894636a027a6bf1fe40a7dbefa5a27bea82442344b7d25fcc2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:23:07",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:58:03",
+   "released": "2026-12-13 07:02:27",
+   "reason": "only the 8 capture loads differ: original movaps from the source, ours movups; tried whole copy, __m128 members, storeu intrinsic, member fn, placement new (see NOTES.md)",
+   "compiles": 36,
+   "distance": 8,
+   "last_problem": "sub_000000014097C010: 8 byte(s) differ, first at +0x12: ours 10 41 10 0f 11 42 10 0f / original 28 41 10 0f 11 42 10 0f",
+   "best": true
+  },
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 16:16:32",
+   "released": "2026-12-13 16:20:52",
+   "reason": "movaps vs movups loads only; explicit load intrinsic, local copy, by-value helper, member clone with unaligned stores all tried (see NOTES.md)",
+   "compiles": 5,
+   "distance": 8,
+   "last_problem": "sub_000000014097C010: 8 byte(s) differ, first at +0x12: ours 10 41 10 0f 11 42 10 0f / original 28 41 10 0f 11 42 10 0f"
+  }
+ ]
+}
