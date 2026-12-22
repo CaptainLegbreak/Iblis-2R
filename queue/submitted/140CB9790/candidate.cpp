@@ -1,4 +1,4 @@
-// 0x0000000140CB9790  sets up a skill panel entry: ids and level, the skill's values, its description and its rectangle
+
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -9,6 +9,9 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
+void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+
+// A string with a 16-character buffer of its own; the capacity's top bit marks that the buffer is in use.
 struct String_140088E90
 {
     char* pData;                            // 0x00
@@ -25,8 +28,37 @@ struct String_140088E90
             sub_0000000140BB4BD0()->Free(pOld);
         }
     }
-    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+    void MoveFrom(String_140088E90& tOther);
+    __forceinline String_140088E90& Take(String_140088E90&& t) { MoveFrom(t); return *this; }
 };
+
+// Move assignment: a string in its own buffer is copied; otherwise its heap buffer is taken over (after freeing this
+// one's) and the source is left empty in its own buffer.
+// 0x0000000140088E90
+__declspec(noinline) void String_140088E90::MoveFrom(String_140088E90& tOther)
+{
+    if (!tOther.bLocal)
+    {
+        if (!bLocal)
+        {
+            char* pOld = pData;
+            sub_0000000140BB4BD0()->Free(pOld);
+        }
+        pData = tOther.pData;
+        bLocal = 0;
+        nSize = tOther.nSize;
+        nCapacity = tOther.nCapacity;
+        tOther.pData = tOther.aBuffer;
+        tOther.nSize = 0;
+        tOther.nCapacity = 15;
+        tOther.bLocal = 1;
+        tOther.pData[0] = 0;
+    }
+    else
+        sub_0000000140069E00(this, tOther.pData, tOther.nSize);
+}
+
+// 0x0000000140CB9790  sets up a skill panel entry: ids and level, the skill's values, its description and its rectangle
 
 struct Record_140078600
 {
@@ -38,7 +70,7 @@ Record_140078600* sub_0000000140078600(unsigned char nType, int nId);   // 0x000
 struct Record_1401B7560
 {
     char pad000[0x214];
-    short nValue;                           // 0x214
+    short nValue_214;                       // 0x214
 };
 Record_1401B7560* sub_000000014006CD90(unsigned char,int); // 0x000000014006CD90
 
@@ -53,6 +85,7 @@ struct Rect_140CB9790
     int a[4];
 };
 
+inline int GetRequired(unsigned char v, int n) { Record_1401B7560* p = sub_000000014006CD90(v, n); return p ? p->nValue_214 : 0; }
 struct Entry_140CB9790
 {
     char pad000[0x5E8];
@@ -72,6 +105,9 @@ struct Entry_140CB9790
 
     void Set(Source_140CB9790* pSource, int nSkillId, int nSecondId, int nLevelValue);
     String_140088E90 sub_0000000140CB98B0(Source_140CB9790* pSource);   // 0x0000000140CB98B0
+    __forceinline String_140088E90 GetText(Source_140CB9790* const& p) { return sub_0000000140CB98B0(p); }
+    __forceinline void SetKind(int k, int r) { nRequired = r; nKind = k; }
+    __forceinline void Assign(String_140088E90&& t) { tText.MoveFrom(t); }
 };
 
 // 0x0000000140CB9790
@@ -86,9 +122,9 @@ void Entry_140CB9790::Set(Source_140CB9790* pSource, int nSkillId, int nSecondId
         return;
     int nRecordKind = pRecord->nKind;
     Record_1401B7560* pSkill = sub_000000014006CD90(nVersion, nSkill);
-    nRequired = pSkill ? pSkill->nValue : 0;
+    if (pSkill) nRequired = pSkill->nValue_214; else nRequired = 0;
     nKind = nRecordKind;
-    tText.MoveFrom(sub_0000000140CB98B0(pSource));
+    { tText.Take(sub_0000000140CB98B0(pSource)); }
     if (nLevel < nRequired)
         tRect = tLong;
     else
