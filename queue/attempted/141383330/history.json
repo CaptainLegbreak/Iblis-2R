@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:07:17Z",
+  "released": "2026-12-22 19:10:29Z",
+  "reason": "Near miss, candidate in work/141383330: only the value and the flag swap registers (original: value ebp, flag r14; ours the other way round), which also moves the stack store of the value. It is a member of an object {+8 Owner*, +0x10 tagged bound function}, taking (const bool& flag, const int& value, const unsigned short& code). If flag: owner->tLast(+0x2B0) = Key_141384B70(2, value, code) (move-assign: nId, tName.MoveFrom (String_140088E90::MoveFrom), n30, n34; the temp string is freed if it is on the heap), then owner->tCounter(+0x68).sub_1413A2450(value, code) (Counter_1413A2450 member). Then it calls the bound function (bit 0 tagged pointer, vtable slot 1) with (&flag, &code). The string ctor must store nSize before pData, or nSize+capacity fold into one movdqa. Tried locals in each order, one-member holders on the value, flag, code and owner, and an inline Handle(bool,int,ushort) with ref and value variants.",
+  "compiles": 19,
+  "distance": 35,
+  "last_problem": "Object_141383330::sub_0000000141383330+0x91: String_140088E90::MoveFrom is marked 0x140088e90 but the original uses 0x11192fead. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before th",
+  "best": true
+ }
+]
