@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:55:59Z",
+  "released": "2026-12-22 10:01:43Z",
+  "reason": "Same blocker as sibling 0x1410C3C80: written from 0x1410C16C0's form, the only differences are the call to 0x14107D3D0 (the image sets neither rdx nor r9; only argument 1 is in ltcg_proved_args.json, so our r9 setup stays, 3 bytes) and the element count's multiply (image loads width into its own register, 2 bytes longer than our memory-operand imul). Needs argument 3 of 0x14107D3D0 reviewed into the dropped table.",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_00000001410C2440: ours is 194 bytes, the original is 191",
+  "best": true
+ }
+]
