@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014138B680",
+ "target": "sub_000000014138B680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LockGuard_14138B680::LockGuard_14138B680, LockGuard_14138B680::~LockGuard_14138B680, HashKey_14138B680, RecordNode_14138B680::~RecordNode_14138B680, ??_GRecordNode_14138B680@@QEAAPEAXI@Z, URecordNode_14138B680::?$Map_14138B680::FindLink, URecordNode_14138B680::?$Map_14138B680::Bucket, URecordNode_14138B680::?$Map_14138B680::Erase, UIdNode_14138B680::?$Map_14138B680::FindLink, UIdNode_14138B680::?$Map_14138B680::End, UIdNode_14138B680::?$Map_14138B680::Find, UIdNode_14138B680::?$Map_14138B680::Bucket, UIdNode_14138B680::?$Map_14138B680::EraseAt, UIdNode_14138B680::?$Map_14138B680::Iterator::Iterator"
+ ],
+ "functions_verified": [
+  "0x000000014138B680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5062217caf0cfd2f9cb1cf792b1b73a984d4e0e352455951554de7587220c2b6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:25:19",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": []
+}
