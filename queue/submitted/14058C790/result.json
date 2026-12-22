@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014058C790",
+ "target": "Registry_14058C790::Assure",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, TypeIndex_14058C790, Vector_14058C790::ZeroV, Vector_14058C790::Zero, SparseSet_14058C790::SparseSet_14058C790, Pool_14058C790::Pool_14058C790, Allocate_14058C790, StorageVtable_14058C790::StorageVtable_14058C790, PolyStorage_14058C790::GetVtable, PolyStorage_14058C790::PolyStorage_14058C790, PolyStorage_14058C790::~PolyStorage_14058C790, PolyStorage_14058C790::operator=, PoolData_14058C790::Reset, PoolVector_14058C790::size"
+ ],
+ "functions_verified": [
+  "0x000000014058C790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x1f",
+  "added the TLS slot to the epoch's offset at +0x25",
+  "moved the static guard's initialiser inline at +0x3a (57 bytes)",
+  "moved the static guard's initialiser inline at +0x15d (61 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "49327fe98d06ab5e4f09a0fa90bb9019b9a329aeb8e7b480c9a8a978f530ded0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:41:56",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": []
+}
