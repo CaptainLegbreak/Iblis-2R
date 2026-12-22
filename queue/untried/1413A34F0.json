@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 07:02:17Z",
+  "reason": "weak_ptr lock() then shared_ptr release with the weak count dropped as lock xadd + lea/test: the known blocker (0x14099C760, 0x14133E490, 0x140C70490); also calls open 0x1413A85D0."
+ }
+]
