@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:24:45Z",
+  "released": "2026-12-22 05:29:11Z",
+  "reason": "one adjacent pair, the same as in 0x14136F120: in the inlined ~SecondBase the original has lea rax,vtable before mov rcx,[rdi+0x18], ours after (NOTES.md)",
+  "compiles": 24,
+  "distance": null,
+  "last_problem": "data ??_7MemberV_14136CB30@@6B@ would sit at 0x1797e5516, outside the image: the original's instruction there is not ours"
+ }
+]
