@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140644FE0",
+ "target": "Manager_140644FE0::Open",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Pools::Allocate, Resource_140644FE0::State, ResourceRef_140644FE0::ResourceRef_140644FE0, ResourceRef_140644FE0::ResourceRef_140644FE0, ResourceRef_140644FE0::ResourceRef_140644FE0, ResourceRef_140644FE0::~ResourceRef_140644FE0, Lookup_140644FE0::~Lookup_140644FE0, Lambda_140644FE0::Lambda_140644FE0, Lambda_140644FE0::Lambda_140644FE0, Lambda_140644FE0::Lambda_140644FE0, Lambda_140644FE0::~Lambda_140644FE0, move, Holder_140644FE0::Holder_140644FE0, move, Storage_140644FE0::Storage_140644FE0, Storage_140644FE0::Set, Job_140644FE0::Job_140644FE0, Job_140644FE0::Set, JobPointer_140644FE0::JobPointer_140644FE0, JobPointer_140644FE0::~JobPointer_140644FE0, Submit"
+ ],
+ "functions_verified": [
+  "0x0000000140644FE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a6648996a28781257f47b05a68d42d74ccdc7f7d5943d588f5a35471ca9725b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:11:02",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 3,
+ "history": []
+}
