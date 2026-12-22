@@ -157,7 +157,7 @@ struct DefaultAllocator
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+static IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 inline IAllocator* GetAllocator()
 {
