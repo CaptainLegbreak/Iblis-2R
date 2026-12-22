@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:32:26Z",
+  "released": "2026-12-22 13:41:56Z",
+  "reason": "full logic matches (353 vs 348): ours puts the key in rdi and the buckets in rbx and saves rsi; the original keeps key/this in r11/r9 and only pNew (rdi) across the call. Same-TU copy of 0x141145E00 (external) did not change it",
+  "compiles": 6,
+  "distance": 1005,
+  "last_problem": "Map_141145E00::sub_0000000141145CA0: ours is 353 bytes, the original is 348",
+  "best": true
+ }
+]
