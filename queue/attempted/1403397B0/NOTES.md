@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-17 07:43:23
-
-Guarded documented original image; recovered pages excluded. Three bounded source probes for 64-byte record copy construction. Actual prefix DWORD, 48-byte Text at8 (self inline buffer at20, zero size10, capacity sentinel8000000000000005 at18), trailing DWORD38. Ordinary placement Record copy ctor144B; actual std::uninitialized_copy193B; labelled affine source/dest paired byte-cursor model197B, discarded. Native167 keeps source trailing-field cursor R14 plus source/destination delta RSI and destination inline-buffer cursor RBX; first source144 keeps ordinary source cursor RDI/dest RSI and size-field cursor RBX. Native saves additional R12/R14/R15, source only RBX/R14/R15. Real canonical Text assignment remains opaque. Restored ordinary first-source semantics, no padding/invented uses.

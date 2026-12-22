@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403397B0",
+ "target": "sub_00000001403397B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vector_1403397B0::Vector_1403397B0, Entry_1403397B0::Entry_1403397B0"
+ ],
+ "functions_verified": [
+  "0x00000001403397B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "15bc871ab557a1bbfe41cfeea57346767f3367eb60a90b261efdd74540ec1f86",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:35:12",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 07:41:18",
+   "released": "2026-12-17 07:43:23",
+   "reason": "Grounded source baseline and bounded probes preserve semantics; remaining cursor/GPR roles and source helper boundaries documented in NOTES; known sibling family not repeated",
+   "compiles": 3,
+   "distance": 1023,
+   "last_problem": "sub_00000001403397B0: ours is 197 bytes, the original is 167",
+   "best": true
+  }
+ ]
+}
