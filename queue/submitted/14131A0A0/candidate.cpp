@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // Copy-constructs a record of a name, a small-buffer polymorphic payload, a weakly held object locked into a strong
 // reference, and an int. The payload is cloned in place when it fits the 0x28-byte slot, otherwise onto the heap.
 
