@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 07:11:56Z",
+  "released": "2026-12-22 07:21:14Z",
+  "reason": "register-only: nValue/pData swap ebx and rsi; logic identical; see NOTES.md",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "sub_00000001409C4FD0+0x52: g_0000000141761760 is marked 0x141761760 but the original uses 0x148259826"
+ }
+]
