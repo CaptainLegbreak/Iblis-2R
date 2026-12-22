@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:02:00Z",
+  "released": "2026-12-22 09:03:16Z",
+  "reason": "equal but for the store of a dropped fifth argument of 0x140F059B0 (never read there); needs a reviewed entry, see NOTES",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "sub_0000000140953BE0: ours is 205 bytes, the original is 201",
+  "best": true
+ }
+]
