@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410CC000",
+ "target": "sub_00000001410CC000",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_00000001410CD780::Count, Array_00000001410CD780::Data, Array_00000001410CD780::View, Array_00000001410CD780::Array_00000001410CD780, Array_00000001410CD780::~Array_00000001410CD780, Array_00000001410CD780::operator=, Swap, Swap"
+ ],
+ "functions_verified": [
+  "0x00000001410CC000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "beb3007ba45310ea16512215a7affed78047737d70acb45666808846d291a2ac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:26:31",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": []
+}
