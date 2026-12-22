@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407E6A10",
+ "target": "Table_1407E6A10::sub_00000001407E6A10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Allocate, Free, RoundUpPow2, Table_1407E6A10::Table_1407E6A10, Table_1407E6A10::~Table_1407E6A10, Table_1407E6A10::Allocate, Table_1407E6A10::Insert"
+ ],
+ "functions_verified": [
+  "0x00000001407E6A10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7bb3f10e80606dcc8d455aa7779daf13b03fb8ccdb67e9e14281ba7a1b8294a7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:39:43",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": []
+}
