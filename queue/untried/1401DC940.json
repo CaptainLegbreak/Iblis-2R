@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 12:02:53Z",
+  "reason": "LTCG wall like 0x140222270: xmm1 (width) is kept live across the call to 0x140189160. Logic: pos=*0x1401DAF20(this,&tmp); w=floorf((+0x5B8 + +0x638)*scale), h=floorf((+0x5BC + +0x63C)*scale), scale=(parent?0x140189160(parent):1.0f)*+0x80; y-=0x1401DAE00 then 0x1401DAE80; h+=0x1401DAE00; pos+=*0x1406"
+ }
+]
