@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l14a",
+  "contributor": "claude-cloud-l14",
+  "claimed": "2026-12-22 22:43:09Z",
+  "released": "2026-12-22 22:57:11Z",
+  "reason": "equal but for one xor ecx shared by two calls: the pass can't remove a zero that also feeds a second call; passing this to one helper swaps rbx and rdi. Best source 1 instruction off",
+  "compiles": 40,
+  "distance": 1004,
+  "last_problem": "emplace_back: ours is 416 bytes, the original is 408",
+  "best": true
+ }
+]
