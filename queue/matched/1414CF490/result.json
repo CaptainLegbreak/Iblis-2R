@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414CF490",
+ "target": "StringVector_1414CF490::StringVector_1414CF490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Backout_1414CF490::Backout_1414CF490, Backout_1414CF490::~Backout_1414CF490, Backout_1414CF490::EmplaceBack, Backout_1414CF490::Release, CopyRange_1414CF490, StringVector_1414CF490::Allocate, StringVector_1414CF490::Buy"
+ ],
+ "functions_verified": [
+  "0x00000001414CF490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eac01d8686cf1ec5c82089c009282223da7fe03db569afd6501acc43a2273fef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:08:54",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:52:05Z",
+   "released": "2026-12-22 05:01:23Z",
+   "reason": "vector<string> copy constructor (alloc via 1407C3B00, element copy 140BC12E0, backout destroy 14136BD90(last,last)). 4 bytes off: after the allocation the image stores first=rax before 'mov rdi,rax'; ours copies to rdi first. Tried direct locals, Buy/Allocate helpers, STL-style backout guard, dest from first or last.",
+   "compiles": 6,
+   "distance": 4,
+   "last_problem": "StringVector_1414CF490::StringVector_1414CF490: 4 byte(s) differ, first at +0x5c: ours 8b f8 48 89 06 48 89 46 / original 89 06 48 8b f8 48 89 46",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:29:35"
+}

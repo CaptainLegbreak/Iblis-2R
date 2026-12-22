@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140225C50",
+ "target": "sub_0000000140225C50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140225C50::String_140225C50, Object_140225C50::operator new, Object_140225C50::Object_140225C50"
+ ],
+ "functions_verified": [
+  "0x0000000140225C50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0be69a0eee1218f1af5f743c6f7f1f5e1b40af914d4e053eabd316cd4c11674b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:28:21",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:21:59Z",
+   "released": "2026-12-22 08:22:11Z",
+   "reason": "Factory for the inventory item tooltip widget (0x850 bytes). Right stores, wrong order: the original writes the inline string at +0x5D8 as data, capacity, size, terminator with r8/rdx set early and +0x618 = 0.2f last; ours moves the float store to the front. Class form with member initialisers, flat form and 72 statement orders tried.",
+   "compiles": 84,
+   "distance": 83,
+   "last_problem": "sub_0000000140225C50+0x81: sub_0000000140227350 is marked 0x140227350 but the original uses 0x14602e05e. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:29:35"
+}

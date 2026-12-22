@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413137A0",
+ "target": "Registry_1413137A0::sub_00000001413137A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Slot_141314010::Slot_141314010, Slot_141314010::Slot_141314010, Slot_141314010::Slot_141314010, Slot_141314010::~Slot_141314010, Slot_141314010::operator=, Slot_141314010::Get, MakeCallback, RefCount_141313C50::RefCount_141313C50, RefCount_141313C50::IncrementIfNonZero, RefCount_141313C50::Release, Service_1413137A0::Service_1413137A0, ServiceCount_1413137A0::ServiceCount_1413137A0, UService_1413137A0::?$SharedRef::?$SharedRef, UService_1413137A0::?$SharedRef::?$SharedRef, UService_1413137A0::?$SharedRef::~?$SharedRef, UService_1413137A0::?$SharedRef::Swap, UService_1413137A0::?$SharedRef::operator=, Holder_1413137A0::Holder_1413137A0, Holder_1413137A0::~Holder_1413137A0, Text_141319EE0::~Text_141319EE0, ObjectRef_1413137A0::ObjectRef_1413137A0, UHolder_1413137A0::?$SharedRef::?$SharedRef, UHolder_1413137A0::?$SharedRef::?$SharedRef, UHolder_1413137A0::?$SharedRef::~?$SharedRef, Owner_141313C50::Owner_141313C50, MakeShared, MakeShared, ?0$$V"
+ ],
+ "functions_verified": [
+  "0x00000001413137A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2dd6dfb563b04fcd5c3c0274dbadadffea84387d5340bd9569f0839eac45953e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:27:45",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-twin2",
+   "contributor": "claude",
+   "claimed": "2026-12-22T11:03:30Z",
+   "released": "2026-12-22T11:25:00Z",
+   "reason": "register allocation: rsi/rdi swap (parameter vs null constant)",
+   "compiles": 4,
+   "distance": 25,
+   "last_problem": "Registry_1413137A0::sub_00000001413137A0: 25 byte(s) differ, first at +0x3: ours 57 41 56 41 57 48 8d 6c / original 56 41 56 41 57 48 8d 6c",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:29:35"
+}

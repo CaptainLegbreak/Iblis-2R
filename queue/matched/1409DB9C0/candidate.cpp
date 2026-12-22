@@ -1,4 +1,8 @@
-// FreeType 2.9.1 (src/cff/cffdrivr.c): cff_get_advances.
+// cff_get_advances from the published source of FreeType 2.9.1 (src/cff/cffdrivr.c),
+// with its record types cut down to the fields used here. It is FreeType's own code, not a reconstruction.
+// Copyright 1996-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// This file is part of the FreeType project, and may only be used, modified, and distributed under the terms of the
+// FreeType project license (NOTICE-FreeType.txt).
 
 #define FT_FACE_FLAG_SFNT              ( 1L <<  3 )
 #define FT_IS_SFNT( face ) \

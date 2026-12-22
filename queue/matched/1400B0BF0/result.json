@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400B0BF0",
+ "target": "Array_14005CE20::Append",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140035890::String_140035890"
+ ],
+ "functions_verified": [
+  "0x00000001400B0BF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c8ecee049cc839100a0148d0cc558e0402687f4e7f287bd1badd61918ea31132",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:28:28",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 20:46:39",
+   "released": "2026-12-16 20:51:04",
+   "reason": "157 bytes /10 diff: source pointer and alias index RSI/RDI opposite. Const-reference formal fixed length; cached capacity, member method, copy ctor, source alias forms flat.",
+   "compiles": 11,
+   "distance": 10,
+   "last_problem": "Array_1400B0BF0::Append: 10 byte(s) differ, first at +0x14: ours f2 49 2b d0 48 b8 67 66 / original fa 49 2b d0 48 b8 67 66",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:29:35"
+}
