@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014129B190",
+ "target": "sub_000000014129B190",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_14129B190::HasBit"
+ ],
+ "functions_verified": [
+  "0x000000014129B190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "d9eb97fc9c0699430f58da7a556c2d7e9928f9a1debda739b93bd6a5049b7588",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:16:26",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:50:49",
+   "released": "2026-12-13 23:53:13",
+   "reason": "protobuf method, reserved rcx home slot family",
+   "compiles": 3,
+   "distance": 1111,
+   "last_problem": "sub_000000014129B190: ours is 3 bytes, the original is 114",
+   "best": true
+  }
+ ]
+}

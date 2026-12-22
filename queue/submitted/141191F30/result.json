@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141191F30",
+ "target": "sub_0000000141191F30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): google::protobuf::io::CodedInputStream::BufferSize, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::ReadVarint32, google::protobuf::io::CodedInputStream::ReadVarint32Fallback, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::PopLimit, google::protobuf::io::CodedInputStream::RecomputeBufferLimits, google::protobuf::_N::?$RepeatedField::Add, google::protobuf::_N::?$RepeatedField::Reserve, google::protobuf::io::ReadVarint32SlowInto, min"
+ ],
+ "functions_verified": [
+  "0x0000000141191F30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8683fafa20dda60e11ef1c40a53e3d86779c12524b5b5aadc51f4d80037f8cc0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:16:29",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-20 22:48:43",
+   "released": "2026-12-20 22:51:06",
+   "reason": "session time cutoff: not attempted",
+   "compiles": 4,
+   "distance": 1367,
+   "last_problem": "sub_0000000141191F30: ours is 3 bytes, the original is 370",
+   "best": true
+  }
+ ]
+}
