@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 03:47:15Z",
+  "released": "2026-12-22 03:59:12Z",
+  "reason": "GS cookie from an optimised-away buffer and divide scheduled before the call; logic decoded in NOTES.md",
+  "compiles": 4,
+  "distance": 1008,
+  "last_problem": "Sizer_1408D4A50::GetSquareSize: ours is 206 bytes, the original is 236",
+  "best": true
+ }
+]
