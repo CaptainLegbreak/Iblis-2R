@@ -10,5 +10,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 06:05:49Z",
   "reason": "Calls still-open functions it may need inlined (see brief); set aside this round."
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 06:44:36Z",
+  "reason": "Looked, not tried: destructor of a class with a virtual base (vbptr at +0x68, vbase vtable 0x141732110 written through the vbase offset, member vtable 0x1417320E0 at +0xD8, member at +0x70 destroyed by 0x1403265B0, two Blizzard strings at +0x10 and +0x38 freed when their capacity is not negative). W"
  }
 ]
