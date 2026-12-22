@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:35:48Z",
+  "released": "2026-12-22 18:54:45Z",
+  "reason": "logic complete, 7 bytes short: register choice for the point transform terms across the calls (one more xmm saved) and a byte compare form",
+  "compiles": 19,
+  "distance": 1004,
+  "last_problem": "sub_0000000140829420: ours is 386 bytes, the original is 393",
+  "best": true
+ }
+]
