@@ -175,7 +175,8 @@ struct Names
     unsigned long long nSecond;             // 0x20
 };
 bool sub_000000014143F410(StringView tPattern, StringView tHost);   // 0x000000014143F410
-void sub_000000014143F280(void* pSsl, int nLevel, const char* szMessage);   // 0x000000014143F280
+struct Filter_14143F280;
+void sub_000000014143F280(Filter_14143F280* pSsl, int nLevel, const char* szMessage);   // 0x000000014143F280
 struct Certificate
 {
     char pad00[0x50];
@@ -213,7 +214,7 @@ bool Context_14143C4B0::sub_000000014143C4B0(const StringView& tHost)
         TextStream tText_;
         StringInOutStream& tStream = tText_.tStream;
         tStream << "Could not validate common name. " << "common_name=" << tCommon << "," << "host_name=" << tWanted;
-        sub_000000014143F280(pLog, 2, tStream.tBuffer.GetText().pData);
+        sub_000000014143F280((Filter_14143F280*)pLog, 2, tStream.tBuffer.GetText().pData);
     }
     return bMatches;
 }
