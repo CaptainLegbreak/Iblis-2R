@@ -20,5 +20,15 @@
   "distance": 6,
   "last_problem": "sub_0000000140B23050: 6 byte(s) differ, first at +0x51: ours 5c 24 30 48 8b c7 48 83 / original c7 48 8b 5c 24 30 48 83",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:59:07Z",
+  "released": "2026-12-22 04:01:56Z",
+  "reason": "6 bytes in the epilogue (mov rax,rdi vs mov rbx,[rsp+30] order); not a store-order case, left as is",
+  "compiles": 1,
+  "distance": 6,
+  "last_problem": "sub_0000000140B23050: 6 byte(s) differ, first at +0x51: ours 5c 24 30 48 8b c7 48 83 / original c7 48 8b 5c 24 30 48 83"
  }
 ]
