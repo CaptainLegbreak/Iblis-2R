@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:57:31Z",
+  "released": "2026-12-22 11:58:48Z",
+  "reason": "original saves rbp without using it (LTCG artifact); body otherwise the same shape (getter-filled snapshot with five strings)",
+  "compiles": 1,
+  "distance": 1012,
+  "last_problem": "Snapshot_141360720::Snapshot_141360720: ours is 379 bytes, the original is 391",
+  "best": true
+ }
+]
