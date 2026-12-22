@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C43270",
+ "target": "Owner_140C43270::sub_0000000140C43270",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, CallbackImplBase::CallbackImplBase, Function_14008F8C0::Get, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::~Function_14008F8C0, ??_GFunction_14008F8C0@@QEAAPEAXI@Z, Message_0000000141175800::Message_0000000141175800, Local_140C43270::Local_140C43270, Local_140C43270::~Local_140C43270, ??BLocal_140C43270@@QEBAAEBUMessage_0000000141175800@@XZ, Text_140C43270::Text_140C43270, String_000000014005D060::String_000000014005D060, Lock_140C44300::UnlockReader, Lock_140C44300::UnlockWriter, Held_140C44300::Held_140C44300, Guard_140C44300::Guard_140C44300, Guard_140C44300::~Guard_140C44300, Infos_140C43270::Infos_140C43270, Infos_140C43270::~Infos_140C43270, Call_140C43270, KeptCallback_140C43270::KeptCallback_140C43270, KeptCallback_140C43270::KeptCallback_140C43270, KeptCallback_140C43270::~KeptCallback_140C43270, MovedCallback_140C43270::MovedCallback_140C43270, MovedCallback_140C43270::MovedCallback_140C43270, MovedCallback_140C43270::~MovedCallback_140C43270, Object_1410E8720::Object_1410E8720, Object_1410E8720::Object_1410E8720, FunctionImpl_140C43270::FunctionImpl_140C43270, Answered_140C43270::Answered_140C43270, Answered_140C43270::Answered_140C43270, AnsweredImpl_140C43270::AnsweredImpl_140C43270, Wrap_140C43270, ?0UAnsweredImpl_140C43270, Service_140C43270::Post, ?0UFunctionImpl_140C43270"
+ ],
+ "functions_verified": [
+  "0x0000000140C43270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9ad289bf41f73e7f387ff530e92717583d0c418f43a532c400032c88c0af315a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:56:12",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": []
+}
