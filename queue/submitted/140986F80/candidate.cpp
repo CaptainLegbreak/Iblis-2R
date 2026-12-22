@@ -4,6 +4,8 @@ extern "C" long _InterlockedDecrement(long volatile* pAddend);
 #pragma intrinsic(_InterlockedDecrement)
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
+// Holds one value; the original keeps the map iterator behind one more level of struct.
+template <class T> struct OneMember { T v; };
 
 struct IAllocator_415AEB00
 {
@@ -107,13 +109,13 @@ struct Map_140986F80
 
     __forceinline MapIter_140986F80 Begin()
     {
-        MapIter_140986F80 it;
-        it.ppBucket = ppBuckets;
-        it.ppEnd = ppBuckets + nBuckets;
-        it.pNode = *it.ppBucket;
-        if (it.pNode == nullptr)
-            it.SkipEmpty();
-        return it;
+        OneMember<MapIter_140986F80> it;
+        it.v.ppBucket = ppBuckets;
+        it.v.ppEnd = ppBuckets + nBuckets;
+        it.v.pNode = *it.v.ppBucket;
+        if (it.v.pNode == nullptr)
+            it.v.SkipEmpty();
+        return it.v;
     }
 
     __forceinline void ReleaseAll(int nKind)
@@ -210,8 +212,10 @@ struct SharedRef_140986F80
 __forceinline void ReleasePooled_140986F80(sub_000000014098C520Strc*& pPooled)
 {
     if (pPooled != nullptr)
+    {
         sub_000000014098C520(pPooled);
-    pPooled = nullptr;
+        pPooled = nullptr;
+    }
 }
 
 struct Owner_140986F80
@@ -250,8 +254,10 @@ void sub_0000000140986F80(Owner_140986F80* pThis)
     {
         IObject_140986F80* pObject = p->tObject.bHeap ? (IObject_140986F80*)(p->tObject.nValue & ~1ull) : (IObject_140986F80*)&p->tObject;
         if (pObject != nullptr)
+        {
             pObject->Destroy(0);
-        sub_000000014005F1C0(&p->tObject);
+            sub_000000014005F1C0(&p->tObject);
+        }
     }
     pThis->nSlots = 0;
     ReleasePooled_140986F80(pThis->pPooled);
