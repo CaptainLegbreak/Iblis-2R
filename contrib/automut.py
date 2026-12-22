@@ -9,7 +9,7 @@ written as while / do, an argument through a temporary. tools/match.py's own com
 home-slot passes count. Each function's best result is a line in <results.jsonl> (best 0 = bytes equal, "src" its source).
 
 It claims nothing: claim a hit (claim.py --va) before you use it, check that its meaning is unchanged, then match.py
-and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7 or any of them together (which sets, 12), JOBS=<processes> (4).
+and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8 or any of them together (which sets, 12), JOBS=<processes> (4).
 """
 import subprocess,sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
 if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
@@ -536,10 +536,75 @@ def muts7(s,va):
     for k,t in out:
         if t not in seen: seen.add(t); r.append((k,t))
     return r
+def muts8(s,va):
+    """An eighth set: a member read once into a local, exchanged one-line if/else arms, range tests, scalar types of the signature, lock guards."""
+    out=[]
+    add=lambda k,t: out.append((k,t)) if t!=s else None
+    mk=[x for x in re.finditer(r'^\s*//\s*0x0*([0-9A-Fa-f]+)[^\n]*\n',s,re.M) if int(x.group(1),16)==va]
+    if not mk: return out
+    t0=mk[-1].end(); b=s.find('{',t0); spans=[]
+    if b>0: spans.append((b,scope_end(s,b+1)))
+    for m in re.finditer(r'^[^\n;{}#/=]*\([^;{}]*\)(?:\s*const)?(?:\s*:[^{};]*)?\s*\{',s,re.M):
+        if m.end()-1!=b and not re.match(r'\s*(if|for|while|switch|else|do|struct|class|union|namespace|extern)\b',m.group(0)): spans.append((m.end()-1,scope_end(s,m.end())))
+    CH=re.compile(r'(?<![\w.>&])(?:\w+(?:->|\.))+\w+(?![\w(\[]|->|\.)|(?<![\w.>&:*])n[A-Z]\w*(?![\w(\[.]|->)')
+    n=0
+    for a,e in spans[:8]:
+        body=s[a:e]; seen={}
+        for m in CH.finditer(body): seen.setdefault(m.group(0),[]).append(m.start())
+        for ch,ps in seen.items():
+            if len(ps)<2 or n>60: continue
+            # the first statement that uses it starts a line
+            ls=body.rfind('\n',0,ps[0])+1
+            if ls<=0: continue
+            line=body[ls:body.find('\n',ls)]
+            if re.match(r'\s*(case|default|else|\}|\{|#|:)',line) or re.search(re.escape(ch)+r'\s*(=[^=]|\+\+|--|[+\-|&^*]=)',line): continue
+            prev=body[:ls].rstrip()
+            if prev and prev[-1] not in ';{}': continue
+            ind=re.match(r'\s*',line).group(0); w=re.search(r'(?:->|\.)?(?<!\w)'+re.escape(ch)+r'\s*(?:=[^=]|\+\+|--|[+\-|&^*]=)|(?:\+\+|--)'+re.escape(ch),body[ls:])
+            lim=len(body) if not w else ls+w.start()
+            v=f'v{n}_'; n+=1
+            for f,d in (('',f'auto {v} = {ch};'),('r',f'auto {v}r = {ch}; auto& {v} = {v}r;')):
+                add(f'cse{f}{n}:{ch}', s[:a]+body[:ls]+ind+d+'\n'+re.sub(r'(?<![\w.>&])'+re.escape(ch)+r'(?![\w(\[]|->|\.)',v,body[ls:lim])+body[lim:]+s[e:])
+                if len(ps)>2: add(f'cseb{f}{n}:{ch}', s[:a]+body[:ls]+ind+d+'\n'+re.sub(r'(?<![\w.>&])'+re.escape(ch)+r'(?![\w(\[]|->|\.)',v,body[ls:lim],count=2)+body[lim:]+s[e:])
+    # if (c) S1; else S2;
+    for m in re.finditer(r'\bif \(([^\n]+?)\)(\s*)([^;{}\n]+;)(\s*)else(\s+)([^;{}\n]+;)',s):
+        c,w1,x,w2,w3,y=m.groups()
+        if c.count('(')!=c.count(')') or y.startswith('if'): continue
+        add(f'arm{m.start()}', s[:m.start()]+f'if (!({c})){w1}{y}{w2}else{w3}{x}'+s[m.end():])
+        q=re.fullmatch(r'(.*\S) (==|!=|<|>|<=|>=) (\S.*)',c)
+        if q and '&&' not in c and '||' not in c: add(f'armo{m.start()}', s[:m.start()]+f'if ({q[1]} {dict(zip(["==","!=","<",">","<=",">="],["!=","==",">=","<=",">","<"]))[q[2]]} {q[3]}){w1}{y}{w2}else{w3}{x}'+s[m.end():])
+        z1,z2=re.fullmatch(r'([\w.\->\[\]*]+) = (.+);',x),re.fullmatch(r'([\w.\->\[\]*]+) = (.+);',y)
+        if z1 and z2 and z1[1]==z2[1]:
+            add(f'arma{m.start()}', s[:m.start()]+f'{{ auto z_ = {z2[2]}; if ({c}) z_ = {z1[2]}; {z1[1]} = z_; }}'+s[m.end():])
+            add(f'armb{m.start()}', s[:m.start()]+f'{z1[1]} = ({c}) ? {z1[2]} : {z2[2]};'+s[m.end():])
+    # range tests
+    for m in re.finditer(r"\((?:unsigned char|unsigned int|unsigned)\)\(([\w.\->]+) - ('.'|\d+)\) (<=|<|>|>=) (\d+)",s):
+        x,l,o,h=m.groups(); lo=ord(l[1]) if l[0]=="'" else int(l); hi=lo+int(h)-(1 if o in('<','>=') else 0)
+        add(f'rng{m.start()}', s[:m.start()]+(f'({x} >= {lo} && {x} <= {hi})' if o in('<=','<') else f'({x} < {lo} || {x} > {hi})')+s[m.end():])
+    for m in re.finditer(r"([\w.\->]+) >= ('.'|\d+) && \1 <= ('.'|\d+)",s):
+        x,l,h=m.groups(); g=lambda z:ord(z[1]) if z[0]=="'" else int(z)
+        add(f'rnu{m.start()}', s[:m.start()]+f'(unsigned char)({x} - {g(l)}) <= {g(h)-g(l)}'+s[m.end():]); add(f'rnv{m.start()}', s[:m.start()]+f'(unsigned int)({x} - {g(l)}) <= {g(h)-g(l)}'+s[m.end():])
+    # the target's own scalar types
+    sig=s[t0:b]; T=['int','unsigned int','unsigned char','char','bool','long long','unsigned long long','short','unsigned short']
+    G={'int':('unsigned int','long long','unsigned char','bool'),'unsigned int':('int','unsigned long long'),'unsigned char':('char','int','bool','unsigned int'),'char':('unsigned char','int'),'bool':('int','unsigned char'),'long long':('unsigned long long','int'),'unsigned long long':('long long','unsigned int'),'short':('unsigned short','int'),'unsigned short':('short','unsigned int')}
+    for m in re.finditer(r'(?<![\w<])(unsigned long long|unsigned int|unsigned char|unsigned short|long long|int|char|bool|short)(?= \w+\s*[,)(])',sig):
+        for x in G[m.group(1)]: add(f'sig{m.start()}_{x.replace(" ","_")}', s[:t0+m.start()]+x+s[t0+m.end():])
+    # a lock taken and released by hand
+    for A,R in (('AcquireSRWLockExclusive','ReleaseSRWLockExclusive'),('AcquireSRWLockShared','ReleaseSRWLockShared'),('EnterCriticalSection','LeaveCriticalSection')):
+        for m in re.finditer(r'^([ \t]*)'+A+r'\(([^;\n]+)\);[ \t]*$',s,re.M):
+            e=scope_end(s,m.end()); rest=s[m.end():e]; r=re.sub(r'^[ \t]*'+R+r'\('+re.escape(m.group(2))+r'\);[ \t]*\n','',rest,flags=re.M)
+            if r==rest: continue
+            i=m.group(1); g=f'{i}struct G_ {{ decltype({m.group(2)}) p; G_(decltype({m.group(2)}) q) : p(q) {{ {A}(p); }} ~G_() {{ {R}(p); }} }} g_({m.group(2)});'
+            add(f'grd{m.start()}', s[:m.start()]+g+r+s[e:])
+            r2=re.sub(r'([ \t]*)[\w ]+? (\w+) = ([^;]+);\s*return \2;',r'\1return \3;',r); add(f'grr{m.start()}', s[:m.start()]+g+r2+s[e:])
+    seen=set(); r=[]
+    for k,t in out:
+        if t not in seen: seen.add(t); r.append((k,t))
+    return r
 _muts1=muts
 def muts(s,va):
     m=os.environ.get('MSET','12')
-    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7)) if k in m for x in f(s,va)]
+    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8)) if k in m for x in f(s,va)]
 TMP=os.path.join(tempfile.gettempdir(),'iblis_automut')
 _img=None
 def judge(va,f):

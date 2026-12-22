@@ -2152,6 +2152,10 @@ difference turned out to be:
   `mov r8d` and `shl r10d` against `shl r10` are the operand's type, so put the value in an `unsigned int` local or cast it to 64 bits before the
   shift (0x1407F7DC0, 0x140525560); `mov rdi,[x]; test rdi; mov rdi,[rdi]` where ours goes through rax is `return p->a ? p->a->b : nullptr;`
   (0x1404413D0); `jl` against `jb` on a byte offset is a signed loop over the offset, `for (int n = 0; n < sizeof(a); n += sizeof(a[0]))` (0x140160170).
+- **More of the same, now in contrib/automut.py (MSET=7, 8)**: a member read twice goes into a local first, `const unsigned int n = nSize;`, then both uses
+  take the local (0x1407ED630); a lock taken and released by hand is a scope guard, with the call returned directly (0x140B66580); `if (x == 2) x = 3; else
+  x = 1;` is not `if (x != 2) x = 1; else x = 3;` (0x14099DD90); an address-taken local that sits in a parameter's home slot is that parameter
+  reused, with the parameter itself copied to a local at entry (0x140BD1F90, 0x140CCB870, 0x1408E6770).
 - **0x140293F90 (ConvertMode) lost its sixth argument too** (file and line; the table has only the fifth). No one of its 86 call sites stores
   [rsp+0x28], and the callee reads neither slot. It explains the 0x38 frame of 0x1400DD6C0, 0x1400DD5D0, 0x1400DD640, 0x140140DF0, 0x140140E60 and
   0x140140EC0: with two `int` arguments more, frame and home slots are the image's. What stays is the order in which the last store and the
