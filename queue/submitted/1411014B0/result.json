@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411014B0",
+ "target": "Owner_1410FFDD0::sub_00000001411014B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Region_1411014B0::Grow, Region_1411014B0::Add, Owner_141101D00::~Owner_141101D00, Item_1411014B0::View, Items_1411014B0::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001411014B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9f7e725319fb1e044aaf5b9d43f7b57e8ed502231f70c70086417cb4e4150f03",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:14:27",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141100D60",
+ "target": "Owner_141100D60::sub_0000000141100D60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::~Function_14008F8C0, ??_GFunction_14008F8C0@@QEAAPEAXI@Z, KeptCallback_141100D60::KeptCallback_141100D60, KeptCallback_141100D60::~KeptCallback_141100D60, TupleCallback_141100D60::TupleCallback_141100D60, TupleCallback_141100D60::TupleCallback_141100D60, TupleCallback_141100D60::~TupleCallback_141100D60, TupleFirst_141100D60::TupleFirst_141100D60, TupleFirst_141100D60::TupleFirst_141100D60, TupleFirst_141100D60::~TupleFirst_141100D60, TupleSecond_141100D60::TupleSecond_141100D60, TupleSecond_141100D60::TupleSecond_141100D60, TupleSecond_141100D60::~TupleSecond_141100D60, TupleOwner_141100D60::TupleOwner_141100D60, TupleOwner_141100D60::TupleOwner_141100D60, TupleOwner_141100D60::~TupleOwner_141100D60, Bound_141100D60::Bound_141100D60, Bound_141100D60::Bound_141100D60, Bound_141100D60::~Bound_141100D60, FunctionImpl_141100D60::FunctionImpl_141100D60, ?0UFunctionImpl_141100D60"
+ ],
+ "functions_verified": [
+  "0x0000000141100D60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "313e222321ae1a61d45c1340996f14b91707adeabdfd9d4ddf565b0d5cf49e85",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:14:29",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m19c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:42:59Z",
+   "released": "2026-12-22 18:54:27Z",
+   "reason": "3 instructions left in the copy of the bound function pointer (rcx/rax); see NOTES.md",
+   "compiles": 9,
+   "distance": 6,
+   "last_problem": "sub_0000000141100D60: 6 byte(s) differ, first at +0x96: ours 44 24 20 48 8d 4f 10 48 / original 4c 24 20 48 89 4f 08 48",
+   "best": true
+  }
+ ]
+}
