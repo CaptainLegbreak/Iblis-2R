@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407E8A00",
+ "target": "sub_00000001407E8A00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_1407E8A00, Buffer_1407E8A00::~Buffer_1407E8A00, ??_GBuffer_1407E8A00@@QEAAPEAXI@Z, Ref_1407E8A00::~Ref_1407E8A00, ??_GRef_1407E8A00@@QEAAPEAXI@Z, Array_1407E8A00::~Array_1407E8A00, ??_GArray_1407E8A00@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001407E8A00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "06fba355bdfc23d7a7cb68b628e00580b641a662e6f52bef02573d6b44913165",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:02:29",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": []
+}
