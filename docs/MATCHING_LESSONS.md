@@ -3033,3 +3033,27 @@ Found on the way, for build/ltcg_dropped_args.json (each function named is compl
   `tHolder.pObject` leaves a `cmov`.
 - **`contrib/automut.py` tries both forms on every variable at every statement: `MSET=C`** (`LIM=500`; about 40 seconds a function). It finds
   0x14096E680 from the old source by itself. Label the line non-original in the source you submit.
+
+## Text compares, JSON lists and loops with shrink-wrapped saves (2r-l11q, 2026-12-22)
+
+- **The case-insensitive compares 0x140BC5FB0 and 0x140BC6020 are solved.** Their callers often need the body in the unit (`static
+  __declspec(noinline)`, with the address marker): with it the compiler knows that the call changes no memory, so a text pointer loaded
+  before the call is used again after it (0x140845700, 0x140C5DB00).
+- **`add r9d,-0x41; cmp r9d,0x19` instead of `sub`** in a lower-case helper: take the character as `int` and test
+  `c >= 'A' && c - 'A' <= 'Z' - 'A'`. The usual `c >= 'A' && c <= 'Z'` gives `lea; cmp r9b`, and the unsigned form gives `sub`.
+- **Two string pointers folded into one and a difference**: step each one in a statement of its own (`n = Lower(*p); p++;`).
+- **An early exit with its own `xor eax,eax; jmp` at the end and the registers saved after the test** (0x140C5DB00, 0x140C5DC50): put
+  the loop in an inline helper and write `return begin != end ? Find(...) : false;`. An `if` with two returns merges the exits. A
+  range-for over a small iterator class puts the loop's registers right.
+- **A rapidjson member iterator** whose comparison picks other registers: `operator!=` takes the iterator by value, the class has its own
+  copy constructor, and both sides go through `Base()`. `==` may need the plain member (0x140845700 uses both).
+- **Has-bits cleared with `memset(aHasBits, 0, sizeof(aHasBits))`** give the loop's zero its own register; an assignment does not
+  (0x140C5DC50).
+- **`mov [rax+rbx],0` against `[rbx+rax]`** for a terminator: `char* pEnd = pData + nLength; *pEnd = 0;` (0x140845700).
+- **Two temporaries that must not share a slot**: room in front of one of them, as for the CHECK messages above (0x140845700 and its
+  siblings). Written plainly they share whatever the scopes, types and helpers.
+- **{pointer, count} loaded as a pair and then stored**: build one small struct and convert it to a second one whose constructor copies
+  both members (0x140940BD0, 0x140945330 and four more).
+- **A tree or list lookup that returns its position**: return a one-member struct by value, not the pointer. That gives the result and
+  the loop their registers.
+- **bc::function's storage** is cleared by the default constructor with a loop over `int aStorage[8]`; the move constructor doesn't clear it.
