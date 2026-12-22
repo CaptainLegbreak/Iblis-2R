@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m19c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:19:00Z",
+  "released": "2026-12-22 12:28:09Z",
+  "reason": "one byte: the element load is [rdx+rbx] in the original, [rbx+rdx] here; see NOTES.md",
+  "compiles": 34,
+  "distance": 1,
+  "last_problem": "Message_140737610::MergeFrom: 1 byte(s) differ, first at +0x226: ours 13 e8 00 00 00 00 ff c6 / original 1a e8 74 de ff ff ff c6",
+  "best": true
+ }
+]
