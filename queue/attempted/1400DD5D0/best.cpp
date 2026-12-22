@@ -17,7 +17,7 @@ struct Unit_1400DD5D0
 void sub_0000000140293F90(Unit_1400DD5D0* pUnit, int* pMode, int* pClass, int* pSpeed);   // 0x0000000140293F90
 
 // 0x00000001400DD5D0
-int sub_00000001400DD5D0(Unit_1400DD5D0* pUnit)
+unsigned int sub_00000001400DD5D0(Unit_1400DD5D0* pUnit, long long u1_, long long u2_)
 {
     if (pUnit)
     {
