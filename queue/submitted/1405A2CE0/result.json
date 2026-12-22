@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405A2CE0",
+ "target": "sub_00000001405A2CE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Handle_1405A2CE0::Handle_1405A2CE0, Entry_1405A2CE0::Entry_1405A2CE0"
+ ],
+ "functions_verified": [
+  "0x00000001405A2CE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3c963e34247b73e8dfdf07c44b1b28fa57d86cce69a8e27c4452b68655f871b1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:19:47",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:47:08",
+   "released": "2026-12-19 22:54:23",
+   "reason": "342 of 343; register allocation only (zero register not hoisted)",
+   "compiles": 11,
+   "distance": 1001,
+   "last_problem": "sub_00000001405A2CE0: ours is 342 bytes, the original is 343",
+   "best": true
+  }
+ ]
+}

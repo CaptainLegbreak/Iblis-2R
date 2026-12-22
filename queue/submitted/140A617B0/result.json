@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A617B0",
+ "target": "sub_0000000140A617B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashString_140A617B0, HashByte_140A617B0, HashDword_140A617B0"
+ ],
+ "functions_verified": [
+  "0x0000000140A617B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "daf3e15f82c347b13b74cb2850f9500a11ebd404dde8ff5553fac1c456d76bf3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:19:49",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:34:40Z",
+   "released": "2026-12-22 09:03:16Z",
+   "reason": "FNV-1a 64 over a key {u32, u8, count, entries}; each 0x20-byte entry hashes u32, u8, u32, its NUL-terminated name (0x1400649B0's recursion inlined as a loop), then u32. Dwords hash byte by byte via shifts. Work candidate is logically right (375 vs 357) but schedules the field loads differently.",
+   "compiles": 5,
+   "distance": 1015,
+   "last_problem": "sub_0000000140A617B0: ours is 372 bytes, the original is 357",
+   "best": true
+  }
+ ]
+}

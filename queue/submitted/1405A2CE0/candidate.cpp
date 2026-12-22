@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #include <new>
 using U64 = unsigned long long;
 struct IAllocator_415AEB00 { virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void Free(void*); };
@@ -48,15 +50,21 @@ void sub_00000001405A2CE0(Array_1405A2CE0* pThis, Array_1405A2CE0* pFrom)
         pThis->bNotOwned = 0;
         pThis->nSize = pFrom->nSize;
         pThis->nCapacity = pFrom->nCapacity;
-        pFrom->nCapacity = 0;
         pFrom->pData = nullptr;
+        pFrom->nCapacity = 0;
         pFrom->nSize = 0;
         return;
     }
     pThis->nSize = 0;
-    Entry_1405A2CE0* pFirst = pFrom->pData;
-    Entry_1405A2CE0* pLast = pFirst + pFrom->nSize;
-    U64 nCount = pLast - pFirst;
+    // non-original: held in a one-member struct, which gives the original's register choice
+    struct Holder_pFirst { Entry_1405A2CE0* value; };
+    Holder_pFirst t_pFirst;
+    t_pFirst.value = pFrom->pData;
+    // non-original: held in a one-member struct, which gives the original's register choice
+    struct Holder_pLast { Entry_1405A2CE0* value; };
+    Holder_pLast t_pLast;
+    t_pLast.value = t_pFirst.value + pFrom->nSize;
+    U64 nCount = t_pLast.value - t_pFirst.value;
     if (nCount > pThis->nCapacity || !pThis->bNotOwned)
     {
         Allocator_1405A2CE0* pAllocator = reinterpret_cast<Allocator_1405A2CE0*>(sub_0000000140BB4BD0());
@@ -65,10 +73,12 @@ void sub_00000001405A2CE0(Array_1405A2CE0* pThis, Array_1405A2CE0* pFrom)
         pThis->bNotOwned = 0;
         pThis->nCapacity = nCount;
     }
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
     Entry_1405A2CE0* pOut = pThis->pData;
-    for (; pFirst != pLast; ++pFirst, ++pOut)
+    for (; t_pFirst.value != t_pLast.value; ++t_pFirst.value, ++pOut)
     {
-        new (pOut) Entry_1405A2CE0(static_cast<Entry_1405A2CE0&&>(*pFirst));
+        new (pOut) Entry_1405A2CE0(static_cast<Entry_1405A2CE0&&>(*t_pFirst.value));
     }
     pThis->nSize = nCount;
 }

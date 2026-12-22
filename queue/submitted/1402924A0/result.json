@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402924A0",
+ "target": "sub_00000001402924A0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402924A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9faf8804149405e7dd5d7566ef877debe5dc55515d402a7545c25fc6d6faa2aa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:19:46",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2f5",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:02:23",
+   "released": "2026-12-16 15:09:05",
+   "reason": "upper clamp: original branches (cmp eax,[rcx]; jl; mov eax,[rcx]) where every non-volatile form gives cmov; tried if/ternary/early-return, local copy, std-style ref min/max all orders, pointer select; volatile gives branch but extra load. Likely PGO. 1 byte off after LTCG strip; see NOTES",
+   "compiles": 66,
+   "distance": 1004,
+   "last_problem": "sub_00000001402924A0: ours is 157 bytes, the original is 149",
+   "best": true
+  }
+ ]
+}

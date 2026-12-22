@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #include "D2Assert.h"
 
 namespace std
@@ -9,7 +11,7 @@ template <class T> const T& min(const T& a, const T& b) { return b < a ? b : a; 
 struct D2DataTablesStrc
 {
     char _unk0x00[0x1500];
-    int* pMaxValue;                 // 0x1500
+    int* pLimit_1500;                 // 0x1500
 };
 
 struct D2DataTablesSlotStrc
@@ -18,7 +20,7 @@ struct D2DataTablesSlotStrc
     void* pUnused08;
 };
 // iblis: differs each slot is 0x10 bytes (the index is scaled by 16)
-extern D2DataTablesSlotStrc g_0000000141E14C40[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
 struct Owner_1402924A0
 {
@@ -35,6 +37,7 @@ struct Entry_1402924A0
 };
 
 int sub_0000000140292180(Owner_1402924A0* pOwner, Entry_1402924A0* pEntry, unsigned char nArg);   // 0x0000000140292180
+// iblis: differs this unit declares it on its own view of the same types
 
 // 0x00000001402924A0
 int sub_00000001402924A0(Owner_1402924A0* pOwner, Entry_1402924A0* pEntry, int bAdd, unsigned char nArg)
@@ -42,12 +45,18 @@ int sub_00000001402924A0(Owner_1402924A0* pOwner, Entry_1402924A0* pEntry, int b
     if (!pOwner || !pEntry)
         return 0;
 
-    int nValue = pEntry->nValue;
+    // non-original: held in a one-member struct, which gives the original's register choice
+    struct Holder_nValue { int value; };
+    Holder_nValue t_nValue;
+    t_nValue.value = pEntry->nValue;
     if (bAdd && pEntry->nIndex == -1)
-        nValue += sub_0000000140292180(pOwner, pEntry, nArg);
+        t_nValue.value += sub_0000000140292180(pOwner, pEntry, nArg);
 
     D2_ASSERT(pOwner->nVersion >= 1 && pOwner->nVersion <= 3);
-    int* pMax = g_0000000141E14C40[pOwner->nVersion].pDataTables->pMaxValue;
-    int nResult = nValue > 0 ? nValue : 0;
-    return std::min(nResult, *pMax);
+    int* pMax = g_aDataTables[pOwner->nVersion].pDataTables->pLimit_1500;
+    int nResult = t_nValue.value > 0 ? t_nValue.value : 0;
+    if (nResult < *pMax)
+        return nResult;
+    // non-original: volatile read, keeps the original's second load behind the branch
+    return *(int volatile*)pMax;
 }

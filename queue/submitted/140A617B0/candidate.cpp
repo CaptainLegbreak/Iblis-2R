@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // FNV-1a over a NUL-terminated string (the loop LTCG made of 0x1400649B0's tail recursion).
 inline unsigned long long HashString_140A617B0(const char* pString, unsigned long long nHash)
 {
@@ -40,7 +41,8 @@ struct Key_140A617B0
 // 0x0000000140A617B0
 unsigned long long sub_0000000140A617B0(const Key_140A617B0& tKey)
 {
-    unsigned long long nHash = 0xCBF29CE484222325ull;
+    unsigned long long o_nHash = 0xCBF29CE484222325ull;
+    unsigned long long& nHash = o_nHash;
     nHash = HashDword_140A617B0(nHash, tKey.nFirst);
     nHash = HashByte_140A617B0(nHash, tKey.nSecond);
     for (unsigned int i = 0; i < tKey.nCount; ++i)
