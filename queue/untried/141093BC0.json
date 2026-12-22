@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 09:04:46Z",
+  "reason": "large-frame /GS function (__chkstk) calling submitted 0x14107A750 and two import slots; not started for time."
+ }
+]
