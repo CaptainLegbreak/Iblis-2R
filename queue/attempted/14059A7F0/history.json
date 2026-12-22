@@ -9,5 +9,16 @@
   "distance": 32,
   "last_problem": "sub_000000014059A7F0: ours is 157 bytes, the original is 159",
   "best": true
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:13:26Z",
+  "released": "2026-12-22 11:24:42Z",
+  "reason": "2r-c9q2: block copied through a memcpy copy ctor (no /GS cookie), all 12 body orders of {int, two bytes, owned ptr first/last} tried: best 24 bytes (attached, size equal). Left: our owned-pointer load (rsi) is always scheduled before the block/int/bytes loads, and the int/bytes get r8/r9/r10 in a different order than the original (r10 int, r8/r9 bytes). Same family as 0x14059BC70 and 0x140576160.",
+  "compiles": 17,
+  "distance": 24,
+  "last_problem": "Owner_14059A7F0::RemoveAt: 24 byte(s) differ, first at +0x1d: ours 48 8b 70 f8 0f 10 40 e0 / original 0f 10 40 e0 44 8b 50 f0",
+  "best": true
  }
 ]
