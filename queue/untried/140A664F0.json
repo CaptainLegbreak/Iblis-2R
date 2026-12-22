@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 07:18:19Z",
   "reason": "Arxan-protected neighbourhood"
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-22 07:36:06Z",
+  "reason": "Arxan junk bytes woven into the body before the tail call to protected 140A66620"
  }
 ]
