@@ -8,5 +8,16 @@
   "compiles": 11,
   "distance": null,
   "last_problem": "sub_0000000140856070+0xe: g_0000000141759CA8 is marked 0x141759ca8 but the original uses 0x178a9d50b"
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-22 07:27:44Z",
+  "released": "2026-12-22 07:28:22Z",
+  "reason": "ported from look-alike 1406DC570; differs (draft kept)",
+  "compiles": 3,
+  "distance": 18,
+  "last_problem": "sub_0000000140856070: 18 byte(s) differ, first at +0x7: ours 83 79 20 00 48 8d 05 00 / original 8d 05 2b 3c f0 00 48 89",
+  "best": true
  }
 ]
