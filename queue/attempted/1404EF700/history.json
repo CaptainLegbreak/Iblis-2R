@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:02:41Z",
+  "released": "2026-12-22 12:18:09Z",
+  "reason": "time computed before the map insert in the original; ours sinks it after the call; logic matches",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "Request_1404EF700::sub_00000001404EF700: ours is 268 bytes, the original is 284",
+  "best": true
+ }
+]
