@@ -40,9 +40,11 @@ struct Worker_140B653E0
 // 0x0000000140B653E0
 void sub_0000000140B653E0(Worker_140B653E0* pWorker)
 {
+    auto value = pWorker->tQueue;
     pWorker->tLock.Lock();
     sub_0000000140B6B170(pWorker->tQueue);
     pWorker->tLock.Unlock();
-    if (!sub_0000000140B6AF60(pWorker->tQueue))
+
+    if (!sub_0000000140B6AF60(value))
         pWorker->bIdle = true;
 }
