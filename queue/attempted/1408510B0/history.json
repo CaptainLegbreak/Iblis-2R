@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:45:38Z",
+  "released": "2026-12-22 08:50:00Z",
+  "reason": "Near miss in work/1408510B0/candidate.cpp: member function returning a refcounted handle by value (rcx unused this, rdx hidden return), request {name, arg, int, bool} to 140852DD0, then when the result is the missing placeholder g_141E4BEF0 picks g_141E4BEE0 if the name contains _NOISE (inline strncmp loop over each position) else g_141E4BEE8, releases the old (14084CCB0) and addrefs. Left: the inlined strncmp's induction (original steps the needle pointer and reads the name at (needle offset)-1; ours steps the name or both), the request sits at rsp+0x28 not +0x20, and the epilogue isn't duplicated for the addref path.",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "Library_1408510B0::sub_00000001408510B0: ours is 223 bytes, the original is 239",
+  "best": true
+ }
+]
