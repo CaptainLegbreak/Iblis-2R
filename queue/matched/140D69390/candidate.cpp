@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,16 +260,16 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_game_player_activity_changed_2eproto();   // 0x0000000140D69850
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F64C90;   // 0x0000000141F64C90
-extern void* g_0000000141F64CA0;   // 0x0000000141F64CA0
+extern void* PlayerActivityChanged_descriptor_;   // 0x0000000141F64C90
+extern void* PlayerActivityChanged_reflection_;   // 0x0000000141F64CA0
 struct Deletable_0000000140D697E0;
 struct Message_141DEB888
 {
     static Deletable_0000000140D697E0* default_instance_;   // 0x0000000141DEB888
 };
 extern const int g_000000014174B048[];   // 0x000000014174B048
-extern void* g_0000000141F64C88;   // 0x0000000141F64C88
-extern void* g_0000000141F64CA8;   // 0x0000000141F64CA8
+extern void* PlayerActivityChanged_SegmentDetails_descriptor_;   // 0x0000000141F64C88
+extern void* PlayerActivityChanged_SegmentDetails_reflection_;   // 0x0000000141F64CA8
 extern Deletable_0000000140D697E0* g_0000000141DEB880;   // 0x0000000141DEB880
 extern const int g_000000014174A138[];   // 0x000000014174A138
 
@@ -281,12 +281,12 @@ void sub_0000000140D69390()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_player_activity_changed.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_player_activity_changed.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F64C90 = (void*)file->message_type(0);
-    g_0000000141F64CA0 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F64C90, (Message_140712050* const&)Message_141DEB888::default_instance_, (const int*)g_000000014174B048, 0x10, 0x8, -1,
+    PlayerActivityChanged_descriptor_ = (void*)file->message_type(0);
+    PlayerActivityChanged_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)PlayerActivityChanged_descriptor_, (Message_140712050* const&)Message_141DEB888::default_instance_, (const int*)g_000000014174B048, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);
-    g_0000000141F64C88 = (void*)((const Descriptor_140712050*)g_0000000141F64C90)->nested_type(0);
-    g_0000000141F64CA8 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F64C88, (Message_140712050* const&)g_0000000141DEB880, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+    PlayerActivityChanged_SegmentDetails_descriptor_ = (void*)((const Descriptor_140712050*)PlayerActivityChanged_descriptor_)->nested_type(0);
+    PlayerActivityChanged_SegmentDetails_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)PlayerActivityChanged_SegmentDetails_descriptor_, (Message_140712050* const&)g_0000000141DEB880, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
 }

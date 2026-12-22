@@ -7,7 +7,7 @@ struct Owned_140D680F0
 struct Deletable_0000000140D67730;
 extern const char g_00000001417A3978[];   // 0x00000001417A3978
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern Deletable_0000000140D67730* g_0000000141DEB878;   // 0x0000000141DEB878
+extern Deletable_0000000140D67730* CompletedRespec_default_instance_;   // 0x0000000141DEB878
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
@@ -63,7 +63,7 @@ struct Element_140C8AFB0 : Base_140D680F0
     ~Element_140C8AFB0()
     {
         // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-        if ((void*)this != (void*)g_0000000141DEB878)
+        if ((void*)this != (void*)CompletedRespec_default_instance_)
         {
             pVtbl = g_00000001417A3978;
             if (pOwned18)

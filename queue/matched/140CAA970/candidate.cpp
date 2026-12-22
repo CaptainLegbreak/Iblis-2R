@@ -7,7 +7,7 @@ extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_0000000141793EA0[];   // 0x0000000141793EA0
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
-void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 
 // A string with a 16-byte inline buffer; the top bit of its capacity says the storage is its own buffer.
 struct String_140CAA970
@@ -83,7 +83,7 @@ struct Object_140CAA970
 
 inline Object_140CAA970* Construct_140CAA970(Object_140CAA970* pThis, void* pFirst, void* pSecond)
 {
-    sub_000000014066E350(pThis, pFirst, pSecond);
+    Object_14066E350(pThis, pFirst, pSecond);
     pThis->pVtbl = g_0000000141793EA0;
     pThis->p198 = 0;
     pThis->p1A0 = 0;

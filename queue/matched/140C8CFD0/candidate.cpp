@@ -25,7 +25,7 @@ struct Pool_140C8CFD0
     _RTL_SRWLOCK tLock;             // 0x1F0
 };
 
-void sub_0000000140690300(Array_140C8CFD0* pArray, unsigned long long nCount);   // 0x0000000140690300
+void Resize(Array_140C8CFD0* pArray, unsigned long long nCount);   // 0x0000000140690300
 
 // Under the pool's lock, makes sure the entry array exists and tells whether the current entry is in state 2.
 // 0x0000000140C8CFD0
@@ -33,7 +33,7 @@ bool sub_0000000140C8CFD0(Pool_140C8CFD0* pPool)
 {
     AcquireSRWLockExclusive(&pPool->tLock);
     if (!pPool->tEntries.nCapacity)
-        sub_0000000140690300(&pPool->tEntries, 8);
+        Resize(&pPool->tEntries, 8);
     bool bResult = pPool->tEntries.pData[pPool->nCurrent].nState == 2;
     ReleaseSRWLockExclusive(&pPool->tLock);
     return bResult;

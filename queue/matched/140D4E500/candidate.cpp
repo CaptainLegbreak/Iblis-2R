@@ -17,7 +17,7 @@ struct Child_140D4E500
     bool bVisible;                          // 0x50
 };
 
-void sub_0000000140D4ED70(struct Object_140D4E500* pThis, bool bValue);   // 0x0000000140D4ED70
+void ShowHeader(struct Object_140D4E500* pThis, bool bValue);   // 0x0000000140D4ED70
 
 struct Object_140D4E500
 {
@@ -29,7 +29,7 @@ struct Object_140D4E500
 // 0x0000000140D4E500
 void sub_0000000140D4E500(Object_140D4E500* pThis)
 {
-    sub_0000000140D4ED70(pThis, true);
+    ShowHeader(pThis, true);
     sub_000000014065D120(g_0000000141EF6910->group, pThis);
     Child_140D4E500** ppEnd = pThis->ppChildren + pThis->nChildren;
     for (Child_140D4E500** ppChild = pThis->ppChildren; ppChild != ppEnd; ++ppChild)

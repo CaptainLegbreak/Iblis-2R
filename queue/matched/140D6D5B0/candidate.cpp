@@ -170,7 +170,7 @@ extern const char g_00000001417A46A0[];   // 0x00000001417A46A0
 void sub_0000000140D6D520(void* p1, void* p2);   // 0x0000000140D6D520
 extern const char g_00000001417A4830[];   // 0x00000001417A4830
 extern void* g_0000000141DDCE50;   // 0x0000000141DDCE50
-extern Deletable_000000014075B2E0* g_0000000141DDCEC8;   // 0x0000000141DDCEC8
+extern Deletable_000000014075B2E0* Item_default_instance_;   // 0x0000000141DDCEC8
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000140D6D570();   // 0x0000000140D6D570
 
@@ -219,7 +219,7 @@ struct Links1_140D6D5B0
     void InitAsDefaultInstance()
     {
         *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &protobuf_AddDesc_common_user_data_2eproto);
-        *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCEC8, &protobuf_AddDesc_common_inventory_state_2eproto);
+        *(void**)((char*)this + 0x20) = DefaultInstance((void*&)Item_default_instance_, &protobuf_AddDesc_common_inventory_state_2eproto);
         *(void**)((char*)this + 0x28) = DefaultInstance((void*&)Deletable_000000014073EA00::default_instance_, &protobuf_AddDesc_common_game_context_2eproto);
     }
 };

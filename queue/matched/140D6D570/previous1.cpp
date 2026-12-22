@@ -1,0 +1,14 @@
+struct Object_140D6D570
+{
+    virtual ~Object_140D6D570();
+};
+
+extern Object_140D6D570* g_0000000141DEB8A0;   // 0x0000000141DEB8A0
+extern void* g_0000000141F64CE0;   // 0x0000000141F64CE0
+
+// 0x0000000140D6D570
+void sub_0000000140D6D570()
+{
+    delete g_0000000141DEB8A0;
+    delete (Object_140D6D570*)g_0000000141F64CE0;
+}

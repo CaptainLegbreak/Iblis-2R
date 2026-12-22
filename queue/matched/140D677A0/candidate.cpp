@@ -178,7 +178,7 @@ extern const char g_00000001417A3A10[];   // 0x00000001417A3A10
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 // file-local here: the link knew that nobody takes the address of a default instance pointer
-static Deletable_0000000140D67730* g_0000000141DEB870;   // 0x0000000141DEB870
+static Deletable_0000000140D67730* CompletedRespec_RespecDetails_default_instance_;   // 0x0000000141DEB870
 static void* g_0000000141DDCE50;   // 0x0000000141DDCE50
 static void* g_0000000141DDCE08;   // 0x0000000141DDCE08
 static Deletable_000000014075B2E0* g_0000000141DDCED0;   // 0x0000000141DDCED0
@@ -260,9 +260,9 @@ struct Links1_140D677A0
         if (g_0000000141DDCE50 == nullptr)
             protobuf_AddDesc_common_user_data_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141DDCE50;
-        if (g_0000000141DEB870 == nullptr)
+        if (CompletedRespec_RespecDetails_default_instance_ == nullptr)
             protobuf_AddDesc_game_completed_respec_2eproto();
-        *(void**)((char*)this + 0x20) = (void*)g_0000000141DEB870;
+        *(void**)((char*)this + 0x20) = (void*)CompletedRespec_RespecDetails_default_instance_;
         if (g_0000000141DDCE08 == nullptr)
             protobuf_AddDesc_common_character_details_2eproto();
         *(void**)((char*)this + 0x28) = (void*)g_0000000141DDCE08;
@@ -300,7 +300,7 @@ void protobuf_AddDesc_game_completed_respec_2eproto()
     sub_0000000140A808C0(g_00000001417A3620, 849);
     InternalRegisterGeneratedFile("game_completed_respec.proto", (void (*)(void*, void*))&sub_0000000140D676B0);
     Deletable_0000000140D67730::default_instance_ = (Deletable_0000000140D67730*)new Object1_140D677A0;
-    g_0000000141DEB870 = (Deletable_0000000140D67730*)new Object2_140D677A0;
+    CompletedRespec_RespecDetails_default_instance_ = (Deletable_0000000140D67730*)new Object2_140D677A0;
     ((Links1_140D677A0*)Deletable_0000000140D67730::default_instance_)->InitAsDefaultInstance();
     sub_0000000140A6C280(&sub_0000000140D67730);
 }

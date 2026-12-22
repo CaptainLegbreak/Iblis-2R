@@ -65,7 +65,7 @@ struct DetailsPanel_140D17990
     char pad0[0x168];
     Details_140D17990* pDetails;            // 0x168
 };
-void sub_0000000140CF2080(DetailsPanel_140D17990* pPanel, Rule_140D17990* pRule, int nMode);   // 0x0000000140CF2080
+void Select(DetailsPanel_140D17990* pPanel, Rule_140D17990* pRule, int nMode);   // 0x0000000140CF2080
 
 struct Owner_140D17990
 {
@@ -95,7 +95,7 @@ void Owner_140D17990::ShowRule(unsigned char nIndex)
     DetailsPanel_140D17990* pPanel = (DetailsPanel_140D17990*)sub_0000000140D0E050();
     if (pPanel)
     {
-        sub_0000000140CF2080(pPanel, &pList->pRules[nIndex], 0);
+        Select(pPanel, &pList->pRules[nIndex], 0);
         if (Details_140D17990* pDetails = pPanel->pDetails)
             pDetails->pRules = pRules;
     }

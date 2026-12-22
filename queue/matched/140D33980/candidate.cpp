@@ -11,7 +11,7 @@ struct IAllocator141A87F18
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern void* g_000000014179DB60[];   // 0x000000014179DB60
 
-void* sub_000000014066E350(void* pThis, void* pArg1, void* pArg2);   // 0x000000014066E350
+void* Object_14066E350(void* pThis, void* pArg1, void* pArg2);   // 0x000000014066E350
 
 struct Widget_140D33980
 {
@@ -26,7 +26,7 @@ struct Widget_140D33980
 
     Widget_140D33980(void* pArg1, void* pArg2)
     {
-        sub_000000014066E350(this, pArg1, pArg2);
+        Object_14066E350(this, pArg1, pArg2);
         bFlag = false;
         pVtbl = g_000000014179DB60;
         pData = nullptr;

@@ -11,7 +11,7 @@ public:
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern void* g_0000000141794CF8[];   // 0x0000000141794CF8
 
-void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 // iblis: differs this caller still passes its two arguments in rdx and r8; the base constructor itself takes only this
 
 
@@ -29,7 +29,7 @@ void* sub_0000000140CB6B30(void* pOwner, void* pFirst, void* pSecond)
     Object_140CB6B30* pObject = (Object_140CB6B30*)((Heap_140CB6B30*)g_0000000141A87F18)->Alloc(0x9D8, 4);
     if (pObject)
     {
-        sub_000000014066E350(pObject, pFirst, pSecond);
+        Object_14066E350(pObject, pFirst, pSecond);
         pObject->pVtbl = g_0000000141794CF8;
         pObject->nIndex = -1;
         memset(pObject->aData, 0, sizeof(pObject->aData));

@@ -6,7 +6,7 @@ struct Owned_140718EE0;
 void* sub_0000000140A6A0B0(void* pManager, void* pKey, Owned_140718EE0* pValue);   // 0x0000000140A6A0B0
 extern void* g_0000000141DEB8B8;   // 0x0000000141DEB8B8
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
-extern void* g_0000000141F64D38;   // 0x0000000141F64D38
+extern void* ItemSocketed_descriptor_;   // 0x0000000141F64D38
 
 // 0x0000000140D70340
 void sub_0000000140D70340(void* p1, void* p2)
@@ -18,7 +18,7 @@ void sub_0000000140D70340(void* p1, void* p2)
         protobuf_AddDesc_item_socketed_2eproto();
         pValue = g_0000000141DEB8B8;
     }
-    void* pKey = g_0000000141F64D38;
+    void* pKey = ItemSocketed_descriptor_;
     void* pManager = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pManager, pKey, (Owned_140718EE0*)pValue);
 }

@@ -3,7 +3,7 @@ typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long lon
 
 extern AllocHook_1407E3940 g_0000000141DE7268; // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, int nFlags); // 0x00000001407E2F70
-void* sub_0000000140F6F150(void* pObject);   // 0x0000000140F6F150
+void* Object_140F6F150(void* pObject);   // 0x0000000140F6F150
 
 // 0x0000000140F6EEF0
 void* sub_0000000140F6EEF0()
@@ -14,6 +14,6 @@ void* sub_0000000140F6EEF0()
     else
         pObject = sub_00000001407E2F70(0x68, 8, 0);
     if (pObject)
-        return sub_0000000140F6F150(pObject);
+        return Object_140F6F150(pObject);
     return nullptr;
 }

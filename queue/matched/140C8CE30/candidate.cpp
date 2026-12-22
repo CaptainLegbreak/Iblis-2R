@@ -42,7 +42,7 @@ struct Pool_0000000140C8CE30
 
 };
 
-void sub_000000014006B040(Array_0000000140C8CE30* pArray, unsigned long long nCount);   // 0x000000014006B040
+void Resize(Array_0000000140C8CE30* pArray, unsigned long long nCount);   // 0x000000014006B040
 // iblis: differs the local pool array type
 
 // Under the pool's lock, makes sure the entry array exists and tells whether the current entry is in state 2.
@@ -51,7 +51,7 @@ bool sub_0000000140C8CE30(Pool_0000000140C8CE30* pPool)
 {
     AcquireSRWLockExclusive(&pPool->tLock);
     if (!pPool->tEntries.nCapacity)
-        sub_000000014006B040(&pPool->tEntries, 1);
+        Resize(&pPool->tEntries, 1);
     bool bResult = pPool->tEntries.pData[pPool->nCurrent].nState == 2;
     ReleaseSRWLockExclusive(&pPool->tLock);
     return bResult;

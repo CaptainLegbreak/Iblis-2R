@@ -13,14 +13,14 @@ struct Entry_140C8C010
 void* sub_00000001406573A0(void* pEntry);   // 0x00000001406573A0
 void* sub_0000000140718AE0(void* pSettings);   // 0x0000000140718AE0
 void sub_0000000140C95BF0(void* pState);   // 0x0000000140C95BF0
-void sub_0000000140C91A70(Entry_140C8C010* pEntry);   // 0x0000000140C91A70
+void Advance(Entry_140C8C010* pEntry);   // 0x0000000140C91A70
 
 // 0x0000000140C8C010
 void sub_0000000140C8C010(Entry_140C8C010* pEntry)
 {
     sub_0000000140C95BF0(sub_0000000140718AE0(sub_00000001406573A0(pEntry)));
     AcquireSRWLockExclusive(&pEntry->tLock);
-    sub_0000000140C91A70(pEntry);
+    Advance(pEntry);
     pEntry->bPending = false;
     ReleaseSRWLockExclusive(&pEntry->tLock);
 }

@@ -7,7 +7,7 @@ struct Owned_140D74B80
 struct Object_140D74750;
 extern const char g_00000001417A5C38[];   // 0x00000001417A5C38
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern Object_140D74750* g_0000000141DEB8D8;   // 0x0000000141DEB8D8
+extern Object_140D74750* LevelLandmarkReached_default_instance_;   // 0x0000000141DEB8D8
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
@@ -62,7 +62,7 @@ struct Message_140D74B80 : Base_140D74B80
     ~Message_140D74B80()
     {
         // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-        if ((void*)this != (void*)g_0000000141DEB8D8)
+        if ((void*)this != (void*)LevelLandmarkReached_default_instance_)
         {
             pVtbl = g_00000001417A5C38;
             if (pOwned18)

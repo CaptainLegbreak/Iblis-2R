@@ -5,7 +5,7 @@ struct Allocator_140D00EF0
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_000000014179A608[];   // 0x000000014179A608
-void* sub_000000014066CA40(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066CA40
+void* Base_1406B8CB0(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066CA40
 
 #pragma pack(push, 4)
 struct Object_140D00EF0
@@ -30,7 +30,7 @@ struct Object_140D00EF0
 
 inline Object_140D00EF0* Construct_140D00EF0(Object_140D00EF0* pThis, void* pFirst, void* pSecond)
 {
-    sub_000000014066CA40(pThis, pFirst, pSecond);
+    Base_1406B8CB0(pThis, pFirst, pSecond);
     pThis->pVtbl = g_000000014179A608;
     pThis->pA88 = 0;
     pThis->nA90 = 0x64ull;

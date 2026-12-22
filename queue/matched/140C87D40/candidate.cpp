@@ -7,9 +7,9 @@ extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void*);
 
 struct Element_140C87D40{char unknown[0x68];int state;char tail[4];};
 struct SlotArray_140C87EF0{Element_140C87D40* data;long long count;};
-void sub_0000000140C92DC0(SlotArray_140C87EF0* pSlots, unsigned long long nCount);   // 0x0000000140C92DC0
-struct Owner_140C87D40{void* unknown;SlotArray_140C87EF0 slots;char gap[0x108-0x18];unsigned long long next;void* lock;bool active;Element_140C87D40* Current(){if(!slots.count)sub_0000000140C92DC0(&slots,2);return slots.data+next;}};
-inline Element_140C87D40* Acquire_140C87D40(Owner_140C87D40* self){AcquireSRWLockExclusive(&self->lock);if(!self->slots.count)sub_0000000140C92DC0(&self->slots,2);decltype(self->Current()) slot;if(self->active)slot=self->slots.data+self->next;else{slot=self->Current();_ReadWriteBarrier();self->active=true;slot->state=1;}ReleaseSRWLockExclusive(&self->lock);return slot;}
+void Resize(SlotArray_140C87EF0* pSlots, unsigned long long nCount);   // 0x0000000140C92DC0
+struct Owner_140C87D40{void* unknown;SlotArray_140C87EF0 slots;char gap[0x108-0x18];unsigned long long next;void* lock;bool active;Element_140C87D40* Current(){if(!slots.count)Resize(&slots,2);return slots.data+next;}};
+inline Element_140C87D40* Acquire_140C87D40(Owner_140C87D40* self){AcquireSRWLockExclusive(&self->lock);if(!self->slots.count)Resize(&self->slots,2);decltype(self->Current()) slot;if(self->active)slot=self->slots.data+self->next;else{slot=self->Current();_ReadWriteBarrier();self->active=true;slot->state=1;}ReleaseSRWLockExclusive(&self->lock);return slot;}
 
 struct Owner_140718AE0;
 struct Message_140718AE0;

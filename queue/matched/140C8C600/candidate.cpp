@@ -21,7 +21,7 @@ struct Array_0000000140C8C600
     unsigned long long nCount;
 };
 
-void Array_0000000140C8C600_Grow(Array_0000000140C8C600* pArray, unsigned long long nCount); // 0x000000014006ABD0
+void Resize(Array_0000000140C8C600* pArray, unsigned long long nCount); // 0x000000014006ABD0
 
 struct Object_0000000140C8C600
 {
@@ -38,7 +38,7 @@ bool sub_0000000140C8C600(Object_0000000140C8C600* pThis)
 {
     AcquireSRWLockExclusive(&pThis->tLock);
     if (pThis->tEntries.nCount == 0)
-        Array_0000000140C8C600_Grow(&pThis->tEntries, 8);
+        Resize(&pThis->tEntries, 8);
     const bool bResult = pThis->tEntries.pEntries[pThis->nCurrent].nState == 2;
     ReleaseSRWLockExclusive(&pThis->tLock);
     return bResult;

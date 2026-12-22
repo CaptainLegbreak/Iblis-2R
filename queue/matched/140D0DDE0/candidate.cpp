@@ -37,7 +37,7 @@ struct Panel_140D0DDE0
 
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-void sub_0000000140D0DF50(Panel_140D0DDE0* pPanel);   // 0x0000000140D0DF50
+void Refresh(Panel_140D0DDE0* pPanel);   // 0x0000000140D0DF50
 void sub_000000014066E0F0(Control* pControl);   // 0x000000014066E0F0
 void sub_000000014066E050(Control* pControl);   // 0x000000014066E050
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
@@ -51,7 +51,7 @@ void sub_0000000140D0DDE0(Panel_140D0DDE0* pPanel, bool bActive)
     if (bActive)
     {
         pPanel->pInput->Activate();
-        sub_0000000140D0DF50(pPanel);
+        Refresh(pPanel);
         Control* pButton = pPanel->pButton;
         if (pButton && g_0000000141EBE4B7)
         {

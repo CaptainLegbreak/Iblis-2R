@@ -4,7 +4,7 @@ struct Element_140F62300
     char data[0x30];
 };
 
-void sub_0000000140F624B0(Element_140F62300* pElement);   // 0x0000000140F624B0
+void Reset(Element_140F62300* pElement);   // 0x0000000140F624B0
 
 struct Array_140F62300
 {
@@ -23,7 +23,7 @@ inline void Array_140F62300::Resize(int nNewSize)
         unsigned long long i = (unsigned int)-nDelta;
         do
         {
-            sub_0000000140F624B0(pElement);
+            Reset(pElement);
             ++pElement;
         } while (--i != 0);
     }

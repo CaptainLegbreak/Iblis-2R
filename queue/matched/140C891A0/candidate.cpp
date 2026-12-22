@@ -16,7 +16,7 @@ void* sub_0000000140718AE0(void* pSettings);   // 0x0000000140718AE0
 void sub_0000000140C95BF0(void* pState);   // 0x0000000140C95BF0
 void* sub_00000001404E5770(void* pSettings);   // 0x00000001404E5770
 void sub_0000000140C97170(void* pState);   // 0x0000000140C97170
-void sub_0000000140C8F380(Object_140C891A0* pThis);   // 0x0000000140C8F380
+void Advance(Object_140C891A0* pThis);   // 0x0000000140C8F380
 
 // 0x0000000140C891A0
 void sub_0000000140C891A0(Object_140C891A0* pThis)
@@ -25,7 +25,7 @@ void sub_0000000140C891A0(Object_140C891A0* pThis)
     sub_0000000140C95BF0(sub_0000000140718AE0(pSettings));
     sub_0000000140C97170(sub_00000001404E5770(pSettings));
     AcquireSRWLockExclusive(&pThis->tLock);
-    sub_0000000140C8F380(pThis);
+    Advance(pThis);
     pThis->bPending = false;
     ReleaseSRWLockExclusive(&pThis->tLock);
 }

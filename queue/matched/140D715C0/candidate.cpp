@@ -257,7 +257,7 @@ static struct Deletable_0000000140759270* g_0000000141DDCEC0;   // 0x0000000141D
 static void* g_0000000141DDCE08;   // 0x0000000141DDCE08
 static struct Deletable_000000014073EA00* g_0000000141DDCE18;   // 0x0000000141DDCE18
 // iblis: differs the unit has several default instances
-static struct Deletable_0000000140759270* g_0000000141DDCEB8;   // 0x0000000141DDCEB8
+static struct Deletable_0000000140759270* Skill_default_instance_;   // 0x0000000141DDCEB8
 void protobuf_AddDesc_game_skill_point_used_2eproto();   // 0x0000000140D715C0
 
 // Points the default instance at the default instances of its message fields.
@@ -291,9 +291,9 @@ struct Links2_140D715C0
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_0000000141DDCEB8 == nullptr)
+        if (Skill_default_instance_ == nullptr)
             protobuf_AddDesc_common_skill_state_2eproto();
-        *(void**)((char*)this + 0x18) = (void*)g_0000000141DDCEB8;
+        *(void**)((char*)this + 0x18) = (void*)Skill_default_instance_;
     }
 };
 extern bool g_0000000141F718C2;   // 0x0000000141F718C2

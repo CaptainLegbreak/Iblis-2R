@@ -7,7 +7,7 @@ public:
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_000000014179C490[];   // 0x000000014179C490
 
-void* sub_000000014066E350(void* pThis, void* pArg1, void* pArg2);   // 0x000000014066E350
+void* Object_14066E350(void* pThis, void* pArg1, void* pArg2);   // 0x000000014066E350
 
 struct Object_0000000140D12830
 {
@@ -23,7 +23,7 @@ Object_0000000140D12830* sub_0000000140D12830(void* pUnused, void* pArg1, void* 
     Object_0000000140D12830* pObject = static_cast<Object_0000000140D12830*>(reinterpret_cast<Allocator_0000000140D12830*>(g_0000000141A87F18)->Alloc(0x180, 4));
     if (pObject)
     {
-        sub_000000014066E350(pObject, pArg1, pArg2);
+        Object_14066E350(pObject, pArg1, pArg2);
         pObject->pVtbl = g_000000014179C490;
         pObject->tList = {};
         return pObject;

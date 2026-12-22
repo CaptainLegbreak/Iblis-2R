@@ -258,7 +258,7 @@ static void* default_instance_;   // 0x0000000141DEB8F8
 static struct Deletable_000000014073EA00* g_0000000141DDCE18;   // 0x0000000141DDCE18
 // iblis: differs the unit has several default instances
 static void* g_0000000141DDCE70;   // 0x0000000141DDCE70
-static void* g_0000000141DDCEA0;   // 0x0000000141DDCEA0
+static void* GpuDetails_default_instance_;   // 0x0000000141DDCEA0
 static void* g_0000000141DDCE90;   // 0x0000000141DDCE90
 static void* g_0000000141DDCE68;   // 0x0000000141DDCE68
 void protobuf_AddDesc_performance_decrease_update_2eproto();   // 0x0000000140D7AF80
@@ -274,9 +274,9 @@ struct Links1_140D7AF80
         if (g_0000000141DDCE70 == nullptr)
             protobuf_AddDesc_settings_system_cpu_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141DDCE70;
-        if (g_0000000141DDCEA0 == nullptr)
+        if (GpuDetails_default_instance_ == nullptr)
             protobuf_AddDesc_settings_system_gpu_2eproto();
-        *(void**)((char*)this + 0x28) = (void*)g_0000000141DDCEA0;
+        *(void**)((char*)this + 0x28) = (void*)GpuDetails_default_instance_;
         if (g_0000000141DDCE90 == nullptr)
             protobuf_AddDesc_settings_system_memory_2eproto();
         *(void**)((char*)this + 0x30) = (void*)g_0000000141DDCE90;

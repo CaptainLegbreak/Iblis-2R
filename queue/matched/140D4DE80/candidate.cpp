@@ -6,7 +6,7 @@ struct Rec
 Rec* sub_0000000140D4DCC0(Rec* pElem); // 0x0000000140d4dcc0
 extern char g_0000000141A87F18[]; // 0x0000000141a87f18
 extern const char g_000000014179F588[]; // 0x000000014179f588
-void* sub_000000014066E350(void*, void*, void*); // 0x000000014066e350
+void* Object_14066E350(void*, void*, void*); // 0x000000014066e350
 extern "C" void* __cdecl memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
 struct Object
@@ -33,7 +33,7 @@ Object* sub_0000000140D4DE80(void*, void* pFirst, void* pSecond)
     if (pMemory)
     {
         Object* pThis = (Object*)pMemory;
-        sub_000000014066E350(pThis, pFirst, pSecond);
+        Object_14066E350(pThis, pFirst, pSecond);
         pThis->pVtbl = g_000000014179F588;
         memset(&pThis->p168, 0, 0x20);
         Rec* p = pThis->aStrings;

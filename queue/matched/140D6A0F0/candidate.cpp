@@ -7,7 +7,7 @@ struct Owned_140D6A0F0
 struct Deletable_0000000140D697E0;
 extern const char g_00000001417A3F88[];   // 0x00000001417A3F88
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern Deletable_0000000140D697E0* g_0000000141DEB888;   // 0x0000000141DEB888
+extern Deletable_0000000140D697E0* PlayerActivityChanged_default_instance_;   // 0x0000000141DEB888
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
@@ -63,7 +63,7 @@ struct Message_140D6A0F0 : Base_140D6A0F0
     ~Message_140D6A0F0()
     {
         // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-        if ((void*)this != (void*)g_0000000141DEB888)
+        if ((void*)this != (void*)PlayerActivityChanged_default_instance_)
         {
             pVtbl = g_00000001417A3F88;
             if (pOwned18)

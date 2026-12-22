@@ -16,7 +16,7 @@ struct Object_140CC27B0
 };
 
 struct sub_00000001406B8CB0_Object;
-sub_00000001406B8CB0_Object* sub_00000001406B8CB0(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001406B8CB0
+sub_00000001406B8CB0_Object* Object_1406B8CB0(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001406B8CB0
 
 // Allocates a 0xBD8-byte object (4-byte aligned), runs the base constructor, then sets its own vtable and clears 0xBD0.
 // 0x0000000140CC27B0
@@ -25,7 +25,7 @@ Object_140CC27B0* sub_0000000140CC27B0(void* pUnused, void* pFirst, void* pSecon
     Object_140CC27B0* pObject = (Object_140CC27B0*)reinterpret_cast<Allocator_140CC27B0*>(g_0000000141A87F18)->Alloc(0xBD8, 4);
     if (pObject)
     {
-        sub_00000001406B8CB0(pObject, pFirst, pSecond);
+        Object_1406B8CB0(pObject, pFirst, pSecond);
         pObject->pVtbl = g_0000000141795B78;
         pObject->nState = 0;
         return pObject;

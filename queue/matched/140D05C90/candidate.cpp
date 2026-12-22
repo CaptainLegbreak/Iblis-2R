@@ -7,7 +7,7 @@ public:
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern void* g_000000014179ACC8[];   // 0x000000014179ACC8
 
-void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 
 struct Object_140D05C90
 {
@@ -28,7 +28,7 @@ void* sub_0000000140D05C90(void* pOwner, void* pFirst, void* pSecond)
     Object_140D05C90* pObject = (Object_140D05C90*)((Heap_140D05C90*)g_0000000141A87F18)->Alloc(0x180, 4);
     if (pObject)
     {
-        sub_000000014066E350(pObject, pFirst, pSecond);
+        Object_14066E350(pObject, pFirst, pSecond);
         pObject->pVtbl = g_000000014179ACC8;
         pObject->p168 = 0;
         pObject->p170 = 0;

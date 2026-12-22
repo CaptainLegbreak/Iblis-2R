@@ -9,7 +9,7 @@ public:
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern void* g_0000000141795358[];   // 0x0000000141795358
 
-void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 // iblis: differs this caller still passes its two arguments in rdx and r8; the base constructor itself takes only this
 
 struct Object_0000000140CBAC30
@@ -27,7 +27,7 @@ void* sub_0000000140CBAC30(void* pOwner, void* pFirst, void* pSecond)
     void* pMemory = ((Heap_140D35330*)g_0000000141A87F18)->Alloc(0x170, 4);
     if (pMemory)
     {
-        sub_000000014066E350(pMemory, pFirst, pSecond);
+        Object_14066E350(pMemory, pFirst, pSecond);
         Object_0000000140CBAC30* pObject = (Object_0000000140CBAC30*)pMemory;
         pObject->b168 = false;
         pObject->pVtbl = g_0000000141795358;

@@ -7,7 +7,7 @@ struct Panel_140CB0900
 };
 
 extern bool g_0000000141DEB848;   // 0x0000000141DEB848
-void sub_000000014008D2C0(void* pChild);   // 0x000000014008D2C0
+void Reset(void* pChild);   // 0x000000014008D2C0
 void* sub_00000001400A8E90();   // 0x00000001400A8E90
 int sub_0000000140823E40(void* pSettings);   // 0x0000000140823E40
 void sub_0000000140CB1810(Panel_140CB0900* pPanel);   // 0x0000000140CB1810
@@ -15,7 +15,7 @@ void sub_0000000140CB1810(Panel_140CB0900* pPanel);   // 0x0000000140CB1810
 // 0x0000000140CB0900
 void sub_0000000140CB0900(Panel_140CB0900* pPanel)
 {
-    sub_000000014008D2C0(pPanel->tChild);
+    Reset(pPanel->tChild);
     pPanel->bEnabled = sub_0000000140823E40(sub_00000001400A8E90()) && !g_0000000141DEB848;
     sub_0000000140CB1810(pPanel);
 }

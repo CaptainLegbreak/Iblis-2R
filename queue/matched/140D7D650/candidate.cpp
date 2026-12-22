@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -256,8 +256,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_item_trade_completed_2eproto();   // 0x0000000140D7D9D0
 // the message's descriptor, reflection, default instance and field offsets
-extern void* g_0000000141F64E00;   // 0x0000000141F64E00
-extern void* g_0000000141F64DF0;   // 0x0000000141F64DF0
+extern void* TradeTransactionCompleted_descriptor_;   // 0x0000000141F64E00
+extern void* TradeTransactionCompleted_reflection_;   // 0x0000000141F64DF0
 extern void* default_instance_;   // 0x0000000141DEB900
 extern const int g_00000001417A73D8[];   // 0x00000001417A73D8
 
@@ -269,8 +269,8 @@ void sub_0000000140D7D650()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("item_trade_completed.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\item_trade_completed.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F64E00 = (void*)file->message_type(0);
-    g_0000000141F64DF0 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F64E00, (Message_140712050* const&)default_instance_, (const int*)g_00000001417A73D8, 0x10, 0x8, -1,
+    TradeTransactionCompleted_descriptor_ = (void*)file->message_type(0);
+    TradeTransactionCompleted_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)TradeTransactionCompleted_descriptor_, (Message_140712050* const&)default_instance_, (const int*)g_00000001417A73D8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x68);
 }

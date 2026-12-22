@@ -28,7 +28,7 @@ struct D2Object140C8C770Strc
     _RTL_SRWLOCK tLock;                 // 0x70
 };
 
-void sub_000000014015C260(D2Array140C8C770Strc* pArray, long long nSize);   // 0x000000014015C260
+void Resize(D2Array140C8C770Strc* pArray, long long nSize);   // 0x000000014015C260
 
 // 0x0000000140C8C770
 bool sub_0000000140C8C770(D2Object140C8C770Strc* pObject)
@@ -36,7 +36,7 @@ bool sub_0000000140C8C770(D2Object140C8C770Strc* pObject)
     AcquireSRWLockExclusive(&pObject->tLock);
     if (pObject->tEntries.nSize == 0)
     {
-        sub_000000014015C260(&pObject->tEntries, 1);
+        Resize(&pObject->tEntries, 1);
     }
     bool bResult = pObject->tEntries.pData[pObject->nCurrent].nState == 2;
     ReleaseSRWLockExclusive(&pObject->tLock);

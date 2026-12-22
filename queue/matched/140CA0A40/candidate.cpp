@@ -21,7 +21,7 @@ struct Worker_0000000140CA0A40
 
 extern Worker_0000000140CA0A40 g_0000000141F58EA0;   // 0x0000000141F58EA0
 extern void* g_0000000141F58EB0;   // 0x0000000141F58EB0
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 
 void Worker_0000000140CA0A40_Wait(Worker_0000000140CA0A40* pWorker, int nArg); // 0x0000000140CA3C20
 void sub_00000001407D0100(); // 0x00000001407D0100
@@ -36,7 +36,7 @@ void sub_0000000140CA0A40()
         sub_00000001407D0100();
         if (g_0000000141F58EB0)
             {
-            Allocator_0000000140CA0A40* pAllocator = reinterpret_cast<Allocator_0000000140CA0A40*>(g_0000000141D0B100);
+            Allocator_0000000140CA0A40* pAllocator = reinterpret_cast<Allocator_0000000140CA0A40*>(allocator);
             pAllocator->pVtbl->Free(pAllocator, g_0000000141F58EB0);
         }
         g_0000000141F58EB0 = 0;

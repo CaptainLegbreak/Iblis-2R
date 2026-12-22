@@ -7,7 +7,7 @@ struct IAllocator
 extern char g_0000000141A87F18[];               // 0x0000000141A87F18
 extern const char g_00000001417973C8[];         // 0x00000001417973C8
 
-void* sub_000000014066CA40(void* pMemory, void* pArg1, void* pArg2);   // 0x000000014066CA40
+void* Base_1406B8CB0(void* pMemory, void* pArg1, void* pArg2);   // 0x000000014066CA40
 
 struct Object_140CD1710
 {
@@ -29,7 +29,7 @@ Object_140CD1710* sub_0000000140CD1710(void* pUnused, void* pArg1, void* pArg2)
         reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Alloc(0xAA0, 4));
     if (pObject)
     {
-        sub_000000014066CA40(pObject, pArg1, pArg2);
+        Base_1406B8CB0(pObject, pArg1, pArg2);
         pObject->nA88 = 0;
         pObject->pVtbl = g_00000001417973C8;
         pObject->nA8C = 1;

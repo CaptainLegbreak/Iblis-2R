@@ -2,7 +2,7 @@
 // Constructs the object on top of its base: sets the kind to 8, installs its vtable,
 // starts an empty short string at +0xA90 and clears the list at +0xAB8.
 
-void* sub_000000014066CA40(void* pMemory, void* pArg1, void* pArg2);   // 0x000000014066CA40
+void* Base_1406B8CB0(void* pMemory, void* pArg1, void* pArg2);   // 0x000000014066CA40
 
 extern const char g_0000000141795828[];   // 0x0000000141795828
 // iblis: differs this unit's own types for the same values

@@ -5,7 +5,7 @@ struct Allocator { virtual void Slot0(); virtual void Slot1(); virtual void Slot
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100(); // 0x00000001407D0100
 // iblis: differs verified initializer return is unused.
-extern char g_0000000141D0B100[]; // 0x0000000141D0B100
+extern char allocator[]; // 0x0000000141D0B100
 
 struct Node_0000000140CA3D00
 {
@@ -61,7 +61,7 @@ void sub_0000000140CA3C20(List_0000000140CA3D00* pCache, Node_0000000140CA3D00* 
         sub_00000001407D0100();
         void* pData = pEntry->pData;
         if (pData)
-            reinterpret_cast<Allocator*>(g_0000000141D0B100)->Free(pData);
+            reinterpret_cast<Allocator*>(allocator)->Free(pData);
         pEntry->pData = 0;
         pEntry->nSize = 0;
         pEntry->pKey = 0;

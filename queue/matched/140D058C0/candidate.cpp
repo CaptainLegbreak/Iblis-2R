@@ -11,7 +11,7 @@ struct Widget {
 };
 void sub_00000001406678E0(Widget*, void*); // 0x1406678E0
 // iblis: differs The widget dispatcher takes both the panel and event as in the submitted 1406678E0 definition.
-Point* sub_0000000140663EB0(Widget*, Point*, int); // 0x140663EB0
+Point* GetFrameSize(Widget*, Point*, int); // 0x140663EB0
 
 // A panel that follows the position of a widget it embeds.
 struct AnchoredPanel_140D058C0 : Widget {
@@ -27,7 +27,7 @@ void sub_0000000140D058C0(AnchoredPanel_140D058C0* panel, WidgetEvent* event)
     if (event->id == sub_00000001400649B0(g_00000001417177B1, 12638242176137052546ULL) &&
         event->target == sub_00000001400649B0(g_0000000141720D29, 12638243275648680757ULL)) {
         Point temp;
-        Point pos = *sub_0000000140663EB0(&panel->tAnchor, &temp, 0);
+        Point pos = *GetFrameSize(&panel->tAnchor, &temp, 0);
         panel->x = pos.x;
         panel->y = pos.y;
     }

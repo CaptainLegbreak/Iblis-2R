@@ -33,7 +33,7 @@ struct Owner_140C8BEF0
     _RTL_SRWLOCK tLock;                     // +0xA0
 };
 
-void sub_00000001404E9500(Array_140C8BFB0* pData, unsigned long long nCapacity);   // 0x00000001404E9500
+void Resize(Array_140C8BFB0* pData, unsigned long long nCapacity);   // 0x00000001404E9500
 void sub_0000000140C792A0(void* pPool, Slot_140C8BFB0* pSlot);   // 0x0000000140C792A0
 
 // Under the lock: creates the slots on first use, hands the current slot back to the manager's pool, resets it, then
@@ -43,7 +43,7 @@ void sub_0000000140C8BEF0(Owner_140C8BEF0* pOwner)
 {
     AcquireSRWLockExclusive(&pOwner->tLock);
     if (pOwner->tSlots.nCapacity == 0)
-        sub_00000001404E9500(&pOwner->tSlots, 2);
+        Resize(&pOwner->tSlots, 2);
     Slot_140C8BFB0* pSlot = &pOwner->tSlots.pData[pOwner->nCurrent];
     sub_0000000140C792A0((char*)sub_0000000140C062C0() + 0x5087A8, pSlot);
     pSlot->nState = 0;

@@ -15,7 +15,7 @@ struct Pool140C887C0
     Element140C887C0* pData;
     long long nCapacity;
 };
-void sub_0000000140C93630(Pool140C887C0* pPool, long long nCount);   // 0x0000000140C93630
+void Resize(Pool140C887C0* pPool, long long nCount);   // 0x0000000140C93630
 struct D2Object140C887C0Strc
 {
     void* pUnused00;
@@ -33,7 +33,7 @@ bool sub_0000000140C887C0(D2Object140C887C0Strc* pObject)
     AcquireSRWLockExclusive(&pObject->Lock);
     if (pObject->Pool.nCapacity == 0)
     {
-        sub_0000000140C93630(&pObject->Pool, 4);
+        Resize(&pObject->Pool, 4);
     }
     bool bResult = pObject->Pool.pData[pObject->nIndex].nState == 2;
     ReleaseSRWLockExclusive(&pObject->Lock);

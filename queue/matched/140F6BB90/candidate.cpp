@@ -16,7 +16,7 @@ struct Element_140F6BB90
     char pad00[0x28];
 };
 
-void sub_0000000140F07FB0(Element_140F6BB90* pElement);   // 0x0000000140F07FB0
+void Reset(Element_140F6BB90* pElement);   // 0x0000000140F07FB0
 
 struct Array_140F6BB90
 {
@@ -33,7 +33,7 @@ void sub_0000000140F6BB90(Array_140F6BB90* pThis)
     unsigned int nCount = pThis->nCount;
     Element_140F6BB90* pEnd = pThis->pData + nCount;
     for (int i = -(int)nCount; i < 0; ++i)
-        sub_0000000140F07FB0(&pEnd[i]);
+        Reset(&pEnd[i]);
     if (pThis->pData)
     {
         Free_140F6BB90(pThis->pData);

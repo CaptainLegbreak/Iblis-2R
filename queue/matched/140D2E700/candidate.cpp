@@ -7,7 +7,7 @@ extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_000000014179D8D0[];   // 0x000000014179D8D0
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
-void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 
 // An array that starts out in the storage that follows it; the top bit of its capacity says so.
 struct Array_140D2E700
@@ -50,7 +50,7 @@ struct Object_140D2E700
 
 inline Object_140D2E700* Construct_140D2E700(Object_140D2E700* pThis, void* pFirst, void* pSecond)
 {
-    sub_000000014066E350(pThis, pFirst, pSecond);
+    Object_14066E350(pThis, pFirst, pSecond);
     pThis->pVtbl = g_000000014179D8D0;
     pThis->n168 = 12;
     pThis->p170 = 0;

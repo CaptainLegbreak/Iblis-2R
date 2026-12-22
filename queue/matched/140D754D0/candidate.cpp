@@ -196,7 +196,7 @@ struct RepeatedPtrField_140724610
 };
 struct SubMerge_14075A760
 {
-    void sub_000000014075A760(const void* pFrom);   // 0x000000014075A760
+    void MergeFrom(const void* pFrom);   // 0x000000014075A760
     // iblis: differs called here on the sub-message; the established declaration only takes its address
 };
 Message_140718AE0* sub_0000000140718AE0(Owner_140718AE0* pThis);   // 0x0000000140718AE0
@@ -252,7 +252,7 @@ void Message_0000000140D754D0::MergeFrom(const Message_0000000140D754D0& from)
         }
         if (from.has_40())
         {
-            ((SubMerge_14075A760*)sub_0000000140727B60((Message_140727B60*)this))->sub_000000014075A760(from.get_40());
+            ((SubMerge_14075A760*)sub_0000000140727B60((Message_140727B60*)this))->MergeFrom(from.get_40());
         }
         if (from.has_48())
         {

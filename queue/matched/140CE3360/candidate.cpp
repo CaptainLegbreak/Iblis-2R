@@ -7,7 +7,7 @@ extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_0000000141798940[];   // 0x0000000141798940
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
-void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 
 #pragma pack(push, 4)
 struct Object_140CE3360
@@ -58,7 +58,7 @@ struct Object_140CE3360
 
 inline Object_140CE3360* Construct_140CE3360(Object_140CE3360* pThis, void* pFirst, void* pSecond)
 {
-    sub_000000014066E350(pThis, pFirst, pSecond);
+    Object_14066E350(pThis, pFirst, pSecond);
     pThis->b1A0 = false;
     pThis->b1A1 = true;
     pThis->p168 = 0;

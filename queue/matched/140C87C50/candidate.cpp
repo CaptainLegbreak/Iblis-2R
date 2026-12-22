@@ -25,14 +25,14 @@ struct sub_0000000140C87C50_Object
     _RTL_SRWLOCK tLock;                     // 0x230
 };
 
-void sub_0000000140104940(sub_0000000140C87C50_Array* pArray, int nCount);   // 0x0000000140104940
+void Resize(sub_0000000140C87C50_Array* pArray, int nCount);   // 0x0000000140104940
 
 // 0x0000000140C87C50
 bool sub_0000000140C87C50(sub_0000000140C87C50_Object* pThis)
 {
     AcquireSRWLockExclusive(&pThis->tLock);
     if (!pThis->tEntries.nCount)
-        sub_0000000140104940(&pThis->tEntries, 8);
+        Resize(&pThis->tEntries, 8);
     bool bResult = pThis->tEntries.pData[pThis->nCurrent].nState == 2;
     ReleaseSRWLockExclusive(&pThis->tLock);
     return bResult;

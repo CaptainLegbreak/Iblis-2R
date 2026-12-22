@@ -159,10 +159,10 @@ struct Object_140D73900;
 Message_140718AE0* sub_0000000140718AE0(Owner_140718AE0* pThis);   // 0x0000000140718AE0
 struct SubMerge_140749830
 {
-    void sub_0000000140749830(const void* pFrom);   // 0x0000000140749830
+    void MergeFrom(const void* pFrom);   // 0x0000000140749830
 };
 
-extern Object_140D73900* g_0000000141DEB8D0;   // 0x0000000141DEB8D0
+extern Object_140D73900* LobbyActivityChanged_default_instance_;   // 0x0000000141DEB8D0
 
 struct Default_141DEB8D0
 {
@@ -193,7 +193,7 @@ void Message_0000000140D74250::MergeFrom(const Message_0000000140D74250& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<SubMerge_140749830*>(sub_0000000140718AE0(reinterpret_cast<Owner_140718AE0*>(this)))->sub_0000000140749830(from.f_18 ? from.f_18 : reinterpret_cast<Default_141DEB8D0*>(g_0000000141DEB8D0)->f_18);
+            reinterpret_cast<SubMerge_140749830*>(sub_0000000140718AE0(reinterpret_cast<Owner_140718AE0*>(this)))->MergeFrom(from.f_18 ? from.f_18 : reinterpret_cast<Default_141DEB8D0*>(LobbyActivityChanged_default_instance_)->f_18);
         }
         if (from.has_20())
         {

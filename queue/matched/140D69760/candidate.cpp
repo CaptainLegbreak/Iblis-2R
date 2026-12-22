@@ -13,8 +13,8 @@ extern Deletable_0000000140714120* g_0000000141DEB888;   // 0x0000000141DEB888
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140714120* g_0000000141DEB880;   // 0x0000000141DEB880
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern void* g_0000000141F64C90;   // 0x0000000141F64C90
-extern void* g_0000000141F64C88;   // 0x0000000141F64C88
+extern void* PlayerActivityChanged_descriptor_;   // 0x0000000141F64C90
+extern void* PlayerActivityChanged_SegmentDetails_descriptor_;   // 0x0000000141F64C88
 
 void sub_0000000140D696D0(void* p1, void* p2);   // 0x0000000140D696D0
 void protobuf_AddDesc_game_player_activity_changed_2eproto();   // 0x0000000140D69850
@@ -31,7 +31,7 @@ void* sub_0000000140D69760(void* p1, void* p2)
         protobuf_AddDesc_game_player_activity_changed_2eproto();
         pFirst = g_0000000141DEB888;
     }
-    void* pFirstName = g_0000000141F64C90;
+    void* pFirstName = PlayerActivityChanged_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_0000000140714120* pSecond = g_0000000141DEB880;
@@ -40,7 +40,7 @@ void* sub_0000000140D69760(void* p1, void* p2)
         protobuf_AddDesc_game_player_activity_changed_2eproto();
         pSecond = g_0000000141DEB880;
     }
-    void* pSecondName = g_0000000141F64C88;
+    void* pSecondName = PlayerActivityChanged_SegmentDetails_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
 }

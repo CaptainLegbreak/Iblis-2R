@@ -24,7 +24,7 @@ struct Message_000000014072EDD0
     virtual void Slot1();
     virtual void Slot2();
     virtual void Clear();
-    void sub_000000014072EDD0(const Message_000000014072EDD0& from);   // 0x000000014072EDD0
+    void MergeFrom(const Message_000000014072EDD0& from);   // 0x000000014072EDD0
 };
 
 // The generated message.
@@ -52,21 +52,21 @@ struct Msg_140C90D90
         pField58 = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
     }
-    void sub_000000014072EDD0(const Msg_140C90D90& from)
+    void MergeFrom(const Msg_140C90D90& from)
     {
-        ((Message_000000014072EDD0*)this)->sub_000000014072EDD0((const Message_000000014072EDD0&)from);
+        ((Message_000000014072EDD0*)this)->MergeFrom((const Message_000000014072EDD0&)from);
     }
     Msg_140C90D90(const Msg_140C90D90& from) : pVtbl(g_000000014174C638), pMetadata(0)
     {
         SharedCtor();
-        sub_000000014072EDD0(from);
+        MergeFrom(from);
     }
     Msg_140C90D90& operator=(const Msg_140C90D90& from)
     {
         if (&from != this)
         {
             ((Message_000000014072EDD0*)this)->Clear();
-            sub_000000014072EDD0(from);
+            MergeFrom(from);
         }
         return *this;
     }
@@ -88,7 +88,7 @@ struct Element_140C90D90
 
 struct Array_1400D4B00
 {
-    void sub_00000001400D4B00(unsigned long long nNewSize);   // 0x00000001400D4B00
+    void Resize(unsigned long long nNewSize);   // 0x00000001400D4B00
 };
 
 struct Vector_140C90D90
@@ -100,7 +100,7 @@ struct Vector_140C90D90
 
     Element_140C90D90* begin() { return pData; }
     Element_140C90D90* end() { return pData + nSize; }
-    void resize(unsigned long long nNewSize) { ((Array_1400D4B00*)this)->sub_00000001400D4B00(nNewSize); }
+    void resize(unsigned long long nNewSize) { ((Array_1400D4B00*)this)->Resize(nNewSize); }
 };
 
 inline void Swap(Element_140C90D90& a, Element_140C90D90& b)
@@ -112,7 +112,7 @@ inline void Swap(Element_140C90D90& a, Element_140C90D90& b)
     if (&tTemp.tMessage != &b.tMessage)
     {
         ((Message_000000014072EDD0*)&b.tMessage)->Clear();
-        b.tMessage.sub_000000014072EDD0(tTemp.tMessage);
+        b.tMessage.MergeFrom(tTemp.tMessage);
         nState = tTemp.nInUse;
     }
     b.nInUse = nState;

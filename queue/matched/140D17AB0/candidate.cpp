@@ -18,7 +18,7 @@ struct String_140035890
 
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 struct Inner_1405A26B0;
-void sub_0000000140088E90(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
+void MoveFrom(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
 
 struct TempString_140D17AB0 : String_140035890
 {
@@ -71,7 +71,7 @@ String_140035890* sub_0000000140D17AB0(Owner_140D17AB0* pThis, String_140035890*
         if (pEntry)
         {
             TempString_140D17AB0 tName(pEntry->pName, pEntry->nNameLength);
-            sub_0000000140088E90(reinterpret_cast<Inner_1405A26B0*>(pOut), reinterpret_cast<Inner_1405A26B0*>(static_cast<String_140035890*>(&tName)));
+            MoveFrom(reinterpret_cast<Inner_1405A26B0*>(pOut), reinterpret_cast<Inner_1405A26B0*>(static_cast<String_140035890*>(&tName)));
         }
     }
     return pOut;

@@ -5,7 +5,7 @@ struct Allocator_140CC6100
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern void* g_0000000141796620[];   // 0x0000000141796620
-void* sub_0000000140CBE440(void* pMemory, void* pFirst, void* pSecond);   // 0x0000000140CBE440
+void* Object_140CBE440(void* pMemory, void* pFirst, void* pSecond);   // 0x0000000140CBE440
 
 // A string with a 16-byte inline buffer; the top bit of its capacity says the storage is its own buffer.
 struct String_140CC6100
@@ -42,7 +42,7 @@ struct Object_140CC6100
 
 inline Object_140CC6100* Construct_140CC6100(Object_140CC6100* pThis, void* pFirst, void* pSecond)
 {
-    sub_0000000140CBE440(pThis, pFirst, pSecond);
+    Object_140CBE440(pThis, pFirst, pSecond);
     pThis->pVtbl = g_0000000141796620;
     pThis->tAD0.Init();
     pThis->nAF8 = 2;

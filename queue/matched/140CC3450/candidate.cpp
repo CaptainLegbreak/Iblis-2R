@@ -5,7 +5,7 @@ struct Allocator_140CC3450
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_0000000141795ED0[];   // 0x0000000141795ED0
-void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 // iblis: differs the caller passes the constructor its two arguments, which its body may never read
 
 #pragma pack(push, 4)
@@ -32,7 +32,7 @@ struct Object_140CC3450
 
 inline Object_140CC3450* Construct_140CC3450(Object_140CC3450* pThis, void* pFirst, void* pSecond)
 {
-    sub_000000014066E350(pThis, pFirst, pSecond);
+    Object_14066E350(pThis, pFirst, pSecond);
     pThis->b1A0 = false;
     pThis->b1A1 = true;
     pThis->p168 = 0;

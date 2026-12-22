@@ -10,7 +10,7 @@ struct sub_0000000140F66FB0_Object
 };
 
 void sub_0000000140F66BD0(sub_0000000140F66FB0_Object* pThis);   // 0x0000000140F66BD0
-void sub_0000000140F65B50(sub_0000000140F66FB0_Object* pThis);   // 0x0000000140F65B50
+void Object_140F65B50(sub_0000000140F66FB0_Object* pThis);   // 0x0000000140F65B50
 
 // 0x0000000140F66FB0
 sub_0000000140F66FB0_Object* sub_0000000140F66FB0(sub_0000000140F66FB0_Object* pThis)
@@ -18,7 +18,7 @@ sub_0000000140F66FB0_Object* sub_0000000140F66FB0(sub_0000000140F66FB0_Object* p
     if (pThis)
     {
         sub_0000000140F66BD0(pThis);
-        sub_0000000140F65B50(pThis);
+        Object_140F65B50(pThis);
         pThis->pVtbl = g_00000001417B0D70;
         pThis->pFirst = nullptr;
         pThis->pSecond = nullptr;
