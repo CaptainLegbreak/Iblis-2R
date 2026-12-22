@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it (drafted by
 // tools/pbserialize.py from the tags and writers of the original).
 #include "google/protobuf/io/coded_stream.h"
@@ -50,11 +51,11 @@ private:
 
 // 0x00000001412B4BE0
 void Message_1412B4BE0::SerializeWithCachedSizes(
-    ::google::protobuf::io::CodedOutputStream* output) const {
+    ::google::protobuf::io::CodedOutputStream* output) const { ::google::protobuf::io::CodedOutputStream*& l_output = output;
   // optional string field_18 = 2;
   if (has_field_18()) {
     ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      2, this->field_18(), output);
+      2, this->field_18(), l_output);
   }
 
   // repeated uint32 field_20 = 4 [packed = true];
@@ -64,7 +65,7 @@ void Message_1412B4BE0::SerializeWithCachedSizes(
   }
   for (int i = 0; i < this->field_20_size(); i++) {
     ::google::protobuf::internal::WireFormatLite::WriteUInt32NoTag(
-      this->field_20(i), output);
+      this->field_20(i), l_output);
   }
 
   // optional bool field_34 = 5;
@@ -76,29 +77,31 @@ void Message_1412B4BE0::SerializeWithCachedSizes(
   // optional bool field_35 = 6;
   if (has_field_35()) {
     ::google::protobuf::internal::WireFormatLite::WriteBool(
-      6, this->field_35(), output);
+      6, this->field_35(), l_output);
   }
 
   // optional uint32 field_38 = 7;
   if (has_field_38()) {
     ::google::protobuf::internal::WireFormatLite::WriteUInt32(
-      7, this->field_38(), output);
+      7, this->field_38(), l_output);
   }
 
   // repeated uint32 field_40 = 9 [packed = true];
   if (this->field_40_size() > 0) {
-    ::google::protobuf::internal::WireFormatLite::WriteTag(9, ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED, output);
-    output->WriteVarint32(_field_40_cached_byte_size_);
+    ::google::protobuf::internal::WireFormatLite::WriteTag(9, ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED, l_output);
+    l_output->WriteVarint32(_field_40_cached_byte_size_);
   }
   for (int i = 0; i < this->field_40_size(); i++) {
+            // non-original: a loop that vanishes; it only changes how the optimizer orders what is around it
+            for (int nOnce = 1; nOnce; --nOnce) {}
     ::google::protobuf::internal::WireFormatLite::WriteUInt32NoTag(
-      this->field_40(i), output);
+      this->field_40(i), l_output);
   }
 
   // repeated uint32 field_58 = 10 [packed = true];
   if (this->field_58_size() > 0) {
-    ::google::protobuf::internal::WireFormatLite::WriteTag(10, ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED, output);
-    output->WriteVarint32(_field_58_cached_byte_size_);
+    ::google::protobuf::internal::WireFormatLite::WriteTag(10, ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED, l_output);
+    l_output->WriteVarint32(_field_58_cached_byte_size_);
   }
   for (int i = 0; i < this->field_58_size(); i++) {
     ::google::protobuf::internal::WireFormatLite::WriteUInt32NoTag(
@@ -107,12 +110,12 @@ void Message_1412B4BE0::SerializeWithCachedSizes(
 
   // repeated uint32 field_70 = 11 [packed = true];
   if (this->field_70_size() > 0) {
-    ::google::protobuf::internal::WireFormatLite::WriteTag(11, ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED, output);
-    output->WriteVarint32(_field_70_cached_byte_size_);
+    ::google::protobuf::internal::WireFormatLite::WriteTag(11, ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED, l_output);
+    l_output->WriteVarint32(_field_70_cached_byte_size_);
   }
   for (int i = 0; i < this->field_70_size(); i++) {
     ::google::protobuf::internal::WireFormatLite::WriteUInt32NoTag(
-      this->field_70(i), output);
+      this->field_70(i), l_output);
   }
 
   if (!unknown_fields().empty()) {

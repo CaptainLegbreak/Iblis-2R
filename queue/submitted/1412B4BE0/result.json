@@ -1,0 +1,69 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412B4BE0",
+ "target": "Message_1412B4BE0::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::UnknownFieldSet::empty, google::protobuf::VUnknownField::?$BlzVector::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteUInt32NoTag, google::protobuf::internal::WireFormatLite::WriteBoolNoTag, google::protobuf::internal::WireFormatLite::WriteUInt32, google::protobuf::internal::WireFormatLite::WriteBool, Message_1412B4BE0::has_field_18, Message_1412B4BE0::field_18, Message_1412B4BE0::field_20_size, Message_1412B4BE0::field_20, Message_1412B4BE0::has_field_34, Message_1412B4BE0::field_34, Message_1412B4BE0::has_field_35, Message_1412B4BE0::field_35, Message_1412B4BE0::has_field_38, Message_1412B4BE0::field_38, Message_1412B4BE0::field_40_size, Message_1412B4BE0::field_40, Message_1412B4BE0::field_58_size, Message_1412B4BE0::field_58, Message_1412B4BE0::field_70_size, Message_1412B4BE0::field_70, Message_1412B4BE0::unknown_fields, google::protobuf::I::?$RepeatedField::size, google::protobuf::I::?$RepeatedField::Get"
+ ],
+ "functions_verified": [
+  "0x00000001412B4BE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e23176de4fb710040bf3651cf42c6238ef581f1dee6457144451779dc3153e3f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 21:27:07",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 01:57:57Z",
+   "released": "2026-12-22 01:58:54Z",
+   "reason": "tools/pbserialize.py draft, no mode EQUAL, nothing tried by hand: Message_1412B4BE0::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x1d9: ours 03 e8 00 00 00 00 ff c5 / original 18 e8 71 6c 7b ff ff c5",
+   "compiles": 4,
+   "distance": 1,
+   "last_problem": "Message_1412B4BE0::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x1d9: ours 03 e8 00 00 00 00 ff c5 / original 18 e8 71 6c 7b ff ff c5",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:45:01Z",
+   "released": "2026-12-22 02:45:54Z",
+   "reason": "generated drafts: serialize: DIFF Message_1412B5050::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x1d9: ours 03 e8 00 00 00 00 ff c5 / original 18 e8 71 6c 7b ff ff c5 ; array: NODRAFT no caller of 0x1412B4BE0 shows what its message is; plain: NODRAFT no cached size; serialize-own: DIFF Message_1412B4BE0::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x1d9: ours 03 e8 00 00 00 00 ff c5 / original 18 e8 71 6c 7b ff ff c5 ; array-helpers: NODRAFT no caller of 0x1412B4BE0 shows what its message is; array-ipra: NODRAFT no caller of 0x1412B4BE0 shows what its message is; array-own",
+   "compiles": 2,
+   "distance": 1,
+   "last_problem": "Message_1412B4BE0::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x1d9: ours 03 e8 00 00 00 00 ff c5 / original 18 e8 71 6c 7b ff ff c5"
+  },
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:32:03Z",
+   "released": "2026-12-22 04:33:07Z",
+   "reason": "1 byte: SIB order in the last packed loop only ([rax+rbx] in the original, [rbx+rax] ours; the three earlier loops match). Tried field_70_.Get(i), data()[i], *(data()+i), i[data()]: no change",
+   "compiles": 9,
+   "distance": 1,
+   "last_problem": "Message_1412B4BE0::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x1d9: ours 03 e8 00 00 00 00 ff c5 / original 18 e8 71 6c 7b ff ff c5"
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:33:47Z",
+   "released": "2026-12-22 04:36:18Z",
+   "reason": "generated drafts: serialize: DIFF Message_1412B5050::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x1d9: ours 03 e8 00 00 00 00 ff c5 / original 18 e8 71 6c 7b ff ff c5 ; array: NODRAFT no caller of 0x1412B4BE0 shows what its message is; plain: NODRAFT no cached size; serialize-own: DIFF Message_1412B4BE0::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x1d9: ours 03 e8 00 00 00 00 ff c5 / original 18 e8 71 6c 7b ff ff c5 ; array-helpers: NODRAFT no caller of 0x1412B4BE0 shows what its message is; array-ipra: NODRAFT no caller of 0x1412B4BE0 shows what its message is; array-own",
+   "compiles": 4,
+   "distance": 1,
+   "last_problem": "Message_1412B4BE0::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x1d9: ours 03 e8 00 00 00 00 ff c5 / original 18 e8 71 6c 7b ff ff c5"
+  }
+ ]
+}
