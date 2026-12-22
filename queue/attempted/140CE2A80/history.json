@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 17:51:38Z",
+  "released": "2026-12-22 17:58:02Z",
+  "reason": "one block's place is left: the early return's cleanup stands before the success path in the original (source in lane13/fix)",
+  "compiles": 14,
+  "distance": 1002,
+  "last_problem": "sub_0000000140CE2A80: ours is 469 bytes, the original is 464",
+  "best": true
+ }
+]
