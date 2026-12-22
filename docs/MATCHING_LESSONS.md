@@ -2364,3 +2364,23 @@ around the call into the sub-object they belong to, and put that code in its own
 
 `python3 contrib/deadsaves.py [max size] [--tried|--new]` lists the open functions with such a save (about a thousand; a quarter were
 given back as "register choice" or "unused rbx").
+
+## Small shapes from fresh functions (2r-m14k, 2026-12-22)
+
+- **`mov rcx,rax; mov rax,[rax]; lea r8d,[rdx-80h]; call [rax+8]` (the allocator called with a small alignment)** wants `// iblis: std:c++17`; without it
+  the vtable goes through r9 (0x14134C630).
+- **An id from `lock xadd` plus one**: `long long nOld = _InterlockedExchangeAdd64(&n, 1); long long nId = nOld + 1;` puts the id in rbp and `this` in
+  rsi; `_InterlockedIncrement64` or `++nId` swaps them (0x14134C630).
+- **A bound call queued by value** (task struct built on the stack, copied to the heap, destroyed before the callee is called): `Queue(Callback(Task(...)))`, with
+  a `Callback(Task tTask)` constructor that takes the task by value (0x14134C630).
+- **A search over a fixed array that compares with the end again after the loop**, with the end computed once: put begin and end in a struct and pass it by value,
+  `Range r = { begin(), end() }; return Find(r, key) != r.pEnd;`. Two arguments compute the end twice, one local skips the second compare (0x140C3AC60,
+  still open for its block order).
+- **Taking an element out of an unordered array while walking it** (0x140934D90): `unsigned int nLast = a.nCount - 1; a.nCount = nLast; if (i-- != nLast)
+  CopyBytes(a.pData[i + 1], a.pData[nLast]);` where CopyBytes walks two char pointers up to sizeof(T). An indexed byte loop keeps the index
+  instead of the byte offset in the register.
+- **32-bit index parameters copied to 64-bit locals first** (`U64 nS = nSet, nR = nRange;`) give `mov edx,r8d; shl rdx,4; add rdx,[rax+rcx*8]` with the lea of the
+  outer element afterwards (0x140A34ED0).
+- **Two asserts that jump to one failure block**: the second is not an assert on the pointer; `p ? p->nVersion : 0` fails the version assert on the null path (0x140102080).
+- **A lock guard held for a whole method**: store a reference (`ILock& lock`), a pointer member swaps the guard and the key (0x1413817A0).
+- **A float built from bits that shows as `movd xmm0,[mem]`**: `_mm_cvtss_f32(_mm_castsi128_ps(_mm_cvtsi32_si128(n)))`; the shifts and masks stay as written (0x141056AC0).
