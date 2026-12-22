@@ -46,12 +46,17 @@ struct Member_141102BE0
     ~Member_141102BE0() { sub_00000001407C28C0(this); }
 };
 
+struct Holder_141102BE0
+{
+    Member_141102BE0 tMember;       // 0x00
+    Array_141102BE0 tArray;         // 0x80
+};
+
 struct Object_141102BE0
 {
     void* p00;                      // 0x00
     OwnedPtr_141102BE0 tOwned;      // 0x08
-    Member_141102BE0 tMember;       // 0x10
-    Array_141102BE0 tArray;         // 0x90
+    Holder_141102BE0 tHolder;       // 0x10
 
     ~Object_141102BE0();
 };
