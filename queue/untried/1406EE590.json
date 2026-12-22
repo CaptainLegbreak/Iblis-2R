@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 05:17:48Z",
+  "reason": "EnTT-style view each(): rbp frame, storage lookup 140580220, iterator pairs built and copied through movaps/movups temporaries (begin/end of packed and payload), reverse walk calling 1406F9C50 per entity with element stride 0x60; the iterator struct copies are the hard part. Sibling 14070B930 has th"
+ }
+]
