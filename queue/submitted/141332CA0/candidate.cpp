@@ -27,11 +27,14 @@ struct Status_141332CA0
     int nDetail;                    // 0x04
 };
 
+static __forceinline bool IsOk(bool bNoError) { return bNoError; }
+
+// Reports a finished server-setting request to its listener.
 // 0x0000000141332CA0
 void sub_0000000141332CA0(Request_141332CA0* pRequest, Status_141332CA0* pStatus)
 {
     int nCode = pStatus->nCode;
-    if (nCode == 0 && pStatus->nDetail == 0)
+    if (IsOk(nCode == 0 && pStatus->nDetail == 0))
     {
         pRequest->pService->settings.OnSuccess(pRequest->pContext, pRequest->pUserData);
     }
