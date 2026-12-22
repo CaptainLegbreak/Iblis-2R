@@ -1,7 +1,17 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 // Closes the slot table: under its lock marks it closed, then clears every active slot, or flags a busy one to clear later.
 struct _RTL_SRWLOCK_140B5C040 { void* Ptr; };
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(_RTL_SRWLOCK_140B5C040* pLock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(_RTL_SRWLOCK_140B5C040* pLock);
+
+struct ScopedLock_140B5C040
+{
+    _RTL_SRWLOCK_140B5C040* pLock;
+
+    __forceinline ScopedLock_140B5C040(_RTL_SRWLOCK_140B5C040& t) : pLock(&t) { AcquireSRWLockExclusive(pLock); }
+    __forceinline ~ScopedLock_140B5C040() { ReleaseSRWLockExclusive(pLock); }
+};
 
 struct Slot_140B5C040
 {
@@ -24,7 +34,7 @@ struct Table_140B5C040
     _RTL_SRWLOCK_140B5C040 tLock;           // 0x10
     char aUnk18[0x10];
     Slot_140B5C040* pSlots;                 // 0x28
-    bool bClosed;                           // 0x30
+    volatile bool bClosed;                  // 0x30
 };
 
 struct Object_140B5C040
@@ -39,8 +49,9 @@ void sub_0000000140B5C040(Object_140B5C040* pObject)
     Table_140B5C040* pTable = pObject->pTable;
     if (!pTable || pTable->bClosed)
         return;
-    AcquireSRWLockExclusive(&pTable->tLock);
+    ScopedLock_140B5C040 tGuard(pTable->tLock);
     pTable->bClosed = true;
+    _ReadWriteBarrier();
     for (unsigned int i = 0; i < pTable->nCount; ++i)
     {
         Slot_140B5C040* pSlot = &pTable->pSlots[i];
@@ -58,5 +69,5 @@ void sub_0000000140B5C040(Object_140B5C040* pObject)
             pSlot->bActive = false;
         }
     }
-    ReleaseSRWLockExclusive(&pTable->tLock);
 }
+
