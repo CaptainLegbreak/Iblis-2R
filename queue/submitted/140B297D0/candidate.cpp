@@ -1,6 +1,6 @@
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
+// iblis: eh:sc
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject) noexcept(false);
 
-extern const char g_0000000141776CE0[];   // 0x0000000141776CE0
 
 // An owned file handle; -1 when empty.
 struct UniqueHandle_140B297D0
@@ -12,7 +12,7 @@ struct UniqueHandle_140B297D0
     {
         tOther.hHandle = (void*)-1;
     }
-    ~UniqueHandle_140B297D0()
+    ~UniqueHandle_140B297D0() noexcept(false)
     {
         if (hHandle != (void*)-1)
         {
@@ -28,11 +28,12 @@ struct UniqueHandle_140B297D0
     }
     UniqueHandle_140B297D0& operator=(UniqueHandle_140B297D0&& tOther)
     {
-        void* hNew = tOther.hHandle;
-        tOther.hHandle = (void*)-1;
         if (hHandle != (void*)-1)
+        {
             CloseHandle(hHandle);
-        hHandle = hNew;
+            hHandle = (void*)-1;
+        }
+        hHandle = tOther.Release();
         return *this;
     }
 };
@@ -47,19 +48,19 @@ struct Span_140B297D0
 
 struct Base_140B292F0
 {
-    const void* pVtbl;          // 0x00
+    virtual void Slot0();
     char pad08[0x138 - 0x08];
 
     // 0x0000000140B292F0
     Base_140B292F0(Span_140B297D0 tName, void* pArg);
-    ~Base_140B292F0();
+    ~Base_140B292F0();              // 0x0000000140B29430
 };
 
 struct RawHandle_140B297D0
 {
     void* hHandle;
 
-    // Takes over the other handle; the old one is never open here.
+    RawHandle_140B297D0() : hHandle((void*)-1) {}
     RawHandle_140B297D0& operator=(UniqueHandle_140B297D0&& tOther)
     {
         hHandle = tOther.Release();
@@ -69,18 +70,16 @@ struct RawHandle_140B297D0
 
 struct File_140B297D0 : Base_140B292F0
 {
-    RawHandle_140B297D0 hFile;      // 0x138
+    UniqueHandle_140B297D0 hFile;   // 0x138
     unsigned long long nPosition;   // 0x140
 
+    void Slot0() override;          // 0x0000000140B29860
     File_140B297D0(UniqueHandle_140B297D0 hHandle, Span_140B297D0 tName, void* pArg);
 };
 
 // 0x0000000140B297D0
 File_140B297D0::File_140B297D0(UniqueHandle_140B297D0 hHandle, Span_140B297D0 tName, void* pArg)
-    : Base_140B292F0(tName, pArg)
+    : Base_140B292F0(tName, pArg), nPosition(0)
 {
-    pVtbl = g_0000000141776CE0;
-    hFile.hHandle = (void*)-1;
-    nPosition = 0;
     hFile = static_cast<UniqueHandle_140B297D0&&>(hHandle);
 }
