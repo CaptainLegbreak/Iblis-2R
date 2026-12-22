@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140718F20",
+ "target": "protobuf_AddDesc_140718F20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, InternalRegisterGeneratedFile, DefaultInstance, Object1_140718F20::Object1_140718F20, Object1_140718F20::operator new, Links1_140718F20::InitAsDefaultInstance, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000140718F20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "79a0a92ef4aa369e317d45545c28829d2c75f4c1f17315706ec71746d0edc183",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:34:57",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:54:40Z",
+   "released": "2026-12-22 05:55:36Z",
+   "reason": "generated drafts: draft: DIFF protobuf_AddDesc_140718F20: 10 byte(s) differ, first at +0x22: ours 41 8b f6 44 89 75 a0 40 / original 44 38 35 c9 6e 85 01 41",
+   "compiles": 1,
+   "distance": 10,
+   "last_problem": "protobuf_AddDesc_140718F20: 10 byte(s) differ, first at +0x22: ours 41 8b f6 44 89 75 a0 40 / original 44 38 35 c9 6e 85 01 41",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:37:10"
+}
