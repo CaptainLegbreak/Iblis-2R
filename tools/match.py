@@ -518,6 +518,7 @@ def run_build(va, src, img, log, build):
                 except Mismatch as e5:
                     problems = [str(e5)]
     pgo_changes = []
+    unit_obj, unit_sym = obj, tsym[0]
     if status == 'DIFF':
         # LTCG dropped the setup of arguments its callees never read (build/ltcg_dropped_args.json, tools/ltcg.py):
         # remove exactly those setups from our code and compare again
@@ -622,6 +623,36 @@ def run_build(va, src, img, log, build):
                 c.notes.append('  home slots: ' + '; '.join(hnotes))
             except Mismatch as e4:
                 problems.insert(0, 'with the home slots moved (%s): %s' % ('; '.join(hnotes), e4))
+    # a dropped argument that travels on the stack: the retail compiler scheduled the call without its store, so the unit
+    # is compiled once more without that parameter (reviewed table only, tools/stackargs.py)
+    import stackargs
+    if status == 'DIFF' and build == 'unit' and stackargs.ENABLED:
+        import ltcg
+        try:
+            o2, s2, recs = stackargs.attempt(src, unit_obj, unit_sym, c.marker_for)
+        except stackargs.Refused as e:
+            o2 = None
+            problems.append('without the dropped stack arguments: not tried, %s' % e)
+        if o2 is not None:
+            c2 = Comparer(img, o2, defs, refs)
+            o3, recs3 = ltcg.strip(o2, s2, c2.marker_for, ltcg.table(False))
+            for o4, more in ((o2, []), (o3, recs3)):
+                if o4 is None or status != 'DIFF':
+                    continue
+                c2 = Comparer(img, o4, defs, refs)
+                try:
+                    c2.reference(o4.symbols[s2['idx']], int(va, 16), 0, 'target')
+                    obj, c, ltcg_removed = o4, c2, ltcg_removed + recs + more
+                    funcs = obj.functions()
+                    tsym = [obj.symbols[s2['idx']]]
+                    status, problems = 'EQUAL', []
+                    c.notes.append('  LTCG: compiled without %d dropped stack argument(s), the later ones kept in their slots: %s' % (
+                        len(recs), ', '.join('arg %d of %s at %s' % (r['argument'], r['name'], r['at']) for r in recs)))
+                    if more:
+                        c.notes.append('  LTCG: removed %d dropped-argument setup(s): %s' % (len(more), ', '.join(
+                            '%s %s (arg %d of %s)' % (r['at'], r['removed'], r['argument'], r['name'] or r['callee']) for r in more)))
+                except Mismatch as e7:
+                    problems.append('compiled without %d dropped stack argument(s): %s' % (len(recs), e7))
     # other marked definitions in the file are compared at their own addresses
     for k, v in defs.items():
         if va_key(v) == va:
