@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140441150",
+ "target": "sub_0000000140441150",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Roll_140441150, IsBusy_140441150"
+ ],
+ "functions_verified": [
+  "0x0000000140441150"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x117",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e2b32d5367cba028fa9274d4957001f8943c8b983c97c7531781787e289d3105",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:22:43",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
