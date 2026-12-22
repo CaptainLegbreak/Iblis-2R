@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 09:29:10Z",
+  "reason": "pool reserve family, but its components copy-construct strings or records (non-trivial copy helper); the generator in 2r-6yyw's notes covers only the trivially copied ones"
+ }
+]
