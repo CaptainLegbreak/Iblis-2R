@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:37:31Z",
+  "released": "2026-12-22 13:44:55Z",
+  "reason": "2r-c9q2: 5 bytes, 2 lines: in the CheckRange loop the original loads r8d=[rdi] before r9d=[rdi+4]; ours loads r9 first. Everything else equal (the forceinline Push keeps the two pushes apart). Tried: locals in both orders, a const& and a by-value copy of the element (14 lines), getters, a wrapper inline, unsigned/long parameter widths, a range-for, a pService local. Pass the range by value as one 64-bit argument and the loop becomes one qword load (3 lines).",
+  "compiles": 27,
+  "distance": 5,
+  "last_problem": "sub_0000000140B55D70: 5 byte(s) differ, first at +0x160: ours 4f 04 44 8b 07 48 8b 88 / original 07 44 8b 4f 04 48 8b 88",
+  "best": true
+ }
+]
