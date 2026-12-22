@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014083A6C0",
+ "target": "_Emplace_reallocate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, CountedRef::CountedRef, UCountedRef::?$InPlaceArray::?$InPlaceArray, UCountedRef::?$InPlaceArray::Grow, UCountedRef::?$InPlaceArray::Copy, UCountedRef::?$InPlaceArray::?$InPlaceArray, UCountedRef::?$InPlaceArray::?$InPlaceArray, SmallArray_14083B080::SmallArray_14083B080, SmallArray_14083B080::SmallArray_14083B080, SmallArray_14083B080::~SmallArray_14083B080, ??_GSmallArray_14083B080@@QEAAPEAXI@Z, USmallArray_14083B080::?$allocator::allocate, USmallArray_14083B080::?$allocator::deallocate, USmallArray_14083B080::?$allocator::max_size, USmallArray_14083B080::V?$allocator::?$_Normal_allocator_traits::max_size, USmallArray_14083B080::?$vector::max_size, USmallArray_14083B080::?$vector::capacity, USmallArray_14083B080::?$vector::_Umove, USmallArray_14083B080::?$vector::_Umove_if_noexcept, USmallArray_14083B080::?$vector::_Destroy, USmallArray_14083B080::?$vector::_Calculate_growth, USmallArray_14083B080::?$vector::_Change_array, USmallArray_14083B080::?$vector::_Getal, USmallArray_14083B080::?$vector::_Getal, USmallArray_14083B080::V?$allocator::?$_Compressed_pair::_Get_first, USmallArray_14083B080::V?$allocator::?$_Compressed_pair::_Get_first, USmallArray_14083B080::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, USmallArray_14083B080::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, USmallArray_14083B080::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, _Destroy_range, _Unfancy, forward, construct, forward, construct, destroy, min"
+ ],
+ "functions_verified": [
+  "0x000000014083A6C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x215",
+   "callee": "0x000000014083B080",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x22a",
+   "callee": "0x000000014083B080",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ee3263d42f8bcb0aca8630f9ad5e8138a9fe03ff24444031965efc8cb8067c3c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:55:07",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}

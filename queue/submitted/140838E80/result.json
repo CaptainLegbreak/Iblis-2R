@@ -1,0 +1,60 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140838E80",
+ "target": "emplace_back",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, Record_14083A120::Record_14083A120, URecord_14083A120::?$allocator::allocate, URecord_14083A120::?$allocator::max_size, URecord_14083A120::V?$allocator::?$_Normal_allocator_traits::max_size, URecord_14083A120::?$vector::max_size, URecord_14083A120::?$vector::capacity, URecord_14083A120::?$vector::_Umove, URecord_14083A120::?$vector::_Umove_if_noexcept, URecord_14083A120::?$vector::_Calculate_growth, URecord_14083A120::?$vector::_Change_array, URecord_14083A120::?$vector::_Orphan_range, URecord_14083A120::?$vector::_Getal, URecord_14083A120::?$vector::_Getal, URecord_14083A120::V?$allocator::?$_Compressed_pair::_Get_first, URecord_14083A120::V?$allocator::?$_Compressed_pair::_Get_first, _Emplace_reallocate, forward, construct, min, _Emplace_back_with_unused_capacity, _Unfancy"
+ ],
+ "functions_verified": [
+  "0x0000000140838E80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1c1",
+   "callee": "0x000000014083A120",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x17a",
+   "callee": "0x000000014083A080",
+   "name": "",
+   "argument": 1,
+   "hoisted": true,
+   "calls": [
+    "+0x1a4"
+   ],
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x17a",
+   "callee": "0x000000014083A120",
+   "name": "",
+   "argument": 1,
+   "hoisted": true,
+   "calls": [
+    "+0x1ae"
+   ],
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bd94d3e9876efaff1d808fcf6420705d7bc9af978b3ccf2ecde656bd5149c881",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:55:09",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}
