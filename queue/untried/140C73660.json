@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 11:16:42Z",
+  "reason": "Blocked on 0x140C1D290 (attempted, not byte-equal): after calling it the image keeps the argument it loaded into r9 and the manager in r10 and stores r9 to manager+0x522020, so LTCG knew that callee leaves r9 and r10 alone; that needs a verified body for an IPRA copy. The rest is clear: new (allocat"
+ }
+]
