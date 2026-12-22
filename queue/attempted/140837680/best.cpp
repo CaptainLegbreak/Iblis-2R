@@ -16,12 +16,14 @@ struct Bytes4_140837680
     char a[4];
 };
 
+typedef Bytes4_140837680 T;
+typedef double V;
 struct Component_140837680
 {
     void* pOwned;               // 0x00
-    double fValue;              // 0x08
+    V fValue;              // 0x08
     int n10;                    // 0x10
-    Bytes4_140837680 t14;       // 0x14
+    T t14;       // 0x14
     int nCount = 1;             // 0x18
 
     Component_140837680() { memset(this, 0, 0x18); }
@@ -43,7 +45,7 @@ struct Vector_140837680
     Component_140837680* pEnd;
     Component_140837680* pCapacity;
 
-    Component_140837680* Reallocate(Component_140837680* pWhere, Component_140837680&& tValue);   // 0x000000014083AEB0
+    __declspec(noalias) Component_140837680* Reallocate(Component_140837680* pWhere, Component_140837680&& tValue);   // 0x000000014083AEB0
 };
 
 // Paged sparse set of entities with one component per entity, and the delegates told when one is added.

@@ -9,5 +9,16 @@
   "distance": 18,
   "last_problem": "sub_0000000140837680: 18 byte(s) differ, first at +0x52: ours 48 89 02 f2 0f 10 44 24 / original f2 0f 10 44 24 28 48 89",
   "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:36:57Z",
+  "released": "2026-12-22 10:51:50Z",
+  "reason": "2 instructions: the store of the double at +8 comes after the 4-byte array's copy, the image has it right after the load of +0x10. __declspec(noalias) on 0x14083AEB0 gives the image's crossed loads and stores (it did not before). Tried: delegating move constructor in 4 forms, field types of +8 and +0x14, automut sets 1-8",
+  "compiles": 7,
+  "distance": 14,
+  "last_problem": "sub_0000000140837680: 14 byte(s) differ, first at +0x5f: ours 89 42 10 8b 44 24 34 89 / original f2 0f 11 42 08 89 42 10",
+  "best": true
  }
 ]
