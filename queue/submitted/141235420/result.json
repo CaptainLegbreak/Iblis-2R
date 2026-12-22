@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141235420",
+ "target": "Client_141235420::sub_0000000141235420",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_1411F68F0::Message_1411F68F0, Message_1411F68F0::~Message_1411F68F0, GetService, Function_141235420::Get"
+ ],
+ "functions_verified": [
+  "0x0000000141235420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "26f56a6fedf021da9db737be0e93836e1115f7de7888dfd8d3235a52038aecd8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:45:22",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": []
+}

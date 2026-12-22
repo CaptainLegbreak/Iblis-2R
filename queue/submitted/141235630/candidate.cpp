@@ -1,45 +1,50 @@
-void sub_0000000140A7CCF0(void* p0);   // 0x0000000140A7CCF0
+// iblis: std:c++17
+// Asks the service for the reply to a request (its two ids from this object, the request's kind and data) into a
+// local reply message; when the service answers, hands the reply to this object's callback, then destroys it.
+void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
 
-extern void* g_00000001417D9140[];   // 0x00000001417D9140
-
-struct SubMessage_141235630
+struct Owned_141235630
 {
-    virtual ~SubMessage_141235630();
+    virtual void Destroy(unsigned int nFlags);
 };
 
-struct Reply_141235630;
-extern Reply_141235630* g_0000000141E0FC90;   // 0x0000000141E0FC90
+extern char g_00000001417D9140[];   // 0x00000001417D9140
+// The message type's default instance, which owns nothing.
+struct Message1411F5C80;
+extern Message1411F5C80* default_instance_;   // 0x0000000141E0FC90
 
-// The reply message, built empty on the stack: four optional submessages.
-struct Reply_141235630
+// The reply message, built empty on the stack.
+struct Message1411F5C80
 {
     const void* pVtbl;                      // 0x00
     void* pMetadata;                        // 0x08
     unsigned int aHasBits[1];               // 0x10
     int nCachedSize;                        // 0x14
-    SubMessage_141235630* pFirst;           // 0x18
-    SubMessage_141235630* pSecond;          // 0x20
-    SubMessage_141235630* pThird;           // 0x28
-    SubMessage_141235630* pFourth;          // 0x30
+    Owned_141235630* pFirst;                // 0x18
+    Owned_141235630* pSecond;               // 0x20
+    Owned_141235630* pThird;                // 0x28
+    Owned_141235630* pFourth;               // 0x30
 
-    Reply_141235630() : pVtbl(g_00000001417D9140), pMetadata(nullptr)
+    Message1411F5C80() : pVtbl(g_00000001417D9140), pMetadata(nullptr), aHasBits(), nCachedSize(0)
     {
-        aHasBits[0] = 0;
-        nCachedSize = 0;
         pFirst = nullptr;
         pSecond = nullptr;
         pThird = nullptr;
         pFourth = nullptr;
     }
-    ~Reply_141235630()
+    ~Message1411F5C80()
     {
         pVtbl = g_00000001417D9140;
-        if (this != g_0000000141E0FC90)
+        if (this != default_instance_)
         {
-            delete pFirst;
-            delete pSecond;
-            delete pThird;
-            delete pFourth;
+            if (pFirst)
+                pFirst->Destroy(1);
+            if (pSecond)
+                pSecond->Destroy(1);
+            if (pThird)
+                pThird->Destroy(1);
+            if (pFourth)
+                pFourth->Destroy(1);
         }
         sub_0000000140A7CCF0(&pMetadata);
     }
@@ -48,7 +53,7 @@ struct Reply_141235630
 struct Service_141235630
 {
     virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
-    virtual bool Request(int nFirst, int nSecond, int nKind, void* pData, Reply_141235630* pReply);   // slot 5
+    virtual bool Request(int nFirst, int nSecond, int nKind, void* pData, Message1411F5C80* pReply);   // slot 5
 };
 struct EventSinkHolder
 {
@@ -56,10 +61,12 @@ struct EventSinkHolder
 };
 extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
 
+inline Service_141235630* GetService() { return g_0000000141EBC5B8.pSink; }
+
 struct ICallable_141235630
 {
     virtual void Slot0();
-    virtual void Invoke(Reply_141235630* pReply);
+    virtual void Invoke(Message1411F5C80* pReply);
 };
 
 // A function object: the callable lives inline, or on the heap when the low bit of the first word is set.
@@ -77,7 +84,7 @@ struct Function_141235630
 struct Request_141235630
 {
     int nKind;                              // 0x00
-    char _unk0x04[0x18 - 0x04];
+    char _unk0x04[0x14];
     void* pData;                            // 0x18
 };
 
@@ -91,11 +98,10 @@ struct Client_141235630
     void sub_0000000141235630(Request_141235630* pRequest);
 };
 
-// Asks the service for the reply to a request and, when it has one, hands it to the callback.
 // 0x0000000141235630
 void Client_141235630::sub_0000000141235630(Request_141235630* pRequest)
 {
-    Reply_141235630 tReply;
-    if (g_0000000141EBC5B8.pSink->Request(nFirst, nSecond, pRequest->nKind, pRequest->pData, &tReply))
+    Message1411F5C80 tReply;
+    if (GetService()->Request(nFirst, nSecond, pRequest->nKind, pRequest->pData, &tReply))
         tCallback.Get()->Invoke(&tReply);
 }

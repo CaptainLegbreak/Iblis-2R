@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141235520",
+ "target": "Client_141235520::sub_0000000141235520",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_1411F5DD0::Message_1411F5DD0, Message_1411F5DD0::~Message_1411F5DD0, GetService, Function_141235520::Get"
+ ],
+ "functions_verified": [
+  "0x0000000141235520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "78de5381d3c92799c8c4ae7bcede4a563613d3daae425c84fd0f410bb7157f83",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:45:22",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:10:30Z",
+   "released": "2026-12-22 06:17:56Z",
+   "reason": "same size, scheduling only: sibling of matched 14123A860 (service Request into a stack protobuf reply, callback on success; reply vtable g_1417DA470, dtor deletes three sub-messages unless it is the default instance g_E0FCC0, then 140A7CCF0 on the metadata). The Request fn pointer must be loaded into a local (call r10). Left: the original takes &reply into r8 and stores the 6th argument first, and stores the reply vptr after metadata/hasbits/first-pointer; ours stores the vptr first and the argument just before the call.",
+   "compiles": 7,
+   "distance": 1003,
+   "last_problem": "Client_141235520::Run+0x24: g_00000001417DA470 is marked 0x1417da470 but the original uses 0x18ee388f0",
+   "best": true
+  }
+ ]
+}

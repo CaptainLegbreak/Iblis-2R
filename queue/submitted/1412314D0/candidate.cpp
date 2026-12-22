@@ -1,13 +1,17 @@
-// Asks the service for the reply to a request (two ids from this object, the request's kind and data) into a
-// local reply message; when the service answers, hands the reply to this object's callback; then destroys it.
+// iblis: std:c++17
+// Asks the service for the reply to a request (its two ids from this object, the request's kind and data) into a
+// local reply message; when the service answers, hands the reply to this object's callback, then destroys it.
 void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
 
-struct Owned
+struct Owned_1412314D0
 {
     virtual void Destroy(unsigned int nFlags);
 };
 
 extern char g_00000001417DB530[];   // 0x00000001417DB530
+// The message type's default instance, which owns nothing.
+struct Message;
+extern Message* default_instance_;   // 0x0000000141E0FDD8
 
 // The reply message, built empty on the stack.
 struct Message
@@ -16,38 +20,31 @@ struct Message
     void* pMetadata;                        // 0x08
     unsigned int aHasBits[1];               // 0x10
     int nCachedSize;                        // 0x14
-    Owned* pFirst;                          // 0x18
-    Owned* pSecond;                         // 0x20
+    Owned_1412314D0* pFirst;                // 0x18
+    Owned_1412314D0* pSecond;               // 0x20
     unsigned long long n28;                 // 0x28
     int n30;                                // 0x30
 
-    Message() : pVtbl(g_00000001417DB530), pMetadata(nullptr)
+    Message() : pVtbl(g_00000001417DB530), pMetadata(nullptr), aHasBits(), nCachedSize(0)
     {
         pFirst = nullptr;
         pSecond = nullptr;
         n28 = 0;
         n30 = 0;
-        aHasBits[0] = 0;
-        nCachedSize = 0;
     }
-    ~Message();
-};
-extern Message* g_0000000141E0FDD8;   // 0x0000000141E0FDD8
-
-inline Message::~Message()
-{
-    if (this == g_0000000141E0FDD8)
-        pVtbl = g_00000001417DB530;
-    else
+    ~Message()
     {
         pVtbl = g_00000001417DB530;
-        if (pFirst)
-            pFirst->Destroy(1);
-        if (pSecond)
-            pSecond->Destroy(1);
+        if (this != default_instance_)
+        {
+            if (pFirst)
+                pFirst->Destroy(1);
+            if (pSecond)
+                pSecond->Destroy(1);
+        }
+        sub_0000000140A7CCF0(&pMetadata);
     }
-    sub_0000000140A7CCF0(&pMetadata);
-}
+};
 
 struct Service_1412314D0
 {
@@ -59,6 +56,8 @@ struct EventSinkHolder
     Service_1412314D0* pSink;
 };
 extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
+
+inline Service_1412314D0* GetService() { return g_0000000141EBC5B8.pSink; }
 
 struct ICallable_1412314D0
 {
@@ -99,6 +98,6 @@ struct Client_1412314D0
 void Client_1412314D0::sub_00000001412314D0(Request_1412314D0* pRequest)
 {
     Message tReply;
-    if (g_0000000141EBC5B8.pSink->Request(nFirst, nSecond, pRequest->nKind, pRequest->pData, &tReply))
+    if (GetService()->Request(nFirst, nSecond, pRequest->nKind, pRequest->pData, &tReply))
         tCallback.Get()->Invoke(&tReply);
 }
