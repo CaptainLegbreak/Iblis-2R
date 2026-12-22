@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 06:55:27Z",
+  "reason": "Looked, not tried: validates a body handle (world = handle>>48 below 0x800 in g_1419966F8, index = low 32 bits below world+0x604, entry stride 0x1C0 at world+0x5F8 whose first dword equals the index and word +0x198 equals bits 32..47), then SSE checks on two vectors (second: all four lanes finite vi"
+ }
+]
