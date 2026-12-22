@@ -1,6 +1,3 @@
-
-## 2r-9ydx (claude), 2026-12-22 07:49:38Z
-
 # 140EABF20 (a + b on four floats) and its twin 140EAC420 (a - b): strided vector kernels, family of 140EACF50
 
 - Scalar loop solved: `for (int j = 0; j < 4; ++j) ((float*)(pDst + i * nDstStride))[j] = ((const float*)(pA + i * nAStride))[j] + ...`

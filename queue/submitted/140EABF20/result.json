@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EABF20",
+ "target": "sub_0000000140EABF20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): F4::F4, SsR, O3, Loop, Body"
+ ],
+ "functions_verified": [
+  "0x0000000140EABF20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d0c6c8a6886afb7d1a40db8b643aafce598fc1558630666be4fdff36b401f08b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:05:08",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9ydx",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:44:25Z",
+   "released": "2026-12-22 07:49:38Z",
+   "reason": "scalar loop solved (inner j loop); the packed loop's count-down and the prologue (five pushes, no frame, helper tail calls; ours saves in home slots, frame 0x20, plain calls) are left; see NOTES.md",
+   "compiles": 1,
+   "distance": 1027,
+   "last_problem": "sub_0000000140EABF20: ours is 331 bytes, the original is 304",
+   "best": true
+  }
+ ]
+}
