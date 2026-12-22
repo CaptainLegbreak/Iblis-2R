@@ -32,6 +32,19 @@ struct Array_140671A40
     unsigned long long nCount;              // 0x08
 
     Element_140671A40* sub_0000000140671A40(Element_140671A40* pWhere);   // 0x0000000140671A40
+
+    __forceinline Element_140671A40* begin() { return pData; }
+    __forceinline Element_140671A40* end() { return pData + nCount; }
+    __forceinline Element_140671A40* FindKey(const KeyStrc& tKey)
+    {
+        Element_140671A40* p = begin();
+        Element_140671A40* pEnd = end();
+        for (; p != pEnd; ++p)
+            if (p->tKey == tKey)
+                break;
+        return p;
+    }
+    __forceinline void Erase(Element_140671A40* p) { sub_0000000140671A40(p); }
 };
 
 class Owner_140671260
@@ -60,16 +73,11 @@ public:
 // 0x0000000140671260
 void Owner_140671260::sub_0000000140671260(const KeyStrc* pKey)
 {
-    Element_140671A40* pEntry = tEntries.pData;
-    Element_140671A40* pEnd = tEntries.pData + tEntries.nCount;
-    for (; pEntry != pEnd; ++pEntry)
+    Element_140671A40* pEntry = tEntries.FindKey(*pKey);
+    if (pEntry != tEntries.end())
     {
-        if (pEntry->tKey == *pKey)
-            break;
-    }
-    if (pEntry != tEntries.pData + tEntries.nCount)
-    {
-        tEntries.sub_0000000140671A40(pEntry);
+        tEntries.Erase(pEntry);
         OnEntriesChanged();
     }
 }
+
