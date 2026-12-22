@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014152D500",
+ "target": "Message_14152D500::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32SignExtended, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::Int32Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0xc9e42544::ReadVarint32FromArray, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::?A0xc9e42544::UnknownFieldSet_field_count, google::protobuf::io::?A0xc9e42544::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0xc9e42544::WireFormat_ComputeUnknownFieldsSize, MessageSizeNoVirtual, Message_14152D500_58::has_field_38, Message_14152D500_58::field_38, Message_14152D500_58::has_bit1, Message_14152D500_58::unknown_fields, Message_14152D500_58::ByteSize, Message_14152D500::has_field_38, Message_14152D500::field_38, Message_14152D500::has_field_40, Message_14152D500::field_40, Message_14152D500::has_field_48, Message_14152D500::field_48, Message_14152D500::has_field_50, Message_14152D500::field_50, Message_14152D500::has_field_58, Message_14152D500::field_58, Message_14152D500::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x000000014152D500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2b735748cc2681fc0faa6af421499ff3d782e8d8720fe3aaf349be29743dae3c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:53:58",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": []
+}
