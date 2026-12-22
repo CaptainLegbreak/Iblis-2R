@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:18:47Z",
+  "released": "2026-12-22 06:31:21Z",
+  "reason": "EnTT 3.6 internal::invoke (as_is_t, 4 args like 140551A40) whose callee returns a reference to a struct too big for the any, so the copy goes on the heap. candidate.cpp inlines invoke by hand (a dispatch lambda; the template call to entt::internal::invoke is not inlined) and gives the result a class operator new through GetAllocator()->Allocate(n, 16), as 140587FF0/14060A4D0 do. Same size as the original; the one difference is scheduling: the original reads g_pAllocator (0x141F2E780) right after the call, before storing instance=0 and the vtable into the returned meta_any (sret), and ours reads it after those stores, which shifts the basic_vtable marker. Tried a named local, in_place_type construction, include order, noexcept. Result is 40 bytes (5 qwords).",
+  "compiles": 9,
+  "distance": 1047,
+  "last_problem": "sub_00000001406363E0+0xae: basic_vtable is marked 0x14063e800 but the original uses 0x19fecae6d",
+  "best": true
+ }
+]
