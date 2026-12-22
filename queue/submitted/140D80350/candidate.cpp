@@ -1,15 +1,15 @@
-struct Object_140D80350
+struct Real_140D80350
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
     virtual void Slot10();
     virtual void Slot11();
     virtual void Slot12();
@@ -26,16 +26,17 @@ struct Object_140D80350
     virtual void Slot23();
     virtual void Slot24();
     virtual void Slot25();
-    virtual int Query(void** ppOut, int nArg);   // 0xD0
+    virtual int GetValue(int* pnValue, int nKind);     // +0xD0
 };
 
 struct Entry_140D80350
 {
     char pad0x000[0x90];
-    struct Object_140D80350* pObject;   // 0x090
+    Real_140D80350* pReal;          // 0x90
     char pad0x098[0x78];
     unsigned int nHandle;           // 0x110
-    char pad0x114[0x18C];
+    unsigned int dwFlags;           // 0x114
+    char pad0x118[0x188];
 };
 
 struct System_140D80350
@@ -90,23 +91,28 @@ inline int FindEntry_140D80350(unsigned long long nHandle64, Entry_140D80350** p
     return 0x24;
 }
 
-// Resolves the handle to its entry and forwards the query to the entry's object; on a bad handle the output
-// is cleared and the handle error returned.
+static inline int GetValue_140D80350(Entry_140D80350* pEntry, int* pnValue, int nKind)
+{
+    if (!pnValue)
+        return 0x25;
+    if (!pEntry->pReal)
+        return 0x24;
+    return pEntry->pReal->GetValue(pnValue, nKind);
+}
+
+// Reads an int through the channel behind a handle (FMOD-style result codes: 0x24 bad handle); the value is cleared
+// when the handle does not resolve.
 // 0x0000000140D80350
-int sub_0000000140D80350(unsigned long long nHandle, void** ppOut, int nArg)
+int sub_0000000140D80350(unsigned long long nHandle, int* pnValue, int nKind)
 {
     Entry_140D80350* pEntry;
-    int nError = FindEntry_140D80350(nHandle, &pEntry);
-    if (nError != 0)
+    int nResult = FindEntry_140D80350(nHandle, &pEntry);
+    if (nResult != 0)
     {
-        if (ppOut)
-            *ppOut = nullptr;
-        return nError;
+        if (pnValue)
+            *pnValue = 0;
+        return nResult;
     }
-    if (!ppOut)
-        return 0x25;
-    Object_140D80350* pObject = pEntry->pObject;
-    if (!pObject)
-        return 0x24;
-    return pObject->Query(ppOut, nArg);
+    nResult = GetValue_140D80350(pEntry, pnValue, nKind);
+    return nResult;
 }
