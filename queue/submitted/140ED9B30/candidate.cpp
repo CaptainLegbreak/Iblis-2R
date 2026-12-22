@@ -17,8 +17,10 @@ void sub_0000000140ED9B30(int* pDst, void* pUnused, unsigned int nCount, const i
         long long nC = *pC;
         int nB = *pB;
         int nHigh = (int)((unsigned long long)(nA * nC) >> 32);
-        int nSignB = nB >> 31;
-        int nSignC = (int)nC >> 31;
+        int nSignBLocal = nB >> 31;
+    int& nSignB = nSignBLocal;
+        int nSignCLocal = (int)nC >> 31;
+    int& nSignC = nSignCLocal;
         int nValue = nHigh - (~nSignC & nSignB & (int)nA) + (~nSignB & nSignC & (int)nA);
         nValue >>= *pShift;
         *p = nValue + (int)((unsigned int)nValue >> 31);

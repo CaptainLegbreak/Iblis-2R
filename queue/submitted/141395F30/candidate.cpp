@@ -48,7 +48,8 @@ struct Owner_141395F30
 // 0x0000000141395F30
 bool Owner_141395F30::QueryTarget()
 {
-    RefCount_00000001411702B0* pCount = pRefCount;
+    RefCount_00000001411702B0* pCountLocal = pRefCount;
+    RefCount_00000001411702B0*& pCount = pCountLocal;
     if (!pCount)
         return false;
     long nUses;

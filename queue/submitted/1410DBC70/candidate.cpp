@@ -2,7 +2,7 @@
 // endpoint values, six more interpolated between them (or four, plus 0 and 255), and a 3-bit index per pixel.
 // 0x00000001410DBC70
 void sub_00000001410DBC70(const unsigned char* pBlock, unsigned char* pPixels)
-{
+{ unsigned char*& l_pPixels = pPixels;
     unsigned char aAlpha[8];
     int a0 = pBlock[0];
     int a1 = pBlock[1];
@@ -31,14 +31,14 @@ void sub_00000001410DBC70(const unsigned char* pBlock, unsigned char* pPixels)
     // dword at byte 4.
     unsigned int nBitsLow = *(const unsigned int*)(pBlock + 2);
     unsigned int nBitsHigh = *(const unsigned int*)(pBlock + 4) >> 14;
-    for (int i = 0; i < 10; ++i)
+    for (unsigned long long i = 0; i < 10; ++i)
     {
-        pPixels[i * 4 + 3] = aAlpha[nBitsLow & 7];
+        l_pPixels[i * 4 + 3] = aAlpha[nBitsLow & 7];
         nBitsLow >>= 3;
     }
     for (int i = 10; i < 16; ++i)
     {
-        pPixels[i * 4 + 3] = aAlpha[nBitsHigh & 7];
+        l_pPixels[i * 4 + 3] = aAlpha[nBitsHigh & 7];
         nBitsHigh >>= 3;
     }
 }

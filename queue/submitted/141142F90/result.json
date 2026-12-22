@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141142F90",
+ "target": "sub_0000000141142F90",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141142F90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fa54dcf28f9cc36f185d2b6a989db94b780968a8610a5e17396a4038ac68cff4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:37:03",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 03:54:21",
+   "released": "2026-12-14 03:57:12",
+   "reason": "one hoisted vbtable reload (scheduling); virtual-base ctor written by hand",
+   "compiles": 15,
+   "distance": 14,
+   "last_problem": "sub_0000000141142F90: 14 byte(s) differ, first at +0x28: ours 48 8b 03 44 89 81 88 00 / original 44 89 81 88 00 00 00 48",
+   "best": true
+  }
+ ]
+}

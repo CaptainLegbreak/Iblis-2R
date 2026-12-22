@@ -1,5 +1,5 @@
 void sub_0000000140BD1C10(const char* szCategory, int nLevel, const char* szFunction, int nLine, const char* szFormat, ...);   // 0x0000000140BD1C10
-unsigned char sub_0000000140B33FE0(void* pState, void* pResult);   // 0x0000000140B33FE0
+void sub_0000000140B33FE0(void* pState, void* pResult);   // 0x0000000140B33FE0
 
 struct AsyncOp_140B29B00
 {
@@ -25,9 +25,10 @@ void sub_0000000140B29B00(Callback_140B29B00* pCallback, AsyncOp_140B29B00* pOp,
     }
     else
     {
-        bResult = sub_0000000140B33FE0(pOp->tState, pResult);
+        bResult = ((unsigned char (*)(void*, void*))sub_0000000140B33FE0)(pOp->tState, pResult);
     }
-    int nStatus = (bResult != 0) + 1;
+    int nStatusLocal = (bResult != 0) + 1;
+    int& nStatus = nStatusLocal;
     if (pCallback && pCallback->pfnCallback)
         pCallback->pfnCallback(nStatus, pCallback->pContext);
 }
