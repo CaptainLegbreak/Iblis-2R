@@ -2406,6 +2406,28 @@ around the call into the sub-object they belong to, and put that code in its own
 `python3 contrib/deadsaves.py [max size] [--tried|--new]` lists the open functions with such a save (about a thousand; a quarter were
 given back as "register choice" or "unused rbx").
 
+### More shapes from the same list (2r-cl12, 2026-12-22)
+
+- **The engine's array copy** (`{T* pData; unsigned nCount, nCapacity}`, source loads before the null test, an up-counting
+  `inc ebx; add rax, N; cmp ebx, esi; jb`, a null test of the destination): write the whole assign, also in a constructor
+  where most of it folds away: `if (pFrom != pData) { nCount = 0; if (pFrom && nNew) { if (nNew <= nCapacity ||
+  Reserve(this, nNew)) { nCount = nNew; ... } } }`. The loop is a do-while on an `int` (a `for` is turned into a down
+  counter). 0x140F07550, 0x140F07730. Where the original tests the count a second time after the store, use two indices:
+  `int i = 0; if (i < nNew) { int n = 0; do { ... ++n; } while (n < nNew); }`: the guard stays and the loop still counts up.
+  With it 0x140F4A5C0 and 0x140EDCB40 differ only in where one register is saved, 0x140F97C40, 0x1407EF550 in one swap.
+- **Storm TSGrowableArray::SetCount** (`cvtsi2ss; mulss 1.6f; cvttss2si`): 0x14023AAD0 and 0x14023AE30, each branch
+  setting nCount itself. The link's constructor zeroes both words and the list's then terminates it.
+- **The default allocator's static** (0x140BB4BD0 inlined): a plain `static IAllocator* s = new (&g) Default();` gives
+  `lea rcx, [guard]` before the vtable store where the function has two inlined copies; `volatile` moves it. 0x14023A5D0
+  and 0x14023A030 are then one instruction from equal (the place of the TLS offset load).
+- **A protobuf message copied into a callable** with its vtable stored before the call's `lea rdx`: the last cleared
+  field is `volatile` (0x1410F9A20, 0x1410F9860, 0x1410F9C50, 0x1410F9D70).
+- **A callable's copy** is `Impl : Holder : FunctionImplBase` with a `Bound` of captures; give Bound an explicit
+  `__forceinline` copy constructor. The holder stays abstract, so its vtable is the interface's 0x141717548.
+- **`cmp; cmovb`-free lookups `[r9+rcx*4+2]` and `[r9+rcx*4+4]` without a shared `lea`**: the second word belongs to the
+  next row, `p[n].wSecond` and `p[n + 1].wFirst` (0x140184030).
+- **vector::resize under a lock** (0x1407CD630): resize calls an inline erase(first, last) for the shrink side.
+
 ## Small shapes from fresh functions (2r-m14k, 2026-12-22)
 
 - **`mov rcx,rax; mov rax,[rax]; lea r8d,[rdx-80h]; call [rax+8]` (the allocator called with a small alignment)** wants `// iblis: std:c++17`; without it
