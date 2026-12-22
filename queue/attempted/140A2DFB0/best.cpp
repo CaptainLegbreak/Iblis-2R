@@ -60,10 +60,10 @@ ErrorInfo_0000000140A2DFB0 CopyCmdListImpl_0000000140A2DFB0::End()
     if (hResult < 0)
     {
         ErrorInfo_0000000140A2DFB0 tError = pDevice->sub_0000000140A222E0(hResult);
-        tError = pOwner->sub_0000000140A15620(2, "pm_dx12::CopyCmdListImpl<struct pm_dx12::ComputeCmdListTraits>::End", tError,
-                                              "Close Failed");
-        if (tError.nKind)
-            return tError;
+        ErrorInfo_0000000140A2DFB0 tResult = pOwner->sub_0000000140A15620(2, "pm_dx12::CopyCmdListImpl<struct pm_dx12::ComputeCmdListTraits>::End", tError,
+                                                                          "Close Failed");
+        if (tResult.nKind)
+            return tResult;
     }
     return { 0, 0, 0 };
 }
