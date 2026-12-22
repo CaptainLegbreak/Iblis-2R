@@ -20,5 +20,15 @@
   "distance": 1009,
   "last_problem": "Owner_1406FC3F0::sub_00000001406FC3F0: ours is 345 bytes, the original is 336",
   "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:53:54Z",
+  "released": "2026-12-22 12:02:30Z",
+  "reason": "one instruction out of place: before the construct call the image has mov r8,r15 where ours has the dropped lea rcx,[rbp+40h], and mov r8,r15 comes two later (9 bytes once match.py takes the setups out). Registers, r14's unused push and frame are the image's now. What did it: the dropped first arguments are not null. The loop's one is a value the compiler hoists into r14 (&nKey, or any address it can rebuild: that is the unused push), the construct call's one is an address (&pLast gives this=rbp, capacity=rsi). Any other value for the construct call puts r8 first but swaps rsi and r14. Tried about 6,000 combinations of the five arguments (this, null, members' addresses, locals, globals), helper layers, element pointer forms",
+  "compiles": 10,
+  "distance": 1009,
+  "last_problem": "Owner_1406FC3F0::sub_00000001406FC3F0: ours is 350 bytes, the original is 336"
  }
 ]
