@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 19:38:28Z",
+  "reason": "carries an Arxan-style obfuscated constant (stack store, xor/ror/sub/rol) and calls protected code; looks woven"
+ }
+]
