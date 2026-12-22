@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 19:03:40Z",
+  "reason": "Sorted singly-linked insert (next at +0x10) keyed by name with a custom compare: 1-char names ordered with 'x' first and 'u' (0x75) for empty, then the string \"attribute\" ranks first; looks like third-party shader-reflection code. Not tried."
+ }
+]
