@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-16 20:46:16
-
-Locked 72-byte-entry lazy initialization, canonical array grow declaration from verified 140C8C3E0. Six probes: direct inline GetEntry, state/readiness order reversal, compiler barrier, volatile readiness, C++17, volatile state. Best157 bytes/12 differing bytes: only readiness byte store relative to state store; +6D ours state store first whereas original readiness store then state and final pointer LEA. Forward source ordering hoists readiness before index/address loads (15 differing); barrier computes final entry pointer early and shrinks to156, volatile ready159. Prologue including unused RSI save matches naturally. Need genuine original accessor/publication source context; no padding or flags introduced. Best ordinary source restored. Guarded documented original image, recovered pages excluded.
