@@ -1,5 +1,7 @@
 // Blizzard::Telemetry::Fenway::Client::BGSLoginAttempt::MergePartialFromCodedStream, as protoc wrote it in network_bgs_login_attempt.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
 #include "network_bgs_login_attempt.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 #include "network_bgs_login_attempt.ltcg.h"

@@ -1,70 +1,33 @@
+// bgs::protocol::channel::v1::ChannelInfo::~ChannelInfo, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static ChannelInfo* ChannelInfo_default_instance_;   // 0x0000000141E10440
+}  // namespace v1
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
 
-// The inlined global allocator getter: installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHDTOR void bgs::protocol::channel::v1::ChannelInfo::SharedDtor() {
+  if (this != ChannelInfo_default_instance_) {
+    delete description_;
+  }
 }
-struct Owned;
-struct Object
-{
-    const void* pVtbl;
-    char aMembers[0x10];
-    struct Owned* pOwned;   // 0x18
-    char aField20[0x10];    // 0x20
-};
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-void sub_0000000140724520(void* pField);   // 0x0000000140724520
 
-// Scalar deleting destructor (compiler-made in the original): destroys the members, then frees the object when bit 0
-// of the flags is set.
-struct Owned
-{
-    virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-};
-extern const char g_00000001417EFDB0[];   // 0x00000001417EFDB0
-extern Object* g_0000000141E10440;   // 0x0000000141E10440
-// iblis: differs the default instance of this message, compared with the object being destroyed
-
-// Scalar deleting destructor of a generated message: deletes the owned submessage unless this is the default instance, destroys the
-// members, then frees the object when bit 0 of the flags is set.
-// 0x000000014129A5A0
-Object* sub_000000014129A5A0(Object* pObject, unsigned int nFlags)
-{
-    // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pObject != g_0000000141E10440)
-    {
-        pObject->pVtbl = g_00000001417EFDB0;
-        if (pObject->pOwned)
-            pObject->pOwned->DeletingDestructor(1);
-    }
-    else
-        pObject->pVtbl = g_00000001417EFDB0;
-    sub_0000000140724520(pObject->aField20);
-    sub_0000000140A7CCF0(&pObject->aMembers[0x0]);
-    pObject->pVtbl = g_000000014176C5F0;
-    if (nFlags & 1)
-        GetAllocator()->Free(pObject);
-    return pObject;
+IBLIS_DTOR bgs::protocol::channel::v1::ChannelInfo::~ChannelInfo() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v1.ChannelInfo)
+  SharedDtor();
 }
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::channel::v1::ChannelInfo::ChannelInfo() {}
+
+// 0x000000014129A5A0 thunk vdtor:bgs::protocol::channel::v1::ChannelInfo

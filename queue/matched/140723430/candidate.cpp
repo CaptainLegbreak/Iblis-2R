@@ -1,140 +1,56 @@
-// Clears the message: its six child messages when set, its repeated field, its presence bits and its unknown fields.
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+// Blizzard::Telemetry::Fenway::Client::QuestUpdate::Clear, as protoc wrote it in game_quest_update.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_REPEATED_CLEAR __declspec(noinline)
+#include "game_quest_update.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// protobuf's release GOOGLE_DCHECK (stubs/common.h): its dead LogFinisher/LogMessage temporaries keep rcx's home slot.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
+// game_quest_update.pb.cc, inlined here by link-time code generation
+__forceinline void Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<QuestUpdate_QuestProgressDetails*>(16)->f) - \
+   reinterpret_cast<char*>(16))
 
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
 
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
+  if (_has_bits_[0 / 32] & 63) {
+    ZR_(quest_id_, complete_);
+  }
 
-struct UnknownField_140723430
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
+#undef OFFSET_OF_FIELD_
+#undef ZR_
 
-struct UnknownFields_140723430
-{
-    UnknownField_140723430* pData;   // 0x00
-    unsigned long long nSize;        // 0x08
-};
-
-struct UnknownFieldSet_140723430
-{
-    UnknownFields_140723430* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Item_1407245B0;
-struct List_1407245B0
-{
-    Item_1407245B0** ppItems;   // 0x00
-    int nCount;                 // 0x08
-    int nAllocated;             // 0x0C
-    int nTotal;                 // 0x10
-};
-
-void sub_00000001407245B0(List_1407245B0* pThis);   // 0x00000001407245B0
-
-struct Message_140748E70;
-void sub_0000000140748E70(Message_140748E70* pThis);   // 0x0000000140748E70
-
-struct Message_14075C670;
-void sub_000000014075C670(Message_14075C670* pThis);   // 0x000000014075C670
-
-struct Message_14075A140;
-void sub_000000014075A140(Message_14075A140* pThis);   // 0x000000014075A140
-
-struct Message_14073D910;
-void sub_000000014073D910(Message_14073D910* pThis);   // 0x000000014073D910
-
-struct Message_14073F9D0;
-void sub_000000014073F9D0(Message_14073F9D0* pThis);   // 0x000000014073F9D0
-
-struct Child_140723430
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_140723430 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    char aValues[0x19];                     // 0x18
-
-    void Clear()
-    {
-        if (aHasBits[0] & 0x3F)
-            memset(aValues, 0, sizeof(aValues));
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Message_140723430
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_140723430 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    Message_140748E70* pChild0;             // 0x18
-    Child_140723430* pChild1;               // 0x20
-    List_1407245B0 tList;                   // 0x28
-    Message_14075C670* pChild3;             // 0x40
-    Message_14075A140* pChild4;             // 0x48
-    Message_14073D910* pChild5;             // 0x50
-    Message_14073F9D0* pChild6;             // 0x58
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
 // 0x0000000140723430
-void Message_140723430::Clear()
-{
-    if (aHasBits[0] & 0x7B)
-    {
-        if (HasBit(0) && pChild0)
-            sub_0000000140748E70(pChild0);
-        if (HasBit(1) && pChild1)
-            pChild1->Clear();
-        if (HasBit(3) && pChild3)
-            sub_000000014075C670(pChild3);
-        if (HasBit(4) && pChild4)
-            sub_000000014075A140(pChild4);
-        if (HasBit(5) && pChild5)
-            sub_000000014073D910(pChild5);
-        if (HasBit(6) && pChild6)
-            sub_000000014073F9D0(pChild6);
+void Blizzard::Telemetry::Fenway::Client::QuestUpdate::Clear() {
+  if (_has_bits_[0 / 32] & 123) {
+    if (has_user_data()) {
+      if (user_data_ != NULL) user_data_->::Blizzard::Telemetry::Fenway::Client::UserData::Clear();
     }
-    sub_00000001407245B0(&tList);
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    if (has_quest_progress_details()) {
+      if (quest_progress_details_ != NULL) quest_progress_details_->::Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::Clear();
+    }
+    if (has_inventory_state()) {
+      if (inventory_state_ != NULL) inventory_state_->::Blizzard::Telemetry::Fenway::Client::InventoryState::Clear();
+    }
+    if (has_skill_state()) {
+      if (skill_state_ != NULL) skill_state_->::Blizzard::Telemetry::Fenway::Client::SkillState::Clear();
+    }
+    if (has_character_details()) {
+      if (character_details_ != NULL) character_details_->::Blizzard::Telemetry::Fenway::Client::CharacterDetails::Clear();
+    }
+    if (has_game_context()) {
+      if (game_context_ != NULL) game_context_->::Blizzard::Telemetry::Fenway::Client::GameContext::Clear();
+    }
+  }
+  stats_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }
