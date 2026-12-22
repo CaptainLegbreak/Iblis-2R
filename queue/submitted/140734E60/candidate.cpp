@@ -76,7 +76,9 @@ private:
     ::google::protobuf::RepeatedField< ::google::protobuf::uint32 > field_48_;   // 0x48
     ::google::protobuf::RepeatedField< ::google::protobuf::uint32 > field_58_;   // 0x58
     ::google::protobuf::uint32 field_68_;   // 0x68
+    char aUnknown06C[0x70 - 0x6C];
     ::google::protobuf::int32 field_70_;   // 0x70
+    char aUnknown074[0x78 - 0x74];
     ::google::protobuf::int32 field_78_;   // 0x78
     ::google::protobuf::int32 field_7c_;   // 0x7C
     ::google::protobuf::int32 field_80_;   // 0x80
