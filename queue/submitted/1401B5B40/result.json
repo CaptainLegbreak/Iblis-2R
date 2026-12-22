@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401B5B40",
+ "target": "sub_00000001401B5B40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Cursor_1401B5B40::Pop, Pool_1401B5B40::Position"
+ ],
+ "functions_verified": [
+  "0x00000001401B5B40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "89fdc16e7eb8febcc110bd21b377da70356f56a609cd92fb41a1b764cb573bcd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:44:59",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 2,
+ "history": []
+}
