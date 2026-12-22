@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:05:16Z",
+  "released": "2026-12-22 10:14:05Z",
+  "reason": "generator fill: tail copy is memcpy in the original, a loop in ours",
+  "compiles": 9,
+  "distance": 1017,
+  "last_problem": "sub_0000000140816DF0: ours is 207 bytes, the original is 228",
+  "best": true
+ }
+]
