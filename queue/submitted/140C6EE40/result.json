@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C6EE40",
+ "target": "Handler_140C6EE40::OnResponse",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413F3780::String_1413F3780, String_1413F3780::~String_1413F3780, MessageLite_1413F3780::MessageLite_1413F3780, MessageLite_1413F3780::~MessageLite_1413F3780, Message_1413F3780::Message_1413F3780, Message_1413F3780::SharedCtor, ConvertState_140C6EA00"
+ ],
+ "functions_verified": [
+  "0x0000000140C6EA00",
+  "0x0000000140C6EE40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c73b6c5376e0d1a4888cb0cc0e2ce9234e8c1d60550ec1573d8873f38f80cf43",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:07:05",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": []
+}
