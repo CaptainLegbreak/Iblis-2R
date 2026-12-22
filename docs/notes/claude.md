@@ -444,3 +444,6 @@ Checked: every submission in the full history, the other branches, and the best 
 
 - 2026-12-22 (chat 2r-m19c), for build/ltcg_dropped_args.json: 0x14055CB90, argument 0 (rcx): the callee calls 0x1406DB100, which reads no argument and overwrites rcx, then loads
   rcx itself; its call in 0x140559CD0 leaves rcx as the lock cmpxchg scratch value. That entry alone makes 0x140559CD0 EQUAL (source in queue/attempted).
+
+- 2026-12-22 (chat 2r-m19c), for build/ltcg_dropped_args.json: 0x14056D640, argument 1 (edx): the callee stores it to its home slot and overwrites the slot before any
+  read; 0 of its 4 call sites set it. That one entry makes 0x1405B10E0, 0x1405B12D0, 0x1405B14C0 and 0x1405B16C0 EQUAL (checked locally, sources in queue/attempted).
