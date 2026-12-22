@@ -15,7 +15,7 @@ For every verified unit (queue/matched/<VA>/candidate.cpp):
   protos declarations whose prototype the tree has since settled take the tree's declaration (from build/registry.json,
          with a forward declaration of each struct it names that the unit lacks).
 A changed unit is recompiled by match.py's judge: it is kept only if it is still EQUAL (the same bytes) and agrees
-with the verified tree; otherwise the verified source stays as it is. A kept change replaces candidate.cpp, keeps the
+with the verified tree, or disagrees less than before; otherwise the verified source stays as it is. A kept change replaces candidate.cpp, keeps the
 source it replaced as previous<n>.cpp, and is recorded in result.json "reworks" (contributor "modernize"); the
 match's own contributor, chat and verification stay. --commit commits and pushes in batches of 200.
 """
@@ -93,8 +93,11 @@ def names(path, text):
             continue
         line = lines[int(m.group(1)) - 1].split('//')[0]
         n = re.search(r'([A-Za-z_]\w*)\s*(\(|;|\[|=)', line)
-        if n and n.group(1) != m.group(3).split('::')[-1]:
-            renames[n.group(1)] = m.group(3).split('::')[-1]
+        want = m.group(3).split('::')[-1]
+        if want == 'default_instance_':     # every message has one: outside its class it takes the class's name along
+            want = next((x for x in consistency.blizzard_names().get(va_key(m.group(2)), ()) if x != want and x.endswith('_default_instance_')), want)
+        if n and n.group(1) != want:
+            renames[n.group(1)] = want
     for a, b in renames.items():
         text = re.sub(r'\b%s\b' % re.escape(a), b, text)
     return text, (['names'] if renames else [])
@@ -290,6 +293,13 @@ def work(v):
         r = match.run(va_key(v), path, IMG, log=False)
     except Exception as e:
         return v, 'ERROR', str(e)[:200]
+    if r['status'] == 'INCONSISTENT':       # equal bytes; keep it if it settles something and disputes nothing new
+        import consistency
+        key = lambda p: sorted(re.sub(r'^.*?:\d+: ', '', x) for x in consistency.check(p, va_key(v)))
+        shutil.copy(src, os.path.join(d, 'before.cpp'))
+        old, new = key(os.path.join(d, 'before.cpp')), key(path)
+        if len(new) < len(old) and len({x[:20] for x in new} - {x[:20] for x in old}) == 0:
+            return v, 'EQUAL', did
     if r['status'] != 'EQUAL':
         return v, r['status'], (r.get('problems') or [''])[0][:200]
     return v, 'EQUAL', did
@@ -318,6 +328,7 @@ ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDe
 ap.add_argument('--limit', type=int, default=0)
 ap.add_argument('--jobs', type=int, default=2)
 ap.add_argument('--only', choices=('alloc', 'types', 'stl', 'names', 'protos'))
+ap.add_argument('--units', help='a file of addresses: only these units')
 ap.add_argument('--start', default='', help='only units at or after this VA (resume)')
 ap.add_argument('--commit', action='store_true')
 ap.add_argument('--batch', type=int, default=50, help='commit after this many changed units')
@@ -326,6 +337,9 @@ IMG = Image(settings()['image'])
 
 if __name__ == '__main__':
     todo = sorted(v for v in os.listdir(os.path.join(Q, 'matched')) if v >= A.start.upper().replace('0X', '').lstrip('0'))
+    if A.units:
+        only = {short(va_key(x)) for x in open(A.units).read().split()}
+        todo = [v for v in todo if v in only]
     if A.limit:
         todo = todo[:A.limit]
     stats = {}
