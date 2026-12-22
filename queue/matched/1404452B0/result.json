@@ -1,0 +1,74 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404452B0",
+ "target": "SKILLS_SrvDo024_FireWall",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, Count, CLIENTS_GetUnitX, CLIENTS_GetUnitY, sub_00000001401B89A0_GetMissilesTxtCount, sub_00000001402F0750, sub_00000001403BD8A0, SKILLS_GetTargetUnit"
+ ],
+ "functions_verified": [
+  "0x00000001404452B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3b0",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3d6",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3fc",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x422",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d9fe9feb1b5dae04b54909ba1d736d6f47b2a876f7da189c4e906d242f8573f3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 17:15:02",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 20:38:07",
+   "released": "2026-12-18 20:45:55",
+   "reason": "Actual localCount body forcedinline restores1059norm/native1060; remaining rowR12 vsnativelevelR12/rowstack+formula loadphase, not isolated1B. C++17inert;3groundedsource/bodyprobes.",
+   "compiles": 3,
+   "distance": 1027,
+   "last_problem": "SKILLS_SrvDo024_FireWall: ours is 1087 bytes, the original is 1060",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}

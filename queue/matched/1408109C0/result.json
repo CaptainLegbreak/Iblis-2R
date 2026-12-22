@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408109C0",
+ "target": "sub_00000001408109C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_1408109C0::Data, Release, Enum_1408109C0::FindName, Enum_1408109C0::FindValue, ReadValue"
+ ],
+ "functions_verified": [
+  "0x00000001408109C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9b43731b126f3c0322a22c9d701de4bb26527965c104d24092155d9283c0f033",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:27:42",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:10:10Z",
+   "released": "2026-12-22 07:11:32Z",
+   "reason": "near miss 552 vs 559: same code as 140810790 (the 22 text-loader enum parsers 14080DF70..140816690 look byte-identical apart from relocations), so its source ports with a rename and fails the same way: epilogue placed after the 'return nUsed' block with separate 'xor eax,eax; jmp' error returns (PGO-like layout), and swapped rax/rcx in the strncmp loop. A fix for one should give all 22",
+   "compiles": 2,
+   "distance": 1007,
+   "last_problem": "sub_00000001408109C0: ours is 552 bytes, the original is 559",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}

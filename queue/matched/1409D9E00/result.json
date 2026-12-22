@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409D9E00",
+ "target": "sub_00000001409D9E00",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409D9E00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c8e9f7aec67300d710ce47e7dc3ceca87510a415098d9c8d9d211a2cea11e4c1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:20:07",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:03:06Z",
+   "released": "2026-12-21 04:04:41Z",
+   "reason": "FreeType gray_render_line (ftgrays.c 2.10 with FT_UDIVPREP/FT_UDIV, long=32). Logic equal; 896 vs 893: register choice (r13 vs r12 for ey2) and the final ras.x/ras.y stores scheduled after the restores. Moving dx/dy first makes it worse.",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "sub_00000001409D9E00: ours is 896 bytes, the original is 893",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}

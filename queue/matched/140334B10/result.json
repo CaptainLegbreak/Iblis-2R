@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140334B10",
+ "target": "sub_0000000140334B10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Contains, IsEnabled, Value"
+ ],
+ "functions_verified": [
+  "0x0000000140334B10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8459efd6fd31b0f70c17d461b2d885372e93405bd8bef2b431fa0140b7ad99db",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:10:49",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 20:57:04",
+   "released": "2026-12-16 21:00:40",
+   "reason": "Helpers recover208B7diff: Contains CL vs AL; CMOVE selectingzero vs originalCMOVNE selectingcontains. bool/uchar/searchbreak/equalityorientation tested. Value index/default helpers needed exactsavedroles. NOTES.",
+   "compiles": 6,
+   "distance": 7,
+   "last_problem": "sub_0000000140334B10: ours is 209 bytes, the original is 208",
+   "best": true
+  },
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 14:24:23",
+   "released": "2026-12-19 14:27:12",
+   "reason": "New iterator-return membership boundary worsens inherited208B seven-operand residue to36 differing bytes; actual int-return ABI and safe pointer-slot projection retained, no unknown level-policy body/clobber model.",
+   "compiles": 7,
+   "distance": 7,
+   "last_problem": "sub_0000000140334B10: 36 byte(s) differ, first at +0x38: ours 3b 48 8b 81 20 58 00 00 / original 37 48 8b 81 20 58 00 00"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}

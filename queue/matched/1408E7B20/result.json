@@ -1,0 +1,70 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408E7B20",
+ "target": "sub_00000001408E7B20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140088E90::operator=, String_140088E90::String_140088E90, String_140088E90::~String_140088E90, Item_1408E7B20::Item_1408E7B20, Item_1408E7B20::Item_1408E7B20, Item_1408E7B20::operator=, Item_1408E7B20::~Item_1408E7B20, Vector_1408F4530::MoveRange, Reserve_1408E7B20"
+ ],
+ "functions_verified": [
+  "0x00000001408E7B20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x236",
+   "callee": "0x00000001408F4530",
+   "name": "",
+   "argument": 1,
+   "removed": "lea rcx, [rip]",
+   "bytes": "488d0d00000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "80be11412b711e979b47c087c89758136d5ad97dfb0ed43414198bfac3eaf98f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 17:08:28",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl16",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:20:38Z",
+   "released": "2026-12-22 13:38:31Z",
+   "reason": "byte-equal; waits only for a reviewed entry: 0x00000001408F4530 argument 0 (rcx) in build/ltcg_dropped_args.json",
+   "compiles": 97,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): operator new, String_140088E90::operator=, String_140088E90::String_140088E90, String_140088E90::~String_140088E90, Item_1408E7B20::Item_1408E7B20, Item_1408E7B20::Item_1408E7B20, Item_1408E7B20::operator=, Item_1408E7B20::~Item_1408E7B20, ",
+   "best": true
+  },
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-22 14:28:01Z",
+   "released": "2026-12-22 14:28:39Z",
+   "reason": "best.cpp is EQUAL; it waits only for the owner to list the dropped argument:  argument 0 of 0x1408F4530",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): operator new, String_140088E90::operator=, String_140088E90::String_140088E90, String_140088E90::~String_140088E90, Item_1408E7B20::Item_1408E7B20, Item_1408E7B20::Item_1408E7B20, Item_1408E7B20::operator=, Item_1408E7B20::~Item_1408E7B20, "
+  },
+  {
+   "chat": "2r-l14a",
+   "contributor": "claude-cloud-l14",
+   "claimed": "2026-12-22 16:59:49Z",
+   "released": "2026-12-22 17:00:20Z",
+   "reason": "EQUAL; waits only for the review of argument 0 of 0x1408F4530",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): operator new, String_140088E90::operator=, String_140088E90::String_140088E90, String_140088E90::~String_140088E90, Item_1408E7B20::Item_1408E7B20, Item_1408E7B20::Item_1408E7B20, Item_1408E7B20::operator=, Item_1408E7B20::~Item_1408E7B20, "
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}

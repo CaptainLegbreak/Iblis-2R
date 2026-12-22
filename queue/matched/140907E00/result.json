@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140907E00",
+ "target": "sub_0000000140907E00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue::IsString, OwnedString_140907E00::~OwnedString_140907E00"
+ ],
+ "functions_verified": [
+  "0x0000000140907E00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6a",
+   "callee": "0x0000000140237550",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6aba6c942c7259e3ca375e8378bfc96b7890784f778e186c19c75b61de83f8b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 14:56:23",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:01:09Z",
+   "released": "2026-12-22 08:10:36Z",
+   "reason": "RapidJSON GetString(name, String* out): find member (0x140069470), end check as in 0x1402C2B20, kStringFlag test, value -> string via 0x140237550 (Transform_14060B240::operator(), by-value return, its this dropped by LTCG), MoveFrom into out, temp freed. Body matches after the dropped-arg setup; left is the GS frame's rbx save slot: [rsp+0x10] in the image, MSVC here picks [rsp+0x20] (disp32 restore, 3 bytes). Member-function form, early-return vs nested if, and the operator() call all keep 0x20.",
+   "compiles": 7,
+   "distance": 1005,
+   "last_problem": "sub_0000000140907E00: ours is 197 bytes, the original is 192",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}

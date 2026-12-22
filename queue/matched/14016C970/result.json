@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014016C970",
+ "target": "UI_HasAdvancedStashRegistrationForItemClass",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Map_1400893F0::Hash, Map_1400893F0::Contains, Iterator_14016C970::SkipEmpty, Iterator_14016C970::Next"
+ ],
+ "functions_verified": [
+  "0x000000014016C970"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "85162348fd7d717d20c417d88e3feb08a92bb817f5f686155af03ad0cba8301d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:10:58",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 11:41:13",
+   "released": "2026-12-20 11:47:51",
+   "reason": "same length; only the begin-skip jae target (original goes to shared test r9, ours threads to return false) and loop-head nop placement differ. Inner lookup must be a plain bool chain walk. See NOTES.",
+   "compiles": 8,
+   "distance": 52,
+   "last_problem": "UI_HasAdvancedStashRegistrationForItemClass: 52 byte(s) differ, first at +0x34: ours 27 48 83 c0 08 49 3b c2 / original 25 48 83 c0 08 49 3b c2",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}

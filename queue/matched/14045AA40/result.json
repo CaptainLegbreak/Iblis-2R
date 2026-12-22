@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014045AA40",
+ "target": "sub_000000014045AA40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Hireling, BaseStat"
+ ],
+ "functions_verified": [
+  "0x000000014045AA40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "decea278b83c3a286eeb3fbd5a5fcd2fc71953fa0649e88c8974e21ab15a9e3e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 14:55:51",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 07:06:12",
+   "released": "2026-12-17 07:11:44",
+   "reason": "Actual Codex005C3540/SkillNec immunity penalty identified and adapted. Three probes same256B; first$LN4 data section5operanddiff and primary NV roles swapped statESI/valueEDI vsnativeEDI/ESI. Not a measured5-totaldiff. Actualbreak finalreturn restored.",
+   "compiles": 3,
+   "distance": 5,
+   "last_problem": "data $LN4: 5 byte(s) differ, first at +0x1: ours ff 0f 8f 83 00 00 00 48 / original f6 0f 8f 83 00 00 00 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}

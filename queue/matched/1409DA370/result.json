@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409DA370",
+ "target": "sub_00000001409DA370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): gray_split_cubic"
+ ],
+ "functions_verified": [
+  "0x00000001409DA370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3e81869894515099071d10d00d415a9cbd30fff37749f930aeddfef716015a86",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:20:08",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}

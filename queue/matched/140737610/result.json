@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140737610",
+ "target": "Message_140737610::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, RepeatedPtrField_140737610::cast, RepeatedPtrField_140737610::Merge, RepeatedPtrField_140737610::Get, RepeatedPtrField_140737610::Add, RepeatedPtrField_140737610::Reserve, RepeatedPtrField_140737610::MergeFrom, RepeatedPtrField_140737610::MergeFromBase, ?6$0CD, Message_140737610::has_field_18, Message_140737610::field_18, Message_140737610::mutable_field_18, Message_140737610::has_field_20, Message_140737610::field_20, Message_140737610::mutable_field_20, Message_140737610::has_field_40, Message_140737610::field_40, Message_140737610::mutable_field_40, ?6$0CC, CopyArg_140737610, PEAY00PEAX::?$ArgClass_140737610::?$ArgClass_140737610"
+ ],
+ "functions_verified": [
+  "0x0000000140737610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2d6299e5e3d1d63257bde0ddb35b4c439d5245ed52c6eeaa5268a18eeb9dd3e0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 14:39:39",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m19c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:19:00Z",
+   "released": "2026-12-22 12:28:09Z",
+   "reason": "one byte: the element load is [rdx+rbx] in the original, [rbx+rdx] here; see NOTES.md",
+   "compiles": 34,
+   "distance": 1,
+   "last_problem": "Message_140737610::MergeFrom: 1 byte(s) differ, first at +0x226: ours 13 e8 00 00 00 00 ff c6 / original 1a e8 74 de ff ff ff c6",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}

@@ -1,0 +1,89 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014019B180",
+ "target": "Map_14019B180::sub_000000014019B180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TryEmplace_14019B180"
+ ],
+ "functions_verified": [
+  "0x000000014019B180"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x20",
+   "callee": "0x000000014019B3B0",
+   "name": "",
+   "argument": 1,
+   "removed": "lea rcx, [rip]",
+   "bytes": "488d0d00000000"
+  },
+  {
+   "at": "+0x14b",
+   "callee": "0x000000014019B3B0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "be561afdbd88ed1cb4d2991cbf9b28ba1ae44711fd72b92bd745b63d8eae28cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:08:26",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:25:27Z",
+   "released": "2026-12-21 22:36:31Z",
+   "reason": "Global uint->int hash map operator[] (table at g_1419EB808: buckets 810, count 818, max load 820; murmur fmix64 hash; inserts a 0x10 node at the bucket head, rehash via sub_14019B3B0 when load > max). 26 diff lines, all from the first argument: the original passes rcx through untouched to the first rehash call and never sets it for the second (sub_14019B3B0 ignores it; LTCG specialised this on the global map), so ours keeps this in a saved register. Would likely match with dropped-argument entries for arg 0 of 0x14019B3B0 and of this function.",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_000000014019B180: ours is 388 bytes, the original is 365",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:45:12Z",
+   "released": "2026-12-22 13:45:49Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x000000014019B3B0",
+   "compiles": 27,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): TryEmplace_14019B180",
+   "best": true
+  },
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-22 14:28:01Z",
+   "released": "2026-12-22 14:28:54Z",
+   "reason": "best.cpp is EQUAL; it waits only for the owner to list the dropped argument:  argument 0 of 0x14019B3B0",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): TryEmplace_14019B180"
+  },
+  {
+   "chat": "2r-l14a",
+   "contributor": "claude-cloud-l14",
+   "claimed": "2026-12-22 16:59:49Z",
+   "released": "2026-12-22 17:00:20Z",
+   "reason": "EQUAL; waits only for the review of argument 0 of 0x14019B3B0",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): TryEmplace_14019B180"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}

@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403E88C0",
+ "target": "Exchange",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value, AddUnit"
+ ],
+ "functions_verified": [
+  "0x00000001403E88C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x174",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x19a",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "40bd5eb2aa28e06e706b0f8e6a68dc0bbe56f8c0e4209480f60b3176608ebba3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:57:43",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 22:56:53",
+   "released": "2026-12-18 22:58:14",
+   "reason": "Complete source/actual Value+AddUnit; 3 grounded probes inert440/native426, op/negativeamount roles and delayed player-load/save phase; full ABI/assert/event retained",
+   "compiles": 3,
+   "distance": 1014,
+   "last_problem": "Exchange: ours is 440 bytes, the original is 426",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}

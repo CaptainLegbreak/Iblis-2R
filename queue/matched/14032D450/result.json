@@ -1,0 +1,68 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014032D450",
+ "target": "ITEMS_FindQuestItemInInventory",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Table, InlineRecord, InlineCode, Difficulty, Qualifies, Valid, First, Next"
+ ],
+ "functions_verified": [
+  "0x000000014032D450"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x207",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x22d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7a3cd131205ee6e12c4bfa3b1d34d8d9c74fb6b5d47bfb5171d965855e74cf9c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:57:08",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 23:23:01",
+   "released": "2026-12-18 23:25:50",
+   "reason": "Full source modern inventory/code/difficulty573normalized; four probes, cursor/inventory RBX/RDI sharing and class/version capture/returntail differ. SourceABI corrected beforeclaim, all ordinarydeps known. No operationalparity claim/flag or checker changes.",
+   "compiles": 4,
+   "distance": 1014,
+   "last_problem": "ITEMS_FindQuestItemInInventory: ours is 594 bytes, the original is 573",
+   "best": true
+  },
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:28:15Z",
+   "released": "2026-12-22 11:38:19Z",
+   "reason": "with 0x14025BCE0 in the unit 16 lines are left: the version stays in r8 and the class id in ecx through the inlined record lookup (ours ecx and eax), and the version is reused for the stat lookup",
+   "compiles": 2,
+   "distance": 1014,
+   "last_problem": "ITEMS_FindQuestItemInInventory: ours is 587 bytes, the original is 573"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}

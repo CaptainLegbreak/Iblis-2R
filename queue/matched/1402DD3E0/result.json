@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402DD3E0",
+ "target": "sub_00000001402DD3E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_00000001402DD3C0, sub_00000001402DD3E0_GetFlags, sub_00000001402DD3E0_SetFlags"
+ ],
+ "functions_verified": [
+  "0x00000001402DD3E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2c5e8be6c40b23a790267d14af3eaf29ba83bf4c8b225153dccab5842ee86be6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 16:50:51",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 01:37:09",
+   "released": "2026-12-13 06:37:39",
+   "reason": "1 byte at +0x2c: on null pData in the flag path the original jumps to the final ret, ours to the duplicated flags=0 setter block; tried 7 getter/setter shapes",
+   "compiles": 10,
+   "distance": 1,
+   "last_problem": "sub_00000001402DD3E0: 1 byte(s) differ, first at +0x2c: ours 0f 8b 40 40 48 8b 51 10 / original 2b 8b 40 40 48 8b 51 10",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}

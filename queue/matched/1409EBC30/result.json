@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409EBC30",
+ "target": "sub_00000001409EBC30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_mem_free, ft_mem_qrealloc, ft_mem_realloc, cplusplus_typeof, tt_cmap14_def_char_count"
+ ],
+ "functions_verified": [
+  "0x00000001409EB0C0",
+  "0x00000001409EB670",
+  "0x00000001409EBA90",
+  "0x00000001409EBB70",
+  "0x00000001409EBC30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "56298273bde3fae28701f13ef890a206634dcd7d4e5b99310ba804ca97da7817",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:37:38",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:35:37Z",
+   "released": "2026-12-21 05:36:34Z",
+   "reason": "FreeType tt_cmap14_variant_chars (ttcmap.c), source in candidate.cpp (853 vs 837) with cmap->data read once, which the original does. Remaining: register assignment (rbx/rdi swapped for cmap and dp) and the two TT_NEXT_ULONG of the default table read in another order; logic matches",
+   "compiles": 3,
+   "distance": 1016,
+   "last_problem": "sub_00000001409EBC30: ours is 853 bytes, the original is 837",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}
