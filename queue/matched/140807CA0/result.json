@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140807CA0",
+ "target": "sub_0000000140807CA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_f5c0dda46a87de676715347237de815d>::operator(), <lambda_f5c0dda46a87de676715347237de815d>::<lambda_f5c0dda46a87de676715347237de815d>"
+ ],
+ "functions_verified": [
+  "0x0000000140807CA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4fc9de69cdf995831451e07b9775699f66b34ee9bcd0c37931868cc2b6e3e8bd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:02:37",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-13 01:32:21",
+   "released": "2026-12-13 01:36:42",
+   "reason": "register and save-slot choice for the size not reproduced",
+   "compiles": 3,
+   "distance": 1010,
+   "last_problem": "sub_0000000140807CA0: ours is 78 bytes, the original is 88",
+   "best": true
+  },
+  {
+   "chat": "2r-cl12",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:04:31Z",
+   "released": "2026-12-22 10:09:32Z",
+   "reason": "the rbx save comes after the size check and is unused: a pointer inside an inlined tail; 30 shapes (sub-buffer at +8, helper with the position by reference, split tail) all put the reader in rbx",
+   "compiles": 3,
+   "distance": 1009,
+   "last_problem": "sub_0000000140807CA0: ours is 78 bytes, the original is 88",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:24:26"
+}

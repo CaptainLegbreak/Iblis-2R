@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405D1240",
+ "target": "sub_00000001405D1240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MoveConstruct_1405D1240, Backout_1405D1240::Backout_1405D1240, Backout_1405D1240::~Backout_1405D1240, Backout_1405D1240::Release"
+ ],
+ "functions_verified": [
+  "0x00000001405D1240"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b5b224ba2fec1cc20f666f3d8bca557374b491febb3129edf120001c9d9090c6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:58:01",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:34:59Z",
+   "released": "2026-12-22 05:44:31Z",
+   "reason": "Uninitialized move of 0x68-byte elements (small vector of 16-byte entries, 4 in place at +0x18, cap word 0x8000000000000004, taken over by 57F120; +0x58 copied; weak ref +0x60 moved), backout guard 597430(dest,dest), returns dest end. First try 168 vs 174: same loop shape but a different register/save set (image: push rbp/rdi, r14 zero, r15 constant, rsi = dest-src); not pursued further.",
+   "compiles": 1,
+   "distance": 1006,
+   "last_problem": "sub_00000001405D1240: ours is 168 bytes, the original is 174",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:24:26"
+}

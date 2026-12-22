@@ -1,0 +1,64 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140602C10",
+ "target": "sub_0000000140602C10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): fabsf, RefCount_140602C10::IncrementIfNonZero, Owner_140602C10::FindEntry, UTarget_140602C10::?$WeakPtr_140602C10::Lock, UTarget_140602C10::?$SharedPtr_140602C10::~?$SharedPtr_140602C10, std::H$03::?$_Atomic_integral::operator--, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140602C10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rdi home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "da1b297b58bd4f7e906a8d6e00c05a19667e568fb82da4240445b07ba3c7908d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:53:48",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:35:58Z",
+   "released": "2026-12-21 05:39:40Z",
+   "reason": "twin of 1406029D0 (submitted; same FindRecord/Lock shape): sets a slot's base/rate/scale from 1/duration. Same length; only xmm1/xmm2 swapped (original keeps the float param in xmm2 and zero in xmm1). Use 'if (fScale <= 0)' and a fBase local read before the slot loop",
+   "compiles": 8,
+   "distance": 59,
+   "last_problem": "Owner_140602C10::sub_0000000140602C10: 59 byte(s) differ, first at +0x10: ours 0f 28 ca 48 c1 e0 04 4c / original 4c 8b d1 48 c1 e0 04 49",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:43:28Z",
+   "released": "2026-12-22 06:43:37Z",
+   "reason": "10 bytes from +0xa4: the item loop's end pointer is in r9 in the original, rax in ours; all else equal. Entry has the value at +0x08. Tried locals for the id, value, target and begin/end pointers, and the compare the other way round.",
+   "compiles": 11,
+   "distance": 10,
+   "last_problem": "sub_0000000140602C10: 10 byte(s) differ, first at +0xa4: ours 48 8d 04 ca 48 3b d0 74 / original 4c 8d 0c ca 49 3b d1 74",
+   "best": true
+  },
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-22 07:21:28Z",
+   "released": "2026-12-22 07:21:55Z",
+   "reason": "ported from look-alike 140602AF0; differs (draft kept)",
+   "compiles": 2,
+   "distance": 28,
+   "last_problem": "sub_0000000140602C10: 28 byte(s) differ, first at +0x6d: ours c3 0f 57 c9 0f 54 05 00 / original c2 0f 57 c9 0f 54 05 58"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:24:26"
+}

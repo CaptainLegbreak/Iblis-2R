@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405E18A0",
+ "target": "Tuple130::Tuple130",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ExactArgs::ExactArgs, Tuple129::Tuple129"
+ ],
+ "functions_verified": [
+  "0x00000001405E18A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "055d86abe91cd948e7031f1cc209ae6dfc040dc2758f7cc2ea876809d25ab5f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:47:35",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:24:26"
+}

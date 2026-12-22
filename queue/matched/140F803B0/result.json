@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F803B0",
+ "target": "sub_0000000140F803B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EntryArray_140F803B0::Absorb, Swap_140F803B0, Swap_140F803B0, <lambda_36889e3f13593a63f5ed8e8b5428a7f9>::operator(), <lambda_36889e3f13593a63f5ed8e8b5428a7f9>::<lambda_36889e3f13593a63f5ed8e8b5428a7f9>, <lambda_0a2cc40b70abd3520e02e2445b8452c6>::operator(), <lambda_0a2cc40b70abd3520e02e2445b8452c6>::<lambda_0a2cc40b70abd3520e02e2445b8452c6>"
+ ],
+ "functions_verified": [
+  "0x0000000140F803B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "41cc27478b11b7ed16d034258c7e941b85d0fed9a415c53fd8d8f15f2abaa087",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:01:49",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:48:57",
+   "released": "2026-12-19 21:58:52",
+   "reason": "same 302 bytes; only the swap's register choice differs (source in rdx vs rbx); notes list what was tried",
+   "compiles": 10,
+   "distance": 19,
+   "last_problem": "sub_0000000140F803B0: 19 byte(s) differ, first at +0x29: ours 82 98 00 00 00 4c 8b 07 / original 83 98 00 00 00 48 8b 17",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:24:26"
+}

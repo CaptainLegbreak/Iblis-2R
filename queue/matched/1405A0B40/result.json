@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405A0B40",
+ "target": "sub_00000001405A0B40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, Payload_14051EDB0::Payload_14051EDB0, Payload_14051EDB0::operator=, Payload_14051EDB0::~Payload_14051EDB0, Entry_1405A0B40::Entry_1405A0B40, Entry_1405A0B40::operator=, Entry_1405A0B40::~Entry_1405A0B40"
+ ],
+ "functions_verified": [
+  "0x00000001405A0B40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b5a297e23ebc30d8156caa642896a467820a1a0600184b01e56ee166490a79a4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:55:24",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:31:59Z",
+   "released": "2026-12-22 05:39:38Z",
+   "reason": "entry swap (family of 140577560): 260 vs 260, field copy scheduling differs",
+   "compiles": 4,
+   "distance": 70,
+   "last_problem": "sub_00000001405A0B40: 70 byte(s) differ, first at +0x4c: ours f2 0f 11 44 24 68 48 8b / original 8b 43 50 48 8b cb f2 0f",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:24:26"
+}

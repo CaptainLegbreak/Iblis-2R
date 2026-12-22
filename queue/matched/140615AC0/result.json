@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140615AC0",
+ "target": "sub_0000000140615AC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Pool_140615AC0::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000140615AC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0ea449f6db54824ce9d7e3d6efd2bddb6f50e44179b4be19d0bd10c2a3567dce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:06:47",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:25:01",
+   "released": "2026-12-13 07:29:19",
+   "reason": "reset: body matches except original keeps this in rdi and saves rbx without using it (likely LTCG knowledge of sub_140BC7C80); ours uses rbx",
+   "compiles": 2,
+   "distance": 6,
+   "last_problem": "sub_0000000140615AC0: 6 byte(s) differ, first at +0xc: ours d9 c7 81 c4 00 00 00 00 / original f9 c7 81 c4 00 00 00 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:24:26"
+}

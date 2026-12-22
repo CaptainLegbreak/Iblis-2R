@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406D5380",
+ "target": "Array_1406D5380::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyRange, ConstructRange"
+ ],
+ "functions_verified": [
+  "0x00000001406D5380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d02872cc155edf260d31547694f6783258a800b72578b59030c71ec64ff852c6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:02:56",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:24:26"
+}

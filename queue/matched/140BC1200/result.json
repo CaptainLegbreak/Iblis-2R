@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BC1200",
+ "target": "Category_140BC1200::Message",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Adjust_manually_vector_aligned, _Convert_size, std::_Container_base0::_Orphan_all, std::_Fake_proxy_ptr_impl::_Fake_proxy_ptr_impl, std::_Fake_proxy_ptr_impl::_Release, std::DH::?$_Narrow_char_traits::length, std::DH::?$_Narrow_char_traits::assign, std::D::?$allocator::?$allocator, std::D::?$allocator::deallocate, std::D::U?$_Simple_types::?$_String_val::?$_String_val, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::U?$_Simple_types::?$_String_val::_Bxty::_Bxty, std::D::U?$_Simple_types::?$_String_val::_Bxty::~_Bxty, std::D::U?$_Simple_types::?$_String_val::~?$_String_val, std::D::DU?$char_traits::?$basic_string::?$basic_string, std::D::DU?$char_traits::?$basic_string::~?$basic_string, std::D::DU?$char_traits::?$basic_string::assign, std::D::DU?$char_traits::?$basic_string::_Tidy_init, std::D::DU?$char_traits::?$basic_string::_Tidy_deallocate, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::D::V?$allocator::?$_Compressed_pair::~?$_Compressed_pair, ?0$$V, _Destroy_in_place, _Deallocate"
+ ],
+ "functions_verified": [
+  "0x0000000140BC1200"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fd044db953876404f73eeb15e7d44e1a90c19a754cf72e71702d6ad5703bc59a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:52:48",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:08:58",
+   "released": "2026-12-13 00:18:36",
+   "reason": "14 bytes off: scheduling of the inlined string ctor's strlen (mov r8,-1 placement); see NOTES.md",
+   "compiles": 19,
+   "distance": 14,
+   "last_problem": "Category_140BC1200::Message: 14 byte(s) differ, first at +0x11: ours 49 c7 c0 ff ff ff ff 48 / original 48 c7 43 10 00 00 00 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:24:26"
+}

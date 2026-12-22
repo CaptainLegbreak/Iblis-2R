@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A40C60",
+ "target": "Device_0000000140A2D530::sub_0000000140A40C60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ErrorInfo_0000000140A2D530::ErrorInfo_0000000140A2D530, ComPtr_140A40C60::ComPtr_140A40C60, ComPtr_140A40C60::~ComPtr_140A40C60, CmdPool_140A40C60::CmdPool_140A40C60, CmdPool_140A40C60::~CmdPool_140A40C60, ??_GCmdPool_140A40C60@@QEAAPEAXI@Z, <lambda_2ffd360280a734e63915a760d6b29ec3>::operator(), <lambda_2ffd360280a734e63915a760d6b29ec3>::<lambda_2ffd360280a734e63915a760d6b29ec3>, V<lambda_2ffd360280a734e63915a760d6b29ec3>::?$Guard_140A40C60::?$Guard_140A40C60, V<lambda_2ffd360280a734e63915a760d6b29ec3>::?$Guard_140A40C60::~?$Guard_140A40C60, V<lambda_2ffd360280a734e63915a760d6b29ec3>::?$Guard_140A40C60::Dismiss"
+ ],
+ "functions_verified": [
+  "0x0000000140A40C60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "82110c8a94f68cc32fe48252fa22873047293c74f40ae6a8adf82d25a3381d99",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:59:30",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-21 23:24:58Z",
+   "released": "2026-12-21 23:27:25Z",
+   "reason": "RAII cleanup shape close; null test and register allocation differ (198 vs 187)",
+   "compiles": 5,
+   "distance": 1011,
+   "last_problem": "Device_140A40C60::MakeSampler: ours is 198 bytes, the original is 187",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:24:26"
+}
