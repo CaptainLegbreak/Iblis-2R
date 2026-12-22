@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413A5F10",
+ "target": "Object_1413A5F10::sub_00000001413A5F10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_1413A58A0::Decrement, SharedPtr_1413A58A0::Reset, String_1413A5F10::~String_1413A5F10, Entry_1413A5F10::~Entry_1413A5F10, Node_1413A5F10::~Node_1413A5F10, ??_GNode_1413A5F10@@QEAAPEAXI@Z, Iterator_1413A5F10::Iterator_1413A5F10, Iterator_1413A5F10::SkipEmpty, Iterator_1413A5F10::Next, Map_1413A5F10::First, Map_1413A5F10::End, Map_1413A5F10::Begin, Map_1413A5F10::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001413A5F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2aa1a963791c6fda99c2e41577025f8841ed4f2bb5493b2147d848654af8fc87",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:09:29",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": []
+}
