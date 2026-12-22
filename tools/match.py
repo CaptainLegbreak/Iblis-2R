@@ -110,6 +110,14 @@ class Comparer:
             return self.tls_start + v - a, a
         raise Mismatch('relocation type %s is not supported yet' % kind)
 
+    def misread(self, S):
+        """The end of a mismatch message when S, the original's target, is no address in the image: we read the
+        original's field at our own offset, so its code already differs before this point. Wording only."""
+        if self.img.section(S - BASE) is not None:
+            return ''
+        return ('. That is outside the image: not a real target, but other bytes read at our offset. It usually means an '
+                'earlier difference in block order (or a changed instruction before this one); look there first')
+
     # -- comparing a region of ours against the original at `va`
     def region(self, sec, start, end, va, what):
         data = sec['data'][start:end]
@@ -118,7 +126,8 @@ class Comparer:
         except ValueError:
             # a relocation of ours resolved through the original's bytes to no address in the image:
             # the code differs before this point
-            raise Mismatch('%s would sit at %#x, outside the image: the original\'s instruction there is not ours' % (what, va))
+            raise Mismatch('%s would sit at %#x, outside the image: the original\'s instruction there is not ours. It usually '
+                           'means an earlier difference in block order' % (what, va))
         # bytes D2RLoader changed are not compared: our bytes there are the restoration
         masked = set()
         for lo, hi, rec in patches_in(va, va + len(data)):
@@ -167,7 +176,7 @@ class Comparer:
         name = sym['name']
         if name == '__ImageBase':
             if S != BASE:
-                raise Mismatch('%s: __ImageBase resolves to %#x' % (where, S))
+                raise Mismatch('%s: __ImageBase resolves to %#x%s' % (where, S, self.misread(S)))
             return
         if name.startswith('__imp_'):
             want = name[6:]
@@ -185,7 +194,7 @@ class Comparer:
                 self.import_bindings[want] = S
                 return
             if not got or got.split('!')[1] != want:
-                raise Mismatch('%s: import %s, but the original uses %s' % (where, want, got or hex(S)))
+                raise Mismatch('%s: import %s, but the original uses %s%s' % (where, want, got or hex(S), '' if got else self.misread(S)))
             return
         mark = self.marker_for(sym)
         if not self.obj.defined(sym) and mark is None and sym.get('weak_default') in self.obj.symbols:
@@ -193,14 +202,19 @@ class Comparer:
             # deleting destructor behind a vtable's ??_E slot, compared like any body the compiler makes
             return self.reference(self.obj.symbols[sym['weak_default']], S, addend, where)
         if not self.obj.defined(sym):
+            if mark is None and self.misread(S):
+                raise Mismatch('%s: %s has no address marker, and the original\'s field here gives %#x%s'
+                               % (where, undecorate_base(name), S, self.misread(S)))
             if mark is None:
                 raise Mismatch('%s: %s has no address marker; the original uses %#x. Declare it with a trailing '
                                '"// %#018x"' % (where, undecorate_base(name), S, S))
             if mark != S:
-                raise Mismatch('%s: %s is marked %#x but the original uses %#x' % (where, undecorate_base(name), mark, S))
+                raise Mismatch('%s: %s is marked %#x but the original uses %#x%s'
+                               % (where, undecorate_base(name), mark, S, self.misread(S)))
             return
         if mark is not None and mark != S:
-            raise Mismatch('%s: %s is marked %#x but the original uses %#x' % (where, undecorate_base(name), mark, S))
+            raise Mismatch('%s: %s is marked %#x but the original uses %#x%s'
+                               % (where, undecorate_base(name), mark, S, self.misread(S)))
         key = (sym['idx'], S + (addend if self.is_section_sym(sym) else 0))
         if key in self.done:
             return
@@ -243,7 +257,7 @@ class Comparer:
                 after = self.img.read(va + size - BASE, 1)
             except ValueError:
                 raise Mismatch('%s would sit at %#x, outside the image: the code that refers to it differs before this'
-                               ' point' % (undecorate_base(sym['name']), va))
+                               ' point, usually an earlier difference in block order' % (undecorate_base(sym['name']), va))
             if after not in (b'\xcc', b'\x90') and va_key(va + size) not in self.starts:
                 raise Mismatch('%s: ours ends after %d bytes, but the original continues (next byte %s)'
                                % (undecorate_base(sym['name']), size, after.hex()))
