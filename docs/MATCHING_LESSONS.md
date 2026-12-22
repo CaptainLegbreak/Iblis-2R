@@ -2822,6 +2822,19 @@ Others from the same day:
 - **Zero byte taken from another register, or from the error's own register, after an inlined "Success" copy** (0x140B5A2F0, 0x140B6D7B0): the error code is a one-member struct (`struct SystemError { int nCode; }`), returned, tested and passed by reference. With a plain int the copy uses ecx and the zero comes from eax.
 - **Two locals that share a stack slot** (0x140B72C20): put each in an inline helper or block of its own. A block around the first alone isn't enough, because the second then lives in the enclosing scope. The callees that take the first one's address must be in the unit as `static __declspec(noinline)`.
 - **A caught exception's code in a slot far from the result's** (0x140B51900): write the filter in place, `__except (nException = _exception_code(), 1)`, not through an inline function that takes the address.
+- **A virtual or table slot loaded before the arguments are chosen**: `mov r9,[obj]; test; ...; call [r9+8]` is the slot's address in a local
+  (`auto* ppfn = &p->pVtbl->pfnCreate; ... (*ppfn)(...)`, 0x140667470); `mov r9,[rcx+8]; mov rcx,rax; call r9` is the function pointer itself in a
+  local (0x14066D050). A real virtual call always loads the table last.
+- **An 8-byte value written to a home slot and never read, beside `cmp [flag],0; jne; mov [flag],1`** is an optional assigned through a temporary:
+  your own class with aligned storage and `bool engaged`, `operator=(Optional&&)` with the engaged/not engaged cases (0x1401E47B0); `std::optional` keeps two bytes too many.
+- **One result variable instead of early `return false`** (`bool bResult = false; if (valid) {...} return bResult;`) fixes the register dealing of
+  small guarded readers (0x1404B5B50, 0x1404B5C70).
+- **The same roll in both branches is hoisted**: with the assert in front and the seed roll written inside each branch, the compiler moves the
+  common part above the test and leaves each `% 100` in its branch (0x140496850, 5 bytes left: the high word is loaded too late).
+- **An index loaded with `movzx` once and used in every branch without a copy** is a 64-bit local (`unsigned long long n = p->nByte`, 0x140496850).
+- **`add eax,-2; cmp eax,1; ja`** is `n >= 2 && n <= 3` (0x140B4DE70). There, too, an argument register that seems unset is the caller's own parameter.
+- **A cookie the original lacks** often comes from a char array in a local struct: use integer fields for the padding (0x140496850).
+- **A member array taken as a nested struct** (`pShapes->tShapes`, a range-for over it, then `tShapes.Clear()`) lets `add rbp,[rax+38h]` fold (0x140621150).
 
 ## Stores and loads the scheduler may not move, and other small levers (2r-qssz, 2026-12-22)
 
