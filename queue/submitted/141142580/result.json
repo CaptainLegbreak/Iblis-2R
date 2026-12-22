@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141142580",
+ "target": "Vector_141142580::PushBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_141142580::Text_141142580, Text_141142580::~Text_141142580, Item_141142580::~Item_141142580, Item_141142580::Item_141142580, ??_GItem_141142580@@QEAAPEAXI@Z, Vector_141142580::MoveRange, Vector_141142580::DestroyRange, Vector_141142580::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000141142580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5bda962e27f9000463360124825c3f3a0e12a1b5bd050a42dd6ac00c59016a71",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:58:45",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:57:12",
+   "released": "2026-12-20 01:05:10",
+   "reason": "array push_back, flow and calls match; register choice around the grow step differs; see NOTES",
+   "compiles": 11,
+   "distance": 107,
+   "last_problem": "sub_0000000141142580: 107 byte(s) differ, first at +0x14: ours 49 10 4c 8b e2 4d 2b c7 / original 51 10 4d 2b c7 48 b8 ab",
+   "best": true
+  }
+ ]
+}
