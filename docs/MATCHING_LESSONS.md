@@ -2191,7 +2191,7 @@ judging it again (0.4 s each; the unit build only) matched over eighty functions
 - **Two pointers have each other's callee-saved registers, or a scratch register is ecx where the original has eax**: hold the pointers in a
   one-member struct (`template<class T> struct Pointer { T* p; };`, assigned after the declaration), and try every combination, not one at a time.
   The nine registry releases (0x14091E930 and its twins) needed it on two or three pointers together, and no single one changed anything:
-  the registry pointer with the text pointer freed in the key's destructor (0x14091E930), and the next link with both freed text pointers (0x140642DF0).
+  the registry pointer with the text pointer freed in the key's destructor (0x14091E930), and the removed node with both freed text pointers (0x140642DF0).
   Automut at depth 2 finds the pairs.
 - **`add eax,-4` before a jump table** where ours has `sub eax,4`: read an `unsigned int` field and return it as `int` through the inline
   getter, `return (int)p->nQuality` (0x140272AF0).
