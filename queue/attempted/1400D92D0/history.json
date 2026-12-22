@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:35:47Z",
+  "released": "2026-12-22 13:36:25Z",
+  "reason": "2r-c9q2: 415 vs 418 B, layout, calls, registers all line up. Left: the flag g_141EBE4B7 at the two cursor ternaries (7/0xE, 9/0x10). The original reloads it into dl right after 0x14014E2A0 and does test dl; setne al; test al,al; cmovne per branch. Ours: a volatile read per branch (best, 11 diff lines), or a plain read folds to cmp mem/cmov (24), or a bool/char local gives one setne up front (28-30). Tried == true, (?1:0), (bool) cast, Pick(bool,..) helper, extern bool. Keys that got it here: an inline IsFlag() at each use, one F3A40 call per bOn branch, float locals for 0x1400ECCB0, the 2-byte flags struct by value.",
+  "compiles": 32,
+  "distance": 1001,
+  "last_problem": "sub_00000001400D92D0: ours is 415 bytes, the original is 418",
+  "best": true
+ }
+]
