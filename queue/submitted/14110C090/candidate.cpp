@@ -47,7 +47,7 @@ struct Message_00000001411AACC0
     {
         SharedCtor();
     }
-    Message_00000001411AACC0(const Message_00000001411AACC0& tFrom) : pVtbl(g_00000001417CECD0)
+    __forceinline Message_00000001411AACC0(const Message_00000001411AACC0& tFrom) : pVtbl(g_00000001417CECD0)
     {
         SharedCtor();
         MergeFrom(tFrom);
@@ -68,34 +68,34 @@ struct Message_00000001411AACC0
     void Destroy() { (*(void (***)(Message_00000001411AACC0*, unsigned int))this)[0](this, 0); }
 };
 
-struct Vector_000000014110C2D0
+struct Entries_14110EE50
 {
     Message_00000001411AACC0* pData;                  // 0x00
-    unsigned long long nSize;               // 0x08
+    unsigned long long nCount;              // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
 
-    void Reserve(unsigned long long nRequired);   // 0x000000014110C2D0
-    void PushBack(const Message_00000001411AACC0& tValue);
+    void Reserve(unsigned long long nRequired);
 };
 
-// Appends a copy of a message; the value may live in the vector itself, so its index is taken before growing.
-// 0x000000014110C090
-void Vector_000000014110C2D0::PushBack(const Message_00000001411AACC0& tValue)
+struct Vector_000000014110C2D0
 {
-    Message_00000001411AACC0* pElements = pData;
-    long long nIndex = &tValue - pElements;
-    unsigned long long nCount = nSize;
-    if (nCount == nCapacity)
-    {
-        Reserve(nCapacity + 1);
-        nCount = nSize;
-        pElements = pData;
-    }
-    Message_00000001411AACC0* pNew = new (&pElements[nCount]) Message_00000001411AACC0;
-    const Message_00000001411AACC0* pFrom = &tValue;
-    if ((unsigned long long)nIndex < nCount)
-        pFrom = &pElements[nIndex];
-    pNew->MergeFrom(*pFrom);
-    ++nSize;
+    void Reserve(unsigned long long nRequired);   // 0x000000014110C2D0
+};
+struct Info_14110EE50;
+
+// Appends a copy of the message; a message that lives in this vector is found again after the storage grows.
+// 0x000000014110C090
+void sub_000000014110C090(Entries_14110EE50* pEntries, const Info_14110EE50* pInfo)
+{
+    const Message_00000001411AACC0& tValue = *(const Message_00000001411AACC0*)pInfo;
+    unsigned long long nIndex = &tValue - pEntries->pData;
+    if (pEntries->nCount == pEntries->nCapacity)
+        ((Vector_000000014110C2D0*)pEntries)->Reserve(pEntries->nCapacity + 1);
+    Message_00000001411AACC0* p = pEntries->pData + pEntries->nCount;
+    if (nIndex < pEntries->nCount)
+        new (p) Message_00000001411AACC0(pEntries->pData[nIndex]);
+    else
+        new (p) Message_00000001411AACC0(tValue);
+    ++pEntries->nCount;
 }
