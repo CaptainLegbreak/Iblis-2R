@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "time": "2026-12-22 09:53:00Z",
+  "reason": "a fragment: it falls through into the rest of the body (jump past its end, no epilogue); needs the whole function"
+ }
+]
