@@ -113,7 +113,7 @@ struct ShaderResourceViewDesc_140A23AE0
         unsigned long long nLocation;           // 0x10
     };
 };
-extern const int g_00000001416708E0[];   // 0x00000001416708E0
+extern const unsigned int g_00000001416708E0[];   // 0x00000001416708E0
 
 struct ID3D12Device_140A23AE0;
 struct ID3D12DeviceVtbl_140A23AE0
@@ -171,6 +171,9 @@ ErrorInfo_0000000140A31210 Device_0000000140A31210::CreateBufferView(const Buffe
     Guard_140A23AE0<decltype(tClean)> tGuard(tClean);
     void* pResource = pBuffer ? pBuffer->pResource : nullptr;
     unsigned int nStride = pBuffer ? pBuffer->nStride : 0;
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    if (pDesc->nOffset) { _ReadWriteBarrier(); }
+
     if (!tViews.Alloc(pNew->tDescriptor))
         return sub_0000000140A15620(2, "pm_dx12::Device::CreateBufferView", ErrorInfo_0000000140A31210(2, 0, 0), "AllocDescriptors Failed");
     ShaderResourceViewDesc_140A23AE0 tView;

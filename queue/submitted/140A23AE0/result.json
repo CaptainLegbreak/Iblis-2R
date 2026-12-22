@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A23AE0",
+ "target": "Device_0000000140A31210::CreateBufferView",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ErrorInfo_0000000140A31210::ErrorInfo_0000000140A31210, DescriptorHeap_140A23AE0::AllocBlock, DescriptorHeap_140A23AE0::Alloc, DescriptorHeap_140A23AE0::Free, NextId_140A23AE0, BufferView_140A23AE0::BufferView_140A23AE0, <lambda_d03cd1a97a418fdd4e66d547e63b88b4>::operator(), <lambda_d03cd1a97a418fdd4e66d547e63b88b4>::<lambda_d03cd1a97a418fdd4e66d547e63b88b4>, V<lambda_d03cd1a97a418fdd4e66d547e63b88b4>::?$Guard_140A23AE0::?$Guard_140A23AE0, V<lambda_d03cd1a97a418fdd4e66d547e63b88b4>::?$Guard_140A23AE0::~?$Guard_140A23AE0, V<lambda_d03cd1a97a418fdd4e66d547e63b88b4>::?$Guard_140A23AE0::Dismiss"
+ ],
+ "functions_verified": [
+  "0x0000000140A23AE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7199493bc0d8b39724e74693b033d52c607ca7e3eb7d897b1a5cd1b7548a7feb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:55:34",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl12",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:12:53Z",
+   "released": "2026-12-22 09:27:22Z",
+   "reason": "30 bytes left, all one register swap: the description in rbx and the new view in rdi in the original, the other way round in ours. One more use of pDesc (or one fewer of pNew) flips it, but every form tried that does so changes other code. automut (12, depth 2) found nothing.",
+   "compiles": 1,
+   "distance": 30,
+   "last_problem": "Device_0000000140A31210::CreateBufferView: 30 byte(s) differ, first at +0x35: ours f8 48 8b 01 44 8d 42 e0 / original d8 48 8b 01 44 8d 42 e0",
+   "best": true
+  }
+ ]
+}
