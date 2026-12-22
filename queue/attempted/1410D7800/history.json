@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:42:39Z",
+  "released": "2026-12-22 07:58:35Z",
+  "reason": "20 bytes off, all in the frame: the scale (copy of g_0x141D38380) and the (float)value the call points at sit in the frame at rsp+0x44/0x40 under a 0x60 frame; ours puts them in the home slots under 0x50. The view copy (braced, member-wise), the 8-argument call to open 0x14107AA00 and the in-place SIMD truncation loop all match. A 2-float array keeps them in home slots; a wrapping struct or by-value params change the copy.",
+  "compiles": 7,
+  "distance": 20,
+  "last_problem": "sub_00000001410D7800: 20 byte(s) differ, first at +0x7: ours 50 49 8b 00 0f 57 c9 45 / original 60 49 8b 00 0f 57 c9 45",
+  "best": true
+ }
+]
