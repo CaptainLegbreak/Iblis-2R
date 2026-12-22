@@ -47,19 +47,19 @@ bool Panel_140D32D20::sub_0000000140D32D20(bool bMode)
 {
     bool bChanged = false;
     {
-        Lists_140D32D20* pLists = this->pLists;
-        Object_1406C60D0* pList = pLists->pFirst;
+        struct { Lists_140D32D20* v; } pLists = { this->pLists };
+        Object_1406C60D0* pList = pLists.v->pFirst;
         String_140035890 tName;
         const char* szName = sub_0000000140D2E8C0(bMode);
         tName.pData = const_cast<char*>(szName);
         unsigned long long nLength = *szName ? strlen(szName) : 0;
         tName.nSize = nLength;
-        int nIndex = sub_00000001406C60D0(pList, &tName);
-        if (nIndex <= 0)
-            nIndex = 0;
-        if (nIndex != pLists->pFirst->nSelected)
+        struct { int v; } nIndex = { sub_00000001406C60D0(pList, &tName) };
+        if (nIndex.v <= 0)
+            nIndex.v = 0;
+        if (nIndex.v != pLists.v->pFirst->nSelected)
         {
-            sub_00000001406C6170(reinterpret_cast<Screen_1406C5B80*>(pLists->pFirst), nIndex);
+            sub_00000001406C6170(reinterpret_cast<Screen_1406C5B80*>(pLists.v->pFirst), nIndex.v);
             bChanged = true;
         }
     }
@@ -67,10 +67,10 @@ bool Panel_140D32D20::sub_0000000140D32D20(bool bMode)
         Lists_140D32D20* pLists = this->pLists;
         Object_1406C60D0* pList = pLists->pSecond;
         String_140035890 tName;
-        const char* szName = sub_0000000140D2E8C0(bMode);
-        tName.pData = const_cast<char*>(szName);
-        unsigned long long nLength = *szName ? strlen(szName) : 0;
-        tName.nSize = nLength;
+        struct { const char* v; } szName = { sub_0000000140D2E8C0(bMode) };
+        tName.pData = const_cast<char*>(szName.v);
+        struct { unsigned long long v; } nLength = { *szName.v ? strlen(szName.v) : 0 };
+        tName.nSize = nLength.v;
         int nIndex = sub_00000001406C60D0(pList, &tName);
         if (nIndex <= 0)
             nIndex = 0;
