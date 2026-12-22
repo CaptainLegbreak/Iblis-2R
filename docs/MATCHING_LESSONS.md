@@ -1531,6 +1531,19 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
 - **A cap read twice** (`cmp eax, [r9]` ... `mov eax, [r9]`, 0x14035C2D0, 0x140291B00): a clamp whose second read is volatile. A
   repeated version check there survives as `(unsigned char)(nVersion - 1) <= 2`.
 - **Failure paths that share one block and reload the pointer** (0x140C9C920): nested ifs with one `return false` at the end.
+- **Deleting destructors are quick** (2026-12-21; 25 of the 27 tried that day): write the class with one small member type per
+  destroyed member, last member first in the code, and `// 0xVA thunk vdtor:<Class>`; only the virtuals up to the destructor's
+  slot need declaring. No vtable store at the start means a class without virtuals: a helper `void Delete(X* p) { delete p; }`
+  makes the compiler emit it (0x1414E11E0, 0x140544350, 0x14135A330). Two vtable stores, with an adjustor in slot 0 of the second:
+  the class derives from two bases with virtual destructors (0x1409322D0); a second base whose own vtable store is missing at
+  the end is `__declspec(novtable)` (0x1413ACF30). A pointer set to null where the free is skipped, or not, tells whether the
+  assignment sits inside the `if` (0x1408F7480 inside, 0x1409322D0 also skips it).
+- **A member load that stays below the vtable store or the register saves** (0x1407FA710, 0x141064950, 0x1411C6E60, 0x141325D60):
+  our compiler hoists `mov rbx, [rcx+0x30]` above `mov [rcx], rax`, the original does not. A `_ReadWriteBarrier();` before the
+  read in the inlined release (`Shared* pLast = pShared;`), or a volatile read of the value (a protobuf oneof's case:
+  `int nSet = *(int volatile*)&aCase[0]; if (nSet != 0) ClearValue(nSet);`), puts it back.
+- **A virtual or free call whose second argument is moved first** (`mov rdx, rdi; mov rcx, rax`, 0x14131C010): bind the first
+  call's result to a reference and call a member function on it.
 
 ## Families and generated code (chat 2r-9zy1, 2026-12-21)
 
