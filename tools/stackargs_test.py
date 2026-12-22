@@ -9,6 +9,8 @@
 3. Must fail: the right source when the reviewed table lacks the entry.
 4. Refused: an argument that calls something, one that assigns, a callee with a body in the unit, a callee whose address is
    taken, a default argument, a template list, calls inside one another. A plain edit keeps every line where it was.
+5. Refused: a callee whose list in the source doesn't count its arguments (one that returns a struct, const or not, or a
+   member) or doesn't say (extern "C").
 """
 import os, sys, tempfile, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -88,6 +90,28 @@ try:
     out, n = stackargs.variant(text, 'F', [4])
     if n != 6 or out.count('\n') != text.count('\n') or 'int d, int f);' not in out or 'h(3, 4), \',\', x);' not in out or '// F(1, 2) in a comment' not in out:
         fails.append('4: the plain edit: %s' % out)
+    RETURNS = {
+        'a plain callee': ('int F(int a, int b, int c, int d, int e, int f);', 'F', True),
+        'a struct': ('struct S { int x[4]; }; S F(int a, int b, int c, int d, int e, int f);', 'F', False),
+        'a const struct': ('struct S { int x[4]; }; const S F(int a, int b, int c, int d, int e, int f);', 'F', False),
+        'a class': ('class S { int x[4]; }; const S F(int a, int b, int c, int d, int e, int f);', 'F', False),
+        'a member': ('struct S { int F(int a, int b, int c, int d, int e, int f); }; extern S s;', 's.F', False),
+        'extern "C"': ('extern "C" int F(int a, int b, int c, int d, int e, int f);', 'F', False),
+        'a pointer to a struct': ('struct S; const S* F(int a, int b, int c, int d, int e, int f);', 'F', True),
+    }
+    for what, (decl, name, taken) in RETURNS.items():
+        p = os.path.join(tmp, 'returns.cpp')
+        open(p, 'w').write('%s\nvoid g() { %s(1, 2, 3, 4, 5, 6); }\n' % (decl, name))
+        ok, out = compile_unit(p, p[:-4] + '.obj')
+        assert ok, out
+        obj = Obj(p[:-4] + '.obj')
+        g = next(f for f in obj.functions() if undecorate_base(f['name']) == 'g')
+        try:
+            got = stackargs.wanted(obj, g, lambda sym: CALLEE if undecorate_base(sym['name']).split('::')[-1] == 'F' else None)
+        except stackargs.Refused:
+            got = None
+        if bool(got) != taken:
+            fails.append('5: %s: %s' % (what, got))
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 if fails:

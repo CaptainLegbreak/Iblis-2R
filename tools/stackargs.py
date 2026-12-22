@@ -174,8 +174,9 @@ def wanted(obj, fsym, marker_for):
             continue
         name = undecorate_base(sym['name'])
         # a member's `this` and a returned struct's hidden pointer count as arguments but aren't in the source's list
-        if '::' in name or re.search(r'@@Y.\?A[UVT]', sym['name']):
-            raise Refused("the source's list of %s doesn't count its arguments" % name)
+        # (?A to ?D: plain, const, volatile, both); an extern "C" name doesn't say what is returned
+        if '::' in name or not sym['name'].startswith('?') or re.search(r'@@Y.\?[ABCD][UVT]', sym['name']):
+            raise Refused("the source's list of %s may not count its arguments" % name)
         if out.setdefault(callee, (name, sorted(params)))[0] != name:
             raise Refused('two names for %s' % va_key(callee))
     return out
