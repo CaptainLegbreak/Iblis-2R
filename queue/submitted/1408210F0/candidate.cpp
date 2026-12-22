@@ -11,21 +11,22 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // The inlined operator delete: installs the default allocator on first use (as in the verified 0x14005F330 unit).
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
-// From the verified 0x140823CB0 unit.
+// non-original: verified 0x140823CB0 kept in this unit (internal linkage, noinline) so the compiler knows which registers it leaves alone, as LTCG did.
+namespace {
 struct Node_140823CB0
 {
     Node_140823CB0* pParent;
@@ -33,7 +34,23 @@ struct Node_140823CB0
     Node_140823CB0* pRight;                 // 0x10
     bool bFree;                             // 0x18
 };
-void sub_0000000140823CB0(void* pTree, Node_140823CB0* pNode);   // 0x0000000140823CB0
+
+__declspec(noinline)
+// 0x0000000140823CB0
+void sub_0000000140823CB0(void* pTree, Node_140823CB0* pNode)
+{
+    while (pNode)
+    {
+        sub_0000000140823CB0(pTree, pNode->pLeft);
+        Node_140823CB0* pNext = pNode->pRight;
+        pNode->pRight = nullptr;
+        pNode->pLeft = nullptr;
+        pNode->pParent = nullptr;
+        pNode->bFree = true;
+        pNode = pNext;
+    }
+}
+}
 
 // An item kept in the tree; its tree hook sits at +0x18 and it is chained through +0x40 while in the pool.
 struct Item_1408210F0
@@ -82,7 +99,18 @@ struct Tree_1408210F0
     }
 };
 
-void sub_0000000140820670(Tree_1408210F0* pTree, void* pValue);   // 0x0000000140820670
+struct RBNode_140820CD0;
+struct Tree_140BC4C30
+{
+    RBNode_140820CD0* pRoot;        // 0x00
+    RBNode_140820CD0* pLeftmost;    // 0x08
+    RBNode_140820CD0* pRightmost;   // 0x10
+};
+struct Key_140820670;
+struct Map_140820670 : Tree_140BC4C30
+{
+    unsigned long long Erase(const Key_140820670* pKey);   // 0x0000000140820670
+};
 void sub_0000000140823C20(Item_1408210F0* pItem);   // 0x0000000140823C20
 
 struct Set_1408210F0
@@ -95,14 +123,17 @@ struct Set_1408210F0
     {
         Pool_1408210F0* p = pPool;
         --p->nLive;
-        if (p->nFree < p->nMaxFree)
+        if (p->nFree >= p->nMaxFree)
+        {
+            if (pItem)
+                sub_0000000140823C20(pItem);
+        }
+        else
         {
             pItem->pNextFree = p->pFree;
             ++p->nFree;
             p->pFree = pItem;
         }
-        else if (pItem)
-            sub_0000000140823C20(pItem);
     }
 };
 
@@ -113,7 +144,7 @@ Set_1408210F0* sub_00000001408210F0(Set_1408210F0* pThis)
     while (!pThis->tTree.Empty())
     {
         Item_1408210F0* pItem = reinterpret_cast<Item_1408210F0*>(reinterpret_cast<char*>(pThis->tTree.tHeader.pLeft) - 0x18);
-        sub_0000000140820670(&pThis->tTree, pItem->tValue);
+        reinterpret_cast<Map_140820670*>(&pThis->tTree)->Erase(reinterpret_cast<const Key_140820670*>(pItem->tValue));
         pThis->Release(pItem);
     }
     pThis->tTree.UnlinkAll();
