@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:19:21Z",
+  "released": "2026-12-22 18:24:33Z",
+  "reason": "factory like matched 0x1401895E0/0x140D2E700: same instructions except register roles (original zero in rbp, slot pointer rdi, count esi; ours zero in rdi) and our stores to 0x330/0x340/0x348/0x358 sink below the tree head; 406 vs 392",
+  "compiles": 3,
+  "distance": 1014,
+  "last_problem": "sub_0000000140D509C0: ours is 406 bytes, the original is 392",
+  "best": true
+ }
+]
