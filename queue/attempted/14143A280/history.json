@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:20:17Z",
+  "released": "2026-12-22 18:33:47Z",
+  "reason": "same size, 43 bytes: stack store order",
+  "compiles": 10,
+  "distance": 28,
+  "last_problem": "Context_14143A750::sub_000000014143A280: 43 byte(s) differ, first at +0xdf: ours 8b 46 64 89 44 24 50 48 / original 48 8d 04 2f 48 89 44 24",
+  "best": true
+ }
+]
