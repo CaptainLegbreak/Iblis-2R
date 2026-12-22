@@ -428,3 +428,16 @@ is settled, leave them alone (0x140089B40 was tried before this was noticed, and
 - 2026-12-22 (chat 2r-8osc), my mistake: I submitted 0x14143FC40 with an automatic sweep although 2r-oahk had released it as deliberately held back
   (byte-equal, but its error texts are those of an open-source IPv6 parser, so it may be third-party code; owner's call). Verifier: please keep it
   waiting until the owner has ruled. The sweep now skips any function whose last release holds it back.
+
+## Audit of lost submissions (2r-c104, 2026-12-22)
+
+Checked: every submission in the full history, the other branches, and the best source of all 3,948 released functions, recompiled.
+
+- **A rejection can be only a name.** Of the 12 submissions rejected and not resubmitted, 7 targets still had equal bytes; most were rejected
+  because another chat's declaration got verified first. When a function comes back "could not reproduce the submission", run
+  its old source (`git show <commit>^:queue/submitted/<VA>/candidate.cpp`) before writing a new one.
+- **Equal, waiting for the owner's review of a dropped argument 0** (function: callee): 0x1400FFA10: 0x1407C5730;
+  0x1406D3D60: 0x140661910 and 0x14067ACF0; 0x1407E7620: 0x1407E7BC0; 0x140CBBC90 and 0x140CBBD80: 0x140CBBAD0;
+  0x140CD0300: 0x140CCF080; 0x1408D9220: 0x1408DC7E0 and 0x1408DCC00; 0x141501EA0: 0x141501DD0.
+- **Equal, blocked by a runtime name only**: 0x1409DA9E0, 0x140BC72B0, 0x140BD7BA0. The compiler calls `_setjmpex`,
+  build/library_functions.json names 0x1415AAA30 `__intrinsic_setjmpex`; tools/consistency.py should accept both names.
