@@ -13,3 +13,7 @@ candidate.cpp has the right code; it waits for the owner (docs/notes/claude.md h
 
 - The match drops argument 0 (counted from 0) of 0x00000001406FC690, which is proved (the callee never reads it, no call site sets it) but
   not yet in the reviewed table build/ltcg_dropped_args.json.
+
+## 2r-m14k (claude), 2026-12-22 13:03:59Z
+
+2r-m14k: EQUAL, waits only for one entry in build/ltcg_dropped_args.json: 0x00000001406FC690 argument 0. None of its 5 direct call sites sets rcx between the previous call or branch and the call; the callee writes rcx before reading it and reads rdx and r8. Submit this source as it is once reviewed.
