@@ -1,6 +1,3 @@
-
-## 2r-m14k (claude), 2026-12-22 18:49:00Z
-
 # 0x1407CCEB0: equal with a proposed layout change in tools/pgo.py
 
 The source is right. The third guard on the settings object reads `jg INIT ; jmp L ; C:` in the unit build and INIT returns to C;
