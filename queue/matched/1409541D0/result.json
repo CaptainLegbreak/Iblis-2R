@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409541D0",
+ "target": "sub_00000001409541D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1402A5050::String_1402A5050, String_1402A5050::~String_1402A5050, Owner_1409541D0::Owner_1409541D0, Owner_1409541D0::Owner_1409541D0, Owner_1409541D0::~Owner_1409541D0, Texture_1409541D0::~Texture_1409541D0, Lambda_1409541D0::Lambda_1409541D0, Lambda_1409541D0::Lambda_1409541D0, Lambda_1409541D0::~Lambda_1409541D0, move, move, Callable_1409541D0::Callable_1409541D0, move, Function_1409541D0::Function_1409541D0, Function_1409541D0::Reset, Function_1409541D0::~Function_1409541D0, Function_1409541D0::Set, Request_1409541D0::Request_1409541D0, Request_1409541D0::~Request_1409541D0, RefCount_0000000140847080::IncrefNz, Handle_1409541D0::Handle_1409541D0, Handle_1409541D0::~Handle_1409541D0, Loaded_1407B9E10::~Loaded_1407B9E10, Loader_1407B9990::LoadLater"
+ ],
+ "functions_verified": [
+  "0x00000001409541D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3fe652d4575e7dceaa47396e2069220c26a0c3126ac60f643ce250a3549f3ef7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:38:15",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}

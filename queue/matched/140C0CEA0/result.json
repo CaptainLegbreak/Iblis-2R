@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C0CEA0",
+ "target": "sub_0000000140C0CEA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_140C44300::UnlockReader, ReaderGuard_140C0CEA0::~ReaderGuard_140C0CEA0, ReaderGuard_140C0CEA0::ReaderGuard_140C0CEA0, WriterGuard_140C0CEA0::~WriterGuard_140C0CEA0, WriterGuard_140C0CEA0::WriterGuard_140C0CEA0, Guard_140C44300::Guard_140C44300, Guard_140C44300::~Guard_140C44300, Object_140C0CEA0::settings"
+ ],
+ "functions_verified": [
+  "0x0000000140C0CEA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f5f1b578162ca750a1222b041ee90272b9fbefd1b21e021ceaf64ea4fa1ac883",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:37:56",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}

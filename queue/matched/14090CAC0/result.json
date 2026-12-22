@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014090CAC0",
+ "target": "sub_000000014090CAC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Load_barrier, std::E$00::?$_Atomic_storage::load, MappingAt_90CAC0, Relative_90CAC0, Mask_90CAC0, <lambda_aeb341e56aae39d993481d0b7e21b1fb>::operator(), <lambda_aeb341e56aae39d993481d0b7e21b1fb>::<lambda_aeb341e56aae39d993481d0b7e21b1fb>, Relative_90CAC0, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014090CAC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e107550bee81958a32027883b406b0732066319fe722a65f6575beb88490c897",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:38:53",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 07:14:53",
+   "released": "2026-12-17 07:28:50",
+   "reason": "204B/7 actual byte differences: native independent XOR EDX vs copying zero R8D, with natural padding encoding adjustment before same+80 loop. Atomic polling and relative-offset helpers recovered all else; eleven bounded tests, counter memset/member/qualifier/width/value wrappers inert. No fake padding/guard.",
+   "compiles": 11,
+   "distance": 7,
+   "last_problem": "sub_000000014090CAC0: 7 byte(s) differ, first at +0x71: ours 41 8b d0 0f 1f 40 00 0f / original 33 d2 0f 1f 40 00 66 0f",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}

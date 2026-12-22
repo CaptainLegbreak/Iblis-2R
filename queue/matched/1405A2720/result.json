@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405A2720",
+ "target": "sub_00000001405A2720",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405A2720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "505f38302478ed4b0dd73c2e2a4d89cf71a809e57fa2cd69a5af5f7af096f003",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:32:29",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 18:35:51",
+   "released": "2026-12-14 18:38:51",
+   "reason": "LTCG late inlining: weak-count decrement test not folded (142 vs 144)",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_00000001405A2720: ours is 142 bytes, the original is 144",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C202B0",
+ "target": "sub_0000000140C202B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OptionalShared_140C202B0::Shared, OptionalShared_140C202B0::Shared, OptionalShared_140C202B0::OptionalShared_140C202B0, OptionalShared_140C202B0::~OptionalShared_140C202B0, <lambda_e85bed7764b6060617a69b2c991bb47b>::operator(), <lambda_e85bed7764b6060617a69b2c991bb47b>::<lambda_e85bed7764b6060617a69b2c991bb47b>"
+ ],
+ "functions_verified": [
+  "0x0000000140C202B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1d2c2a8f6df77ac7a3e5ca730a250176402bc761cbecb172f4c09a9bfc075be1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:38:33",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-20 02:32:52",
+   "released": "2026-12-20 02:35:01",
+   "reason": "2 bytes: shrink-wrapped rdi save lands in r8's home slot, original uses rdx's",
+   "compiles": 4,
+   "distance": 2,
+   "last_problem": "sub_0000000140C202B0: 2 byte(s) differ, first at +0x54: ours 60 48 8b 7c 24 20 48 85 / original 58 48 8b 7c 24 20 48 85",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}

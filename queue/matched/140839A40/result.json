@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140839A40",
+ "target": "sub_0000000140839A40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyOne"
+ ],
+ "functions_verified": [
+  "0x0000000140839A40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f5498b49939eb3346cb03aa7ecbcafd625848b05b9e1cda260043d809536e27d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:39:48",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 07:52:08",
+   "released": "2026-12-17 07:54:25",
+   "reason": "Bounded semantic helper/lifetime probes inert; remaining field-address and cursor/return register phases precisely documented in NOTES; source baseline restored",
+   "compiles": 3,
+   "distance": 96,
+   "last_problem": "sub_0000000140839A40: 96 byte(s) differ, first at +0x0: ours 48 3b ca 0f 84 9e 00 00 / original 49 8b c0 4c 8b d1 48 3b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}

@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140670EA0",
+ "target": "Owner_140670EA0::sub_0000000140670EA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SamePath_140670EA0, EntryVector_140670EA0::begin, EntryVector_140670EA0::end, EntryVector_140670EA0::Find"
+ ],
+ "functions_verified": [
+  "0x0000000140670EA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f2295fb0701c8805b425a5853ae988b125a76b2d640d7d41cd2abb5ffedefc6d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:35:55",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 07:19:08Z",
+   "released": "2026-12-22 07:29:37Z",
+   "reason": "237/238: vector pointer kept separately and end re-read in the original (late inline); notes",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "Owner_140670EA0::sub_0000000140670EA0: ours is 237 bytes, the original is 238",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}

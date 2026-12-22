@@ -1,0 +1,65 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404756C0",
+ "target": "FireHit",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Target"
+ ],
+ "functions_verified": [
+  "0x00000001404756C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x74",
+   "callee": "0x0000000140398F00",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rsi",
+   "bytes": "488bce"
+  },
+  {
+   "at": "+0xbc",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xe2",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "deaec47aa695a6ae07ac4fef787e468cdc540904530aa04556213c6fcd062fc2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:15:12",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 19:56:23",
+   "released": "2026-12-18 20:02:42",
+   "reason": "Actual full FireHit source242/native239; preserved full FreeCombat game input vsretail omitted setup. No fake clobber/ABI omission; callee398F00 prior179/206 cannot certify helper. One bounded baseline.",
+   "compiles": 1,
+   "distance": 1017,
+   "last_problem": "FireHit: ours is 256 bytes, the original is 239",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}

@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140083570",
+ "target": "sub_0000000140083570",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Init_140083570::Init_140083570"
+ ],
+ "functions_verified": [
+  "0x0000000140083570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (68 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2b675e18fdb4c86135942974e5c0d5bde59051be9476585f7b312b89e53b6132",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:37:08",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 16:48:26",
+   "released": "2026-12-13 17:59:10",
+   "reason": "zero ctor folds to constant init; original keeps the three zero stores",
+   "compiles": 2,
+   "distance": 1023,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (45 bytes)): sub_0000000140083570: ours is 89 bytes, the original is 112",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}

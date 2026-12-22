@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A222E0",
+ "target": "Renderer_140A222E0::sub_0000000140A222E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Result_140A222E0::Result_140A222E0, <lambda_f9a31ac6e4fd82f6c6c530450b844b30>::operator(), <lambda_f9a31ac6e4fd82f6c6c530450b844b30>::<lambda_f9a31ac6e4fd82f6c6c530450b844b30>"
+ ],
+ "functions_verified": [
+  "0x0000000140A222E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "45cda5f8aee8124619dcc2afbab2573ce243bb67db0d4696c5d9efe782a6867f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:39:25",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l1m2",
+   "contributor": "claude",
+   "claimed": "2026-12-17 01:30:06",
+   "released": "2026-12-17 01:38:53",
+   "reason": "175 vs 163 bytes: compares match; original stores code as mov word [rbx],imm16 then hr per case, ours hoists code into eax and stores hr first. Tried ctor, field stores, enum, per-case returns, inline classifier.",
+   "compiles": 13,
+   "distance": 1008,
+   "last_problem": "Renderer_140A222E0::sub_0000000140A222E0: ours is 175 bytes, the original is 163",
+   "best": true
+  },
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:27:47Z",
+   "released": "2026-12-21 03:37:29Z",
+   "reason": "progress: the code is two bytes {kind, source 4} (ctor storing both bytes), which gives the original's mov word [rbx], imm per case and the code-then-hr order (169 vs 163, in candidate). Left: in the 0 and E_OUTOFMEMORY cases our compiler stores the case constant instead of r8d; tried a const int& ctor arg, an inline classifier (merges the kind again, 175), if-chains (bt table) and an out-pointer form",
+   "compiles": 12,
+   "distance": 1006,
+   "last_problem": "Renderer_140A222E0::sub_0000000140A222E0: ours is 169 bytes, the original is 163",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}

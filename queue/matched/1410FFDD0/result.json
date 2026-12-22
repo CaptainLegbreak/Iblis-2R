@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410FFDD0",
+ "target": "sub_00000001410FFDD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, String_140035890::~String_140035890"
+ ],
+ "functions_verified": [
+  "0x00000001410FFDD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4c73fd622ca3da7a0572aff7218a12d326b198a861f69e4ed46c530e186acaf0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:19:34",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 02:24:33",
+   "released": "2026-12-17 06:04:36",
+   "reason": "18 bytes: callee-saved set rbp/rsi/rdi vs original rbx/rbp/rsi; listener and pfn registers swapped; RAII string variant same",
+   "compiles": 7,
+   "distance": 18,
+   "last_problem": "sub_00000001410FFDD0: 18 byte(s) differ, first at +0x1: ours 55 56 57 48 83 ec 50 48 / original 53 55 56 48 83 ec 50 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}

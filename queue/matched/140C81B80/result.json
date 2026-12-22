@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C81B80",
+ "target": "sub_0000000140C81B80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mutex_140C81B80::lock, Mutex_140C81B80::unlock, UMutex_140C81B80::?$unique_lock::?$unique_lock, UMutex_140C81B80::?$unique_lock::~?$unique_lock, <lambda_89f31b51f543182cce88a393ddf9cd11>::operator(), <lambda_89f31b51f543182cce88a393ddf9cd11>::<lambda_89f31b51f543182cce88a393ddf9cd11>, addressof"
+ ],
+ "functions_verified": [
+  "0x0000000140C81B80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9de57a9195b454968ed6c0c424bb448d945dc8ff78340ca223856c9b281b1bc4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:40:06",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:48:36",
+   "released": "2026-12-17 03:51:32",
+   "reason": "162/163B positive cache branch+qualified state load restores native MOV/CMP; indexR14/valueRBP versusnativeRSI/R14 and unusedsaveRSI/RBP remain. Ordinary RAII and actual stdunique_lock SRWview both162. Four grounded compiles; no fakeunuseduses/formals; NOTES retained.",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_0000000140C81B80: ours is 162 bytes, the original is 163",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}

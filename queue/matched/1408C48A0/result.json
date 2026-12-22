@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408C48A0",
+ "target": "sub_00000001408C48A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, <lambda_e3bf1098650ad259551559fd935fa695>::operator(), <lambda_e3bf1098650ad259551559fd935fa695>::<lambda_e3bf1098650ad259551559fd935fa695>"
+ ],
+ "functions_verified": [
+  "0x00000001408C48A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a0057f82747b721a2064bc578ec048fd20692afbb1094f26b7a3bc27a58cfde2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:39:25",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 12:34:18",
+   "released": "2026-12-14 12:37:12",
+   "reason": "register allocation: the flag copy uses rcx/eax in ours and rdx/ecx in the original; 4 bytes differ",
+   "compiles": 11,
+   "distance": 4,
+   "last_problem": "sub_00000001408C48A0: 4 byte(s) differ, first at +0x4d: ours 0c 1e 48 81 c7 c0 00 00 / original 14 1e 48 81 c7 c0 00 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401B91E0",
+ "target": "SKILLS_ThrowWeapon",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, Extra, MissileType, ItemType, Impl_1401B91E0"
+ ],
+ "functions_verified": [
+  "0x00000001401B91E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bdf36e331fde8cf7112bd9479295d79b800ce180630eeaf10563a4409a6f4323",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:41:10",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 20:07:39",
+   "released": "2026-12-19 20:14:59",
+   "reason": "FullprimaryThrow283/native283 only38 callsetupbytes; verifiedTargetPositionnormalreturnwritesXY resolvesoldhold. SignedExtra296worse; postcallExtraSnapshot/unsignedXYviewsinert.4boundedbodies/restoredsimple283; all10+5argsretained.",
+   "compiles": 4,
+   "distance": 38,
+   "last_problem": "SKILLS_ThrowWeapon: 38 byte(s) differ, first at +0xa2: ours 8b 4c 24 70 45 33 c9 c7 / original c7 44 24 48 00 00 00 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}

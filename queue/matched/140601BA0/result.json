@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140601BA0",
+ "target": "sub_0000000140601BA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): fabsf, <lambda_a46d21e4ac7a41484ee7e697e64e45fc>::operator(), <lambda_a46d21e4ac7a41484ee7e697e64e45fc>::<lambda_a46d21e4ac7a41484ee7e697e64e45fc>, FindIf_140601BA0"
+ ],
+ "functions_verified": [
+  "0x0000000140601BA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "42f08e994231e7c40f934b026521ec032518d84fbe0fb6ab3d1d932a620f2f02",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:41:01",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:26:25Z",
+   "released": "2026-12-22 07:40:29Z",
+   "reason": "5 bytes off: the item-search end pointer gets rax (and the switch id ecx) where the image uses r8 (id in eax). Same shape as matched 0x140602AF0 (1/duration rate, fTarget/fCurrent/fRate at 0x10..0x18, 0x48-byte items); inline loop with break, FindItem(const int&), FindIf template with lambda, index loop, signed count and a shared-ptr ref param all give the same allocation. Callee 0x1405FD4E0 is open.",
+   "compiles": 12,
+   "distance": 5,
+   "last_problem": "sub_0000000140601BA0: 5 byte(s) differ, first at +0x6b: ours 48 8d 04 ca 48 3b d0 74 / original 4c 8d 04 ca 49 3b d0 74",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}

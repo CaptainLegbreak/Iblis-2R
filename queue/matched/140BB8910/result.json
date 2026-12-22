@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BB8910",
+ "target": "sub_0000000140BB8910",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BB8910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "28b593744764b34e6e2aa1eafb37f6fa2f8015daa7126504fc29833319d007c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:38:45",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:30:11Z",
+   "released": "2026-12-21 04:36:18Z",
+   "reason": "21-byte near-miss: info pointer and max-leaf swap r8/r9; see NOTES.md",
+   "compiles": 11,
+   "distance": 21,
+   "last_problem": "sub_0000000140BB8910: 21 byte(s) differ, first at +0x17: ours c1 0f 11 41 10 0f 11 41 / original c9 0f 11 41 10 0f 11 41",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24"
+}
