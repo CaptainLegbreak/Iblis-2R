@@ -1739,6 +1739,15 @@
    "sites": 2,
    "manual": true,
    "evidence": "verifier check 2026-12-22: at both call sites rcx is untouched or holds a leftover value, and the callee writes rcx before any read; user's standing yes"
+  },
+  "0x00000001400D7D30": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 41,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: of the 41 sites (35 calls, 6 tail calls) 30 write nothing to rdx, 5 use rdx up before the call, and the 6 tail calls are switch cases in 0x1400D7F50 where rdx holds the jump address; the callee never reads rdx before writing it; no verified definition yet; user's standing yes"
   }
  }
 }
