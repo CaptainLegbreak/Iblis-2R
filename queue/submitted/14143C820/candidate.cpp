@@ -6,7 +6,8 @@ struct Tagged_000000014143BBC0
     unsigned long long nValue;
 };
 void sub_000000014143BBC0(Tagged_000000014143BBC0* pThis);   // 0x000000014143BBC0
-void sub_000000014143F280(void* pSsl, int nLevel, const char* szMessage);   // 0x000000014143F280
+struct Filter_14143F280;
+void sub_000000014143F280(Filter_14143F280* pSsl, int nLevel, const char* szMessage);   // 0x000000014143F280
 
 struct ICallable_14143C820
 {
@@ -92,7 +93,7 @@ Result_14143C820 Stream_14143C820::Handshake(Request_14143C820* pRequest)
     {
     case 0:
     {
-        sub_000000014143F280(pEngine, 1, "Finished SSL Handshake");
+        sub_000000014143F280((Filter_14143F280*)pEngine, 1, "Finished SSL Handshake");
         tResult.bDone = true;
         int nCode;
         {
