@@ -507,6 +507,21 @@ def run(va, src, img, log=True):
                     c.notes.append('  PGO: ' + '; '.join(pnotes))
                 except Mismatch as e3:
                     problems.insert(0, 'with the PGO layout (%s): %s' % ('; '.join(pnotes), e3))
+                    # the folded index load no longer holds the store before it (tools/tlssched.py)
+                    if any('_tls_index' in n for n in pnotes):
+                        import tlssched
+                        o3, snotes = tlssched.normalise(o2, o2.symbols[tsym[0]['idx']], img, int(va, 16))
+                        if o3 is not None:
+                            c3 = Comparer(img, o3, defs, refs)
+                            try:
+                                c3.reference(o3.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
+                                obj, c, pgo_changes = o3, c3, pnotes + snotes
+                                funcs = obj.functions()
+                                tsym = [obj.symbols[tsym[0]['idx']]]
+                                status, problems = 'EQUAL', []
+                                c.notes.append('  PGO: ' + '; '.join(pnotes + snotes))
+                            except Mismatch as e6:
+                                problems.insert(0, 'with the PGO layout and %s: %s' % ('; '.join(snotes), e6))
     # the retail build picked other caller home slots for callee-saved register saves (tools/homeslot.py)
     homeslot_changes = list(homeslot_both)
     if status == 'DIFF':

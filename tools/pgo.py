@@ -171,6 +171,7 @@ def normalise(obj, fsym):
         return obj.symbols[r[0][0]]['name'] if r and r[0][0] in obj.symbols else None
 
     notes = []
+    behind = {}                 # a guard's fall-through -> the guard's branch
     removed, replaced, shift = set(), {}, {}
     # 1. the _tls_index read folded to 0
     for k, ins in enumerate(insns):
@@ -253,6 +254,7 @@ def normalise(obj, fsym):
             notes.append('copied the epilogue and tail-called _Init_thread_footer at +%#x' % (call - start))
         order = order[:i_jg + 1] + moved + order[i_B:i_T] + order[i_T + len(cold):]
         cond[jg.address] = 0xE                                                  # jle
+        behind[B] = jg.address
         target[jg.address] = B
         if back:
             dropped[J] = B
@@ -370,7 +372,13 @@ def normalise(obj, fsym):
     for s in o2.symbols.values():
         if s['sec'] == fsym['sec'] and s['value'] >= start:
             s['value'] = new(s['value'])
-    # references from other sections into this one (the .pdata end): the addend sits in the field
+    # references from other sections into this one (the .pdata end): the addend sits in the field. An unwind region that
+    # begins or ends at the guard's fall-through splits there because the guard's block ends: it stays behind the branch,
+    # not with the code the branch now skips to
+    def boundary(off, section):
+        g = behind.get(off) if section == '.pdata' else None
+        return new(off) if g is None else pos[g] + (2 if short[g] else 6)
+
     for si, sx in enumerate(o2.sections):
         if si == sec_i:
             continue
@@ -382,7 +390,7 @@ def normalise(obj, fsym):
                 continue
             n = 8 if kind == 'ADDR64' else 4
             a = struct.unpack_from('<q' if n == 8 else '<i', d, off)[0]
-            na = new(t['value'] + a) - new(t['value'])
+            na = boundary(t['value'] + a, sx['name']) - new(t['value'])
             if na != a:
                 struct.pack_into('<q' if n == 8 else '<i', d, off, na)
                 ch = True
