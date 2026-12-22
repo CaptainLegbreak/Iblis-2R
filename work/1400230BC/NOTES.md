@@ -1,0 +1,1 @@
+libvpx middleware blend kernel: sole callers are middleware libvpx kernels in docs/index.html; 1400230BC adds movd xmm1,[rdi]; pavgb xmm0,xmm1 before store while 140022A50 stores only; skipped per middleware rule.

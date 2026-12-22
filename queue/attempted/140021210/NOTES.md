@@ -1,0 +1,1 @@
+libvpx middleware 16-byte blend kernel: 140021210 adds pavgb xmm0,[r8] before movdqa store while 140021060 (held by 2r-6yyw) stores only; sole callers middleware libvpx (docs/index.html); skipped per middleware rule.

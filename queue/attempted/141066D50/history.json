@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "wider3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:30:27Z",
+  "released": "2026-12-22 21:39:56",
+  "reason": "Twin parse/check: 141066BB0 calls 14106B170/14106B2D0 and returns al=1; 141066D50 calls 14106AE90/14106B000 and returns ((byte*)[rsi]&0xfc)==0; same other callees 1403264A0/141067860/14107C020/cookie.",
+  "best": true,
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ }
+]
