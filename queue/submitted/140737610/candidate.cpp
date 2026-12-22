@@ -1,4 +1,12 @@
 // iblis: std:c++17
+
+// non-original: an argument that goes through a small class with a copy constructor of its own. The call's order of work follows from it.
+template<class T> struct ArgClass_140737610
+{
+    T value;
+    __forceinline ArgClass_140737610(const ArgClass_140737610& tOther) : value(tOther.value) {}
+};
+template<class T> __forceinline T CopyArg_140737610(const T& value) { return ArgClass_140737610<T>((const ArgClass_140737610<T>&)value).value; }
 struct CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
@@ -140,7 +148,7 @@ inline void LogMessage_ProtoMerge::Finish()
 #define GOOGLE_CHECK(EXPRESSION) \
     (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
-struct Message_140228CC0;
+struct Msg_0000000140733420;
 struct RepeatedPtrField_14015C740;
 struct Message_140718AE0;
 struct Owner_140718AE0;
@@ -156,7 +164,7 @@ struct Message_00000001407356B0
 {
     void MergeFrom(const Message_00000001407356B0& from);   // 0x00000001407356B0
 };
-Message_140228CC0* sub_0000000140228CC0(RepeatedPtrField_14015C740* pool);   // 0x0000000140228CC0
+Msg_0000000140733420* sub_0000000140228CC0(RepeatedPtrField_14015C740* pool);   // 0x0000000140228CC0
 Message_140718AE0* sub_0000000140718AE0(Owner_140718AE0* pThis);   // 0x0000000140718AE0
 sub_000000014073F6D0_Object* sub_00000001407363E0(Message_1407363E0* pThis);   // 0x00000001407363E0
 Msg_0000000140733420* sub_0000000140140D30(Owner_140140D30* pThis);   // 0x0000000140140D30
@@ -243,5 +251,5 @@ void Message_140737610::MergeFrom(const Message_140737610& from)
             mutable_field_40()->MergeFrom(from.field_40());
         }
     }
-    sub_0000000140A7CDE0(&_unknown_fields_, &from._unknown_fields_);
+    sub_0000000140A7CDE0(CopyArg_140737610(&_unknown_fields_), &from._unknown_fields_);
 }
