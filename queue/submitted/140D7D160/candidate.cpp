@@ -169,7 +169,7 @@ struct Owner_14072B450;
 struct Owner_14072B500;
 struct SubMerge_140740E30;
 struct SubMerge_140750790;
-struct SubMerge_140756C60;
+struct Message_0000000140756C60;
 struct Sub_14072B5C0;
 struct sub_000000014073F6D0_Object;
 struct Message_000000014074F2A0
@@ -194,10 +194,9 @@ struct SubMerge_140750790
     void sub_0000000140750790(const void* pFrom);   // 0x0000000140750790
     // iblis: differs called here on the sub-message; the established declaration only takes its address
 };
-struct SubMerge_140756C60
+struct Message_0000000140756C60
 {
-    void sub_0000000140756C60(const void* pFrom);   // 0x0000000140756C60
-    // iblis: differs called here on the sub-message; the established declaration only takes its address
+    void MergeFrom(const Message_0000000140756C60& from);   // 0x0000000140756C60
 };
 sub_000000014073F6D0_Object* sub_000000014072B3E0(Message_14072B3E0* pThis);   // 0x000000014072B3E0
 Message_14072B450* sub_000000014072B450(Owner_14072B450* pThis);   // 0x000000014072B450
@@ -313,7 +312,7 @@ void Message_0000000140D7D160::MergeFrom(const Message_0000000140D7D160& from)
         }
         if (from.has_28())
         {
-            ((SubMerge_140756C60*)sub_000000014072B500((Owner_14072B500*)this))->sub_0000000140756C60(from.get_28());
+            ((Message_0000000140756C60*)sub_000000014072B500((Owner_14072B500*)this))->MergeFrom(*(const Message_0000000140756C60*)from.get_28());
         }
         if (from.has_30())
         {
