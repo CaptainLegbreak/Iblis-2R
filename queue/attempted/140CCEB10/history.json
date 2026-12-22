@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:56:49Z",
+  "released": "2026-12-22 08:21:32Z",
+  "reason": "grid layout of a widget's children: cells per row from the widget width (inlined GetRect, 0x140667940 called only for fit-to-parent), rows centred, y steps by cell+gap. Logic right in the work candidate, but ours widens start/end to 64-bit IVs across rows and keeps cell in r12; the original re-sign-extends per row and reloads the cell/gap pointers from their home slots. Not close yet.",
+  "compiles": 2,
+  "distance": 1015,
+  "last_problem": "Layout_140CCEB10::sub_0000000140CCEB10: ours is 368 bytes, the original is 353",
+  "best": true
+ }
+]
