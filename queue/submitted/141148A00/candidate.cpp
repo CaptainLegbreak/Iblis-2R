@@ -8,6 +8,7 @@ extern "C" unsigned long long __cdecl strlen(const char*);
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 void sub_0000000141160F80(void* pString);   // 0x0000000141160F80
 void sub_0000000140C80420(void* pRecord);   // 0x0000000140C80420
+// iblis: differs the verified tree has it as a constructor; this unit only knows the storage
 
 inline unsigned long long Length_141148A00(const char* sz)
 {
@@ -57,6 +58,8 @@ inline long long TimeMicroseconds_141148A00()
 // 0x0000000141148A00
 Entry_141148A00* Entry_141148A00::sub_0000000141148A00(int nId_, const Info_141148A00& tInfo, int nKind_, const char* szText, int nValue_)
 {
+    // non-original: the body in a lambda, which gives the original's order of address computations
+    auto fnBody = [&]() -> Entry_141148A00* {
     sub_0000000141160F80(&tName);
     sub_0000000140C80420(tRecord);
     nId = nId_;
@@ -67,4 +70,4 @@ Entry_141148A00* Entry_141148A00::sub_0000000141148A00(int nId_, const Info_1411
     nValue = nValue_;
     nFlags = tInfo.nFlags;
     return this;
-}
+}; return fnBody(); }
