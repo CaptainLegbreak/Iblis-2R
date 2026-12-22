@@ -1,6 +1,4 @@
-// 0x0000000140097AA0  RapidJSON internal::Stack<CrtAllocator>::Expand<Writer::Level> (stack.h), Resize and CrtAllocator::Realloc
-// inlined. Every caller pushes one Level, so LTCG folded count = 1 into the body and dropped the argument (see
-// build/ltcg_dropped_args.json); the specialization below says so.
+// 0x0000000140097AA0  RapidJSON internal::Stack<CrtAllocator>::Expand<char> (stack.h), Resize and CrtAllocator::Realloc inlined
 
 struct IAllocator
 {
@@ -15,18 +13,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Inlined from the allocator's file by LTCG; its caller 0x140BB4A70 is verified with the same body.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 void* sub_000000014157A9FC(void* pMemory, unsigned long long nSize);   // 0x000000014157A9FC
@@ -58,6 +56,7 @@ class Stack {
 public:
     template<typename T>
     void Expand(size_t count) {
+        size_t k_ = 1; size_t& k = k_;
         size_t newCapacity;
         if (stack_ == 0) {
             if (!allocator_)
@@ -67,7 +66,7 @@ public:
             newCapacity = GetCapacity();
             newCapacity += (newCapacity + 1) / 2;
         }
-        size_t newSize = GetSize() + sizeof(T) * count;
+        size_t newSize = GetSize(); newSize += sizeof(T) * k;
         if (newCapacity < newSize)
             newCapacity = newSize;
 
@@ -95,35 +94,6 @@ public:
 } // namespace internal
 } // namespace rapidjson
 
-namespace rapidjson {
-
-// The writer's nesting level (writer.h): how many values it holds and whether it is an array.
-struct Level
-{
-    size_t valueCount;
-    bool inArray;
-};
-
-namespace internal {
-
+struct Level_140097AA0 { unsigned long long a[2]; };
 // 0x0000000140097AA0
-template <> template <> void Stack<CrtAllocator>::Expand<Level>(size_t)
-{
-    size_t newCapacity;
-    if (stack_ == 0) {
-        if (!allocator_)
-            ownAllocator_ = allocator_ = new (GetAllocator()->Alloc(sizeof(CrtAllocator), 16)) CrtAllocator();
-        newCapacity = initialCapacity_;
-    } else {
-        newCapacity = GetCapacity();
-        newCapacity += (newCapacity + 1) / 2;
-    }
-    size_t newSize = GetSize() + sizeof(Level) * 1;
-    if (newCapacity < newSize)
-        newCapacity = newSize;
-
-    Resize(newCapacity);
-}
-
-} // namespace internal
-} // namespace rapidjson
+template void rapidjson::internal::Stack<rapidjson::CrtAllocator>::Expand<Level_140097AA0>(size_t count);

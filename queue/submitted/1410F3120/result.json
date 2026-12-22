@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410F3120",
+ "target": "sub_00000001410F3120",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_0000000141175800::Message_0000000141175800, Message_0000000141175800::~Message_0000000141175800, Key_00000001410F3120::Key_00000001410F3120, Key_00000001410F3120::~Key_00000001410F3120, GetAllocator_1410F3120, operator new, HashTable_1410F3120::HashTable_1410F3120, Map_00000001410F3120::FindValue, Map_00000001410F3120::Insert"
+ ],
+ "functions_verified": [
+  "0x00000001410F3120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "18ade18eb9210fa902a0d5a2faa52daa0140ae1ade574c81687699df609ba656",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:13:29",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:38:08Z",
+   "released": "2026-12-22 10:46:42Z",
+   "reason": "2 bytes at +0xda. The second lookup (inside the inlined insert) is 'mov rax,[rax]; test rax,rax' in the original; ours is 'cmp [rax],r15' (3 bytes shorter) from every plain source, or 'mov rcx,[rax]; test rcx,rcx' with _ReadWriteBarrier after the load (this source: 2 bytes). The frame needs 0x30 bytes for iterators although 0x141136C60 fills 0x18: probably a second, dead iterator (an end() or a returned one); this source gets the size with two padding members. Tried: end() comparisons by value and by reference, named, copied, sliced and assigned iterators, inserts returning pair/iterator/pointer/reference, volatile reads, barriers, automut.",
+   "compiles": 16,
+   "distance": 2,
+   "last_problem": "sub_00000001410F3120: 2 byte(s) differ, first at +0xda: ours 08 48 85 c9 75 69 48 8b / original 00 48 85 c0 75 69 48 8b",
+   "best": true
+  }
+ ]
+}
