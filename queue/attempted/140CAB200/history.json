@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:05:42Z",
+  "released": "2026-12-22 19:06:41Z",
+  "reason": "480 vs 509. Panel unload: hint buttons 1 and 10 on the controller overlay's bar (+0x440), ClosePanel ContextMenu, Unload (slot 7) on active children, UnloadPanel with the panel's name, then tail call Reset on +0x2B0. Gaps: the original keeps g_UI cached in rdi from the first send through the loop to the second send (reloaded only after calls, noalias hashes), uses r15 for the PanelManager seed, and tail-jumps to 0x14008D2C0; ours reloads g_UI at each send and calls Reset.",
+  "compiles": 2,
+  "distance": 1029,
+  "last_problem": "sub_0000000140CAB200: ours is 480 bytes, the original is 509",
+  "best": true
+ }
+]
