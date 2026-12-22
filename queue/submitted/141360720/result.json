@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141360720",
+ "target": "Snapshot_141360720::Snapshot_141360720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Length_141360720, String_141360720::String_141360720"
+ ],
+ "functions_verified": [
+  "0x0000000141360720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8583c921c7e741ee775d733f17c7fd1384adf7981b9e125d980e61da00ae8d0f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:43:00",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:57:31Z",
+   "released": "2026-12-22 11:58:48Z",
+   "reason": "original saves rbp without using it (LTCG artifact); body otherwise the same shape (getter-filled snapshot with five strings)",
+   "compiles": 1,
+   "distance": 1012,
+   "last_problem": "Snapshot_141360720::Snapshot_141360720: ours is 379 bytes, the original is 391",
+   "best": true
+  }
+ ]
+}

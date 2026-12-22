@@ -1,7 +1,9 @@
+// iblis: std:c++17
 extern "C" unsigned long long __cdecl strlen(const char* sz);
 #pragma intrinsic(strlen)
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
-extern const char g_000000014178E598[];   // 0x000000014178E598
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pObject, const char* pData, unsigned long long nSize);   // 0x000000014005CDA0
+extern const char g_000000014178E598[];                                                // 0x000000014178E598
 
 inline unsigned long long Length_141360720(const char* sz)
 {
@@ -10,14 +12,14 @@ inline unsigned long long Length_141360720(const char* sz)
 
 struct String_141360720
 {
-    char* pData;                            // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    char aLocal[16];                        // 0x18
+    char* pData;                  // 0x00
+    unsigned long long nSize;     // 0x08
+    unsigned long long nCapacity; // 0x10
+    char aLocal[16];              // 0x18
 
     explicit String_141360720(const char* sz)
     {
-        sub_000000014005CDA0(this, sz, Length_141360720(sz));
+        sub_000000014005CDA0((String_140035890*)this, (const char*)sz, Length_141360720(sz));
     }
 };
 
@@ -38,18 +40,18 @@ struct ISource_141360720
 
 struct Snapshot_141360720
 {
-    const void* pVtbl;                      // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-    int n28;                                // 0x28
-    String_141360720 s30;                   // 0x30
-    String_141360720 s58;                   // 0x58
-    String_141360720 s80;                   // 0x80
-    String_141360720 sA8;                   // 0xA8
-    String_141360720 sD0;                   // 0xD0
-    char tF8[0x8];                          // 0xF8
+    const void* pVtbl;    // 0x00
+    void* p08;            // 0x08
+    void* p10;            // 0x10
+    void* p18;            // 0x18
+    void* p20;            // 0x20
+    int n28;              // 0x28
+    String_141360720 s30; // 0x30
+    String_141360720 s58; // 0x58
+    String_141360720 s80; // 0x80
+    String_141360720 sA8; // 0xA8
+    String_141360720 sD0; // 0xD0
+    char tF8[0x8];        // 0xF8
 
     Snapshot_141360720(ISource_141360720* pSource);
 };
