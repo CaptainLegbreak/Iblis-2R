@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:11:02Z",
+  "released": "2026-12-22 10:16:48Z",
+  "reason": "Controller channel release: candidate.cpp is 1 byte off (int third argument gives mov r8d,ecx; the original moves the whole rcx, mov r8,rcx). Declaring that argument 64-bit (as another unit does) moves the copy earlier and breaks the order. The ByteList destructor must copy pData before the allocator call; the first loop must index the table directly (no pointer helper).",
+  "compiles": 17,
+  "distance": 1,
+  "last_problem": "sub_00000001407B7840: 1 byte(s) differ, first at +0xa1: ours 44 8b c1 48 8b 0d 00 00 / original 4c 8b c1 48 8b 0d ad ec",
+  "best": true
+ }
+]
