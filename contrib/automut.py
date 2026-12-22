@@ -9,7 +9,7 @@ written as while / do, an argument through a temporary. tools/match.py's own com
 home-slot passes count. Each function's best result is a line in <results.jsonl> (best 0 = bytes equal, "src" its source).
 
 It claims nothing: claim a hit (claim.py --va) before you use it, check that its meaning is unchanged, then match.py
-and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8|9|A|B|C|D or any of them together (which sets, 12), JOBS=<processes> (4).
+and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8|9|A|B|C|D|E or any of them together (which sets, 12), JOBS=<processes> (4).
 """
 import subprocess,sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
 if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
@@ -858,10 +858,51 @@ def muts13(s,va):
     for k,t in out:
         if t not in seen: seen.add(t); r.append((k,t))
     return r
+def muts14(s,va):
+    """A fourteenth set (E): a parameter taken as a one-member struct by value (a handle, a capture); it changes which of two parameters gets rbx."""
+    import itertools
+    out=[]
+    mk=[x for x in re.finditer(r'^\s*//\s*0x0*([0-9A-Fa-f]+)[^\n]*\n',s,re.M) if int(x.group(1),16)==va]
+    if not mk: return out
+    a=mk[-1].end(); b=s.find('{',a); sig=s[a:b]
+    pr=re.search(r'([\w:~]+)\s*\(([^()]*)\)[^()]*$',sig,re.S)
+    if not pr or b<0 or ';' in sig or ':' in s[a+pr.end(2):b]: return out
+    e=scope_end(s,b+1); name=pr.group(1); short=name.split('::')[-1]; ps=pr.group(2).split(','); at=mk[-1].start()
+    if '::' in name:
+        c=re.search(r'^[ \t]*(?:template[^\n]*\n\s*)?(?:struct|class)\s+(?:__declspec\(\w+\)\s*)?'+re.escape(name.split('::')[-2])+r'\b[^;{]*\{',s,re.M)
+        if not c: return out
+        at=c.start()
+    can=[]
+    for i,p in enumerate(ps):
+        q=p.split('=')[0].strip(); pm=re.match(r'(.*?[\s*&])(\w+)$',q,re.S)
+        if pm and '&' not in q and '[' not in q and re.fullmatch(SCAL+r'|(?:struct\s+)?[A-Za-z_][\w:]*\s*\*+',pm.group(1).strip()): can.append((i,pm.group(1).strip(),pm.group(2)))
+    def go(sel,how):
+        body=s[b+1:e]; np=ps[:]; S=''; ty={}
+        for i,t,n in sel:
+            tv=re.sub(r'\*\s*const$','*',t); tv=re.sub(r'^const\s+(?=(?:unsigned|signed|int|char|short|long|float|double|bool)\b(?![^*]*\*))','',tv)
+            W=f'Arg{i}_L'; bt=re.match(r'(?:const\s+)?([A-Z_a-z]\w*)\s*\*',tv)
+            if bt and '::' in name and not re.match(r'(void|char|int|short|long|unsigned|signed|float|double|bool|struct|class|const|size_t|u?int\d+_t)$',bt.group(1)): tv=re.sub(r'\b'+bt.group(1)+r'\b','struct '+bt.group(1),tv,1)
+            S+=f'struct {W} {{ {tv} v; }};   // non-original wrapper of one argument\n'; ty[i]=W
+            np[i]=(' ' if i else '')+f'{W} a{i}_L'
+            if how=='v': body=sub_name(body,n,f'a{i}_L.v')
+            elif how=='c': body=f' {tv} {n} = a{i}_L.v;'+body
+            else: body=f' {tv}& {n} = a{i}_L.v;'+body
+        t=s[:a]+sig[:pr.start(2)]+','.join(np)+sig[pr.end(2):]+'{'+body+s[e:]
+        def decl(m):
+            q=m.group(2).split(',')
+            if len(q)!=len(ps): return m.group(0)
+            for i in ty: q[i]=(' ' if i else '')+ty[i]
+            return m.group(1)+','.join(q)+m.group(3)
+        h=re.sub(r'(^[ \t]+(?:[\w:*&<> ]|__declspec\(\w+\))*?[\s*&]'+re.escape(short)+r'\s*\()([^()\n]*)(\)\s*(?:const\s*)?;)',decl,t[at:mk[-1].start()],flags=re.M) if '::' in name else t[at:mk[-1].start()]
+        return t[:at]+S+h+t[mk[-1].start():]
+    sels=[[c] for c in can]+([can] if len(can)>1 else [])
+    for c in sels:
+        for h in 'vcr': out.append((f'arg{"_".join(str(i) for i,_,_ in c)}{h}',go(c,h)))
+    return out
 _muts1=muts
 def muts(s,va):
     m=os.environ.get('MSET','12')
-    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8),('9',muts9),('A',muts10),('B',muts11),('C',muts12),('D',muts13)) if k in m for x in f(s,va)]
+    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8),('9',muts9),('A',muts10),('B',muts11),('C',muts12),('D',muts13),('E',muts14)) if k in m for x in f(s,va)]
 TMP=os.path.join(tempfile.gettempdir(),'iblis_automut')
 _img=None
 def judge(va,f):
