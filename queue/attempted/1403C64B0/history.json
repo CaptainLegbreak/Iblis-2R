@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:11:40Z",
+  "released": "2026-12-22 13:20:23Z",
+  "reason": "Close (365 vs 364; prologue and both loops match). Candidate: int nIndex = -1 at the top, nFirst = nIndex / pEntry->nIndex for the first 0x14025BCE0 call, the record's two states (+0x9A) checked 1..nStates (+0x2D0 of the data tables, D2_ASSERT version), then nIndex = pEntry->nIndex for the second lookup; if required state (+0x98) is in range and 0x1402C1D60(version, owner, entry, +0xB0) > 0 return true, else if (bHasState) return true; return false. Left: block layout of the returns (original falls through to mov al,1 + epilogue and puts the bHasState test after the ret), restore order rbx/r15, and our first assert block reuses ebp (-1) for exit() where the original loads -1. Tried ternary, !=0, unsigned char flag, nested ifs, inline helper, ||.",
+  "compiles": 10,
+  "distance": 1001,
+  "last_problem": "sub_00000001403C64B0: ours is 375 bytes, the original is 364",
+  "best": true
+ }
+]
