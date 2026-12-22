@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140105440",
+ "target": "Vector_140105440::InsertGap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, BlzMax, Vector_140105440::CopyRange, Vector_140105440::MoveBackward"
+ ],
+ "functions_verified": [
+  "0x0000000140105440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7f58e7f11cefcd4dff14fda5281996026cff042c1540a1cf511debe7134cb072",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:29:35",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-20 01:05:39",
+   "released": "2026-12-20 01:10:17",
+   "reason": "28 bytes off: +0x64 old-end lea operand order (r9+rax vs rax+r9) and grow-path tail order (pData store before the bNotOwned and, r12 restore late); tried operand order, a pOldEnd local, aggregate returns, store order",
+   "compiles": 10,
+   "distance": 28,
+   "last_problem": "PointerArray_140105440::OpenGap: 32 byte(s) differ, first at +0x64: ours 4a 8d 0c 08 49 3b d7 73 / original 49 8d 0c 01 49 3b d7 73",
+   "best": true
+  }
+ ]
+}
