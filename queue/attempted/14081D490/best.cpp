@@ -79,12 +79,12 @@ struct Connection_14081D490 : Object_14081D490
     Connection_14081D490(SOCKET hSocket, void* pFirst, void* pSecond);
 };
 
-void sub_000000014081DA30(Connection_14081D490* pConnection, int nMode, void* pFirst, void* pSecond); // 0x000000014081DA30
+void sub_000000014081DA30(Connection_14081D490* pConnection, int nMode, void* pFirst, void* pSecond, int nDropped); // 0x000000014081DA30
 
 // 0x000000014081D490
 Connection_14081D490::Connection_14081D490(SOCKET hNewSocket, void* pFirst, void* pSecond)
 {
-    sub_000000014081DA30(this, 0, pFirst, pSecond);
+    sub_000000014081DA30(this, 0, pFirst, pSecond, 1);
     {
         int nLength = 0x20;
         getpeername(hNewSocket, reinterpret_cast<sockaddr*>(&tPeer), &nLength);
