@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141360150",
+ "target": "sub_0000000141360150",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_141360150::SkipEmpty, Iterator_141360150::operator++"
+ ],
+ "functions_verified": [
+  "0x0000000140519EB4",
+  "0x0000000141360150"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d158e6fb31c98990c8d3052f26bb64a5ed7ce9ff58e163dc7c39c2949daa090c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:25:01",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:22:15Z",
+   "released": "2026-12-21 04:23:35Z",
+   "reason": "table visitor family (see 14135FFC0): next-node reload via rax, first skip-loop exit threaded",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_0000000141360150: ours is 196 bytes, the original is 193",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:02:41Z",
+   "released": "2026-12-22 02:04:00Z",
+   "reason": "copy of a solved function, ported: family of 14130BB60: DIFF ??_9C_140519EB4@@$BBI@AA: 1 byte(s) differ, first at +0x5: ours 18 / original 30",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "??_9C_140519EB4@@$BBI@AA: 1 byte(s) differ, first at +0x5: ours 18 / original 30",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

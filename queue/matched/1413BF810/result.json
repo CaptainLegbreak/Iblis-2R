@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413BF810",
+ "target": "Message_00000001413BF810::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ProtoString_Typed::Append, Message_00000001413BF810::has_48, Message_00000001413BF810::has_40, Message_00000001413BF810::has_38, Message_00000001413BF810::get_38, Message_00000001413BF810::get_40, Message_00000001413BF810::get_48, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x00000001413BF810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3c9f91c67727282b17fcaae2c6c1b9aeb82c77060b1e73a9358b7d47121454e6",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 20:02:03",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

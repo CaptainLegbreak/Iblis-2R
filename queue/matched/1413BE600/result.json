@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413BE600",
+ "target": "sub_00000001413BE600",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, LiteString_141360490::LiteString_141360490, Message_1413BE600::Message_1413BE600, Message_1413BE600::SharedCtor, Message_1413BE600::operator new"
+ ],
+ "functions_verified": [
+  "0x00000001413BE600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6cea61246676b032337f889cc7bf6cbbf0aee2b7450d5a2d8a7691674f3b63be",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:53:42",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 11:59:04",
+   "released": "2026-12-17 12:02:44",
+   "reason": "Six constructor/string/publication probes:best170B/7 operand bytes count-store RAXvsRCX/capacity register roles. TrueText boundary inert, body publication late, volatile worse, initializer helper15. Restored7-byte source.",
+   "compiles": 6,
+   "distance": 7,
+   "last_problem": "sub_00000001413BE600: 15 byte(s) differ, first at +0x5d: ours 50 10 48 8d 05 00 00 00 / original 51 10 48 8d 05 32 72 44",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

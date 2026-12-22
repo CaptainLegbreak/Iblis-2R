@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014135EDE0",
+ "target": "sub_000000014135EDE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_14135EDE0::SkipEmpty, Iterator_14135EDE0::operator++"
+ ],
+ "functions_verified": [
+  "0x0000000140F69F18",
+  "0x000000014135EDE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c9083489fec158af736b4e5ef46e2213a441482f705d61948526f9a8a1a2d50d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:27:34",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:58:42Z",
+   "released": "2026-12-21 05:02:16Z",
+   "reason": "hash-map visitor family, PGO-style jump threading; notes in NOTES.md",
+   "compiles": 2,
+   "distance": 1191,
+   "last_problem": "sub_000000014135EDE0: ours is 3 bytes, the original is 194",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:06:30Z",
+   "released": "2026-12-22 02:08:03Z",
+   "reason": "copy of a solved function, ported: family of 1413320F0: DIFF ??_9C_140F69F18@@$BBI@AA: 1 byte(s) differ, first at +0x5: ours 18 / original 48",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "??_9C_140F69F18@@$BBI@AA: 1 byte(s) differ, first at +0x5: ours 18 / original 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

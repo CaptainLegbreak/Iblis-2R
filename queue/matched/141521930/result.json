@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141521930",
+ "target": "sub_0000000141521930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::WireFormatLite::DecodeFloat, google::protobuf::internal::GetEmptyStringAlreadyInited, google::protobuf::io::?A0xe6475d52::ReadVarint32FromArray, ReadPrimitive, ReadFloat, CodedOutput_1413D2BF0::CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::~CodedOutput_1413D2BF0, Message_141521930::set_has_field10, Message_141521930::mutable_field10, Message_141521930::set_has_field20, Message_141521930::set_has_field30, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000141521930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "159f84cba8bad17ee0d0da741691f69889a77060f684e577ca4950d3c9924cf8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:11:50",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:53:55Z",
+   "released": "2026-12-22 02:55:06Z",
+   "reason": "generator draft only: Z:\\home\\claude\\iblis-2r\\work\\141521930\\candidate.cpp(280): error C2065: 'bField20': undeclared identifier",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\141521930\\candidate.cpp(280): error C2065: 'bField20': undeclared identifier"
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:24:36Z",
+   "released": "2026-12-22 03:24:54Z",
+   "reason": "protoc-form draft: sub_0000000141521930: 2 byte(s) differ, first at +0x41: ours 40 48 8b 05 08 00 00 00 / original 58 48 8b 05 7f ef 24 00",
+   "compiles": 4,
+   "distance": 2,
+   "last_problem": "sub_0000000141521930: 2 byte(s) differ, first at +0x41: ours 40 48 8b 05 08 00 00 00 / original 58 48 8b 05 7f ef 24 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

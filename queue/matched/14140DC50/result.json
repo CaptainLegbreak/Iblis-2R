@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014140DC50",
+ "target": "Object_14140DC50::Object_14140DC50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_14140DC50::String_14140DC50, Base_14140DC50::Base_14140DC50"
+ ],
+ "functions_verified": [
+  "0x000000014140DC50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7d11eaebf8ec586b6af0d5612b1961690392c62e48d2ac2eb0ce6c813fdd153c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:42:16",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 09:11:54",
+   "released": "2026-12-13 09:17:55",
+   "reason": "one instruction swap: original loads g_0000000141DEAF58 before the merged +0x30 qword store and stores +0x48 after it; ours stores +0x30 first or +0x48 first depending on source order (see NOTES)",
+   "compiles": 23,
+   "distance": 7,
+   "last_problem": "sub_000000014140DC50+0x42: g_0000000141DEAF58 is marked 0x141deaf58 but the original uses 0x171bc65de",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

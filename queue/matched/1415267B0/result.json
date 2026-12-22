@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001415267B0",
+ "target": "sub_00000001415267B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::WireFormatLite::DecodeFloat, google::protobuf::io::?A0x78e5f35a::ReadVarint32FromArray, ReadFloat, CodedOutput_1413D2BF0::CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::~CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::Refresh, Message_1415267B0::set_has_field1, Message_1415267B0::set_has_field2, Message_1415267B0::set_has_field3, Message_1415267B0::set_has_field4, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x00000001415267B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c5aaa60048500125a31a95db678bfda67f0b18be446cfe446c8f0c96055bcf8b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:22:03",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:53:55Z",
+   "released": "2026-12-22 02:54:21Z",
+   "reason": "generator draft only: Message_1415267B0::MergePartialFromCodedStream: ours is 423 bytes, the original is 575",
+   "compiles": 2,
+   "distance": 1152,
+   "last_problem": "Message_1415267B0::MergePartialFromCodedStream: ours is 423 bytes, the original is 575",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

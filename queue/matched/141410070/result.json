@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141410070",
+ "target": "sub_0000000141410070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, InlineString16::InlineString16, Object_0000000141410070::Object_0000000141410070"
+ ],
+ "functions_verified": [
+  "0x0000000141410070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "146065ec0541666f198010b9b6247218446bf1c4a1aae5be22bf1803ded30f23",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:42:17",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 09:39:09",
+   "released": "2026-12-14 09:43:30",
+   "reason": "dword at 0x30 zeroed from a separate register (2 bytes)",
+   "compiles": 8,
+   "distance": 1002,
+   "last_problem": "sub_0000000141410070: ours is 128 bytes, the original is 130",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

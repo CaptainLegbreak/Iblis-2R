@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413C2AB0",
+ "target": "sub_00000001413C2AB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HasBit_1413C2AB0, ClearString_1413C2AB0"
+ ],
+ "functions_verified": [
+  "0x00000001413C2AB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a207e2d45750cf5edbda2b9b05a1e59f8653ad76c8f0352b0a0f3d5f0f62c41a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:58:22",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 13:15:58",
+   "released": "2026-12-13 13:18:17",
+   "reason": "r8/r9 swap between default and string pointer only (9 bytes)",
+   "compiles": 10,
+   "distance": 9,
+   "last_problem": "sub_00000001413C2AB0: ours ends after 131 bytes, but the original continues (next byte 49)",
+   "best": true
+  },
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 08:28:20",
+   "released": "2026-12-14 08:29:06",
+   "reason": "9 bytes: r8/r9 swap of default string vs field",
+   "compiles": 8,
+   "distance": 9,
+   "last_problem": "sub_00000001413C2AB0: 9 byte(s) differ, first at +0xd: ours 0d 00 00 00 00 f6 c2 01 / original 05 96 84 a2 00 f6 c2 01"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

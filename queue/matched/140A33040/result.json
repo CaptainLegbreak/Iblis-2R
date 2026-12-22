@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A33040",
+ "target": "Owner_140A33040::Enqueue",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MakeRequest"
+ ],
+ "functions_verified": [
+  "0x0000000140A33040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7899964e572b12e624fdb2d08ba3b980ea00004c0e887ad9201bc9d870d6f9c7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:57:24",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:39:47",
+   "released": "2026-12-12 23:40:32",
+   "reason": "message-post family: original builds via rax-based frame and xmm copies; same as 140A30D10",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_0000000140A33040: ours is 70 bytes, the original is 72",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

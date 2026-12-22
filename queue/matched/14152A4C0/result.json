@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014152A4C0",
+ "target": "Message_000000014152A4C0::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, GetAllocator, ProtoString_1413B9650::ProtoString_1413B9650, operator new, ProtoString_Typed::Append, Message_000000014152A4C0::has_B0, Message_000000014152A4C0::has_A8, Message_000000014152A4C0::has_A0, Message_000000014152A4C0::has_9C, Message_000000014152A4C0::has_98, Message_000000014152A4C0::has_90, Message_000000014152A4C0::has_8C, Message_000000014152A4C0::has_88, Message_000000014152A4C0::has_84, Message_000000014152A4C0::has_80, Message_000000014152A4C0::has_7C, Message_000000014152A4C0::has_78, Message_000000014152A4C0::has_74, Message_000000014152A4C0::has_70, Message_000000014152A4C0::has_68, Message_000000014152A4C0::has_60, Message_000000014152A4C0::has_5C, Message_000000014152A4C0::has_50, Message_000000014152A4C0::has_58, Message_000000014152A4C0::has_48, Message_000000014152A4C0::has_40, Message_000000014152A4C0::has_38, Message_000000014152A4C0::set_38, Message_000000014152A4C0::set_40, Message_000000014152A4C0::set_48, Message_000000014152A4C0::set_58, Message_000000014152A4C0::set_50, Message_000000014152A4C0::set_5C, Message_000000014152A4C0::set_60, Message_000000014152A4C0::set_68, Message_000000014152A4C0::set_70, Message_000000014152A4C0::set_74, Message_000000014152A4C0::set_78, Message_000000014152A4C0::set_7C, Message_000000014152A4C0::set_80, Message_000000014152A4C0::set_84, Message_000000014152A4C0::set_88, Message_000000014152A4C0::set_8C, Message_000000014152A4C0::get_90, Message_000000014152A4C0::set_98, Message_000000014152A4C0::set_9C, Message_000000014152A4C0::get_A0, Message_000000014152A4C0::get_A8, Message_000000014152A4C0::get_B0, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x000000014152A4C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6aabbeec7b9afff60a7273d946c32309260b6ea5e99c4e4b922798a3567ea0ae",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 20:04:33",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014133A660",
+ "target": "Owner_14133A660::sub_000000014133A660",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IncrementIfNonZero_14133A660, SharedPtr_14133A660::~SharedPtr_14133A660, SharedArg_14133A660::SharedArg_14133A660, SharedArg_14133A660::~SharedArg_14133A660, CallbackRef_14133A660::Get"
+ ],
+ "functions_verified": [
+  "0x000000014133A660"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "37a9bb6222c8989650805ec393e63942d21e797d2ab06b9868ed2120d07c0c5b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:06:24",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

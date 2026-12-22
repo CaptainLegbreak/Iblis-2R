@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141527080",
+ "target": "sub_0000000141527080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::WireFormatLite::DecodeFloat, google::protobuf::internal::GetEmptyStringAlreadyInited, google::protobuf::io::?A0x36125ab6::ReadVarint32FromArray, ReadPrimitive, ReadFloat, CodedOutput_1413D2BF0::CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::~CodedOutput_1413D2BF0, Message_141527080::set_has_field1, Message_141527080::mutable_field1, Message_141527080::set_has_field2, Message_141527080::mutable_field2, Message_141527080::set_has_field3, Message_141527080::set_has_field4, Message_141527080::set_has_field5, Message_141527080::mutable_field5, Message_141527080::set_has_field100, Message_141527080::set_has_field101, Message_141527080::set_has_field102, Message_141527080::set_has_field105, Message_141527080::set_has_field106, Message_141527080::mutable_field111, Message_141527080::mutable_field114, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000141527080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dc2838ccc9e9590746ff2d5c032d5d733c9b724212f6950c10b597028a086741",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:12:20",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:41:30Z",
+   "released": "2026-12-22 03:41:52Z",
+   "reason": "protoc-form draft: sub_0000000141527080: ours is 1858 bytes, the original is 1834",
+   "compiles": 2,
+   "distance": 1024,
+   "last_problem": "sub_0000000141527080: ours is 1858 bytes, the original is 1834",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

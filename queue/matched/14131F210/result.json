@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014131F210",
+ "target": "sub_000000014131F210",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014131F210"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "83421f48564d7b01512b3e8558c5e4cdbaa9da6e593888a739d88f3054f9ddb8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:59:36",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:11:13",
+   "released": "2026-12-13 08:16:54",
+   "reason": "argument setup order before the second call (mov rdx then rcx)",
+   "compiles": 4,
+   "distance": 2,
+   "last_problem": "sub_000000014131F210: 2 byte(s) differ, first at +0x10: ours c8 48 8b d3 e8 00 00 00 / original d3 48 8b c8 e8 d7 0b 00",
+   "best": true
+  },
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:59:07Z",
+   "released": "2026-12-22 04:02:55Z",
+   "reason": "2 bytes: argument move order (mov rdx,rbx; mov rcx,rax); LTCG register choice, not tried further",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "sub_000000014131F210: 2 byte(s) differ, first at +0x10: ours c8 48 8b d3 e8 00 00 00 / original d3 48 8b c8 e8 d7 0b 00"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

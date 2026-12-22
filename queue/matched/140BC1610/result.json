@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BC1610",
+ "target": "String_0000000140BC1610::String_0000000140BC1610",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BC1610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e213090024c3c13cef05cfba7b5131b25fcbe1fd5053ff54bbbc42e84b92f71c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:58:43",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 11:34:34",
+   "released": "2026-12-13 11:42:36",
+   "reason": "wide-string move ctor (heap: steal and reset source to inline, cap 15 with the top-bit inline flag; inline: copy via 140A2CBF0): all logic matches; only the order of the last two source stores (capacity, first char) and mov rax,rbx differs (11 bytes). Tried all 24 store orders, a real ctor and a raw union store",
+   "compiles": 30,
+   "distance": 11,
+   "last_problem": "sub_0000000140BC1610: 11 byte(s) differ, first at +0x4f: ours 66 44 89 00 48 8b c3 48 / original 48 89 4a 10 66 44 89 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

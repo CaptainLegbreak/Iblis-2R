@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F80D70",
+ "target": "sub_0000000140F80D70",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F80D70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "8d5dea6aee51a9b206c8f8cff1cbe947b9adc9e09915b68e2a99c4d02d2a1e53",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:58:44",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 02:41:09",
+   "released": "2026-12-14 02:43:09",
+   "reason": "logic matched; rbx save slot [rsp+0x10] vs [rsp+8] (open home-slot family) and member load order",
+   "compiles": 7,
+   "distance": 19,
+   "last_problem": "sub_0000000140F80D70: 19 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 48 8b / original 10 57 48 83 ec 20 33 c0",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

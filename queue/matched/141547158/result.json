@@ -1,0 +1,67 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141547158",
+ "target": "Exception_141547158::Exception_141547158",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141547158"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4b7a8575fe07c5c3f113b6204948bc15a200286fbc0eb17567aa279b730aac22",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:42:55",
+ "contributor": "claude",
+ "chat": "2r-shape4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:54:18",
+   "released": "2026-12-12 22:57:11",
+   "reason": "exception copy ctor: base vtable store scheduled after lea rdx,[rbx+8] in every shape (6 B differ); 0x1415303E0 template matched only there",
+   "compiles": 5,
+   "distance": 6,
+   "last_problem": "sub_0000000141547158_Exception::sub_0000000141547158_Exception: 12 byte(s) differ, first at +0x17: ours 8d 53 08 0f 11 02 48 89 / original 89 0b 48 8d 53 08 48 8d",
+   "best": true
+  },
+  {
+   "chat": "2r-twin4",
+   "contributor": "claude",
+   "claimed": "2026-12-21 15:32:45Z",
+   "released": "2026-12-21 15:40:03Z",
+   "reason": "6 bytes differ at +0x17: original stores base vtable (mov [rbx],rcx) before lea rdx,[rbx+8]; ours emits lea rdx first. Tried base/derived classes, member init vs body stores, _ReadWriteBarrier, virtual classes; same order. Likely retail PGO/LTCG instruction scheduling. Best source kept (89/89 bytes equal modulo swap).",
+   "compiles": 1,
+   "distance": 6,
+   "last_problem": "sub_000000014141547158_Exception::sub_000000014141547158_Exception: 6 byte(s) differ, first at +0x17: ours 8d 53 08 48 89 0b 48 8d / original 89 0b 48 8d 53 08 48 8d"
+  },
+  {
+   "chat": "2r-iale",
+   "contributor": "claude",
+   "claimed": "2026-12-21 16:42:15Z",
+   "released": "2026-12-21 16:46:38Z",
+   "reason": "Both 60 bytes. Six differ at +0x17. The original stores the base vtable before computing the data pointer in RDX. MSVC schedules the pointer calculation first. Tried explicit memset and a volatile vtable pointer on the matched twin.",
+   "compiles": 2,
+   "distance": 6,
+   "last_problem": "sub_0000000141547158_Exception::sub_0000000141547158_Exception: 6 byte(s) differ, first at +0x17: ours 8d 53 08 48 89 0b 48 8d / original 89 0b 48 8d 53 08 48 8d"
+  },
+  {
+   "chat": "2r-twin1",
+   "contributor": "claude",
+   "claimed": "2026-12-21 17:11:51Z",
+   "released": "2026-12-21 17:18:49Z",
+   "reason": "Exception copy ctor. Original stores base vtable before lea rdx,[rbx+8]; added _ReadWriteBarrier after base vtable store keeps store before lea, so diff dropped to +0x13: only xorps xmm0,xmm0 is sunk after mov [rbx],rcx (ours 48 89 0b 0f 57 c0, original 0f 57 c0 48 89 0b). Tried init-list, statement body, volatile store, base/derived class split, inline base, memset. Likely needs a real virtual class so the compiler front end emits the vfptr store.",
+   "compiles": 5,
+   "distance": 6,
+   "last_problem": "Exception_141547158::Exception_141547158: 6 byte(s) differ, first at +0x13: ours 48 89 0b 0f 57 c0 48 8d / original 0f 57 c0 48 89 0b 48 8d"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

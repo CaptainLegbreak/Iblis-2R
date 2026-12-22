@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001415261A0",
+ "target": "sub_00000001415261A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, LiteString_141360490::LiteString_141360490, Message_1415261A0::Message_1415261A0, Message_1415261A0::SharedCtor, Message_1415261A0::operator new"
+ ],
+ "functions_verified": [
+  "0x00000001415261A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c87272c2af69d0ef28caa40f702ec3838fc2d44c65a084676d2d09686bbe995b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:42:27",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-19 23:25:37",
+   "released": "2026-12-19 23:33:15",
+   "reason": "2 bytes, same family as 0x1413BE290: string capacity constant register and a separate zero for the int at 0x30. See NOTES.md",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_00000001415261A0: ours is 175 bytes, the original is 177",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

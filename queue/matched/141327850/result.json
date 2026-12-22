@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141327850",
+ "target": "Task_141327850::Run",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::_Load_barrier, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, RefCount_141327850::ReleaseWeak, RefCount_141327850::Release, SharedPtr_141327850::SharedPtr_141327850, SharedPtr_141327850::~SharedPtr_141327850, SharedPtr_141327850::Swap, SharedPtr_141327850::Reset, Call2_141327850, RequestPtr_141327850::operator->, RequestPtr_141327850::IsLast, _Atomic_address_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000141327850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "82c1c601906c6ad99f65d59539a19ac5d36afe191712a532b4578189a66da220",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:29:58",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

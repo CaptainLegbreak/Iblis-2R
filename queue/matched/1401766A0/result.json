@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401766A0",
+ "target": "sub_00000001401766A0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001401766A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x33",
+   "callee": "0x0000000140183680",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "331c687a2c328bd6ab7e7ecc7ce5e43a4ca12fecf864b2c72e51298f184e7a34",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:55:51",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 13:49:20",
+   "released": "2026-12-13 13:53:14",
+   "reason": "Body is 0x140174090 inlined plus the counter reset, mode call and event 8 post. 2 bytes off: retail never sets rdx for 0x140183680 (its unused second argument holds whatever Free left) and keeps the zeroed value at rsp+0x38; ours zeroes edx. An uninitialised pUnused local made it worse.",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_00000001401766A0: ours is 112 bytes, the original is 110",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

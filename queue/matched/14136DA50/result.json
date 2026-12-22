@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014136DA50",
+ "target": "sub_000000014136DA50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_14136DA50::SkipEmpty, Iterator_14136DA50::operator++"
+ ],
+ "functions_verified": [
+  "0x0000000140519ED8",
+  "0x000000014136DA50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ada6d8f9eefdb6c6543bc6adb423cae4b42e0b0b620c5a73cd51e2551f284f20",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:17:20",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:27:38Z",
+   "released": "2026-12-21 04:28:49Z",
+   "reason": "table visitor family (see 14135FFC0): next-node reload via rax, first skip-loop exit threaded",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_000000014136DA50: ours is 196 bytes, the original is 193",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

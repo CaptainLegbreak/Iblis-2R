@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407EE620",
+ "target": "sub_00000001407EE620",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Release_1407EE620"
+ ],
+ "functions_verified": [
+  "0x00000001407EE620"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rdi home +0x10 -> +0x18; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "95409a292e7d0f7fa9eb094a9fc81c1c037ce27a55dfcf77c13a8e97cf6c76e6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:56:48",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 12:26:18",
+   "released": "2026-12-14 12:32:00",
+   "reason": "stack slot assignment: rdi saved one home slot higher in the original",
+   "compiles": 9,
+   "distance": 3,
+   "last_problem": "sub_00000001407EE620: 3 byte(s) differ, first at +0x1a: ours 38 48 8d 3c 06 48 c1 e7 / original 40 48 8d 3c 30 48 c1 e7",
+   "best": true
+  },
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:39:32Z",
+   "released": "2026-12-21 03:46:26Z",
+   "reason": "loop setup scheduling and alignment; see NOTES",
+   "compiles": 7,
+   "distance": 1004,
+   "last_problem": "sub_00000001407EE620: ours is 125 bytes, the original is 133"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014151E7B0",
+ "target": "Object_14151E7B0::Object_14151E7B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_14151E7B0::String_14151E7B0, Base_14151E7B0::Base_14151E7B0"
+ ],
+ "functions_verified": [
+  "0x000000014151E7B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a47d49ca72b2cb0d0158fc5edc6265d19fdea617cf58b3966f6f2c9a68763ca9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:42:48",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 10:37:02",
+   "released": "2026-12-13 10:39:33",
+   "reason": "store order only (11 B, same size); see NOTES.md",
+   "compiles": 7,
+   "distance": 11,
+   "last_problem": "Message_14151E7B0::Message_14151E7B0: 11 byte(s) differ, first at +0x44: ours 43 38 48 89 43 40 48 89 / original 7b 30 48 89 43 38 48 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

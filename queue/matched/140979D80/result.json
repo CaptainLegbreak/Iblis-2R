@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140979D80",
+ "target": "sub_0000000140979D80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Callback_140979D80::Callback_140979D80, Value_140979D80::Value_140979D80, Entry_140979D80::Entry_140979D80"
+ ],
+ "functions_verified": [
+  "0x0000000140979D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "23955edc83f819f2ce23e1e1d12e0960e421b89c8dba6eb2789dbb64139ea8d9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:54:23",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 19:00:03",
+   "released": "2026-12-14 19:04:17",
+   "reason": "induction variable choice in uninitialized copy loop (141 vs 144)",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "sub_0000000140979D80: ours is 141 bytes, the original is 144",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

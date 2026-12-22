@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414E2E40",
+ "target": "Cache_1414E2E40::sub_00000001414E2E40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IncrementIfNonZero_1414E2E40, Shared_1414E2E40::Shared_1414E2E40, Shared_1414E2E40::Shared_1414E2E40, Shared_1414E2E40::Shared_1414E2E40, Shared_1414E2E40::LockFrom, Shared_1414E2E40::~Shared_1414E2E40"
+ ],
+ "functions_verified": [
+  "0x00000001414E2E40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3e2a288a2897cde6462780a3b0be6d8ec813e1087edb1e596ea476debb8ed6d5",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 05:30:18",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}
