@@ -4,6 +4,7 @@ extern "C" long _InterlockedIncrement(long volatile* pAddend);
 typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlign, int nFlags);
 extern AllocHook_1407E3940 g_0000000141DE7268;   // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2F70
+// iblis: differs called the way the allocation hook is called (size, alignment, flags), since it stands in for the hook
 
 extern const char g_00000001417BC638[];   // 0x00000001417BC638
 extern const char g_00000001417BA220[];   // 0x00000001417BA220
@@ -61,16 +62,23 @@ struct Ref_140FEDE00
     Block_140FEDE00* pBlock;
 };
 
+// The parameter is a small class of its own: that decides which register it is kept in.
+struct First_140FEDE00
+{
+    int nFirst;
+    First_140FEDE00(int nFirstIn) : nFirst(nFirstIn) {}
+};
+
 // Makes the block and returns a reference to it (null when the allocation fails).
 // 0x0000000140FEDE00
-Ref_140FEDE00* sub_0000000140FEDE00(Ref_140FEDE00* pResult, void* pOwner, Shared_140FEDE00* pShared, int nFirst, int nSecond)
+Ref_140FEDE00* sub_0000000140FEDE00(Ref_140FEDE00* pResult, void* pOwner, Shared_140FEDE00* pShared, First_140FEDE00 tFirst, int nSecond)
 {
     void* pMem;
     if (g_0000000141DE7268)
         pMem = g_0000000141DE7268(0x38, 8, 0);
     else
         pMem = sub_00000001407E2F70(0x38, 8, 0);
-    Block_140FEDE00* pBlock = pMem ? new (pMem) Block_140FEDE00(pOwner, pShared, nFirst, nSecond) : 0;
+    Block_140FEDE00* pBlock = pMem ? new (pMem) Block_140FEDE00(pOwner, pShared, tFirst.nFirst, nSecond) : 0;
     pResult->pBlock = pBlock;
     if (pBlock)
         _InterlockedIncrement(&pBlock->nUses);
