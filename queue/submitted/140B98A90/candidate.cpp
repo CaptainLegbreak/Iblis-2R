@@ -37,8 +37,9 @@ struct Stats_140B98A90
     Snapshot_140B98A90 tSnapshotA;          // 0xC10
 };
 
+// __restrict: the link saw the callers and knew that the pointers do not overlap
 // 0x0000000140B98A90
-void sub_0000000140B98A90(Stats_140B98A90* pStats, const Time_140B98A90* pNow)
+void sub_0000000140B98A90(Stats_140B98A90* pStats, const Time_140B98A90* __restrict pNow)
 {
     if (pStats->nEnabledA > 0)
     {
