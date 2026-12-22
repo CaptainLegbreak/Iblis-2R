@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A029F0",
+ "target": "sub_0000000140A029F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_mem_free, ft_mem_qrealloc, ft_mem_realloc, ps_hint_table_ensure, cplusplus_typeof, ps_mask_table_ensure, cplusplus_typeof, ps_mask_table_last, cplusplus_typeof, ps_mask_set_bit"
+ ],
+ "functions_verified": [
+  "0x0000000140A02310",
+  "0x0000000140A02460",
+  "0x0000000140A025D0",
+  "0x0000000140A029F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8ecdd1f9238156032009476934a8b3addc780a2cd622d1b2aa3ea20f56c279ee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:28:24",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": []
+}
