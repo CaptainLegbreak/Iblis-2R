@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 11:14:11Z",
+  "reason": "calls into Arxan-touched callees (opaque predicates in 0x140073B10/0x1400F3A40); needs those worked out first"
+ }
+]
