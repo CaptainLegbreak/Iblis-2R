@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:48:30Z",
+  "released": "2026-12-22 09:01:42Z",
+  "reason": "equal once argument 0 of 0x140CBBAD0 is in the reviewed dropped-args table (proved already); see NOTES",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): D2UiEvent_140CBBD80::D2UiEvent_140CBBD80, D2UiEvent_140CBBD80::~D2UiEvent_140CBBD80",
+  "best": true
+ }
+]
