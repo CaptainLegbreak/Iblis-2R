@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 01:22:46Z",
+  "reason": "stack message + string building family (5 copies), not a simple protobuf writer; not tried"
+ }
+]
