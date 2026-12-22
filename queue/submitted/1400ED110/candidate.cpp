@@ -10,13 +10,13 @@ struct Vec2_1400ED110
 
 struct Placer_1400ECA00
 {
-    Vec2_1400ED110 Place(Vec2_1400ED110 tA, Vec2_1400ED110 tB, Vec2_1400ED110 tDirection);   // 0x00000001400ECA00
+     __declspec(noalias) Vec2_1400ED110 Place(Vec2_1400ED110 tA, Vec2_1400ED110 tB, Vec2_1400ED110 tDirection);   // 0x00000001400ECA00
 };
 
 struct Fitter_1400EC840
 {
     int nCount;
-    Vec2_1400ED110 Fit(int nCount, Vec2_1400ED110 tPoint, Vec2_1400ED110 tB, float* pScore);   // 0x00000001400EC840
+     __declspec(noalias) Vec2_1400ED110 Fit(int nCount, Vec2_1400ED110 tPoint, Vec2_1400ED110 tB, float* pScore);   // 0x00000001400EC840
 };
 
 inline Vec2_1400ED110 Rotate_1400ED110(Vec2_1400ED110 v, float fAngle)
@@ -42,6 +42,8 @@ struct TryAngle_1400ED110
     void operator()(float fAngle) const;
 };
 
+// Not original: noalias on the callees says what the link knew of their bodies, that they reach none of the memory this
+// function keeps in registers across the calls.
 // 0x00000001400ED110
 void TryAngle_1400ED110::operator()(float fAngle) const
 {
