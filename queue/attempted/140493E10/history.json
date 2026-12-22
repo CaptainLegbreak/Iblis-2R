@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:47:26Z",
+  "released": "2026-12-22 09:53:48Z",
+  "reason": "Near miss: with the two assert dropped args stripped, only 28 bytes differ, all in the class-id ternary at +0x13. Orig lays out 'test rdx; jne; mov edx,-1; jmp; mov edx,[rdx+4]'. 'p ? p->nClassId : -1' gives the right code in the wrong order; every form that puts the -1 path first ('!p ? -1 : ...', if(!p) ..., nClassId=-1 then if(p)) makes MSVC emit 'lea edx,[rbx-1]' instead of 'mov edx,-1'. Rest of the body (best-entry loop, stamp counter at +0x16C, table count at +0x11F0, mode<16 return) is exact. Candidate in work/140493E10.",
+  "compiles": 11,
+  "distance": 1014,
+  "last_problem": "sub_0000000140493E10: ours is 380 bytes, the original is 366",
+  "best": true
+ }
+]
