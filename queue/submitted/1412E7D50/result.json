@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412E7D50",
+ "target": "sub_00000001412E7D50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): allocator_grab_lock, allocator_release_lock, alloc_chunk, sljit_insert_free_block, sljit_remove_free_block"
+ ],
+ "functions_verified": [
+  "0x00000001412E7D50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "CreateMutexW": "0x00000001415DC9D0",
+  "ReleaseMutex": "0x00000001415DC620"
+ },
+ "source_sha256": "4331251965c16dae25ddd08d0ed301debea460d5ab8b290b2c3f312c0db7068a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:38:25",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:11:52",
+   "released": "2026-12-19 21:20:06",
+   "reason": "sljit_malloc_exec (sljitExecAllocator.c, Windows mutex lock; slot 0x1415DC620 is CreateMutex(NULL, TRUE, NULL), 0x1415DC9D0 is ReleaseMutex). Six bytes off: two instructions swapped at +0x138 (original zeroes edx before 'sub rbx, 0x10', ours after). The original's globals are file-static, so the candidate keeps the mutex and the free-list head in locals to get the same loads; tried four orderings of the new-chunk setup.",
+   "compiles": 7,
+   "distance": 6,
+   "last_problem": "sub_00000001412E7D50: 6 byte(s) differ, first at +0x138: ours 48 83 eb 10 33 d2 48 01 / original 33 d2 48 83 eb 10 48 01",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 07:19:06",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "matched only through the unaccepted link-time fallback (a38292f6ba); rework until the plain unit build compares equal, and use a reviewed dropped-args entry if an argument is really unused",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

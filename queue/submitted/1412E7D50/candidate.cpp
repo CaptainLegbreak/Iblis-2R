@@ -34,10 +34,10 @@ struct free_block
 #define CHUNK_SIZE 0x10000
 #define CHUNK_MASK (~(CHUNK_SIZE - 1))
 
-extern free_block* g_0000000141F67F58;   // 0x0000000141F67F58
-extern sljit_uw g_0000000141F67F60;   // 0x0000000141F67F60
-extern void* g_0000000141F67FC8;   // 0x0000000141F67FC8
-extern sljit_uw g_0000000141F67FD0;   // 0x0000000141F67FD0
+static free_block* g_0000000141F67F58;   // 0x0000000141F67F58
+static sljit_uw g_0000000141F67F60;   // 0x0000000141F67F60
+static void* g_0000000141F67FC8;   // 0x0000000141F67FC8
+static sljit_uw g_0000000141F67FD0;   // 0x0000000141F67FD0
 
 #define free_blocks g_0000000141F67F58
 #define total_size g_0000000141F67F60
