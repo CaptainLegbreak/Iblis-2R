@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:04:08Z",
+  "released": "2026-12-22 10:09:58Z",
+  "reason": "Settings loader: Reader built from Document returned by 7CA910()->7CB8B0(0,\"Settings\"), then 967B0 + dtor 95950. Using char aExtra[8] gets the /GS cookie (229 vs 228 bytes). Remaining diff: original moves the returned Document's fields through rax/rcx (mov rcx,rax; loads [rax]; zeroes [rcx],[rcx+8]) and stores [rsp+0x50]=1 before the call; MSVC here reads the stack temp directly and zeroes with xmm. Passing an explicit out-pointer breaks block order. Baseline source in work/140093560/candidate.cpp history.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "data ??_C@_08EEOHOBEO@Settings@ would sit at 0x1644dfb90, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
+  "best": true
+ }
+]
