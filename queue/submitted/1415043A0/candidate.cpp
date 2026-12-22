@@ -54,6 +54,7 @@ struct LockGuard_1415043A0
     _RTL_SRWLOCK* pLock;
     explicit LockGuard_1415043A0(_RTL_SRWLOCK* p) : pLock(p) { AcquireSRWLockExclusive(pLock); }
     ~LockGuard_1415043A0() { ReleaseSRWLockExclusive(pLock); }
+    long long aRest[1];                    // the size is inferred from the frame
 };
 
 struct Worker_1415043A0

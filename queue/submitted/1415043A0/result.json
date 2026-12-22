@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415043A0",
+ "target": "Worker_1415043A0::Stop",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LockGuard_1415043A0::LockGuard_1415043A0, LockGuard_1415043A0::~LockGuard_1415043A0, UThread_1415043A0::?$SharedPtr_1415043A0::?$SharedPtr_1415043A0, UThread_1415043A0::?$SharedPtr_1415043A0::~?$SharedPtr_1415043A0, ??B?$SharedPtr_1415043A0@UThread_1415043A0@@@@QEBA_NXZ, UThread_1415043A0::?$SharedPtr_1415043A0::operator->"
+ ],
+ "functions_verified": [
+  "0x00000001415043A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "777868851c9fc4fb30d0f5b30bcf9859a2a10409927a08aaa4cd8ee991815ea9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:24:29",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-19 23:49:33",
+   "released": "2026-12-19 23:52:01",
+   "reason": "register choice for the bool result; see NOTES",
+   "compiles": 11,
+   "distance": 1002,
+   "last_problem": "Worker_1415043A0::Stop: ours is 190 bytes, the original is 188",
+   "best": true
+  }
+ ]
+}
