@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400F2C80",
+ "target": "sub_00000001400F2C80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetX, GetY, Distance, Snapshot, ReadOnce"
+ ],
+ "functions_verified": [
+  "0x00000001400F2C80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "61ddd32db60c8df48a69cb0848fdd941f450a0242153bfd1d78b58ee30be7c25",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:29:23",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 23:21:13",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "the bytes match, but an inline helper of its own has _ReadWriteBarrier() in it, which ends up in the target. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function need",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

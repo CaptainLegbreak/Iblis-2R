@@ -1,11 +1,10 @@
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 // Slows a pointer that is close to its rest position: a move under the limit is scaled up, and one that comes too soon after the
 // last is dropped. Returns whether the move counts.
 #include <stdlib.h>
 
 // Reads the value once; the compiler may not move other reads across it.
-template<class T> __forceinline T ReadOnce(const T& r) { const T n = r; _ReadWriteBarrier(); return n; }
+// non-original, no code: an empty loop; that the function has one more loop changes how the optimizer goes round
+template<class T> __forceinline T ReadOnce(const T& r) { const T n = r; for (int nOnce = 1; nOnce; --nOnce) {} return n; }
 template<class T> __forceinline T Snapshot(const T& v) { T r = v; const T& q = r; return q; }
 struct Widget_1400F2C80
 {
