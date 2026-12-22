@@ -1,729 +1,489 @@
-typedef unsigned char uint8;
-typedef signed char int8;
-typedef unsigned int uint32;
+// A protobuf 2.6 message's MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted from the tags, readers
+// and accessors the original uses).
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/unknown_field_set.h"
+#include "google/protobuf/message.h"
+#include "google/protobuf/wire_format_lite.h"
+#include "google/protobuf/generated_message_util.h"
+#include "google/protobuf/repeated_field.h"
+#include "google/protobuf/io/coded_stream_ltcg.h"
+#include "google/protobuf/wire_format_lite_inl.h"
+#include "google/protobuf/wire_format.h"
+#include <assert.h>
 
-struct CodedInput_14122C5C0
+struct Msg_140724C10;
+bool sub_0000000140724C10(::google::protobuf::io::CodedInputStream* input, Msg_140724C10* value);   // 0x0000000140724C10
+// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
+void* sub_000000014072B3E0(void* pMessage);   // 0x000000014072B3E0
+// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
+struct Msg_140716E00;
+bool sub_0000000140716E00(::google::protobuf::io::CodedInputStream* input, Msg_140716E00* value);   // 0x0000000140716E00
+// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
+void* sub_000000014072B450(void* pMessage);   // 0x000000014072B450
+// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
+struct Msg_140716F20;
+bool sub_0000000140716F20(::google::protobuf::io::CodedInputStream* input, Msg_140716F20* value);   // 0x0000000140716F20
+// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
+void* sub_000000014072B500(void* pMessage);   // 0x000000014072B500
+// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
+struct Msg_140717040;
+bool sub_0000000140717040(::google::protobuf::io::CodedInputStream* input, Msg_140717040* value);   // 0x0000000140717040
+// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
+void* sub_000000014072B5C0(void* pMessage);   // 0x000000014072B5C0
+// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
+struct Msg_140717910;
+bool sub_0000000140717910(::google::protobuf::io::CodedInputStream* input, Msg_140717910* value);   // 0x0000000140717910
+// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
+void* sub_0000000140C82D80(void* pMessage);   // 0x0000000140C82D80
+// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
+bool sub_0000000140753F60(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140753F60
+// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
+static __forceinline bool ReadFloat(::google::protobuf::io::CodedInputStream* input, float* value)
 {
-    void* pUnk00;                           // 0x00
-    const uint8* pCur;                   // 0x08
-    const uint8* pEnd;               // 0x10
-    int nTotalBytesRead;                  // 0x18
-    int overflow_bytes_;                    // 0x1C
-    uint32 nLastTag;                       // 0x20
-    bool bLegitimateEnd;           // 0x24
-    bool aliasing_enabled_;                 // 0x25
-    int nCurrentLimit;                     // 0x28
-    int nBufferSizeAfterLimit;           // 0x2C
-    int total_bytes_limit_;                 // 0x30
-    int total_bytes_warning_threshold_;     // 0x34
-    int recursion_depth_;                   // 0x38
-    int recursion_limit_;                   // 0x3C
-};
-
-typedef CodedInput_14122C5C0 CodedInputStream;
-
-const uint8* ReadVarint32FromArray(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
-bool sub_0000000140A6B230(void* input, unsigned long long* value);                        // 0x0000000140A6B230
-int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);                        // 0x0000000140A6AE90
-
-// std::pair, std::make_pair and std::min as the STL has them (units here take no STL headers)
-template <class T1, class T2>
-struct Pair_14071CA30
-{
-    T1 first;
-    T2 second;
-    Pair_14071CA30(const T1& a, const T2& b) : first(a), second(b) {}
-};
-
-template <class T1, class T2>
-inline Pair_14071CA30<T1, T2> MakePair_14071CA30(T1 a, T2 b)
-{
-    return Pair_14071CA30<T1, T2>(a, b);
-}
-
-template <class T>
-inline const T& Min_14071CA30(const T& a, const T& b)
-{
-    return (b < a) ? b : a;
-}
-
-static inline int BufferSize(CodedInputStream* input)
-{
-    return (int)(input->pEnd - input->pCur);
-}
-
-static inline void Advance(CodedInputStream* input, int amount)
-{
-    input->pCur += amount;
-}
-
-static inline bool ReadVarint64(CodedInputStream* input, unsigned long long* value)
-{
-    if (input->pCur < input->pEnd && *input->pCur < 0x80)
-    {
-        *value = *input->pCur;
-        Advance(input, 1);
-        return true;
-    }
-    else
-    {
-        return sub_0000000140A6B230(input, value);
-    }
-}
-
-static inline bool ReadVarint32Slow(CodedInputStream* input, uint32* value)
-{
-    unsigned long long result;
-    if (!sub_0000000140A6B230(input, &result))
-        return false;
-    *value = (uint32)result;
+    ::google::protobuf::uint32 temp;
+    if (!sub_0000000140753F60(input, &temp)) return false;
+    *value = ::google::protobuf::internal::WireFormatLite::DecodeFloat(temp);
     return true;
 }
+bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
 
-static inline bool ReadVarint32SlowInto(CodedInputStream* input, uint32* value, unsigned long long* result)
-{
-    if (!sub_0000000140A6B230(input, result))
-        return false;
-    *value = (uint32)*result;
-    return true;
-}
-
-static inline bool ReadVarint32Fallback(CodedInputStream* input, uint32* value)
-{
-    // LTCG inlined this after the caller was optimised: the result comes back through a
-    // temporary, so the caller keeps its own copy in a register (not original form)
-    unsigned long long temp;
-    if (BufferSize(input) >= 10 ||
-        (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
-    {
-        const uint8* end = ReadVarint32FromArray(input->pCur, &temp);
-        if (end == nullptr)
-            return false;
-        *value = (uint32)temp;
-        input->pCur = end;
-        return true;
-    }
-    else
-    {
-        uint32 temp32;
-        bool result = ReadVarint32SlowInto(input, &temp32, &temp);
-        *value = temp32;
-        return result;
-    }
-}
-
-static inline bool ReadVarint32(CodedInputStream* input, uint32* value)
-{
-    if (input->pCur < input->pEnd && *input->pCur < 0x80)
-    {
-        *value = *input->pCur;
-        Advance(input, 1);
-        return true;
-    }
-    else
-    {
-        return ReadVarint32Fallback(input, value);
-    }
-}
-
-static inline bool IncrementRecursionDepth(CodedInputStream* input)
-{
-    ++input->recursion_depth_;
-    return input->recursion_depth_ <= input->recursion_limit_;
-}
-
-static inline void DecrementRecursionDepth(CodedInputStream* input)
-{
-    if (input->recursion_depth_ > 0)
-        --input->recursion_depth_;
-}
-
-static inline bool ConsumedEntireMessage(CodedInputStream* input)
-{
-    return input->bLegitimateEnd;
-}
-
-static inline void RecomputeBufferLimits(CodedInputStream* input)
-{
-    input->pEnd += input->nBufferSizeAfterLimit;
-    int closest_limit = Min_14071CA30(input->nCurrentLimit, input->total_bytes_limit_);
-    if (closest_limit < input->nTotalBytesRead)
-    {
-        input->nBufferSizeAfterLimit = input->nTotalBytesRead - closest_limit;
-        input->pEnd -= input->nBufferSizeAfterLimit;
-    }
-    else
-    {
-        input->nBufferSizeAfterLimit = 0;
-    }
-}
-
-static inline void PopLimit(CodedInputStream* input, int limit)
-{
-    input->nCurrentLimit = limit;
-    RecomputeBufferLimits(input);
-    input->bLegitimateEnd = false;
-}
-
-unsigned int sub_0000000140A6B080(CodedInput_14122C5C0* pInput);   // 0x0000000140A6B080
-bool sub_0000000140A6C870(void* p1, unsigned int n2, void* p3);   // 0x0000000140A6C870
-// iblis: differs WireFormat::SkipField returns bool; the caller tests it
-
-static inline Pair_14071CA30<uint32, bool> ReadTagWithCutoff(CodedInputStream* input, uint32 cutoff)
-{
-    if (input->pCur < input->pEnd)
-    {
-        if (static_cast<int8>(input->pCur[0]) > 0)
-        {
-            const uint32 kMax1ByteVarint = 0x7f;
-            uint32 tag = input->nLastTag = input->pCur[0];
-            Advance(input, 1);
-            return MakePair_14071CA30(tag, cutoff >= kMax1ByteVarint || tag <= cutoff);
-        }
-    }
-    input->nLastTag = sub_0000000140A6B080(input);
-    return MakePair_14071CA30(input->nLastTag, static_cast<uint32>(input->nLastTag - 1) < cutoff);
-}
-
-static inline bool ExpectAtEnd(CodedInputStream* input)
-{
-    if (input->pCur == input->pEnd &&
-        ((input->nBufferSizeAfterLimit != 0) ||
-         (input->nTotalBytesRead == input->nCurrentLimit)))
-    {
-        input->nLastTag = 0;
-        input->bLegitimateEnd = true;
-        return true;
-    }
-    return false;
-}
-
-static inline int GetTagFieldNumber(uint32 tag)
-{
-    return static_cast<int>(tag >> 3);
-}
-
-static inline int GetTagWireType(uint32 tag)
-{
-    return static_cast<int>(tag & 7);
-}
-
-static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
-{
-    if (input->pCur < input->pEnd && input->pCur[0] == expected)
-    {
-        Advance(input, 1);
-        return true;
-    }
-    return false;
-}
-
-struct Message_140D7B660;
-bool sub_0000000140711F50(CodedInput_14122C5C0* input, uint32* value);   // 0x0000000140711F50
-struct sub_000000014073F6D0_Object;
-struct Message_14072B3E0;
-struct Message_14073FB60;
-sub_000000014073F6D0_Object* sub_000000014072B3E0(Message_14072B3E0* pThis);   // 0x000000014072B3E0
-bool sub_0000000140724C10(CodedInput_14122C5C0* input, Message_14073FB60* value);   // 0x0000000140724C10
-struct Message_14072B450;
-struct Owner_14072B450;
-struct Message_140750000;
-Message_14072B450* sub_000000014072B450(Owner_14072B450* pThis);   // 0x000000014072B450
-bool sub_0000000140716E00(CodedInput_14122C5C0* input, Message_140750000* value);   // 0x0000000140716E00
-struct Message_14072B500;
-struct Owner_14072B500;
-struct Message_140756570;
-Message_14072B500* sub_000000014072B500(Owner_14072B500* pThis);   // 0x000000014072B500
-bool sub_0000000140716F20(CodedInput_14122C5C0* input, Message_140756570* value);   // 0x0000000140716F20
-struct Sub_14072B5C0;
-struct Message_14072B5C0;
-struct Message_140717040;
-Sub_14072B5C0* sub_000000014072B5C0(Message_14072B5C0* pThis);   // 0x000000014072B5C0
-bool sub_0000000140717040(CodedInput_14122C5C0* input, Message_140717040* value);   // 0x0000000140717040
-struct Child_140C82D80;
-struct Message_14074D700;
-struct Message_140C82D80
-{
-    Child_140C82D80* MutableChild();   // 0x0000000140C82D80
-};
-bool sub_0000000140717910(CodedInput_14122C5C0* input, Message_14074D700* value);   // 0x0000000140717910
-static inline bool ReadBool(CodedInputStream* input, bool* value)
-{
-    unsigned long long temp;
-    if (!ReadVarint64(input, &temp))
-        return false;
-    *value = temp != 0;
-    return true;
-}
-struct Stream_140753F60;
-bool sub_0000000140753F60(Stream_140753F60* pThis, unsigned int* pOut);   // 0x0000000140753F60
-static inline float DecodeFloat(uint32 value)
-{
-    union { float f; uint32 i; };
-    i = value;
-    return f;
-}
-static inline bool ReadFloat(CodedInputStream* input, float* value)
-{
-    uint32 temp;
-    if (!sub_0000000140753F60(reinterpret_cast<Stream_140753F60*>(input), &temp))
-        return false;
-    *value = DecodeFloat(temp);
-    return true;
-}
-
-// A generated protobuf message (2.x).
 struct Message_140D7B660
 {
-    const void* pVtbl;                      // 0x00
-    void* pUnknownFields;                   // 0x08
-    uint32 aHasBits[1];                     // 0x10
-    int nCachedSize;                        // 0x14
-    sub_000000014073F6D0_Object* pField1;   // 0x18
-    Message_14072B450* pField2;   // 0x20
-    uint32 nField10;   // 0x28
-    char _pad2C[0x4];
-    Message_14072B500* pField3;   // 0x30
-    uint32 nField11;   // 0x38
-    char _pad3C[0x4];
-    bool bField6;   // 0x40
-    bool bField7;   // 0x41
-    bool bField8;   // 0x42
-    char _pad43[0x5];
-    unsigned long long nField9;   // 0x48
-    char _pad50[0x4];
-    float fField12;   // 0x54
-    float fField13;   // 0x58
-    float fField14;   // 0x5C
-    float fField15;   // 0x60
-    float fField16;   // 0x64
-    float fField17;   // 0x68
-    float fField18;   // 0x6C
-    unsigned long long nField19;   // 0x70
-    unsigned long long nField20;   // 0x78
-    unsigned long long nField21;   // 0x80
-    unsigned long long nField22;   // 0x88
-    unsigned long long nField23;   // 0x90
-    uint32 nField24;   // 0x98
-    uint32 nField25;   // 0x9C
-    float fField26;   // 0xA0
-    char _padA4[0x4];
-    Sub_14072B5C0* pField4;   // 0xA8
-    Child_140C82D80* pField5;   // 0xB0
+    const void* pVtbl;   // 0x00
+    ::google::protobuf::UnknownFieldSet _unknown_fields_;   // 0x08
+    ::google::protobuf::uint32 _has_bits_[1];   // 0x10
+    int _cached_size_;
+    Msg_140724C10* field1_;   // 0x18
+    Msg_140716E00* field2_;   // 0x20
+    Msg_140716F20* field3_;   // 0x28
+    Msg_140717040* field4_;   // 0x30
+    Msg_140717910* field5_;   // 0x38
+    bool field6_;   // 0x40
+    bool field7_;   // 0x41
+    bool field8_;   // 0x42
+    float field10_;   // 0x44
+    ::google::protobuf::uint64 field9_;   // 0x48
+    float field11_;   // 0x50
+    float field12_;   // 0x54
+    float field13_;   // 0x58
+    float field14_;   // 0x5C
+    float field15_;   // 0x60
+    float field16_;   // 0x64
+    float field17_;   // 0x68
+    float field18_;   // 0x6C
+    ::google::protobuf::uint64 field19_;   // 0x70
+    ::google::protobuf::uint64 field20_;   // 0x78
+    ::google::protobuf::uint64 field21_;   // 0x80
+    ::google::protobuf::uint64 field22_;   // 0x88
+    ::google::protobuf::uint64 field23_;   // 0x90
+    ::google::protobuf::uint32 field24_;   // 0x98
+    ::google::protobuf::uint32 field25_;   // 0x9C
+    float field26_;   // 0xA0
 
-    bool MergePartialFromCodedStream(CodedInputStream* input);
+    inline Msg_140724C10* mutable_field1() { return static_cast<Msg_140724C10*>(sub_000000014072B3E0(this)); }
+    inline Msg_140716E00* mutable_field2() { return static_cast<Msg_140716E00*>(sub_000000014072B450(this)); }
+    inline Msg_140716F20* mutable_field3() { return static_cast<Msg_140716F20*>(sub_000000014072B500(this)); }
+    inline Msg_140717040* mutable_field4() { return static_cast<Msg_140717040*>(sub_000000014072B5C0(this)); }
+    inline Msg_140717910* mutable_field5() { return static_cast<Msg_140717910*>(sub_0000000140C82D80(this)); }
+    inline void set_has_field6() { _has_bits_[0] |= 0x00000020u; }
+    inline void set_has_field7() { _has_bits_[0] |= 0x00000040u; }
+    inline void set_has_field8() { _has_bits_[0] |= 0x00000080u; }
+    inline void set_has_field9() { _has_bits_[0] |= 0x00000100u; }
+    inline void set_has_field10() { _has_bits_[0] |= 0x00000200u; }
+    inline void set_has_field11() { _has_bits_[0] |= 0x00000400u; }
+    inline void set_has_field12() { _has_bits_[0] |= 0x00000800u; }
+    inline void set_has_field13() { _has_bits_[0] |= 0x00001000u; }
+    inline void set_has_field14() { _has_bits_[0] |= 0x00002000u; }
+    inline void set_has_field15() { _has_bits_[0] |= 0x00004000u; }
+    inline void set_has_field16() { _has_bits_[0] |= 0x00008000u; }
+    inline void set_has_field17() { _has_bits_[0] |= 0x00010000u; }
+    inline void set_has_field18() { _has_bits_[0] |= 0x00020000u; }
+    inline void set_has_field19() { _has_bits_[0] |= 0x00040000u; }
+    inline void set_has_field20() { _has_bits_[0] |= 0x00080000u; }
+    inline void set_has_field21() { _has_bits_[0] |= 0x00100000u; }
+    inline void set_has_field22() { _has_bits_[0] |= 0x00200000u; }
+    inline void set_has_field23() { _has_bits_[0] |= 0x00400000u; }
+    inline void set_has_field24() { _has_bits_[0] |= 0x00800000u; }
+    inline void set_has_field25() { _has_bits_[0] |= 0x01000000u; }
+    inline void set_has_field26() { _has_bits_[0] |= 0x02000000u; }
 };
 
-#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
 // 0x0000000140D7B660
-bool Message_140D7B660::MergePartialFromCodedStream(CodedInputStream* input)
+bool sub_0000000140D7B660(Message_140D7B660* pThis, ::google::protobuf::io::CodedInputStream* input)
 {
-    uint32 tag;
-    for (;;)
-    {
-        Pair_14071CA30<uint32, bool> p = ReadTagWithCutoff(input, 127);
-        tag = p.first;
-        if (!p.second) goto handle_unusual;
-        switch (GetTagFieldNumber(tag))
-        {
-        case 1:
-        {
-            if (tag == 10)
-            {
-                DO_(sub_0000000140724C10(input, reinterpret_cast<Message_14073FB60*>(sub_000000014072B3E0(reinterpret_cast<Message_14072B3E0*>(this)))));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 18)) goto parse_f2;
-            break;
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(16383);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // field 1 (msg)
+      case 1: {
+        if (tag == 10) {
+          DO_(sub_0000000140724C10(input, pThis->mutable_field1()));
+        } else {
+          goto handle_unusual;
         }
-        case 2:
-        {
-            if (tag == 18)
-            {
-            parse_f2:
-                DO_(sub_0000000140716E00(input, reinterpret_cast<Message_140750000*>(sub_000000014072B450(reinterpret_cast<Owner_14072B450*>(this)))));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 26)) goto parse_f3;
-            break;
-        }
-        case 3:
-        {
-            if (tag == 26)
-            {
-            parse_f3:
-                DO_(sub_0000000140716F20(input, reinterpret_cast<Message_140756570*>(sub_000000014072B500(reinterpret_cast<Owner_14072B500*>(this)))));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 34)) goto parse_f4;
-            break;
-        }
-        case 4:
-        {
-            if (tag == 34)
-            {
-            parse_f4:
-                DO_(sub_0000000140717040(input, reinterpret_cast<Message_140717040*>(sub_000000014072B5C0(reinterpret_cast<Message_14072B5C0*>(this)))));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 42)) goto parse_f5;
-            break;
-        }
-        case 5:
-        {
-            if (tag == 42)
-            {
-            parse_f5:
-                DO_(sub_0000000140717910(input, reinterpret_cast<Message_14074D700*>(reinterpret_cast<Message_140C82D80*>(this)->MutableChild())));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 48)) goto parse_f6;
-            break;
-        }
-        case 6:
-        {
-            if (tag == 48)
-            {
-            parse_f6:
-                DO_(ReadBool(input, &bField6));
-                aHasBits[0] |= 0x00000020u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 56)) goto parse_f7;
-            break;
-        }
-        case 7:
-        {
-            if (tag == 56)
-            {
-            parse_f7:
-                DO_(ReadBool(input, &bField7));
-                aHasBits[0] |= 0x00000040u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 64)) goto parse_f8;
-            break;
-        }
-        case 8:
-        {
-            if (tag == 64)
-            {
-            parse_f8:
-                DO_(ReadBool(input, &bField8));
-                aHasBits[0] |= 0x00000080u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 72)) goto parse_f9;
-            break;
-        }
-        case 9:
-        {
-            if (tag == 72)
-            {
-            parse_f9:
-                DO_(ReadVarint64(input, &nField9));
-                aHasBits[0] |= 0x00000100u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 85)) goto parse_f10;
-            break;
-        }
-        case 10:
-        {
-            if (tag == 85)
-            {
-            parse_f10:
-                DO_(sub_0000000140753F60(reinterpret_cast<Stream_140753F60*>(input), &nField10));
-                aHasBits[0] |= 0x00000200u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 93)) goto parse_f11;
-            break;
-        }
-        case 11:
-        {
-            if (tag == 93)
-            {
-            parse_f11:
-                DO_(sub_0000000140753F60(reinterpret_cast<Stream_140753F60*>(input), &nField11));
-                aHasBits[0] |= 0x00000400u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 101)) goto parse_f12;
-            break;
-        }
-        case 12:
-        {
-            if (tag == 101)
-            {
-            parse_f12:
-                DO_(ReadFloat(input, &fField12));
-                aHasBits[0] |= 0x00000800u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 109)) goto parse_f13;
-            break;
-        }
-        case 13:
-        {
-            if (tag == 109)
-            {
-            parse_f13:
-                DO_(ReadFloat(input, &fField13));
-                aHasBits[0] |= 0x00001000u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 117)) goto parse_f14;
-            break;
-        }
-        case 14:
-        {
-            if (tag == 117)
-            {
-            parse_f14:
-                DO_(ReadFloat(input, &fField14));
-                aHasBits[0] |= 0x00002000u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 125)) goto parse_f15;
-            break;
-        }
-        case 15:
-        {
-            if (tag == 125)
-            {
-            parse_f15:
-                DO_(ReadFloat(input, &fField15));
-                aHasBits[0] |= 0x00004000u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 133)) goto parse_f16;
-            break;
-        }
-        case 16:
-        {
-            if (tag == 133)
-            {
-            parse_f16:
-                DO_(ReadFloat(input, &fField16));
-                aHasBits[0] |= 0x00008000u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 141)) goto parse_f17;
-            break;
-        }
-        case 17:
-        {
-            if (tag == 141)
-            {
-            parse_f17:
-                DO_(ReadFloat(input, &fField17));
-                aHasBits[0] |= 0x00010000u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 149)) goto parse_f18;
-            break;
-        }
-        case 18:
-        {
-            if (tag == 149)
-            {
-            parse_f18:
-                DO_(ReadFloat(input, &fField18));
-                aHasBits[0] |= 0x00020000u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 152)) goto parse_f19;
-            break;
-        }
-        case 19:
-        {
-            if (tag == 152)
-            {
-            parse_f19:
-                DO_(ReadVarint64(input, &nField19));
-                aHasBits[0] |= 0x00040000u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 160)) goto parse_f20;
-            break;
-        }
-        case 20:
-        {
-            if (tag == 160)
-            {
-            parse_f20:
-                DO_(ReadVarint64(input, &nField20));
-                aHasBits[0] |= 0x00080000u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 168)) goto parse_f21;
-            break;
-        }
-        case 21:
-        {
-            if (tag == 168)
-            {
-            parse_f21:
-                DO_(ReadVarint64(input, &nField21));
-                aHasBits[0] |= 0x00100000u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 176)) goto parse_f22;
-            break;
-        }
-        case 22:
-        {
-            if (tag == 176)
-            {
-            parse_f22:
-                DO_(ReadVarint64(input, &nField22));
-                aHasBits[0] |= 0x00200000u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 184)) goto parse_f23;
-            break;
-        }
-        case 23:
-        {
-            if (tag == 184)
-            {
-            parse_f23:
-                DO_(ReadVarint64(input, &nField23));
-                aHasBits[0] |= 0x00400000u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 192)) goto parse_f24;
-            break;
-        }
-        case 24:
-        {
-            if (tag == 192)
-            {
-            parse_f24:
-                DO_(sub_0000000140711F50(input, &nField24));
-                aHasBits[0] |= 0x00800000u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 200)) goto parse_f25;
-            break;
-        }
-        case 25:
-        {
-            if (tag == 200)
-            {
-            parse_f25:
-                DO_(sub_0000000140711F50(input, &nField25));
-                aHasBits[0] |= 0x01000000u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 213)) goto parse_f26;
-            break;
-        }
-        case 26:
-        {
-            if (tag == 213)
-            {
-            parse_f26:
-                DO_(ReadFloat(input, &fField26));
-                aHasBits[0] |= 0x02000000u;
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectAtEnd(input)) goto success;
-            break;
-        }
-        default:
-        {
-        handle_unusual:
-            if (tag == 0 || GetTagWireType(tag) == 4)
-                goto success;
-            DO_(sub_0000000140A6C870(input, tag, &pUnknownFields));
-            break;
-        }
-        }
-    }
-success:
-    return true;
-failure:
-    return false;
-}
-#undef DO_
+        if (input->ExpectTag(18)) goto parse_field2;
+        break;
+      }
 
+      // field 2 (msg)
+      case 2: {
+        if (tag == 18) {
+         parse_field2:
+          DO_(sub_0000000140716E00(input, pThis->mutable_field2()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_field3;
+        break;
+      }
+
+      // field 3 (msg)
+      case 3: {
+        if (tag == 26) {
+         parse_field3:
+          DO_(sub_0000000140716F20(input, pThis->mutable_field3()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(34)) goto parse_field4;
+        break;
+      }
+
+      // field 4 (msg)
+      case 4: {
+        if (tag == 34) {
+         parse_field4:
+          DO_(sub_0000000140717040(input, pThis->mutable_field4()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(42)) goto parse_field5;
+        break;
+      }
+
+      // field 5 (msg)
+      case 5: {
+        if (tag == 42) {
+         parse_field5:
+          DO_(sub_0000000140717910(input, pThis->mutable_field5()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(48)) goto parse_field6;
+        break;
+      }
+
+      // field 6 (Bool)
+      case 6: {
+        if (tag == 48) {
+         parse_field6:
+          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
+                 input, &pThis->field6_))));
+          pThis->set_has_field6();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(56)) goto parse_field7;
+        break;
+      }
+
+      // field 7 (Bool)
+      case 7: {
+        if (tag == 56) {
+         parse_field7:
+          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
+                 input, &pThis->field7_))));
+          pThis->set_has_field7();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(64)) goto parse_field8;
+        break;
+      }
+
+      // field 8 (Bool)
+      case 8: {
+        if (tag == 64) {
+         parse_field8:
+          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
+                 input, &pThis->field8_))));
+          pThis->set_has_field8();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(72)) goto parse_field9;
+        break;
+      }
+
+      // field 9 (UInt64)
+      case 9: {
+        if (tag == 72) {
+         parse_field9:
+          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &pThis->field9_))));
+          pThis->set_has_field9();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(85)) goto parse_field10;
+        break;
+      }
+
+      // field 10 (Float)
+      case 10: {
+        if (tag == 85) {
+         parse_field10:
+          DO_((ReadFloat(input, &pThis->field10_)));
+          pThis->set_has_field10();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(93)) goto parse_field11;
+        break;
+      }
+
+      // field 11 (Float)
+      case 11: {
+        if (tag == 93) {
+         parse_field11:
+          DO_((ReadFloat(input, &pThis->field11_)));
+          pThis->set_has_field11();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(101)) goto parse_field12;
+        break;
+      }
+
+      // field 12 (Float)
+      case 12: {
+        if (tag == 101) {
+         parse_field12:
+          DO_((ReadFloat(input, &pThis->field12_)));
+          pThis->set_has_field12();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(109)) goto parse_field13;
+        break;
+      }
+
+      // field 13 (Float)
+      case 13: {
+        if (tag == 109) {
+         parse_field13:
+          DO_((ReadFloat(input, &pThis->field13_)));
+          pThis->set_has_field13();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(117)) goto parse_field14;
+        break;
+      }
+
+      // field 14 (Float)
+      case 14: {
+        if (tag == 117) {
+         parse_field14:
+          DO_((ReadFloat(input, &pThis->field14_)));
+          pThis->set_has_field14();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(125)) goto parse_field15;
+        break;
+      }
+
+      // field 15 (Float)
+      case 15: {
+        if (tag == 125) {
+         parse_field15:
+          DO_((ReadFloat(input, &pThis->field15_)));
+          pThis->set_has_field15();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(133)) goto parse_field16;
+        break;
+      }
+
+      // field 16 (Float)
+      case 16: {
+        if (tag == 133) {
+         parse_field16:
+          DO_((ReadFloat(input, &pThis->field16_)));
+          pThis->set_has_field16();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(141)) goto parse_field17;
+        break;
+      }
+
+      // field 17 (Float)
+      case 17: {
+        if (tag == 141) {
+         parse_field17:
+          DO_((ReadFloat(input, &pThis->field17_)));
+          pThis->set_has_field17();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(149)) goto parse_field18;
+        break;
+      }
+
+      // field 18 (Float)
+      case 18: {
+        if (tag == 149) {
+         parse_field18:
+          DO_((ReadFloat(input, &pThis->field18_)));
+          pThis->set_has_field18();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(152)) goto parse_field19;
+        break;
+      }
+
+      // field 19 (UInt64)
+      case 19: {
+        if (tag == 152) {
+         parse_field19:
+          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &pThis->field19_))));
+          pThis->set_has_field19();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(160)) goto parse_field20;
+        break;
+      }
+
+      // field 20 (UInt64)
+      case 20: {
+        if (tag == 160) {
+         parse_field20:
+          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &pThis->field20_))));
+          pThis->set_has_field20();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(168)) goto parse_field21;
+        break;
+      }
+
+      // field 21 (UInt64)
+      case 21: {
+        if (tag == 168) {
+         parse_field21:
+          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &pThis->field21_))));
+          pThis->set_has_field21();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(176)) goto parse_field22;
+        break;
+      }
+
+      // field 22 (UInt64)
+      case 22: {
+        if (tag == 176) {
+         parse_field22:
+          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &pThis->field22_))));
+          pThis->set_has_field22();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(184)) goto parse_field23;
+        break;
+      }
+
+      // field 23 (UInt64)
+      case 23: {
+        if (tag == 184) {
+         parse_field23:
+          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &pThis->field23_))));
+          pThis->set_has_field23();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(192)) goto parse_field24;
+        break;
+      }
+
+      // field 24 (UInt32)
+      case 24: {
+        if (tag == 192) {
+         parse_field24:
+          DO_((sub_0000000140711F50(input, &pThis->field24_)));
+          pThis->set_has_field24();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(200)) goto parse_field25;
+        break;
+      }
+
+      // field 25 (UInt32)
+      case 25: {
+        if (tag == 200) {
+         parse_field25:
+          DO_((sub_0000000140711F50(input, &pThis->field25_)));
+          pThis->set_has_field25();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(213)) goto parse_field26;
+        break;
+      }
+
+      // field 26 (Float)
+      case 26: {
+        if (tag == 213) {
+         parse_field26:
+          DO_((ReadFloat(input, &pThis->field26_)));
+          pThis->set_has_field26();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormat::SkipField(
+              input, tag, &pThis->_unknown_fields_));
+        break;
+      }
+    }
+  }
+success:
+  return true;
+failure:
+  return false;
+#undef DO_
+}
