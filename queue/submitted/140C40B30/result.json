@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C40B30",
+ "target": "sub_0000000140C40B30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140C40B30::String_140C40B30, String_140C40B30::~String_140C40B30, Field_140C40B30::Field_140C40B30, Field_140C40B30::~Field_140C40B30, StringView_1401EB9D0::StringView_1401EB9D0, Invite_140C40B30::Invite_140C40B30, Invite_140C40B30::~Invite_140C40B30, Message_140C40B30::Message_140C40B30, Message_140C40B30::~Message_140C40B30, operator new, FunctionImplBase::FunctionImplBase, Impl_140C40B30::Impl_140C40B30, Slot_140C40B30::Slot_140C40B30, Slot_140C40B30::~Slot_140C40B30, Friends_140C40B30::Get, Friends_140C40B30::Send, PostString_140C40B30, Localize, Refuse"
+ ],
+ "functions_verified": [
+  "0x0000000140C40B30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "84f53c96b26f67297a5e15d21327cb9fed230b9ea5dd3aa2d5d803cb98fadd0c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:23:31",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": []
+}
