@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_0000000141087320: ours is 150 bytes, the original is 148",
   "best": true
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:00:53Z",
+  "released": "2026-12-22 09:04:19Z",
+  "reason": "With the 0x14108A370 [7] entry: passing 0 for the dropped arg makes our compile keep a zero in rdi (push rdi, 145 vs 148 after the strip). Passing an already-loaded value (pExtra) gives the original's immediate zeros, but our compile loads nFlags early into r11d and so keeps the second lea of the result in rbx (push rbx); the original does lea r11 and loads nFlags into eax late. Tried ctor/brace ranges, int[2]/short[4]/long long results (int[2] and long long drop the cookie, 115 B), p4/pSource/nullptr for the dropped arg.",
+  "compiles": 14,
+  "distance": 1002,
+  "last_problem": "sub_0000000141087320: ours is 158 bytes, the original is 148"
  }
 ]
