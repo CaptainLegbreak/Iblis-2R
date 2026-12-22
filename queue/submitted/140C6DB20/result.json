@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C6DB20",
+ "target": "Vector_140C6DB20::EmplaceBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140C6DB20::String_140C6DB20, Array_140C6DB20::Array_140C6DB20, Array_140C6DB20::Array_140C6DB20, Element_140C6DCE0::Element_140C6DCE0, Element_140C6DCE0::Element_140C6DCE0, Vector_140C6DB20::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140C6DB20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9012ebf663155dee233a632eb1ec53875c28fdc273fbaa7220d6ad2d07defe91",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 05:58:48",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 3,
+ "history": []
+}
