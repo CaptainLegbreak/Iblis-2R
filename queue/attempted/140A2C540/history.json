@@ -9,5 +9,15 @@
   "distance": 1010,
   "last_problem": "sub_0000000140A2C540: ours is 133 bytes, the original is 149",
   "best": true
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:13:22Z",
+  "released": "2026-12-22 13:18:32Z",
+  "reason": "lambda-capture idiom (as in matched 140A2C5E0) inlines and drops the 5th-arg hoist: 128B; original keeps all params in nonvolatile regs incl r14/r15",
+  "compiles": 1,
+  "distance": 1021,
+  "last_problem": "sub_0000000140A2C540: ours is 128 bytes, the original is 149"
  }
 ]
