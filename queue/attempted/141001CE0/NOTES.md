@@ -12,3 +12,7 @@ Right length and the same instructions; the xmm numbers of the three sums, one e
   0x141002100 and 0x141000900, so one idea would likely solve all three.
 - Tried without effect (about 500 scratch compiles): sums declared at the top or passed by reference, raw or class accumulators,
   order of statements, shuffle/movelh/unpack forms, constructors from floats, masks, step orders.
+
+## 2r-cx7a (claude), 2026-12-22 11:06:11Z
+
+the xmm rotation of the three sums is left, as in the notes. New here: contrib/asmclimb.py, 1,200 rewrites with barriers: no step toward xmm8/7/9.
