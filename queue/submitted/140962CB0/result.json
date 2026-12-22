@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140962CB0",
+ "target": "Registry_140962CB0::sub_0000000140962CB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UComponent0_140962CB0::?$type_seq::value, UComponent1_140962CB0::?$type_seq::value, UComponent2_140962CB0::?$type_seq::value, UComponent3_140962CB0::?$type_seq::value, UExcluded0_140962CB0::?$type_seq::value, UExcluded1_140962CB0::?$type_seq::value, UExcluded2_140962CB0::?$type_seq::value, UExcluded3_140962CB0::?$type_seq::value, UExcluded4_140962CB0::?$type_seq::value, UExcluded5_140962CB0::?$type_seq::value, UExcluded6_140962CB0::?$type_seq::value, UExcluded7_140962CB0::?$type_seq::value, assure, assure, assure, assure, assure, assure, assure, assure, assure, assure, assure, assure"
+ ],
+ "functions_verified": [
+  "0x0000000140962CB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x34b",
+   "callee": "0x0000000140963070",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f1b93499c5117ce35b89e7718894b8db78dad0f330aafa58506b5272c841f55e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:29:59",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-m15k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:07:39Z",
+   "released": "2026-12-22 18:08:37Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x140963070 (docs/notes/claude.md)",
+   "compiles": 17,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): UComponent0_140962CB0::?$type_seq::value, UComponent1_140962CB0::?$type_seq::value, UComponent2_140962CB0::?$type_seq::value, UComponent3_140962CB0::?$type_seq::value, UExcluded0_140962CB0::?$type_seq::value, UExcluded1_140962CB0::?$type_se",
+   "best": true
+  },
+  {
+   "chat": "2r-l18v",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:20:07Z",
+   "released": "2026-12-22 18:21:03Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x140963070",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): UComponent0_140962CB0::?$type_seq::value, UComponent1_140962CB0::?$type_seq::value, UComponent2_140962CB0::?$type_seq::value, UComponent3_140962CB0::?$type_seq::value, UExcluded0_140962CB0::?$type_seq::value, UExcluded1_140962CB0::?$type_se"
+  }
+ ]
+}

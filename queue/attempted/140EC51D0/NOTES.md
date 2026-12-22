@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-17 08:33:54
-
-Guarded documented original image; recovered pages excluded. Six bounded probes including minimization. Actual strided2-component magnitude kernel: vector4 lanes square/shuffle/add/sqrt, scalar preserves0+x*x+y*y. Standard sqrtf intrinsic240B adds real negative-domain runtime fallback; exact hardware scalar sqrt gives159B. Separate original totalEnd plus mutated vector-limit end variable recovers native RBX total/R11 limit and prefix164B. Scalar Root by-value/by-address/inout-reference helpers inert, removed. Remaining native unused MOVAPS XMM0,XMM1 before in-place SQRTSS XMM1 vs source SQRTSS XMM0,XMM1, and RBX home18 vs8. No fake dummy vector copy, reserved stack, FP flags or omitted scalar accumulation; source164B retained. Original vendor identity not established.

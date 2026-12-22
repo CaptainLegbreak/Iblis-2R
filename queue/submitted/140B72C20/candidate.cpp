@@ -8,7 +8,7 @@ void sub_0000000140BD1C10(const char* szChannel, int nLevel, const char* szFile,
 void sub_0000000140BCEFA0(char* pBuffer, unsigned long long nSize, unsigned int nError);   // 0x0000000140BCEFA0
 
 // An operating-system error code.
-struct SystemError_140B72C20
+struct SystemError_140BC66E0
 {
     unsigned int nCode;
 };
@@ -21,7 +21,7 @@ template <unsigned long long N> inline void CopyLiteral_140B72C20(char* pDest, c
 }
 
 // The system's text for an error code; a few common codes have fixed texts.
-inline void ErrorText_140B72C20(char* szMessage, unsigned long long nSize, const SystemError_140B72C20& tError)
+inline void ErrorText_140B72C20(char* szMessage, unsigned long long nSize, const SystemError_140BC66E0& tError)
 {
     if (tError.nCode == 0)
         CopyLiteral_140B72C20(szMessage, "Success");
@@ -135,10 +135,10 @@ static __declspec(noinline) void sub_0000000140BC6E70(char* szOut, unsigned long
     }
     sub_0000000140BC6CC0(szOut, nSize, szOut);
 }
-SystemError_140B72C20 sub_0000000140BC66E0(void* pFile, const char* szPath, int nMode, int nFlags);   // 0x0000000140BC66E0
+SystemError_140BC66E0 sub_0000000140BC66E0(void** phFile, const char* szPath, unsigned int nMode, unsigned int nFlags);   // 0x0000000140BC66E0
 
 // The library's result code for a system error.
-inline int ResultFromError_140B72C20(const SystemError_140B72C20& tError)
+inline int ResultFromError_140B72C20(const SystemError_140BC66E0& tError)
 {
     switch (tError.nCode)
     {
@@ -189,13 +189,14 @@ struct Tables_140B72C20
     Table_140B72C20 tTables[16];        // 0x18
 };
 
-struct Bucket_140B72C20
+struct Worker_140B6DA80
 {
     char pad_0000[0x40];
     void* p0040;                        // 0x40
+
+    int sub_0000000140B6DA80(void* pFile, int nAccess, int nTable, void* p4);   // 0x0000000140B6DA80
 };
 
-unsigned int sub_0000000140B6DA80(Bucket_140B72C20* pBucket, File_140B72C20* pFile, int nAccess, unsigned int nTable, void* p4);   // 0x0000000140B6DA80
 extern const char* const g_0000000141D1C710[];   // 0x0000000141D1C710
 
 // The path of a table's backing file for a version.
@@ -210,7 +211,7 @@ inline void TablePath_140B72C20(char* szPath, unsigned long long nSize, const Ta
 inline int OpenTable_140B72C20(Tables_140B72C20* pThis, Table_140B72C20& tTable, const char* szPath, unsigned int nVersion)
 {
     File_140B72C20 tFile;
-    const SystemError_140B72C20 tError = sub_0000000140BC66E0(&tFile, szPath, pThis->nAccess == 2 ? 2 : 3, 0);
+    const SystemError_140BC66E0 tError = sub_0000000140BC66E0(&tFile.hFile, szPath, pThis->nAccess == 2 ? 2 : 3, 0);
     if (tError.nCode != 0)
     {
         char szMessage[0x100];
@@ -225,7 +226,7 @@ inline int OpenTable_140B72C20(Tables_140B72C20* pThis, Table_140B72C20& tTable,
 
 // Moves a table to the backing file of a newer version.
 // 0x0000000140B72C20
-int sub_0000000140B72C20(Tables_140B72C20* pThis, unsigned int nTable, unsigned int nVersion, Bucket_140B72C20* pBucket)
+int sub_0000000140B72C20(Tables_140B72C20* pThis, unsigned int nTable, unsigned int nVersion, Worker_140B6DA80* pBucket)
 {
     Table_140B72C20& tTable = pThis->tTables[nTable];
     if (tTable.nVersion == nVersion)
@@ -240,7 +241,7 @@ int sub_0000000140B72C20(Tables_140B72C20* pThis, unsigned int nTable, unsigned 
     const int nResult = OpenTable_140B72C20(pThis, tTable, szPath, nVersion);
     if (nResult == 0)
     {
-        const unsigned int nBound = sub_0000000140B6DA80(pBucket, &tTable.tFile, pThis->nAccess, nTable, pBucket->p0040);
+        const unsigned int nBound = pBucket->sub_0000000140B6DA80(&tTable.tFile, pThis->nAccess, nTable, pBucket->p0040);
         if (nBound != 0)
             sub_0000000140BD1C10("casc", 4, "<>", 0, "Cannot bind to new backing file '%s'. Error (%u): %s", szPath, nBound, g_0000000141D1C710[nBound]);
     }
