@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C5DC50",
+ "target": "sub_0000000140C5DC50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ToLower, Value_140C5DC50::HasInt, Value_140C5DC50::GetInt, Attribute_140C5DC50::Attribute_140C5DC50, Attribute_140C5DC50::SharedCtor, Attribute_140C5DC50::HasNameAndValue, Attribute_140C5DC50::GetValue, Iterator_140C5DC50::operator!=, Iterator_140C5DC50::operator++, Iterator_140C5DC50::operator*, Attributes_140C5DC50::begin, Attributes_140C5DC50::end, Find"
+ ],
+ "functions_verified": [
+  "0x0000000140BC5FB0",
+  "0x0000000140C5DC50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f009cc08691b83d5b0eb58127dff1767b6bb2d2a0de913ac3cf07a79b22c9bd2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 13:07:57",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:53:34Z",
+   "released": "2026-12-22 12:56:13Z",
+   "reason": "near miss: registers and prologue, 293 vs 307",
+   "compiles": 10,
+   "distance": 1003,
+   "last_problem": "sub_0000000140C5DC50: ours is 293 bytes, the original is 307",
+   "best": true
+  }
+ ]
+}
