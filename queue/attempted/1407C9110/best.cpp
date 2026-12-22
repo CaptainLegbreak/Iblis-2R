@@ -3,6 +3,7 @@
 
 struct Cursor_1404C5F20 { const unsigned char* pCur; const unsigned char* pBegin; const unsigned char* pEnd; };
 
+namespace {
 // 0x00000001404C5F20
 __declspec(noinline) unsigned char sub_00000001404C5F20(Cursor_1404C5F20** ppCursor)
 {
@@ -11,12 +12,13 @@ __declspec(noinline) unsigned char sub_00000001404C5F20(Cursor_1404C5F20** ppCur
         return 0;
     return *pCursor->pCur;
 }
+}
 
 struct Stream_1407C9110
 {
     Cursor_1404C5F20* pCursor;
 
-    unsigned char Peek() { return sub_00000001404C5F20(&pCursor); }
+    char Peek() { return sub_00000001404C5F20(&pCursor); }
     unsigned char Take()
     {
         Cursor_1404C5F20* p = pCursor;
@@ -46,7 +48,7 @@ static __forceinline bool Consume_1407C9110(Stream_1407C9110& is, unsigned char 
 
 static __forceinline void SkipWhitespace_1407C9110(Stream_1407C9110& is)
 {
-    unsigned char c;
+    char c;
     while ((c = is.Peek()) == ' ' || c == '\n' || c == '\r' || c == '\t')
         is.Skip();
 }
@@ -70,19 +72,21 @@ void Reader_1407C9110::SkipWhitespaceAndComments(Stream_1407C9110& is)
         {
             while (true)
             {
+                Cursor_1404C5F20* p = is.pCursor;
                 if (is.Peek() == 0)
                 {
+                    nErrorOffset = p->pCur - p->pBegin;
                     nErrorCode = 17;
-                    nErrorOffset = is.Tell();
                     return;
                 }
-                else if (Consume_1407C9110(is, '*'))
+                else if (p->pCur != p->pEnd && *p->pCur == '*')
                 {
+                    ++p->pCur;
                     if (Consume_1407C9110(is, '/'))
                         break;
                 }
-                else
-                    is.Skip();
+                else if (p->pCur != p->pEnd)
+                    ++p->pCur;
             }
         }
         else if (Consume_1407C9110(is, '/'))
@@ -93,8 +97,8 @@ void Reader_1407C9110::SkipWhitespaceAndComments(Stream_1407C9110& is)
         }
         else
         {
-            nErrorCode = 17;
             nErrorOffset = is.Tell();
+            nErrorCode = 17;
             return;
         }
         SkipWhitespace_1407C9110(is);
