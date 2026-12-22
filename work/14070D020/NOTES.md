@@ -1,0 +1,1 @@
+Twin loader: 14070D020 calls 140590C70(rcx,rdx) with 2 args; 14070D3A0 calls 14058AB80 with r9d=1,r8d=1; 14070CCA0 calls 14058AB80 with r9d=3,r8d=1; 14070D3A0/14070CCA0 also call 140066270 on [rbp+0x58]; rest same.

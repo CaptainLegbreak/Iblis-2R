@@ -1,0 +1,1 @@
+Twin indexed record op: 1403D68E0 uses bounds 0x36/0x37/0x38 and +0x14; 1403D6BF0 uses 0x39/0x3a/0x3b and +0x1e and doubles r8d before 1402544F0; same callees 1400F94C0/140250F10/1402571B0/1402ADBC0/140377340.
