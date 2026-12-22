@@ -58,24 +58,25 @@ float sub_0000000140765CF0(const ShapeRef_140765CF0* pRef, const Shapes_140765CF
 {
     switch (pRef->nType)
     {
-    case 0:
-    {
-        float r = pShapes->pSpheres[pRef->nIndex].fRadius;
-        return r * 4.1887903f * r * r;
-    }
-    case 1:
-    {
-        const Capsule_140765CF0* pCapsule = &pShapes->pCapsules[pRef->nIndex];
-        float r = pCapsule->fRadius;
-        __m128 d = _mm_sub_ps(_mm_loadu_ps(pCapsule->aEnd), pCapsule->tStart);
-        __m128 d2 = _mm_mul_ps(d, d);
-        __m128 yz = _mm_shuffle_ps(d2, d2, 0x99);
-        __m128 s = _mm_add_ss(d2, yz);
-        s = _mm_add_ss(s, _mm_shuffle_ps(yz, yz, 0x55));
-        float fLength = _mm_cvtss_f32(_mm_sqrt_ss(s));
-        return r * 4.1887903f * r * r + r * 3.1415927f * r * fLength;
-    }
-    case 2:
+        case 0:
+        {
+            float r = pShapes->pSpheres[pRef->nIndex].fRadius;
+            return r * 4.1887903f * r * r;
+        }
+        case 1:
+        {
+            const Capsule_140765CF0* pCapsule = &pShapes->pCapsules[pRef->nIndex];
+            float r = pCapsule->fRadius;
+            __m128 d = _mm_sub_ps(_mm_loadu_ps(pCapsule->aEnd), pCapsule->tStart);
+            __m128 d2 = _mm_mul_ps(d, d);
+            __m128 yz = _mm_shuffle_ps(d2, d2, 0x99);
+            __m128 s = _mm_add_ss(d2, yz);
+            s = _mm_add_ss(s, _mm_shuffle_ps(yz, yz, 0x55));
+            float fLength = _mm_cvtss_f32(_mm_sqrt_ss(s));
+            auto value = r * 4.1887903f;
+            return value * r * r + r * 3.1415927f * r * fLength;
+        }
+        case 2:
         return pShapes->pBoxes[pRef->nIndex].fVolume;
     }
     return 0.0f;

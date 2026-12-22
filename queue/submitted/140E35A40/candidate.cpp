@@ -51,7 +51,7 @@ State_140E35A40* sub_0000000140E35A40(State_140E35A40* pState, int nUnused, unsi
         {
             unsigned int nMax = (pState->nHighLimit >> 1) - 0x20;
             if (nLow >= nMax)
-                nLow = nMax;
+                nLow = ((pState->nHighLimit >> 1) - 0x20);
         }
         pState->nLowLimit = (unsigned short)nLow;
     }
