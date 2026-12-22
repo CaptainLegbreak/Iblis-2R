@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:07:10Z",
+  "released": "2026-12-22 18:12:49Z",
+  "reason": "6 bytes, two instructions swapped; notes",
+  "compiles": 5,
+  "distance": 1006,
+  "last_problem": "sub_0000000140177040+0x62: g_0000000141EDB0C0 is marked 0x141edb0c0 but the original uses 0xc963727c. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]
