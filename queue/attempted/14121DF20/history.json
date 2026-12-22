@@ -19,5 +19,15 @@
   "compiles": 2,
   "distance": 2,
   "last_problem": "Message_14121DF20::SerializeWithCachedSizes: 2 byte(s) differ, first at +0x10c: ours 41 8b 14 06 e8 00 00 00 / original 42 8b 14 30 e8 5b e4 85"
+ },
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:53:11Z",
+  "released": "2026-12-22 04:54:11Z",
+  "reason": "generated drafts: serialize: DIFF Message_14121E2A0::SerializeWithCachedSizes: 2 byte(s) differ, first at +0x10c: ours 41 8b 14 06 e8 00 00 00 / original 42 8b 14 30 e8 5b e4 85 ; array: NODRAFT no caller of 0x14121DF20 shows what its message is; plain: NODRAFT no cached size; serialize-own: DIFF Message_14121DF20::SerializeWithCachedSizes: 2 byte(s) differ, first at +0x10c: ours 41 8b 14 06 e8 00 00 00 / original 42 8b 14 30 e8 5b e4 85 ; array-helpers: NODRAFT no caller of 0x14121DF20 shows what its message is; array-ipra: NODRAFT no caller of 0x14121DF20 shows what its message is; array-own",
+  "compiles": 4,
+  "distance": 2,
+  "last_problem": "Message_14121DF20::SerializeWithCachedSizes: 2 byte(s) differ, first at +0x10c: ours 41 8b 14 06 e8 00 00 00 / original 42 8b 14 30 e8 5b e4 85"
  }
 ]
