@@ -2060,8 +2060,8 @@ difference turned out to be:
 - **A store of null the compiler should have dropped** (the hash map's second `pNext = nullptr`) stays when something in between
   may alias it (moving an owner), and needs a labelled volatile store when the value is a plain pointer (0x14134A760).
 - **0x10 bytes of frame nobody uses, below a big record**: the record is a member of a bigger local struct (0x140449520).
-- **Two release forms in one destructor** (`cmp eax,1` and `lea eax,[rsi-1]; test eax,eax`): two shared pointer types;
-  give each its own release helper (0x140549E90).
+- **Two release forms in one destructor** (`cmp eax,1` first, `lea eax,[rsi-1]; test eax,eax` at the last release) come from one source
+  form, `fetch_sub(1) - 1 == 0`: the last use may take the register that holds -1. No second helper is needed (0x140549E90).
 - **A result address in rdx and an object in rcx** is a member function that returns by value; a free function has
   them the other way round (0x140C1C950).
 - **Setting accessors** have two more members: an apply callback at +0x140 (moved in place) and a validity test at +0x118, asked
