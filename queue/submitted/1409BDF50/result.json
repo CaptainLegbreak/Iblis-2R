@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409BDF50",
+ "target": "sub_00000001409BDF50",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409BDF50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f3e11a56dd123810df2cf4890fda1b0603a86b18c090fd8cdd55ecad78a74ad6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:03:20",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 13:55:28",
+   "released": "2026-12-13 14:01:19",
+   "reason": "Packs bits into 0x10/0x11: byte 0x10 = bit0 0, bit1 kept, bit2 w0, bit3 m1, bit4 m2, bit5 m0, bit6 w2, bit7 w1 (w = word 0x118, m = byte 0x68); byte 0x11 bits 0 and 1 = w13. Needs the exact source order of the merged bitfield stores; one ordering tried.",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_00000001409BDF50: ours ends after 104 bytes, but the original continues (next byte 0a)"
+  }
+ ]
+}
