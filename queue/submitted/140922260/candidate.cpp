@@ -1,11 +1,6 @@
+#include <atomic>
 // 0x0000000140922260  locks a weak reference and reads the referenced object's value (0 if it is gone)
 
-extern "C" long _InterlockedCompareExchange(long volatile* pDestination, long nExchange, long nComparand);
-extern "C" long _InterlockedDecrement(long volatile* pAddend);
-#pragma intrinsic(_InterlockedCompareExchange)
-#pragma intrinsic(_InterlockedDecrement)
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
 
 struct sub_0000000140922260_RefCount
 {
@@ -13,32 +8,32 @@ struct sub_0000000140922260_RefCount
     virtual void Unknown08() = 0;
     virtual void Destroy() = 0;      // 0x10
     virtual void DeleteThis() = 0;   // 0x18
-    long volatile nUses;             // 0x08
-    long volatile nWeaks;            // 0x0C
+    std::atomic<int> nUses;             // 0x08
+    std::atomic<int> nWeaks;            // 0x0C
 
     bool IncrefNz()
     {
-        long nCount;
+        int nCount;
         do
         {
-            nCount = nUses;
+            nCount = nUses.load();
             if (nCount == 0)
             {
                 return false;
             }
-        } while (_InterlockedCompareExchange(&nUses, nCount + 1, nCount) != nCount);
+        } while (!nUses.compare_exchange_strong(nCount, nCount + 1));
         return true;
     }
     void Decwref()
     {
-        if (_InterlockedExchangeAdd(&nWeaks, -1) - 1 == 0)
+        if (nWeaks.fetch_sub(1) - 1 == 0)
         {
             DeleteThis();
         }
     }
     void Decref()
     {
-        if (_InterlockedDecrement(&nUses) == 0)
+        if ((nUses.fetch_sub(1) - 1) == 0)
         {
             Destroy();
             Decwref();
