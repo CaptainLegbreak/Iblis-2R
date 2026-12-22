@@ -1,6 +1,5 @@
 // iblis: std:c++17
 
-static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0; i < n; ++i) r += i; return r; }
 namespace {
 struct D2UIPointStrc {int nX,nY;D2UIPointStrc()=default;D2UIPointStrc(int x,int y):nX(x),nY(y){}};
 struct D2UIRectStrc {D2UIPointStrc tPosition,tSize;D2UIRectStrc()=default;D2UIRectStrc(int x,int y,int w,int h):tPosition(x,y),tSize(w,h){}};
@@ -81,8 +80,8 @@ void Frame_1406BCFA0::Layout()
         D2UIWidgetStrc*& pChild = o_pChild;
         tPos.nY = nPadTop;
         const float fScale = pChild->fScale;
-            // non-original: a loop that vanishes; it only changes how the optimizer orders what is around it
-            if (VanishingLoop(0)) *reinterpret_cast<volatile char*>(3) = 0;
+        // non-original, no code: an empty loop; that the function has one more loop changes how the optimizer goes round
+        for (int nOnce = 1; nOnce; --nOnce) {}
         pChild->tRect.tPosition.nX = tPos.nX;
         pChild->tRect.tPosition.nY = tPos.nY;
         bool o_bFit = pChild->bFitToParent;
