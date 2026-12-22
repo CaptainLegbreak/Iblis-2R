@@ -97372,6 +97372,12 @@
 ]
 },
 "Filter_14091A030": {
+"bNotCharacter": [
+17,
+1,
+"unsigned char bNotCharacter;",
+"0x0000000140904830"
+],
 "nFlags": [
 0,
 4,
@@ -97388,7 +97394,13 @@
 16,
 1,
 "char nRequired;",
-"0x000000014091A030"
+"0x0000000140904830"
+],
+"pResource": [
+32,
+8,
+"Resource_140904830* pResource;",
+"0x0000000140904830"
 ],
 "tFirst": [
 672,
@@ -117594,6 +117606,12 @@
 "bool bLoading;",
 "0x00000001400A1F30"
 ],
+"nDifficultyMode": [
+1216672,
+1,
+"unsigned char nDifficultyMode;",
+"0x0000000140904830"
+],
 "nSelected": [
 61160,
 4,
@@ -133179,6 +133197,14 @@
 8,
 "void* pContext;",
 "0x000000014087DC90"
+]
+},
+"Listener_140904830": {
+"pContext": [
+8,
+8,
+"void* pContext;",
+"0x0000000140904830"
 ]
 },
 "Listener_140907D60": {
@@ -253865,6 +253891,20 @@
 "0x00000001401D5450"
 ]
 },
+"PathFlags_140904990": {
+"bGlobalProp": [
+0,
+1,
+"unsigned char bGlobalProp;",
+"0x0000000140904830"
+],
+"bNotCharacter": [
+1,
+1,
+"unsigned char bNotCharacter;",
+"0x0000000140904830"
+]
+},
 "PathIterator_140853760": {
 "pNode": [
 0,
@@ -260589,6 +260629,32 @@
 8,
 "Element_140578A80* pElements;",
 "0x0000000140578A80"
+]
+},
+"Pool_14057FCC0": {
+"pListenersBegin": [
+104,
+8,
+"Listener_140904830* pListenersBegin;",
+"0x0000000140904830"
+],
+"pListenersEnd": [
+112,
+8,
+"Listener_140904830* pListenersEnd;",
+"0x0000000140904830"
+],
+"ppSparse": [
+8,
+8,
+"unsigned int** ppSparse;",
+"0x0000000140904830"
+],
+"tPacked": [
+32,
+16,
+"PackedVector_140904830 tPacked;",
+"0x0000000140904830"
 ]
 },
 "Pool_14058CBB0": {
@@ -285961,6 +286027,14 @@
 "0x00000001413A9210"
 ]
 },
+"Request_1413B4CD0": {
+"tString68": [
+104,
+40,
+"String_140035890 tString68;",
+"0x00000001414254D0"
+]
+},
 "Request_14143C820": {
 "nInUsed": [
 32,
@@ -286437,6 +286511,14 @@
 4,
 "std::atomic<int> nUses;",
 "0x00000001408F88A0"
+]
+},
+"Resource_140904830": {
+"szPath": [
+8,
+8,
+"const char* szPath;",
+"0x0000000140904830"
 ]
 },
 "Resource_14090D890": {
@@ -341881,6 +341963,20 @@
 8,
 "char* pData;",
 "0x00000001413ABC80"
+]
+},
+"Text_1414254D0": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x00000001414254D0"
+],
+"pData": [
+0,
+8,
+"const char* pData;",
+"0x00000001414254D0"
 ]
 },
 "Text_1414F82B0": {
