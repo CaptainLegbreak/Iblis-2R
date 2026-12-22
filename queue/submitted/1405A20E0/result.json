@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405A20E0",
+ "target": "Object_1405A20E0::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BigString_1405A20E0::operator=, SharedRef_1405A20E0::operator=, LinkedRef_1405A20E0::operator="
+ ],
+ "functions_verified": [
+  "0x00000001405A20E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c3496eb5990503ea49ae5beda56f14377866d80a091dae23a18e77ae28f78a86",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:22:32",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
