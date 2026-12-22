@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F46F50",
+ "target": "Pool_140F46F50::~Pool_140F46F50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, Elapsed_140F46F50, Backoff_140F46F50, Lock_140F46F50::Get, Lock_140F46F50::Enter, Lock_140F46F50::Leave, Lock_140F46F50::~Lock_140F46F50, ScopedLock_140F46F50::ScopedLock_140F46F50, ScopedLock_140F46F50::~ScopedLock_140F46F50, Item_140F46F50::~Item_140F46F50, Pool_140F46F50::GetFree, Pool_140F46F50::WaitUntilFree"
+ ],
+ "functions_verified": [
+  "0x0000000140F46F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a07355c5ae7583c7b722c8c04f7a5e73693fee24989cf7d7a9839214dc592885",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:59:48",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:25:58Z",
+   "released": "2026-12-21 05:29:10Z",
+   "reason": "270 vs 276: the timed backoff loop's clamp form either rotates the loop or keeps 1 in r14 (see NOTES.md)",
+   "compiles": 14,
+   "distance": 1006,
+   "last_problem": "Pool_140F46F50::~Pool_140F46F50: ours is 270 bytes, the original is 276",
+   "best": true
+  }
+ ]
+}
