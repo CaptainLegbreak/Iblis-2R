@@ -5,7 +5,7 @@
   claim.py --chat 2r-3f2a               the next batch for that chat (only when it holds nothing)
   claim.py --chat 2r-3f2a --count 3     a smaller batch
   claim.py --chat 2r-3f2a --codex       only functions Iblis-Codex has a 1.14d body for (fastest to match)
-  claim.py --chat 2r-3f2a --fresh       only functions nobody has attempted yet
+  claim.py --chat 2r-3f2a --fresh       only functions nobody has attempted or given back untried yet
   claim.py --chat 2r-3f2a --tried       only functions other agents attempted and released (start from their best)
   claim.py --chat 2r-3f2a --waiting     only functions held back because two attempts stopped at the same place: for a
                                         new idea or a tool change, not for another try of the same kind
@@ -45,7 +45,7 @@ ap.add_argument('--named', action='store_true', help='only functions that alread
 ap.add_argument('--max-size', type=int)
 ap.add_argument('--min-size', type=int)
 ap.add_argument('--codex', action='store_true', help='only functions with an Iblis-Codex counterpart (fastest to match)')
-ap.add_argument('--fresh', action='store_true', help='only functions nobody has attempted')
+ap.add_argument('--fresh', action='store_true', help='only functions nobody has attempted or given back untried')
 ap.add_argument('--tried', action='store_true', help='only functions other agents attempted and released')
 ap.add_argument('--waiting', action='store_true', help='only functions whose last two attempts stopped at the same place '
                 '(for a new idea or a tool change)')

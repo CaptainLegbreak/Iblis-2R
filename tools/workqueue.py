@@ -225,7 +225,8 @@ def open_functions(filters, chat=None, order=None):
     'all' (claim.py --va, --list) leaves nothing out.
 
     Order of the rest (claim_order in build/config.json, or order=):
-      bottom-up (default): fewest attempts first (a function nobody has tried beats one that beat three agents), then
+      bottom-up (default): fewest attempts first (a function nobody has tried beats one that beat three agents; a
+        give-back with --untried counts as an attempt, and --fresh leaves those out too), then
         functions whose direct callees are all resolved before those still waiting on one, the most-called first
         (open callers waiting on it: the ones LTCG most likely inlined into bigger functions), then functions with an
         Iblis-Codex body, then the smallest. A function's callees are handed out before it, so its agent can declare
@@ -242,7 +243,8 @@ def open_functions(filters, chat=None, order=None):
         for r in csv.DictReader(f):
             names[r['address']] = r
     paired = codex_paired()
-    skipped = untried_chats() if chat else {}
+    given_back = untried_chats()     # every chat's untried give-backs: each one counts as an earlier attempt
+    skipped = given_back if chat else {}
     fam = family_standing(funcs, st)
     gone = {id(families()[v]) for v, (_, i) in st.items() if v in families() and
             (tried_by(i.get('history', []), chat) or chat in skipped.get(v, ()))} if chat else set()
@@ -256,6 +258,7 @@ def open_functions(filters, chat=None, order=None):
         if state == 'claimed' and not expired(info):
             continue
         hist = info.get('history', [])
+        tries = len(hist) + len(given_back.get(va, ()))
         if chat and (tried_by(hist, chat) or chat in skipped.get(va, ())):
             continue
         r = names.get(va, {})
@@ -273,8 +276,8 @@ def open_functions(filters, chat=None, order=None):
             continue
         if filters.get('codex') and va not in paired:
             continue
-        if filters.get('fresh') and hist:
-            continue
+        if filters.get('fresh') and tries:
+            continue        # attempted, or given back untried with a reason, by some chat
         if filters.get('tried') and not hist:
             continue
         kind, arg = fam.get(va, (None, None))
@@ -288,11 +291,11 @@ def open_functions(filters, chat=None, order=None):
             if kind == 'family' and id(families()[va]) in gone:
                 continue        # this chat has already tried another member
         if order == 'bottom-up':
-            key = (len(hist), unresolved.get(va, 0) > 0, -waiting.get(va, 0), va not in paired, fn['size'])
+            key = (tries, unresolved.get(va, 0) > 0, -waiting.get(va, 0), va not in paired, fn['size'])
         else:
-            key = (len(hist), va not in paired, fn['size'])
+            key = (tries, va not in paired, fn['size'])
         first = (0, fn['size']) if kind == 'copy' else (1, -arg) if kind == 'family' else (2, 0)
-        out.append((first + key, fn['size'], va, r, len(hist)))
+        out.append((first + key, fn['size'], va, r, tries))
     out.sort(key=lambda x: (x[0], x[2]))
     return [(size, va, r, n) for _, size, va, r, n in out]
 
