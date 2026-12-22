@@ -11,7 +11,8 @@
                                         new idea or a tool change, not for another try of the same kind
   claim.py --chat 2r-3f2a --file Units.cpp / --module D2Client / --named / --max-size 200 / --min-size 64
   claim.py --chat 2r-3f2a --order size  the old order (smallest first), for this claim only
-  claim.py --chat 2r-3f2a --va 0x14027EBF0         one specific function
+  claim.py --chat 2r-3f2a --va 0x14027EBF0         one specific function; several (up to 7) go in one commit and one push,
+                                                   and one that isn't open is named and left out
   claim.py --chat 2r-3f2a --rework 0x14027EBF0     a verified function, to rewrite its source closer to the original
   claim.py --mine [--chat 2r-3f2a]      what you hold
 
@@ -37,7 +38,7 @@ from workqueue import *
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('--chat', default=os.environ.get('IBLIS_CHAT'))
 ap.add_argument('--count', type=int, default=CLAIM_SIZE)
-ap.add_argument('--va')
+ap.add_argument('--va', nargs='+')
 ap.add_argument('--file')
 ap.add_argument('--module')
 ap.add_argument('--name')
@@ -82,6 +83,9 @@ if held:
     sys.exit(1)
 
 
+left_out = []       # why a function --va named could not be claimed
+
+
 def apply():
     # stale claims of any chat go back to the pool first, with the expiry recorded
     for state, info in list(queue_state().values()):
@@ -94,15 +98,22 @@ def apply():
             die('%s is not verified: --rework is for improving a verified source (claim open functions with --va)' % va)
         cands = [(functions()[va]['size'], va, {}, 0)]
     elif a.va:
-        va = va_key(a.va)
-        fn = functions().get(va)
-        if not fn:
-            die('%s is not a function start in build/functions.json' % va)
-        if fn['state'] in NOT_TARGETS:
-            die('%s is %s: not a target' % (va, fn['state']))
-        cands = [c for c in open_functions(dict(all=True)) if c[1] == va]
+        want = list(dict.fromkeys(va_key(v) for v in a.va))
+        if len(want) > CLAIM_SIZE:
+            die('at most %d functions a claim' % CLAIM_SIZE)
+        funcs, free, st, why = functions(), {c[1]: c for c in open_functions(dict(all=True))}, None, []
+        for va in want:
+            if va in free:
+                continue
+            st = st or queue_state()
+            state = funcs[va]['state'] if va in funcs else None
+            why.append('%s is not a function start in build/functions.json' % va if state is None else
+                       '%s is %s: not a target' % (va, state) if state in NOT_TARGETS else
+                       '%s is not open (%s)' % (va, st.get(va, ('?',))[0]))
+        cands = [free[va] for va in want if va in free]
         if not cands:
-            die('%s is not open (%s)' % (va, queue_state().get(va, ('?',))[0]))
+            die('\n'.join(why))
+        left_out[:] = why
     else:
         cands = open_functions(dict(module=a.module, file=a.file, name=a.name, named=a.named, max_size=a.max_size,
                                     min_size=a.min_size, codex=a.codex, fresh=a.fresh, tried=a.tried,
@@ -124,6 +135,8 @@ def apply():
 
 
 got = commit_and_push(['queue'], 'claim (%s, %s)' % (chat, who), apply) or []
+for why in left_out:
+    print('  left out: ' + why)
 for size, va, row, n in got:
     print('  %s  %5d B  %-40s %s%s' % (va, size, row.get('name', ''), row.get('file', ''),
                                       '  (attempted %d time(s) before: brief.py starts from the best)' % n if n else ''))

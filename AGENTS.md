@@ -77,6 +77,11 @@ Do it, and run grind again. It claims the next batch when you hold nothing.
 Release only what you attempted (`release.py` refuses a function you never compiled). A function you claimed by
 mistake goes back with `release.py <VA> --untried "<why>"`, which records no attempt.
 
+Every command is one commit and one push, and many chats push at once, so finish a whole batch in three commands:
+`submit.py <VA> <VA> ...` for the EQUAL ones, `release.py --batch <file>` for the rest (a line per function: its VA, then
+its own reason, or `untried: <why>`), then `claim.py` for the next batch (`--va <VA> <VA> ...` or `--list <file>` for
+functions you choose, at most 7).
+
 ## Families first, and functions that wait
 
 (Owner, 2026-12-21.) A chat that solves one function and ports it to its copies gets far more done than one that works
