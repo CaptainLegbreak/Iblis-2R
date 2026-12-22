@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include <new>
 
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
@@ -5,17 +6,11 @@ extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 
 typedef unsigned long long size_t;
 
-struct IAllocator_415AEB00;
-struct IAllocatorVtbl_1405C8590
-{
-    void* pDestroy;
-    void* (*Allocate)(IAllocator_415AEB00* pThis, size_t nSize, size_t nAlignment);
-};
 struct IAllocator_415AEB00
 {
-    IAllocatorVtbl_1405C8590* pVtbl;
+    virtual void Reserved();
+    virtual void* Allocate(size_t nSize, size_t nAlign);
 };
-
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Pair_1405C8590
@@ -29,26 +24,26 @@ struct SmallArray_1405C8590
 {
     Pair_1405C8590* pData;                  // 0x00
     size_t nSize;                           // 0x08
-    size_t nCapacity;                       // 0x10
+    long long nCapacity;                       // 0x10
     Pair_1405C8590 aInline[4];              // 0x18
 
     SmallArray_1405C8590(const SmallArray_1405C8590& other)
-        : pData(aInline), nSize(0), nCapacity(0x8000000000000004ull)
+        : pData(aInline), nSize(0), nCapacity((long long)0x8000000000000004ull)
     {
         const Pair_1405C8590* pBegin = other.pData;
-        const Pair_1405C8590* pEnd = pBegin + other.nSize;
-        size_t nCount = pEnd - pBegin;
+        const Pair_1405C8590* pEnd = (other.pData) + other.nSize;
+        auto nCount = pEnd - pBegin;
         if (nCount)
         {
-            if (nCount > 4)
+            if ((unsigned long long)nCount > 4)
             {
                 IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
-                pData = (Pair_1405C8590*)pAllocator->pVtbl->Allocate(pAllocator, nCount * sizeof(Pair_1405C8590), 16);
+                pData = (Pair_1405C8590*)pAllocator->Allocate(nCount * sizeof(Pair_1405C8590), 16);
                 nCapacity = nCount & 0x7FFFFFFFFFFFFFFFull;
             }
-            long long nDelta = (char*)pData - (char*)pBegin;
-            for (; pBegin != pEnd; ++pBegin)
-                *(Pair_1405C8590*)((char*)pBegin + nDelta) = *pBegin;
+            Pair_1405C8590* pTo = pData;
+            for (const Pair_1405C8590* p = pBegin; p != pEnd; ++p, ++pTo)
+                new (pTo) Pair_1405C8590(*p);
             nSize = nCount;
         }
     }
