@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 19:36:02Z",
+  "reason": "MSVC std::string/std::wstring conversion (local std::string from view via 140BC12B0, codecvt-like 14132E600/14132EB40, wcslen loop); GS frame. Not tried."
+ }
+]
