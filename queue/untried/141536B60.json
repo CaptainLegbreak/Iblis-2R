@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 07:30:42Z",
+  "reason": "third-party: jsoncpp Json::Value::asInt (its exception strings 'Type is not convertible to int', 'Real out of signed integer range'); lane 2 may want to mark jsoncpp as a library"
+ }
+]
