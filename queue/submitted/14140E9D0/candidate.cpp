@@ -1,3 +1,4 @@
+// Source by chat 2r-s48u (claude-cloud-l2), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // A callable slot: 1 alone is empty.
 struct Payload_1413832F0
 {
@@ -27,11 +28,11 @@ struct String_140035890
     }
 };
 
-struct Object_1413F9FD0;
+struct Object_1413B5280;
 struct ITarget_1413B4CD0
 {
     virtual void Slot0();
-    virtual void Send(Object_1413F9FD0* pRequest);
+    virtual void Send(Object_1413B5280* pRequest);
 };
 struct Object_1413B3440;
 
@@ -59,7 +60,7 @@ struct Request_1413B4CD0
     __forceinline Request_1413B4CD0(int n, void* p) : nState(0), nId(n), nTypeId(0xE0C9A88C), pTarget(p) {}
 };
 
-void sub_000000014140F2B0(Object_1413F9FD0* pThis, Payload_1413832F0& tHandler);   // 0x000000014140F2B0
+void sub_000000014140F2B0(Object_1413B5280* pThis, Payload_1413832F0& tHandler);   // 0x000000014140F2B0
 void sub_00000001413B3440(Object_1413B3440* pThis);   // 0x00000001413B3440
 
 struct Client_1413B4CD0
@@ -75,7 +76,7 @@ struct Client_1413B4CD0
 void Client_1413B4CD0::sub_000000014140E9D0(void* pTarget, Payload_1413832F0& tHandler)
 {
     Request_1413B4CD0 tRequest(nId, pTarget);
-    sub_000000014140F2B0((Object_1413F9FD0*)&tRequest, tHandler);
-    pChannel->Send((Object_1413F9FD0*)&tRequest);
+    sub_000000014140F2B0((Object_1413B5280*)&tRequest, tHandler);
+    pChannel->Send((Object_1413B5280*)&tRequest);
     sub_00000001413B3440((Object_1413B3440*)&tRequest);
 }
