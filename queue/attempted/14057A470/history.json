@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:28:11Z",
+  "released": "2026-12-22 10:29:26Z",
+  "reason": "Same size, scheduling only: swap of two 0xD0 records (Record_14057E040: id, owned ptr, pair, shared ptr, value, small array) through a temporary with an inline move ctor, Record::operator= (0x14057E040) for a = b, inline move-assign for b = tmp, then the member dtors. The original stores the array's zero count first thing and the pair's movaps late; ours keeps source order. Without the count-first ctor order our compiler merges count and capacity into one 16-byte constant store.",
+  "compiles": 3,
+  "distance": 111,
+  "last_problem": "sub_000000014057A470: 111 byte(s) differ, first at +0x36: ours 8b 03 48 8d 53 38 48 03 / original 48 89 75 a7 8b 03 48 8d",
+  "best": true
+ }
+]
