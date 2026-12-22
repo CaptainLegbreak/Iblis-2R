@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x45; gave the index register to the guard read at +0x4b; moved the static guard's initialiser inline at +0x5f (61 bytes)): sub_00000001407CCD80: ours is 290 bytes, the original is 295",
   "best": true
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:14:22Z",
+  "released": "2026-12-22 18:23:48Z",
+  "reason": "three bytes in the TLS guard read; waits for a second renaming in pgo.py, see NOTES.md",
+  "compiles": 2,
+  "distance": 3,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x45; gave the index register to the guard read at +0x4b; moved the static guard's initialiser inline at +0x5f (61 bytes)): sub_00000001407CCD80: 3 byte(s) differ, first at +0x45: ours b9 00 00 00 00 48 8b 10 / original ba 18 00 00 00 48 8b 08",
+  "best": true
  }
 ]
