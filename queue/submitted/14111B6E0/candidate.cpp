@@ -1,16 +1,6 @@
 #include <cstring>
 #include <new>
 
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
 struct ProtoString_1413B9650;
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
@@ -103,6 +93,25 @@ struct Map_0000000141145680
     bool Add(const Message_00000001411D7210& tMessage);   // 0x0000000141145680
 };
 
+struct Iterator_14111B6E0
+{
+    void* const* it;                        // 0x00
+
+    explicit Iterator_14111B6E0(void* const* p) : it(p) {}
+    const Message_00000001411D7210& operator*() const { return *reinterpret_cast<const Message_00000001411D7210*>(*it); }
+    Iterator_14111B6E0& operator++() { ++it; return *this; }
+    bool operator!=(const Iterator_14111B6E0& tOther) const { return it != tOther.it; }
+};
+
+struct RepeatedPtrField_14111B6E0
+{
+    void** ppElements;                      // 0x00
+    int nCurrent;                           // 0x08
+
+    Iterator_14111B6E0 begin() const { return Iterator_14111B6E0(ppElements); }
+    Iterator_14111B6E0 end() const { return Iterator_14111B6E0(ppElements + nCurrent); }
+};
+
 struct Info_14111B6E0
 {
     char pad000[0x2C0];
@@ -111,43 +120,36 @@ struct Info_14111B6E0
 struct List_14111B6E0
 {
     char pad00[0x20];
-    Message_00000001411D7210** ppElements;  // 0x20
-    int nCurrent;                           // 0x28
-
-    Message_00000001411D7210** begin() const { return ppElements; }
-    Message_00000001411D7210** end() const { return ppElements + nCurrent; }
-    const List_14111B6E0& Items() const { return *this; }
-    struct It
-    {
-        void* const* pp;
-        const Message_00000001411D7210& operator*() const { return *static_cast<const Message_00000001411D7210*>(*pp); }
-        It& operator++() { ++pp; return *this; }
-        bool operator!=(const It& o) const { return pp != o.pp; }
-    };
-    struct Range { const List_14111B6E0& t; It begin() const { return It{ (void* const*)t.ppElements }; } It end() const { return It{ (void* const*)t.ppElements + t.nCurrent }; } };
-    Range Items2() const { return Range{ *this }; }
+    RepeatedPtrField_14111B6E0 tMessages;           // 0x20
 };
 struct Collector_14111B6E0
 {
     void* p00;                              // 0x00
-    Info_14111B6E0* pInfo;                  // 0x08
-    List_14111B6E0* pList;                  // 0x10
+    Info_14111B6E0* pInfo;                          // 0x08
+    List_14111B6E0* pList;                          // 0x10
     Vector_0000000141119D50* pAdded;        // 0x18
-
-    void Collect(HashMap_0000000141119120* pMaps);
 };
+
+// The body of std::for_each.
+template<typename Iterator, typename Function>
+static __forceinline void ForEach_14111B6E0(Iterator it, Iterator itEnd, Function fnEach)
+{
+    for (; it != itEnd; ++it)
+        fnEach(*it);
+}
 
 // Files the list's messages in the map kept for the id and appends copies of the new ones to the vector.
 // 0x000000014111B6E0
-void Collector_14111B6E0::Collect(HashMap_0000000141119120* pMaps)
+void sub_000000014111B6E0(Collector_14111B6E0* pCollector, HashMap_0000000141119120* pMaps)
 {
-    Map_0000000141145680* pMap = static_cast<Map_0000000141145680*>(sub_0000000141119120(pMaps, pInfo->nId));
-    if (pMap)
+    const unsigned int nId = pCollector->pInfo->nId;
+    Map_0000000141145680* pMap = static_cast<Map_0000000141145680*>(sub_0000000141119120(pMaps, nId));
+    if (!pMap)
+        return;
+    const RepeatedPtrField_14111B6E0& tMessages = pCollector->pList->tMessages;
+    ForEach_14111B6E0(tMessages.begin(), tMessages.end(), [&, pCollector](const Message_00000001411D7210& tMessage)
     {
-        for (const Message_00000001411D7210& tMessage : pList->Items2())
-        {
-            if (pMap->Add(tMessage))
-                pAdded->PushBack(tMessage);
-        }
-    }
+        if (pMap->Add(tMessage))
+            pCollector->pAdded->PushBack(tMessage);
+    });
 }

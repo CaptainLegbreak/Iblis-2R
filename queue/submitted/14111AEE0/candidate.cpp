@@ -75,42 +75,65 @@ struct Map_00000001411191B0
     bool Add(const Message_00000001411D4940& tMessage);   // 0x00000001411191B0
 };
 
-Map_00000001411191B0* sub_00000001411459C0(const void* pMap, unsigned long long nKey);   // 0x00000001411459C0
+struct Map_00000001411459C0;
+void* sub_00000001411459C0(const Map_00000001411459C0* pMap, unsigned long long nKey);   // 0x00000001411459C0
 
-struct Owner_14111AEE0
+struct Iterator_14111AEE0
 {
-    char _unk00[0x2C0];
-    unsigned int nKey;                      // 0x2C0
+    void* const* it;                        // 0x00
+
+    explicit Iterator_14111AEE0(void* const* p) : it(p) {}
+    const Message_00000001411D4940& operator*() const { return *reinterpret_cast<const Message_00000001411D4940*>(*it); }
+    Iterator_14111AEE0& operator++() { ++it; return *this; }
+    bool operator!=(const Iterator_14111AEE0& tOther) const { return it != tOther.it; }
 };
 
+struct RepeatedPtrField_14111AEE0
+{
+    void** ppElements;                      // 0x00
+    int nCurrent;                           // 0x08
+
+    Iterator_14111AEE0 begin() const { return Iterator_14111AEE0(ppElements); }
+    Iterator_14111AEE0 end() const { return Iterator_14111AEE0(ppElements + nCurrent); }
+};
+
+struct Info_14111AEE0
+{
+    char pad000[0x2C0];
+    unsigned int nId;                       // 0x2C0
+};
 struct List_14111AEE0
 {
-    char _unk00[0x20];
-    Message_00000001411D4940** ppMessages;  // 0x20
-    int nCount;                             // 0x28
+    char pad00[0x20];
+    RepeatedPtrField_14111AEE0 tMessages;           // 0x20
 };
-
-struct Context_14111AEE0
+struct Collector_14111AEE0
 {
-    void* _unk00;                           // 0x00
-    Owner_14111AEE0* pOwner;                // 0x08
-    List_14111AEE0* pList;                  // 0x10
+    void* p00;                              // 0x00
+    Info_14111AEE0* pInfo;                          // 0x08
+    List_14111AEE0* pList;                          // 0x10
     Vector_0000000141119BC0* pAdded;        // 0x18
 };
 
-// Adds each listed message to the owner's map entry for pMap, and keeps a copy of every one that was new.
-// 0x000000014111AEE0
-void sub_000000014111AEE0(Context_14111AEE0* pThis, const void* pMap)
+// The body of std::for_each.
+template<typename Iterator, typename Function>
+static __forceinline void ForEach_14111AEE0(Iterator it, Iterator itEnd, Function fnEach)
 {
-    Map_00000001411191B0* pEntry = sub_00000001411459C0(pMap, pThis->pOwner->nKey);
-    if (!pEntry)
+    for (; it != itEnd; ++it)
+        fnEach(*it);
+}
+
+// Files the list's messages in the map kept for the id and appends copies of the new ones to the vector.
+// 0x000000014111AEE0
+void sub_000000014111AEE0(Collector_14111AEE0* pCollector, const Map_00000001411459C0* pMaps)
+{
+    Map_00000001411191B0* pMap = static_cast<Map_00000001411191B0*>(sub_00000001411459C0(pMaps, pCollector->pInfo->nId));
+    if (!pMap)
         return;
-    auto fnAdd = [&](const Message_00000001411D4940* pMessage)
+    const RepeatedPtrField_14111AEE0& tMessages = pCollector->pList->tMessages;
+    ForEach_14111AEE0(tMessages.begin(), tMessages.end(), [&](const Message_00000001411D4940& tMessage)
     {
-        if (pEntry->Add(*pMessage))
-            pThis->pAdded->PushBack(*pMessage);
-    };
-    List_14111AEE0* pList = pThis->pList;
-    for (Message_00000001411D4940** pp = pList->ppMessages, **ppEnd = pp + pList->nCount; pp != ppEnd; ++pp)
-        fnAdd(*pp);
+        if (pMap->Add(tMessage))
+            pCollector->pAdded->PushBack(tMessage);
+    });
 }
