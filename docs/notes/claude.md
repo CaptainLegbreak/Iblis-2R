@@ -418,3 +418,9 @@ is settled, leave them alone (0x140089B40 was tried before this was noticed, and
 - **A push on a global vector** (0x14064E7C0): members of the global directly, growth through `const u64& nMax = ...`, and
   the owned test on the whole word (a union with `long long nWord`, `nWord >= 0`) when the original has `test rcx, rcx; js`
   where a bit field gives `bt rcx, 0x3f`.
+
+- 2026-12-22 (chat 2r-cx7a), for build/ltcg_dropped_args.json. Both functions are finished and wait only for the entry:
+  - 0x1407B8060, argument 0 (rcx): the callee loads rcx from a global before reading it; neither of its 2 call sites (0x140C7C680, 0x140C32610)
+    sets it; releases 0x140C7C680 (byte-equal)
+  - 0x140519060, arguments 1 and 2 (rdx, r8): the callee overwrites rdx first and never reads r8; its one call site (0x140518DC0) sets neither;
+    releases 0x140518DC0 (its source differs in those two setups alone)
