@@ -18,11 +18,18 @@ inline int Velocity(unsigned char v){D2_ASSERT(v>=1&&v<=3);auto t=g_aDataTables[
 inline unsigned NextContext(D2GameStrc*g){if(!g)return~0u;unsigned old=g->contextCounter;unsigned next=old==0x7ffffffeu?1:old+1;g->contextCounter=next;return next;}
 inline const int& Max(const int&a,const int&b){return a<b?b:a;}
 
-D2UnitStrc* sub_00000001403AF750(D2GameStrc*,int,D2UnitStrc*,int,int,int,int,int,int,int,int); // 0x00000001403AF750
+// The parameter is a small class of its own: that decides which register it is kept in.
+struct ValueArg_1403D8EE0
+{
+    int nValue;
+    ValueArg_1403D8EE0(int nValueIn) : nValue(nValueIn) {}
+};
+
+D2UnitStrc* sub_00000001403AF750(D2GameStrc*,ValueArg_1403D8EE0,D2UnitStrc*,int,int,int,int,int,int,int,int); // 0x00000001403AF750
+// iblis: differs the argument is passed as a small class
 inline int GetX(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->x;default:if(u->path)return u->path->x;return 0;}}
 inline int GetY(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->y;default:if(u->path)return u->path->y;return 0;}}
 // Complete primary MonsterUnique1932, actual modern eleven-slot offset ABI from matchedThrow/Cold packets.
 // 0x00000001403D8EE0
 void sub_00000001403D8EE0(D2GameStrc*g,D2UnitStrc*u,int mod,int unique){int level=Max(1,Level(u));unsigned context=NextContext(g);sub_00000001403AF750(g,155,u,0,level,context,0,0,GetX(u),GetY(u),1);}
-
 

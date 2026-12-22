@@ -1,6 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-19 13:31:04
-
-Full permitted MonsterUnique1932+validatedUMOD10/2, whole303B directcallflow positively ordinary. Known F94C0/GetTotal stats plus opaque3AF750 actualeleven-slot CreateAtOffset declaration proved matchedThrow/ChainLightning/Cold packets. Modern context sixth retained, no body/clobber assumptions. Null-safe stathelper and actualstatic/dynamic coordinate getters source-derived. Full source level clamp to1, missile155/check1 retained.
-Three bounded compiles: first302/native303 with Context evaluated after coords; explicit actual Context snapshot BEFOREcoordinategetters gives303/15operandbytes; removing redundant namedx/y locals inert303/15. Native contextR8D/sourceECX and corresponding X coordinate EAX/EDX roles differ; no isolatedonebyte claim. All eleven args preserved. Unsigned NextContext realcounter wrap7FFFFFFE→1 from exactColdDamage kept. No fake qualifiers/aliases/barriers/formals/clobbers/flags/checker/settings changes.
-Unused Cold sibling prefix remains source scaffolding only, especially its obsolete unused Missile.velocity38 name MUST NOT be field evidence; actual missilevelocityC0 usedonlyCold sibling, notthiscallback. No unused prefix/helper parity claim. Source valid303Bnear preserved, no EQUAL/submission.
