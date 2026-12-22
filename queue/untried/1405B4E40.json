@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 11:06:46Z",
+  "reason": "unrotated weak-lock loop, same blocker as 140C70490"
+ }
+]
