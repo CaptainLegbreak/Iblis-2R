@@ -28,23 +28,34 @@ struct JsonObject
     unsigned long long nMembers;        // +0x08: member array in the low 48 bits, flags above
 };
 
+struct JsonIterator
+{
+    JsonMember* ptr;
+    JsonIterator() {}
+    explicit JsonIterator(JsonMember* p) : ptr(p) {}
+    JsonIterator(const JsonIterator& it) : ptr(it.ptr) {}
+    JsonIterator& operator=(const JsonIterator& it) { ptr = it.ptr; return *this; }
+    bool operator==(const JsonIterator& that) const { return ptr == that.ptr; }
+    bool operator!=(const JsonIterator& that) const { return !(*this == that); }
+    JsonMember* operator->() const { return ptr; }
+};
 JsonMember** sub_0000000140069470(JsonObject* pObject, JsonMember** ppOut, const void* pName);   // 0x0000000140069470
-
 struct JsonRef_140621270
 {
     JsonObject* pObject;
-
     JsonRef_140621270(const JsonRef_140621270& other) : pObject(other.pObject) {}
+    JsonIterator End() const { return JsonIterator(&reinterpret_cast<JsonMember*>(pObject->nMembers & 0xFFFFFFFFFFFFull)[pObject->nSize]); }
 };
-
-inline float GetFloat_1402C2B20(const JsonRef_140621270& tJson, const void* pName)
+// Reads a number member into a float, 0 when the member is missing.
+inline JsonIterator Find_1(const JsonRef_140621270& tJson, const void* pName) { JsonIterator tOut; return JsonIterator(*reinterpret_cast<JsonIterator*>(sub_0000000140069470(tJson.pObject, &tOut.ptr, pName))); }
+inline void ReadFloat_140621270(const JsonRef_140621270& tJson, const void* pName, float* pOut)
 {
-    JsonMember* pIt;
-    JsonMember* pFound = *sub_0000000140069470(tJson.pObject, &pIt, pName);
-    JsonMember* pEnd = (JsonMember*)(tJson.pObject->nMembers & 0xFFFFFFFFFFFFull) + tJson.pObject->nSize;
-    if (pFound != pEnd)
-        return (float)pFound->value.GetDouble();
-    return 0.0f;
+    JsonIterator it = Find_1(tJson, pName);
+    JsonIterator itEnd = tJson.End();
+    if (it != itEnd)
+        *pOut = (float)it->value.GetDouble();
+    else
+        *pOut = 0.0f;
 }
 
 struct Vector3_140621270
@@ -75,13 +86,12 @@ struct Sphere_140621270
 
 // Loads the sphere's "center" and "radius" from JSON (radius 0 when absent) and marks it changed.
 // 0x0000000140621270
-bool sub_0000000140621270(Sphere_140621270* pThis, const JsonRef_140621270& tJson)
+void sub_0000000140621270(Sphere_140621270* pThis, const JsonRef_140621270& tJson)
 {
     Vector3_140621270 vCenter;
     sub_00000001407C8DD0(tJson, "center", &vCenter, false);
-    pThis->fRadius = GetFloat_1402C2B20(tJson, "radius");
+    ReadFloat_140621270(tJson, "radius", &pThis->fRadius);
     _mm_storeu_ps(pThis->vCenter, Load_140621270(&vCenter));
     pThis->b4F = false;
     pThis->n5A = 1;
-    return true;
 }

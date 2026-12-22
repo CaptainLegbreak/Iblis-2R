@@ -9,5 +9,16 @@
   "distance": 50,
   "last_problem": "sub_0000000140621270: 50 byte(s) differ, first at +0x54: ours 4c 8b 00 48 8b 03 8b 10 / original 49 b8 ff ff ff ff ff ff",
   "best": true
+ },
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:51:38Z",
+  "released": "2026-12-22 11:54:44Z",
+  "reason": "only the inlined MemberEnd's three registers/order left (mask first in the original); store order and the rest solved with 140621580's source",
+  "compiles": 211,
+  "distance": 26,
+  "last_problem": "sub_0000000140621270: ours is 204 bytes, the original is 203",
+  "best": true
  }
 ]
