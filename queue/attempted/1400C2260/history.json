@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:04:08Z",
+  "released": "2026-12-22 10:18:14Z",
+  "reason": "Unequip/notify: inventory=27D6D0(player); item bodyloc (itemdata+0x54) 4/5 -> 288930, E2B10(player, 283DD0(player,item)), 286AB0(player,inv,&item,bodyloc); then if inv and item's itemdata+0xA0 owner==inv: 284D40(item); if player: type 0 -> 286B70(27D6D0(player)); unless itemflag 0x100, 252850(tableIndex, stats); tail 6EE70(id or -1, type or 6). Logic and most bytes line up. Open conflict: the original homes rdx at entry ([rsp+0x10]) and keeps item in rbx until 286AB0, yet still tail-calls 6EE70. With &param MSVC here won't tail-call (even with a static noinline copy of 286AB0); with a local copy it tail-calls but the home store moves. Also inv-then-item null test order and the 'mov eax,[..+0x18]; and eax,0x100' flag test differ. Likely LTCG escape info on 286AB0.",
+  "compiles": 17,
+  "distance": 1003,
+  "last_problem": "sub_00000001400C2260: ours is 293 bytes, the original is 300",
+  "best": true
+ }
+]
