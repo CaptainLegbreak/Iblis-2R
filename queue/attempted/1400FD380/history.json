@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:01:51Z",
+  "released": "2026-12-22 19:08:30Z",
+  "reason": "6 bytes: two independent instructions scheduled in the other order before the last call",
+  "compiles": 11,
+  "distance": 6,
+  "last_problem": "sub_00000001400FD380: 6 byte(s) differ, first at +0x105: ours 0f b7 d7 66 03 c7 45 33 / original 45 33 c9 66 03 c7 0f b7",
+  "best": true
+ }
+]
