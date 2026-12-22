@@ -221,6 +221,7 @@ struct Text_1410FF4E0
 };
 void sub_00000001410FFDD0(Owner_1410FFDD0* pOwner, int nReason);   // 0x00000001410FFDD0
 void sub_000000014113F8E0(void* pTarget, void* pRegion, void* pFirst, void* pSecond, const Text_1410FF4E0* pRequest, const Function_14008F8C0* pCallback);   // 0x000000014113F8E0
+// iblis: differs the same object, seen through the types this unit names
 struct Answer_1410FF4E0
 {
     int nError;                                     // 0x00
@@ -274,6 +275,7 @@ struct Owner_1410FFDD0
     }
 };
 void sub_00000001410FF6A0(Owner_1410FFDD0* pOwner, bool bRestart, const Answer_1410FF4E0& tAnswer);   // 0x00000001410FF6A0
+// iblis: differs the same object, seen through the types this unit names
 void sub_0000000141141520(void* pTarget, const void* pToken, int nUnused, const Function2_14008F8C0* pCallback);   // 0x0000000141141520
 
 // The answer to the login's start: goes on with the token when it has one, else sends an empty request; without a listener
