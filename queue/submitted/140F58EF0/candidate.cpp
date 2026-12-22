@@ -7,8 +7,8 @@ struct D2Object140F58EF0Strc
 // 0x0000000140F58EF0
 int sub_0000000140F58EF0(D2Object140F58EF0Strc* pObject)
 {
-    long long nType = pObject->nType;
-    if ((unsigned long long)nType > 0x22) return 2;
-    if ((1ll << nType) & 0x618000002ll) return 0;
+    int nType = pObject->nType;
+    if (nType == 1 || nType == 27 || nType == 28 || nType == 33 || nType == 34)
+        return 0;
     return 2;
 }
