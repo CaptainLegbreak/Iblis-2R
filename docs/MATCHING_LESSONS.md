@@ -1531,7 +1531,7 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
 - **A cap read twice** (`cmp eax, [r9]` ... `mov eax, [r9]`, 0x14035C2D0, 0x140291B00): a clamp whose second read is volatile. A
   repeated version check there survives as `(unsigned char)(nVersion - 1) <= 2`.
 - **Failure paths that share one block and reload the pointer** (0x140C9C920): nested ifs with one `return false` at the end.
-- **Deleting destructors are quick** (2026-12-21; 54 of the 67 tried that day): write the class with one small member type per
+- **Deleting destructors are quick** (2026-12-21; 65 of the 73 tried that day): write the class with one small member type per
   destroyed member, last member first in the code, and `// 0xVA thunk vdtor:<Class>`; only the virtuals up to the destructor's
   slot need declaring. No vtable store at the start means a class without virtuals: a helper `void Delete(X* p) { delete p; }`
   makes the compiler emit it (0x1414E11E0, 0x140544350, 0x14135A330). Two vtable stores, with an adjustor in slot 0 of the second:
@@ -1542,11 +1542,23 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
   our compiler hoists `mov rbx, [rcx+0x30]` above `mov [rcx], rax`, the original does not. A `_ReadWriteBarrier();` before the
   read in the inlined release (`Shared* pLast = pShared;`), or a volatile read of the value (a protobuf oneof's case:
   `int nSet = *(int volatile*)&aCase[0]; if (nSet != 0) ClearValue(nSet);`), puts it back.
-- **Three walls among the deleting destructors, not worth permuting again**: (1) `this` in rbx and the released pointer in rdi where
-  ours swaps them (0x141504290, 0x140D64C10, 0x140FDF940, 0x1409B5780; reading the pointer again gives the registers but adds the
-  reload); (2) a register the original saves and never uses, which also changes where the others are saved (0x141341250 rsi,
-  0x140FBE0E0 and 0x140B3BE70 r14, the 0x1413B3570 family r14); (3) the lea of a base's vtable before its member load
-  (0x14136F120, 0x14136CB30).
+- **A global read or compared ahead of a store through a pointer** (`cmp rsi, [g]` before `mov [rcx], vtable`; g_pAllocator loaded before a
+  member is cleared, or kept in rcx across a member store): link-time code generation knew that no pointer reaches the global, a
+  lone unit has to assume one might. Give the global internal linkage in the unit: `static T* g_X;   // 0x...` plus a small
+  non-static function that assigns it, so that it is not taken for a constant (g_pAllocator needs none: GetAllocator() assigns it;
+  copy D2R/Allocator.h into the unit with `static IAllocator* g_pAllocator`). Solved 0x1411D1320 on the first try and
+  then 0x1411A6930, 0x1413C0110 and 0x1407E2C80, each stopped by 20 to 60 other forms. Say in a comment that it is non-original.
+- **The lea of a base's vtable, then its member loads, below the store of the member destroyed before it** (0x1413868A0, 0x14136F120,
+  0x14136CB30): a barrier moves the lea too. Make that member's vtable store volatile (`const void* volatile pVtbl;`) and read the
+  base's members through volatile: `(*(Host* volatile*)&pHost)->Remove(*(int volatile*)&nId);`.
+- **A non-polymorphic base destroyed after the polymorphic one behind it** (0x1413868A0): `struct R : Plain, Poly` puts Poly first in memory
+  and still destroys it first.
+- **Members cleared after the next one is loaded** (`mov rdi, [rbx+0x28]` before `mov [rbx+0x20], 0`, 0x141078650): plain pointer members and a
+  free function `Delete(p); p = nullptr;` in the destructor's body, not an owner class with a Reset().
+- **Two walls among the deleting destructors, not worth permuting again**: (1) `this` in rbx and the released pointer in rdi where ours
+  swaps them (0x141504290, 0x140D64C10, 0x140FDF940, 0x1409B5780): the original's registers were chosen while operator delete's null
+  check was still there (`__assume(this != nullptr)` brings the check and the registers back), as in the 0x1413B3570 family;
+  (2) a register the original saves and never uses (0x141341250 rsi, 0x140FBE0E0 and 0x140B3BE70 r14).
 - **A chain emptied from its head** (`jmp` back to the bucket's load, the index stepped only when it is empty, 0x140238630): one
   loop whose body either removes the head or does `if (++i >= nBuckets) break;`. A nested while rotates and tests twice.
 - **A virtual or free call whose second argument is moved first** (`mov rdx, rdi; mov rcx, rax`, 0x14131C010): bind the first
