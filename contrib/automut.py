@@ -11,7 +11,7 @@ home-slot passes count. Each function's best result is a line in <results.jsonl>
 It claims nothing: claim a hit (claim.py --va) before you use it, check that its meaning is unchanged, then match.py
 and submit.py as usual. Settings: LIM=<rewrites a function> (170), MSET=1|2|12 (which set), JOBS=<processes> (4).
 """
-import sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
+import subprocess,sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
 if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
 sys.argv[1:3]=[os.path.abspath(a) if os.path.exists(a) or a.endswith('.jsonl') else a for a in sys.argv[1:3]]
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,R+'/tools'); os.chdir(R)
@@ -185,6 +185,13 @@ class _Json:
         if f.name not in self.kept: self.kept[f.name]=json.load(f)
         return self.kept[f.name]
 match.json=_Json()
+# some rewrites (an infinite loop, say) send the compiler into one too: give each start of it a minute
+class _Sub:
+    def __getattr__(self,n): return getattr(subprocess,n)
+    def run(self,cmd,**k):
+        try: return subprocess.run(cmd,timeout=60,**k)
+        except subprocess.TimeoutExpired: return subprocess.CompletedProcess(cmd,1)
+common.subprocess=_Sub()
 def one(a):
     va,src,limit,depth=a; t0=time.time()
     D=tempfile.mkdtemp(prefix='mut_%s_'%va[-9:],dir=TMP)
