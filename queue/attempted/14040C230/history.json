@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:40:20Z",
+  "released": "2026-12-22 18:45:46Z",
+  "reason": "register choice only (client rsi/node rdi swapped, header zero shared); notes in NOTES.md",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "sub_000000014040C230: ours is 409 bytes, the original is 404",
+  "best": true
+ }
+]
