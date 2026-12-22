@@ -1,0 +1,2 @@
+# 0x140A2A7C0
+EQUAL. Bottom-level acceleration structure prebuild sizes (D3D12 raytracing): maps the input flags (1 update, 2 fast trace, 4 fast build, 8 compaction) to D3D12's bits, allocates and value-initialises one 0x38-byte geometry desc per input, fills each with 0x140A20610, asks the device at +0x98 (vtable +0x1F8, GetRaytracingAccelerationStructurePrebuildInfo) with type 1 / array layout, returns the three sizes as 32-bit values and frees the descs.
