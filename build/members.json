@@ -49126,13 +49126,13 @@
 128,
 4,
 "int nMode32;",
-"0x00000001412E8D80"
+"0x00000001412E92D0"
 ],
 "nSize": [
 104,
 8,
 "unsigned long long nSize;",
-"0x00000001412E8D80"
+"0x00000001412E92D0"
 ]
 },
 "Compiler_1412E87B0": {
@@ -250913,6 +250913,14 @@
 "0x0000000141209940"
 ]
 },
+"PayloadInfo_14120A450": {
+"nSize": [
+0,
+8,
+"unsigned long long nSize;",
+"0x000000014120A450"
+]
+},
 "PayloadInfo_14121BB60": {
 "nSize": [
 0,
@@ -323761,6 +323769,20 @@
 8,
 "const char* pData;",
 "0x0000000141209940"
+]
+},
+"StringView_14120A450": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x000000014120A450"
+],
+"pData": [
+0,
+8,
+"const char* pData;",
+"0x000000014120A450"
 ]
 },
 "StringView_14121BB60": {

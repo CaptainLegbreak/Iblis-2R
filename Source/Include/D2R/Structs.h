@@ -17775,6 +17775,7 @@ struct PayloadInfo_14008F8C0;
 struct PayloadInfo_1405C1200;
 struct PayloadInfo_140853640;
 struct PayloadInfo_141209940;
+struct PayloadInfo_14120A450;
 struct PayloadInfo_14121BB60;
 struct PayloadInfo_1412256F0;
 struct PayloadInfo_141225C60;
@@ -23396,6 +23397,7 @@ struct StringView_1408E8380;
 struct StringView_140AB22B0;
 struct StringView_140B1A200;
 struct StringView_141209940;
+struct StringView_14120A450;
 struct StringView_14121BB60;
 struct StringView_1412256F0;
 struct StringView_141225C60;
@@ -56026,9 +56028,9 @@ struct Compiler_1412E8730
 {
     int nError;                                      // +0x00  0x00000001412E92D0
     char _unk0x04[0x64];
-    unsigned long long nSize;                        // +0x68  0x00000001412E8D80
+    unsigned long long nSize;                        // +0x68  0x00000001412E92D0
     char _unk0x70[0x10];
-    int nMode32;                                     // +0x80  0x00000001412E8D80
+    int nMode32;                                     // +0x80  0x00000001412E92D0
     union
     {
         int nLocalSize;                              // +0x84  0x00000001412E92D0
@@ -151728,6 +151730,11 @@ struct PayloadInfo_141209940
     unsigned long long nSize;                        // +0x00  0x0000000141209940
 };
 
+struct PayloadInfo_14120A450
+{
+    unsigned long long nSize;                        // +0x00  0x000000014120A450
+};
+
 struct PayloadInfo_14121BB60
 {
     unsigned long long nSize;                        // +0x00  0x000000014121BB60
@@ -184542,6 +184549,12 @@ struct StringView_141209940
 {
     const char* pData;                               // +0x00  0x0000000141209940
     unsigned long long nSize;                        // +0x08  0x0000000141209940
+};
+
+struct StringView_14120A450
+{
+    const char* pData;                               // +0x00  0x000000014120A450
+    unsigned long long nSize;                        // +0x08  0x000000014120A450
 };
 
 struct StringView_14121BB60
