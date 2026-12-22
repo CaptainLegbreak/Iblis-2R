@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B1B230",
+ "target": "sub_0000000140B1B230",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_140B1B230::~Function_140B1B230, ??_GFunction_140B1B230@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140B1B230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "40e401d0d8a5502cdd8f77e911d28e9e772868a24f4e7cfa667e15c40f7bc71d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:16:50",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 11:51:48",
+   "released": "2026-12-14 11:57:49",
+   "reason": "C++ EH handler (__CxxFrameHandler4); the flags do not enable /EH",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_0000000140B1B230: ours is 140 bytes, the original is 141",
+   "best": true
+  }
+ ]
+}

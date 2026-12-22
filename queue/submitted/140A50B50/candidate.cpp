@@ -1,15 +1,20 @@
-struct Item_0000000140A50B50
+struct Element_140A565B0
 {
     char pad0x00[0x28];
 };
 
 struct Array_0000000140A50B50
 {
-    Item_0000000140A50B50* pData;           // 0x00
+    Element_140A565B0* pData;           // 0x00
     unsigned long long nCount;              // 0x08
     unsigned long long nCapacity;           // 0x10
+
+    __forceinline void Clear();
 };
 
+struct List_0000000140A50B50;
+void sub_0000000140A5C290(Array_0000000140A50B50* pArray, List_0000000140A50B50* pSource);   // 0x0000000140A5C290
+void sub_0000000140A565B0(Element_140A565B0* pFirst, Element_140A565B0* pLast);   // 0x0000000140A565B0
 struct List_0000000140A50B50
 {
     void* pData;                            // 0x00
@@ -51,7 +56,9 @@ struct Batch_0000000140A50B50
 
 void sub_0000000140A5C290(Array_0000000140A50B50* pArray, List_0000000140A50B50* pSource);   // 0x0000000140A5C290
 void sub_0000000140A5BFA0(List_0000000140A50B50* pList, List_0000000140A50B50* pSource);   // 0x0000000140A5BFA0
-void sub_0000000140A565B0(Item_0000000140A50B50* pFirst, Item_0000000140A50B50* pLast);   // 0x0000000140A565B0
+void sub_0000000140A565B0(Element_140A565B0* pFirst, Element_140A565B0* pLast);   // 0x0000000140A565B0
+
+__forceinline void Array_0000000140A50B50::Clear() { sub_0000000140A565B0(pData, pData + nCount); nCount = 0; }
 
 struct Context_0000000140A50B50
 {
@@ -71,7 +78,7 @@ void Context_0000000140A50B50::Flush(Batch_0000000140A50B50* pBatch)
     pDevice->pSink->Submit(pBatch->pBuffer);
     sub_0000000140A5C290(&items, &pBatch->items);
     sub_0000000140A5BFA0(&ranges, &pBatch->ranges);
-    sub_0000000140A565B0(items.pData, items.pData + items.nCount);
-    items.nCount = 0;
+    items.Clear();
     ranges.nCount = 0;
 }
+
