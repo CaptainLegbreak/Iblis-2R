@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 12:04:34Z",
+  "reason": "options panel message handler (Cancel/Reset/Accept/per-option changes); blocked on 0x140D121D0: its one call here never sets rcx (only rdx), so its first argument looks LTCG-dropped and needs an owner entry in build/ltcg_dropped_args.json before this can match"
+ }
+]
