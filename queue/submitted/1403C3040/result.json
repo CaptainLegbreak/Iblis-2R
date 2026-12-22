@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403C3040",
+ "target": "sub_00000001403C3040",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403C3040"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xda",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a81447ecb0f6181343e7015df7571adf846a40b86e63d57ea1642eeff28c3e66",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:43:06",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 07:58:45",
+   "released": "2026-12-17 08:01:53",
+   "reason": "Three probes:241 normalized/native241, only11 epilogue ordering bytes differ (RBX restore beforeMOVZX vs after). byte accumulator inert; bool ternary grows. Best restored.",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "sub_00000001403C3040: ours is 252 bytes, the original is 241",
+   "best": true
+  }
+ ]
+}

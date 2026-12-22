@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 00:32:38
-
-Three packed packets: Small8(headerA1,valuebyte1,idword2,unitDWORD4),Medium9(A2,idword1,unitDWORD3,valueword7),Large11(A0,idword1,unitDWORD3,firstDWORD7). Unsigned last-first threshold255/65535. Shared unitId=-1 initialized beforebranches recovers EAX sentinel. Natural locals271B noRBP. Labelled fixed _alloca(11) gave dynamic probes/extra stores and wrongcookie frame. Discarded labelled _AddressOfReturnAddress or _ReturnAddress intrinsic retains RBP; both249B vsnative256. All body shape matches, onlysave-frame convention: ours PUSH RBP,PUSH RBX,MOV RBP,RSP,SUB58, locals/cookie8 lower; native MOV incominghome RBX+10,PUSH RBP,MOV RBP,RSP,SUB50, restoreRBXhome68. No flags/asm, intrinsic labelexplicitlynon-original.4compiles. Removeunused Id/helper/newinclude when eventuallysolved; currentIdunusednotmarked.
