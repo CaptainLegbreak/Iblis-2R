@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404BDF80",
+ "target": "Vector_1404BDF80::PushBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vector_1404BDF80::MoveRange, Vector_1404BDF80::Reserve"
+ ],
+ "functions_verified": [
+  "0x00000001404BDF80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dd4d249250cdf85efbcab489219520797c53f962ff5b2b9dbd285cdf807f5885",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:53:13",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-21 07:23:14Z",
+   "released": "2026-12-21 07:32:52Z",
+   "reason": "aliasing push_back; only the allocate call's argument order differs; best try kept",
+   "compiles": 6,
+   "distance": 30,
+   "last_problem": "sub_00000001404BDF80: 51 byte(s) differ, first at +0xab: ours 8d 14 9b 41 b8 10 00 00 / original 8b c8 48 8d 14 9b 48 c1",
+   "best": true
+  }
+ ]
+}
