@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 09:15:57Z",
+  "reason": "Same template as 0x14058CF20 (EnTT assure, 573 B), which stops 1 byte short on the allocation's register; see its notes and best source before starting."
+ }
+]
