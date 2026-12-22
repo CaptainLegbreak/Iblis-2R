@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 09:57:42Z",
+  "reason": "Clone of 140834960 (same 396 B job-posting template, different getter and holder vtable); port its candidate once it matches."
+ }
+]
