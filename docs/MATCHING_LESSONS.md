@@ -3547,3 +3547,13 @@ fallback constant is loaded tells which source form to write:
   registers are swapped over a whole function, try the parameter list of the inlined helpers before the locals.
 - `state == 3 || state == 19` as a comparison gives `sub eax, 3`; as a `switch` with both cases it gives the original's
   `add eax, -3` (0x14042BEC0).
+- **An id getter that returns `unsigned int`.** `inline unsigned int UNITS_GetUnitId(D2UnitStrc* pUnit) { if (!pUnit) return -1; return
+  pUnit->id; }` also gives the plain `mov r9d, 0FFFFFFFFh` where the `int` one gives `lea r9d, [rax-1]` (0x140474940). Try it when the
+  unsigned local changes the branches.
+- **A room fetched for a call goes in a local first** when the original sets rcx last: `pRoom = UNITS_GetRoom(pUnit); f(pRoom, nX, nY)`
+  against `f(UNITS_GetRoom(pUnit), nX, nY)`, which moves rax to rcx first (0x14042BEC0, 0x14049A820, 0x1403CFB30).
+- **An operand that stays in a register across a call it does not survive by the ABI** (r8d after 0x140377260): define the callee in the
+  unit as `static __declspec(noinline)`; without `static` the compiler still saves it (0x14038BC50).
+- **Two early nulls before the zero register is set** in the skill lookup (0x140475170): return for a missing list, return for an empty
+  list, then `pBest = nullptr` and a do/while. When the zero comes first, the loop is a plain `for` inside `if (pUnit->pSkills)`.
+- **Squared distances** (0x14045D8B0): fetch y, then x, then take the differences x first; compare as `radius < distance`.
