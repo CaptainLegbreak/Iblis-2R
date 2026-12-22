@@ -22,5 +22,11 @@
   "contributor": "claude",
   "time": "2026-12-22 14:29:40Z",
   "reason": "three-octave noise family like 0x141002100: those are right length with one xmm rotation left, so solve one of the smaller ones first"
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "time": "2026-12-22 19:15:31Z",
+  "reason": "not started; making room to submit released functions that compare EQUAL with the current tools"
  }
 ]

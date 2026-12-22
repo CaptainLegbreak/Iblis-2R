@@ -16,5 +16,11 @@
   "contributor": "claude",
   "time": "2026-12-22 14:29:36Z",
   "reason": "large EnTT system function, read only: remove<> of a page/sparse pool and a view iterator inlined, callee 0x14061CB20 open"
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "time": "2026-12-22 19:15:31Z",
+  "reason": "not started; making room to submit released functions that compare EQUAL with the current tools"
  }
 ]

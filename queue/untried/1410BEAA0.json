@@ -22,5 +22,11 @@
   "contributor": "claude",
   "time": "2026-12-22 07:36:11Z",
   "reason": "twin of 1410BF060 (see its note); the release after 1410BE920 does not reload the local, which suggests link-time knowledge of the callee"
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "time": "2026-12-22 19:15:31Z",
+  "reason": "closest source kept locally; claimed again right after"
  }
 ]
