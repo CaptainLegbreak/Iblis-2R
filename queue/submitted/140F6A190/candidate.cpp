@@ -19,7 +19,8 @@ __forceinline void Free_140F6A190(void* pMemory)
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 void sub_0000000140F6B620(char* pThis);   // 0x0000000140F6B620
 // iblis: differs the lock wrapper, called with the object alone; its other pointer arguments are only passed through
-void sub_00000001407E8880(void* pThis);   // 0x00000001407E8880
+// non-original: noalias, for what the linker saw.
+__declspec(noalias) void sub_00000001407E8880(void* pThis);   // 0x00000001407E8880
 
 struct Shared_140F6A190
 {
@@ -33,10 +34,13 @@ struct PtrArray_140F6A190
     unsigned int nCount;                    // 0x08
     unsigned int nCapacity;                 // 0x0C
 
-    __forceinline PtrArray_140F6A190(PtrArray_140F6A190&& other) : pData(other.pData), nCount(other.nCount), nCapacity(other.nCapacity)
+    __forceinline PtrArray_140F6A190(PtrArray_140F6A190&& other) 
     {
+        pData = other.pData;
         other.pData = nullptr;
+        nCount = other.nCount;
         other.nCount = 0;
+        nCapacity = other.nCapacity;
         other.nCapacity = 0;
     }
     __forceinline ~PtrArray_140F6A190() { sub_00000001407E8880(this); }
@@ -51,10 +55,19 @@ struct Queue_140F6A190
     volatile long nSignalled;               // 0x74
 };
 
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_140F6A190(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
+
 // Takes the pending references under the lock, clears the signal, then drops each reference outside the lock.
 // 0x0000000140F6A190
 void sub_0000000140F6A190(Queue_140F6A190* pThis)
 {
+    DroppedBuffer_140F6A190(3);
     sub_0000000140F6B620(reinterpret_cast<char*>(pThis));
     PtrArray_140F6A190 tTaken(static_cast<PtrArray_140F6A190&&>(pThis->tPending));
     _InterlockedExchange(&pThis->nSignalled, 0);

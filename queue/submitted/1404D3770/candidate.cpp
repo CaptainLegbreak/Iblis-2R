@@ -33,13 +33,23 @@ struct Text_1404D3770
 
 struct Context_1404D3770
 {
-    void sub_00000001404D2FB0(int nArg, bool bFlag, int nFourth, int nCount, bool bFirst, Text_1404D3770* pSecond, Text_1404D3770* pFirst);   // 0x00000001404D2FB0
+    // non-original: noalias, for what the linker saw: the texts are only read.
+    __declspec(noalias) void sub_00000001404D2FB0(int nArg, bool bFlag, int nFourth, int nCount, bool bFirst, Text_1404D3770* pSecond, Text_1404D3770* pFirst);   // 0x00000001404D2FB0
     void Use(int nArg);
 };
+
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_1404D3770(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
 
 // 0x00000001404D3770
 void Context_1404D3770::Use(int nArg)
 {
+    DroppedBuffer_1404D3770(3);
     const int nMode = g_0000000141D706B0;
     Selection_1404C9C90& tSelection = nMode != 1 ? g_0000000141E157F0 : g_0000000141E157C8;
     if (!tSelection.bValid)
@@ -51,5 +61,6 @@ void Context_1404D3770::Use(int nArg)
     Text_1404D3770 tSecond = { g_00000001415F6C40, 0 };
     const bool bFirst = sub_0000000140823E40(sub_00000001401D61B0()) != 0;
     const int nCount = sub_0000000140823E40(sub_00000001401D5E40()) ? sub_0000000140823E40(sub_00000001401D6090()) : 99;
-    sub_00000001404D2FB0(nArg, true, sub_0000000140823E40(sub_00000001401D5F60()), nCount, bFirst, &tSecond, &tFirst);
+    auto nFourth = sub_0000000140823E40(sub_00000001401D5F60());
+    sub_00000001404D2FB0(nArg, true, nFourth, nCount, bFirst, &tSecond, &tFirst);
 }
