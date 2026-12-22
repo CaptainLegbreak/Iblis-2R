@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014012F610",
+ "target": "sub_000000014012F610",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IndexCallback_14012F610::IndexCallback_14012F610, Callback_14012F610::Callback_14012F610, MissileData, SetElapsed, Remaining, FollowTarget"
+ ],
+ "functions_verified": [
+  "0x000000014012F610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bbb04e46b34e0f1944d07838b72d94d36aae0ae983acfba662df53b09d971aa9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:34:25",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
