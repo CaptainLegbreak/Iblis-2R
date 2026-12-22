@@ -1914,3 +1914,21 @@ All but 0x14119BDC0 are submitted. The rules that decided them, most useful firs
 - `lea eax,[r-1]; test eax,eax` after a `lock xadd`: `long n = _InterlockedExchangeAdd(&nWeaks, -1); if (n - 1 == 0)`.
 - Two temporaries sharing one stack slot: put each in its own braces. (141393BE0)
 - The result pointer read back through rax: declare the function as `T* f(T* pResult, ...)` with a `// iblis: differs` note. (1413A3200)
+
+## A local held in memory form, and automatic rewrites of a near miss (2r-qssz, 2026-12-22)
+
+- **"Register choice only" is often one local's form.** The compiler colours a local differently when it is read through a reference or is
+  the only member of a small struct: `unsigned int nOld = p->nCount; unsigned int& nCount = nOld;` or `struct { long long v; } tDelay;`.
+  It decided a base/index tie in a lea (0x140FC69A0), rax against rcx for two loads (0x1410E5DC0) and the whole colouring of a retry loop
+  (0x140B47C90, 52 bytes). Which local it is can't be read off the disassembly: try each. A parameter copied to a local does the same
+  (0x140D81AC0). Label the struct form non-original.
+- **contrib/automut.py** makes such rewrites itself from the closest source of any released function (about a hundred each, 10 seconds a
+  function) and ranks them with match.py's comparison. Of the first 50 functions 13 or more bytes away, 4 became equal and a dozen got
+  closer. Run it before you release a near miss, and on your closest source, not your first.
+- **A saved register nothing uses, around an allocation** (0x1410E5DC0): a holder with a destructor (`Holder t{ New() }; if (t.p) { if
+  (t.p->Init(..)) return t.Release(); t.Reset(); } return nullptr;`). Around a new hash node (0x1408519A0): the key and value are one pair
+  object with its own constructor, built with placement new.
+- **`mov rdx,[hook]; mov eax,[value]; test rdx,rdx; je; mov ecx,eax; call rdx`** (0x1401707D0, 0x140170950): an inline
+  `int Resolve(int n) { int r = n; if (g_pfnHook) r = g_pfnHook(n); return r; }`. A plain `if` or `?:` loads the hook into rax.
+- **A packet copied with movsd into its own frame slot, fields then shifted out of it** (0x1400FEBA0): a `#pragma pack(1)` struct longer than
+  the 8 bytes that are used. At exactly 8 bytes the compiler keeps it in a register.

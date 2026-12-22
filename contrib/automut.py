@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""Search a near miss without a template: python3 contrib/automut.py <VA list file | VA> <results.jsonl> [depth 1|2]
+
+contrib/vary.py tries the choices you write into a template; this one makes them itself. It takes each function's closest
+source so far (queue/attempted/<VA>/best.cpp), or the improved source of an earlier results file (FROM=<results.jsonl>),
+and compiles about a hundred small rewrites that keep its meaning: a local read through a reference or held in a one-member
+struct, a parameter copied to a local, neighbouring statements or operands exchanged, int against unsigned, a loop
+written as while / do, an argument through a temporary. tools/match.py's own comparison ranks them, so the LTCG, PGO and
+home-slot passes count. Each function's best result is a line in <results.jsonl> (best 0 = bytes equal, "src" its source).
+
+It claims nothing: claim a hit (claim.py --va) before you use it, check that its meaning is unchanged, then match.py
+and submit.py as usual. Settings: LIM=<rewrites a function> (170), MSET=1|2|12 (which set), JOBS=<processes> (4).
+"""
+import sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
+if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
+sys.argv[1:3]=[os.path.abspath(a) if os.path.exists(a) or a.endswith('.jsonl') else a for a in sys.argv[1:3]]
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,R+'/tools'); os.chdir(R)
+import common, match, consistency, headers
+from common import *
+SCAL=r'(?:const\s+)?(?:unsigned\s+(?:int|char|short|long\s+long|long)|(?:signed\s+)?(?:int|char|short|long\s+long|long)|float|double|bool|size_t|uint32_t|uint64_t|int32_t|int64_t|uint8_t|uint16_t|void\s*\*|(?:const\s+)?[A-Za-z_][\w:]*\s*(?:const\s*)?\*+(?:\s*const)?)'
+DECL=re.compile(r'^(?P<ind>[ \t]+)(?P<ty>'+SCAL+r')\s*(?P<nm>[A-Za-z_]\w*)\s*=\s*(?P<ex>[^;{}]+);[ \t]*(?://.*)?$',re.M)
+def scope_end(s,i):
+    d=0
+    for k in range(i,len(s)):
+        if s[k]=='{': d+=1
+        elif s[k]=='}':
+            d-=1
+            if d<0: return k
+    return len(s)
+def sub_name(t,n,r): return re.sub(r'(?<![\w.])(?<!->)(?<!::)'+re.escape(n)+r'\b(?!\s*\()',r,t)
+def muts(s,va):
+    out=[]
+    add=lambda k,t: out.append((k,t)) if t!=s else None
+    ds=[m for m in DECL.finditer(s) if not re.match(r'\s*(return|delete|else|goto|typedef|using|struct|extern|static)\b',m.group('ind')+m.group('ty'))]
+    for q,m in enumerate(ds):
+        ty,nm,ex=m.group('ty').strip(),m.group('nm'),m.group('ex')
+        e=scope_end(s,m.end()); rest=s[m.end():e]
+        tyv=re.sub(r'^const\s+(?=(?:unsigned|int|char|short|long|float|double|bool|size_t|u?int\d))','',ty); tyv=re.sub(r'\*\s*const$','*',tyv)
+        ind=m.group('ind'); W='W_%s_%d'%(nm,q)
+        head=f'{ind}struct {W} {{ {tyv} v; }}; {W} w_{nm}; w_{nm}.v = {ex};'
+        add('wrap:'+nm, s[:m.start()]+head+sub_name(rest,nm,f'w_{nm}.v')+s[e:])
+        add('wref:'+nm, s[:m.start()]+head+f' {tyv}& {nm} = w_{nm}.v;'+rest+s[e:])
+        add('wcopy:'+nm, s[:m.start()]+head+f' {tyv} {nm} = w_{nm}.v;'+rest+s[e:])
+        add('split:'+nm, s[:m.start()]+f'{ind}{tyv} {nm}; {nm} = {ex};'+rest+s[e:])
+        add('copy2:'+nm, s[:m.start()]+f'{ind}{tyv} c_{nm} = {ex}; {tyv} {nm} = c_{nm};'+rest+s[e:])
+        uses=len(re.findall(r'(?<![\w.])(?<!->)'+re.escape(nm)+r'\b',rest))
+        if 1<=uses<=3 and not re.search(r'(?<![\w.])(?<!->)'+re.escape(nm)+r'\s*(=[^=]|\+=|-=|\+\+|--|\|=|&=)|(\+\+|--|&)\s*'+re.escape(nm)+r'\b',rest):
+            add('inl:'+nm, s[:m.start()]+sub_name(rest,nm,lambda _:'('+ex+')')+s[e:])
+        FL={'int':'unsigned int','unsigned int':'int','unsigned long long':'long long','long long':'unsigned long long','bool':'int'}
+        if tyv in FL: add('sign:'+nm, s[:m.start()]+f'{ind}{FL[tyv]} {nm} = {ex};'+rest+s[e:])
+        if tyv in ('int','unsigned int'): add('wide:'+nm, s[:m.start()]+f'{ind}{"long long" if tyv=="int" else "unsigned long long"} {nm} = {ex};'+rest+s[e:])
+        if q+1<len(ds) and s[m.end():ds[q+1].start()].strip()=='' and not re.search(r'\b'+nm+r'\b',ds[q+1].group('ex')):
+            n=ds[q+1]; add('swapd:'+nm, s[:m.start()]+n.group(0)+'\n'+m.group(0)+s[n.end():])
+    # parameters of the target
+    mk=[x for x in re.finditer(r'^\s*//\s*0x0*([0-9A-Fa-f]+)[^\n]*\n',s,re.M) if int(x.group(1),16)==va]
+    if mk:
+        a=mk[-1].end(); b=s.find('{',a); sig=s[a:b]
+        pr=re.search(r'\((.*)\)[^)]*$',sig,re.S)
+        if pr and b>0 and ';' not in sig and ':' not in s[a+pr.end():b]:
+            e=scope_end(s,b+1); body=s[b+1:e]
+            for p in pr.group(1).split(','):
+                p=p.split('=')[0].strip(); pm=re.match(r'(.*?[\s*&])(\w+)$',p,re.S)
+                if not pm or '&' in p or '(' in p: continue
+                ty,nm=pm.group(1).strip(),pm.group(2)
+                if not re.fullmatch(SCAL,ty): continue
+                tyv=re.sub(r'^const\s+(?=(?:unsigned|int|char|short|long|float|double|bool))','',ty)
+                if not re.search(r'\b'+nm+r'\b',body): continue
+                add('pcopy:'+nm, s[:b+1]+f' {tyv} l_{nm} = {nm};'+sub_name(body,nm,'l_'+nm)+s[e:])
+                add('pwrap:'+nm, s[:b+1]+f' struct PW_{nm} {{ {tyv} v; }}; PW_{nm} l_{nm}; l_{nm}.v = {nm};'+sub_name(body,nm,f'l_{nm}.v')+s[e:])
+            # adjacent simple statements swapped
+            L=body.split('\n')
+            st=[i for i,x in enumerate(L) if re.fullmatch(r'\s+[^{}]*;\s*(//.*)?',x) and not re.match(r'\s*(return|break|continue|goto|case|else|for|if|while|do)\b',x)]
+            for i in st:
+                if i+1 in st and len(L[i])-len(L[i].lstrip())==len(L[i+1])-len(L[i+1].lstrip()):
+                    M=L[:]; M[i],M[i+1]=M[i+1],M[i]; add('sw%d'%i, s[:b+1]+'\n'.join(M)+s[e:])
+    # operand order
+    i0=mk[-1].end() if mk else 0
+    for k,x in enumerate(re.finditer(r'([\w.\->\[\]]+(?:\([^()]*\))?) (==|!=|\+|&|\||\*) ([\w.\->\[\]]+(?:\([^()]*\))?)(?=[;)\s,])',s)):
+        if x.start()<i0 or k>400: continue
+        if x.group(1) in ('return','const') or x.group(3) in ('const',): continue
+        add('op%d'%x.start(), s[:x.start()]+f'{x.group(3)} {x.group(2)} {x.group(1)}'+s[x.end():])
+    for x in re.finditer(r'([\w.\->\[\]]+) (<|>|<=|>=) ([\w.\->\[\]]+)(?=[;)\s])',s):
+        if x.start()<i0: continue
+        F={'<':'>','>':'<','<=':'>=','>=':'<='}[x.group(2)]
+        add('cmp%d'%x.start(), s[:x.start()]+f'{x.group(3)} {F} {x.group(1)}'+s[x.end():])
+    if 'std:c++17' in s: add('std14', re.sub(r'^\s*// iblis: std:c\+\+17.*\n','',s,flags=re.M))
+    else: add('std17','// iblis: std:c++17\n'+s)
+    if 'inline ' in s: add('finl', re.sub(r'(?<!force)(?<!no)\binline\b','__forceinline',s))
+    seen=set(); r=[]
+    for k,t in out:
+        if t not in seen: seen.add(t); r.append((k,t))
+    return r
+def muts2(s,va):
+    """A second set: references to locals and parameters, loop counters, argument and return temporaries, loop shapes."""
+    out=[]
+    add=lambda k,t: out.append((k,t)) if t!=s else None
+    for q,m in enumerate(DECL.finditer(s)):
+        if re.match(r'\s*(return|delete|else|goto|typedef|using|struct|extern|static)\b',m.group('ind')+m.group('ty')): continue
+        ty,nm,ex=m.group('ty').strip(),m.group('nm'),m.group('ex')
+        tyv=re.sub(r'^const\s+(?=(?:unsigned|int|char|short|long|float|double|bool|size_t|u?int\d))','',ty); tyv=re.sub(r'\*\s*const$','*',tyv)
+        ind=m.group('ind')
+        add('ref:'+nm, s[:m.start()]+f'{ind}{tyv} o_{nm} = {ex};\n{ind}{tyv}& {nm} = o_{nm};'+s[m.end():])
+        if re.fullmatch(r'[\w.\->\[\]:]+',ex) and not re.fullmatch(r'[\w]+',ex): add('lref:'+nm, s[:m.start()]+f'{ind}{tyv} const& {nm} = {ex};'+s[m.end():])
+        add('vol:'+nm, s[:m.start()]+f'{ind}{tyv} const {nm} = {ex};'+s[m.end():])
+    mk=[x for x in re.finditer(r'^\s*//\s*0x0*([0-9A-Fa-f]+)[^\n]*\n',s,re.M) if int(x.group(1),16)==va]
+    if not mk: return out
+    a=mk[-1].end(); b=s.find('{',a); sig=s[a:b]; e=scope_end(s,b+1); body=s[b+1:e]
+    pr=re.search(r'\((.*)\)[^)]*$',sig,re.S)
+    if pr and ';' not in sig and ':' not in s[a+pr.end():b]:
+        for p in pr.group(1).split(','):
+            p=p.split('=')[0].strip(); pm=re.match(r'(.*?[\s*&])(\w+)$',p,re.S)
+            if not pm or '&' in p or '(' in p: continue
+            ty,nm=pm.group(1).strip(),pm.group(2)
+            if not re.search(r'\b'+nm+r'\b',body): continue
+            add('pref:'+nm, s[:b+1]+f' {ty}& l_{nm} = {nm};'+sub_name(body,nm,'l_'+nm)+s[e:])
+            if re.fullmatch(SCAL,ty):
+                tyv=re.sub(r'^const\s+(?=(?:unsigned|int|char|short|long|float|double|bool))','',ty)
+                add('pcref:'+nm, s[:b+1]+f' {tyv} c_{nm} = {nm}; {tyv}& l_{nm} = c_{nm};'+sub_name(body,nm,'l_'+nm)+s[e:])
+    # for-loop counters
+    for q,m in enumerate(re.finditer(r'^([ \t]*)for \(('+SCAL+r')\s*(\w+) = ([^;,]+);',s,re.M)):
+        ind,ty,nm,ex=m.groups()
+        add('forref:'+nm, s[:m.start()]+f'{ind}{ty} o_{nm}{q} = {ex}; {ty}& {nm} = o_{nm}{q}; for (;'+s[m.end():]) if len(re.findall(r'for \(\s*[\w ]+\b'+nm+r' =',s))==1 else None
+        FL={'int':'unsigned int','unsigned int':'int','unsigned long long':'long long','long long':'unsigned long long'}
+        if ty in FL:
+            for t2 in ('int','unsigned int','long long','unsigned long long'):
+                if t2!=ty: add('forty%s:%s'%(t2.replace(' ','_'),nm), s[:m.start()]+f'{ind}for ({t2} {nm} = {ex};'+s[m.end():])
+    for m in re.finditer(r'^([ \t]*)while \(([^\n]+)\)\n\1\{\n',s,re.M):
+        k=scope_end(s,m.end()); 
+        add('dow%d'%m.start(), s[:m.start()]+f'{m.group(1)}if ({m.group(2)}) do\n{m.group(1)}{{\n'+s[m.end():k+1]+f' while ({m.group(2)});'+s[k+1:])
+    for m in re.finditer(r'^([ \t]*)for \(([^;\n]*);([^;\n]*);([^\n]*)\)\n\1\{\n',s,re.M):
+        k=scope_end(s,m.end()); i=m.group(1)
+        if 'continue' in s[m.end():k]: continue
+        add('forw%d'%m.start(), s[:m.start()]+f'{i}{{ {m.group(2)}; while ({m.group(3) or 1})\n{i}{{\n'+s[m.end():k]+f'    {m.group(4)};\n{i}}} }}'+s[k+1:])
+        add('ford%d'%m.start(), s[:m.start()]+f'{i}{{ {m.group(2)}; if ({m.group(3) or 1}) do\n{i}{{\n'+s[m.end():k]+f'    {m.group(4)};\n{i}}} while ({m.group(3) or 1}); }}'+s[k+1:])
+    # statement-level calls: a temporary per argument; returns through a local
+    for m in re.finditer(r'^([ \t]+)((?:[\w.\->:]+ = )?[\w.\->:]+)\((.*)\);[ \t]*$',s,re.M):
+        if m.start()<b: continue
+        args=[];d=0;cur=''
+        for ch in m.group(3):
+            if ch in '([{<' and ch!='<': d+=1
+            elif ch in ')]}': d-=1
+            if ch==',' and d==0: args.append(cur.strip()); cur=''
+            else: cur+=ch
+        if cur.strip(): args.append(cur.strip())
+        for j,x in enumerate(args):
+            if re.fullmatch(r'\w+|"[^"]*"|-?[\d.xXa-fA-F]+[fu]?',x) or x in('nullptr',): continue
+            A=args[:]; A[j]='t_%d'%m.start()
+            add('arg%d_%d'%(m.start(),j), s[:m.start()]+f'{m.group(1)}{{ auto t_{m.start()} = {x}; {m.group(2)}({", ".join(A)}); }}'+s[m.end():])
+    for m in re.finditer(r'^([ \t]+)return ([^;\n]*[^;\w\n][^;\n]*);',s,re.M):
+        if m.start()<b: continue
+        add('ret%d'%m.start(), s[:m.start()]+f'{m.group(1)}{{ auto r_ = {m.group(2)}; return r_; }}'+s[m.end():])
+    # if/else arms exchanged
+    for m in re.finditer(r'^([ \t]*)if \(([^\n]+)\)\n\1\{\n',s,re.M):
+        if m.start()<b: continue
+        k=scope_end(s,m.end()); n=re.match(r'\}\n'+m.group(1)+r'else\n'+m.group(1)+r'\{\n',s[k:])
+        if n:
+            k2=scope_end(s,k+n.end()); add('ifx%d'%m.start(), s[:m.start()]+f'{m.group(1)}if (!({m.group(2)}))\n{m.group(1)}{{\n'+s[k+n.end():k2]+'}\n'+m.group(1)+'else\n'+m.group(1)+'{\n'+s[m.end():k]+'}'+s[k2+1:])
+    for m in re.finditer(r'(\w+)\+\+(?=\))',s): add('pre%d'%m.start(), s[:m.start()]+'++'+m.group(1)+s[m.end():])
+    seen=set(); r=[]
+    for k,t in out:
+        if t not in seen: seen.add(t); r.append((k,t))
+    return r
+_muts1=muts
+def muts(s,va):
+    m=os.environ.get('MSET','12')
+    return _muts1(s,va) if m=='1' else muts2(s,va) if m=='2' else _muts1(s,va)+muts2(s,va)
+TMP=os.path.join(tempfile.gettempdir(),'iblis_automut')
+_img=None
+def judge(va,f):
+    global _img
+    if _img is None: _img=Image(settings()['image'])
+    try: res=match.run_build(va,f,_img,False,'unit')
+    except Exception as e: return ('EXC',99999,repr(e)[:100])
+    if res['status'] in ('EQUAL','INCONSISTENT'): return ('EQUAL',0,'')
+    d=match.distance(res)
+    return (res['status'],d if d is not None else 99999,(res['problems'] or [''])[0][:150])
+_cu=common.compile_unit
+def one(a):
+    va,src,limit,depth=a; t0=time.time()
+    D=tempfile.mkdtemp(prefix='mut_%s_'%va[-9:],dir=TMP)
+    consistency.check=lambda *x,**k: []; headers.probe=lambda *x,**k: []
+    pre={}
+    def cu(s,o,extra=()):
+        if s in pre: 
+            if pre[s] is None: return False,'error: did not compile'
+            if pre[s]!=o: shutil.copy(pre[s],o)
+            return True,''
+        return _cu(s,o,extra)
+    match.compile_unit=cu
+    # run_build deletes <name>.obj before compiling: keep the batch objects under another name
+    def ev(items,tag):
+        fs=[]
+        for i,(k,t) in enumerate(items):
+            f=f'{D}/{tag}{i}.cpp'; open(f,'w').write(t); fs.append(f)
+        done={}
+        for j in range(0,len(fs),25): done.update(compile_units(fs[j:j+25]))
+        res=[]
+        for (k,t),f in zip(items,fs):
+            o=done.get(f)
+            if o: os.rename(o,o+'.x'); pre[f]=o+'.x'
+            else: res.append((99999,k,t,'nocompile')); continue
+            st,d,p=judge(va,f); res.append((d,k,t,st+' '+p))
+        return res
+    try:
+        b=ev([('base',src)],'b')[0]
+        M=muts(src,int(va,16))
+        random.seed(1)
+        if len(M)>limit: M=random.sample(M,limit)
+        r=ev(M,'m'); r.sort(key=lambda x:x[0]); best=r[0] if r else b
+        n=len(r)
+        if best[0]>0 and depth>1:
+            pool=[x for x in r if x[0]<b[0]][:4] or [x for x in r if x[0]==b[0] and x[1].split(':')[0] in('wrap','wref','pwrap')][:3]
+            for x in pool:
+                M2=[(x[1]+'+'+k,t) for k,t in muts(x[2],int(va,16))]
+                if len(M2)>limit: M2=random.sample(M2,limit)
+                r2=ev(M2,'n%d_'%pool.index(x)); n+=len(r2); r2.sort(key=lambda y:y[0])
+                if r2 and r2[0][0]<best[0]: best=r2[0]
+                if best[0]==0: break
+        shutil.rmtree(D,ignore_errors=True)
+        return dict(va=va,base=b[0],best=best[0],how=best[1],n=n,t=round(time.time()-t0,1),src=best[2] if best[0]<b[0] else None,msg=best[3])
+    except Exception as e:
+        return dict(va=va,base=None,best=None,how='EXC '+repr(e)[:150],n=0,t=0,src=None,msg='')
+if __name__=='__main__':
+    os.makedirs(TMP,exist_ok=True)
+    vas=[l.split()[0].upper().replace('0X','').lstrip('0') for l in (open(sys.argv[1]) if os.path.exists(sys.argv[1]) else [sys.argv[1]]) if l.strip()]; out=sys.argv[2]; depth=int(sys.argv[3]) if len(sys.argv)>3 else 1
+    have={json.loads(l)['va'] for l in open(out)} if os.path.exists(out) else set()
+    prev={r['va']:r['src'] for r in map(json.loads,open(os.environ['FROM'])) if r.get('src') and r['best']} if os.environ.get('FROM') else {}
+    jobs=[]
+    for v in vas:
+        if v in have: continue
+        p=f'{R}/queue/attempted/{v}/best.cpp'
+        if v in prev or os.path.exists(p): jobs.append((va_key('0x'+v),prev.get(v) or open(p,errors='replace').read(),int(os.environ.get('LIM','170')),depth))
+    with mp.Pool(int(os.environ.get('JOBS','4'))) as P, open(out,'a') as o:
+        for r in P.imap_unordered(one,jobs):
+            r['va']=short(r['va']); o.write(json.dumps(r)+'\n'); o.flush()
+            if r['best'] is not None and (r['best']==0 or (r['base'] and r['best']<r['base'])): print(r['va'],r['base'],'->',r['best'],r['how'],r['n'],r['t'],flush=True)
