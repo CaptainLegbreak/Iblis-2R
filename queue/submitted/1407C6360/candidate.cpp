@@ -58,8 +58,6 @@ struct SharedRef_1407C6360
     // std::shared_ptr's construction from a weak reference (_Construct_from_weak)
     void LockFrom(const WeakRef_1407C6360& tWeak)
     {
-        RefCount_1407C6360* pRefLocal = tWeak.pRefCount;
-    RefCount_1407C6360*& pRef = pRefLocal;
         pObject = tWeak.pObject;
         pRefCount = tWeak.pRefCount;
         if (tWeak.pRefCount)
@@ -99,11 +97,12 @@ struct Holder_1407C6360
 };
 
 // Locks the holder's weak reference and passes it, with the holder's value, to 0x1407C4E00.
-// 0x00000001407C6360
-bool sub_00000001407C6360(Holder_1407C6360* pHolder)
-{
+static __forceinline bool PassLocked(Holder_1407C6360* pHolder) {
     Lease_1407C6360 tLease;
     tLease.tRef.LockFrom(pHolder->tWeak);
     tLease.pValue = pHolder->pValue;
     return sub_00000001407C4E00(&tLease);
 }
+// 0x00000001407C6360
+bool sub_00000001407C6360(Holder_1407C6360* pHolder)
+{ return PassLocked(pHolder); }
