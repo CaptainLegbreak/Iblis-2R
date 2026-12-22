@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 19:24:38Z",
+  "reason": "Builds a zeroed 0xD0-byte event (type 0x21, unit) on the stack, position from the unit's path (static path +0x10/+0x14 for unit types 2, 4 and 5, else dynamic +2/+6 words) plus stack offsets; size from args or sub_140284900/sub_140076480/sub_1402DC430, else sub_1401B7730; then sub_1401316E0(&event, "
+ }
+]
