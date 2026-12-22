@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406A7D20",
+ "target": "EnumType_1406A7D20::GetValues",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_140150620::PushBack, Iterator_1406A7D20::SkipEmpty, Iterator_1406A7D20::operator++"
+ ],
+ "functions_verified": [
+  "0x00000001406A7D20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d37aba8dab834bd6b47399dfa4cccf8f3c0dfcdbb0d489e944ebbec2017604c6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 17:39:49",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}
