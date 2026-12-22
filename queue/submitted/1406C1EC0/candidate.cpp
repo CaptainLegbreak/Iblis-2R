@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include <atomic>
 #include <new>
 
@@ -16,21 +17,20 @@ struct Optional_1406C1EC0
     union { int nValue; };                  // 0x00
     bool bHasValue;                         // 0x04
 
-    Optional_1406C1EC0(const Optional_1406C1EC0& o) : bHasValue(o.bHasValue)
+    __forceinline Optional_1406C1EC0(const Optional_1406C1EC0& o) : bHasValue(o.bHasValue)
     {
         if (bHasValue)
             nValue = o.nValue;
     }
     ~Optional_1406C1EC0() { bHasValue = false; }
 };
-
 struct Entry_1406C1EC0
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    Optional_1406C1EC0 t08;                         // 0x08
+    int n00;   // 0x00
+    int n04;   // 0x04
+    Optional_1406C1EC0 t08;   // 0x08
 
-    Entry_1406C1EC0(const Entry_1406C1EC0& o) : n00(o.n00), n04(o.n04), t08(o.t08) {}
+    __forceinline Entry_1406C1EC0(const Entry_1406C1EC0& o) : n00(o.n00), n04(o.n04), t08(o.t08) {}
 };
 
 struct Vector_1406C1EC0
@@ -40,6 +40,7 @@ struct Vector_1406C1EC0
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
 
+    __forceinline Entry_1406C1EC0& operator[](unsigned long long n) { return pData[n]; }
     __forceinline void Reserve(unsigned long long nRequired)
     {
         if (nRequired > nCapacity)
@@ -51,7 +52,7 @@ struct Vector_1406C1EC0
             Entry_1406C1EC0* pNew = (Entry_1406C1EC0*)sub_0000000140BB4BD0()->Allocate(nNew * sizeof(Entry_1406C1EC0), 0x10);
             Entry_1406C1EC0* pOut = pNew;
             Entry_1406C1EC0* pEnd = pData + nSize;
-            for (Entry_1406C1EC0* p = pData; p != pEnd; ++p, ++pOut)
+            for (Entry_1406C1EC0* p = pData; p != pEnd; ++pOut, ++p)
                 new (pOut) Entry_1406C1EC0(static_cast<Entry_1406C1EC0&&>(*p));
             pEnd = pData + nSize;
             for (Entry_1406C1EC0* p = pData; p != pEnd; ++p)
@@ -72,13 +73,13 @@ struct Vector_1406C1EC0
 // 0x00000001406C1EC0
 void Vector_1406C1EC0::PushBack(const Entry_1406C1EC0& tValue)
 {
-    Entry_1406C1EC0* pFirst = pData;
-    unsigned long long nIndex = &tValue - pFirst;
+    unsigned long long nIndex = &tValue - pData;
     if (nSize == nCapacity)
         Reserve(nCapacity + 1);
+    Entry_1406C1EC0* pTo = pData + nSize;
     if (nIndex < nSize)
-        new (pData + nSize) Entry_1406C1EC0(pData[nIndex]);
+        new (pTo) Entry_1406C1EC0(static_cast<const Entry_1406C1EC0&>((*this)[nIndex]));
     else
-        new (pData + nSize) Entry_1406C1EC0(tValue);
+        new (pTo) Entry_1406C1EC0(tValue);
     ++nSize;
 }
