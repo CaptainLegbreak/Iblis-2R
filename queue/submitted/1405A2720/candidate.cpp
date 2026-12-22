@@ -65,7 +65,8 @@ void sub_00000001405A2720(Owner_1405A2720* pThis)
         if (_InterlockedExchangeAdd(&pRefCount->nUses, -1) == 1)
         {
             pRefCount->Destroy();
-            if (_InterlockedExchangeAdd(&pRefCount->nWeaks, -1) - 1 == 0)
+            auto value = _InterlockedExchangeAdd(&pRefCount->nWeaks, -1);
+            if (!(value - 1))
                 pRefCount->DeleteThis();
         }
     }
