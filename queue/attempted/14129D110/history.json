@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 1,
   "last_problem": "Object_14129D110::SerializeWithCachedSizes: 1 byte(s) differ, first at +0xd9: ours 03 e8 00 00 00 00 ff c5 / original 18 e8 41 e8 7c ff ff c5"
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 02:01:46Z",
+  "released": "2026-12-22 02:02:14Z",
+  "reason": "protobuf writer, packed repeated uint32 at 0x30 (cached size 0x40): draft in work/ is 1 byte off; the packed loop's element load encodes as [rbx+rax], original [rax+rbx] (SIB base/index swapped). Get(), data()[i] and direct Get(i) all give the same",
+  "compiles": 3,
+  "distance": 1,
+  "last_problem": "Object_14129D110::SerializeWithCachedSizes: 1 byte(s) differ, first at +0xd9: ours 03 e8 00 00 00 00 ff c5 / original 18 e8 41 e8 7c ff ff c5"
  }
 ]
