@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "time": "2026-12-22 07:50:47Z",
+  "reason": "strided float mask kernel, same template as 0x140EACF50/0x140EAE960/0x140EABF20: blocked on the family's push-only prologue and helper tail calls (notes there)"
+ }
+]
