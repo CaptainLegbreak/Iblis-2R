@@ -9,5 +9,16 @@
   "distance": 87,
   "last_problem": "sub_0000000140F18B90: ours is 112 bytes, the original is 155",
   "best": true
+ },
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:19:50Z",
+  "released": "2026-12-22 10:32:22Z",
+  "reason": "2 bytes left: the source index steps by 1 and is scaled (ours) instead of stepping by 4; a generator lambda by reference inside if (nCount) gives everything else, with the unused r15 save. A by-value mutable lambda gives the byte step but another order",
+  "compiles": 2,
+  "distance": 2,
+  "last_problem": "Table_140F18B90::Expand: 2 byte(s) differ, first at +0x6a: ours 01 42 8b 4c 81 fc 41 03 / original 04 42 8b 4c 01 fc 41 03",
+  "best": true
  }
 ]
