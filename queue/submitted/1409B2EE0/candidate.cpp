@@ -13,8 +13,35 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct RBNode_1400BD060;
 void sub_00000001400BD060(RBNode_1400BD060** ppRoot, RBNode_1400BD060* pNode);   // 0x00000001400BD060
-struct TreeNode_1400B0EC0;
-TreeNode_1400B0EC0* sub_00000001400B0EC0(TreeNode_1400B0EC0* pNode);   // 0x00000001400B0EC0
+struct TreeNode_1400B0EC0
+{
+    TreeNode_1400B0EC0* pParent;
+    TreeNode_1400B0EC0* pLeft;
+    TreeNode_1400B0EC0* pRight;
+    char bIsNil;
+};
+// Steps back to the previous node. Defined here, static, so that its registers are known, as LTCG knew them.
+// 0x00000001400B0EC0
+static __declspec(noinline) TreeNode_1400B0EC0* sub_00000001400B0EC0(TreeNode_1400B0EC0* pNode)
+{
+    TreeNode_1400B0EC0* pResult;
+    if (!pNode->bIsNil && pNode->pParent->pParent == pNode)
+    {
+        pResult = pNode->pRight;
+    }
+    else if (pNode->pLeft)
+    {
+        pResult = pNode->pLeft;
+        while (pResult->pRight)
+            pResult = pResult->pRight;
+    }
+    else
+    {
+        while (pNode == (pResult = pNode->pParent)->pLeft)
+            pNode = pResult;
+    }
+    return pResult;
+}
 
 extern "C" long _InterlockedIncrement(long volatile* pAddend);
 #pragma intrinsic(_InterlockedIncrement)

@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409B2EE0",
+ "target": "sub_00000001409B2EE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Object_1409B4C60::Object_1409B4C60, ??_GObject_1409B4C60@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001400B0EC0",
+  "0x00000001409B2EE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "681e78a56805546612ef0a487f1de90388274cbbb6f1f5092040711bb519c4fc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:41:31",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:19:52Z",
+   "released": "2026-12-22 04:26:53Z",
+   "reason": "map<u64, Object_1409B4C60>::emplace(key, value): node 0x178 allocated and constructed first (key, base copy ctor 1409B3470 + vtbl g_141761028 + n148), unique-key search in the 1408226D0 goto style, insert+rebalance or destroy node (1409B4C60) and free. Same size; 30 bytes differ, register naming only (original parent in r8 / found node in rbx, ours parent in rbx / found in rdi)",
+   "compiles": 5,
+   "distance": 30,
+   "last_problem": "sub_00000001409B2EE0: 30 byte(s) differ, first at +0x5b: ours 49 8b de 48 89 46 28 48 / original 4d 8b c6 48 89 46 28 48",
+   "best": true
+  }
+ ]
+}
