@@ -4,7 +4,7 @@ struct Vec3_141032800
 {
     float x, y, z;
     Vec3_141032800() {}
-    Vec3_141032800(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
+    Vec3_141032800(float fX, float fY, float fZ) { const float aIn[3] = { fX, fY, fZ }; for (int i = 0; i < 3; ++i) (&x)[i] = aIn[i]; }
     Vec3_141032800 operator*(float f) const { return Vec3_141032800(x * f, y * f, z * f); }
 };
 
