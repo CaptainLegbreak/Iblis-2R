@@ -12,24 +12,24 @@ struct Allocator_140BC7C00
 // A page of fixed-size blocks; the header sits after the blocks it manages.
 struct Page_140BC7C00
 {
-    Page_140BC7C00* pNext;                  // 0x00
-    Page_140BC7C00* pPrev;                  // 0x08
-    void* pFree;                            // 0x10
-    unsigned int nBytes;                    // 0x18
-    unsigned int nBlockSize;                // 0x1C
-    unsigned int nBlocks;                   // 0x20
-    bool bFull;                             // 0x24
-    void* pMemory;                          // 0x28
+    Page_140BC7C00* pNext;   // 0x00
+    Page_140BC7C00* pPrev;   // 0x08
+    void* pFree;             // 0x10
+    unsigned int nBytes;     // 0x18
+    unsigned int nBlockSize; // 0x1C
+    unsigned int nBlocks;    // 0x20
+    bool bFull;              // 0x24
+    void* pMemory;           // 0x28
 };
 
 struct Pool_140BC7C00
 {
-    Allocator_140BC7C00* pAllocator;        // 0x00
-    unsigned int nBlockSize;                // 0x08
-    unsigned int nBlocksPerPage;            // 0x0C
-    unsigned int nAlign;                    // 0x10
+    Allocator_140BC7C00* pAllocator; // 0x00
+    unsigned int nBlockSize;         // 0x08
+    unsigned int nBlocksPerPage;     // 0x0C
+    unsigned int nAlign;             // 0x10
     char aUnk14[0x8C - 0x14];
-    unsigned int nTotalBlocks;              // 0x8C
+    unsigned int nTotalBlocks; // 0x8C
 };
 
 // Allocates a new page for the pool, sets up its header after the blocks and counts the new blocks.
@@ -44,6 +44,9 @@ Page_140BC7C00* sub_0000000140BC7C00(Pool_140BC7C00* pPool)
     unsigned int nBlockSize = pPool->nBlockSize;
     pPage->pNext = pPage;
     pPage->pPrev = pPage;
+    // non-original: a lambda around the code; the original probably inlined a helper here
+    return [=]() -> Page_140BC7C00*
+    {
     pPage->pMemory = pMemory;
     pPage->nBytes = nBytes;
     pPage->nBlocks = nBytes / nBlockSize;
@@ -52,4 +55,5 @@ Page_140BC7C00* sub_0000000140BC7C00(Pool_140BC7C00* pPool)
     pPage->bFull = false;
     pPool->nTotalBlocks += pPool->nBlocksPerPage;
     return pPage;
+    }();
 }
