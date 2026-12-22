@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014060AD90",
+ "target": "Vector_14060AD90::EmplaceBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_14060AD90::String_14060AD90, Record_1405B7150::Record_1405B7150, Record_1405B7150::Record_1405B7150, Vector_14060AD90::Reserve"
+ ],
+ "functions_verified": [
+  "0x000000014060AD90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8f06b7e6ec8c019b8820dce276f6c482faf1df30b1af451f626468f124a241ef",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 06:00:47",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": []
+}
