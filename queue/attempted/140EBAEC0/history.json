@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:49:23Z",
+  "released": "2026-12-22 10:51:32Z",
+  "reason": "Cube-root stream (sibling of the matched rsqrt stream 140EBF8C0): stride 4 -> tail call ED2B70(out, in, count); else per float: |x|, guess = (mulhi_epu16(0xAAABAAAB x4, splat x) >> 1) + 0x2A508935, r = (rcp(g*g)*x + 2g) * 0.333333343f, zero/inf (g_142068548, a .bss float) masked through, inf bits from the m128 at 0x1416CEA90. Constants were read from the image. Left: the original reads the 5th arg early into eax and multiplies count*stride in registers; inside the loop it loads the inf global after the pmulhuw where MSVC here loads it first; also xorps xmm0 then movaps xmm6 for the zero. Same instruction set otherwise.",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_0000000140EBAEC0: ours is 277 bytes, the original is 281",
+  "best": true
+ }
+]
