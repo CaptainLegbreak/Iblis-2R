@@ -4273,6 +4273,14 @@
 "0x0000000140816520"
 ]
 },
+"Array_14082D7F0": {
+"pData": [
+0,
+8,
+"Owner_14082D7F0* pData;",
+"0x0000000140824370"
+]
+},
 "Array_14083EFE0": {
 "aItems": [
 0,
@@ -14541,6 +14549,20 @@
 8,
 "void* pData;",
 "0x0000000140808FE0"
+]
+},
+"Buffer_140824370": {
+"nCapacity": [
+16,
+8,
+"long long nCapacity;",
+"0x0000000140824370"
+],
+"pData": [
+0,
+8,
+"void* pData;",
+"0x0000000140824370"
 ]
 },
 "Buffer_140834E10": {
@@ -133471,6 +133493,44 @@
 "0x00000001408241E0"
 ]
 },
+"Object_140824370": {
+"tEntries0": [
+216,
+32,
+"char tEntries0[0x20];",
+"0x0000000140824370"
+],
+"tEntries1": [
+248,
+32,
+"char tEntries1[0x20];",
+"0x0000000140824370"
+],
+"tEntries2": [
+280,
+32,
+"char tEntries2[0x20];",
+"0x0000000140824370"
+],
+"tItems": [
+312,
+24,
+"Buffer_140824370 tItems;",
+"0x0000000140824370"
+],
+"tName": [
+8,
+24,
+"Buffer_140824370 tName;",
+"0x0000000140824370"
+],
+"tOwned": [
+344,
+24,
+"Array_14082D7F0 tOwned;",
+"0x0000000140824370"
+]
+},
 "Object_1408285F0": {
 "pEntries": [
 0,
@@ -185819,6 +185879,102 @@
 24,
 "std::vector<Delegate_1408B8320> aCalls;",
 "0x00000001408B8320"
+]
+},
+"Signal_1408B83D0": {
+"aCalls": [
+0,
+24,
+"std::vector<Delegate_1408B83D0> aCalls;",
+"0x00000001408B83D0"
+]
+},
+"Signal_1408B8480": {
+"aCalls": [
+0,
+24,
+"std::vector<Delegate_1408B8480> aCalls;",
+"0x00000001408B8480"
+]
+},
+"Signal_1408B8530": {
+"aCalls": [
+0,
+24,
+"std::vector<Delegate_1408B8530> aCalls;",
+"0x00000001408B8530"
+]
+},
+"Signal_1408B85E0": {
+"aCalls": [
+0,
+24,
+"std::vector<Delegate_1408B85E0> aCalls;",
+"0x00000001408B85E0"
+]
+},
+"Signal_1408B8690": {
+"aCalls": [
+0,
+24,
+"std::vector<Delegate_1408B8690> aCalls;",
+"0x00000001408B8690"
+]
+},
+"Signal_1408B8740": {
+"aCalls": [
+0,
+24,
+"std::vector<Delegate_1408B8740> aCalls;",
+"0x00000001408B8740"
+]
+},
+"Signal_1408B87F0": {
+"aCalls": [
+0,
+24,
+"std::vector<Delegate_1408B87F0> aCalls;",
+"0x00000001408B87F0"
+]
+},
+"Signal_1408B88A0": {
+"aCalls": [
+0,
+24,
+"std::vector<Delegate_1408B88A0> aCalls;",
+"0x00000001408B88A0"
+]
+},
+"Signal_1408B8950": {
+"aCalls": [
+0,
+24,
+"std::vector<Delegate_1408B8950> aCalls;",
+"0x00000001408B8950"
+]
+},
+"Signal_1408BBCD0": {
+"aCalls": [
+0,
+24,
+"std::vector<Delegate_1408BBCD0> aCalls;",
+"0x00000001408BBCD0"
+]
+},
+"Signal_1408BBF80": {
+"aCalls": [
+0,
+24,
+"std::vector<Delegate_1408BBF80> aCalls;",
+"0x00000001408BBF80"
+]
+},
+"Signal_140929180": {
+"aCalls": [
+0,
+24,
+"std::vector<Delegate_140929180> aCalls;",
+"0x0000000140929180"
 ]
 },
 "SimdPair": {

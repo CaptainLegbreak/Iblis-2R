@@ -511,6 +511,7 @@ struct Array_1407EEC00;
 struct Array_1407FBBB0;
 struct Array_1407FC200;
 struct Array_140816520;
+struct Array_14082D7F0;
 struct Array_14083EFE0;
 struct Array_1408437D0;
 struct Array_140843FB0;
@@ -1187,6 +1188,7 @@ struct Buffer_1407ED9C0;
 struct Buffer_1407EDAC0;
 struct Buffer_1408061C0;
 struct Buffer_140808FE0;
+struct Buffer_140824370;
 struct Buffer_140834E10;
 struct Buffer_140847410;
 struct Buffer_1408B5140;
@@ -9876,6 +9878,7 @@ struct Object_140808170;
 struct Object_14081F8B0;
 struct Object_140820570;
 struct Object_1408241E0;
+struct Object_140824370;
 struct Object_1408285F0;
 struct Object_14082E040;
 struct Object_14082E160;
@@ -11033,6 +11036,7 @@ struct Owner_1407EEE10;
 struct Owner_1407EEF60;
 struct Owner_14081CAC0;
 struct Owner_14081EB60;
+struct Owner_14082D7F0;
 struct Owner_140835180;
 struct Owner_14083D2F0;
 struct Owner_14083D360;
@@ -13341,6 +13345,18 @@ struct Signal_1408366D0;
 struct Signal_1408368A0;
 struct Signal_1408B8270;
 struct Signal_1408B8320;
+struct Signal_1408B83D0;
+struct Signal_1408B8480;
+struct Signal_1408B8530;
+struct Signal_1408B85E0;
+struct Signal_1408B8690;
+struct Signal_1408B8740;
+struct Signal_1408B87F0;
+struct Signal_1408B88A0;
+struct Signal_1408B8950;
+struct Signal_1408BBCD0;
+struct Signal_1408BBF80;
+struct Signal_140929180;
 struct Signal_140F487C0;
 struct SimdPair;
 struct SimdPairConstants;
@@ -20674,6 +20690,11 @@ struct Array_140816520
     unsigned int nCapacity;                          // +0x0C  0x0000000140816520
 };
 
+struct Array_14082D7F0
+{
+    Owner_14082D7F0* pData;                          // +0x00  0x0000000140824370
+};
+
 struct sub_000000014083F030_Object
 {
     char _unk0x00[0x60];                           // size only, from 0x000000014083EFE0
@@ -26069,6 +26090,13 @@ struct Buffer_140808FE0
     void* pData;                                     // +0x08  0x0000000140808FE0
     char _unk0x10[0x4];
     int nCapacity;                                   // +0x14  0x0000000140808FE0
+};
+
+struct Buffer_140824370
+{
+    void* pData;                                     // +0x00  0x0000000140824370
+    char _unk0x08[0x8];
+    long long nCapacity;                             // +0x10  0x0000000140824370
 };
 
 struct Buffer_140834E10
@@ -84007,6 +84035,19 @@ struct Object_1408241E0
     char tPredicate[0x8];                            // +0x140  0x00000001408241E0: TaggedSlot_1408241E0<IPredicate_1408241E0> tPredicate;
 };
 
+struct Object_140824370
+{
+    char _unk0x00[0x8];
+    Buffer_140824370 tName;                          // +0x08  0x0000000140824370
+    char _unk0x20[0xB8];
+    char tEntries0[0x20];                            // +0xD8  0x0000000140824370
+    char tEntries1[0x20];                            // +0xF8  0x0000000140824370
+    char tEntries2[0x20];                            // +0x118  0x0000000140824370
+    Buffer_140824370 tItems;                         // +0x138  0x0000000140824370
+    char _unk0x150[0x8];
+    Array_14082D7F0 tOwned;                          // +0x158  0x0000000140824370
+};
+
 struct Object_1408285F0
 {
     Vector_1408285F0* pEntries;                      // +0x00  0x0000000140828580
@@ -108141,6 +108182,66 @@ struct Signal_1408B8270
 struct Signal_1408B8320
 {
     char aCalls[0x18];                               // +0x00  0x00000001408B8320: std::vector<Delegate_1408B8320> aCalls;
+};
+
+struct Signal_1408B83D0
+{
+    char aCalls[0x18];                               // +0x00  0x00000001408B83D0: std::vector<Delegate_1408B83D0> aCalls;
+};
+
+struct Signal_1408B8480
+{
+    char aCalls[0x18];                               // +0x00  0x00000001408B8480: std::vector<Delegate_1408B8480> aCalls;
+};
+
+struct Signal_1408B8530
+{
+    char aCalls[0x18];                               // +0x00  0x00000001408B8530: std::vector<Delegate_1408B8530> aCalls;
+};
+
+struct Signal_1408B85E0
+{
+    char aCalls[0x18];                               // +0x00  0x00000001408B85E0: std::vector<Delegate_1408B85E0> aCalls;
+};
+
+struct Signal_1408B8690
+{
+    char aCalls[0x18];                               // +0x00  0x00000001408B8690: std::vector<Delegate_1408B8690> aCalls;
+};
+
+struct Signal_1408B8740
+{
+    char aCalls[0x18];                               // +0x00  0x00000001408B8740: std::vector<Delegate_1408B8740> aCalls;
+};
+
+struct Signal_1408B87F0
+{
+    char aCalls[0x18];                               // +0x00  0x00000001408B87F0: std::vector<Delegate_1408B87F0> aCalls;
+};
+
+struct Signal_1408B88A0
+{
+    char aCalls[0x18];                               // +0x00  0x00000001408B88A0: std::vector<Delegate_1408B88A0> aCalls;
+};
+
+struct Signal_1408B8950
+{
+    char aCalls[0x18];                               // +0x00  0x00000001408B8950: std::vector<Delegate_1408B8950> aCalls;
+};
+
+struct Signal_1408BBCD0
+{
+    char aCalls[0x18];                               // +0x00  0x00000001408BBCD0: std::vector<Delegate_1408BBCD0> aCalls;
+};
+
+struct Signal_1408BBF80
+{
+    char aCalls[0x18];                               // +0x00  0x00000001408BBF80: std::vector<Delegate_1408BBF80> aCalls;
+};
+
+struct Signal_140929180
+{
+    char aCalls[0x18];                               // +0x00  0x0000000140929180: std::vector<Delegate_140929180> aCalls;
 };
 
 struct Signal_140F487C0
