@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BBECB0",
+ "target": "Error_140BBECB0::Error_140BBECB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ComPtr_140BBECB0::ComPtr_140BBECB0, ??BComPtr_140BBECB0@@QEBA_NXZ, ComPtr_140BBECB0::operator->, Error_140BBECB0::Handle::Handle"
+ ],
+ "functions_verified": [
+  "0x0000000140BBECB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7299b8dfbaff75ef25be38a4b3f1372d4c64f1ded66783736fa1e7d833c4cffb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:18:22",
+ "contributor": "claude",
+ "chat": "2r-w3zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-20 23:25:34",
+   "released": "2026-12-20 23:35:03",
+   "reason": "import thunk targets unidentified; shape described in notes",
+   "compiles": 4,
+   "distance": 1196,
+   "last_problem": "no \"// 0x0000000140BBECB0\" line directly above the definition of the function",
+   "best": true
+  },
+  {
+   "chat": "2r-cl12",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:30:05Z",
+   "released": "2026-12-22 11:39:32Z",
+   "reason": "first real source: a debug-style interface pointer in the object; left: this/n in rbx/esi, original rdi/ebx, and the original stores the queried pointer back to its own slot before the null check",
+   "compiles": 1,
+   "distance": 1015,
+   "last_problem": "Object_140BBECB0::Object_140BBECB0: ours is 184 bytes, the original is 199",
+   "best": true
+  }
+ ]
+}
