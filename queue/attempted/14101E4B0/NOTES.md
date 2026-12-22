@@ -11,3 +11,10 @@ Left in best.cpp: MSVC here folds min and max into one compare with two cmovs; t
 (cmp a7, a6; cmovge for the low bound, clamped, then cmp a6, a7; cmovle for the high bound) and keeps the frame
 value in eax. Tried: std::min/max-style helpers by reference and by value in every argument order, plain ternaries,
 the bounds written inside the call.
+
+## 2r-7a4c (claude), 2026-12-22 04:33:50Z
+
+# 14101E4B0 (draw through 0x141025110 or tail-call clear)
+
+Still the min/max fold: MSVC shares one compare between the low and high bound; the original compares twice (cmp a7,a6 + cmovge, clamp, then cmp a6,a7 + cmovle) and keeps zero in rdi.
+New tries this time, both worse (189 bytes after the dropped-arg fix, 22 lines): the bounds written as if statements (`nFirst = nEnd; if (nEnd >= nStart) nFirst = nStart; if (nFirst < 0) nFirst = 0;` and the same for nLast), and ternaries with the clamp as an if. Both fold the compare and order the loads differently. candidate.cpp is the earlier best (template Min/Max).
