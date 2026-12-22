@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408BCDB0",
+ "target": "Pools::Run",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Pools::Allocate, IntVector_1408BCDB0::IntVector_1408BCDB0, IntVector_1408BCDB0::~IntVector_1408BCDB0, Task_1408BCDB0::Task_1408BCDB0, Task_1408BCDB0::~Task_1408BCDB0, move, Holder_1408BCDB0::Holder_1408BCDB0, move, Storage_1408BCDB0::Storage_1408BCDB0, Storage_1408BCDB0::Set, Job_1408BCDB0::Job_1408BCDB0, JobPointer_1408BCDB0::JobPointer_1408BCDB0, JobPointer_1408BCDB0::Set, JobPointer_1408BCDB0::~JobPointer_1408BCDB0"
+ ],
+ "functions_verified": [
+  "0x00000001408BCDB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "56f7414ae69182c338d36f6286486fc45ff67d5e4b4c71d614f1492279261eaf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:55:15",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": []
+}
