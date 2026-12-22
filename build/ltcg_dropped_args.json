@@ -2765,7 +2765,7 @@
    ],
    "sites": 2,
    "manual": true,
-   "evidence": "Reviewed by the verifier: none of the 2 call sites sets r8 for the call; the body only stores it to its home slot ([rbp+0x40]), which nothing reads."
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets r8 for the call; the body only stores it to its home slot ([rbp+0x40]), where it writes 0 before the only read."
   },
   "0x0000000140817EA0": {
    "name": "",
@@ -2784,6 +2784,15 @@
    "sites": 3,
    "manual": true,
    "evidence": "Reviewed by the verifier: none of the 3 call sites sets the stack slot of argument 5 ([rsp+0x28]) for the call and the body never reads it."
+  },
+  "0x00000001402CDA70": {
+   "name": "",
+   "dropped": [
+    10
+   ],
+   "sites": 13,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 13 call sites sets the stack slot of argument 10 ([rsp+0x50]) for the call and the body never reads it."
   }
  }
 }
