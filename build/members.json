@@ -48377,6 +48377,14 @@
 "0x0000000140BBF4B0"
 ]
 },
+"ComPtr_140BBF6C0": {
+"pObject": [
+0,
+8,
+"D2Object140BBEC50Strc* pObject;",
+"0x0000000140BBF6C0"
+]
+},
 "CommandContext_140A2E310": {
 "pCommandList": [
 48,
@@ -95523,6 +95531,20 @@
 8,
 "D2Object140BBEC50Strc* pObject;",
 "0x0000000140BBF4B0"
+]
+},
+"FactoryCache_140BBF6C0": {
+"nCount": [
+8,
+8,
+"long long volatile nCount;",
+"0x0000000140BBF6C0"
+],
+"pObject": [
+0,
+8,
+"D2Object140BBEC50Strc* pObject;",
+"0x0000000140BBF6C0"
 ]
 },
 "FactoryVtbl_14066D050": {
@@ -181513,6 +181535,14 @@
 8,
 "HSTRING__* pString;",
 "0x0000000140BBF4B0"
+]
+},
+"NameRef_140BBF6C0": {
+"pString": [
+0,
+8,
+"HSTRING__* pString;",
+"0x0000000140BBF6C0"
 ]
 },
 "NameSet_1409F43B0": {
@@ -269474,6 +269504,12 @@
 "signed char nGroup;",
 "0x00000001400EBE90"
 ],
+"nId": [
+0,
+2,
+"short nId;",
+"0x0000000140CCF180"
+],
 "nKind": [
 100,
 1,
@@ -269491,6 +269527,12 @@
 2,
 "short nOverlay;",
 "0x00000001402012A0"
+],
+"nPointsCalc": [
+528,
+4,
+"int nPointsCalc;",
+"0x0000000140CCF180"
 ],
 "nSound": [
 356,
@@ -301423,6 +301465,14 @@
 "0x0000000140442C20"
 ]
 },
+"SkillList_140CCF180": {
+"pFirst": [
+0,
+8,
+"Skill_140CCF180* pFirst;",
+"0x0000000140CCF180"
+]
+},
 "SkillList_140D0E260": {
 "pLeft": [
 16,
@@ -301729,6 +301779,32 @@
 8,
 "short* pData;",
 "0x0000000140442C20"
+]
+},
+"Skill_140CCF180": {
+"nLevel": [
+56,
+4,
+"int nLevel;",
+"0x0000000140CCF180"
+],
+"nOwner": [
+68,
+4,
+"int nOwner;",
+"0x0000000140CCF180"
+],
+"pNext": [
+8,
+8,
+"Skill_140CCF180* pNext;",
+"0x0000000140CCF180"
+],
+"pRecord": [
+0,
+8,
+"Record_1401B7560* pRecord;",
+"0x0000000140CCF180"
 ]
 },
 "Skill_140D0E260": {
@@ -312531,6 +312607,20 @@
 4,
 "int nFlags;",
 "0x000000014029D570"
+]
+},
+"StatList_140CCF180": {
+"aStates": [
+2864,
+8,
+"unsigned int aStates[2];",
+"0x0000000140CCF180"
+],
+"nFlags": [
+28,
+4,
+"int nFlags;",
+"0x0000000140CCF180"
 ]
 },
 "StatNode_140393600": {
@@ -351363,6 +351453,32 @@
 4,
 "int nType;",
 "0x0000000140CC6490"
+]
+},
+"Unit_140CCF180": {
+"nType": [
+0,
+4,
+"int nType;",
+"0x0000000140CCF180"
+],
+"nVersion": [
+445,
+1,
+"unsigned char nVersion;",
+"0x0000000140CCF180"
+],
+"pSkills": [
+256,
+8,
+"SkillList_140CCF180* pSkills;",
+"0x0000000140CCF180"
+],
+"pStats": [
+136,
+8,
+"StatList_140CCF180* pStats;",
+"0x0000000140CCF180"
 ]
 },
 "Unit_140D00B50": {

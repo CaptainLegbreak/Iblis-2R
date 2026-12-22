@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140BBF6C0",
  "target": "FactoryCache_140BBF6C0::Call",
  "problems": [
@@ -24,5 +24,7 @@
  "contributor": "claude",
  "chat": "2r-w3zu",
  "attempts": 4,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:14:52"
 }

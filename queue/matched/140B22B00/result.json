@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140B22B00",
  "target": "Owner_140B22B00::sub_0000000140B22B00",
  "problems": [
@@ -36,5 +36,7 @@
    "last_problem": "sub_0000000140B22B00: ours is 165 bytes, the original is 150",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:14:52"
 }
