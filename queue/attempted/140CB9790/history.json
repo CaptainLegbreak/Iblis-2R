@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:35:10Z",
+  "released": "2026-12-22 09:42:10Z",
+  "reason": "Skill entry Set(source, skill, second, level). Candidate in work/ is the same size: left are rbp's save slot (original r8's home 0x80, ours r9's 0x88) and the order of 'mov [rdi+0x96c], eax' / 'mov r8, rsi' / 'lea rdx' before the CB98B0 call and of 'lea rcx' / 'mov rdx, rax' before MoveFrom. The rest (null-first version read, if/else for the 16-byte rect copy, string temp dtor with a local data pointer) matches.",
+  "compiles": 2,
+  "distance": 25,
+  "last_problem": "Entry_140CB9790::Set: 25 byte(s) differ, first at +0x69: ours 88 00 00 00 0f b6 68 07 / original 80 00 00 00 0f b6 68 07",
+  "best": true
+ }
+]
