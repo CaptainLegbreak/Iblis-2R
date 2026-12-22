@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 06:08:30Z",
   "reason": "not compiled: SSE intrinsic family"
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-22 06:13:28Z",
+  "reason": "assembly-language routine (same hand-written frame as 0x140007620: args spilled above push rbp/mov rbp,rsp, xmm6/xmm7 saved with movdqa below it, rsi/rdi pushed after; SSE2 with prefetcht2, a video filter). Inline asm is forbidden: needs the owner's call"
  }
 ]
