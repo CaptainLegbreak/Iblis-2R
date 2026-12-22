@@ -1,3 +1,4 @@
+#include <math.h>
 namespace
 {
 struct D2UIPointStrc
@@ -66,8 +67,8 @@ struct Splitter_1406AFFA0 : D2UIWidgetStrc
 
 namespace
 {
-// The verified size difference, kept in this unit for its register knowledge, as LTCG had.
 // Returns how much larger the widget is than its linked widget, in height for orientation 2 and in width otherwise.
+// The verified getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG did.
 // 0x00000001406AFFA0
 __declspec(noinline) int sub_00000001406AFFA0(Splitter_1406AFFA0* pWidget)
 {
@@ -80,35 +81,74 @@ __declspec(noinline) int sub_00000001406AFFA0(Splitter_1406AFFA0* pWidget)
 }
 }
 
-extern "C" float __cdecl fabsf(float);
-#pragma intrinsic(fabsf)
-
-// The widget's own rectangle without asking the parent: a fitToParent widget sits at the origin.
-inline D2UIRectStrc GetOwnRect_1406B1C80(const D2UIWidgetStrc* pWidget)
+namespace
 {
-    D2UIRectStrc tRect;
+// GetRect where only the position is wanted: a widget that fits its parent is at the origin.
+inline D2UIRectStrc GetPlace_1406B1C80(const D2UIWidgetStrc* pWidget)
+{
     if (pWidget->bFitToParent)
-    {
-        tRect.tPosition.nX = 0;
-        tRect.tPosition.nY = 0;
-        tRect.tSize.nX = 0;
-        tRect.tSize.nY = 0;
-    }
-    else
-        tRect = pWidget->tRect;
-    return tRect;
+        return D2UIRectStrc(0, 0, 0, 0);
+    return pWidget->tRect;
 }
 
-// The linked widget's offset (its y in orientation 2, else its x) as a positive fraction of the size difference.
+// Where the linked widget stands, as a share of the room it can move in.
 // 0x00000001406B1C80
-float sub_00000001406B1C80(Splitter_1406AFFA0* pWidget)
+__declspec(noinline) float sub_00000001406B1C80(Splitter_1406AFFA0* pWidget)
 {
-    const D2UIWidgetStrc* pOther = pWidget->pOther;
-    int nValue;
-    if (pWidget->nOrientation == 2)
-        nValue = GetOwnRect_1406B1C80(pOther).tPosition.nY;
-    else
-        nValue = pOther->bFitToParent ? 0 : pOther->tRect.tPosition.nX;
-    float fValue = (float)nValue;
-    return fabsf(fValue / (float)sub_00000001406AFFA0(pWidget));
+    int nPosition = pWidget->nOrientation == 2 ? GetPlace_1406B1C80(pWidget->pOther).tPosition.nY : GetPlace_1406B1C80(pWidget->pOther).tPosition.nX;
+    return fabsf((float)nPosition / (float)sub_00000001406AFFA0(pWidget));
+}
+}
+
+class Child_1406AF460
+{
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Update();
+
+    char pad08[0x48];
+    bool bActive;                           // 0x50
+};
+
+struct Owner_688CF0;
+struct Object_1406AF460
+{
+    char pad00[0x58];
+    Child_1406AF460** ppChildren;           // 0x58
+    unsigned long long nChildren;           // 0x60
+    char pad68[0xC0 - 0x68];
+    Owner_688CF0* pScroll;           // 0xC0
+};
+
+struct Owner_6B2930;
+void sub_00000001406B2930(Owner_6B2930* owner);   // 0x00000001406B2930
+void sub_0000000140688CF0(Owner_688CF0* p, float ratio, bool manual);   // 0x0000000140688CF0
+
+inline void Scroll_1406AF460(Owner_688CF0* p, float fRatio) { sub_0000000140688CF0(p, fRatio, true); }
+inline void ScrollB_1406AF460(Owner_688CF0* p, float fRatio, bool b) { sub_0000000140688CF0(p, fRatio, b); }
+// Updates the active children; the first time, looks up the scroll controller and gives it the current position.
+// 0x00000001406AF460
+void sub_00000001406AF460(Object_1406AF460* pObject)
+{
+    Child_1406AF460** ppEnd = pObject->ppChildren + pObject->nChildren;
+    for (Child_1406AF460** ppChild = pObject->ppChildren; ppChild != ppEnd; ++ppChild)
+    {
+        if ((*ppChild)->bActive)
+            (*ppChild)->Update();
+    }
+
+    if (!pObject->pScroll)
+    {
+        sub_00000001406B2930(reinterpret_cast<Owner_6B2930*>(pObject));
+        if (Owner_688CF0* pScroll = pObject->pScroll)
+        {
+            float fRatio = sub_00000001406B1C80(reinterpret_cast<Splitter_1406AFFA0*>(pObject));
+            sub_0000000140688CF0(pScroll, fRatio, true);
+        }
+    }
 }

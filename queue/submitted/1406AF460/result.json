@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406AF460",
+ "target": "sub_00000001406AF460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): fabsf, ?A0xe3978286::D2UIPointStrc::D2UIPointStrc, ?A0xe3978286::D2UIRectStrc::D2UIRectStrc, GetRectInlined_1406AFFA0, ?A0xe3978286::GetPlace_1406B1C80"
+ ],
+ "functions_verified": [
+  "0x0000000140667940",
+  "0x00000001406AF460",
+  "0x00000001406AFFA0",
+  "0x00000001406B1C80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eae94dd6f2da8ea35278017714bd350325ae10c02395d38543dde73cf58c6441",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:06:08",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 06:31:52",
+   "released": "2026-12-14 06:34:20",
+   "reason": "LTCG register knowledge: r11 kept across a call",
+   "compiles": 4,
+   "distance": 9,
+   "last_problem": "sub_00000001406AF460: 9 byte(s) differ, first at +0x4d: ours 48 8b 9e c0 00 00 00 48 / original 4c 8b 9e c0 00 00 00 4d",
+   "best": true
+  },
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:28:15Z",
+   "released": "2026-12-22 11:38:05Z",
+   "reason": "pTarget is kept in r11 because 0x1406B1C80 is known not to touch it; its body is in the unit and one store short of equal, see NOTES",
+   "compiles": 1,
+   "distance": 1007,
+   "last_problem": "sub_00000001406B1C80: ours is 117 bytes, the original is 110"
+  }
+ ]
+}
