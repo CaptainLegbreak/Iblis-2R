@@ -23,3 +23,7 @@ epilogue, the loop compares an edx copy of the key, and pHint stays in r8 (ours 
 554 of 555 bytes (from 530) by returning the last pair of FindInsertPos with a conditional expression, but the block layout is still
 different: the original has the search loop in the middle and one shared epilogue for the search's returns, and saves rsi+rdi (home
 slots) where ours saves rbx only. pHint stays in r8 and the key in r11d in the original.
+
+## 2r-cx7a (claude), 2026-12-22 22:33:15Z
+
+The search as a goto target in the middle of the source gives the same code as at the end (577 bytes; the best source stays): block order is not taken from the source here. Nothing new solved.

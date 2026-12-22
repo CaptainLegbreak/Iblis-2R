@@ -31,5 +31,15 @@
   "distance": 1001,
   "last_problem": "Tree_140C6A5F0::GetInsertPos: ours is 554 bytes, the original is 555",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:40:53Z",
+  "released": "2026-12-22 22:33:15Z",
+  "reason": "The search as a goto target in the middle of the source gives the same code as at the end (577 bytes; the best source stays): block order is not taken from the source here. Nothing new solved.",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "Tree_140C6A5F0::GetInsertPos: ours is 577 bytes, the original is 555"
  }
 ]
