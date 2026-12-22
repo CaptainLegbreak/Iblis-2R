@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:01:07Z",
+  "released": "2026-12-22 19:07:32Z",
+  "reason": "logic complete, 21 bytes short: the slot table base and nSlot*0x1C are hoisted into registers where the original recomputes each lookup (same family as 0x140150100)",
+  "compiles": 9,
+  "distance": 1021,
+  "last_problem": "sub_00000001401504C0: ours is 319 bytes, the original is 340",
+  "best": true
+ }
+]
