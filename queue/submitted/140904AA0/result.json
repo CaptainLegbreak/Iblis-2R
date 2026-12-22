@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140904AA0",
+ "target": "Owner_140904AA0::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Part_140904AA0::~Part_140904AA0, Part_140904AA0::Part_140904AA0, Whole_140904AA0::~Whole_140904AA0, Whole_140904AA0::Whole_140904AA0, Text_140904AA0::Text_140904AA0, Item_140904AA0::Item_140904AA0, Item_140904AA0::~Item_140904AA0, Vector_140904AA0::MoveRange, Vector_140904AA0::begin, Vector_140904AA0::end, Vector_140904AA0::Reserve, Vector_140904AA0::Add"
+ ],
+ "functions_verified": [
+  "0x0000000140904AA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e0b77df0cbfb49277e14833fbd777da8407604464ff6e287cb79704e6843b5ee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:07:48",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": []
+}
