@@ -34,5 +34,11 @@
   "contributor": "claude",
   "time": "2026-12-22 06:35:34Z",
   "reason": "Arxan-protected, not a target: opaque-predicate junk and rdtsc woven in after the call to 0x140105ED0 (already marked protected); the survey missed this caller. Owner may want it added to build/protected.json."
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-22 07:04:55Z",
+  "reason": "Arxan junk bytes after the call to protected 140105ED0 are in the function body; not compilable"
  }
 ]
