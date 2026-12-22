@@ -1,9 +1,0 @@
-struct SoundCount_140D5DE20{void* unknown;int count;};
-struct SoundData_140D5DE20{void* unknown;SoundCount_140D5DE20* refs;void* native;};
-struct SoundHandle_140D5DE20{SoundData_140D5DE20* data;};
-inline unsigned char IsEmpty_140D5DE20(SoundCount_140D5DE20* refs){if(refs)return refs->count==0;return true;}
-struct SoundOwner_140D5DE20{void** vtable;bool Invalid(SoundHandle_140D5DE20* handle){return ((bool(*)(SoundOwner_140D5DE20*,SoundHandle_140D5DE20*))vtable[54])(this,handle);}};
-bool sub_0000000140D593E0(SoundOwner_140D5DE20*,SoundHandle_140D5DE20*,int); // 0x0000000140D593E0
-// Inferred sound-channel pending parameter update, with handle-count validity check.
-// 0x0000000140D5E160
-bool sub_0000000140D5E160(SoundOwner_140D5DE20* self,SoundHandle_140D5DE20* handle,void* value){if(!handle->data)return false;if(IsEmpty_140D5DE20(handle->data->refs)>0)return false;if(self->Invalid(handle))return false;auto native=(char*)handle->data->native;if(!native)return false;*(unsigned*)(native+0xA4)|=0x200000;*(unsigned*)(native+0xA8)|=0x200000;*(void**)(native+0xD0)=value;return sub_0000000140D593E0(self,handle,0);}
