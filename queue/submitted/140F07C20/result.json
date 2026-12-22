@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F07C20",
+ "target": "sub_0000000140F07C20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EntryArray_140F07C20::Absorb, Swap_140F07C20, Swap_140F07C20, <lambda_b258111701d922b597a51e6dcaa2f25c>::operator(), <lambda_b258111701d922b597a51e6dcaa2f25c>::<lambda_b258111701d922b597a51e6dcaa2f25c>, <lambda_c761f1eb4c94e0f8470de01e1ee23391>::operator(), <lambda_c761f1eb4c94e0f8470de01e1ee23391>::<lambda_c761f1eb4c94e0f8470de01e1ee23391>"
+ ],
+ "functions_verified": [
+  "0x0000000140F07C20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a646c5677ebd27bdc5bfec1fee0055b2649406ed6ec1b2b1edde3d73b82aec1e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:34:35",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:39:25",
+   "released": "2026-12-19 22:43:39",
+   "reason": "same length; rsi/rdi swap as in 140F07D70/140F07AF0",
+   "compiles": 6,
+   "distance": 33,
+   "last_problem": "sub_0000000140F07C20: 40 byte(s) differ, first at +0x11: ours b9 90 00 00 00 48 8b f1 / original b1 90 00 00 00 48 8b f9",
+   "best": true
+  }
+ ]
+}
