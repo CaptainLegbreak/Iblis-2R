@@ -1,0 +1,71 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014043DF20",
+ "target": "ACT3Q5_Callback11_ScrollMessage",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2OptionalBoolStrc::D2OptionalBoolStrc, QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, QUESTRECORD_ClearQuestState, QUESTS_GetGlobalState, QUESTS_SetGlobalState, UNITS_GetUnitId, QUESTS_AddPlayerGUID"
+ ],
+ "functions_verified": [
+  "0x000000014043DF20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x259",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x27f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2a5",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2cb",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ad9ae47656e9e667608800f93316c98c5b482a396e2776755ed02c81425f0c00",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 15:21:28",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 22:55:33",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "the bytes match, but the target reads or writes through a hand-written volatile cast. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it.",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

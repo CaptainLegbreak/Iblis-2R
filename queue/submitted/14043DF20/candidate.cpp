@@ -176,16 +176,13 @@ void ACT3Q5_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
     {
         if (nMessageIndex == 594)
         {
+            // a local pointer keeps the two calls apart until the branches are laid out
+            void (*const pfStateDebug)(D2QuestDataStrc*, int) = QUESTS_StateDebug;
             if (QUESTS_GetGlobalState(pQuestArg->pGame, 17, 13) == 1)
-            {
-                QUESTS_StateDebug(pQuestData, 2);
-                const_cast<volatile D2Act3Quest5Strc*>(pQuestDataEx)->bOrmusActivated = 1;
-            }
+                pfStateDebug(pQuestData, 2);
             else
-            {
                 QUESTS_StateDebug(pQuestData, 3);
-                pQuestDataEx->bOrmusActivated = 1;
-            }
+            pQuestDataEx->bOrmusActivated = 1;
             sub_000000014036B620(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
         }
     }
