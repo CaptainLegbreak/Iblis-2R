@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 04:11:39Z
-
 candidate.cpp has the full logic: under the SRW lock at g_0000000142090630, walk the 0x144 records of 0x190 bytes at g_000000014206DA90; a record hits when it is in use (+0) and the query's ids (0xFFFF = any) equal one of its fields (+0x08, +0x18, +0x10, +0x14, +0x1C twice), or any of its nSubCount (+0x70) sub entries (0x70 bytes from +0x80) has a matching id at +0/+4/+8; each hit sets bit i in the dirty bitset of *g_0000000141F70400 (+8) and its flag byte.
 
 Two differences remain:
