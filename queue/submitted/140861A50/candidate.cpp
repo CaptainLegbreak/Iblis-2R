@@ -9,7 +9,7 @@ struct Vector3_140861A50
 {
     float x, y, z;
 };
-extern const Vector3_140861A50 g_000000014165BB70;   // 0x000000014165BB70
+static const Vector3_140861A50 g_000000014165BB70 = { 1.0f, 1.0f, 1.0f };   // 0x000000014165BB70
 
 // The 0x60-byte component.
 struct Component_140861A50
