@@ -1812,3 +1812,24 @@ About 200 functions came from solved ones that differ by a member, a size or an 
 - **`*pData = 0` and `aBuffer[0] = 0`** in an inline-buffer string's constructor place the byte store differently
   (0x14141E560).
 - **An 8-byte zero over two ints** (`nCachedSize` and `aHasBits`): the int first, then `memset(aHasBits, 0, 4)`.
+
+## A second pass over what came back (2r-cx7a, 2026-12-22)
+
+- **"Verifier could not reproduce the submission" usually means a name, not code.** 43 such functions were open; 39 of their
+  last sources still compared byte-equal and only disagreed with names, prototypes or global types that were verified after they
+  were submitted. `contrib/families/near/bounced.py` lists them; `autofix.py`, `confix.py` (names, global types) and `subm.py`
+  (protobuf sub-message MergeFrom) settle most without a thought. Look at it before opening something new, and check your own
+  chat's submissions there: nothing else tells you that one came back.
+- **A port must take the strings from the image too.** `nport.py` moves addresses, not text: for a protobuf AddDesc run
+  `addfix.py` (file path, first line, descriptor size, .proto name). Two vtables that share one address in the twin may be two in
+  the target: a `lea rsi` kept across two objects in our code is the sign (0x14122BF30).
+- **`cmp; mov byte [flag], 0` or a skipped store**: a `je`/`jl` target a few bytes off tells whether a clearing store belongs
+  inside or outside the `if` (0x140C0ABC0, 0x140FBD8D0 outside, 0x140CAA340 inside).
+- **`test rdi, rdi` before the free in a deleting destructor** survives only when the members before it are destroyed through
+  their own member function (`tOptional.Reset()`); a direct `pThis->bHasValue = false` tells the compiler pThis isn't null
+  (0x140D2E3B0).
+- **A settings accessor** (0x1400A55E0, 0x1400A4E60, 0x1400A3F20): a class derived from the common setting whose constructor
+  passes a callable holding a plain function (vtable 0x141719FC8, then the function) and sets the vtable 0x14171A5A0.
+- **Widgets looked up by name and type** (0x140D0BC50, 0x140189780): the `FindTyped<pfnType>` template of 0x140CB3A40.
+- **A 24-byte record copied `movups` + `movsd`** is a plain struct of 24 bytes; giving it a copy constructor over two parts
+  adds biased pointers (0x1402C84B0).
