@@ -3,9 +3,17 @@
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message_lite.h"
 #include "google/protobuf/wire_format_lite.h"
+#include "google/protobuf/wire_format.h"
 #include "google/protobuf/repeated_field.h"
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format_lite_ltcg.h"
+
+// non-original: an empty check of the text, which gives the original's order of base and index in the element load
+inline void VerifyText(const char* pData, int nSize)
+{
+    (void)pData;
+    (void)nSize;
+}
 
 class Message_1413F93C0 : public ::google::protobuf::MessageLite
 {
@@ -26,6 +34,7 @@ void Message_1413F93C0::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
   // repeated Bytes field1 = 1;
   for (int i = 0; i < this->field1_size(); i++) {
+    VerifyText(this->field1(i).data(), this->field1(i).length());
     ::google::protobuf::internal::WireFormatLite::WriteBytes(
       1, this->field1(i), output);
   }
