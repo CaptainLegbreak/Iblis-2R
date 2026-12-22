@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140F0E850: ours is 168 bytes, the original is 171",
   "best": true
+ },
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:33:51Z",
+  "released": "2026-12-22 10:42:58Z",
+  "reason": "3 bytes over: the owner's sub-objects (lock at +0x30, array at +0x20) stay in registers of their own instead of being folded onto rdi. About 40 forms tried: scoped lock through its parameter and through the member, grouped sub-objects with own methods, inlined accessors.",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_0000000140F0E850: ours is 174 bytes, the original is 171"
  }
 ]
