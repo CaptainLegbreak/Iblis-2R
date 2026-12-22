@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 19:03:17Z",
+  "reason": "lobby RPC stub (InviteRequest, inline closure with vtable g_00000001417FF138 moved into a callable slot, 0x141401AB0); no matched sibling stub to build from yet"
+ }
+]
