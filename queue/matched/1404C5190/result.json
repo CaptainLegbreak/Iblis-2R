@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404C5190",
+ "target": "sub_00000001404C5190",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Utf8State_140BC9980::Fail"
+ ],
+ "functions_verified": [
+  "0x00000001404C5190",
+  "0x0000000140BC9980"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rsi home +0x10 -> +0x18, r12 home +0x18 -> +0x20; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "53b5e22b425f38f1fd2eb1d9e2237058bd87e5ee62df6e09bbf28afab6affe87",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:08:13",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:09:04"
+}

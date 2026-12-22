@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411064D0",
+ "target": "Owner_141106790::sub_00000001411064D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::~Function_14008F8C0, KeptImpl_1411064D0::KeptImpl_1411064D0, Message_00000001411765B0::CopyFrom, Message_0000000141177B00::second, Lock_1411064D0::Lock_1411064D0, Lock_1411064D0::~Lock_1411064D0, ?0UKeptImpl_1411064D0"
+ ],
+ "functions_verified": [
+  "0x00000001411064D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "31a714d666324374552998b5675d9bb7da55785c68ae2babd34250a9f2ac26f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:07:59",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:09:04"
+}

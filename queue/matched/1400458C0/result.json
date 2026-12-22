@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400458C0",
+ "target": "sub_00000001400458C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IdList_1400458C0::IdList_1400458C0, IdList_1400458C0::~IdList_1400458C0, GetIdList_1400458C0"
+ ],
+ "functions_verified": [
+  "0x00000001400458C0",
+  "0x00000001415BE340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (145 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "976cbddea90a483a23d711c45d0c14fd57625e536de5bb1bd2273d01db78fe67",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:08:15",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 08:10:45",
+   "released": "2026-12-14 08:13:01",
+   "reason": "bytes match after the PGO guard move (static in an inline getter keeps the zero stores; signed capacity test in the atexit dtor), but the original has 3 chained unwind entries from the shrink-wrapped rbx save on the inlined guard path and pgo.py's rewrite leaves ours with 1. Needs pgo.py to emit chained entries, or a source form where MSVC puts the initialiser on the fall-through",
+   "compiles": 5,
+   "distance": 1009,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (145 bytes)): sub_00000001400458C0: 1 unwind entries on our side, 3 on the original",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:09:04"
+}
