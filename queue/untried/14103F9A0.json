@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 06:47:45Z",
   "reason": "SSE intrinsics family, skipped for higher-yield work"
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-22 06:53:32Z",
+  "reason": "two-lane version of the SSE2 mask-lane count family (0x14103FC20, 0x14103D6B0: table 0x1416D1CF0); left with that family"
  }
 ]
