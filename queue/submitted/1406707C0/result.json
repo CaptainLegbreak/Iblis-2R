@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406707C0",
+ "target": "Request_1406707C0::Request_1406707C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Initializer_0000000140157A00::Initializer_0000000140157A00, String_1406707C0::String_1406707C0, String_1406707C0::~String_1406707C0"
+ ],
+ "functions_verified": [
+  "0x00000001406707C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x46",
+  "moved the static guard's initialiser inline at +0x62 (50 bytes)",
+  "the instructions around the TLS read put in the image's order (2 instructions at +0x46): the index load LTCG folded held them"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f385cb7067e9b18102237239be5c69178ab8f59c5538c879aff9e857474835b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:08:34",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 3,
+ "history": []
+}
