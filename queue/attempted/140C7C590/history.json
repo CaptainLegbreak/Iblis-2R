@@ -9,5 +9,15 @@
   "distance": 33,
   "last_problem": "Pair_140C7C590::Pair_140C7C590: 33 byte(s) differ, first at +0x4: ours 08 48 89 74 24 10 57 48 / original 10 48 89 74 24 18 57 48",
   "best": true
+ },
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:13:17Z",
+  "released": "2026-12-22 10:18:53Z",
+  "reason": "only the home slots (original skips rcx's) and which register holds the second string's inline buffer; destructor on the strings, noexcept, assign-through-reference temporaries tried",
+  "compiles": 2,
+  "distance": 33,
+  "last_problem": "Pair_140C7C590::Pair_140C7C590: 33 byte(s) differ, first at +0x4: ours 08 48 89 74 24 10 57 48 / original 10 48 89 74 24 18 57 48"
  }
 ]
