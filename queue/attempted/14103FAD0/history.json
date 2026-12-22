@@ -8,5 +8,15 @@
   "compiles": 9,
   "distance": null,
   "last_problem": "sub_000000014103FAD0: ours ends after 317 bytes, but the original continues (next byte 41)"
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:50:01Z",
+  "released": "2026-12-22 08:58:30Z",
+  "reason": "the stream pointer of the loop is in rdx (loaded before the end is computed), ours in rax, and two loads of the uniform case are swapped; family shape in NOTES.md",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_000000014103FAD0: ours ends after 320 bytes, but the original continues (next byte 53)"
  }
 ]
