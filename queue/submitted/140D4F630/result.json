@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D4F630",
+ "target": "sub_0000000140D4F630",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140D4F630::String_140D4F630, CreditsTextHolder_140D4F630::CreditsTextHolder_140D4F630, ?0$0BC"
+ ],
+ "functions_verified": [
+  "0x0000000140D4F630"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "05fdebd75d8f2a40fea1b04f8a456ca28ef4100da9b3dd1c926efbd6fbc0fa84",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:30:29",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:27:28Z",
+   "released": "2026-12-22 13:35:57Z",
+   "reason": "near miss, 1 byte: separate zero register for 0x180/0x188",
+   "compiles": 14,
+   "distance": 1001,
+   "last_problem": "sub_0000000140D4F630: ours is 375 bytes, the original is 376",
+   "best": true
+  }
+ ]
+}

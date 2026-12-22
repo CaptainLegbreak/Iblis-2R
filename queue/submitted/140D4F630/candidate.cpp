@@ -1,5 +1,4 @@
 #include <new>
-#include <atomic>
 
 struct Allocator_140D4F630
 {
@@ -7,11 +6,10 @@ struct Allocator_140D4F630
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
-extern const char g_000000014179F7A8[];   // 0x000000014179F7A8
 extern const char g_000000014173E278[];   // 0x000000014173E278
-void* sub_0000000140666EE0(void* pMemory, void* pFirst, void* pSecond);   // 0x0000000140666EE0
 // iblis: differs the caller passes the constructor its two arguments, which its body may never read
 void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+// iblis: differs this unit's own types for the same values
 
 // A string with a 16-byte inline buffer; the capacity's top bit marks storage it doesn't own.
 struct String_140D4F630
@@ -35,30 +33,24 @@ struct String_140D4F630
     }
 };
 
-#pragma pack(push, 4)
+#pragma pack(push, 1)
 struct Slot_140D4F630
 {
-    std::atomic<void*> p{nullptr};          // 0x00
-    bool b = false;                         // 0x08
+    void* p;                                // 0x00
+    bool b;                                 // 0x08
 };
 #pragma pack(pop)
 
 struct Base_140D4F630
 {
-    const void* pVtbl;                      // 0x000
+    virtual void Slot0();
     char unk0x008[0x88 - 0x8];
 
-    Base_140D4F630(void* pFirst, void* pSecond) { sub_0000000140666EE0(this, pFirst, pSecond); }
-};
-
-// The object's vtable goes in before its members are set.
-struct Derived_140D4F630 : Base_140D4F630
-{
-    Derived_140D4F630(void* pFirst, void* pSecond) : Base_140D4F630(pFirst, pSecond) { pVtbl = g_000000014179F7A8; }
+    Base_140D4F630(void* pFirst, void* pSecond);   // 0x0000000140666EE0
 };
 
 // The credits screen's text holder widget.
-struct CreditsTextHolder_140D4F630 : Derived_140D4F630
+struct CreditsTextHolder_140D4F630 : Base_140D4F630
 {
     String_140D4F630 tText;                 // 0x088
     void* p0B0;                             // 0x0B0
@@ -85,14 +77,16 @@ struct CreditsTextHolder_140D4F630 : Derived_140D4F630
     void* p168;                             // 0x168
     void* p170;                             // 0x170
     float f178;                             // 0x178
+    char pad17C[4];
     Slot_140D4F630 t180;                    // 0x180
     int n18C;                               // 0x18C
 
+    void Slot0() override;                  // 0x0000000140D4F4C0
     CreditsTextHolder_140D4F630(void* pFirst, void* pSecond)
-        : Derived_140D4F630(pFirst, pSecond), tText(), p0B0(0), p0B8(0), p0C0(0), p0C8(0), n0D0(0), p0D8(0), p0E0(0),
+        : Base_140D4F630(pFirst, pSecond), tText(), p0B0(0), p0B8(0), p0C0(0), p0C8(0), n0D0(0), p0D8(0), p0E0(0),
           p0E8(0), b0F0(true), pNameVtbl(g_000000014173E278), tName("CreditsTextHolder"), pOwner(this), p130(0),
           p138(0), p140(0), b148(true), b149(true), b14A(false), p150(0), p158(0), p160(0), p168(0), p170(0),
-          f178(1.0f),  n18C(0)
+          f178(1.0f), t180(), n18C(0)
     {
     }
 };
