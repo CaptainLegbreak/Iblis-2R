@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::channel::v2::MemberAddedNotification::GetMetadata, as protoc wrote it in channel_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_00000001411DE450(void* p1, void* p2);   // 0x00000001411DE450
-extern void* g_0000000141F66D38;   // 0x0000000141F66D38
-extern void* g_0000000141F66D30;   // 0x0000000141F66D30
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+extern const ::google::protobuf::Descriptor* MemberAddedNotification_descriptor_;   // 0x0000000141F66D38
+extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberAddedNotification_reflection_;   // 0x0000000141F66D30
+void protobuf_AssignDescriptorsOnce();   // 0x00000001411DE450
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x00000001411F0510
-void** sub_00000001411F0510(void* p1, void** pOut)
-{
-    sub_00000001411DE450(p1, pOut);
-    pOut[0] = g_0000000141F66D38;
-    pOut[1] = g_0000000141F66D30;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::channel::v2::MemberAddedNotification::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = MemberAddedNotification_descriptor_;
+  metadata.reflection = MemberAddedNotification_reflection_;
+  return metadata;
 }

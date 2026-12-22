@@ -1,52 +1,37 @@
-struct Unknown_14074CA20
-{
-    void* p0;                  // 0x00
-    void* p8;                           // 0x08 (non-null when there are unknown fields)
-};
+// bgs::protocol::friends::v2::client::FriendOfFriend::SerializeWithCachedSizes, as protoc wrote it in friends_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/friends_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct String_14074CA20
-{
-    char* pData;               // 0x00
-    unsigned long long nSize;  // 0x08
-};
-
-struct Message_1411D8340
-{
-    void* pVtbl;                            // 0x00
-    Unknown_14074CA20* pUnknown;            // 0x08
-    unsigned int nHasBits;                  // 0x10
-    char unk0x14[0x04];
-    unsigned long long nFirst;              // 0x18 (field 1)
-    String_14074CA20* pThird;               // 0x20 (field 3)
-    String_14074CA20* pFourth;              // 0x28 (field 4)
-    unsigned int nSecond;                   // 0x30 (field 2)
-};
-
-void sub_0000000140A6BA30(void* pTarget, int nValue);   // 0x0000000140A6BA30
-void sub_0000000140A6BC10(void* pTarget, unsigned long long nValue);   // 0x0000000140A6BC10
-void sub_0000000140A7C730(int nField, const String_14074CA20* pValue, void* pOutput);   // 0x0000000140A7C730
-void Forward(Unknown_14074CA20** ppUnknown, void* pOutput);   // 0x0000000140A6CB10
-
-// Serializes fields 1 (uint64), 2 (uint32), 3 and 4 (strings), then any unknown fields.
 // 0x00000001411D8340
-void sub_00000001411D8340(Message_1411D8340* pThis, void* pOutput)
-{
-    if (*(unsigned char*)&pThis->nHasBits & 1)
-    {
-        const unsigned long long nValue = pThis->nFirst;
-        sub_0000000140A6BA30(pOutput, 8);
-        sub_0000000140A6BC10(pOutput, nValue);
-    }
-    if ((unsigned char)(pThis->nHasBits >> 1) & 1)
-    {
-        const unsigned int nValue = pThis->nSecond;
-        sub_0000000140A6BA30(pOutput, 0x10);
-        sub_0000000140A6BA30(pOutput, nValue);
-    }
-    if ((unsigned char)(pThis->nHasBits >> 2) & 1)
-        sub_0000000140A7C730(3, pThis->pThird, pOutput);
-    if ((unsigned char)(pThis->nHasBits >> 3) & 1)
-        sub_0000000140A7C730(4, pThis->pFourth, pOutput);
-    if (pThis->pUnknown && pThis->pUnknown->p8)
-        Forward(&pThis->pUnknown, pOutput);
+void bgs::protocol::friends::v2::client::FriendOfFriend::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.friends.v2.client.FriendOfFriend)
+  // optional uint64 id = 1;
+  if (has_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(1, this->id(), output);
+  }
+
+  // optional uint32 level = 2;
+  if (has_level()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->level(), output);
+  }
+
+  // optional string full_name = 3;
+  if (has_full_name()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      3, this->full_name(), output);
+  }
+
+  // optional string battle_tag = 4;
+  if (has_battle_tag()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      4, this->battle_tag(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.friends.v2.client.FriendOfFriend)
 }

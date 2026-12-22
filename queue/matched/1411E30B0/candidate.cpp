@@ -1,28 +1,13 @@
-struct IMessage
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool IsInitialized();
-};
-struct Message
-{
-    void* pVtbl;
-    void* p8;
-    unsigned char nHasBits;
-    IMessage* pOptions;
-};
-extern Message* g_0000000141E0FD20;   // 0x0000000141E0FD20
+// bgs::protocol::channel::v2::GetChannelResponse::IsInitialized, as protoc wrote it in channel_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001411E30B0
-bool sub_00000001411E30B0(Message* pThis)
-{
-    if (pThis->nHasBits & 1)
-    {
-        IMessage* pOptions = pThis->pOptions ? pThis->pOptions : g_0000000141E0FD20->pOptions;
-        if (!pOptions->IsInitialized())
-            return false;
-    }
-    return true;
+bool bgs::protocol::channel::v2::GetChannelResponse::IsInitialized() const {
+
+  if (has_channel()) {
+    if (!this->channel().IsInitialized()) return false;
+  }
+  return true;
 }

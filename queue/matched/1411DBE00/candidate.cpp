@@ -1,50 +1,32 @@
-struct Node_1411DBE00
-{
-    void* p0;
-    void* p8;
-};
+// bgs::protocol::recent_players::v1::client::RecentPlayersState::ByteSize, as protoc wrote it in recent_players_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v1/recent_players_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v1/recent_players_types.ltcg.h"
 
-struct Metadata_1411DBE00
-{
-    Node_1411DBE00* pNode;
-    int Size();   // 0x0000000140A6CFB0
-};
-
-struct Element_1411DBE00;
-
-struct Item_1412B8610;
-int sub_00000001411DC280(Item_1412B8610* pElement);   // 0x00000001411DC280
-
-struct Repeated_1411DBE00
-{
-    Element_1411DBE00** ppElements;         // 0x00
-    int nSize;                              // 0x08
-
-    int size() const { return nSize; }
-    Element_1411DBE00* Get(int nIndex) const { return ppElements[nIndex]; }
-};
-
-struct Message_1411DBE00
-{
-    void* pVtbl;
-    Metadata_1411DBE00 tMetadata;           // 0x08
-    char aUnk10[0x14 - 0x10];
-    int nCachedSize;                        // 0x14
-    Repeated_1411DBE00 tElements;           // 0x18
-
-    int ByteSize();
-};
-
-// Lite message size: one tag byte per element of the repeated message field plus each element's framed size, then
-// any unknown fields; caches the total.
 // 0x00000001411DBE00
-int Message_1411DBE00::ByteSize()
-{
-    int nTotal = tElements.size();
-    for (int i = 0; i < tElements.size(); ++i)
-        nTotal += sub_00000001411DC280(reinterpret_cast<Item_1412B8610*>(tElements.Get(i)));
-    if (tMetadata.pNode && tMetadata.pNode->p8)
-        nTotal += tMetadata.Size();
-    nCachedSize = nTotal;
-    return nTotal;
+int bgs::protocol::recent_players::v1::client::RecentPlayersState::ByteSize() const {
+  int total_size = 0;
+
+  // repeated .bgs.protocol.recent_players.v1.client.RecentPlayer player = 1;
+  total_size += 1 * this->player_size();
+  for (int i = 0; i < this->player_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->player(i));
+  }
+
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
 }
