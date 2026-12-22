@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-22 13:17:05Z",
+  "released": "2026-12-22 16:56:34Z",
+  "reason": "all instructions agree but three locals sit in the frame in the image and in free argument slots in ours; about 39 open functions show the same",
+  "compiles": 2,
+  "distance": 1016,
+  "last_problem": "Store_140C46AC0::sub_0000000140C46AC0+0x43: sub_0000000140C44300 is marked 0x140c44300 but the original uses 0x140ee730c",
+  "best": true
+ }
+]
