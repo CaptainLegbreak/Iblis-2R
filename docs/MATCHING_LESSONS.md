@@ -1654,3 +1654,11 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
   (0x1401F0850 and about 60 more; `contrib/families/near/gen_prop.py`).
 - **Property tables that return nothing**: when the second guard ends in a tail call of `_Init_thread_footer` with no `lea rax` anywhere, the
   function is `void` (0x1404CDD40).
+- **A virtual call on a local whose vtable is known** (`lea r13,[table]; mov [obj],r13; ... call [r13+8]`): our compiler folds the slot's address
+  (`call [rip+8]` or an early load). A `memset` of a member in the constructor, followed by the real zero store, keeps the forwarding late: the
+  memset itself disappears and the call goes through the register (0x1413B54B0).
+- **The same flag byte tested at the start of both arms** (`jne; test byte [p],1` ... `test byte [p],1`): one spelling makes MSVC move the load
+  above the branch. Read it through another type of the same size in one arm (`signed char`), not `volatile`, which stops stack slots from being
+  shared (0x1413B54B0).
+- **push_back of an element that may live in the array**: grow with `Reserve(nCapacity + 1)`, not `nSize + 1`, and construct in an `if`/`else`
+  (one placement new per arm) after naming the slot; a `?:` selects the address first (0x14082D670).
