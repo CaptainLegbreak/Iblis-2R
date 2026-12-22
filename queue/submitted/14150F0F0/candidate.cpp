@@ -1,4 +1,6 @@
 // 0x000000014150F0F0  join the two names of an entry as "first.second"
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct String_140035890
 {
     char* pData;                            // 0x00
@@ -36,6 +38,9 @@ struct Text_14132C9A0
             other.nSize = 0;
             other.nCapacity = 15;
             other.bNotOwned = 1;
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    if (nSize) { _ReadWriteBarrier(); }
+
             other.aBuffer[0] = 0;
         }
         else

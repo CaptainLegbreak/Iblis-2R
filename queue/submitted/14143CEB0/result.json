@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014143CEB0",
+ "target": "sub_000000014143CEB0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014143CEB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c5119ee4eda5d048f194906d36d72e87fc408e1701f94d79baa3ecb78a788056",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:40:36",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:09:30",
+   "released": "2026-12-12 07:11:26",
+   "reason": "closure call: same loads, but the original keeps the closure pointer in r8 and reads its captures after the target object; this compiler schedules them first (register/schedule only)",
+   "compiles": 3,
+   "distance": 26,
+   "last_problem": "sub_000000014143CEB0: 26 byte(s) differ, first at +0x6: ours 41 10 48 8b 12 4c 8b 50 / original c1 48 8b 12 48 8b 48 08",
+   "best": true
+  }
+ ]
+}
