@@ -1,3 +1,4 @@
+// iblis: std:c++17
 struct D2MonsterDataStrc
 {
     char _unk0x00[0x1A];
@@ -17,6 +18,7 @@ struct D2UnitStrc
 };
 
 int sub_0000000140255080(int* pKind);   // 0x0000000140255080
+// iblis: differs this unit declares it on its own view of the same types
 
 struct Tally_1403D33F0
 {
@@ -37,12 +39,17 @@ void sub_00000001403D33F0(Game_1403D33F0* pGame, D2UnitStrc* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 1)
         return;
-    D2MonsterDataStrc* pMonsterData = *(D2MonsterDataStrc* volatile*)&pUnit->pMonsterData;
+    D2MonsterDataStrc* pMonsterData = pUnit->pMonsterData;
     if (!pMonsterData || !(pMonsterData->dwFlags30 & 2))
     {
-        Tally_1403D33F0* pTally = pGame->pTallies[pMonsterData ? pMonsterData->nOwnerIndex : 0];
+        // zero when there is no data, taken from the null pointer itself
+        int nIndex = (int)(long long)pMonsterData;
+        if (pMonsterData)
+            nIndex = pMonsterData->nOwnerIndex;
+        Tally_1403D33F0* pTally = pGame->pTallies[nIndex];
         if (pTally)
         {
+            // non-original: volatile read, keeps the load before the allocator call where the original has it
             pMonsterData = *(D2MonsterDataStrc* volatile*)&pUnit->pMonsterData;
             if (!(pMonsterData && (pMonsterData->wFlags & 8)) && sub_0000000140255080(&pUnit->dwUnitType) != 2)
                 pTally->nCount++;

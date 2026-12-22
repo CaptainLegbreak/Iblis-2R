@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400EDAF0",
+ "target": "sub_00000001400EDAF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetFloat_1400EDAF0"
+ ],
+ "functions_verified": [
+  "0x00000001400EDAF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6c293e4e7acf2d87abac68760101d4d8fd32fd787cae5613e8e59a5751b359c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:31:59",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:37:39Z",
+   "released": "2026-12-22 09:47:47Z",
+   "reason": "JSON vector3 read, unused rcx homed and iterator in its slot (as 1400AB450)",
+   "compiles": 6,
+   "distance": 1006,
+   "last_problem": "Reader_1400EDAF0::ReadVector3: ours is 274 bytes, the original is 280",
+   "best": true
+  }
+ ]
+}

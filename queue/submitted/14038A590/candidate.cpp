@@ -55,9 +55,7 @@ struct Event_14038A590
 
 inline int GetUnitId_14038A590(Unit_14038A590* pUnit)
 {
-    int nId = -1;
-    if (pUnit)
-        nId = pUnit->dwUnitId;
+    int nId = !pUnit ? -1 : pUnit->dwUnitId;
     return nId;
 }
 

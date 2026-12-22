@@ -6,10 +6,10 @@ struct Unit
 {
     int type;
     char padding04[0x08 - 0x04];
-    int nUnitId;                            // 0x08
+    int id;                            // 0x08
 };
 Unit* sub_0000000140073B10(int);   // 0x0000000140073B10
-extern int g_0000000141EBE5EC;   // 0x0000000141EBE5EC
+extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 
 void sub_0000000140132EF0(int nId, int nOther);   // 0x0000000140132EF0
 int sub_0000000140132FE0(int nOwner, int nOther, int nFlag);   // 0x0000000140132FE0
@@ -74,13 +74,14 @@ static Node_0000000140132E90* sub_0000000140132E90(int nId, int nOtherId)
 }
 
 // 0x00000001400E8E20
-void sub_00000001400E8E20(Unit_00000001400E7DA0* pMember, unsigned short wFlags)
+// non-original: __restrict, gives the original's order of loads and stores
+void sub_00000001400E8E20(Unit_00000001400E7DA0* __restrict pMember, unsigned short wFlags)
 {
-    Unit* pPlayer = sub_0000000140073B10(g_0000000141EBE5EC);
-    int nPlayerId = pPlayer ? pPlayer->nUnitId : -1;
+    Unit* pPlayer = sub_0000000140073B10(g_PlayerIndex);
+    int nPlayerId = !pPlayer ? -1 : pPlayer->id;
     D2_ASSERT(pMember);
     sub_0000000140132EF0(nPlayerId, pMember->nId);
-    bool bSet = sub_0000000140132FE0(nPlayerId, pMember->nId, wFlags) == 0;
+    int bSet = sub_0000000140132FE0(nPlayerId, pMember->nId, wFlags) == 0;
     Node_0000000140132E90* pLink = sub_0000000140132E90(nPlayerId, pMember->nId);
     if (pLink)
     {

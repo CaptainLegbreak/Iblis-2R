@@ -30,14 +30,18 @@ struct JsonObject
 
 JsonMember** sub_0000000140069470(JsonObject* pObject, JsonMember** ppOut, const void* pName);   // 0x0000000140069470
 
-// A member read as a float, 0 when the object has no such member (0x1402C2B20).
-inline float GetFloat_1400EDAF0(JsonObject* pObject, const void* pName)
+// The member iterator that a lookup fills.
+struct JsonIterator_1400EDAF0
 {
-    JsonMember* pIt;
-    JsonMember* pFound = *sub_0000000140069470(pObject, &pIt, pName);
+    JsonMember* pMember;
+};
+// A member read as a float, 0 when the object has no such member (0x1402C2B20).
+inline float GetFloat_1400EDAF0(JsonObject* pObject, JsonIterator_1400EDAF0& tIt, const void* pName)
+{
+    struct W { JsonMember* v; } w; w.v = *sub_0000000140069470(pObject, &tIt.pMember, pName);
     JsonMember* pEnd = (JsonMember*)(pObject->nMembers & 0xFFFFFFFFFFFFull) + pObject->nSize;
-    if (pFound != pEnd)
-        return (float)pFound->value.GetDouble();
+    if (w.v != pEnd)
+        return (float)w.v->value.GetDouble();
     return 0.0f;
 }
 
@@ -46,18 +50,13 @@ struct Vector3_1400EDAF0
     float x, y, z;
 };
 
-struct Reader_1400EDAF0
-{
-    Vector3_1400EDAF0 ReadVector3(JsonObject* pObject);
-};
-
-// Reads {"x", "y", "z"} from a JSON object, each 0 when missing.
+// Reads {"x", "y", "z"} from a JSON object, each 0 when missing. The reader object that comes first is never used.
 // 0x00000001400EDAF0
-Vector3_1400EDAF0 Reader_1400EDAF0::ReadVector3(JsonObject* pObject)
+Vector3_1400EDAF0* sub_00000001400EDAF0(JsonIterator_1400EDAF0 tUnused, Vector3_1400EDAF0* pResult, JsonObject* pObject)
 {
-    Vector3_1400EDAF0 v;
-    v.x = GetFloat_1400EDAF0(pObject, "x");
-    v.y = GetFloat_1400EDAF0(pObject, "y");
-    v.z = GetFloat_1400EDAF0(pObject, "z");
-    return v;
+    JsonIterator_1400EDAF0& tIt = tUnused;
+    pResult->x = GetFloat_1400EDAF0(pObject, tIt, "x");
+    pResult->y = GetFloat_1400EDAF0(pObject, tIt, "y");
+    pResult->z = GetFloat_1400EDAF0(pObject, tIt, "z");
+    return pResult;
 }

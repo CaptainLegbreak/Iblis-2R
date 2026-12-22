@@ -16,9 +16,12 @@ static inline unsigned long long StrCopy_140B1EE20(char* szDest, const char* szS
     return n;
 }
 
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param2_140B1EE20 { char* value; };
 // 0x0000000140B1EE20
-int sub_0000000140B1EE20(const char* szName, unsigned int nFlags, char* pOut, unsigned long long nOutSize)
+int sub_0000000140B1EE20(const char* szName, unsigned int nFlags, Param2_140B1EE20 pOut_p, unsigned long long nOutSize)
 {
+    char*& pOut = pOut_p.value;
     char aLocal[0x104];
     int nResult = 0;
     unsigned long long nSize = pOut ? nOutSize : sizeof(aLocal);
