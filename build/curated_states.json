@@ -116,6 +116,846 @@
   "0x000000014001EA20": {
    "state": "middleware",
    "reason": "libvpx hand-written SIMD assembly (xmm6/xmm7 saved into the caller home area, a neg-index pmaddwd loop): a block-error sum of squares, whose address only the libvpx function 0x140E59400 takes"
+  },
+  "0x0000000141549120": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154F208": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154F318": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154F428": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154F538": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154F648": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154F758": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154F868": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154F978": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154FA88": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154FB98": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154FCA8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154FDB8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154FEC8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154FFD8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415500E8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415501F8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141550308": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141550418": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141550528": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141550638": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141550748": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141550858": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141550968": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141550A78": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141550B88": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141550C98": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141567808": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141567918": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141567A28": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141567B38": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141567C48": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141567D58": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141567E68": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014155556C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 4491 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Getffldx@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBAHPEADAEAV?$istreambuf_iter and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415544BC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 4272 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Getffld@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBAHPEADAEAV?$istreambuf_itera and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141562AB0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 2650 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get_date@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
+  },
+  "0x000000014156350C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 2650 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get_date@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
+  },
+  "0x000000014155EA58": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 2268 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Putmfld@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@ and its like; which one is not decided by the code alone"
+  },
+  "0x000000014155F334": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 2268 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Putmfld@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141557EBC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 2080 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Getifld@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBAHPEADAEAV?$istreambuf_itera and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415586DC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 2080 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Getifld@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBAHPEADAEAV?$istreambuf_itera and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141561FF0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 1376 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU? and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141562550": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 1376 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU? and its like; which one is not decided by the code alone"
+  },
+  "0x000000014156B894": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 1376 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU? and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141551514": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 1147 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Fput@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@GU?$c and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141551990": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 1147 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Fput@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@GU?$c and its like; which one is not decided by the code alone"
+  },
+  "0x000000014155C69C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 1031 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Iput@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@GU?$c and its like; which one is not decided by the code alone"
+  },
+  "0x000000014155CAA4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 1031 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Iput@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@GU?$c and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154C5E4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154C708": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x000000014156074C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141560870": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141561488": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415615AC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154CBEC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154CD10": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141560D54": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141560E78": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141561A90": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141561BB4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141557884": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 795 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Getfmt@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@IEBA?AV?$istreambuf_iterator@GU and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141557BA0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 795 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Getfmt@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@IEBA?AV?$istreambuf_iterator@GU and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141560F9C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 792 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141561CD8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 792 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154DFF4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 754 bytes equal to 2 functions of libcpmt.lib (relocations masked), ??$_Getloctxt@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@YAHAEAV?$istreambuf_iterator@GU?$char and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154E2E8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 754 bytes equal to 2 functions of libcpmt.lib (relocations masked), ??$_Getloctxt@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@YAHAEAV?$istreambuf_iterator@GU?$char and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141564010": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 701 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get_time@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415642D0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 701 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get_time@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141564D24": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 646 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU and its like; which one is not decided by the code alone"
+  },
+  "0x000000014156522C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 646 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141564FAC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 637 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415654B4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 637 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141552704": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 185 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?_Getcat@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415527C0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 185 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?_Getcat@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141568148": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 185 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?_Getcat@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141568204": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 185 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?_Getcat@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141566008": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 551 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141566B04": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 551 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154C410": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 339 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141560578": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 339 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415612B4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 339 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x000000014156595C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 488 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141566458": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 488 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141565B44": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 488 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141566640": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 488 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141576820": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 466 bytes equal to 2 functions of libucrt.lib (relocations masked), ??$common_vsprintf@Vformat_validation_base@__crt_stdio_output@@_W@@YAH_KQEA_W0QEB_WQEAU__crt_locale_pointers@@ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141576BC0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 466 bytes equal to 2 functions of libucrt.lib (relocations masked), ??$common_vsprintf@Vformat_validation_base@__crt_stdio_output@@_W@@YAH_KQEA_W0QEB_WQEAU__crt_locale_pointers@@ and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154925C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 185 bytes equal to 7 functions of libcpmt.lib (relocations masked), ?_Getcat@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42 and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141552BDC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 185 bytes equal to 7 functions of libcpmt.lib (relocations masked), ?_Getcat@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42 and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141552C98": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 185 bytes equal to 7 functions of libcpmt.lib (relocations masked), ?_Getcat@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42 and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141552D54": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 185 bytes equal to 7 functions of libcpmt.lib (relocations masked), ?_Getcat@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42 and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141552E10": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 185 bytes equal to 7 functions of libcpmt.lib (relocations masked), ?_Getcat@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42 and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141576654": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 459 bytes equal to 2 functions of libucrt.lib (relocations masked), ??$common_vsprintf@Vformat_validation_base@__crt_stdio_output@@D@@YAH_KQEAD0QEBDQEAU__crt_locale_pointers@@1@Z and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415769F4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 459 bytes equal to 2 functions of libucrt.lib (relocations masked), ??$common_vsprintf@Vformat_validation_base@__crt_stdio_output@@D@@YAH_KQEAD0QEBDQEAU__crt_locale_pointers@@1@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154C82C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 277 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141560994": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 277 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415616D0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 277 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154CAD4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 277 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141560C3C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 277 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141561978": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 277 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141564638": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 274 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_year@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
+  },
+  "0x000000014156474C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 274 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_year@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
+  },
+  "0x000000014156CAC4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 274 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_year@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154C944": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 267 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141560AAC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 267 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415617E8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 267 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x000000014159DF40": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 375 bytes equal to 4 functions of libucrt.lib (relocations masked), ??$__acrt_get_full_path_name_narrow_acp_or_utf8@U__crt_win32_buffer_no_resizing@@@@YAHQEBDAEAV?$__crt_win32_bu and its like; which one is not decided by the code alone"
+  },
+  "0x000000014159E0B8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 375 bytes equal to 4 functions of libucrt.lib (relocations masked), ??$__acrt_get_full_path_name_narrow_acp_or_utf8@U__crt_win32_buffer_no_resizing@@@@YAHQEBDAEAV?$__crt_win32_bu and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141578738": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 365 bytes equal to 9 functions of libucrt.lib (relocations masked), ?state_case_size@?$output_processor@DV?$console_output_adapter@D@__crt_stdio_output@@V?$format_validation_base and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415788A8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 365 bytes equal to 9 functions of libucrt.lib (relocations masked), ?state_case_size@?$output_processor@DV?$console_output_adapter@D@__crt_stdio_output@@V?$format_validation_base and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415601C4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 333 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141560428": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 333 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU and its like; which one is not decided by the code alone"
+  },
+  "0x000000014155C118": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 323 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Init@?$_Mpunct@G@std@@IEAAXAEBV_Locinfo@2@_N@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014155C25C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 323 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Init@?$_Mpunct@G@std@@IEAAXAEBV_Locinfo@2@_N@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141577304": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 301 bytes equal to 2 functions of libucrt.lib (relocations masked), ??R<lambda_36eeb330e99a4f0bf8a7da86d0894cb9>@@QEBAHXZ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141577434": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 301 bytes equal to 2 functions of libucrt.lib (relocations masked), ??R<lambda_36eeb330e99a4f0bf8a7da86d0894cb9>@@QEBAHXZ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141565DD0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 282 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415668CC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 282 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141565EEC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 282 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415669E8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 282 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x000000014156808C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 185 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?_Getcat@?$messages@G@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141565734": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 276 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141566230": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 276 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141565848": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 276 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141566344": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 276 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415600B0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 273 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141560314": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 273 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154E758": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 239 bytes equal to 2 functions of libcpmt.lib (relocations masked), ??$_Getvals@G@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@IEAAXGAEBV_Locinfo@1@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141567718": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 239 bytes equal to 2 functions of libcpmt.lib (relocations masked), ??$_Getvals@G@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@IEAAXGAEBV_Locinfo@1@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014159E230": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 226 bytes equal to 4 functions of libucrt.lib (relocations masked), ??$__acrt_get_full_path_name_wide@U__crt_win32_buffer_internal_dynamic_resizing@@@@YAHQEB_WAEAV?$__crt_win32_b and its like; which one is not decided by the code alone"
+  },
+  "0x000000014159E388": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 226 bytes equal to 4 functions of libucrt.lib (relocations masked), ??$__acrt_get_full_path_name_wide@U__crt_win32_buffer_internal_dynamic_resizing@@@@YAHQEB_WAEAV?$__crt_win32_b and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154CA50": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 129 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141560BB8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 129 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415618F4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 129 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x000000014154C564": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 125 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415606CC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 125 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141561408": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 125 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x000000014157AA70": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 166 bytes equal to 12 functions of libucrt.lib (relocations masked), ??$parse_floating_point@V?$input_adapter_character_source@V?$console_input_adapter@D@__crt_stdio_input@@@__crt and its like; which one is not decided by the code alone"
+  },
+  "0x000000014157AB18": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 166 bytes equal to 12 functions of libucrt.lib (relocations masked), ??$parse_floating_point@V?$input_adapter_character_source@V?$console_input_adapter@D@__crt_stdio_input@@@__crt and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141565D2C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 162 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141566828": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 162 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415839B0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 158 bytes equal to 8 functions of libucrt.lib (relocations masked), ??$parse_floating_point@V?$c_string_character_source@D@__crt_strtox@@M@__crt_strtox@@YA?AW4SLD_STATUS@@QEAU__c and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141583A50": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 158 bytes equal to 8 functions of libucrt.lib (relocations masked), ??$parse_floating_point@V?$c_string_character_source@D@__crt_strtox@@M@__crt_strtox@@YA?AW4SLD_STATUS@@QEAU__c and its like; which one is not decided by the code alone"
+  },
+  "0x000000014159A030": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 156 bytes equal to 2 functions of libucrt.lib (relocations masked), _openfile and its like; which one is not decided by the code alone"
+  },
+  "0x000000014159A0CC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 156 bytes equal to 2 functions of libucrt.lib (relocations masked), _openfile and its like; which one is not decided by the code alone"
+  },
+  "0x000000014157A48C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 139 bytes equal to 6 functions of libucrt.lib (relocations masked), __stdio_common_vfprintf and its like; which one is not decided by the code alone"
+  },
+  "0x000000014157A518": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 139 bytes equal to 6 functions of libucrt.lib (relocations masked), __stdio_common_vfprintf and its like; which one is not decided by the code alone"
+  },
+  "0x000000014156EC90": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 127 bytes equal to 2 functions of libcmt.lib (relocations masked), __GSHandlerCheck_EH and its like; which one is not decided by the code alone"
+  },
+  "0x000000014156ED74": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 127 bytes equal to 2 functions of libcmt.lib (relocations masked), __GSHandlerCheck_EH and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141564590": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 84 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_weekday@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iter and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415645E4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 84 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_weekday@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iter and its like; which one is not decided by the code alone"
+  },
+  "0x000000014156CA70": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 84 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_weekday@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iter and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141563F68": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 84 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_monthname@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_it and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141563FBC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 84 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_monthname@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_it and its like; which one is not decided by the code alone"
+  },
+  "0x000000014156C774": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 84 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_monthname@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_it and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141547194": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 71 bytes equal to 61 functions of libconcrt.lib/libcpmt.lib (relocations masked), ??0invalid_argument@std@@QEAA@PEBD@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141547218": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 71 bytes equal to 61 functions of libconcrt.lib/libcpmt.lib (relocations masked), ??0invalid_argument@std@@QEAA@PEBD@Z and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415472D8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 71 bytes equal to 61 functions of libconcrt.lib/libcpmt.lib (relocations masked), ??0invalid_argument@std@@QEAA@PEBD@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141587E94": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 47 bytes equal to 4 functions of libucrt.lib (relocations masked), _get_fmode and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141587EC4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 47 bytes equal to 4 functions of libucrt.lib (relocations masked), _get_fmode and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141587EF4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 47 bytes equal to 4 functions of libucrt.lib (relocations masked), _get_fmode and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415932FC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 47 bytes equal to 4 functions of libucrt.lib (relocations masked), _get_fmode and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415510E8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 92 bytes equal to 10 functions of libcpmt.lib (relocations masked), ??_G?$ctype@G@std@@MEAAPEAXI@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141551144": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 92 bytes equal to 10 functions of libcpmt.lib (relocations masked), ??_G?$ctype@G@std@@MEAAPEAXI@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014157A8FC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 79 bytes equal to 4 functions of libucrt.lib (relocations masked), _strncoll and its like; which one is not decided by the code alone"
+  },
+  "0x000000014159DA28": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 79 bytes equal to 4 functions of libucrt.lib (relocations masked), _strncoll and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141566F6C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 72 bytes equal to 20 functions of libcpmt.lib (relocations masked), ?do_tolower@?$ctype@G@std@@MEBAPEBGPEAGPEBG@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141566FC4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 72 bytes equal to 20 functions of libcpmt.lib (relocations masked), ?do_tolower@?$ctype@G@std@@MEBAPEBGPEAGPEBG@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141583538": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 72 bytes equal to 4 functions of libucrt.lib (relocations masked), _gmtime32 and its like; which one is not decided by the code alone"
+  },
+  "0x000000014158ADA8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 72 bytes equal to 4 functions of libucrt.lib (relocations masked), _gmtime32 and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415473A4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 35 bytes equal to 6 functions of libconcrt.lib/libcpmt.lib (relocations masked), ?_Throw_range_error@std@@YAXQEBD@Z and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415473C8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 35 bytes equal to 6 functions of libconcrt.lib/libcpmt.lib (relocations masked), ?_Throw_range_error@std@@YAXQEBD@Z and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415473EC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 35 bytes equal to 6 functions of libconcrt.lib/libcpmt.lib (relocations masked), ?_Throw_range_error@std@@YAXQEBD@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141547410": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 35 bytes equal to 6 functions of libconcrt.lib/libcpmt.lib (relocations masked), ?_Throw_range_error@std@@YAXQEBD@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014155FF68": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 66 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_compare@?$collate@G@std@@MEBAHPEBG000@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014155FFAC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 66 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_compare@?$collate@G@std@@MEBAHPEBG000@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141560058": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 41 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$messages@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@HHHAEBV32@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141560084": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 41 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$messages@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@HHHAEBV32@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014156B614": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 41 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$messages@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@HHHAEBV32@@Z and its like; which one is not decided by the code alone"
+  },
+  "0x000000014156F2E0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 60 bytes equal to 2 functions of libcmt.lib (relocations masked), _RTC_Initialize and its like; which one is not decided by the code alone"
+  },
+  "0x000000014156F31C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 60 bytes equal to 2 functions of libcmt.lib (relocations masked), _RTC_Initialize and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415866F8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 30 bytes equal to 4 functions of libucrt.lib (relocations masked), mbstowcs_s and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141588A10": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 30 bytes equal to 4 functions of libucrt.lib (relocations masked), mbstowcs_s and its like; which one is not decided by the code alone"
+  },
+  "0x000000014158A90C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 30 bytes equal to 4 functions of libucrt.lib (relocations masked), mbstowcs_s and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141591F74": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 30 bytes equal to 4 functions of libucrt.lib (relocations masked), mbstowcs_s and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141592B38": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 59 bytes equal to 2 functions of libucrt.lib (relocations masked), __dcrt_get_or_create_narrow_environment_nolock and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141592B74": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 59 bytes equal to 2 functions of libucrt.lib (relocations masked), __dcrt_get_or_create_narrow_environment_nolock and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141592BF0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 59 bytes equal to 3 functions of libucrt.lib (relocations masked), ??$?RV<lambda_638799b9deba96c50f710eeac98168cd>@@AEAV<lambda_22ebabd17bc4fa466a2aca6d8deb888d>@@V<lambda_a6f7d and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141592C2C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 59 bytes equal to 3 functions of libucrt.lib (relocations masked), ??$?RV<lambda_638799b9deba96c50f710eeac98168cd>@@AEAV<lambda_22ebabd17bc4fa466a2aca6d8deb888d>@@V<lambda_a6f7d and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141574F28": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 55 bytes equal to 2 functions of libucrt.lib/libvcruntime.lib (relocations masked), __acrt_uninitialize_locks and its like; which one is not decided by the code alone"
+  },
+  "0x000000014158D454": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 55 bytes equal to 2 functions of libucrt.lib/libvcruntime.lib (relocations masked), __acrt_uninitialize_locks and its like; which one is not decided by the code alone"
+  },
+  "0x000000014159637C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 49 bytes equal to 2 functions of libucrt.lib (relocations masked), __acrt_update_locale_info and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415963B0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 49 bytes equal to 2 functions of libucrt.lib (relocations masked), __acrt_update_locale_info and its like; which one is not decided by the code alone"
+  },
+  "0x000000014155FFF0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 47 bytes equal to 4 functions of libcpmt.lib (relocations masked), ?do_curr_symbol@?$_Mpunct@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141560020": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 47 bytes equal to 4 functions of libcpmt.lib (relocations masked), ?do_curr_symbol@?$_Mpunct@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141564CC4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 47 bytes equal to 4 functions of libcpmt.lib (relocations masked), ?do_positive_sign@?$_Mpunct@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141564CF4": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 47 bytes equal to 4 functions of libcpmt.lib (relocations masked), ?do_positive_sign@?$_Mpunct@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141564B24": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 47 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_negative_sign@?$_Mpunct@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141564B54": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 47 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_negative_sign@?$_Mpunct@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141576294": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 41 bytes equal to 8 functions of libucrt.lib (relocations masked), _atoi64 and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415762C0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 41 bytes equal to 8 functions of libucrt.lib (relocations masked), _atoi64 and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415A49B0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 39 bytes equal to 2 functions of libucrt.lib (relocations masked), _getcwd and its like; which one is not decided by the code alone"
+  },
+  "0x00000001415A49D8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 39 bytes equal to 2 functions of libucrt.lib (relocations masked), _getcwd and its like; which one is not decided by the code alone"
+  },
+  "0x000000014159EAC8": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 39 bytes equal to 2 functions of libucrt.lib (relocations masked), __acrt_lowio_lock_fh and its like; which one is not decided by the code alone"
+  },
+  "0x000000014159EBB0": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 39 bytes equal to 2 functions of libucrt.lib (relocations masked), __acrt_lowio_lock_fh and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141571EFC": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 34 bytes equal to 2 functions of libucrt.lib/libvcruntime.lib (relocations masked), __acrt_uninitialize_ptd and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141596358": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 34 bytes equal to 2 functions of libucrt.lib/libvcruntime.lib (relocations masked), __acrt_uninitialize_ptd and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141592B00": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 26 bytes equal to 2 functions of libucrt.lib (relocations masked), ??$uninitialize_environment_internal@D@@YAXAEAPEAPEAD@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141592B1C": {
+   "state": "middleware",
+   "reason": "Microsoft runtime by identity: 26 bytes equal to 2 functions of libucrt.lib (relocations masked), ??$uninitialize_environment_internal@D@@YAXAEAPEAPEAD@Z and its like; which one is not decided by the code alone"
   }
  }
 }

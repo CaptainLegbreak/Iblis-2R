@@ -13,6 +13,7 @@ replaced. What the function does not show (a marker only another body uses) the 
 import argparse, collections, json, os, re, struct, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
+from pbgen import DUMP_BASE
 import capstone
 from capstone import x86
 
@@ -112,7 +113,7 @@ def port(va, twin, text, img):
         # a table of functions (a vtable): slot by slot, as far as the source marks them
         for k in range(64):
             try:
-                p, q = (struct.unpack('<Q', img.read(z + 8 * k - BASE, 8))[0] for z in (x, y))
+                p, q = (struct.unpack('<Q', img.read(z + 8 * k - BASE, 8))[0] - DUMP_BASE for z in (x, y))
             except (ValueError, struct.error):
                 break
             if not (lo <= p < hi and lo <= q < hi):

@@ -52737,19 +52737,19 @@ address,name,source,evidence,module,file,note
 0x0000000141547104,sub_0000000141547104,placeholder,,,,
 0x0000000141547140,sub_0000000141547140,placeholder,,,,
 0x0000000141547158,sub_0000000141547158,placeholder,,,,
-0x0000000141547194,sub_0000000141547194,placeholder,,,,
+0x0000000141547194,sub_0000000141547194,placeholder,,,,"Microsoft runtime by identity: 71 bytes equal to 61 functions of libconcrt.lib/libcpmt.lib (relocations masked), ??0invalid_argument@std@@QEAA@PEBD@Z and its like; which one is not decided by the code alone"
 0x00000001415471DC,sub_00000001415471DC,placeholder,,,,
-0x0000000141547218,sub_0000000141547218,placeholder,,,,
+0x0000000141547218,sub_0000000141547218,placeholder,,,,"Microsoft runtime by identity: 71 bytes equal to 61 functions of libconcrt.lib/libcpmt.lib (relocations masked), ??0invalid_argument@std@@QEAA@PEBD@Z and its like; which one is not decided by the code alone"
 0x0000000141547260,sub_0000000141547260,placeholder,,,,
 0x000000014154729C,sub_000000014154729C,placeholder,,,,
-0x00000001415472D8,sub_00000001415472D8,placeholder,,,,
+0x00000001415472D8,sub_00000001415472D8,placeholder,,,,"Microsoft runtime by identity: 71 bytes equal to 61 functions of libconcrt.lib/libcpmt.lib (relocations masked), ??0invalid_argument@std@@QEAA@PEBD@Z and its like; which one is not decided by the code alone"
 0x0000000141547320,??_Goperation_timed_out@Concurrency@@UEAAPEAXI@Z,library,runtime-identity,MSVC runtime,,libconcrt.lib Agent.obj
 0x0000000141547364,sub_0000000141547364,placeholder,,,,
 0x0000000141547384,sub_0000000141547384,placeholder,,,,
-0x00000001415473A4,sub_00000001415473A4,placeholder,,,,
-0x00000001415473C8,sub_00000001415473C8,placeholder,,,,
-0x00000001415473EC,sub_00000001415473EC,placeholder,,,,
-0x0000000141547410,sub_0000000141547410,placeholder,,,,
+0x00000001415473A4,sub_00000001415473A4,placeholder,,,,"Microsoft runtime by identity: 35 bytes equal to 6 functions of libconcrt.lib/libcpmt.lib (relocations masked), ?_Throw_range_error@std@@YAXQEBD@Z and its like; which one is not decided by the code alone"
+0x00000001415473C8,sub_00000001415473C8,placeholder,,,,"Microsoft runtime by identity: 35 bytes equal to 6 functions of libconcrt.lib/libcpmt.lib (relocations masked), ?_Throw_range_error@std@@YAXQEBD@Z and its like; which one is not decided by the code alone"
+0x00000001415473EC,sub_00000001415473EC,placeholder,,,,"Microsoft runtime by identity: 35 bytes equal to 6 functions of libconcrt.lib/libcpmt.lib (relocations masked), ?_Throw_range_error@std@@YAXQEBD@Z and its like; which one is not decided by the code alone"
+0x0000000141547410,sub_0000000141547410,placeholder,,,,"Microsoft runtime by identity: 35 bytes equal to 6 functions of libconcrt.lib/libcpmt.lib (relocations masked), ?_Throw_range_error@std@@YAXQEBD@Z and its like; which one is not decided by the code alone"
 0x000000014154743C,_Strxfrm,library,runtime-identity,MSVC runtime,,libcpmt.lib xstrxfrm.obj
 0x000000014154753C,std::_Init_locks::_Init_locks,library,runtime-identity,MSVC runtime,,libcpmt.lib xlock.obj
 0x0000000141547580,std::_Lockit::_Lockit,library,runtime-identity,MSVC runtime,,libcpmt.lib xlock.obj
@@ -52815,9 +52815,9 @@ address,name,source,evidence,module,file,note
 0x0000000141548C4C,_Getloctxt,library,runtime-identity,MSVC runtime,,libcpmt.lib locale.obj
 0x0000000141548F20,_Reallocate_for,library,runtime-identity,MSVC runtime,,libcpmt.lib special_math.obj
 0x0000000141549008,_Reallocate_grow_by,library,runtime-identity,MSVC runtime,,libcpmt.lib cerr.obj
-0x0000000141549120,sub_0000000141549120,placeholder,,,,
+0x0000000141549120,sub_0000000141549120,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
 0x0000000141549230,sub_0000000141549230,placeholder,,,,
-0x000000014154925C,sub_000000014154925C,placeholder,,,,
+0x000000014154925C,sub_000000014154925C,placeholder,,,,"Microsoft runtime by identity: 185 bytes equal to 7 functions of libcpmt.lib (relocations masked), ?_Getcat@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42 and its like; which one is not decided by the code alone"
 0x0000000141549318,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$num_get::_Getffld,library,runtime-identity,MSVC runtime,,libcpmt.lib locale.obj
 0x000000014154A364,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$num_get::_Getffldx,library,runtime-identity,MSVC runtime,,libcpmt.lib locale.obj
 0x000000014154B3D4,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$num_get::_Getifld,library,runtime-identity,MSVC runtime,,libcpmt.lib locale.obj
@@ -52827,16 +52827,16 @@ address,name,source,evidence,module,file,note
 0x000000014154BDE8,std::locale::_Locimp::_Makeloc,library,runtime-identity,MSVC runtime,,libcpmt.lib locale.obj
 0x000000014154C2F8,std::_Stodx_v2,library,runtime-identity,MSVC runtime,,libcpmt.lib locale.obj
 0x000000014154C384,std::_Stofx_v2,library,runtime-identity,MSVC runtime,,libcpmt.lib locale.obj
-0x000000014154C410,sub_000000014154C410,placeholder,,,,
-0x000000014154C564,sub_000000014154C564,placeholder,,,,
-0x000000014154C5E4,sub_000000014154C5E4,placeholder,,,,
-0x000000014154C708,sub_000000014154C708,placeholder,,,,
-0x000000014154C82C,sub_000000014154C82C,placeholder,,,,
-0x000000014154C944,sub_000000014154C944,placeholder,,,,
-0x000000014154CA50,sub_000000014154CA50,placeholder,,,,
-0x000000014154CAD4,sub_000000014154CAD4,placeholder,,,,
-0x000000014154CBEC,sub_000000014154CBEC,placeholder,,,,
-0x000000014154CD10,sub_000000014154CD10,placeholder,,,,
+0x000000014154C410,sub_000000014154C410,placeholder,,,,"Microsoft runtime by identity: 339 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x000000014154C564,sub_000000014154C564,placeholder,,,,"Microsoft runtime by identity: 125 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x000000014154C5E4,sub_000000014154C5E4,placeholder,,,,"Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x000000014154C708,sub_000000014154C708,placeholder,,,,"Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x000000014154C82C,sub_000000014154C82C,placeholder,,,,"Microsoft runtime by identity: 277 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x000000014154C944,sub_000000014154C944,placeholder,,,,"Microsoft runtime by identity: 267 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x000000014154CA50,sub_000000014154CA50,placeholder,,,,"Microsoft runtime by identity: 129 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x000000014154CAD4,sub_000000014154CAD4,placeholder,,,,"Microsoft runtime by identity: 277 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x000000014154CBEC,sub_000000014154CBEC,placeholder,,,,"Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x000000014154CD10,sub_000000014154CD10,placeholder,,,,"Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
 0x000000014154CE34,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$num_get::do_get,library,runtime-identity,MSVC runtime,,libcpmt.lib locale.obj
 0x000000014154D144,std::D::DU?$char_traits::?$istreambuf_iterator::equal,library,runtime-identity,MSVC runtime,,libcpmt.lib locale.obj
 0x000000014154D214,_Atexit,library,runtime-identity,MSVC runtime,,libcpmt.lib iosptrs.obj
@@ -52853,11 +52853,11 @@ address,name,source,evidence,module,file,note
 0x000000014154DBE4,_Wcrtomb,library,runtime-identity,MSVC runtime,,libcpmt.lib xwctomb.obj
 0x000000014154DC60,_Copy_unchecked,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014154DD18,_Getloctxt,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x000000014154DFF4,sub_000000014154DFF4,placeholder,,,,
-0x000000014154E2E8,sub_000000014154E2E8,placeholder,,,,
+0x000000014154DFF4,sub_000000014154DFF4,placeholder,,,,"Microsoft runtime by identity: 754 bytes equal to 2 functions of libcpmt.lib (relocations masked), ??$_Getloctxt@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@YAHAEAV?$istreambuf_iterator@GU?$char and its like; which one is not decided by the code alone"
+0x000000014154E2E8,sub_000000014154E2E8,placeholder,,,,"Microsoft runtime by identity: 754 bytes equal to 2 functions of libcpmt.lib (relocations masked), ??$_Getloctxt@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@YAHAEAV?$istreambuf_iterator@GU?$char and its like; which one is not decided by the code alone"
 0x000000014154E5DC,_Getvals,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014154E6CC,_Getvals,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x000000014154E758,sub_000000014154E758,placeholder,,,,
+0x000000014154E758,sub_000000014154E758,placeholder,,,,"Microsoft runtime by identity: 239 bytes equal to 2 functions of libcpmt.lib (relocations masked), ??$_Getvals@G@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@IEAAXGAEBV_Locinfo@1@@Z and its like; which one is not decided by the code alone"
 0x000000014154E848,_Getvals,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014154E954,sub_000000014154E954,placeholder,,,,
 0x000000014154E990,_LStrxfrm,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
@@ -52868,32 +52868,32 @@ address,name,source,evidence,module,file,note
 0x000000014154EE38,_Reallocate_grow_by,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014154EF94,_Reallocate_grow_by,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014154F0CC,_Reallocate_grow_by,library,runtime-identity,MSVC runtime,,libcpmt.lib filesys.obj
-0x000000014154F208,sub_000000014154F208,placeholder,,,,
-0x000000014154F318,sub_000000014154F318,placeholder,,,,
-0x000000014154F428,sub_000000014154F428,placeholder,,,,
-0x000000014154F538,sub_000000014154F538,placeholder,,,,
-0x000000014154F648,sub_000000014154F648,placeholder,,,,
-0x000000014154F758,sub_000000014154F758,placeholder,,,,
-0x000000014154F868,sub_000000014154F868,placeholder,,,,
-0x000000014154F978,sub_000000014154F978,placeholder,,,,
-0x000000014154FA88,sub_000000014154FA88,placeholder,,,,
-0x000000014154FB98,sub_000000014154FB98,placeholder,,,,
-0x000000014154FCA8,sub_000000014154FCA8,placeholder,,,,
-0x000000014154FDB8,sub_000000014154FDB8,placeholder,,,,
-0x000000014154FEC8,sub_000000014154FEC8,placeholder,,,,
-0x000000014154FFD8,sub_000000014154FFD8,placeholder,,,,
-0x00000001415500E8,sub_00000001415500E8,placeholder,,,,
-0x00000001415501F8,sub_00000001415501F8,placeholder,,,,
-0x0000000141550308,sub_0000000141550308,placeholder,,,,
-0x0000000141550418,sub_0000000141550418,placeholder,,,,
-0x0000000141550528,sub_0000000141550528,placeholder,,,,
-0x0000000141550638,sub_0000000141550638,placeholder,,,,
-0x0000000141550748,sub_0000000141550748,placeholder,,,,
-0x0000000141550858,sub_0000000141550858,placeholder,,,,
-0x0000000141550968,sub_0000000141550968,placeholder,,,,
-0x0000000141550A78,sub_0000000141550A78,placeholder,,,,
-0x0000000141550B88,sub_0000000141550B88,placeholder,,,,
-0x0000000141550C98,sub_0000000141550C98,placeholder,,,,
+0x000000014154F208,sub_000000014154F208,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x000000014154F318,sub_000000014154F318,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x000000014154F428,sub_000000014154F428,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x000000014154F538,sub_000000014154F538,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x000000014154F648,sub_000000014154F648,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x000000014154F758,sub_000000014154F758,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x000000014154F868,sub_000000014154F868,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x000000014154F978,sub_000000014154F978,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x000000014154FA88,sub_000000014154FA88,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x000000014154FB98,sub_000000014154FB98,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x000000014154FCA8,sub_000000014154FCA8,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x000000014154FDB8,sub_000000014154FDB8,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x000000014154FEC8,sub_000000014154FEC8,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x000000014154FFD8,sub_000000014154FFD8,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x00000001415500E8,sub_00000001415500E8,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x00000001415501F8,sub_00000001415501F8,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141550308,sub_0000000141550308,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141550418,sub_0000000141550418,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141550528,sub_0000000141550528,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141550638,sub_0000000141550638,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141550748,sub_0000000141550748,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141550858,sub_0000000141550858,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141550968,sub_0000000141550968,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141550A78,sub_0000000141550A78,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141550B88,sub_0000000141550B88,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141550C98,sub_0000000141550C98,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
 0x0000000141550DA8,std::_W::V?$_Mpunct::?$_Tidy_guard::~?$_Tidy_guard,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x0000000141550DE0,std::D::V?$numpunct::?$_Tidy_guard::~?$_Tidy_guard,library,runtime-identity,MSVC runtime,,libcpmt.lib special_math.obj
 0x0000000141550E10,std::_W::_WU?$char_traits::_WV?$istreambuf_iterator::V?$time_get::?$_Tidy_guard::~?$_Tidy_guard,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
@@ -52904,8 +52904,8 @@ address,name,source,evidence,module,file,note
 0x0000000141551024,sub_0000000141551024,placeholder,,,,
 0x0000000141551050,sub_0000000141551050,placeholder,,,,
 0x000000014155109C,sub_000000014155109C,placeholder,,,,
-0x00000001415510E8,sub_00000001415510E8,placeholder,,,,
-0x0000000141551144,sub_0000000141551144,placeholder,,,,
+0x00000001415510E8,sub_00000001415510E8,placeholder,,,,"Microsoft runtime by identity: 92 bytes equal to 10 functions of libcpmt.lib (relocations masked), ??_G?$ctype@G@std@@MEAAPEAXI@Z and its like; which one is not decided by the code alone"
+0x0000000141551144,sub_0000000141551144,placeholder,,,,"Microsoft runtime by identity: 92 bytes equal to 10 functions of libcpmt.lib (relocations masked), ??_G?$ctype@G@std@@MEAAPEAXI@Z and its like; which one is not decided by the code alone"
 0x00000001415511A0,sub_00000001415511A0,placeholder,,,,
 0x0000000141551200,sub_0000000141551200,placeholder,,,,
 0x0000000141551260,sub_0000000141551260,placeholder,,,,
@@ -52914,8 +52914,8 @@ address,name,source,evidence,module,file,note
 0x000000014155136C,sub_000000014155136C,placeholder,,,,
 0x00000001415513B8,std::G::GU?$char_traits::?$basic_string::_Construct_lv_contents,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x0000000141551480,sub_0000000141551480,placeholder,,,,
-0x0000000141551514,sub_0000000141551514,placeholder,,,,
-0x0000000141551990,sub_0000000141551990,placeholder,,,,
+0x0000000141551514,sub_0000000141551514,placeholder,,,,"Microsoft runtime by identity: 1147 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Fput@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@GU?$c and its like; which one is not decided by the code alone"
+0x0000000141551990,sub_0000000141551990,placeholder,,,,"Microsoft runtime by identity: 1147 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Fput@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@GU?$c and its like; which one is not decided by the code alone"
 0x0000000141551E0C,sub_0000000141551E0C,placeholder,,,,Microsoft runtime: owns the funclet GDU_Mbstatet::?$codecvt::?0??_Getcat::dtor$0 (libcpmt.lib ushcerr.obj)
 0x0000000141551EF8,sub_0000000141551EF8,placeholder,,,,Microsoft runtime: owns the funclet GDU_Mbstatet::?$codecvt::?0??_Getcat::dtor$0 (libcpmt.lib ushcerr.obj)
 0x0000000141551FE4,sub_0000000141551FE4,placeholder,,,,Microsoft runtime: owns the funclet std::_W::?$collate::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
@@ -52926,16 +52926,16 @@ address,name,source,evidence,module,file,note
 0x00000001415524D0,sub_00000001415524D0,placeholder,,,,
 0x000000014155258C,sub_000000014155258C,placeholder,,,,
 0x0000000141552648,sub_0000000141552648,placeholder,,,,
-0x0000000141552704,sub_0000000141552704,placeholder,,,,
-0x00000001415527C0,sub_00000001415527C0,placeholder,,,,
+0x0000000141552704,sub_0000000141552704,placeholder,,,,"Microsoft runtime by identity: 185 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?_Getcat@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV and its like; which one is not decided by the code alone"
+0x00000001415527C0,sub_00000001415527C0,placeholder,,,,"Microsoft runtime by identity: 185 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?_Getcat@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV and its like; which one is not decided by the code alone"
 0x000000014155287C,sub_000000014155287C,placeholder,,,,Microsoft runtime: owns the funclet _W$0A::?$moneypunct::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
 0x0000000141552954,sub_0000000141552954,placeholder,,,,Microsoft runtime: owns the funclet _W$0A::?$moneypunct::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
 0x0000000141552A2C,sub_0000000141552A2C,placeholder,,,,Microsoft runtime: owns the funclet _W$0A::?$moneypunct::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
 0x0000000141552B04,sub_0000000141552B04,placeholder,,,,Microsoft runtime: owns the funclet _W$0A::?$moneypunct::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
-0x0000000141552BDC,sub_0000000141552BDC,placeholder,,,,
-0x0000000141552C98,sub_0000000141552C98,placeholder,,,,
-0x0000000141552D54,sub_0000000141552D54,placeholder,,,,
-0x0000000141552E10,sub_0000000141552E10,placeholder,,,,
+0x0000000141552BDC,sub_0000000141552BDC,placeholder,,,,"Microsoft runtime by identity: 185 bytes equal to 7 functions of libcpmt.lib (relocations masked), ?_Getcat@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42 and its like; which one is not decided by the code alone"
+0x0000000141552C98,sub_0000000141552C98,placeholder,,,,"Microsoft runtime by identity: 185 bytes equal to 7 functions of libcpmt.lib (relocations masked), ?_Getcat@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42 and its like; which one is not decided by the code alone"
+0x0000000141552D54,sub_0000000141552D54,placeholder,,,,"Microsoft runtime by identity: 185 bytes equal to 7 functions of libcpmt.lib (relocations masked), ?_Getcat@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42 and its like; which one is not decided by the code alone"
+0x0000000141552E10,sub_0000000141552E10,placeholder,,,,"Microsoft runtime by identity: 185 bytes equal to 7 functions of libcpmt.lib (relocations masked), ?_Getcat@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42 and its like; which one is not decided by the code alone"
 0x0000000141552ECC,sub_0000000141552ECC,placeholder,,,,Microsoft runtime: owns the funclet std::D::?$numpunct::?0??_Getcat::dtor$0 (libcpmt.lib special_math.obj)
 0x0000000141552F94,sub_0000000141552F94,placeholder,,,,Microsoft runtime: owns the funclet std::D::?$numpunct::?0??_Getcat::dtor$0 (libcpmt.lib special_math.obj)
 0x000000014155305C,sub_000000014155305C,placeholder,,,,Microsoft runtime: owns the funclet std::_W::_WU?$char_traits::_WV?$istreambuf_iterator::?$time_get::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
@@ -52943,82 +52943,82 @@ address,name,source,evidence,module,file,note
 0x000000014155322C,sub_000000014155322C,placeholder,,,,Microsoft runtime: owns the funclet std::_W::_WU?$char_traits::_WV?$ostreambuf_iterator::?$time_put::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
 0x000000014155331C,sub_000000014155331C,placeholder,,,,Microsoft runtime: owns the funclet std::_W::_WU?$char_traits::_WV?$ostreambuf_iterator::?$time_put::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
 0x000000014155340C,std::G::GU?$char_traits::GV?$istreambuf_iterator::?$num_get::_Getffld,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x00000001415544BC,sub_00000001415544BC,placeholder,,,,missing: 1 zero-filled page(s) in the image
-0x000000014155556C,sub_000000014155556C,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x00000001415544BC,sub_00000001415544BC,placeholder,,,,"Microsoft runtime by identity: 4272 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Getffld@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBAHPEADAEAV?$istreambuf_itera and its like; which one is not decided by the code alone"
+0x000000014155556C,sub_000000014155556C,placeholder,,,,"Microsoft runtime by identity: 4491 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Getffldx@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBAHPEADAEAV?$istreambuf_iter and its like; which one is not decided by the code alone"
 0x00000001415566F8,std::G::GU?$char_traits::GV?$istreambuf_iterator::?$num_get::_Getffldx,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x0000000141557884,sub_0000000141557884,placeholder,,,,
-0x0000000141557BA0,sub_0000000141557BA0,placeholder,,,,
-0x0000000141557EBC,sub_0000000141557EBC,placeholder,,,,
-0x00000001415586DC,sub_00000001415586DC,placeholder,,,,
+0x0000000141557884,sub_0000000141557884,placeholder,,,,"Microsoft runtime by identity: 795 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Getfmt@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@IEBA?AV?$istreambuf_iterator@GU and its like; which one is not decided by the code alone"
+0x0000000141557BA0,sub_0000000141557BA0,placeholder,,,,"Microsoft runtime by identity: 795 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Getfmt@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@IEBA?AV?$istreambuf_iterator@GU and its like; which one is not decided by the code alone"
+0x0000000141557EBC,sub_0000000141557EBC,placeholder,,,,"Microsoft runtime by identity: 2080 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Getifld@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBAHPEADAEAV?$istreambuf_itera and its like; which one is not decided by the code alone"
+0x00000001415586DC,sub_00000001415586DC,placeholder,,,,"Microsoft runtime by identity: 2080 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Getifld@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBAHPEADAEAV?$istreambuf_itera and its like; which one is not decided by the code alone"
 0x0000000141558EFC,std::G::GU?$char_traits::GV?$istreambuf_iterator::?$time_get::_Getint,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x0000000141559338,std::G::GU?$char_traits::GV?$istreambuf_iterator::?$money_get::_Getmfld,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014155A9B0,sub_000000014155A9B0,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x000000014155C028,std::_W::?$_Mpunct::_Getvals,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014155C0B0,std::G::GU?$char_traits::?$istreambuf_iterator::_Inc,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x000000014155C118,sub_000000014155C118,placeholder,,,,
-0x000000014155C25C,sub_000000014155C25C,placeholder,,,,
+0x000000014155C118,sub_000000014155C118,placeholder,,,,"Microsoft runtime by identity: 323 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Init@?$_Mpunct@G@std@@IEAAXAEBV_Locinfo@2@_N@Z and its like; which one is not decided by the code alone"
+0x000000014155C25C,sub_000000014155C25C,placeholder,,,,"Microsoft runtime by identity: 323 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Init@?$_Mpunct@G@std@@IEAAXAEBV_Locinfo@2@_N@Z and its like; which one is not decided by the code alone"
 0x000000014155C3A0,std::G::?$numpunct::_Init,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014155C52C,std::_W::?$numpunct::_Init,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x000000014155C69C,sub_000000014155C69C,placeholder,,,,
-0x000000014155CAA4,sub_000000014155CAA4,placeholder,,,,
+0x000000014155C69C,sub_000000014155C69C,placeholder,,,,"Microsoft runtime by identity: 1031 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Iput@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@GU?$c and its like; which one is not decided by the code alone"
+0x000000014155CAA4,sub_000000014155CAA4,placeholder,,,,"Microsoft runtime by identity: 1031 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Iput@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@GU?$c and its like; which one is not decided by the code alone"
 0x000000014155CEAC,sub_000000014155CEAC,placeholder,,,,Microsoft runtime: owns the funclet std::locale::_Locimp::?0??_Makewloc::dtor$3 (libcpmt.lib wlocale.obj)
 0x000000014155DB94,sub_000000014155DB94,placeholder,,,,Microsoft runtime: owns the funclet std::locale::_Locimp::?0??_Makewloc::dtor$3 (libcpmt.lib wlocale.obj)
 0x000000014155E87C,std::_Maklocwcs,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014155E8E8,std::G::GU?$char_traits::GV?$ostreambuf_iterator::?$money_put::_Put,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014155E9A0,std::G::GU?$char_traits::GV?$ostreambuf_iterator::?$num_put::_Put,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x000000014155EA58,sub_000000014155EA58,placeholder,,,,
-0x000000014155F334,sub_000000014155F334,placeholder,,,,
+0x000000014155EA58,sub_000000014155EA58,placeholder,,,,"Microsoft runtime by identity: 2268 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Putmfld@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@ and its like; which one is not decided by the code alone"
+0x000000014155F334,sub_000000014155F334,placeholder,,,,"Microsoft runtime by identity: 2268 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Putmfld@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@ and its like; which one is not decided by the code alone"
 0x000000014155FC10,std::G::GU?$char_traits::GV?$ostreambuf_iterator::?$money_put::_Rep,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014155FCC0,std::G::GU?$char_traits::GV?$ostreambuf_iterator::?$num_put::_Rep,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014155FD70,std::_W::_WU?$char_traits::?$basic_string::append,library,runtime-identity,MSVC runtime,,libcpmt.lib filesys.obj
 0x000000014155FDEC,std::G::GU?$char_traits::?$basic_string::append,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014155FE60,std::G::GU?$char_traits::?$basic_string::assign,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x000000014155FEE8,std::_W::_WU?$char_traits::?$basic_string::assign,library,runtime-identity,MSVC runtime,,libcpmt.lib filesys.obj
-0x000000014155FF68,sub_000000014155FF68,placeholder,,,,
-0x000000014155FFAC,sub_000000014155FFAC,placeholder,,,,
-0x000000014155FFF0,sub_000000014155FFF0,placeholder,,,,
-0x0000000141560020,sub_0000000141560020,placeholder,,,,
+0x000000014155FF68,sub_000000014155FF68,placeholder,,,,"Microsoft runtime by identity: 66 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_compare@?$collate@G@std@@MEBAHPEBG000@Z and its like; which one is not decided by the code alone"
+0x000000014155FFAC,sub_000000014155FFAC,placeholder,,,,"Microsoft runtime by identity: 66 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_compare@?$collate@G@std@@MEBAHPEBG000@Z and its like; which one is not decided by the code alone"
+0x000000014155FFF0,sub_000000014155FFF0,placeholder,,,,"Microsoft runtime by identity: 47 bytes equal to 4 functions of libcpmt.lib (relocations masked), ?do_curr_symbol@?$_Mpunct@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ and its like; which one is not decided by the code alone"
+0x0000000141560020,sub_0000000141560020,placeholder,,,,"Microsoft runtime by identity: 47 bytes equal to 4 functions of libcpmt.lib (relocations masked), ?do_curr_symbol@?$_Mpunct@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ and its like; which one is not decided by the code alone"
 0x0000000141560050,sub_0000000141560050,placeholder,,,,
-0x0000000141560058,sub_0000000141560058,placeholder,,,,
-0x0000000141560084,sub_0000000141560084,placeholder,,,,
-0x00000001415600B0,sub_00000001415600B0,placeholder,,,,
-0x00000001415601C4,sub_00000001415601C4,placeholder,,,,
-0x0000000141560314,sub_0000000141560314,placeholder,,,,
-0x0000000141560428,sub_0000000141560428,placeholder,,,,
-0x0000000141560578,sub_0000000141560578,placeholder,,,,
-0x00000001415606CC,sub_00000001415606CC,placeholder,,,,
-0x000000014156074C,sub_000000014156074C,placeholder,,,,
-0x0000000141560870,sub_0000000141560870,placeholder,,,,
-0x0000000141560994,sub_0000000141560994,placeholder,,,,
-0x0000000141560AAC,sub_0000000141560AAC,placeholder,,,,
-0x0000000141560BB8,sub_0000000141560BB8,placeholder,,,,
-0x0000000141560C3C,sub_0000000141560C3C,placeholder,,,,
-0x0000000141560D54,sub_0000000141560D54,placeholder,,,,
-0x0000000141560E78,sub_0000000141560E78,placeholder,,,,
-0x0000000141560F9C,sub_0000000141560F9C,placeholder,,,,
-0x00000001415612B4,sub_00000001415612B4,placeholder,,,,
-0x0000000141561408,sub_0000000141561408,placeholder,,,,
-0x0000000141561488,sub_0000000141561488,placeholder,,,,
-0x00000001415615AC,sub_00000001415615AC,placeholder,,,,
-0x00000001415616D0,sub_00000001415616D0,placeholder,,,,
-0x00000001415617E8,sub_00000001415617E8,placeholder,,,,
-0x00000001415618F4,sub_00000001415618F4,placeholder,,,,
-0x0000000141561978,sub_0000000141561978,placeholder,,,,
-0x0000000141561A90,sub_0000000141561A90,placeholder,,,,
-0x0000000141561BB4,sub_0000000141561BB4,placeholder,,,,
-0x0000000141561CD8,sub_0000000141561CD8,placeholder,,,,
-0x0000000141561FF0,sub_0000000141561FF0,placeholder,,,,
-0x0000000141562550,sub_0000000141562550,placeholder,,,,
-0x0000000141562AB0,sub_0000000141562AB0,placeholder,,,,
-0x000000014156350C,sub_000000014156350C,placeholder,,,,
-0x0000000141563F68,sub_0000000141563F68,placeholder,,,,
-0x0000000141563FBC,sub_0000000141563FBC,placeholder,,,,
-0x0000000141564010,sub_0000000141564010,placeholder,,,,
-0x00000001415642D0,sub_00000001415642D0,placeholder,,,,
-0x0000000141564590,sub_0000000141564590,placeholder,,,,
-0x00000001415645E4,sub_00000001415645E4,placeholder,,,,
-0x0000000141564638,sub_0000000141564638,placeholder,,,,
-0x000000014156474C,sub_000000014156474C,placeholder,,,,
+0x0000000141560058,sub_0000000141560058,placeholder,,,,"Microsoft runtime by identity: 41 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$messages@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@HHHAEBV32@@Z and its like; which one is not decided by the code alone"
+0x0000000141560084,sub_0000000141560084,placeholder,,,,"Microsoft runtime by identity: 41 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$messages@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@HHHAEBV32@@Z and its like; which one is not decided by the code alone"
+0x00000001415600B0,sub_00000001415600B0,placeholder,,,,"Microsoft runtime by identity: 273 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU and its like; which one is not decided by the code alone"
+0x00000001415601C4,sub_00000001415601C4,placeholder,,,,"Microsoft runtime by identity: 333 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU and its like; which one is not decided by the code alone"
+0x0000000141560314,sub_0000000141560314,placeholder,,,,"Microsoft runtime by identity: 273 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU and its like; which one is not decided by the code alone"
+0x0000000141560428,sub_0000000141560428,placeholder,,,,"Microsoft runtime by identity: 333 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU and its like; which one is not decided by the code alone"
+0x0000000141560578,sub_0000000141560578,placeholder,,,,"Microsoft runtime by identity: 339 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x00000001415606CC,sub_00000001415606CC,placeholder,,,,"Microsoft runtime by identity: 125 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x000000014156074C,sub_000000014156074C,placeholder,,,,"Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x0000000141560870,sub_0000000141560870,placeholder,,,,"Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x0000000141560994,sub_0000000141560994,placeholder,,,,"Microsoft runtime by identity: 277 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x0000000141560AAC,sub_0000000141560AAC,placeholder,,,,"Microsoft runtime by identity: 267 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x0000000141560BB8,sub_0000000141560BB8,placeholder,,,,"Microsoft runtime by identity: 129 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x0000000141560C3C,sub_0000000141560C3C,placeholder,,,,"Microsoft runtime by identity: 277 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x0000000141560D54,sub_0000000141560D54,placeholder,,,,"Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x0000000141560E78,sub_0000000141560E78,placeholder,,,,"Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x0000000141560F9C,sub_0000000141560F9C,placeholder,,,,"Microsoft runtime by identity: 792 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x00000001415612B4,sub_00000001415612B4,placeholder,,,,"Microsoft runtime by identity: 339 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x0000000141561408,sub_0000000141561408,placeholder,,,,"Microsoft runtime by identity: 125 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x0000000141561488,sub_0000000141561488,placeholder,,,,"Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x00000001415615AC,sub_00000001415615AC,placeholder,,,,"Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x00000001415616D0,sub_00000001415616D0,placeholder,,,,"Microsoft runtime by identity: 277 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x00000001415617E8,sub_00000001415617E8,placeholder,,,,"Microsoft runtime by identity: 267 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x00000001415618F4,sub_00000001415618F4,placeholder,,,,"Microsoft runtime by identity: 129 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x0000000141561978,sub_0000000141561978,placeholder,,,,"Microsoft runtime by identity: 277 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x0000000141561A90,sub_0000000141561A90,placeholder,,,,"Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x0000000141561BB4,sub_0000000141561BB4,placeholder,,,,"Microsoft runtime by identity: 289 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$ and its like; which one is not decided by the code alone"
+0x0000000141561CD8,sub_0000000141561CD8,placeholder,,,,"Microsoft runtime by identity: 792 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x0000000141561FF0,sub_0000000141561FF0,placeholder,,,,"Microsoft runtime by identity: 1376 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU? and its like; which one is not decided by the code alone"
+0x0000000141562550,sub_0000000141562550,placeholder,,,,"Microsoft runtime by identity: 1376 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU? and its like; which one is not decided by the code alone"
+0x0000000141562AB0,sub_0000000141562AB0,placeholder,,,,"Microsoft runtime by identity: 2650 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get_date@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
+0x000000014156350C,sub_000000014156350C,placeholder,,,,"Microsoft runtime by identity: 2650 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get_date@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
+0x0000000141563F68,sub_0000000141563F68,placeholder,,,,"Microsoft runtime by identity: 84 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_monthname@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_it and its like; which one is not decided by the code alone"
+0x0000000141563FBC,sub_0000000141563FBC,placeholder,,,,"Microsoft runtime by identity: 84 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_monthname@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_it and its like; which one is not decided by the code alone"
+0x0000000141564010,sub_0000000141564010,placeholder,,,,"Microsoft runtime by identity: 701 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get_time@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
+0x00000001415642D0,sub_00000001415642D0,placeholder,,,,"Microsoft runtime by identity: 701 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_get_time@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
+0x0000000141564590,sub_0000000141564590,placeholder,,,,"Microsoft runtime by identity: 84 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_weekday@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iter and its like; which one is not decided by the code alone"
+0x00000001415645E4,sub_00000001415645E4,placeholder,,,,"Microsoft runtime by identity: 84 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_weekday@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iter and its like; which one is not decided by the code alone"
+0x0000000141564638,sub_0000000141564638,placeholder,,,,"Microsoft runtime by identity: 274 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_year@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
+0x000000014156474C,sub_000000014156474C,placeholder,,,,"Microsoft runtime by identity: 274 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_year@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
 0x0000000141564860,std::D::?$numpunct::do_grouping,library,runtime-identity,MSVC runtime,,libcpmt.lib special_math.obj
 0x0000000141564890,sub_0000000141564890,placeholder,,,,
 0x00000001415648A4,GDU_Mbstatet::?$codecvt::do_in,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
@@ -53027,36 +53027,36 @@ address,name,source,evidence,module,file,note
 0x0000000141564990,GDU_Mbstatet::?$codecvt::do_length,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
 0x0000000141564A30,std::G::?$ctype::do_narrow,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
 0x0000000141564A84,std::G::?$ctype::do_narrow,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
-0x0000000141564B24,sub_0000000141564B24,placeholder,,,,
-0x0000000141564B54,sub_0000000141564B54,placeholder,,,,
+0x0000000141564B24,sub_0000000141564B24,placeholder,,,,"Microsoft runtime by identity: 47 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_negative_sign@?$_Mpunct@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ and its like; which one is not decided by the code alone"
+0x0000000141564B54,sub_0000000141564B54,placeholder,,,,"Microsoft runtime by identity: 47 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_negative_sign@?$_Mpunct@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ and its like; which one is not decided by the code alone"
 0x0000000141564B88,GDU_Mbstatet::?$codecvt::do_out,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
-0x0000000141564CC4,sub_0000000141564CC4,placeholder,,,,
-0x0000000141564CF4,sub_0000000141564CF4,placeholder,,,,
-0x0000000141564D24,sub_0000000141564D24,placeholder,,,,
-0x0000000141564FAC,sub_0000000141564FAC,placeholder,,,,
-0x000000014156522C,sub_000000014156522C,placeholder,,,,
-0x00000001415654B4,sub_00000001415654B4,placeholder,,,,
-0x0000000141565734,sub_0000000141565734,placeholder,,,,
-0x0000000141565848,sub_0000000141565848,placeholder,,,,
-0x000000014156595C,sub_000000014156595C,placeholder,,,,
-0x0000000141565B44,sub_0000000141565B44,placeholder,,,,
-0x0000000141565D2C,sub_0000000141565D2C,placeholder,,,,
-0x0000000141565DD0,sub_0000000141565DD0,placeholder,,,,
-0x0000000141565EEC,sub_0000000141565EEC,placeholder,,,,
-0x0000000141566008,sub_0000000141566008,placeholder,,,,
-0x0000000141566230,sub_0000000141566230,placeholder,,,,
-0x0000000141566344,sub_0000000141566344,placeholder,,,,
-0x0000000141566458,sub_0000000141566458,placeholder,,,,
-0x0000000141566640,sub_0000000141566640,placeholder,,,,
-0x0000000141566828,sub_0000000141566828,placeholder,,,,
-0x00000001415668CC,sub_00000001415668CC,placeholder,,,,
-0x00000001415669E8,sub_00000001415669E8,placeholder,,,,
-0x0000000141566B04,sub_0000000141566B04,placeholder,,,,
+0x0000000141564CC4,sub_0000000141564CC4,placeholder,,,,"Microsoft runtime by identity: 47 bytes equal to 4 functions of libcpmt.lib (relocations masked), ?do_positive_sign@?$_Mpunct@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ and its like; which one is not decided by the code alone"
+0x0000000141564CF4,sub_0000000141564CF4,placeholder,,,,"Microsoft runtime by identity: 47 bytes equal to 4 functions of libcpmt.lib (relocations masked), ?do_positive_sign@?$_Mpunct@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ and its like; which one is not decided by the code alone"
+0x0000000141564D24,sub_0000000141564D24,placeholder,,,,"Microsoft runtime by identity: 646 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU and its like; which one is not decided by the code alone"
+0x0000000141564FAC,sub_0000000141564FAC,placeholder,,,,"Microsoft runtime by identity: 637 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU and its like; which one is not decided by the code alone"
+0x000000014156522C,sub_000000014156522C,placeholder,,,,"Microsoft runtime by identity: 646 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU and its like; which one is not decided by the code alone"
+0x00000001415654B4,sub_00000001415654B4,placeholder,,,,"Microsoft runtime by identity: 637 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU and its like; which one is not decided by the code alone"
+0x0000000141565734,sub_0000000141565734,placeholder,,,,"Microsoft runtime by identity: 276 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x0000000141565848,sub_0000000141565848,placeholder,,,,"Microsoft runtime by identity: 276 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x000000014156595C,sub_000000014156595C,placeholder,,,,"Microsoft runtime by identity: 488 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x0000000141565B44,sub_0000000141565B44,placeholder,,,,"Microsoft runtime by identity: 488 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x0000000141565D2C,sub_0000000141565D2C,placeholder,,,,"Microsoft runtime by identity: 162 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x0000000141565DD0,sub_0000000141565DD0,placeholder,,,,"Microsoft runtime by identity: 282 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x0000000141565EEC,sub_0000000141565EEC,placeholder,,,,"Microsoft runtime by identity: 282 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x0000000141566008,sub_0000000141566008,placeholder,,,,"Microsoft runtime by identity: 551 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x0000000141566230,sub_0000000141566230,placeholder,,,,"Microsoft runtime by identity: 276 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x0000000141566344,sub_0000000141566344,placeholder,,,,"Microsoft runtime by identity: 276 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x0000000141566458,sub_0000000141566458,placeholder,,,,"Microsoft runtime by identity: 488 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x0000000141566640,sub_0000000141566640,placeholder,,,,"Microsoft runtime by identity: 488 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x0000000141566828,sub_0000000141566828,placeholder,,,,"Microsoft runtime by identity: 162 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x00000001415668CC,sub_00000001415668CC,placeholder,,,,"Microsoft runtime by identity: 282 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x00000001415669E8,sub_00000001415669E8,placeholder,,,,"Microsoft runtime by identity: 282 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
+0x0000000141566B04,sub_0000000141566B04,placeholder,,,,"Microsoft runtime by identity: 551 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$ and its like; which one is not decided by the code alone"
 0x0000000141566D2C,std::G::GU?$char_traits::GV?$ostreambuf_iterator::?$time_put::do_put,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x0000000141566E8C,std::G::?$ctype::do_scan_is,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
 0x0000000141566EF0,std::G::?$ctype::do_scan_not,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
-0x0000000141566F6C,sub_0000000141566F6C,placeholder,,,,
-0x0000000141566FC4,sub_0000000141566FC4,placeholder,,,,
+0x0000000141566F6C,sub_0000000141566F6C,placeholder,,,,"Microsoft runtime by identity: 72 bytes equal to 20 functions of libcpmt.lib (relocations masked), ?do_tolower@?$ctype@G@std@@MEBAPEBGPEAGPEBG@Z and its like; which one is not decided by the code alone"
+0x0000000141566FC4,sub_0000000141566FC4,placeholder,,,,"Microsoft runtime by identity: 72 bytes equal to 20 functions of libcpmt.lib (relocations masked), ?do_tolower@?$ctype@G@std@@MEBAPEBGPEAGPEBG@Z and its like; which one is not decided by the code alone"
 0x000000014156700C,sub_000000014156700C,placeholder,,,,Microsoft runtime: owns the funclet std::_W::?$collate::?0??do_transform::dtor$0 (libcpmt.lib wlocale.obj)
 0x0000000141567110,sub_0000000141567110,placeholder,,,,Microsoft runtime: owns the funclet std::_W::?$collate::?0??do_transform::dtor$0 (libcpmt.lib wlocale.obj)
 0x0000000141567214,GDU_Mbstatet::?$codecvt::do_unshift,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
@@ -53068,20 +53068,20 @@ address,name,source,evidence,module,file,note
 0x000000014156751C,std::G::GU?$char_traits::?$basic_string::insert,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
 0x00000001415675D0,_Copy_unchecked,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
 0x0000000141567680,_Getvals,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
-0x0000000141567718,sub_0000000141567718,placeholder,,,,
-0x0000000141567808,sub_0000000141567808,placeholder,,,,
-0x0000000141567918,sub_0000000141567918,placeholder,,,,
-0x0000000141567A28,sub_0000000141567A28,placeholder,,,,
-0x0000000141567B38,sub_0000000141567B38,placeholder,,,,
-0x0000000141567C48,sub_0000000141567C48,placeholder,,,,
-0x0000000141567D58,sub_0000000141567D58,placeholder,,,,
-0x0000000141567E68,sub_0000000141567E68,placeholder,,,,
+0x0000000141567718,sub_0000000141567718,placeholder,,,,"Microsoft runtime by identity: 239 bytes equal to 2 functions of libcpmt.lib (relocations masked), ??$_Getvals@G@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@IEAAXGAEBV_Locinfo@1@@Z and its like; which one is not decided by the code alone"
+0x0000000141567808,sub_0000000141567808,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141567918,sub_0000000141567918,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141567A28,sub_0000000141567A28,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141567B38,sub_0000000141567B38,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141567C48,sub_0000000141567C48,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141567D58,sub_0000000141567D58,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
+0x0000000141567E68,sub_0000000141567E68,placeholder,,,,"Microsoft runtime by identity: 272 bytes equal to 68 functions of libcpmt.lib (relocations masked), ??$use_facet@V?$codecvt@DDU_Mbstatet@@@std@@@std@@YAAEBV?$codecvt@DDU_Mbstatet@@@0@AEBVlocale@0@@Z and its like; which one is not decided by the code alone"
 0x0000000141567F78,sub_0000000141567F78,placeholder,,,,
 0x0000000141567FE0,sub_0000000141567FE0,placeholder,,,,
 0x0000000141568040,sub_0000000141568040,placeholder,,,,
-0x000000014156808C,sub_000000014156808C,placeholder,,,,
-0x0000000141568148,sub_0000000141568148,placeholder,,,,
-0x0000000141568204,sub_0000000141568204,placeholder,,,,
+0x000000014156808C,sub_000000014156808C,placeholder,,,,"Microsoft runtime by identity: 185 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?_Getcat@?$messages@G@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z and its like; which one is not decided by the code alone"
+0x0000000141568148,sub_0000000141568148,placeholder,,,,"Microsoft runtime by identity: 185 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?_Getcat@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV and its like; which one is not decided by the code alone"
+0x0000000141568204,sub_0000000141568204,placeholder,,,,"Microsoft runtime by identity: 185 bytes equal to 6 functions of libcpmt.lib (relocations masked), ?_Getcat@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV and its like; which one is not decided by the code alone"
 0x00000001415682C0,sub_00000001415682C0,placeholder,,,,Microsoft runtime: owns the funclet _W$0A::?$moneypunct::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
 0x0000000141568398,sub_0000000141568398,placeholder,,,,Microsoft runtime: owns the funclet _W$0A::?$moneypunct::?0??_Getcat::dtor$0 (libcpmt.lib wlocale.obj)
 0x0000000141568470,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$time_get::_Getcat,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
@@ -53096,15 +53096,15 @@ address,name,source,evidence,module,file,note
 0x000000014156B534,std::D::DU?$char_traits::DV?$ostreambuf_iterator::?$money_put::_Rep,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
 0x000000014156B5E0,std::D::?$numpunct::do_falsename,library,runtime-identity,MSVC runtime,,libcpmt.lib special_math.obj
 0x000000014156B610,sub_000000014156B610,placeholder,,,,"Microsoft runtime leftover in the runtime band: a plain 8-bit load and ret, where the project's compiler emits movzx"
-0x000000014156B614,sub_000000014156B614,placeholder,,,,
+0x000000014156B614,sub_000000014156B614,placeholder,,,,"Microsoft runtime by identity: 41 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$messages@G@std@@MEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@HHHAEBV32@@Z and its like; which one is not decided by the code alone"
 0x000000014156B640,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$money_get::do_get,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
 0x000000014156B74C,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$money_get::do_get,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
-0x000000014156B894,sub_000000014156B894,placeholder,,,,
+0x000000014156B894,sub_000000014156B894,placeholder,,,,"Microsoft runtime by identity: 1376 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU? and its like; which one is not decided by the code alone"
 0x000000014156BDF4,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$time_get::do_get_date,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
-0x000000014156C774,sub_000000014156C774,placeholder,,,,
+0x000000014156C774,sub_000000014156C774,placeholder,,,,"Microsoft runtime by identity: 84 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_monthname@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_it and its like; which one is not decided by the code alone"
 0x000000014156C7C8,std::D::DU?$char_traits::DV?$istreambuf_iterator::?$time_get::do_get_time,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
-0x000000014156CA70,sub_000000014156CA70,placeholder,,,,
-0x000000014156CAC4,sub_000000014156CAC4,placeholder,,,,
+0x000000014156CA70,sub_000000014156CA70,placeholder,,,,"Microsoft runtime by identity: 84 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_weekday@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iter and its like; which one is not decided by the code alone"
+0x000000014156CAC4,sub_000000014156CAC4,placeholder,,,,"Microsoft runtime by identity: 274 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_year@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
 0x000000014156CBD8,std::D::?$_Mpunct::do_negative_sign,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
 0x000000014156CC08,std::D::?$numpunct::do_truename,library,runtime-identity,MSVC runtime,,libcpmt.lib special_math.obj
 0x000000014156CC38,std::D::DU?$char_traits::DV?$ostreambuf_iterator::?$money_put::do_put,library,runtime-identity,MSVC runtime,,libcpmt.lib xlocale.obj
@@ -53163,9 +53163,9 @@ address,name,source,evidence,module,file,note
 0x000000014156EBA4,??_L@YAXPEAX_K1P6AX0@Z2@Z,library,runtime-identity,MSVC runtime,,libcmt.lib ehvecctr.obj
 0x000000014156EC14,__GSHandlerCheck,library,runtime-identity,MSVC runtime,,libcmt.lib gshandler.obj
 0x000000014156EC34,__GSHandlerCheckCommon,library,runtime-identity,MSVC runtime,,libcmt.lib gshandler.obj
-0x000000014156EC90,sub_000000014156EC90,placeholder,,,,
+0x000000014156EC90,sub_000000014156EC90,placeholder,,,,"Microsoft runtime by identity: 127 bytes equal to 2 functions of libcmt.lib (relocations masked), __GSHandlerCheck_EH and its like; which one is not decided by the code alone"
 0x000000014156ED20,__chkstk,library,runtime-identity,MSVC runtime,,libcmt.lib chkstk.obj
-0x000000014156ED74,sub_000000014156ED74,placeholder,,,,
+0x000000014156ED74,sub_000000014156ED74,placeholder,,,,"Microsoft runtime by identity: 127 bytes equal to 2 functions of libcmt.lib (relocations masked), __GSHandlerCheck_EH and its like; which one is not decided by the code alone"
 0x000000014156EDF4,__isa_available_init,library,runtime-identity,MSVC runtime,,libcmt.lib cpu_disp.obj
 0x000000014156EF98,sub_000000014156EF98,placeholder,,,,
 0x000000014156EFA4,sub_000000014156EFA4,placeholder,,,,
@@ -53180,8 +53180,8 @@ address,name,source,evidence,module,file,note
 0x000000014156F2C4,sub_000000014156F2C4,placeholder,,,,
 0x000000014156F2D0,sub_000000014156F2D0,placeholder,,,,
 0x000000014156F2D8,sub_000000014156F2D8,placeholder,,,,
-0x000000014156F2E0,sub_000000014156F2E0,placeholder,,,,
-0x000000014156F31C,sub_000000014156F31C,placeholder,,,,
+0x000000014156F2E0,sub_000000014156F2E0,placeholder,,,,"Microsoft runtime by identity: 60 bytes equal to 2 functions of libcmt.lib (relocations masked), _RTC_Initialize and its like; which one is not decided by the code alone"
+0x000000014156F31C,sub_000000014156F31C,placeholder,,,,"Microsoft runtime by identity: 60 bytes equal to 2 functions of libcmt.lib (relocations masked), _RTC_Initialize and its like; which one is not decided by the code alone"
 0x000000014156F360,sub_000000014156F360,placeholder,,,,
 0x000000014156F408,sub_000000014156F408,placeholder,,,,
 0x000000014156F43C,sub_000000014156F43C,placeholder,,,,linker import thunk (jmp through an import slot)
@@ -53254,7 +53254,7 @@ address,name,source,evidence,module,file,note
 0x0000000141571DA4,__vcrt_getptd_noexit,library,runtime-identity,MSVC runtime,,libvcruntime.lib per_thread_data.obj
 0x0000000141571E64,__vcrt_getptd_noinit,library,runtime-identity,MSVC runtime,,libvcruntime.lib per_thread_data.obj
 0x0000000141571EB4,__vcrt_initialize_ptd,library,runtime-identity,MSVC runtime,,libvcruntime.lib per_thread_data.obj
-0x0000000141571EFC,sub_0000000141571EFC,placeholder,,,,
+0x0000000141571EFC,sub_0000000141571EFC,placeholder,,,,"Microsoft runtime by identity: 34 bytes equal to 2 functions of libucrt.lib/libvcruntime.lib (relocations masked), __acrt_uninitialize_ptd and its like; which one is not decided by the code alone"
 0x0000000141571F20,__FrameHandler3::GetCurrentState,library,runtime-identity,MSVC runtime,,libvcruntime.lib ehstate.obj
 0x0000000141571F48,__FrameHandler3::GetUnwindTryBlock,library,runtime-identity,MSVC runtime,,libvcruntime.lib ehstate.obj
 0x0000000141571F74,sub_0000000141571F74,placeholder,,,,
@@ -53293,7 +53293,7 @@ address,name,source,evidence,module,file,note
 0x0000000141574D5C,FH4::UWMap4::getStartStop,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
 0x0000000141574E2C,FH4::UWMap4::getStateFromIterators,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
 0x0000000141574EF4,__vcrt_initialize_locks,library,runtime-identity,MSVC runtime,,libvcruntime.lib locks.obj
-0x0000000141574F28,sub_0000000141574F28,placeholder,,,,
+0x0000000141574F28,sub_0000000141574F28,placeholder,,,,"Microsoft runtime by identity: 55 bytes equal to 2 functions of libucrt.lib/libvcruntime.lib (relocations masked), __acrt_uninitialize_locks and its like; which one is not decided by the code alone"
 0x0000000141574F60,try_get_function,library,runtime-identity,MSVC runtime,,libvcruntime.lib winapi_downlevel.obj
 0x00000001415750AC,__vcrt_FlsAlloc,library,runtime-identity,MSVC runtime,,libvcruntime.lib winapi_downlevel.obj
 0x00000001415750F4,__vcrt_FlsFree,library,runtime-identity,MSVC runtime,,libvcruntime.lib winapi_downlevel.obj
@@ -53315,8 +53315,8 @@ address,name,source,evidence,module,file,note
 0x0000000141575884,parse_integer,library,runtime-identity,MSVC runtime,,libucrt.lib atox.obj
 0x0000000141575F2C,parse_integer,library,runtime-identity,MSVC runtime,,libucrt.lib atox.obj
 0x000000014157621C,_ischartype_l,library,runtime-identity,MSVC runtime,,libucrt.lib atof.obj
-0x0000000141576294,sub_0000000141576294,placeholder,,,,
-0x00000001415762C0,sub_00000001415762C0,placeholder,,,,
+0x0000000141576294,sub_0000000141576294,placeholder,,,,"Microsoft runtime by identity: 41 bytes equal to 8 functions of libucrt.lib (relocations masked), _atoi64 and its like; which one is not decided by the code alone"
+0x00000001415762C0,sub_00000001415762C0,placeholder,,,,"Microsoft runtime by identity: 41 bytes equal to 8 functions of libucrt.lib (relocations masked), _atoi64 and its like; which one is not decided by the code alone"
 0x00000001415762EC,?RV<lambda_d80eeec6fff315bfe5c115232f3240e3>,library,runtime-identity,MSVC runtime,,libucrt.lib exit.obj
 0x0000000141576324,<lambda_6e4b09c48022b2350581041d5f6b0c4c>::operator(),library,runtime-identity,MSVC runtime,,libucrt.lib exit.obj
 0x00000001415763E8,sub_00000001415763E8,placeholder,,,,
@@ -53330,10 +53330,10 @@ address,name,source,evidence,module,file,note
 0x00000001415765C8,exit,library,verified,MSVC runtime,,C runtime exit (called by the retail D2_ASSERT)
 0x00000001415765D4,sub_00000001415765D4,placeholder,,,,Microsoft runtime: owns the funclet ?0???$?RV<lambda_c376a267cfb53b6959b3b692ec76b120>::fin$0 (libucrt.lib fflush.obj)
 0x0000000141576614,sub_0000000141576614,placeholder,,,,Microsoft runtime: owns the funclet ?0???$?RV<lambda_c376a267cfb53b6959b3b692ec76b120>::fin$0 (libucrt.lib fflush.obj)
-0x0000000141576654,sub_0000000141576654,placeholder,,,,
-0x0000000141576820,sub_0000000141576820,placeholder,,,,
-0x00000001415769F4,sub_00000001415769F4,placeholder,,,,
-0x0000000141576BC0,sub_0000000141576BC0,placeholder,,,,
+0x0000000141576654,sub_0000000141576654,placeholder,,,,"Microsoft runtime by identity: 459 bytes equal to 2 functions of libucrt.lib (relocations masked), ??$common_vsprintf@Vformat_validation_base@__crt_stdio_output@@D@@YAH_KQEAD0QEBDQEAU__crt_locale_pointers@@1@Z and its like; which one is not decided by the code alone"
+0x0000000141576820,sub_0000000141576820,placeholder,,,,"Microsoft runtime by identity: 466 bytes equal to 2 functions of libucrt.lib (relocations masked), ??$common_vsprintf@Vformat_validation_base@__crt_stdio_output@@_W@@YAH_KQEA_W0QEB_WQEAU__crt_locale_pointers@@ and its like; which one is not decided by the code alone"
+0x00000001415769F4,sub_00000001415769F4,placeholder,,,,"Microsoft runtime by identity: 459 bytes equal to 2 functions of libucrt.lib (relocations masked), ??$common_vsprintf@Vformat_validation_base@__crt_stdio_output@@D@@YAH_KQEAD0QEBDQEAU__crt_locale_pointers@@1@Z and its like; which one is not decided by the code alone"
+0x0000000141576BC0,sub_0000000141576BC0,placeholder,,,,"Microsoft runtime by identity: 466 bytes equal to 2 functions of libucrt.lib (relocations masked), ??$common_vsprintf@Vformat_validation_base@__crt_stdio_output@@_W@@YAH_KQEA_W0QEB_WQEAU__crt_locale_pointers@@ and its like; which one is not decided by the code alone"
 0x0000000141576D94,ensure_buffer_is_big_enough,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x0000000141576E3C,ensure_buffer_is_big_enough,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x0000000141576EE8,sub_0000000141576EE8,placeholder,,,,
@@ -53344,8 +53344,8 @@ address,name,source,evidence,module,file,note
 0x0000000141577188,write_multiple_characters,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x0000000141577214,write_multiple_characters,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x000000014157728C,write_multiple_characters,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
-0x0000000141577304,sub_0000000141577304,placeholder,,,,
-0x0000000141577434,sub_0000000141577434,placeholder,,,,
+0x0000000141577304,sub_0000000141577304,placeholder,,,,"Microsoft runtime by identity: 301 bytes equal to 2 functions of libucrt.lib (relocations masked), ??R<lambda_36eeb330e99a4f0bf8a7da86d0894cb9>@@QEBAHXZ and its like; which one is not decided by the code alone"
+0x0000000141577434,sub_0000000141577434,placeholder,,,,"Microsoft runtime by identity: 301 bytes equal to 2 functions of libucrt.lib (relocations masked), ??R<lambda_36eeb330e99a4f0bf8a7da86d0894cb9>@@QEBAHXZ and its like; which one is not decided by the code alone"
 0x0000000141577570,sub_0000000141577570,placeholder,,,,
 0x0000000141577610,sub_0000000141577610,placeholder,,,,
 0x0000000141577688,__crt_stdio_output::D::DV?$string_output_adapter::?$output_processor::parse_int_from_format_string,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
@@ -53360,8 +53360,8 @@ address,name,source,evidence,module,file,note
 0x0000000141578578,__crt_stdio_output::D::DV?$string_output_adapter::?$output_processor::state_case_normal,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x00000001415785EC,__crt_stdio_output::D::DV?$stream_output_adapter::?$output_processor::state_case_normal_tchar,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x0000000141578690,__crt_stdio_output::D::DV?$string_output_adapter::?$output_processor::state_case_normal_tchar,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
-0x0000000141578738,sub_0000000141578738,placeholder,,,,
-0x00000001415788A8,sub_00000001415788A8,placeholder,,,,
+0x0000000141578738,sub_0000000141578738,placeholder,,,,"Microsoft runtime by identity: 365 bytes equal to 9 functions of libucrt.lib (relocations masked), ?state_case_size@?$output_processor@DV?$console_output_adapter@D@__crt_stdio_output@@V?$format_validation_base and its like; which one is not decided by the code alone"
+0x00000001415788A8,sub_00000001415788A8,placeholder,,,,"Microsoft runtime by identity: 365 bytes equal to 9 functions of libucrt.lib (relocations masked), ?state_case_size@?$output_processor@DV?$console_output_adapter@D@__crt_stdio_output@@V?$format_validation_base and its like; which one is not decided by the code alone"
 0x0000000141578A18,__crt_stdio_output::_W::_WV?$string_output_adapter::?$output_processor::state_case_size,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x0000000141578BAC,__crt_stdio_output::D::DV?$stream_output_adapter::?$output_processor::state_case_type,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x0000000141578E30,__crt_stdio_output::D::DV?$string_output_adapter::?$output_processor::state_case_type,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
@@ -53385,8 +53385,8 @@ address,name,source,evidence,module,file,note
 0x000000014157A248,__crt_stdio_output::D::?$string_output_adapter::write_string,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x000000014157A2EC,__crt_stdio_output::_W::?$string_output_adapter::write_string,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x000000014157A394,__crt_stdio_output::D::DV?$stream_output_adapter::?$output_adapter_common::write_string_impl,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
-0x000000014157A48C,sub_000000014157A48C,placeholder,,,,
-0x000000014157A518,sub_000000014157A518,placeholder,,,,
+0x000000014157A48C,sub_000000014157A48C,placeholder,,,,"Microsoft runtime by identity: 139 bytes equal to 6 functions of libucrt.lib (relocations masked), __stdio_common_vfprintf and its like; which one is not decided by the code alone"
+0x000000014157A518,sub_000000014157A518,placeholder,,,,"Microsoft runtime by identity: 139 bytes equal to 6 functions of libucrt.lib (relocations masked), __stdio_common_vfprintf and its like; which one is not decided by the code alone"
 0x000000014157A5A4,__stdio_common_vsnprintf_s,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x000000014157A6F0,sub_000000014157A6F0,placeholder,,,,
 0x000000014157A6F8,common_vsprintf_s,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
@@ -53394,13 +53394,13 @@ address,name,source,evidence,module,file,note
 0x000000014157A764,common_vsprintf_s,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x000000014157A7D4,common_time,library,runtime-identity,MSVC runtime,,libucrt.lib time.obj
 0x000000014157A840,common_time,library,runtime-identity,MSVC runtime,,libucrt.lib time.obj
-0x000000014157A8FC,sub_000000014157A8FC,placeholder,,,,
+0x000000014157A8FC,sub_000000014157A8FC,placeholder,,,,"Microsoft runtime by identity: 79 bytes equal to 4 functions of libucrt.lib (relocations masked), _strncoll and its like; which one is not decided by the code alone"
 0x000000014157A94C,_strnicmp_l,library,runtime-identity,MSVC runtime,,libucrt.lib strnicmp.obj
 0x000000014157A9FC,sub_000000014157A9FC,placeholder,,,,
 0x000000014157AA04,sub_000000014157AA04,placeholder,,,,
 0x000000014157AA18,abort,library,runtime-identity,MSVC runtime,,libucrt.lib abort.obj
-0x000000014157AA70,sub_000000014157AA70,placeholder,,,,
-0x000000014157AB18,sub_000000014157AB18,placeholder,,,,
+0x000000014157AA70,sub_000000014157AA70,placeholder,,,,"Microsoft runtime by identity: 166 bytes equal to 12 functions of libucrt.lib (relocations masked), ??$parse_floating_point@V?$input_adapter_character_source@V?$console_input_adapter@D@__crt_stdio_input@@@__crt and its like; which one is not decided by the code alone"
+0x000000014157AB18,sub_000000014157AB18,placeholder,,,,"Microsoft runtime by identity: 166 bytes equal to 12 functions of libucrt.lib (relocations masked), ??$parse_floating_point@V?$input_adapter_character_source@V?$console_input_adapter@D@__crt_stdio_input@@@__crt and its like; which one is not decided by the code alone"
 0x000000014157ABC0,parse_floating_point_from_source,library,runtime-identity,MSVC runtime,,libucrt.lib input.obj
 0x000000014157B3F8,parse_floating_point_possible_infinity,library,runtime-identity,MSVC runtime,,libucrt.lib input.obj
 0x000000014157B630,parse_floating_point_possible_nan,library,runtime-identity,MSVC runtime,,libucrt.lib input.obj
@@ -53521,14 +53521,14 @@ address,name,source,evidence,module,file,note
 0x0000000141583264,common_gmtime_s,library,runtime-identity,MSVC runtime,,libucrt.lib gmtime.obj
 0x00000001415833FC,compute_year,library,runtime-identity,MSVC runtime,,libucrt.lib gmtime.obj
 0x00000001415834EC,__getgmtimebuf,library,runtime-identity,MSVC runtime,,libucrt.lib gmtime.obj
-0x0000000141583538,sub_0000000141583538,placeholder,,,,
+0x0000000141583538,sub_0000000141583538,placeholder,,,,"Microsoft runtime by identity: 72 bytes equal to 4 functions of libucrt.lib (relocations masked), _gmtime32 and its like; which one is not decided by the code alone"
 0x0000000141583580,sub_0000000141583580,placeholder,,,,
 0x0000000141583588,sub_0000000141583588,placeholder,,,,
 0x00000001415835F8,common_mktime,library,runtime-identity,MSVC runtime,,libucrt.lib mktime.obj
 0x0000000141583934,sub_0000000141583934,placeholder,,,,
 0x000000014158393C,common_atof_l,library,runtime-identity,MSVC runtime,,libucrt.lib atof.obj
-0x00000001415839B0,sub_00000001415839B0,placeholder,,,,
-0x0000000141583A50,sub_0000000141583A50,placeholder,,,,
+0x00000001415839B0,sub_00000001415839B0,placeholder,,,,"Microsoft runtime by identity: 158 bytes equal to 8 functions of libucrt.lib (relocations masked), ??$parse_floating_point@V?$c_string_character_source@D@__crt_strtox@@M@__crt_strtox@@YA?AW4SLD_STATUS@@QEAU__c and its like; which one is not decided by the code alone"
+0x0000000141583A50,sub_0000000141583A50,placeholder,,,,"Microsoft runtime by identity: 158 bytes equal to 8 functions of libucrt.lib (relocations masked), ??$parse_floating_point@V?$c_string_character_source@D@__crt_strtox@@M@__crt_strtox@@YA?AW4SLD_STATUS@@QEAU__c and its like; which one is not decided by the code alone"
 0x0000000141583AF0,parse_floating_point_from_source,library,runtime-identity,MSVC runtime,,libucrt.lib atof.obj
 0x0000000141583FA0,parse_floating_point_possible_infinity,library,runtime-identity,MSVC runtime,,libucrt.lib atof.obj
 0x00000001415840FC,parse_floating_point_possible_nan,library,runtime-identity,MSVC runtime,,libucrt.lib atof.obj
@@ -53570,7 +53570,7 @@ address,name,source,evidence,module,file,note
 0x0000000141586320,sub_0000000141586320,placeholder,,,,
 0x00000001415863C4,_mbstowcs_l_helper,library,runtime-identity,MSVC runtime,,libucrt.lib mbstowcs.obj
 0x00000001415865C4,_mbstowcs_s_l,library,runtime-identity,MSVC runtime,,libucrt.lib mbstowcs.obj
-0x00000001415866F8,sub_00000001415866F8,placeholder,,,,
+0x00000001415866F8,sub_00000001415866F8,placeholder,,,,"Microsoft runtime by identity: 30 bytes equal to 4 functions of libucrt.lib (relocations masked), mbstowcs_s and its like; which one is not decided by the code alone"
 0x0000000141586718,__acrt_initialize_stdio,library,runtime-identity,MSVC runtime,,libucrt.lib _file.obj
 0x0000000141586838,sub_0000000141586838,placeholder,,,,
 0x000000014158684C,__acrt_uninitialize_stdio,library,runtime-identity,MSVC runtime,,libucrt.lib _file.obj
@@ -53605,9 +53605,9 @@ address,name,source,evidence,module,file,note
 0x0000000141587E7C,sub_0000000141587E7C,placeholder,,,,
 0x0000000141587E84,sub_0000000141587E84,placeholder,,,,
 0x0000000141587E8C,sub_0000000141587E8C,placeholder,,,,
-0x0000000141587E94,sub_0000000141587E94,placeholder,,,,
-0x0000000141587EC4,sub_0000000141587EC4,placeholder,,,,
-0x0000000141587EF4,sub_0000000141587EF4,placeholder,,,,
+0x0000000141587E94,sub_0000000141587E94,placeholder,,,,"Microsoft runtime by identity: 47 bytes equal to 4 functions of libucrt.lib (relocations masked), _get_fmode and its like; which one is not decided by the code alone"
+0x0000000141587EC4,sub_0000000141587EC4,placeholder,,,,"Microsoft runtime by identity: 47 bytes equal to 4 functions of libucrt.lib (relocations masked), _get_fmode and its like; which one is not decided by the code alone"
+0x0000000141587EF4,sub_0000000141587EF4,placeholder,,,,"Microsoft runtime by identity: 47 bytes equal to 4 functions of libucrt.lib (relocations masked), _get_fmode and its like; which one is not decided by the code alone"
 0x0000000141587F24,common_dupenv_s,library,runtime-identity,MSVC runtime,,libucrt.lib getenv.obj
 0x0000000141588018,sub_0000000141588018,placeholder,,,,Microsoft runtime: owns the funclet _W::?0???$common_getenv::fin$0 (libucrt.lib getenv.obj)
 0x0000000141588078,sub_0000000141588078,placeholder,,,,Microsoft runtime: owns the funclet _W::?0???$common_getenv::fin$0 (libucrt.lib getenv.obj)
@@ -53624,7 +53624,7 @@ address,name,source,evidence,module,file,note
 0x00000001415885C4,_wcstombs_l_helper,library,runtime-identity,MSVC runtime,,libucrt.lib wcstombs.obj
 0x0000000141588920,_wcstombs_s_l,library,runtime-identity,MSVC runtime,,libucrt.lib wcstombs.obj
 0x0000000141588A08,sub_0000000141588A08,placeholder,,,,
-0x0000000141588A10,sub_0000000141588A10,placeholder,,,,
+0x0000000141588A10,sub_0000000141588A10,placeholder,,,,"Microsoft runtime by identity: 30 bytes equal to 4 functions of libucrt.lib (relocations masked), mbstowcs_s and its like; which one is not decided by the code alone"
 0x0000000141588A30,sub_0000000141588A30,placeholder,,,,
 0x0000000141588A38,sub_0000000141588A38,placeholder,,,,
 0x0000000141588A40,feof,library,runtime-identity,MSVC runtime,,libucrt.lib feoferr.obj
@@ -53671,11 +53671,11 @@ address,name,source,evidence,module,file,note
 0x000000014158A7A4,sub_000000014158A7A4,placeholder,,,,
 0x000000014158A7AC,_Getmonths_l,library,runtime-identity,MSVC runtime,,libucrt.lib strftime.obj
 0x000000014158A904,sub_000000014158A904,placeholder,,,,
-0x000000014158A90C,sub_000000014158A90C,placeholder,,,,
+0x000000014158A90C,sub_000000014158A90C,placeholder,,,,"Microsoft runtime by identity: 30 bytes equal to 4 functions of libucrt.lib (relocations masked), mbstowcs_s and its like; which one is not decided by the code alone"
 0x000000014158A92C,_Strftime_l,library,runtime-identity,MSVC runtime,,libucrt.lib strftime.obj
 0x000000014158AA90,strftime,library,runtime-identity,MSVC runtime,,libucrt.lib strftime.obj
 0x000000014158AAAC,common_localtime_s,library,runtime-identity,MSVC runtime,,libucrt.lib localtime.obj
-0x000000014158ADA8,sub_000000014158ADA8,placeholder,,,,
+0x000000014158ADA8,sub_000000014158ADA8,placeholder,,,,"Microsoft runtime by identity: 72 bytes equal to 4 functions of libucrt.lib (relocations masked), _gmtime32 and its like; which one is not decided by the code alone"
 0x000000014158ADF0,sub_000000014158ADF0,placeholder,,,,
 0x000000014158ADF8,frexp,library,runtime-identity,MSVC runtime,,libucrt.lib frexp.obj
 0x000000014158AEF0,wcscat_s,library,runtime-identity,MSVC runtime,,libucrt.lib wcscat_s.obj
@@ -53711,7 +53711,7 @@ address,name,source,evidence,module,file,note
 0x000000014158CD8C,__acrt_locale_initialize_ctype,library,runtime-identity,MSVC runtime,,libucrt.lib initctype.obj
 0x000000014158D3F0,__acrt_initialize_locks,library,runtime-identity,MSVC runtime,,libucrt.lib locks.obj
 0x000000014158D438,sub_000000014158D438,placeholder,,,,
-0x000000014158D454,sub_000000014158D454,placeholder,,,,
+0x000000014158D454,sub_000000014158D454,placeholder,,,,"Microsoft runtime by identity: 55 bytes equal to 2 functions of libucrt.lib/libvcruntime.lib (relocations masked), __acrt_uninitialize_locks and its like; which one is not decided by the code alone"
 0x000000014158D48C,sub_000000014158D48C,placeholder,,,,
 0x000000014158D4A8,sub_000000014158D4A8,placeholder,,,,
 0x000000014158D4D4,?RV<lambda_e9ce07acdb0b138e546925ae9f1a2c9c>,library,runtime-identity,MSVC runtime,,libucrt.lib setlocale.obj
@@ -53730,7 +53730,7 @@ address,name,source,evidence,module,file,note
 0x000000014159159C,_W_Getdays,library,runtime-identity,MSVC runtime,,libucrt.lib wcsftime.obj
 0x0000000141591728,_W_Getmonths,library,runtime-identity,MSVC runtime,,libucrt.lib wcsftime.obj
 0x00000001415918B4,_W_Gettnames,library,runtime-identity,MSVC runtime,,libucrt.lib wcsftime.obj
-0x0000000141591F74,sub_0000000141591F74,placeholder,,,,
+0x0000000141591F74,sub_0000000141591F74,placeholder,,,,"Microsoft runtime by identity: 30 bytes equal to 4 functions of libucrt.lib (relocations masked), mbstowcs_s and its like; which one is not decided by the code alone"
 0x0000000141591F94,_Wcsftime_l,library,runtime-identity,MSVC runtime,,libucrt.lib wcsftime.obj
 0x000000014159213C,_seh_filter_exe,library,runtime-identity,MSVC runtime,,libucrt.lib exception_filter.obj
 0x00000001415922C0,parse_command_line,library,runtime-identity,MSVC runtime,,libucrt.lib argv_parsing.obj
@@ -53743,14 +53743,14 @@ address,name,source,evidence,module,file,note
 0x0000000141592934,free_environment,library,runtime-identity,MSVC runtime,,libucrt.lib environment_initialization.obj
 0x0000000141592978,initialize_environment_by_cloning_nolock,library,runtime-identity,MSVC runtime,,libucrt.lib environment_initialization.obj
 0x0000000141592A4C,initialize_environment_by_cloning_nolock,library,runtime-identity,MSVC runtime,,libucrt.lib environment_initialization.obj
-0x0000000141592B00,sub_0000000141592B00,placeholder,,,,
-0x0000000141592B1C,sub_0000000141592B1C,placeholder,,,,
-0x0000000141592B38,sub_0000000141592B38,placeholder,,,,
-0x0000000141592B74,sub_0000000141592B74,placeholder,,,,
+0x0000000141592B00,sub_0000000141592B00,placeholder,,,,"Microsoft runtime by identity: 26 bytes equal to 2 functions of libucrt.lib (relocations masked), ??$uninitialize_environment_internal@D@@YAXAEAPEAPEAD@Z and its like; which one is not decided by the code alone"
+0x0000000141592B1C,sub_0000000141592B1C,placeholder,,,,"Microsoft runtime by identity: 26 bytes equal to 2 functions of libucrt.lib (relocations masked), ??$uninitialize_environment_internal@D@@YAXAEAPEAPEAD@Z and its like; which one is not decided by the code alone"
+0x0000000141592B38,sub_0000000141592B38,placeholder,,,,"Microsoft runtime by identity: 59 bytes equal to 2 functions of libucrt.lib (relocations masked), __dcrt_get_or_create_narrow_environment_nolock and its like; which one is not decided by the code alone"
+0x0000000141592B74,sub_0000000141592B74,placeholder,,,,"Microsoft runtime by identity: 59 bytes equal to 2 functions of libucrt.lib (relocations masked), __dcrt_get_or_create_narrow_environment_nolock and its like; which one is not decided by the code alone"
 0x0000000141592BB0,sub_0000000141592BB0,placeholder,,,,
 0x0000000141592BE8,sub_0000000141592BE8,placeholder,,,,
-0x0000000141592BF0,sub_0000000141592BF0,placeholder,,,,
-0x0000000141592C2C,sub_0000000141592C2C,placeholder,,,,
+0x0000000141592BF0,sub_0000000141592BF0,placeholder,,,,"Microsoft runtime by identity: 59 bytes equal to 3 functions of libucrt.lib (relocations masked), ??$?RV<lambda_638799b9deba96c50f710eeac98168cd>@@AEAV<lambda_22ebabd17bc4fa466a2aca6d8deb888d>@@V<lambda_a6f7d and its like; which one is not decided by the code alone"
+0x0000000141592C2C,sub_0000000141592C2C,placeholder,,,,"Microsoft runtime by identity: 59 bytes equal to 3 functions of libucrt.lib (relocations masked), ??$?RV<lambda_638799b9deba96c50f710eeac98168cd>@@AEAV<lambda_22ebabd17bc4fa466a2aca6d8deb888d>@@V<lambda_a6f7d and its like; which one is not decided by the code alone"
 0x0000000141592C68,<lambda_22ebabd17bc4fa466a2aca6d8deb888d>::operator(),library,runtime-identity,MSVC runtime,,libucrt.lib onexit.obj
 0x0000000141592E18,<lambda_f03950bc5685219e0bcd2087efbe011e>::operator(),library,runtime-identity,MSVC runtime,,libucrt.lib onexit.obj
 0x0000000141592F40,sub_0000000141592F40,placeholder,,,,
@@ -53773,7 +53773,7 @@ address,name,source,evidence,module,file,note
 0x0000000141593204,sub_0000000141593204,placeholder,,,,
 0x0000000141593258,_initterm,library,runtime-identity,MSVC runtime,,libucrt.lib initterm.obj
 0x00000001415932BC,_initterm_e,library,runtime-identity,MSVC runtime,,libucrt.lib initterm.obj
-0x00000001415932FC,sub_00000001415932FC,placeholder,,,,
+0x00000001415932FC,sub_00000001415932FC,placeholder,,,,"Microsoft runtime by identity: 47 bytes equal to 4 functions of libucrt.lib (relocations masked), _get_fmode and its like; which one is not decided by the code alone"
 0x000000014159332C,_set_fmode,library,runtime-identity,MSVC runtime,,libucrt.lib setmode.obj
 0x000000014159336C,_setmode_nolock,library,runtime-identity,MSVC runtime,,libucrt.lib setmode.obj
 0x000000014159344C,sub_000000014159344C,placeholder,,,,
@@ -53823,9 +53823,9 @@ address,name,source,evidence,module,file,note
 0x00000001415961A8,__acrt_getptd_head,library,runtime-identity,MSVC runtime,,libucrt.lib per_thread_data.obj
 0x0000000141596250,__acrt_getptd_noexit,library,runtime-identity,MSVC runtime,,libucrt.lib per_thread_data.obj
 0x000000014159631C,__acrt_initialize_ptd,library,runtime-identity,MSVC runtime,,libucrt.lib per_thread_data.obj
-0x0000000141596358,sub_0000000141596358,placeholder,,,,
-0x000000014159637C,sub_000000014159637C,placeholder,,,,
-0x00000001415963B0,sub_00000001415963B0,placeholder,,,,
+0x0000000141596358,sub_0000000141596358,placeholder,,,,"Microsoft runtime by identity: 34 bytes equal to 2 functions of libucrt.lib/libvcruntime.lib (relocations masked), __acrt_uninitialize_ptd and its like; which one is not decided by the code alone"
+0x000000014159637C,sub_000000014159637C,placeholder,,,,"Microsoft runtime by identity: 49 bytes equal to 2 functions of libucrt.lib (relocations masked), __acrt_update_locale_info and its like; which one is not decided by the code alone"
+0x00000001415963B0,sub_00000001415963B0,placeholder,,,,"Microsoft runtime by identity: 49 bytes equal to 2 functions of libucrt.lib (relocations masked), __acrt_update_locale_info and its like; which one is not decided by the code alone"
 0x00000001415963E4,iswctype,library,runtime-identity,MSVC runtime,,libucrt.lib iswctype.obj
 0x0000000141596450,_isctype_l,library,runtime-identity,MSVC runtime,,libucrt.lib isctype.obj
 0x0000000141596558,__acrt_get_begin_thread_init_policy,library,runtime-identity,MSVC runtime,,libucrt.lib win_policies.obj
@@ -53906,8 +53906,8 @@ address,name,source,evidence,module,file,note
 0x00000001415999D4,_commit,library,runtime-identity,MSVC runtime,,libucrt.lib commit.obj
 0x0000000141599A68,__acrt_stdio_parse_mode,library,runtime-identity,MSVC runtime,,libucrt.lib fdopen.obj
 0x0000000141599D2C,__acrt_stdio_parse_mode,library,runtime-identity,MSVC runtime,,libucrt.lib fdopen.obj
-0x000000014159A030,sub_000000014159A030,placeholder,,,,
-0x000000014159A0CC,sub_000000014159A0CC,placeholder,,,,
+0x000000014159A030,sub_000000014159A030,placeholder,,,,"Microsoft runtime by identity: 156 bytes equal to 2 functions of libucrt.lib (relocations masked), _openfile and its like; which one is not decided by the code alone"
+0x000000014159A0CC,sub_000000014159A0CC,placeholder,,,,"Microsoft runtime by identity: 156 bytes equal to 2 functions of libucrt.lib (relocations masked), _openfile and its like; which one is not decided by the code alone"
 0x000000014159A168,__acrt_stdio_refill_and_read_narrow_nolock,library,runtime-identity,MSVC runtime,,libucrt.lib _filbuf.obj
 0x000000014159A2D4,__acrt_locale_free_monetary,library,runtime-identity,MSVC runtime,,libucrt.lib initmon.obj
 0x000000014159A3E0,__acrt_locale_initialize_monetary,library,runtime-identity,MSVC runtime,,libucrt.lib initmon.obj
@@ -53962,18 +53962,18 @@ address,name,source,evidence,module,file,note
 0x000000014159D74C,__crt_mbstring::__mbsrtowcs_utf8,library,runtime-identity,MSVC runtime,,libucrt.lib mbrtowc.obj
 0x000000014159D8C4,_fcloseall,library,runtime-identity,MSVC runtime,,libucrt.lib closeall.obj
 0x000000014159D978,__acrt_WideCharToMultiByte,library,runtime-identity,MSVC runtime,,libucrt.lib widechartomultibyte.obj
-0x000000014159DA28,sub_000000014159DA28,placeholder,,,,
+0x000000014159DA28,sub_000000014159DA28,placeholder,,,,"Microsoft runtime by identity: 79 bytes equal to 4 functions of libucrt.lib (relocations masked), _strncoll and its like; which one is not decided by the code alone"
 0x000000014159DA78,_wcsnicoll_l,library,runtime-identity,MSVC runtime,,libucrt.lib wcsnicol.obj
 0x000000014159DB68,sub_000000014159DB68,placeholder,,,,
 0x000000014159DB80,_strnicoll_l,library,runtime-identity,MSVC runtime,,libucrt.lib strnicol.obj
 0x000000014159DC80,__crt_mbstring::__wcsrtombs_utf8,library,runtime-identity,MSVC runtime,,libucrt.lib wcrtomb.obj
 0x000000014159DD9C,_waccess_s,library,runtime-identity,MSVC runtime,,libucrt.lib waccess.obj
 0x000000014159DE48,_getdrive,library,runtime-identity,MSVC runtime,,libucrt.lib drive.obj
-0x000000014159DF40,sub_000000014159DF40,placeholder,,,,
-0x000000014159E0B8,sub_000000014159E0B8,placeholder,,,,
-0x000000014159E230,sub_000000014159E230,placeholder,,,,
+0x000000014159DF40,sub_000000014159DF40,placeholder,,,,"Microsoft runtime by identity: 375 bytes equal to 4 functions of libucrt.lib (relocations masked), ??$__acrt_get_full_path_name_narrow_acp_or_utf8@U__crt_win32_buffer_no_resizing@@@@YAHQEBDAEAV?$__crt_win32_bu and its like; which one is not decided by the code alone"
+0x000000014159E0B8,sub_000000014159E0B8,placeholder,,,,"Microsoft runtime by identity: 375 bytes equal to 4 functions of libucrt.lib (relocations masked), ??$__acrt_get_full_path_name_narrow_acp_or_utf8@U__crt_win32_buffer_no_resizing@@@@YAHQEBDAEAV?$__crt_win32_bu and its like; which one is not decided by the code alone"
+0x000000014159E230,sub_000000014159E230,placeholder,,,,"Microsoft runtime by identity: 226 bytes equal to 4 functions of libucrt.lib (relocations masked), ??$__acrt_get_full_path_name_wide@U__crt_win32_buffer_internal_dynamic_resizing@@@@YAHQEB_WAEAV?$__crt_win32_b and its like; which one is not decided by the code alone"
 0x000000014159E314,__acrt_get_full_path_name_wide,library,runtime-identity,MSVC runtime,,libucrt.lib fullpath.obj
-0x000000014159E388,sub_000000014159E388,placeholder,,,,
+0x000000014159E388,sub_000000014159E388,placeholder,,,,"Microsoft runtime by identity: 226 bytes equal to 4 functions of libucrt.lib (relocations masked), ??$__acrt_get_full_path_name_wide@U__crt_win32_buffer_internal_dynamic_resizing@@@@YAHQEB_WAEAV?$__crt_win32_b and its like; which one is not decided by the code alone"
 0x000000014159E46C,__acrt_wcs_to_mbs_cp,library,runtime-identity,MSVC runtime,,libucrt.lib argv_wildcards.obj
 0x000000014159E5F8,DU__crt_win32_buffer_public_dynamic_resizing::?$__crt_win32_buffer::detach,library,runtime-identity,MSVC runtime,,libucrt.lib fullpath.obj
 0x000000014159E6DC,_WU__crt_win32_buffer_public_dynamic_resizing::?$__crt_win32_buffer::detach,library,runtime-identity,MSVC runtime,,libucrt.lib fullpath.obj
@@ -53982,9 +53982,9 @@ address,name,source,evidence,module,file,note
 0x000000014159E928,__acrt_lowio_create_handle_array,library,runtime-identity,MSVC runtime,,libucrt.lib osfinfo.obj
 0x000000014159E9D0,__acrt_lowio_destroy_handle_array,library,runtime-identity,MSVC runtime,,libucrt.lib osfinfo.obj
 0x000000014159EA20,__acrt_lowio_ensure_fh_exists,library,runtime-identity,MSVC runtime,,libucrt.lib osfinfo.obj
-0x000000014159EAC8,sub_000000014159EAC8,placeholder,,,,
+0x000000014159EAC8,sub_000000014159EAC8,placeholder,,,,"Microsoft runtime by identity: 39 bytes equal to 2 functions of libucrt.lib (relocations masked), __acrt_lowio_lock_fh and its like; which one is not decided by the code alone"
 0x000000014159EAF0,__acrt_lowio_set_os_handle,library,runtime-identity,MSVC runtime,,libucrt.lib osfinfo.obj
-0x000000014159EBB0,sub_000000014159EBB0,placeholder,,,,
+0x000000014159EBB0,sub_000000014159EBB0,placeholder,,,,"Microsoft runtime by identity: 39 bytes equal to 2 functions of libucrt.lib (relocations masked), __acrt_lowio_lock_fh and its like; which one is not decided by the code alone"
 0x000000014159EBD8,_alloc_osfhnd,library,runtime-identity,MSVC runtime,,libucrt.lib osfinfo.obj
 0x000000014159ED18,_free_osfhnd,library,runtime-identity,MSVC runtime,,libucrt.lib osfinfo.obj
 0x000000014159EDD4,_get_osfhandle,library,runtime-identity,MSVC runtime,,libucrt.lib osfinfo.obj
@@ -54088,8 +54088,8 @@ address,name,source,evidence,module,file,note
 0x00000001415A4670,common_getdcwd,library,runtime-identity,MSVC runtime,,libucrt.lib getcwd.obj
 0x00000001415A47C8,common_getdcwd,library,runtime-identity,MSVC runtime,,libucrt.lib getcwd.obj
 0x00000001415A4930,is_valid_drive,library,runtime-identity,MSVC runtime,,libucrt.lib getcwd.obj
-0x00000001415A49B0,sub_00000001415A49B0,placeholder,,,,
-0x00000001415A49D8,sub_00000001415A49D8,placeholder,,,,
+0x00000001415A49B0,sub_00000001415A49B0,placeholder,,,,"Microsoft runtime by identity: 39 bytes equal to 2 functions of libucrt.lib (relocations masked), _getcwd and its like; which one is not decided by the code alone"
+0x00000001415A49D8,sub_00000001415A49D8,placeholder,,,,"Microsoft runtime by identity: 39 bytes equal to 2 functions of libucrt.lib (relocations masked), _getcwd and its like; which one is not decided by the code alone"
 0x00000001415A4A00,__acrt_LCMapStringW,library,runtime-identity,MSVC runtime,,libucrt.lib lcmapstringw.obj
 0x00000001415A4A88,__acrt_SetEnvironmentVariableA,library,runtime-identity,MSVC runtime,,libucrt.lib setenvironmentvariablea.obj
 0x00000001415A4C20,__dcrt_lowio_ensure_console_output_initialized,library,runtime-identity,MSVC runtime,,libucrt.lib initcon.obj
