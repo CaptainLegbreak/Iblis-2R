@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:51:14Z",
+  "released": "2026-12-22 09:01:12Z",
+  "reason": "48 instructions off, 401 vs 455 bytes: registry constructor written from 0x140F3C030's best and verified 0x140FA8870/0x1410993A0. The image keeps the temporary table's four fields in registers (ebx, r14, r15d, r12d) as well as on the stack and reloads them only after the fill loop; 1,100 variants of the table constructor, the loop and the swap did not give that. Same blocker as 0x140F3C030",
+  "compiles": 3,
+  "distance": 1053,
+  "last_problem": "Registry_140FA86A0::Registry_140FA86A0: ours is 402 bytes, the original is 455",
+  "best": true
+ }
+]
