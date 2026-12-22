@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 06:21:24Z",
+  "released": "2026-12-22 06:29:15Z",
+  "reason": "register-only: 23/size/new-size in ebp/esi/r14 in the image vs esi/edi/ebp ours; logic and order identical; see NOTES.md",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_0000000140BCF210: ours is 214 bytes, the original is 218",
+  "best": true
+ }
+]
