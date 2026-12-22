@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014008BDC0",
+ "target": "sub_000000014008BDC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, StringView_1401EB9D0::StringView_1401EB9D0, StringView_1401EB9D0::StringView_1401EB9D0, MessageOptions_140D4BA40::MessageOptions_140D4BA40, MessageOptions_140D4BA40::~MessageOptions_140D4BA40, Payload_1413832F0::~Payload_1413832F0, Payload_1413832F0::Get, Capture_14008BDC0::Capture_14008BDC0, Capture_14008BDC0::~Capture_14008BDC0, Holder_14008BDC0::Holder_14008BDC0, Slot_14008BDC0::Get, Function_14008BDC0::Function_14008BDC0, Function_14008BDC0::~Function_14008BDC0, Function_14008BDC0::Get, Function_14008BDC0::operator()"
+ ],
+ "functions_verified": [
+  "0x000000014008BDC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "61a8ec7db25b8695152a6af6b728cf8a7511a52e6bbe25135aaa272928959866",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:52:50",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": []
+}
