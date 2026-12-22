@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014104E840",
+ "target": "thunk:vdtor:Object_14104E840",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014104E840"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x76",
+   "callee": "0x000000014104EAC0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c22de483e2827a76e512d0da578e4c5713d200e7a645b02f907f10455b81fd3d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:08:10",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
