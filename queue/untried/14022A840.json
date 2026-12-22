@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 19:19:18Z",
+  "reason": "UI layout built on the open 0x1406760C0 plus two inlined GetRect calls; 0x140688F30 showed LTCG keeps registers across GetRect, so this one likely has the same register problem"
+ }
+]

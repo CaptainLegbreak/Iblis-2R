@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 19:19:18Z",
+  "reason": "an inline whitespace skip plus a case-folding prefix compare against a one-character .rdata key, after the open 0x14013E1B0 converts the text; no matched sibling shows those helper shapes"
+ }
+]

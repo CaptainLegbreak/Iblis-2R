@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:13:02Z",
+  "released": "2026-12-22 19:19:18Z",
+  "reason": "13 bytes, registers only: the original keeps the config pointer in rsi and the string-ownership mask in rbp; here they swap (rbp/rsi); param-as-reference, held-struct, return-by-value and compare forms all give the same swap",
+  "compiles": 11,
+  "distance": 13,
+  "last_problem": "Endpoints_1414F9A30::Endpoints_1414F9A30: 13 byte(s) differ, first at +0x1d: ours ea 48 8b f9 48 8d 15 00 / original f2 48 8b f9 48 8d 15 a8",
+  "best": true
+ }
+]

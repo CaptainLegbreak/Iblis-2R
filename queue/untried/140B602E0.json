@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 19:19:18Z",
+  "reason": "CASC path build under the SRW lock calls three open functions (0x140B69440, 0x140B695E0, 0x140BD1C10 with a printf-style log), whose prototypes would all be guesses"
+ }
+]
