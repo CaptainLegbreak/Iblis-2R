@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014110B740",
+ "target": "Service_14110B740::sub_000000014110B740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_14110B740::Lock_14110B740, Lock_14110B740::~Lock_14110B740, State_14110B740::HasWatched, Invitation_14110B740::HasId, Invitation_14110B740::HasState, Invitation_14110B740::GetState, Entries_14110EE50::Contains, Object_14110B740::GetChannel, Object_14110B740::HasInvitation, Object_14110B740::GetInvitation, Channel_14110B740::InvitationAdded, Channel_14110B740::AddRef, Channel_14110B740::Release, Pointer_14110B740::Pointer_14110B740, Pointer_14110B740::Pointer_14110B740, Pointer_14110B740::~Pointer_14110B740, Service_14110B740::Find"
+ ],
+ "functions_verified": [
+  "0x000000014110B740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "74f475f05c6327a8f951235fd66c3837f04a613cfb8ac91441059259883dea25",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:20:12",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": []
+}
