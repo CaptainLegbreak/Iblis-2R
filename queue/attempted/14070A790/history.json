@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:24:58Z",
+  "released": "2026-12-22 13:27:45Z",
+  "reason": "EQUAL (451 bytes) once argument 0 of 0x1406FC690 and argument 0 of 0x14070A680 are reviewed into build/ltcg_dropped_args.json; both are already listed in build/ltcg_proved_args.json, and no rcx setup precedes either call here. Shape: emplace(where) of a 0x290-byte record, alloc align 0x10, append path copies via 0x1406FC690, insert path moves via Record_14057DBE0 move ctor; return pNew + nWhereOff recomputed (a pNewRecord local spills differently).",
+  "compiles": 11,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): operator new, Move_14070A790, move",
+  "best": true
+ }
+]
