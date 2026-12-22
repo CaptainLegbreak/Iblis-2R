@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 00:20:52Z",
+  "reason": "protobuf ByteSize with an out-of-line MessageSizeNoVirtual and values kept in r9-r11: lane 1 is doing these (0x1411-0x1412 ByteSize, r8-r11 technique)"
+ }
+]
