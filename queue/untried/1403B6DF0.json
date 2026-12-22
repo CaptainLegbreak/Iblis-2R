@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 11:32:30Z",
+  "reason": "dispatch through a function pointer table then 0x1403C9BB0; needs the handler table type"
+ }
+]
