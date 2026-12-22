@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct IAllocator
 {
     virtual void Slot0();
@@ -69,8 +71,10 @@ struct Watcher_1413A86B0
     Watcher_1413A86B0* pSelf;     // 0x18
     bool bDone;                   // 0x20
 
-    Watcher_1413A86B0(Host_1413A86B0* pFrom, const WeakPtr_1413A86B0& tFrom) : pHost(pFrom), tOwner(tFrom), pSelf(this), bDone(false)
+    Watcher_1413A86B0(Host_1413A86B0* pFrom, const WeakPtr_1413A86B0& tFrom) : pHost(pFrom), tOwner(tFrom), pSelf(this)
     {
+        _ReadWriteBarrier();
+        bDone = false;
         if (pHost->pTables)
         {
             sub_000000014131F280(pHost->pTables + 0xC0);
