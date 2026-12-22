@@ -35,3 +35,8 @@ Close-miss sweep (see work/scan/close_miss_forms.md). Tried 12 source forms arou
 
 Drafted by tools/pbgen.py or contrib/families/pbreader (spec: msg:1:140C60AA0:14118DE90 istr:2:2@20 u64:3@28 u64:4@30 bool:5@40 msg:6:14129F7C0:14118FEA0 bool:7@41 bool:8@42 msg:9:14129F880:14118FFC0 bool:10@43 u64:11@50 istr:12:800@58 bool:13@44); not EQUAL, nothing tried by hand yet.
 First problem: data $LN111: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b
+
+## 2r-8osc (claude), 2026-12-22 03:40:26Z
+
+Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
+First problem: data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b
