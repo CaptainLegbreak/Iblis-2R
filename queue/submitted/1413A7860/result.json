@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413A7860",
+ "target": "sub_00000001413A7860",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140088E90::String_140088E90, String_140088E90::String_140088E90, String_140088E90::~String_140088E90, Payload_1413832F0::Payload_1413832F0, Payload_1413832F0::~Payload_1413832F0, Payload_1413832F0::Get, Value_1413A7860::Value_1413A7860, Value_1413A7860::Value_1413A7860, Value_1413A7860::operator=, Value_1413A7860::~Value_1413A7860, Pair_1413A7860::CopyFrom, Get_1413A7860"
+ ],
+ "functions_verified": [
+  "0x00000001413A7860"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7c",
+   "callee": "0x0000000140069FB0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rax",
+   "bytes": "488bc8"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e83ddb1f91aeae234f615d3b27325bf1ce6a0ed0dc4182b029f0f8a5d521bd03",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:20:20",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": []
+}
