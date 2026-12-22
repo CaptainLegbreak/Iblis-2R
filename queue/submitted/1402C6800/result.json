@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402C6800",
+ "target": "Reader_1402C6800::Read",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1402C6800::~String_1402C6800, Hash_1402C6800::Hash_1402C6800, Hash_1402C6800::Hash_1402C6800, Item_1402C6800::Item_1402C6800, Vector_1402C6800::Allocate, Vector_1402C6800::MoveRange, Vector_1402C6800::Reserve, Vector_1402C6800::Add, JsonValue::IsInt, It::It, It::It, It::It, It::operator==, It::operator!=, It::operator->, Find, MemberEnd, ReadInt, ReadFloat, FindValue"
+ ],
+ "functions_verified": [
+  "0x00000001402C6800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "30d70430d8e3002a773b96074a740239750ca77e9eaa9bcba5a88edeb65bb73a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:42:57",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": []
+}
