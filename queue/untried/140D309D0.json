@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 10:49:52Z",
+  "reason": "job-scheduling lambda with inlined task object, GS frame and xmm copies; needs the task struct and lambda types worked out first"
+ }
+]
