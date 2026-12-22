@@ -21,7 +21,7 @@ struct D2MissileStrc
     char gap48[0x10];
     int attackBonus;
     char gap5C[8];
-    int quantityMatched, context;
+    int quantityMatched, castId;
     char gap6C[4];
     int initializer, initArg;
     char gap78[0x20];
@@ -82,7 +82,7 @@ D2UnitStrc* sub_00000001403AFAF0(D2GameStrc* g, int missile, D2UnitStrc* u, int 
     p.origin = u;
     p.skill = skill;
     p.level = level;
-    p.context = context;
+    p.castId = context;
     p.x = (int)((unsigned)x + (unsigned)X(u));
     p.y = (int)((unsigned)y + (unsigned)Y(u));
     p.missileId = missile;
