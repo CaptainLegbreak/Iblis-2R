@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 10:04:00Z",
+  "reason": "optional<Record_140C52020> swap. The original keeps rcx/rdx/r8/r9 live across 0x140C52020 and r9 across 0x140C52E10 (LTCG register knowledge); needs both bodies in the unit (anon namespace noinline), and 0x140C52E10 (move assignment) is still open."
+ }
+]
