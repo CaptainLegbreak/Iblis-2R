@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_0000000141435410: ours is 135 bytes, the original is 137",
   "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:50:25Z",
+  "released": "2026-12-22 19:34:01Z",
+  "reason": "register choice: the image keeps the left pointer in rcx and moves only the right one to r11, this unit moves both; 135 vs 137 bytes, 4,500 variants, reshape and asmclimb brought nothing",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_0000000141435410: ours is 135 bytes, the original is 137"
  }
 ]
