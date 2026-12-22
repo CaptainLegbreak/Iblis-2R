@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401707D0",
+ "target": "sub_00000001401707D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_00000001401701D0::Function_00000001401701D0, Function_00000001401701D0::Function_00000001401701D0, Function_00000001401701D0::~Function_00000001401701D0, OptionalInt_00000001401701D0::operator=, ResolveLanguage_1401707D0"
+ ],
+ "functions_verified": [
+  "0x00000001401707D0",
+  "0x00000001415B0E40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x16",
+  "gave the index register to the guard read at +0x1c",
+  "moved the static guard's initialiser inline at +0x30 (81 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7de92792d13c1ec4f942ee186ecbe2e8f7426ace8bd7778090a39233d727f1cc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 07:48:01",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:48:49Z",
+   "released": "2026-12-22 04:53:34Z",
+   "reason": "11 bytes with PGO, hook call registers; see NOTES",
+   "compiles": 3,
+   "distance": 11,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x16; gave the index register to the guard read at +0x1c; moved the static guard's initialiser inline at +0x30 (81 bytes)): sub_00000001401707D0: 11 byte(s) differ, first at +0x78: ours 05 00 00 00 00 8b 0d 00 / original 15 9b db d6 01 8b 05 f1",
+   "best": true
+  }
+ ]
+}

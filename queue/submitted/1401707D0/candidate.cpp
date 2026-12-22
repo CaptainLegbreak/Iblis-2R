@@ -121,20 +121,23 @@ extern void* g_000000014171D798[];   // 0x000000014171D798
 extern const char g_0000000141758948[];
 typedef int (*LanguageHook_1401707D0)(int nLanguage);
 extern LanguageHook_1401707D0 g_0000000141EDE3E8;   // 0x0000000141EDE3E8
+// iblis: differs the hook is called here with a language id and returns one
 extern int g_00000001419E8F44;   // 0x00000001419E8F44
 
-inline int GetLanguage_1401707D0()
+// Passes a language through the hook when one is installed.
+inline int ResolveLanguage_1401707D0(int nLanguage)
 {
-    LanguageHook_1401707D0 pfnHook = g_0000000141EDE3E8;
-    int nLanguage = g_00000001419E8F44;
-    return pfnHook ? pfnHook(nLanguage) : nLanguage;
+    int nResolved = nLanguage;
+    if (g_0000000141EDE3E8)
+        nResolved = g_0000000141EDE3E8(nLanguage);
+    return nResolved;
 }
 
 // 0x00000001401707D0
 Setting_00000001400A4060* sub_00000001401707D0()
 {
     static Setting_00000001400A4060 s_tSetting("Language", Function_00000001401701D0(g_000000014171D798));
-    int nLanguage = GetLanguage_1401707D0();
+    int nLanguage = ResolveLanguage_1401707D0(g_00000001419E8F44);
     s_tSetting.nFlags = nLanguage != -1 ? nLanguage : 0;
     s_tSetting.tMin = 0;
     s_tSetting.tMax = 12;
