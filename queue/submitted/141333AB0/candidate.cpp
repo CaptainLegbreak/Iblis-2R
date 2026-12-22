@@ -1,3 +1,4 @@
+// Source by chat 2r-whbo (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // Resets a registry: resets its embedded handler, hands its key back to the owner, clears two fields and empties its
 // hash table, releasing every node's shared reference and freeing the nodes.
 #include <intrin.h>

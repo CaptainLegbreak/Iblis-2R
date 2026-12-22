@@ -1,3 +1,4 @@
+// Source by chat 2r-cl08 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 typedef unsigned int uint32_t;

@@ -1,3 +1,4 @@
+// Source by chat 2r-8hy5 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 void sub_000000014131F280(void* p);   // 0x000000014131F280
 
 struct Channel_141352380

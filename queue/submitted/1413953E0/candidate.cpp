@@ -1,3 +1,4 @@
+// Source by chat 2r-whbo (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // Feeds a block through the stream's codec under its lock: copies it into the codec's input, then drains the codec in
 // 0x2000-byte chunks to the stream's output callback until it produces nothing more. False when there is no codec,
 // the block does not fit, or the codec fails.

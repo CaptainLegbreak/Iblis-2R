@@ -1,3 +1,4 @@
+// Source by chat 2r-8hy5 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 inline unsigned Varint_1413C1B80(unsigned n)
 {
     if (n < 0x80)
