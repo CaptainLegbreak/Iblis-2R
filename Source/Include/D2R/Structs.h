@@ -381,7 +381,11 @@ struct Args_0170F0;
 struct Args_1402CDF30;
 struct Args_1404AA380;
 struct Args_140587E00;
+struct Args_140588A50;
+struct Args_140588AF0;
+struct Args_1405898F0;
 struct Args_1407CF1B0;
+struct Args_1408A9AA0;
 struct Args_140D59B90;
 struct Args_140FD36D0;
 struct Args_140FD3810;
@@ -1371,6 +1375,7 @@ struct Buffer_140A308E0;
 struct Buffer_140A32EC0;
 struct Buffer_140A333B0;
 struct Buffer_140A34A50;
+struct Buffer_140A35400;
 struct Buffer_140A3D6F0;
 struct Buffer_140A43530;
 struct Buffer_140B22330;
@@ -2139,6 +2144,7 @@ struct Captures_14134B450;
 struct Captures_141383110;
 struct Captures_1413832F0;
 struct Captures_141384F70;
+struct Casc_140B68670;
 struct Cell1402F38F0;
 struct Cell_1400981E0;
 struct Cell_1402F3960;
@@ -3044,6 +3050,7 @@ struct CommandList_14098F2C0;
 struct CommandList_140A2E310;
 struct CommandList_140A315F0;
 struct CommandList_140A34A50;
+struct CommandList_140A35400;
 struct CommandPayload;
 struct Command_1400AB3B0;
 struct Command_1403BAF10;
@@ -3110,6 +3117,7 @@ struct Component_140565340;
 struct Component_14068B030;
 struct Component_14083E120;
 struct Component_140907D60;
+struct Component_140909A50;
 struct CompositePanel;
 struct Config_0000000140A0D7E0;
 struct Config_1402C4160;
@@ -3845,6 +3853,8 @@ struct D2SrvDo51Strc;
 struct D2Stack1405389F0Strc;
 struct D2Stack140574B80Strc;
 struct D2Stack1405760B0Strc;
+struct D2StatListExStrc;
+struct D2StatListStrc;
 struct D2StateStrc;
 struct D2StaticPathStrc;
 struct D2Stream141588B80Strc;
@@ -3919,7 +3929,10 @@ struct D3D11_SAMPLER_DESC_140A48600;
 struct D3D12CpuHandle_140A2B110;
 struct D3D12_CPU_DESCRIPTOR_HANDLE_140A20AC0;
 struct D3D12_DESCRIPTOR_HEAP_DESC_140A20AC0;
+struct D3D12_DISPATCH_RAYS_DESC;
 struct D3D12_GPU_DESCRIPTOR_HANDLE_140A20AC0;
+struct D3D12_GPU_VIRTUAL_ADDRESS_RANGE;
+struct D3D12_GPU_VIRTUAL_ADDRESS_RANGE_AND_STRIDE;
 struct D3D12_RECT;
 struct D3D12_STREAM_OUTPUT_BUFFER_VIEW_140A34A50;
 struct DXGI_OUTPUT_DESC;
@@ -4128,6 +4141,7 @@ struct Delegate_1406F4E80;
 struct Delegate_1406F5100;
 struct Delegate_14082CA00;
 struct Delegate_140836780;
+struct Delegate_140909A50;
 struct Delegate_140C790D0;
 struct Delegate_140C79180;
 struct Delegate_140C791D0;
@@ -4273,6 +4287,7 @@ struct Direction_14066BB00;
 struct Direction_140C9D480;
 struct DirectoryEntry_140BBA660;
 struct DirtyMask_140A377A0;
+struct DispatchRaysArgs_140A35400;
 struct Dispatcher_1408017A0;
 struct Dispatcher_140C55DC0;
 struct Dispatcher_140D269C0;
@@ -4494,6 +4509,7 @@ struct Element_1407B8210;
 struct Element_1407D8200;
 struct Element_1407EE6B0;
 struct Element_140834E10;
+struct Element_140835200;
 struct Element_140839B70;
 struct Element_140847410;
 struct Element_1408517B0;
@@ -4883,6 +4899,7 @@ struct Entry_140979230;
 struct Entry_14097C1B0;
 struct Entry_14097C440;
 struct Entry_140980790;
+struct Entry_1409836C0;
 struct Entry_140984890;
 struct Entry_140999020;
 struct Entry_1409A23D0;
@@ -5553,6 +5570,7 @@ struct Found_14131C5A0;
 struct Found_14131C650;
 struct Fpos_14139C130;
 struct FrameBuffer;
+struct FrameHeaderLocal_1412C7AB0;
 struct FrameHeaderLocal_1412C7CE0;
 struct FrameHeader_1412CB640;
 struct Frame_1408C0370;
@@ -5986,6 +6004,7 @@ struct Header_14016FB60;
 struct Header_1404CCDF0;
 struct Header_1404CCE80;
 struct Header_1409EB1C0;
+struct Header_140B68670;
 struct Header_140C9D480;
 struct Header_1412261B0;
 struct Header_14122F610;
@@ -6187,6 +6206,7 @@ struct IAllocator_140B33910;
 struct IAllocator_140B35450;
 struct IAllocator_140B36C80;
 struct IAllocator_140B3C250;
+struct IAllocator_140B5FE70;
 struct IAllocator_140B69160;
 struct IAllocator_140B691F0;
 struct IAllocator_140B6F3D0;
@@ -6267,6 +6287,7 @@ struct ID3D12DescriptorHeap_140A20AC0;
 struct ID3D12Device_140A20AC0;
 struct ID3D12Device_140A2B110;
 struct ID3D12GraphicsCommandList;
+struct ID3D12GraphicsCommandList4_140A35400;
 struct ID3D12PipelineState;
 struct IDXGIFactory1;
 struct IDeletable_00000001411FEE30;
@@ -11201,6 +11222,7 @@ struct Object_140B3E480;
 struct Object_140B40DC0;
 struct Object_140B469A0;
 struct Object_140B5B6D0;
+struct Object_140B5FE70;
 struct Object_140B60170;
 struct Object_140B60260;
 struct Object_140B69160;
@@ -12334,6 +12356,7 @@ struct Owner_14081CAC0;
 struct Owner_14081EB60;
 struct Owner_14082D7F0;
 struct Owner_140835180;
+struct Owner_140835200;
 struct Owner_14083D2F0;
 struct Owner_14083D360;
 struct Owner_140843520;
@@ -13565,6 +13588,7 @@ struct PoolVector_14058D370;
 struct PoolVector_14058D580;
 struct PoolVector_14058D980;
 struct PoolVector_14058DB90;
+struct PoolView_140909A50;
 struct Pool_0000000140A3A9A0;
 struct Pool_0000000140A428C0;
 struct Pool_0000000140C879B0;
@@ -13849,6 +13873,7 @@ struct Queue_140A20F40;
 struct Queue_140A30A60;
 struct Queue_140A46700;
 struct Queue_140B49830;
+struct Queue_140B5FE70;
 struct Queue_140CA3BA0;
 struct Queue_140CA7FF0;
 struct Queue_140D59FD0;
@@ -15045,6 +15070,8 @@ struct Settings_14133E9B0;
 struct Settings_141340170;
 struct Settings_1413AA450;
 struct Sha256_0000000140BB4140;
+struct ShaderRecord_140A35400;
+struct ShaderTable_140A35400;
 struct Shape_140968890;
 struct Shape_14101CF60;
 struct Shape_14102A400;
@@ -16782,6 +16809,7 @@ struct String_1406FC850;
 struct String_140713C40;
 struct String_14074CA20;
 struct String_1407B9370;
+struct String_1407C0AC0;
 struct String_1407C3520;
 struct String_1407D8CB0;
 struct String_1408C4930;
@@ -17148,6 +17176,7 @@ struct Table_140B35210;
 struct Table_140B3CCE0;
 struct Table_140B3D5B0;
 struct Table_140B49350;
+struct Table_140B68670;
 struct Table_140C0A940;
 struct Table_140C206F0;
 struct Table_140C894D0;
@@ -17684,6 +17713,7 @@ struct Unit_14006EC60;
 struct Unit_140075E70;
 struct Unit_140076480;
 struct Unit_1400BD550;
+struct Unit_1400C5930;
 struct Unit_1400CA380;
 struct Unit_1400FBE10;
 struct Unit_1400FD5D0;
@@ -18361,6 +18391,7 @@ struct Vector_140706210;
 struct Vector_14070FCC0;
 struct Vector_140710080;
 struct Vector_140710950;
+struct Vector_1407C0AC0;
 struct Vector_1408285F0;
 struct Vector_140834F70;
 struct Vector_1408357D0;
@@ -18378,8 +18409,10 @@ struct Vector_1408C1850;
 struct Vector_1408C18C0;
 struct Vector_1408C1930;
 struct Vector_140908490;
+struct Vector_140909A50;
 struct Vector_1409163B0;
 struct Vector_14091E790;
+struct Vector_1409836C0;
 struct Vector_1409F34B0;
 struct Vector_140B2B1C0;
 struct Vector_140C8E1A0;
@@ -22155,10 +22188,34 @@ struct Args_140587E00
     Key_140587E00 tKey;                              // +0x10  0x0000000140587E00
 };
 
+struct Args_140588A50
+{
+    Binding_140587E00 tBinding;                      // +0x00  0x0000000140588A50
+    Key_140587E00 tKey;                              // +0x10  0x0000000140588A50
+};
+
+struct Args_140588AF0
+{
+    Binding_140587E00 tBinding;                      // +0x00  0x0000000140588AF0
+    Key_140587E00 tKey;                              // +0x10  0x0000000140588AF0
+};
+
+struct Args_1405898F0
+{
+    Binding_140587E00 tBinding;                      // +0x00  0x00000001405898F0
+    Key_140587E00 tKey;                              // +0x10  0x00000001405898F0
+};
+
 struct Args_1407CF1B0
 {
     const String_140035890* pData;                   // +0x00  0x00000001407CF1B0
     unsigned long long nCount;                       // +0x08  0x00000001407CF1B0
+};
+
+struct Args_1408A9AA0
+{
+    Binding_140587E00 tBinding;                      // +0x00  0x00000001408A9AA0
+    Key_140587E00 tKey;                              // +0x10  0x00000001408A9AA0
 };
 
 struct Args_140D59B90
@@ -29785,6 +29842,12 @@ struct Buffer_140A34A50
     unsigned long long nGpuAddress;                  // +0x10  0x0000000140A34A50
 };
 
+struct Buffer_140A35400
+{
+    char _unk0x00[0x10];
+    unsigned long long nGpuAddress;                  // +0x10  0x0000000140A35400
+};
+
 struct Buffer_140A3D6F0
 {
     void* pData;                                     // +0x00  0x0000000140A3D640
@@ -35517,6 +35580,20 @@ struct Captures_14110F2B0
     Payload_14113D830 tTail;                         // +0x30  0x000000014110F2B0
 };
 
+struct Table_140B68670
+{
+    char _unk0x00[0x78];                           // size only, from 0x0000000140B68670
+};
+
+struct Casc_140B68670
+{
+    char _unk0x00[0x60];
+    Header_140B68670* pHeader;                       // +0x60  0x0000000140B68670
+    char _unk0x68[0x48];
+    char tStorage[0x1C8 - 0xB0];                     // +0xB0  0x0000000140B68670
+    Table_140B68670 aTables[1];                      // +0x1C8  0x0000000140B68670
+};
+
 struct Cell1402F38F0
 {
     char data[8];                                    // +0x00  0x00000001402F38F0
@@ -41243,6 +41320,12 @@ struct CommandHeader
 struct CommandList_14098F2C0
 {
     char _unk0x00[0x8];                           // size only, from 0x000000014098F2C0
+};
+
+struct CommandList_140A35400
+{
+    char _unk0x00[0x80];
+    ID3D12GraphicsCommandList4_140A35400* pList;     // +0x80  0x0000000140A35400
 };
 
 struct Command_1400AB3B0
@@ -47896,6 +47979,39 @@ struct D2Stack1405760B0Strc
     char* pTop;                                      // +0x40  0x00000001405760B0
 };
 
+struct D2StatListExStrc
+{
+    char _unk0x00[0x1C];
+    int dwFlags;                                     // +0x1C  0x00000001400C5930
+    char _unk0x20[0xB0];
+    D2StatListStrc* pMyLastList;                     // +0xD0  0x00000001400C5930
+    D2StatListStrc* pMyStats;                        // +0xD8  0x00000001400C5930
+};
+
+struct D2StatListStrc
+{
+    char _unk0x00[0x1C];
+    union
+    {
+        int dwFlags;                                 // +0x1C  0x00000001400C5930
+        int flags;                                   // +0x1C  0x00000001400C5A50
+    };
+    union
+    {
+        int dwStateNo;                               // +0x20  0x00000001400C5930
+        int state;                                   // +0x20  0x00000001400C5A50
+    };
+    char _unk0x24[0x44];
+    union
+    {
+        D2StatListStrc* next;                        // +0x68  0x00000001400C5A50
+        D2StatListStrc* pPrevLink;                   // +0x68  0x00000001400C5930
+    };
+    char _unk0x70[0x60];
+    D2StatListStrc* first;                           // +0xD0  0x00000001400C5A50
+    D2StatListStrc* second;                          // +0xD8  0x00000001400C5A50
+};
+
 struct D2StateStrc
 {
     char _unk0x00[0xD8];
@@ -48035,7 +48151,7 @@ struct D2UnitStrc
 {
     int dwUnitType;                                  // +0x00  0x0000000140074EE0
     uint32_t dwClassId;                              // +0x04  0x0000000140109FA0
-    int id;                                          // +0x08  0x00000001400E9AC0
+    unsigned id;                                     // +0x08  0x00000001400C5A50
     int mode;                                        // +0x0C  0x00000001401347A0
     union
     {
@@ -48070,7 +48186,7 @@ struct D2UnitStrc
     char _unk0x6B[0xD];
     Holder_140077BB0* p78Holder;                     // +0x78  0x0000000140077BB0
     char _unk0x80[0x8];
-    StatList* stats;                                 // +0x88  0x00000001402544F0
+    D2StatListStrc* stats;                           // +0x88  0x00000001400C5A50
     char _unk0x90[0x18];
     Light_00000001401CE150* pLight;                  // +0xA8  0x00000001401CE150
     char _unk0xB0[0x2];
@@ -48563,6 +48679,30 @@ struct D3D12_DESCRIPTOR_HEAP_DESC_140A20AC0
     unsigned int NumDescriptors;                     // +0x04  0x0000000140A20AC0
     int Flags;                                       // +0x08  0x0000000140A20AC0
     unsigned int NodeMask;                           // +0x0C  0x0000000140A20AC0
+};
+
+struct D3D12_GPU_VIRTUAL_ADDRESS_RANGE
+{
+    unsigned long long StartAddress;                 // +0x00  0x0000000140A35400
+    unsigned long long SizeInBytes;                  // +0x08  0x0000000140A35400
+};
+
+struct D3D12_GPU_VIRTUAL_ADDRESS_RANGE_AND_STRIDE
+{
+    unsigned long long StartAddress;                 // +0x00  0x0000000140A35400
+    unsigned long long SizeInBytes;                  // +0x08  0x0000000140A35400
+    unsigned long long StrideInBytes;                // +0x10  0x0000000140A35400
+};
+
+struct D3D12_DISPATCH_RAYS_DESC
+{
+    D3D12_GPU_VIRTUAL_ADDRESS_RANGE RayGenerationShaderRecord; // +0x00  0x0000000140A35400
+    D3D12_GPU_VIRTUAL_ADDRESS_RANGE_AND_STRIDE MissShaderTable; // +0x10  0x0000000140A35400
+    D3D12_GPU_VIRTUAL_ADDRESS_RANGE_AND_STRIDE HitGroupTable; // +0x28  0x0000000140A35400
+    D3D12_GPU_VIRTUAL_ADDRESS_RANGE_AND_STRIDE CallableShaderTable; // +0x40  0x0000000140A35400
+    unsigned int Width;                              // +0x58  0x0000000140A35400
+    unsigned int Height;                             // +0x5C  0x0000000140A35400
+    unsigned int Depth;                              // +0x60  0x0000000140A35400
 };
 
 struct D3D12_GPU_DESCRIPTOR_HANDLE_140A20AC0
@@ -50101,6 +50241,12 @@ struct Delegate_140836780
     const void* pInstance;                           // +0x08  0x0000000140836780
 };
 
+struct Delegate_140909A50
+{
+    char _unk0x00[0x8];
+    void* pInstance;                                 // +0x08  0x0000000140909A50
+};
+
 struct Delegate_140C790D0
 {
     char _unk0x00[0x8];                           // size only, from 0x0000000140C790D0
@@ -51059,6 +51205,35 @@ struct DirtyMask_140A377A0
 {
     unsigned long long nApplied;                     // +0x00  0x0000000140A377A0
     unsigned long long nPending;                     // +0x08  0x0000000140A377A0
+};
+
+struct ShaderRecord_140A35400
+{
+    Buffer_140A35400* pBuffer;                       // +0x00  0x0000000140A35400
+    unsigned int nOffset;                            // +0x08  0x0000000140A35400
+    unsigned int nSize;                              // +0x0C  0x0000000140A35400
+};
+
+struct ShaderTable_140A35400
+{
+    Buffer_140A35400* pBuffer;                       // +0x00  0x0000000140A35400
+    unsigned int nOffset;                            // +0x08  0x0000000140A35400
+    unsigned int nSize;                              // +0x0C  0x0000000140A35400
+    unsigned int nStride;                            // +0x10  0x0000000140A35400
+};
+
+struct DispatchRaysArgs_140A35400
+{
+    ShaderRecord_140A35400 tRayGen;                  // +0x00  0x0000000140A35400
+    ShaderTable_140A35400 tMiss;                     // +0x10  0x0000000140A35400
+    ShaderTable_140A35400 tHitGroup;                 // +0x28  0x0000000140A35400
+    Buffer_140A35400* pCallableBuffer;               // +0x40  0x0000000140A35400
+    unsigned int nCallableOffset;                    // +0x48  0x0000000140A35400
+    unsigned int nCallableSize;                      // +0x4C  0x0000000140A35400
+    unsigned int nCallableStride;                    // +0x50  0x0000000140A35400
+    unsigned int nWidth;                             // +0x54  0x0000000140A35400
+    unsigned int nHeight;                            // +0x58  0x0000000140A35400
+    unsigned int nDepth;                             // +0x5C  0x0000000140A35400
 };
 
 struct Dispatcher_1408017A0
@@ -57894,16 +58069,21 @@ struct FrameBuffer
 
 struct FrameHeader_1412CB640
 {
-    bool bFin;                                       // +0x00  0x00000001412C7CE0
-    bool bRsv1;                                      // +0x01  0x00000001412C7CE0
-    bool bRsv2;                                      // +0x02  0x00000001412C7CE0
-    bool bRsv3;                                      // +0x03  0x00000001412C7CE0
-    unsigned char nOpcode;                           // +0x04  0x00000001412C7CE0
-    bool bMasked;                                    // +0x05  0x00000001412C7CE0
+    bool bFin;                                       // +0x00  0x00000001412C7AB0
+    bool bRsv1;                                      // +0x01  0x00000001412C7AB0
+    bool bRsv2;                                      // +0x02  0x00000001412C7AB0
+    bool bRsv3;                                      // +0x03  0x00000001412C7AB0
+    unsigned char nOpcode;                           // +0x04  0x00000001412C7AB0
+    bool bMasked;                                    // +0x05  0x00000001412C7AB0
     char _unk0x06[0x2];
-    unsigned int nMaskKey;                           // +0x08  0x00000001412C7CE0
+    unsigned int nMaskKey;                           // +0x08  0x00000001412C7AB0
     char _unk0x0C[0x4];
-    unsigned long long nPayloadLength;               // +0x10  0x00000001412C7CE0
+    unsigned long long nPayloadLength;               // +0x10  0x00000001412C7AB0
+};
+
+struct FrameHeaderLocal_1412C7AB0
+{
+    FrameHeader_1412CB640 tHeader;                   // +0x00  0x00000001412C7AB0
 };
 
 struct FrameHeaderLocal_1412C7CE0
@@ -60500,6 +60680,12 @@ struct Header_1404CCE80
 struct Header_1409EB1C0
 {
     unsigned char aBytes[10];                        // +0x00  0x00000001409EB1C0
+};
+
+struct Header_140B68670
+{
+    char _unk0x00[0x110];
+    unsigned int aTableSizes[1];                     // +0x110  0x0000000140B68670
 };
 
 struct Header_140C9D480
@@ -96059,6 +96245,30 @@ struct Object_140B5B6D0
     char tSet[0x8];                                  // +0xC0  0x0000000140B5B6D0
 };
 
+struct Queue_140B5FE70
+{
+    IAllocator_140B5FE70* pAllocator;                // +0x00  0x0000000140B5FE70
+    char _unk0x08[0x70];
+    void* pBuffer;                                   // +0x78  0x0000000140B5FE70
+    char _unk0x80[0x4];
+    int nCount;                                      // +0x84  0x0000000140B5FE70
+    char _unk0x88[0xC];
+    int nState;                                      // +0x94  0x0000000140B5FE70
+};
+
+struct Object_140B5FE70
+{
+    char _unk0x00[0x8];
+    unsigned long long nAllocatorTagged;             // +0x08  0x0000000140B5FE70
+    void* pName;                                     // +0x10  0x0000000140B5FE70
+    char _unk0x18[0x40];
+    char tMembers[0xA48 - 0x58];                     // +0x58  0x0000000140B5FE70
+    char tTableA48[0x30];                            // +0xA48  0x0000000140B5FE70
+    Queue_140B5FE70 tQueue;                          // +0xA78  0x0000000140B5FE70
+    char _unk0xB10[0x8];
+    char tTableB18[0x28];                            // +0xB18  0x0000000140B5FE70
+};
+
 struct Object_140B60170
 {
     void* pVtable;                                   // +0x00  0x0000000140B60170
@@ -104254,6 +104464,13 @@ struct Owner_140835180
     char _unk0x00[0x38];
     Entry_140835180* pBegin;                         // +0x38  0x0000000140835180
     Entry_140835180* pEnd;                           // +0x40  0x0000000140835180
+};
+
+struct Owner_140835200
+{
+    char _unk0x00[0x38];
+    Element_140835200* pBegin;                       // +0x38  0x0000000140835200
+    Element_140835200* pEnd;                         // +0x40  0x0000000140835200
 };
 
 struct Owner_14083D2F0
@@ -112899,6 +113116,23 @@ struct PoolVector_14058D980
 struct PoolVector_14058DB90
 {
     PoolData_14058DB90* pBegin;                      // +0x00  0x000000014058DB90
+};
+
+struct Vector_140909A50
+{
+    Component_140909A50* pBegin;                     // +0x00  0x0000000140909A50
+    Component_140909A50* pEnd;                       // +0x08  0x0000000140909A50
+    Component_140909A50* pCapacity;                  // +0x10  0x0000000140909A50
+};
+
+struct PoolView_140909A50
+{
+    char _unk0x00[0x8];
+    unsigned int** ppPages;                          // +0x08  0x0000000140909A50
+    char _unk0x10[0x28];
+    Vector_140909A50 tValues;                        // +0x38  0x0000000140909A50
+    Delegate_140909A50* pBegin;                      // +0x50  0x0000000140909A50
+    Delegate_140909A50* pEnd;                        // +0x58  0x0000000140909A50
 };
 
 struct Pool_0000000140A3A9A0
@@ -132169,6 +132403,12 @@ struct String_14074CA20
     unsigned long long nSize;                        // +0x08  0x00000001413C1B80
 };
 
+struct String_1407C0AC0
+{
+    char* pData;                                     // +0x00  0x00000001407C0AC0
+    unsigned long long nSize;                        // +0x08  0x00000001407C0AC0
+};
+
 struct String_1407C3520
 {
     char _unk0x00[0x10];
@@ -137134,6 +137374,14 @@ struct Unit_1400BD550
     unsigned int dwFlagEx;                           // +0x124  0x00000001400BD550
 };
 
+struct Unit_1400C5930
+{
+    char _unk0x00[0x88];
+    D2StatListExStrc* pStatListEx;                   // +0x88  0x00000001400C5930
+    char _unk0x90[0x12D];
+    unsigned char nVersion;                          // +0x1BD  0x00000001400C5930
+};
+
 struct Unit_1400CA380
 {
     int dwUnitType;                                  // +0x00  0x00000001400CA380
@@ -139881,6 +140129,12 @@ struct Vector_140710950
     FullEntry_140710950* pCapacity;                  // +0x10  0x0000000140710950
 };
 
+struct Vector_1407C0AC0
+{
+    Entry_1407C08B0* pData;                          // +0x00  0x00000001407C0AC0
+    unsigned long long nSize;                        // +0x08  0x00000001407C0AC0
+};
+
 struct Vector_1408285F0
 {
     Entry_1408285F0* pBegin;                         // +0x00  0x00000001408285F0
@@ -139983,6 +140237,12 @@ struct Vector_140908490
     Element_140908490* pBegin;                       // +0x00  0x0000000140908490
     Element_140908490* pEnd;                         // +0x08  0x0000000140908490
     Element_140908490* pCapacity;                    // +0x10  0x0000000140908490
+};
+
+struct Vector_1409836C0
+{
+    Entry_1409836C0* pData;                          // +0x00  0x00000001409836C0
+    unsigned long long nSize;                        // +0x08  0x00000001409836C0
 };
 
 struct Vector_1409F34B0

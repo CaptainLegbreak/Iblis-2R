@@ -1623,6 +1623,48 @@
 "0x0000000140587E00"
 ]
 },
+"Args_140588A50": {
+"tBinding": [
+0,
+16,
+"Binding_140587E00 tBinding;",
+"0x0000000140588A50"
+],
+"tKey": [
+16,
+8,
+"Key_140587E00 tKey;",
+"0x0000000140588A50"
+]
+},
+"Args_140588AF0": {
+"tBinding": [
+0,
+16,
+"Binding_140587E00 tBinding;",
+"0x0000000140588AF0"
+],
+"tKey": [
+16,
+8,
+"Key_140587E00 tKey;",
+"0x0000000140588AF0"
+]
+},
+"Args_1405898F0": {
+"tBinding": [
+0,
+16,
+"Binding_140587E00 tBinding;",
+"0x00000001405898F0"
+],
+"tKey": [
+16,
+8,
+"Key_140587E00 tKey;",
+"0x00000001405898F0"
+]
+},
 "Args_1407CF1B0": {
 "nCount": [
 8,
@@ -1635,6 +1677,20 @@
 8,
 "const String_140035890* pData;",
 "0x00000001407CF1B0"
+]
+},
+"Args_1408A9AA0": {
+"tBinding": [
+0,
+16,
+"Binding_140587E00 tBinding;",
+"0x00000001408A9AA0"
+],
+"tKey": [
+16,
+8,
+"Key_140587E00 tKey;",
+"0x00000001408A9AA0"
 ]
 },
 "Args_140D59B90": {
@@ -16935,6 +16991,14 @@
 "0x0000000140A34A50"
 ]
 },
+"Buffer_140A35400": {
+"nGpuAddress": [
+16,
+8,
+"unsigned long long nGpuAddress;",
+"0x0000000140A35400"
+]
+},
 "Buffer_140A3D6F0": {
 "nCapacity": [
 16,
@@ -28819,6 +28883,26 @@
 "0x000000014110F2B0"
 ]
 },
+"Casc_140B68670": {
+"aTables": [
+456,
+120,
+"Table_140B68670 aTables[1];",
+"0x0000000140B68670"
+],
+"pHeader": [
+96,
+8,
+"Header_140B68670* pHeader;",
+"0x0000000140B68670"
+],
+"tStorage": [
+176,
+280,
+"char tStorage[0x1C8 - 0xB0];",
+"0x0000000140B68670"
+]
+},
 "Cell1402F38F0": {
 "data": [
 0,
@@ -36659,6 +36743,14 @@
 16,
 "CommandPayload tPayload;",
 "0x0000000140A4C110"
+]
+},
+"CommandList_140A35400": {
+"pList": [
+128,
+8,
+"ID3D12GraphicsCommandList4_140A35400* pList;",
+"0x0000000140A35400"
 ]
 },
 "Command_1400AB3B0": {
@@ -50449,6 +50541,76 @@
 "0x00000001405760B0"
 ]
 },
+"D2StatListExStrc": {
+"dwFlags": [
+28,
+4,
+"int dwFlags;",
+"0x00000001400C5930"
+],
+"pMyLastList": [
+208,
+8,
+"D2StatListStrc* pMyLastList;",
+"0x00000001400C5930"
+],
+"pMyStats": [
+216,
+8,
+"D2StatListStrc* pMyStats;",
+"0x00000001400C5930"
+]
+},
+"D2StatListStrc": {
+"dwFlags": [
+28,
+4,
+"int dwFlags;",
+"0x00000001400C5930"
+],
+"dwStateNo": [
+32,
+4,
+"int dwStateNo;",
+"0x00000001400C5930"
+],
+"first": [
+208,
+8,
+"D2StatListStrc* first;",
+"0x00000001400C5A50"
+],
+"flags": [
+28,
+4,
+"int flags;",
+"0x00000001400C5A50"
+],
+"next": [
+104,
+8,
+"D2StatListStrc* next;",
+"0x00000001400C5A50"
+],
+"pPrevLink": [
+104,
+8,
+"D2StatListStrc* pPrevLink;",
+"0x00000001400C5930"
+],
+"second": [
+216,
+8,
+"D2StatListStrc* second;",
+"0x00000001400C5A50"
+],
+"state": [
+32,
+4,
+"int state;",
+"0x00000001400C5A50"
+]
+},
 "D2StateStrc": {
 "bFlag": [
 216,
@@ -50825,8 +50987,8 @@
 "id": [
 8,
 4,
-"int id;",
-"0x00000001400E9AC0"
+"unsigned id;",
+"0x00000001400C5A50"
 ],
 "mode": [
 12,
@@ -51107,8 +51269,8 @@
 "stats": [
 136,
 8,
-"StatList* stats;",
-"0x00000001402544F0"
+"D2StatListStrc* stats;",
+"0x00000001400C5A50"
 ],
 "tableIndex": [
 445,
@@ -52287,6 +52449,84 @@
 4,
 "int Type;",
 "0x0000000140A20AC0"
+]
+},
+"D3D12_DISPATCH_RAYS_DESC": {
+"CallableShaderTable": [
+64,
+24,
+"D3D12_GPU_VIRTUAL_ADDRESS_RANGE_AND_STRIDE CallableShaderTable;",
+"0x0000000140A35400"
+],
+"Depth": [
+96,
+4,
+"unsigned int Depth;",
+"0x0000000140A35400"
+],
+"Height": [
+92,
+4,
+"unsigned int Height;",
+"0x0000000140A35400"
+],
+"HitGroupTable": [
+40,
+24,
+"D3D12_GPU_VIRTUAL_ADDRESS_RANGE_AND_STRIDE HitGroupTable;",
+"0x0000000140A35400"
+],
+"MissShaderTable": [
+16,
+24,
+"D3D12_GPU_VIRTUAL_ADDRESS_RANGE_AND_STRIDE MissShaderTable;",
+"0x0000000140A35400"
+],
+"RayGenerationShaderRecord": [
+0,
+16,
+"D3D12_GPU_VIRTUAL_ADDRESS_RANGE RayGenerationShaderRecord;",
+"0x0000000140A35400"
+],
+"Width": [
+88,
+4,
+"unsigned int Width;",
+"0x0000000140A35400"
+]
+},
+"D3D12_GPU_VIRTUAL_ADDRESS_RANGE": {
+"SizeInBytes": [
+8,
+8,
+"unsigned long long SizeInBytes;",
+"0x0000000140A35400"
+],
+"StartAddress": [
+0,
+8,
+"unsigned long long StartAddress;",
+"0x0000000140A35400"
+]
+},
+"D3D12_GPU_VIRTUAL_ADDRESS_RANGE_AND_STRIDE": {
+"SizeInBytes": [
+8,
+8,
+"unsigned long long SizeInBytes;",
+"0x0000000140A35400"
+],
+"StartAddress": [
+0,
+8,
+"unsigned long long StartAddress;",
+"0x0000000140A35400"
+],
+"StrideInBytes": [
+16,
+8,
+"unsigned long long StrideInBytes;",
+"0x0000000140A35400"
 ]
 },
 "D3D12_RECT": {
@@ -55565,6 +55805,14 @@
 "0x0000000140836780"
 ]
 },
+"Delegate_140909A50": {
+"pInstance": [
+8,
+8,
+"void* pInstance;",
+"0x0000000140909A50"
+]
+},
 "Delegate_140FB5CD0": {
 "pObject": [
 0,
@@ -57669,6 +57917,68 @@
 8,
 "unsigned long long nPending;",
 "0x0000000140A377A0"
+]
+},
+"DispatchRaysArgs_140A35400": {
+"nCallableOffset": [
+72,
+4,
+"unsigned int nCallableOffset;",
+"0x0000000140A35400"
+],
+"nCallableSize": [
+76,
+4,
+"unsigned int nCallableSize;",
+"0x0000000140A35400"
+],
+"nCallableStride": [
+80,
+4,
+"unsigned int nCallableStride;",
+"0x0000000140A35400"
+],
+"nDepth": [
+92,
+4,
+"unsigned int nDepth;",
+"0x0000000140A35400"
+],
+"nHeight": [
+88,
+4,
+"unsigned int nHeight;",
+"0x0000000140A35400"
+],
+"nWidth": [
+84,
+4,
+"unsigned int nWidth;",
+"0x0000000140A35400"
+],
+"pCallableBuffer": [
+64,
+8,
+"Buffer_140A35400* pCallableBuffer;",
+"0x0000000140A35400"
+],
+"tHitGroup": [
+40,
+24,
+"ShaderTable_140A35400 tHitGroup;",
+"0x0000000140A35400"
+],
+"tMiss": [
+16,
+24,
+"ShaderTable_140A35400 tMiss;",
+"0x0000000140A35400"
+],
+"tRayGen": [
+0,
+16,
+"ShaderRecord_140A35400 tRayGen;",
+"0x0000000140A35400"
 ]
 },
 "Dispatcher_1408017A0": {
@@ -70843,6 +71153,14 @@
 "0x000000014067BE90"
 ]
 },
+"FrameHeaderLocal_1412C7AB0": {
+"tHeader": [
+0,
+24,
+"FrameHeader_1412CB640 tHeader;",
+"0x00000001412C7AB0"
+]
+},
 "FrameHeaderLocal_1412C7CE0": {
 "tHeader": [
 0,
@@ -70856,49 +71174,49 @@
 0,
 1,
 "bool bFin;",
-"0x00000001412C7CE0"
+"0x00000001412C7AB0"
 ],
 "bMasked": [
 5,
 1,
 "bool bMasked;",
-"0x00000001412C7CE0"
+"0x00000001412C7AB0"
 ],
 "bRsv1": [
 1,
 1,
 "bool bRsv1;",
-"0x00000001412C7CE0"
+"0x00000001412C7AB0"
 ],
 "bRsv2": [
 2,
 1,
 "bool bRsv2;",
-"0x00000001412C7CE0"
+"0x00000001412C7AB0"
 ],
 "bRsv3": [
 3,
 1,
 "bool bRsv3;",
-"0x00000001412C7CE0"
+"0x00000001412C7AB0"
 ],
 "nMaskKey": [
 8,
 4,
 "unsigned int nMaskKey;",
-"0x00000001412C7CE0"
+"0x00000001412C7AB0"
 ],
 "nOpcode": [
 4,
 1,
 "unsigned char nOpcode;",
-"0x00000001412C7CE0"
+"0x00000001412C7AB0"
 ],
 "nPayloadLength": [
 16,
 8,
 "unsigned long long nPayloadLength;",
-"0x00000001412C7CE0"
+"0x00000001412C7AB0"
 ]
 },
 "Frame_1408C0370": {
@@ -76183,6 +76501,14 @@
 10,
 "unsigned char aBytes[10];",
 "0x00000001409EB1C0"
+]
+},
+"Header_140B68670": {
+"aTableSizes": [
+272,
+4,
+"unsigned int aTableSizes[1];",
+"0x0000000140B68670"
 ]
 },
 "Header_140C9D480": {
@@ -154991,6 +155317,44 @@
 "0x0000000140B5B6D0"
 ]
 },
+"Object_140B5FE70": {
+"nAllocatorTagged": [
+8,
+8,
+"unsigned long long nAllocatorTagged;",
+"0x0000000140B5FE70"
+],
+"pName": [
+16,
+8,
+"void* pName;",
+"0x0000000140B5FE70"
+],
+"tMembers": [
+88,
+2544,
+"char tMembers[0xA48 - 0x58];",
+"0x0000000140B5FE70"
+],
+"tQueue": [
+2680,
+152,
+"Queue_140B5FE70 tQueue;",
+"0x0000000140B5FE70"
+],
+"tTableA48": [
+2632,
+48,
+"char tTableA48[0x30];",
+"0x0000000140B5FE70"
+],
+"tTableB18": [
+2840,
+40,
+"char tTableB18[0x28];",
+"0x0000000140B5FE70"
+]
+},
 "Object_140B60170": {
 "pAllocator": [
 56,
@@ -172175,6 +172539,20 @@
 "0x0000000140835180"
 ]
 },
+"Owner_140835200": {
+"pBegin": [
+56,
+8,
+"Element_140835200* pBegin;",
+"0x0000000140835200"
+],
+"pEnd": [
+64,
+8,
+"Element_140835200* pEnd;",
+"0x0000000140835200"
+]
+},
 "Owner_14083D2F0": {
 "pOwned": [
 8,
@@ -188495,6 +188873,32 @@
 "0x000000014058DB90"
 ]
 },
+"PoolView_140909A50": {
+"pBegin": [
+80,
+8,
+"Delegate_140909A50* pBegin;",
+"0x0000000140909A50"
+],
+"pEnd": [
+88,
+8,
+"Delegate_140909A50* pEnd;",
+"0x0000000140909A50"
+],
+"ppPages": [
+8,
+8,
+"unsigned int** ppPages;",
+"0x0000000140909A50"
+],
+"tValues": [
+56,
+24,
+"Vector_140909A50 tValues;",
+"0x0000000140909A50"
+]
+},
 "Pool_0000000140A3A9A0": {
 "pAllocator": [
 0,
@@ -191205,6 +191609,32 @@
 8,
 "std::atomic<Node_140A46700*> pPending;",
 "0x0000000140A46700"
+]
+},
+"Queue_140B5FE70": {
+"nCount": [
+132,
+4,
+"int nCount;",
+"0x0000000140B5FE70"
+],
+"nState": [
+148,
+4,
+"int nState;",
+"0x0000000140B5FE70"
+],
+"pAllocator": [
+0,
+8,
+"IAllocator_140B5FE70* pAllocator;",
+"0x0000000140B5FE70"
+],
+"pBuffer": [
+120,
+8,
+"void* pBuffer;",
+"0x0000000140B5FE70"
 ]
 },
 "Queue_140CA3BA0": {
@@ -209257,6 +209687,52 @@
 8,
 "unsigned long long hProv;",
 "0x0000000140BB4140"
+]
+},
+"ShaderRecord_140A35400": {
+"nOffset": [
+8,
+4,
+"unsigned int nOffset;",
+"0x0000000140A35400"
+],
+"nSize": [
+12,
+4,
+"unsigned int nSize;",
+"0x0000000140A35400"
+],
+"pBuffer": [
+0,
+8,
+"Buffer_140A35400* pBuffer;",
+"0x0000000140A35400"
+]
+},
+"ShaderTable_140A35400": {
+"nOffset": [
+8,
+4,
+"unsigned int nOffset;",
+"0x0000000140A35400"
+],
+"nSize": [
+12,
+4,
+"unsigned int nSize;",
+"0x0000000140A35400"
+],
+"nStride": [
+16,
+4,
+"unsigned int nStride;",
+"0x0000000140A35400"
+],
+"pBuffer": [
+0,
+8,
+"Buffer_140A35400* pBuffer;",
+"0x0000000140A35400"
 ]
 },
 "Shape_140968890": {
@@ -234113,6 +234589,20 @@
 "0x00000001407B9370"
 ]
 },
+"String_1407C0AC0": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x00000001407C0AC0"
+],
+"pData": [
+0,
+8,
+"char* pData;",
+"0x00000001407C0AC0"
+]
+},
 "String_1407C3520": {
 "nSize": [
 16,
@@ -246085,6 +246575,20 @@
 "0x00000001400BD550"
 ]
 },
+"Unit_1400C5930": {
+"nVersion": [
+445,
+1,
+"unsigned char nVersion;",
+"0x00000001400C5930"
+],
+"pStatListEx": [
+136,
+8,
+"D2StatListExStrc* pStatListEx;",
+"0x00000001400C5930"
+]
+},
 "Unit_1400CA380": {
 "dwUnitType": [
 0,
@@ -254671,6 +255175,20 @@
 "0x0000000140710950"
 ]
 },
+"Vector_1407C0AC0": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x00000001407C0AC0"
+],
+"pData": [
+0,
+8,
+"Entry_1407C08B0* pData;",
+"0x00000001407C0AC0"
+]
+},
 "Vector_1408285F0": {
 "pBegin": [
 0,
@@ -255005,6 +255523,26 @@
 "0x0000000140908490"
 ]
 },
+"Vector_140909A50": {
+"pBegin": [
+0,
+8,
+"Component_140909A50* pBegin;",
+"0x0000000140909A50"
+],
+"pCapacity": [
+16,
+8,
+"Component_140909A50* pCapacity;",
+"0x0000000140909A50"
+],
+"pEnd": [
+8,
+8,
+"Component_140909A50* pEnd;",
+"0x0000000140909A50"
+]
+},
 "Vector_14091E790": {
 "nCount": [
 8,
@@ -255017,6 +255555,20 @@
 8,
 "Entry_14091E790* pData;",
 "0x000000014091E790"
+]
+},
+"Vector_1409836C0": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x00000001409836C0"
+],
+"pData": [
+0,
+8,
+"Entry_1409836C0* pData;",
+"0x00000001409836C0"
 ]
 },
 "Vector_1409F34B0": {

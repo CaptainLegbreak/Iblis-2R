@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-22 06:07:45",
+ "time": "2026-12-22 06:12:05",
  "files": {
   "tools/board.py": "a0fe3800e357fa14ebb61bff73f8b7f463e361ec17db0a976fa31ea821e11014",
   "tools/brief.py": "aa6a7dcba5a2fa7618e79af60c118cfcd94e2e5d3714a48b0d04018e199e613e",
@@ -50,7 +50,7 @@
   "Source/Include/D2Assert.h": "e66dc82ba78135fc2751e51fc229594b09fae0adc083744ba203894447d57712",
   "Source/Include/D2R/Allocator.h": "19e6c585cc8d6b11234576f578536e99ea36051e350cce5688264ffded7834a9",
   "Source/Include/D2R/BlzString.h": "005c25ab243a2cdf78ffd90dd3d7e90c476aa680b9c6c1071e32055cb0441184",
-  "Source/Include/D2R/Structs.h": "c0929f3791339e41bf3636358beacb82c9992e87bad78cf7cb47a3a86d8ce58b",
+  "Source/Include/D2R/Structs.h": "7be3ef10aa230cb93c8a7eb61a74549a30183cc7b1b7aa6a3fd8c10e13c35e78",
   "Source/Include/FreeType/cmap14.h": "7c2fb806f438d03004b89592097988e21fb5127e70485f43a204c34a4532ac85",
   "Source/Include/FreeType/cmap14decl.h": "4e9309b251b49c6c34c63e0d39b466c38829c9b07248758ad7b4ef69b2a7d2f9",
   "Source/Include/FreeType/cmap14rec.h": "b09b5bf6150bd0e19e4b68f43d932bc99775e88039c5a6497f9033978def75a2",
