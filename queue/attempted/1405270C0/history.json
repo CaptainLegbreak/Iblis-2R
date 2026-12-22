@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:59:06Z",
+  "released": "2026-12-22 08:07:37Z",
+  "reason": "209 vs 205: movups instead of movaps for the loop's zero store and one default store not dropped; see NOTES",
+  "compiles": 117,
+  "distance": 1001,
+  "last_problem": "sub_00000001405270C0: ours is 209 bytes, the original is 205",
+  "best": true
+ }
+]
