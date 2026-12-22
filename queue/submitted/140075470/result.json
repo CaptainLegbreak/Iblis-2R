@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140075470",
+ "target": "sub_0000000140075470",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140075470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d9d0c20c83c403400ee08ecbafcb0a2a3ade1741c361431c5a1f44ea9f69390c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:38:19",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:17:03",
+   "released": "2026-12-13 00:25:53",
+   "reason": "Open: the monster-stats flag test is movzx eax,byte [rax+5]; and eax,0x10; je in the original; plain mask, bitfield, int temporary and word forms give test byte or a longer form",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "sub_0000000140075470: ours is 83 bytes, the original is 81",
+   "best": true
+  }
+ ]
+}
