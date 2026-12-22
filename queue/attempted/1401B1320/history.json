@@ -9,5 +9,16 @@
   "distance": 16,
   "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x16e (61 bytes)): Registry_1401B1320::Assure: ours is 525 bytes, the original is 518",
   "best": true
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-22 01:18:16Z",
+  "released": "2026-12-22 01:29:13Z",
+  "reason": "EQUAL but relies on tlssched.py, which awaits the owner's answer; source saved (see NOTES)",
+  "compiles": 10,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): operator new, Vector_1401B15C0::ZeroV, Vector_1401B15C0::Zero, SparseSet_1401B15C0::SparseSet_1401B15C0, Pool_1401B15C0::Pool_1401B15C0, Allocate_1401B15C0, StorageVtable_1401B15C0::StorageVtable_1401B15C0, PolyStorage_1401B15C0::GetVtable,",
+  "best": true
  }
 ]

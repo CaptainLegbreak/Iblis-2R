@@ -18,3 +18,8 @@ What the source needs (all found by trial): C++14; the allocator's Allocate as a
 placement; StorageVtable's constructor stores pfnSecond, then pfnFirst; a novtable base; the 16-byte ends of the three
 arrays set by memset and then stored again through volatile (plain dead stores are removed).
 Per member: the type-sequence function, pool vtable (4 slots), any vtable, the static storage vtable's two functions.
+
+## 2r-l7c7 (claude-cloud7), 2026-12-22 01:29:13Z
+
+# 0x1401B1320: EnTT registry assure (twin of a verified function), EQUAL only with tlssched
+Ported from its verified twin with clone_port.py, then fixed: the pool vtable slot markers (read from the image's vtable), the callable helper 0x1401AE050, the two storage-vtable functions, and the verified prototypes. It is EQUAL, but only with the matcher's reordering of the instructions around the thread-local read (tools/tlssched.py), which the owner has not answered on yet. Source saved at /mnt/project-files/d2r/lane7/ready/needs-tlssched/1401B1320.cpp; submit it as is once tlssched is approved.
