@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:00:49Z",
+  "released": "2026-12-22 19:20:42Z",
+  "reason": "523 of 530 bytes after the dropped argument. Structure complete: charged skill search over the item's 0x40 stat lists, then the same function on each socketed item. Left: retail has two tests of the list in front of the loop (one is the null check inside the stat getter) and none at its bottom, ours one in front and one at the bottom; pCharges wants r14 and the version rsi (ours swapped). The loop sits behind the epilogue: a goto does that. nCharges in a one-member struct puts the item in rbp.",
+  "compiles": 88,
+  "distance": 1002,
+  "last_problem": "sub_00000001402CD2F0+0x76: g_aDataTables is marked 0x141e14c40 but the original uses 0x14374d51e. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]
