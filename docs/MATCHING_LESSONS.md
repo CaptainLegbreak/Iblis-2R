@@ -1889,3 +1889,17 @@ All but 0x14119BDC0 are submitted. The rules that decided them, most useful firs
   When everything is equal but the registers (or a callee-saved register is pushed and never used), try the plain
   `AcquireSRWLockExclusive(&tLock); ...; ReleaseSRWLockExclusive(&tLock);` (0x140567BE0, 0x1414DEFC0). The other way
   round is known too (0x141386EF0).
+
+## String capacity as 63 + 1 bits, and searching a near miss (2r-l13k, 2026-12-22)
+
+- **r12 against r15 for the string capacity constant** (0x1413D2FB0 and 23 more): in a function that builds two or more empty strings inline,
+  `nCapacity = 0x800000000000000F` keeps the constant in r15, the image has r12. Declare the capacity as
+  `unsigned long long nCapacity : 63; unsigned long long bInline : 1;` and write `nCapacity = 15; bInline = 1;`: the same store,
+  the image's register. All generated MergeFrom functions with two or more strings matched with it, and so did 0x140C31A80, 0x1413F8080
+  and 0x141271720 (hash and key registers swapped, a zero in the wrong register). Try it wherever that constant is loaded.
+- **A copied source's strings and callees' extra arguments** (0x140B4DCF0): where ours saves rbx in a home slot and the image pushes it, the
+  function may pass its third and fourth parameters straight through: nothing in the code shows it but the callee reading r8 and r9.
+- **What a search over small edits found in functions given back as "register choice" or "scheduling"**: an extra block around a guard and
+  the last statements (0x140C2E800, 0x1404D5FF0), a condition or a dereferenced argument read into a local first (0x140C535A0, 0x1408C63E0),
+  a member read again where a local had been used (0x1414EDAF0), one store moved up two lines (0x141342E60), C++17 (0x1403264B0). None of
+  them is exotic; try these before writing "register choice".
