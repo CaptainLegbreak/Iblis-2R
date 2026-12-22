@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 18:13:43Z",
+  "reason": "Detour-style tile and link walk that saves r14 without using it and spills its third argument unused; not attempted in this batch."
+ }
+]

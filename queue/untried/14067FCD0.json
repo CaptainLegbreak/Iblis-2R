@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 18:13:43Z",
+  "reason": "UI list clear with several inlined bounds-checked accessors and the open 0x140667CC0; not attempted in this batch."
+ }
+]
