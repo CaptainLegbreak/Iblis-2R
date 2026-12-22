@@ -33700,56 +33700,56 @@ address,name,source,evidence,module,file,note
 0x0000000140D959D0,sub_0000000140D959D0,placeholder,,FMOD,,
 0x0000000140D95A60,sub_0000000140D95A60,placeholder,,FMOD,,
 0x0000000140D95B50,sub_0000000140D95B50,placeholder,,FMOD,,
-0x0000000140D95D20,sub_0000000140D95D20,placeholder,,,,
+0x0000000140D95D20,sub_0000000140D95D20,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140D95F50,sub_0000000140D95F50,placeholder,,,,
 0x0000000140D95FF0,sub_0000000140D95FF0,placeholder,,,,
-0x0000000140D960C0,sub_0000000140D960C0,placeholder,,,,
-0x0000000140D96390,sub_0000000140D96390,placeholder,,,,
-0x0000000140D96650,sub_0000000140D96650,placeholder,,,,
-0x0000000140D96860,sub_0000000140D96860,placeholder,,,,
-0x0000000140D969F0,sub_0000000140D969F0,placeholder,,,,
-0x0000000140D96DE0,sub_0000000140D96DE0,placeholder,,,,
-0x0000000140D974F0,sub_0000000140D974F0,placeholder,,,,
-0x0000000140D97560,sub_0000000140D97560,placeholder,,,,
-0x0000000140D977D0,sub_0000000140D977D0,placeholder,,,,
-0x0000000140D97A10,sub_0000000140D97A10,placeholder,,,,
-0x0000000140D97E40,sub_0000000140D97E40,placeholder,,,,
+0x0000000140D960C0,sub_0000000140D960C0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D96390,sub_0000000140D96390,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D96650,sub_0000000140D96650,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D96860,sub_0000000140D96860,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D969F0,sub_0000000140D969F0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D96DE0,sub_0000000140D96DE0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D974F0,sub_0000000140D974F0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D97560,sub_0000000140D97560,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D977D0,sub_0000000140D977D0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D97A10,sub_0000000140D97A10,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D97E40,sub_0000000140D97E40,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140D98230,sub_0000000140D98230,placeholder,,,,
 0x0000000140D982C0,sub_0000000140D982C0,placeholder,,,,
-0x0000000140D985A0,sub_0000000140D985A0,placeholder,,,,
-0x0000000140D98BC0,sub_0000000140D98BC0,placeholder,,,,
-0x0000000140D98D60,sub_0000000140D98D60,placeholder,,,,
-0x0000000140D99270,sub_0000000140D99270,placeholder,,,,
-0x0000000140D99380,sub_0000000140D99380,placeholder,,,,
+0x0000000140D985A0,sub_0000000140D985A0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D98BC0,sub_0000000140D98BC0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D98D60,sub_0000000140D98D60,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D99270,sub_0000000140D99270,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D99380,sub_0000000140D99380,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140D99460,sub_0000000140D99460,placeholder,,,,
-0x0000000140D99550,sub_0000000140D99550,placeholder,,,,
+0x0000000140D99550,sub_0000000140D99550,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140D99620,sub_0000000140D99620,placeholder,,,,
-0x0000000140D996B0,sub_0000000140D996B0,placeholder,,,,
-0x0000000140D998C0,sub_0000000140D998C0,placeholder,,,,
-0x0000000140D99C50,sub_0000000140D99C50,placeholder,,,,
-0x0000000140D99E10,sub_0000000140D99E10,placeholder,,,,
+0x0000000140D996B0,sub_0000000140D996B0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D998C0,sub_0000000140D998C0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D99C50,sub_0000000140D99C50,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D99E10,sub_0000000140D99E10,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140D99F20,sub_0000000140D99F20,placeholder,,,,
-0x0000000140D9A080,sub_0000000140D9A080,placeholder,,,,
-0x0000000140D9A170,sub_0000000140D9A170,placeholder,,,,
-0x0000000140D9A490,sub_0000000140D9A490,placeholder,,,,
-0x0000000140D9A650,sub_0000000140D9A650,placeholder,,,,
-0x0000000140D9A810,sub_0000000140D9A810,placeholder,,,,
-0x0000000140D9AEC0,sub_0000000140D9AEC0,placeholder,,,,
-0x0000000140D9B2A0,sub_0000000140D9B2A0,placeholder,,,,
-0x0000000140D9B330,sub_0000000140D9B330,placeholder,,,,
-0x0000000140D9B760,sub_0000000140D9B760,placeholder,,,,
+0x0000000140D9A080,sub_0000000140D9A080,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D9A170,sub_0000000140D9A170,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D9A490,sub_0000000140D9A490,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D9A650,sub_0000000140D9A650,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D9A810,sub_0000000140D9A810,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D9AEC0,sub_0000000140D9AEC0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D9B2A0,sub_0000000140D9B2A0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D9B330,sub_0000000140D9B330,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D9B760,sub_0000000140D9B760,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140D9BC50,sub_0000000140D9BC50,placeholder,,,,
 0x0000000140D9BCD0,sub_0000000140D9BCD0,placeholder,,,,
-0x0000000140D9BD10,sub_0000000140D9BD10,placeholder,,,,
-0x0000000140D9BEA0,sub_0000000140D9BEA0,placeholder,,,,
+0x0000000140D9BD10,sub_0000000140D9BD10,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D9BEA0,sub_0000000140D9BEA0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140D9BF70,sub_0000000140D9BF70,placeholder,,,,
 0x0000000140D9C0C0,sub_0000000140D9C0C0,placeholder,,,,
-0x0000000140D9C0D0,sub_0000000140D9C0D0,placeholder,,,,
-0x0000000140D9C100,sub_0000000140D9C100,placeholder,,,,
-0x0000000140D9C200,sub_0000000140D9C200,placeholder,,,,
-0x0000000140D9DCD0,sub_0000000140D9DCD0,placeholder,,,,
+0x0000000140D9C0D0,sub_0000000140D9C0D0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D9C100,sub_0000000140D9C100,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D9C200,sub_0000000140D9C200,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140D9DCD0,sub_0000000140D9DCD0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140D9DD70,sub_0000000140D9DD70,placeholder,,,,
-0x0000000140D9DE00,sub_0000000140D9DE00,placeholder,,,,
+0x0000000140D9DE00,sub_0000000140D9DE00,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140D9E070,sub_0000000140D9E070,placeholder,,,,
 0x0000000140D9E090,sub_0000000140D9E090,placeholder,,FMOD,,
 0x0000000140D9E230,sub_0000000140D9E230,placeholder,,FMOD,,
@@ -33876,21 +33876,21 @@ address,name,source,evidence,module,file,note
 0x0000000140DAF1F0,sub_0000000140DAF1F0,placeholder,,FMOD,,
 0x0000000140DAF930,sub_0000000140DAF930,placeholder,,FMOD,,
 0x0000000140DAFA00,sub_0000000140DAFA00,placeholder,,,,
-0x0000000140DAFA70,sub_0000000140DAFA70,placeholder,,,,
-0x0000000140DAFBD0,sub_0000000140DAFBD0,placeholder,,,,
-0x0000000140DAFC20,sub_0000000140DAFC20,placeholder,,,,
+0x0000000140DAFA70,sub_0000000140DAFA70,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DAFBD0,sub_0000000140DAFBD0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DAFC20,sub_0000000140DAFC20,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DAFD30,sub_0000000140DAFD30,placeholder,,,,
 0x0000000140DAFD60,sub_0000000140DAFD60,placeholder,,,,
 0x0000000140DAFDB0,sub_0000000140DAFDB0,placeholder,,,,
 0x0000000140DAFE00,sub_0000000140DAFE00,placeholder,,,,
 0x0000000140DAFE10,sub_0000000140DAFE10,placeholder,,,,
-0x0000000140DAFE20,sub_0000000140DAFE20,placeholder,,,,
-0x0000000140DB0A20,sub_0000000140DB0A20,placeholder,,,,
-0x0000000140DB1300,sub_0000000140DB1300,placeholder,,,,
-0x0000000140DB1410,sub_0000000140DB1410,placeholder,,,,
+0x0000000140DAFE20,sub_0000000140DAFE20,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DB0A20,sub_0000000140DB0A20,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DB1300,sub_0000000140DB1300,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DB1410,sub_0000000140DB1410,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DB1510,sub_0000000140DB1510,placeholder,,,,
 0x0000000140DB15D0,sub_0000000140DB15D0,placeholder,,,,
-0x0000000140DB1680,sub_0000000140DB1680,placeholder,,,,
+0x0000000140DB1680,sub_0000000140DB1680,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DB1770,sub_0000000140DB1770,placeholder,,,,
 0x0000000140DB17F0,sub_0000000140DB17F0,placeholder,,,,
 0x0000000140DB1870,sub_0000000140DB1870,placeholder,,,,
@@ -33900,21 +33900,21 @@ address,name,source,evidence,module,file,note
 0x0000000140DB19C0,sub_0000000140DB19C0,placeholder,,,,
 0x0000000140DB19D0,sub_0000000140DB19D0,placeholder,,,,
 0x0000000140DB1A30,sub_0000000140DB1A30,placeholder,,,,
-0x0000000140DB1AB0,sub_0000000140DB1AB0,placeholder,,,,
+0x0000000140DB1AB0,sub_0000000140DB1AB0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DB1D60,sub_0000000140DB1D60,placeholder,,,,
 0x0000000140DB1DF0,sub_0000000140DB1DF0,placeholder,,,,
-0x0000000140DB1E60,sub_0000000140DB1E60,placeholder,,,,
+0x0000000140DB1E60,sub_0000000140DB1E60,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DB2200,sub_0000000140DB2200,placeholder,,,,
-0x0000000140DB2290,sub_0000000140DB2290,placeholder,,,,
+0x0000000140DB2290,sub_0000000140DB2290,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DB2480,sub_0000000140DB2480,placeholder,,,,
-0x0000000140DB2540,sub_0000000140DB2540,placeholder,,,,
+0x0000000140DB2540,sub_0000000140DB2540,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DB25B0,sub_0000000140DB25B0,placeholder,,,,
 0x0000000140DB2630,sub_0000000140DB2630,placeholder,,,,
 0x0000000140DB26B0,sub_0000000140DB26B0,placeholder,,,,
-0x0000000140DB2710,sub_0000000140DB2710,placeholder,,,,
+0x0000000140DB2710,sub_0000000140DB2710,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DB2850,sub_0000000140DB2850,placeholder,,,,
-0x0000000140DB28D0,sub_0000000140DB28D0,placeholder,,,,
-0x0000000140DB3020,sub_0000000140DB3020,placeholder,,,,
+0x0000000140DB28D0,sub_0000000140DB28D0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DB3020,sub_0000000140DB3020,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DB3490,sub_0000000140DB3490,placeholder,,,,
 0x0000000140DB34E0,sub_0000000140DB34E0,placeholder,,,,
 0x0000000140DB3500,sub_0000000140DB3500,placeholder,,,,
@@ -33922,7 +33922,7 @@ address,name,source,evidence,module,file,note
 0x0000000140DB35E0,sub_0000000140DB35E0,placeholder,,,,
 0x0000000140DB3640,sub_0000000140DB3640,placeholder,,,,
 0x0000000140DB36C0,sub_0000000140DB36C0,placeholder,,,,
-0x0000000140DB3740,sub_0000000140DB3740,placeholder,,,,
+0x0000000140DB3740,sub_0000000140DB3740,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DB37B0,sub_0000000140DB37B0,placeholder,,,,
 0x0000000140DB37D0,sub_0000000140DB37D0,placeholder,,,,
 0x0000000140DB37F0,sub_0000000140DB37F0,placeholder,,,,
@@ -33930,11 +33930,11 @@ address,name,source,evidence,module,file,note
 0x0000000140DB3830,sub_0000000140DB3830,placeholder,,,,
 0x0000000140DB3890,sub_0000000140DB3890,placeholder,,,,
 0x0000000140DB38F0,sub_0000000140DB38F0,placeholder,,,,
-0x0000000140DB3940,sub_0000000140DB3940,placeholder,,,,
-0x0000000140DB3DB0,sub_0000000140DB3DB0,placeholder,,,,
+0x0000000140DB3940,sub_0000000140DB3940,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DB3DB0,sub_0000000140DB3DB0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DB3F50,sub_0000000140DB3F50,placeholder,,,,
 0x0000000140DB3F70,sub_0000000140DB3F70,placeholder,,,,
-0x0000000140DB4010,sub_0000000140DB4010,placeholder,,,,
+0x0000000140DB4010,sub_0000000140DB4010,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DB4040,sub_0000000140DB4040,placeholder,,,,
 0x0000000140DB40C0,sub_0000000140DB40C0,placeholder,,,,
 0x0000000140DB40D0,sub_0000000140DB40D0,placeholder,,FMOD,,
@@ -34196,64 +34196,64 @@ address,name,source,evidence,module,file,note
 0x0000000140DD1CE0,sub_0000000140DD1CE0,placeholder,,FMOD,,
 0x0000000140DD1D10,sub_0000000140DD1D10,placeholder,,FMOD,,
 0x0000000140DD1EF0,sub_0000000140DD1EF0,placeholder,,,,
-0x0000000140DD1F40,sub_0000000140DD1F40,placeholder,,,,
+0x0000000140DD1F40,sub_0000000140DD1F40,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD1FE0,sub_0000000140DD1FE0,placeholder,,,,
-0x0000000140DD2040,sub_0000000140DD2040,placeholder,,,,
-0x0000000140DD2660,sub_0000000140DD2660,placeholder,,,,
+0x0000000140DD2040,sub_0000000140DD2040,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DD2660,sub_0000000140DD2660,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD2780,sub_0000000140DD2780,placeholder,,,,
-0x0000000140DD2800,sub_0000000140DD2800,placeholder,,,,
+0x0000000140DD2800,sub_0000000140DD2800,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD2840,sub_0000000140DD2840,placeholder,,,,
 0x0000000140DD2860,sub_0000000140DD2860,placeholder,,,,
-0x0000000140DD2880,sub_0000000140DD2880,placeholder,,,,
-0x0000000140DD30F0,sub_0000000140DD30F0,placeholder,,,,
+0x0000000140DD2880,sub_0000000140DD2880,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DD30F0,sub_0000000140DD30F0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD3340,sub_0000000140DD3340,placeholder,,,,
 0x0000000140DD3360,sub_0000000140DD3360,placeholder,,,,
 0x0000000140DD3390,sub_0000000140DD3390,placeholder,,,,
 0x0000000140DD33B0,sub_0000000140DD33B0,placeholder,,,,
 0x0000000140DD3400,sub_0000000140DD3400,placeholder,,,,
-0x0000000140DD34B0,sub_0000000140DD34B0,placeholder,,,,
-0x0000000140DD3520,sub_0000000140DD3520,placeholder,,,,
-0x0000000140DD3580,sub_0000000140DD3580,placeholder,,,,
+0x0000000140DD34B0,sub_0000000140DD34B0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DD3520,sub_0000000140DD3520,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DD3580,sub_0000000140DD3580,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD3CB0,sub_0000000140DD3CB0,placeholder,,,,
-0x0000000140DD3D40,sub_0000000140DD3D40,placeholder,,,,
-0x0000000140DD3FD0,sub_0000000140DD3FD0,placeholder,,,,
+0x0000000140DD3D40,sub_0000000140DD3D40,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DD3FD0,sub_0000000140DD3FD0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD42B0,sub_0000000140DD42B0,placeholder,,,,
 0x0000000140DD42E0,sub_0000000140DD42E0,placeholder,,,,
 0x0000000140DD4380,sub_0000000140DD4380,placeholder,,,,
-0x0000000140DD43B0,sub_0000000140DD43B0,placeholder,,,,
-0x0000000140DD4B80,sub_0000000140DD4B80,placeholder,,,,
-0x0000000140DD4C60,sub_0000000140DD4C60,placeholder,,,,
+0x0000000140DD43B0,sub_0000000140DD43B0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DD4B80,sub_0000000140DD4B80,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DD4C60,sub_0000000140DD4C60,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD4CE0,sub_0000000140DD4CE0,placeholder,,,,
-0x0000000140DD4DE0,sub_0000000140DD4DE0,placeholder,,,,
+0x0000000140DD4DE0,sub_0000000140DD4DE0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD4FE0,sub_0000000140DD4FE0,placeholder,,,,
 0x0000000140DD5030,sub_0000000140DD5030,placeholder,,,,
-0x0000000140DD5060,sub_0000000140DD5060,placeholder,,,,
-0x0000000140DD5120,sub_0000000140DD5120,placeholder,,,,
-0x0000000140DD5220,sub_0000000140DD5220,placeholder,,,,
+0x0000000140DD5060,sub_0000000140DD5060,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DD5120,sub_0000000140DD5120,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DD5220,sub_0000000140DD5220,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD5710,sub_0000000140DD5710,placeholder,,,,
-0x0000000140DD5790,sub_0000000140DD5790,placeholder,,,,
-0x0000000140DD5A80,sub_0000000140DD5A80,placeholder,,,,
-0x0000000140DD5E00,sub_0000000140DD5E00,placeholder,,,,
+0x0000000140DD5790,sub_0000000140DD5790,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DD5A80,sub_0000000140DD5A80,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DD5E00,sub_0000000140DD5E00,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD6280,sub_0000000140DD6280,placeholder,,,,
-0x0000000140DD62E0,sub_0000000140DD62E0,placeholder,,,,
-0x0000000140DD63A0,sub_0000000140DD63A0,placeholder,,,,
-0x0000000140DD64B0,sub_0000000140DD64B0,placeholder,,,,
-0x0000000140DD6610,sub_0000000140DD6610,placeholder,,,,
+0x0000000140DD62E0,sub_0000000140DD62E0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DD63A0,sub_0000000140DD63A0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DD64B0,sub_0000000140DD64B0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DD6610,sub_0000000140DD6610,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD6830,sub_0000000140DD6830,placeholder,,,,
-0x0000000140DD68E0,sub_0000000140DD68E0,placeholder,,,,
+0x0000000140DD68E0,sub_0000000140DD68E0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD6970,sub_0000000140DD6970,placeholder,,,,
 0x0000000140DD6AB0,sub_0000000140DD6AB0,placeholder,,,,
-0x0000000140DD6B40,sub_0000000140DD6B40,placeholder,,,,
-0x0000000140DD6C00,sub_0000000140DD6C00,placeholder,,,,
+0x0000000140DD6B40,sub_0000000140DD6B40,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DD6C00,sub_0000000140DD6C00,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD6CE0,sub_0000000140DD6CE0,placeholder,,,,
 0x0000000140DD6D50,sub_0000000140DD6D50,placeholder,,,,
-0x0000000140DD6D70,sub_0000000140DD6D70,placeholder,,,,
+0x0000000140DD6D70,sub_0000000140DD6D70,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD6E20,sub_0000000140DD6E20,placeholder,,,,
-0x0000000140DD6E40,sub_0000000140DD6E40,placeholder,,,,
+0x0000000140DD6E40,sub_0000000140DD6E40,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD6F40,sub_0000000140DD6F40,placeholder,,,,
 0x0000000140DD6F60,sub_0000000140DD6F60,placeholder,,,,
 0x0000000140DD6F80,sub_0000000140DD6F80,placeholder,,,,
-0x0000000140DD6FA0,sub_0000000140DD6FA0,placeholder,,,,
+0x0000000140DD6FA0,sub_0000000140DD6FA0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DD7160,sub_0000000140DD7160,placeholder,,FMOD,,
 0x0000000140DD7200,sub_0000000140DD7200,placeholder,,FMOD,,
 0x0000000140DD7290,sub_0000000140DD7290,placeholder,,FMOD,,
@@ -34389,77 +34389,77 @@ address,name,source,evidence,module,file,note
 0x0000000140DE2E00,sub_0000000140DE2E00,placeholder,,FMOD,,
 0x0000000140DE2E90,sub_0000000140DE2E90,placeholder,,FMOD,,
 0x0000000140DE2F00,sub_0000000140DE2F00,placeholder,,FMOD,,
-0x0000000140DE3180,sub_0000000140DE3180,placeholder,,,,
+0x0000000140DE3180,sub_0000000140DE3180,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE3A70,sub_0000000140DE3A70,placeholder,,,,
-0x0000000140DE3A80,sub_0000000140DE3A80,placeholder,,,,
+0x0000000140DE3A80,sub_0000000140DE3A80,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE3AD0,sub_0000000140DE3AD0,placeholder,,,,
-0x0000000140DE3AF0,sub_0000000140DE3AF0,placeholder,,,,
-0x0000000140DE3C20,sub_0000000140DE3C20,placeholder,,,,
-0x0000000140DE3CC0,sub_0000000140DE3CC0,placeholder,,,,
+0x0000000140DE3AF0,sub_0000000140DE3AF0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE3C20,sub_0000000140DE3C20,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE3CC0,sub_0000000140DE3CC0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE3DC0,sub_0000000140DE3DC0,placeholder,,,,
-0x0000000140DE3E30,sub_0000000140DE3E30,placeholder,,,,
+0x0000000140DE3E30,sub_0000000140DE3E30,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE3FC0,sub_0000000140DE3FC0,placeholder,,,,
-0x0000000140DE4000,sub_0000000140DE4000,placeholder,,,,
+0x0000000140DE4000,sub_0000000140DE4000,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE41C0,sub_0000000140DE41C0,placeholder,,,,
 0x0000000140DE41E0,sub_0000000140DE41E0,placeholder,,,,
 0x0000000140DE4200,sub_0000000140DE4200,placeholder,,,,
-0x0000000140DE4250,sub_0000000140DE4250,placeholder,,,,
+0x0000000140DE4250,sub_0000000140DE4250,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE4500,sub_0000000140DE4500,placeholder,,,,
-0x0000000140DE45F0,sub_0000000140DE45F0,placeholder,,,,
-0x0000000140DE4930,sub_0000000140DE4930,placeholder,,,,
+0x0000000140DE45F0,sub_0000000140DE45F0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE4930,sub_0000000140DE4930,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE4C10,sub_0000000140DE4C10,placeholder,,,,
-0x0000000140DE4CB0,sub_0000000140DE4CB0,placeholder,,,,
-0x0000000140DE5120,sub_0000000140DE5120,placeholder,,,,
+0x0000000140DE4CB0,sub_0000000140DE4CB0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE5120,sub_0000000140DE5120,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE5240,sub_0000000140DE5240,placeholder,,,,
-0x0000000140DE52D0,sub_0000000140DE52D0,placeholder,,,,
-0x0000000140DE59B0,sub_0000000140DE59B0,placeholder,,,,
-0x0000000140DE5D30,sub_0000000140DE5D30,placeholder,,,,
-0x0000000140DE6080,sub_0000000140DE6080,placeholder,,,,
-0x0000000140DE6110,sub_0000000140DE6110,placeholder,,,,
+0x0000000140DE52D0,sub_0000000140DE52D0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE59B0,sub_0000000140DE59B0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE5D30,sub_0000000140DE5D30,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE6080,sub_0000000140DE6080,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE6110,sub_0000000140DE6110,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE6130,sub_0000000140DE6130,placeholder,,,,
-0x0000000140DE6200,sub_0000000140DE6200,placeholder,,,,
-0x0000000140DE62F0,sub_0000000140DE62F0,placeholder,,,,
-0x0000000140DE6450,sub_0000000140DE6450,placeholder,,,,
-0x0000000140DE6670,sub_0000000140DE6670,placeholder,,,,
-0x0000000140DE6780,sub_0000000140DE6780,placeholder,,,,
-0x0000000140DE6C40,sub_0000000140DE6C40,placeholder,,,,
-0x0000000140DE71B0,sub_0000000140DE71B0,placeholder,,,,
-0x0000000140DE76F0,sub_0000000140DE76F0,placeholder,,,,
-0x0000000140DE7A10,sub_0000000140DE7A10,placeholder,,,,
+0x0000000140DE6200,sub_0000000140DE6200,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE62F0,sub_0000000140DE62F0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE6450,sub_0000000140DE6450,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE6670,sub_0000000140DE6670,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE6780,sub_0000000140DE6780,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE6C40,sub_0000000140DE6C40,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE71B0,sub_0000000140DE71B0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE76F0,sub_0000000140DE76F0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE7A10,sub_0000000140DE7A10,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE7E50,sub_0000000140DE7E50,placeholder,,,,
 0x0000000140DE7EB0,sub_0000000140DE7EB0,placeholder,,,,
 0x0000000140DE7EE0,sub_0000000140DE7EE0,placeholder,,,,
 0x0000000140DE7F30,sub_0000000140DE7F30,placeholder,,,,
-0x0000000140DE7F70,sub_0000000140DE7F70,placeholder,,,,
-0x0000000140DE8030,sub_0000000140DE8030,placeholder,,,,
-0x0000000140DE8170,sub_0000000140DE8170,placeholder,,,,
+0x0000000140DE7F70,sub_0000000140DE7F70,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE8030,sub_0000000140DE8030,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE8170,sub_0000000140DE8170,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE8320,sub_0000000140DE8320,placeholder,,,,
-0x0000000140DE8330,sub_0000000140DE8330,placeholder,,,,
+0x0000000140DE8330,sub_0000000140DE8330,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE8690,sub_0000000140DE8690,placeholder,,,,
 0x0000000140DE8700,sub_0000000140DE8700,placeholder,,,,
 0x0000000140DE8740,sub_0000000140DE8740,placeholder,,,,
-0x0000000140DE8790,sub_0000000140DE8790,placeholder,,,,
+0x0000000140DE8790,sub_0000000140DE8790,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE8980,sub_0000000140DE8980,placeholder,,,,
-0x0000000140DE8A00,sub_0000000140DE8A00,placeholder,,,,
+0x0000000140DE8A00,sub_0000000140DE8A00,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE8D10,sub_0000000140DE8D10,placeholder,,,,
 0x0000000140DE8D20,sub_0000000140DE8D20,placeholder,,,,
-0x0000000140DE8D30,sub_0000000140DE8D30,placeholder,,,,
-0x0000000140DE9340,sub_0000000140DE9340,placeholder,,,,
-0x0000000140DE95A0,sub_0000000140DE95A0,placeholder,,,,
+0x0000000140DE8D30,sub_0000000140DE8D30,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE9340,sub_0000000140DE9340,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE95A0,sub_0000000140DE95A0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE9860,sub_0000000140DE9860,placeholder,,,,
-0x0000000140DE9890,sub_0000000140DE9890,placeholder,,,,
+0x0000000140DE9890,sub_0000000140DE9890,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DE9DF0,sub_0000000140DE9DF0,placeholder,,,,
 0x0000000140DE9E80,sub_0000000140DE9E80,placeholder,,,,
-0x0000000140DE9EB0,sub_0000000140DE9EB0,placeholder,,,,
-0x0000000140DE9F40,sub_0000000140DE9F40,placeholder,,,,
+0x0000000140DE9EB0,sub_0000000140DE9EB0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DE9F40,sub_0000000140DE9F40,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DEA7D0,sub_0000000140DEA7D0,placeholder,,,,
 0x0000000140DEA820,sub_0000000140DEA820,placeholder,,,,
 0x0000000140DEA830,sub_0000000140DEA830,placeholder,,,,
-0x0000000140DEA850,sub_0000000140DEA850,placeholder,,,,
-0x0000000140DEADF0,sub_0000000140DEADF0,placeholder,,,,
-0x0000000140DEAE60,sub_0000000140DEAE60,placeholder,,,,
-0x0000000140DEAFA0,sub_0000000140DEAFA0,placeholder,,,,
-0x0000000140DEB120,sub_0000000140DEB120,placeholder,,,,
+0x0000000140DEA850,sub_0000000140DEA850,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DEADF0,sub_0000000140DEADF0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DEAE60,sub_0000000140DEAE60,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DEAFA0,sub_0000000140DEAFA0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+0x0000000140DEB120,sub_0000000140DEB120,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
 0x0000000140DEB360,sub_0000000140DEB360,placeholder,,FMOD,,
 0x0000000140DEB910,sub_0000000140DEB910,placeholder,,FMOD,,
 0x0000000140DEBB40,sub_0000000140DEBB40,placeholder,,FMOD,,
@@ -34552,45 +34552,45 @@ address,name,source,evidence,module,file,note
 0x0000000140E02A90,sub_0000000140E02A90,placeholder,,FMOD,,
 0x0000000140E02AD0,sub_0000000140E02AD0,placeholder,,FMOD,,
 0x0000000140E02D80,sub_0000000140E02D80,placeholder,,,,
-0x0000000140E033D0,sub_0000000140E033D0,placeholder,,,,
-0x0000000140E036F0,sub_0000000140E036F0,placeholder,,,,
-0x0000000140E03A40,sub_0000000140E03A40,placeholder,,,,
-0x0000000140E03D10,sub_0000000140E03D10,placeholder,,,,
+0x0000000140E033D0,sub_0000000140E033D0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E036F0,sub_0000000140E036F0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E03A40,sub_0000000140E03A40,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E03D10,sub_0000000140E03D10,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
 0x0000000140E03DE0,sub_0000000140E03DE0,placeholder,,,,
 0x0000000140E03E70,sub_0000000140E03E70,placeholder,,,,
-0x0000000140E03F10,sub_0000000140E03F10,placeholder,,,,
-0x0000000140E040E0,sub_0000000140E040E0,placeholder,,,,
-0x0000000140E042E0,sub_0000000140E042E0,placeholder,,,,
-0x0000000140E047F0,sub_0000000140E047F0,placeholder,,,,
-0x0000000140E04A10,sub_0000000140E04A10,placeholder,,,,
-0x0000000140E04C00,sub_0000000140E04C00,placeholder,,,,
-0x0000000140E04DA0,sub_0000000140E04DA0,placeholder,,,,
-0x0000000140E05110,sub_0000000140E05110,placeholder,,,,
-0x0000000140E05330,sub_0000000140E05330,placeholder,,,,
-0x0000000140E054C0,sub_0000000140E054C0,placeholder,,,,
-0x0000000140E05920,sub_0000000140E05920,placeholder,,,,
-0x0000000140E06240,sub_0000000140E06240,placeholder,,,,
-0x0000000140E06590,sub_0000000140E06590,placeholder,,,,
-0x0000000140E067B0,sub_0000000140E067B0,placeholder,,,,
-0x0000000140E06BA0,sub_0000000140E06BA0,placeholder,,,,
+0x0000000140E03F10,sub_0000000140E03F10,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E040E0,sub_0000000140E040E0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E042E0,sub_0000000140E042E0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E047F0,sub_0000000140E047F0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E04A10,sub_0000000140E04A10,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E04C00,sub_0000000140E04C00,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E04DA0,sub_0000000140E04DA0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E05110,sub_0000000140E05110,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E05330,sub_0000000140E05330,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E054C0,sub_0000000140E054C0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E05920,sub_0000000140E05920,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E06240,sub_0000000140E06240,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E06590,sub_0000000140E06590,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E067B0,sub_0000000140E067B0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E06BA0,sub_0000000140E06BA0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
 0x0000000140E06EB0,sub_0000000140E06EB0,placeholder,,,,
-0x0000000140E06F90,sub_0000000140E06F90,placeholder,,,,
-0x0000000140E07200,sub_0000000140E07200,placeholder,,,,
+0x0000000140E06F90,sub_0000000140E06F90,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E07200,sub_0000000140E07200,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
 0x0000000140E07670,sub_0000000140E07670,placeholder,,,,
 0x0000000140E07730,sub_0000000140E07730,placeholder,,,,
 0x0000000140E07850,sub_0000000140E07850,placeholder,,,,
-0x0000000140E079C0,sub_0000000140E079C0,placeholder,,,,
-0x0000000140E07A80,sub_0000000140E07A80,placeholder,,,,
+0x0000000140E079C0,sub_0000000140E079C0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E07A80,sub_0000000140E07A80,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
 0x0000000140E07B20,sub_0000000140E07B20,placeholder,,,,
-0x0000000140E07BE0,sub_0000000140E07BE0,placeholder,,,,
+0x0000000140E07BE0,sub_0000000140E07BE0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
 0x0000000140E07CE0,sub_0000000140E07CE0,placeholder,,,,
 0x0000000140E07E20,sub_0000000140E07E20,placeholder,,,,
-0x0000000140E08100,sub_0000000140E08100,placeholder,,,,
-0x0000000140E088F0,sub_0000000140E088F0,placeholder,,,,
-0x0000000140E08BD0,sub_0000000140E08BD0,placeholder,,,,
+0x0000000140E08100,sub_0000000140E08100,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E088F0,sub_0000000140E088F0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+0x0000000140E08BD0,sub_0000000140E08BD0,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
 0x0000000140E08D50,sub_0000000140E08D50,placeholder,,,,
 0x0000000140E09620,sub_0000000140E09620,placeholder,,,,
-0x0000000140E0A090,sub_0000000140E0A090,placeholder,,,,
+0x0000000140E0A090,sub_0000000140E0A090,placeholder,,,,"FMOD Ex 4 (built from contrib\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
 0x0000000140E0A200,sub_0000000140E0A200,placeholder,,,,
 0x0000000140E0A330,sub_0000000140E0A330,placeholder,,,,
 0x0000000140E0A3F0,sub_0000000140E0A3F0,placeholder,,,,

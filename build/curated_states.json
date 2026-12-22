@@ -1128,6 +1128,642 @@
   "0x0000000140024ADA": {
    "state": "middleware",
    "reason": "libvpx (third-party): hand-written SSE2 assembly (rbp frame, all four register arguments spilled, xmm6/xmm7 saved by hand), not compiler output, in the libvpx range with 0x140002CB2 and 0x14001EA20 (lane 2, 2026-12-22)"
+  },
+  "0x0000000140D95D20": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D960C0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D96390": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D96650": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D96860": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D969F0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D96DE0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D974F0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D97560": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D977D0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D97A10": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D97E40": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D985A0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D98BC0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D98D60": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D99270": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D99380": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D99550": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D996B0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D998C0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D99C50": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D99E10": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9A080": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9A170": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9A490": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9A650": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9A810": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9AEC0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9B2A0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9B330": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9B760": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9BD10": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9BEA0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9C0D0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9C100": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9C200": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9DCD0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140D9DE00": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DAFA70": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DAFBD0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DAFC20": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DAFE20": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DB0A20": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DB1300": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DB1410": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DB1680": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DB1AB0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DB1E60": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DB2290": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DB2540": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DB2710": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DB28D0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DB3020": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DB3740": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DB3940": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DB3DB0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DB4010": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD1F40": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD2040": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD2660": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD2800": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD2880": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD30F0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD34B0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD3520": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD3580": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD3D40": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD3FD0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD43B0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD4B80": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD4C60": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD4DE0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD5060": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD5120": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD5220": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD5790": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD5A80": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD5E00": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD62E0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD63A0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD64B0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD6610": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD68E0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD6B40": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD6C00": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD6D70": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD6E40": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DD6FA0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE3180": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE3A80": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE3AF0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE3C20": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE3CC0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE3E30": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE4000": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE4250": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE45F0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE4930": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE4CB0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE5120": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE52D0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE59B0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE5D30": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE6080": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE6110": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE6200": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE62F0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE6450": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE6670": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE6780": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE6C40": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE71B0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE76F0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE7A10": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE7F70": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE8030": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE8170": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE8330": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE8790": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE8A00": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE8D30": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE9340": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE95A0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE9890": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE9EB0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DE9F40": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DEA850": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DEADF0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DEAE60": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DEAFA0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140DEB120": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): inside the FMOD block 0x140D81B70-0x140E02D80, whose functions cite 102 fmod4 source files; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E033D0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E036F0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E03A40": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E03D10": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E03F10": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E040E0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E042E0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E047F0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E04A10": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E04C00": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E04DA0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E05110": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E05330": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E054C0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E05920": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E06240": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E06590": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E067B0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E06BA0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E06F90": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E07200": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E079C0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E07A80": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E07BE0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E08100": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E088F0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E08BD0": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140E0A090": {
+   "state": "middleware",
+   "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
   }
  }
 }
