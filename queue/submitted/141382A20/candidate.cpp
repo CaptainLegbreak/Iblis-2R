@@ -44,12 +44,13 @@ void sub_0000000141382A20(Group_141382A20* pThis, Visit_141382A20 pfnVisit, void
     it.pNode = *pThis->ppBuckets;
     it.ppBucket = pThis->ppBuckets;
     it.ppEnd = pThis->ppBuckets + pThis->nBuckets;
-    if (!it.pNode)
+    if ((unsigned long long)it.pNode <= 0)
         it.NextBucket();
     while (it.pNode)
     {
         pfnVisit(it.pNode->pValue, *pValue);
-        it.pNode = it.pNode->pNext;
+        if (it.pNode)
+            it.pNode = it.pNode->pNext;
         if (!it.pNode)
             it.NextBucket();
     }
