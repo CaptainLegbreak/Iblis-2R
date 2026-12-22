@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 09:50:08Z",
+  "reason": "tools/brief.py fails on it: it reads 0x170295E78, outside the image (protected or not a real function start?)."
+ }
+]
