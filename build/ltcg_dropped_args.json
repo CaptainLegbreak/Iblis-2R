@@ -1778,6 +1778,24 @@
    "sites": 5,
    "manual": true,
    "evidence": "verifier check 2026-12-22: none of the 5 call sites sets rcx for the call (it holds a leftover or the temporary that was moved to rdx), no tail calls or address-taken uses; the callee never reads rcx before writing it; no verified definition yet; user's standing yes"
+  },
+  "0x0000000140A193D0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: 1 call site and 1 tail call, neither sets rcx (left over from an import call; passed through by a two-instruction forwarder), no address-taken uses; the verified definition declares the first parameter and never reads it; user's standing yes"
+  },
+  "0x00000001400BD600": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 13,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: all 13 call sites set rcx, rdx and r9 and none sets r8, no tail calls or address-taken uses; the callee's first call comes before any use of r8; no verified definition yet; user's standing yes"
   }
  }
 }
