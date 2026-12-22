@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141512B40",
+ "target": "Message_141512B40::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::data, String_140035890::size, google::protobuf::internal::RepeatedPtrFieldBase::size, UString_140035890::?$RepeatedPtrField::size, UString_140035890::?$RepeatedPtrField::Get, Message_141512B40::has_field1, Message_141512B40::field1, Message_141512B40::has_field2, Message_141512B40::field2, Message_141512B40::has_field3, Message_141512B40::field3, Message_141512B40::has_field4, Message_141512B40::field4, Message_141512B40::has_field5, Message_141512B40::field5, Message_141512B40::has_field10, Message_141512B40::field10, Message_141512B40::has_field20, Message_141512B40::field20, Message_141512B40::has_field21, Message_141512B40::field21, Message_141512B40::field100_size, Message_141512B40::field100, Message_141512B40::unknown_fields, <lambda_aa21295528111c3364ec3d7d11e249fb>::operator(), <lambda_aa21295528111c3364ec3d7d11e249fb>::<lambda_aa21295528111c3364ec3d7d11e249fb>, Get, cast"
+ ],
+ "functions_verified": [
+  "0x0000000141512B40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "96d62e34f5697dc463463cf6302d3ba937b8012a022db9faed50f5ae14bfb9c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:44:01",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 01:42:55Z",
+   "released": "2026-12-22 01:44:36Z",
+   "reason": "tools/pblite.py draft, no mode EQUAL, nothing tried by hand: Message_141512B40::SerializeWithCachedSizes: 11 byte(s) differ, first at +0xf8: ours 48 89 6c 24 50 8b ee 90 / original 4c 89 74 24 50 44 8b f6",
+   "compiles": 4,
+   "distance": 11,
+   "last_problem": "Message_141512B40::SerializeWithCachedSizes: 11 byte(s) differ, first at +0xf8: ours 48 89 6c 24 50 8b ee 90 / original 4c 89 74 24 50 44 8b f6",
+   "best": true
+  }
+ ]
+}

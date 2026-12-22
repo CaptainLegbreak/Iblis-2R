@@ -79,29 +79,32 @@ void Message_141512B40::SerializeWithCachedSizes(
   }
 
   // optional StringMaybeAliased field10 = 10;
-  if (has_field10()) {
-    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      10, this->field10(), output);
-  }
+    [&]() -> void
+    {
+        if (has_field10()) {
+        ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+          10, this->field10(), output);
+      }
 
-  // optional StringMaybeAliased field20 = 20;
-  if (has_field20()) {
-    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      20, this->field20(), output);
-  }
+      // optional StringMaybeAliased field20 = 20;
+      if (has_field20()) {
+        ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+          20, this->field20(), output);
+      }
 
-  // optional StringMaybeAliased field21 = 21;
-  if (has_field21()) {
-    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      21, this->field21(), output);
-  }
+      // optional StringMaybeAliased field21 = 21;
+      if (has_field21()) {
+        ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+          21, this->field21(), output);
+      }
 
-  // repeated String field100 = 100;
-  for (int i = 0; i < this->field100_size(); i++) {
-    ::google::protobuf::internal::WireFormatLite::WriteString(
-      100, this->field100(i), output);
-  }
+      // repeated String field100 = 100;
+      for (int i = 0; i < this->field100_size(); i++) {
+        ::google::protobuf::internal::WireFormatLite::WriteString(
+          100, this->field100(i), output);
+      }
 
-  output->WriteRaw(unknown_fields().data(),
-                   static_cast<int>(unknown_fields().size()));
+      output->WriteRaw(unknown_fields().data(),
+                       static_cast<int>(unknown_fields().size()));
+    }();
 }
