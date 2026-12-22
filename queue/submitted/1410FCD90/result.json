@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410FCD90",
+ "target": "Notifier_1410FCD90::sub_00000001410FCD90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_1410FCD90::Get, Function_1410FCD90::Function_1410FCD90, Function_1410FCD90::Reset, Function_1410FCD90::~Function_1410FCD90, Function_1410FCD90::operator()"
+ ],
+ "functions_verified": [
+  "0x00000001410FCD90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cfcdac4936b7c7baa04d9f093188ac644085ac795f4bbc05f98de516017766d6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:20:27",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": []
+}
