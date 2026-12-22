@@ -19664,9 +19664,9 @@ address,name,source,evidence,module,file,note
 0x00000001407E30D0,sub_00000001407E30D0,placeholder,,,,
 0x00000001407E3130,sub_00000001407E3130,placeholder,,,,
 0x00000001407E31D0,sub_00000001407E31D0,placeholder,,,,
-0x00000001407E32A0,sub_00000001407E32A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407E32A0,sub_00000001407E32A0,placeholder,,,,
 0x00000001407E3410,sub_00000001407E3410,placeholder,,,,
-0x00000001407E3510,sub_00000001407E3510,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407E3510,sub_00000001407E3510,placeholder,,,,
 0x00000001407E38B0,sub_00000001407E38B0,placeholder,,,,
 0x00000001407E3940,sub_00000001407E3940,placeholder,,,,
 0x00000001407E3970,sub_00000001407E3970,placeholder,,,,
@@ -19685,8 +19685,8 @@ address,name,source,evidence,module,file,note
 0x00000001407E47E0,sub_00000001407E47E0,placeholder,,,,
 0x00000001407E4870,sub_00000001407E4870,placeholder,,,,
 0x00000001407E4900,sub_00000001407E4900,placeholder,,,,
-0x00000001407E4980,sub_00000001407E4980,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407E4A80,sub_00000001407E4A80,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407E4980,sub_00000001407E4980,placeholder,,,,
+0x00000001407E4A80,sub_00000001407E4A80,placeholder,,,,
 0x00000001407E4BB0,sub_00000001407E4BB0,placeholder,,,,
 0x00000001407E4C80,sub_00000001407E4C80,placeholder,,,,
 0x00000001407E4D20,sub_00000001407E4D20,placeholder,,,,
@@ -19698,8 +19698,8 @@ address,name,source,evidence,module,file,note
 0x00000001407E5650,sub_00000001407E5650,placeholder,,,,
 0x00000001407E5730,sub_00000001407E5730,placeholder,,,,
 0x00000001407E58E0,sub_00000001407E58E0,placeholder,,,,
-0x00000001407E59F0,sub_00000001407E59F0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407E5EB0,sub_00000001407E5EB0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407E59F0,sub_00000001407E59F0,placeholder,,,,
+0x00000001407E5EB0,sub_00000001407E5EB0,placeholder,,,,
 0x00000001407E6080,sub_00000001407E6080,placeholder,,,,
 0x00000001407E6130,sub_00000001407E6130,placeholder,,,,
 0x00000001407E61B0,sub_00000001407E61B0,placeholder,,,,
@@ -19709,7 +19709,7 @@ address,name,source,evidence,module,file,note
 0x00000001407E6390,sub_00000001407E6390,placeholder,,,,
 0x00000001407E63A0,sub_00000001407E63A0,placeholder,,,,
 0x00000001407E63E0,sub_00000001407E63E0,placeholder,,,,
-0x00000001407E6420,sub_00000001407E6420,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407E6420,sub_00000001407E6420,placeholder,,,,
 0x00000001407E65D0,sub_00000001407E65D0,placeholder,,,,
 0x00000001407E6720,sub_00000001407E6720,placeholder,,,,
 0x00000001407E6A10,sub_00000001407E6A10,placeholder,,,,
@@ -19720,12 +19720,12 @@ address,name,source,evidence,module,file,note
 0x00000001407E7240,sub_00000001407E7240,placeholder,,,,
 0x00000001407E72D0,sub_00000001407E72D0,placeholder,,,,
 0x00000001407E73C0,sub_00000001407E73C0,placeholder,,,,
-0x00000001407E7620,sub_00000001407E7620,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407E7620,sub_00000001407E7620,placeholder,,,,
 0x00000001407E79F0,sub_00000001407E79F0,placeholder,,,,
 0x00000001407E7BC0,sub_00000001407E7BC0,placeholder,,,,
 0x00000001407E7C40,sub_00000001407E7C40,placeholder,,,,
 0x00000001407E7CA0,sub_00000001407E7CA0,placeholder,,,,
-0x00000001407E7D00,sub_00000001407E7D00,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407E7D00,sub_00000001407E7D00,placeholder,,,,
 0x00000001407E7DB0,sub_00000001407E7DB0,placeholder,,,,
 0x00000001407E7E40,sub_00000001407E7E40,placeholder,,,,
 0x00000001407E7F60,sub_00000001407E7F60,placeholder,,,,
@@ -19756,18 +19756,18 @@ address,name,source,evidence,module,file,note
 0x00000001407E8880,sub_00000001407E8880,placeholder,,,,
 0x00000001407E8930,sub_00000001407E8930,placeholder,,,,
 0x00000001407E89A0,sub_00000001407E89A0,placeholder,,,,
-0x00000001407E8A00,sub_00000001407E8A00,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407E8A00,sub_00000001407E8A00,placeholder,,,,
 0x00000001407E8B80,sub_00000001407E8B80,placeholder,,,,
 0x00000001407E8BE0,sub_00000001407E8BE0,placeholder,,,,
 0x00000001407E8BF0,sub_00000001407E8BF0,placeholder,,,,
 0x00000001407E8C00,sub_00000001407E8C00,placeholder,,,,
 0x00000001407E8C40,sub_00000001407E8C40,placeholder,,,,
-0x00000001407E8C50,sub_00000001407E8C50,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407E8C50,sub_00000001407E8C50,placeholder,,,,
 0x00000001407E9180,sub_00000001407E9180,placeholder,,,,
 0x00000001407E9260,sub_00000001407E9260,placeholder,,,,
 0x00000001407E9270,sub_00000001407E9270,placeholder,,,,
 0x00000001407E93B0,sub_00000001407E93B0,placeholder,,,,
-0x00000001407E9520,sub_00000001407E9520,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407E9520,sub_00000001407E9520,placeholder,,,,
 0x00000001407E9720,sub_00000001407E9720,placeholder,,,,
 0x00000001407E9730,sub_00000001407E9730,placeholder,,,,
 0x00000001407E9740,sub_00000001407E9740,placeholder,,,,
@@ -19779,8 +19779,8 @@ address,name,source,evidence,module,file,note
 0x00000001407E9AB0,sub_00000001407E9AB0,placeholder,,,,
 0x00000001407E9B60,sub_00000001407E9B60,placeholder,,,,
 0x00000001407E9B80,sub_00000001407E9B80,placeholder,,,,
-0x00000001407E9C00,sub_00000001407E9C00,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407E9D10,sub_00000001407E9D10,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407E9C00,sub_00000001407E9C00,placeholder,,,,
+0x00000001407E9D10,sub_00000001407E9D10,placeholder,,,,
 0x00000001407E9E20,sub_00000001407E9E20,placeholder,,,,
 0x00000001407E9E90,sub_00000001407E9E90,placeholder,,,,
 0x00000001407E9F50,sub_00000001407E9F50,placeholder,,,,
@@ -19797,23 +19797,23 @@ address,name,source,evidence,module,file,note
 0x00000001407EA4E0,sub_00000001407EA4E0,placeholder,,,,
 0x00000001407EA550,sub_00000001407EA550,placeholder,,,,
 0x00000001407EA5F0,sub_00000001407EA5F0,placeholder,,,,
-0x00000001407EA6A0,sub_00000001407EA6A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407EA6A0,sub_00000001407EA6A0,placeholder,,,,
 0x00000001407EA790,sub_00000001407EA790,placeholder,,,,
 0x00000001407EA830,sub_00000001407EA830,placeholder,,,,
 0x00000001407EA8C0,sub_00000001407EA8C0,placeholder,,,,
 0x00000001407EAAE0,sub_00000001407EAAE0,placeholder,,,,
-0x00000001407EABC0,sub_00000001407EABC0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407EABC0,sub_00000001407EABC0,placeholder,,,,
 0x00000001407EAE40,sub_00000001407EAE40,placeholder,,,,
 0x00000001407EAFF0,sub_00000001407EAFF0,placeholder,,,,
 0x00000001407EB220,sub_00000001407EB220,placeholder,,,,
 0x00000001407EB2F0,sub_00000001407EB2F0,placeholder,,,,
 0x00000001407EB470,sub_00000001407EB470,placeholder,,,,
-0x00000001407EB4D0,sub_00000001407EB4D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407EB4D0,sub_00000001407EB4D0,placeholder,,,,
 0x00000001407EB750,sub_00000001407EB750,placeholder,,,,
 0x00000001407EB780,sub_00000001407EB780,placeholder,,,,
-0x00000001407EBB10,sub_00000001407EBB10,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407EBB10,sub_00000001407EBB10,placeholder,,,,
 0x00000001407EBBC0,sub_00000001407EBBC0,placeholder,,,,
-0x00000001407EBC30,sub_00000001407EBC30,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407EBC30,sub_00000001407EBC30,placeholder,,,,
 0x00000001407EBCF0,sub_00000001407EBCF0,placeholder,,,,
 0x00000001407EBD50,sub_00000001407EBD50,placeholder,,,,
 0x00000001407EBDD0,sub_00000001407EBDD0,placeholder,,,,
@@ -19822,7 +19822,7 @@ address,name,source,evidence,module,file,note
 0x00000001407EBEF0,sub_00000001407EBEF0,placeholder,,,,
 0x00000001407EBF20,sub_00000001407EBF20,placeholder,,,,
 0x00000001407EBF50,sub_00000001407EBF50,placeholder,,,,
-0x00000001407EBF80,sub_00000001407EBF80,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407EBF80,sub_00000001407EBF80,placeholder,,,,
 0x00000001407EC040,sub_00000001407EC040,placeholder,,,,
 0x00000001407EC0A0,sub_00000001407EC0A0,placeholder,,,,
 0x00000001407EC190,sub_00000001407EC190,placeholder,,,,
@@ -19838,14 +19838,14 @@ address,name,source,evidence,module,file,note
 0x00000001407EC860,sub_00000001407EC860,placeholder,,,,
 0x00000001407EC940,sub_00000001407EC940,placeholder,,,,
 0x00000001407ECC80,sub_00000001407ECC80,placeholder,,,,
-0x00000001407ECCF0,sub_00000001407ECCF0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407ECCF0,sub_00000001407ECCF0,placeholder,,,,
 0x00000001407ECD90,sub_00000001407ECD90,placeholder,,,,
 0x00000001407ECDA0,sub_00000001407ECDA0,placeholder,,,,
 0x00000001407ECDB0,sub_00000001407ECDB0,placeholder,,,,
 0x00000001407ECE20,sub_00000001407ECE20,placeholder,,,,
 0x00000001407ECEF0,sub_00000001407ECEF0,placeholder,,,,
 0x00000001407ED1B0,sub_00000001407ED1B0,placeholder,,,,
-0x00000001407ED280,sub_00000001407ED280,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407ED280,sub_00000001407ED280,placeholder,,,,
 0x00000001407ED580,sub_00000001407ED580,placeholder,,,,
 0x00000001407ED630,sub_00000001407ED630,placeholder,,,,
 0x00000001407ED740,sub_00000001407ED740,placeholder,,,,
@@ -19856,7 +19856,7 @@ address,name,source,evidence,module,file,note
 0x00000001407EDA40,sub_00000001407EDA40,placeholder,,,,
 0x00000001407EDAC0,sub_00000001407EDAC0,placeholder,,,,
 0x00000001407EDB40,sub_00000001407EDB40,placeholder,,,,
-0x00000001407EDBC0,sub_00000001407EDBC0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407EDBC0,sub_00000001407EDBC0,placeholder,,,,
 0x00000001407EE310,sub_00000001407EE310,placeholder,,,,
 0x00000001407EE380,sub_00000001407EE380,placeholder,,,,
 0x00000001407EE3F0,sub_00000001407EE3F0,placeholder,,,,
@@ -19875,29 +19875,29 @@ address,name,source,evidence,module,file,note
 0x00000001407EECD0,sub_00000001407EECD0,placeholder,,,,
 0x00000001407EED70,sub_00000001407EED70,placeholder,,,,
 0x00000001407EEE10,sub_00000001407EEE10,placeholder,,,,
-0x00000001407EEE50,sub_00000001407EEE50,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407EEE50,sub_00000001407EEE50,placeholder,,,,
 0x00000001407EEF60,sub_00000001407EEF60,placeholder,,,,
 0x00000001407EEFF0,sub_00000001407EEFF0,placeholder,,,,
 0x00000001407EF180,sub_00000001407EF180,placeholder,,,,
-0x00000001407EF2B0,sub_00000001407EF2B0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407EF550,sub_00000001407EF550,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407EF2B0,sub_00000001407EF2B0,placeholder,,,,
+0x00000001407EF550,sub_00000001407EF550,placeholder,,,,
 0x00000001407EF660,sub_00000001407EF660,placeholder,,,,
-0x00000001407EF710,sub_00000001407EF710,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407EF710,sub_00000001407EF710,placeholder,,,,
 0x00000001407EF7D0,sub_00000001407EF7D0,placeholder,,,,
 0x00000001407EF890,sub_00000001407EF890,placeholder,,,,
 0x00000001407EF8F0,sub_00000001407EF8F0,placeholder,,,,
 0x00000001407EF9E0,sub_00000001407EF9E0,placeholder,,,,
-0x00000001407EF9F0,sub_00000001407EF9F0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407EFBA0,sub_00000001407EFBA0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407EF9F0,sub_00000001407EF9F0,placeholder,,,,
+0x00000001407EFBA0,sub_00000001407EFBA0,placeholder,,,,
 0x00000001407EFD10,sub_00000001407EFD10,placeholder,,,,
 0x00000001407EFD90,sub_00000001407EFD90,placeholder,,,,
 0x00000001407EFEA0,sub_00000001407EFEA0,placeholder,,,,
-0x00000001407EFF40,sub_00000001407EFF40,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407EFF40,sub_00000001407EFF40,placeholder,,,,
 0x00000001407EFFF0,sub_00000001407EFFF0,placeholder,,,,
 0x00000001407F01C0,sub_00000001407F01C0,placeholder,,,,
 0x00000001407F0330,sub_00000001407F0330,placeholder,,,,
 0x00000001407F0430,sub_00000001407F0430,placeholder,,,,
-0x00000001407F05C0,sub_00000001407F05C0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407F05C0,sub_00000001407F05C0,placeholder,,,,
 0x00000001407F08C0,sub_00000001407F08C0,placeholder,,,,
 0x00000001407F0930,sub_00000001407F0930,placeholder,,,,
 0x00000001407F0960,sub_00000001407F0960,placeholder,,,,
@@ -19919,16 +19919,16 @@ address,name,source,evidence,module,file,note
 0x00000001407F1660,sub_00000001407F1660,placeholder,,,,
 0x00000001407F16F0,sub_00000001407F16F0,placeholder,,,,
 0x00000001407F1890,sub_00000001407F1890,placeholder,,,,
-0x00000001407F1AA0,sub_00000001407F1AA0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F1D00,sub_00000001407F1D00,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F1F80,sub_00000001407F1F80,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F2330,sub_00000001407F2330,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F2480,sub_00000001407F2480,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F2870,sub_00000001407F2870,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F2A70,sub_00000001407F2A70,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F2DE0,sub_00000001407F2DE0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F2EE0,sub_00000001407F2EE0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F2F30,sub_00000001407F2F30,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407F1AA0,sub_00000001407F1AA0,placeholder,,,,
+0x00000001407F1D00,sub_00000001407F1D00,placeholder,,,,
+0x00000001407F1F80,sub_00000001407F1F80,placeholder,,,,
+0x00000001407F2330,sub_00000001407F2330,placeholder,,,,
+0x00000001407F2480,sub_00000001407F2480,placeholder,,,,
+0x00000001407F2870,sub_00000001407F2870,placeholder,,,,
+0x00000001407F2A70,sub_00000001407F2A70,placeholder,,,,
+0x00000001407F2DE0,sub_00000001407F2DE0,placeholder,,,,
+0x00000001407F2EE0,sub_00000001407F2EE0,placeholder,,,,
+0x00000001407F2F30,sub_00000001407F2F30,placeholder,,,,
 0x00000001407F30C0,sub_00000001407F30C0,placeholder,,,,
 0x00000001407F3290,sub_00000001407F3290,placeholder,,,,
 0x00000001407F3460,sub_00000001407F3460,placeholder,,,,
@@ -19956,14 +19956,14 @@ address,name,source,evidence,module,file,note
 0x00000001407F4750,sub_00000001407F4750,placeholder,,,,
 0x00000001407F48B0,sub_00000001407F48B0,placeholder,,,,
 0x00000001407F4B50,sub_00000001407F4B50,placeholder,,,,
-0x00000001407F4F70,sub_00000001407F4F70,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F51A0,sub_00000001407F51A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F5380,sub_00000001407F5380,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F59D0,sub_00000001407F59D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F5B30,sub_00000001407F5B30,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F5C00,sub_00000001407F5C00,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F5DB0,sub_00000001407F5DB0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F5F00,sub_00000001407F5F00,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407F4F70,sub_00000001407F4F70,placeholder,,,,
+0x00000001407F51A0,sub_00000001407F51A0,placeholder,,,,
+0x00000001407F5380,sub_00000001407F5380,placeholder,,,,
+0x00000001407F59D0,sub_00000001407F59D0,placeholder,,,,
+0x00000001407F5B30,sub_00000001407F5B30,placeholder,,,,
+0x00000001407F5C00,sub_00000001407F5C00,placeholder,,,,
+0x00000001407F5DB0,sub_00000001407F5DB0,placeholder,,,,
+0x00000001407F5F00,sub_00000001407F5F00,placeholder,,,,
 0x00000001407F61D0,sub_00000001407F61D0,placeholder,,,,
 0x00000001407F6340,sub_00000001407F6340,placeholder,,,,
 0x00000001407F6400,sub_00000001407F6400,placeholder,,,,
@@ -19971,8 +19971,8 @@ address,name,source,evidence,module,file,note
 0x00000001407F72B0,sub_00000001407F72B0,placeholder,,,,
 0x00000001407F7650,sub_00000001407F7650,placeholder,,,,
 0x00000001407F77C0,sub_00000001407F77C0,placeholder,,,,
-0x00000001407F7C10,sub_00000001407F7C10,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407F7DC0,sub_00000001407F7DC0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407F7C10,sub_00000001407F7C10,placeholder,,,,
+0x00000001407F7DC0,sub_00000001407F7DC0,placeholder,,,,
 0x00000001407F7E40,sub_00000001407F7E40,placeholder,,,,
 0x00000001407F7F80,sub_00000001407F7F80,placeholder,,,,
 0x00000001407F80C0,sub_00000001407F80C0,placeholder,,,,
@@ -20011,9 +20011,9 @@ address,name,source,evidence,module,file,note
 0x00000001407FB3C0,sub_00000001407FB3C0,placeholder,,,,
 0x00000001407FB500,sub_00000001407FB500,placeholder,,,,
 0x00000001407FB510,sub_00000001407FB510,placeholder,,,,
-0x00000001407FB750,sub_00000001407FB750,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407FB750,sub_00000001407FB750,placeholder,,,,
 0x00000001407FB980,sub_00000001407FB980,placeholder,,,,
-0x00000001407FB9E0,sub_00000001407FB9E0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407FB9E0,sub_00000001407FB9E0,placeholder,,,,
 0x00000001407FBB90,sub_00000001407FBB90,placeholder,,,,
 0x00000001407FBBB0,sub_00000001407FBBB0,placeholder,,,,
 0x00000001407FBC20,sub_00000001407FBC20,placeholder,,,,
@@ -20027,58 +20027,58 @@ address,name,source,evidence,module,file,note
 0x00000001407FC2B0,sub_00000001407FC2B0,placeholder,,,,
 0x00000001407FC350,sub_00000001407FC350,placeholder,,,,
 0x00000001407FC3C0,sub_00000001407FC3C0,placeholder,,,,
-0x00000001407FC450,sub_00000001407FC450,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407FC450,sub_00000001407FC450,placeholder,,,,
 0x00000001407FC680,sub_00000001407FC680,placeholder,,,,
-0x00000001407FC850,sub_00000001407FC850,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407FC850,sub_00000001407FC850,placeholder,,,,
 0x00000001407FC910,sub_00000001407FC910,placeholder,,,,
 0x00000001407FCA30,sub_00000001407FCA30,placeholder,,,,
 0x00000001407FCAD0,sub_00000001407FCAD0,placeholder,,,,
-0x00000001407FCB90,sub_00000001407FCB90,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407FCB90,sub_00000001407FCB90,placeholder,,,,
 0x00000001407FCD00,sub_00000001407FCD00,placeholder,,,,
 0x00000001407FCEA0,sub_00000001407FCEA0,placeholder,,,,
 0x00000001407FD010,sub_00000001407FD010,placeholder,,,,
-0x00000001407FD060,sub_00000001407FD060,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407FD060,sub_00000001407FD060,placeholder,,,,
 0x00000001407FD2C0,sub_00000001407FD2C0,placeholder,,,,
-0x00000001407FD3A0,sub_00000001407FD3A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407FD3A0,sub_00000001407FD3A0,placeholder,,,,
 0x00000001407FD460,sub_00000001407FD460,placeholder,,,,
 0x00000001407FD670,sub_00000001407FD670,placeholder,,,,
 0x00000001407FD730,sub_00000001407FD730,placeholder,,,,
-0x00000001407FD7E0,sub_00000001407FD7E0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407FD7E0,sub_00000001407FD7E0,placeholder,,,,
 0x00000001407FD990,sub_00000001407FD990,placeholder,,,,
 0x00000001407FDA90,sub_00000001407FDA90,placeholder,,,,
-0x00000001407FDC20,sub_00000001407FDC20,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407FDC20,sub_00000001407FDC20,placeholder,,,,
 0x00000001407FDDC0,sub_00000001407FDDC0,placeholder,,,,
-0x00000001407FDE70,sub_00000001407FDE70,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407FE070,sub_00000001407FE070,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407FDE70,sub_00000001407FDE70,placeholder,,,,
+0x00000001407FE070,sub_00000001407FE070,placeholder,,,,
 0x00000001407FE1C0,sub_00000001407FE1C0,placeholder,,,,
-0x00000001407FE260,sub_00000001407FE260,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407FE420,sub_00000001407FE420,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407FE510,sub_00000001407FE510,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407FE260,sub_00000001407FE260,placeholder,,,,
+0x00000001407FE420,sub_00000001407FE420,placeholder,,,,
+0x00000001407FE510,sub_00000001407FE510,placeholder,,,,
 0x00000001407FE6F0,sub_00000001407FE6F0,placeholder,,,,
 0x00000001407FE770,sub_00000001407FE770,placeholder,,,,
 0x00000001407FE870,sub_00000001407FE870,placeholder,,,,
-0x00000001407FE910,sub_00000001407FE910,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407FE910,sub_00000001407FE910,placeholder,,,,
 0x00000001407FEAC0,sub_00000001407FEAC0,placeholder,,,,
 0x00000001407FEAD0,sub_00000001407FEAD0,placeholder,,,,
 0x00000001407FEB20,sub_00000001407FEB20,placeholder,,,,
 0x00000001407FEB30,sub_00000001407FEB30,placeholder,,,,
 0x00000001407FEB40,sub_00000001407FEB40,placeholder,,,,
 0x00000001407FEB50,sub_00000001407FEB50,placeholder,,,,
-0x00000001407FEB70,sub_00000001407FEB70,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407FEB70,sub_00000001407FEB70,placeholder,,,,
 0x00000001407FEC60,sub_00000001407FEC60,placeholder,,,,
 0x00000001407FECC0,sub_00000001407FECC0,placeholder,,,,
 0x00000001407FED20,sub_00000001407FED20,placeholder,,,,
-0x00000001407FEE90,sub_00000001407FEE90,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407FEFB0,sub_00000001407FEFB0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407FF200,sub_00000001407FF200,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407FEE90,sub_00000001407FEE90,placeholder,,,,
+0x00000001407FEFB0,sub_00000001407FEFB0,placeholder,,,,
+0x00000001407FF200,sub_00000001407FF200,placeholder,,,,
 0x00000001407FF400,sub_00000001407FF400,placeholder,,,,
 0x00000001407FF4A0,sub_00000001407FF4A0,placeholder,,,,
 0x00000001407FF560,sub_00000001407FF560,placeholder,,,,
 0x00000001407FF5A0,sub_00000001407FF5A0,placeholder,,,,
 0x00000001407FF5E0,sub_00000001407FF5E0,placeholder,,,,
 0x00000001407FFAC0,sub_00000001407FFAC0,placeholder,,,,
-0x00000001407FFAD0,sub_00000001407FFAD0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001407FFAF0,sub_00000001407FFAF0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001407FFAD0,sub_00000001407FFAD0,placeholder,,,,
+0x00000001407FFAF0,sub_00000001407FFAF0,placeholder,,,,
 0x00000001407FFCB0,sub_00000001407FFCB0,placeholder,,,,
 0x00000001407FFCE0,sub_00000001407FFCE0,placeholder,,,,
 0x00000001407FFD60,sub_00000001407FFD60,placeholder,,,,
@@ -20108,21 +20108,21 @@ address,name,source,evidence,module,file,note
 0x0000000140801C40,sub_0000000140801C40,placeholder,,,,
 0x0000000140801CA0,sub_0000000140801CA0,placeholder,,,,
 0x0000000140801D50,sub_0000000140801D50,placeholder,,,,
-0x0000000140801DB0,sub_0000000140801DB0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140801DB0,sub_0000000140801DB0,placeholder,,,,
 0x0000000140801E70,sub_0000000140801E70,placeholder,,,,
 0x0000000140801F00,sub_0000000140801F00,placeholder,,,,
-0x0000000140801FD0,sub_0000000140801FD0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140801FD0,sub_0000000140801FD0,placeholder,,,,
 0x0000000140802220,sub_0000000140802220,placeholder,,,,
-0x0000000140802340,sub_0000000140802340,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140802340,sub_0000000140802340,placeholder,,,,
 0x0000000140802770,sub_0000000140802770,placeholder,,,,
 0x0000000140802990,sub_0000000140802990,placeholder,,,,
 0x0000000140802DF0,sub_0000000140802DF0,placeholder,,,,
 0x0000000140803180,sub_0000000140803180,placeholder,,,,
-0x00000001408033A0,sub_00000001408033A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001408033A0,sub_00000001408033A0,placeholder,,,,
 0x00000001408038C0,sub_00000001408038C0,placeholder,,,,
 0x0000000140803DD0,sub_0000000140803DD0,placeholder,,,,
 0x0000000140803E60,sub_0000000140803E60,placeholder,,,,
-0x00000001408040F0,sub_00000001408040F0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001408040F0,sub_00000001408040F0,placeholder,,,,
 0x0000000140804670,sub_0000000140804670,placeholder,,,,
 0x0000000140804700,sub_0000000140804700,placeholder,,,,
 0x0000000140804790,sub_0000000140804790,placeholder,,,,
@@ -20132,7 +20132,7 @@ address,name,source,evidence,module,file,note
 0x0000000140804850,sub_0000000140804850,placeholder,,,,
 0x0000000140804880,sub_0000000140804880,placeholder,,,,
 0x0000000140804910,sub_0000000140804910,placeholder,,,,
-0x0000000140804A10,sub_0000000140804A10,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140804A10,sub_0000000140804A10,placeholder,,,,
 0x0000000140805410,sub_0000000140805410,placeholder,,,,
 0x0000000140805490,sub_0000000140805490,placeholder,,,,
 0x0000000140805540,sub_0000000140805540,placeholder,,,,
@@ -20148,19 +20148,19 @@ address,name,source,evidence,module,file,note
 0x00000001408061C0,sub_00000001408061C0,placeholder,,,,
 0x0000000140806260,sub_0000000140806260,placeholder,,,,
 0x0000000140806280,sub_0000000140806280,placeholder,,,,
-0x00000001408062A0,sub_00000001408062A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001408062A0,sub_00000001408062A0,placeholder,,,,
 0x0000000140806890,sub_0000000140806890,placeholder,,,,
-0x00000001408069D0,sub_00000001408069D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001408069D0,sub_00000001408069D0,placeholder,,,,
 0x0000000140806BE0,sub_0000000140806BE0,placeholder,,,,
-0x0000000140806D20,sub_0000000140806D20,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140806F30,sub_0000000140806F30,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140806D20,sub_0000000140806D20,placeholder,,,,
+0x0000000140806F30,sub_0000000140806F30,placeholder,,,,
 0x0000000140807360,sub_0000000140807360,placeholder,,,,
 0x00000001408073E0,sub_00000001408073E0,placeholder,,,,
 0x0000000140807460,sub_0000000140807460,placeholder,,,,
 0x00000001408074C0,sub_00000001408074C0,placeholder,,,,
-0x0000000140807520,sub_0000000140807520,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140807520,sub_0000000140807520,placeholder,,,,
 0x0000000140807610,sub_0000000140807610,placeholder,,,,
-0x0000000140807650,sub_0000000140807650,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140807650,sub_0000000140807650,placeholder,,,,
 0x0000000140807C70,sub_0000000140807C70,placeholder,,,,
 0x0000000140807C80,sub_0000000140807C80,placeholder,,,,
 0x0000000140807C90,sub_0000000140807C90,placeholder,,,,
@@ -20168,9 +20168,9 @@ address,name,source,evidence,module,file,note
 0x0000000140807D00,sub_0000000140807D00,placeholder,,,,
 0x0000000140807D20,sub_0000000140807D20,placeholder,,,,
 0x0000000140807E40,sub_0000000140807E40,placeholder,,,,
-0x0000000140807ED0,sub_0000000140807ED0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140807ED0,sub_0000000140807ED0,placeholder,,,,
 0x0000000140807FB0,sub_0000000140807FB0,placeholder,,,,
-0x0000000140808010,sub_0000000140808010,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140808010,sub_0000000140808010,placeholder,,,,
 0x0000000140808170,sub_0000000140808170,placeholder,,,,
 0x0000000140808200,sub_0000000140808200,placeholder,,,,
 0x0000000140808350,sub_0000000140808350,placeholder,,,,
@@ -20201,83 +20201,83 @@ address,name,source,evidence,module,file,note
 0x0000000140809060,sub_0000000140809060,placeholder,,,,
 0x00000001408090A0,sub_00000001408090A0,placeholder,,,,
 0x00000001408090C0,sub_00000001408090C0,placeholder,,,,
-0x0000000140809130,sub_0000000140809130,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001408092D0,sub_00000001408092D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080B1A0,sub_000000014080B1A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080B400,sub_000000014080B400,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080B450,sub_000000014080B450,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080B4A0,sub_000000014080B4A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080B640,sub_000000014080B640,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080B6D0,sub_000000014080B6D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140809130,sub_0000000140809130,placeholder,,,,
+0x00000001408092D0,sub_00000001408092D0,placeholder,,,,
+0x000000014080B1A0,sub_000000014080B1A0,placeholder,,,,
+0x000000014080B400,sub_000000014080B400,placeholder,,,,
+0x000000014080B450,sub_000000014080B450,placeholder,,,,
+0x000000014080B4A0,sub_000000014080B4A0,placeholder,,,,
+0x000000014080B640,sub_000000014080B640,placeholder,,,,
+0x000000014080B6D0,sub_000000014080B6D0,placeholder,,,,
 0x000000014080B760,sub_000000014080B760,placeholder,,,,
-0x000000014080B7F0,sub_000000014080B7F0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080B8A0,sub_000000014080B8A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080B950,sub_000000014080B950,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080BA00,sub_000000014080BA00,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080BAB0,sub_000000014080BAB0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080BB60,sub_000000014080BB60,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080BC10,sub_000000014080BC10,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080BCC0,sub_000000014080BCC0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080BD70,sub_000000014080BD70,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080BE00,sub_000000014080BE00,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x000000014080B7F0,sub_000000014080B7F0,placeholder,,,,
+0x000000014080B8A0,sub_000000014080B8A0,placeholder,,,,
+0x000000014080B950,sub_000000014080B950,placeholder,,,,
+0x000000014080BA00,sub_000000014080BA00,placeholder,,,,
+0x000000014080BAB0,sub_000000014080BAB0,placeholder,,,,
+0x000000014080BB60,sub_000000014080BB60,placeholder,,,,
+0x000000014080BC10,sub_000000014080BC10,placeholder,,,,
+0x000000014080BCC0,sub_000000014080BCC0,placeholder,,,,
+0x000000014080BD70,sub_000000014080BD70,placeholder,,,,
+0x000000014080BE00,sub_000000014080BE00,placeholder,,,,
 0x000000014080BE90,sub_000000014080BE90,placeholder,,,,
-0x000000014080BEB0,sub_000000014080BEB0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x000000014080BEB0,sub_000000014080BEB0,placeholder,,,,
 0x000000014080BF50,sub_000000014080BF50,placeholder,,,,
-0x000000014080BF70,sub_000000014080BF70,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x000000014080BF70,sub_000000014080BF70,placeholder,,,,
 0x000000014080C010,sub_000000014080C010,placeholder,,,,
 0x000000014080C030,sub_000000014080C030,placeholder,,,,
 0x000000014080C0B0,sub_000000014080C0B0,placeholder,,,,
 0x000000014080C130,sub_000000014080C130,placeholder,,,,
 0x000000014080C1A0,sub_000000014080C1A0,placeholder,,,,
 0x000000014080C210,sub_000000014080C210,placeholder,,,,
-0x000000014080C280,sub_000000014080C280,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080C4E0,sub_000000014080C4E0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080C8B0,sub_000000014080C8B0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080DF70,sub_000000014080DF70,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080E7D0,sub_000000014080E7D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080E900,sub_000000014080E900,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080EAB0,sub_000000014080EAB0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080F0A0,sub_000000014080F0A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080F290,sub_000000014080F290,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080F530,sub_000000014080F530,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080F790,sub_000000014080F790,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080FB20,sub_000000014080FB20,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014080FE10,sub_000000014080FE10,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140810040,sub_0000000140810040,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001408102B0,sub_00000001408102B0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140810530,sub_0000000140810530,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140810790,sub_0000000140810790,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001408109C0,sub_00000001408109C0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140810BF0,sub_0000000140810BF0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140810EF0,sub_0000000140810EF0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001408111F0,sub_00000001408111F0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140811510,sub_0000000140811510,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140811830,sub_0000000140811830,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140811B40,sub_0000000140811B40,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140811E50,sub_0000000140811E50,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140812090,sub_0000000140812090,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140812310,sub_0000000140812310,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001408125A0,sub_00000001408125A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140812810,sub_0000000140812810,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001408129D0,sub_00000001408129D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x000000014080C280,sub_000000014080C280,placeholder,,,,
+0x000000014080C4E0,sub_000000014080C4E0,placeholder,,,,
+0x000000014080C8B0,sub_000000014080C8B0,placeholder,,,,
+0x000000014080DF70,sub_000000014080DF70,placeholder,,,,
+0x000000014080E7D0,sub_000000014080E7D0,placeholder,,,,
+0x000000014080E900,sub_000000014080E900,placeholder,,,,
+0x000000014080EAB0,sub_000000014080EAB0,placeholder,,,,
+0x000000014080F0A0,sub_000000014080F0A0,placeholder,,,,
+0x000000014080F290,sub_000000014080F290,placeholder,,,,
+0x000000014080F530,sub_000000014080F530,placeholder,,,,
+0x000000014080F790,sub_000000014080F790,placeholder,,,,
+0x000000014080FB20,sub_000000014080FB20,placeholder,,,,
+0x000000014080FE10,sub_000000014080FE10,placeholder,,,,
+0x0000000140810040,sub_0000000140810040,placeholder,,,,
+0x00000001408102B0,sub_00000001408102B0,placeholder,,,,
+0x0000000140810530,sub_0000000140810530,placeholder,,,,
+0x0000000140810790,sub_0000000140810790,placeholder,,,,
+0x00000001408109C0,sub_00000001408109C0,placeholder,,,,
+0x0000000140810BF0,sub_0000000140810BF0,placeholder,,,,
+0x0000000140810EF0,sub_0000000140810EF0,placeholder,,,,
+0x00000001408111F0,sub_00000001408111F0,placeholder,,,,
+0x0000000140811510,sub_0000000140811510,placeholder,,,,
+0x0000000140811830,sub_0000000140811830,placeholder,,,,
+0x0000000140811B40,sub_0000000140811B40,placeholder,,,,
+0x0000000140811E50,sub_0000000140811E50,placeholder,,,,
+0x0000000140812090,sub_0000000140812090,placeholder,,,,
+0x0000000140812310,sub_0000000140812310,placeholder,,,,
+0x00000001408125A0,sub_00000001408125A0,placeholder,,,,
+0x0000000140812810,sub_0000000140812810,placeholder,,,,
+0x00000001408129D0,sub_00000001408129D0,placeholder,,,,
 0x0000000140812B30,sub_0000000140812B30,placeholder,,,,
-0x0000000140812B50,sub_0000000140812B50,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140812B50,sub_0000000140812B50,placeholder,,,,
 0x0000000140812C60,sub_0000000140812C60,placeholder,,,,
 0x0000000140812D90,sub_0000000140812D90,placeholder,,,,
-0x0000000140812DA0,sub_0000000140812DA0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140812DA0,sub_0000000140812DA0,placeholder,,,,
 0x0000000140813210,sub_0000000140813210,placeholder,,,,
 0x0000000140814480,sub_0000000140814480,placeholder,,,,
 0x00000001408146F0,sub_00000001408146F0,placeholder,,,,
-0x00000001408148E0,sub_00000001408148E0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140815630,sub_0000000140815630,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140815A00,sub_0000000140815A00,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140815CB0,sub_0000000140815CB0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140816000,sub_0000000140816000,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140816180,sub_0000000140816180,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001408148E0,sub_00000001408148E0,placeholder,,,,
+0x0000000140815630,sub_0000000140815630,placeholder,,,,
+0x0000000140815A00,sub_0000000140815A00,placeholder,,,,
+0x0000000140815CB0,sub_0000000140815CB0,placeholder,,,,
+0x0000000140816000,sub_0000000140816000,placeholder,,,,
+0x0000000140816180,sub_0000000140816180,placeholder,,,,
 0x0000000140816520,sub_0000000140816520,placeholder,,,,
 0x00000001408165B0,sub_00000001408165B0,placeholder,,,,
 0x0000000140816670,sub_0000000140816670,placeholder,,,,
-0x0000000140816690,sub_0000000140816690,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140816690,sub_0000000140816690,placeholder,,,,
 0x0000000140816DF0,sub_0000000140816DF0,placeholder,,,,
 0x0000000140816EE0,sub_0000000140816EE0,placeholder,,,,
 0x0000000140816FA0,sub_0000000140816FA0,placeholder,,,,
@@ -20286,19 +20286,19 @@ address,name,source,evidence,module,file,note
 0x00000001408172B0,sub_00000001408172B0,placeholder,,,,
 0x0000000140817350,sub_0000000140817350,placeholder,,,,
 0x0000000140817440,sub_0000000140817440,placeholder,,,,
-0x00000001408174B0,sub_00000001408174B0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140817540,sub_0000000140817540,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001408174B0,sub_00000001408174B0,placeholder,,,,
+0x0000000140817540,sub_0000000140817540,placeholder,,,,
 0x0000000140817650,sub_0000000140817650,placeholder,,,,
 0x00000001408176E0,sub_00000001408176E0,placeholder,,,,
-0x0000000140817920,sub_0000000140817920,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140817A50,sub_0000000140817A50,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140817BB0,sub_0000000140817BB0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140817CF0,sub_0000000140817CF0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140817D80,sub_0000000140817D80,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140817EA0,sub_0000000140817EA0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140817920,sub_0000000140817920,placeholder,,,,
+0x0000000140817A50,sub_0000000140817A50,placeholder,,,,
+0x0000000140817BB0,sub_0000000140817BB0,placeholder,,,,
+0x0000000140817CF0,sub_0000000140817CF0,placeholder,,,,
+0x0000000140817D80,sub_0000000140817D80,placeholder,,,,
+0x0000000140817EA0,sub_0000000140817EA0,placeholder,,,,
 0x0000000140818040,sub_0000000140818040,placeholder,,,,
 0x00000001408181D0,sub_00000001408181D0,placeholder,,,,
-0x00000001408182A0,sub_00000001408182A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001408182A0,sub_00000001408182A0,placeholder,,,,
 0x0000000140818400,sub_0000000140818400,placeholder,,,,
 0x0000000140818480,sub_0000000140818480,placeholder,,,,
 0x0000000140818A00,sub_0000000140818A00,placeholder,,,,
@@ -20438,7 +20438,7 @@ address,name,source,evidence,module,file,note
 0x00000001408242D0,sub_00000001408242D0,placeholder,,,,
 0x0000000140824360,sub_0000000140824360,placeholder,,,,
 0x0000000140824370,sub_0000000140824370,placeholder,,,,
-0x0000000140824450,sub_0000000140824450,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140824450,sub_0000000140824450,placeholder,,,,
 0x0000000140827570,sub_0000000140827570,placeholder,,,,
 0x00000001408275C0,sub_00000001408275C0,placeholder,,,,
 0x0000000140827610,sub_0000000140827610,placeholder,,,,
@@ -36086,12 +36086,12 @@ address,name,source,evidence,module,file,note
 0x0000000140F00B50,sub_0000000140F00B50,placeholder,,,,
 0x0000000140F00B60,sub_0000000140F00B60,placeholder,,,,
 0x0000000140F00BA0,sub_0000000140F00BA0,placeholder,,,,
-0x0000000140F00BB0,sub_0000000140F00BB0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F00BB0,sub_0000000140F00BB0,placeholder,,,,
 0x0000000140F02890,sub_0000000140F02890,placeholder,,,,
 0x0000000140F028E0,sub_0000000140F028E0,placeholder,,,,
 0x0000000140F02930,sub_0000000140F02930,placeholder,,,,
 0x0000000140F02AA0,sub_0000000140F02AA0,placeholder,,,,
-0x0000000140F02B00,sub_0000000140F02B00,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F02B00,sub_0000000140F02B00,placeholder,,,,
 0x0000000140F02D00,sub_0000000140F02D00,placeholder,,,,
 0x0000000140F02D20,sub_0000000140F02D20,placeholder,,,,
 0x0000000140F02D30,sub_0000000140F02D30,placeholder,,,,
@@ -36099,7 +36099,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F02D50,sub_0000000140F02D50,placeholder,,,,
 0x0000000140F02E80,sub_0000000140F02E80,placeholder,,,,
 0x0000000140F03000,sub_0000000140F03000,placeholder,,,,
-0x0000000140F031F0,sub_0000000140F031F0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F031F0,sub_0000000140F031F0,placeholder,,,,
 0x0000000140F035D0,sub_0000000140F035D0,placeholder,,,,
 0x0000000140F03AA0,sub_0000000140F03AA0,placeholder,,,,
 0x0000000140F03CB0,sub_0000000140F03CB0,placeholder,,,,
@@ -36462,13 +36462,13 @@ address,name,source,evidence,module,file,note
 0x0000000140F3DA30,sub_0000000140F3DA30,placeholder,,,,
 0x0000000140F3DB20,sub_0000000140F3DB20,placeholder,,,,
 0x0000000140F3DCC0,sub_0000000140F3DCC0,placeholder,,,,
-0x0000000140F3DD50,sub_0000000140F3DD50,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F3DD50,sub_0000000140F3DD50,placeholder,,,,
 0x0000000140F3DFC0,sub_0000000140F3DFC0,placeholder,,,,
 0x0000000140F3E020,sub_0000000140F3E020,placeholder,,,,
 0x0000000140F3E030,sub_0000000140F3E030,placeholder,,,,
-0x0000000140F3E090,sub_0000000140F3E090,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140F42040,sub_0000000140F42040,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140F42200,sub_0000000140F42200,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F3E090,sub_0000000140F3E090,placeholder,,,,
+0x0000000140F42040,sub_0000000140F42040,placeholder,,,,
+0x0000000140F42200,sub_0000000140F42200,placeholder,,,,
 0x0000000140F42610,sub_0000000140F42610,placeholder,,,,
 0x0000000140F44170,sub_0000000140F44170,placeholder,,,,
 0x0000000140F44220,sub_0000000140F44220,placeholder,,,,
@@ -36568,7 +36568,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F49880,sub_0000000140F49880,placeholder,,,,
 0x0000000140F49940,sub_0000000140F49940,placeholder,,,,
 0x0000000140F499F0,sub_0000000140F499F0,placeholder,,,,
-0x0000000140F49A80,sub_0000000140F49A80,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F49A80,sub_0000000140F49A80,placeholder,,,,
 0x0000000140F49C10,sub_0000000140F49C10,placeholder,,,,
 0x0000000140F49EC0,sub_0000000140F49EC0,placeholder,,,,
 0x0000000140F4A040,sub_0000000140F4A040,placeholder,,,,
@@ -36625,7 +36625,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F50710,sub_0000000140F50710,placeholder,,,,
 0x0000000140F50720,sub_0000000140F50720,placeholder,,,,
 0x0000000140F50780,sub_0000000140F50780,placeholder,,,,
-0x0000000140F50820,sub_0000000140F50820,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F50820,sub_0000000140F50820,placeholder,,,,
 0x0000000140F509B0,sub_0000000140F509B0,placeholder,,,,
 0x0000000140F50D30,sub_0000000140F50D30,placeholder,,,,
 0x0000000140F50E70,sub_0000000140F50E70,placeholder,,,,
@@ -36673,7 +36673,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F54B00,sub_0000000140F54B00,placeholder,,,,
 0x0000000140F54B10,sub_0000000140F54B10,placeholder,,,,
 0x0000000140F54B50,sub_0000000140F54B50,placeholder,,,,
-0x0000000140F54B60,sub_0000000140F54B60,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F54B60,sub_0000000140F54B60,placeholder,,,,
 0x0000000140F58BE0,sub_0000000140F58BE0,placeholder,,,,
 0x0000000140F58CF0,sub_0000000140F58CF0,placeholder,,,,
 0x0000000140F58D50,sub_0000000140F58D50,placeholder,,,,
@@ -36729,7 +36729,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F597F0,sub_0000000140F597F0,placeholder,,,,
 0x0000000140F59800,sub_0000000140F59800,placeholder,,,,
 0x0000000140F59840,sub_0000000140F59840,placeholder,,,,
-0x0000000140F59850,sub_0000000140F59850,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F59850,sub_0000000140F59850,placeholder,,,,
 0x0000000140F5AD70,sub_0000000140F5AD70,placeholder,,,,
 0x0000000140F5AE20,sub_0000000140F5AE20,placeholder,,,,
 0x0000000140F5AE80,sub_0000000140F5AE80,placeholder,,,,
@@ -36739,10 +36739,10 @@ address,name,source,evidence,module,file,note
 0x0000000140F5B050,sub_0000000140F5B050,placeholder,,,,
 0x0000000140F5B060,sub_0000000140F5B060,placeholder,,,,
 0x0000000140F5B0A0,sub_0000000140F5B0A0,placeholder,,,,
-0x0000000140F5B0B0,sub_0000000140F5B0B0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F5B0B0,sub_0000000140F5B0B0,placeholder,,,,
 0x0000000140F5B440,sub_0000000140F5B440,placeholder,,,,
 0x0000000140F5B580,sub_0000000140F5B580,placeholder,,,,
-0x0000000140F5B5E0,sub_0000000140F5B5E0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F5B5E0,sub_0000000140F5B5E0,placeholder,,,,
 0x0000000140F5B7C0,sub_0000000140F5B7C0,placeholder,,,,
 0x0000000140F5B800,sub_0000000140F5B800,placeholder,,,,
 0x0000000140F5B840,sub_0000000140F5B840,placeholder,,,,
@@ -36760,8 +36760,8 @@ address,name,source,evidence,module,file,note
 0x0000000140F5C530,sub_0000000140F5C530,placeholder,,,,
 0x0000000140F5C600,sub_0000000140F5C600,placeholder,,,,
 0x0000000140F5C6D0,sub_0000000140F5C6D0,placeholder,,,,
-0x0000000140F5C7A0,sub_0000000140F5C7A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140F5C870,sub_0000000140F5C870,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F5C7A0,sub_0000000140F5C7A0,placeholder,,,,
+0x0000000140F5C870,sub_0000000140F5C870,placeholder,,,,
 0x0000000140F5C940,sub_0000000140F5C940,placeholder,,,,
 0x0000000140F5CA10,sub_0000000140F5CA10,placeholder,,,,
 0x0000000140F5CAC0,sub_0000000140F5CAC0,placeholder,,,,
@@ -36803,7 +36803,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F5F540,sub_0000000140F5F540,placeholder,,,,
 0x0000000140F5F9B0,sub_0000000140F5F9B0,placeholder,,,,
 0x0000000140F5FE80,sub_0000000140F5FE80,placeholder,,,,
-0x0000000140F600C0,sub_0000000140F600C0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F600C0,sub_0000000140F600C0,placeholder,,,,
 0x0000000140F60690,sub_0000000140F60690,placeholder,,,,
 0x0000000140F60840,sub_0000000140F60840,placeholder,,,,
 0x0000000140F61000,sub_0000000140F61000,placeholder,,,,
@@ -36836,7 +36836,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F62EB0,sub_0000000140F62EB0,placeholder,,,,
 0x0000000140F62EC0,sub_0000000140F62EC0,placeholder,,,,
 0x0000000140F62F00,sub_0000000140F62F00,placeholder,,,,
-0x0000000140F62F10,sub_0000000140F62F10,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F62F10,sub_0000000140F62F10,placeholder,,,,
 0x0000000140F65B50,sub_0000000140F65B50,placeholder,,,,
 0x0000000140F65BF0,sub_0000000140F65BF0,placeholder,,,,
 0x0000000140F65C90,sub_0000000140F65C90,placeholder,,,,
@@ -36868,7 +36868,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F673E0,sub_0000000140F673E0,placeholder,,,,
 0x0000000140F67480,sub_0000000140F67480,placeholder,,,,
 0x0000000140F674C0,sub_0000000140F674C0,placeholder,,,,
-0x0000000140F674D0,sub_0000000140F674D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F674D0,sub_0000000140F674D0,placeholder,,,,
 0x0000000140F68C00,sub_0000000140F68C00,placeholder,,,,
 0x0000000140F68CC0,sub_0000000140F68CC0,placeholder,,,,
 0x0000000140F68DB0,sub_0000000140F68DB0,placeholder,,,,
@@ -36887,13 +36887,13 @@ address,name,source,evidence,module,file,note
 0x0000000140F696D0,sub_0000000140F696D0,placeholder,,,,
 0x0000000140F69800,sub_0000000140F69800,placeholder,,,,
 0x0000000140F69890,sub_0000000140F69890,placeholder,,,,
-0x0000000140F69940,sub_0000000140F69940,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F69940,sub_0000000140F69940,placeholder,,,,
 0x0000000140F699F0,sub_0000000140F699F0,placeholder,,,,
 0x0000000140F69A60,sub_0000000140F69A60,placeholder,,,,
 0x0000000140F69AD0,sub_0000000140F69AD0,placeholder,,,,
 0x0000000140F69BA0,sub_0000000140F69BA0,placeholder,,,,
 0x0000000140F69CE0,sub_0000000140F69CE0,placeholder,,,,
-0x0000000140F69D70,sub_0000000140F69D70,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F69D70,sub_0000000140F69D70,placeholder,,,,
 0x0000000140F69F18,sub_0000000140F69F18,placeholder,,,,
 0x0000000140F69F20,sub_0000000140F69F20,placeholder,,,,
 0x0000000140F69F30,sub_0000000140F69F30,placeholder,,,,
@@ -36934,7 +36934,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F6C090,sub_0000000140F6C090,placeholder,,,,
 0x0000000140F6C180,sub_0000000140F6C180,placeholder,,,,
 0x0000000140F6C470,sub_0000000140F6C470,placeholder,,,,
-0x0000000140F6C600,sub_0000000140F6C600,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F6C600,sub_0000000140F6C600,placeholder,,,,
 0x0000000140F6C880,sub_0000000140F6C880,placeholder,,,,
 0x0000000140F6C950,sub_0000000140F6C950,placeholder,,,,
 0x0000000140F6C990,sub_0000000140F6C990,placeholder,,,,
@@ -36979,7 +36979,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F70EF0,sub_0000000140F70EF0,placeholder,,,,
 0x0000000140F70F00,sub_0000000140F70F00,placeholder,,,,
 0x0000000140F70F40,sub_0000000140F70F40,placeholder,,,,
-0x0000000140F70F50,sub_0000000140F70F50,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F70F50,sub_0000000140F70F50,placeholder,,,,
 0x0000000140F71210,sub_0000000140F71210,placeholder,,,,
 0x0000000140F712B0,sub_0000000140F712B0,placeholder,,,,
 0x0000000140F71310,sub_0000000140F71310,placeholder,,,,
@@ -36996,7 +36996,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F71920,sub_0000000140F71920,placeholder,,,,
 0x0000000140F71930,sub_0000000140F71930,placeholder,,,,
 0x0000000140F71970,sub_0000000140F71970,placeholder,,,,
-0x0000000140F71980,sub_0000000140F71980,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F71980,sub_0000000140F71980,placeholder,,,,
 0x0000000140F71CE0,sub_0000000140F71CE0,placeholder,,,,
 0x0000000140F71D90,sub_0000000140F71D90,placeholder,,,,
 0x0000000140F71DF0,sub_0000000140F71DF0,placeholder,,,,
@@ -37013,7 +37013,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F72FB0,sub_0000000140F72FB0,placeholder,,,,
 0x0000000140F72FC0,sub_0000000140F72FC0,placeholder,,,,
 0x0000000140F73000,sub_0000000140F73000,placeholder,,,,
-0x0000000140F73010,sub_0000000140F73010,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F73010,sub_0000000140F73010,placeholder,,,,
 0x0000000140F73290,sub_0000000140F73290,placeholder,,,,
 0x0000000140F73330,sub_0000000140F73330,placeholder,,,,
 0x0000000140F73390,sub_0000000140F73390,placeholder,,,,
@@ -37021,7 +37021,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F73410,sub_0000000140F73410,placeholder,,,,
 0x0000000140F73420,sub_0000000140F73420,placeholder,,,,
 0x0000000140F73460,sub_0000000140F73460,placeholder,,,,
-0x0000000140F73470,sub_0000000140F73470,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F73470,sub_0000000140F73470,placeholder,,,,
 0x0000000140F73710,sub_0000000140F73710,placeholder,,,,
 0x0000000140F737B0,sub_0000000140F737B0,placeholder,,,,
 0x0000000140F73810,sub_0000000140F73810,placeholder,,,,
@@ -37030,7 +37030,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F73AF0,sub_0000000140F73AF0,placeholder,,,,
 0x0000000140F73B00,sub_0000000140F73B00,placeholder,,,,
 0x0000000140F73B40,sub_0000000140F73B40,placeholder,,,,
-0x0000000140F73B50,sub_0000000140F73B50,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F73B50,sub_0000000140F73B50,placeholder,,,,
 0x0000000140F73FA0,sub_0000000140F73FA0,placeholder,,,,
 0x0000000140F74050,sub_0000000140F74050,placeholder,,,,
 0x0000000140F740B0,sub_0000000140F740B0,placeholder,,,,
@@ -37038,15 +37038,15 @@ address,name,source,evidence,module,file,note
 0x0000000140F74150,sub_0000000140F74150,placeholder,,,,
 0x0000000140F74160,sub_0000000140F74160,placeholder,,,,
 0x0000000140F741A0,sub_0000000140F741A0,placeholder,,,,
-0x0000000140F741B0,sub_0000000140F741B0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F741B0,sub_0000000140F741B0,placeholder,,,,
 0x0000000140F76730,sub_0000000140F76730,placeholder,,,,
 0x0000000140F76860,sub_0000000140F76860,placeholder,,,,
-0x0000000140F768C0,sub_0000000140F768C0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F768C0,sub_0000000140F768C0,placeholder,,,,
 0x0000000140F76A50,sub_0000000140F76A50,placeholder,,,,
 0x0000000140F76B20,sub_0000000140F76B20,placeholder,,,,
 0x0000000140F76BF0,sub_0000000140F76BF0,placeholder,,,,
 0x0000000140F76C60,sub_0000000140F76C60,placeholder,,,,
-0x0000000140F76CE0,sub_0000000140F76CE0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F76CE0,sub_0000000140F76CE0,placeholder,,,,
 0x0000000140F76DD0,sub_0000000140F76DD0,placeholder,,,,
 0x0000000140F76E60,sub_0000000140F76E60,placeholder,,,,
 0x0000000140F76FA0,sub_0000000140F76FA0,placeholder,,,,
@@ -37063,7 +37063,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F776D0,sub_0000000140F776D0,placeholder,,,,
 0x0000000140F77750,sub_0000000140F77750,placeholder,,,,
 0x0000000140F777B0,sub_0000000140F777B0,placeholder,,,,
-0x0000000140F77810,sub_0000000140F77810,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F77810,sub_0000000140F77810,placeholder,,,,
 0x0000000140F778D0,sub_0000000140F778D0,placeholder,,,,
 0x0000000140F77A10,sub_0000000140F77A10,placeholder,,,,
 0x0000000140F77BE0,sub_0000000140F77BE0,placeholder,,,,
@@ -37084,11 +37084,11 @@ address,name,source,evidence,module,file,note
 0x0000000140F781F0,sub_0000000140F781F0,placeholder,,,,
 0x0000000140F78200,sub_0000000140F78200,placeholder,,,,
 0x0000000140F78240,sub_0000000140F78240,placeholder,,,,
-0x0000000140F78250,sub_0000000140F78250,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F78250,sub_0000000140F78250,placeholder,,,,
 0x0000000140F787E0,sub_0000000140F787E0,placeholder,,,,
 0x0000000140F788B0,sub_0000000140F788B0,placeholder,,,,
 0x0000000140F78910,sub_0000000140F78910,placeholder,,,,
-0x0000000140F789B0,sub_0000000140F789B0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F789B0,sub_0000000140F789B0,placeholder,,,,
 0x0000000140F78AC0,sub_0000000140F78AC0,placeholder,,,,
 0x0000000140F78B30,sub_0000000140F78B30,placeholder,,,,
 0x0000000140F78B60,sub_0000000140F78B60,placeholder,,,,
@@ -37113,7 +37113,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F7A0E0,sub_0000000140F7A0E0,placeholder,,,,
 0x0000000140F7A180,sub_0000000140F7A180,placeholder,,,,
 0x0000000140F7A1C0,sub_0000000140F7A1C0,placeholder,,,,
-0x0000000140F7A1D0,sub_0000000140F7A1D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F7A1D0,sub_0000000140F7A1D0,placeholder,,,,
 0x0000000140F7BCE0,sub_0000000140F7BCE0,placeholder,,,,
 0x0000000140F7BE50,sub_0000000140F7BE50,placeholder,,,,
 0x0000000140F7BEB0,sub_0000000140F7BEB0,placeholder,,,,
@@ -37139,7 +37139,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F7D770,sub_0000000140F7D770,placeholder,,,,
 0x0000000140F7D810,sub_0000000140F7D810,placeholder,,,,
 0x0000000140F7D850,sub_0000000140F7D850,placeholder,,,,
-0x0000000140F7D860,sub_0000000140F7D860,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F7D860,sub_0000000140F7D860,placeholder,,,,
 0x0000000140F7E980,sub_0000000140F7E980,placeholder,,,,
 0x0000000140F7EAC0,sub_0000000140F7EAC0,placeholder,,,,
 0x0000000140F7EB20,sub_0000000140F7EB20,placeholder,,,,
@@ -37161,8 +37161,8 @@ address,name,source,evidence,module,file,note
 0x0000000140F7FCE0,sub_0000000140F7FCE0,placeholder,,,,
 0x0000000140F7FEF0,sub_0000000140F7FEF0,placeholder,,,,
 0x0000000140F7FF20,sub_0000000140F7FF20,placeholder,,,,
-0x0000000140F7FF40,sub_0000000140F7FF40,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140F80050,sub_0000000140F80050,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F7FF40,sub_0000000140F7FF40,placeholder,,,,
+0x0000000140F80050,sub_0000000140F80050,placeholder,,,,
 0x0000000140F801A0,sub_0000000140F801A0,placeholder,,,,
 0x0000000140F80270,sub_0000000140F80270,placeholder,,,,
 0x0000000140F803B0,sub_0000000140F803B0,placeholder,,,,
@@ -37191,7 +37191,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F82470,sub_0000000140F82470,placeholder,,,,
 0x0000000140F82510,sub_0000000140F82510,placeholder,,,,
 0x0000000140F82650,sub_0000000140F82650,placeholder,,,,
-0x0000000140F826A0,sub_0000000140F826A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F826A0,sub_0000000140F826A0,placeholder,,,,
 0x0000000140F82810,sub_0000000140F82810,placeholder,,,,
 0x0000000140F828C0,sub_0000000140F828C0,placeholder,,,,
 0x0000000140F83390,sub_0000000140F83390,placeholder,,,,
@@ -37241,7 +37241,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F86A60,sub_0000000140F86A60,placeholder,,,,
 0x0000000140F86C80,sub_0000000140F86C80,placeholder,,,,
 0x0000000140F86DB0,sub_0000000140F86DB0,placeholder,,,,
-0x0000000140F86EE0,sub_0000000140F86EE0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F86EE0,sub_0000000140F86EE0,placeholder,,,,
 0x0000000140F871B0,sub_0000000140F871B0,placeholder,,,,
 0x0000000140F871C0,sub_0000000140F871C0,placeholder,,,,
 0x0000000140F871D0,sub_0000000140F871D0,placeholder,,,,
@@ -37260,7 +37260,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F88DA0,sub_0000000140F88DA0,placeholder,,,,
 0x0000000140F88DB0,sub_0000000140F88DB0,placeholder,,,,
 0x0000000140F88DF0,sub_0000000140F88DF0,placeholder,,,,
-0x0000000140F88E00,sub_0000000140F88E00,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F88E00,sub_0000000140F88E00,placeholder,,,,
 0x0000000140F8B770,sub_0000000140F8B770,placeholder,,,,
 0x0000000140F8B810,sub_0000000140F8B810,placeholder,,,,
 0x0000000140F8B820,sub_0000000140F8B820,placeholder,,,,
@@ -37268,21 +37268,21 @@ address,name,source,evidence,module,file,note
 0x0000000140F8B840,sub_0000000140F8B840,placeholder,,,,
 0x0000000140F8B850,sub_0000000140F8B850,placeholder,,,,
 0x0000000140F8B890,sub_0000000140F8B890,placeholder,,,,
-0x0000000140F8B8A0,sub_0000000140F8B8A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F8B8A0,sub_0000000140F8B8A0,placeholder,,,,
 0x0000000140F8C3B0,sub_0000000140F8C3B0,placeholder,,,,
 0x0000000140F8C450,sub_0000000140F8C450,placeholder,,,,
 0x0000000140F8C460,sub_0000000140F8C460,placeholder,,,,
 0x0000000140F8C470,sub_0000000140F8C470,placeholder,,,,
 0x0000000140F8C480,sub_0000000140F8C480,placeholder,,,,
 0x0000000140F8C4C0,sub_0000000140F8C4C0,placeholder,,,,
-0x0000000140F8C4D0,sub_0000000140F8C4D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F8C4D0,sub_0000000140F8C4D0,placeholder,,,,
 0x0000000140F8C7E0,sub_0000000140F8C7E0,placeholder,,,,
 0x0000000140F8C880,sub_0000000140F8C880,placeholder,,,,
 0x0000000140F8CA40,sub_0000000140F8CA40,placeholder,,,,
 0x0000000140F8CA50,sub_0000000140F8CA50,placeholder,,,,
 0x0000000140F8CA60,sub_0000000140F8CA60,placeholder,,,,
 0x0000000140F8CAA0,sub_0000000140F8CAA0,placeholder,,,,
-0x0000000140F8CAB0,sub_0000000140F8CAB0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F8CAB0,sub_0000000140F8CAB0,placeholder,,,,
 0x0000000140F8CD20,sub_0000000140F8CD20,placeholder,,,,
 0x0000000140F8CDD0,sub_0000000140F8CDD0,placeholder,,,,
 0x0000000140F8CDF0,sub_0000000140F8CDF0,placeholder,,,,
@@ -37291,13 +37291,13 @@ address,name,source,evidence,module,file,note
 0x0000000140F8D100,sub_0000000140F8D100,placeholder,,,,
 0x0000000140F8D110,sub_0000000140F8D110,placeholder,,,,
 0x0000000140F8D150,sub_0000000140F8D150,placeholder,,,,
-0x0000000140F8D160,sub_0000000140F8D160,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F8D160,sub_0000000140F8D160,placeholder,,,,
 0x0000000140F8E070,sub_0000000140F8E070,placeholder,,,,
 0x0000000140F8E210,sub_0000000140F8E210,placeholder,,,,
 0x0000000140F8E230,sub_0000000140F8E230,placeholder,,,,
 0x0000000140F8E250,sub_0000000140F8E250,placeholder,,,,
-0x0000000140F8E280,sub_0000000140F8E280,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140F8E4C0,sub_0000000140F8E4C0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F8E280,sub_0000000140F8E280,placeholder,,,,
+0x0000000140F8E4C0,sub_0000000140F8E4C0,placeholder,,,,
 0x0000000140F8E8F0,sub_0000000140F8E8F0,placeholder,,,,
 0x0000000140F8E900,sub_0000000140F8E900,placeholder,,,,
 0x0000000140F8E910,sub_0000000140F8E910,placeholder,,,,
@@ -37314,7 +37314,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F91420,sub_0000000140F91420,placeholder,,,,
 0x0000000140F91430,sub_0000000140F91430,placeholder,,,,
 0x0000000140F91470,sub_0000000140F91470,placeholder,,,,
-0x0000000140F91480,sub_0000000140F91480,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F91480,sub_0000000140F91480,placeholder,,,,
 0x0000000140F91BC0,sub_0000000140F91BC0,placeholder,,,,
 0x0000000140F91CA0,sub_0000000140F91CA0,placeholder,,,,
 0x0000000140F91CD0,sub_0000000140F91CD0,placeholder,,,,
@@ -37333,7 +37333,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F94960,sub_0000000140F94960,placeholder,,,,
 0x0000000140F94970,sub_0000000140F94970,placeholder,,,,
 0x0000000140F949B0,sub_0000000140F949B0,placeholder,,,,
-0x0000000140F949C0,sub_0000000140F949C0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F949C0,sub_0000000140F949C0,placeholder,,,,
 0x0000000140F95260,sub_0000000140F95260,placeholder,,,,
 0x0000000140F95300,sub_0000000140F95300,placeholder,,,,
 0x0000000140F95310,sub_0000000140F95310,placeholder,,,,
@@ -37341,7 +37341,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F95510,sub_0000000140F95510,placeholder,,,,
 0x0000000140F95520,sub_0000000140F95520,placeholder,,,,
 0x0000000140F95560,sub_0000000140F95560,placeholder,,,,
-0x0000000140F95570,sub_0000000140F95570,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F95570,sub_0000000140F95570,placeholder,,,,
 0x0000000140F958F0,sub_0000000140F958F0,placeholder,,,,
 0x0000000140F95990,sub_0000000140F95990,placeholder,,,,
 0x0000000140F959A0,sub_0000000140F959A0,placeholder,,,,
@@ -37349,7 +37349,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F95B50,sub_0000000140F95B50,placeholder,,,,
 0x0000000140F95B60,sub_0000000140F95B60,placeholder,,,,
 0x0000000140F95BA0,sub_0000000140F95BA0,placeholder,,,,
-0x0000000140F95BB0,sub_0000000140F95BB0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F95BB0,sub_0000000140F95BB0,placeholder,,,,
 0x0000000140F96700,sub_0000000140F96700,placeholder,,,,
 0x0000000140F967E0,sub_0000000140F967E0,placeholder,,,,
 0x0000000140F967F0,sub_0000000140F967F0,placeholder,,,,
@@ -37357,15 +37357,15 @@ address,name,source,evidence,module,file,note
 0x0000000140F96950,sub_0000000140F96950,placeholder,,,,
 0x0000000140F969B0,sub_0000000140F969B0,placeholder,,,,
 0x0000000140F96A30,sub_0000000140F96A30,placeholder,,,,
-0x0000000140F96B20,sub_0000000140F96B20,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F96B20,sub_0000000140F96B20,placeholder,,,,
 0x0000000140F96FC0,sub_0000000140F96FC0,placeholder,,,,
-0x0000000140F97020,sub_0000000140F97020,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F97020,sub_0000000140F97020,placeholder,,,,
 0x0000000140F97100,sub_0000000140F97100,placeholder,,,,
 0x0000000140F97160,sub_0000000140F97160,placeholder,,,,
 0x0000000140F97210,sub_0000000140F97210,placeholder,,,,
 0x0000000140F972A0,sub_0000000140F972A0,placeholder,,,,
 0x0000000140F97310,sub_0000000140F97310,placeholder,,,,
-0x0000000140F97370,sub_0000000140F97370,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F97370,sub_0000000140F97370,placeholder,,,,
 0x0000000140F974C0,sub_0000000140F974C0,placeholder,,,,
 0x0000000140F97520,sub_0000000140F97520,placeholder,,,,
 0x0000000140F97730,sub_0000000140F97730,placeholder,,,,
@@ -37383,7 +37383,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F97F80,sub_0000000140F97F80,placeholder,,,,
 0x0000000140F97F90,sub_0000000140F97F90,placeholder,,,,
 0x0000000140F97FD0,sub_0000000140F97FD0,placeholder,,,,
-0x0000000140F97FE0,sub_0000000140F97FE0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F97FE0,sub_0000000140F97FE0,placeholder,,,,
 0x0000000140F9A600,sub_0000000140F9A600,placeholder,,,,
 0x0000000140F9A700,sub_0000000140F9A700,placeholder,,,,
 0x0000000140F9A8B0,sub_0000000140F9A8B0,placeholder,,,,
@@ -37392,9 +37392,9 @@ address,name,source,evidence,module,file,note
 0x0000000140F9A910,sub_0000000140F9A910,placeholder,,,,
 0x0000000140F9A930,sub_0000000140F9A930,placeholder,,,,
 0x0000000140F9ACA0,sub_0000000140F9ACA0,placeholder,,,,
-0x0000000140F9ACC0,sub_0000000140F9ACC0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F9ACC0,sub_0000000140F9ACC0,placeholder,,,,
 0x0000000140F9AE60,sub_0000000140F9AE60,placeholder,,,,
-0x0000000140F9AEB0,sub_0000000140F9AEB0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F9AEB0,sub_0000000140F9AEB0,placeholder,,,,
 0x0000000140F9B840,sub_0000000140F9B840,placeholder,,,,
 0x0000000140F9B850,sub_0000000140F9B850,placeholder,,,,
 0x0000000140F9B870,sub_0000000140F9B870,placeholder,,,,
@@ -37433,17 +37433,17 @@ address,name,source,evidence,module,file,note
 0x0000000140F9D490,sub_0000000140F9D490,placeholder,,,,
 0x0000000140F9D4A0,sub_0000000140F9D4A0,placeholder,,,,
 0x0000000140F9D4E0,sub_0000000140F9D4E0,placeholder,,,,
-0x0000000140F9D4F0,sub_0000000140F9D4F0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F9D4F0,sub_0000000140F9D4F0,placeholder,,,,
 0x0000000140F9D940,sub_0000000140F9D940,placeholder,,,,
 0x0000000140F9D9F0,sub_0000000140F9D9F0,placeholder,,,,
 0x0000000140F9DA80,sub_0000000140F9DA80,placeholder,,,,
 0x0000000140F9DA90,sub_0000000140F9DA90,placeholder,,,,
 0x0000000140F9DAA0,sub_0000000140F9DAA0,placeholder,,,,
 0x0000000140F9DAE0,sub_0000000140F9DAE0,placeholder,,,,
-0x0000000140F9DAF0,sub_0000000140F9DAF0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F9DAF0,sub_0000000140F9DAF0,placeholder,,,,
 0x0000000140F9E660,sub_0000000140F9E660,placeholder,,,,
 0x0000000140F9E720,sub_0000000140F9E720,placeholder,,,,
-0x0000000140F9E780,sub_0000000140F9E780,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F9E780,sub_0000000140F9E780,placeholder,,,,
 0x0000000140F9E8C0,sub_0000000140F9E8C0,placeholder,,,,
 0x0000000140F9E8D0,sub_0000000140F9E8D0,placeholder,,,,
 0x0000000140F9E9B0,sub_0000000140F9E9B0,placeholder,,,,
@@ -37451,7 +37451,7 @@ address,name,source,evidence,module,file,note
 0x0000000140F9EBD0,sub_0000000140F9EBD0,placeholder,,,,
 0x0000000140F9EBE0,sub_0000000140F9EBE0,placeholder,,,,
 0x0000000140F9EC20,sub_0000000140F9EC20,placeholder,,,,
-0x0000000140F9EC30,sub_0000000140F9EC30,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140F9EC30,sub_0000000140F9EC30,placeholder,,,,
 0x0000000140F9FD30,sub_0000000140F9FD30,placeholder,,,,
 0x0000000140F9FDD0,sub_0000000140F9FDD0,placeholder,,,,
 0x0000000140F9FE30,sub_0000000140F9FE30,placeholder,,,,
@@ -37482,7 +37482,7 @@ address,name,source,evidence,module,file,note
 0x0000000140FA2B50,sub_0000000140FA2B50,placeholder,,,,
 0x0000000140FA2B60,sub_0000000140FA2B60,placeholder,,,,
 0x0000000140FA2BB0,sub_0000000140FA2BB0,placeholder,,,,
-0x0000000140FA2BD0,sub_0000000140FA2BD0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FA2BD0,sub_0000000140FA2BD0,placeholder,,,,
 0x0000000140FA2E70,sub_0000000140FA2E70,placeholder,,,,
 0x0000000140FA2F10,sub_0000000140FA2F10,placeholder,,,,
 0x0000000140FA2F70,sub_0000000140FA2F70,placeholder,,,,
@@ -37546,9 +37546,9 @@ address,name,source,evidence,module,file,note
 0x0000000140FA8590,sub_0000000140FA8590,placeholder,,,,
 0x0000000140FA8610,sub_0000000140FA8610,placeholder,,,,
 0x0000000140FA8670,sub_0000000140FA8670,placeholder,,,,
-0x0000000140FA86A0,sub_0000000140FA86A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FA86A0,sub_0000000140FA86A0,placeholder,,,,
 0x0000000140FA8870,sub_0000000140FA8870,placeholder,,,,
-0x0000000140FA89C0,sub_0000000140FA89C0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FA89C0,sub_0000000140FA89C0,placeholder,,,,
 0x0000000140FA92E0,sub_0000000140FA92E0,placeholder,,,,
 0x0000000140FA9830,sub_0000000140FA9830,placeholder,,,,
 0x0000000140FA9A00,sub_0000000140FA9A00,placeholder,,,,
@@ -37570,7 +37570,7 @@ address,name,source,evidence,module,file,note
 0x0000000140FAB7D0,sub_0000000140FAB7D0,placeholder,,,,
 0x0000000140FAB7E0,sub_0000000140FAB7E0,placeholder,,,,
 0x0000000140FAB820,sub_0000000140FAB820,placeholder,,,,
-0x0000000140FAB830,sub_0000000140FAB830,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FAB830,sub_0000000140FAB830,placeholder,,,,
 0x0000000140FAE790,sub_0000000140FAE790,placeholder,,,,
 0x0000000140FAE850,sub_0000000140FAE850,placeholder,,,,
 0x0000000140FAE8B0,sub_0000000140FAE8B0,placeholder,,,,
@@ -37585,14 +37585,14 @@ address,name,source,evidence,module,file,note
 0x0000000140FAEC90,sub_0000000140FAEC90,placeholder,,,,
 0x0000000140FAED80,sub_0000000140FAED80,placeholder,,,,
 0x0000000140FAEDB0,sub_0000000140FAEDB0,placeholder,,,,
-0x0000000140FAEF80,sub_0000000140FAEF80,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FAEF80,sub_0000000140FAEF80,placeholder,,,,
 0x0000000140FAF230,sub_0000000140FAF230,placeholder,,,,
 0x0000000140FAF2E0,sub_0000000140FAF2E0,placeholder,,,,
 0x0000000140FAF8D0,sub_0000000140FAF8D0,placeholder,,,,
 0x0000000140FAF930,sub_0000000140FAF930,placeholder,,,,
 0x0000000140FAF980,sub_0000000140FAF980,placeholder,,,,
 0x0000000140FAFA10,sub_0000000140FAFA10,placeholder,,,,
-0x0000000140FAFB40,sub_0000000140FAFB40,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FAFB40,sub_0000000140FAFB40,placeholder,,,,
 0x0000000140FAFC40,sub_0000000140FAFC40,placeholder,,,,
 0x0000000140FAFDE0,sub_0000000140FAFDE0,placeholder,,,,
 0x0000000140FAFE40,sub_0000000140FAFE40,placeholder,,,,
@@ -37641,7 +37641,7 @@ address,name,source,evidence,module,file,note
 0x0000000140FB60B0,sub_0000000140FB60B0,placeholder,,,,
 0x0000000140FB60C0,sub_0000000140FB60C0,placeholder,,,,
 0x0000000140FB6100,sub_0000000140FB6100,placeholder,,,,
-0x0000000140FB6110,sub_0000000140FB6110,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FB6110,sub_0000000140FB6110,placeholder,,,,
 0x0000000140FB6330,sub_0000000140FB6330,placeholder,,,,
 0x0000000140FB63D0,sub_0000000140FB63D0,placeholder,,,,
 0x0000000140FB6450,sub_0000000140FB6450,placeholder,,,,
@@ -37686,16 +37686,16 @@ address,name,source,evidence,module,file,note
 0x0000000140FB9DC0,sub_0000000140FB9DC0,placeholder,,,,
 0x0000000140FB9DD0,sub_0000000140FB9DD0,placeholder,,,,
 0x0000000140FB9E10,sub_0000000140FB9E10,placeholder,,,,
-0x0000000140FB9E20,sub_0000000140FB9E20,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FB9E20,sub_0000000140FB9E20,placeholder,,,,
 0x0000000140FBB530,sub_0000000140FBB530,placeholder,,,,
-0x0000000140FBB5F0,sub_0000000140FBB5F0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FBB5F0,sub_0000000140FBB5F0,placeholder,,,,
 0x0000000140FBB720,sub_0000000140FBB720,placeholder,,,,
 0x0000000140FBBC40,sub_0000000140FBBC40,placeholder,,,,
 0x0000000140FBBC50,sub_0000000140FBBC50,placeholder,,,,
 0x0000000140FBBC60,sub_0000000140FBBC60,placeholder,,,,
 0x0000000140FBBD00,sub_0000000140FBBD00,placeholder,,,,
 0x0000000140FBBD40,sub_0000000140FBBD40,placeholder,,,,
-0x0000000140FBBD50,sub_0000000140FBBD50,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FBBD50,sub_0000000140FBBD50,placeholder,,,,
 0x0000000140FBC300,sub_0000000140FBC300,placeholder,,,,
 0x0000000140FBC3F0,sub_0000000140FBC3F0,placeholder,,,,
 0x0000000140FBC4E0,sub_0000000140FBC4E0,placeholder,,,,
@@ -37731,9 +37731,9 @@ address,name,source,evidence,module,file,note
 0x0000000140FBE0E0,sub_0000000140FBE0E0,placeholder,,,,
 0x0000000140FBE220,sub_0000000140FBE220,placeholder,,,,
 0x0000000140FBE230,sub_0000000140FBE230,placeholder,,,,
-0x0000000140FBE670,sub_0000000140FBE670,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FBE670,sub_0000000140FBE670,placeholder,,,,
 0x0000000140FBEA90,sub_0000000140FBEA90,placeholder,,,,
-0x0000000140FBEAB0,sub_0000000140FBEAB0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FBEAB0,sub_0000000140FBEAB0,placeholder,,,,
 0x0000000140FBF670,sub_0000000140FBF670,placeholder,,,,
 0x0000000140FBF680,sub_0000000140FBF680,placeholder,,,,
 0x0000000140FBF760,sub_0000000140FBF760,placeholder,,,,
@@ -37770,10 +37770,10 @@ address,name,source,evidence,module,file,note
 0x0000000140FC5480,sub_0000000140FC5480,placeholder,,,,
 0x0000000140FC55C0,sub_0000000140FC55C0,placeholder,,,,
 0x0000000140FC5720,sub_0000000140FC5720,placeholder,,,,
-0x0000000140FC57C0,sub_0000000140FC57C0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FC57C0,sub_0000000140FC57C0,placeholder,,,,
 0x0000000140FC5930,sub_0000000140FC5930,placeholder,,,,
 0x0000000140FC5950,sub_0000000140FC5950,placeholder,,,,
-0x0000000140FC5980,sub_0000000140FC5980,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FC5980,sub_0000000140FC5980,placeholder,,,,
 0x0000000140FC6790,sub_0000000140FC6790,placeholder,,,,
 0x0000000140FC6800,sub_0000000140FC6800,placeholder,,,,
 0x0000000140FC6810,sub_0000000140FC6810,placeholder,,,,
@@ -37794,8 +37794,8 @@ address,name,source,evidence,module,file,note
 0x0000000140FC6FE0,sub_0000000140FC6FE0,placeholder,,,,
 0x0000000140FC70E0,sub_0000000140FC70E0,placeholder,,,,
 0x0000000140FC70F0,sub_0000000140FC70F0,placeholder,,,,
-0x0000000140FC7340,sub_0000000140FC7340,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140FC7670,sub_0000000140FC7670,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FC7340,sub_0000000140FC7340,placeholder,,,,
+0x0000000140FC7670,sub_0000000140FC7670,placeholder,,,,
 0x0000000140FC97F0,sub_0000000140FC97F0,placeholder,,,,
 0x0000000140FC9800,sub_0000000140FC9800,placeholder,,,,
 0x0000000140FC9920,sub_0000000140FC9920,placeholder,,,,
@@ -38035,8 +38035,8 @@ address,name,source,evidence,module,file,note
 0x0000000140FD3C00,sub_0000000140FD3C00,placeholder,,,,
 0x0000000140FD3CB0,sub_0000000140FD3CB0,placeholder,,,,
 0x0000000140FD3CF0,sub_0000000140FD3CF0,placeholder,,,,
-0x0000000140FD3DC0,sub_0000000140FD3DC0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140FD3F80,sub_0000000140FD3F80,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FD3DC0,sub_0000000140FD3DC0,placeholder,,,,
+0x0000000140FD3F80,sub_0000000140FD3F80,placeholder,,,,
 0x0000000140FD4410,sub_0000000140FD4410,placeholder,,,,
 0x0000000140FD4420,sub_0000000140FD4420,placeholder,,,,
 0x0000000140FD44F0,sub_0000000140FD44F0,placeholder,,,,
@@ -38062,8 +38062,8 @@ address,name,source,evidence,module,file,note
 0x0000000140FD6AD0,sub_0000000140FD6AD0,placeholder,,,,
 0x0000000140FD6CF0,sub_0000000140FD6CF0,placeholder,,,,
 0x0000000140FD6DC0,sub_0000000140FD6DC0,placeholder,,,,
-0x0000000140FD6E90,sub_0000000140FD6E90,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140FD7070,sub_0000000140FD7070,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FD6E90,sub_0000000140FD6E90,placeholder,,,,
+0x0000000140FD7070,sub_0000000140FD7070,placeholder,,,,
 0x0000000140FD8100,sub_0000000140FD8100,placeholder,,,,
 0x0000000140FD8110,sub_0000000140FD8110,placeholder,,,,
 0x0000000140FD81C0,sub_0000000140FD81C0,placeholder,,,,
@@ -38095,11 +38095,11 @@ address,name,source,evidence,module,file,note
 0x0000000140FDA4B0,sub_0000000140FDA4B0,placeholder,,,,
 0x0000000140FDA4F0,sub_0000000140FDA4F0,placeholder,,,,
 0x0000000140FDA520,sub_0000000140FDA520,placeholder,,,,
-0x0000000140FDA5D0,sub_0000000140FDA5D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FDA5D0,sub_0000000140FDA5D0,placeholder,,,,
 0x0000000140FDA6D0,sub_0000000140FDA6D0,placeholder,,,,
 0x0000000140FDA740,sub_0000000140FDA740,placeholder,,,,
-0x0000000140FDA880,sub_0000000140FDA880,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140FDACE0,sub_0000000140FDACE0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FDA880,sub_0000000140FDA880,placeholder,,,,
+0x0000000140FDACE0,sub_0000000140FDACE0,placeholder,,,,
 0x0000000140FDB380,sub_0000000140FDB380,placeholder,,,,
 0x0000000140FDB750,sub_0000000140FDB750,placeholder,,,,
 0x0000000140FDB760,sub_0000000140FDB760,placeholder,,,,
@@ -38120,7 +38120,7 @@ address,name,source,evidence,module,file,note
 0x0000000140FDF640,sub_0000000140FDF640,placeholder,,,,
 0x0000000140FDF820,sub_0000000140FDF820,placeholder,,,,
 0x0000000140FDF940,sub_0000000140FDF940,placeholder,,,,
-0x0000000140FDFA50,sub_0000000140FDFA50,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FDFA50,sub_0000000140FDFA50,placeholder,,,,
 0x0000000140FDFE10,sub_0000000140FDFE10,placeholder,,,,
 0x0000000140FDFE20,sub_0000000140FDFE20,placeholder,,,,
 0x0000000140FDFEE0,sub_0000000140FDFEE0,placeholder,,,,
@@ -38168,10 +38168,10 @@ address,name,source,evidence,module,file,note
 0x0000000140FE1C60,sub_0000000140FE1C60,placeholder,,,,
 0x0000000140FE1FF0,sub_0000000140FE1FF0,placeholder,,,,
 0x0000000140FE20C0,sub_0000000140FE20C0,placeholder,,,,
-0x0000000140FE21B0,sub_0000000140FE21B0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FE21B0,sub_0000000140FE21B0,placeholder,,,,
 0x0000000140FE2630,sub_0000000140FE2630,placeholder,,,,
 0x0000000140FE2640,sub_0000000140FE2640,placeholder,,,,
-0x0000000140FE2730,sub_0000000140FE2730,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FE2730,sub_0000000140FE2730,placeholder,,,,
 0x0000000140FE3500,sub_0000000140FE3500,placeholder,,,,
 0x0000000140FE35D0,sub_0000000140FE35D0,placeholder,,,,
 0x0000000140FE36A0,sub_0000000140FE36A0,placeholder,,,,
@@ -38253,8 +38253,8 @@ address,name,source,evidence,module,file,note
 0x0000000140FED1F0,sub_0000000140FED1F0,placeholder,,,,
 0x0000000140FED800,sub_0000000140FED800,placeholder,,,,
 0x0000000140FED810,sub_0000000140FED810,placeholder,,,,
-0x0000000140FED8E0,sub_0000000140FED8E0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140FEDA60,sub_0000000140FEDA60,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FED8E0,sub_0000000140FED8E0,placeholder,,,,
+0x0000000140FEDA60,sub_0000000140FEDA60,placeholder,,,,
 0x0000000140FEDDF0,sub_0000000140FEDDF0,placeholder,,,,
 0x0000000140FEDE00,sub_0000000140FEDE00,placeholder,,,,
 0x0000000140FEDEB0,sub_0000000140FEDEB0,placeholder,,,,
@@ -38278,8 +38278,8 @@ address,name,source,evidence,module,file,note
 0x0000000140FEFD50,sub_0000000140FEFD50,placeholder,,,,
 0x0000000140FEFE80,sub_0000000140FEFE80,placeholder,,,,
 0x0000000140FEFE90,sub_0000000140FEFE90,placeholder,,,,
-0x0000000140FEFF90,sub_0000000140FEFF90,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000140FF02D0,sub_0000000140FF02D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000140FEFF90,sub_0000000140FEFF90,placeholder,,,,
+0x0000000140FF02D0,sub_0000000140FF02D0,placeholder,,,,
 0x0000000140FF0910,sub_0000000140FF0910,placeholder,,,,
 0x0000000140FF0920,sub_0000000140FF0920,placeholder,,,,
 0x0000000140FF09E0,sub_0000000140FF09E0,placeholder,,,,
@@ -38360,7 +38360,7 @@ address,name,source,evidence,module,file,note
 0x0000000141003BD0,sub_0000000141003BD0,placeholder,,,,
 0x0000000141003EA0,sub_0000000141003EA0,placeholder,,,,
 0x0000000141004060,sub_0000000141004060,placeholder,,,,
-0x0000000141004100,sub_0000000141004100,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000141004100,sub_0000000141004100,placeholder,,,,
 0x0000000141005740,sub_0000000141005740,placeholder,,,,
 0x00000001410058E0,sub_00000001410058E0,placeholder,,,,
 0x0000000141005940,sub_0000000141005940,placeholder,,,,
@@ -38385,7 +38385,7 @@ address,name,source,evidence,module,file,note
 0x0000000141009570,sub_0000000141009570,placeholder,,,,
 0x00000001410098A0,sub_00000001410098A0,placeholder,,,,
 0x00000001410098B0,sub_00000001410098B0,placeholder,,,,
-0x0000000141009BC0,sub_0000000141009BC0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000141009BC0,sub_0000000141009BC0,placeholder,,,,
 0x000000014100B700,sub_000000014100B700,placeholder,,,,
 0x000000014100B7C0,sub_000000014100B7C0,placeholder,,,,
 0x000000014100B880,sub_000000014100B880,placeholder,,,,
@@ -38438,8 +38438,8 @@ address,name,source,evidence,module,file,note
 0x0000000141010380,sub_0000000141010380,placeholder,,,,
 0x00000001410107C0,sub_00000001410107C0,placeholder,,,,
 0x0000000141010B20,sub_0000000141010B20,placeholder,,,,
-0x0000000141010EE0,sub_0000000141010EE0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x0000000141013120,sub_0000000141013120,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000141010EE0,sub_0000000141010EE0,placeholder,,,,
+0x0000000141013120,sub_0000000141013120,placeholder,,,,
 0x0000000141013590,sub_0000000141013590,placeholder,,,,
 0x00000001410135C0,sub_00000001410135C0,placeholder,,,,
 0x00000001410135F0,sub_00000001410135F0,placeholder,,,,
@@ -38458,7 +38458,7 @@ address,name,source,evidence,module,file,note
 0x0000000141015160,sub_0000000141015160,placeholder,,,,
 0x0000000141015180,sub_0000000141015180,placeholder,,,,
 0x00000001410151B0,sub_00000001410151B0,placeholder,,,,
-0x00000001410151E0,sub_00000001410151E0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410151E0,sub_00000001410151E0,placeholder,,,,
 0x0000000141016200,sub_0000000141016200,placeholder,,,,
 0x00000001410164E0,sub_00000001410164E0,placeholder,,,,
 0x00000001410168C0,sub_00000001410168C0,placeholder,,,,
@@ -38473,12 +38473,12 @@ address,name,source,evidence,module,file,note
 0x0000000141017250,sub_0000000141017250,placeholder,,,,
 0x00000001410172A0,sub_00000001410172A0,placeholder,,,,
 0x00000001410175B0,sub_00000001410175B0,placeholder,,,,
-0x00000001410177F0,sub_00000001410177F0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410177F0,sub_00000001410177F0,placeholder,,,,
 0x0000000141017A30,sub_0000000141017A30,placeholder,,,,
 0x0000000141018490,sub_0000000141018490,placeholder,,,,
 0x00000001410184C0,sub_00000001410184C0,placeholder,,,,
 0x0000000141018D80,sub_0000000141018D80,placeholder,,,,
-0x0000000141019480,sub_0000000141019480,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000141019480,sub_0000000141019480,placeholder,,,,
 0x0000000141019D10,sub_0000000141019D10,placeholder,,,,
 0x0000000141019D30,sub_0000000141019D30,placeholder,,,,
 0x0000000141019D50,sub_0000000141019D50,placeholder,,,,
@@ -38498,7 +38498,7 @@ address,name,source,evidence,module,file,note
 0x000000014101ADD0,sub_000000014101ADD0,placeholder,,,,
 0x000000014101B120,sub_000000014101B120,placeholder,,,,
 0x000000014101B380,sub_000000014101B380,placeholder,,,,
-0x000000014101B700,sub_000000014101B700,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x000000014101B700,sub_000000014101B700,placeholder,,,,
 0x000000014101CEC0,sub_000000014101CEC0,placeholder,,,,
 0x000000014101CF10,sub_000000014101CF10,placeholder,,,,
 0x000000014101CF60,sub_000000014101CF60,placeholder,,,,
@@ -38736,7 +38736,7 @@ address,name,source,evidence,module,file,note
 0x0000000141035B00,sub_0000000141035B00,placeholder,,,,
 0x0000000141035CA0,sub_0000000141035CA0,placeholder,,,,
 0x0000000141035E10,sub_0000000141035E10,placeholder,,,,
-0x0000000141035F80,sub_0000000141035F80,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000141035F80,sub_0000000141035F80,placeholder,,,,
 0x0000000141037C50,sub_0000000141037C50,placeholder,,,,
 0x00000001410380C0,sub_00000001410380C0,placeholder,,,,
 0x0000000141038530,sub_0000000141038530,placeholder,,,,
@@ -38757,7 +38757,7 @@ address,name,source,evidence,module,file,note
 0x0000000141038EF0,sub_0000000141038EF0,placeholder,,,,
 0x0000000141038F10,sub_0000000141038F10,placeholder,,,,
 0x0000000141038F20,sub_0000000141038F20,placeholder,,,,
-0x0000000141038F30,sub_0000000141038F30,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000141038F30,sub_0000000141038F30,placeholder,,,,
 0x000000014103CF50,sub_000000014103CF50,placeholder,,,,
 0x000000014103CFA0,sub_000000014103CFA0,placeholder,,,,
 0x000000014103D020,sub_000000014103D020,placeholder,,,,
@@ -38822,7 +38822,7 @@ address,name,source,evidence,module,file,note
 0x0000000141040210,sub_0000000141040210,placeholder,,,,
 0x0000000141040300,sub_0000000141040300,placeholder,,,,
 0x0000000141040410,sub_0000000141040410,placeholder,,,,
-0x0000000141040500,sub_0000000141040500,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000141040500,sub_0000000141040500,placeholder,,,,
 0x00000001410409E0,sub_00000001410409E0,placeholder,,,,
 0x0000000141040B60,sub_0000000141040B60,placeholder,,,,
 0x0000000141040E00,sub_0000000141040E00,placeholder,,,,
@@ -38832,7 +38832,7 @@ address,name,source,evidence,module,file,note
 0x0000000141041B00,sub_0000000141041B00,placeholder,,,,
 0x0000000141041B70,sub_0000000141041B70,placeholder,,,,
 0x0000000141041C90,sub_0000000141041C90,placeholder,,,,
-0x0000000141041D10,sub_0000000141041D10,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000141041D10,sub_0000000141041D10,placeholder,,,,
 0x0000000141041F40,sub_0000000141041F40,placeholder,,,,
 0x00000001410420C0,sub_00000001410420C0,placeholder,,,,
 0x0000000141042140,sub_0000000141042140,placeholder,,,,
@@ -38851,8 +38851,8 @@ address,name,source,evidence,module,file,note
 0x0000000141043A50,sub_0000000141043A50,placeholder,,,,
 0x0000000141043A60,sub_0000000141043A60,placeholder,,,,
 0x0000000141043AA0,sub_0000000141043AA0,placeholder,,,,
-0x0000000141043AB0,sub_0000000141043AB0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410447C0,sub_00000001410447C0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000141043AB0,sub_0000000141043AB0,placeholder,,,,
+0x00000001410447C0,sub_00000001410447C0,placeholder,,,,
 0x0000000141044880,sub_0000000141044880,placeholder,,,,
 0x00000001410448B0,sub_00000001410448B0,placeholder,,,,
 0x00000001410448E0,sub_00000001410448E0,placeholder,,,,
@@ -38890,7 +38890,7 @@ address,name,source,evidence,module,file,note
 0x00000001410482D0,sub_00000001410482D0,placeholder,,,,
 0x0000000141048370,sub_0000000141048370,placeholder,,,,
 0x00000001410483B0,sub_00000001410483B0,placeholder,,,,
-0x00000001410483C0,sub_00000001410483C0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410483C0,sub_00000001410483C0,placeholder,,,,
 0x0000000141048A40,sub_0000000141048A40,placeholder,,,,
 0x0000000141048AE0,sub_0000000141048AE0,placeholder,,,,
 0x0000000141048B00,sub_0000000141048B00,placeholder,,,,
@@ -38899,7 +38899,7 @@ address,name,source,evidence,module,file,note
 0x00000001410497B0,sub_00000001410497B0,placeholder,,,,
 0x00000001410497C0,sub_00000001410497C0,placeholder,,,,
 0x0000000141049800,sub_0000000141049800,placeholder,,,,
-0x0000000141049810,sub_0000000141049810,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000141049810,sub_0000000141049810,placeholder,,,,
 0x0000000141049CA0,sub_0000000141049CA0,placeholder,,,,
 0x0000000141049D40,sub_0000000141049D40,placeholder,,,,
 0x0000000141049D60,sub_0000000141049D60,placeholder,,,,
@@ -38962,7 +38962,7 @@ address,name,source,evidence,module,file,note
 0x0000000141054060,sub_0000000141054060,placeholder,,,,
 0x0000000141054090,sub_0000000141054090,placeholder,,,,
 0x00000001410540A0,sub_00000001410540A0,placeholder,,,,
-0x0000000141054FA0,sub_0000000141054FA0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000141054FA0,sub_0000000141054FA0,placeholder,,,,
 0x0000000141055000,sub_0000000141055000,placeholder,,,,
 0x00000001410553E0,sub_00000001410553E0,placeholder,,,,
 0x0000000141055470,sub_0000000141055470,placeholder,,,,
@@ -39174,18 +39174,18 @@ address,name,source,evidence,module,file,note
 0x000000014107AB90,sub_000000014107AB90,placeholder,,,,
 0x000000014107AD80,sub_000000014107AD80,placeholder,,,,
 0x000000014107ADA0,sub_000000014107ADA0,placeholder,,,,
-0x000000014107AE80,sub_000000014107AE80,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x000000014107AE80,sub_000000014107AE80,placeholder,,,,
 0x000000014107B190,sub_000000014107B190,placeholder,,,,
 0x000000014107B1A0,sub_000000014107B1A0,placeholder,,,,
 0x000000014107B220,sub_000000014107B220,placeholder,,,,
 0x000000014107B2B0,sub_000000014107B2B0,placeholder,,,,
-0x000000014107B2D0,sub_000000014107B2D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014107B390,sub_000000014107B390,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x000000014107B2D0,sub_000000014107B2D0,placeholder,,,,
+0x000000014107B390,sub_000000014107B390,placeholder,,,,
 0x000000014107B6B0,sub_000000014107B6B0,placeholder,,,,
 0x000000014107B7E0,sub_000000014107B7E0,placeholder,,,,
 0x000000014107B870,sub_000000014107B870,placeholder,,,,
 0x000000014107B970,sub_000000014107B970,placeholder,,,,
-0x000000014107BA60,sub_000000014107BA60,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x000000014107BA60,sub_000000014107BA60,placeholder,,,,
 0x000000014107BD40,sub_000000014107BD40,placeholder,,,,
 0x000000014107BE80,sub_000000014107BE80,placeholder,,,,
 0x000000014107BF00,sub_000000014107BF00,placeholder,,,,
@@ -39202,8 +39202,8 @@ address,name,source,evidence,module,file,note
 0x000000014107CB00,sub_000000014107CB00,placeholder,,,,
 0x000000014107D230,sub_000000014107D230,placeholder,,,,
 0x000000014107D3D0,sub_000000014107D3D0,placeholder,,,,
-0x000000014107D800,sub_000000014107D800,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x000000014107D8C0,sub_000000014107D8C0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x000000014107D800,sub_000000014107D800,placeholder,,,,
+0x000000014107D8C0,sub_000000014107D8C0,placeholder,,,,
 0x000000014107DB50,sub_000000014107DB50,placeholder,,,,
 0x000000014107E200,sub_000000014107E200,placeholder,,,,
 0x000000014107EAF0,sub_000000014107EAF0,placeholder,,,,
@@ -39222,7 +39222,7 @@ address,name,source,evidence,module,file,note
 0x00000001410828E0,sub_00000001410828E0,placeholder,,,,
 0x00000001410829B0,sub_00000001410829B0,placeholder,,,,
 0x0000000141082B30,sub_0000000141082B30,placeholder,,,,
-0x0000000141083170,sub_0000000141083170,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000141083170,sub_0000000141083170,placeholder,,,,
 0x00000001410833B0,sub_00000001410833B0,placeholder,,,,
 0x0000000141083580,sub_0000000141083580,placeholder,,,,
 0x00000001410836C0,sub_00000001410836C0,placeholder,,,,
@@ -39230,7 +39230,7 @@ address,name,source,evidence,module,file,note
 0x0000000141083930,sub_0000000141083930,placeholder,,,,
 0x00000001410839C0,sub_00000001410839C0,placeholder,,,,
 0x0000000141083B40,sub_0000000141083B40,placeholder,,,,
-0x0000000141083C70,sub_0000000141083C70,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x0000000141083C70,sub_0000000141083C70,placeholder,,,,
 0x0000000141086A50,sub_0000000141086A50,placeholder,,,,
 0x0000000141086FF0,sub_0000000141086FF0,placeholder,,,,
 0x0000000141087060,sub_0000000141087060,placeholder,,,,
@@ -39289,7 +39289,7 @@ address,name,source,evidence,module,file,note
 0x000000014108C720,sub_000000014108C720,placeholder,,,,
 0x000000014108CAC0,sub_000000014108CAC0,placeholder,,,,
 0x000000014108CC90,sub_000000014108CC90,placeholder,,,,
-0x000000014108CE90,sub_000000014108CE90,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x000000014108CE90,sub_000000014108CE90,placeholder,,,,
 0x000000014108D000,sub_000000014108D000,placeholder,,,,
 0x000000014108D0B0,sub_000000014108D0B0,placeholder,,,,
 0x000000014108D6B0,sub_000000014108D6B0,placeholder,,,,
@@ -39335,7 +39335,7 @@ address,name,source,evidence,module,file,note
 0x0000000141098A50,sub_0000000141098A50,placeholder,,,,
 0x0000000141098E30,sub_0000000141098E30,placeholder,,,,
 0x0000000141099000,sub_0000000141099000,placeholder,,,,
-0x00000001410991D0,sub_00000001410991D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410991D0,sub_00000001410991D0,placeholder,,,,
 0x00000001410993A0,sub_00000001410993A0,placeholder,,,,
 0x00000001410994F0,sub_00000001410994F0,placeholder,,,,
 0x0000000141099AF0,sub_0000000141099AF0,placeholder,,,,
@@ -39367,32 +39367,32 @@ address,name,source,evidence,module,file,note
 0x00000001410BD5A0,sub_00000001410BD5A0,placeholder,,,,
 0x00000001410BD890,sub_00000001410BD890,placeholder,,,,
 0x00000001410BDDD0,sub_00000001410BDDD0,placeholder,,,,
-0x00000001410BE640,sub_00000001410BE640,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410BE7B0,sub_00000001410BE7B0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410BE920,sub_00000001410BE920,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410BEAA0,sub_00000001410BEAA0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410BEC20,sub_00000001410BEC20,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410BF060,sub_00000001410BF060,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410BF200,sub_00000001410BF200,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410BF600,sub_00000001410BF600,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410BF7A0,sub_00000001410BF7A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410BFC40,sub_00000001410BFC40,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410BFDF0,sub_00000001410BFDF0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410BFFD0,sub_00000001410BFFD0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410BE640,sub_00000001410BE640,placeholder,,,,
+0x00000001410BE7B0,sub_00000001410BE7B0,placeholder,,,,
+0x00000001410BE920,sub_00000001410BE920,placeholder,,,,
+0x00000001410BEAA0,sub_00000001410BEAA0,placeholder,,,,
+0x00000001410BEC20,sub_00000001410BEC20,placeholder,,,,
+0x00000001410BF060,sub_00000001410BF060,placeholder,,,,
+0x00000001410BF200,sub_00000001410BF200,placeholder,,,,
+0x00000001410BF600,sub_00000001410BF600,placeholder,,,,
+0x00000001410BF7A0,sub_00000001410BF7A0,placeholder,,,,
+0x00000001410BFC40,sub_00000001410BFC40,placeholder,,,,
+0x00000001410BFDF0,sub_00000001410BFDF0,placeholder,,,,
+0x00000001410BFFD0,sub_00000001410BFFD0,placeholder,,,,
 0x00000001410C0150,sub_00000001410C0150,placeholder,,,,
-0x00000001410C0220,sub_00000001410C0220,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410C03D0,sub_00000001410C03D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410C0220,sub_00000001410C0220,placeholder,,,,
+0x00000001410C03D0,sub_00000001410C03D0,placeholder,,,,
 0x00000001410C0580,sub_00000001410C0580,placeholder,,,,
 0x00000001410C0620,sub_00000001410C0620,placeholder,,,,
 0x00000001410C0640,sub_00000001410C0640,placeholder,,,,
 0x00000001410C0660,sub_00000001410C0660,placeholder,,,,
 0x00000001410C0680,sub_00000001410C0680,placeholder,,,,
-0x00000001410C06A0,sub_00000001410C06A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410C06A0,sub_00000001410C06A0,placeholder,,,,
 0x00000001410C0A40,sub_00000001410C0A40,placeholder,,,,
-0x00000001410C0AA0,sub_00000001410C0AA0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410C0B70,sub_00000001410C0B70,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410C0FA0,sub_00000001410C0FA0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410C14F0,sub_00000001410C14F0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410C0AA0,sub_00000001410C0AA0,placeholder,,,,
+0x00000001410C0B70,sub_00000001410C0B70,placeholder,,,,
+0x00000001410C0FA0,sub_00000001410C0FA0,placeholder,,,,
+0x00000001410C14F0,sub_00000001410C14F0,placeholder,,,,
 0x00000001410C16C0,sub_00000001410C16C0,placeholder,,,,
 0x00000001410C1790,sub_00000001410C1790,placeholder,,,,
 0x00000001410C17E0,sub_00000001410C17E0,placeholder,,,,
@@ -39402,31 +39402,31 @@ address,name,source,evidence,module,file,note
 0x00000001410C1890,sub_00000001410C1890,placeholder,,,,
 0x00000001410C18B0,sub_00000001410C18B0,placeholder,,,,
 0x00000001410C1980,sub_00000001410C1980,placeholder,,,,
-0x00000001410C19A0,sub_00000001410C19A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410C19A0,sub_00000001410C19A0,placeholder,,,,
 0x00000001410C1AD0,sub_00000001410C1AD0,placeholder,,,,
-0x00000001410C1B30,sub_00000001410C1B30,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410C1B30,sub_00000001410C1B30,placeholder,,,,
 0x00000001410C1C80,sub_00000001410C1C80,placeholder,,,,
 0x00000001410C1CF0,sub_00000001410C1CF0,placeholder,,,,
-0x00000001410C1D20,sub_00000001410C1D20,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410C1E70,sub_00000001410C1E70,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410C1D20,sub_00000001410C1D20,placeholder,,,,
+0x00000001410C1E70,sub_00000001410C1E70,placeholder,,,,
 0x00000001410C23E0,sub_00000001410C23E0,placeholder,,,,
-0x00000001410C2440,sub_00000001410C2440,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410C2500,sub_00000001410C2500,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410C2B20,sub_00000001410C2B20,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410C34B0,sub_00000001410C34B0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410C2440,sub_00000001410C2440,placeholder,,,,
+0x00000001410C2500,sub_00000001410C2500,placeholder,,,,
+0x00000001410C2B20,sub_00000001410C2B20,placeholder,,,,
+0x00000001410C34B0,sub_00000001410C34B0,placeholder,,,,
 0x00000001410C35A0,sub_00000001410C35A0,placeholder,,,,
-0x00000001410C3600,sub_00000001410C3600,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410C3600,sub_00000001410C3600,placeholder,,,,
 0x00000001410C3710,sub_00000001410C3710,placeholder,,,,
-0x00000001410C3770,sub_00000001410C3770,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410C3C80,sub_00000001410C3C80,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410C3D40,sub_00000001410C3D40,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410C3770,sub_00000001410C3770,placeholder,,,,
+0x00000001410C3C80,sub_00000001410C3C80,placeholder,,,,
+0x00000001410C3D40,sub_00000001410C3D40,placeholder,,,,
 0x00000001410C3E30,sub_00000001410C3E30,placeholder,,,,
-0x00000001410C3E90,sub_00000001410C3E90,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410C40E0,sub_00000001410C40E0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410C3E90,sub_00000001410C3E90,placeholder,,,,
+0x00000001410C40E0,sub_00000001410C40E0,placeholder,,,,
 0x00000001410C4440,sub_00000001410C4440,placeholder,,,,
-0x00000001410C44A0,sub_00000001410C44A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410C48D0,sub_00000001410C48D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410C4A80,sub_00000001410C4A80,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410C44A0,sub_00000001410C44A0,placeholder,,,,
+0x00000001410C48D0,sub_00000001410C48D0,placeholder,,,,
+0x00000001410C4A80,sub_00000001410C4A80,placeholder,,,,
 0x00000001410C4B70,sub_00000001410C4B70,placeholder,,,,
 0x00000001410C4BD0,sub_00000001410C4BD0,placeholder,,,,
 0x00000001410C4C30,sub_00000001410C4C30,placeholder,,,,
@@ -39553,8 +39553,8 @@ address,name,source,evidence,module,file,note
 0x00000001410D7E60,sub_00000001410D7E60,placeholder,,,,
 0x00000001410D7F20,sub_00000001410D7F20,placeholder,,,,
 0x00000001410D7FA0,sub_00000001410D7FA0,placeholder,,,,
-0x00000001410D80D0,sub_00000001410D80D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410D8590,sub_00000001410D8590,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410D80D0,sub_00000001410D80D0,placeholder,,,,
+0x00000001410D8590,sub_00000001410D8590,placeholder,,,,
 0x00000001410D8860,sub_00000001410D8860,placeholder,,,,
 0x00000001410D8970,sub_00000001410D8970,placeholder,,,,
 0x00000001410D8AE0,sub_00000001410D8AE0,placeholder,,,,
@@ -39566,28 +39566,28 @@ address,name,source,evidence,module,file,note
 0x00000001410D9600,sub_00000001410D9600,placeholder,,,,
 0x00000001410D96D0,sub_00000001410D96D0,placeholder,,,,
 0x00000001410D9870,sub_00000001410D9870,placeholder,,,,
-0x00000001410D9A20,sub_00000001410D9A20,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410D9BF0,sub_00000001410D9BF0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410D9A20,sub_00000001410D9A20,placeholder,,,,
+0x00000001410D9BF0,sub_00000001410D9BF0,placeholder,,,,
 0x00000001410DA400,sub_00000001410DA400,placeholder,,,,
-0x00000001410DA4D0,sub_00000001410DA4D0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410DAB60,sub_00000001410DAB60,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410DB010,sub_00000001410DB010,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410DB2F0,sub_00000001410DB2F0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410DA4D0,sub_00000001410DA4D0,placeholder,,,,
+0x00000001410DAB60,sub_00000001410DAB60,placeholder,,,,
+0x00000001410DB010,sub_00000001410DB010,placeholder,,,,
+0x00000001410DB2F0,sub_00000001410DB2F0,placeholder,,,,
 0x00000001410DB640,sub_00000001410DB640,placeholder,,,,
 0x00000001410DB690,sub_00000001410DB690,placeholder,,,,
 0x00000001410DB760,sub_00000001410DB760,placeholder,,,,
 0x00000001410DB7C0,sub_00000001410DB7C0,placeholder,,,,
 0x00000001410DB820,sub_00000001410DB820,placeholder,,,,
-0x00000001410DB990,sub_00000001410DB990,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410DBA60,sub_00000001410DBA60,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410DB990,sub_00000001410DB990,placeholder,,,,
+0x00000001410DBA60,sub_00000001410DBA60,placeholder,,,,
 0x00000001410DBC70,sub_00000001410DBC70,placeholder,,,,
-0x00000001410DBF20,sub_00000001410DBF20,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410DC190,sub_00000001410DC190,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410DC5C0,sub_00000001410DC5C0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410DCB00,sub_00000001410DCB00,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410DCF80,sub_00000001410DCF80,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410DD1B0,sub_00000001410DD1B0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
-0x00000001410DD5A0,sub_00000001410DD5A0,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410DBF20,sub_00000001410DBF20,placeholder,,,,
+0x00000001410DC190,sub_00000001410DC190,placeholder,,,,
+0x00000001410DC5C0,sub_00000001410DC5C0,placeholder,,,,
+0x00000001410DCB00,sub_00000001410DCB00,placeholder,,,,
+0x00000001410DCF80,sub_00000001410DCF80,placeholder,,,,
+0x00000001410DD1B0,sub_00000001410DD1B0,placeholder,,,,
+0x00000001410DD5A0,sub_00000001410DD5A0,placeholder,,,,
 0x00000001410DD7C0,sub_00000001410DD7C0,placeholder,,,,
 0x00000001410DD930,sub_00000001410DD930,placeholder,,,,
 0x00000001410DDA80,sub_00000001410DDA80,placeholder,,,,
@@ -39665,7 +39665,7 @@ address,name,source,evidence,module,file,note
 0x00000001410E75B0,sub_00000001410E75B0,placeholder,,,,
 0x00000001410E7850,sub_00000001410E7850,placeholder,,,,
 0x00000001410E78B0,sub_00000001410E78B0,placeholder,,,,
-0x00000001410E7930,sub_00000001410E7930,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410E7930,sub_00000001410E7930,placeholder,,,,
 0x00000001410E7C20,sub_00000001410E7C20,placeholder,,,,
 0x00000001410E7DE0,sub_00000001410E7DE0,placeholder,,,,
 0x00000001410E7FB0,sub_00000001410E7FB0,placeholder,,,,
@@ -40021,7 +40021,7 @@ address,name,source,evidence,module,file,note
 0x00000001410FC400,sub_00000001410FC400,placeholder,,,,
 0x00000001410FC470,sub_00000001410FC470,placeholder,,,,
 0x00000001410FC510,sub_00000001410FC510,placeholder,,,,
-0x00000001410FC580,sub_00000001410FC580,placeholder,,,,"PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+0x00000001410FC580,sub_00000001410FC580,placeholder,,,,
 0x00000001410FC980,sub_00000001410FC980,placeholder,,,,
 0x00000001410FCA70,sub_00000001410FCA70,placeholder,,,,
 0x00000001410FCC70,sub_00000001410FCC70,placeholder,,,,
