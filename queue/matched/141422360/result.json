@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141422360",
+ "target": "sub_0000000141422360",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_141422360::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000141422360"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9bdf0f03ece351a721ed07749dc75d0794912b60066bb3b4152a539e2b564ece",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:39:56",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:06:44",
+   "released": "2026-12-13 00:12:43",
+   "reason": "79 vs 77: original zeroes flags +0x30 as xor eax,eax; mov [rbx+0x30],eax before loading the text pointer; ours mov dword [rbx+0x30],0 after. Tried bit-field union, named zero, volatile.",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_0000000141422360: ours is 79 bytes, the original is 77",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:43:48"
+}

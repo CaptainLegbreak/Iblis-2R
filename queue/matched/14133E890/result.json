@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014133E890",
+ "target": "Owner_14133E890::Has",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Node_14133E890::HasFlag, Node_14133E890::CheckThread, Result_14133E890::~Result_14133E890"
+ ],
+ "functions_verified": [
+  "0x000000014133E890"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3168274af26a9c8d91d6db70574c083b1490de642e4a638eab2ecf32e922fe5f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:41:43",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:43:48"
+}

@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014135E9A0",
+ "target": "sub_000000014135E9A0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014135E9A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "25db21b5d2dea4c2786a3931d4357ab7d2bf76fbd5316cbb4a46d7c8ec9cb5a0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:38:52",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 09:27:13",
+   "released": "2026-12-13 09:32:31",
+   "reason": "all but the weak-count test match: original does lock xadd [rbx+0xc],edi; lea eax,[rdi-1]; test eax,eax where every form tried (InterlockedDecrement ==0, !, ExchangeAdd-1, STL Decref/Decwref members) folds to cmp edi,1.",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "Object_14135E9A0::~Object_14135E9A0: ours is 96 bytes, the original is 98",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:43:48"
+}

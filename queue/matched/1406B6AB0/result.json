@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406B6AB0",
+ "target": "sub_00000001406B6AB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Construct_1406B6AB0"
+ ],
+ "functions_verified": [
+  "0x00000001406B6AB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "02aa641eefe4076cc6016f05594d5c0de316703df3fc2e0ac7bc4007154e2c06",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:42:37",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 02:50:18Z",
+   "released": "2026-12-22 02:57:03Z",
+   "reason": "same size; only scheduling: original loads the 1e10 constant into rcx and stores the +0x1C0 flag early, ours at the end; tried store orders and flag types (see NOTES.md)",
+   "compiles": 9,
+   "distance": 15,
+   "last_problem": "sub_00000001406B6AB0: 84 byte(s) differ, first at +0x5e: ours 33 c0 48 89 83 a8 01 00 / original 48 b9 00 e4 0b 54 02 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:43:48"
+}
