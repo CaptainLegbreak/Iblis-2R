@@ -19,5 +19,15 @@
   "compiles": 5,
   "distance": 1008,
   "last_problem": "sub_0000000141294F00: ours is 445 bytes, the original is 561"
+ },
+ {
+  "chat": "2r-m19c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:54:13Z",
+  "released": "2026-12-22 13:00:25Z",
+  "reason": "repeated float reader's two dropped arguments, see NOTES.md",
+  "compiles": 1,
+  "distance": 1010,
+  "last_problem": "sub_0000000141294F00: ours is 571 bytes, the original is 561"
  }
 ]
