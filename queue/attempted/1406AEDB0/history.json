@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "sub_00000001406AEDB0: ours is 131 bytes, the original is 128",
   "best": true
+ },
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:10:28Z",
+  "released": "2026-12-22 10:12:52Z",
+  "reason": "right size now with the page array as a span whose Find is inlined; the original loads the id before the count test and the span's size with its pointer (r11), first id in ebx, rdi saved and unused",
+  "compiles": 1,
+  "distance": 48,
+  "last_problem": "sub_00000001406AEDB0: 48 byte(s) differ, first at +0x15: ours 45 85 c9 74 5e 4c 8b 91 / original 44 8b 81 18 01 00 00 45",
+  "best": true
  }
 ]
