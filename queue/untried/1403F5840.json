@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "time": "2026-12-22 21:36:39Z",
+  "reason": "not reached: its callback object is about 1 KB and has its own vtable (0x141733878)"
+ }
+]
