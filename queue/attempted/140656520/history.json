@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 21:46:17Z",
+  "released": "2026-12-22 21:57:24Z",
+  "reason": "near: right size, 25 bytes, the third panel's widget and type trade rbx and rdi",
+  "compiles": 26,
+  "distance": 25,
+  "last_problem": "sub_0000000140656520: 25 byte(s) differ, first at +0x2bb: ours f8 48 85 c0 0f 84 5e 01 / original d8 48 85 c0 0f 84 5e 01",
+  "best": true
+ }
+]
