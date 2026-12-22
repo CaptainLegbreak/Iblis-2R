@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 07:17:06Z",
+  "reason": "Looked, not tried: builds a yaw rotation from a direction: atan2 via 0x14158BC40 on the z and x lanes of the vector at +0x20, a quaternion from 0x140528B70, then 0x140BCBEF0 with two constant vectors 0x141651030 and 0x1416530B0 fills the result. Getting the SSE shuffles in the original order is the "
+ }
+]
