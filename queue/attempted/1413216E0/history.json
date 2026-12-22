@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:42:46Z",
+  "released": "2026-12-22 10:47:49Z",
+  "reason": "same template as 0x141320630 for another value type: the original stores r9 in its home slot first thing and passes that address; ours gets a /GS copy of the parameter at [rsp+0x30]",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "Registries_1413216E0::sub_00000001413216E0+0xe: __security_cookie is marked 0x14198b178 but the original uses 0x146bd5f6a. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one"
+ }
+]
