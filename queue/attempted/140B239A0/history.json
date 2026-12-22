@@ -9,5 +9,15 @@
   "distance": 5,
   "last_problem": "sub_0000000140B239A0: 5 byte(s) differ, first at +0xa: ours 33 ff 48 8b d9 89 b9 94 / original 48 8b d9 33 ff 89 b9 94",
   "best": true
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-22 07:15:09Z",
+  "released": "2026-12-22 07:15:36Z",
+  "reason": "ported from look-alike 140BC7BB0; differs",
+  "compiles": 2,
+  "distance": 5,
+  "last_problem": "sub_0000000140B239A0: 5 byte(s) differ, first at +0xa: ours 33 ff 48 8b d9 89 b9 94 / original 48 8b d9 33 ff 89 b9 94"
  }
 ]
