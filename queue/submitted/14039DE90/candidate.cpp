@@ -6,4 +6,5 @@ struct Callback{void*& target;Unit*& unit;bool& enabled;void operator()(Row&); /
 };
 inline Array* Rows(Unit* unit){if(!unit)return nullptr;if(!unit->stats)return nullptr;return &unit->stats->rows;}
 // 0x000000014039DE90
-void sub_000000014039DE90(Unit* unit,void* target,bool enabled){auto rows=Rows(unit);Callback callback{target,unit,enabled};/* non-original compiler boundary retains observed named-capture copy before by-value algorithm invocation. */_ReadWriteBarrier();std::for_each(rows->data,rows->data+rows->count,callback);}
+// non-original, no code: an empty loop; that the function has one more loop changes how the optimizer goes round
+void sub_000000014039DE90(Unit* unit,void* target,bool enabled){auto rows=Rows(unit);Callback callback{target,unit,enabled};/* non-original compiler boundary retains observed named-capture copy before by-value algorithm invocation. */for (int nOnce = 1; nOnce; --nOnce) {}std::for_each(rows->data,rows->data+rows->count,callback);}

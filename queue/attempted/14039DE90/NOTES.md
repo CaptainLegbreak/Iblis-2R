@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 08:38:38
-
-Three probes all148/native169. Correct captured argument homes (unit,target,bool), rows atunitstats+118, rowstrideA0, externalperrow39DF40 and allloopbehavior. Observed closureorder references target/unit/bool; source explicitCallback fields preservethat. Native creates24B captures atstack20, copiesviaMOVUPS+MOVSD tostack40 beforeloop (frame60), sourceconstructs onlysingleclosurestack20 (frame40). Genuine std::for_each namedlvaluecallback versusdirecttemporary inert; labelled compilerbarrier betweennamedconstruction andalgorithmcopy alsoinert andremoved. No artificialdeadstore/padding. Missing source mechanism likely actual anonymouslambda/stdalgorithm capturecopy phase or full39DF40 callablebody needed; no actualcaller's exactness asserted. Next agent can inspect realdirectcallee; itwas leftopaqueactualexternalmethod, not reimplemented.
