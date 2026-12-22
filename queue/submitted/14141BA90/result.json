@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014141BA90",
+ "target": "sub_000000014141BA90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Varint_000000014141BA90, Child_000000014141BA90::ByteSize"
+ ],
+ "functions_verified": [
+  "0x000000014141BA90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c2583b442c71ebeb1895e62b12b1ce5229d77b60a38538c41107f59cb8201d8f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:27:20",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": []
+}
