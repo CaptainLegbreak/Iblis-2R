@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:18:45Z",
+  "released": "2026-12-22 06:37:50Z",
+  "reason": "copy loop base: source pointer is biased to +8 with no separate loop variable; ours keeps the element pointer. See NOTES",
+  "compiles": 132,
+  "distance": 1001,
+  "last_problem": "sub_0000000140111A40: ours is 469 bytes, the original is 484",
+  "best": true
+ }
+]
