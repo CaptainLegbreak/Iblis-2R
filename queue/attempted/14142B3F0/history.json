@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-22 05:12:26Z",
+  "released": "2026-12-22 05:15:55Z",
+  "reason": "645 vs 646: only the frame differs, the two GOOGLE_CHECK temporaries share a slot in ours (the open two-CHECK lesson); see NOTES.md",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_000000014142B3F0: ours is 645 bytes, the original is 646",
+  "best": true
+ }
+]
