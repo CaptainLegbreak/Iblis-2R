@@ -1,7 +1,9 @@
-void sub_00000001402CDA70(void* p1, void* p2, void* p3, void* p4, void* p5, int n6, int n7, int n8, int n9, int n10);   // 0x00000001402CDA70
+struct Game;
+struct Unit;
+void sub_00000001402CDA70(Game*, Unit*, int, unsigned int, void*, int, int, int, int, int, int); // 0x00000001402CDA70
 
 // 0x00000001402CDEE0
-void sub_00000001402CDEE0(void* p1, void* p2, void* p3, void* p4, void* p5, int n6, int n7, int n8, int n9)
+void sub_00000001402CDEE0(Game* game, Unit* unit, int type, unsigned int frame, void* pParam, int param, int extra, int flags, int last)
 {
-    sub_00000001402CDA70(p1, p2, p3, p4, p5, n6, n7, 0, n8, n9);
+    sub_00000001402CDA70(game, unit, type, frame, pParam, param, extra, 0, flags, last, 1);
 }
