@@ -199,7 +199,7 @@ struct Job_14090D890
     char aPadE0[8];                         // 0xE0
     bool bLoading;                          // 0xE8
 };
-void sub_000000014090D6F0(Job_14090D890* pJob);   // 0x000000014090D6F0
+void Release(Job_14090D890* pJob);   // 0x000000014090D6F0
 // iblis: differs the same function, seen through the types this unit names
 struct Settings_14090D890;
 void sub_000000014090C550(Job_14090D890* pJob, bool bNow, const Settings_14090D890* pUnused, const Settings_14090D890* pSettings);   // 0x000000014090C550
@@ -218,7 +218,7 @@ struct JobPtr_14090D890
     __forceinline ~JobPtr_14090D890()
     {
         if (p)
-            sub_000000014090D6F0(p);
+            Release(p);
     }
 };
 

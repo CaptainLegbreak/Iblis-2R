@@ -21,18 +21,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // The inlined operator delete: installs the default allocator on first use.
 inline IAllocator* GetAllocator_141182D40()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 // A heap string: its storage goes back to the engine allocator unless the capacity is negative.
@@ -92,7 +92,7 @@ struct Message_140747900 : Base_141182D40
     IMessage_140747900* pMessage30;     // 0x30
 };
 
-extern void* g_0000000141DDCE48;   // 0x0000000141DDCE48
+extern void* PlayerReport_default_instance_;   // 0x0000000141DDCE48
 
 // The destructor, written out: deletes each string that is not the shared empty one and, unless this is the default
 // instance, each message field.
@@ -104,7 +104,7 @@ void sub_0000000140747900(Message_140747900* pMessage)
         delete pMessage->pString18;
     if (pMessage->pString20 != g_0000000141DEAF58)
         delete pMessage->pString20;
-    if (pMessage != g_0000000141DDCE48)
+    if (pMessage != PlayerReport_default_instance_)
     {
         if (pMessage->pMessage28)
             pMessage->pMessage28->DeletingDestructor(1);

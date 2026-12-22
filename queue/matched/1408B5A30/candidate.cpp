@@ -13,7 +13,7 @@ struct SharedPtr_140548190;
 struct Element_1408BF960;
 void sub_0000000140548190(SharedPtr_140548190* pFirst, SharedPtr_140548190* pLast);   // 0x0000000140548190
 void sub_00000001408BF960(Element_1408BF960* pFirst, Element_1408BF960* pLast);       // 0x00000001408BF960
-void sub_000000014094EC60(void* pObject);                                              // 0x000000014094EC60
+void Release(void* pObject);                                              // 0x000000014094EC60
 // iblis: differs the pointer is tested and handed over in rcx here, as in 0x1405A2640 and 0x1405B6F60
 struct SharedPtr_140548190
 {
@@ -55,5 +55,5 @@ void sub_00000001408B5A30(Object_1408B5A30* pThis)
         pThis->pElements = nullptr;
     }
     if (pThis->pChild)
-        sub_000000014094EC60(pThis->pChild);
+        Release(pThis->pChild);
 }

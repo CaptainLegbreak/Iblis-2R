@@ -1,5 +1,5 @@
 extern void* g_0000000141755930[];   // 0x0000000141755930
-void sub_0000000140613F70(void* pThis, const char* szName);   // 0x0000000140613F70
+void NameRef_0000000140613F70(void* pThis, const char* szName);   // 0x0000000140613F70
 
 struct Backend_1407E7C40
 {
@@ -17,7 +17,7 @@ struct Backend_1407E7C40
 Backend_1407E7C40* sub_00000001407E7C40(Backend_1407E7C40* pThis)
 {
     pThis->pVtbl = g_0000000141755930;
-    sub_0000000140613F70(&pThis->tName, "pk_compiler");
+    NameRef_0000000140613F70(&pThis->tName, "pk_compiler");
     pThis->nVersion = 1;
     pThis->szId = "CPU_VM";
     pThis->szDescription = "CompilerBackend CPU VM";

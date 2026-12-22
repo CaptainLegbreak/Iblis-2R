@@ -16,14 +16,14 @@ struct ByteVector_140104BA0
     unsigned char* pCap;     // 0x10
 };
 
-ByteRange_140104BA0* sub_0000000140105660(ByteVector_140104BA0* pVector, ByteRange_140104BA0* pResult, unsigned char* pWhere, unsigned long long nCount);   // 0x0000000140105660
+ByteRange_140104BA0* InsertGap(ByteVector_140104BA0* pVector, ByteRange_140104BA0* pResult, unsigned char* pWhere, unsigned long long nCount);   // 0x0000000140105660
 
 // 0x00000001407CD6F0
 unsigned char* sub_00000001407CD6F0(ByteVector_140104BA0* pVector, unsigned char* pWhere, unsigned long long nCount, const unsigned char* pValue)
 {
     long long nOffset = pWhere - pVector->pBegin;
     ByteRange_140104BA0 tGap;
-    sub_0000000140105660(pVector, &tGap, pWhere, nCount);
+    InsertGap(pVector, &tGap, pWhere, nCount);
     unsigned char* pMid = tGap.pEnd;
     if (pMid - tGap.pBegin > 0)
         memset(tGap.pBegin, *pValue, pMid - tGap.pBegin);

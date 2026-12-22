@@ -3,7 +3,7 @@ extern "C" char _InterlockedExchange8(char volatile* pTarget, char nValue);
 extern "C" long _InterlockedCompareExchange(long volatile* pTarget, long nExchange, long nComparand);
 #pragma intrinsic(_InterlockedCompareExchange8, _InterlockedExchange8, _InterlockedCompareExchange)
 
-void sub_000000014090D6F0(void* pItem);   // 0x000000014090D6F0
+void Release(void* pItem);   // 0x000000014090D6F0
 // iblis: differs the item is passed in rcx
 
 // The shared count block: the use count sits after the vtable.
@@ -72,7 +72,7 @@ struct JobRef_14090DB20
     ~JobRef_14090DB20()
     {
         if (pJob)
-            sub_000000014090D6F0(pJob);
+            Release(pJob);
     }
     Job_14090DB20* operator->() const { return pJob; }
 };

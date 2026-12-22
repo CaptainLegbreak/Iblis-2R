@@ -40,14 +40,14 @@ struct Table_1409059F0
     Entry_1409059F0** ppEntries;                        // 0x38
 };
 
-Table_1409059F0* sub_00000001405A5490(void* pOwner);   // 0x00000001405A5490
+Table_1409059F0* Assure(void* pOwner);   // 0x00000001405A5490
 
 // Looks the handle up in the owner's table (page = bits 8..19, slot = low byte),
 // deactivates the entry it names, returns it to the pool under its lock and clears the slot.
 // 0x00000001409059F0
 void sub_00000001409059F0(void* pOwner, unsigned int nHandle)
 {
-    Table_1409059F0* pTable = sub_00000001405A5490(pOwner);
+    Table_1409059F0* pTable = Assure(pOwner);
     unsigned int nIndex = pTable->ppPages[(nHandle >> 8) & 0xFFF][nHandle & 0xFF];
     Entry_1409059F0** ppEntry = &pTable->ppEntries[nIndex];
     Entry_1409059F0* pEntry = *ppEntry;

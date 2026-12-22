@@ -15,7 +15,7 @@ struct Table_1409055F0
     Record_1409055F0* pRecords;          // 0x38
 };
 
-Table_1409055F0* sub_00000001405A8070(void* pContext);   // 0x00000001405A8070
+Table_1409055F0* Assure(void* pContext);   // 0x00000001405A8070
 D2GlobalStateStrc* sub_000000014085BA30();   // 0x000000014085BA30
 // iblis: differs other units call it only for its side effects and declare it void(); this caller uses the returned state pointer
 void sub_00000001408D62C0(void* pList, void* pValue);   // 0x00000001408D62C0
@@ -23,7 +23,7 @@ void sub_00000001408D62C0(void* pList, void* pValue);   // 0x00000001408D62C0
 // 0x00000001409055F0
 void sub_00000001409055F0(void* pContext, unsigned int nId)
 {
-    Table_1409055F0* pTable = sub_00000001405A8070(pContext);
+    Table_1409055F0* pTable = Assure(pContext);
     Record_1409055F0* pRecord = &pTable->pRecords[pTable->ppPages[(nId >> 8) & 0xFFF][nId & 0xFF]];
     sub_00000001408D62C0((char*)sub_000000014085BA30() + 0x25F78, pRecord->pValue);
 }

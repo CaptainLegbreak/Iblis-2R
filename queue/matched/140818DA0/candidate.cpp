@@ -386,11 +386,11 @@ void sub_0000000140818BB0();   // 0x0000000140818BB0
 
 // file-local: the link knew that no pointer reaches a default instance's pointer
 extern const char g_0000000141757F10[];   // 0x0000000141757F10
-static void* g_0000000141DEA160;   // 0x0000000141DEA160
+static void* FileOptions_default_instance_;   // 0x0000000141DEA160
 static void* g_0000000141DEA288;   // 0x0000000141DEA288
-static void* g_0000000141DEA148;   // 0x0000000141DEA148
+static void* LogMessageOptions_default_instance_;   // 0x0000000141DEA148
 static void* g_0000000141DEA140;   // 0x0000000141DEA140
-static void* g_0000000141DEA168;   // 0x0000000141DEA168
+static void* LogFieldOptions_default_instance_;   // 0x0000000141DEA168
 static struct IProvider* g_0000000141DEB000;   // 0x0000000141DEB000
 void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
 // The message's default instance, registering its file first when needed.
@@ -403,9 +403,9 @@ inline const void* DefaultInstance_141DEB000()
 // The message's default instance, registering its file first when needed.
 inline const void* DefaultInstance_141DEA160()
 {
-    if (g_0000000141DEA160 == nullptr)
+    if (FileOptions_default_instance_ == nullptr)
         protobuf_AddDesc_telemetry_extensions_2eproto();
-    return g_0000000141DEA160;
+    return FileOptions_default_instance_;
 }
 static struct IProvider* g_0000000141DEB018;   // 0x0000000141DEB018
 // The message's default instance, registering its file first when needed.
@@ -425,9 +425,9 @@ inline const void* DefaultInstance_141DEA288()
 // The message's default instance, registering its file first when needed.
 inline const void* DefaultInstance_141DEA148()
 {
-    if (g_0000000141DEA148 == nullptr)
+    if (LogMessageOptions_default_instance_ == nullptr)
         protobuf_AddDesc_telemetry_extensions_2eproto();
-    return g_0000000141DEA148;
+    return LogMessageOptions_default_instance_;
 }
 static struct IProvider* g_0000000141DEB038;   // 0x0000000141DEB038
 // The message's default instance, registering its file first when needed.
@@ -447,16 +447,16 @@ inline const void* DefaultInstance_141DEA140()
 // The message's default instance, registering its file first when needed.
 inline const void* DefaultInstance_141DEA168()
 {
-    if (g_0000000141DEA168 == nullptr)
+    if (LogFieldOptions_default_instance_ == nullptr)
         protobuf_AddDesc_telemetry_extensions_2eproto();
-    return g_0000000141DEA168;
+    return LogFieldOptions_default_instance_;
 }
 // The message's default instance, registering the file first when needed.
 inline const void* DefaultInstance6_140818DA0()
 {
-    if (g_0000000141DEA160 == nullptr)
+    if (FileOptions_default_instance_ == nullptr)
         protobuf_AddDesc_telemetry_extensions_2eproto();
-    return g_0000000141DEA160;
+    return FileOptions_default_instance_;
 }
 static struct IProvider* g_0000000141DEA178;   // 0x0000000141DEA178
 // The message's default instance, registering the file first when needed.
@@ -470,9 +470,9 @@ static struct IProvider* g_0000000141DEA158;   // 0x0000000141DEA158
 // The message's default instance, registering the file first when needed.
 inline const void* DefaultInstance8_140818DA0()
 {
-    if (g_0000000141DEA148 == nullptr)
+    if (LogMessageOptions_default_instance_ == nullptr)
         protobuf_AddDesc_telemetry_extensions_2eproto();
-    return g_0000000141DEA148;
+    return LogMessageOptions_default_instance_;
 }
 static struct IProvider* g_0000000141DEA280;   // 0x0000000141DEA280
 // The message's default instance, registering the file first when needed.
@@ -486,9 +486,9 @@ static struct IProvider* g_0000000141DEA150;   // 0x0000000141DEA150
 // The message's default instance, registering the file first when needed.
 inline const void* DefaultInstance10_140818DA0()
 {
-    if (g_0000000141DEA168 == nullptr)
+    if (LogFieldOptions_default_instance_ == nullptr)
         protobuf_AddDesc_telemetry_extensions_2eproto();
-    return g_0000000141DEA168;
+    return LogFieldOptions_default_instance_;
 }
 static struct IProvider* g_0000000141DEA170;   // 0x0000000141DEA170
 extern bool g_0000000141F6FE79;   // 0x0000000141F6FE79
@@ -507,11 +507,11 @@ void protobuf_AddDesc_telemetry_extensions_2eproto()
     sub_0000000140A956B0();
     sub_0000000140A808C0(g_0000000141757F10, 1075);
     InternalRegisterGeneratedFile("telemetry_extensions.proto", (void (*)(void*, void*))&sub_0000000140818A90);
-    g_0000000141DEA160 = (void*)new Object1_140818DA0;
+    FileOptions_default_instance_ = (void*)new Object1_140818DA0;
     g_0000000141DEA288 = (void*)new Object2_140818DA0;
-    g_0000000141DEA148 = (void*)new Object3_140818DA0;
+    LogMessageOptions_default_instance_ = (void*)new Object3_140818DA0;
     g_0000000141DEA140 = (void*)new Object4_140818DA0;
-    g_0000000141DEA168 = (void*)new Object5_140818DA0;
+    LogFieldOptions_default_instance_ = (void*)new Object5_140818DA0;
     RegisterMessageExtension(DefaultInstance_141DEB000(), 77000, 11, false, false, DefaultInstance_141DEA160());
     RegisterMessageExtension(DefaultInstance_141DEB018(), 77000, 11, false, false, DefaultInstance_141DEA288());
     RegisterMessageExtension(DefaultInstance_141DEB018(), 77001, 11, false, false, DefaultInstance_141DEA148());

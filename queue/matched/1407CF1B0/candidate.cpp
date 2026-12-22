@@ -8,7 +8,7 @@ void sub_000000014005CC30(Array_14005CC30* pArray);   // 0x000000014005CC30
 
 double sub_0000000141584370(const char* szText);   // 0x0000000141584370
 // iblis: differs atof: the verified unit declares it as a void forwarder; here its double result is read
-int sub_00000001415762C0(const char* szText);   // 0x00000001415762C0
+int atoi(const char* szText);   // 0x00000001415762C0
 void sub_00000001400B07D0(const char* szFormat, ...);   // 0x00000001400B07D0
 
 struct CVar_1407CF1B0
@@ -53,7 +53,7 @@ void sub_00000001407CF1B0(void* pCommand, const Args_1407CF1B0* pArgs)
     {
         sub_00000001407CEB80(pCVar, pTokens[1].pData);
         pCVar->fValue = (float)sub_0000000141584370(pCVar->szValue);
-        pCVar->nValue = sub_00000001415762C0(pCVar->szValue);
+        pCVar->nValue = atoi(pCVar->szValue);
         ++pCVar->nRevision;
         sub_00000001407CDAA0(pCVar);
         sub_00000001400B07D0("Set CVar %s to '%s'", pCVar->szName, pCVar->szValue);

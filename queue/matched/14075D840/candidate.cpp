@@ -13,8 +13,8 @@ extern Deletable_0000000140714120* g_0000000141DDCEE0;   // 0x0000000141DDCEE0
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140714120* g_0000000141DDCED8;   // 0x0000000141DDCED8
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern void* g_0000000141EF8690;   // 0x0000000141EF8690
-extern void* g_0000000141EF8678;   // 0x0000000141EF8678
+extern void* UniqueBonusState_descriptor_;   // 0x0000000141EF8690
+extern void* AttackerState_descriptor_;   // 0x0000000141EF8678
 
 void sub_000000014075D7B0(void* p1, void* p2);   // 0x000000014075D7B0
 void protobuf_AddDesc_common_attacker_state_2eproto();   // 0x000000014075D930
@@ -31,7 +31,7 @@ void* sub_000000014075D840(void* p1, void* p2)
         protobuf_AddDesc_common_attacker_state_2eproto();
         pFirst = g_0000000141DDCEE0;
     }
-    void* pFirstName = g_0000000141EF8690;
+    void* pFirstName = UniqueBonusState_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_0000000140714120* pSecond = g_0000000141DDCED8;
@@ -40,7 +40,7 @@ void* sub_000000014075D840(void* p1, void* p2)
         protobuf_AddDesc_common_attacker_state_2eproto();
         pSecond = g_0000000141DDCED8;
     }
-    void* pSecondName = g_0000000141EF8678;
+    void* pSecondName = AttackerState_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
 }

@@ -1,7 +1,7 @@
 #include <utility>
 #include <new>
 struct Object_14090D6F0;
-void sub_000000014090D6F0(void* pItem);   // 0x000000014090D6F0
+void Release(void* pItem);   // 0x000000014090D6F0
 // iblis: differs the owned object to release is passed here; units that only take its address declare it without parameters
 
 struct Header_14082A9B0
@@ -31,7 +31,7 @@ struct Component_14082A9B0
     ~Component_14082A9B0()
     {
         if (pObject)
-            sub_000000014090D6F0(pObject);
+            Release(pObject);
     }
 };
 

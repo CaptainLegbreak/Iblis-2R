@@ -18,7 +18,7 @@ struct Object_14090CA40
     void* unk0x08;
     RefCountBase_14090CA40* pRep;   // 0x10
 };
-void sub_000000014090D6F0(void* pOwned);   // 0x000000014090D6F0
+void Release(void* pOwned);   // 0x000000014090D6F0
 // iblis: differs it destroys the object passed in rcx, which the units declaring it void() leave out
 
 // 0x000000014090CA40
@@ -34,6 +34,6 @@ void sub_000000014090CA40(Object_14090CA40* pThis)
     }
     if (pThis->pOwned)
     {
-        sub_000000014090D6F0(pThis->pOwned);
+        Release(pThis->pOwned);
     }
 }

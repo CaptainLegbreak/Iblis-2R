@@ -24,13 +24,13 @@ struct Storage_140907D60
     Listener_140907D60* pListenersLast;         // 0x58
 };
 
-Storage_140907D60* sub_00000001405A88B0(Registry_140907D60* pRegistry);   // 0x00000001405A88B0
+Storage_140907D60* Assure(Registry_140907D60* pRegistry);   // 0x00000001405A88B0
 void sub_0000000140909DB0(Storage_140907D60* pStorage, unsigned int nEntity);   // 0x0000000140909DB0
 
 // 0x0000000140907D60
 Component_140907D60* sub_0000000140907D60(Registry_140907D60* pRegistry, unsigned int nEntity)
 {
-    Storage_140907D60* pStorage = sub_00000001405A88B0(pRegistry);
+    Storage_140907D60* pStorage = Assure(pRegistry);
     sub_0000000140909DB0(pStorage, nEntity);
     for (Listener_140907D60* pListener = pStorage->pListenersFirst, *pEnd = pStorage->pListenersLast; pListener != pEnd; ++pListener)
         pListener->pfnCallback(pListener->pInstance, pRegistry, nEntity);

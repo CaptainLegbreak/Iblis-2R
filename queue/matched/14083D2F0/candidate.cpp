@@ -8,14 +8,14 @@ struct Owner_14083D2F0
     void* pOwned;                               // 0x08
 };
 
-void sub_000000014094EC60(void* pOwned);   // 0x000000014094EC60
+void Release(void* pOwned);   // 0x000000014094EC60
 // iblis: differs called here with the owned object in rcx; the other unit only forwards to it with no arguments
 
 // 0x000000014083D2F0
 Owner_14083D2F0* sub_000000014083D2F0(Owner_14083D2F0* pObject, unsigned int nFlags)
 {
     if (pObject->pOwned)
-        sub_000000014094EC60(pObject->pOwned);
+        Release(pObject->pOwned);
     if (nFlags & 1)
     {
         IAllocator* pAllocator = GetAllocator();

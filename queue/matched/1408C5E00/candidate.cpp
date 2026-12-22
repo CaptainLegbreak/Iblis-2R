@@ -11,7 +11,7 @@ struct sub_00000001408C5E00_Tail
     char aData[8];
 };
 
-void sub_00000001408C1080(sub_00000001408C5E00_Tail* pDest, const sub_00000001408C5E00_Tail* pSource);   // 0x00000001408C1080
+void WideString_00000001408C1080(sub_00000001408C5E00_Tail* pDest, const sub_00000001408C5E00_Tail* pSource);   // 0x00000001408C1080
 
 struct sub_00000001408C5E00_Object
 {
@@ -25,7 +25,7 @@ sub_00000001408C5E00_Object* sub_00000001408C5E00(const sub_00000001408C5E00_Obj
 {
     pDest->pVtbl = g_0000000141717B20;
     pDest->tBlock = pSource->tBlock;
-    sub_00000001408C1080(&pDest->tTail, &pSource->tTail);
+    WideString_00000001408C1080(&pDest->tTail, &pSource->tTail);
     pDest->pVtbl = g_0000000141759FD0;
     return pDest;
 }

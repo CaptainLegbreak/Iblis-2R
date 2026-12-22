@@ -5,7 +5,7 @@ struct Slot_1407814C0
 };
 
 struct Object_1407814C0;
-void sub_0000000140781520(Object_1407814C0* pThis);   // 0x0000000140781520
+void Init(Object_1407814C0* pThis);   // 0x0000000140781520
 
 struct Object_1407814C0
 {
@@ -21,5 +21,5 @@ struct Object_1407814C0
 // 0x00000001407814C0
 Object_1407814C0::Object_1407814C0() : p00(nullptr), p08(nullptr), p10(nullptr), p18(nullptr)
 {
-    sub_0000000140781520(this);
+    Init(this);
 }

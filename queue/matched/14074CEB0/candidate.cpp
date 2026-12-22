@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -256,8 +256,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_settings_game_graphics_2eproto();   // 0x000000014074D230
 // the message's descriptor, reflection, default instance and field offsets
-extern void* g_0000000141EF8540;   // 0x0000000141EF8540
-extern void* g_0000000141EF8530;   // 0x0000000141EF8530
+extern void* GraphicsSettings_descriptor_;   // 0x0000000141EF8540
+extern void* GraphicsSettings_reflection_;   // 0x0000000141EF8530
 extern void* g_0000000141DDCE68;   // 0x0000000141DDCE68
 extern const int g_0000000141750720[];   // 0x0000000141750720
 
@@ -269,8 +269,8 @@ void sub_000000014074CEB0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("settings_game_graphics.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\settings_game_graphics.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141EF8540 = (void*)file->message_type(0);
-    g_0000000141EF8530 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EF8540, (Message_140712050* const&)g_0000000141DDCE68, (const int*)g_0000000141750720, 0x10, 0x8, -1,
+    GraphicsSettings_descriptor_ = (void*)file->message_type(0);
+    GraphicsSettings_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)GraphicsSettings_descriptor_, (Message_140712050* const&)g_0000000141DDCE68, (const int*)g_0000000141750720, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x80);
 }

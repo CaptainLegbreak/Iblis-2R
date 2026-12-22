@@ -62,7 +62,7 @@ struct Item_140907EC0
     long long n128 = -1;                    // 0x128
     int n130 = -1;                          // 0x130
 };
-Item_140907EC0* sub_00000001405C0CF0(Item_140907EC0* pTo, Item_140907EC0* pFrom);   // 0x00000001405C0CF0
+Item_140907EC0* Record_1405C0CF0(Item_140907EC0* pTo, Item_140907EC0* pFrom);   // 0x00000001405C0CF0
 void sub_00000001405B72A0(Item_140907EC0* pFirst, Item_140907EC0* pLast);   // 0x00000001405B72A0
 // iblis: differs the same function, seen through the types this unit names
 
@@ -82,7 +82,7 @@ struct Vector_140907EC0
     static __forceinline void MoveRange(Item_140907EC0* p, Item_140907EC0* pEnd, Item_140907EC0* pTo)
     {
         for (; p != pEnd; ++pTo, ++p)
-            sub_00000001405C0CF0(pTo, p);
+            Record_1405C0CF0(pTo, p);
     }
     __forceinline void Reserve(unsigned long long nWanted)
     {

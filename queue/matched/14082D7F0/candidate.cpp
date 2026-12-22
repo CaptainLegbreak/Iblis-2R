@@ -1,5 +1,5 @@
 // 0x000000014082D7F0  lane 2r-djd1
-// Destroys a growable array of owning pointers (each non-null one is released through sub_000000014094F860),
+// Destroys a growable array of owning pointers (each non-null one is released through Release),
 // then frees the storage unless the array does not own it.
 
 struct IAllocator_415AEB00
@@ -12,7 +12,7 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-void sub_000000014094F860(void* pOwned);   // 0x000000014094F860
+void Release(void* pOwned);   // 0x000000014094F860
 // iblis: differs releases the object passed in rcx; the tree also declares it with no parameters
 
 struct Owner_14082D7F0
@@ -22,7 +22,7 @@ struct Owner_14082D7F0
     ~Owner_14082D7F0()
     {
         if (pOwned)
-            sub_000000014094F860(pOwned);
+            Release(pOwned);
     }
 };
 

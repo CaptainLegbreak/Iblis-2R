@@ -59,7 +59,7 @@ struct Object_140066270
 
 struct Loader_1407B9990
 {
-    Handle_1405EBE50 LoadHandle(const Object_140066270& tRequest, int nMode);   // 0x00000001407B9D60
+    Handle_1405EBE50 LoadResource(const Object_140066270& tRequest, int nMode);   // 0x00000001407B9D60
 };
 void* sub_00000001407B9990();   // 0x00000001407B9990
 
@@ -71,7 +71,7 @@ void sub_0000000140BD1C10(const char* szChannel, int nLevel, const char* szFile,
 bool sub_00000001407C88C0(Object_00000001407C68F0* pJson, Object_140066270 tRequest)
 {
     bool bResult = false;
-    Handle_1405EBE50 tHandle = static_cast<Loader_1407B9990*>(sub_00000001407B9990())->LoadHandle(tRequest, 0);
+    Handle_1405EBE50 tHandle = static_cast<Loader_1407B9990*>(sub_00000001407B9990())->LoadResource(tRequest, 0);
     Resource_1407C88C0* pResource = tHandle.pObject;
     if (pResource->GetState() == 3)
     {

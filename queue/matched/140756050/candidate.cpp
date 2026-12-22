@@ -158,7 +158,7 @@ void sub_0000000140755FC0(void* p1, void* p2);   // 0x0000000140755FC0
 extern const char g_0000000141751600[];   // 0x0000000141751600
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern void* g_0000000141DDCEA0;   // 0x0000000141DDCEA0
+extern void* GpuDetails_default_instance_;   // 0x0000000141DDCEA0
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000140756010();   // 0x0000000140756010
 
@@ -214,6 +214,6 @@ void protobuf_AddDesc_settings_system_gpu_2eproto()
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140A808C0(g_0000000141751540, 188);
     InternalRegisterGeneratedFile("settings_system_gpu.proto", (void (*)(void*, void*))&sub_0000000140755FC0);
-    g_0000000141DDCEA0 = (void*)new Object1_140756050;
+    GpuDetails_default_instance_ = (void*)new Object1_140756050;
     sub_0000000140A6C280(&sub_0000000140756010);
 }

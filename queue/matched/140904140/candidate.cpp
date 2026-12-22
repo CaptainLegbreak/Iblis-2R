@@ -12,7 +12,7 @@ struct Registry_140904140
     Entry_140904140* pEntries;  // 0x38
 };
 
-Registry_140904140* sub_000000014053B080(void* pContext);   // 0x000000014053B080
+Registry_140904140* Assure(void* pContext);   // 0x000000014053B080
 void* sub_000000014085BA30();   // 0x000000014085BA30
 // iblis: differs returns the object handed to the next call
 void sub_000000014087BF90(void* pTarget, void* pData);   // 0x000000014087BF90
@@ -20,7 +20,7 @@ void sub_000000014087BF90(void* pTarget, void* pData);   // 0x000000014087BF90
 // 0x0000000140904140
 void sub_0000000140904140(void* pContext, unsigned int nId)
 {
-    Registry_140904140* pRegistry = sub_000000014053B080(pContext);
+    Registry_140904140* pRegistry = Assure(pContext);
     Entry_140904140* pEntry = &pRegistry->pEntries[pRegistry->ppPages[(nId >> 8) & 0xFFF][nId & 0xFF]];
     sub_000000014087BF90(sub_000000014085BA30(), pEntry->pData);
 }

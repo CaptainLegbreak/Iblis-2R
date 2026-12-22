@@ -4,7 +4,7 @@ void sub_0000000140748830();   // 0x0000000140748830
 void protobuf_AddDesc_common_user_data_2eproto();   // 0x0000000140748950
 
 extern void* g_0000000141DDCE50;   // 0x0000000141DDCE50
-extern void* g_0000000141EF84F8;   // 0x0000000141EF84F8
+extern void* UserData_descriptor_;   // 0x0000000141EF84F8
 
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
 struct Owned_140718EE0;
@@ -20,7 +20,7 @@ void sub_00000001407488C0()
         protobuf_AddDesc_common_user_data_2eproto();
         pType = g_0000000141DDCE50;
     }
-    void* pName = g_0000000141EF84F8;
+    void* pName = UserData_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName, (Owned_140718EE0*)pType);
 }

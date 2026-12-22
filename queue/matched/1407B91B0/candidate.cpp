@@ -17,7 +17,7 @@ struct Optional_1407B91B0
     bool bSet;
 };
 
-void sub_00000001407B9370(Optional_1407B91B0* pDest, const Optional_1407B91B0* pSrc);   // 0x00000001407B9370
+void String_1407B9370(Optional_1407B91B0* pDest, const Optional_1407B91B0* pSrc);   // 0x00000001407B9370
 void sub_00000001407B9250(Optional_1407B91B0* pLeft, Optional_1407B91B0* pRight);   // 0x00000001407B9250
 
 // 0x00000001407B91B0
@@ -26,7 +26,7 @@ Optional_1407B91B0* sub_00000001407B91B0_Assign(Optional_1407B91B0* pDest, const
     Optional_1407B91B0 tTemp;
     tTemp.bSet = pSrc->bSet;
     if (tTemp.bSet)
-        sub_00000001407B9370(&tTemp, pSrc);
+        String_1407B9370(&tTemp, pSrc);
     sub_00000001407B9250(&tTemp, pDest);
     if (tTemp.bSet && tTemp.nCapacity >= 0)
     {

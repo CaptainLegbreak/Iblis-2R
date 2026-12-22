@@ -5,7 +5,7 @@ struct IAllocator_415AEB00 { virtual void Slot0(); virtual void Slot1(); virtual
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct Value_14081C560 { union { void* pointer; unsigned scalar; unsigned long long words[2]; } payload; union { unsigned long long tag; struct { unsigned kind, padding; }; }; };
 Value_14081C560* sub_000000014081C560(Value_14081C560* p, const Value_14081C560* q);   // 0x000000014081C560
-void sub_000000014081C620(Value_14081C560* p);                                         // 0x000000014081C620
+void Normalize(Value_14081C560* p);                                         // 0x000000014081C620
 void sub_000000014081C0D0(const unsigned char* src, char* dst);                        // 0x000000014081C0D0
 int sub_000000014081CA30(char* szBuffer, const char* szFormat, ...);                   // 0x000000014081CA30
 
@@ -24,7 +24,7 @@ char* sub_000000014081C900(char* szOut, const Value_14081C560* pAddress, unsigne
 {
     Value_14081C560 tAddress = {};
     sub_000000014081C560(&tAddress, pAddress);
-    sub_000000014081C620(&tAddress);
+    Normalize(&tAddress);
     switch ((int)tAddress.tag)
     {
     case 0:

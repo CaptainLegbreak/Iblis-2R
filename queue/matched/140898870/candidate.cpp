@@ -11,14 +11,14 @@ struct Capture_140898870
     void** ppValue;            // 0x08
 };
 
-void* sub_0000000140592A40(void* pObject);   // 0x0000000140592A40
+void* Assure(void* pObject);   // 0x0000000140592A40
 void sub_00000001408C25F0(void** ppTarget, Capture_140898870* pCapture);   // 0x00000001408C25F0
 
 // 0x0000000140898870
 void sub_0000000140898870(Context_140898870* pContext)
 {
     void* pValue = pContext->pValue;
-    void* pTarget = sub_0000000140592A40(pContext->pObject);
+    void* pTarget = Assure(pContext->pObject);
     Capture_140898870 tCapture = { pContext, &pValue };
     sub_00000001408C25F0(&pTarget, &tCapture);
 }

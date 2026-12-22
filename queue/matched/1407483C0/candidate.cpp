@@ -165,15 +165,15 @@ void sub_0000000140064D90(Message_140064D90* pThis, const ProtoString_1413B9650*
 Message_140747070* sub_0000000140747070(Owner_140747070* pThis);   // 0x0000000140747070
 struct SubMerge_140749830
 {
-    void sub_0000000140749830(const void* pFrom);   // 0x0000000140749830
+    void MergeFrom(const void* pFrom);   // 0x0000000140749830
 };
 Message_140747130* sub_0000000140747130(Owner_140747130* pThis);   // 0x0000000140747130
 struct SubMerge_14073E200
 {
-    void sub_000000014073E200(const void* pFrom);   // 0x000000014073E200
+    void MergeFrom(const void* pFrom);   // 0x000000014073E200
 };
 
-extern void* g_0000000141DDCE48;   // 0x0000000141DDCE48
+extern void* PlayerReport_default_instance_;   // 0x0000000141DDCE48
 
 struct Default_141DDCE48
 {
@@ -216,11 +216,11 @@ void Message_00000001407483C0::MergeFrom(const Message_00000001407483C0& from)
         }
         if (from.has_28())
         {
-            reinterpret_cast<SubMerge_140749830*>(sub_0000000140747070(reinterpret_cast<Owner_140747070*>(this)))->sub_0000000140749830(from.f_28 ? from.f_28 : reinterpret_cast<Default_141DDCE48*>(g_0000000141DDCE48)->f_28);
+            reinterpret_cast<SubMerge_140749830*>(sub_0000000140747070(reinterpret_cast<Owner_140747070*>(this)))->MergeFrom(from.f_28 ? from.f_28 : reinterpret_cast<Default_141DDCE48*>(PlayerReport_default_instance_)->f_28);
         }
         if (from.has_30())
         {
-            reinterpret_cast<SubMerge_14073E200*>(sub_0000000140747130(reinterpret_cast<Owner_140747130*>(this)))->sub_000000014073E200(from.f_30 ? from.f_30 : reinterpret_cast<Default_141DDCE48*>(g_0000000141DDCE48)->f_30);
+            reinterpret_cast<SubMerge_14073E200*>(sub_0000000140747130(reinterpret_cast<Owner_140747130*>(this)))->MergeFrom(from.f_30 ? from.f_30 : reinterpret_cast<Default_141DDCE48*>(PlayerReport_default_instance_)->f_30);
         }
     }
     sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);

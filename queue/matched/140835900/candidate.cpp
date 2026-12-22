@@ -8,7 +8,7 @@ struct IAllocator_14053D7B0
 };
 IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
-void sub_000000014090D6F0(void* pMember);   // 0x000000014090D6F0
+void Release(void* pMember);   // 0x000000014090D6F0
 // iblis: differs takes the member it releases in rcx; the starter stubs elsewhere declare it with no parameters
 
 struct Element_140835900
@@ -19,7 +19,7 @@ struct Element_140835900
     ~Element_140835900()
     {
         if (pValue)
-            sub_000000014090D6F0(pValue);
+            Release(pValue);
     }
 };
 

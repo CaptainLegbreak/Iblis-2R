@@ -15,7 +15,7 @@ struct Owner_140843520
 {
     Object_140843520* pObject;    // 0x00
 };
-void sub_000000014090D6F0(Object_140843520* pObject);   // 0x000000014090D6F0
+void Release(Object_140843520* pObject);   // 0x000000014090D6F0
 // iblis: differs calls the helper with the object pointer, so it takes a pointer while the other declarations take no arguments
 
 struct OwnerArray_140843520
@@ -47,7 +47,7 @@ void sub_0000000140843520(OwnerArray_140843520* pArray, unsigned long long nCoun
         for (Owner_140843520* p = pArray->pData; p != pEnd; ++p)
         {
             if (p->pObject)
-                sub_000000014090D6F0(p->pObject);
+                Release(p->pObject);
         }
         if (!pArray->bNotOwned)
         {

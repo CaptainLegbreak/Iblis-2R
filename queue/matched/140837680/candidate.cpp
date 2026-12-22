@@ -6,7 +6,7 @@ struct Delegate_140837680
     void* pInstance;                                                       // 0x08
 };
 
-void sub_000000014091C340(void* pOwned);   // 0x000000014091C340
+void Release(void* pOwned);   // 0x000000014091C340
 // iblis: differs the object to release is passed here; units that only take its address declare it without parameters
 
 extern "C" void* memset(void*, int, unsigned long long);
@@ -33,7 +33,7 @@ struct Component_140837680
     ~Component_140837680()
     {
         if (pOwned)
-            sub_000000014091C340(pOwned);
+            Release(pOwned);
     }
 };
 

@@ -1,4 +1,4 @@
-void* sub_000000014058D160(void* pSource);   // 0x000000014058D160
+void* Assure(void* pSource);   // 0x000000014058D160
 
 struct Visitor_0000000140890400
 {
@@ -19,7 +19,7 @@ struct Owner_0000000140890400
 void sub_0000000140890400(Owner_0000000140890400* pOwner)
 {
     void* pTarget = pOwner->pTarget;
-    void* pRange = sub_000000014058D160(pOwner->pSource);
+    void* pRange = Assure(pOwner->pSource);
     Visitor_0000000140890400 visitor = { pOwner, &pTarget };
     sub_00000001408C22C0(&pRange, &visitor);
 }

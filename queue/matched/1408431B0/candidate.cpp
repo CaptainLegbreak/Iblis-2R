@@ -17,7 +17,7 @@ struct Counted_1408431B0
     char ab00[0xC4];                        // 0x00
     std::atomic<long> nRefs;                // 0xC4
 };
-void sub_000000014094EC60(Counted_1408431B0* pObject);   // 0x000000014094EC60
+void Release(Counted_1408431B0* pObject);   // 0x000000014094EC60
 // iblis: differs it takes the object to release (rcx is set for the call here)
 
 // A counted pointer.
@@ -34,7 +34,7 @@ struct Entry_1408431B0
     ~Entry_1408431B0()
     {
         if (pObject)
-            sub_000000014094EC60(pObject);
+            Release(pObject);
     }
 };
 

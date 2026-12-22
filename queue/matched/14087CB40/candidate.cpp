@@ -5,7 +5,7 @@ struct Delegate_14087CB40
     void* pInstance;                                                       // 0x08
 };
 
-void sub_0000000140950CC0(void* pOwned);   // 0x0000000140950CC0
+void Release(void* pOwned);   // 0x0000000140950CC0
 // iblis: differs the buffer to free is passed here; units that only take its address declare it without parameters
 
 struct Component_14087CB40
@@ -21,7 +21,7 @@ struct Component_14087CB40
     ~Component_14087CB40()
     {
         if (pOwned)
-            sub_0000000140950CC0(pOwned);
+            Release(pOwned);
     }
 };
 

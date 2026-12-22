@@ -159,7 +159,7 @@ void* sub_000000014075B260(void* p1, void* p2);   // 0x000000014075B260
 extern const char g_00000001417521C0[];   // 0x00000001417521C0
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern Deletable_000000014075B2E0* g_0000000141DDCEC8;   // 0x0000000141DDCEC8
+extern Deletable_000000014075B2E0* Item_default_instance_;   // 0x0000000141DDCEC8
 extern const char g_0000000141752258[];   // 0x0000000141752258
 extern Deletable_000000014075B2E0* g_0000000141DDCED0;   // 0x0000000141DDCED0
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
@@ -242,7 +242,7 @@ void protobuf_AddDesc_common_inventory_state_2eproto()
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140A808C0(g_0000000141751D60, 917);
     InternalRegisterGeneratedFile("common_inventory_state.proto", (void (*)(void*, void*))&sub_000000014075B260);
-    g_0000000141DDCEC8 = (Deletable_000000014075B2E0*)new Object1_14075B350;
+    Item_default_instance_ = (Deletable_000000014075B2E0*)new Object1_14075B350;
     g_0000000141DDCED0 = (Deletable_000000014075B2E0*)new Object2_14075B350;
     sub_0000000140A6C280(&sub_000000014075B2E0);
 }

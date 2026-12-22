@@ -8,7 +8,7 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-void sub_000000014090D6F0(void* pItem);   // 0x000000014090D6F0
+void Release(void* pItem);   // 0x000000014090D6F0
 // iblis: differs the item is passed in rcx
 struct PointerArray_14057E370;
 void sub_000000014057E370(PointerArray_14057E370* pArray);   // 0x000000014057E370
@@ -83,7 +83,7 @@ struct Owner_140841060
     ~Owner_140841060()
     {
         if (pOwned)
-            sub_000000014090D6F0(pOwned);
+            Release(pOwned);
     }
 };
 struct Array_140841060

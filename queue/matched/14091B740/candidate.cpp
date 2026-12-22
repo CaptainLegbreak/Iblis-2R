@@ -43,7 +43,7 @@ struct SharedPtr_14091B740
 };
 
 struct Owned_14091B740;
-void sub_000000014090D6F0(Owned_14091B740* pOwned);   // 0x000000014090D6F0
+void Release(Owned_14091B740* pOwned);   // 0x000000014090D6F0
 // iblis: differs the object to destroy is passed; the function itself only forwards it
 struct Owner_14091B740
 {
@@ -52,7 +52,7 @@ struct Owner_14091B740
     __forceinline ~Owner_14091B740()
     {
         if (pOwned)
-            sub_000000014090D6F0(pOwned);
+            Release(pOwned);
     }
 };
 

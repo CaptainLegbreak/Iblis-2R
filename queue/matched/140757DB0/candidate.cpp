@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -256,9 +256,9 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_common_stat_entry_2eproto();   // 0x0000000140758130
 // the message's descriptor, reflection, default instance and field offsets
-extern void* g_0000000141EF8608;   // 0x0000000141EF8608
-extern void* g_0000000141EF8610;   // 0x0000000141EF8610
-extern void* g_0000000141DDCEB0;   // 0x0000000141DDCEB0
+extern void* StatEntry_descriptor_;   // 0x0000000141EF8608
+extern void* StatEntry_reflection_;   // 0x0000000141EF8610
+extern void* StatEntry_default_instance_;   // 0x0000000141DDCEB0
 extern const int g_00000001417519E0[];   // 0x00000001417519E0
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its message's reflection.
@@ -269,8 +269,8 @@ void sub_0000000140757DB0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("common_stat_entry.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\common_stat_entry.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141EF8608 = (void*)file->message_type(0);
-    g_0000000141EF8610 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EF8608, (Message_140712050* const&)g_0000000141DDCEB0, (const int*)g_00000001417519E0, 0x10, 0x8, -1,
+    StatEntry_descriptor_ = (void*)file->message_type(0);
+    StatEntry_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)StatEntry_descriptor_, (Message_140712050* const&)StatEntry_default_instance_, (const int*)g_00000001417519E0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
 }

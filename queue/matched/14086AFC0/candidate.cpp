@@ -54,8 +54,8 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 
 
@@ -106,13 +106,13 @@ struct BasicAny_14086AFC0
     {
         String_14005ED30* pValue = &tValue;
         // the inlined operator new: the default allocator is installed on first use
-        IAllocator* pAllocator = g_0000000141F2E780;
+        IAllocator* pAllocator = g_pAllocator;
         pStorage08 = nullptr;
         pfnVtable = &sub_00000001408C4C40;
         if (!pAllocator)
         {
-            g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-            g_0000000141F2E780 = pAllocator = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+            g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+            g_pAllocator = pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
         }
         void* pMemory = pAllocator->Allocate(0x328, 16);
         String_1408C4930* pNew = pMemory ? ::new (pMemory) String_1408C4930(static_cast<String_1408C4930&&>(*(String_1408C4930*)pValue)) : nullptr;

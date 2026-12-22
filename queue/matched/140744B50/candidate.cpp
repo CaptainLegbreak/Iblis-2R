@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,16 +260,16 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_client_changed_input_method_2eproto();   // 0x0000000140745010
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141EF84C0;   // 0x0000000141EF84C0
-extern void* g_0000000141EF84A8;   // 0x0000000141EF84A8
+extern void* ChangedInputMethod_descriptor_;   // 0x0000000141EF84C0
+extern void* ChangedInputMethod_reflection_;   // 0x0000000141EF84A8
 struct Deletable_0000000140744FA0;
 struct Message_141DDCE38
 {
     static Deletable_0000000140744FA0* default_instance_;   // 0x0000000141DDCE38
 };
 extern int g_0000000141749290[];   // 0x0000000141749290
-extern void* g_0000000141EF84C8;   // 0x0000000141EF84C8
-extern void* g_0000000141EF84B0;   // 0x0000000141EF84B0
+extern void* ChangedInputMethod_InputMethodUsage_descriptor_;   // 0x0000000141EF84C8
+extern void* ChangedInputMethod_InputMethodUsage_reflection_;   // 0x0000000141EF84B0
 extern Deletable_0000000140744FA0* g_0000000141DDCE40;   // 0x0000000141DDCE40
 extern int g_0000000141748AB8[];   // 0x0000000141748AB8
 
@@ -281,12 +281,12 @@ void sub_0000000140744B50()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("client_changed_input_method.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\client_changed_input_method.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141EF84C0 = (void*)file->message_type(0);
-    g_0000000141EF84A8 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EF84C0, (Message_140712050* const&)Message_141DDCE38::default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
+    ChangedInputMethod_descriptor_ = (void*)file->message_type(0);
+    ChangedInputMethod_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)ChangedInputMethod_descriptor_, (Message_140712050* const&)Message_141DDCE38::default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
-    g_0000000141EF84C8 = (void*)((const Descriptor_140712050*)g_0000000141EF84C0)->nested_type(0);
-    g_0000000141EF84B0 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EF84C8, (Message_140712050* const&)g_0000000141DDCE40, (const int*)g_0000000141748AB8, 0x10, 0x8, -1,
+    ChangedInputMethod_InputMethodUsage_descriptor_ = (void*)((const Descriptor_140712050*)ChangedInputMethod_descriptor_)->nested_type(0);
+    ChangedInputMethod_InputMethodUsage_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)ChangedInputMethod_InputMethodUsage_descriptor_, (Message_140712050* const&)g_0000000141DDCE40, (const int*)g_0000000141748AB8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x48);
 }

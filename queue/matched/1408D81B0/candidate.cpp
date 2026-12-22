@@ -20,7 +20,7 @@ struct D2Functor1408D81B0Strc
     D2Captures1408D81B0Strc tCaptures;  // 0x008
 };
 
-void sub_00000001408C4930(D2Capture1408D81B0Strc* pThis, const D2Capture1408D81B0Strc* pOther);   // 0x00000001408C4930
+void String_1408C4930(D2Capture1408D81B0Strc* pThis, const D2Capture1408D81B0Strc* pOther);   // 0x00000001408C4930
 extern char g_0000000141717B20[];   // 0x0000000141717B20
 extern const void* const g_000000014175B3B0[];   // 0x000000014175B3B0
 
@@ -29,7 +29,7 @@ D2Functor1408D81B0Strc* sub_00000001408D81B0(D2Functor1408D81B0Strc* pCopy, cons
 {
     *(const void* volatile*)&pCopy->pVTable = (const void*)g_0000000141717B20;
     pCopy->tCaptures.pOwner = pCaptures->pOwner;
-    sub_00000001408C4930(&pCopy->tCaptures.tState, &pCaptures->tState);
+    String_1408C4930(&pCopy->tCaptures.tState, &pCaptures->tState);
     pCopy->tCaptures.nValue = pCaptures->nValue;
     pCopy->tCaptures.pContext = pCaptures->pContext;
     *(const void* volatile*)&pCopy->pVTable = g_000000014175B3B0;

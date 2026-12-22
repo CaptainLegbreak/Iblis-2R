@@ -3,8 +3,8 @@ void sub_000000014074C2B0();   // 0x000000014074C2B0
 // iblis: differs called here with no argument setup; whole-program optimization dropped the unused arguments
 void protobuf_AddDesc_settings_game_global_creation_2eproto();   // 0x000000014074C3D0
 
-extern void* g_0000000141DDCE60;   // 0x0000000141DDCE60
-extern void* g_0000000141EF8528;   // 0x0000000141EF8528
+extern void* GlobalGameCreationSettings_default_instance_;   // 0x0000000141DDCE60
+extern void* GlobalGameCreationSettings_descriptor_;   // 0x0000000141EF8528
 
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
 struct Owned_140718EE0;
@@ -14,13 +14,13 @@ void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescr
 void sub_000000014074C340()
 {
     sub_000000014074C2B0();
-    void* pType = g_0000000141DDCE60;
+    void* pType = GlobalGameCreationSettings_default_instance_;
     if (!pType)
     {
         protobuf_AddDesc_settings_game_global_creation_2eproto();
-        pType = g_0000000141DDCE60;
+        pType = GlobalGameCreationSettings_default_instance_;
     }
-    void* pName = g_0000000141EF8528;
+    void* pName = GlobalGameCreationSettings_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName, (Owned_140718EE0*)pType);
 }

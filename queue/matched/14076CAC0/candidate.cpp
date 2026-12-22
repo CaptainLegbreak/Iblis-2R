@@ -22,7 +22,7 @@ extern const __m128 g_0000000141659BD0;   // 0x0000000141659BD0
 // The invalid handle.
 extern const unsigned long long g_0000000141659C88;   // 0x0000000141659C88
 
-int sub_0000000140768D80(World_14076CAC0* pWorld);   // 0x0000000140768D80
+int Add(World_14076CAC0* pWorld);   // 0x0000000140768D80
 
 struct BodyDesc_14076CAC0
 {
@@ -50,7 +50,7 @@ unsigned long long sub_000000014076CAC0(unsigned short nWorld, const BodyDesc_14
                     vSquares = _mm_add_ps(_mm_shuffle_ps(vSquares, vSquares, 0x4E), vSquares);
                     if (_mm_cvtss_f32(vSquares) > 1.1754943508222875e-35f && !pWorld->nLocked)
                     {
-                        const int nSlot = sub_0000000140768D80(pWorld);
+                        const int nSlot = Add(pWorld);
                         if (nSlot != -1)
                             return (((unsigned long long)nWorld << 16 | pWorld->pBodies[nSlot].nGeneration) << 32) | (unsigned int)nSlot;
                     }

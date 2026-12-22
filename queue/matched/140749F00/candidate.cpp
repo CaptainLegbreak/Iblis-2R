@@ -191,7 +191,7 @@ struct Object_14074A1C0
 void sub_0000000140749EC0();   // 0x0000000140749EC0
 
 extern const char g_000000014174FD30[];   // 0x000000014174FD30
-extern void* g_0000000141DDCE58;   // 0x0000000141DDCE58
+extern void* AudioSettings_default_instance_;   // 0x0000000141DDCE58
 extern bool g_0000000141F6FE2E;   // 0x0000000141F6FE2E
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
@@ -207,6 +207,6 @@ void protobuf_AddDesc_settings_game_audio_2eproto()
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140A808C0(g_000000014174FD30, 672);
     InternalRegisterGeneratedFile("settings_game_audio.proto", (void (*)(void*, void*))&sub_0000000140749E70);
-    g_0000000141DDCE58 = (void*)new Object_14074A1C0;
+    AudioSettings_default_instance_ = (void*)new Object_14074A1C0;
     sub_0000000140A6C280(&sub_0000000140749EC0);
 }

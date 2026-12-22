@@ -13,17 +13,17 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 inline IAllocator* GetAllocator_14086AEC0()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct IAllocator_415AEB00
@@ -82,14 +82,14 @@ struct Handler_14086AEC0
 Handler_14086AEC0::Handler_14086AEC0(const char* const* ppName)
 {
     String_000000014005D060 tName(*ppName);
-    IAllocator* pAllocator = g_0000000141F2E780;
+    IAllocator* pAllocator = g_pAllocator;
     pfnHandler = sub_00000001408C4A20;
     pName = nullptr;
     if (!pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        pAllocator = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-        g_0000000141F2E780 = pAllocator;
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+        g_pAllocator = pAllocator;
     }
     void* pMemory = pAllocator->Allocate(sizeof(String_000000014005D060), 0x10);
     pName = pMemory ? new (pMemory) String_000000014005D060(static_cast<String_000000014005D060&&>(tName)) : nullptr;

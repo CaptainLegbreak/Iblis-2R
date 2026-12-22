@@ -1,10 +1,10 @@
 #include <intrin.h>
 struct IAllocator { virtual void Slot0(); virtual void* Alloc(unsigned long long,unsigned long long);virtual void Slot2();virtual void Slot3();virtual void Free(void*); };
 struct DefaultAllocator { const void* pVtbl; };
-extern IAllocator* g_0000000141F2E780; // 0x0000000141F2E780
+extern IAllocator* g_pAllocator; // 0x0000000141F2E780
 extern const char g_0000000141788AB8[]; // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8; // 0x0000000141F2E6B8
-inline IAllocator* GetAllocator(){IAllocator* p=g_0000000141F2E780;if(!p){g_0000000141F2E6B8.pVtbl=g_0000000141788AB8;p=(IAllocator*)&g_0000000141F2E6B8;g_0000000141F2E780=p;}return p;}
+extern DefaultAllocator g_DefaultAllocator; // 0x0000000141F2E6B8
+inline IAllocator* GetAllocator(){IAllocator* p=g_pAllocator;if(!p){g_DefaultAllocator.pVtbl=g_0000000141788AB8;p=(IAllocator*)&g_DefaultAllocator;g_pAllocator=p;}return p;}
 struct Array_1407BBD10;
 void sub_00000001407BBD10(Array_1407BBD10*); // 0x00000001407BBD10
 void* sub_00000001407B9990(); // 0x00000001407B9990

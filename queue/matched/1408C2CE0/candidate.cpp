@@ -15,7 +15,7 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014091C340(void* pItem);   // 0x000000014091C340
+void Release(void* pItem);   // 0x000000014091C340
 // iblis: differs releases the object it is given; the caller passes it in rcx
 void sub_000000014084CCB0(void*); // 0x000000014084CCB0
 
@@ -54,7 +54,7 @@ struct LinkedRef_1408C5A50
     ~LinkedRef_1408C5A50()
     {
         if (p)
-            sub_000000014091C340(p);
+            Release(p);
     }
 };
 

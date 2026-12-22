@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,25 +260,25 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141EFC118;   // 0x0000000141EFC118
-extern void* g_0000000141DEA160;   // 0x0000000141DEA160
+extern void* FileOptions_descriptor_;   // 0x0000000141EFC118
+extern void* FileOptions_default_instance_;   // 0x0000000141DEA160
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern void* g_0000000141EFC130;   // 0x0000000141EFC130
-extern void* g_0000000141EFBFF8;   // 0x0000000141EFBFF8
+extern void* FileOptions_reflection_;   // 0x0000000141EFC130
+extern void* MessageOptions_descriptor_;   // 0x0000000141EFBFF8
 extern void* g_0000000141DEA288;   // 0x0000000141DEA288
 extern const int g_0000000141758510[];   // 0x0000000141758510
-extern void* g_0000000141EFC138;   // 0x0000000141EFC138
-extern void* g_0000000141EFC108;   // 0x0000000141EFC108
-extern void* g_0000000141DEA148;   // 0x0000000141DEA148
+extern void* MessageOptions_reflection_;   // 0x0000000141EFC138
+extern void* LogMessageOptions_descriptor_;   // 0x0000000141EFC108
+extern void* LogMessageOptions_default_instance_;   // 0x0000000141DEA148
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* g_0000000141EFC120;   // 0x0000000141EFC120
-extern void* g_0000000141EFC100;   // 0x0000000141EFC100
+extern void* LogMessageOptions_reflection_;   // 0x0000000141EFC120
+extern void* FieldOptions_descriptor_;   // 0x0000000141EFC100
 extern void* g_0000000141DEA140;   // 0x0000000141DEA140
 extern const int g_0000000141758530[];   // 0x0000000141758530
-extern void* g_0000000141EFC128;   // 0x0000000141EFC128
-extern void* g_0000000141EFC140;   // 0x0000000141EFC140
-extern void* g_0000000141EFC148;   // 0x0000000141EFC148
-extern void* g_0000000141DEA168;   // 0x0000000141DEA168
+extern void* FieldOptions_reflection_;   // 0x0000000141EFC128
+extern void* LogFieldOptions_descriptor_;   // 0x0000000141EFC140
+extern void* LogFieldOptions_reflection_;   // 0x0000000141EFC148
+extern void* LogFieldOptions_default_instance_;   // 0x0000000141DEA168
 extern const int g_0000000141749CD4_2[];   // 0x0000000141749CD4
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
@@ -289,32 +289,32 @@ void sub_0000000140818480()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("telemetry_extensions.proto"));
 #line 53 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\telemetry-standard-messages-blizzard\\1.0.1\\src\\telemetry_extensions.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141EFC118 = (void*)file->message_type(0);
+    FileOptions_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EFC118, (Message_140712050* const&)g_0000000141DEA160, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)FileOptions_descriptor_, (Message_140712050* const&)FileOptions_default_instance_, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141EFC130 = pReflection1;
-    g_0000000141EFBFF8 = pDescriptor1;
+    FileOptions_reflection_ = pReflection1;
+    MessageOptions_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EFBFF8, (Message_140712050* const&)g_0000000141DEA288, (const int*)g_0000000141758510, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)MessageOptions_descriptor_, (Message_140712050* const&)g_0000000141DEA288, (const int*)g_0000000141758510, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141EFC138 = pReflection3;
-    g_0000000141EFC108 = pDescriptor3;
+    MessageOptions_reflection_ = pReflection3;
+    LogMessageOptions_descriptor_ = pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EFC108, (Message_140712050* const&)g_0000000141DEA148, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)LogMessageOptions_descriptor_, (Message_140712050* const&)LogMessageOptions_default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor5 = (void*)file->message_type(3);
-    g_0000000141EFC120 = pReflection5;
-    g_0000000141EFC100 = pDescriptor5;
+    LogMessageOptions_reflection_ = pReflection5;
+    FieldOptions_descriptor_ = pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EFC100, (Message_140712050* const&)g_0000000141DEA140, (const int*)g_0000000141758530, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)FieldOptions_descriptor_, (Message_140712050* const&)g_0000000141DEA140, (const int*)g_0000000141758530, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
     void* pDescriptor7 = (void*)file->message_type(4);
-    g_0000000141EFC128 = pReflection7;
-    g_0000000141EFC140 = pDescriptor7;
-    g_0000000141EFC148 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EFC140, (Message_140712050* const&)g_0000000141DEA168, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
+    FieldOptions_reflection_ = pReflection7;
+    LogFieldOptions_descriptor_ = pDescriptor7;
+    LogFieldOptions_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)LogFieldOptions_descriptor_, (Message_140712050* const&)LogFieldOptions_default_instance_, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
 }

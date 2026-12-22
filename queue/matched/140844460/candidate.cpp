@@ -128,7 +128,7 @@ struct JsonMember
     JsonValue value;                        // 0x10
 };
 struct JsonObject;
-JsonMember** sub_0000000140069470(JsonObject* pObject, JsonMember** ppOut, const void* pName);   // 0x0000000140069470
+JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* pName);   // 0x0000000140069470
 struct JsonIterator
 {
     JsonMember* ptr;                        // 0x00
@@ -152,7 +152,7 @@ __forceinline JsonIterator MemberEnd(const JsonValue* pObject)
 __forceinline JsonMember* FindMember(const JsonValue* pObject, const char* szName)
 {
     JsonIterator it;
-    sub_0000000140069470((JsonObject*)pObject, &it.ptr, szName);
+    FindMember((JsonObject*)pObject, &it.ptr, szName);
     return it.ptr;
 }
 struct JsonRef_140844460
@@ -184,7 +184,7 @@ __forceinline void Assign(String_140069D50* pOut, String_000000014005D060&& tTex
 __forceinline bool ReadText(const JsonValue* pObject, const char* szName, String_140069D50* pOut)
 {
     JsonIterator it;
-    sub_0000000140069470((JsonObject*)pObject, &it.ptr, szName);
+    FindMember((JsonObject*)pObject, &it.ptr, szName);
     if (it == MemberEnd(pObject) || !it->value.IsString())
     {
         sub_0000000140069E00(pOut, 0, 0);

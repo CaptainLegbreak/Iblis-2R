@@ -156,17 +156,17 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct ProtoString_1413B9650
@@ -218,7 +218,7 @@ struct RepeatedPtrField_140724610
 };
 struct SubMerge_14075A760
 {
-    void sub_000000014075A760(const void* pFrom);   // 0x000000014075A760
+    void MergeFrom(const void* pFrom);   // 0x000000014075A760
 };
 SubMessage_140727B60* sub_0000000140727B60(Message_140727B60* pThis);   // 0x0000000140727B60
 SubMessage_14075D320* sub_000000014075D320(Message_14075D320* pThis);   // 0x000000014075D320
@@ -289,7 +289,7 @@ void Message_0000000140760030::MergeFrom(const Message_0000000140760030& from)
         }
         if (from.has_40())
         {
-            ((SubMerge_14075A760*)sub_0000000140727B60((Message_140727B60*)this))->sub_000000014075A760(from.get_40());
+            ((SubMerge_14075A760*)sub_0000000140727B60((Message_140727B60*)this))->MergeFrom(from.get_40());
         }
         if (from.has_48())
         {

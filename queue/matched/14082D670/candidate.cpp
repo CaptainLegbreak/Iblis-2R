@@ -17,7 +17,7 @@ struct Counted_14082D670
     char unk0x00[0xC4];
     volatile long nRefCount;                // 0xC4
 };
-void sub_000000014091E930(Counted_14082D670* pObject);   // 0x000000014091E930
+void Release(Counted_14082D670* pObject);   // 0x000000014091E930
 // iblis: differs drops one reference to the object; the void declarations elsewhere leave out its argument
 
 // A reference-counting pointer.
@@ -37,7 +37,7 @@ struct Ref_14082D670
     ~Ref_14082D670()
     {
         if (pObject)
-            sub_000000014091E930(pObject);
+            Release(pObject);
     }
 };
 

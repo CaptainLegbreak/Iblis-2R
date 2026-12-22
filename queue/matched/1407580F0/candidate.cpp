@@ -3,12 +3,12 @@ struct Deletable_1407580F0
 {
     virtual ~Deletable_1407580F0();
 };
-extern void* g_0000000141DDCEB0;   // 0x0000000141DDCEB0
-extern void* g_0000000141EF8610;   // 0x0000000141EF8610
+extern void* StatEntry_default_instance_;   // 0x0000000141DDCEB0
+extern void* StatEntry_reflection_;   // 0x0000000141EF8610
 
 // 0x00000001407580F0
 void sub_00000001407580F0()
 {
-    delete static_cast<Deletable_1407580F0*>(g_0000000141DDCEB0);
-    delete static_cast<Deletable_1407580F0*>(g_0000000141EF8610);
+    delete static_cast<Deletable_1407580F0*>(StatEntry_default_instance_);
+    delete static_cast<Deletable_1407580F0*>(StatEntry_reflection_);
 }

@@ -1,6 +1,6 @@
 extern const char g_0000000141717B20[];   // 0x0000000141717B20
 extern const char g_0000000141753618[];   // 0x0000000141753618
-void Payload_1402A5F00(void* pTo, void* pFrom);   // 0x00000001402A5050
+void String_1402A5050(void* pTo, void* pFrom);   // 0x00000001402A5050
 
 struct Callable_1407BC3D0
 {
@@ -21,7 +21,7 @@ Callable_1407BC3D0* sub_00000001407BC3D0(Callable_1407BC3D0* pThis, Callable_140
     pThis->pFirst = nullptr;
     pThis->pSecond = nullptr;
     pWhere->nValue = pThis->nValue;
-    Payload_1402A5F00(&pWhere->tObject, &pThis->tObject);
+    String_1402A5050(&pWhere->tObject, &pThis->tObject);
     pWhere->pVTable = g_0000000141753618;
     return pWhere;
 }

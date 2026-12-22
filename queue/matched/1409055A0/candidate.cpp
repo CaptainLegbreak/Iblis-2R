@@ -19,7 +19,7 @@ struct World_1409055A0
     char tQueue[0x8];       // 0x25F78
 };
 
-Registry_1409055A0* sub_00000001405A5AC0(void* pContext);   // 0x00000001405A5AC0
+Registry_1409055A0* Assure(void* pContext);   // 0x00000001405A5AC0
 World_1409055A0* sub_000000014085BA30();   // 0x000000014085BA30
 // iblis: differs returns the object handed to the next call
 void sub_00000001408D62C0(void* pQueue, void* pData);   // 0x00000001408D62C0
@@ -27,7 +27,7 @@ void sub_00000001408D62C0(void* pQueue, void* pData);   // 0x00000001408D62C0
 // 0x00000001409055A0
 void sub_00000001409055A0(void* pContext, unsigned int nId)
 {
-    Registry_1409055A0* pRegistry = sub_00000001405A5AC0(pContext);
+    Registry_1409055A0* pRegistry = Assure(pContext);
     Entry_1409055A0* pEntry = &pRegistry->pEntries[pRegistry->ppPages[(nId >> 8) & 0xFFF][nId & 0xFF]];
     sub_00000001408D62C0(sub_000000014085BA30()->tQueue, pEntry->pData);
 }

@@ -56,8 +56,8 @@ struct IntVector_1408BCDB0
     }
 };
 struct sub_00000001408C5CF0_Tail;
-void sub_00000001408C1080(sub_00000001408C5CF0_Tail* pDest, const sub_00000001408C5CF0_Tail* pSource);   // 0x00000001408C1080
-IntVector_1408BCDB0::IntVector_1408BCDB0(IntVector_1408BCDB0&& t) { sub_00000001408C1080((sub_00000001408C5CF0_Tail*)this, (const sub_00000001408C5CF0_Tail*)&t); }
+void WideString_00000001408C1080(sub_00000001408C5CF0_Tail* pDest, const sub_00000001408C5CF0_Tail* pSource);   // 0x00000001408C1080
+IntVector_1408BCDB0::IntVector_1408BCDB0(IntVector_1408BCDB0&& t) { WideString_00000001408C1080((sub_00000001408C5CF0_Tail*)this, (const sub_00000001408C5CF0_Tail*)&t); }
 
 struct Block_1408BCDB0 { float a[4][4]; };
 

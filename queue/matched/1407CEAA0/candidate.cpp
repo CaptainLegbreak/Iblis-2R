@@ -25,7 +25,7 @@ String_140088E90* sub_0000000140BC5040(String_0000000140037770* pResult, int nVa
 
 double sub_0000000141584370(const char* szText);   // 0x0000000141584370
 // iblis: differs atof: the verified unit declares it as a void forwarder; here its double result is read
-int sub_00000001415762C0(const char* szText);   // 0x00000001415762C0
+int atoi(const char* szText);   // 0x00000001415762C0
 
 struct CVar_1407CEAA0
 {
@@ -62,6 +62,6 @@ void sub_00000001407CEAA0(CVar_1407CEAA0* pCVar, int nValue)
         sub_0000000140BB4BD0()->Free(pMemory);
     }
     pCVar->fValue = (float)sub_0000000141584370(pCVar->tValue.pData);
-    pCVar->nValue = sub_00000001415762C0(pCVar->tValue.pData);
+    pCVar->nValue = atoi(pCVar->tValue.pData);
     pCVar->nFlags |= 0x10000;
 }

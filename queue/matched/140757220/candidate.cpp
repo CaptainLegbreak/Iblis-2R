@@ -4,11 +4,11 @@ struct Deletable_140757220
     virtual ~Deletable_140757220();
 };
 extern void* g_0000000141DDCEA8;   // 0x0000000141DDCEA8
-extern void* g_0000000141EF8600;   // 0x0000000141EF8600
+extern void* GameplaySettings_reflection_;   // 0x0000000141EF8600
 
 // 0x0000000140757220
 void sub_0000000140757220()
 {
     delete static_cast<Deletable_140757220*>(g_0000000141DDCEA8);
-    delete static_cast<Deletable_140757220*>(g_0000000141EF8600);
+    delete static_cast<Deletable_140757220*>(GameplaySettings_reflection_);
 }

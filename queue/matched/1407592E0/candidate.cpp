@@ -159,7 +159,7 @@ void* sub_00000001407591F0(void* p1, void* p2);   // 0x00000001407591F0
 extern const char g_0000000141751CC8[];   // 0x0000000141751CC8
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern Deletable_0000000140759270* g_0000000141DDCEB8;   // 0x0000000141DDCEB8
+extern Deletable_0000000140759270* Skill_default_instance_;   // 0x0000000141DDCEB8
 extern const char g_0000000141751C30[];   // 0x0000000141751C30
 extern Deletable_0000000140759270* g_0000000141DDCEC0;   // 0x0000000141DDCEC0
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
@@ -240,7 +240,7 @@ void protobuf_AddDesc_common_skill_state_2eproto()
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140A808C0(g_0000000141751A90, 261);
     InternalRegisterGeneratedFile("common_skill_state.proto", (void (*)(void*, void*))&sub_00000001407591F0);
-    g_0000000141DDCEB8 = (Deletable_0000000140759270*)new Object1_1407592E0;
+    Skill_default_instance_ = (Deletable_0000000140759270*)new Object1_1407592E0;
     g_0000000141DDCEC0 = (Deletable_0000000140759270*)new Object2_1407592E0;
     sub_0000000140A6C280(&sub_0000000140759270);
 }

@@ -29,13 +29,13 @@ struct Storage_1408342B0
     Listener_1408342B0* pListenersEnd;          // 0x70
 };
 
-Storage_1408342B0* sub_00000001405A7410(Registry_1408342B0* pRegistry);   // 0x00000001405A7410
+Storage_1408342B0* Assure(Registry_1408342B0* pRegistry);   // 0x00000001405A7410
 
 // Removes the entity's component: tells the listeners, swap-removes it from the sparse set, then lets the storage drop it.
 // 0x0000000140833480
 void sub_0000000140833480(Registry_1408342B0* pRegistry, unsigned int nEntity)
 {
-    Storage_1408342B0* pStorage = sub_00000001405A7410(pRegistry);
+    Storage_1408342B0* pStorage = Assure(pRegistry);
     Listener_1408342B0* pEnd = pStorage->pListenersEnd;
     for (Listener_1408342B0* p = pStorage->pListenersBegin; p != pEnd; ++p)
         p->pfnCall(p->pContext, pRegistry, nEntity);
