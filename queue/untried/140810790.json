@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 09:05:40Z",
   "reason": "not attempted by 2r-6yyw (large)"
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "time": "2026-12-22 12:24:20Z",
+  "reason": "PopcornFX text loader (its allocation hooks and message), probably library code"
  }
 ]
