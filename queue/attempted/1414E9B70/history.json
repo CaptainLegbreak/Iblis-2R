@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:45:29Z",
+  "released": "2026-12-22 18:22:59Z",
+  "reason": "near miss: addressing operand order and an rsi/r14 swap",
+  "compiles": 19,
+  "distance": 1004,
+  "last_problem": "sub_00000001414E9B70: ours is 353 bytes, the original is 349",
+  "best": true
+ }
+]
