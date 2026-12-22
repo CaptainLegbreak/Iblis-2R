@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014139CBA0",
+ "target": "sub_000000014139CBA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FileBuf_14139CBA0::setp, FileBuf_14139CBA0::setg, FileBuf_14139CBA0::_BaseInitState, FileBuf_14139CBA0::_Init, FileBuf_14139CBA0::_Reset_back, FileBuf_14139CBA0::close"
+ ],
+ "functions_verified": [
+  "0x000000014139CBA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ff2e5ee4557057dd82a786c87a76cde6aae289d2d1e0d87726075810d5190ba2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:32:50",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 01:52:19Z",
+   "released": "2026-12-21 01:55:05Z",
+   "reason": "only the _Stinit load position differs",
+   "compiles": 7,
+   "distance": 12,
+   "last_problem": "sub_000000014139CBA0+0xcb: g_0000000141F71B00 is marked 0x141f71b00 but the original uses 0x14139ccef",
+   "best": true
+  }
+ ]
+}

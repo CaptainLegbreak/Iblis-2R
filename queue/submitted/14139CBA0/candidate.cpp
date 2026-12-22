@@ -16,6 +16,7 @@ extern _Mbstatet_14139D070 g_0000000141F71B00;   // 0x0000000141F71B00
 // iblis: differs it is the filebuf initial state, an _Mbstatet (8 bytes) copied whole into _State
 
 extern const char g_0000000141802B48[];   // 0x0000000141802B48
+// iblis: differs this unit declares it on its own view of the same types
 
 struct FileBuf_14139CBA0
 {
@@ -71,8 +72,8 @@ struct FileBuf_14139CBA0
         _IPfirst = &_Pfirst;
         _IGnext = &_Gnext;
         _IPnext = &_Pnext;
-        _IGcount = &_Gcount;
         _IPcount = &_Pcount;
+        _IGcount = &_Gcount;
         setp(nullptr, nullptr);
         _Mbstatet_14139D070 tCopy = tState;
         setg(nullptr, nullptr, nullptr);
