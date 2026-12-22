@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 03:17:28Z",
   "reason": "after the call to the protected 0x140105ED0 the body runs into inline anti-tamper junk (opaque predicates, rdtsc, junk calls); protected code, not a target"
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 03:33:12Z",
+  "reason": "Arxan-woven tail (opaque predicates after 0x140105ED0): not a target"
  }
 ]
