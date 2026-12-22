@@ -1,59 +1,42 @@
-// Writes the message's three optional sub-message fields, then any unknown fields.
-struct Node_1407431E0
-{
-    void* p0;
-    void* p8;
-};
-
-struct Metadata_1407431E0
-{
-    Node_1407431E0* pNode;
-    bool HasFields() const
-    {
-        return pNode && pNode->p8;
-    }
-
-    unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
-};
-
-struct IMessage;
-
-unsigned char* sub_00000001407131E0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x00000001407131E0
-unsigned char* sub_00000001407251B0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x00000001407251B0
-unsigned char* sub_00000001407252D0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x00000001407252D0
-
-struct Message_1407431E0;
-extern Message_1407431E0* g_0000000141DDCE28;   // 0x0000000141DDCE28
-// iblis: differs this is the message's default instance; the field reads need its type
-
-struct Message_1407431E0
-{
-    void* pVtbl;                                                  // 0x00
-    Metadata_1407431E0 tMetadata;                                 // 0x08
-    union { unsigned char nFirstByte; unsigned int nHasBits; };   // 0x10
-    int nCachedSize;                                              // 0x14
-    IMessage* pFirst;   // 0x18
-    IMessage* pSecond;   // 0x20
-    IMessage* pThird;   // 0x28
-
-    bool HasBit(int nIndex) const
-    {
-        return (nHasBits >> nIndex) & 1;
-    }
-
-    unsigned char* Serialize(unsigned char* pTarget);
-};
+// Blizzard::Telemetry::Fenway::Client::CharacterConverted::SerializeWithCachedSizesToArray, as protoc wrote it in frontend_character_converted.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "frontend_character_converted.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "frontend_character_converted.ltcg.h"
 
 // 0x00000001407431E0
-unsigned char* Message_1407431E0::Serialize(unsigned char* pTarget)
-{
-    if (nFirstByte & 1)
-        pTarget = sub_00000001407131E0(1, pFirst ? pFirst : g_0000000141DDCE28->pFirst, pTarget);
-    if (HasBit(1))
-        pTarget = sub_00000001407251B0(2, pSecond ? pSecond : g_0000000141DDCE28->pSecond, pTarget);
-    if (HasBit(2))
-        pTarget = sub_00000001407252D0(3, pThird ? pThird : g_0000000141DDCE28->pThird, pTarget);
-    if (tMetadata.HasFields())
-        return tMetadata.Get(pTarget);
-    return pTarget;
+::google::protobuf::uint8* Blizzard::Telemetry::Fenway::Client::CharacterConverted::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Blizzard.Telemetry.Fenway.Client.CharacterConverted)
+  // optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+  if (has_user_data()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->user_data(), target);
+  }
+
+  // optional .Blizzard.Telemetry.Fenway.Client.CharacterDetails character_details = 2;
+  if (has_character_details()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        2, this->character_details(), target);
+  }
+
+  // optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 3;
+  if (has_game_context()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        3, this->game_context(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Blizzard.Telemetry.Fenway.Client.CharacterConverted)
+  return target;
 }

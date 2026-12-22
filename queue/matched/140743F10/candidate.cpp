@@ -1,88 +1,30 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;
-    unsigned long long nSize;
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Message_140748E70
-{
-    void Clear();   // 0x0000000140748E70
-};
-
-struct Message_140743F10
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int aHasBits[1];
-    int nCachedSize;
-    Message_140748E70* pSub;
-    int nField20;
-    int nField24;
-    int nField28;
-    int nField2C;
-    int nField30;
-
-    void Clear();
-};
+// Blizzard::Telemetry::Fenway::Client::MouseClick::Clear, as protoc wrote it in client_mouse_click.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "client_mouse_click.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000140743F10
-void Message_140743F10::Clear()
-{
-    if (aHasBits[0] & 63)
-    {
-        memset(&nField20, 0, (char*)&nField30 - (char*)&nField20 + sizeof(nField30));
-        if (aHasBits[0] & 1)
-        {
-            if (pSub)
-                pSub->Clear();
-        }
+void Blizzard::Telemetry::Fenway::Client::MouseClick::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<MouseClick*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 63) {
+    ZR_(mouse_x_, screen_height_);
+    if (has_user_data()) {
+      if (user_data_ != NULL) user_data_->::Blizzard::Telemetry::Fenway::Client::UserData::Clear();
     }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

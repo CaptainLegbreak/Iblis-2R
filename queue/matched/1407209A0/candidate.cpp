@@ -1,87 +1,49 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizesToArray
-// as protoc 2.6.1 writes it (drafted by tools/pbtoarray.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_array_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Object_140748C30 : public ::google::protobuf::Message
-{
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Object_140748C30>(int field_number, const Object_140748C30& value, uint8* target);   // 0x00000001407131E0
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Object_140720390 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Object_140748C30& field_18() const { return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline ::google::protobuf::uint64 field_20() const { return field_20_; }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline ::google::protobuf::uint64 field_28() const { return field_28_; }
-    inline bool has_field_38() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline ::google::protobuf::int32 field_38() const { return field_38_; }
-    inline bool has_field_30() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline ::google::protobuf::uint64 field_30() const { return field_30_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Object_140720390* default_instance_;   // 0x0000000141DDCD58
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;
-    inline int GetCachedSize() const { return _cached_size_; }
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Object_140748C30* field_18_;   // 0x18
-    ::google::protobuf::uint64 field_20_;   // 0x20
-    ::google::protobuf::uint64 field_28_;   // 0x28
-    ::google::protobuf::uint64 field_30_;   // 0x30
-    ::google::protobuf::int32 field_38_;   // 0x38
-};
+// Blizzard::Telemetry::Fenway::Client::BGSUtilQueryAttempt::SerializeWithCachedSizesToArray, as protoc wrote it in network_bgs_util_query_attempt.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "network_bgs_util_query_attempt.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "network_bgs_util_query_attempt.ltcg.h"
 
 // 0x00000001407209A0
-::google::protobuf::uint8* Object_140720390::SerializeWithCachedSizesToArray(
+::google::protobuf::uint8* Blizzard::Telemetry::Fenway::Client::BGSUtilQueryAttempt::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
-  // optional .Object_140748C30 field_18 = 1;
-  if (has_field_18()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        1, this->field_18(), target);
+  // @@protoc_insertion_point(serialize_to_array_start:Blizzard.Telemetry.Fenway.Client.BGSUtilQueryAttempt)
+  // optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+  if (has_user_data()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->user_data(), target);
   }
 
-  // optional uint64 field_20 = 2;
-  if (has_field_20()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteUInt64ToArray(2, this->field_20(), target);
+  // optional uint64 attempt_duration_ms = 2;
+  if (has_attempt_duration_ms()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(2, this->attempt_duration_ms(), target);
   }
 
-  // optional uint64 field_28 = 3;
-  if (has_field_28()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteUInt64ToArray(3, this->field_28(), target);
+  // optional uint64 time_since_last_attempt_ms = 3;
+  if (has_time_since_last_attempt_ms()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(3, this->time_since_last_attempt_ms(), target);
   }
 
-  // optional int32 field_38 = 4;
-  if (has_field_38()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(4, this->field_38(), target);
+  // optional .Blizzard.Telemetry.Fenway.Client.BGSUtilError error = 4;
+  if (has_error()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteEnumToArray(
+      4, this->error(), target);
   }
 
-  // optional uint64 field_30 = 5;
-  if (has_field_30()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteUInt64ToArray(5, this->field_30(), target);
+  // optional uint64 bgs_error = 5;
+  if (has_bgs_error()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(5, this->bgs_error(), target);
   }
 
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Blizzard.Telemetry.Fenway.Client.BGSUtilQueryAttempt)
   return target;
 }

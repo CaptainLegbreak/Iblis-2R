@@ -1,42 +1,27 @@
-#include "D2R/Allocator.h"
-extern const char g_000000014174B8E8[];   // 0x000000014174B8E8
+// Blizzard::Telemetry::Fenway::Client::GameStarted::New, as protoc wrote it in game_started.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#include "game_started.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Object_140728540
-{
-    const void* pVtbl;              // 0x00
-    void* p08;                      // 0x08
-    void* p10;                      // 0x10
-    void* p18;                      // 0x18
-    void* p20;                      // 0x20
-    void* p28;                      // 0x28
-    int n30;                        // 0x30
-    void* p38;                      // 0x38
-    void* p40;                      // 0x40
-    void* p48;                      // 0x48
-    void* p50;                      // 0x50
-};
-
-inline Object_140728540* Construct_140728540(void* pMemory)
-{
-    Object_140728540* pObject = (Object_140728540*)pMemory;
-    pObject->pVtbl = g_000000014174B8E8;
-    pObject->p08 = 0;
-    pObject->p20 = 0;
-    pObject->p28 = 0;
-    pObject->n30 = 0;
-    pObject->p10 = 0;
-    pObject->p18 = 0;
-    pObject->p38 = 0;
-    pObject->p40 = 0;
-    pObject->p48 = 0;
-    pObject->p50 = 0;
-    return pObject;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GameStarted::SharedCtor() {
+  _cached_size_ = 0;
+  user_data_ = NULL;
+  inventory_state_ = NULL;
+  skill_state_ = NULL;
+  character_details_ = NULL;
+  game_context_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-// Allocates a new, empty object from the default allocator.
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GameStarted::GameStarted()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GameStarted)
+}
+
 // 0x0000000140728540
-Object_140728540* sub_0000000140728540()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Object_140728540), 16);
-    return pMemory ? Construct_140728540(pMemory) : nullptr;
+Blizzard::Telemetry::Fenway::Client::GameStarted* Blizzard::Telemetry::Fenway::Client::GameStarted::New() const {
+  return new GameStarted;
 }

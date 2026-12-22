@@ -1,85 +1,51 @@
-// Ported by tools/clone_port.py from the verified 0x0000000140D65A00 (Object_140742EB0::MergePartialFromCodedStream): the same code once relocations are masked.
-// A protobuf 2.6 generated message: sub_0000000140742EB0 as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format.h"
-
-class Message_140748F50;
-bool sub_00000001407130C0(::google::protobuf::io::CodedInputStream* input, Message_140748F50* value);   // 0x00000001407130C0
-class Message_14075B8D0;
-class CodedInput_14122C5C0;
-class Message_14073D9F0;
-bool sub_0000000140724AF0(CodedInput_14122C5C0* input, Message_14073D9F0* value);   // 0x0000000140724AF0
-class Message_14073FB60;
-bool sub_0000000140724C10(::google::protobuf::io::CodedInputStream* input, Message_14073FB60* value);   // 0x0000000140724C10
-
-
-
-void* mutable_field2(void* pThis);   // 0x00000001404E56B0
-
-// the message whose vtable at slot 0 has 0x0000000140D65820 (its deleting destructor)
-class Object_140742EB0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Message_140748F50* mutable_field1();   // 0x0000000140718AE0
-    Message_14073FB60* mutable_field3();   // 0x00000001404E5770
-
-    Object_140742EB0();
-
-    bool sub_0000000140742EB0(::google::protobuf::io::CodedInputStream* input);
-
-private:
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    void* field1_;
-    void* field2_;
-    void* field3_;
-};
+// Blizzard::Telemetry::Fenway::Client::CharacterConverted::MergePartialFromCodedStream, as protoc wrote it in frontend_character_converted.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "frontend_character_converted.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "frontend_character_converted.ltcg.h"
 
 // 0x0000000140742EB0
-bool Object_140742EB0::sub_0000000140742EB0(::google::protobuf::io::CodedInputStream* input)
-{
+bool Blizzard::Telemetry::Fenway::Client::CharacterConverted::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:Blizzard.Telemetry.Fenway.Client.CharacterConverted)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Message_140748F50 field1 = 1;
+      // optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_00000001407130C0(input, mutable_field1()));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_user_data()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_character_details;
         break;
       }
 
-      // optional Message_14075B8D0 field2 = 2;
+      // optional .Blizzard.Telemetry.Fenway.Client.CharacterDetails character_details = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
-          DO_(sub_0000000140724AF0(reinterpret_cast<CodedInput_14122C5C0*>(input), reinterpret_cast<Message_14073D9F0*>(mutable_field2(reinterpret_cast<void*>(this)))));
+         parse_character_details:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_character_details()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(26)) goto parse_field3;
+        if (input->ExpectTag(26)) goto parse_game_context;
         break;
       }
 
-      // optional Message_14073FB60 field3 = 3;
+      // optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 3;
       case 3: {
         if (tag == 26) {
-         parse_field3:
-          DO_(sub_0000000140724C10(input, mutable_field3()));
+         parse_game_context:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_game_context()));
         } else {
           goto handle_unusual;
         }
@@ -101,8 +67,10 @@ bool Object_140742EB0::sub_0000000140742EB0(::google::protobuf::io::CodedInputSt
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:Blizzard.Telemetry.Fenway.Client.CharacterConverted)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:Blizzard.Telemetry.Fenway.Client.CharacterConverted)
   return false;
 #undef DO_
 }

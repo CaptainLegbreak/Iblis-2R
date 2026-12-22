@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// Blizzard::Telemetry::Fenway::Client::CharacterDetails::GetMetadata, as protoc wrote it in common_character_details.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "common_character_details.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_000000014073D2E0(void* p1, void* p2);   // 0x000000014073D2E0
-extern void* g_0000000141EF8420;   // 0x0000000141EF8420
-extern void* g_0000000141EF8428;   // 0x0000000141EF8428
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+extern const ::google::protobuf::Descriptor* CharacterDetails_descriptor_;   // 0x0000000141EF8420
+extern const ::google::protobuf::internal::GeneratedMessageReflection* CharacterDetails_reflection_;   // 0x0000000141EF8428
+void protobuf_AssignDescriptorsOnce();   // 0x000000014073D2E0
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
 // 0x000000014073E4B0
-void** sub_000000014073E4B0(void* p1, void** pOut)
-{
-    sub_000000014073D2E0(p1, pOut);
-    pOut[0] = g_0000000141EF8420;
-    pOut[1] = g_0000000141EF8428;
-    return pOut;
+::google::protobuf::Metadata Blizzard::Telemetry::Fenway::Client::CharacterDetails::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = CharacterDetails_descriptor_;
+  metadata.reflection = CharacterDetails_reflection_;
+  return metadata;
 }

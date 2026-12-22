@@ -1,35 +1,45 @@
-#include "D2R/Allocator.h"
-extern const char g_000000014174DB80[];   // 0x000000014174DB80
+// Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated::New, as protoc wrote it in client_keybindings_updated.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "client_keybindings_updated.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct sub_0000000140738F80_Object
-{
-    const void* pVtbl;   // 0x00
-    void* p08;
-    void* p10;
-    void* p18;
-    void* p20;
-    void* p28;
-    int n30;
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static KeybindingsUpdated* KeybindingsUpdated_default_instance_;   // 0x0000000141DDCDE0
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-    sub_0000000140738F80_Object()
-        : pVtbl(g_000000014174DB80), p08(0)
-    {
-        p20 = 0;
-        p28 = 0;
-        n30 = 0;
-        p10 = 0;
-        p18 = 0;
-    }
-    // The class's allocation through the default allocator; it returns null on failure.
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated::SharedCtor() {
+  _cached_size_ = 0;
+  user_data_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// Creates the object in memory from the default allocator (a factory's create).
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated::KeybindingsUpdated()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.KeybindingsUpdated)
+}
+
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated::SharedDtor() {
+  if (this != KeybindingsUpdated_default_instance_) {
+    delete user_data_;
+  }
+}
+
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated::~KeybindingsUpdated() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.KeybindingsUpdated)
+  SharedDtor();
+}
+
 // 0x0000000140738F80
-sub_0000000140738F80_Object* sub_0000000140738F80()
-{
-    return new sub_0000000140738F80_Object;
+Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated* Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated::New() const {
+  return new KeybindingsUpdated;
 }

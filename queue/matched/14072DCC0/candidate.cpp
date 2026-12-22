@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails::GetMetadata, as protoc wrote it in game_boss_killed.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "game_boss_killed.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_000000014072CE50(void* p1, void* p2);   // 0x000000014072CE50
-extern void* g_0000000141EF8320;   // 0x0000000141EF8320
-extern void* g_0000000141EF8330;   // 0x0000000141EF8330
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+extern const ::google::protobuf::Descriptor* BossKilled_BossDetails_descriptor_;   // 0x0000000141EF8320
+extern const ::google::protobuf::internal::GeneratedMessageReflection* BossKilled_BossDetails_reflection_;   // 0x0000000141EF8330
+void protobuf_AssignDescriptorsOnce();   // 0x000000014072CE50
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
 // 0x000000014072DCC0
-void** sub_000000014072DCC0(void* p1, void** pOut)
-{
-    sub_000000014072CE50(p1, pOut);
-    pOut[0] = g_0000000141EF8320;
-    pOut[1] = g_0000000141EF8330;
-    return pOut;
+::google::protobuf::Metadata Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = BossKilled_BossDetails_descriptor_;
+  metadata.reflection = BossKilled_BossDetails_reflection_;
+  return metadata;
 }

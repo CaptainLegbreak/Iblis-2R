@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::GetMetadata, as protoc wrote it in game_quest_update.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "game_quest_update.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_0000000140722210(void* p1, void* p2);   // 0x0000000140722210
-extern void* g_0000000141EF8290;   // 0x0000000141EF8290
-extern void* g_0000000141EF8288;   // 0x0000000141EF8288
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+extern const ::google::protobuf::Descriptor* QuestUpdate_QuestProgressDetails_descriptor_;   // 0x0000000141EF8290
+extern const ::google::protobuf::internal::GeneratedMessageReflection* QuestUpdate_QuestProgressDetails_reflection_;   // 0x0000000141EF8288
+void protobuf_AssignDescriptorsOnce();   // 0x0000000140722210
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
 // 0x0000000140723260
-void** sub_0000000140723260(void* p1, void** pOut)
-{
-    sub_0000000140722210(p1, pOut);
-    pOut[0] = g_0000000141EF8290;
-    pOut[1] = g_0000000141EF8288;
-    return pOut;
+::google::protobuf::Metadata Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = QuestUpdate_QuestProgressDetails_descriptor_;
+  metadata.reflection = QuestUpdate_QuestProgressDetails_reflection_;
+  return metadata;
 }

@@ -1,45 +1,38 @@
-struct Unknown_14074CA20
-{
-    void* p0;                  // 0x00
-    void* p8;                           // 0x08 (non-null when there are unknown fields)
-};
+// Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::SerializeWithCachedSizes, as protoc wrote it in client_settings_updated.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "client_settings_updated.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct String_14074CA20;
-
-struct Message_14071DB90
-{
-    void* pVtbl;                            // 0x00
-    Unknown_14074CA20* pUnknown;            // 0x08
-    unsigned int nHasBits;                  // 0x10
-    char unk0x14[0x04];
-    String_14074CA20* pField1;              // 0x18
-    String_14074CA20* pField2;              // 0x20
-    String_14074CA20* pField3;              // 0x28
-    bool bField4;                           // 0x30
-};
-
-void sub_0000000140A6BA30(void* pTarget, int nValue);   // 0x0000000140A6BA30
-void sub_0000000140A6BC10(void* pTarget, unsigned long long nValue);   // 0x0000000140A6BC10
-void sub_0000000140A7C730(int nField, const String_14074CA20* pValue, void* pOutput);   // 0x0000000140A7C730
-void Forward(Unknown_14074CA20** ppUnknown, void* pOutput);   // 0x0000000140A6CB10
-
-// Serializes a message with three optional strings (fields 1 to 3) and an optional bool (field 4),
-// then any unknown fields.
 // 0x000000014071DB90
-void sub_000000014071DB90(Message_14071DB90* pThis, void* pOutput)
-{
-    if (*(unsigned char*)&pThis->nHasBits & 1)
-        sub_0000000140A7C730(1, pThis->pField1, pOutput);
-    if ((unsigned char)(pThis->nHasBits >> 1) & 1)
-        sub_0000000140A7C730(2, pThis->pField2, pOutput);
-    if ((unsigned char)(pThis->nHasBits >> 2) & 1)
-        sub_0000000140A7C730(3, pThis->pField3, pOutput);
-    if ((unsigned char)(pThis->nHasBits >> 3) & 1)
-    {
-        const bool bValue = pThis->bField4;
-        sub_0000000140A6BA30(pOutput, 0x20);
-        sub_0000000140A6BA30(pOutput, bValue ? 1 : 0);
-    }
-    if (pThis->pUnknown && pThis->pUnknown->p8)
-        Forward(&pThis->pUnknown, pOutput);
+void Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption)
+  // optional string option_name = 1;
+  if (has_option_name()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->option_name(), output);
+  }
+
+  // optional string old_value = 2;
+  if (has_old_value()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      2, this->old_value(), output);
+  }
+
+  // optional string new_value = 3;
+  if (has_new_value()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      3, this->new_value(), output);
+  }
+
+  // optional bool in_frontend = 4;
+  if (has_in_frontend()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(4, this->in_frontend(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption)
 }

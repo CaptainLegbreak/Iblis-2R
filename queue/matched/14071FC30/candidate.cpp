@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// Blizzard::Telemetry::Fenway::Client::D2RServiceDisconnect::GetMetadata, as protoc wrote it in network_d2rservices_disconnect.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "network_d2rservices_disconnect.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_000000014071EF70(void* p1, void* p2);   // 0x000000014071EF70
-extern void* g_0000000141EF8238;   // 0x0000000141EF8238
-extern void* g_0000000141EF8230;   // 0x0000000141EF8230
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+extern const ::google::protobuf::Descriptor* D2RServiceDisconnect_descriptor_;   // 0x0000000141EF8238
+extern const ::google::protobuf::internal::GeneratedMessageReflection* D2RServiceDisconnect_reflection_;   // 0x0000000141EF8230
+void protobuf_AssignDescriptorsOnce();   // 0x000000014071EF70
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
 // 0x000000014071FC30
-void** sub_000000014071FC30(void* p1, void** pOut)
-{
-    sub_000000014071EF70(p1, pOut);
-    pOut[0] = g_0000000141EF8238;
-    pOut[1] = g_0000000141EF8230;
-    return pOut;
+::google::protobuf::Metadata Blizzard::Telemetry::Fenway::Client::D2RServiceDisconnect::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = D2RServiceDisconnect_descriptor_;
+  metadata.reflection = D2RServiceDisconnect_reflection_;
+  return metadata;
 }

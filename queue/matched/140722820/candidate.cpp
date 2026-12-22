@@ -1,69 +1,36 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern char g_000000014174AFB0[];   // 0x000000014174AFB0
+// Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::New, as protoc wrote it in game_quest_update.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "game_quest_update.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::SharedCtor() {
+  _cached_size_ = 0;
+  quest_id_ = 0u;
+  quest_title_id_ = 0u;
+  quest_step_ = 0u;
+  quest_step_description_id_ = 0u;
+  quest_duration_ms_ = GOOGLE_ULONGLONG(0);
+  complete_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_140722820
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned char n10, n11, n12, n13;   // 0x10
-    unsigned int n14, n18;   // 0x14
-    unsigned int n1C, n20;   // 0x1C
-    unsigned char n24, n25, n26, n27;   // 0x24
-    unsigned long long n28;   // 0x28
-    unsigned char n30;   // 0x30
-    char pad31[0x7];
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::QuestUpdate_QuestProgressDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.QuestUpdate.QuestProgressDetails)
+}
 
-    Object_140722820()
-    {
-        pVtbl = g_000000014174AFB0;
-        n08 = 0;
-        n14 = 0;
-        n18 = 0;
-        n1C = 0;
-        n20 = 0;
-        n24 = 0;
-        n25 = 0;
-        n26 = 0;
-        n27 = 0;
-        n28 = 0;
-        n30 = 0;
-        n10 = 0;
-        n11 = 0;
-        n12 = 0;
-        n13 = 0;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::~QuestUpdate_QuestProgressDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.QuestUpdate.QuestProgressDetails)
+  SharedDtor();
+}
 
-// Allocates the object on the default allocator and constructs it in place; null when the allocation fails.
 // 0x0000000140722820
-Object_140722820* sub_0000000140722820()
-{
-    return new (GetAllocator()->Allocate(0x38, 0x10)) Object_140722820;
+Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails* Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::New() const {
+  return new QuestUpdate_QuestProgressDetails;
 }

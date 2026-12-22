@@ -1,72 +1,25 @@
-
-#include <cstring>
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Message_14072FB70
-{
-    void* pVtbl;                // 0x00
-    UnknownFieldSet tUnknown;   // 0x08
-    int nHasBits;               // 0x10
-    int nCachedSize;            // 0x14
-    void* pValue;               // 0x18
-    void* pValue20;             // 0x20
-    bool bValue;                // 0x28
-
-    void Clear();
-};
+// Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::Clear, as protoc wrote it in game_player_died.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "game_player_died.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014072FB70
-void Message_14072FB70::Clear()
-{
-    memset(&pValue, 0, (char*)&bValue - (char*)&pValue + sizeof(bValue));
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+void Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<PlayerDied_PlayerDeathDetails*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  ZR_(total_gold_lost_, permanent_);
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

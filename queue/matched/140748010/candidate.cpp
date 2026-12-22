@@ -1,68 +1,49 @@
-// Writes two string fields and two optional sub-message fields, then unknown fields.
-struct IMessage;
-
-struct Node_140748010
-{
-    void* p0;
-    void* p8;
-};
-
-struct Metadata_140748010
-{
-    Node_140748010* pNode;
-    bool HasFields() const
-    {
-        return pNode && pNode->p8;
-    }
-
-    unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
-};
-
-struct String_140713C40
-{
-    const char* pData;
-    int nSize;
-};
-
-struct Message_140748010
-{
-    void* pVtbl;                                                // 0x00
-    Metadata_140748010 tMetadata;                               // 0x08
-    union { unsigned char nFirstByte; unsigned int nHasBits; }; // 0x10
-    int nCachedSize;                                            // 0x14
-    String_140713C40* pFirst;                                   // 0x18
-    String_140713C40* pSecond;                                  // 0x20
-    IMessage* pThird;                                           // 0x28
-    IMessage* pFourth;                                          // 0x30
-
-    bool HasBit(int nIndex) const
-    {
-        return (nHasBits >> nIndex) & 1;
-    }
-
-    unsigned char* Serialize(unsigned char* pTarget);
-};
-
-extern Message_140748010* g_0000000141DDCE48;   // 0x0000000141DDCE48
-// iblis: differs this is the message's default instance; the field reads need its type
-
-unsigned char* sub_0000000140713C40(int nField, const String_140713C40* pValue, unsigned char* pTarget);   // 0x0000000140713C40
-// iblis: differs returns unsigned char* target pointer in protobuf serializer
-unsigned char* sub_00000001407131E0(int nField, IMessage* pMessage, unsigned char* pTarget);               // 0x00000001407131E0
-unsigned char* sub_00000001407251B0(int nField, IMessage* pMessage, unsigned char* pTarget);               // 0x00000001407251B0
+// Blizzard::Telemetry::Fenway::Client::PlayerReport::SerializeWithCachedSizesToArray, as protoc wrote it in player_report.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "player_report.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "player_report.ltcg.h"
 
 // 0x0000000140748010
-unsigned char* Message_140748010::Serialize(unsigned char* pTarget)
-{
-    if (nFirstByte & 1)
-        pTarget = sub_0000000140713C40(1, pFirst, pTarget);
-    if (HasBit(1))
-        pTarget = sub_0000000140713C40(2, pSecond, pTarget);
-    if (HasBit(2))
-        pTarget = sub_00000001407131E0(3, pThird ? pThird : g_0000000141DDCE48->pThird, pTarget);
-    if (HasBit(3))
-        pTarget = sub_00000001407251B0(4, pFourth ? pFourth : g_0000000141DDCE48->pFourth, pTarget);
-    if (tMetadata.HasFields())
-        return tMetadata.Get(pTarget);
-    return pTarget;
+::google::protobuf::uint8* Blizzard::Telemetry::Fenway::Client::PlayerReport::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Blizzard.Telemetry.Fenway.Client.PlayerReport)
+  // optional string category = 1;
+  if (has_category()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        1, this->category(), target);
+  }
+
+  // optional string description = 2;
+  if (has_description()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        2, this->description(), target);
+  }
+
+  // optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 3;
+  if (has_user_data()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        3, this->user_data(), target);
+  }
+
+  // optional .Blizzard.Telemetry.Fenway.Client.CharacterDetails character_details = 4;
+  if (has_character_details()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        4, this->character_details(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Blizzard.Telemetry.Fenway.Client.PlayerReport)
+  return target;
 }

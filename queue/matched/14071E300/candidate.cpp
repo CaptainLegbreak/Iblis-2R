@@ -1,134 +1,44 @@
-// Clears the message: its two child messages, presence bits and unknown fields.
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+// Blizzard::Telemetry::Fenway::Client::SettingsUpdated::Clear, as protoc wrote it in client_settings_updated.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "client_settings_updated.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// protobuf's release GOOGLE_DCHECK (stubs/common.h): its dead LogFinisher/LogMessage temporaries keep rcx's home slot.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct ProtoString_1413B9650
-{
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
-
-    void Clear()
-    {
-        pData[0] = 0;
-        nSize = 0;
+// client_settings_updated.pb.cc, inlined here by link-time code generation
+__forceinline void Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::Clear() {
+  if (_has_bits_[0 / 32] & 15) {
+    if (has_option_name()) {
+      if (option_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        option_name_->clear();
+      }
     }
-};
-
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-
-struct UnknownField_14071E300
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields_14071E300
-{
-    UnknownField_14071E300* pData;   // 0x00
-    unsigned long long nSize;        // 0x08
-};
-
-struct UnknownFieldSet_14071E300
-{
-    UnknownFields_14071E300* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
+    if (has_old_value()) {
+      if (old_value_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        old_value_->clear();
+      }
     }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
+    if (has_new_value()) {
+      if (new_value_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        new_value_->clear();
+      }
     }
-};
-
-struct Message_140748E70;
-void sub_0000000140748E70(Message_140748E70* pThis);   // 0x0000000140748E70
-
-struct Child_14071E300
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_14071E300 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    ProtoString_1413B9650* pStr18;          // 0x18
-    ProtoString_1413B9650* pStr20;          // 0x20
-    ProtoString_1413B9650* pStr28;          // 0x28
-    unsigned char bFlag30;                  // 0x30
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear()
-    {
-        if (aHasBits[0] & 0x0F)
-        {
-            auto* pEmpty = g_0000000141DEAF58;
-            if (HasBit(0) && pStr18 != pEmpty)
-                pStr18->Clear();
-            if (HasBit(1) && pStr20 != pEmpty)
-                pStr20->Clear();
-            if (HasBit(2) && pStr28 != pEmpty)
-                pStr28->Clear();
-            bFlag30 = 0;
-        }
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Message_14071E300
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_14071E300 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    Message_140748E70* pFirst;              // 0x18
-    Child_14071E300* pSecond;               // 0x20
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+    in_frontend_ = false;
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
 // 0x000000014071E300
-void Message_14071E300::Clear()
-{
-    if (aHasBits[0] & 3)
-    {
-        if (HasBit(0) && pFirst)
-            sub_0000000140748E70(pFirst);
-        if (HasBit(1) && pSecond)
-            pSecond->Clear();
+void Blizzard::Telemetry::Fenway::Client::SettingsUpdated::Clear() {
+  if (_has_bits_[0 / 32] & 3) {
+    if (has_user_data()) {
+      if (user_data_ != NULL) user_data_->::Blizzard::Telemetry::Fenway::Client::UserData::Clear();
     }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    if (has_setting_option()) {
+      if (setting_option_ != NULL) setting_option_->::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::Clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

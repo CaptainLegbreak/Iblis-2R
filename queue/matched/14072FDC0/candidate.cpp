@@ -1,47 +1,30 @@
-struct Unknown_14074CA20
-{
-    void* p0;                  // 0x00
-    void* p8;                           // 0x08 (non-null when there are unknown fields)
-};
+// Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::SerializeWithCachedSizes, as protoc wrote it in game_player_died.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "game_player_died.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Message_14072FDC0
-{
-    void* pVtbl;                            // 0x00
-    Unknown_14074CA20* pUnknown;            // 0x08
-    unsigned int nHasBits;                  // 0x10
-    char unk0x14[0x04];
-    unsigned long long nField1;             // 0x18
-    unsigned long long nField2;             // 0x20
-    bool bField3;                           // 0x28
-};
-
-void sub_0000000140A6BA30(void* pTarget, int nValue);   // 0x0000000140A6BA30
-void sub_0000000140A6BC10(void* pTarget, unsigned long long nValue);   // 0x0000000140A6BC10
-void Forward(Unknown_14074CA20** ppUnknown, void* pOutput);   // 0x0000000140A6CB10
-
-// Serializes a message with two optional 64-bit varints (fields 1 and 2) and an optional bool (field 3),
-// then any unknown fields.
 // 0x000000014072FDC0
-void sub_000000014072FDC0(Message_14072FDC0* pThis, void* pOutput)
-{
-    if (*(unsigned char*)&pThis->nHasBits & 1)
-    {
-        const unsigned long long nValue = pThis->nField1;
-        sub_0000000140A6BA30(pOutput, 8);
-        sub_0000000140A6BC10(pOutput, nValue);
-    }
-    if ((unsigned char)(pThis->nHasBits >> 1) & 1)
-    {
-        const unsigned long long nValue = pThis->nField2;
-        sub_0000000140A6BA30(pOutput, 0x10);
-        sub_0000000140A6BC10(pOutput, nValue);
-    }
-    if ((unsigned char)(pThis->nHasBits >> 2) & 1)
-    {
-        const bool bValue = pThis->bField3;
-        sub_0000000140A6BA30(pOutput, 0x18);
-        sub_0000000140A6BA30(pOutput, bValue ? 1 : 0);
-    }
-    if (pThis->pUnknown && pThis->pUnknown->p8)
-        Forward(&pThis->pUnknown, pOutput);
+void Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Blizzard.Telemetry.Fenway.Client.PlayerDied.PlayerDeathDetails)
+  // optional int64 total_gold_lost = 1;
+  if (has_total_gold_lost()) {
+    ::google::protobuf::internal::WireFormatLite::WriteInt64(1, this->total_gold_lost(), output);
+  }
+
+  // optional int64 experience_lost = 2;
+  if (has_experience_lost()) {
+    ::google::protobuf::internal::WireFormatLite::WriteInt64(2, this->experience_lost(), output);
+  }
+
+  // optional bool permanent = 3;
+  if (has_permanent()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(3, this->permanent(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:Blizzard.Telemetry.Fenway.Client.PlayerDied.PlayerDeathDetails)
 }

@@ -1,57 +1,31 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern const char g_0000000141749D18[];   // 0x0000000141749D18
+// Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext::New, as protoc wrote it in client_game_opened.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "client_game_opened.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext::SharedCtor() {
+  _cached_size_ = 0;
+  opened_at_timestamp_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_14071A710
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    unsigned char n18, n19, n1A, n1B;   // 0x18
-    unsigned int n1C;
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext::GameClientOpened_OpeningContext()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GameClientOpened.OpeningContext)
+}
 
-    Object_14071A710()
-    {
-        pVtbl = g_0000000141749D18;
-        n08 = 0;
-        n10 = 0;
-        n18 = 0;
-        n19 = 0;
-        n1A = 0;
-        n1B = 0;
-        n1C = 0;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext::~GameClientOpened_OpeningContext() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GameClientOpened.OpeningContext)
+  SharedDtor();
+}
 
-// Allocates the object on the default allocator and constructs it in place; null when the allocation fails.
 // 0x000000014071A710
-Object_14071A710* sub_000000014071A710()
-{
-    return new (GetAllocator()->Allocate(0x20, 0x10)) Object_14071A710;
+Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext* Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext::New() const {
+  return new GameClientOpened_OpeningContext;
 }

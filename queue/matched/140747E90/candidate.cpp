@@ -1,67 +1,39 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it (drafted by
-// tools/pbserialize.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Message_1407480E0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const ::google::protobuf::string& field_18() const { return *field_18_; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const ::google::protobuf::string& field_20() const { return *field_20_; }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline const ::google::protobuf::Message& field_28() const { return field_28_ != NULL ? *field_28_ : *default_instance_->field_28_; }
-    inline bool has_field_30() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline const ::google::protobuf::Message& field_30() const { return field_30_ != NULL ? *field_30_ : *default_instance_->field_30_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_1407480E0* default_instance_;   // 0x0000000141DDCE48
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::string* field_18_;   // 0x18
-    ::google::protobuf::string* field_20_;   // 0x20
-    ::google::protobuf::Message* field_28_;   // 0x28
-    ::google::protobuf::Message* field_30_;   // 0x30
-};
+// Blizzard::Telemetry::Fenway::Client::PlayerReport::SerializeWithCachedSizes, as protoc wrote it in player_report.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "player_report.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000140747E90
-void Message_1407480E0::SerializeWithCachedSizes(
+void Blizzard::Telemetry::Fenway::Client::PlayerReport::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
-  // optional string field_18 = 1;
-  if (has_field_18()) {
+  // @@protoc_insertion_point(serialize_start:Blizzard.Telemetry.Fenway.Client.PlayerReport)
+  // optional string category = 1;
+  if (has_category()) {
     ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      1, this->field_18(), output);
+      1, this->category(), output);
   }
 
-  // optional string field_20 = 2;
-  if (has_field_20()) {
+  // optional string description = 2;
+  if (has_description()) {
     ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      2, this->field_20(), output);
+      2, this->description(), output);
   }
 
-  // optional message field_28 = 3;
-  if (has_field_28()) {
+  // optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 3;
+  if (has_user_data()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      3, this->field_28(), output);
+      3, this->user_data(), output);
   }
 
-  // optional message field_30 = 4;
-  if (has_field_30()) {
+  // optional .Blizzard.Telemetry.Fenway.Client.CharacterDetails character_details = 4;
+  if (has_character_details()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      4, this->field_30(), output);
+      4, this->character_details(), output);
   }
 
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Blizzard.Telemetry.Fenway.Client.PlayerReport)
 }

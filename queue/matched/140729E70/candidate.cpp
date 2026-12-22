@@ -1,57 +1,31 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern char g_000000014174BD68[];   // 0x000000014174BD68
+// Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails::New, as protoc wrote it in game_ended.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "game_ended.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails::SharedCtor() {
+  _cached_size_ = 0;
+  session_duration_ms_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_140729E70
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    unsigned char n18, n19, n1A, n1B;   // 0x18
-    unsigned int n1C;
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails::GameEnded_GameSessionDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GameEnded.GameSessionDetails)
+}
 
-    Object_140729E70()
-    {
-        pVtbl = g_000000014174BD68;
-        n08 = 0;
-        n10 = 0;
-        n18 = 0;
-        n19 = 0;
-        n1A = 0;
-        n1B = 0;
-        n1C = 0;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails::~GameEnded_GameSessionDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GameEnded.GameSessionDetails)
+  SharedDtor();
+}
 
-// Allocates the object on the default allocator and constructs it in place; null when the allocation fails.
 // 0x0000000140729E70
-Object_140729E70* sub_0000000140729E70()
-{
-    return new (GetAllocator()->Allocate(0x20, 0x10)) Object_140729E70;
+Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails* Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails::New() const {
+  return new GameEnded_GameSessionDetails;
 }

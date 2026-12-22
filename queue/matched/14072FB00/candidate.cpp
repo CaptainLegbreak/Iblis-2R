@@ -1,57 +1,33 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern char g_000000014174CBD8[];   // 0x000000014174CBD8
+// Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::New, as protoc wrote it in game_player_died.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "game_player_died.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::SharedCtor() {
+  _cached_size_ = 0;
+  total_gold_lost_ = GOOGLE_LONGLONG(0);
+  experience_lost_ = GOOGLE_LONGLONG(0);
+  permanent_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_14072FB00
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    unsigned long long n18;   // 0x18
-    unsigned long long n20;   // 0x20
-    unsigned char n28[1];   // 0x28
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::PlayerDied_PlayerDeathDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.PlayerDied.PlayerDeathDetails)
+}
 
-    Object_14072FB00()
-    {
-        pVtbl = g_000000014174CBD8;
-        n08 = 0;
-        n10 = 0;
-        n18 = 0;
-        n20 = 0;
-        for (int i = 0; i < 1; ++i)
-            n28[i] = 0;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::~PlayerDied_PlayerDeathDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.PlayerDied.PlayerDeathDetails)
+  SharedDtor();
+}
 
-// Allocates and constructs the object on the default allocator (alloc-and-construct null-return family).
 // 0x000000014072FB00
-Object_14072FB00* sub_000000014072FB00()
-{
-    return new (GetAllocator()->Allocate(0x30, 0x10)) Object_14072FB00;
+Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails* Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::New() const {
+  return new PlayerDied_PlayerDeathDetails;
 }

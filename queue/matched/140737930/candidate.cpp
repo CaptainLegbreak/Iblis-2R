@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// Blizzard::Telemetry::Fenway::Client::ItemTransmogrified::GetMetadata, as protoc wrote it in item_transmogrified.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "item_transmogrified.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_00000001407366B0(void* p1, void* p2);   // 0x00000001407366B0
-extern void* g_0000000141EF83A0;   // 0x0000000141EF83A0
-extern void* g_0000000141EF83A8;   // 0x0000000141EF83A8
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+extern const ::google::protobuf::Descriptor* ItemTransmogrified_descriptor_;   // 0x0000000141EF83A0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ItemTransmogrified_reflection_;   // 0x0000000141EF83A8
+void protobuf_AssignDescriptorsOnce();   // 0x00000001407366B0
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
 // 0x0000000140737930
-void** sub_0000000140737930(void* p1, void** pOut)
-{
-    sub_00000001407366B0(p1, pOut);
-    pOut[0] = g_0000000141EF83A0;
-    pOut[1] = g_0000000141EF83A8;
-    return pOut;
+::google::protobuf::Metadata Blizzard::Telemetry::Fenway::Client::ItemTransmogrified::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = ItemTransmogrified_descriptor_;
+  metadata.reflection = ItemTransmogrified_reflection_;
+  return metadata;
 }

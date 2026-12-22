@@ -1,110 +1,26 @@
-
-#include <cstring>
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct ProtoString_1413B9650
-{
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
-
-    void Clear()
-    {
-        pData[0] = 0;
-        nSize = 0;
-    }
-};
-
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-
-struct Message_1407455B0
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int aHasBits[1];
-    int nCachedSize;
-    ProtoString_1413B9650* pField0;
-    ProtoString_1413B9650* pField1;
-    long long nValue28;
-    ProtoString_1413B9650** ppStrings;
-    int nSize;
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+// Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage::Clear, as protoc wrote it in client_changed_input_method.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "client_changed_input_method.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001407455B0
-void Message_1407455B0::Clear()
-{
-    if (aHasBits[0] & 0x07)
-    {
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        if (HasBit(0))
-        {
-            if (pField0 != pEmpty)
-                pField0->Clear();
-        }
-        if (HasBit(1))
-        {
-            if (pField1 != pEmpty)
-                pField1->Clear();
-        }
-        nValue28 = 0;
+void Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage::Clear() {
+  if (_has_bits_[0 / 32] & 7) {
+    if (has_new_input_method()) {
+      if (new_input_method_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        new_input_method_->clear();
+      }
     }
-    for (int i = 0; i < nSize; i++)
-        ppStrings[i]->Clear();
-    nSize = 0;
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    if (has_previous_input_method()) {
+      if (previous_input_method_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        previous_input_method_->clear();
+      }
+    }
+    previous_input_use_duration_ms_ = GOOGLE_ULONGLONG(0);
+  }
+  open_ui_panels_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

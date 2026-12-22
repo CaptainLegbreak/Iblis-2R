@@ -1,39 +1,29 @@
-#include "D2R/Allocator.h"
-#include <cstring>
-#include <new>
+// Blizzard::Telemetry::Fenway::Client::PlayerDied::New, as protoc wrote it in game_player_died.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#include "game_player_died.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-typedef unsigned long long size_t;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::PlayerDied::SharedCtor() {
+  _cached_size_ = 0;
+  user_data_ = NULL;
+  player_death_details_ = NULL;
+  inventory_state_ = NULL;
+  skill_state_ = NULL;
+  character_details_ = NULL;
+  game_context_ = NULL;
+  attacker_state_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-extern void* g_000000014174CC90[];   // 0x000000014174CC90
-
-struct Msg_00000001407303B0
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
-    int n38;                            // 0x38
-    void* p40;                          // 0x40
-    void* p48;                          // 0x48
-    void* p50;                          // 0x50
-    void* p58;                          // 0x58
-    void* p60;                          // 0x60
-    Msg_00000001407303B0()
-    {
-        pVtbl = g_000000014174CC90;
-        pMetadata = 0;
-        p28 = 0; p30 = 0; n38 = 0;
-        p10 = 0; p18 = 0; p20 = 0;
-        p40 = 0; p48 = 0; p50 = 0; p58 = 0; p60 = 0;
-    }
-};
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::PlayerDied::PlayerDied()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.PlayerDied)
+}
 
 // 0x00000001407303B0
-Msg_00000001407303B0* sub_00000001407303B0()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Msg_00000001407303B0), 0x10);
-    return pMemory ? new (pMemory) Msg_00000001407303B0() : 0;
+Blizzard::Telemetry::Fenway::Client::PlayerDied* Blizzard::Telemetry::Fenway::Client::PlayerDied::New() const {
+  return new PlayerDied;
 }

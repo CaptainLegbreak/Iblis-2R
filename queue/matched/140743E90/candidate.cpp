@@ -1,62 +1,50 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern const char g_000000014174F318[];   // 0x000000014174F318
+// Blizzard::Telemetry::Fenway::Client::MouseClick::New, as protoc wrote it in client_mouse_click.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "client_mouse_click.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static MouseClick* MouseClick_default_instance_;   // 0x0000000141DDCE30
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
+
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::MouseClick::SharedCtor() {
+  _cached_size_ = 0;
+  user_data_ = NULL;
+  mouse_x_ = 0;
+  mouse_y_ = 0;
+  mouse_button_ = 0;
+  screen_width_ = 0;
+  screen_height_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_140743E90
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    unsigned long long n18;   // 0x18
-    unsigned long long n20;   // 0x20
-    unsigned long long n28;   // 0x28
-    unsigned char n30, n31, n32, n33;   // 0x30
-    char pad34[0x4];
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::MouseClick::MouseClick()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.MouseClick)
+}
 
-    Object_140743E90()
-    {
-        pVtbl = g_000000014174F318;
-        n08 = 0;
-        n10 = 0;
-        n18 = 0;
-        n20 = 0;
-        n28 = 0;
-        n30 = 0;
-        n31 = 0;
-        n32 = 0;
-        n33 = 0;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::MouseClick::SharedDtor() {
+  if (this != MouseClick_default_instance_) {
+    delete user_data_;
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::MouseClick::~MouseClick() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.MouseClick)
+  SharedDtor();
+}
 
-// Member of the alloc-and-construct null-return family: placement new on the default allocator.
 // 0x0000000140743E90
-Object_140743E90* sub_0000000140743E90()
-{
-    return new (GetAllocator()->Allocate(0x38, 0x10)) Object_140743E90;
+Blizzard::Telemetry::Fenway::Client::MouseClick* Blizzard::Telemetry::Fenway::Client::MouseClick::New() const {
+  return new MouseClick;
 }

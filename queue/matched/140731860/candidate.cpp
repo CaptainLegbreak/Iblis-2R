@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// Blizzard::Telemetry::Fenway::Client::PlayerDied::GetMetadata, as protoc wrote it in game_player_died.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "game_player_died.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_000000014072F4D0(void* p1, void* p2);   // 0x000000014072F4D0
-extern void* g_0000000141EF8360;   // 0x0000000141EF8360
-extern void* g_0000000141EF8350;   // 0x0000000141EF8350
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+extern const ::google::protobuf::Descriptor* PlayerDied_descriptor_;   // 0x0000000141EF8360
+extern const ::google::protobuf::internal::GeneratedMessageReflection* PlayerDied_reflection_;   // 0x0000000141EF8350
+void protobuf_AssignDescriptorsOnce();   // 0x000000014072F4D0
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
 // 0x0000000140731860
-void** sub_0000000140731860(void* p1, void** pOut)
-{
-    sub_000000014072F4D0(p1, pOut);
-    pOut[0] = g_0000000141EF8360;
-    pOut[1] = g_0000000141EF8350;
-    return pOut;
+::google::protobuf::Metadata Blizzard::Telemetry::Fenway::Client::PlayerDied::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = PlayerDied_descriptor_;
+  metadata.reflection = PlayerDied_reflection_;
+  return metadata;
 }
