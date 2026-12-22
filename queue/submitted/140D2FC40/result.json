@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D2FC40",
+ "target": "sub_0000000140D2FC40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, VanishingLoop, GameState_140D2FC40::ladder, SetData_140D2FC40"
+ ],
+ "functions_verified": [
+  "0x0000000140D2FC40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3616c9b78a455c6ccab36566d1135c19138439ca4a6ee924ae3c3764a67cb4fb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:45:13",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:37:07Z",
+   "released": "2026-12-22 18:40:27Z",
+   "reason": "Same size; only difference is at the move of the ShowInLadder event into pActions->tAction (+0xE0): the original reads the old data pointer (+0xF0) after copying nManager/nEvent, ours hoists that load above the two copies. Tried a Reset helper, swap form, this!=&o guard. Everything else (list fill loops, ladder() protobuf accessor with default_instance_, event build order pData,nManager,nEvent,bFlag) matches.",
+   "compiles": 8,
+   "distance": 17,
+   "last_problem": "sub_0000000140D2FC40: 17 byte(s) differ, first at +0x17b: ours 8b 93 f0 00 00 00 48 89 / original 89 83 e0 00 00 00 48 8b",
+   "best": true
+  }
+ ]
+}
