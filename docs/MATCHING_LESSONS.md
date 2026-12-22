@@ -3670,14 +3670,15 @@ table changed (ten that day), which nobody had submitted.
   local first moved both the temporary and the saved registers to the original's slots (0x14043DF20).
 - **An assert block that comes first after the return**, before those of earlier asserts: `if (p) { ...; return; } D2_ASSERT(false);`
   in the inlined helper instead of `D2_ASSERT(p);` (0x14043DF20).
-- **`mov edx,2; cmp; je; mov edx,3; call`** where ours makes a setcc: both branches store the same field afterwards and one of the
-  stores is volatile, so the calls are only merged late (0x14043DF20).
+- **`mov edx,2; cmp; je; mov edx,3; call`** where ours makes a setcc: call one of the two through a local pointer to the function
+  (`void (*const pf)(...) = F;`), so the calls are only merged late (0x14043DF20). Don't use a volatile store: the verifier rejects
+  hand-written volatile accesses and barriers in a target or its own inline helpers.
 - **A fallback that keeps its branch** (`mov ebp,eax; test eax,eax; jne; mov ebp,r14d`): write it as
   `if (!pList || (n = Stat()) == 0) n = nDefault;`; `n ? n : nDefault` gives a cmov (0x140443B00).
 - **A second `n & (n - 1)` test that survives**: the value is unsigned in the rounding helper, int outside it (0x140451BA0).
 - **End pointer and loop counter have their registers swapped**: hold begin and end in one small struct (0x1403621F0).
 - `pArg->pGame` in a local before the call changed the registers of a quest state test 40 instructions later (0x14040BD50).
-- One volatile read of the first of two fields passed as arguments orders the argument setup (0x1404B9550).
+- Not solved without a volatile read (rejected by the verifier): two fields passed as arguments with `mov rcx` between their loads (0x1404B9550).
 - **Empty strings with a longer buffer in place** (0x1404E2380, 0x1404E2180): write the capacity as `nCapacity : 63` and `bNotOwned : 1`
   and set them twice, first 0xF (the base string's), then N - 1. The dead first store is what reserves the home slot and moves
   `mov rcx, this` behind the terminator; one 64-bit store never gets there.
@@ -3718,3 +3719,19 @@ Seen so far in 0x140F73B50, 0x140F71980, 0x140F70F50, 0x140F73010, 0x140F73470, 
 - **The class pointer and the zero have rbx and rdi swapped** (0x140F8C4D0): hold the class pointer in an aggregate, `Holder<ClassInfo*> tClass = { NewClassInfo() };`.
 - **Settings joined with 0x1407EED70** need that function's verified body copied into the unit (its registers are used across the call), and the settings passed as a temporary.
 - Compiling a few hundred variants as namespaces of one unit takes seconds instead of minutes, which is what found the constructor orders above.
+- **Finding a register choice with asmclimb.py**: when it reaches 0 only with a barrier, read what the barrier kept alive and write a
+  statement that uses it. In 0x1404E2940 a trailing `if (pLink->nSize) return;` keeps the pointer live over the destructors (rdi, not rbx).
+- **Where /GS puts locals**: a local whose own members or base hold a char array goes above the others. An array inside
+  `std::optional` or a union member doesn't count, so give such a type the array directly when the original has it next to the cookie
+  (0x1404E2940).
+- **Defaults set, then set again** (0x1404EC460): `T t;` with default member initialisers, then plain assignments on every path, and an
+  unsigned local for a -1 that must not share its register with a later 64-bit -1. `if (c) x = a; else x = false;` gives `xor cl, cl`.
+- **EASTL merge_sort_buffer** (0x1404CABB0): the comparator is an empty struct passed by value, and the middle is taken again as
+  `half - first`. The two callees' comparator was dropped by the link.
+- **Out-parameters of a callee that LTCG knew** (0x14041B1A0; 2r-8osc): the original gave an out-parameter the stack slot of an earlier packet. That needs
+  the callee's body in the unit as `static __declspec(noinline)` (0x14041ABB0; plain `noinline` changed nothing). The same `static` made r8d and r9d
+  survive the call to 0x140377260. Then: locals written directly in the function, in slot order, set on the fast path too, and passed by address. Copying them
+  into other locals makes the compiler reuse a loaded value where the image loads it again.
+- **Swapping the sizes of two arrays at the end of each branch** (0x14041F1B0): written once after the branches, the compiler keeps `&pThis->nSize` in a register;
+  written in each branch it is merged back into one tail and the register is gone.
+- **A clear merged into one `mov qword [m], 0` with an immediate** next to clears that use the zero register: two int members, not one 8 byte member (0x14041B1A0).
