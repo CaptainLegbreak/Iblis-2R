@@ -69,5 +69,15 @@
   "compiles": 83,
   "distance": 6,
   "last_problem": "sub_0000000141293970: 6 byte(s) differ, first at +0xe9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:13:19Z",
+  "released": "2026-12-22 04:14:58Z",
+  "reason": "same 6 bytes: elements-before-size load order in the UTF-8 check of a repeated string; protoc's double evaluation tried too",
+  "compiles": 92,
+  "distance": 6,
+  "last_problem": "sub_0000000141293970: 6 byte(s) differ, first at +0xe9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48"
  }
 ]

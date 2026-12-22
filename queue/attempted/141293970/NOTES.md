@@ -34,3 +34,10 @@ protoc form, 6 bytes off: the UTF-8 check on the repeated string just read loads
 (mov rax,[rdi+20h]; movsxd rcx,[rdi+28h]), the size first in ours. Reading both through one reference to the field
 (`const RepeatedPtrField<string>& f = field2_; f.Get(f.size() - 1)`) gives that order but swaps `this` from rdi to rsi. 40 forms tried.
 Same six bytes: 0x1412167E0, 0x1411B35F0, 0x140745690.
+
+## 2r-8osc (claude), 2026-12-22 04:14:58Z
+
+protoc form, 6 bytes off: the UTF-8 check on the repeated string just read loads the elements before the size in the image
+(mov rax,[rdi+20h]; movsxd rcx,[rdi+28h]), the size first in ours. Reading both through one reference to the field
+(`const RepeatedPtrField<string>& f = field2_; f.Get(f.size() - 1)`) gives that order but swaps `this` from rdi to rsi. About 50 forms
+tried, protoc's own `x(size - 1).data(), x(size - 1).length()` included. Same six bytes: 0x1412167E0, 0x1411B35F0, 0x140745690.
