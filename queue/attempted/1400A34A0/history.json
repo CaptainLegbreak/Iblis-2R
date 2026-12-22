@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:23:30Z",
+  "released": "2026-12-22 11:35:31Z",
+  "reason": "one shared tail where the original repeats it (24 bytes); rest equal, see NOTES.md",
+  "compiles": 8,
+  "distance": 1002,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x8d; moved the static guard's initialiser inline at +0xa5 (50 bytes); the initialiser at +0xa4 shares the unwind entry around it): sub_00000001400A34A0: ours is 301 bytes, the original is 325",
+  "best": true
+ }
+]
