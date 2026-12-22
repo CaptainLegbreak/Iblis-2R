@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 03:47:15Z",
+  "released": "2026-12-22 03:53:03Z",
+  "reason": "store order and a second zero register for two float fields differ (234 vs 236); see NOTES.md",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "sub_00000001401F2A10: ours is 234 bytes, the original is 236",
+  "best": true
+ }
+]
