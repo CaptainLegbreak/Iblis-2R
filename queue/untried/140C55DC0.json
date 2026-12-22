@@ -4,5 +4,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 05:11:19Z",
   "reason": "set aside for a longer pass (648 B registry/type lookup with eight callees)"
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "time": "2026-12-22 05:16:44Z",
+  "reason": "posts a task (blz::function with a heap-held lambda, SRW lock and condition variable) after a service lookup by type hash; needs the lambda and function types from a verified sibling"
  }
 ]
