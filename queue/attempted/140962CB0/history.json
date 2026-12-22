@@ -9,5 +9,15 @@
   "distance": 0,
   "last_problem": "bodies not compared (no marker and not used by the target): UComponent0_140962CB0::?$type_seq::value, UComponent1_140962CB0::?$type_seq::value, UComponent2_140962CB0::?$type_seq::value, UComponent3_140962CB0::?$type_seq::value, UExcluded0_140962CB0::?$type_seq::value, UExcluded1_140962CB0::?$type_se",
   "best": true
+ },
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:20:07Z",
+  "released": "2026-12-22 18:21:03Z",
+  "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x140963070",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): UComponent0_140962CB0::?$type_seq::value, UComponent1_140962CB0::?$type_seq::value, UComponent2_140962CB0::?$type_seq::value, UComponent3_140962CB0::?$type_seq::value, UExcluded0_140962CB0::?$type_seq::value, UExcluded1_140962CB0::?$type_se"
  }
 ]
