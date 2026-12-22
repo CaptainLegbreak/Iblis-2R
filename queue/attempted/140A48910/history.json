@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:20:04Z",
+  "released": "2026-12-22 18:27:54Z",
+  "reason": "2r-c9q2: pm_dx11::CmdQueueImpl<CmdQueueTraits>::Init. Logic, calls, frame and blocks line up (438 vs 424 B). Left: the original keeps 0 in rbp (push rbp; xor ebp,ebp) and uses it for the query desc, the 0x400 error's hResult, the bDeferred test (cmp byte,bpl) and the final Error(0); ours stores immediates, so it is 14 bytes longer and the return-value temp lands at rsp+0x68 instead of reusing tError's slot at 0x50. Field-by-field Error(0) put this in rbx and the out pointer right; a long hReason copy before GetDeviceRemovedReason took out the extra mov ecx,eax. Layout: device +0x58 D3D11 device, +0x80/+0x88 contexts, +0x98, +0x280, +0x2F8 Aftermath register hook, +0x410 error log, +0x4A8 Aftermath, +0x4D8 deferred flag.",
+  "compiles": 14,
+  "distance": 1003,
+  "last_problem": "CmdQueue_140A48910::Init: ours is 438 bytes, the original is 424",
+  "best": true
+ }
+]
