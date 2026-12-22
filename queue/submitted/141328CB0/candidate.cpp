@@ -1,3 +1,4 @@
+// Source by chat 2r-l4k9 (claude-cloud-l4), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // Reads the stream's start time into the decoder state, refreshes the state's clock from it, clears the pending
 // index and stamps the state with the current Unix time in seconds.
 struct D2FileTimeStrc{unsigned long dwLowDateTime,dwHighDateTime;};
