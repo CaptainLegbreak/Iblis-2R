@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141100EA0",
+ "target": "Tokens_141100EA0::sub_0000000141100EA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String::String, String::~String, StreamBuffer::StreamBuffer, StreamBuffer::~StreamBuffer, StringBuffer::StringBuffer, IosBase::IosBase, IosBase::~IosBase, IosBase::Init, OutStream::OutStream, OutStream::~OutStream, InStream::InStream, InStream::~InStream, InOutStream::InOutStream, InOutStream::~InOutStream, StringInOutStream::StringInOutStream, StringInOutStream::~StringInOutStream, ??_DStringInOutStream@@QEAAXXZ, ?A0xff6e9601::TextStream::~TextStream, operator<<, SteamContext, Text_141100EA0::operator=, Map_141100EA0::operator[], Callback_141100EA0::operator(), Callback_141100EA0::Empty, Callback_141100EA0::Get, ?0$03, ?6$0BI"
+ ],
+ "functions_verified": [
+  "0x0000000140326780",
+  "0x0000000141100EA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "98ef43c6183d16b382c9c08a915e7ffc7fd4d1c483f9e8c0eeb245c9a3e01b72",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 13:37:37",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:42:19"
+}

@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407D3330",
+ "target": "sub_00000001407D3330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::~String_140035890, Free_1407D3330"
+ ],
+ "functions_verified": [
+  "0x00000001407D3330"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x135",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x15d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5cb8fbf0fe00c1d3576157e2b14e63e6e57fc4e4ba9b82c22415e4260ff33429",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:41:38",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 18,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:29:51Z",
+   "released": "2026-12-22 13:40:24Z",
+   "reason": "Close (2 bytes): the name table insert matches with the string destructor inlined, the emplace as a member returning the insert result, and a pointer to the next value. Only the register for the owned-bit mask in the destructor differs (rcx in the original, rax in ours). Tried a Free wrapper, condition and result forms, and an unsigned char flag. Candidate in work/.",
+   "compiles": 17,
+   "distance": 0,
+   "last_problem": "sub_00000001407D3330: ours is 381 bytes, the original is 367",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:42:19"
+}

@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014134B200",
+ "target": "sub_000000014134B200",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_140C0C2C0::Load_140C0C2C0, Known_141346940::Load_1346940, Known_141346940::LoadPlain_1346940, Known_141346940::NextTag_1346940, IsEmpty_14134B200"
+ ],
+ "functions_verified": [
+  "0x0000000140C0C2C0",
+  "0x0000000141346940",
+  "0x000000014134B200"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "af4cd36b14fdf970859f80f1a66f40053d0a2c176969c4bde894fb717c86304b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:40:59",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:09:45",
+   "released": "2026-12-19 23:18:31",
+   "reason": "all instructions match; only the drain loop's 16-byte alignment nop and the rbx restore placement differ (149 vs 158); five loop shapes tried",
+   "compiles": 7,
+   "distance": 1009,
+   "last_problem": "sub_000000014134B200: ours is 149 bytes, the original is 158",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:42:19"
+}

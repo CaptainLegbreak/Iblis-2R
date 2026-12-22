@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141334380",
+ "target": "sub_0000000141334380",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyPair"
+ ],
+ "functions_verified": [
+  "0x0000000141334380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "04d6b36aea865e0821ba360431bc16eeceeb928c91638dcb2fb30bf7b7f31842",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:37:22",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:42:19"
+}
