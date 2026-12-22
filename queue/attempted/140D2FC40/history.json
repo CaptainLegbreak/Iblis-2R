@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:37:07Z",
+  "released": "2026-12-22 18:40:27Z",
+  "reason": "Same size; only difference is at the move of the ShowInLadder event into pActions->tAction (+0xE0): the original reads the old data pointer (+0xF0) after copying nManager/nEvent, ours hoists that load above the two copies. Tried a Reset helper, swap form, this!=&o guard. Everything else (list fill loops, ladder() protobuf accessor with default_instance_, event build order pData,nManager,nEvent,bFlag) matches.",
+  "compiles": 8,
+  "distance": 17,
+  "last_problem": "sub_0000000140D2FC40: 17 byte(s) differ, first at +0x17b: ours 8b 93 f0 00 00 00 48 89 / original 89 83 e0 00 00 00 48 8b",
+  "best": true
+ }
+]
