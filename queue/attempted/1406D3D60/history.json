@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:52:24Z",
+  "released": "2026-12-22 10:01:31Z",
+  "reason": "Text colour RGBA. Candidate in work/ is EQUAL (295 bytes) once the LTCG-dropped rcx setups are removed, but submit refuses it: it drops argument 0 of 0x140661910, which is not in build/ltcg_dropped_args.json (0x14067ACF0's arg 0 is). The original never sets rcx before the 0x140661910 call either. Needs that entry reviewed/added by the owner or verifier; then this source submits as is. Key forms: index sign-extended after the HD test, int key copies for the two table lookups, switch with an explicit case 3.",
+  "compiles": 10,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): IsHd",
+  "best": true
+ }
+]
