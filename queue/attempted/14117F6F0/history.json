@@ -19,5 +19,15 @@
   "distance": 3,
   "last_problem": "data $LN9: 3 byte(s) differ, first at +0x5: ours 67 03 00 00 83 4f 10 01 / original 64 03 00 00 83 4f 10 01",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:51:32Z",
+  "released": "2026-12-22 03:52:02Z",
+  "reason": "protoc-form draft: data $LN9: 3 byte(s) differ, first at +0x5: ours 67 03 00 00 83 4f 10 01 / original 64 03 00 00 83 4f 10 01",
+  "compiles": 7,
+  "distance": 3,
+  "last_problem": "data $LN9: 3 byte(s) differ, first at +0x5: ours 67 03 00 00 83 4f 10 01 / original 64 03 00 00 83 4f 10 01"
  }
 ]

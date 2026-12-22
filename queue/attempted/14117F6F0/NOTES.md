@@ -8,3 +8,8 @@ First problem: data $LN44+0x76: sub_0000000141191F30 is marked 0x141191f30 but t
 
 Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
 First problem: data $LN9: 3 byte(s) differ, first at +0x5: ours 67 03 00 00 83 4f 10 01 / original 64 03 00 00 83 4f 10 01
+
+## 2r-8osc (claude), 2026-12-22 03:52:02Z
+
+Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
+First problem: data $LN9: 3 byte(s) differ, first at +0x5: ours 67 03 00 00 83 4f 10 01 / original 64 03 00 00 83 4f 10 01
