@@ -1,5 +1,7 @@
 // Refreshes a unit's view state: copies its current value, sums its offsets, notes whether it is the selected
 // unit, resets its input, and, when the feature is on and the mode allows, moves the mode to 7 (4 offline).
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Unit_14066D770;
 struct Point_14066D770
 {
@@ -18,7 +20,7 @@ struct Selection_14066D770
 struct UI
 {
     char pad0x00[0xD0];
-    Selection_14066D770* pSelection;        // 0xD0
+    Selection_14066D770* group;        // 0xD0
 };
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
 
@@ -52,12 +54,15 @@ extern int g_00000001419E95C0;   // 0x00000001419E95C0
 extern float g_00000001419E95C8;   // 0x00000001419E95C8
 extern ModeInfo_14066D770 g_00000001419E9DF0[];   // 0x00000001419E9DF0
 extern bool g_0000000141EBE4B7;   // 0x0000000141EBE4B7
+// iblis: differs this unit declares it on its own view of the same types
 
 void sub_00000001406681E0(void* p);   // 0x00000001406681E0
+// iblis: differs this unit declares it on its own view of the same types
 void sub_0000000140160F80();   // 0x0000000140160F80
 
 // 0x000000014066D770
-bool sub_000000014066D770(Unit_14066D770* pUnit)
+// non-original: __restrict, gives the original's order of loads and stores
+bool sub_000000014066D770(Unit_14066D770* __restrict pUnit)
 {
     pUnit->nValue610 = pUnit->nValue6EC;
     Point_14066D770 tSum = pUnit->tMove + pUnit->tBase + pUnit->tExtra;
@@ -65,14 +70,18 @@ bool sub_000000014066D770(Unit_14066D770* pUnit)
     pUnit->tOffset.y = tSum.y;
     pUnit->tOffset.x = tSum.x;
     pUnit->bDirty = true;
-    pUnit->bSelected = pUI->pSelection->pSelected == pUnit;
+    pUnit->bSelected = pUI->group->pSelected == pUnit;
     sub_00000001406681E0(pUnit->aInput);
     if (g_0000000141EDADCC && g_00000001419E95C0 != 4 && g_00000001419E9DF0[g_00000001419E95C0].nKind != 4)
     {
         g_00000001419E95C8 = 0.0f;
         g_00000001419E95C0 = 7;
         if (!g_0000000141EBE4B7)
+        {
             g_00000001419E95C0 = 4;
+            // non-original: compiler barrier, keeps the two writes of the mode apart
+            _ReadWriteBarrier();
+        }
         sub_0000000140160F80();
     }
     return true;
