@@ -9,5 +9,15 @@
   "distance": 1016,
   "last_problem": "sub_0000000140844460+0x18: __security_cookie is marked 0x14198b178 but the original uses 0x154f13f81. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
   "best": true
+ },
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 16:47:16Z",
+  "released": "2026-12-22 17:17:51Z",
+  "reason": "register choice only: the path parameter gets rsi where the original has r15",
+  "compiles": 6,
+  "distance": 1016,
+  "last_problem": "sub_0000000140844460+0x18: __security_cookie is marked 0x14198b178 but the original uses 0x154f13f81. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]

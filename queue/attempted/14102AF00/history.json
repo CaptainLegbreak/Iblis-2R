@@ -9,5 +9,16 @@
   "distance": 1040,
   "last_problem": "sub_000000014102AF00: ours is 919 bytes, the original is 860",
   "best": true
+ },
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 16:47:16Z",
+  "released": "2026-12-22 17:17:51Z",
+  "reason": "the prologue, the point loop and the home slot are equal; left are a null test on the slot pointer, a copy of the x counter and one pair of loads (still being worked on)",
+  "compiles": 12,
+  "distance": 1015,
+  "last_problem": "sub_000000014102AF00: ours is 878 bytes, the original is 860",
+  "best": true
  }
 ]
