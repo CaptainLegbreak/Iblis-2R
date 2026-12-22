@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014128D810",
+ "target": "sub_000000014128D810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Message_14128D810::Message_14128D810, Message_14128D810::SharedCtor, Message_14128D810::operator new"
+ ],
+ "functions_verified": [
+  "0x000000014128D810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ada08491ff7e4b8bb773ab9c8e0d31d8a68628785133c2296add250661cb903f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:36:08",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
