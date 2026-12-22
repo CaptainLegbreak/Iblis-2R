@@ -2741,3 +2741,9 @@ Others from the same day:
   Written out byte by byte instead of in a loop, the `lea` comes one instruction early.
 - **One register swapped with another around a timestamp difference** (`rbx`/`rdi`, 0x140C84EA0 and two siblings): keep the difference in the time class itself
   (`operator-` and a `ToMs` that both return the class) and store its member; a plain `__int64` local gives the other order.
+- **Two registers swapped for the whole function: look for an argument that is already in place.** A call that sets only `rcx` may pass a second
+  argument that still sits in `rdx` from the function's own entry. Passing it gives the parameter the extra use that decides the order
+  (0x140591520: 16 bytes off until 0x1405912E0 got its second argument).
+- **`basic_view<Entity, exclude_t<>, Component>::each(Func)`** is one explicit instantiation from the published header, visitor inlined
+  (0x1405BDF30, 692 bytes at the first try). A `const Component` and `push_back(const&)` instead of a temporary are the choices to try.
+- **A vtable store that belongs after the member copy**: `std::launder(this)->pVtbl = ...` in the constructor's body.

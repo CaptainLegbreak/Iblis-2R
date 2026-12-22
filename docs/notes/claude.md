@@ -460,3 +460,9 @@ Checked: every submission in the full history, the other branches, and the best 
   of rcx is `mov ecx,[rbx]`), and 0x140416680 calls it a second time with rcx left over from the first call. That entry makes 0x140416680 EQUAL
   (source passes nullptr; best source released with it). Same chat, earlier asks still open: 0x140D121D0 argument 1 (makes 0x140D12000 EQUAL)
   and 0x140528700 argument 2 (unblocks 0x141062680), numbered as match.py reported them.
+
+## 2026-12-22 — for the owner: the TLS order rule one instruction short (2r-m2zg)
+`tools/tlssched.py` reorders a run only when it holds the `gs:[58h]` read or the read of the epoch. In 0x140650700 the two swapped
+instructions stand between those: `mov ecx, <offset of _Init_thread_epoch>` and `mov rbx, rdx`. If a run may also hold the load of the
+epoch's offset (the field with the SECREL relocation to `_Init_thread_epoch`), the function is equal: work/140650700/candidate.cpp.
+All other conditions of the tool hold for it. 0x140650910 has the same start.
