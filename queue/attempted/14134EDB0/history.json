@@ -9,5 +9,16 @@
   "distance": 1002,
   "last_problem": "sub_000000014134EDB0: ours is 162 bytes, the original is 164",
   "best": true
+ },
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:47:25Z",
+  "released": "2026-12-22 08:53:08Z",
+  "reason": "byte-equal or close, needs settling: COMPILE_ERROR   Z:\\home\\claude\\iblis-2r\\work\\14134EDB0\\candidate.cpp(94): error C2664: 'void sub_000000014134D380(Map_14134D380 *)': cannot convert argument 1 from 'Owner_14134EDB0 *' to 'Map_14134D380 *'",
+  "compiles": 5,
+  "distance": 0,
+  "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\14134EDB0\\candidate.cpp(94): error C2664: 'void sub_000000014134D380(Map_14134D380 *)': cannot convert argument 1 from 'Owner_14134EDB0 *' to 'Map_14134D380 *'",
+  "best": true
  }
 ]

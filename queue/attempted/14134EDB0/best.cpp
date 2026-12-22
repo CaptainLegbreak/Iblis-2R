@@ -33,7 +33,8 @@ struct RefCount_140548190
         if (_InterlockedDecrement(&nUses) == 0)
         {
             Destroy();
-            if (_InterlockedExchangeAdd(&nWeaks, -1) - 1 == 0)
+            auto value = _InterlockedExchangeAdd(&nWeaks, -1);
+            if (value - 1 == 0)
                 DeleteThis();
         }
     }
