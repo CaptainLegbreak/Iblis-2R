@@ -66,7 +66,8 @@ void* sub_00000001407CA910();   // 0x00000001407CA910
 void sub_0000000140090F10(D2FileTimeStrc tTime, D2LockStrc& tLock);   // 0x0000000140090F10
 struct Queue_140159190;
 struct Entries_140159190 { unsigned char aData[0x564]; };
-Queue_140159190* sub_00000001407C9A20(Target_140090FE0* pContents, const char* szName, int nIndex);   // 0x00000001407C9A20
+struct Buffer_1407CD630;
+Buffer_1407CD630* sub_00000001407C9A20(Target_140090FE0* pContents, const char* szName, bool bQuiet);   // 0x00000001407C9A20
 void sub_0000000140159190(Queue_140159190* pQueue, const Entries_140159190* pEntries);   // 0x0000000140159190
 struct Handle_140090FE0
 {
@@ -96,7 +97,7 @@ void sub_000000014015A3E0()
     Store_14015A3E0* pStore = static_cast<Store_14015A3E0*>(sub_00000001407CA910());
     File_14015A3E0 tFile = pStore->sub_00000001407CB8B0(nPlayer, "Settings");
     sub_0000000140090F10(D2FileTimeStrc(), tFile);
-    Queue_140159190* pQueue = sub_00000001407C9A20(tFile.pContents, "Custom.key", 0);
+    Queue_140159190* pQueue = reinterpret_cast<Queue_140159190*>(sub_00000001407C9A20(tFile.pContents, "Custom.key", false));
     memcpy(g_00000001419E8F90, g_00000001419E95F0, sizeof(Entries_140159190));
     sub_0000000140159190(pQueue, reinterpret_cast<const Entries_140159190*>(g_00000001419E8F90));
     LeaveCriticalSection(tFile.pSection);
