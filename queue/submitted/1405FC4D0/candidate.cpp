@@ -1,3 +1,6 @@
+extern "C" void* memcpy(void*, const void*, unsigned long long);
+#pragma intrinsic(memcpy)
+#include <new>
 struct Delegate_1405FC4D0
 {
     void (*pFn)(void* pInstance, void* pRegistry, unsigned int nEntity);   // 0x00
@@ -7,7 +10,7 @@ struct Delegate_1405FC4D0
 // The 0x30-byte component, default-constructed with its handles unset (-1) and its two timers at -1.0.
 struct Component_1405FC4D0
 {
-    char aData[0x18];                   // 0x00
+    char aData[0x18];
     int n18;                            // 0x18
     int n1C;                            // 0x1C
     int n20;                            // 0x20
@@ -42,7 +45,8 @@ struct Registry_140548960
     Pool_140548960& Assure();   // 0x0000000140548960
 };
 
-void sub_00000001405FD1B0(Vector_1405FC4D0* pVector, Component_1405FC4D0* pWhere, Component_1405FC4D0* pValue);   // 0x00000001405FD1B0
+// noalias: the link had this function's body and knew that it keeps no pointer to the new value
+__declspec(noalias) void sub_00000001405FD1B0(Vector_1405FC4D0* pVector, Component_1405FC4D0* pWhere, Component_1405FC4D0* pValue);   // 0x00000001405FD1B0
 void sub_00000001405394F0(PoolView_1405FC4D0* pPool, int nEntity);   // 0x00000001405394F0
 // iblis: differs the sparse-set insert other units declared on their own pool views
 
@@ -64,7 +68,17 @@ inline void PushBack_1405FC4D0(Vector_1405FC4D0* pVector, Component_1405FC4D0&& 
 Component_1405FC4D0* sub_00000001405FC4D0(Registry_140548960* pRegistry, unsigned int nEntity)
 {
     PoolView_1405FC4D0* pPool = reinterpret_cast<PoolView_1405FC4D0*>(&pRegistry->Assure());
-    PushBack_1405FC4D0(&pPool->tValues, Component_1405FC4D0());
+    {
+        Component_1405FC4D0 tNew;
+        Vector_1405FC4D0* v = &pPool->tValues;
+        if (v->pEnd != v->pCapacity)
+        {
+            ::new ((void*)v->pEnd) Component_1405FC4D0(static_cast<Component_1405FC4D0&&>(tNew));
+            ++pPool->tValues.pEnd;
+        }
+        else
+            sub_00000001405FD1B0(v, v->pEnd, &tNew);
+    }
     sub_00000001405394F0(pPool, nEntity);
     Delegate_1405FC4D0* pEnd = pPool->pEnd;
     for (Delegate_1405FC4D0* pDelegate = pPool->pBegin; pDelegate != pEnd; ++pDelegate)

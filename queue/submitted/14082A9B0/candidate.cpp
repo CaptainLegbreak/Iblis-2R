@@ -1,7 +1,8 @@
 #include <utility>
 #include <new>
 struct Object_14090D6F0;
-void sub_000000014090D6F0(Object_14090D6F0* pObject); // 0x14090D6F0
+void sub_000000014090D6F0(void* pItem);   // 0x000000014090D6F0
+// iblis: differs the owned object to release is passed here; units that only take its address declare it without parameters
 
 struct Header_14082A9B0
 {
@@ -22,7 +23,8 @@ struct Component_14082A9B0
     Object_14090D6F0* pObject = nullptr;
 
     Component_14082A9B0() = default;
-    Component_14082A9B0(Component_14082A9B0&& other) : tHeader(other.tHeader), w14(other.w14), pObject(other.pObject)
+    Component_14082A9B0(const Header_14082A9B0& h, unsigned short w, Object_14090D6F0* p) : tHeader(h), w14(w), pObject(p) {}
+    Component_14082A9B0(Component_14082A9B0&& other) noexcept : Component_14082A9B0(other.tHeader, other.w14, other.pObject)
     {
         other.pObject = nullptr;
     }
@@ -41,7 +43,8 @@ struct ComponentVector_14082A9B0
 
     void PushBack(Component_14082A9B0&& tValue);
 };
-void sub_0000000140838900(ComponentVector_14082A9B0* pVector, Component_14082A9B0* pWhere, Component_14082A9B0&& tValue); // 0x140838900
+// noalias: the link had this function's body and knew that it keeps no pointer to the new value
+__declspec(noalias) void sub_0000000140838900(ComponentVector_14082A9B0* pVector, Component_14082A9B0* pWhere, Component_14082A9B0&& tValue); // 0x0000000140838900
 
 struct Registry_1405A6990;
 typedef void (*Listener_14082A9B0)(void* pInstance, Registry_1405A6990* pRegistry, unsigned int nEntity);
@@ -60,7 +63,8 @@ struct Pool_1405A6990
     Delegate_14082A9B0* pListenersBegin;    // 0x50
     Delegate_14082A9B0* pListenersEnd;      // 0x58
 };
-void sub_00000001405394F0(Pool_1405A6990* pPool, unsigned int nEntity); // 0x1405394F0
+struct Notifier_140554A70;
+void sub_00000001405394F0(Notifier_140554A70* pStorage, int nEntity);   // 0x00000001405394F0
 
 struct Registry_1405A6990
 {
@@ -77,15 +81,22 @@ inline void ComponentVector_14082A9B0::PushBack(Component_14082A9B0&& tValue)
     }
 }
 
-// 0x14082A9B0
+// 0x000000014082A9B0
 Component_14082A9B0* sub_000000014082A9B0(Registry_1405A6990* pRegistry, unsigned int nEntity)
 {
     Pool_1405A6990& tPool = pRegistry->Assure();
     {
         Component_14082A9B0 tValue;
-        tPool.tInstances.PushBack(std::move(tValue));
+        ComponentVector_14082A9B0* v = &tPool.tInstances;
+        if (v->pEnd != tPool.tInstances.pCapacity)
+        {
+            ::new ((void*)v->pEnd) Component_14082A9B0( std::move(tValue));
+            ++v->pEnd;
+        }
+        else
+            sub_0000000140838900(v, v->pEnd, std::move(tValue));
     }
-    sub_00000001405394F0(&tPool, nEntity);
+    sub_00000001405394F0(reinterpret_cast<Notifier_140554A70*>(&tPool), nEntity);
     Delegate_14082A9B0* pEnd = tPool.pListenersEnd;
     for (Delegate_14082A9B0* p = tPool.pListenersBegin; p != pEnd; ++p)
         p->pfnCall(p->pInstance, pRegistry, nEntity);
