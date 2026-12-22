@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:48:40Z",
+  "released": "2026-12-22 04:07:22Z",
+  "reason": "635 vs 674: same algorithm, register assignment and loop forms differ; see NOTES",
+  "compiles": 13,
+  "distance": 1039,
+  "last_problem": "sub_0000000140F1BF00: ours is 635 bytes, the original is 674",
+  "best": true
+ }
+]
