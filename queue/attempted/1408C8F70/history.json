@@ -9,5 +9,16 @@
   "distance": 1006,
   "last_problem": "sub_00000001408C8F70: ours is 390 bytes, the original is 384",
   "best": true
+ },
+ {
+  "chat": "wider3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:08:43Z",
+  "released": "2026-12-22 21:15:45",
+  "reason": "Dropped-arg0 test (adding arg0 of 1408C9850 in a scratch copy) gives ours 384 bytes = original, with 4 bytes still differing at +0xD9..+0xDC: ours add r13,rax; mov r14,rax / original mov r14,rax; add r13,rax; no other function result changed.",
+  "best": true,
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

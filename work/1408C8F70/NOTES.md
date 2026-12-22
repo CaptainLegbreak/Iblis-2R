@@ -1,0 +1,1 @@
+Dropped-arg0 test (adding arg0 of 1408C9850 in a scratch copy) gives ours 384 bytes = original, with 4 bytes still differing at +0xD9..+0xDC: ours add r13,rax; mov r14,rax / original mov r14,rax; add r13,rax; no other function result changed.
