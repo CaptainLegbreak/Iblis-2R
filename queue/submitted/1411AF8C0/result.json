@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411AF8C0",
+ "target": "protobuf_AddDesc_1411AF8C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, InternalRegisterGeneratedFile, Object1_1411AF8C0::Object1_1411AF8C0, Object1_1411AF8C0::operator new, Object2_1411AF8C0::Object2_1411AF8C0, Object2_1411AF8C0::operator new, Object3_1411AF8C0::Object3_1411AF8C0, Object3_1411AF8C0::operator new, Object4_1411AF8C0::Object4_1411AF8C0, Object4_1411AF8C0::operator new, Object5_1411AF8C0::Object5_1411AF8C0, Object5_1411AF8C0::operator new, Object6_1411AF8C0::Object6_1411AF8C0, Object6_1411AF8C0::operator new, Object7_1411AF8C0::Object7_1411AF8C0, Object7_1411AF8C0::operator new, Object8_1411AF8C0::Object8_1411AF8C0, Object8_1411AF8C0::operator new, Object9_1411AF8C0::Object9_1411AF8C0, Object9_1411AF8C0::operator new, Object10_1411AF8C0::Object10_1411AF8C0, Object10_1411AF8C0::operator new, Object11_1411AF8C0::Object11_1411AF8C0, Object11_1411AF8C0::operator new, Object12_1411AF8C0::Object12_1411AF8C0, Object12_1411AF8C0::operator new, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x00000001411AF8C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4703be9b568cd9c48c5cadfec481a9f55929539344d23dc28fff1e16e4548d6a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:09:38",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}
