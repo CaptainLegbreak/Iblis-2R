@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A021D0",
+ "target": "sub_0000000140A021D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ps_hints_init, psh_globals_funcs_init, t1_hints_funcs_init, t2_hints_funcs_init"
+ ],
+ "functions_verified": [
+  "0x0000000140A021D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5d2747e366312c2b0f0580e799138cadcf30ff992c300dbf8b49fd849e644a6c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:21:10",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:23:24Z",
+   "released": "2026-12-22 05:27:27Z",
+   "reason": "all stores right, scheduled differently; see NOTES (best source kept)",
+   "compiles": 10,
+   "distance": null,
+   "last_problem": "sub_0000000140A021D0+0xae: sub_0000000140A03280 is marked 0x140a03280 but the original uses 0x140a0235a"
+  }
+ ]
+}

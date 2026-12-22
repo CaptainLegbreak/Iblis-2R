@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A01810",
+ "target": "sub_0000000140A01810",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A01810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cf62d4987fef863e5482716608ee7335daaa53a03f4ef3a1ac3e65869b92f3f8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:21:10",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:50:59Z",
+   "released": "2026-12-22 03:29:44Z",
+   "reason": "register assignment only (x/delta r9/r10 vs r8/r9), same length",
+   "compiles": 17,
+   "distance": 29,
+   "last_problem": "sub_0000000140A01810: 29 byte(s) differ, first at +0x60: ours 0b 8b c3 45 0f bf 53 02 / original 03 8b c3 45 0f bf 4b 02",
+   "best": true
+  }
+ ]
+}
