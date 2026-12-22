@@ -2427,3 +2427,34 @@ given back as "register choice" or "unused rbx").
 - **`sete`/`setne` before a BOOL argument**: `bFlag != 0` as the argument, not the bool itself (0x140BCE9E0).
 - **A 16-bit colour unpacked with 32-bit shifts**: parameter `unsigned int`, each channel cast `(unsigned char)(...)`, tables indexed with the cast (0x1410DB820).
 - **A 16-byte copy of two floats through an integer register or `movsd`**: a copy constructor with `_mm_store_sd(p, _mm_load_sd(q))` (0x1408CEB60).
+
+
+## Deleting destructors: nested parts, the 0x140B19000 library and EH tables (2r-5fe7, 2026-12-22)
+
+About fifty deleting destructors that several chats had given back turned out to follow a few rules.
+
+- **A callee-saved register is saved and restored but never used** (rbx or rsi pushed, no reads): the original
+  destroyed a nested part whose destructor was inlined, and that destructor's `this` took the register before it was
+  folded away. Put the members in a struct of their own (`Part { Head tHead; Buffer tBuffer; }`) with real member
+  destructors and call `pObject->tPart.~Part();` instead of listing the calls flat. One unused register is one level
+  of nesting.
+- **0x140B19000 to 0x140B40000 (and a few in 0x14132B000, 0x141352000, 0x14153xxxx)** is a library built with
+  `/EHsc`: use `// iblis: eh:sc`. Its scheduling differs too (`mov ebx, edx` before the vtable load, `mov rax, rdi`
+  before the restores). The default allocator's two stores need `_ReadWriteBarrier();` between them, the function is
+  `noexcept`, and `GetAllocator()->Free(pObject)` has no null test once the object was written through.
+- **Reading the EH data tells you the flags.** The first byte of the FuncInfo4 header: 0x20 = `/EHsc`, 0x40 = the
+  function is `noexcept`, 0x08 = it has an unwind map, neither 0x20 nor 0x40 = `/EHa`. An unwind state whose action is
+  0x1415710D0 is an inlined `noexcept` function: wrap that range in a member function or destructor marked `noexcept`.
+  The ip2state map says where the range starts and ends.
+- **`ip2state` differs though the code is equal**: a callee is treated as unable to throw. Drop `noexcept` from its
+  declaration; for `extern "C"` and dllimport functions write `noexcept(false)` (`/EHsc` takes `extern "C"` as
+  nothrow). `CloseHandle(void*) noexcept(false)` solved four.
+- **A null test of an adjusted pointer that ours drops** (`lea rdi,[rcx-10h] ... test rdi,rdi`): pass the adjusted
+  value as an integer cast at the call, `FreeObject((void*)((unsigned long long)pBase - 0x10))`; a local pointer
+  variable is taken as non-null.
+- **A load that must stay behind an earlier vtable store**: put the later part in a small lambda, `[&]() {
+  pObject->tBlock.~Block(); }();` (label it non-original). A barrier moved too much.
+- **The same vtable address loaded twice with two `lea`s**: two tables folded by the linker. Declare a second extern
+  with a `_Second` suffix and the same address.
+- **Two registers swapped in a struct copy** (xmm0 and xmm1): copy field by field into a local and assign the local
+  whole.
