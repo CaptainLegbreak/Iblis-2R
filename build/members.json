@@ -22753,6 +22753,20 @@
 "0x0000000140A57060"
 ]
 },
+"BufferSpan_140F0C320": {
+"nCount": [
+8,
+4,
+"unsigned int nCount;",
+"0x0000000140F0C320"
+],
+"pData": [
+0,
+8,
+"const Buffer_0000000140F0C530* pData;",
+"0x0000000140F0C320"
+]
+},
 "BufferWriter_140BC1810": {
 "nCapacity": [
 24,
@@ -26621,6 +26635,14 @@
 8,
 "const unsigned char* pData;",
 "0x0000000140807D20"
+]
+},
+"ByteSpan_140F0C320": {
+"pData": [
+0,
+8,
+"const void* pData;",
+"0x0000000140F0C320"
 ]
 },
 "ByteVector_140104BA0": {
@@ -81573,6 +81595,14 @@
 "0x0000000140128130"
 ]
 },
+"Entry_14012F610": {
+"nValue": [
+0,
+4,
+"int nValue;",
+"0x000000014012F610"
+]
+},
 "Entry_140156F80": {
 "bFlag": [
 32,
@@ -92739,6 +92769,32 @@
 8,
 "Source_1405FE200* pSource;",
 "0x0000000140562220"
+]
+},
+"Event_140656250": {
+"bFlag": [
+24,
+1,
+"bool bFlag;",
+"0x0000000140656250"
+],
+"nEvent": [
+8,
+8,
+"unsigned long long nEvent;",
+"0x0000000140656250"
+],
+"nManager": [
+0,
+8,
+"unsigned long long nManager;",
+"0x0000000140656250"
+],
+"pData": [
+16,
+8,
+"void* pData;",
+"0x0000000140656250"
 ]
 },
 "Event_140656CC0": {
@@ -113835,6 +113891,14 @@
 4,
 "int nValue;",
 "0x0000000140940BD0"
+]
+},
+"IndexCallback_14012F610": {
+"nIndex": [
+8,
+4,
+"int nIndex;",
+"0x000000014012F610"
 ]
 },
 "IndexCleaner_140B6BE60": {
@@ -235263,6 +235327,14 @@
 "0x00000001405773D0"
 ]
 },
+"Owner_140577560": {
+"pEntries": [
+56,
+8,
+"Entry_140577560* pEntries;",
+"0x0000000140577560"
+]
+},
 "Owner_140577A80": {
 "pFirst": [
 56,
@@ -255105,6 +255177,14 @@
 2,
 "unsigned short nPartyId;",
 "0x000000014035ECA0"
+]
+},
+"PartyPanel_140CAC8B0": {
+"nPartyId": [
+488,
+2,
+"unsigned short nPartyId;",
+"0x0000000140CAC8B0"
 ]
 },
 "PassOwner": {
