@@ -2947,6 +2947,15 @@
    "sites": 2,
    "manual": true,
    "evidence": "verifier check 2026-12-22: neither call site sets rdx or r9, and the body writes both before reading them on every path; user's standing yes"
+  },
+  "0x00000001403B5EB0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: the only call site doesn't set rdx for the call, and the body writes edx before reading it; user's standing yes"
   }
  }
 }
