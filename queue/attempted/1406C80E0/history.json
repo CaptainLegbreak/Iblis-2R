@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:33:53Z",
+  "released": "2026-12-22 12:48:25Z",
+  "reason": "first attempt, close; see NOTES.md",
+  "compiles": 2,
+  "distance": 1011,
+  "last_problem": "sub_00000001406C80E0: ours is 202 bytes, the original is 213",
+  "best": true
+ }
+]
