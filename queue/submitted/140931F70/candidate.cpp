@@ -8,9 +8,9 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Item_140931F70;
-void sub_0000000140932C60(void* pItem);   // 0x0000000140932C60
-// iblis: differs the item is passed in rcx
+struct Holder_140932C60;
+typedef Holder_140932C60 Item_140931F70;
+void sub_0000000140932C60(void* pContext, Holder_140932C60* pHolder);   // 0x0000000140932C60
 
 struct PointerArray_140931F70
 {
@@ -26,7 +26,7 @@ void sub_0000000140931F70(PointerArray_140931F70* pArray)
     for (Item_140931F70** p = pArray->pData, **pEnd = pArray->pData + pArray->nCount; p != pEnd; ++p)
     {
         if (*p)
-            sub_0000000140932C60(*p);
+            sub_0000000140932C60(nullptr, *p);   // the context argument was dropped by LTCG
     }
     if (pArray->nCapacity >= 0)
     {
