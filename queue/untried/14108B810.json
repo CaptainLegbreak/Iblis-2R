@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 11:14:21Z",
+  "reason": "animation track lookup over packed records (stride fields at +0x4C/+0x50) with a 16-byte element copy loop; needs the track structures"
+ }
+]
