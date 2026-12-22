@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_00000001409F0640: ours is 520 bytes, the original is 516",
   "best": true
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-22 05:34:52Z",
+  "released": "2026-12-22 05:35:52Z",
+  "reason": "ported from verified look-alike 0x140378CE0: 544 vs 516 bytes, the shapes only look alike",
+  "compiles": 13,
+  "distance": 1028,
+  "last_problem": "sub_00000001409F0640: ours is 544 bytes, the original is 516"
  }
 ]
