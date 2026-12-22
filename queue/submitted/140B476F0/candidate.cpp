@@ -18,6 +18,7 @@ struct Registry_140B36D20
     void* pContext;
 };
 Registry_140B36D20* sub_0000000140B2F040();   // 0x0000000140B2F040
+// iblis: differs this unit's own view of the types; same registers and sizes
 extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 // The registry's own allocator interface (its vtable is the registry's first word).
@@ -55,7 +56,7 @@ struct Owner_140B476F0
 };
 
 inline Entry_140B476F0* Find_140B476F0(HashMap_140B476F0* pMap, unsigned int nKey)
-{
+{ return [&]() -> Entry_140B476F0* {
     unsigned int nHash = nKey;
     nHash ^= nHash >> 16;
     nHash *= 0x85EBCA6B;
@@ -66,7 +67,7 @@ inline Entry_140B476F0* Find_140B476F0(HashMap_140B476F0* pMap, unsigned int nKe
     {
         return 0;
     }
-    unsigned int nIndex = pMap->pBuckets[nSlot & (pMap->nBucketCount - 1)];
+    struct W_nIndex_2 { unsigned int v; }; W_nIndex_2 w_nIndex; w_nIndex.v = pMap->pBuckets[nSlot & (pMap->nBucketCount - 1)]; unsigned int& nIndex = w_nIndex.v;
     while (nIndex != 0xFFFFFFFF)
     {
         if (pMap->pEntries[nIndex].nKey == nKey)
@@ -76,7 +77,7 @@ inline Entry_140B476F0* Find_140B476F0(HashMap_140B476F0* pMap, unsigned int nKe
         nIndex = pMap->pNext[nIndex];
     }
     return 0;
-}
+}(); }
 
 // Appends the value to the key's list under the owner's lock, doubling the list's storage when it is full.
 // 0x0000000140B476F0

@@ -10,7 +10,7 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+__declspec(noalias) IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 // A growable array; the top bit of the capacity is set while the memory is not its own.
 struct Array_140195280
@@ -35,10 +35,10 @@ struct TradeState_140195280
     bool bChanged;                          // 0x02
 };
 
-void sub_0000000140193440(Array_140195280* pItems);   // 0x0000000140193440
-bool sub_0000000140192810(TradeState_140195280* pState, Array_140195280* pItems);   // 0x0000000140192810
-void sub_00000001401926F0();   // 0x00000001401926F0
-void sub_00000001400F8DE0(void*, unsigned long long, bool*);   // 0x00000001400F8DE0
+__declspec(noalias) void sub_0000000140193440(Array_140195280* pItems);   // 0x0000000140193440
+__declspec(noalias) bool sub_0000000140192810(TradeState_140195280* pState, Array_140195280* pItems);   // 0x0000000140192810
+__declspec(noalias) void sub_00000001401926F0();   // 0x00000001401926F0
+__declspec(noalias) void sub_00000001400F8DE0(void*, unsigned long long, bool*);   // 0x00000001400F8DE0
 extern void* g_0000000141EF6918;   // 0x0000000141EF6918
 extern int g_0000000141EDB09C;   // 0x0000000141EDB09C
 
@@ -48,8 +48,8 @@ void sub_0000000140195280()
     TradeState_140195280 tState;
     tState.bMine = false;
     tState.bOther = false;
-    Array_140195280 tItems;
     tState.bChanged = false;
+    Array_140195280 tItems;
     sub_0000000140193440(&tItems);
     if (sub_0000000140192810(&tState, &tItems))
     {

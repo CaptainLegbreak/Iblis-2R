@@ -116,13 +116,14 @@ struct Owner_140995920
 
 // 0x0000000140995920
 void sub_0000000140995920(Owner_140995920* pThis, void* pItemOwner, const Pair_140995920* pPair)
-{
+{ Owner_140995920*& l_pThis = pThis;
     Batch_140995920 tBatch;
     Item_140995920* pItem = &tBatch.aItems[tBatch.nCount++];
     pItem->pOwner = pItemOwner;
     pItem->nKind = 2;
     pItem->tPair = *pPair;
-    pItem->nMode = pItem->nMode != 2 ? 1 : 3;
-    pThis->pContext->tRenderer.Submit(&tBatch);
-    pThis->pContext->tRenderer.Flush();
+    auto& tMode = pItem->nMode;
+    tMode = tMode != 2 ? 1 : 3;
+    l_pThis->pContext->tRenderer.Submit(&tBatch);
+    l_pThis->pContext->tRenderer.Flush();
 }
