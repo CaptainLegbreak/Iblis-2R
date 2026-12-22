@@ -483,3 +483,11 @@ before the constant is placed. Try that when a shared constant sits in the wrong
 
 ## 2026-12-22 — for the owner: dropped argument 0 of 0x1414E3740 (2r-9ydx)
 The call in 0x1414E3200 never sets rcx, and 0x1414E3740 doesn't read it. See work/1414E3200/NOTES.md (four more lines are open there).
+- 2026-12-22 (chat 2r-8osc), for build/ltcg_dropped_args.json:
+  - 0x1402CDA70, arguments 10 and 11 (stack, stored at [rsp+0x50] and [rsp+0x58] by a caller): 0 of its 13 direct call sites
+    store them, no address-taken uses or tail calls, the callee never touches either slot, and every caller's frame has room for 12 arguments
+    (0x60 of outgoing area where 10 arguments need 0x50). That entry makes 0x1402CDEE0, 0x1402CDFE0 and 0x1402CEDB0 EQUAL (checked locally with the
+    entry added in memory; their two older attempts stopped at exactly this frame). 0x1402CE030, 0x1402CE2A0 and 0x1402CE8F0 call it too.
+  - 0x1403B6880, argument 3 (r9d, the skill level in 93847): 0 of its 18 direct call sites set it, no address-taken uses; the callee writes r9 before
+    any read (0x1403B694D) and does read arguments 4 to 6. That entry makes 0x1404757E0 EQUAL (source released with it). 17 more callers are open or
+    were stopped by it (0x1403A7170, 0x1403F3540, 0x140446C30, 0x14044CA20, 0x14044CD20, 0x14044EB20, 0x14045EA70, 0x140467800, 0x14047ABD0, ...).
