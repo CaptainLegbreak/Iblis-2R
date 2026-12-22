@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F86460",
+ "target": "Object_140F86460::GetName",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Length_140F86460, SharedRef_0000000140614050::Delete_140F86460, SharedRef_0000000140614050::Release, SharedRef_0000000140614050::SharedRef_0000000140614050, SharedRef_0000000140614050::SharedRef_0000000140614050, SharedRef_0000000140614050::SharedRef_0000000140614050, SharedRef_0000000140614050::~SharedRef_0000000140614050, SharedRef_0000000140614050::Assign"
+ ],
+ "functions_verified": [
+  "0x0000000140F86460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "local(s) moved to the original's home slots (+0x10 -> +0x18; 6 instruction(s))"
+ ],
+ "imports": {},
+ "source_sha256": "92f40c30d0ee39f0526775c5a5e5dd9d9386e3700b6b9a629c51b68f018099f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:08:54",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": []
+}
