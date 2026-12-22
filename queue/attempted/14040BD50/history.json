@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:38:28Z",
+  "released": "2026-12-22 21:49:49Z",
+  "reason": "equal but for one jump: with the four unused assert messages still in the unit the code is 28 bytes longer, so one forward jump is near where the original's is short (judge limit, not the source)",
+  "compiles": 7,
+  "distance": 1032,
+  "last_problem": "ACT2Q3_Callback11_ScrollMessage: ours is 717 bytes, the original is 685",
+  "best": true
+ }
+]
