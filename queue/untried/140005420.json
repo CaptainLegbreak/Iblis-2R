@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 13:33:31Z",
+  "reason": "hand-written SSSE3 assembly (push rbp frame, xmm saves after sub, no unwind entry; a VP8-style six-tap filter row loop), not MSVC C++ output"
+ }
+]
