@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-17 09:40:03
-
-Compatibility: mandatory original-image runner, recovered pages excluded. Width2/3/4 siblings of80B7F0. Intrinsicmemcmp produces97..110B packed comparisons, wrong. Plain generic Equal byte loop138B DOES retain byte counter includingwidth1 (correcting earlier80B7F0 NOTES inference); actual gap is native recomputed64-bit row index/affine comparator every outer iteration, current strength-reduced R8 row pointer. Current prefixneeds RBXkey/RSIself/RDIdata but sourceR11key/RDIself/RBXdata. Meaningful FindIndex default-sentinel helper remains138. One width3 compiler barrier inert/discarded. Three probes each plus one width3inert. No loop flags or dummyuses. Retain honest genericfind source; exactbyte-loop inneroperand direction also opposite. Need index/accessor lifetime mechanism, not more memcmp spellings.
