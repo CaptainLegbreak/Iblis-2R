@@ -151,22 +151,22 @@ inline bool IsStartupProtobufLibraryStarted() { return g_0000000141DEAADA; }
 inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
 
-struct Object_140D6CCC0_1407419A0;
+struct sub_0000000140D6C4F0_Object;
 struct Deletable_000000014073EA00;
-struct Object_140D6CCC0_1407419A0
+struct sub_0000000140D6C4F0_Object
 {
-    static Object_140D6CCC0_1407419A0* default_instance_;   // 0x0000000141DEB898
+    static sub_0000000140D6C4F0_Object* default_instance_;   // 0x0000000141DEB898
 };
 struct Deletable_000000014073EA00
 {
     static Deletable_000000014073EA00* default_instance_;   // 0x0000000141DDCE18
 };
 void sub_0000000140818DA0();   // 0x0000000140818DA0
-void sub_0000000140748950();   // 0x0000000140748950
-void sub_000000014073D400();   // 0x000000014073D400
+void protobuf_AddDesc_140748950();   // 0x0000000140748950
+void protobuf_AddDesc_14073D400();   // 0x000000014073D400
 void sub_000000014073EA70();   // 0x000000014073EA70
 extern const char g_00000001417A4380[];   // 0x00000001417A4380
-void sub_0000000140D6C4A0(void* p1, void* p2);   // 0x0000000140D6C4A0
+void sub_0000000140D6C4A0(void* p0, void* p1);   // 0x0000000140D6C4A0
 extern const char g_00000001417A4588[];   // 0x00000001417A4588
 extern void* g_0000000141DDCE50;   // 0x0000000141DDCE50
 extern void* g_0000000141DDCE08;   // 0x0000000141DDCE08
@@ -219,8 +219,8 @@ struct Links1_140D6C530
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &sub_0000000140748950);
-        *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCE08, &sub_000000014073D400);
+        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &protobuf_AddDesc_140748950);
+        *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCE08, &protobuf_AddDesc_14073D400);
         *(void**)((char*)this + 0x28) = DefaultInstance((void*&)Deletable_000000014073EA00::default_instance_, &sub_000000014073EA70);
     }
 };
@@ -238,12 +238,12 @@ void protobuf_AddDesc_140D6C530()
 #line 92
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140818DA0();
-    sub_0000000140748950();
-    sub_000000014073D400();
+    protobuf_AddDesc_140748950();
+    protobuf_AddDesc_14073D400();
     sub_000000014073EA70();
     sub_0000000140A808C0(g_00000001417A4380, 518);
     InternalRegisterGeneratedFile("frontend_character_created.proto", (void (*)(void*, void*))&sub_0000000140D6C4A0);
-    Object_140D6CCC0_1407419A0::default_instance_ = (Object_140D6CCC0_1407419A0*)new Object1_140D6C530;
-    ((Links1_140D6C530*)Object_140D6CCC0_1407419A0::default_instance_)->InitAsDefaultInstance();
+    sub_0000000140D6C4F0_Object::default_instance_ = (sub_0000000140D6C4F0_Object*)new Object1_140D6C530;
+    ((Links1_140D6C530*)sub_0000000140D6C4F0_Object::default_instance_)->InitAsDefaultInstance();
     sub_0000000140A6C280(&sub_0000000140D6C4F0);
 }
