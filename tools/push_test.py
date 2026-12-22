@@ -10,6 +10,7 @@ Works on a small repo of its own in a temp folder (a bare remote and clones); no
 3. A whole commit_and_push after such a clash runs apply() again, which sees the other side's file and leaves it.
 4. Three clones push 12 commits each at once, half of them rewriting the generated files as older clones still do: every
    file of every commit lands with the content its clone wrote.
+5. The repo lock of a command that was killed is cleared; a running one's is kept.
 """
 import json, os, shutil, subprocess, sys, tempfile, time
 
@@ -165,6 +166,18 @@ try:
     common.commit_and_push(['queue'], 'late', apply)
     if (there('queue/claimed/late.json'), there('queue/claimed/mine.json')) != ('theirs', 'ours') or len(runs) < 2:
         fails.append('3: %r after %d run(s) of apply()' % ((there('queue/claimed/late.json'), there('queue/claimed/mine.json')), len(runs)))
+
+    # 5
+    lock = common.lock_path()
+    for name, pid, taken in (('a killed command', subprocess.Popen(['true']), True), ('a running one', None, False)):
+        if pid:
+            pid.wait()
+        os.mkdir(lock)
+        open(os.path.join(lock, 'owner'), 'w').write('%d then\n' % (pid.pid if pid else os.getpid()))
+        common._clear_dead_lock(lock)
+        if os.path.isdir(lock) == taken:
+            fails.append('5: the lock of %s was %s' % (name, 'kept' if taken else 'taken'))
+        shutil.rmtree(lock, ignore_errors=True)
 
     # 4
     for c in clones.values():

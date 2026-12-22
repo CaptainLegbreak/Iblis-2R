@@ -896,6 +896,25 @@ def lock_path():
 _HELD = []
 
 
+def _clear_dead_lock(p):
+    """Remove the lock when the process that took it is gone (killed by a timeout, say): it would hold up every command
+    for two minutes each. Only where a process can be asked for without touching it (not on Windows)."""
+    if os.name != 'posix':
+        return
+    try:
+        pid = int(open(os.path.join(p, 'owner')).read().split()[0])
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        gone = '%s.%d' % (p, os.getpid())
+        try:
+            os.rename(p, gone)      # one of several waiting commands gets it
+        except OSError:
+            return
+        shutil.rmtree(gone, ignore_errors=True)
+    except (OSError, ValueError, IndexError):
+        pass                        # alive, another user's, or its owner is just being written
+
+
 def acquire_lock(wait=120):
     p = lock_path()
     t0 = time.time()
@@ -909,6 +928,7 @@ def acquire_lock(wait=120):
             if time.time() - t0 > wait:
                 die('the repo lock %s is held (another command is running); wait and retry, '
                     'and only delete it if no tool is running' % p)
+            _clear_dead_lock(p)
             time.sleep(1)
 
 
@@ -1091,7 +1111,7 @@ def _push_replayed(tries=40):
             if git('reset', '-q', '--keep', tip, check=False).returncode:       # an edit in progress is in the way
                 git('pull', '--rebase', '--autostash', '-q', 'origin', 'main', check=False)     # drops the pushed copy
             return True
-        time.sleep(random.random() * min(k, 4))
+        time.sleep(random.random() * 0.5)       # waiting longer wins nothing: the others push at the same pace
     return False
 
 
