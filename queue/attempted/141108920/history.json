@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:26:24Z",
+  "released": "2026-12-22 12:43:04Z",
+  "reason": "near miss: frame layout only (function slot 16-aligned), same size",
+  "compiles": 15,
+  "distance": 21,
+  "last_problem": "Sender_141108920::Post: ours is 400 bytes, the original is 397",
+  "best": true
+ }
+]
