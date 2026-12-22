@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 00:46:35
-
-Tagged twelve-byte array move: owned source transfers data/count/cap and clears source fields; borrowed source allocates/copiesfullrange. Byteopaque Record and float3 models samecopy; genuine Array(Array&&) constructor same as freefunction. Critical genuine fix: explicit clearing destination notOwned after allocating, not just initially, removes alias-preserve cap operations across opaque allocator call. Native279B recovered with37operanddifferences only selfRDI/endRSI versusnative selfRSI/endRDI and corresponding lazy saves/return. Countsignedvsunsigned, opaque record, rawtag versusbitfields allsamebody.6compiles. C++17 explicit reviewedallocatorvtable. bitfields279-37.cpp preserves bestsource and labelsopaque recordmodel. No flags changed.
