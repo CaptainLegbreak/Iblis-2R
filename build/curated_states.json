@@ -2876,6 +2876,1310 @@
   "0x0000000141439350": {
    "state": "middleware",
    "reason": "ICU (third-party library, owner ruling 2026-12-22): common/umapfile.cpp uprv_mapFile"
+  },
+  "0x00000001407E32A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407E3510": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407E4980": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407E4A80": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407E59F0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407E5EB0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407E6420": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407E7620": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407E7D00": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407E8A00": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407E8C50": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407E9520": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407E9C00": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407E9D10": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407EA6A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407EABC0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407EB4D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407EBB10": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407EBC30": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407EBF80": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407ECCF0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407ED280": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407EDBC0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407EEE50": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407EF2B0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407EF550": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407EF710": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407EF9F0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407EFBA0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407EFF40": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F05C0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F1AA0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F1D00": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F1F80": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F2330": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F2480": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F2870": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F2A70": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F2DE0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F2EE0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F2F30": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F4F70": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F51A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F5380": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F59D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F5B30": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F5C00": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F5DB0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F5F00": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F7C10": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407F7DC0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FB750": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FB9E0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FC450": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FC850": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FCB90": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FD060": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FD3A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FD7E0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FDC20": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FDE70": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FE070": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FE260": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FE420": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FE510": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FE910": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FEB70": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FEE90": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FEFB0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FF200": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FFAD0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001407FFAF0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140801DB0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140801FD0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140802340": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001408033A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001408040F0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140804A10": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001408062A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001408069D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140806D20": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140806F30": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140807520": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140807650": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140807ED0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140808010": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140809130": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001408092D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080B1A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080B400": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080B450": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080B4A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080B640": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080B6D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080B7F0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080B8A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080B950": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080BA00": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080BAB0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080BB60": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080BC10": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080BCC0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080BD70": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080BE00": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080BEB0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080BF70": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080C280": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080C4E0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080C8B0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080DF70": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080E7D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080E900": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080EAB0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080F0A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080F290": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080F530": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080F790": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080FB20": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014080FE10": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140810040": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001408102B0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140810530": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140810790": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001408109C0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140810BF0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140810EF0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001408111F0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140811510": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140811830": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140811B40": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140811E50": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140812090": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140812310": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001408125A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140812810": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001408129D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140812B50": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140812DA0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001408148E0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140815630": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140815A00": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140815CB0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140816000": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140816180": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140816690": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001408174B0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140817540": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140817920": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140817A50": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140817BB0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140817CF0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140817D80": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140817EA0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001408182A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140824450": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F00BB0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F02B00": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F031F0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F3DD50": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F3E090": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F42040": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F42200": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F49A80": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F50820": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F54B60": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F59850": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F5B0B0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F5B5E0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F5C7A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F5C870": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F600C0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F62F10": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F674D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F69940": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F69D70": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F6C600": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F70F50": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F71980": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F73010": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F73470": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F73B50": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F741B0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F768C0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F76CE0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F77810": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F78250": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F789B0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F7A1D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F7D860": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F7FF40": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F80050": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F826A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F86EE0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F88E00": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F8B8A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F8C4D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F8CAB0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F8D160": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F8E280": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F8E4C0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F91480": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F949C0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F95570": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F95BB0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F96B20": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F97020": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F97370": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F97FE0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F9ACC0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F9AEB0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F9D4F0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F9DAF0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F9E780": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140F9EC30": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FA2BD0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FA86A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FA89C0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FAB830": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FAEF80": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FAFB40": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FB6110": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FB9E20": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FBB5F0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FBBD50": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FBE670": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FBEAB0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FC57C0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FC5980": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FC7340": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FC7670": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FD3DC0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FD3F80": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FD6E90": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FD7070": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FDA5D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FDA880": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FDACE0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FDFA50": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FE21B0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FE2730": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FED8E0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FEDA60": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FEFF90": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000140FF02D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000141004100": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000141009BC0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000141010EE0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000141013120": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410151E0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410177F0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000141019480": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014101B700": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000141035F80": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000141038F30": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000141040500": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000141041D10": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000141043AB0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410447C0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410483C0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000141049810": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000141054FA0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014107AE80": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014107B2D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014107B390": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014107BA60": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014107D800": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014107D8C0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000141083170": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x0000000141083C70": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x000000014108CE90": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410991D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410BE640": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410BE7B0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410BE920": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410BEAA0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410BEC20": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410BF060": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410BF200": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410BF600": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410BF7A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410BFC40": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410BFDF0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410BFFD0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C0220": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C03D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C06A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C0AA0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C0B70": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C0FA0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C14F0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C19A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C1B30": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C1D20": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C1E70": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C2440": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C2500": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C2B20": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C34B0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C3600": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C3770": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C3C80": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C3D40": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C3E90": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C40E0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C44A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C48D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410C4A80": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410D80D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410D8590": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410D9A20": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410D9BF0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410DA4D0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410DAB60": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410DB010": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410DB2F0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410DB990": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410DBA60": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410DBF20": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410DC190": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410DC5C0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410DCB00": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410DCF80": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410DD1B0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410DD5A0": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410E7930": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
+  },
+  "0x00000001410FC580": {
+   "state": "middleware",
+   "reason": "PopcornFX 2.9.5 (third-party particle library, owner ruling 2026-12-22): uses PopcornFX's own strings (its version and copyright, text and binary loaders, script compiler) or is called only from such functions"
   }
  }
 }
