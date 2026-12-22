@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:09:18Z",
+  "released": "2026-12-22 05:16:45Z",
+  "reason": "One instruction from EQUAL (same size, only placement differs): formats the localized D2CommandChannelResponseReject{Success,Failed} text (1404C3C50 on a {ptr,len} view) into a 256-byte local string with the two values in reverse order (14005EDE0), then posts it as a type 10 chat message (empty sender string) to registry+0x50BAC0 via 140C12500. Needed: explicit ctor-body store orders (local string: data, capacity 0x80000000000000FF, size, buf[0]; small string as 14005CDA0 does: size, data, cap, buf[0]), the two values loaded into locals before the string is built, and the format result in a local before the 14005EDE0 call. Left: the original hoists lea rcx,[rsp+0x20] (the view address) up to just after the first value load; ours computes it right before the 1404C3C50 call. Tried ternary/template view init, a pointer to the view, and a localize helper.",
+  "compiles": 9,
+  "distance": 1006,
+  "last_problem": "data ??_C@_0CG@CHPCNJAJ@D2CommandChannelResponseRejectS@ would sit at 0xce09ca19, outside the image: the original's instruction there is not ours",
+  "best": true
+ }
+]
