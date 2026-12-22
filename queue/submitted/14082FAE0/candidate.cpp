@@ -50,7 +50,7 @@ struct MetaAny_140548580
 };
 
 // meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_140547D90
+struct MetaHandle_14082FAE0
 {
     MetaAny_140548580 tAny;
 };
@@ -78,15 +78,15 @@ struct String_140035890;
 struct View_140111C30;
 String_140035890* sub_0000000140111C30(String_140035890* pString, const View_140111C30* pSource);   // 0x0000000140111C30
 
-struct StringCopy_140547D90 : String_140088E90
+struct StringCopy_14082FAE0 : String_140088E90
 {
     char aBuffer[0xA8];             // 0x18
 
-    __forceinline explicit StringCopy_140547D90(const void* pSource)
+    __forceinline explicit StringCopy_14082FAE0(const void* pSource)
     {
         sub_0000000140111C30((String_140035890*)this, (const View_140111C30*)pSource);
     }
-    __forceinline ~StringCopy_140547D90()
+    __forceinline ~StringCopy_14082FAE0()
     {
         if (!(nCapacity & 0x8000000000000000ull))
         {
@@ -104,19 +104,19 @@ struct Any_1405BD150;
 const void* sub_00000001405BD150(const Any_1405BD150* pAny);   // 0x00000001405BD150
 
 // The class as this setter sees it: the member at 0x8.
-struct Class_140547D90
+struct Class_14082FAE0
 {
     char unk0x00[0x8];
     String_140088E90 tMember;       // 0x8
 };
 
 // 0x000000014082FAE0
-bool sub_000000014082FAE0(MetaHandle_140547D90 tInstance, MetaAny_140548580 tValue)
+bool sub_000000014082FAE0(MetaHandle_14082FAE0 tInstance, MetaAny_140548580 tValue)
 {
-    Class_140547D90* pClass = (Class_140547D90*)sub_0000000140835DC0(reinterpret_cast<const Any_140835DC0*>(&tInstance.tAny));
+    Class_14082FAE0* pClass = (Class_14082FAE0*)sub_0000000140835DC0(reinterpret_cast<const Any_140835DC0*>(&tInstance.tAny));
     if (pClass && sub_00000001405A45B0(reinterpret_cast<MetaAny_1405A45B0*>(&tValue)))
     {
-        StringCopy_140547D90 tCopy(sub_00000001405BD150(reinterpret_cast<const Any_1405BD150*>(&tValue)));
+        StringCopy_14082FAE0 tCopy(sub_00000001405BD150(reinterpret_cast<const Any_1405BD150*>(&tValue)));
         pClass->tMember.MoveFrom(tCopy);
         return true;
     }
