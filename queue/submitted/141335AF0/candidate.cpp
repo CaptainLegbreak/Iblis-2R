@@ -1,4 +1,5 @@
 // Returns a copy of the text with the blanks (and NULs) at both ends removed.
+template <class T> struct OneMember { T v; };
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -33,12 +34,12 @@ String_140035890* sub_0000000141335AF0(String_140035890* pResult, const StringVi
 {
     String_140035890 tText;
     sub_000000014005CDA0(&tText, pText->pData, pText->nSize);
-    char* pBegin = tText.pData;
-    char* pEnd = pBegin + tText.nSize;
-    char* pLast = pEnd;
-    while (pLast != pBegin && !sub_0000000141335AC0(pLast[-1]))
-        --pLast;
-    sub_00000001402318F0(&tText, pLast, pEnd);
+    OneMember<char*> pBegin = { tText.pData };
+    char* pEnd = pBegin.v + tText.nSize;
+    OneMember<char*> pLast = { pEnd };
+    while (pLast.v != pBegin.v && !sub_0000000141335AC0(pLast.v[-1]))
+        --pLast.v;
+    sub_00000001402318F0(&tText, pLast.v, pEnd);
     char* pFirst = tText.pData;
     pEnd = tText.pData + tText.nSize;
     while (pFirst != pEnd && !sub_0000000141335AC0(*pFirst))
