@@ -6,7 +6,7 @@ struct Record_1400DD730{char a[0x4E];short first;char a50[0x40];int base,per;};
 Record_1400DD730* sub_00000001400DD730(unsigned char,int); // 0x1400DD730
 int sub_0000000140116E40(Seed_0000000140116E40*,int,int); // 0x140116E40
 // Complete primary SubmitOwnerRequest role; modern extra plus two zero slots retained. Opaque ordinary client missile API, no body/clobber claim.
-void sub_0000000140132810(D2UnitStrc*,int,int,int,int,int,int,int,int); // 0x140132810
+D2UnitStrc*sub_0000000140132810(D2UnitStrc*u,int missile,int x,int y,int skill,int level,int castId,int input8,int input9);   // 0x0000000140132810
 inline unsigned char Version(D2UnitStrc*u){if(u)return u->version;return 0;}
 inline int ClassId(D2UnitStrc*u){if(u)return u->classId;return -1;}
 inline int Skill(D2UnitStrc*u){if(u&&u->type==3){if(!u->data)return 0;return u->data->skill;}return 0;}

@@ -14,14 +14,14 @@ struct sub_00000001400F38F0_Holder
     sub_00000001400F38F0_Entries* pEntries;        // 0x100
 };
 
-struct sub_00000001400F38F0_Object
+struct Object_1400F34E0
 {
     unsigned char nFlags;               // 0x00
     char pad0x01[0x07];
     sub_00000001400F38F0_Holder* pHolder;          // 0x08
 };
 
-void sub_00000001400F34E0(sub_00000001400F38F0_Object* pObject, void* pEntry);   // 0x00000001400F34E0
+int sub_00000001400F34E0(Object_1400F34E0* pObject, short** ppValue);   // 0x00000001400F34E0
 
 // Inlined across files (LTCG): the holder's entry record, asserted.
 inline sub_00000001400F38F0_Entries* sub_00000001400F38F0_GetEntries(sub_00000001400F38F0_Holder* pHolder)
@@ -31,8 +31,8 @@ inline sub_00000001400F38F0_Entries* sub_00000001400F38F0_GetEntries(sub_0000000
 }
 
 // 0x00000001400F38F0
-void sub_00000001400F38F0(sub_00000001400F38F0_Object* pObject)
+void sub_00000001400F38F0(Object_1400F34E0* pObject)
 {
-    sub_00000001400F34E0(pObject, (pObject->nFlags & 1) ? sub_00000001400F38F0_GetEntries(pObject->pHolder)->pFirst
-                                                        : sub_00000001400F38F0_GetEntries(pObject->pHolder)->pSecond);
+    sub_00000001400F34E0(pObject, (short**)((pObject->nFlags & 1) ? sub_00000001400F38F0_GetEntries(pObject->pHolder)->pFirst
+                                                        : sub_00000001400F38F0_GetEntries(pObject->pHolder)->pSecond));
 }

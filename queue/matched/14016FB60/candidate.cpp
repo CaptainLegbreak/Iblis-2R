@@ -9,7 +9,8 @@ struct Header_14016FB60
 extern int g_PlayerIndex; // 0x0000000141EBE5EC
 Unit* sub_0000000140073B10(int nId); // 0x0000000140073B10
 void* GetPlayerData(Unit*); // 0x14027D6D0
-bool sub_00000001401A3C90(Unit* pUnit); // 0x00000001401A3C90
+struct sub_0000000140226610_Target;
+bool sub_00000001401A3C90(sub_0000000140226610_Target* pTarget);   // 0x00000001401A3C90
 
 inline Unit* GetObject_14016FB60(Unit* pPlayer)
 {
@@ -27,6 +28,6 @@ bool sub_000000014016FB60()
     Unit* pPlayer = sub_0000000140073B10(g_PlayerIndex);
     Unit* pObject = pPlayer ? GetObject_14016FB60(pPlayer) : nullptr;
     if (pObject)
-        sub_00000001401A3C90(pObject);
+        sub_00000001401A3C90((sub_0000000140226610_Target*)pObject);
     return pObject != nullptr;
 }

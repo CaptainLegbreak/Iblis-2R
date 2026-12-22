@@ -280,7 +280,8 @@ struct Screen_14019CB70
 };
 Widget* sub_000000014018B0C0();   // 0x000000014018B0C0
 void sub_0000000140670C80(Widget* pWidget, int nIndex, const String_140035890& tText);   // 0x0000000140670C80
-void sub_0000000140670F90(Widget* pWidget, int nIndex);   // 0x0000000140670F90
+struct Handler_140670F90;
+void sub_0000000140670F90(Handler_140670F90* pThis, int nValue);   // 0x0000000140670F90
 WidgetType* sub_000000014066C0A0();   // 0x000000014066C0A0
 // iblis: differs its callers here use the type it returns
 struct Focus_14019CB70
@@ -344,7 +345,7 @@ void sub_000000014019CB70(Widget_14019CB70* pThis)
                 sub_0000000140670C80(pPrompts, 0, tText);
             }
             else
-                sub_0000000140670F90(pPrompts, 0);
+                sub_0000000140670F90((Handler_140670F90*)pPrompts, 0);
         }
     }
     if (pThis->b50)

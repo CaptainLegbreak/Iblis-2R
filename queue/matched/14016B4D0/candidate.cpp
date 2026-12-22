@@ -15,7 +15,7 @@ struct D2UnitStrc
 extern Settings_077F30* g_0000000141E11688;   // 0x0000000141E11688
 bool sub_00000001400A03E0(int nFeature);   // 0x00000001400A03E0
 bool sub_00000001402CB910(unsigned char nMode, int nKind);   // 0x00000001402CB910
-bool UI_HasAdvancedStashRegistrationForItemClass(int nClassId);   // 0x000000014016C970
+bool UI_HasAdvancedStashRegistrationForItemClass(unsigned int nClass);   // 0x000000014016C970
 
 // True when feature 0x18 is on, the current mode allows kind 2, and the unit's class (or -1 without a unit) passes.
 // 0x000000014016B4D0

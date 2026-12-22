@@ -6,7 +6,7 @@ struct Node_1400893F0
     char aValue[8];                             // 0x10
 };
 
-struct Map_1400893F0
+struct Head_1415ADA70
 {
     unsigned long long nBuckets;                // 0x00
     Node_1400893F0** pBuckets;                  // 0x08
@@ -32,7 +32,7 @@ struct Map_1400893F0
     }
 };
 
-Map_1400893F0* sub_00000001400891E0();   // 0x00000001400891E0
+Head_1415ADA70* sub_00000001400891E0();   // 0x00000001400891E0
 
 // Looks up nKey in the map that sub_1400891E0 returns and gives the value stored with it, or null.
 // 0x00000001400893F0

@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014171E7B0[];   // 0x000000014171E7B0
 
 struct WaypointsPanel_000000014019C070 : EnumType_000000014014D5A0
@@ -56,13 +56,13 @@ EnumType_000000014014D5A0* sub_000000014019C070()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(0, "selectableFontColor"), 0x178, nullptr, { 4, -1, -1 } },
-        { "selectableFontColor", 4, 0x18C, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
-        { "currentFontColor", 4, 0x19C, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
-        { "defaultFontColor", 4, 0x1AC, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
-        { "terrorZoneFontColor", 4, 0x1BC, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
+        { "selectableFontColor", 4, 0x18C, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
+        { "currentFontColor", 4, 0x19C, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
+        { "defaultFontColor", 4, 0x1AC, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
+        { "terrorZoneFontColor", 4, 0x1BC, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
         { "selectableFrames", 0, 0x184, nullptr, { 4, 2, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static WaypointsPanel_000000014019C070 s_tType("WaypointsPanel", sub_0000000140665A70("Panel"), s_aProperties);
+    static WaypointsPanel_000000014019C070 s_tType("WaypointsPanel", ((long long)sub_0000000140665A70((const char*)("Panel"))), s_aProperties);
     return &s_tType;
 }

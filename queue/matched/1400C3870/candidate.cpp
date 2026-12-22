@@ -33,7 +33,8 @@ struct Unit
     DynamicPath_1400C3870* pDynamicPath;    // 0x38, a static path for objects, items and tiles
 };
 extern GridInfo g_BeltGridInfo;   // 0x0000000141995930
-Grid* INVENTORY_GetGrid(Inventory* pInventory, int nGrid, GridInfo* pInfo);   // 0x0000000140285100
+struct Info;
+Grid* INVENTORY_GetGrid(Inventory* inventory,size_t index,const Info* info);   // 0x0000000140285100
 
 inline int UNITS_GetX(Unit* pUnit)
 {
@@ -50,7 +51,7 @@ inline Unit* GetBeltItem(Inventory* pInventory, int nSlot)
 {
     if (!pInventory || pInventory->signature != 0x01020304)
         return nullptr;
-    Grid* pGrid = INVENTORY_GetGrid(pInventory, 1, &g_BeltGridInfo);
+    Grid* pGrid = INVENTORY_GetGrid(pInventory, 1, (const Info*)&g_BeltGridInfo);
     if (!pGrid)
         return nullptr;
     if (nSlot < 0 || nSlot >= 16)

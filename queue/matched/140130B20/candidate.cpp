@@ -7,7 +7,7 @@ struct ClassRecord_0000000140130B20
     short nHook;                                    // 0x32
 };
 
-struct Unit_0000000140130B20
+struct Unit_14010D840
 {
     int nType;                                      // 0x000
     int nClassId;                                   // 0x004
@@ -22,15 +22,16 @@ struct Unit_0000000140130B20
 
 void* sub_00000001400DD730(unsigned char nType, int nId);   // 0x00000001400DD730
 // iblis: differs the first argument is the unit's data-table slot byte (movzx ecx, byte [+0x1BD]), as in the three other units that pass a slot
-void* sub_00000001401414C0(Unit_0000000140130B20* pUnit, int nHook);   // 0x00000001401414C0
-void sub_000000014010D840(void* pHook, Unit_0000000140130B20* pUnit, int nFlags);   // 0x000000014010D840
+struct Item_1401414C0;
+Item_1401414C0* sub_00000001401414C0(Unit_14010D840* pOwner, int nIndex);   // 0x00000001401414C0
+void sub_000000014010D840(void* pKey, Unit_14010D840* pUnit, int bForce);   // 0x000000014010D840
 void sub_0000000140098180(sub_0000000140098180_State* pState);   // 0x0000000140098180
 void sub_000000014006EEE0(int, int);   // 0x000000014006EEE0
 void sub_000000014006EE70(unsigned int dwUnitId, int nUnitType);   // 0x000000014006EE70
 // iblis: differs the type is passed as the whole dword here (mov edx, dword), not a zero-extended byte
 
 // 0x0000000140130B20
-void sub_0000000140130B20(Unit_0000000140130B20* pUnit)
+void sub_0000000140130B20(Unit_14010D840* pUnit)
 {
     if (!pUnit)
         return;
@@ -38,7 +39,7 @@ void sub_0000000140130B20(Unit_0000000140130B20* pUnit)
     ClassRecord_0000000140130B20* pRecord = (ClassRecord_0000000140130B20*)sub_00000001400DD730(pUnit->nSlot, pUnit->nClassId);
     if (pRecord && pRecord->nHook >= 0)
     {
-        void* pHook = sub_00000001401414C0(pUnit, pRecord->nHook);
+        void* pHook = ((void*)sub_00000001401414C0(pUnit, pRecord->nHook));
         if (pHook)
             sub_000000014010D840(pHook, pUnit, 0);
     }

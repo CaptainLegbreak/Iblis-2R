@@ -1,8 +1,8 @@
 // While the state's mode is 0x83 or 0x84, triggers event 0x27F on the player once (when enabled); any other mode
 // re-arms it.
-struct Unit;
-Unit* sub_0000000140073B10(int);   // 0x0000000140073B10
-void sub_00000001401B7840(Unit* pUnit, int nEvent, int nArg, int nCount, int nExtra);   // 0x00000001401B7840
+struct D2UnitStrc;
+D2UnitStrc* sub_0000000140073B10(int);   // 0x0000000140073B10
+D2UnitStrc*sub_00000001401B7840(D2UnitStrc*u,int missile,int skill,int level,int castId);   // 0x00000001401B7840
 
 extern int g_0000000141F6852C;   // 0x0000000141F6852C
 extern int g_0000000141ED498C;   // 0x0000000141ED498C
@@ -42,7 +42,7 @@ void sub_000000014010CB30(Object_14010CB30* pObject)
     }
     if (!g_0000000141F6852C && g_0000000141ED498C)
     {
-        Unit* pPlayer = sub_0000000140073B10(g_PlayerIndex);
+        D2UnitStrc* pPlayer = sub_0000000140073B10(g_PlayerIndex);
         if (pPlayer)
         {
             sub_00000001401B7840(pPlayer, 0x27F, 0, 1, -1);

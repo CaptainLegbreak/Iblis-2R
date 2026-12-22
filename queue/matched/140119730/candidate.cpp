@@ -43,18 +43,19 @@ inline int*TargetWord(D2UnitStrc*u,unsigned offset){if(u&&u->type==3){auto d=u->
 inline int TargetX(D2UnitStrc*u){auto p=TargetWord(u,0x30);return p?*p:0;}
 // Defined Win64 unsigned address projection retains actual data-null and adjusted-member-wrap guards; no null-derived C++ pointer arithmetic.
 
-struct Unit_140119820;
+struct Unit_0000000140130B20;
 bool sub_0000000140130EF0(Unit*,Unit*); // 0x0000000140130EF0
 // iblis: differs current caller tests AL immediately after each call; independently exact0CDBC0 also retains this boolean return, unlike legacy declarations that ignore it.
-void sub_0000000140131390(Unit_140119820*); // 0x0000000140131390
+void sub_0000000140131390(Unit_0000000140130B20* pUnit);   // 0x0000000140131390
 // Current ordinary hit/lifecycle specialization independently corroborated by exact0CDBC0: original record/owner call, require-target byte1B4, opaque collision dispatch AL and lifecycle continuation. No downstream bodies reconstructed.
-inline void Hit(D2UnitStrc*u,bool force){if(!u||!(u->flags&0x200000))return;auto row=GetRecord(Version(u),u);GetOwner(u);if(row&&((!force&&!row->requireTarget)||sub_0000000140130EF0(reinterpret_cast<Unit*>(u),nullptr)))sub_0000000140131390(reinterpret_cast<Unit_140119820*>(u));}
+inline void Hit(D2UnitStrc*u,bool force){if(!u||!(u->flags&0x200000))return;auto row=GetRecord(Version(u),u);GetOwner(u);if(row&&((!force&&!row->requireTarget)||sub_0000000140130EF0(reinterpret_cast<Unit*>(u),nullptr)))sub_0000000140131390(reinterpret_cast<Unit_0000000140130B20*>(u));}
 inline void InitLowSeed(Seed*seed,unsigned low){seed->low=low;seed->high=666;}
 __forceinline unsigned RandomSeed(Seed*seed){unsigned long long n=seed->high+0x6AC690C5ull*seed->low;seed->high=unsigned(n>>32);seed->low=unsigned(n);return unsigned(n);}
 __forceinline unsigned LimitedSeed(Seed*seed,int maximum){if(maximum<=0)return 0;if((maximum-1)&maximum)return RandomSeed(seed)%unsigned(maximum);return RandomSeed(seed)&unsigned(maximum-1);}
 // Full primary Unknown_004D1300.cpp215 RandomSubMissile3, positive validated Do56 table ordinal. Actual modernnullable record lookup unconditional; source seed init has high666, child/source hit specializations retain observed ordinary API calls; Stamp only after factory branch.
 
-void sub_0000000140098090(void*);   // 0x0000000140098090
+struct Light_140097E80;
+void sub_0000000140098090(Light_140097E80* pLight);   // 0x0000000140098090
 
 // Missile client callback: once the unit is flagged as ending, drops its light and burns down the value at +0x30 of
 // its missile data by 40 per unit of time; at or below zero it hits as usual. Otherwise the common update runs.
@@ -69,7 +70,7 @@ void sub_0000000140119730(D2UnitStrc* u, float delta)
     u->flags |= 0x10000;
     if (Light* l = u->light)
     {
-        sub_0000000140098090(l);
+        sub_0000000140098090((Light_140097E80*)l);
         u->light = nullptr;
     }
     float* pLeft = nullptr;

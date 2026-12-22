@@ -7,13 +7,14 @@ struct HandlerEntry_1400E6A40
     unsigned char pad08[0x20 - 0x08];
 };
 
-unsigned char* sub_0000000140280E20(void* pContext);   // 0x0000000140280E20
+struct D2UnitStrc;
+void* sub_0000000140280E20(D2UnitStrc* pUnit);   // 0x0000000140280E20
 extern const HandlerEntry_1400E6A40 g_0000000141607820[];   // 0x0000000141607820
 
 // 0x00000001400E6A40
 void sub_00000001400E6A40(void* pContext)
 {
-    unsigned char* pType = sub_0000000140280E20(pContext);
+    unsigned char* pType = ((unsigned char*)sub_0000000140280E20((D2UnitStrc*)pContext));
     D2_ASSERT(pType);
     unsigned char nType = *pType;
     D2_ASSERT(nType < 0x17);

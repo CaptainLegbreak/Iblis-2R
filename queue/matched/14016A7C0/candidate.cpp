@@ -3,7 +3,7 @@
 #include "D2Assert.h"
 struct StatList;
 struct StatRecord;
-struct Unit
+struct D2UnitStrc
 {
     int type;                   // 0x00
     unsigned classId;           // 0x04
@@ -14,16 +14,16 @@ struct Unit
 };
 struct Record_14025BCE0 { char pad00[0x12c]; bool bUsable; char pad12d; unsigned short nKind; char tail[0x1c0 - 0x130]; };
 struct Record_1400F94C0 { char data[0x144]; };
-struct Record_1402414C0 { char pad00[8]; bool bAlternate; };
+struct Group_1402414C0 { char pad00[8]; bool bAlternate; };
 Record_14025BCE0* sub_000000014025BCE0(unsigned char, unsigned);   // 0x000000014025BCE0
 Record_1400F94C0* sub_00000001400F94C0(unsigned char, int);         // 0x00000001400F94C0
 int GetTotal(StatList*, int, StatRecord*);                          // 0x0000000140250F10
-int sub_00000001400C5B40(Unit* p);                                  // 0x00000001400C5B40
-Record_1402414C0* sub_00000001402414C0(unsigned char nVersion, Unit* pItem);   // 0x00000001402414C0
+int sub_00000001400C5B40(D2UnitStrc* p);                                  // 0x00000001400C5B40
+Group_1402414C0* sub_00000001402414C0(unsigned char nVersion, D2UnitStrc* pItem);   // 0x00000001402414C0
 
-inline Record_14025BCE0* BaseRecord(Unit* item) { auto record = sub_000000014025BCE0(item->tableIndex, item->classId); D2_ASSERT(record); return record; }
+inline Record_14025BCE0* BaseRecord(D2UnitStrc* item) { auto record = sub_000000014025BCE0(item->tableIndex, item->classId); D2_ASSERT(record); return record; }
 
-inline int GetCharges(Unit* item)
+inline int GetCharges(D2UnitStrc* item)
 {
     StatList* stats = item->stats;
     if (!stats)
@@ -34,7 +34,7 @@ inline int GetCharges(Unit* item)
     return GetTotal(stats, 70 << 16, reinterpret_cast<StatRecord*>(record));
 }
 
-inline bool HasCharges(Unit* item)
+inline bool HasCharges(D2UnitStrc* item)
 {
     if (item->type == 4)
     {
@@ -50,12 +50,12 @@ inline bool HasCharges(Unit* item)
 }
 
 // 0x000000014016A7C0
-bool sub_000000014016A7C0(Unit* item, int nMask)
+bool sub_000000014016A7C0(D2UnitStrc* item, int nMask)
 {
     bool bResult = false;
     if (item)
     {
-        Record_1402414C0* pUse = sub_00000001402414C0(item->tableIndex, item);
+        Group_1402414C0* pUse = sub_00000001402414C0(item->tableIndex, item);
         if (item->type == 4 && BaseRecord(item)->bUsable && pUse && !sub_00000001400C5B40(item)
             && (nMask & (pUse->bAlternate ? 2 : 1)))
             bResult = HasCharges(item);

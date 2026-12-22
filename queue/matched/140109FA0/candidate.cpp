@@ -15,7 +15,8 @@ struct D2ItemsTxt
     uint8_t nFlags;                         // 0xE4
 };
 
-D2ItemsTxt* sub_000000014025BCE0(uint8_t nVersion, int nItemId);   // 0x000000014025BCE0
+struct Record_14025BCE0;
+Record_14025BCE0* sub_000000014025BCE0(uint8_t nVersion, uint32_t nIndex);   // 0x000000014025BCE0
 
 // 0x0000000140109FA0
 int sub_0000000140109FA0(uint8_t nVersion, D2UnitStrc* pItem)
@@ -23,7 +24,7 @@ int sub_0000000140109FA0(uint8_t nVersion, D2UnitStrc* pItem)
     if (!pItem || pItem->dwUnitType != 4)
         return 0;
 
-    D2ItemsTxt* pItemsTxtRecord = sub_000000014025BCE0(nVersion, pItem->dwClassId);
+    D2ItemsTxt* pItemsTxtRecord = ((D2ItemsTxt*)sub_000000014025BCE0(nVersion, pItem->dwClassId));
     D2_ASSERT(pItemsTxtRecord);
     if (pItemsTxtRecord->nFlags & 2)
         return 1;

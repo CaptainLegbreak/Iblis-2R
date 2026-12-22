@@ -1,6 +1,7 @@
 struct Unit;
 Unit* sub_000000014006DD30(int nUnitId, int nUnitType);   // 0x000000014006DD30
-void sub_00000001407D0100();   // 0x00000001407D0100
+struct HeapInit_1407D0100;
+HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 extern char allocator[];   // 0x0000000141D0B100
 
 struct Allocator_1400FDF10

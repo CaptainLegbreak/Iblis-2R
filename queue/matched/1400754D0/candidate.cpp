@@ -18,7 +18,8 @@ struct Record_1400754D0
     unsigned char nKind;                    // 0x35
 };
 
-void* sub_000000014006CD90(uint8_t nVersion, int nValue); // 0x000000014006CD90
+struct Record_1401B7560;
+Record_1401B7560* sub_000000014006CD90(uint8_t nVersion, int nId);   // 0x000000014006CD90
 
 typedef int (*Handler_1400754D0)(D2UnitStrc* pUnit, void* pArg);
 extern Handler_1400754D0 const g_00000001415FED30[];   // 0x00000001415FED30
@@ -26,7 +27,7 @@ extern Handler_1400754D0 const g_00000001415FED30[];   // 0x00000001415FED30
 // 0x00000001400754D0
 int sub_00000001400754D0(D2UnitStrc* pUnit, void* pArg, int nValue)
 {
-    Record_1400754D0* pRecord = static_cast<Record_1400754D0*>(sub_000000014006CD90(pUnit ? pUnit->tableIndex : 0, nValue));
+    Record_1400754D0* pRecord = static_cast<Record_1400754D0*>(((void*)sub_000000014006CD90(pUnit ? pUnit->tableIndex : 0, nValue)));
     if (!pRecord)
         return 0;
     unsigned char nKind = pRecord->nKind;

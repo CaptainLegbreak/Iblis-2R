@@ -22,7 +22,7 @@ extern Channel_00000001401643F0 g_0000000141D1C820[8];   // 0x0000000141D1C820
 
 State_00000001401643F0* sub_00000001400D4F90(void* pContext);   // 0x00000001400D4F90
 // iblis: differs only the flag at +0xDF68 of the returned state is used here
-void sub_0000000140BBA000(unsigned char nChannel, float fFirst, float fSecond);   // 0x0000000140BBA000
+void sub_0000000140BBA000(char nPad, float fLeft, float fRight);   // 0x0000000140BBA000
 
 struct Player_00000001401643F0
 {

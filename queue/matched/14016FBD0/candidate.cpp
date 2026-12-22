@@ -24,7 +24,8 @@ inline bool IncrementIfNonZero_0000000140359280(RefCount_0000000140359280* pRep)
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_000000014171D628[];   // 0x000000014171D628
 
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 
 struct Bound_14016FBD0
 {
@@ -45,7 +46,7 @@ __forceinline void CopyBound_14016FBD0(Bound_14016FBD0* pTo, const Bound_14016FB
 {
     unsigned long long* pCount = &pTo->nValue;
     *pCount = 1;
-    sub_00000001400781C0(pCount, &pFrom->nValue);
+    sub_00000001400781C0((Storage_1400781C0*)pCount, (Storage_1400781C0*)&pFrom->nValue);
     pTo->pContext = pFrom->pContext;
     pTo->pObject = pFrom->pObject;
     RefCount_0000000140359280* pRep = pFrom->pRep;

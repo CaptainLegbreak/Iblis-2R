@@ -12,7 +12,8 @@ struct Owner_1400E42B0
     List_1400E42B0* pList;              // 0xA8
 };
 
-void sub_0000000140098090(void* pList);   // 0x0000000140098090
+struct Light_140097E80;
+void sub_0000000140098090(Light_140097E80* pLight);   // 0x0000000140098090
 List_1400E42B0* sub_0000000140097E80(Owner_1400E42B0* pOwner, int nKind, unsigned int nCount, char nArg3, char nFirst, char nSecond, char nThird);   // 0x0000000140097E80
 // The original leaves r9 as this function's incoming fourth parameter for the callee's fourth argument; passing nSecond reproduces that.
 
@@ -26,7 +27,7 @@ void sub_00000001400E42B0(Owner_1400E42B0* pOwner, unsigned short nSize, char nF
     {
         if (pList)
         {
-            sub_0000000140098090(pList);
+            sub_0000000140098090((Light_140097E80*)pList);
             pOwner->pList = nullptr;
         }
         return;

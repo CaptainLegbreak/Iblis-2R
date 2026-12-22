@@ -50,8 +50,8 @@ struct String_14008DCB0
     }
 };
 
-struct Payload_140C2D9A0;
-void sub_0000000140088C40(Payload_140C2D9A0*, Payload_140C2D9A0*);   // 0x0000000140088C40
+struct String_140088C40;
+void sub_0000000140088C40(String_140088C40* self,String_140088C40* other);   // 0x0000000140088C40
 
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
@@ -90,7 +90,7 @@ void sub_000000014008DCB0(Text_14008DF30* pText, Result_14008DF30* pOut)
     {
         if (pOut->bOwned)
         {
-            sub_0000000140088C40(reinterpret_cast<Payload_140C2D9A0*>(&pText->tValue), reinterpret_cast<Payload_140C2D9A0*>(&pOut->tValue));
+            sub_0000000140088C40(reinterpret_cast<String_140088C40*>(&pText->tValue), reinterpret_cast<String_140088C40*>(&pOut->tValue));
             return;
         }
         new (&pOut->tValue) String_14008DCB0(static_cast<String_14008DCB0&&>(pText->tValue));

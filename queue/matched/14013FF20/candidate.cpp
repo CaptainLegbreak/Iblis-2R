@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 typedef unsigned long long size_t;
 [[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept
@@ -25,7 +26,7 @@ struct String_14013FF20
         }
         else
         {
-            sub_000000014005CDA0(this, other.pData, other.nLength);
+            sub_000000014005CDA0((String_140035890*)this, (const char*)other.pData, other.nLength);
         }
     }
 

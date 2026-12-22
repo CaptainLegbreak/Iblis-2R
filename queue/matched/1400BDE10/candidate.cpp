@@ -8,7 +8,8 @@ int sub_000000014026E900(Unit* pItem, Unit* pUnit, void* pArg3, void* pArg4, voi
 int sub_000000014026E350(Unit* item);   // 0x000000014026E350
 void* sub_000000014027D6D0(Unit* pUnit);   // 0x000000014027D6D0
 // iblis: differs takes the generic unit type used here
-Grid* INVENTORY_GetGrid(Inventory*, int, GridInfo*);   // 0x0000000140285100
+struct Info;
+Grid* INVENTORY_GetGrid(Inventory* inventory,size_t index,const Info* info);   // 0x0000000140285100
 int IsA(void*, int);   // 0x0000000140273980
 bool sub_0000000140273260(Unit* pUnit, Unit* pItem, int nArg3);   // 0x0000000140273260
 
@@ -19,7 +20,7 @@ inline Unit* GetLeftHandItem(Inventory* pInventory)
         return 0;
     if (pInventory->signature != 0x1020304)
         return nullptr;
-    Grid* pGrid = INVENTORY_GetGrid(pInventory, 0, &g_GridInfo);
+    Grid* pGrid = INVENTORY_GetGrid(pInventory, 0, (const Info*)&g_GridInfo);
     if (!pGrid)
         return nullptr;
     return pGrid->slots[4];
@@ -29,7 +30,7 @@ inline Unit* GetRightHandItem(Inventory* pInventory)
 {
     if (pInventory && pInventory->signature == 0x1020304)
     {
-        Grid* pGrid = INVENTORY_GetGrid(pInventory, 0, &g_GridInfo);
+        Grid* pGrid = INVENTORY_GetGrid(pInventory, 0, (const Info*)&g_GridInfo);
         if (pGrid)
             return pGrid->slots[5];
     }

@@ -1,6 +1,6 @@
 struct Unit;
 Unit* sub_000000014006DD30(int, int);   // 0x000000014006DD30
-void SetStat(Unit*, int, int, int);   // 0x0000000140254410
+void SetStat(Unit* p,int stat,int value,unsigned short layer);   // 0x0000000140254410
 void sub_00000001400FC660(Unit* pUnit, int nX, int nValue);   // 0x00000001400FC660
 #pragma pack(push, 1)
 struct Packet1400FCDD0

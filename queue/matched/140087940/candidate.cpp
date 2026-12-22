@@ -9,7 +9,7 @@ struct Entry_140087940
     int nTarget;    // 0x28
 };
 
-Entry_140087940* sub_00000001400893F0(int nId);   // 0x00000001400893F0
+void* sub_00000001400893F0(unsigned int nKey);   // 0x00000001400893F0
 void sub_00000001400892B0(int nId);   // 0x00000001400892B0
 
 class Table_140087940
@@ -25,7 +25,7 @@ Handle_140087940 Table_140087940::sub_0000000140087940(Handle_140087940* pHandle
     int nId = pHandle->nId;
     pHandle->nId = 0;
     Handle_140087940 tResult;
-    Entry_140087940* pEntry = sub_00000001400893F0(nId);
+    Entry_140087940* pEntry = ((Entry_140087940*)sub_00000001400893F0(nId));
     if (pEntry == nullptr)
     {
         tResult.nId = 0;

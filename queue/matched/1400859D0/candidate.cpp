@@ -11,18 +11,18 @@ struct Slot_1400859D0
     unsigned char aUnknownEnd[0x60 - 0x58 - 4];
 };
 
-struct Pool140C8ACD0
+struct Vector_0000000140086EE0
 {
+    void sub_00000001400866D0(unsigned long long nNewSize);   // 0x00000001400866D0
     Slot_1400859D0* pData;                         // +0x00
     long long nCapacity;               // +0x08
 };
 
-void sub_00000001400866D0(Pool140C8ACD0* pPool, long long nCount);   // 0x00000001400866D0
 
 struct Owner_1400859D0
 {
     void* pUnknown;
-    Pool140C8ACD0 tSlots;
+    Vector_0000000140086EE0 tSlots;
     unsigned char aUnk18[0x88 - 0x18];
     unsigned long long nNext;
     _RTL_SRWLOCK tLock;
@@ -31,7 +31,7 @@ struct Owner_1400859D0
     void EnsureSlots()
     {
         if (!tSlots.nCapacity)
-            sub_00000001400866D0(&tSlots, 1);
+            (&tSlots)->sub_00000001400866D0(1);
     }
 };
 

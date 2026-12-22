@@ -27,7 +27,8 @@ struct Unit_1400C5930
 };
 
 struct sub_00000001402533C0_Data;
-void sub_000000014029D1C0(void* pUnit, int nState, int nArg);   // 0x000000014029D1C0
+struct D2UnitStrc;
+void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0
 void sub_0000000140252850(unsigned char nVersion, void* pStatList);   // 0x0000000140252850
 void STATLIST_FreeStatList(unsigned char nVersion, sub_00000001402533C0_Data* pStatList);   // 0x0000000140253270
 // iblis: differs its definition names the stat list type List, declared here as other callers do
@@ -63,7 +64,7 @@ void sub_00000001400C5930(Unit_1400C5930* pUnit)
     D2StatListStrc* pList = FindState54(pStatListEx);
     if (!pList)
         return;
-    sub_000000014029D1C0(pUnit, 54, 0);
+    sub_000000014029D1C0((D2UnitStrc*)pUnit, 54, 0);
     sub_0000000140252850(pUnit->nVersion, pList);
     if (pList->dwFlags >= 0)
         STATLIST_FreeStatList(nVersion, (sub_00000001402533C0_Data*)pList);

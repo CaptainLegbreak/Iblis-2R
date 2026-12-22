@@ -15,8 +15,9 @@ struct sub_00000001400E7A30_Object
 
 void sub_00000001400E2A20(sub_00000001400E7A30_Object* pObject);   // 0x00000001400E2A20
 void sub_000000014027F030(sub_00000001400E7A30_Object* pObject);   // 0x000000014027F030
-char* Events();   // 0x000000014028B4C0
-void Notify(char* pTarget, const bool* pValue);   // 0x00000001400780C0
+struct Registry_14028B4C0;
+Registry_14028B4C0* Events();   // 0x000000014028B4C0
+void Notify(char* pTarget, const void* pEvent);   // 0x00000001400780C0
 
 // Moves the object from mode 1 to mode 2 once its tick count reaches the stage's (256 ticks per stage) and
 // hands it to the list at 0x148 of 0x14028B4C0's record. Always reports success.
@@ -29,9 +30,9 @@ bool sub_00000001400E7A30(sub_00000001400E7A30_Object* pObject)
         pObject->nTicks = 0;
         sub_00000001400E2A20(pObject);
         sub_000000014027F030(pObject);
-        char* pList = Events() + 0x148;
+        char* pList = ((char*)Events()) + 0x148;
         sub_00000001400E7A30_Object* pEntry = pObject;
-        Notify(pList, (const bool*)&pEntry);   // the registry types the value as bool; here it is the object pointer
+        Notify(pList, (const void*)((const bool*)&pEntry));   // the registry types the value as bool; here it is the object pointer
     }
     return true;
 }

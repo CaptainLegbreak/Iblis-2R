@@ -28,7 +28,7 @@ union Tagged14005F1C0
     }
 };
 
-void sub_000000014008E110(Tagged14005F1C0* pSlot, void* pSource);   // 0x000000014008E110
+unsigned long long* sub_000000014008E110(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008E110
 
 // 0x000000014008DBD0
 void sub_000000014008DBD0(Tagged14005F1C0* pSlot, void* pSource)
@@ -45,5 +45,5 @@ void sub_000000014008DBD0(Tagged14005F1C0* pSlot, void* pSource)
         }
         pSlot->nValue = 1;
     }
-    sub_000000014008E110(pSlot, pSource);
+    sub_000000014008E110((unsigned long long*)pSlot, (const unsigned long long*)pSource);
 }

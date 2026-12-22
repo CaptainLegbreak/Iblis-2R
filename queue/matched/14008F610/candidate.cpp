@@ -9,7 +9,7 @@ union Tagged14005F1C0
     unsigned long long nValue;
 };
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
-void sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
+unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
 
 // A callback slot (bit 0 set: heap pointer; clear: the object lives in the slot) and the key it was registered under.
 struct Entry_14008F610

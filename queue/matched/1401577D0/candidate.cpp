@@ -89,7 +89,8 @@ struct Grid
 struct GridInfo;
 extern GridInfo g_GridInfo;   // 0x0000000141995918
 void* GetPlayerData(Unit*);   // 0x000000014027D6D0
-Grid* INVENTORY_GetGrid(Inventory*, int, GridInfo*);   // 0x0000000140285100
+struct Info;
+Grid* INVENTORY_GetGrid(Inventory* inventory,size_t index,const Info* info);   // 0x0000000140285100
 int IsA(void*, int);   // 0x0000000140273980
 extern bool g_0000000141ECE2D8[];   // 0x0000000141ECE2D8
 
@@ -166,7 +167,7 @@ void sub_00000001401577D0()
     Inventory* pInventory = static_cast<Inventory*>(GetPlayerData(pUnit));
     if (!pInventory || pInventory->signature != 0x01020304)
         return;
-    Grid* pGrid = INVENTORY_GetGrid(pInventory, 0, &g_GridInfo);
+    Grid* pGrid = INVENTORY_GetGrid(pInventory, 0, (const Info*)&g_GridInfo);
     if (!pGrid)
         return;
     Unit* pItem = pGrid->slots[8];

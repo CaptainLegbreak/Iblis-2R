@@ -38,9 +38,9 @@ struct D2UnitStrc;
 struct sub_00000001400E7A30_Object;
 int sub_0000000140075CF0(D2UnitStrc* pUnit, int nUnused);              // 0x0000000140075CF0
 void sub_00000001400E2A20(sub_00000001400E7A30_Object* pObject);     // 0x00000001400E2A20
-struct Timer_1400E7050;
-void sub_00000001401425C0(Timer_1400E7050* pThis);                    // 0x00000001401425C0
-struct Timer_1400E7050
+struct Timer_1400E6E80;
+void sub_00000001401425C0(Timer_1400E6E80* pThis);   // 0x00000001401425C0
+struct Timer_1400E6E80
 {
     char aUnk00[0xC];
     unsigned int nState;                    // 0x0C
@@ -56,7 +56,7 @@ struct Timer_1400E7050
 // has come within 0x100 of the state's limit is reset to the owner's reset value. Then runs the follow-up step.
 // Always returns false.
 // 0x00000001400E7050
-bool sub_00000001400E7050(Timer_1400E7050* pThis)
+bool sub_00000001400E7050(Timer_1400E6E80* pThis)
 {
     long long nNow = GetTickCount64();
     if (pThis->nNextTick < nNow)

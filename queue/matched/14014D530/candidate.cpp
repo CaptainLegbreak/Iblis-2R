@@ -1,5 +1,8 @@
-struct Object_1406579A0;
-void sub_0000000140666FD0(Object_1406579A0* pThis);   // 0x0000000140666FD0
+struct Object_0000000140666FD0;
+struct Object_0000000140666FD0
+{
+    ~Object_0000000140666FD0();   // 0x0000000140666FD0
+};
 void sub_000000014005F410(void*, int);   // 0x000000014005F410
 // iblis: differs the other declaration takes no parameters; this call passes its arguments in registers
 struct IAllocator_00000001415B6610
@@ -15,9 +18,9 @@ extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // Deleting destructor: destroys the object, then frees it if asked.
 // 0x000000014014D530
-Object_1406579A0* sub_000000014014D530(Object_1406579A0* pThis, unsigned int nFlags)
+Object_0000000140666FD0* sub_000000014014D530(Object_0000000140666FD0* pThis, unsigned int nFlags)
 {
-    sub_0000000140666FD0(pThis);
+    pThis->~Object_0000000140666FD0();
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

@@ -21,7 +21,8 @@ struct Slot_1400E4240
 };
 
 struct Buffer;
-void sub_00000001400E4020(Buffer* b, int nSize);   // 0x00000001400E4020
+struct Text_1400E4020;
+void sub_00000001400E4020(Text_1400E4020* pText, unsigned int nSize);   // 0x00000001400E4020
 
 struct Writer_1400E4240
 {
@@ -39,7 +40,7 @@ void sub_00000001400E4240(Writer_1400E4240* pWriter, Blob_1400E4240** ppBlob, in
     {
         if (nMode == 3)
         {
-            sub_00000001400E4020(reinterpret_cast<Buffer*>(pWriter->pSlot), (*ppBlob)->nSize);
+            sub_00000001400E4020((Text_1400E4020*)(reinterpret_cast<Buffer*>(pWriter->pSlot)), (*ppBlob)->nSize);
             memcpy(pWriter->pSlot->pData, (*ppBlob)->pData, pWriter->pSlot->nSize);
         }
         _InterlockedExchange(&pWriter->pSlot->nState, 3);

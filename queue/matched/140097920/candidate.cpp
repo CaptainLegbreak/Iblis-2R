@@ -27,7 +27,7 @@ struct HashNode_140097280
 };
 
 
-struct Hash_1405BBDA0
+struct UIntHashTable_14008B260
 {
     unsigned long long nBuckets;                   // +0x00
     HashNode_140097280** ppBuckets;                     // +0x08
@@ -37,11 +37,11 @@ struct Hash_1405BBDA0
 };
 
 // The verified registry uses this rehash name for the specialization at 0x140097280.
-void sub_0000000140086D30(Hash_1405BBDA0* pMap, unsigned long long nRequested);   // 0x0000000140097280
+void sub_0000000140086D30(UIntHashTable_14008B260* pMap, unsigned long long nRequested);   // 0x0000000140097280
 
 // Copy constructor of a blz hash set of 32-bit keys: same bucket count, load factor and size; each chain copied node by node.
 // 0x0000000140097920
-Hash_1405BBDA0* sub_0000000140097920(Hash_1405BBDA0* pThis, const Hash_1405BBDA0* pOther)
+UIntHashTable_14008B260* sub_0000000140097920(UIntHashTable_14008B260* pThis, const UIntHashTable_14008B260* pOther)
 {
     unsigned long long nBuckets = pOther->nBuckets;
     pThis->nBuckets = nBuckets;

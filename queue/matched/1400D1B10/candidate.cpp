@@ -5,7 +5,7 @@ struct Path_1400CAC20
     char pad00[0xA0];
     int nStepState; // 0xA0
 };
-struct Unit_1400CAC20
+struct Unit_1400CA430
 {
     int dwType; // 0x00
     char pad04[0x38 - 0x04];
@@ -19,11 +19,11 @@ struct Coord_1400D18B0
 
     Coord_1400D18B0() : nX(0), nY(0) {}
 };
-void sub_00000001400D18B0(Unit_1400CAC20* pUnit, void* pContext, Coord_1400D18B0* pCoord); // 0x00000001400D18B0
-int sub_00000001400CAC20(Unit_1400CAC20* pUnit, int nX, int nY);                           // 0x00000001400CAC20
+void sub_00000001400D18B0(Unit_1400CA430* pUnit, void* pContext, Coord_1400D18B0* pCoord);   // 0x00000001400D18B0
+int sub_00000001400CAC20(Unit_1400CA430* pUnit, int nX, int nY);                           // 0x00000001400CAC20
 
 // 0x00000001400D1B10
-bool sub_00000001400D1B10(Unit_1400CAC20* pUnit, void* pContext, int bAdjust, int nX, int nY)
+bool sub_00000001400D1B10(Unit_1400CA430* pUnit, void* pContext, int bAdjust, int nX, int nY)
 {
     // non-original: a lambda around the code; the original probably inlined a helper here
     return [&]() -> bool

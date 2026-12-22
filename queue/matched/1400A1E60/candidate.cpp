@@ -34,7 +34,9 @@ static char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 
 char* sub_00000001400D4F90();   // 0x00000001400D4F90
 // iblis: differs this unit uses the type it needs of it
-void sub_00000001400D7D30(void* pFirst, void* pUnused, void* pSecond);   // 0x00000001400D7D30
+struct ObjectDesc_1400D7D30;
+struct ObjectOwner_1400D7D30;
+bool sub_00000001400D7D30(const ObjectDesc_1400D7D30* pDesc, void* pUnused, ObjectOwner_1400D7D30* pOwner);   // 0x00000001400D7D30
 void sub_000000014015EF90();   // 0x000000014015EF90
 
 // Clears the scrambled pointer and the timer, sets the mode to 7 (0 when the
@@ -51,7 +53,7 @@ void sub_00000001400A1E60()
         {
             char* pState = sub_00000001400D4F90();
             if (g_0000000141EBE4B7)
-                sub_00000001400D7D30(pState + 0x13F4, nullptr, pState + 0xDF40);
+                sub_00000001400D7D30((const ObjectDesc_1400D7D30*)(pState + 0x13F4), nullptr, (ObjectOwner_1400D7D30*)(pState + 0xDF40));
         }
     }
     else

@@ -6,14 +6,14 @@ struct EnumType_000000014014D5A0
     const void* pVtbl;
 };
 
-long long sub_0000000140665A70(const void* pDescriptor);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern const char g_000000014171E3B4[];   // 0x000000014171E3B4
 extern const char g_0000000141F6C818[];   // 0x0000000141F6C818
 extern const char g_000000014171E520[];   // 0x000000014171E520
 
 struct YouDiedModal_0000000140190610 : EnumType_000000014014D5A0
 {
-    YouDiedModal_0000000140190610() : EnumType_000000014014D5A0("YouDiedModal", sub_0000000140665A70(g_000000014171E3B4), g_0000000141F6C818)
+    YouDiedModal_0000000140190610() : EnumType_000000014014D5A0("YouDiedModal", ((long long)sub_0000000140665A70((const char*)g_000000014171E3B4)), g_0000000141F6C818)
     {
         pVtbl = g_000000014171E520;
     }

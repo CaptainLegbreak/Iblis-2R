@@ -20,7 +20,7 @@ struct MissileData_140131390
     bool bHasTarget;                                // 0x58
 };
 
-struct Unit_0000000140130B20
+struct Unit_14010D840
 {
     int nType;                                      // 0x000
     int nClassId;                                   // 0x004
@@ -74,7 +74,7 @@ static __declspec(noinline) Record_1400DD730* sub_00000001400DD730(uint8_t nVers
 struct Item_1401414C0;
 struct Owner_1401414C0;
 Item_1401414C0* sub_00000001401414C0(Owner_1401414C0* pOwner, int nHook);   // 0x00000001401414C0
-void sub_000000014010D840(void* pHook, Unit_0000000140130B20* pUnit, int nFlags);   // 0x000000014010D840
+void sub_000000014010D840(void* pKey, Unit_14010D840* pUnit, int bForce);   // 0x000000014010D840
 void sub_000000014010F530(int nSoundId, void* pUnit, void* p3, int nFlags, bool b5);   // 0x000000014010F530
 // iblis: differs the fourth argument is a 32-bit flag here (sbb r9d / and r9d,3), not a pointer
 void sub_0000000140098180(sub_0000000140098180_State* pState);   // 0x0000000140098180
@@ -82,7 +82,7 @@ void sub_000000014006EEE0(int, int);   // 0x000000014006EEE0
 void sub_000000014006EE70(unsigned int dwUnitId, int nUnitType);   // 0x000000014006EE70
 // iblis: differs the type is passed as the whole dword here (mov edx, dword), not a zero-extended byte
 
-inline void* GetTarget_140131390(Unit_0000000140130B20* pUnit)
+inline void* GetTarget_140131390(Unit_14010D840* pUnit)
 {
     if (pUnit->nType == 3)
     {
@@ -95,7 +95,7 @@ inline void* GetTarget_140131390(Unit_0000000140130B20* pUnit)
 
 inline ClassRecord_140131390* GetRecord(unsigned char nSlot, int nId) { return (ClassRecord_140131390*)sub_00000001400DD730(nSlot, nId); }
 // 0x0000000140131390
-void sub_0000000140131390(Unit_0000000140130B20* pUnit)
+void sub_0000000140131390(Unit_14010D840* pUnit)
 {
     unsigned char nSlot;
     int nClassId;

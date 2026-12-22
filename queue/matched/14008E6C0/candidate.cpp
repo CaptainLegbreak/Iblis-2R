@@ -1,4 +1,6 @@
 // The virtual copy of a callable: base vtable, the capture's copy constructor, derived vtable.
+#include <new>
+
 struct Capture_14008E6C0
 {
     void* pContext;
@@ -6,7 +8,10 @@ struct Capture_14008E6C0
     unsigned char nSecond;
     unsigned char aTail[1];
 };
-void* Payload_1413832F0(void* pTo, const void* pFrom);   // 0x000000014008D6F0
+struct Payload_1413832F0
+{
+    Payload_1413832F0(const Payload_1413832F0& other);   // 0x000000014008D6F0
+};
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_0000000141718C78[];   // 0x0000000141718C78
 
@@ -19,7 +24,7 @@ void** sub_000000014008E6C0(void** pThis, void** pWhere)
     pTo->pContext = pFrom->pContext;
     pTo->nFirst = pFrom->nFirst;
     pTo->nSecond = pFrom->nSecond;
-    Payload_1413832F0(&pWhere[3], &pThis[3]);
+    ((void*)new (&pWhere[3]) Payload_1413832F0(*(const Payload_1413832F0*)(&pThis[3])));
     pWhere[0] = g_0000000141718C78;
     return pWhere;
 }

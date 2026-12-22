@@ -42,18 +42,19 @@ __forceinline int Remaining(D2UnitStrc*u){if(!u||UnitType(u)!=3)return 0;auto d=
 inline void Common(D2UnitStrc*u,float delta){sub_00000001401300B0(reinterpret_cast<Object140128690*>(u),delta);}
 inline void Stamp(D2UnitStrc*u){int value=Remaining(u);if(u&&UnitType(u)==3){auto d=u->data;if(d)d->previous=value;}}
 // Full supported3BB0F0/3BB1E0/3BD340 modern layering; only actual factory branch stamps in this callback.
-struct Unit_0000000140130B20;struct sub_0000000140098180_State;
-void sub_0000000140130B20(Unit_0000000140130B20*); // 0x0000000140130B20
-void*sub_00000001401414C0(Unit_0000000140130B20*,int); // 0x00000001401414C0
-void sub_000000014010D840(void*,Unit_0000000140130B20*,int); // 0x000000014010D840
+struct Unit_14010D840;struct sub_0000000140098180_State;
+void sub_0000000140130B20(Unit_14010D840*); // 0x0000000140130B20
+struct Item_1401414C0;
+Item_1401414C0* sub_00000001401414C0(Unit_14010D840* pOwner, int nIndex);   // 0x00000001401414C0
+void sub_000000014010D840(void* pKey, Unit_14010D840* pUnit, int bForce);   // 0x000000014010D840
 void sub_0000000140098180(sub_0000000140098180_State*); // 0x0000000140098180
 void sub_000000014006EEE0(int,int); // 0x000000014006EEE0
 void sub_000000014006EE70(unsigned,int); // 0x000000014006EE70
 // iblis: differs complete actual130B20 and this current caller pass the full DWORD UnitType in EDX, rather than narrowing to the legacy registry byte view.
 // Complete matched130B20: actual full DWORD type passed, canonical old byte view would narrow observed real input.
 inline Light*ResetLight(D2UnitStrc*u){D2_ASSERT(u);auto p=u->light;u->light=nullptr;return p;}
-__forceinline void DefaultBody(D2UnitStrc*u){if(!u)return;auto row=sub_00000001400DD730(u->version,int(u->cls));if(row&&row->sound>=0){auto h=sub_00000001401414C0(reinterpret_cast<Unit_0000000140130B20*>(u),row->sound);if(h)sub_000000014010D840(h,reinterpret_cast<Unit_0000000140130B20*>(u),0);}auto p=ResetLight(u);if(p)sub_0000000140098180(reinterpret_cast<sub_0000000140098180_State*>(p));if(u->flags&0x200000)sub_000000014006EEE0(int(u->id),u->type);else sub_000000014006EE70(u->id,u->type);}
-inline void DefaultOpaque(D2UnitStrc*u){sub_0000000140130B20(reinterpret_cast<Unit_0000000140130B20*>(u));}
+__forceinline void DefaultBody(D2UnitStrc*u){if(!u)return;auto row=sub_00000001400DD730(u->version,int(u->cls));if(row&&row->sound>=0){auto h=((void*)sub_00000001401414C0(reinterpret_cast<Unit_14010D840*>(u), row->sound));if(h)sub_000000014010D840(h, reinterpret_cast<Unit_14010D840*>(u), 0);}auto p=ResetLight(u);if(p)sub_0000000140098180(reinterpret_cast<sub_0000000140098180_State*>(p));if(u->flags&0x200000)sub_000000014006EEE0(int(u->id),u->type);else sub_000000014006EE70(u->id,u->type);}
+inline void DefaultOpaque(D2UnitStrc*u){sub_0000000140130B20(reinterpret_cast<Unit_14010D840*>(u));}
 // Both are same proven ordinary Default implementation; explicit source inline/opaque boundaries model observed LTCG decisions, no body/check/argument changes.
 inline unsigned Roll(D2UnitStrc*u){unsigned long long n=0x6AC690C5ull*u->seed.low+u->seed.high;u->seed.value=n;return unsigned(n);}
 inline unsigned Limited(D2UnitStrc*u,int limit){if(limit>0)return Roll(u)%unsigned(limit);return 0;}
@@ -61,12 +62,12 @@ inline int*TargetWord(D2UnitStrc*u,unsigned offset){if(u&&u->type==3){auto d=u->
 inline int TargetX(D2UnitStrc*u){auto p=TargetWord(u,0x30);return p?*p:0;}
 // Defined Win64 unsigned address projection retains actual data-null and adjusted-member-wrap guards; no null-derived C++ pointer arithmetic.
 
-struct Unit_140119820;
+struct Unit_0000000140130B20;
 bool sub_0000000140130EF0(Unit*,Unit*); // 0x0000000140130EF0
 // iblis: differs current caller tests AL immediately after each call; independently exact0CDBC0 also retains this boolean return, unlike legacy declarations that ignore it.
-void sub_0000000140131390(Unit_140119820*); // 0x0000000140131390
+void sub_0000000140131390(Unit_0000000140130B20* pUnit);   // 0x0000000140131390
 // Current ordinary hit/lifecycle specialization independently corroborated by exact0CDBC0: original record/owner call, require-target byte1B4, opaque collision dispatch AL and lifecycle continuation. No downstream bodies reconstructed.
-inline void Hit(D2UnitStrc*u,bool force){if(!u||!(u->flags&0x200000))return;auto row=GetRecord(Version(u),u);GetOwner(u);if(row&&((!force&&!row->requireTarget)||sub_0000000140130EF0(reinterpret_cast<Unit*>(u),nullptr)))sub_0000000140131390(reinterpret_cast<Unit_140119820*>(u));}
+inline void Hit(D2UnitStrc*u,bool force){if(!u||!(u->flags&0x200000))return;auto row=GetRecord(Version(u),u);GetOwner(u);if(row&&((!force&&!row->requireTarget)||sub_0000000140130EF0(reinterpret_cast<Unit*>(u),nullptr)))sub_0000000140131390(reinterpret_cast<Unit_0000000140130B20*>(u));}
 inline void InitLowSeed(Seed*seed,unsigned low){seed->low=low;seed->high=666;}
 __forceinline unsigned RandomSeed(Seed*seed){unsigned long long n=seed->high+0x6AC690C5ull*seed->low;seed->high=unsigned(n>>32);seed->low=unsigned(n);return unsigned(n);}
 __forceinline unsigned LimitedSeed(Seed*seed,int maximum){if(maximum<=0)return 0;if((maximum-1)&maximum)return RandomSeed(seed)%unsigned(maximum);return RandomSeed(seed)&unsigned(maximum-1);}

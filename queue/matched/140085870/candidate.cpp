@@ -14,7 +14,10 @@ inline void FreeMemory_140085870(void* pMemory)
 }
 
 struct Value_140085870;
-void sub_00000001400861A0(Value_140085870* pValue);   // 0x00000001400861A0
+struct Value_140085870
+{
+    ~Value_140085870();   // 0x00000001400861A0
+};
 
 struct Node_140085870
 {
@@ -41,7 +44,7 @@ void sub_0000000140085870(Table_140085870* pThis)
         while (pNode)
         {
             Node_140085870* pNext = pNode->pNext;
-            sub_00000001400861A0((Value_140085870*)pNode->aValue);
+            ((Value_140085870*)pNode->aValue)->~Value_140085870();
             FreeMemory_140085870(pNode);
             pNode = pNext;
         }

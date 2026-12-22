@@ -27,7 +27,7 @@ extern volatile bool g_0000000141E28F1A;   // 0x0000000141E28F1A
 // iblis: differs read here as volatile: the original loads it into a register before testing it
 
 Unit* sub_0000000140073B10(int nId);   // 0x0000000140073B10
-void sub_0000000140656CC0(int nMode);   // 0x0000000140656CC0
+bool sub_0000000140656CC0(int nMethod);   // 0x0000000140656CC0
 void sub_00000001401073B0(unsigned int nSlot);   // 0x00000001401073B0
 
 inline int GetMode_1401587E0(Unit* pUnit)

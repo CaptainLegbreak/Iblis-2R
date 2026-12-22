@@ -8,7 +8,7 @@ struct sub_00000001400D7470_Handle
 
 int sub_00000001401501D0(bool bFlag, int nId, int nInstance);    // 0x00000001401501D0
 void sub_00000001401504C0(int nIndex, int nArg);                  // 0x00000001401504C0
-void sub_00000001401503B0(int nId, bool bFlag, int nInstance);    // 0x00000001401503B0
+bool sub_00000001401503B0(int nId, bool bFirst, int nOwnerId);   // 0x00000001401503B0
 
 // 0x00000001400D7470
 void sub_00000001400D7470(void* pThis, sub_00000001400D7470_Handle* pHandle, int* pInstance, bool bFlag)

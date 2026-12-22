@@ -8,7 +8,8 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct TextRef_14008DF30
 {
@@ -43,7 +44,7 @@ Result_14008DF30* sub_000000014008DF30(Result_14008DF30* pOut, const TextRef_140
 {
     Text_14008DF30 tText;
     tText.bOwned = true;
-    sub_000000014005CDA0(&tText, pRef->pData, pRef->nSize);
+    sub_000000014005CDA0((String_140035890*)&tText, (const char*)pRef->pData, pRef->nSize);
     sub_000000014008DCB0(&tText, pOut);
     return pOut;
 }

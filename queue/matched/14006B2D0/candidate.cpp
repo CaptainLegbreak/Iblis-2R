@@ -14,7 +14,8 @@ struct Arena_14006B2D0
     ArenaBlock_14006B2D0* pBlock;   // 0x00
 };
 
-void* sub_000000014006B3A0(void* pAllocator, unsigned long long nSize);   // 0x000000014006B3A0
+struct Arena_14006B3A0;
+void* sub_000000014006B3A0(Arena_14006B3A0* pArena, size_t nSize);   // 0x000000014006B3A0
 
 // Resizes an allocation from a bump allocator: grows the newest allocation in place when the block has room, keeps the
 // old one when it is already big enough, and otherwise allocates anew and copies.
@@ -22,7 +23,7 @@ void* sub_000000014006B3A0(void* pAllocator, unsigned long long nSize);   // 0x0
 void* sub_000000014006B2D0(Arena_14006B2D0* pArena, void* pOld, unsigned long long nOldSize, unsigned long long nNewSize)
 {
     if (!pOld)
-        return sub_000000014006B3A0(pArena, nNewSize);
+        return sub_000000014006B3A0((Arena_14006B3A0*)pArena, nNewSize);
     if (!nNewSize)
         return nullptr;
 
@@ -39,7 +40,7 @@ void* sub_000000014006B2D0(Arena_14006B2D0* pArena, void* pOld, unsigned long lo
         return pOld;
     }
 
-    void* pNew = sub_000000014006B3A0(pArena, nNew);
+    void* pNew = sub_000000014006B3A0((Arena_14006B3A0*)pArena, nNew);
     if (!pNew)
         return nullptr;
     if (nOld)

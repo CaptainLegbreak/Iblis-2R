@@ -1,7 +1,8 @@
 // Move constructor of a string with a 16-byte inline buffer: takes over owned storage and leaves the source empty
 // on its own buffer; storage the source does not own (top bit of the capacity word) is copied instead.
 
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct String_000000014005D060
 {
@@ -31,6 +32,6 @@ String_000000014005D060::String_000000014005D060(String_000000014005D060&& other
     }
     else
     {
-        sub_000000014005CDA0(this, other.pData, other.nSize);
+        sub_000000014005CDA0((String_140035890*)this, (const char*)other.pData, other.nSize);
     }
 }

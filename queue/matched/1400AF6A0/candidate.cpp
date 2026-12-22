@@ -11,7 +11,7 @@ struct Entry_140087940
     int nTarget;    // 0x28
 };
 
-Entry_140087940* sub_00000001400893F0(int nId);   // 0x00000001400893F0
+void* sub_00000001400893F0(unsigned int nKey);   // 0x00000001400893F0
 void sub_00000001400892B0(int nId);   // 0x00000001400892B0
 
 // 0x0000000141ECE420
@@ -35,7 +35,7 @@ Handle_1400AF6A0 Table_1400AF6A0::sub_00000001400AF6A0(Handle_1400AF6A0* pHandle
     g_0000000141ECE420 = 0;
     g_0000000141ECE424 = nTick;
     Handle_1400AF6A0 tResult;
-    Entry_140087940* pEntry = sub_00000001400893F0(nId);
+    Entry_140087940* pEntry = ((Entry_140087940*)sub_00000001400893F0(nId));
     if (pEntry == nullptr)
     {
         tResult.nId = 0;

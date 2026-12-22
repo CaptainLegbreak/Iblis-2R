@@ -5,7 +5,8 @@ struct Key_1400FDF80
 };
 
 void sub_00000001401389E0(Key_1400FDF80* pKey);   // 0x00000001401389E0
-unsigned long long sub_00000001400E9AC0(void* pSource);   // 0x00000001400E9AC0
+struct D2UnitStrc;
+void* sub_00000001400E9AC0(D2UnitStrc* pUnit);   // 0x00000001400E9AC0
 
 // Builds a zeroed key of kind 'Z' with the sub-kind in byte 1, bytes 2..6 cleared again and the 64-bit value from
 // 0x1400E9AC0 at +8 when a source is given, then hands it to 0x1401389E0. The first parameter is unused.
@@ -18,6 +19,6 @@ void sub_0000000140194EB0(void* pThis, char nKind, void* pSource)
     tKey.aName[2] = 0;
     *(int*)&tKey.aName[3] = 0;
     if (pSource)
-        *(unsigned long long*)&tKey.aName[8] = sub_00000001400E9AC0(pSource);
+        *(unsigned long long*)&tKey.aName[8] = ((unsigned long long)sub_00000001400E9AC0((D2UnitStrc*)pSource));
     sub_00000001401389E0(&tKey);
 }

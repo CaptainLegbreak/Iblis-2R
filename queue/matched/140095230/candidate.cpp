@@ -1,5 +1,5 @@
 typedef unsigned long long uint64_t;
-uint64_t sub_0000000140064860(const char* key, uint64_t len);   // 0x0000000140064860
+uint64_t sub_0000000140064860(const void* key, uint64_t len);   // 0x0000000140064860
 
 struct IAllocator_415AEB00
 {
@@ -53,7 +53,7 @@ unsigned long long sub_0000000140095230(Set_140095230* pThis, String_140CA9E50 t
     Node_140095230** ppBuckets = pThis->ppBuckets;
     if (!ppBuckets)
         return 0;
-    unsigned long long nHash = sub_0000000140064860(tKey.pData, tKey.nSize);
+    unsigned long long nHash = sub_0000000140064860((const void*)tKey.pData, tKey.nSize);
     unsigned long long nIndex = (pThis->nBucketCount - 1) & nHash;
     Node_140095230** ppLink = (Node_140095230**)sub_0000000140069FB0(nHash, (Node_140CA9E50**)&ppBuckets[nIndex], &tKey);
     Node_140095230* pNode = *ppLink;

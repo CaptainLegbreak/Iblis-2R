@@ -10,14 +10,17 @@ public:
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 void sub_000000014005F410(void* pMemory, int nSize);   // 0x000000014005F410
 // iblis: differs the definition is recovered as void(); the sized delete takes the memory and its size
-void sub_000000014066E3D0(char* pThis);   // 0x000000014066E3D0
+struct Widget_14066E3D0
+{
+    ~Widget_14066E3D0();   // 0x000000014066E3D0
+};
 
 // Scalar deleting destructor (compiler-made in the original): destroys, then frees when bit 0 of the flags is set,
 // through the sized delete when bit 2 is set and the heap otherwise.
 // 0x000000014019F740
 void* sub_000000014019F740(char* pObject, unsigned int nFlags)
 {
-    sub_000000014066E3D0(pObject);
+    ((Widget_14066E3D0*)pObject)->~Widget_14066E3D0();
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

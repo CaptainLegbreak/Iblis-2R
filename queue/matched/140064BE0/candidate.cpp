@@ -4,7 +4,8 @@ union Tagged14005F1C0
     unsigned long long nValue;
 };
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
-void sub_0000000140069CC0(void* pObject);   // 0x0000000140069CC0
+struct Array_140069CC0;
+void sub_0000000140069CC0(Array_140069CC0* pArray);   // 0x0000000140069CC0
 
 // The object an element's tagged slot holds, inline or on the heap.
 struct Held_140064BE0
@@ -53,5 +54,5 @@ void sub_0000000140064BE0(Array_140064BE0* pArray)
         --pArray->nSize;
         DestroyHeld(&pArray->pData[pArray->nSize].tTagged);
     }
-    sub_0000000140069CC0(pArray);
+    sub_0000000140069CC0((Array_140069CC0*)pArray);
 }

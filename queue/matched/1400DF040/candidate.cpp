@@ -14,17 +14,17 @@ struct Table_1400DF040
     unsigned long long nEntries;            // 0x30
 };
 
-struct Unit_1400DF040
+struct Object_1400DD640
 {
     char pad00[0x78];
     Table_1400DF040* pTable;                // 0x78
 };
 
-unsigned int sub_00000001400DD640(Unit_1400DF040* pUnit);   // 0x00000001400DD640
+int sub_00000001400DD640(Object_1400DD640* pObject);   // 0x00000001400DD640
 
 // The unit's entry with this key (the unit's current one when -1) and id, or null.
 // 0x00000001400DF040
-Entry_1400DF040* sub_00000001400DF040(Unit_1400DF040* pUnit, int nId, unsigned int nKey)
+Entry_1400DF040* sub_00000001400DF040(Object_1400DD640* pUnit, int nId, unsigned int nKey)
 {
     D2_ASSERT(pUnit && pUnit->pTable);
     Table_1400DF040* pTable = pUnit->pTable;

@@ -10,7 +10,8 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-void sub_00000001400881D0(void* pObject);   // 0x00000001400881D0
+struct Object_1400881D0;
+void sub_00000001400881D0(Object_1400881D0* pThis);   // 0x00000001400881D0
 
 struct Node_1400B0C90
 {
@@ -37,7 +38,7 @@ void Tree_1400B0C90::Erase(Node_1400B0C90* pNode)
     {
         Erase(pNode->pRight);
         Node_1400B0C90* pNext = pNode->pLeft;
-        sub_00000001400881D0(pNode->aValue);
+        sub_00000001400881D0((Object_1400881D0*)pNode->aValue);
         if (pNode->nCapacity >= 0)
         {
             void* pText = pNode->pText;

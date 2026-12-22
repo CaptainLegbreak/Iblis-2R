@@ -1,6 +1,7 @@
 struct HeapAllocator { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void*); };
 extern char allocator[]; // 0x0000000141D0B100
-void sub_00000001407D0100(); // 0x00000001407D0100
+struct HeapInit_1407D0100;
+HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 struct D2UnitEvent { int nUnknown; int nType; int nId; char gap[0x20-0xC]; D2UnitEvent* pPrevious; D2UnitEvent* pNext; };
 struct D2UnitStrc { char unknown[0xE0]; D2UnitEvent* pEvents; };
 // 0x00000001401453B0

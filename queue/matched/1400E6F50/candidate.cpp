@@ -45,7 +45,8 @@ struct D2UnitStrc;
 struct sub_00000001400E7A30_Object;
 int sub_0000000140075CF0(D2UnitStrc* pUnit, int bIdle);          // 0x0000000140075CF0
 void sub_00000001400E2A20(sub_00000001400E7A30_Object* pObject); // 0x00000001400E2A20
-void sub_00000001401425C0(void* pObject);                        // 0x00000001401425C0
+struct Timer_1400E6E80;
+void sub_00000001401425C0(Timer_1400E6E80* pThis);   // 0x00000001401425C0
 struct Timer_1400E6F50
 {
     char aUnk00[0xC];
@@ -79,6 +80,6 @@ bool sub_00000001400E6F50(Timer_1400E6F50* pThis)
             sub_00000001400E2A20(reinterpret_cast<sub_00000001400E7A30_Object*>(pThis));
         }
     }
-    sub_00000001401425C0(pThis);
+    sub_00000001401425C0((Timer_1400E6E80*)pThis);
     return false;
 }

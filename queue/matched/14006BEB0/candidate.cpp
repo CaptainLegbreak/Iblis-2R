@@ -1,6 +1,7 @@
 extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001415714E0
 
-void* sub_000000014006B3A0(void* pAllocator, unsigned long long nSize);   // 0x000000014006B3A0
+struct Arena_14006B3A0;
+void* sub_000000014006B3A0(Arena_14006B3A0* pArena, size_t nSize);   // 0x000000014006B3A0
 
 typedef unsigned int SizeType;
 
@@ -63,7 +64,7 @@ void Value_14006BEB0::SetStringRaw(const StringRef_14006BEB0& s, void* allocator
     {
         data_.f.flags = kCopyStringFlag;
         data_.s.length = s.length;
-        str = (char*)sub_000000014006B3A0(allocator, (s.length + 1) * sizeof(char));
+        str = (char*)sub_000000014006B3A0((Arena_14006B3A0*)allocator, (s.length + 1) * sizeof(char));
         SetStringPointer(str);
     }
     memcpy(str, s.s, s.length * sizeof(char));

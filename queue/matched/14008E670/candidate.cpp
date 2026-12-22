@@ -6,7 +6,7 @@ struct Capture_14008E670
     unsigned char nSecond;
     unsigned char aTail[1];
 };
-void* sub_000000014006B8F0(void* pTo, const void* pFrom);   // 0x000000014006B8F0
+unsigned long long* sub_000000014006B8F0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014006B8F0
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_0000000141718C78[];   // 0x0000000141718C78
 
@@ -19,7 +19,7 @@ void** sub_000000014008E670(void** pThis, void** pWhere)
     pTo->pContext = pFrom->pContext;
     pTo->nFirst = pFrom->nFirst;
     pTo->nSecond = pFrom->nSecond;
-    sub_000000014006B8F0(&pWhere[3], &pThis[3]);
+    ((void*)sub_000000014006B8F0((unsigned long long*)&pWhere[3], (const unsigned long long*)&pThis[3]));
     pWhere[0] = g_0000000141718C78;
     return pWhere;
 }

@@ -9,7 +9,7 @@ struct Entry_140087940
     int nTarget;    // 0x28
 };
 
-Entry_140087940* sub_00000001400893F0(int nId);   // 0x00000001400893F0
+void* sub_00000001400893F0(unsigned int nKey);   // 0x00000001400893F0
 void sub_00000001400892B0(int nId);   // 0x00000001400892B0
 void sub_0000000140064FB0();   // 0x0000000140064FB0
 
@@ -42,7 +42,7 @@ Handle_1400AF590 Table_1400AF590::sub_00000001400AF590(Handle_1400AF590* pHandle
     if (g_0000000141D68240 == 0 || g_0000000141D68240 == 5 || g_0000000141D68240 == 7)
         reinterpret_cast<IResettable_1400AF590*>(g_0000000141A04A30)->Reset();
     sub_0000000140064FB0();
-    Entry_140087940* pEntry = sub_00000001400893F0(nId);
+    Entry_140087940* pEntry = ((Entry_140087940*)sub_00000001400893F0(nId));
     if (pEntry == nullptr)
     {
         tResult.nId = 0;

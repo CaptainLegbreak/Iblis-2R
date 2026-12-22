@@ -1,4 +1,4 @@
-struct Hash_1405BBDA0
+struct UIntHashTable_14008B260
 {
     unsigned long long nBuckets;            // 0x00
     char unk0x08[0x10 - 0x08];
@@ -6,11 +6,11 @@ struct Hash_1405BBDA0
     float fMaxLoadFactor;                   // 0x18
 };
 
-void sub_0000000140086D30(Hash_1405BBDA0* pHash, unsigned long long nBuckets);   // 0x0000000140097280
+void sub_0000000140086D30(UIntHashTable_14008B260* pMap, unsigned long long nRequested);   // 0x0000000140097280
 
 // Doubles the bucket count when the hash table is above its maximum load factor; returns whether it rehashed.
 // 0x0000000140097D60
-bool sub_0000000140097D60(Hash_1405BBDA0* pHash)
+bool sub_0000000140097D60(UIntHashTable_14008B260* pHash)
 {
     if (static_cast<float>(pHash->nSize) / static_cast<float>(pHash->nBuckets) > pHash->fMaxLoadFactor)
     {

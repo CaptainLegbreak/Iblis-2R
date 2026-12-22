@@ -14,7 +14,7 @@ extern int g_PlayerIndex; // 0x141EBE5EC
 extern ClassPanel* g_0000000141EDAEB0; // 0x141EDAEB0
 Unit* sub_0000000140073B10(int); // 0x140073B10
 void* sub_0000000140172100(); // 0x140172100
-void sub_0000000140173280(int, int); // 0x140173280
+void sub_0000000140173280(int id, bool b);   // 0x0000000140173280
 
 // 0x1401733E0
 bool sub_00000001401733E0()

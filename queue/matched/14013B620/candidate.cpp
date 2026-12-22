@@ -10,7 +10,8 @@ struct IAllocator
     virtual void Free(void* pMemory);
 };
 extern char allocator[];   // 0x0000000141D0B100
-void sub_00000001407D0100();   // 0x00000001407D0100
+struct HeapInit_1407D0100;
+HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 
 struct Label_14013B620
 {

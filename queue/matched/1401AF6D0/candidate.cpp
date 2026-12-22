@@ -35,13 +35,13 @@ struct Material_1408F88A0
     Material_1408F88A0(Material_1408F88A0&& tOther);   // 0x00000001408F88A0
 };
 
-struct Array_1401B0130;
+struct Array_1401B05F0;
 struct Owner;
 struct Object_1401B0130;
 struct Owner_1401B00A0;
 struct Object_000000014054B4E0;
 
-void sub_00000001401B05F0(Array_1401B0130* pThis, const Array_1401B0130* pOther);   // 0x00000001401B05F0
+void sub_00000001401B05F0(Array_1401B05F0* pThis, Array_1401B05F0* pOther);   // 0x00000001401B05F0
 Object_1401B0130* sub_00000001401B0130(Object_1401B0130* pThis, const Object_1401B0130* pOther);   // 0x00000001401B0130
 void sub_00000001401B00A0(Owner_1401B00A0* pOwner);   // 0x00000001401B00A0
 void sub_00000001401B1CB0(Element_1401B1CB0* pFirst, Element_1401B1CB0* pLast);   // 0x00000001401B1CB0
@@ -67,7 +67,7 @@ struct Entry_1401AF6D0
         tList.nCount = 0;
         tList.pData = aInline;
         tList.nCapacity = (long long)0x8000000000000004ull;
-        sub_00000001401B05F0((Array_1401B0130*)&tList, (const Array_1401B0130*)&t.tList);
+        sub_00000001401B05F0((Array_1401B05F0*)&tList, (Array_1401B05F0*)((const Array_1401B05F0*)&t.tList));
     }
     ~Entry_1401AF6D0()
     {

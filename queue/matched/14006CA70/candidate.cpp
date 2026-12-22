@@ -32,12 +32,13 @@ struct Owner_14006CA70
     char tMember[1];                            // 0x10
 };
 
-void sub_0000000140064BE0(void* pMember);   // 0x0000000140064BE0
+struct Array_140064BE0;
+void sub_0000000140064BE0(Array_140064BE0* pArray);   // 0x0000000140064BE0
 
 // 0x000000014006CA70
 Owner_14006CA70* sub_000000014006CA70(Owner_14006CA70* pObject, unsigned int nFlags)
 {
-    sub_0000000140064BE0(pObject->tMember);
+    sub_0000000140064BE0((Array_140064BE0*)pObject->tMember);
     if (nFlags & 1)
     {
         IAllocator* pAllocator = GetAllocator();

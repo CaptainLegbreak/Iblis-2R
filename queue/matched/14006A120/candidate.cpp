@@ -33,9 +33,9 @@ struct _RTL_SRWLOCK
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
-struct Registry_14064ACE0;
+struct Control_140BBD210;
 
-void sub_0000000140BBDAF0(Registry_14064ACE0* pRegistry, void* pEntry);   // 0x0000000140BBDAF0
+void sub_0000000140BBDAF0(Control_140BBD210* pControl, void* p);   // 0x0000000140BBDAF0
 
 extern void* g_0000000141D0B0F0;   // 0x0000000141D0B0F0
 extern _RTL_SRWLOCK g_0000000141D0B0F8;   // 0x0000000141D0B0F8
@@ -53,7 +53,7 @@ void sub_000000014006A120(Object_14006A120* pObject)
 {
     void* pPooled = pObject->pPooled;
     AcquireSRWLockExclusive(&g_0000000141D0B0F8);
-    sub_0000000140BBDAF0((Registry_14064ACE0*)g_0000000141D0B0F0, pPooled);
+    sub_0000000140BBDAF0((Control_140BBD210*)g_0000000141D0B0F0, pPooled);
     ReleaseSRWLockExclusive(&g_0000000141D0B0F8);
     void* pHeap = pObject->pHeap;
     IAllocator* pAllocator = GetAllocator();

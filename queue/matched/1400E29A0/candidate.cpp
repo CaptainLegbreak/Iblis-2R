@@ -2,33 +2,33 @@
 
 #include "D2Assert.h"
 
-struct sub_00000001400E29A0_Node
+struct Overlay
 {
     char _unk0x00[0xB0];
-    sub_00000001400E29A0_Node* pNext;   // 0xB0
+    Overlay* pNext;   // 0xB0
 };
 
 struct sub_00000001400E29A0_Owner
 {
     char _unk0x00[0x440];
-    sub_00000001400E29A0_Node* pFirst;  // 0x440
+    Overlay* pFirst;  // 0x440
 };
 
-struct sub_00000001400E29A0_Object
+struct Unit
 {
     char _unk0x00[0x78];
     sub_00000001400E29A0_Owner* pOwner; // 0x78
 };
 
-void sub_00000001400DE6F0(sub_00000001400E29A0_Object* pObject, sub_00000001400E29A0_Node* pNode);   // 0x00000001400DE6F0
+void sub_00000001400DE6F0(Unit*u,Overlay*wanted);   // 0x00000001400DE6F0
 
 // 0x00000001400E29A0
-void sub_00000001400E29A0(sub_00000001400E29A0_Object* pObject)
+void sub_00000001400E29A0(Unit* pObject)
 {
     D2_ASSERT(pObject && pObject->pOwner);
 
-    sub_00000001400E29A0_Node* pNext;
-    for (sub_00000001400E29A0_Node* pNode = pObject->pOwner->pFirst; pNode; pNode = pNext)
+    Overlay* pNext;
+    for (Overlay* pNode = pObject->pOwner->pFirst; pNode; pNode = pNext)
     {
         pNext = pNode->pNext;
         sub_00000001400DE6F0(pObject, pNode);

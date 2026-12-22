@@ -3,7 +3,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
 
 struct Manager;
-Manager* sub_0000000140C062C0();   // 0x0000000140C062C0
+struct Registry_140C062C0;
+Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
 
 class Service_1400672D0
 {
@@ -37,7 +38,7 @@ bool sub_00000001400672D0()
         CloseHandle(g_0000000141EFA860);
         g_0000000141EFA860 = nullptr;
     }
-    ServiceHost_1400672D0* pHost = (ServiceHost_1400672D0*)((char*)sub_0000000140C062C0() + 0x5085A0);
+    ServiceHost_1400672D0* pHost = (ServiceHost_1400672D0*)((char*)((Manager*)sub_0000000140C062C0()) + 0x5085A0);
     if (pHost->service.IsRunning() & 1)
         pHost->service.Stop();
     return true;

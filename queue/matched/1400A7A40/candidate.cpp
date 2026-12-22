@@ -8,7 +8,7 @@ extern bool g_0000000141D6826E;   // 0x0000000141D6826E
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 
 bool sub_00000001400BD230(bool bFlag);   // 0x00000001400BD230
-void sub_0000000140656CC0(int nMode);   // 0x0000000140656CC0
+bool sub_0000000140656CC0(int nMethod);   // 0x0000000140656CC0
 
 // Stores the option, then refreshes either directly or by marking the interface.
 // 0x00000001400A7A40

@@ -12,7 +12,10 @@ struct Element_140087100
     char pad00[0x10];
     char tMember[0x780];           // 0x10
 };
-void sub_0000000140087380(void* pMember);   // 0x0000000140087380
+struct Object_140087380
+{
+    ~Object_140087380();   // 0x0000000140087380
+};
 
 struct Array_140087100
 {
@@ -27,7 +30,7 @@ struct Array_140087100
 void sub_0000000140087100(Array_140087100* pArray)
 {
     for (Element_140087100* p = pArray->pData, *pEnd = pArray->pData + pArray->nCount; p != pEnd; ++p)
-        sub_0000000140087380(p->tMember);
+        ((Object_140087380*)(p->tMember))->~Object_140087380();
     if (pArray->nCapacity >= 0)
     {
         void* pMemory = pArray->pData;

@@ -10,7 +10,7 @@ struct String_000000014005D060
     String_000000014005D060(String_000000014005D060&& other);
 };
 
-struct StringArray_14005CB40
+struct Array_14005CE20
 {
     String_000000014005D060* pData;             // 0x00
     unsigned long long nCount;                  // 0x08
@@ -21,12 +21,12 @@ struct StringArray_14005CB40
     void PushBack(String_000000014005D060&& tValue);
 };
 
-void sub_000000014005CCC0(StringArray_14005CB40* pArray, unsigned long long nMinimum);   // 0x000000014005CCC0
+void sub_000000014005CCC0(Array_14005CE20* pArray, unsigned long long nRequired);   // 0x000000014005CCC0
 
 // Appends a string by moving it in, growing the array first when it is full; a value that lives inside the array is
 // found again after the storage moves.
 // 0x000000014005CB40
-void StringArray_14005CB40::PushBack(String_000000014005D060&& tValue)
+void Array_14005CE20::PushBack(String_000000014005D060&& tValue)
 {
     long long nIndex = &tValue - pData;
     if (nCount == nCapacity)

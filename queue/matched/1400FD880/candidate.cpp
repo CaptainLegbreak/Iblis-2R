@@ -5,7 +5,7 @@ Unit* sub_000000014006DD30(int nUnitId, int nUnitType);   // 0x000000014006DD30
 
 struct sub_0000000140077B70_Object;
 void sub_00000001400CA530(sub_0000000140077B70_Object* pObject, int nFirst, int nSecond, int nThird, int nFourth, int nFifth);   // 0x00000001400CA530
-void sub_00000001401CF330(Unit* pUnit, int nSkill, int nLevel, int nUnused, int nFirst, int nSecond, unsigned short nExtra);   // 0x00000001401CF330
+void sub_00000001401CF330(Unit* pUnit, int nFirst, int nSecond, Unit* pTarget, int nThird, int nFourth, unsigned short nFifth);   // 0x00000001401CF330
 
 #pragma pack(push, 1)
 struct Request_1400FD880

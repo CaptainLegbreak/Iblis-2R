@@ -1,7 +1,9 @@
 extern unsigned char g_0000000141D67CD0;   // 0x0000000141D67CD0
 void* sub_000000014027DC70(int nFirst, int nSecond);   // 0x000000014027DC70
-void* sub_000000014006F640(void* pOwner, int nId, int nType, int nFirst, int nSecond, int nThird, int nFourth, bool bFlag);   // 0x000000014006F640
-void sub_00000001402819F0(void* pObject, const void* pData);   // 0x00000001402819F0
+struct D2UnitStrc;
+D2UnitStrc* sub_000000014006F640(void* pUnit, int nId, int nClassId, int nX, int nY, int nType, int nMode, bool bFlag);   // 0x000000014006F640
+struct Unit;
+void sub_00000001402819F0(Unit* unit,const char* name);   // 0x00000001402819F0
 
 #pragma pack(push, 1)
 // A packet that creates an object and fills it from the packet's data block.
@@ -26,7 +28,7 @@ void sub_00000001400FF510(const Packet_1400FF510* pPacket)
     void* pOwner = sub_000000014027DC70(g_0000000141D67CD0, 0);
     if (!pOwner)
         return;
-    void* pObject = sub_000000014006F640(pOwner, nId, nType, n43, n45, 0, 0, false);
+    void* pObject = ((void*)sub_000000014006F640(pOwner, nId, nType, n43, n45, 0, 0, false));
     if (pObject)
-        sub_00000001402819F0(pObject, pPacket->aData);
+        sub_00000001402819F0((Unit*)pObject, (const char*)pPacket->aData);
 }

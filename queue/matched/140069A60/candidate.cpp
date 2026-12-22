@@ -11,18 +11,18 @@ struct Slot_140069A60
     unsigned char aUnknownEnd[0x88 - 0x80 - 4];
 };
 
-struct SlotArray_140069A60
+struct MessageVector_14006B040
 {
+    void Resize(unsigned long long nNewSize);   // 0x000000014006B040
     Slot_140069A60* pSlots;                         // +0x00
     unsigned long long nCount;               // +0x08
 };
 
-void Resize(SlotArray_140069A60* pSlots, unsigned long long nCount);   // 0x000000014006B040
 
 struct Owner_140069A60
 {
     void* pUnknown;
-    SlotArray_140069A60 tSlots;
+    MessageVector_14006B040 tSlots;
     unsigned char aUnk18[0xB0 - 0x18];
     unsigned long long nNext;
     _RTL_SRWLOCK tLock;
@@ -31,7 +31,7 @@ struct Owner_140069A60
     void EnsureSlots()
     {
         if (!tSlots.nCount)
-            Resize(&tSlots, 1);
+            (&tSlots)->Resize(1);
     }
 };
 
