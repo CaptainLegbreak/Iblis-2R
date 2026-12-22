@@ -13,7 +13,8 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
+struct String_140035890;
+String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct IAllocator
@@ -26,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -118,7 +119,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        sub_000000014005F130(reinterpret_cast<String_140035890*>(&message_), szText, N - 1);
         return *this;
     }
 
@@ -206,12 +207,15 @@ struct ProtoName_140712050
 
 struct DescriptorPool_140712050
 {
-    static const DescriptorPool_140712050* const& generated_pool();
+    static const DescriptorPool_140712050* generated_pool();
     const FileDescriptor_140712050* FindFileByName(const ProtoName_140712050& tName) const;   // 0x0000000140A80A00
 };
 void sub_0000000140A80830();   // 0x0000000140A80830
-extern const DescriptorPool_140712050* g_0000000141F25BB0;   // 0x0000000141F25BB0
-__forceinline const DescriptorPool_140712050* const& DescriptorPool_140712050::generated_pool()
+static const DescriptorPool_140712050* g_0000000141F25BB0;   // 0x0000000141F25BB0
+
+// non-original: gives the pool pointer a writer, as the original file has
+void SetPool_141287E90(const DescriptorPool_140712050* p) { g_0000000141F25BB0 = p; }
+__forceinline const DescriptorPool_140712050* DescriptorPool_140712050::generated_pool()
 {
     sub_0000000140A80830();
     return g_0000000141F25BB0;
@@ -224,6 +228,15 @@ extern void* g_000000014176BFB8[];   // 0x000000014176BFB8
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+
+// The first offset of a oneof's table. In the original build the table is filled at run time; our compiler folds it to constants.
+// non-original: the barrier stops that and leaves no code.
+__forceinline int RuntimeOffset(int nOffset)
+{
+    _ReadWriteBarrier();
+    return nOffset;
+}
+
 struct GeneratedMessageReflection_140712050
 {
     void** pVtbl;                                   // 0x00
@@ -244,10 +257,10 @@ struct GeneratedMessageReflection_140712050
                                          int object_size)
     {
         void* factory = sub_0000000140A69D80();
-        const DescriptorPool_140712050* const& descriptor_pool = DescriptorPool_140712050::generated_pool();
+        sub_0000000140A80830();
         descriptor_ = descriptor;
         default_instance_ = default_instance;
-        const DescriptorPool_140712050* p = descriptor_pool;
+        const DescriptorPool_140712050* p = g_0000000141F25BB0;
         pVtbl = g_000000014176BFB8;
         offsets_ = offsets;
         has_bits_offset_ = has_bits_offset;
@@ -264,14 +277,10 @@ struct GeneratedMessageReflection_140712050
                                          int object_size)
     {
         void* factory = sub_0000000140A69D80();
-        const DescriptorPool_140712050* const& descriptor_pool = DescriptorPool_140712050::generated_pool();
+        sub_0000000140A80830();
         descriptor_ = descriptor;
-        const Message_140712050* i = default_instance;
+        default_instance_ = default_instance;
         offsets_ = offsets;
-        
-        const DescriptorPool_140712050* p = descriptor_pool;
-        _ReadWriteBarrier();
-        default_instance_ = i;
         default_oneof_instance_ = default_oneof_instance;
         pVtbl = g_000000014176BFB8;
         has_bits_offset_ = has_bits_offset;
@@ -279,91 +288,76 @@ struct GeneratedMessageReflection_140712050
         unknown_fields_offset_ = unknown_fields_offset;
         extensions_offset_ = extensions_offset;
         object_size_ = object_size;
-        descriptor_pool_ = p == nullptr ? DescriptorPool_140712050::generated_pool() : p;
+        descriptor_pool_ = g_0000000141F25BB0 == nullptr ? DescriptorPool_140712050::generated_pool() : g_0000000141F25BB0;
         message_factory_ = factory;
     }
+    __forceinline static void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
 };
 
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_141288510();   // 0x0000000141288510
-// the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F67AA8;   // 0x0000000141F67AA8
-struct Deletable_0000000141202AD0;
-extern Deletable_0000000141202AD0* g_0000000141E10370;   // 0x0000000141E10370
 // the offsets of a message's fields, and of a oneof's fields in its default instance
 #define MESSAGE_FIELD_OFFSET(TYPE, FIELD) \
     static_cast<int>(reinterpret_cast<const char*>(&reinterpret_cast<const TYPE*>(16)->FIELD) - reinterpret_cast<const char*>(16))
 #define DEFAULT_ONEOF_FIELD_OFFSET(ONEOF, FIELD) \
     static_cast<int>(reinterpret_cast<const char*>(&(ONEOF->FIELD)) - reinterpret_cast<const char*>(ONEOF))
-
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-static __forceinline int Barrier(int n) { _ReadWriteBarrier(); return n; }
-
-struct Message_141E10370
-{
-    char unk0x00[0x18];
-    void* p18;                                      // 0x18
-    void* p20;                                      // 0x20
-    void* p28;                                      // 0x28
-    void* p30;                                      // 0x30
-    void* p38;                                      // 0x38
-};
-struct DefaultOneof_141287E90
+// the messages' descriptors, reflections, default instances and field offsets
+extern void* LogonOptions_descriptor_;   // 0x0000000141F67AA8
+struct Plain_141288440;
+extern Plain_141288440* g_0000000141F67A78;   // 0x0000000141F67A78
+struct DefaultOneof_141287E90_0
 {
     const void* p00;                                // 0x00
     const void* p08;                                // 0x08
+    char unk0x10[0x20];
+    const void* p30;                                // 0x30
+    const void* p38;                                // 0x38
 };
-extern const DefaultOneof_141287E90* g_0000000141F67A78;   // 0x0000000141F67A78
-extern void* g_0000000141F67A88;   // 0x0000000141F67A88
-extern void* g_0000000141F67A80;   // 0x0000000141F67A80
-struct Message_141E10368
-{
-    static Deletable_0000000141202AD0* g_0000000141E10378;   // 0x0000000141E10368
-};
+struct Deletable_141288440;
+extern Deletable_141288440* g_0000000141E10370;   // 0x0000000141E10370
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonOptions_reflection_;   // 0x0000000141F67A88
+extern void* LogonRecord_descriptor_;   // 0x0000000141F67A80
+extern Deletable_141288440* g_0000000141E10368;   // 0x0000000141E10368
 extern int g_000000014174B8D0[];   // 0x000000014174B8D0
-extern void* g_0000000141F67AA0;   // 0x0000000141F67AA0
-extern void* g_0000000141F67AB0;   // 0x0000000141F67AB0
-extern void* g_0000000141F67A98;   // 0x0000000141F67A98
-struct Message_141E10378
-{
-    static Deletable_0000000141202AD0* g_0000000141E10378;   // 0x0000000141E10378
-};
-extern const int g_00000001417519E0[];   // 0x00000001417519E0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonRecord_reflection_;   // 0x0000000141F67AA0
+extern void* LogonQueueState_descriptor_;   // 0x0000000141F67AB0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonQueueState_reflection_;   // 0x0000000141F67A98
+extern Deletable_141288440* g_0000000141E10378;   // 0x0000000141E10378
+extern int g_00000001417519E0[];   // 0x00000001417519E0
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
 // 0x0000000141287E90
 void sub_0000000141287E90()
 {
     protobuf_AddDesc_141288510();
-    const DescriptorPool_140712050* pPool = DescriptorPool_140712050::generated_pool();
-    const FileDescriptor_140712050* file = pPool->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v2/authentication_types.proto"));
+    const DescriptorPool_140712050* pool = DescriptorPool_140712050::generated_pool();
+    const FileDescriptor_140712050* file = pool->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v2/authentication_types.proto"));
 #line 54 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\authentication_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F67AA8 = (void*)file->message_type(0);
+    LogonOptions_descriptor_ = (void*)file->message_type(0);
+    // the leading offsets are 0 here: the compiler keeps them in initialised data, and the image holds zeros there, so they are not known
     static const int g_0000000141D37FA0[7] = {
-        MESSAGE_FIELD_OFFSET(Message_141E10370, p18),
-        MESSAGE_FIELD_OFFSET(Message_141E10370, p20),
-        MESSAGE_FIELD_OFFSET(Message_141E10370, p28),
-        (_ReadWriteBarrier(), DEFAULT_ONEOF_FIELD_OFFSET(g_0000000141F67A78, p00)),
-        DEFAULT_ONEOF_FIELD_OFFSET(g_0000000141F67A78, p08),
-        MESSAGE_FIELD_OFFSET(Message_141E10370, p30),
-        MESSAGE_FIELD_OFFSET(Message_141E10370, p38),
+        0,
+        0,
+        0,
+        RuntimeOffset(DEFAULT_ONEOF_FIELD_OFFSET(reinterpret_cast<const DefaultOneof_141287E90_0*>(g_0000000141F67A78), p00)),
+        DEFAULT_ONEOF_FIELD_OFFSET(reinterpret_cast<const DefaultOneof_141287E90_0*>(g_0000000141F67A78), p08),
+        DEFAULT_ONEOF_FIELD_OFFSET(reinterpret_cast<const DefaultOneof_141287E90_0*>(g_0000000141F67A78), p30),
+        DEFAULT_ONEOF_FIELD_OFFSET(reinterpret_cast<const DefaultOneof_141287E90_0*>(g_0000000141F67A78), p38),
     };
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67AA8, (Message_140712050* const&)g_0000000141E10370, g_0000000141D37FA0, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)LogonOptions_descriptor_, (Message_140712050* const&)g_0000000141E10370, g_0000000141D37FA0, 0x10, 0x8, -1,
         reinterpret_cast<const void* const&>(g_0000000141F67A78), 0x40, 0x48);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F67A88 = pReflection1;
-    g_0000000141F67A80 = pDescriptor1;
+    LogonOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    LogonRecord_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67A80, (Message_140712050* const&)Message_141E10368::g_0000000141E10378, (const int*)g_000000014174B8D0, 0x10, 0x8, -1,
-        0x58);
+        (const Descriptor_140712050* const&)LogonRecord_descriptor_, (Message_140712050* const&)g_0000000141E10368, (const int*)g_000000014174B8D0, 0x10, 0x8, -1, 0x58);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141F67AA0 = pReflection3;
-    g_0000000141F67AB0 = pDescriptor3;
-    g_0000000141F67A98 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67AB0, (Message_140712050* const&)Message_141E10378::g_0000000141E10378, (const int*)g_00000001417519E0, 0x10, 0x8, -1,
-        0x30);
+    LogonRecord_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    LogonQueueState_descriptor_ = pDescriptor3;
+    LogonQueueState_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)LogonQueueState_descriptor_, (Message_140712050* const&)g_0000000141E10378, (const int*)g_00000001417519E0, 0x10, 0x8, -1, 0x30);
 }
