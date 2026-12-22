@@ -2974,3 +2974,21 @@ Found on the way, for build/ltcg_dropped_args.json (each function named is compl
 
 - **For the owner of tools/ltcg.py (2r-5fe7, 2026-12-22):** when dropped-argument bytes are removed, a forward `jcc rel32` that fits rel8 only once its own four bytes are gone stays long: `nd = map_new(target) - (slot + 2)` measures the target before the branch itself shrinks. For a forward target it should be `nd -= ins.size - 2`. 0x1403DDDD0 (the `ja` at +0x81: 130 counted, 126 real) is EQUAL with that change and 4 bytes too long without it.
 - **`if (count <= n) return;` that still runs the last call:** the early exit jumps to the second-last call, not to the end, so everything before it is an inline helper with its own `return`, and the outer function adds the last call (then a tail call, which the flat version is not) (0x1403DDDD0).
+
+## Guarded calls, noalias and wrapped values (2r-9ydx, 2026-12-22)
+
+- **`__try` retry loops whose `__except` block reloads rbx (the object) before r9, r8, rdx**: the function is a member function, written with
+  `this` everywhere, not a free function with a pointer parameter and not `T* p = this`. It settles the whole family 0x140B6DA80 to 0x140B6DFA0.
+  The filter is `__except ((pInfo = (_EXCEPTION_POINTERS*)_exception_info(), Filter(pInfo, ...)))`.
+- **A local's fields loaded ahead of stores through another pointer** (0x140B2F3C0): the image knows the callees that got the local's address keep no
+  pointer to it. `__declspec(noalias)` on those declarations says the same without their bodies; it also lets a handle stay in its register after
+  `Open(&h, ..)` (0x140B512D0).
+- **Two locals in one 8-byte stack slot** (0x140B2F2C0, 0x140B51060): needs the body of the callee that takes the first one's address in the unit
+  (`static __declspec(noinline)`, marked, equal), and each local in an inline helper of its own.
+- **Register swaps in long functions** (0x140BC66E0, 0x140B56700): put single values into one-member structs and try *sets* of them, not one at a
+  time; the access, disposition and path of the CreateFileW call needed three.
+- **Buffers that share a slot crosswise** (0x140B5C390): `if (failed) { char a[..]; } else { char b[..]; { char c[..]; } { char d[..]; } }`; a buffer declared
+  after the failed branch at function level shares nothing with it.
+- **`Later(a, b)` of two wrapping numbers with `cmp; mov; cmovns`**: a small class, passed and returned by const reference, with the zero test outside.
+- **An array's `Resize` with three copies of `size = n`** (0x1400E4020): `if (n >= size) Reserve(n); for (i = size; i < n; ++i) {} size = n;` (the empty loop
+  constructs the new characters).
