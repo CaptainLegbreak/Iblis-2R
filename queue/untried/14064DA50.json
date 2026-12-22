@@ -4,5 +4,11 @@
   "contributor": "claude-cloud-l4",
   "time": "2026-12-22 07:26:13Z",
   "reason": "rbp saved and restored but never used (LTCG register save), plus shrink-wrapped saves after the early return; known blocker"
+ },
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 07:34:12Z",
+  "reason": "known blocker already recorded by another lane (unused rbp save from LTCG, shrink-wrapped saves after the early return)"
  }
 ]
