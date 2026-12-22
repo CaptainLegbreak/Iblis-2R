@@ -19,5 +19,15 @@
   "compiles": 34,
   "distance": 1001,
   "last_problem": "sub_00000001404C5370: ours is 240 bytes, the original is 238"
+ },
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:08:40Z",
+  "released": "2026-12-22 10:09:23Z",
+  "reason": "all 74 instructions right, rbp and r14 swapped; see NOTES.md",
+  "compiles": 109,
+  "distance": 1001,
+  "last_problem": "sub_00000001404C5370: ours is 240 bytes, the original is 238"
  }
 ]
