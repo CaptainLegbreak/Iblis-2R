@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 11:35:06Z",
+  "reason": "library code (FreeType TT_Set_Named_Instance), should be middleware"
+ }
+]
