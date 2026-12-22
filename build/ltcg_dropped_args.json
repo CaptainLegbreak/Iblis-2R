@@ -3564,6 +3564,54 @@
    "sites": 8,
    "manual": true,
    "evidence": "none of the 8 call sites sets r8 (at the call in 0x14048F8D0 it still holds the caller's own third argument); the body writes r8 before any read"
+  },
+  "0x00000001403DB9C0": {
+   "name": "",
+   "dropped": [
+    5,
+    6,
+    7
+   ],
+   "sites": 5,
+   "manual": true,
+   "evidence": "none of the 5 call sites stores the three stack slots; the body never uses them"
+  },
+  "0x000000014134DB80": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "neither call site sets r9; the body never reads it"
+  },
+  "0x00000001410FB060": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "the only call site leaves r8 unset; the body writes r8 before any read of its own. The body's third early call is virtual and its target was not seen, so that part is inferred"
+  },
+  "0x00000001402DFBD0": {
+   "name": "",
+   "dropped": [
+    4,
+    5
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "the only call site stores neither stack slot; the body stores to both before any read"
+  },
+  "0x0000000140379E10": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "none of the 3 call sites sets rcx; the body writes rcx before any read"
   }
  }
 }
