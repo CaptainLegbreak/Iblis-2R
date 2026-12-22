@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "time": "2026-12-22 11:36:50Z",
+  "reason": "FreeType ps_dimension_add_t1stem (pshrec.c) with ps_mask_table_last and ps_mask_set_bit inlined; siblings 0x140A02310 and 0x140A025D0 are matched. Third-party code: owner's call"
+ }
+]
