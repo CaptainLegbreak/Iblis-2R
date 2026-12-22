@@ -20,5 +20,15 @@
   "distance": 3,
   "last_problem": "sub_0000000140549230: ours is 492 bytes, the original is 504",
   "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 03:43:14Z",
+  "released": "2026-12-22 03:43:59Z",
+  "reason": "string-held heap manager, 3 bytes: one register in the compare",
+  "compiles": 18,
+  "distance": 3,
+  "last_problem": "data $LN11: 3 byte(s) differ, first at +0x2: ours 4f 08 49 8b 78 08 48 89 / original 47 08 49 8b 78 08 48 89"
  }
 ]
