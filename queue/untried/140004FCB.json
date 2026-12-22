@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "time": "2026-12-22 09:15:36Z",
+  "reason": "libvpx SSE2 loop filter, hand-written assembly (rbp frame, xmm6/7 saved by movdqa): library code"
+ }
+]
