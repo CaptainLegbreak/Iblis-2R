@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:55:09Z",
+  "released": "2026-12-22 08:00:12Z",
+  "reason": "Switcher rename: pick list +0x450 when the 'UISwitcher' widget is visible else +0x448; if list and index(+0x468) <= list count(+0x558): int sel = index (address taken); 14066A870(list, sel, true); entry = list->entries[sel] (+0xE08): rename (69E00 at +0x88), 1406770C0(entry), 14066AA10(list); 14018B130 on +0x458 (hidden-return result, key, &sel); if options->changed 14018B2D0 on +0x478(result, &sel, options); 14018A9C0(this). options->changed = false always. Logic right. Frame differs: original pushes rbx/rsi/rdi/r14/r15, sub rsp,0x50, keeps sel at rsp+0x20 and the result at rsp+0x28 in the frame and shrink-wraps rbp (idx) into rdx's home; ours home-saves rbx/rsi and puts sel in a home slot.",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "Switcher_14018A3E0::sub_000000014018A3E0: ours is 282 bytes, the original is 287",
+  "best": true
+ }
+]
