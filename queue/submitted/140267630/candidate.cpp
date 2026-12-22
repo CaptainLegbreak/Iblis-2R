@@ -3,7 +3,7 @@ struct IAllocator_415AEB00
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 
 struct Elem_140267630
 {
@@ -12,13 +12,13 @@ struct Elem_140267630
 
 struct Vector_140267630
 {
-    Elem_140267630* pData;                      // 0x00
-    unsigned long long nSize;                   // 0x08
+    Elem_140267630* pData;    // 0x00
+    unsigned long long nSize; // 0x08
     union
     {
         struct
         {
-            unsigned long long nCapacity : 63;  // 0x10
+            unsigned long long nCapacity : 63; // 0x10
             unsigned long long bExternal : 1;
         };
         unsigned long long nCapacityBits;
@@ -42,9 +42,15 @@ void sub_0000000140267630(Vector_140267630* pThis, Vector_140267630* pOther)
     }
 
     pThis->nSize = 0;
-    const Elem_140267630* pBegin = pOther->pData;
-    const Elem_140267630* pEnd = pOther->pData + pOther->nSize;
-    unsigned long long nCount = pEnd - pBegin;
+    struct W_pBegin_0
+    {
+        const Elem_140267630* v;
+    };
+    W_pBegin_0 w_pBegin;
+    w_pBegin.v = pOther->pData;
+    struct { const Elem_140267630* v; } pEndHeld;   // non-original: a one-member struct decides the register
+    pEndHeld.v = pOther->pData + pOther->nSize;
+    unsigned long long nCount = pEndHeld.v - w_pBegin.v;
     if (nCount > pThis->nCapacity || !pThis->bExternal)
     {
         IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
@@ -53,7 +59,7 @@ void sub_0000000140267630(Vector_140267630* pThis, Vector_140267630* pOther)
         pThis->nCapacityBits = nCount & 0x7FFFFFFFFFFFFFFFull;
     }
     Elem_140267630* pDest = pThis->pData;
-    for (; pBegin != pEnd; ++pBegin, ++pDest)
-        *pDest = *pBegin;
+    for (; w_pBegin.v != pEndHeld.v; ++w_pBegin.v, ++pDest)
+        *pDest = *w_pBegin.v;
     pThis->nSize = nCount;
 }
