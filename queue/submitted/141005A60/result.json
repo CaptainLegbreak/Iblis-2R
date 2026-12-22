@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141005A60",
+ "target": "sub_0000000141005A60",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141005A60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3c3640abf05c9f3e73c6ed9146394384a3bc5d51c288647dd3504282275c8a6f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:05:08",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:45:39",
+   "released": "2026-12-12 23:50:09",
+   "reason": "unused 0x38 frame around the tail call",
+   "compiles": 2,
+   "distance": 1005,
+   "last_problem": "sub_0000000141005A60: ours is 68 bytes, the original is 73",
+   "best": true
+  }
+ ]
+}
