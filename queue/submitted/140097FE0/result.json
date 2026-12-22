@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140097FE0",
+ "target": "sub_0000000140097FE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Set"
+ ],
+ "functions_verified": [
+  "0x0000000140097FE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x92",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "08707fc4e46f3617d49073d845fe07e4ffb6e36e30f00bdc13accbc5de628213",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:46:47",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:52:49",
+   "released": "2026-12-17 09:56:10",
+   "reason": "Bounded169B clampLEA/conditionphase or axisreverseabs/registerroles; precise3probe evidence in NOTES, no padding/flags",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_0000000140097FE0: ours is 176 bytes, the original is 169",
+   "best": true
+  }
+ ]
+}

@@ -1,5 +1,9 @@
 // Constructor of a settings record: four empty value slots, a name, two hash tables, three flags, three more
 // strings, and trailing empty optionals.
+// A view of an array, indexed by a 64-bit position.
+template <class T> struct ArrayView { T* pData; __forceinline T& operator[](unsigned long long nIndex) const { return pData[nIndex]; } };
+template <class T, class I> __forceinline T& At(T* pData, I nIndex) { ArrayView<T> tView; tView.pData = pData; ArrayView<T> tView_2 = tView;
+const ArrayView<T>& rView = tView_2; return rView[(long long)nIndex]; }
 struct Slot_141338BB0
 {
     unsigned long long nTag;
@@ -7,7 +11,7 @@ struct Slot_141338BB0
 
     Slot_141338BB0()
     {
-        aValue[0] = 0;
+        At(aValue, 0) = 0;
         aValue[1] = 0;
         aValue[2] = 0;
         aValue[3] = 0;
