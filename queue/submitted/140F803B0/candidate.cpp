@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // Merges another settings block into this one: the larger list of entries keeps its storage and the other's entries
 // are appended to it, the three optional ranges the source sets are copied, then the base fields are merged.
 struct Pair_1407EED70
@@ -85,12 +86,16 @@ struct Settings_140F803B0 : Settings_1407EED70
 // 0x0000000140F803B0
 void sub_0000000140F803B0(Settings_140F803B0* pThis, Settings_140F803B0* pOther)
 {
-    pThis->tEntries.Absorb(pOther->tEntries);
-    if (pOther->nFlags & 4)
-        pThis->tRange88 = pOther->tRange88;
-    if (pOther->nFlags & 1)
-        pThis->tRange68 = pOther->tRange68;
-    if (pOther->nFlags & 2)
-        pThis->tRange78 = pOther->tRange78;
-    sub_00000001407EED70(pThis, pOther);
+    [&]() { pThis->tEntries.Absorb(pOther->tEntries); }();
+    // non-original: a lambda around the rest; its copies give the values the original's registers
+    [&, pOther]() mutable
+    {
+        if (pOther->nFlags & 4)
+            pThis->tRange88 = pOther->tRange88;
+        if (pOther->nFlags & 1)
+            pThis->tRange68 = pOther->tRange68;
+        if (pOther->nFlags & 2)
+            pThis->tRange78 = pOther->tRange78;
+        sub_00000001407EED70(pThis, pOther);
+    }();
 }
