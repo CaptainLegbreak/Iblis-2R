@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141427E40",
+ "target": "sub_0000000141427E40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, SecondLogMessage_ProtoMerge::SecondLogMessage_ProtoMerge, SecondLogMessage_ProtoMerge::~SecondLogMessage_ProtoMerge, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, Object_1414280D0::operator new, ?6$0FA, ?6$0FC, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x0000000141427E40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a405b324d0868e8f2eef22916b17d318d627408e4b864d4116fa5c019b843c87",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:19:34",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 01:03:51Z",
+   "released": "2026-12-22 01:04:00Z",
+   "reason": "645 of 646 bytes: all instructions equal, frame 0x80 instead of 0xC0 because our two CHECK LogMessage temporaries share one stack slot and the original has two; ten ways to separate them tried, NOTES.md",
+   "compiles": 13,
+   "distance": 41,
+   "last_problem": "sub_0000000141427E40: ours is 645 bytes, the original is 646",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:23:08"
+}

@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A58040",
+ "target": "BindingState_140A58040::Flush",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SetConstantBuffers_140A58040"
+ ],
+ "functions_verified": [
+  "0x0000000140519EE8",
+  "0x0000000140A58040",
+  "0x0000000140A5C89C"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "87b7ad9e3665f7c933b10ea1254feea80deca4a1b630d821c353ddbe1049783b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:17:37",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-22 05:00:39Z",
+   "released": "2026-12-22 05:06:24Z",
+   "reason": "601 vs 609 bytes: loop guard placement and register choice differ; structure, thunks and keys are right (see NOTES.md)",
+   "compiles": 10,
+   "distance": 1008,
+   "last_problem": "StageState_140A58040::Flush: ours is 601 bytes, the original is 609",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:57:09Z",
+   "released": "2026-12-22 05:57:49Z",
+   "reason": "logged match of a drafted family member failed (consistency or a race); source is in best.cpp",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:23:08"
+}

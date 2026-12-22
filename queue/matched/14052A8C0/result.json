@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014052A8C0",
+ "target": "Queue_14052A8C0::sub_000000014052A8C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, PendingVector_14052A8C0::PushBack"
+ ],
+ "functions_verified": [
+  "0x000000014052A8C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8db2977cb86fd13ab4b12fb8689c97d7bc62c9554ce3338f3e2a325e0f14ee11",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 06:22:18",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:23:08"
+}
