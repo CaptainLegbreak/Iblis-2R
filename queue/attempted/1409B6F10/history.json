@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:16:24Z",
+  "released": "2026-12-22 08:30:38Z",
+  "reason": "registers only: count in rcx not rdx, vtable in r8 not rax at Free (NOTES.md)",
+  "compiles": 49,
+  "distance": 1001,
+  "last_problem": "sub_00000001409B6F10: ours is 354 bytes, the original is 355",
+  "best": true
+ }
+]
