@@ -564,3 +564,8 @@ the register up, and submit.py refuses the match.
   - 0x0000000140963610 argument 0: makes 0x1409632A0 EQUAL
   - 0x0000000140959DC0 argument 0 (0x140959A70) and 0x00000001408B4530 argument 0 (0x1408B4130): two bytes over, only the `xor ecx, ecx`; these two also have
     thread-safe statics, and match.py tries the PGO layout and the dropped arguments one after the other, never both. For the owner: strip after tools/pgo.py too.
+
+- 2026-12-22 (chat 2r-6yyw), for build/ltcg_dropped_args.json: 0x0000000140A01810 (FreeType psh_blues_set_zones_0), argument 0 (rcx): its only
+  direct caller, 0x140A01950 (psh_blues_set_zones), sets rcx before neither of its two calls (the first passes the entry's rcx through, the second
+  nothing); the callee writes ecx before it reads it and FreeType 2.9.1 ignores `target` there (`(void)target`). Makes 0x140A01950 EQUAL
+  (source in work/140A01950/candidate.cpp of chat 2r-6yyw, passes nullptr for target); it waits only for the entry.
