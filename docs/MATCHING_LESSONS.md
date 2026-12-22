@@ -3384,3 +3384,23 @@ About 220 near misses set a `g_` vtable by hand. Rewriting one as the real class
 - **`operator new` on the game's allocator** in LTCG code: `void* p = GetAllocator()->Allocate(sizeof(T), 16); if (!p) return nullptr; return new (p) T(..)`, taking the
   constructor's argument by `const&` so that it is read after the null test (0x1406D3800).
 
+
+### What the link knew about a local's address, and zeros folded late (2r-m2zg, 2026-12-22)
+
+- **A local that gets passed to functions, yet its fields stay in registers across other calls** (a message's `has_bits`
+  written as a constant after a call, a member not read again): the link saw that none of the functions that get its
+  address keeps it. Put `__declspec(noalias)` on *all* of them: the constructor, the destructor, `MergeFrom`, `Reserve`.
+  One left out and nothing changes. This decided 0x140C1CCB0, 0x140C2F9F0, 0x1410F6410 and 0x140C674C0.
+- **A dead store that is there, or two zero stores that did not merge**: the compiler folded that value late. Write it so
+  that only value numbering can fold it: `pVtbl - g_vtable` just after storing the table (0x1410F6410), or a comparison as a
+  difference, `(size_t)a - (size_t)b == 0` (0x140C2F9F0). `x - x` on one variable folds at once and does nothing.
+- **A read that waits for an earlier store it cannot depend on** (`mov rax, [this]` after `mov [this+n], x`): index the
+  store or the read by such a late zero, so the compiler doesn't yet know that the two are apart (0x1412C7720).
+- **A pure virtual base's table loaded twice**, where ours keeps it in a register: two base classes, one for each signature
+  of `blz::function`; the linker folded their tables into one (0x140C43270).
+- **A frame that is 16 bytes too large**: pass the captures by value to the helper that wraps them in a function
+  (0x140C674C0). **Overlapping slots the original keeps apart**: build them inside a helper that returns the function
+  (0x140C67130).
+- **Two times compared, registers swapped**: a comparison helper that takes the values by value (0x1412C7720).
+- `test byte ptr [slot], 1` before `mov rcx, [slot]` in a callable's destructor: an `if (bit) return a; return b;` getter;
+  the conditional operator loads the word first.
