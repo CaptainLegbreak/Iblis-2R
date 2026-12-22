@@ -1,3 +1,5 @@
+
+static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0; i < n; ++i) r += i; return r; }
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
     float m128_f32[4];
@@ -45,9 +47,11 @@ Vector3x4_0000000141079A40* sub_0000000141079A40(int nComponents, const float* p
     if (nComponents == 3)
     {
         __m128 v = _mm_loadu_ps(pSource);
-        __m128 v1 = _mm_shuffle_ps(v, v, 0x49);
         __m128 v0 = _mm_shuffle_ps(v, v, 0x24);
+        __m128 v1 = _mm_shuffle_ps(v, v, 0x49);
         __m128 v2 = _mm_shuffle_ps(v, v, 0x92);
+            // non-original: a loop that vanishes; it only changes how the optimizer orders what is around it
+            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
         _mm_storeu_ps(&pOut->a[0], v0);
         _mm_storeu_ps(&pOut->a[4], v1);
         _mm_storeu_ps(&pOut->a[8], v2);
