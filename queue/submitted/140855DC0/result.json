@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140855DC0",
+ "target": "sub_0000000140855DC0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140855DC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "72d9e7e84343c7e30868b35eb464c30fd8e40f069657a7a593edcea17632be1a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:56:47",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 10:12:54",
+   "released": "2026-12-14 10:15:45",
+   "reason": "weak-count decrement test form + rsi/rdi swap",
+   "compiles": 7,
+   "distance": 1002,
+   "last_problem": "sub_0000000140855DC0: ours is 129 bytes, the original is 131",
+   "best": true
+  }
+ ]
+}

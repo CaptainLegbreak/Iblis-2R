@@ -17,7 +17,7 @@ struct Shared_1407EE620
 struct Slot_1407EE620
 {
     Shared_1407EE620* pShared;              // 0x00
-    char unk0x08[8];
+    char unk0x08[0x08];
 };
 
 __forceinline void Release_1407EE620(Shared_1407EE620* pShared)
@@ -35,7 +35,7 @@ __forceinline void Release_1407EE620(Shared_1407EE620* pShared)
 // 0x00000001407EE620
 void sub_00000001407EE620(Slot_1407EE620* pSlots, int nFirst, int nLast)
 {
-    const unsigned long long nEnd = (unsigned int)nLast;
+    Slot_1407EE620* pEnd = pSlots + (unsigned int)nLast;
     for (long long i = nFirst - nLast; i < 0; ++i)
-        Release_1407EE620(pSlots[i + nEnd].pShared);
+        Release_1407EE620(pEnd[i].pShared);
 }
