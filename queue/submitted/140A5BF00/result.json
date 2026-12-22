@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A5BF00",
+ "target": "sub_0000000140A5BF00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vector_140A5BF00::Vector_140A5BF00, Entry_140A5BF00::Entry_140A5BF00"
+ ],
+ "functions_verified": [
+  "0x0000000140A5BF00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bd997b92376ca657510184c4633971f97a17cf9d3ea15a8d66fcd7b319fd02a9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:41:34",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-16 04:54:43",
+   "released": "2026-12-16 13:55:07",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
