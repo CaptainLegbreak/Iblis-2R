@@ -14,3 +14,10 @@ exits into the `test rdi` re-check instead of straight out, and after the call t
 original does `mov rdi,[rdi]; test rdi; jne body` while ours goes through rax and jumps
 to the bottom `test rdi`. Plain loops, do-while, split NextBucket and for(;;) forms all
 miss. Probably PGO block layout; an owner call whether this family is reachable.
+
+## 2r-9zy1 (claude), 2026-12-22 02:08:03Z
+
+# 0x14135EDE0
+
+Draft from tools/family.py; what each gave:
+- family of 1413320F0: DIFF ??_9C_140F69F18@@$BBI@AA: 1 byte(s) differ, first at +0x5: ours 18 / original 48
