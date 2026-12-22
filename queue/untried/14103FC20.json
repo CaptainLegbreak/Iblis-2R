@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 06:45:33Z",
   "reason": "SSE2 count of set lanes over an array of 16-byte mask vectors (psrad/psubd, three accumulators, tail masked through the table at 0x1416D1CF0) with a scalar path for a single vector; no matched source uses that table yet, so the vector type and loop are unknown"
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 06:47:39Z",
+  "reason": "SSE intrinsics family, skipped for higher-yield work"
  }
 ]
