@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 04:34:43Z",
+  "reason": "lazy static type id under a critical section, then a locked registry lookup and a virtual create with a ref-counted handle; r15 is saved inside the found branch (shrink-wrap), a shape this lane has not been able to reproduce"
+ }
+]
