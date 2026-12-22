@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:56:07Z",
+  "released": "2026-12-22 13:06:38Z",
+  "reason": "Close (334 vs 332 after the dropped this of 0x14055CB90 is removed): Handle_140544B70 by value (IncrefNz copy for each call of 0x14055CB90, decref at the end), loop written as if + do/while over the object's int ids at +0x10/+0x18. Left: the original pushes rbx and keeps the handle pointer in r14 saved in the frame, ours pushes r14 and saves rbx/rbp/rsi/rdi in other slots. Tried range-for, pointer loops, explicit copies.",
+  "compiles": 3,
+  "distance": 1005,
+  "last_problem": "Owner_140569570::sub_0000000140569570: ours is 337 bytes, the original is 332",
+  "best": true
+ }
+]
