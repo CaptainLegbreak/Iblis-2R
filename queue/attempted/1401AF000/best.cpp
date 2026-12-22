@@ -18,8 +18,6 @@ Element_1415B18B0* sub_00000001401B26C0(Element_1415B18B0* pThis, Element_1415B1
 void sub_00000001401B1C30(Element_1415B18B0* pFirst, Element_1415B18B0* pLast);   // 0x00000001401B1C30
 // iblis: differs same 0x28-byte table element, named after the global table's declaration
 
-namespace
-{
 // 0x00000001401B1BC0
 __declspec(noinline) Element_1415B18B0* sub_00000001401B1BC0_impl(void* pUnused, const unsigned long long* pKey)
 {
@@ -36,21 +34,9 @@ __declspec(noinline) Element_1415B18B0* sub_00000001401B1BC0_impl(void* pUnused,
 	return pFirst;
 }
 
-// 0x00000001401B0480
-__declspec(noinline) Element_1415B18B0* sub_00000001401B0480_impl(void* pUnused, Element_1415B18B0* pWhere)
-{
-    Element_1415B18B0* pDest = pWhere;
-    Element_1415B18B0* pLast = g_0000000141E149F0.pData + g_0000000141E149F0.nCount;
-    for (Element_1415B18B0* pSource = pWhere + 1; pSource != pLast; ++pDest, ++pSource)
-        sub_00000001401B26C0(pDest, pSource);
-    sub_00000001401B1C30(pDest, g_0000000141E149F0.pData + g_0000000141E149F0.nCount);
-    --g_0000000141E149F0.nCount;
-    return pWhere;
-}
-}
 
 inline Element_1415B18B0* sub_00000001401B1BC0(void* pUnused, const unsigned long long* pKey) { return sub_00000001401B1BC0_impl(pUnused, pKey); }
-inline Element_1415B18B0* sub_00000001401B0480(void* pUnused, Element_1415B18B0* pWhere) { return sub_00000001401B0480_impl(pUnused, pWhere); }
+Element_1415B18B0* sub_00000001401B0480(void* pUnused, Element_1415B18B0* pWhere);   // 0x00000001401B0480
 
 extern unsigned long long g_0000000141EFA878; // 0x0000000141EFA878
 
@@ -80,7 +66,7 @@ int sub_00000001401AF000(unsigned long long* pKey, int nDefault)
     if (fT >= 1.0f)
     {
         int nValue = pEntry->nTo;
-        sub_00000001401B0480(pKey, pFound);
+        sub_00000001401B0480(nullptr, pFound);
         return nValue;
     }
     return (int)((float)pEntry->nFrom * (1.0f - fT) + (float)pEntry->nTo * fT);

@@ -30,5 +30,16 @@
   "compiles": 6,
   "distance": 1024,
   "last_problem": "sub_00000001401AF000: ours is 163 bytes, the original is 187"
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:14:46Z",
+  "released": "2026-12-22 08:41:03Z",
+  "reason": "With the new dropped-arg entry for 0x1401B0480: candidate.cpp (1401B1BC0 body in the unit with external linkage, 1401B0480 external, nullptr for its dropped arg) gives every instruction but one placement: our compiler sinks the table-end computation (lea r9 from nCount/pData) after the lower_bound call; the original computes it before and keeps it in r11. Making the reads volatile, a _ReadWriteBarrier, or volatile reads in the callee all lose the r11 knowledge (215 B); anon-namespace callee 160 B.",
+  "compiles": 13,
+  "distance": 1002,
+  "last_problem": "sub_00000001401AF000: ours is 189 bytes, the original is 187",
+  "best": true
  }
 ]
