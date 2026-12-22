@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "time": "2026-12-22 04:59:34Z",
+  "reason": "1 KB batch writer: groups consecutive entries by the handler 0x140FEC100 returns and calls its slot 4 per run, else 0x140805AE0; color from a global table via 0x1400C7050. Needs a full struct reconstruction; left for a dedicated attempt"
+ }
+]
