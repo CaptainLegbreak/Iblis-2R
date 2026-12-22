@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 20:42:17Z",
+  "released": "2026-12-22 21:02:44Z",
+  "reason": "one block (+0x181..+0x188): when the missile has no data the original loads the target's id and jumps straight to the second setter's data load; ours goes through the second type test",
+  "compiles": 7,
+  "distance": 1012,
+  "last_problem": "SKILLS_SrvDo080_FistOfTheHeavens: ours is 641 bytes, the original is 629",
+  "best": true
+ }
+]
