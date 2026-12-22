@@ -13,24 +13,18 @@ extern const char g_00000001417EED60[];   // 0x00000001417EED60
 // The message held by field 6: its vtable, the unknown fields, the has-bits and cached size, and one bool.
 struct Field6_14128D630
 {
-    const void* volatile pVtbl;         // 0x00
+    const void* pVtbl;         // 0x00
     void* pUnknownFields;               // 0x08
-    unsigned int aHasBits[1];           // 0x10
-    int nCachedSize;                    // 0x14
+    unsigned char aHasBits[8];          // 0x10  the has-bits, then the cached size
     bool bValue;                        // 0x18
 
     Field6_14128D630()
     {
-        pUnknownFields = nullptr;
         pVtbl = g_00000001417EED60;
-        nCachedSize = 0;
+        pUnknownFields = nullptr;
+        for (int i = 0; i < 8; ++i)
+            aHasBits[i] = 0;
         bValue = false;
-        aHasBits[0] = 0;
-    }
-
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
     }
 };
 
@@ -98,7 +92,6 @@ struct Owner_14128D630
         case VALUE_NOT_SET:
             break;
         }
-        _oneof_case_[0] = VALUE_NOT_SET;
     }
 
     Field6_14128D630* mutable_field6();
@@ -110,8 +103,13 @@ Field6_14128D630* Owner_14128D630::mutable_field6()
     if (!has_field6())
     {
         clear_value();
+        // non-original: the allocator is read before the case is stored, as the original does; the inlined order is not known.
+        IAllocator* pAllocator = g_pAllocator;
         set_has_field6();
-        value_.pField6 = new Field6_14128D630;
+        if (!pAllocator)
+            pAllocator = g_pAllocator = new (&g_DefaultAllocator) DefaultAllocator;
+        void* pMemory = pAllocator->Allocate(sizeof(Field6_14128D630), 0x10);
+        value_.pField6 = pMemory ? new (pMemory) Field6_14128D630 : nullptr;
     }
     return value_.pField6;
 }

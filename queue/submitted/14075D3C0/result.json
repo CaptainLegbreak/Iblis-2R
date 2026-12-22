@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014075D3C0",
+ "target": "sub_000000014075D3C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, SubMessage_14075D3C0::SubMessage_14075D3C0"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014075D3C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "80d88ab679f75ba829f3090dc447a865279d28cb71f03632fe87e80191532a71",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:48:04",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 19:10:01",
+   "released": "2026-12-14 19:14:37",
+   "reason": "zero kept in ecx for the last three field stores; the original stores immediates",
+   "compiles": 27,
+   "distance": 1007,
+   "last_problem": "sub_000000014075D3C0: ours is 143 bytes, the original is 150",
+   "best": true
+  }
+ ]
+}
