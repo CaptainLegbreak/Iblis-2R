@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140233AF0",
+ "target": "sub_0000000140233AF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Map_1400A3BB0::Hash, Map_1400A3BB0::Find"
+ ],
+ "functions_verified": [
+  "0x00000001400A3BB0",
+  "0x0000000140233AF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "98b97f7cb6dcd3e1423a56aedb51c6ea6bfd315a0729e482d08484a2922ad0ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:23:46",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 2,
+ "history": []
+}
