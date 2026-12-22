@@ -32,9 +32,10 @@ extern Row_140F087D0 g_0000000141D26940[];   // 0x0000000141D26940
 // 0x0000000140F087D0
 Vec3_140F087D0* sub_0000000140F087D0(Vec3_140F087D0* pOut, int nIndex)
 {
+    long long nRow = (long long)nIndex << 2;
     const float* pTable = &g_0000000141D26940[0].x;
-    pOut->x = sub_00000001400C7050(pTable[4 * nIndex]);
-    pOut->y = sub_00000001400C7050(pTable[4 * nIndex + 1]);
-    pOut->z = sub_00000001400C7050(pTable[4 * nIndex + 2]);
+    pOut->x = sub_00000001400C7050(pTable[nRow]);
+    pOut->y = sub_00000001400C7050(pTable[nRow + 1]);
+    pOut->z = sub_00000001400C7050(pTable[nRow + 2]);
     return pOut;
 }
