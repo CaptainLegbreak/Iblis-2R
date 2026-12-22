@@ -39535,6 +39535,18 @@
 8,
 "long long nId;",
 "0x0000000140C02A10"
+],
+"nLevel": [
+292,
+1,
+"unsigned char nLevel;",
+"0x00000001404EC460"
+],
+"nType": [
+290,
+2,
+"unsigned short nType;",
+"0x00000001404EC460"
 ]
 },
 "Charges_140456A10": {
@@ -39657,6 +39669,14 @@
 4,
 "int nLines;",
 "0x0000000140D3A9B0"
+]
+},
+"CheckBox_1404EC460": {
+"bChecked": [
+2696,
+1,
+"bool bChecked;",
+"0x00000001404EC460"
 ]
 },
 "Check_14143C3F0": {
@@ -62106,6 +62126,18 @@
 ]
 },
 "D2MonStatsTxt": {
+"nSkill1": [
+452,
+2,
+"short nSkill1;",
+"0x00000001404A6AD0"
+],
+"nSkill1Mode": [
+468,
+1,
+"unsigned char nSkill1Mode;",
+"0x00000001404A6AD0"
+],
 "wAiParam": [
 156,
 2,
@@ -68287,6 +68319,12 @@
 4,
 "int nY;",
 "0x00000001403CFB30"
+],
+"pRoom": [
+0,
+8,
+"D2ActiveRoomStrc* pRoom;",
+"0x00000001404A6AD0"
 ]
 },
 "D2UnitStrc": {
@@ -83033,6 +83071,14 @@
 "0x00000001401D9420"
 ]
 },
+"EntryList_1404EC460": {
+"pEntries": [
+0,
+8,
+"Entry_1404EC460* pEntries;",
+"0x00000001404EC460"
+]
+},
 "EntryList_1408FA780": {
 "aEntries": [
 0,
@@ -85125,6 +85171,20 @@
 40,
 "String_140035890 tName;",
 "0x00000001404CA6C0"
+]
+},
+"Entry_1404EC460": {
+"nId": [
+0,
+4,
+"int nId;",
+"0x00000001404EC460"
+],
+"nLevel": [
+4,
+4,
+"int nLevel;",
+"0x00000001404EC460"
 ]
 },
 "Entry_14051D470": {
@@ -256759,6 +256819,20 @@
 "0x00000001404E5CF0"
 ]
 },
+"Panel_1404EC460": {
+"nDifficulty": [
+908,
+4,
+"int nDifficulty;",
+"0x00000001404EC460"
+],
+"nMode": [
+1184,
+4,
+"int nMode;",
+"0x00000001404EC460"
+]
+},
 "Panel_1405FA020": {
 "bDirty": [
 352,
@@ -272086,13 +272160,19 @@
 20,
 4,
 "int nId;",
-"0x0000000140CB8070"
+"0x00000001404EC460"
 ],
 "nIndex": [
 1,
 1,
 "char nIndex;",
 "0x0000000140CB8070"
+],
+"nLevel": [
+16,
+4,
+"int nLevel;",
+"0x00000001404EC460"
 ]
 },
 "Quests": {
@@ -319435,6 +319515,14 @@
 "0x00000001410557A0"
 ]
 },
+"SpinBox_1404EC460": {
+"tValue": [
+4836,
+8,
+"std::optional<int> tValue;",
+"0x00000001404EC460"
+]
+},
 "SpinLockGuard_1407C1860": {
 "pLock": [
 0,
@@ -348879,6 +348967,14 @@
 4,
 "unsigned int nFlags;",
 "0x00000001409C2EC0"
+]
+},
+"TextBox_1404EC460": {
+"szText": [
+1368,
+8,
+"const char* szText;",
+"0x00000001404EC460"
 ]
 },
 "TextBuffer_140BD3D20": {

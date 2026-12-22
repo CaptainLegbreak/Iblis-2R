@@ -771,7 +771,7 @@
 "0x0000000141621E30": {
 "name": "g_0000000141621E30",
 "proto": "Quest_140CB8070[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern const Quest_140CB8070 g_0000000141621E30[0x29];"
 },
 "0x0000000141628D90": {
@@ -3725,6 +3725,24 @@
 "proto": "unsigned long long[]",
 "source": "declarations in 1 unit(s)",
 "text": "extern Size g_sizes[4];"
+},
+"0x0000000141728C60": {
+"name": "g_0000000141728C60",
+"proto": "signed char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const signed char g_0000000141728C60[];"
+},
+"0x0000000141728C80": {
+"name": "g_0000000141728C80",
+"proto": "unsigned char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const unsigned char g_0000000141728C80[];"
+},
+"0x0000000141728CC0": {
+"name": "g_0000000141728CC0",
+"proto": "signed char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const signed char g_0000000141728CC0[];"
 },
 "0x0000000141728CE0": {
 "name": "g_0000000141728CE0",
@@ -44817,7 +44835,7 @@
 "0x0000000141E14C40": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 376 unit(s)",
+"source": "declarations in 377 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_aDataTables[4];"
 },
 "0x0000000141E14C70": {
@@ -45231,7 +45249,7 @@
 "0x0000000141E15C20": {
 "name": "g_0000000141E15C20",
 "proto": "char[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern char g_0000000141E15C20[216];"
 },
 "0x0000000141E15CF8": {
@@ -126413,7 +126431,7 @@
 "0x000000014042C430": {
 "name": "UseSkill",
 "proto": "int(Game*,Unit*,unsigned char,int,Unit*,int,int,unsigned char)",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "int UseSkill(Game* pGame, Unit* pUnit, uint8_t nMode, int nSkill, Unit* pTarget, int nX, int nY, uint8_t bFlag);"
 },
 "0x000000014042C5B0": {
@@ -129002,6 +129020,12 @@
 "source": "definition in 0x00000001404933F0",
 "text": "Unit* sub_00000001404933F0(Game*, Unit* origin, Unit* unit);"
 },
+"0x00000001404935D0": {
+"name": "sub_00000001404935D0",
+"proto": "int(unsigned char,int,D2ActiveRoomStrc*,int,int,int)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_00000001404935D0(unsigned char nVersion, int nMonsterId, D2ActiveRoomStrc* pRoom, int nX, int nY, int nArg6);"
+},
 "0x00000001404942C0": {
 "name": "QUESTSFX_SpawnCompellingOrbMissile",
 "proto": "void(D2GameStrc*,D2UnitStrc*)",
@@ -129061,6 +129085,12 @@
 "proto": "void(Game*,Unit*,Args_1404A6060*)",
 "source": "definition in 0x00000001404A6060",
 "text": "void sub_00000001404A6060(Game* pGame, Unit* pUnit, Args_1404A6060* pArgs);"
+},
+"0x00000001404A6AD0": {
+"name": "AITHINK_SpawnAround",
+"proto": "int(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,D2MonStatsTxt const*)",
+"source": "definition in 0x00000001404A6AD0",
+"text": "int AITHINK_SpawnAround(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, const D2MonStatsTxt* pRecord);"
 },
 "0x00000001404A9CF0": {
 "name": "sub_00000001404A9CF0",
@@ -129665,7 +129695,7 @@
 "0x00000001404C9460": {
 "name": "sub_00000001404C9460",
 "proto": "Item_140D37580*(Owner_140D37580*)",
-"source": "declarations in 5 unit(s)",
+"source": "declarations in 6 unit(s)",
 "text": "Item_140D37580* sub_00000001404C9460(Owner_140D37580*);"
 },
 "0x00000001404C94D0": {
@@ -131029,6 +131059,12 @@
 "proto": "void(Owner*)",
 "source": "definition in 0x00000001404EC2F0",
 "text": "void Object_1404EC2F0::sub_00000001404EC2F0(Owner* pKey);"
+},
+"0x00000001404EC460": {
+"name": "Panel_1404EC460::GetParams",
+"proto": "GameParams_1404EC460() const",
+"source": "definition in 0x00000001404EC460",
+"text": "GameParams_1404EC460 Panel_1404EC460::GetParams() const;"
 },
 "0x00000001404ECC70": {
 "name": "sub_00000001404ECC70",
@@ -206921,7 +206957,7 @@
 "0x0000000140C035C0": {
 "name": "sub_0000000140C035C0",
 "proto": "bool(unsigned short,int,unsigned char)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "bool sub_0000000140C035C0(unsigned short nType, int nId, unsigned char nLevel);"
 },
 "0x0000000140C03680": {
