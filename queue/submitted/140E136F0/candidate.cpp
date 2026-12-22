@@ -15,8 +15,9 @@ struct sub_0000000140E136F0_Owner
     sub_0000000140E136F0_Buffer* pBuffer;   // +0x08
 };
 
+// __restrict: the link saw the callers and knew that the pointers do not overlap
 // 0x0000000140E136F0
-void sub_0000000140E136F0(sub_0000000140E136F0_Owner* pOwner, void* pUnused1, void* pUnused2, int* pnCount, void* pDest)
+void sub_0000000140E136F0(sub_0000000140E136F0_Owner* pOwner, void* pUnused1, void* pUnused2, int* pnCount, void* __restrict pDest)
 {
     sub_0000000140E136F0_Buffer* pBuffer = pOwner->pBuffer;
     int nCount = pBuffer->nCount;
