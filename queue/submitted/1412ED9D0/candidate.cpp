@@ -1,3 +1,203 @@
+
+// 0x1412ECB30's body, in the unit because link-time code generation knew what it does with its arguments and registers
+namespace callee_1412ECB30 { namespace {
+struct Compile_1412ECB30
+{
+    char unk0x000[0x1AC];
+    int bUtf;                       // 0x1AC
+};
+
+}
+extern const unsigned char g_00000001416D4F80[];   // 0x00000001416D4F80
+extern const unsigned char g_00000001416D4F40[];   // 0x00000001416D4F40
+namespace {
+
+// 0x00000001412ECB30
+__declspec(noinline) const unsigned char* sub_00000001412ECB30(Compile_1412ECB30* pCompile, const unsigned char* pCode)
+{
+    switch (*pCode)
+    {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+    case 21:
+    case 22:
+    case 23:
+    case 24:
+    case 25:
+    case 26:
+    case 27:
+    case 28:
+    case 98:
+    case 99:
+    case 100:
+    case 101:
+    case 102:
+    case 103:
+    case 104:
+    case 105:
+    case 106:
+    case 107:
+    case 108:
+    case 109:
+    case 110:
+    case 111:
+    case 113:
+    case 114:
+    case 115:
+    case 116:
+    case 117:
+    case 118:
+    case 119:
+    case 120:
+    case 121:
+    case 122:
+    case 123:
+    case 124:
+    case 125:
+    case 126:
+    case 127:
+    case 128:
+    case 129:
+    case 130:
+    case 131:
+    case 132:
+    case 133:
+    case 134:
+    case 135:
+    case 136:
+    case 137:
+    case 138:
+    case 139:
+    case 140:
+    case 141:
+    case 142:
+    case 143:
+    case 144:
+    case 145:
+    case 146:
+    case 147:
+    case 148:
+    case 150:
+    case 152:
+    case 154:
+    case 156:
+    case 157:
+    case 158:
+    case 159:
+    case 160:
+    case 161:
+        return pCode + g_00000001416D4F80[*pCode];
+
+    case 29:
+    case 30:
+    case 31:
+    case 32:
+    case 33:
+    case 34:
+    case 35:
+    case 36:
+    case 37:
+    case 38:
+    case 39:
+    case 40:
+    case 41:
+    case 42:
+    case 43:
+    case 44:
+    case 45:
+    case 46:
+    case 47:
+    case 48:
+    case 49:
+    case 50:
+    case 51:
+    case 52:
+    case 53:
+    case 54:
+    case 55:
+    case 56:
+    case 57:
+    case 58:
+    case 59:
+    case 60:
+    case 61:
+    case 62:
+    case 63:
+    case 64:
+    case 65:
+    case 66:
+    case 67:
+    case 68:
+    case 69:
+    case 70:
+    case 71:
+    case 72:
+    case 73:
+    case 74:
+    case 75:
+    case 76:
+    case 77:
+    case 78:
+    case 79:
+    case 80:
+    case 81:
+    case 82:
+    case 83:
+    case 84:
+        pCode += g_00000001416D4F80[*pCode];
+        if (pCompile->bUtf && pCode[-1] >= 0xC0)
+            pCode += g_00000001416D4F40[pCode[-1] & 0x3F];
+        return pCode;
+
+    case 85:
+    case 86:
+    case 87:
+    case 88:
+    case 89:
+    case 90:
+    case 91:
+    case 92:
+    case 93:
+    case 94:
+    case 95:
+    case 96:
+    case 97:
+        return pCode + g_00000001416D4F80[*pCode] - 1;
+
+    case 14:
+        if (pCompile->bUtf)
+            return nullptr;
+        return pCode + 1;
+
+    case 112:
+        return pCode + ((pCode[1] << 8) | pCode[2]);
+
+    case 149:
+    case 151:
+    case 153:
+    case 155:
+        return pCode + pCode[1] + 3;
+    }
+    return nullptr;
+}
+} }
 // PCRE 8.3x JIT's get_framesize (pcre_jit_compile.c, BSD licence), 8-bit build: walks a bracket's opcodes and
 // returns how many stack words its backtracking frame needs (no_frame / no_stack when none), noting whether a
 // control head is needed. bracketend is inlined; next_opcode is 0x1412ECB30.
@@ -12,7 +212,7 @@ typedef int BOOL;
 #define SLJIT_UNLIKELY(x) (x)
 
 struct Compile_1412ECB30;
-const unsigned char* sub_00000001412ECB30(Compile_1412ECB30* pCompile, const unsigned char* pCode);   // 0x00000001412ECB30
+__forceinline const unsigned char* call_1412ECB30(Compile_1412ECB30* a0, const unsigned char* a1) { return (const unsigned char*)callee_1412ECB30::sub_00000001412ECB30((callee_1412ECB30::Compile_1412ECB30*)a0, a1); }
 
 struct Common_1412ED9D0
 {
@@ -220,7 +420,7 @@ if (ccend == nullptr)
     /* This is correct regardless of common->capture_last_ptr. */
     capture_last_found = TRUE;
     }
-  cc = (pcre_uchar*)sub_00000001412ECB30(reinterpret_cast<Compile_1412ECB30*>(common), cc);
+  cc = (pcre_uchar*)call_1412ECB30(reinterpret_cast<Compile_1412ECB30*>(common), cc);
   }
 while (cc < ccend)
   switch(*cc)
@@ -357,7 +557,9 @@ while (cc < ccend)
     case OP_NCLASS:
     case OP_XCLASS:
 
-    cc = (pcre_uchar*)sub_00000001412ECB30(reinterpret_cast<Compile_1412ECB30*>(common), cc);
+    case OP_CALLOUT:
+
+    cc = (pcre_uchar*)call_1412ECB30(reinterpret_cast<Compile_1412ECB30*>(common), cc);
     break;
     }
 
