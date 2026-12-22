@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140801DB0",
+ "target": "sub_0000000140801DB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReleaseShared_140801DB0, Refs_140801DB0::~Refs_140801DB0, ??_GRefs_140801DB0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140801DB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "95c447950515e3072587ef641df4e9fceec88ab29b3f6b54b51f0567afcc2a2b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:21:39",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-19 21:44:24",
+   "released": "2026-12-19 21:49:12",
+   "reason": "same bytes count, load scheduled before vtable stores and rbx/rdi swapped; best.cpp and notes kept",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "Object_140801DB0::~Object_140801DB0+0x16: g_0000000141756BC0 is marked 0x141756bc0 but the original uses 0x18959a912"
+  }
+ ]
+}
