@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:12:45Z",
+  "released": "2026-12-22 04:19:20Z",
+  "reason": "197/190 B, register allocation only; see NOTES",
+  "compiles": 5,
+  "distance": 1007,
+  "last_problem": "Source_14101AD10::sub_000000014101AD10: ours is 197 bytes, the original is 190",
+  "best": true
+ }
+]
