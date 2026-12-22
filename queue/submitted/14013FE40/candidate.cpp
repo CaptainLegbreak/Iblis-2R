@@ -38,6 +38,7 @@ struct Rules_14013FE40
 struct Owner_14013FE40;
 
 Rules_14013FE40* sub_000000014013F7D0(Owner_14013FE40* pOwner);                  // 0x000000014013F7D0
+// iblis: differs the same object seen through this vector element
 void sub_000000014013EB50(Info_14013FE40* pInfo, Unit* pUnit);                   // 0x000000014013EB50
 bool sub_000000014013ED80(Rule_14013FE40* pRule, Info_14013FE40* pInfo);         // 0x000000014013ED80
 
