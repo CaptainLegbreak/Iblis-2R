@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140541090",
+ "target": "sub_0000000140541090",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Pair_140541090::operator=, Less_140541090::operator()"
+ ],
+ "functions_verified": [
+  "0x0000000140541090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ef405688f79284fe6d39a4783f05edd80c19f892903c7463ec4a2c079621f6b6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:32:18",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:07:41Z",
+   "released": "2026-12-21 05:11:32Z",
+   "reason": "16-byte elements copied as two qwords, original uses movups block copies; 227 vs 265 bytes (see NOTES.md)",
+   "compiles": 9,
+   "distance": 1025,
+   "last_problem": "sub_0000000140541090: ours is 227 bytes, the original is 265",
+   "best": true
+  }
+ ]
+}
