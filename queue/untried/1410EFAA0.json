@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:49:09Z",
+  "reason": "Earlier note: the tail call to Free needs LTCG escape info; not reachable from a /c compile."
+ }
+]
