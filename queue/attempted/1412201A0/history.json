@@ -19,5 +19,15 @@
   "distance": 4,
   "last_problem": "sub_00000001412201A0: 4 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 8b 41 / original 10 57 48 83 ec 20 8b 41",
   "best": true
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-22 07:10:48Z",
+  "released": "2026-12-22 07:11:18Z",
+  "reason": "ported from look-alike 14121F890; differs",
+  "compiles": 3,
+  "distance": 4,
+  "last_problem": "sub_00000001412201A0: 4 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 8b 41 / original 10 57 48 83 ec 20 8b 41"
  }
 ]
