@@ -1,39 +1,16 @@
-struct Message_141274DA0
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool IsInitialized();
-};
-
-struct Owner_141274DA0
-{
-    char pad0[0x10];
-    unsigned int nHasBits;                  // 0x10
-    char pad14[0x4];
-    Message_141274DA0* pFirst;                     // 0x18
-    Message_141274DA0* pSecond;                    // 0x20
-};
-
-// The default instance.
-extern Owner_141274DA0* g_0000000141E10298;   // 0x0000000141E10298
+// bgs::protocol::connection::v1::ConnectRequest::IsInitialized, as protoc wrote it in connection_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/connection_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141274DA0
-bool sub_0000000141274DA0(Owner_141274DA0* pOwner)
-{
-    if (pOwner->nHasBits & 1)
-    {
-        Message_141274DA0* pFirst = pOwner->pFirst ? pOwner->pFirst : g_0000000141E10298->pFirst;
-        if (!pFirst->IsInitialized())
-            return false;
-    }
-    unsigned int nBits = *reinterpret_cast<volatile unsigned int*>(&pOwner->nHasBits) >> 1;
-    if (nBits & 1)
-    {
-        Message_141274DA0* pSecond = pOwner->pSecond ? pOwner->pSecond : g_0000000141E10298->pSecond;
-        if (!pSecond->IsInitialized())
-            return false;
-    }
-    return true;
+bool bgs::protocol::connection::v1::ConnectRequest::IsInitialized() const {
+
+  if (has_client_id()) {
+    if (!this->client_id().IsInitialized()) return false;
+  }
+  if (has_bind_request()) {
+    if (!this->bind_request().IsInitialized()) return false;
+  }
+  return true;
 }

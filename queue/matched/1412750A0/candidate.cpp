@@ -1,50 +1,32 @@
-// Ported by tools/clone_port.py from the verified 0x00000001411C4020 (Message_1411C4020::ByteSize): the same code once relocations are masked.
-struct Node_1411C4020
-{
-    void* p0;
-    void* p8;
-};
+// bgs::protocol::connection::v1::ConnectionMeteringContentHandles::ByteSize, as protoc wrote it in connection_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/connection_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/connection_service.ltcg.h"
 
-struct Metadata_1411C4020
-{
-    Node_1411C4020* pNode;
-    int Size();   // 0x0000000140A6CFB0
-};
-
-struct Element_1411C4020;
-
-int sub_0000000141228320(Element_1411C4020* pElement);   // 0x0000000141228320
-
-struct Repeated_1411C4020
-{
-    Element_1411C4020** ppElements;         // 0x00
-    int nSize;                              // 0x08
-
-    int size() const { return nSize; }
-    Element_1411C4020* Get(int nIndex) const { return ppElements[nIndex]; }
-};
-
-struct Message_1411C4020
-{
-    void* pVtbl;
-    Metadata_1411C4020 tMetadata;           // 0x08
-    char aUnk10[0x14 - 0x10];
-    int nCachedSize;                        // 0x14
-    Repeated_1411C4020 tElements;           // 0x18
-
-    int sub_00000001412750A0();
-};
-
-// Lite message size: one tag byte per element of the repeated message field plus each element's framed size, then
-// any unknown fields; caches the total.
 // 0x00000001412750A0
-int Message_1411C4020::sub_00000001412750A0()
-{
-    int nTotal = tElements.size();
-    for (int i = 0; i < tElements.size(); ++i)
-        nTotal += sub_0000000141228320(tElements.Get(i));
-    if (tMetadata.pNode && tMetadata.pNode->p8)
-        nTotal += tMetadata.Size();
-    nCachedSize = nTotal;
-    return nTotal;
+int bgs::protocol::connection::v1::ConnectionMeteringContentHandles::ByteSize() const {
+  int total_size = 0;
+
+  // repeated .bgs.protocol.ContentHandle content_handle = 1;
+  total_size += 1 * this->content_handle_size();
+  for (int i = 0; i < this->content_handle_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->content_handle(i));
+  }
+
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
 }

@@ -1,36 +1,14 @@
-class Message
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool IsInitialized() const;
-};
-
-struct Holder
-{
-    void* pVtable;
-    void* pMetadata;
-    volatile unsigned int nHasBits;
-    unsigned int nCachedSize;
-    Message* pFirst;
-};
-
-extern Holder* g_0000000141E10268;   // 0x0000000141E10268
+// bgs::protocol::ObjectAddress::IsInitialized, as protoc wrote it in rpc_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/rpc_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014126BBC0
-bool sub_000000014126BBC0(const Holder* pHolder)
-{
-    if (!(pHolder->nHasBits & 1))
-    {
-        return false;
-    }
+bool bgs::protocol::ObjectAddress::IsInitialized() const {
+  if ((_has_bits_[0] & 0x00000001) != 0x00000001) return false;
 
-    const Message* pMessage = pHolder->pFirst ? pHolder->pFirst : g_0000000141E10268->pFirst;
-    if (!pMessage->IsInitialized())
-    {
-        return false;
-    }
-    return true;
+  if (has_host()) {
+    if (!this->host().IsInitialized()) return false;
+  }
+  return true;
 }

@@ -1,71 +1,40 @@
-// Ported by tools/clone_port.py from the verified 0x0000000140D73DC0 (Object_14126B5D0::MergePartialFromCodedStream): the same code once relocations are masked.
-// A protobuf 2.6 generated message: sub_000000014126B5D0 as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-
-class Message_140748F50;
-class CodedInput_14122C5C0;
-class SubMessage_141199C50;
-bool sub_00000001411AC5C0(CodedInput_14122C5C0* input, SubMessage_141199C50* value);   // 0x00000001411AC5C0
-
-class SubMessage_141199C50;
-class Message_141199C50;
-SubMessage_141199C50* sub_0000000141199C50(Message_141199C50* pThis);   // 0x0000000141199C50
-
-// the message whose vtable at slot 0 has 0x0000000140D73C30 (its deleting destructor)
-class Object_14126B5D0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-
-    Object_14126B5D0();
-
-    bool sub_000000014126B5D0(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    void* field1_;
-    ::google::protobuf::uint64 field2_;
-};
+// bgs::protocol::ObjectAddress::MergePartialFromCodedStream, as protoc wrote it in rpc_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/rpc_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/rpc_types.ltcg.h"
 
 // 0x000000014126B5D0
-bool Object_14126B5D0::sub_000000014126B5D0(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::ObjectAddress::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.ObjectAddress)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Message_140748F50 field1 = 1;
+      // required .bgs.protocol.ProcessId host = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_00000001411AC5C0(reinterpret_cast<CodedInput_14122C5C0*>(input), reinterpret_cast<SubMessage_141199C50*>(sub_0000000141199C50(reinterpret_cast<Message_141199C50*>(this)))));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_host()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(16)) goto parse_field2;
+        if (input->ExpectTag(16)) goto parse_object_id;
         break;
       }
 
-      // optional uint64 field2 = 2;
+      // optional uint64 object_id = 2 [default = 0];
       case 2: {
         if (tag == 16) {
-         parse_field2:
+         parse_object_id:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field2_)));
-          set_has_field2();
+                 input, &object_id_)));
+          set_has_object_id();
         } else {
           goto handle_unusual;
         }
@@ -87,8 +56,10 @@ bool Object_14126B5D0::sub_000000014126B5D0(::google::protobuf::io::CodedInputSt
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.ObjectAddress)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.ObjectAddress)
   return false;
 #undef DO_
 }

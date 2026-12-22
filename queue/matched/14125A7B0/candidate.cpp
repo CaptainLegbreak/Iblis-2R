@@ -1,57 +1,45 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern char g_00000001417E7B88[];   // 0x00000001417E7B88
+// bgs::protocol::whisper::v1::SendWhisperResponse::New, as protoc wrote it in whisper_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/whisper_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+namespace bgs {
+namespace protocol {
+namespace whisper {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static SendWhisperResponse* SendWhisperResponse_default_instance_;   // 0x0000000141E10178
+}  // namespace v1
+}  // namespace whisper
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::whisper::v1::SendWhisperResponse::SharedCtor() {
+  _cached_size_ = 0;
+  whisper_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_14125A7B0
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    unsigned char n18, n19, n1A, n1B;   // 0x18
-    unsigned int n1C;
+IBLIS_CTOR bgs::protocol::whisper::v1::SendWhisperResponse::SendWhisperResponse()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.whisper.v1.SendWhisperResponse)
+}
 
-    Object_14125A7B0()
-    {
-        pVtbl = g_00000001417E7B88;
-        n08 = 0;
-        n10 = 0;
-        n18 = 0;
-        n19 = 0;
-        n1A = 0;
-        n1B = 0;
-        n1C = 0;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::whisper::v1::SendWhisperResponse::SharedDtor() {
+  if (this != SendWhisperResponse_default_instance_) {
+    delete whisper_;
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR bgs::protocol::whisper::v1::SendWhisperResponse::~SendWhisperResponse() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.whisper.v1.SendWhisperResponse)
+  SharedDtor();
+}
 
-// Allocates the object on the default allocator and constructs it in place; null when the allocation fails.
 // 0x000000014125A7B0
-Object_14125A7B0* sub_000000014125A7B0()
-{
-    return new (GetAllocator()->Allocate(0x20, 0x10)) Object_14125A7B0;
+bgs::protocol::whisper::v1::SendWhisperResponse* bgs::protocol::whisper::v1::SendWhisperResponse::New() const {
+  return new SendWhisperResponse;
 }

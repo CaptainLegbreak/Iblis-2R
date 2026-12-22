@@ -1,14 +1,23 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::GetEventOptions::GetMetadata, as protoc wrote it in event_view_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/event_view_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_0000000141256720(void* p1, void* p2);   // 0x0000000141256720
-extern void* g_0000000141F67610;   // 0x0000000141F67610
-extern void* g_0000000141F67600;   // 0x0000000141F67600
+namespace bgs {
+namespace protocol {
+extern const ::google::protobuf::Descriptor* GetEventOptions_descriptor_;   // 0x0000000141F67610
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetEventOptions_reflection_;   // 0x0000000141F67600
+void protobuf_AssignDescriptorsOnce();   // 0x0000000141256720
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x0000000141257380
-void** sub_0000000141257380(void* p1, void** pOut)
-{
-    sub_0000000141256720(p1, pOut);
-    pOut[0] = g_0000000141F67610;
-    pOut[1] = g_0000000141F67600;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::GetEventOptions::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = GetEventOptions_descriptor_;
+  metadata.reflection = GetEventOptions_reflection_;
+  return metadata;
 }

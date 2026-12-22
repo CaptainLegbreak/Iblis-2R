@@ -1,52 +1,35 @@
-// Writes the message's two sub-message fields when they are set, then any unknown fields it carries.
-struct IMessage
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool IsInitialized();
-};
-struct Node_14125BCF0
-{
-    void* p0;
-    void* p8;
-};
-
-struct Metadata_14125BCF0
-{
-    Node_14125BCF0* pNode;
-    unsigned char* Get(unsigned char* pTarget);   // 0x0000000140A6CCA0
-};
-
-struct Message_14125BCF0
-{
-    void* pVtbl;                            // 0x00
-    Metadata_14125BCF0 tMetadata;           // 0x08
-    unsigned int nHasBits;                  // 0x10
-    IMessage* pFirst;                       // 0x18
-    IMessage* pSecond;                      // 0x20
-};
-
-extern Message_14125BCF0* g_0000000141E10188;   // 0x0000000141E10188
-// iblis: differs this is the message's default instance; the field reads need its type
-
-unsigned char* sub_000000014118E480(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x000000014118E480
+// bgs::protocol::whisper::v1::AdvanceClearTimeRequest::SerializeWithCachedSizesToArray, as protoc wrote it in whisper_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/whisper_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/whisper_service.ltcg.h"
 
 // 0x000000014125BCF0
-unsigned char* sub_000000014125BCF0(Message_14125BCF0* pThis, unsigned char* pTarget)
-{
-    if (*(unsigned char*)&pThis->nHasBits & 1)
-    {
-        IMessage* pMessage = pThis->pFirst ? pThis->pFirst : g_0000000141E10188->pFirst;
-        pTarget = sub_000000014118E480(1, pMessage, pTarget);
-    }
-    if ((unsigned char)(pThis->nHasBits >> 1) & 1)
-    {
-        IMessage* pMessage = pThis->pSecond ? pThis->pSecond : g_0000000141E10188->pSecond;
-        pTarget = sub_000000014118E480(2, pMessage, pTarget);
-    }
-    if (pThis->tMetadata.pNode && pThis->tMetadata.pNode->p8)
-        return pThis->tMetadata.Get(pTarget);
-    return pTarget;
+::google::protobuf::uint8* bgs::protocol::whisper::v1::AdvanceClearTimeRequest::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.whisper.v1.AdvanceClearTimeRequest)
+  // optional .bgs.protocol.account.v1.AccountId agent_id = 1;
+  if (has_agent_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->agent_id(), target);
+  }
+
+  // optional .bgs.protocol.account.v1.AccountId target_id = 2;
+  if (has_target_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        2, this->target_id(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.whisper.v1.AdvanceClearTimeRequest)
+  return target;
 }

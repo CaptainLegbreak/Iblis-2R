@@ -1,14 +1,23 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::Header::GetMetadata, as protoc wrote it in rpc_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/rpc_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_0000000141269F20(void* p1, void* p2);   // 0x0000000141269F20
-extern void* g_0000000141F677D0;   // 0x0000000141F677D0
-extern void* g_0000000141F67848;   // 0x0000000141F67848
+namespace bgs {
+namespace protocol {
+extern const ::google::protobuf::Descriptor* Header_descriptor_;   // 0x0000000141F677D0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Header_reflection_;   // 0x0000000141F67848
+void protobuf_AssignDescriptorsOnce();   // 0x0000000141269F20
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x00000001412700A0
-void** sub_00000001412700A0(void* p1, void** pOut)
-{
-    sub_0000000141269F20(p1, pOut);
-    pOut[0] = g_0000000141F677D0;
-    pOut[1] = g_0000000141F67848;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::Header::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = Header_descriptor_;
+  metadata.reflection = Header_reflection_;
+  return metadata;
 }

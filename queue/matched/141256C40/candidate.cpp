@@ -1,63 +1,34 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern const char g_00000001417E6F20[];   // 0x00000001417E6F20
+// bgs::protocol::GetEventOptions::New, as protoc wrote it in event_view_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/event_view_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHCTOR void bgs::protocol::GetEventOptions::SharedCtor() {
+  _cached_size_ = 0;
+  fetch_from_ = GOOGLE_ULONGLONG(0);
+  fetch_until_ = GOOGLE_ULONGLONG(0);
+  max_events_ = 0u;
+  order_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_141256C40
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    unsigned long long n18;   // 0x18
-    unsigned long long n20;   // 0x20
-    unsigned char n28, n29, n2A, n2B, n2C, n2D, n2E, n2F;   // 0x28
+IBLIS_CTOR bgs::protocol::GetEventOptions::GetEventOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.GetEventOptions)
+}
 
-    Object_141256C40()
-    {
-        pVtbl = g_00000001417E6F20;
-        n08 = 0;
-        n10 = 0;
-        n18 = 0;
-        n20 = 0;
-        n28 = 0;
-        n29 = 0;
-        n2A = 0;
-        n2B = 0;
-        n2C = 0;
-        n2D = 0;
-        n2E = 0;
-        n2F = 0;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::GetEventOptions::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR bgs::protocol::GetEventOptions::~GetEventOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.GetEventOptions)
+  SharedDtor();
+}
 
-// Member of the alloc-and-construct null-return family: placement new on the default allocator.
 // 0x0000000141256C40
-Object_141256C40* sub_0000000141256C40()
-{
-    return new (GetAllocator()->Allocate(0x30, 0x10)) Object_141256C40;
+bgs::protocol::GetEventOptions* bgs::protocol::GetEventOptions::New() const {
+  return new GetEventOptions;
 }

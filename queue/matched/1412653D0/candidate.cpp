@@ -1,14 +1,29 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::channel::v2::server::MemberRemovedNotification::GetMetadata, as protoc wrote it in channel_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/server/v2/channel_listener.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_0000000141262CB0(void* p1, void* p2);   // 0x0000000141262CB0
-extern void* g_0000000141F67788;   // 0x0000000141F67788
-extern void* g_0000000141F67770;   // 0x0000000141F67770
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+namespace server {
+extern const ::google::protobuf::Descriptor* MemberRemovedNotification_descriptor_;   // 0x0000000141F67788
+extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberRemovedNotification_reflection_;   // 0x0000000141F67770
+void protobuf_AssignDescriptorsOnce();   // 0x0000000141262CB0
+}  // namespace server
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x00000001412653D0
-void** sub_00000001412653D0(void* p1, void** pOut)
-{
-    sub_0000000141262CB0(p1, pOut);
-    pOut[0] = g_0000000141F67788;
-    pOut[1] = g_0000000141F67770;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::channel::v2::server::MemberRemovedNotification::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = MemberRemovedNotification_descriptor_;
+  metadata.reflection = MemberRemovedNotification_reflection_;
+  return metadata;
 }

@@ -1,52 +1,13 @@
-struct Item_141270010
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool IsInitialized();
-};
-
-struct Repeated_141270010
-{
-    void* pArena;                   // 0x00
-    Item_141270010** ppItems;       // 0x08
-    int nSize;                      // 0x10
-    int nCapacity;                  // 0x14
-};
-
-__forceinline bool AllInitialized_141270010(const Repeated_141270010& items)
-{
-    for (long long i = items.nSize - 1; i >= 0; --i)
-    {
-        if (!items.ppItems[i]->IsInitialized())
-            return false;
-    }
-    return true;
-}
-
-struct Message_141270010
-{
-    void* pVtbl;                    // 0x00
-    void* pMetadata;                // 0x08
-    unsigned int nHasBits;          // 0x10
-    int nCachedSize;                // 0x14
-    char aUnknown18[0x10];          // 0x18
-    Repeated_141270010 first;       // 0x28
-    char aUnknown40[0x10];          // 0x40
-    Repeated_141270010 second;      // 0x50
-
-    bool IsInitialized() const;
-};
+// bgs::protocol::Header::IsInitialized, as protoc wrote it in rpc_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/rpc_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141270010
-bool Message_141270010::IsInitialized() const
-{
-    if ((nHasBits & 5) != 5)
-        return false;
-    if (!AllInitialized_141270010(first))
-        return false;
-    if (!AllInitialized_141270010(second))
-        return false;
-    return true;
+bool bgs::protocol::Header::IsInitialized() const {
+  if ((_has_bits_[0] & 0x00000005) != 0x00000005) return false;
+
+  if (!::google::protobuf::internal::AllAreInitialized(this->error())) return false;
+  if (!::google::protobuf::internal::AllAreInitialized(this->forward_targets())) return false;
+  return true;
 }
