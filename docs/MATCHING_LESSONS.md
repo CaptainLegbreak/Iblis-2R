@@ -1777,3 +1777,23 @@ About 200 functions came from solved ones that differ by a member, a size or an 
   arguments, tools/ltcg.py) and of the profile (tools/pgo.py, tools/pgoflag.py; look with tools/pgodiag.py).
 - A file-local (`static`) global that the unit only writes loses its stores under LTCG: keep such a one `extern`.
 - Sources released for "register choice only" or "frame size" are worth another judge run before another idea.
+
+## UI factories and other member-store constructors (2r-cx7a, 2026-12-21)
+
+- **Two zero registers in one block** (`xor eax, eax` and `xor ecx, ecx`, each stored from): the second one belongs to members
+  zeroed as a block. Write those with `memset(&member, 0, sizeof(member))`, the others with plain assignments
+  (0x140CD1E40, 0x1401F2A10, 0x140CE3360). 0.0f does not do it: float and int zeros share a register.
+- **`xor eax, eax; lea rcx, vtable; stores of rax; mov [rbx], rcx` with the vtable last**: a `volatile` vtable pointer assigned
+  just before the last member (0x140CB5B00, 0x140CF09A0, 0x140CCB270, 0x140CF6B50).
+- **A byte pair stored before the vtable, the other members after it**: assign in that order; the store order of a constructor is
+  otherwise the source's for equal registers, so read the source order off the image.
+- **A callable built in place**: when the functor's stores come out behind the vtable's, assign the functor's members before the
+  holder's vtable, one by one (0x140C32000). The 0x20-byte functors (0x140518940 and 3 more) still differ by xmm0/xmm1.
+- **Copies through two different xmm registers** (`movsd xmm1`, `movsd xmm0`): two separate 8-byte structs, not doubles, which
+  go through rax (0x140F07000).
+- **An unused frame or a copy to the stack before `mov eax, [rsp+..]`**: the code copies the whole table row to a local
+  (`Row tRow = g_Table[i];`), then reads one member (0x141005940, 0x141005AB0).
+- **A field read earlier than its use** (`mov edx, [stride]; mov eax, [count]; test eax, eax`): the compiler sinks a plain read
+  past the test; a volatile read keeps it (0x140F62360).
+- **Judged again with the /GL + /LTCG build, no change**: 41 "register choice" and "scheduling" near misses of this chat, among
+  them 0x14111C150, 0x1413F3A10, 0x140518940, 0x141170070, 0x140B19190. That mode does not explain these.
