@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 05:21:56Z",
+  "reason": "shared buffer create-or-wrap with shrink-wrapped rbx/rbp saves; a shape this lane has not reproduced"
+ }
+]
