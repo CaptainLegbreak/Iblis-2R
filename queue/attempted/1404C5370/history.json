@@ -29,5 +29,16 @@
   "compiles": 109,
   "distance": 1001,
   "last_problem": "sub_00000001404C5370: ours is 240 bytes, the original is 238"
+ },
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:47:30Z",
+  "released": "2026-12-22 10:50:15Z",
+  "reason": "rbp and r14 swapped, everything else right; lambda copies and an int flag don't help; see NOTES.md",
+  "compiles": 150,
+  "distance": 166,
+  "last_problem": "sub_00000001404C5370: ours is 241 bytes, the original is 238",
+  "best": true
  }
 ]
