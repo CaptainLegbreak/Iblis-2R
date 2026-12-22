@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F7BEB0",
+ "target": "sub_0000000140F7BEB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::H$03::?$_Atomic_integral::operator--, Free_140F7BEB0_, Unhook, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140F7BEB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "612304847ba9d559b494e16a36dc3d41cb6847453597d35b85fdd7328eb842b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:33:43",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": []
+}
