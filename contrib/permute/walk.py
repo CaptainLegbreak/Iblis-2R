@@ -1,4 +1,4 @@
-# random walk with the smooth judge, neutral steps taken (a permuter): walk.py LIST|VA OUT   env: SECS per function, SRC/IN sources, JOBS, BATCH
+# random walk with the smooth judge, neutral steps taken (a permuter): walk.py LIST|VA OUT   env: SECS per function, SRC/IN sources, JOBS, BATCH, SEED (a list's second pass)
 # one VA: JOBS chains with their own seeds that share the best source; a list: one chain a function.
 import sys,os,json,re,random,time,multiprocessing as mp
 H=os.path.dirname(os.path.abspath(__file__)); R=os.path.dirname(os.path.dirname(H))
@@ -57,7 +57,7 @@ if __name__=='__main__':
         sh=f'/tmp/iblis_share_{vs[0]}.json'
         if os.path.exists(sh): os.remove(sh)
         jobs=[(automut.va_key('0x'+vs[0]),src(vs[0]),i,secs,sh) for i in range(J)]
-    else: jobs=[(automut.va_key('0x'+v),src(v),0,secs,None) for v in vs if v not in have and src(v)]
+    else: jobs=[(automut.va_key('0x'+v),src(v),int(os.environ.get('SEED','0')),secs,None) for v in vs if v not in have and src(v)]
     with mp.Pool(J) as P, open(out,'a') as o:
         for r in P.imap_unordered(chain,jobs):
             r['va']=automut.short(r['va']); o.write(json.dumps(r)+'\n'); o.flush(); print(r['va'],r['base'],'->',r['best'],r['how'][:120],r['n'],r['t'],r['msg'][:60],flush=True)

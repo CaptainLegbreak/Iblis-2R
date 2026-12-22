@@ -3615,3 +3615,31 @@ Calls:
 
 Not solved: `cmp rax, 0` (four bytes) where every source gives `test rax, rax` (0x140414850, 0x140361CF0). Reading the field again
 behind a barrier gives `cmp qword ptr [rbx+70h], 0`, so the original looks like that compare with the register put back late.
+
+## A parameter spilled at entry whose slot then holds something else (2r-c104, 2026-12-22)
+
+`mov [rsp+8], rcx` (or rdx, r8, r9) in the prologue, the register still used from the register or never again, and later another object built at that
+same home slot. Write the parameter as a union of what it is and what is put there, and build the later object in it:
+
+    union Slot_X { Inner_X* pInner; int nId; };                     // label it non-original
+    ... f(Slot_X tSlot, Result_X* pResult, Handle_X&& tHandle)
+    { Inner_X* const pInner = tSlot.pInner; pInner->Add(pResult, new (&tSlot) Handle_X(Move(tHandle))); return pResult; }
+
+- 0x1400876C0 and 0x140087870 (a moved handle over the first argument), 0x140B20340 (an unread second argument: the object found, then its value).
+- **Uninitialised locals read from the spilled slot** (`movzx ebx, byte ptr [rsp+0x30]` on the paths that never set them): give those paths a volatile
+  read of the parameter, `nMajor = *reinterpret_cast<volatile unsigned char*>(&tPred);`. 0x14016F3F0 went from 22 to 2 differences that way.
+- It also brings 0x140B19AA0 to its two dropped arguments. Look for it whenever a release note says "spills rcx/rdx at entry".
+
+## States without an action in an unwind table
+
+`python3 tools/match.py` stopping in `$stateUnwindMap$...+N` with all the code equal: the number of states is wrong. A handle whose scope has no call that may
+throw (declare the callees `noexcept`, or take the handle after the last such call) gives states of type 0, and their number is **the number of ways out of
+its scope minus one**; its own destructor's call gives the terminate state after them. So `if (!p) return n;` repeated before `return n;` adds a state each
+and no code (label it non-original). A scoped or moved-from handle with one way out adds none. 0x140B20340: three returns too many gave the original's
+(none, none, none, terminate). A call the ip-to-state map puts in state -1 is made before the handle exists: compute the result first, then construct it.
+
+## The walker's second pass
+
+`contrib/permute/walk.py` with another `SEED` and 30 seconds a function still finds matches among functions 5 to 10 steps away, about one in eight there;
+the ones at 1 or 2 are worn out. `contrib/permute/score_all.py` first: it also finds sources that became equal because the judge or the dropped-argument
+table changed (ten that day), which nobody had submitted.
