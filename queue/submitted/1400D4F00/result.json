@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400D4F00",
+ "target": "sub_00000001400D4F00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Set_1400D4F00::Hash, Set_1400D4F00::Find"
+ ],
+ "functions_verified": [
+  "0x00000001400D4F00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ed2512ac70330911be94762ce993488bc47ea87d8ad360763cd54c9bff00bafd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:40:34",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:33:33",
+   "released": "2026-12-13 23:37:18",
+   "reason": "14 bytes off, register choice only: written like the verified 14013F2F0 hash-set Find (const member, static fmix64 Hash) on pSets[nIndex] (0x1C8-byte sets); ours keeps the set pointer in rdx and the buckets in r9, the original the reverse. Tried a free inline helper, a reference param, reusing the bucket pointer as the slot: no change",
+   "compiles": 8,
+   "distance": 14,
+   "last_problem": "sub_00000001400D4F00: 14 byte(s) differ, first at +0x2: ours 48 69 d0 c8 01 00 00 48 / original 4c 69 c8 c8 01 00 00 4c",
+   "best": true
+  }
+ ]
+}

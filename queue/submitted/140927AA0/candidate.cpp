@@ -74,7 +74,7 @@ void Dispatcher_140927AA0::sub_0000000140927AA0(Arg_140927AA0* pArg, int nValue)
     if (!pNode)
         return;
     Tagged_140927AA0* pHandler = &pNode->tHandler;
-    bool bHeap = pHandler->bHeap;
+    char bHeap = pHandler->bHeap;
     if (!(bHeap ? (Callable_140927AA0*)(pHandler->nValue & ~1ull) : (Callable_140927AA0*)pHandler))
         return;
     int nCopy = nValue;

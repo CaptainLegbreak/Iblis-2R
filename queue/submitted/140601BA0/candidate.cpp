@@ -46,7 +46,7 @@ void sub_0000000140601BA0(Switch_140601BA0* pSwitch, bool bOn, Target_140601BA0*
     const float fValue = bOn ? 1.0f : 0.0f;
     Target_140601BA0* pTarget = *ppTarget;
     const float fRate = fabsf(fDuration) > 1.17549435e-35f ? 1.0f / fDuration : 0.0f;
-    Item_140601BA0* pEnd = pTarget->pItems + pTarget->nItems;
+    Item_140601BA0* pEnd = (*ppTarget)->pItems + pTarget->nItems;
     Item_140601BA0* pIt = FindIf_140601BA0(pTarget->pItems, pEnd, [&](const Item_140601BA0& tItem) { return tItem.nId == pSwitch->nId; });
     if (pIt != pEnd)
     {

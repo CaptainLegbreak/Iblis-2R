@@ -18,7 +18,7 @@ struct String_14074CA20
 inline unsigned StringSize_1413CFB50(const String_14074CA20* pValue)
 {
     unsigned nSize = (unsigned)pValue->nSize;
-    return Varint_1413CFB50(nSize) + nSize;
+    return Varint_1413CFB50(((unsigned)pValue->nSize)) + nSize;
 }
 
 struct Message_1413CFB50

@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include "D2R/Allocator.h"
 #include <atomic>
 
@@ -64,6 +65,8 @@ struct Object_1409B5780 : Object_140801DB0, SecondBase_1409B5780
 };
 
 // the constructor makes the compiler emit the vtable and the deleting destructor (a helper: not compared)
-Object_1409B5780::Object_1409B5780() {}
+Object_1409B5780::Object_1409B5780()
+{
+}
 
 // 0x00000001409B5780 thunk vdtor:Object_1409B5780
