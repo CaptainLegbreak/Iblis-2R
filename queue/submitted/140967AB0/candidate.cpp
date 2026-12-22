@@ -51,6 +51,12 @@ IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 // Arguments 1 and 8 are unused (LTCG drops their setup); what the caller passed there is not known.
 void sub_00000001408DACB0(void* pUnused0, void* pArg1, void* pArg2, int nArg3, void* pArg4, void* pArg5, void* pArg6, void* pUnused7, void* pArg8, void* pArg9, int nArg10);   // 0x00000001408DACB0
 
+// The local that holds the name: the frame has 0x30 more bytes behind the string that nothing touches. Whose they are is not known.
+struct NameBuffer_140967AB0 : String_140237810
+{
+    char aRest[0x30];                       // 0x28
+};
+
 struct Filter_140967AB0
 {
     char aPad000[0x170];
@@ -90,7 +96,7 @@ __declspec(safebuffers) void sub_0000000140967AB0(Visitor_140967AB0* pThis, cons
 {
     Layer_140967AB0* pLayer = pItem->pLayer;
     void* pData = pItem->pData;
-    String_140237810 tName;
+    NameBuffer_140967AB0 tName;
     sub_0000000140237810(&tName, pItem->pName);
     int nIndex = pItem->nIndex;
     State_140887050 tState;
