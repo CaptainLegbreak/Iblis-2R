@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140422340",
+ "target": "sub_0000000140422340",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140422340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "84f6341addfefce73f18c755e29afbc5630a6082dcf15f154183d468cbb0b877",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:21:58",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 04:19:32",
+   "released": "2026-12-17 04:28:44",
+   "reason": "ActualCodexinitializer read; ordinaryzeroPair262vs268, labelledvolatileDouble264 missingnativeframe/zero stacktransfer, explicitPair258/stdpair248. Prefix/callbackaddresses recovered; actualvalue typeunknown.",
+   "compiles": 4,
+   "distance": 1004,
+   "last_problem": "sub_0000000140422340: ours is 248 bytes, the original is 268",
+   "best": true
+  }
+ ]
+}
