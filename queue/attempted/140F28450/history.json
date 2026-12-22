@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:34:02Z",
+  "released": "2026-12-22 06:38:20Z",
+  "reason": "Quad index writer (6 u16 indices per quad, 0 1 2 2 3 0), SSE 4 quads per step with movntps when aligned else movups, then a scalar tail. candidate.cpp has the full logic. Best so far: the three offset vectors as extern const __m128i at 1416CEFA0/1416CEFC0/1416CEF30 (gives paddd xmm, [mem]); the step 0x00100010 is _mm_set1_epi32. Left: register naming (orig end=r10, last=rax, step=xmm2) and the scalar tail, where the original loads the three table dwords once after the guard and keeps three running sums (+0x40004); neither the plain per-iteration form nor hand-hoisted sums reproduce it, plain or LTCG.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140F28450: ours ends after 276 bytes, but the original continues (next byte 49)"
+ }
+]
