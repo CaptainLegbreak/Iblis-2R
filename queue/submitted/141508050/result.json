@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141508050",
+ "target": "sub_0000000141508050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::~String_140035890"
+ ],
+ "functions_verified": [
+  "0x0000000141508050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "55c9d945326591035e9cd87bb8d6bcb9e3237b38884a5f0dfe1fecd65fa1bfd9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:41:48",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 09:45:02",
+   "released": "2026-12-14 09:49:22",
+   "reason": "4 bytes: imul operand register order (rdx/r8), tried 4 source shapes",
+   "compiles": 6,
+   "distance": 4,
+   "last_problem": "sub_0000000141508050: 4 byte(s) differ, first at +0x16: ours 49 8b f8 49 8b d9 48 0f / original 48 8b fa 49 8b d9 49 0f",
+   "best": true
+  }
+ ]
+}
