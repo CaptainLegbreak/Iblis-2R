@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:01:09Z",
+  "released": "2026-12-22 08:15:32Z",
+  "reason": "Close (185/193). Found: 0x1400C7050 must be in the unit as noinline (IPRA keeps rcx/r9/xmm1/xmm2 across it, as in 0x140F14CD0), and the /GS frame appears once the 12-byte vector is an array type (F08D70 returns it into [rsp+0x30]; differs line on its prototype). Left: the image calls fabs on x, y, z in that order and writes x,y with unpcklps+movsd and z through [rsp+0x38]; MSVC here reorders the pure calls (y, z, x) and stores three floats. Locals, an inline Abs() returning by value, and one shared vector variable all do the same.",
+  "compiles": 8,
+  "distance": 1005,
+  "last_problem": "sub_0000000140FA6650: ours is 185 bytes, the original is 193",
+  "best": true
+ }
+]
