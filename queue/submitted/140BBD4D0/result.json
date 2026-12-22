@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BBD4D0",
+ "target": "sub_0000000140BBD4D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Load_barrier, std::I$03::?$_Atomic_storage::load, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140BBD4D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "88645f319d42c72ae9aadbd545cf42af371a50772c3a1aa188cd7c9555f8df6c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 16:57:20",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:00:40",
+   "released": "2026-12-12 22:04:59",
+   "reason": "48/50: original reloads the header's low dword ([rcx-8]) for bit 0 before the nState store while bit 1 and the pointer come from the qword; ours CSEs bit 0 from the qword. Rest matches (see NOTES).",
+   "compiles": 13,
+   "distance": 45,
+   "last_problem": "sub_0000000140BBD4D0: ours ends after 48 bytes, but the original continues (next byte 04)",
+   "best": true
+  },
+  {
+   "chat": "2r-k7q2",
+   "contributor": "claude",
+   "claimed": "2026-12-16 10:38:37",
+   "released": "2026-12-16 10:45:46",
+   "reason": "volatile low-dword read (bit0) + qword for bit1/pointer gives 50 B, 28 differ: orig loads dword into r8d and computes bit1 before the [r9] store, ours stores immediately and computes bit1 after; statement permutations no effect; non-volatile dword gets CSE'd into the qword",
+   "compiles": 8,
+   "distance": 28,
+   "last_problem": "sub_0000000140BBD4D0: 28 byte(s) differ, first at +0x4: ours 8b 41 f8 45 8b 01 83 e0 / original 44 8b 41 f8 41 8b ca 41",
+   "best": true
+  }
+ ]
+}
