@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:38:04Z",
+  "released": "2026-12-22 05:42:50Z",
+  "reason": "same instructions, register colouring and saves differ (push vs home-slot family); see NOTES",
+  "compiles": 9,
+  "distance": 1002,
+  "last_problem": "Panel_14066A0E0::sub_000000014066A0E0: ours is 259 bytes, the original is 261",
+  "best": true
+ }
+]
