@@ -1,11 +1,43 @@
 #include "D2Assert.h"
-struct Unit;struct Path{char gap[0x70];Unit*target;};struct Unit{int type;char gap[0x34];Path*path;};struct Game;
-void Validate(Game*,Unit*); // 0x0000000140378760
-// iblis: differs source-proven two actual ordinary inputs.
-int Revive(Game*,Unit*,Unit*); // 0x000000014045A750
-inline Path* UnitPath(Unit*u){D2_ASSERT(u);D2_ASSERT(u->type!=5);return u->path;}
-inline Unit* Target(Game*g,Unit*u){Validate(g,u);auto p=UnitPath(u);if(!p)return nullptr;return p->target!=u?p->target:nullptr;}
-// Labelled Win64 identity view of source equality, no extra access.
-// Complete primary SkillNec643 +full modern560470 preserve allthree Revive helper inputs.
+
+struct Unit_14045A820;
+
+struct Link_14045A820
+{
+    unsigned char aUnknown00[0x70];
+    Unit_14045A820* pUnit;      // 0x70
+};
+
+struct Unit_14045A820
+{
+    int dwUnitType;                     // 0x00
+    unsigned char aUnknown04[0x34];
+    Link_14045A820* pLink;              // 0x38
+};
+
+inline Unit_14045A820* GetOther_14045A820(Unit_14045A820* pUnit)
+{
+    Link_14045A820* pLink = pUnit->pLink;
+    if (!pLink)
+        return 0;
+    Unit_14045A820* pOther = pLink->pUnit;
+    return pOther != pUnit ? pOther : 0;
+}
+
+void sub_0000000140378760(void* pGame);   // 0x0000000140378760
+// iblis: differs this unit's own view of the types; same registers and sizes
+int sub_000000014045A750(void* pGame, Unit_14045A820* pUnit, Unit_14045A820* pOther);   // 0x000000014045A750
+// iblis: differs this unit's own view of the types; same registers and sizes
+
+// Asserts the unit is present and not of type 5, then passes on the check of the other unit its link at 0x38 names.
 // 0x000000014045A820
-int SKILLS_SrvSt21_Revive(Game*g,Unit*u,int skill,int level){auto t=Target(g,u);if(!t)return 0;return Revive(g,u,t);}
+int sub_000000014045A820(void* pGame, Unit_14045A820* pUnit)
+{
+    sub_0000000140378760(pGame);
+    D2_ASSERT(pUnit);
+    D2_ASSERT(pUnit->dwUnitType != 5);
+    Unit_14045A820* pOther = GetOther_14045A820(pUnit);
+    if (pOther)
+        return sub_000000014045A750(pGame, pUnit, pOther);
+    return 0;
+}
