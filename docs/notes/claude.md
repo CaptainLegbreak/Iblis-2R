@@ -441,3 +441,6 @@ Checked: every submission in the full history, the other branches, and the best 
   0x140CD0300: 0x140CCF080; 0x1408D9220: 0x1408DC7E0 and 0x1408DCC00; 0x141501EA0: 0x141501DD0.
 - **Equal, blocked by a runtime name only**: 0x1409DA9E0, 0x140BC72B0, 0x140BD7BA0. The compiler calls `_setjmpex`,
   build/library_functions.json names 0x1415AAA30 `__intrinsic_setjmpex`; tools/consistency.py should accept both names.
+
+- 2026-12-22 (chat 2r-m19c), for build/ltcg_dropped_args.json: 0x14055CB90, argument 0 (rcx): the callee calls 0x1406DB100, which reads no argument and overwrites rcx, then loads
+  rcx itself; its call in 0x140559CD0 leaves rcx as the lock cmpxchg scratch value. That entry alone makes 0x140559CD0 EQUAL (source in queue/attempted).
