@@ -21,7 +21,7 @@ struct Pools
     Queue_1407C1130* pQueue;                // 0x1A0
     PoolAllocator tAllocator;               // 0x1A8
 
-    JobPointer_1407BC0D0 Submit(Lambda_1407BC0D0&& tLambda);
+    JobPointer_1407BC0D0 Submit_1407BC0D0(Lambda_1407BC0D0&& tLambda);
     void* Allocate(unsigned long long nSize, unsigned long long nAlign) { return tAllocator.Allocate(nSize, nAlign); }
 };
 Pools* sub_00000001407C14D0();   // 0x00000001407C14D0
@@ -181,7 +181,7 @@ struct JobPointer_1407BC0D0
 };
 
 // 0x00000001407BC0D0
-JobPointer_1407BC0D0 Pools::Submit(Lambda_1407BC0D0&& tLambda)
+JobPointer_1407BC0D0 Pools::Submit_1407BC0D0(Lambda_1407BC0D0&& tLambda)
 {
     JobPointer_1407BC0D0 tJob(new (sub_00000001407C14D0()->Allocate(sizeof(Job_1407BC0D0), 8)) Job_1407BC0D0(&tAllocator));
     tJob.pShared->n2B = 2;
