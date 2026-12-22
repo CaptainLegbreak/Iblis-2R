@@ -1,0 +1,13 @@
+// Written by port/gen2.py from the disassembly.
+
+void Object_14085FB50(void* pObject);   // 0x000000014085FB50
+int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
+void sub_00000001415BB2C0();   // 0x00000001415BB2C0
+extern char g_0000000141E4E7D0[];   // 0x0000000141E4E7D0
+
+// 0x0000000140040390
+void sub_0000000140040390()
+{
+    Object_14085FB50(g_0000000141E4E7D0);
+    atexit(sub_00000001415BB2C0);
+}
