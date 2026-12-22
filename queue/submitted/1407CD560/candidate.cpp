@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 union _LARGE_INTEGER { struct { unsigned long LowPart; long HighPart; }; long long QuadPart; };
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(_LARGE_INTEGER* lpPerformanceCount);
 typedef long long (*FrequencyGetter)();
@@ -25,12 +27,19 @@ inline unsigned long long TIME_GetNanoseconds()
 // 0x00000001407CD560
 void sub_00000001407CD560(float fScale)
 {
-    unsigned long long nNow = TIME_GetNanoseconds();
-    long long nElapsedMs = (long long)(nNow - g_0000000141E2A188) / 1000000;
-    g_0000000141E2A188 = nNow;
-    static const float kMinimum = 0.001f;
-    float fDelta = (float)nElapsedMs * g_00000001418222BC;
+    // non-original: held in a one-member struct, which gives the original's register choice
+    struct Holder_nNow { unsigned long long value; };
+    Holder_nNow t_nNow;
+    t_nNow.value = TIME_GetNanoseconds();
+    long long nElapsedMs = (long long)(t_nNow.value - g_0000000141E2A188) / 1000000;
+    g_0000000141E2A188 = t_nNow.value;
+    // non-original: held in a one-member struct, which gives the original's register choice
+    struct Holder_fDelta { float value; };
+    Holder_fDelta t_fDelta;
+    t_fDelta.value = (float)nElapsedMs * g_00000001418222BC; float& fDelta = t_fDelta.value;
     fDelta = fDelta > g_00000001418222BC ? fDelta : g_00000001418222BC;
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
     g_00000001419F6D2C = fDelta;
     g_00000001419F6B74 = fDelta * fScale;
     g_0000000141EFA878 += (long long)(g_00000001419F6B74 * 1000000000.0f);

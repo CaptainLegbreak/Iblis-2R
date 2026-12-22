@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
@@ -104,7 +106,12 @@ bool sub_00000001410F8820(Owner_1410F8820* pThis, const Request_1410F8820* pRequ
     tId.set_low(nId);
     EnterCriticalSection(&pThis->tLock);
     Owner_1410F8820::Iterator it = FindId(pThis->begin(), pThis->end(), nId);
-    bool bFound = it != pThis->end();
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
+    // non-original: held in a one-member struct, which gives the original's register choice
+    struct Holder_bFound { bool value; };
+    Holder_bFound t_bFound;
+    t_bFound.value = it != pThis->end(); bool& bFound = t_bFound.value;
     LeaveCriticalSection(&pThis->tLock);
     return bFound;
 }

@@ -1,5 +1,7 @@
 // Stops the worker thread when it runs: signals it (0x1407D04B0 and the stop flag), waits for it and closes its
 // handle, then under the queue lock empties the job queue and its count, and marks the worker stopped.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
@@ -18,7 +20,14 @@ struct QueueData_1407C0290
 };
 struct Queue_1407C0290 : QueueData_1407C0290
 {
-    Queue_1407C0290() { _mm_storeu_si128((__m128i*)this, _mm_setzero_si128()); _mm_storeu_si128((__m128i*)this + 1, _mm_castps_si128(_mm_setzero_ps())); }
+    // non-original: intrinsics, each half zeroed through its own integer register as in the original
+    Queue_1407C0290()
+    {
+        const __m128i a = _mm_setzero_si128();
+        const __m128i b = _mm_set1_epi32(0);
+        _mm_storeu_si128((__m128i*)this, a);
+        _mm_storeu_si128((__m128i*)this + 1, b);
+    }
     ~Queue_1407C0290() { Tidy(); }
     void Tidy();   // 0x00000001407D17B0
     Queue_1407C0290& operator=(Queue_1407C0290&& tOther)
@@ -44,6 +53,8 @@ void sub_00000001407C0290()
         return;
     sub_00000001407D04B0();
     g_0000000141EF9E2C = true;
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
     WaitForSingleObject(g_0000000141EFA9F8, 0xFFFFFFFF);
     CloseHandle(g_0000000141EFA9F8);
     g_0000000141EFA9F8 = nullptr;

@@ -8,8 +8,10 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Inner_1405A26B0;
-void Payload_1402A5F60(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
+struct String_140088E90
+{
+    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+};
 
 // A 0x28-byte payload: an owned buffer (capacity negative when not owned) and more.
 struct Payload_140C2D9A0
@@ -33,8 +35,14 @@ struct Payload_140C2D9A0
 
 struct Header_140672660
 {
-    int nFirst;
-    int nSecond;
+    // The two leading numbers, copied as one 8-byte value.
+    struct Pair
+    {
+        int nFirst;
+        int nSecond;
+        Pair() = default;
+        Pair(const Pair& o) { *(long long*)this = *(const long long*)&o; }
+    } tPair;
     int nThird;
 
 };
@@ -50,10 +58,10 @@ struct Entry_140672660
 
     void Assign(const Entry_140672660& tOther)
     {
-        tHeader.nFirst = tOther.tHeader.nFirst;
-        tHeader.nSecond = tOther.tHeader.nSecond;
+        tHeader.tPair.nFirst = tOther.tHeader.tPair.nFirst;
+        tHeader.tPair.nSecond = tOther.tHeader.tPair.nSecond;
         tHeader.nThird = tOther.tHeader.nThird;
-        Payload_1402A5F60((Inner_1405A26B0*)&tPayload, (Inner_1405A26B0*)&tOther.tPayload);
+        reinterpret_cast<String_140088E90*>(&tPayload)->MoveFrom(reinterpret_cast<String_140088E90&>(const_cast<Payload_140C2D9A0&>(tOther.tPayload)));
         pValue = tOther.pValue;
     }
 };
@@ -62,7 +70,8 @@ struct Entry_140672660
 // 0x0000000140672660
 void sub_0000000140672660(Entry_140672660* pFirst, Entry_140672660* pSecond)
 {
-    Entry_140672660 tTemp(*pFirst);
-    pFirst->Assign(*pSecond);
+    Entry_140672660*& l_pFirst = pFirst;
+    Entry_140672660 tTemp(*l_pFirst);
+    l_pFirst->Assign(*pSecond);
     pSecond->Assign(tTemp);
 }

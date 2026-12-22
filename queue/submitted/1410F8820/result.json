@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410F8820",
+ "target": "sub_00000001410F8820",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet_1410F8820::UnknownFieldSet_1410F8820, UnknownFieldSet_1410F8820::~UnknownFieldSet_1410F8820, EntityId_1410F8820::EntityId_1410F8820, EntityId_1410F8820::~EntityId_1410F8820, EntityId_1410F8820::set_high, EntityId_1410F8820::set_low, Owner_1410F8820::Iterator::operator!=, Owner_1410F8820::Iterator::operator++, Owner_1410F8820::Iterator::operator*, Owner_1410F8820::begin, Owner_1410F8820::end, FindId"
+ ],
+ "functions_verified": [
+  "0x00000001410F8820"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d39d387a71bc83a3d64b103513a1cb44f533d0f12caa51eed2811392337ebf16",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:12:53",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-20 00:49:58",
+   "released": "2026-12-20 00:56:45",
+   "reason": "LTCG: unused rsi save and post-loop end()/lock recompute that our CSE removes",
+   "compiles": 4,
+   "distance": 1013,
+   "last_problem": "sub_00000001410F8820: ours is 199 bytes, the original is 212",
+   "best": true
+  }
+ ]
+}
