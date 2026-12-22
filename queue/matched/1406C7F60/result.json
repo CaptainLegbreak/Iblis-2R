@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406C7F60",
+ "target": "sub_00000001406C7F60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_1406C7F60::GetString, String_1406C7F60::Compare, String_1406C7F60::operator=="
+ ],
+ "functions_verified": [
+  "0x00000001406C7F60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "59f0ba741f1b085e0951db66134f73d03a445937dbf2a342728da9cec127b9e0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:28:37",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:05:19Z",
+   "released": "2026-12-22 13:07:58Z",
+   "reason": "near miss 375 vs 376: slider step handler, full structure and branch layout match. Left: rbp/rsi swap (original keeps the message in rbp, saved in the prologue; ours in rsi)",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_00000001406C7F60: ours is 375 bytes, the original is 376",
+   "best": true
+  },
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 23:23:26",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "the bytes match, but it has a hand-written volatile write (*reinterpret_cast<volatile char*>(3) = 0 behind VanishingLoop), which the rule covers also when it never runs. The function needs a source without any hand-written volatile access; a loop with nothing volatile in it isn't covered by the rule",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:29:27"
+}

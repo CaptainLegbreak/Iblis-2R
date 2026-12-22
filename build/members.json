@@ -52635,6 +52635,26 @@
 "0x00000001409F65B0"
 ]
 },
+"ContextMenu_140D2FC40": {
+"nRows": [
+360,
+4,
+"int nRows;",
+"0x0000000140D2FC40"
+],
+"pActions": [
+376,
+8,
+"List_140D2FC40* pActions;",
+"0x0000000140D2FC40"
+],
+"pRows": [
+368,
+8,
+"List_140D2FC40* pRows;",
+"0x0000000140D2FC40"
+]
+},
 "ContextView_140A2FD60": {
 "pDevice": [
 16,
@@ -55771,6 +55791,14 @@
 "0x0000000140310270"
 ]
 },
+"CountedRef": {
+"p": [
+0,
+8,
+"Counted* p;",
+"0x000000014063BE40"
+]
+},
 "Counted_000000014092F870": {
 "nUses": [
 8,
@@ -58459,6 +58487,12 @@
 8,
 "unsigned long long nAffixes;",
 "0x00000001402414C0"
+],
+"nCount": [
+720,
+8,
+"unsigned long long nCount;",
+"0x000000014029D4E0"
 ],
 "nFlagCount": [
 720,
@@ -67395,6 +67429,14 @@
 "0x0000000140462C90"
 ]
 },
+"D2SkillsTxtRow_1401D1950": {
+"nSkillId": [
+0,
+2,
+"short nSkillId;",
+"0x00000001401D1950"
+]
+},
 "D2SkillsTxt_14035C2D0": {
 "nSkillId": [
 0,
@@ -68289,8 +68331,8 @@
 "dwSeqSpeed": [
 84,
 4,
-"unsigned int dwSeqSpeed;",
-"0x0000000140470FB0"
+"int dwSeqSpeed;",
+"0x00000001401D1950"
 ],
 "dwUnitType": [
 0,
@@ -71733,6 +71775,14 @@
 8,
 "Record_1400AB780* pRecords;",
 "0x00000001400AB780"
+]
+},
+"DataTables_1401D1950": {
+"nMonStatsTxtRecordCount": [
+3992,
+4,
+"int nMonStatsTxtRecordCount;",
+"0x00000001401D1950"
 ]
 },
 "Data_0000000140280D90": {
@@ -96343,6 +96393,32 @@
 "0x0000000140D2DE00"
 ]
 },
+"Event_140D2FC40": {
+"bFlag": [
+24,
+1,
+"bool bFlag;",
+"0x0000000140D2FC40"
+],
+"nEvent": [
+8,
+8,
+"unsigned long long nEvent;",
+"0x0000000140D2FC40"
+],
+"nManager": [
+0,
+8,
+"unsigned long long nManager;",
+"0x0000000140D2FC40"
+],
+"pData": [
+16,
+8,
+"void* pData;",
+"0x0000000140D2FC40"
+]
+},
 "Event_140D347A0": {
 "bEnabled": [
 24,
@@ -103915,6 +103991,14 @@
 "0x0000000140CC7590"
 ]
 },
+"Game_140D2FC40": {
+"pSession": [
+5289128,
+8,
+"Session_140D2FC40* pSession;",
+"0x0000000140D2FC40"
+]
+},
 "Game_141379FB0": {
 "tPoster": [
 528,
@@ -105397,6 +105481,14 @@
 8,
 "Overlay* overlays;",
 "0x00000001401CCC00"
+]
+},
+"Gfx_1401D1950": {
+"pMotion": [
+1096,
+8,
+"Motion_1401D1950* pMotion;",
+"0x00000001401D1950"
 ]
 },
 "Given_140614100": {
@@ -132831,6 +132923,14 @@
 "0x0000000140D0DF50"
 ]
 },
+"LadderInfo_140D2FC40": {
+"nLadderId": [
+24,
+4,
+"unsigned int nLadderId;",
+"0x0000000140D2FC40"
+]
+},
 "LadderPanel_140D30700": {
 "nPage": [
 448,
@@ -134675,6 +134775,26 @@
 "0x0000000140AE28B0"
 ]
 },
+"LeapEvent_1401D1950": {
+"nPhase": [
+12,
+4,
+"int nPhase;",
+"0x00000001401D1950"
+],
+"nSkillId": [
+8,
+4,
+"int nSkillId;",
+"0x00000001401D1950"
+],
+"pUnit": [
+0,
+8,
+"D2UnitStrc* pUnit;",
+"0x00000001401D1950"
+]
+},
 "Lease_1407C6360": {
 "pValue": [
 16,
@@ -135929,6 +136049,14 @@
 4,
 "int selected;",
 "0x000000014067E930"
+]
+},
+"ListContent_140D2FC40": {
+"nItems": [
+96,
+4,
+"int nItems;",
+"0x0000000140D2FC40"
 ]
 },
 "ListHead_1407C1440": {
@@ -137627,6 +137755,20 @@
 24,
 "Array_1400959F0 tItems;",
 "0x0000000140D27F30"
+]
+},
+"List_140D2FC40": {
+"pContent": [
+216,
+8,
+"ListContent_140D2FC40* pContent;",
+"0x0000000140D2FC40"
+],
+"tAction": [
+224,
+32,
+"Event_140D2FC40 tAction;",
+"0x0000000140D2FC40"
 ]
 },
 "List_140D488D0": {
@@ -159609,6 +159751,20 @@
 8,
 "int* pKey;",
 "0x00000001406C2650"
+]
+},
+"Message_1406C7F60": {
+"nAction": [
+8,
+8,
+"unsigned long long nAction;",
+"0x00000001406C7F60"
+],
+"nTarget": [
+0,
+8,
+"unsigned long long nTarget;",
+"0x00000001406C7F60"
 ]
 },
 "Message_1407136B0": {
@@ -184329,6 +184485,14 @@
 "0x0000000140297AC0"
 ]
 },
+"MonStatsRow_1401D1950": {
+"nBaseId": [
+50,
+2,
+"short nBaseId;",
+"0x00000001401D1950"
+]
+},
 "MonStats_1404A3A50": {
 "nSkill": [
 452,
@@ -184783,6 +184947,14 @@
 4,
 "int nVelocityZ;",
 "0x00000001400CA2F0"
+]
+},
+"Motion_1401D1950": {
+"tVelocity": [
+4,
+12,
+"Vector3_1401D1950 tVelocity;",
+"0x00000001401D1950"
 ]
 },
 "MouseButtonEvent_1406534D0": {
@@ -295961,6 +296133,14 @@
 "0x000000014080BF70"
 ]
 },
+"Row_140D2FC40": {
+"bLast": [
+912,
+1,
+"bool bLast;",
+"0x0000000140D2FC40"
+]
+},
 "Row_140E1A870": {
 "aValues": [
 0,
@@ -300155,6 +300335,14 @@
 4,
 "int nState;",
 "0x0000000140C7B740"
+]
+},
+"Session_140D2FC40": {
+"tState": [
+5275712,
+40,
+"GameState_140D2FC40 tState;",
+"0x0000000140D2FC40"
 ]
 },
 "Session_1410F79A0": {
@@ -305365,6 +305553,14 @@
 "0x00000001413AA450"
 ]
 },
+"SharedRef16": {
+"p": [
+0,
+8,
+"Shared16* p;",
+"0x000000014063BE40"
+]
+},
 "SharedRef_0000000140532C30": {
 "pObject": [
 0,
@@ -308272,6 +308468,12 @@
 ]
 },
 "Skill": {
+"bExcluded": [
+76,
+4,
+"int bExcluded;",
+"0x00000001401D1950"
+],
 "flags": [
 20,
 4,
@@ -308283,6 +308485,42 @@
 2,
 "short id;",
 "0x000000014027FCF0"
+],
+"nOwnerGUID": [
+68,
+4,
+"int nOwnerGUID;",
+"0x00000001401D1950"
+],
+"nParam1": [
+36,
+4,
+"int nParam1;",
+"0x00000001401D1950"
+],
+"nParam2": [
+40,
+4,
+"int nParam2;",
+"0x00000001401D1950"
+],
+"nSkillLevel": [
+56,
+4,
+"int nSkillLevel;",
+"0x00000001401D1950"
+],
+"pNextSkill": [
+8,
+8,
+"Skill* pNextSkill;",
+"0x00000001401D1950"
+],
+"pSkillsTxt": [
+0,
+8,
+"D2SkillsTxtRow_1401D1950* pSkillsTxt;",
+"0x00000001401D1950"
 ],
 "row": [
 0,
@@ -308377,6 +308615,14 @@
 8,
 "Skill_140150290* pFirstSkill;",
 "0x0000000140150290"
+]
+},
+"SkillList_1401D1950": {
+"pFirstSkill": [
+0,
+8,
+"Skill* pFirstSkill;",
+"0x00000001401D1950"
 ]
 },
 "SkillList_14035C2D0": {
@@ -308989,6 +309235,56 @@
 16,
 "Limits_140D10150 tLimits;",
 "0x0000000140D10150"
+]
+},
+"SliderWidget_1406C7F60": {
+"nMax": [
+1472,
+4,
+"int nMax;",
+"0x00000001406C7F60"
+],
+"nMin": [
+1468,
+4,
+"int nMin;",
+"0x00000001406C7F60"
+],
+"nStep": [
+1456,
+4,
+"int nStep;",
+"0x00000001406C7F60"
+],
+"nValue": [
+1476,
+4,
+"int nValue;",
+"0x00000001406C7F60"
+],
+"tFirst": [
+2160,
+8,
+"Handler_1406C7F60 tFirst;",
+"0x00000001406C7F60"
+],
+"tName": [
+8,
+16,
+"String_1406C7F60 tName;",
+"0x00000001406C7F60"
+],
+"tSecond": [
+4864,
+8,
+"Handler_1406C7F60 tSecond;",
+"0x00000001406C7F60"
+],
+"tThird": [
+7568,
+8,
+"Handler_1406C7F60 tThird;",
+"0x00000001406C7F60"
 ]
 },
 "Slider_140D20080": {
@@ -366827,6 +367123,26 @@
 4,
 "float z;",
 "0x00000001400EDAF0"
+]
+},
+"Vector3_1401D1950": {
+"x": [
+0,
+4,
+"int x;",
+"0x00000001401D1950"
+],
+"y": [
+4,
+4,
+"int y;",
+"0x00000001401D1950"
+],
+"z": [
+8,
+4,
+"int z;",
+"0x00000001401D1950"
 ]
 },
 "Vector3_140621270": {
