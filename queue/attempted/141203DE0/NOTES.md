@@ -42,3 +42,22 @@ Draft from the protobuf generators or a port; what each gave:
 - force-helpers: DIFF Message_141203DE0::ByteSize: 30 byte(s) differ, first at +0x1d: ours 67 01 00 00 4c 8b 15 00 / original 66 01 00 00 4c 8b 15 38 
 - nolocal: DIFF Message_141203DE0::ByteSize: ours is 565 bytes, the original is 549 
 - pbsize: NODRAFT no class for the parser 0x141203360: call at 0x141203544 to 0x141205A90: a field kind pbgen does not know yet
+
+## 2r-9zy1 (claude), 2026-12-22 03:25:40Z
+
+# 0x141203DE0
+
+Draft from the protobuf generators or a port; what each gave:
+- array: NODRAFT no caller of 0x141203DE0 shows what its message is
+- plain: DIFF Message_141203DE0::ByteSize+0x29: Message_141203DE0::default_instance_ is marked 0x141e0fe40 but the original uses 0x159943fcf 
+- array-helpers: NODRAFT no caller of 0x141203DE0 shows what its message is
+- array-ipra: NODRAFT no caller of 0x141203DE0 shows what its message is
+- array-own: NODRAFT no caller of 0x141203DE0 shows what its message is
+- array-own-helpers: NODRAFT no caller of 0x141203DE0 shows what its message is
+- ipra: DIFF Message_141203DE0::ByteSize: 30 byte(s) differ, first at +0x1d: ours 67 01 00 00 4c 8b 15 00 / original 66 01 00 00 4c 8b 15 38 
+- helpers: DIFF Message_141203DE0::ByteSize: 30 byte(s) differ, first at +0x1d: ours 67 01 00 00 4c 8b 15 00 / original 66 01 00 00 4c 8b 15 38 
+- force: DIFF Message_141203DE0::ByteSize+0x29: Message_141203DE0::default_instance_ is marked 0x141e0fe40 but the original uses 0x159943fcf 
+- force-ipra: DIFF Message_141203DE0::ByteSize: 30 byte(s) differ, first at +0x1d: ours 67 01 00 00 4c 8b 15 00 / original 66 01 00 00 4c 8b 15 38 
+- force-helpers: DIFF Message_141203DE0::ByteSize: 30 byte(s) differ, first at +0x1d: ours 67 01 00 00 4c 8b 15 00 / original 66 01 00 00 4c 8b 15 38 
+- nolocal: DIFF Message_141203DE0::ByteSize: ours is 565 bytes, the original is 549 
+- pbsize: NODRAFT no class for the parser 0x141203360: call at 0x141203544 to 0x141205A90: a field kind pbgen does not know yet
