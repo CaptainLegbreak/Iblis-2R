@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014036BF40",
+ "target": "sub_000000014036BF40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_GetQuestData, ACT2Q6_IsDurielsLairClosed, ACT3Q5_IsDuranceOfHateClosed, ACT5Q5_IsArreatSummitClosed, ACT5Q6_IsWorldStoneChamberClosed"
+ ],
+ "functions_verified": [
+  "0x000000014036BF40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "33a24b124d1bcca0f4e1c42460ea29ecb66fc5f14c653e4d196fd8a537a6e892",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:28:09",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 4,
+ "history": []
+}
