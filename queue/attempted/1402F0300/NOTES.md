@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-20 00:00:18
-
-Complete primary Maze.cpp807 BuildBasicMaze positively identified by fullMazeLevelGenerate2F2B10 caller, sourceknown2F00D0 PlaceAdjacent and2EFC30 Chamber APIs retained opaque. All1argument actual. Two faithful source bodies316/native317. OwnCOFF instruction read shows EVERY operation/register/home/branch outside ONE flags shift exact: native MOV ECX,DWORD flags then SHR RCX,1, source SHR ECX,1 (1B REX difference propagates branches). Actual U64 preset.flags field retained, labelled low-DWORD truth-value view explicit from target. Full semantic U64-return ShiftFlags helper then actualint predicate was inert. No fakehighbits/qualifiers/extrauses or operator grammar search. First literal source restored. Full MAZE actual unsigned32 Roll, Limited high-before-low source, randomRoom traversal and Adjacent two chamber calls retained. Honest bounded negative; no more source-grounded mechanism here.
