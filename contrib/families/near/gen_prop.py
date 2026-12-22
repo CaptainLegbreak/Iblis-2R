@@ -72,4 +72,6 @@ struct Property_1401F0850
 '''
 if usek: out+='template <int KIND>\ninline int KindOf_%X() { return KIND; }\n'%va
 out+='\n// %s\n// 0x%s\nEnumType_000000014014D5A0* sub_%s()\n{\n    static Property_1401F0850 s_aProperties[] = {\n%s        { nullptr, 0, 0, nullptr, {} },\n    };\n    static %s s_tType(%s, %s, s_aProperties);\n    return &s_tType;\n}\n'%("The first property's name (and what is 0 before its type) is on a zero-filled page of the image, so it isn't known.",V,V,''.join(rows),cl,lit(name),S)
+if I[-1].mnemonic=='ret' and not any(i.mnemonic in('lea','mov') and i.op_str.startswith('rax, ') for i in I[-4:]):
+    out=out.replace('EnumType_000000014014D5A0* sub_%s()'%V,'void sub_%s()'%V).replace('    return &s_tType;\n','')
 os.makedirs('work/%X'%va,exist_ok=True); open('work/%X/candidate.cpp'%va,'w').write(out)

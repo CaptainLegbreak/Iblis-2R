@@ -1695,4 +1695,30 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
   `pLast = pLast->Add<T>("Name", &field);`, not one chained expression (0x140F6EF40).
 - **A local in another home slot** than ours is accepted now, under the rules tools/homeslot.py states (0x1407E8220).
 - **An allocation-tracked constructor** (0x1407EEF60): reference counts are volatile, so they stay two dword stores.
->>>>>>> theirs
+
+## Near twins, second pass (chat 2r-cx7a, 2026-12-21)
+
+About 200 functions came from solved ones that differ by a member, a size or an argument (`contrib/families/near/`: `sim.py`, `neardiff.py`,
+`nport.py`, then the edit by hand). What the ones that did not match at once needed:
+
+- **Zeros stored as immediates** (`mov qword ptr [rax+18h], 0` three or more times, no `xor reg,reg`) after an allocation: one of the members
+  is written byte by byte, as `alloc_null.py`'s families are. An `int` as four `unsigned char`s was enough in 0x141185960, 0x14117AA50,
+  0x14118AC60 and 0x14117EC10; a last qword as `unsigned char[8]` in 0x141179DC0; both, with the eight stores written out and not looped, in
+  0x14075DD10 and 0x141236C40 (a loop puts the vtable's `lea` after the first store). The same trick holds outside allocators: 0x140CEC390
+  and 0x140CFBCA0, a derived constructor that clears two members around its vtable store.
+- **A generated message whose zero stores do not share the has-bits' register** (`xor eax,eax` for the has bits only): clear the has bits last,
+  after the strings and the numbers (0x14127A510).
+- **`mov eax,[rcx+10h]; test al,1`, not `test byte ptr [rcx+10h],1`, at the start of an `IsInitialized`**: the field is required.
+  `if ((nHasBits & 1) != 1) return false;` comes first, then the usual `if (has_x()) if (!x().IsInitialized()) return false;`
+  (0x14129B190, 0x14121F890).
+- **A callee's argument register that is never set** (`mov rdx,[node]; test rdx,rdx; je; call`): the callee takes a context first that link-time code
+  generation dropped. Look the prototype up in build/registry.json and pass 0 (0x141145900, 0x140C69F90).
+- **The same virtual function overridden in two class templates**: match.py finds a marker on a class template's function by the function's name
+  alone, so two templates cannot give the same name two addresses. Make the second a plain class and define it before the template (0x141316820).
+- **A pointer adjusted back to the whole object** (`lea rdi,[rcx-90h]`) in a deleting destructor: assign to the parameter itself
+  (`pBase = (char*)pBase - 0x90;`), not to a new local (0x1414F8790 and five more).
+- **Release loops over a counted array**: `lea rdi,[rax+rsi]` against `[rsi+rax]` is `pEnd[i]` with `pEnd = p + n`, against `p[n + i]` (0x14102A490).
+- **`imul` element sizes** in resize functions: only the element's struct changes; `#pragma pack(4)` for sizes that are not a multiple of 8
+  (0x14029CF30, 0x1402509C0, 0x1402C0060 and seven more).
+- **Tool limit**: an argument set-up match.py strips can push a branch past 127 bytes in ours that is short in the original (0x1413A8110: `je` over
+  exactly 127 bytes). Stripping does not re-encode it; the source is right.

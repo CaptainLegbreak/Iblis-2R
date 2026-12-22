@@ -1,7 +1,7 @@
 # nport.py VA TWIN : work/<VA>/n0.cpp = the twin's source with every address moved (by instruction index), own type names
 import os as _o,sys as _s;_D=_o.path.dirname(_o.path.abspath(__file__));_R=_o.path.abspath(_D+'/../../..');_s.path[:0]=[_D,_R+'/tools'];_o.makedirs(_R+'/work/_near',exist_ok=True)
 import sys,re,os
-0; 0; os.chdir(_R)
+os.chdir(_R)
 import json; from img import dis,q
 F={int(f[0],16):f[1] for f in json.load(open('build/functions.json'))['functions']}
 import consistency; reg=consistency.registry(); nc=consistency.names_csv()
@@ -19,8 +19,13 @@ def refs(v):
 def port(v,t):
     p=next(x for x in('queue/matched/%X/candidate.cpp'%t,'queue/submitted/%X/candidate.cpp'%t) if os.path.exists(x))
     s=open(p,errors='replace').read(); mv={}
-    for a,b in zip(refs(t),refs(v)):
-        if a and b and a!=b: mv.setdefault(a,b)
+    import difflib
+    def masked(x): return [i.mnemonic+' '+re.sub(r'0x[0-9a-f]+|\b\d+\b','N',re.sub(r'\[rip [+-] 0x[0-9a-f]+\]','[G]',i.op_str)) for i in dis(x,F[x])]
+    ra,rb=refs(t),refs(v)
+    for op,i,j,k,l in difflib.SequenceMatcher(None,masked(t),masked(v),autojunk=False).get_opcodes():
+        if op=='equal' or j-i==l-k:
+            for a,b in zip(ra[i:j],rb[k:l]):
+                if a and b and a!=b: mv.setdefault(a,b)
     R=0x7FF76C4C0000-0x140000000
     for a,b in list(mv.items()):          # vtables: move their slots too
         for k in range(16):
@@ -30,7 +35,7 @@ def port(v,t):
             if x!=y: mv.setdefault(x,y)
     mv[t]=v; ren={}
     for a,b in mv.items():
-        m=re.search(r'([A-Za-z_][\w:~]*)\s*(?:\[[^\]]*\])?\s*(?:\([^;{]*\)[^;{]*)?;\s*// 0x%016X'%a,s); e=est(b)
+        m=re.search(r'(?m)^(?!#)[^\n]*?([A-Za-z_][\w:~]*)\s*(?:\[[^\]]*\])?\s*(?:\([^;{]*\)[^;{]*)?;\s*// 0x%016X'%a,s); e=est(b)
         if m and e and m[1].split('::')[-1]!=e.split('::')[-1] and a!=t: ren[m[1].split('::')[-1]]='@@'+e.split('::')[-1]
     for a,b in mv.items(): s=re.sub(r'(?<![0-9A-Fa-f])(0*)%X(?![0-9A-Fa-f])'%a,lambda m:'@'+('%016X'%b if len(m[1])>4 else '%X'%b),s)
     for a,b in ren.items():

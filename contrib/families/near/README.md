@@ -21,6 +21,8 @@ Everything here reads the image and the queue and writes drafts to `work/<VA>/`.
 - `mfgen.py <VA> [out]`: a protobuf 2.6 `MergeFrom(const T&)`: scalars, strings, sub-messages, repeated fields, full and lite
   messages. About 145 functions of 330 to 1,200 bytes came out of it. Open: two or more strings and no scalar
   (0x141519AB0, r12/r15), inlined repeated fields (a second CHECK), oneofs, extension sets.
+- `ns_mf.py <VA>...` (after `nport.py`): a lite message's MergeFrom with one arena string and an optional repeated field, line and path read from
+  the image (0x1413C1C60, 0x1413DB070, 0x1413FEF50, 0x141416570).
 - `adgen.py <VA>`: lists what a `protobuf_AddDesc_<file>` does (163 open functions, 185 KB). A hand-written one,
   0x14127AA20, is right but for three instructions of its entry block; see its notes.
 - `gen_prop.py <VA>`: a static property table and its type (0x1401F0850, 0x1401DF130; 114 functions call 0x1406655A0).
