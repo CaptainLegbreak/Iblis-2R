@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 05:18:52Z",
+  "reason": "Not tried: same shape as 141311F30 (two ref-counted objects built with the engine allocator)."
+ }
+]
