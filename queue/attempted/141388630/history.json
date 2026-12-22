@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:49:19Z",
+  "released": "2026-12-22 05:59:10Z",
+  "reason": "register colouring only (zero/result, key text and node in rdi/rbp/rsi vs ours rbp/rsi/rdi); see NOTES.md",
+  "compiles": 10,
+  "distance": 1001,
+  "last_problem": "Owner_141388630::sub_0000000141388630: ours is 257 bytes, the original is 262",
+  "best": true
+ }
+]
