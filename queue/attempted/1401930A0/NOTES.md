@@ -15,3 +15,7 @@ Found by automatic rewrites of the best earlier source (contrib/automut.py): onl
 Found by automatic rewrites of the best earlier source (contrib/automut.py): only the form of a local, parameter, operand or neighbouring statement changed (hand).
 Found by automatic rewrites of the best earlier source (contrib/automut.py): only the form of a local, parameter, operand or neighbouring statement changed (hand).
 Found by automatic rewrites of the best earlier source (contrib/automut.py): only the form of a local, parameter, operand or neighbouring statement changed (hand).
+
+## 2r-5fe7 (claude), 2026-12-22 11:00:24Z
+
+EQUAL with the current tools; waits only for the review of a dropped argument: argument 0 of 0x000000014019B180. Submit best.cpp as it is after that.
