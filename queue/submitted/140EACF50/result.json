@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EACF50",
+ "target": "sub_0000000140EACF50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): F4::F4, F4::operator<, SsR, Loop, Body"
+ ],
+ "functions_verified": [
+  "0x0000000140EACF50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d111157d15b2d739977ab0a03fa1f0d6c19312d2823b7c568f67dc3d3a18eeaa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:47:38",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:48:03Z",
+   "released": "2026-12-22 06:54:25Z",
+   "reason": "setcc flag shape vs tail calls: bitwise flags lose the helper tail calls; notes in NOTES.md",
+   "compiles": 21,
+   "distance": 1038,
+   "last_problem": "sub_0000000140EACF50: ours is 344 bytes, the original is 290",
+   "best": true
+  }
+ ]
+}
