@@ -5,7 +5,9 @@ union ULARGE_INTEGER{struct{unsigned long LowPart,HighPart;};unsigned long long 
 typedef void(*D2GetSystemTimeFn)(D2FileTimeStrc*);
 extern D2GetSystemTimeFn g_0000000141D1CA40; // 0x0000000141D1CA40
 extern "C" unsigned long long __cdecl strlen(const char*);
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890;
+struct Param2_140069E00 { unsigned long long value; };
+String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
 void sub_0000000141160F80(void* pString);   // 0x0000000141160F80
 void sub_0000000140C80420(void* pRecord);   // 0x0000000140C80420
 // iblis: differs the verified tree has it as a constructor; this unit only knows the storage
@@ -17,7 +19,7 @@ inline unsigned long long Length_141148A00(const char* sz)
 struct String_141148A00
 {
     char aData[0x28];
-    void Assign(const char* sz) { sub_0000000140069E00(this, sz, Length_141148A00(sz)); }
+    void Assign(const char* sz) { sub_0000000140069E00((String_140035890*)this, sz, Param2_140069E00{ Length_141148A00(sz) }); }
 };
 
 struct Info_141148A00

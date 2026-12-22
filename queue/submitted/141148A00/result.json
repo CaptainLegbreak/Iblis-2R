@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141148A00",
+ "target": "Entry_141148A00::sub_0000000141148A00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Length_141148A00, String_141148A00::Assign, TimeMicroseconds_141148A00, <lambda_e882660f1e24d07aff44049d764c6c6d>::operator(), <lambda_e882660f1e24d07aff44049d764c6c6d>::<lambda_e882660f1e24d07aff44049d764c6c6d>"
+ ],
+ "functions_verified": [
+  "0x0000000141148A00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "86b8306877a6c74428626c744fc957379aadb3616b2304808973dab398bda33f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:14:37",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:24:17Z",
+   "released": "2026-12-22 11:35:48Z",
+   "reason": "All instructions match except one placement: the original computes lea rcx,[rdi+0x40] (the second text's address) right after the time conversion's first imul, ours just before the second assign call; the loop alignment padding then grows by 4 (255 vs 251). Candidate: member Init(id, info&, kind, text, value), name/text assigned through 0x140069E00 with '*s ? strlen(s) : 0', time from 0x141D1CA40 as (ft*100 - epoch)/1000. Tried statement order, a pointer local, a String wrapper with inline Assign.",
+   "compiles": 8,
+   "distance": 1004,
+   "last_problem": "Entry_141148A00::sub_0000000141148A00: ours is 255 bytes, the original is 251",
+   "best": true
+  },
+  {
+   "chat": "2r-m15k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 13:05:39",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
