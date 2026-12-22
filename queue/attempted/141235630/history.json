@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:19:52Z",
+  "released": "2026-12-22 04:23:26Z",
+  "reason": "service request into a stack protobuf reply (vtbl g_1417D9140, 4 owned submessages deleted unless this == default instance g_141E0FC90), callback vf1(&reply) when Request returns true; template 14123A860. Body, dtor and calls match; only the prologue scheduling differs (original takes &reply into r8 first and loads the vtable slot into r10 before the args, call r10): 277 vs 280",
+  "compiles": 4,
+  "distance": 1003,
+  "last_problem": "Client_141235630::sub_0000000141235630: ours is 277 bytes, the original is 280",
+  "best": true
+ }
+]
