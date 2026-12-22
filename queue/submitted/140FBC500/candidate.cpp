@@ -32,20 +32,30 @@ struct SharedRef_0000000140614050
     }
 };
 
+namespace
+{
 struct Size_140FBC500
 {
-    float fWidth;
-    float fHeight;
+    float v[2];
+
+    Size_140FBC500() {}
+    Size_140FBC500(float x, float y)
+    {
+        v[0] = x;
+        v[1] = y;
+    }
 };
 
 struct View_140FBC500
 {
+    __declspec(noinline) Size_140FBC500 GetSize() const;
+
     char unk0x000[0x138];
     Shared_0000000140614050* pContent;      // 0x138
     char unk0x140[0x4];
     int n144;                               // 0x144
-    char unk0x148[0x8];
-    int n150;                               // 0x150
+    float* pValues;                         // 0x148
+    unsigned int n150;                      // 0x150
     char unk0x154[0x1A8 - 0x154];
     bool bEmpty;                            // 0x1A8
     bool bLocked;                           // 0x1A9
@@ -55,10 +65,19 @@ struct View_140FBC500
     char tLayout[0x8];                      // 0x1B8
 };
 
-Size_140FBC500* sub_0000000140FBC630(View_140FBC500* pView, Size_140FBC500* pSize);   // 0x0000000140FBC630
+// The first and the last value, or zeros when there are none. Defined here, never inlined, so that the registers
+// it leaves alone are known.
+// 0x0000000140FBC630
+Size_140FBC500 View_140FBC500::GetSize() const
+{
+    return n150 == 0 ? Size_140FBC500(0.0f, 0.0f) : Size_140FBC500(pValues[0], pValues[n150 - 1]);
+}
+}
+
 void sub_0000000140FBC6A0(View_140FBC500* pView, Shared_0000000140614050* pContent);   // 0x0000000140FBC6A0
 void sub_00000001407F3520(void* pLayout);   // 0x00000001407F3520
 void sub_00000001407EC940(View_140FBC500* pView);   // 0x00000001407EC940
+// iblis: differs the original passes the view here
 
 // Unless locked: updates the empty flag and the size, refreshes the content (holding a reference to it) and the
 // layout, and rebuilds when the empty flag changed or when asked to.
@@ -71,10 +90,7 @@ bool sub_0000000140FBC500(View_140FBC500* pView, bool bForce)
     bool bWasEmpty = pView->bEmpty;
     if (bEmpty != bWasEmpty)
         pView->bEmpty = bEmpty;
-    {
-        Size_140FBC500 tScratch;
-        pView->tSize = *sub_0000000140FBC630(pView, &tScratch);
-    }
+    pView->tSize = pView->GetSize();
     SharedRef_0000000140614050 tContent(pView->pContent);
     if (tContent.pShared && pView->n144 == 0)
         sub_0000000140FBC6A0(pView, tContent.pShared);
