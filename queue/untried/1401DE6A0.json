@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "time": "2026-12-22 19:11:52Z",
+  "reason": "a value stays in r8 across a call of the protected 0x1400A03E0, which one unit can't reproduce"
+ }
+]

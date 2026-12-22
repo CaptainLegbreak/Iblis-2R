@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:09:08Z",
+  "released": "2026-12-22 19:11:52Z",
+  "reason": "equal bytes; waits for tools/pgo.py to merge unwind entries that restore the same registers (as 0x1401562B0), see NOTES.md",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x57; moved the static guard's initialiser inline at +0x6f (54 bytes); padded the loop heads again for their new place): sub_00000001401F0DC0: 6 unwind entries on our side, 5 on the original"
+ }
+]
