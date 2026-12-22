@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 18:30:34Z",
+  "released": "2026-12-22 21:43:24Z",
+  "reason": "near miss: all code written; left: the 16-byte closure copied onto its own stack slot (movaps, movdqa) before the lock call; 200 forms tried",
+  "compiles": 254,
+  "distance": 1004,
+  "last_problem": "Dialog_140D4B350::sub_0000000140D4B350: ours is 730 bytes, the original is 740",
+  "best": true
+ }
+]

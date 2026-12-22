@@ -9,5 +9,16 @@
   "distance": 1004,
   "last_problem": "Table_7CB6D0::Find: ours is 472 bytes, the original is 480",
   "best": true
+ },
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 18:30:34Z",
+  "released": "2026-12-22 21:43:24Z",
+  "reason": "near miss: the search loop is right with 0x1407CA1F0's body in the unit; left: the count's register is read again on both sides of the length test, and the home slots; pointer to the lock and closure forms tried, 1,200 random variants",
+  "compiles": 45,
+  "distance": 1003,
+  "last_problem": "Store_1407CB6D0::sub_00000001407CB6D0: ours is 475 bytes, the original is 480",
+  "best": true
  }
 ]
