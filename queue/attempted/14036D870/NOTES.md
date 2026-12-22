@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-16 18:51:54
-
-Alias-safe int-vector append,162 B. Verified GrowArray_1400EDA80 fields: pData,count,63-bit capacity andhigh ownershipflag. Compute index of input beforegrowth; iffull andincrementdoesnotoverflow allocate, move/free old, clearownershipbit, installnewdata; remap aliasedinput thenconstruct appendedint andincrementcount. Plainassignment reproduces162 B with23 differingbytes onlyepilogue/store order at+0x81: ours restoresRBP/RSI beforewrite/countinc, originalwrites/countinc thenrestoresall. Manualplacementnew176 B addsnullcheck. Actual pinned <new> removesnullcheck andreturns162 B butsame23 bytes. MemberPushBack andconstint& formssame. Official verified SDK includes are nowpersisted insettings; <new> reproduciblewithoutprocessoverride. No artificialdeadtail/stackpadding or unprovedattributeintroduced.

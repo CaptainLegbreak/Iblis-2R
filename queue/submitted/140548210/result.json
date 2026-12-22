@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140548210",
+ "target": "sub_0000000140548210",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_140548210::DecrementWeaks, RefCount_140548210::DecrementUses, Optional_140548210::Reset"
+ ],
+ "functions_verified": [
+  "0x0000000140548210"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "70f6dd08725ae9502383d25095d15684877d70aab19bc9571d09a6059e3ec4b1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:08:52",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 11:25:42",
+   "released": "2026-12-14 11:28:44",
+   "reason": "virtual call on the optional member at +0xA0: original reads the vtable as [rcx+0xA0] before advancing rcx; virtual, explicit-vtable and local forms all advance rcx first (4 bytes)",
+   "compiles": 8,
+   "distance": 1004,
+   "last_problem": "sub_0000000140548210: ours is 137 bytes, the original is 141",
+   "best": true
+  }
+ ]
+}
