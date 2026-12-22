@@ -20,7 +20,7 @@ struct Unknown_141127140
     Unknown_141127140() : pFields(nullptr) {}
 };
 
-extern void* g_00000001417CE4C0[];   // 0x00000001417CE4C0
+extern char g_00000001417CE4C0[];   // 0x00000001417CE4C0
 
 // A generated protobuf (2.x) message.
 struct Entry_141127140
@@ -34,7 +34,7 @@ struct Entry_141127140
     unsigned long long n28;                 // 0x28
     unsigned long long n30;                 // 0x30
 
-    Entry_141127140(const Entry_141127140& tFrom) : pVtbl(g_00000001417CE4C0)
+    Entry_141127140(const Entry_141127140& tFrom) : pVtbl((void**)g_00000001417CE4C0)
     {
         SharedCtor();
         MergeFrom(tFrom);
@@ -64,9 +64,7 @@ struct Vector_141127140
     {
         if (nRequired > nCapacity)
         {
-            unsigned long long nNew = nCapacity + nCapacity / 2;
-            if (nNew < nRequired)
-                nNew = nRequired;
+            unsigned long long nNew = nCapacity + (nCapacity + nCapacity / 2 >= nRequired ? nCapacity / 2 : nRequired - nCapacity);
             nCapacity = nNew;
             Entry_141127140* pNew = (Entry_141127140*)sub_0000000140BB4BD0()->Allocate(nNew * sizeof(Entry_141127140), 0x10);
             Entry_141127140* pOut = pNew;

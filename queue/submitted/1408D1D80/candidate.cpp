@@ -15,6 +15,11 @@ struct Record_1408D1D80
     unsigned long long aWords[4];           // 0x00
 };
 
+__forceinline const unsigned long long& BlzMax(const unsigned long long& a, const unsigned long long& b)
+{
+    return b >= a ? b : a;
+}
+
 struct Array_1408D1D80
 {
     Record_1408D1D80* pData;                // 0x00
@@ -22,17 +27,13 @@ struct Array_1408D1D80
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
 
-    unsigned long long GetGrownCapacity(unsigned long long nCount) const
-    {
-        const unsigned long long nGrown = nCapacity + (nCapacity >> 1);
-        return nCapacity + (nGrown >= nCount ? nCapacity >> 1 : 1);
-    }
-
     void Reserve(unsigned long long nCount)
     {
         if (nCount > nCapacity)
         {
-            const unsigned long long nNew = GetGrownCapacity(nCount);
+            unsigned long long nGrown = nCapacity + (nCapacity >> 1);
+            unsigned long long nNew = nCount;
+            nNew = BlzMax(nNew, nGrown);
             nCapacity = nNew;
             Record_1408D1D80* pNew = (Record_1408D1D80*)sub_0000000140BB4BD0()->Allocate(nNew * sizeof(Record_1408D1D80), 0x10);
             Record_1408D1D80* pTo = pNew;

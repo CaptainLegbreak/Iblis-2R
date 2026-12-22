@@ -17,17 +17,17 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 inline IAllocator* GetAllocator_1400D7D30()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct IAllocator_415AEB00
@@ -76,9 +76,7 @@ struct OwnedObjectVector
     {
         if (nRequired > nCapacity)
         {
-            unsigned long long nNewCapacity = (nCapacity >> 1) + nCapacity;
-            if (nNewCapacity < nRequired)
-                nNewCapacity = nRequired;
+            unsigned long long nNewCapacity = nCapacity + (nCapacity + nCapacity / 2 >= nRequired ? nCapacity / 2 : nRequired - nCapacity);
             nCapacity = nNewCapacity;
             IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
             OwnedObjectPtr* pNew = (OwnedObjectPtr*)pAllocator->Allocate(nNewCapacity * sizeof(OwnedObjectPtr), 16);

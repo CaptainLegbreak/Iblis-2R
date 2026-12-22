@@ -67,9 +67,7 @@ struct Items_140C502F0
     {
         if (nRequired > nCapacity)
         {
-            unsigned long long nNew = nCapacity + nCapacity / 2;
-            if (nNew < nRequired)
-                nNew = nRequired;
+            unsigned long long nNew = nCapacity + (nCapacity + nCapacity / 2 >= nRequired ? nCapacity / 2 : nRequired - nCapacity);
             nCapacity = nNew;
             Entry_140C502F0* pNew = (Entry_140C502F0*)sub_0000000140BB4BD0()->Allocate(nNew * sizeof(Entry_140C502F0), 8);
             Entry_140C502F0* pOut = pNew;
