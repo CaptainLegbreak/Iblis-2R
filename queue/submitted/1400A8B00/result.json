@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400A8B00",
+ "target": "sub_00000001400A8B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Function_00000001401701D0::Function_00000001401701D0, Function_00000001401701D0::~Function_00000001401701D0, Function2_00000001401701D0::Function2_00000001401701D0, Function2_00000001401701D0::~Function2_00000001401701D0, Function2_00000001401701D0::operator=, ??_GFunction2_00000001401701D0@@QEAAPEAXI@Z, AutoMapCentersSetting_1400A8B00::AutoMapCentersSetting_1400A8B00, AutoMapCentersSetting_1400A8B00::~AutoMapCentersSetting_1400A8B00"
+ ],
+ "functions_verified": [
+  "0x00000001400A8B00",
+  "0x00000001415AE740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "gave the index register to the guard read at +0x13",
+  "moved the static guard's initialiser inline at +0x27 (111 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c58f64539ae32ec39d395bcd4bf68d5b2d0488c4ad14dc803b1ce185859d172b",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 04:25:24",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": []
+}
