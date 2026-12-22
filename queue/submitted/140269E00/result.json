@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140269E00",
+ "target": "Owner_140269E00::sub_0000000140269E00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Erase_140269E00"
+ ],
+ "functions_verified": [
+  "0x0000000140269E00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "316f45585d8f076df5d3336b563ae3c2bfceae51296306e21e38b32730b06e1e",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 04:50:58",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": []
+}
