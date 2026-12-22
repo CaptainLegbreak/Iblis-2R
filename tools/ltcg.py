@@ -578,6 +578,8 @@ def strip(obj, fsym, marker_for, drops):
             if any(o in rel_at for o in range(ins.address, ins.address + ins.size)):
                 continue
             nd = map_new(ins.operands[0].imm) - (slot_at[old_slot[old]] + 2)
+            if ins.operands[0].imm > old:
+                nd -= ins.size - 2      # a forward target comes closer by the bytes this branch loses
             o = slot_at[old_slot[old]] - fsym['value']
             if want is not None and want[o:o + len(b0) - 4] == b0[:-4]:
                 continue        # the image kept this one long (0x140254C70), as the compiler does near the limit
