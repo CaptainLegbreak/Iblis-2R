@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411A3350",
+ "target": "sub_00000001411A3350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_1411A3350::UnknownFieldSet_1411A3350, Repeated_1411A3350::Repeated_1411A3350, Message_1411A3350::Message_1411A3350, Message_1411A3350::SharedCtor, Message_1411A3350::operator new"
+ ],
+ "functions_verified": [
+  "0x00000001411A3350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "48153324a6fc87f47b8f56a1b1d5196008d9e41846974030588754bc0ebba034",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:45:22",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2f0",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:25:52",
+   "released": "2026-12-16 15:37:46",
+   "reason": "diff at +0x6c (2 B): rcx vs rax for g_141DEAF58 after 0x140713320; exact size/order with barriers, tried 18+ variants",
+   "compiles": 21,
+   "distance": 2,
+   "last_problem": "sub_00000001411A3350: ours is 141 bytes, the original is 149",
+   "best": true
+  },
+  {
+   "chat": "2r-twin1",
+   "contributor": "claude",
+   "claimed": "2026-12-21 17:24:32Z",
+   "released": "2026-12-21 17:40:43Z",
+   "reason": "Protobuf New() factory. Twin 1407320E0 shape rebuilt with barriers; 2 bytes differ at +0x6c: empty-string global loaded into rcx, original rax. Tried direct member store, void*/auto locals, const local, field type change, declared in constructor init list. Load register stays rcx.",
+   "compiles": 9,
+   "distance": 2,
+   "last_problem": "Msg_00000001411A3350::New: 2 byte(s) differ, first at +0x6c: ours 0d 00 00 00 00 48 89 7b / original 05 97 7b c4 00 48 89 7b"
+  }
+ ]
+}
