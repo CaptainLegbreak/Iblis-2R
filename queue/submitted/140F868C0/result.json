@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F868C0",
+ "target": "sub_0000000140F868C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Alloc_140F868C0"
+ ],
+ "functions_verified": [
+  "0x0000000140F868C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bf77a4a481ec62bce1aaadb26f594284ab1c8932843fdef2c85aec8f30954424",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:34:46",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 13:30:07",
+   "released": "2026-12-13 13:37:13",
+   "reason": "factory; 106 vs 108, original keeps two dword zero stores at 8/0xC that ours merges",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "sub_0000000140F868C0: ours is 106 bytes, the original is 108",
+   "best": true
+  }
+ ]
+}
