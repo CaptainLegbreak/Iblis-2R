@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141340460",
+ "target": "Queue_141340460::Push",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, CharVector_140A60160::CharVector_140A60160, CharVector_140A60160::CharVector_140A60160, CharVector_140A60160::~CharVector_140A60160, Tagged_141340460::operator==, Load, CompareExchange, Store, Node_141340460::Value, Queue_141340460::NewNode, Queue_141340460::Link"
+ ],
+ "functions_verified": [
+  "0x0000000141340460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1d528a180483dac30c7a4c9c37c831b76084acba558a20b0824b45f24453a776",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:35:39",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": []
+}
