@@ -1,6 +1,30 @@
 // A transfer's write callback: unless the transfer was already stopped, adds the byte count to the shared received
 // total and hands the bytes to the receiver's sink; when there is no sink or the sink refuses them, marks the transfer
 // stopped and returns the abort value.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// std::atomic as the compiler sees it: a plain access and a barrier the compiler may not move memory accesses across.
+template<class T> struct Atomic
+{
+    T tValue;
+
+    __forceinline operator T() const
+    {
+        _ReadWriteBarrier();
+        const T t = tValue;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T operator=(T t)
+    {
+        _ReadWriteBarrier();
+        tValue = t;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T volatile* operator&() { return &tValue; }
+    __forceinline T const volatile* operator&() const { return &tValue; }
+};
 extern "C" char _InterlockedExchange8(char volatile* pTarget, char nValue);
 extern "C" long long _InterlockedExchangeAdd64(long long volatile* pAddend, long long nValue);
 #pragma intrinsic(_InterlockedExchange8)
@@ -9,7 +33,7 @@ extern "C" long long _InterlockedExchangeAdd64(long long volatile* pAddend, long
 struct Stats_140B44640
 {
     char unk0x00[0xD0];
-    volatile long long nReceived;           // 0xD0
+    Atomic<long long> nReceived;           // 0xD0
 };
 
 struct ISink_140B44640;
@@ -31,7 +55,7 @@ struct Transfer_140B44640
     Stats_140B44640* pStats;                // 0x08
     Receiver_140B44640* pReceiver;          // 0x10
     char unk0x18[0x44 - 0x18];
-    volatile char bStopped;                 // 0x44
+    Atomic<char> bStopped;                 // 0x44
 };
 
 // 0x0000000140B44640

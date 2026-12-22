@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B44640",
+ "target": "sub_0000000140B44640",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): _J::?$Atomic::operator&, ??B?$Atomic@D@@QEBADXZ, D::?$Atomic::operator&"
+ ],
+ "functions_verified": [
+  "0x0000000140B44640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8a79b20e25ecb2b11e0ac84afac843be61fb2ae4326391226d108f6b9394f13a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:49:12",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 13:16:34",
+   "released": "2026-12-13 13:25:44",
+   "reason": "Close (14 bytes differ, scheduling only). Curl-style write callback: volatile stop flag at 0x44, _InterlockedExchangeAdd64 on the received total, sink virtual slot 0, _InterlockedExchange8 to stop, returns 0x10000000 on abort. Everything matches except that retail copies r8/r9/rcx into rdi/rbx/r8 before the movzx of the flag, while ours loads the flag first. Tried volatile bool, __iso_volatile_load8, plain char (gives cmp), an inlined member helper and an inverted if. Best kept in work/140B44640/candidate.cpp.",
+   "compiles": 9,
+   "distance": 14,
+   "last_problem": "sub_0000000140B44640: 14 byte(s) differ, first at +0xa: ours 41 0f b6 41 44 49 8b f8 / original 49 8b f8 49 8b d9 4c 8b",
+   "best": true
+  }
+ ]
+}

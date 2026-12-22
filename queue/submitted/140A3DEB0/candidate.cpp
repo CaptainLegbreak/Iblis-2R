@@ -1,3 +1,23 @@
+
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// std::atomic as the compiler sees it: a plain access and a barrier the compiler may not move memory accesses across.
+template<class T> struct Atomic
+{
+    T tValue;
+
+    __forceinline operator T() const
+    {
+        return tValue;
+    }
+    __forceinline T operator=(T t)
+    {
+        tValue = t;
+        return t;
+    }
+    __forceinline T volatile* operator&() { return &tValue; }
+    __forceinline T const volatile* operator&() const { return &tValue; }
+};
 struct IAllocator_140A3DEB0
 {
     virtual void Slot0();
@@ -26,7 +46,7 @@ struct Factory_140A3DEB0;
 // The common base: its vtable, then the context and two of the context's values.
 struct Base_140A3DEB0
 {
-    const void* volatile pVtbl;             // 0x00, volatile keeps the base vtable store
+    Atomic<const void*> pVtbl;             // 0x00, volatile keeps the base vtable store
     Context_140A3DEB0* pContext;            // 0x08
     void* p10;                              // 0x10
     void* p18;                              // 0x18

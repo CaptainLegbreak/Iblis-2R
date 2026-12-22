@@ -1,3 +1,28 @@
+
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// std::atomic as the compiler sees it: a plain access and a barrier the compiler may not move memory accesses across.
+template<class T> struct Atomic
+{
+    T tValue;
+
+    __forceinline operator T() const
+    {
+        _ReadWriteBarrier();
+        const T t = tValue;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T operator=(T t)
+    {
+        _ReadWriteBarrier();
+        tValue = t;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T volatile* operator&() { return &tValue; }
+    __forceinline T const volatile* operator&() const { return &tValue; }
+};
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" long _InterlockedIncrement(long volatile* pAddend);
 extern "C" short _InterlockedExchangeAdd16(short volatile* pAddend, short nValue);
@@ -13,10 +38,11 @@ void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 struct Shared_0000000140614050
 {
     virtual void Destroy(int nFlags);
-    long volatile nRefs;
+    Atomic<long> nRefs;
 };
 
 extern Shared_0000000140614050* g_0000000141E2AED8;   // 0x0000000141E2AED8
+// iblis: differs the same global, seen through the types this unit names
 
 struct SharedRef_14092F130
 {
@@ -70,11 +96,12 @@ struct Job_14092F130
 {
     virtual void Destroy(int nFlags);
     char aUnk08[0x28 - 0x08];
-    short volatile nRefs;               // 0x28
-    volatile bool bDone;                // 0x2A
+    Atomic<short> nRefs;               // 0x28
+    Atomic<bool> bDone;                // 0x2A
 };
 
 void sub_000000014092ABE0(Shared_0000000140614050* pContext);   // 0x000000014092ABE0
+// iblis: differs the same function, seen through the types this unit names
 
 struct Owner_14092F130
 {
