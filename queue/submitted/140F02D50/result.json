@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F02D50",
+ "target": "sub_0000000140F02D50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReadGuard_1407F3760::~ReadGuard_1407F3760, Callback_140F06530::Callback_140F06530, SmallArray_1407F3920::IsHeap, Iterator_140F06530::Iterator_140F06530, Walker_140F02D50::Walker_140F02D50, Walker_140F02D50::~Walker_140F02D50"
+ ],
+ "functions_verified": [
+  "0x0000000140F02D50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "819c2d4b18629390cd80dd816724ba29785c53d7019bc5ba1d70f9bc4225c18d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:06:32",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 2,
+ "history": []
+}
