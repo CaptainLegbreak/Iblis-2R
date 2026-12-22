@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:45:33Z",
+  "released": "2026-12-22 11:55:32Z",
+  "reason": "Logic is right (see best.cpp): rect from 0x1401F3DB0, scale = inlined 0x140189160 body (parent ? f(parent) : 1.0f) * fScale, dx/dy = roundf(step*scale*offset), position from 0x140667CC0 written into the Point arg's own home slot. Use D2UIRectStrc (ctor) or /GS adds a cookie. Wall: the original keeps xmm1/xmm2 (step X, offset X) live across the call to 0x140189160 (LTCG knows it only clobbers xmm0), so it saves only xmm6-8 in a 0x60 frame; our compile spills to xmm9/xmm10. Result also needs per-field stores, not the struct copy.",
+  "compiles": 3,
+  "distance": 1018,
+  "last_problem": "sub_0000000140222270: ours is 316 bytes, the original is 269",
+  "best": true
+ }
+]
