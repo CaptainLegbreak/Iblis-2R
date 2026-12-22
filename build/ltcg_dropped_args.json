@@ -2793,6 +2793,33 @@
    "sites": 13,
    "manual": true,
    "evidence": "Reviewed by the verifier: none of the 13 call sites sets the stack slot of argument 10 ([rsp+0x50]) for the call and the body never reads it."
+  },
+  "0x0000000140B722B0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 4 call sites sets rdx for the call, no tail calls or address-taken uses; the verified definition declares four parameters and the body writes rdx before reading it; user's standing yes"
+  },
+  "0x0000000140963070": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: the only call site leaves rcx as the arithmetic before it left it; verified as a member function, so arg 0 is this, and the body writes rcx before reading it on both paths; user's standing yes"
+  },
+  "0x0000000140963610": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: the only call site leaves rcx as the arithmetic before it left it; verified as a member function, so arg 0 is this, and the body writes rcx before reading it on both paths; user's standing yes"
   }
  }
 }
