@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 03:47:15Z",
+  "released": "2026-12-22 03:55:55Z",
+  "reason": "18 bytes: order of the three result stores at the end differs; see NOTES.md",
+  "compiles": 6,
+  "distance": 18,
+  "last_problem": "sub_0000000140D2DE00: 18 byte(s) differ, first at +0xbc: ours 48 89 5f 08 48 8b 5c 24 / original c6 47 10 01 48 89 07 48",
+  "best": true
+ }
+]
