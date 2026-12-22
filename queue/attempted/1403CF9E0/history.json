@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:23:30Z",
+  "released": "2026-12-22 11:30:27Z",
+  "reason": "registers only, same size (322): see NOTES.md",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_00000001403CF9E0+0xc7: UseSkill is marked 0x14042c430 but the original uses 0xc53d0074. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]
