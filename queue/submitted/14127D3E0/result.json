@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014127D3E0",
+ "target": "Object_14127D3E0::Object_14127D3E0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014127D3E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fc4c72a821b892e0ccd0789177af27edf8574dfcdb54c4a77903e942cb1c3626",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:29:20",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:55:08",
+   "released": "2026-12-13 01:35:19",
+   "reason": "message ctor: original stores the +0x10 zero right after loading the empty-string global; ours sinks that store past the six string stores (tried base class, inline shared ctor, ordering)",
+   "compiles": 8,
+   "distance": 20,
+   "last_problem": "Message_14127D3E0::Message_14127D3E0: 20 byte(s) differ, first at +0x28: ours 89 43 18 48 89 43 20 48 / original c7 43 10 00 00 00 00 48",
+   "best": true
+  }
+ ]
+}
