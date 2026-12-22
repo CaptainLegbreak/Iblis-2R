@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:10:04Z",
+  "released": "2026-12-22 12:20:06Z",
+  "reason": "r14 and r15 swapped, and a dropped argument (NOTES.md)",
+  "compiles": 8,
+  "distance": 1002,
+  "last_problem": "each: ours is 548 bytes, the original is 556",
+  "best": true
+ }
+]
