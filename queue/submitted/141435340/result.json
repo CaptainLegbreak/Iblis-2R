@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141435340",
+ "target": "sub_0000000141435340",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141435340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d7eda3183d1543e12054c67684905d0ca043c6ee9de434be3183a7847f673e69",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:21:33",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:33:58",
+   "released": "2026-12-14 00:38:28",
+   "reason": "hash accumulator allocation and exit duplication differ, 8 bytes (same family as 1414352E0)",
+   "compiles": 15,
+   "distance": 1008,
+   "last_problem": "sub_0000000141435340: ours is 125 bytes, the original is 117",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:54:55Z",
+   "released": "2026-12-22 11:57:08Z",
+   "reason": "116 vs 117 bytes: only registers are left. The text pointer must stay in rcx and the letter use r9/r8/edx; ours copies the pointer to r9 at entry and uses r8/edx/ecx. The hash as an address-taken local (here: in the parameter's home slot; an array element does the same) gives the original's sub rsp,8, the rbx save at [rsp] and the single exit; without it the loop is rotated differently (125 bytes).",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_0000000141435340: ours is 116 bytes, the original is 117",
+   "best": true
+  }
+ ]
+}
