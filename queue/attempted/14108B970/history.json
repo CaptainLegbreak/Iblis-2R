@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_000000014108B970: ours is 390 bytes, the original is 391",
   "best": true
+ },
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:17:12Z",
+  "released": "2026-12-22 12:21:25Z",
+  "reason": "No new tries: r12/r13 and xmm4/xmm5 swap as before. Claimed with its neighbours 14108B560/6C0/810 (solved now), but it is a different function (interpolation), so their form does not carry over.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_000000014108B970: ours is 390 bytes, the original is 391"
  }
 ]
