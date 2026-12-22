@@ -8,5 +8,16 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "no \"// 0x0000000140CF2520\" line directly above the definition of the function"
+ },
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:44:53Z",
+  "released": "2026-12-22 11:05:15Z",
+  "reason": "Only the head of a message handler: its case bodies lie past the listed 167 bytes and call the open 0x140CF2200, 0x140CF2430 and 0x140665A70. Not solved in this round; needs the full extent first.",
+  "compiles": 1,
+  "distance": 1164,
+  "last_problem": "sub_0000000140CF2520: ours is 3 bytes, the original is 167",
+  "best": true
  }
 ]
