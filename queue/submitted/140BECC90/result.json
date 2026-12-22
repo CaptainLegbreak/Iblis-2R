@@ -1,0 +1,68 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BECC90",
+ "target": "sub_0000000140BECC90",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BECC90"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x22",
+   "callee": "0x00000001407E7F60",
+   "name": "sub_00000001407E7F60",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "35429a12991f28eb37c6a2d63445424d4b0403603407619a6e6fc6c4f609908f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:09:22",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:06:32",
+   "released": "2026-12-13 23:09:42",
+   "reason": "Original drops the unused fifth stack argument (whole-program optimization)",
+   "compiles": 3,
+   "distance": 1010,
+   "last_problem": "sub_0000000140BECC90: ours is 54 bytes, the original is 44",
+   "best": true
+  },
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:31:43",
+   "released": "2026-12-13 23:31:55",
+   "reason": "Rechecked: match.py's dropped-argument stripping covers register setups, not this stack slot",
+   "compiles": 4,
+   "distance": 1009,
+   "last_problem": "sub_0000000140BECC90: ours is 53 bytes, the original is 44",
+   "best": true
+  },
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:41:43",
+   "released": "2026-12-19 20:42:00",
+   "reason": "Ported from its shape twin 0x14117F460 (same instructions); result DIFF: sub_0000000140BECC90+0xa: sub_0000000141173000 is marked 0x141173000 but the original uses 0x140becc9e",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140BECC90+0xa: sub_0000000141173000 is marked 0x141173000 but the original uses 0x140becc9e"
+  }
+ ]
+}

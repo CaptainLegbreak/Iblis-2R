@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BEBA90",
+ "target": "sub_0000000140BEBA90",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BEBA90"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x23",
+   "callee": "0x00000001407E7F60",
+   "name": "sub_00000001407E7F60",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4b476b855afa7e7cc85315d02fe596de41a8669c4d3f09966c60c7650ad2efa4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:09:28",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:31:43",
+   "released": "2026-12-12 21:27:04",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
