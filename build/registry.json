@@ -44805,7 +44805,7 @@
 "0x0000000141E14C40": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 373 unit(s)",
+"source": "declarations in 374 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_aDataTables[4];"
 },
 "0x0000000141E14C70": {
@@ -118142,6 +118142,12 @@
 "source": "definition in 0x0000000140311AA0",
 "text": "int sub_0000000140311AA0(const D2Record140311AA0Strc* pA, const D2Record140311AA0Strc* pB);"
 },
+"0x0000000140311D80": {
+"name": "sub_0000000140311D80",
+"proto": "int(D2GameStrc*,D2UnitStrc*,void*,unsigned char*,int,int,int)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_0000000140311D80(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pInventory, unsigned char* pBuffer, int nSize, int nArg6, int nArg7);"
+},
 "0x0000000140312960": {
 "name": "sub_0000000140312960",
 "proto": "void(D2GameStrc*,D2UnitStrc*,char*,D2ClientStrc*)",
@@ -121903,6 +121909,12 @@
 "proto": "void(D2GameStrc*,D2UnitStrc*,Packet_1403A0070*)",
 "source": "definition in 0x00000001403A0070",
 "text": "void sub_00000001403A0070(D2GameStrc* pGame, D2UnitStrc* pPlayer, Packet_1403A0070* pPacket);"
+},
+"0x00000001403A1EE0": {
+"name": "sub_00000001403A1EE0",
+"proto": "int(D2GameStrc*,D2UnitStrc*,unsigned char**,unsigned char*,int,int,int)",
+"source": "definition in 0x00000001403A1EE0",
+"text": "int sub_00000001403A1EE0(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned char** ppBuffer, unsigned char* pEnd, int nArg5, int nArg6, int nReserved);"
 },
 "0x00000001403A2370": {
 "name": "sub_00000001403A2370",
@@ -306393,7 +306405,31 @@
 "text": "bool Reader::readToken(Token &token);"
 },
 "0x0000000141533BC0": {
-"name": "readComment",
+"name": "Reader::readComment",
+"proto": "bool()",
+"source": "definition in 0x0000000141533BC0",
+"text": "bool Reader::readComment();"
+},
+"0x0000000141534D40": {
+"name": "Reader::decodeString",
+"proto": "bool(Token&,std :: string&)",
+"source": "definition in 0x0000000141534D40",
+"text": "bool Reader::decodeString(Token &token, std::string &decoded);"
+},
+"0x0000000141534FC0": {
+"name": "decodeUnicodeCodePoint",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x0000000141535150": {
+"name": "Reader::decodeUnicodeEscapeSequence",
+"proto": "bool(Token&,char const*&,char const*,unsigned int&)",
+"source": "definition in 0x0000000141535150",
+"text": "bool Reader::decodeUnicodeEscapeSequence(Token &token, Location &current, Location end, unsigned int &unicode);"
+},
+"0x00000001415352B0": {
+"name": "addError",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -306547,6 +306583,12 @@
 "proto": "void*(void*,void*,void*,void*)",
 "source": "definition in 0x00000001415375E0",
 "text": "void* sub_00000001415375E0(void* pObject, void* pResult, void* pArg, void* pDefault);"
+},
+"0x00000001415377D0": {
+"name": "setComment",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x00000001415378A0": {
 "name": "sub_00000001415378A0",
@@ -307087,6 +307129,12 @@
 "proto": "void(sub_0000000141545DB0_Quaternion*)",
 "source": "definition in 0x0000000141545DB0",
 "text": "void sub_0000000141545DB0(sub_0000000141545DB0_Quaternion* pQuaternion);"
+},
+"0x0000000141546B10": {
+"name": "sub_0000000141546B10",
+"proto": "void(Box_141546B10*,Corners_141546B10 const*)",
+"source": "definition in 0x0000000141546B10",
+"text": "void sub_0000000141546B10(Box_141546B10* pBox, const Corners_141546B10* pCorners);"
 },
 "0x00000001415470E4": {
 "name": "sub_00000001415470E4",
