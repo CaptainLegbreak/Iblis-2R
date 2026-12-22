@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406C5010",
+ "target": "Vector_1406C5010::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_000000014005D060::String_000000014005D060, String_000000014005D060::String_000000014005D060, String_000000014005D060::~String_000000014005D060, Item_1406C5010::Item_1406C5010, Item_1406C5010::Item_1406C5010, Item_1406C5010::~Item_1406C5010, ??_GItem_1406C5010@@QEAAPEAXI@Z, Vector_1406C5010::Allocate, Vector_1406C5010::MoveRange, Vector_1406C5010::DestroyRange, Vector_1406C5010::Reserve"
+ ],
+ "functions_verified": [
+  "0x00000001406C5010"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "59950134af21137180f7967e28e33f86cceab9ae2f92e3be93eed635ee3d5f34",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:21:21",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

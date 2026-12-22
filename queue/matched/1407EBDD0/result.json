@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407EBDD0",
+ "target": "sub_00000001407EBDD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory, Section_1407EBDD0::~Section_1407EBDD0, Registry_140F799B0::~Registry_140F799B0, ??_GRegistry_140F799B0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001407EBDD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d9f976b3ba369d4033e653d084c23dc8f64ee13dc789dc810adb0f72aa078ce3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:12:06",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 08:51:37",
+   "released": "2026-12-14 08:57:15",
+   "reason": "original saves rsi but never uses it (LTCG/PGO spill)",
+   "compiles": 7,
+   "distance": 1010,
+   "last_problem": "sub_00000001407EBDD0: ours is 120 bytes, the original is 130",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

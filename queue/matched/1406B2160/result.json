@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406B2160",
+ "target": "sub_00000001406B2160",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406B2160"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9acd33c2bed29ca116c628e467b45ee9586340e6047010266bb4f5e95e1894c5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:23:32",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 17:49:43",
+   "released": "2026-12-16 17:55:09",
+   "reason": "156/154B: compared char inr8d/string pointerrdx versus edx/r8 adds2REXbytes. Prefetched-loop shape otherwise matches. Intrinsic/do-loop/helper/type/order/flat/c++17 tested.",
+   "compiles": 10,
+   "distance": 1002,
+   "last_problem": "sub_00000001406B2160: ours is 156 bytes, the original is 154",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

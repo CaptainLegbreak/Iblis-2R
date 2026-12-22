@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140785000",
+ "target": "sub_0000000140785000",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocMemory, FreeMemory, Max"
+ ],
+ "functions_verified": [
+  "0x0000000140785000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3d233b8e2a7ae86941fa8b78a949767ea69e896a4dcc00cefa8106b9e1bd5f6f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:10:14",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:22:34Z",
+   "released": "2026-12-22 09:27:16Z",
+   "reason": "near miss (363 vs 362): slot-pool allocate (24-byte slots, free list through slot+0, grow by half, min 2) with the 14076D540 alloc/free hook helpers. Keep one local for the slot array on both paths. Left: ours keeps the new capacity sign-extended in r14 where orig re-extends esi at each use; this pointer in rdi vs rbx.",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "Pool_140785000::sub_0000000140785000: ours is 363 bytes, the original is 362",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406B37A0",
+ "target": "sub_00000001406B37A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Base_1406B37A0::Base_1406B37A0, Derived_1406B37A0::Derived_1406B37A0, Object_1406B37A0::Object_1406B37A0"
+ ],
+ "functions_verified": [
+  "0x00000001406B37A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e1f16ee4c729da6cb77270fbc056cf48419456ace0490dd0f6098eaaf1697f90",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 01:46:37",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:02:32Z",
+   "released": "2026-12-22 09:14:10Z",
+   "reason": "58 bytes, two instructions out of place: everything is the original's but the stores of 1.0f to +0xB8 and of {1.0f,0} to +0xBC, which ours schedules up in front of the vtable store (between lea rax and mov [rbx],rax) where the original has only xorps there; the original emits them after the zero stores to +0xB4,+0xC4,+0xCE,+0xD0,+0xD4,+0x88. The source order that gets this close is: members 0xB4-0xD4, then 0x88-0xB0, then the memset of 0xE0-0xFF, 0xD8, then 0x100-0x124. Tried: all 924 interleavings (about 900 judged) of the zero and constant stores of that first group, the memset at every position, vtable in a base of its own or volatile, a 300-step search over statement orders. Not a statement-order problem any more; what keeps those two constants from being hoisted is missing.",
+   "compiles": 127,
+   "distance": 57,
+   "last_problem": "sub_00000001406B37A0: 58 byte(s) differ, first at +0x52: ours c7 83 b8 00 00 00 00 00 / original 0f 57 c0 48 89 03 33 c0",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

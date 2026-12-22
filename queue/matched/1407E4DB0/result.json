@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407E4DB0",
+ "target": "sub_00000001407E4DB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_00000001407E4DB0_Format, std::H$03::?$_Atomic_integral::operator--, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407E4DB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "21c38f33c0ef68aea0a411716a6a311f750c72e79397c173a213d6938aa4701d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:03:56",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 11:20:20",
+   "released": "2026-12-17 11:33:19",
+   "reason": "3 bytes off: retail puts the va_list at [rsp+0x30] and the temp string ref at [rsp+0x38]; ours swaps the two slots. Tried declaration order, scopes, inline assign/move helpers, a destructor on the ref and return by value",
+   "compiles": 18,
+   "distance": 3,
+   "last_problem": "sub_00000001407E4DB0: 3 byte(s) differ, first at +0x36: ours 38 48 8b f9 e8 00 00 00 / original 30 48 8b f9 e8 e1 a5 87",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

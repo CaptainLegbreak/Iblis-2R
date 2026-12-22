@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409F4560",
+ "target": "sub_00000001409F4560",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F4560"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "887add5efe33964294beed9a02fe36676317013774d5ba0093ca8a76bc7eab7b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:45:47",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:58:51",
+   "released": "2026-12-13 07:02:44",
+   "reason": "register allocation only: the original keeps pIndex in rbx (saved in the home slot) and loads pValues into rdx; ours keeps pIndex in r11, no save. Logic: i=max(*pIndex+1,first); scan uint16 values to first+count; store index or 0",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "sub_00000001409F4560: ours is 82 bytes, the original is 91",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

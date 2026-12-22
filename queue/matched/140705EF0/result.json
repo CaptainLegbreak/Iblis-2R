@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140705EF0",
+ "target": "sub_0000000140705EF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Second_140705EF0::operator=, Element_0000000140705EF0::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140705EF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3db30d27ac5709e851b1158bf53cbc8e047cf070a85d0078385ff72097fe3e1c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:16:50",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:09:01",
+   "released": "2026-12-13 08:13:05",
+   "reason": "copy-assign loop over 0xD8-byte elements: same calls and order, but the original saves rdi (lazily, after the empty-range test) and never uses it, a leftover of an inlined body that LTCG simplified; ours has no spare save (113 vs 120 B) with field calls, inline operator=, and three loop forms",
+   "compiles": 5,
+   "distance": 1007,
+   "last_problem": "sub_0000000140705EF0: ours is 113 bytes, the original is 120",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

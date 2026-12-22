@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140681720",
+ "target": "sub_0000000140681720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_93bd3279e5490395189cb145e3b1d970>::operator(), <lambda_93bd3279e5490395189cb145e3b1d970>::<lambda_93bd3279e5490395189cb145e3b1d970>"
+ ],
+ "functions_verified": [
+  "0x0000000140681720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6d4e8fa56806c280043a8b9ce601d64a5985d9d48d5e621b2b0d256340c90971",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:56:58",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-15 18:47:37",
+   "released": "2026-12-15 18:54:19",
+   "reason": "1-byte residue: first loop vtable load uses r8 where the original uses rax; 12 source shapes tried",
+   "compiles": 19,
+   "distance": 1001,
+   "last_problem": "sub_0000000140681720: ours is 147 bytes, the original is 146",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

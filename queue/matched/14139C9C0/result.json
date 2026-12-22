@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014139C9C0",
+ "target": "std::filebuf::overflow",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::DH::?$_Narrow_char_traits::to_char_type, std::DH::?$_Narrow_char_traits::eq_int_type, std::DH::?$_Narrow_char_traits::not_eof, std::DH::?$_Narrow_char_traits::eof, std::locale::id::id, _Fputc, std::D::DU?$char_traits::?$basic_streambuf::eback, std::D::DU?$char_traits::?$basic_streambuf::pptr, std::D::DU?$char_traits::?$basic_streambuf::setg, std::D::DU?$char_traits::?$basic_streambuf::epptr, std::D::DU?$char_traits::?$basic_streambuf::_Pninc, std::D::DU?$char_traits::?$basic_filebuf::_Reset_back, DDU_Mbstatet::?$codecvt::out"
+ ],
+ "functions_verified": [
+  "0x000000014139C9C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1f815f67bde532b4b29dcbd486818d58688c6fa44ad3d10d9115a28dcdcce6e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:47:10",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

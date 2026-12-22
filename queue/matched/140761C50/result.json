@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140761C50",
+ "target": "sub_0000000140761C50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AtA, UEntry_140761C50::?$AtS::operator[]"
+ ],
+ "functions_verified": [
+  "0x0000000140761C50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f7008dad8dd05b759212a33b89e49dc2c41bfa0d6c44a6f129ea2fda2f27486a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:03:15",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:00:23Z",
+   "released": "2026-12-22 07:12:04Z",
+   "reason": "1 byte: SIB base/index order on [r8+rax+0x198] (known SIB-order family); rest equal",
+   "compiles": 13,
+   "distance": 1,
+   "last_problem": "sub_0000000140761C50: 1 byte(s) differ, first at +0x68: ours 42 3b 8c 00 98 01 00 00 / original 41 3b 8c 00 98 01 00 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

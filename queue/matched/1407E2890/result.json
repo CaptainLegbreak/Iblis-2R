@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407E2890",
+ "target": "sub_00000001407E2890",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Element_1407E2890::~Element_1407E2890, ??_GElement_1407E2890@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001407E2890"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "15713bffbe9134807ef353ab97648ec2442f79a08f90ba44345650db5d0f6459",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:55:25",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 18:14:04",
+   "released": "2026-12-14 18:16:00",
+   "reason": "same as 1407E2800: vtable load in r8 instead of rax",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "sub_00000001407E2890: ours is 140 bytes, the original is 139",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

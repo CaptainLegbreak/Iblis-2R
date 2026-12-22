@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F77240",
+ "target": "sub_0000000140F77240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_58d275b2d971615c51855a91802aba22>::operator(), <lambda_58d275b2d971615c51855a91802aba22>::<lambda_58d275b2d971615c51855a91802aba22>"
+ ],
+ "functions_verified": [
+  "0x0000000140F77240"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "24aa7c1555afd58df9b7f2e7af734bf5ed73e895547e5bc0ba8f866d0f5a4745",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:47:14",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:15:12",
+   "released": "2026-12-13 00:21:33",
+   "reason": "78 vs 80 bytes: original stores +8 and +0xC as two dword stores (ours merges into one qword) and writes the vtable last after lea early; tried plain fn, vtable last, unsigned n0C, placement new with ctor",
+   "compiles": 10,
+   "distance": 1002,
+   "last_problem": "sub_0000000140F77240: ours is 78 bytes, the original is 80",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

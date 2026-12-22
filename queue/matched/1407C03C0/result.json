@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407C03C0",
+ "target": "sub_00000001407C03C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AtA, $$CBD::?$AtS::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001407C03C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a5ec87a1fe5401d89f50272adb4137ee719b460f8544e6a80df27410f8674a01",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:03:14",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 16:50:20",
+   "released": "2026-12-13 18:04:47",
+   "reason": "1 byte: lea base/index order; 7 forms tried (see NOTES.md); lane stopped by the user",
+   "compiles": 11,
+   "distance": 1,
+   "last_problem": "sub_00000001407C03C0: 1 byte(s) differ, first at +0x39: ours 4d 8d 04 09 4c 89 54 24 / original 4e 8d 04 09 4c 89 54 24",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

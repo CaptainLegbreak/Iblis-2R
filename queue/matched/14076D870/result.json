@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014076D870",
+ "target": "sub_000000014076D870",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocMemory, FreeMemory, Max"
+ ],
+ "functions_verified": [
+  "0x000000014076D870"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4666327c78d6b34fefa444fd28c2fd7ea61ca1a8ff7d5dac991993f0e3c248f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:09:36",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:08:44Z",
+   "released": "2026-12-22 04:16:02Z",
+   "reason": "0x58-slot pool alloc (free list through +0xC, grow by half min 2 via the EF8698/EF86A0 hooks, memset+memcpy, thread new slots, high-water max). Loop shape right with long long i + ++nNext; remaining: original keeps pool in rbx / new count in esi and re-sign-extends it (movsxd) for memset and nLast, ours zero-extends once into rbx (range known); high-water uses cmovg with a memory operand. 347 vs 346",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_000000014076D870: ours is 347 bytes, the original is 346",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406F6070",
+ "target": "sub_00000001406F6070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Element_1406F6070::Element_1406F6070, MoveIterator_1406F6070::MoveIterator_1406F6070, MoveIterator_1406F6070::operator*, MoveIterator_1406F6070::operator++, MoveIterator_1406F6070::operator!=, MoveIterator_1406F6070::operator-, CopyRange, Assign"
+ ],
+ "functions_verified": [
+  "0x00000001406F6070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "720a36e21ff68b7c3a56364ee495a2cff4443d26f8729a57925c0478492b0391",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:33:43",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-20 01:12:30",
+   "released": "2026-12-20 01:19:00",
+   "reason": "loop induction only: everything before the copy loop is byte-equal; the original keeps the source pointer plain and puts the +0xBC offset on a second destination pointer, ours offsets the source (flat record, 351-373 B) or copies the 24-byte tail as movups+movsd (nested tail struct, 339 B); loop forms, STL uninitialized_* and record shapes tried, see NOTES.md",
+   "compiles": 34,
+   "distance": 1005,
+   "last_problem": "sub_00000001406F6070: ours is 373 bytes, the original is 344",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

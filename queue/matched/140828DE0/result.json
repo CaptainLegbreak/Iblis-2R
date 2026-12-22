@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140828DE0",
+ "target": "sub_0000000140828DE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, SharedRef_140828DE0::SharedRef_140828DE0, SharedRef_140828DE0::SharedRef_140828DE0, SharedRef_140828DE0::SharedRef_140828DE0, SharedRef_140828DE0::~SharedRef_140828DE0"
+ ],
+ "functions_verified": [
+  "0x0000000140828DE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3fcdba89a4a66450569dcdd2d6497fc2f8a92bfe247fcd8831b9c6e52fdb5cf6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:38:27",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:55:52Z",
+   "released": "2026-12-22 08:06:21Z",
+   "reason": "register naming only; logic matches; notes in NOTES.md",
+   "compiles": 12,
+   "distance": 48,
+   "last_problem": "sub_0000000140828DE0: 48 byte(s) differ, first at +0x25: ours 4c 8b f8 f3 0f 7f 44 24 / original 48 8b e8 f3 0f 7f 44 24",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}
