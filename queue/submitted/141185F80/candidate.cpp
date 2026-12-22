@@ -6,7 +6,10 @@
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
 #include "google/protobuf/repeated_field.h"
+// the varint and limit functions of coded_stream.cc are inlined at every sub-message here
+#define inline __forceinline
 #include "google/protobuf/io/coded_stream_ltcg.h"
+#undef inline
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 #include <assert.h>
