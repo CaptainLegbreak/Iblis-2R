@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:35:10Z",
+  "released": "2026-12-22 09:40:45Z",
+  "reason": "Weapon-swap arm that has the UI focus. Candidate in work/ (279 vs 276) has the shrink-wrapped early return (setting check, then an inline helper) and the right callees; left: the original keeps each found arm in the same register and zeroes it when the class check fails, ours keeps a separate result register, plus a nop that aligns our class loop and the settings pointer in rdx (ours rax). Tried the class check as if/assign-null, a ternary, an explicit loop, a tail-recursive IsA (longer).",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "sub_00000001401E1290: ours is 289 bytes, the original is 276",
+  "best": true
+ }
+]
