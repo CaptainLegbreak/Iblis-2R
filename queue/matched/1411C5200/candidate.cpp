@@ -16,9 +16,9 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();   // 0x0
 void* sub_00000001411C5690();   // 0x00000001411C5690
 
 // the first message's descriptor
-extern void* g_0000000141F66960;   // 0x0000000141F66960
+extern void* EntityId_descriptor_;   // 0x0000000141F66960
 // the second message's descriptor
-extern void* g_0000000141F66970;   // 0x0000000141F66970
+extern void* Identity_descriptor_;   // 0x0000000141F66970
 // the second message's default instance
 extern void* g_0000000141E0FB78;   // 0x0000000141E0FB78
 // iblis: differs only the pointer is handled here; the teardown unit deletes it through its virtual destructor
@@ -40,6 +40,6 @@ inline void* SecondDefaultInstance_1411C5200()
 void sub_00000001411C5200(const void* pFileName)
 {
     sub_00000001411C5170();
-    InternalRegisterGeneratedMessage_1411C5200(g_0000000141F66960, sub_00000001411C5690());
-    InternalRegisterGeneratedMessage_1411C5200(g_0000000141F66970, SecondDefaultInstance_1411C5200());
+    InternalRegisterGeneratedMessage_1411C5200(EntityId_descriptor_, sub_00000001411C5690());
+    InternalRegisterGeneratedMessage_1411C5200(Identity_descriptor_, SecondDefaultInstance_1411C5200());
 }

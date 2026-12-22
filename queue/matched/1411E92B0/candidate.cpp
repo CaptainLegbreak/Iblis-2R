@@ -28,7 +28,7 @@ struct Message_1411E92B0 : Base_1411E92B0
     ~Message_1411E92B0();
 };
 
-extern Message_1411E92B0* const g_0000000141E0FD28;   // 0x0000000141E0FD28
+extern Message_1411E92B0* const LeaveRequest_default_instance_;   // 0x0000000141E0FD28
 
 // Message destructor: frees the two owned sub-messages unless this is the default instance, then destroys the metadata.
 // 0x00000001411E92B0
@@ -39,7 +39,7 @@ void sub_00000001411E92B0(Message_1411E92B0* pMessage)
 
 inline Message_1411E92B0::~Message_1411E92B0()
 {
-    if (this == g_0000000141E0FD28)
+    if (this == LeaveRequest_default_instance_)
         pVtbl = g_00000001417DA210;
     else
     {

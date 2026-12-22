@@ -16,13 +16,13 @@ struct Message
     SubMessage* pFirst;                 // 0x18
     SubMessage* pSecond;                // 0x20
 };
-extern Message* g_0000000141E0FE70;   // 0x0000000141E0FE70
+extern Message* GetGameAccountStateResponse_default_instance_;   // 0x0000000141E0FE70
 
 // 0x0000000141212C40
 void sub_0000000141212C40(Message* pThis)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pThis != g_0000000141E0FE70)
+    if (pThis != GetGameAccountStateResponse_default_instance_)
     {
         pThis->pVtbl = g_00000001417DF370;
         if (pThis->pFirst)

@@ -197,7 +197,7 @@ static void* g_0000000141E0FBB8;   // 0x0000000141E0FBB8
 extern const char g_00000001417D41D0[];   // 0x00000001417D41D0
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-static void* g_0000000141E0FBC0;   // 0x0000000141E0FBC0
+static void* VersionInfo_default_instance_;   // 0x0000000141E0FBC0
 extern const char g_00000001417D4268[];   // 0x00000001417D4268
 extern char g_00000001417D3F60[];   // 0x00000001417D3F60
 static void* g_0000000141E0FBD0;   // 0x0000000141E0FBD0
@@ -403,9 +403,9 @@ struct Links2_1411C99F0
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_0000000141E0FBC0 == nullptr)
+        if (VersionInfo_default_instance_ == nullptr)
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fauthentication_service_2eproto();
-        *(void**)((char*)this + 0x18) = (void*)g_0000000141E0FBC0;
+        *(void**)((char*)this + 0x18) = (void*)VersionInfo_default_instance_;
     }
 };
 
@@ -430,7 +430,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fauthentication_service_2eproto()
     g_0000000141E0FBE8 = (void*)new Object3_1411C99F0;
     g_0000000141E0FBE0 = (void*)new Object4_1411C99F0;
     g_0000000141E0FBB8 = (void*)new Object5_1411C99F0;
-    g_0000000141E0FBC0 = (void*)new Object6_1411C99F0;
+    VersionInfo_default_instance_ = (void*)new Object6_1411C99F0;
     Instance_141E0FBC8::default_instance_ = (Message_141E0FBC8*)new Object7_1411C99F0;
     g_0000000141E0FBD0 = (void*)new Object8_1411C99F0;
     g_0000000141E0FBD8 = (void*)new Object9_1411C99F0;

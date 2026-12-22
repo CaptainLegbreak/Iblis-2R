@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,174 +260,174 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();   // 0x000000014120D8E0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F67038;   // 0x0000000141F67038
+extern void* ResolveAccountRequest_descriptor_;   // 0x0000000141F67038
 struct Message;
 struct Message_141E0FE60
 {
     static Message* default_instance_;   // 0x0000000141E0FE60
 };
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* g_0000000141F66FC8;   // 0x0000000141F66FC8
-extern void* g_0000000141F67010;   // 0x0000000141F67010
+extern void* ResolveAccountRequest_reflection_;   // 0x0000000141F66FC8
+extern void* ResolveAccountResponse_descriptor_;   // 0x0000000141F67010
 struct Message_141E0FEC0
 {
     static Message* default_instance_;   // 0x0000000141E0FEC0
 };
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern void* g_0000000141F66FD0;   // 0x0000000141F66FD0
-extern void* g_0000000141F67108;   // 0x0000000141F67108
+extern void* ResolveAccountResponse_reflection_;   // 0x0000000141F66FD0
+extern void* GameAccountFlagUpdateRequest_descriptor_;   // 0x0000000141F67108
 struct Message_141E0FF18
 {
     static Message* default_instance_;   // 0x0000000141E0FF18
 };
 extern int g_0000000141749290[];   // 0x0000000141749290
-extern void* g_0000000141F66FA8;   // 0x0000000141F66FA8
-extern void* g_0000000141F66FF0;   // 0x0000000141F66FF0
+extern void* GameAccountFlagUpdateRequest_reflection_;   // 0x0000000141F66FA8
+extern void* SubscriptionUpdateRequest_descriptor_;   // 0x0000000141F66FF0
 extern void* g_0000000141E0FED0;   // 0x0000000141E0FED0
 extern const int g_0000000141749CD4_2[];   // 0x0000000141749CD4
-extern void* g_0000000141F66FF8;   // 0x0000000141F66FF8
-extern void* g_0000000141F67030;   // 0x0000000141F67030
+extern void* SubscriptionUpdateRequest_reflection_;   // 0x0000000141F66FF8
+extern void* SubscriptionUpdateResponse_descriptor_;   // 0x0000000141F67030
 extern void* g_0000000141E0FEE0;   // 0x0000000141E0FEE0
 extern const int g_0000000141749CD4_3[];   // 0x0000000141749CD4
-extern void* g_0000000141F67090;   // 0x0000000141F67090
-extern void* g_0000000141F67040;   // 0x0000000141F67040
-extern Message* g_0000000141E0FEE8;   // 0x0000000141E0FEE8
+extern void* SubscriptionUpdateResponse_reflection_;   // 0x0000000141F67090
+extern void* GetAccountStateRequest_descriptor_;   // 0x0000000141F67040
+extern Message* GetAccountStateRequest_default_instance_;   // 0x0000000141E0FEE8
 extern const int g_00000001417DEC20[];   // 0x00000001417DEC20
-extern void* g_0000000141F67128;   // 0x0000000141F67128
-extern void* g_0000000141F67120;   // 0x0000000141F67120
-extern Message* g_0000000141E0FF40;   // 0x0000000141E0FF40
+extern void* GetAccountStateRequest_reflection_;   // 0x0000000141F67128
+extern void* GetAccountStateResponse_descriptor_;   // 0x0000000141F67120
+extern Message* GetAccountStateResponse_default_instance_;   // 0x0000000141E0FF40
 extern const int g_000000014174A138_2[];   // 0x000000014174A138
-extern void* g_0000000141F66FB8;   // 0x0000000141F66FB8
-extern void* g_0000000141F670A0;   // 0x0000000141F670A0
+extern void* GetAccountStateResponse_reflection_;   // 0x0000000141F66FB8
+extern void* GetSignedAccountStateRequest_descriptor_;   // 0x0000000141F670A0
 struct Message_141E0FE68
 {
     static Message* default_instance_;   // 0x0000000141E0FE68
 };
 extern const int g_0000000141749CD4_4[];   // 0x0000000141749CD4
-extern void* g_0000000141F670C8;   // 0x0000000141F670C8
-extern void* g_0000000141F67100;   // 0x0000000141F67100
+extern void* GetSignedAccountStateRequest_reflection_;   // 0x0000000141F670C8
+extern void* GetSignedAccountStateResponse_descriptor_;   // 0x0000000141F67100
 extern void* g_0000000141E0FF00;   // 0x0000000141E0FF00
 extern const int g_0000000141749CD4_5[];   // 0x0000000141749CD4
-extern void* g_0000000141F670D0;   // 0x0000000141F670D0
-extern void* g_0000000141F66FD8;   // 0x0000000141F66FD8
+extern void* GetSignedAccountStateResponse_reflection_;   // 0x0000000141F670D0
+extern void* GetGameAccountStateRequest_descriptor_;   // 0x0000000141F66FD8
 struct Message_141212210;
 struct Message_141E0FEB8
 {
     static Message_141212210* default_instance_;   // 0x0000000141E0FEB8
 };
 extern int g_0000000141748AB8[];   // 0x0000000141748AB8
-extern void* g_0000000141F67158;   // 0x0000000141F67158
-extern void* g_0000000141F670B0;   // 0x0000000141F670B0
-extern Message* g_0000000141E0FE70;   // 0x0000000141E0FE70
+extern void* GetGameAccountStateRequest_reflection_;   // 0x0000000141F67158
+extern void* GetGameAccountStateResponse_descriptor_;   // 0x0000000141F670B0
+extern Message* GetGameAccountStateResponse_default_instance_;   // 0x0000000141E0FE70
 extern const int g_000000014174A138_3[];   // 0x000000014174A138
-extern void* g_0000000141F67000;   // 0x0000000141F67000
-extern void* g_0000000141F67148;   // 0x0000000141F67148
+extern void* GetGameAccountStateResponse_reflection_;   // 0x0000000141F67000
+extern void* GetLicensesRequest_descriptor_;   // 0x0000000141F67148
 struct Message_141E0FF20
 {
     static Message* default_instance_;   // 0x0000000141E0FF20
 };
 extern const int g_00000001417DECD0[];   // 0x00000001417DECD0
-extern void* g_0000000141F67110;   // 0x0000000141F67110
-extern void* g_0000000141F670F0;   // 0x0000000141F670F0
+extern void* GetLicensesRequest_reflection_;   // 0x0000000141F67110
+extern void* GetLicensesResponse_descriptor_;   // 0x0000000141F670F0
 extern void* g_0000000141E0FE98;   // 0x0000000141E0FE98
 extern const int g_0000000141749CD4_6[];   // 0x0000000141749CD4
-extern void* g_0000000141F67118;   // 0x0000000141F67118
-extern void* g_0000000141F66FE8;   // 0x0000000141F66FE8
+extern void* GetLicensesResponse_reflection_;   // 0x0000000141F67118
+extern void* GetGameSessionInfoRequest_descriptor_;   // 0x0000000141F66FE8
 struct Message_141E0FE90
 {
     static Message* default_instance_;   // 0x0000000141E0FE90
 };
 extern const int g_0000000141749CD4_7[];   // 0x0000000141749CD4
-extern void* g_0000000141F67160;   // 0x0000000141F67160
-extern void* g_0000000141F67058;   // 0x0000000141F67058
+extern void* GetGameSessionInfoRequest_reflection_;   // 0x0000000141F67160
+extern void* GetGameSessionInfoResponse_descriptor_;   // 0x0000000141F67058
 struct Message_141E0FF10
 {
     static Message* default_instance_;   // 0x0000000141E0FF10
 };
 extern const int g_0000000141749CD4_8[];   // 0x0000000141749CD4
-extern void* g_0000000141F67020;   // 0x0000000141F67020
-extern void* g_0000000141F670C0;   // 0x0000000141F670C0
-extern void* g_0000000141E0FEF8;   // 0x0000000141E0FEF8
+extern void* GetGameSessionInfoResponse_reflection_;   // 0x0000000141F67020
+extern void* GetGameTimeRemainingInfoRequest_descriptor_;   // 0x0000000141F670C0
+extern void* GetGameTimeRemainingInfoRequest_default_instance_;   // 0x0000000141E0FEF8
 extern const int g_0000000141749290_2[];   // 0x0000000141749290
-extern void* g_0000000141F67138;   // 0x0000000141F67138
-extern void* g_0000000141F67050;   // 0x0000000141F67050
+extern void* GetGameTimeRemainingInfoRequest_reflection_;   // 0x0000000141F67138
+extern void* GetGameTimeRemainingInfoResponse_descriptor_;   // 0x0000000141F67050
 struct Message_141E0FE80
 {
     static void* default_instance_;   // 0x0000000141E0FE80
 };
 extern const int g_0000000141749CD4_9[];   // 0x0000000141749CD4
-extern void* g_0000000141F67048;   // 0x0000000141F67048
-extern void* g_0000000141F67008;   // 0x0000000141F67008
+extern void* GetGameTimeRemainingInfoResponse_reflection_;   // 0x0000000141F67048
+extern void* GetCAISInfoRequest_descriptor_;   // 0x0000000141F67008
 struct Message_141E0FF08
 {
     static Message* default_instance_;   // 0x0000000141E0FF08
 };
 extern const int g_0000000141749CD4_10[];   // 0x0000000141749CD4
-extern void* g_0000000141F67140;   // 0x0000000141F67140
-extern void* g_0000000141F67078;   // 0x0000000141F67078
+extern void* GetCAISInfoRequest_reflection_;   // 0x0000000141F67140
+extern void* GetCAISInfoResponse_descriptor_;   // 0x0000000141F67078
 struct Message_141E0FE88
 {
     static void* default_instance_;   // 0x0000000141E0FE88
 };
 extern const int g_0000000141749CD4_11[];   // 0x0000000141749CD4
-extern void* g_0000000141F67060;   // 0x0000000141F67060
-extern void* g_0000000141F67070;   // 0x0000000141F67070
+extern void* GetCAISInfoResponse_reflection_;   // 0x0000000141F67060
+extern void* GetAuthorizedDataRequest_descriptor_;   // 0x0000000141F67070
 struct Message_141E0FEA0
 {
     static Message* default_instance_;   // 0x0000000141E0FEA0
 };
 extern const int g_000000014176F9E0[];   // 0x000000014176F9E0
-extern void* g_0000000141F670E0;   // 0x0000000141F670E0
-extern void* g_0000000141F66F90;   // 0x0000000141F66F90
+extern void* GetAuthorizedDataRequest_reflection_;   // 0x0000000141F670E0
+extern void* GetAuthorizedDataResponse_descriptor_;   // 0x0000000141F66F90
 extern void* g_0000000141E0FEC8;   // 0x0000000141E0FEC8
 extern const int g_0000000141749CD4_12[];   // 0x0000000141749CD4
-extern void* g_0000000141F670E8;   // 0x0000000141F670E8
-extern void* g_0000000141F66F98;   // 0x0000000141F66F98
+extern void* GetAuthorizedDataResponse_reflection_;   // 0x0000000141F670E8
+extern void* GetAccountInfoRequest_descriptor_;   // 0x0000000141F66F98
 struct Message_141E0FE78
 {
     static Message* default_instance_;   // 0x0000000141E0FE78
 };
 extern const int g_0000000141749CD4_13[];   // 0x0000000141749CD4
-extern void* g_0000000141F66FE0;   // 0x0000000141F66FE0
-extern void* g_0000000141F66FC0;   // 0x0000000141F66FC0
+extern void* GetAccountInfoRequest_reflection_;   // 0x0000000141F66FE0
+extern void* GetAccountInfoResponse_descriptor_;   // 0x0000000141F66FC0
 struct Message_141E0FF30
 {
     static void* default_instance_;   // 0x0000000141E0FF30
 };
 extern const int g_0000000141749CD4_14[];   // 0x0000000141749CD4
-extern void* g_0000000141F670F8;   // 0x0000000141F670F8
-extern void* g_0000000141F670B8;   // 0x0000000141F670B8
+extern void* GetAccountInfoResponse_reflection_;   // 0x0000000141F670F8
+extern void* GetAccountPlatformRestrictionsRequest_descriptor_;   // 0x0000000141F670B8
 struct Message_141E0FED8
 {
     static Message* default_instance_;   // 0x0000000141E0FED8
 };
 extern const int g_0000000141749CD4_15[];   // 0x0000000141749CD4
-extern void* g_0000000141F66FA0;   // 0x0000000141F66FA0
-extern void* g_0000000141F67088;   // 0x0000000141F67088
+extern void* GetAccountPlatformRestrictionsRequest_reflection_;   // 0x0000000141F66FA0
+extern void* GetAccountPlatformRestrictionsResponse_descriptor_;   // 0x0000000141F67088
 struct Message_141E0FEA8
 {
     static void* default_instance_;   // 0x0000000141E0FEA8
 };
 extern const int g_0000000141749CD4_16[];   // 0x0000000141749CD4
-extern void* g_0000000141F67068;   // 0x0000000141F67068
-extern void* g_0000000141F67098;   // 0x0000000141F67098
-extern Message* g_0000000141E0FF28;   // 0x0000000141E0FF28
+extern void* GetAccountPlatformRestrictionsResponse_reflection_;   // 0x0000000141F67068
+extern void* AccountStateNotification_descriptor_;   // 0x0000000141F67098
+extern Message* AccountStateNotification_default_instance_;   // 0x0000000141E0FF28
 extern const int g_0000000141748AB8_2[];   // 0x0000000141748AB8
-extern void* g_0000000141F67150;   // 0x0000000141F67150
-extern void* g_0000000141F670A8;   // 0x0000000141F670A8
-extern Message* g_0000000141E0FEB0;   // 0x0000000141E0FEB0
+extern void* AccountStateNotification_reflection_;   // 0x0000000141F67150
+extern void* GameAccountStateNotification_descriptor_;   // 0x0000000141F670A8
+extern Message* GameAccountStateNotification_default_instance_;   // 0x0000000141E0FEB0
 extern const int g_0000000141748AB8_3[];   // 0x0000000141748AB8
-extern void* g_0000000141F67080;   // 0x0000000141F67080
-extern void* g_0000000141F67130;   // 0x0000000141F67130
+extern void* GameAccountStateNotification_reflection_;   // 0x0000000141F67080
+extern void* GameAccountNotification_descriptor_;   // 0x0000000141F67130
 struct Message_141219DB0;
 struct Message_141E0FEF0
 {
     static Message_141219DB0* default_instance_;   // 0x0000000141E0FEF0
 };
 extern const int g_00000001417DEA48[];   // 0x00000001417DEA48
-extern void* g_0000000141F670D8;   // 0x0000000141F670D8
-extern void* g_0000000141F67018;   // 0x0000000141F67018
-extern void* g_0000000141F66FB0;   // 0x0000000141F66FB0
+extern void* GameAccountNotification_reflection_;   // 0x0000000141F670D8
+extern void* GameAccountSessionNotification_descriptor_;   // 0x0000000141F67018
+extern void* GameAccountSessionNotification_reflection_;   // 0x0000000141F66FB0
 struct Message_141E0FF38
 {
     static Message* default_instance_;   // 0x0000000141E0FF38
@@ -442,176 +442,176 @@ void sub_000000014120B640()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/account_service.proto"));
 #line 127 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\account_service.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F67038 = (void*)file->message_type(0);
+    ResolveAccountRequest_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67038, (Message_140712050* const&)Message_141E0FE60::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)ResolveAccountRequest_descriptor_, (Message_140712050* const&)Message_141E0FE60::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F66FC8 = pReflection1;
-    g_0000000141F67010 = pDescriptor1;
+    ResolveAccountRequest_reflection_ = pReflection1;
+    ResolveAccountResponse_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67010, (Message_140712050* const&)Message_141E0FEC0::default_instance_, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)ResolveAccountResponse_descriptor_, (Message_140712050* const&)Message_141E0FEC0::default_instance_, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141F66FD0 = pReflection3;
-    g_0000000141F67108 = pDescriptor3;
+    ResolveAccountResponse_reflection_ = pReflection3;
+    GameAccountFlagUpdateRequest_descriptor_ = pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67108, (Message_140712050* const&)Message_141E0FF18::default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GameAccountFlagUpdateRequest_descriptor_, (Message_140712050* const&)Message_141E0FF18::default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor5 = (void*)file->message_type(3);
-    g_0000000141F66FA8 = pReflection5;
-    g_0000000141F66FF0 = pDescriptor5;
+    GameAccountFlagUpdateRequest_reflection_ = pReflection5;
+    SubscriptionUpdateRequest_descriptor_ = pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66FF0, (Message_140712050* const&)g_0000000141E0FED0, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)SubscriptionUpdateRequest_descriptor_, (Message_140712050* const&)g_0000000141E0FED0, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor7 = (void*)file->message_type(4);
-    g_0000000141F66FF8 = pReflection7;
-    g_0000000141F67030 = pDescriptor7;
+    SubscriptionUpdateRequest_reflection_ = pReflection7;
+    SubscriptionUpdateResponse_descriptor_ = pDescriptor7;
     GeneratedMessageReflection_140712050* pReflection9 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67030, (Message_140712050* const&)g_0000000141E0FEE0, (const int*)g_0000000141749CD4_3, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)SubscriptionUpdateResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FEE0, (const int*)g_0000000141749CD4_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor9 = (void*)file->message_type(5);
-    g_0000000141F67090 = pReflection9;
-    g_0000000141F67040 = pDescriptor9;
+    SubscriptionUpdateResponse_reflection_ = pReflection9;
+    GetAccountStateRequest_descriptor_ = pDescriptor9;
     GeneratedMessageReflection_140712050* pReflection11 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67040, (Message_140712050* const&)g_0000000141E0FEE8, (const int*)g_00000001417DEC20, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetAccountStateRequest_descriptor_, (Message_140712050* const&)GetAccountStateRequest_default_instance_, (const int*)g_00000001417DEC20, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor11 = (void*)file->message_type(6);
-    g_0000000141F67128 = pReflection11;
-    g_0000000141F67120 = pDescriptor11;
+    GetAccountStateRequest_reflection_ = pReflection11;
+    GetAccountStateResponse_descriptor_ = pDescriptor11;
     GeneratedMessageReflection_140712050* pReflection13 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67120, (Message_140712050* const&)g_0000000141E0FF40, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetAccountStateResponse_descriptor_, (Message_140712050* const&)GetAccountStateResponse_default_instance_, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor13 = (void*)file->message_type(7);
-    g_0000000141F66FB8 = pReflection13;
-    g_0000000141F670A0 = pDescriptor13;
+    GetAccountStateResponse_reflection_ = pReflection13;
+    GetSignedAccountStateRequest_descriptor_ = pDescriptor13;
     GeneratedMessageReflection_140712050* pReflection15 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F670A0, (Message_140712050* const&)Message_141E0FE68::default_instance_, (const int*)g_0000000141749CD4_4, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetSignedAccountStateRequest_descriptor_, (Message_140712050* const&)Message_141E0FE68::default_instance_, (const int*)g_0000000141749CD4_4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor15 = (void*)file->message_type(8);
-    g_0000000141F670C8 = pReflection15;
-    g_0000000141F67100 = pDescriptor15;
+    GetSignedAccountStateRequest_reflection_ = pReflection15;
+    GetSignedAccountStateResponse_descriptor_ = pDescriptor15;
     GeneratedMessageReflection_140712050* pReflection17 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67100, (Message_140712050* const&)g_0000000141E0FF00, (const int*)g_0000000141749CD4_5, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetSignedAccountStateResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FF00, (const int*)g_0000000141749CD4_5, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor17 = (void*)file->message_type(9);
-    g_0000000141F670D0 = pReflection17;
-    g_0000000141F66FD8 = pDescriptor17;
+    GetSignedAccountStateResponse_reflection_ = pReflection17;
+    GetGameAccountStateRequest_descriptor_ = pDescriptor17;
     GeneratedMessageReflection_140712050* pReflection19 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66FD8, (Message_140712050* const&)Message_141E0FEB8::default_instance_, (const int*)g_0000000141748AB8, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetGameAccountStateRequest_descriptor_, (Message_140712050* const&)Message_141E0FEB8::default_instance_, (const int*)g_0000000141748AB8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor19 = (void*)file->message_type(10);
-    g_0000000141F67158 = pReflection19;
-    g_0000000141F670B0 = pDescriptor19;
+    GetGameAccountStateRequest_reflection_ = pReflection19;
+    GetGameAccountStateResponse_descriptor_ = pDescriptor19;
     GeneratedMessageReflection_140712050* pReflection21 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F670B0, (Message_140712050* const&)g_0000000141E0FE70, (const int*)g_000000014174A138_3, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetGameAccountStateResponse_descriptor_, (Message_140712050* const&)GetGameAccountStateResponse_default_instance_, (const int*)g_000000014174A138_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor21 = (void*)file->message_type(11);
-    g_0000000141F67000 = pReflection21;
-    g_0000000141F67148 = pDescriptor21;
+    GetGameAccountStateResponse_reflection_ = pReflection21;
+    GetLicensesRequest_descriptor_ = pDescriptor21;
     GeneratedMessageReflection_140712050* pReflection23 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67148, (Message_140712050* const&)Message_141E0FF20::default_instance_, (const int*)g_00000001417DECD0, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetLicensesRequest_descriptor_, (Message_140712050* const&)Message_141E0FF20::default_instance_, (const int*)g_00000001417DECD0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor23 = (void*)file->message_type(12);
-    g_0000000141F67110 = pReflection23;
-    g_0000000141F670F0 = pDescriptor23;
+    GetLicensesRequest_reflection_ = pReflection23;
+    GetLicensesResponse_descriptor_ = pDescriptor23;
     GeneratedMessageReflection_140712050* pReflection25 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F670F0, (Message_140712050* const&)g_0000000141E0FE98, (const int*)g_0000000141749CD4_6, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetLicensesResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FE98, (const int*)g_0000000141749CD4_6, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor25 = (void*)file->message_type(13);
-    g_0000000141F67118 = pReflection25;
-    g_0000000141F66FE8 = pDescriptor25;
+    GetLicensesResponse_reflection_ = pReflection25;
+    GetGameSessionInfoRequest_descriptor_ = pDescriptor25;
     GeneratedMessageReflection_140712050* pReflection27 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66FE8, (Message_140712050* const&)Message_141E0FE90::default_instance_, (const int*)g_0000000141749CD4_7, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetGameSessionInfoRequest_descriptor_, (Message_140712050* const&)Message_141E0FE90::default_instance_, (const int*)g_0000000141749CD4_7, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor27 = (void*)file->message_type(14);
-    g_0000000141F67160 = pReflection27;
-    g_0000000141F67058 = pDescriptor27;
+    GetGameSessionInfoRequest_reflection_ = pReflection27;
+    GetGameSessionInfoResponse_descriptor_ = pDescriptor27;
     GeneratedMessageReflection_140712050* pReflection29 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67058, (Message_140712050* const&)Message_141E0FF10::default_instance_, (const int*)g_0000000141749CD4_8, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetGameSessionInfoResponse_descriptor_, (Message_140712050* const&)Message_141E0FF10::default_instance_, (const int*)g_0000000141749CD4_8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor29 = (void*)file->message_type(15);
-    g_0000000141F67020 = pReflection29;
-    g_0000000141F670C0 = pDescriptor29;
+    GetGameSessionInfoResponse_reflection_ = pReflection29;
+    GetGameTimeRemainingInfoRequest_descriptor_ = pDescriptor29;
     GeneratedMessageReflection_140712050* pReflection31 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F670C0, (Message_140712050* const&)g_0000000141E0FEF8, (const int*)g_0000000141749290_2, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetGameTimeRemainingInfoRequest_descriptor_, (Message_140712050* const&)GetGameTimeRemainingInfoRequest_default_instance_, (const int*)g_0000000141749290_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor31 = (void*)file->message_type(16);
-    g_0000000141F67138 = pReflection31;
-    g_0000000141F67050 = pDescriptor31;
+    GetGameTimeRemainingInfoRequest_reflection_ = pReflection31;
+    GetGameTimeRemainingInfoResponse_descriptor_ = pDescriptor31;
     GeneratedMessageReflection_140712050* pReflection33 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67050, (Message_140712050* const&)Message_141E0FE80::default_instance_, (const int*)g_0000000141749CD4_9, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetGameTimeRemainingInfoResponse_descriptor_, (Message_140712050* const&)Message_141E0FE80::default_instance_, (const int*)g_0000000141749CD4_9, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor33 = (void*)file->message_type(17);
-    g_0000000141F67048 = pReflection33;
-    g_0000000141F67008 = pDescriptor33;
+    GetGameTimeRemainingInfoResponse_reflection_ = pReflection33;
+    GetCAISInfoRequest_descriptor_ = pDescriptor33;
     GeneratedMessageReflection_140712050* pReflection35 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67008, (Message_140712050* const&)Message_141E0FF08::default_instance_, (const int*)g_0000000141749CD4_10, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetCAISInfoRequest_descriptor_, (Message_140712050* const&)Message_141E0FF08::default_instance_, (const int*)g_0000000141749CD4_10, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor35 = (void*)file->message_type(18);
-    g_0000000141F67140 = pReflection35;
-    g_0000000141F67078 = pDescriptor35;
+    GetCAISInfoRequest_reflection_ = pReflection35;
+    GetCAISInfoResponse_descriptor_ = pDescriptor35;
     GeneratedMessageReflection_140712050* pReflection37 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67078, (Message_140712050* const&)Message_141E0FE88::default_instance_, (const int*)g_0000000141749CD4_11, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetCAISInfoResponse_descriptor_, (Message_140712050* const&)Message_141E0FE88::default_instance_, (const int*)g_0000000141749CD4_11, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor37 = (void*)file->message_type(19);
-    g_0000000141F67060 = pReflection37;
-    g_0000000141F67070 = pDescriptor37;
+    GetCAISInfoResponse_reflection_ = pReflection37;
+    GetAuthorizedDataRequest_descriptor_ = pDescriptor37;
     GeneratedMessageReflection_140712050* pReflection39 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67070, (Message_140712050* const&)Message_141E0FEA0::default_instance_, (const int*)g_000000014176F9E0, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetAuthorizedDataRequest_descriptor_, (Message_140712050* const&)Message_141E0FEA0::default_instance_, (const int*)g_000000014176F9E0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
     void* pDescriptor39 = (void*)file->message_type(20);
-    g_0000000141F670E0 = pReflection39;
-    g_0000000141F66F90 = pDescriptor39;
+    GetAuthorizedDataRequest_reflection_ = pReflection39;
+    GetAuthorizedDataResponse_descriptor_ = pDescriptor39;
     GeneratedMessageReflection_140712050* pReflection41 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66F90, (Message_140712050* const&)g_0000000141E0FEC8, (const int*)g_0000000141749CD4_12, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetAuthorizedDataResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FEC8, (const int*)g_0000000141749CD4_12, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor41 = (void*)file->message_type(21);
-    g_0000000141F670E8 = pReflection41;
-    g_0000000141F66F98 = pDescriptor41;
+    GetAuthorizedDataResponse_reflection_ = pReflection41;
+    GetAccountInfoRequest_descriptor_ = pDescriptor41;
     GeneratedMessageReflection_140712050* pReflection43 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66F98, (Message_140712050* const&)Message_141E0FE78::default_instance_, (const int*)g_0000000141749CD4_13, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetAccountInfoRequest_descriptor_, (Message_140712050* const&)Message_141E0FE78::default_instance_, (const int*)g_0000000141749CD4_13, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor43 = (void*)file->message_type(22);
-    g_0000000141F66FE0 = pReflection43;
-    g_0000000141F66FC0 = pDescriptor43;
+    GetAccountInfoRequest_reflection_ = pReflection43;
+    GetAccountInfoResponse_descriptor_ = pDescriptor43;
     GeneratedMessageReflection_140712050* pReflection45 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66FC0, (Message_140712050* const&)Message_141E0FF30::default_instance_, (const int*)g_0000000141749CD4_14, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetAccountInfoResponse_descriptor_, (Message_140712050* const&)Message_141E0FF30::default_instance_, (const int*)g_0000000141749CD4_14, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor45 = (void*)file->message_type(23);
-    g_0000000141F670F8 = pReflection45;
-    g_0000000141F670B8 = pDescriptor45;
+    GetAccountInfoResponse_reflection_ = pReflection45;
+    GetAccountPlatformRestrictionsRequest_descriptor_ = pDescriptor45;
     GeneratedMessageReflection_140712050* pReflection47 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F670B8, (Message_140712050* const&)Message_141E0FED8::default_instance_, (const int*)g_0000000141749CD4_15, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetAccountPlatformRestrictionsRequest_descriptor_, (Message_140712050* const&)Message_141E0FED8::default_instance_, (const int*)g_0000000141749CD4_15, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor47 = (void*)file->message_type(24);
-    g_0000000141F66FA0 = pReflection47;
-    g_0000000141F67088 = pDescriptor47;
+    GetAccountPlatformRestrictionsRequest_reflection_ = pReflection47;
+    GetAccountPlatformRestrictionsResponse_descriptor_ = pDescriptor47;
     GeneratedMessageReflection_140712050* pReflection49 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67088, (Message_140712050* const&)Message_141E0FEA8::default_instance_, (const int*)g_0000000141749CD4_16, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetAccountPlatformRestrictionsResponse_descriptor_, (Message_140712050* const&)Message_141E0FEA8::default_instance_, (const int*)g_0000000141749CD4_16, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor49 = (void*)file->message_type(25);
-    g_0000000141F67068 = pReflection49;
-    g_0000000141F67098 = pDescriptor49;
+    GetAccountPlatformRestrictionsResponse_reflection_ = pReflection49;
+    AccountStateNotification_descriptor_ = pDescriptor49;
     GeneratedMessageReflection_140712050* pReflection51 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67098, (Message_140712050* const&)g_0000000141E0FF28, (const int*)g_0000000141748AB8_2, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)AccountStateNotification_descriptor_, (Message_140712050* const&)AccountStateNotification_default_instance_, (const int*)g_0000000141748AB8_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor51 = (void*)file->message_type(26);
-    g_0000000141F67150 = pReflection51;
-    g_0000000141F670A8 = pDescriptor51;
+    AccountStateNotification_reflection_ = pReflection51;
+    GameAccountStateNotification_descriptor_ = pDescriptor51;
     GeneratedMessageReflection_140712050* pReflection53 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F670A8, (Message_140712050* const&)g_0000000141E0FEB0, (const int*)g_0000000141748AB8_3, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GameAccountStateNotification_descriptor_, (Message_140712050* const&)GameAccountStateNotification_default_instance_, (const int*)g_0000000141748AB8_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor53 = (void*)file->message_type(27);
-    g_0000000141F67080 = pReflection53;
-    g_0000000141F67130 = pDescriptor53;
+    GameAccountStateNotification_reflection_ = pReflection53;
+    GameAccountNotification_descriptor_ = pDescriptor53;
     GeneratedMessageReflection_140712050* pReflection55 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67130, (Message_140712050* const&)Message_141E0FEF0::default_instance_, (const int*)g_00000001417DEA48, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GameAccountNotification_descriptor_, (Message_140712050* const&)Message_141E0FEF0::default_instance_, (const int*)g_00000001417DEA48, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
     void* pDescriptor55 = (void*)file->message_type(28);
-    g_0000000141F670D8 = pReflection55;
-    g_0000000141F67018 = pDescriptor55;
-    g_0000000141F66FB0 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67018, (Message_140712050* const&)Message_141E0FF38::default_instance_, (const int*)g_000000014174A138_4, 0x10, 0x8, -1,
+    GameAccountNotification_reflection_ = pReflection55;
+    GameAccountSessionNotification_descriptor_ = pDescriptor55;
+    GameAccountSessionNotification_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)GameAccountSessionNotification_descriptor_, (Message_140712050* const&)Message_141E0FF38::default_instance_, (const int*)g_000000014174A138_4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
 }

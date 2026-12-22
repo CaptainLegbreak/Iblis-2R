@@ -1,5 +1,5 @@
 struct Message;
-extern Message* g_0000000141E0FD60;   // 0x0000000141E0FD60
+extern Message* SetPrivacyLevelRequest_default_instance_;   // 0x0000000141E0FD60
 extern char g_00000001417DA2A8[];   // 0x00000001417DA2A8
 extern char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
@@ -22,7 +22,7 @@ struct GeneratedMessage
 void sub_00000001411E68B0(GeneratedMessage* __restrict pThis)
 {
     pThis->pVtbl = g_00000001417DA2A8;
-    if ((void*)pThis != (void*)g_0000000141E0FD60)
+    if ((void*)pThis != (void*)SetPrivacyLevelRequest_default_instance_)
     {
         delete pThis->pFirst;
         delete pThis->pSecond;

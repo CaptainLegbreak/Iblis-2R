@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,25 +260,25 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_list_types_2eproto();   // 0x00000001412291B0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F67270;   // 0x0000000141F67270
+extern void* BlockedPlayer_descriptor_;   // 0x0000000141F67270
 struct Deletable_00000001412290C0;
 extern Deletable_00000001412290C0* g_0000000141E0FFD8;   // 0x0000000141E0FFD8
 extern int g_0000000141748AB8[];   // 0x0000000141748AB8
-extern void* g_0000000141F67290;   // 0x0000000141F67290
-extern void* g_0000000141F67278;   // 0x0000000141F67278
+extern void* BlockedPlayer_reflection_;   // 0x0000000141F67290
+extern void* BlockPlayerOptions_descriptor_;   // 0x0000000141F67278
 extern Deletable_00000001412290C0* g_0000000141E0FFD0;   // 0x0000000141E0FFD0
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern void* g_0000000141F67298;   // 0x0000000141F67298
-extern void* g_0000000141F67288;   // 0x0000000141F67288
+extern void* BlockPlayerOptions_reflection_;   // 0x0000000141F67298
+extern void* UnblockPlayerOptions_descriptor_;   // 0x0000000141F67288
 extern Deletable_00000001412290C0* g_0000000141E0FFC0;   // 0x0000000141E0FFC0
 extern const int g_0000000141749CD4_2[];   // 0x0000000141749CD4
-extern void* g_0000000141F672A8;   // 0x0000000141F672A8
-extern void* g_0000000141F672A0;   // 0x0000000141F672A0
+extern void* UnblockPlayerOptions_reflection_;   // 0x0000000141F672A8
+extern void* UnblockPlayerAssignment_descriptor_;   // 0x0000000141F672A0
 extern Deletable_00000001412290C0* g_0000000141E0FFC8;   // 0x0000000141E0FFC8
 extern const int g_0000000141749CD4_3[];   // 0x0000000141749CD4
-extern void* g_0000000141F67268;   // 0x0000000141F67268
-extern void* g_0000000141F672B0;   // 0x0000000141F672B0
-extern void* g_0000000141F67260;   // 0x0000000141F67260
+extern void* UnblockPlayerAssignment_reflection_;   // 0x0000000141F67268
+extern void* BlockListState_descriptor_;   // 0x0000000141F672B0
+extern void* BlockListState_reflection_;   // 0x0000000141F67260
 extern Deletable_00000001412290C0* g_0000000141E0FFB8;   // 0x0000000141E0FFB8
 extern const int g_0000000141749CD4_4[];   // 0x0000000141749CD4
 
@@ -290,32 +290,32 @@ void sub_0000000141228990()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v1/block_list_types.proto"));
 #line 56 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\block_list_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F67270 = (void*)file->message_type(0);
+    BlockedPlayer_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67270, (Message_140712050* const&)g_0000000141E0FFD8, (const int*)g_0000000141748AB8, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)BlockedPlayer_descriptor_, (Message_140712050* const&)g_0000000141E0FFD8, (const int*)g_0000000141748AB8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F67290 = pReflection1;
-    g_0000000141F67278 = pDescriptor1;
+    BlockedPlayer_reflection_ = pReflection1;
+    BlockPlayerOptions_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67278, (Message_140712050* const&)g_0000000141E0FFD0, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)BlockPlayerOptions_descriptor_, (Message_140712050* const&)g_0000000141E0FFD0, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141F67298 = pReflection3;
-    g_0000000141F67288 = pDescriptor3;
+    BlockPlayerOptions_reflection_ = pReflection3;
+    UnblockPlayerOptions_descriptor_ = pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67288, (Message_140712050* const&)g_0000000141E0FFC0, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)UnblockPlayerOptions_descriptor_, (Message_140712050* const&)g_0000000141E0FFC0, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor5 = (void*)file->message_type(3);
-    g_0000000141F672A8 = pReflection5;
-    g_0000000141F672A0 = pDescriptor5;
+    UnblockPlayerOptions_reflection_ = pReflection5;
+    UnblockPlayerAssignment_descriptor_ = pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F672A0, (Message_140712050* const&)g_0000000141E0FFC8, (const int*)g_0000000141749CD4_3, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)UnblockPlayerAssignment_descriptor_, (Message_140712050* const&)g_0000000141E0FFC8, (const int*)g_0000000141749CD4_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor7 = (void*)file->message_type(4);
-    g_0000000141F67268 = pReflection7;
-    g_0000000141F672B0 = pDescriptor7;
-    g_0000000141F67260 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F672B0, (Message_140712050* const&)g_0000000141E0FFB8, (const int*)g_0000000141749CD4_4, 0x10, 0x8, -1,
+    UnblockPlayerAssignment_reflection_ = pReflection7;
+    BlockListState_descriptor_ = pDescriptor7;
+    BlockListState_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)BlockListState_descriptor_, (Message_140712050* const&)g_0000000141E0FFB8, (const int*)g_0000000141749CD4_4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
 }

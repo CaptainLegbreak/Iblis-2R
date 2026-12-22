@@ -163,7 +163,7 @@ struct Message_00000001411D2B70
 };
 static const char* const s_marker_00000001411D2B70 = "Message_00000001411D2B70::MergeFrom(";   // 0x00000001411D2B70
 
-extern void* g_0000000141E100A8;   // 0x0000000141E100A8
+extern void* AcceptInvitationRequest_default_instance_;   // 0x0000000141E100A8
 
 struct Default_141E100A8
 {
@@ -198,7 +198,7 @@ void Message_00000001412421E0::MergeFrom(const Message_00000001412421E0& from)
         }
         if (from.has_20())
         {
-            reinterpret_cast<Message_00000001411D2B70*>(sub_000000014123AEA0(reinterpret_cast<Msg_000000014123AEA0*>(this)))->MergeFrom(*reinterpret_cast<Message_00000001411D2B70*>(from.f_20 ? from.f_20 : reinterpret_cast<Default_141E100A8*>(g_0000000141E100A8)->f_20));
+            reinterpret_cast<Message_00000001411D2B70*>(sub_000000014123AEA0(reinterpret_cast<Msg_000000014123AEA0*>(this)))->MergeFrom(*reinterpret_cast<Message_00000001411D2B70*>(from.f_20 ? from.f_20 : reinterpret_cast<Default_141E100A8*>(AcceptInvitationRequest_default_instance_)->f_20));
         }
     }
     sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);

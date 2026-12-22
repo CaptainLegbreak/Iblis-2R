@@ -169,15 +169,15 @@ static const char* const s_marker_00000001411765B0 = "Message_00000001411765B0::
 Value_1411036F0* sub_00000001411036F0(Owner_1411036F0* pThis);   // 0x00000001411036F0
 struct SubMerge_14119D330
 {
-    void sub_000000014119D330(const void* pFrom);   // 0x000000014119D330
+    void MergeFrom(const void* pFrom);   // 0x000000014119D330
 };
 Child_1411039E0* sub_00000001411039E0(Message_1411039E0* pThis);   // 0x00000001411039E0
 struct SubMerge_14119E410
 {
-    void sub_000000014119E410(const void* pFrom);   // 0x000000014119E410
+    void MergeFrom(const void* pFrom);   // 0x000000014119E410
 };
 
-extern void* g_0000000141E0FD50;   // 0x0000000141E0FD50
+extern void* AssignRoleRequest_default_instance_;   // 0x0000000141E0FD50
 
 struct Default_141E0FD50
 {
@@ -211,15 +211,15 @@ void Message_00000001411EB3F0::MergeFrom(const Message_00000001411EB3F0& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<Message_00000001411765B0*>(sub_0000000140C60AA0(reinterpret_cast<Owner_0000000140C60AA0*>(this)))->MergeFrom(*reinterpret_cast<Message_00000001411765B0*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E0FD50*>(g_0000000141E0FD50)->f_18));
+            reinterpret_cast<Message_00000001411765B0*>(sub_0000000140C60AA0(reinterpret_cast<Owner_0000000140C60AA0*>(this)))->MergeFrom(*reinterpret_cast<Message_00000001411765B0*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E0FD50*>(AssignRoleRequest_default_instance_)->f_18));
         }
         if (from.has_20())
         {
-            reinterpret_cast<SubMerge_14119D330*>(sub_00000001411036F0(reinterpret_cast<Owner_1411036F0*>(this)))->sub_000000014119D330(from.f_20 ? from.f_20 : reinterpret_cast<Default_141E0FD50*>(g_0000000141E0FD50)->f_20);
+            reinterpret_cast<SubMerge_14119D330*>(sub_00000001411036F0(reinterpret_cast<Owner_1411036F0*>(this)))->MergeFrom(from.f_20 ? from.f_20 : reinterpret_cast<Default_141E0FD50*>(AssignRoleRequest_default_instance_)->f_20);
         }
         if (from.has_28())
         {
-            reinterpret_cast<SubMerge_14119E410*>(sub_00000001411039E0(reinterpret_cast<Message_1411039E0*>(this)))->sub_000000014119E410(from.f_28 ? from.f_28 : reinterpret_cast<Default_141E0FD50*>(g_0000000141E0FD50)->f_28);
+            reinterpret_cast<SubMerge_14119E410*>(sub_00000001411039E0(reinterpret_cast<Message_1411039E0*>(this)))->MergeFrom(from.f_28 ? from.f_28 : reinterpret_cast<Default_141E0FD50*>(AssignRoleRequest_default_instance_)->f_28);
         }
     }
     sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);

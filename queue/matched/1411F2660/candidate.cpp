@@ -7,7 +7,7 @@ struct Owned_1411F2660
 struct Message1411F2EC0;
 extern void* g_00000001417DA178[];   // 0x00000001417DA178
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern Message1411F2EC0* g_0000000141E0FCE8;   // 0x0000000141E0FCE8
+extern Message1411F2EC0* AttributeChangedNotification_default_instance_;   // 0x0000000141E0FCE8
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
@@ -63,7 +63,7 @@ struct Message_1411F2660 : Base_1411F2660
 void sub_00000001411F2660(Message_1411F2660* pMessage)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if ((void*)pMessage != (void*)g_0000000141E0FCE8)
+    if ((void*)pMessage != (void*)AttributeChangedNotification_default_instance_)
     {
         pMessage->pVtbl = g_00000001417DA178;
         if (pMessage->pOwned18)

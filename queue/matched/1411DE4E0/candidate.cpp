@@ -156,44 +156,44 @@ struct Message_1411F68F0
 {
     static Message_1411F68F0* default_instance_;   // 0x0000000141E0FCA8
 };
-extern void* g_0000000141F66D20;   // 0x0000000141F66D20
-extern void* g_0000000141F66D48;   // 0x0000000141F66D48
-extern void* g_0000000141F66C90;   // 0x0000000141F66C90
-extern void* g_0000000141F66C40;   // 0x0000000141F66C40
-extern void* g_0000000141F66D08;   // 0x0000000141F66D08
-extern void* g_0000000141F66BE0;   // 0x0000000141F66BE0
-extern void* g_0000000141F66C28;   // 0x0000000141F66C28
-extern void* g_0000000141F66DE8;   // 0x0000000141F66DE8
-extern void* g_0000000141F66C58;   // 0x0000000141F66C58
-extern void* g_0000000141F66BE8;   // 0x0000000141F66BE8
-extern void* g_0000000141F66BF0;   // 0x0000000141F66BF0
-extern void* g_0000000141F66DA0;   // 0x0000000141F66DA0
-extern void* g_0000000141F66D90;   // 0x0000000141F66D90
-extern void* g_0000000141F66C80;   // 0x0000000141F66C80
-extern void* g_0000000141F66DE0;   // 0x0000000141F66DE0
-extern void* g_0000000141F66CF0;   // 0x0000000141F66CF0
-extern void* g_0000000141F66D68;   // 0x0000000141F66D68
-extern void* g_0000000141F66BF8;   // 0x0000000141F66BF8
-extern void* g_0000000141F66D58;   // 0x0000000141F66D58
-extern void* g_0000000141F66C48;   // 0x0000000141F66C48
-extern void* g_0000000141F66DC0;   // 0x0000000141F66DC0
-extern void* g_0000000141F66CA8;   // 0x0000000141F66CA8
-extern void* g_0000000141F66D00;   // 0x0000000141F66D00
-extern void* g_0000000141F66DA8;   // 0x0000000141F66DA8
-extern void* g_0000000141F66BD0;   // 0x0000000141F66BD0
-extern void* g_0000000141F66D78;   // 0x0000000141F66D78
-extern void* g_0000000141F66E10;   // 0x0000000141F66E10
-extern void* g_0000000141F66D38;   // 0x0000000141F66D38
-extern void* g_0000000141F66DB8;   // 0x0000000141F66DB8
-extern void* g_0000000141F66E00;   // 0x0000000141F66E00
-extern void* g_0000000141F66C70;   // 0x0000000141F66C70
-extern void* g_0000000141F66BB0;   // 0x0000000141F66BB0
-extern void* g_0000000141F66D18;   // 0x0000000141F66D18
-extern void* g_0000000141F66BB8;   // 0x0000000141F66BB8
-extern void* g_0000000141F66C18;   // 0x0000000141F66C18
-extern void* g_0000000141F66DB0;   // 0x0000000141F66DB0
-extern void* g_0000000141F66C98;   // 0x0000000141F66C98
-extern void* g_0000000141F66BD8;   // 0x0000000141F66BD8
+extern void* CreateChannelRequest_descriptor_;   // 0x0000000141F66D20
+extern void* DissolveChannelRequest_descriptor_;   // 0x0000000141F66D48
+extern void* GetChannelRequest_descriptor_;   // 0x0000000141F66C90
+extern void* GetChannelResponse_descriptor_;   // 0x0000000141F66C40
+extern void* GetPublicChannelTypesRequest_descriptor_;   // 0x0000000141F66D08
+extern void* GetPublicChannelTypesResponse_descriptor_;   // 0x0000000141F66BE0
+extern void* FindChannelRequest_descriptor_;   // 0x0000000141F66C28
+extern void* SubscribeRequest_descriptor_;   // 0x0000000141F66DE8
+extern void* SubscribeResponse_descriptor_;   // 0x0000000141F66C58
+extern void* UnsubscribeRequest_descriptor_;   // 0x0000000141F66BE8
+extern void* SetAttributeRequest_descriptor_;   // 0x0000000141F66BF0
+extern void* SetPrivacyLevelRequest_descriptor_;   // 0x0000000141F66DA0
+extern void* SendMessageRequest_descriptor_;   // 0x0000000141F66D90
+extern void* SetTypingIndicatorRequest_descriptor_;   // 0x0000000141F66C80
+extern void* JoinRequest_descriptor_;   // 0x0000000141F66DE0
+extern void* LeaveRequest_descriptor_;   // 0x0000000141F66CF0
+extern void* KickRequest_descriptor_;   // 0x0000000141F66D68
+extern void* SetMemberAttributeRequest_descriptor_;   // 0x0000000141F66BF8
+extern void* AssignRoleRequest_descriptor_;   // 0x0000000141F66D58
+extern void* UnassignRoleRequest_descriptor_;   // 0x0000000141F66C48
+extern void* SendInvitationRequest_descriptor_;   // 0x0000000141F66DC0
+extern void* AcceptInvitationRequest_descriptor_;   // 0x0000000141F66CA8
+extern void* DeclineInvitationRequest_descriptor_;   // 0x0000000141F66D00
+extern void* RevokeInvitationRequest_descriptor_;   // 0x0000000141F66DA8
+extern void* SendSuggestionRequest_descriptor_;   // 0x0000000141F66BD0
+extern void* GetJoinVoiceTokenRequest_descriptor_;   // 0x0000000141F66D78
+extern void* GetJoinVoiceTokenResponse_descriptor_;   // 0x0000000141F66E10
+extern void* MemberAddedNotification_descriptor_;   // 0x0000000141F66D38
+extern void* MemberRemovedNotification_descriptor_;   // 0x0000000141F66DB8
+extern void* MemberAttributeChangedNotification_descriptor_;   // 0x0000000141F66E00
+extern void* MemberRoleChangedNotification_descriptor_;   // 0x0000000141F66C70
+extern void* AttributeChangedNotification_descriptor_;   // 0x0000000141F66BB0
+extern void* PrivacyLevelChangedNotification_descriptor_;   // 0x0000000141F66D18
+extern void* SendMessageNotification_descriptor_;   // 0x0000000141F66BB8
+extern void* TypingIndicatorNotification_descriptor_;   // 0x0000000141F66C18
+extern void* InvitationAddedNotification_descriptor_;   // 0x0000000141F66DB0
+extern void* InvitationRemovedNotification_descriptor_;   // 0x0000000141F66C98
+extern void* SuggestionAddedNotification_descriptor_;   // 0x0000000141F66BD8
 
 void sub_00000001411DE450(void* p1, void* p2);   // 0x00000001411DE450
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();   // 0x00000001411DF310
@@ -211,7 +211,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance0 = Message_141E0FCF0::default_instance_;
     }
-    void* pName0 = g_0000000141F66D20;
+    void* pName0 = CreateChannelRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName0, static_cast<Owned_140718EE0*>(pInstance0));
     void* pInstance1 = Message_141E0FD68::default_instance_;
@@ -220,7 +220,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance1 = Message_141E0FD68::default_instance_;
     }
-    void* pName1 = g_0000000141F66D48;
+    void* pName1 = DissolveChannelRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName1, static_cast<Owned_140718EE0*>(pInstance1));
     void* pInstance2 = Message1411E2A20::default_instance_;
@@ -229,7 +229,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance2 = Message1411E2A20::default_instance_;
     }
-    void* pName2 = g_0000000141F66C90;
+    void* pName2 = GetChannelRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName2, static_cast<Owned_140718EE0*>(pInstance2));
     void* pInstance3 = Message_141E0FD20::default_instance_;
@@ -238,7 +238,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance3 = Message_141E0FD20::default_instance_;
     }
-    void* pName3 = g_0000000141F66C40;
+    void* pName3 = GetChannelResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName3, static_cast<Owned_140718EE0*>(pInstance3));
     void* pInstance4 = Message_141E0FD98::default_instance_;
@@ -247,7 +247,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance4 = Message_141E0FD98::default_instance_;
     }
-    void* pName4 = g_0000000141F66D08;
+    void* pName4 = GetPublicChannelTypesRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName4, static_cast<Owned_140718EE0*>(pInstance4));
     void* pInstance5 = g_0000000141E0FD30;
@@ -256,7 +256,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance5 = g_0000000141E0FD30;
     }
-    void* pName5 = g_0000000141F66BE0;
+    void* pName5 = GetPublicChannelTypesResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName5, static_cast<Owned_140718EE0*>(pInstance5));
     void* pInstance6 = Message_141E0FD48::default_instance_;
@@ -265,7 +265,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance6 = Message_141E0FD48::default_instance_;
     }
-    void* pName6 = g_0000000141F66C28;
+    void* pName6 = FindChannelRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName6, static_cast<Owned_140718EE0*>(pInstance6));
     void* pInstance7 = Message_141E0FD08::default_instance_;
@@ -274,7 +274,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance7 = Message_141E0FD08::default_instance_;
     }
-    void* pName7 = g_0000000141F66DE8;
+    void* pName7 = SubscribeRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName7, static_cast<Owned_140718EE0*>(pInstance7));
     void* pInstance8 = Message_141E0FCD0::default_instance_;
@@ -283,7 +283,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance8 = Message_141E0FCD0::default_instance_;
     }
-    void* pName8 = g_0000000141F66C58;
+    void* pName8 = SubscribeResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName8, static_cast<Owned_140718EE0*>(pInstance8));
     void* pInstance9 = Message_141E0FD78::default_instance_;
@@ -292,7 +292,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance9 = Message_141E0FD78::default_instance_;
     }
-    void* pName9 = g_0000000141F66BE8;
+    void* pName9 = UnsubscribeRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName9, static_cast<Owned_140718EE0*>(pInstance9));
     void* pInstance10 = Message1411E5FD0::default_instance_;
@@ -301,7 +301,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance10 = Message1411E5FD0::default_instance_;
     }
-    void* pName10 = g_0000000141F66BF0;
+    void* pName10 = SetAttributeRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName10, static_cast<Owned_140718EE0*>(pInstance10));
     void* pInstance11 = Message_141E0FD60::default_instance_;
@@ -310,7 +310,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance11 = Message_141E0FD60::default_instance_;
     }
-    void* pName11 = g_0000000141F66DA0;
+    void* pName11 = SetPrivacyLevelRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName11, static_cast<Owned_140718EE0*>(pInstance11));
     void* pInstance12 = Owner_1411E7E30::default_instance_;
@@ -319,7 +319,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance12 = Owner_1411E7E30::default_instance_;
     }
-    void* pName12 = g_0000000141F66D90;
+    void* pName12 = SendMessageRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName12, static_cast<Owned_140718EE0*>(pInstance12));
     void* pInstance13 = Message_141E0FD90::default_instance_;
@@ -328,7 +328,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance13 = Message_141E0FD90::default_instance_;
     }
-    void* pName13 = g_0000000141F66C80;
+    void* pName13 = SetTypingIndicatorRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName13, static_cast<Owned_140718EE0*>(pInstance13));
     void* pInstance14 = Message_1411E8820::default_instance_;
@@ -337,7 +337,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance14 = Message_1411E8820::default_instance_;
     }
-    void* pName14 = g_0000000141F66DE0;
+    void* pName14 = JoinRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName14, static_cast<Owned_140718EE0*>(pInstance14));
     void* pInstance15 = Message_1411E92B0::default_instance_;
@@ -346,7 +346,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance15 = Message_1411E92B0::default_instance_;
     }
-    void* pName15 = g_0000000141F66CF0;
+    void* pName15 = LeaveRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName15, static_cast<Owned_140718EE0*>(pInstance15));
     void* pInstance16 = Message_1411E99D0::default_instance_;
@@ -355,7 +355,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance16 = Message_1411E99D0::default_instance_;
     }
-    void* pName16 = g_0000000141F66D68;
+    void* pName16 = KickRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName16, static_cast<Owned_140718EE0*>(pInstance16));
     void* pInstance17 = Message_1411EA460::default_instance_;
@@ -364,7 +364,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance17 = Message_1411EA460::default_instance_;
     }
-    void* pName17 = g_0000000141F66BF8;
+    void* pName17 = SetMemberAttributeRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName17, static_cast<Owned_140718EE0*>(pInstance17));
     void* pInstance18 = Message_141E0FD50::default_instance_;
@@ -373,7 +373,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance18 = Message_141E0FD50::default_instance_;
     }
-    void* pName18 = g_0000000141F66D58;
+    void* pName18 = AssignRoleRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName18, static_cast<Owned_140718EE0*>(pInstance18));
     void* pInstance19 = Message_141E0FCF8::default_instance_;
@@ -382,7 +382,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance19 = Message_141E0FCF8::default_instance_;
     }
-    void* pName19 = g_0000000141F66C48;
+    void* pName19 = UnassignRoleRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName19, static_cast<Owned_140718EE0*>(pInstance19));
     void* pInstance20 = Message_1411EBD90::default_instance_;
@@ -391,7 +391,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance20 = Message_1411EBD90::default_instance_;
     }
-    void* pName20 = g_0000000141F66DC0;
+    void* pName20 = SendInvitationRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName20, static_cast<Owned_140718EE0*>(pInstance20));
     void* pInstance21 = Message_1411EC8A0::default_instance_;
@@ -400,7 +400,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance21 = Message_1411EC8A0::default_instance_;
     }
-    void* pName21 = g_0000000141F66CA8;
+    void* pName21 = AcceptInvitationRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName21, static_cast<Owned_140718EE0*>(pInstance21));
     void* pInstance22 = Message_1411ED240::default_instance_;
@@ -409,7 +409,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance22 = Message_1411ED240::default_instance_;
     }
-    void* pName22 = g_0000000141F66D00;
+    void* pName22 = DeclineInvitationRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName22, static_cast<Owned_140718EE0*>(pInstance22));
     void* pInstance23 = Message_1411ED9E0::default_instance_;
@@ -418,7 +418,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance23 = Message_1411ED9E0::default_instance_;
     }
-    void* pName23 = g_0000000141F66DA8;
+    void* pName23 = RevokeInvitationRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName23, static_cast<Owned_140718EE0*>(pInstance23));
     void* pInstance24 = Message_1411EDFC0::default_instance_;
@@ -427,7 +427,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance24 = Message_1411EDFC0::default_instance_;
     }
-    void* pName24 = g_0000000141F66BD0;
+    void* pName24 = SendSuggestionRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName24, static_cast<Owned_140718EE0*>(pInstance24));
     void* pInstance25 = Message_1411EE930::default_instance_;
@@ -436,7 +436,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance25 = Message_1411EE930::default_instance_;
     }
-    void* pName25 = g_0000000141F66D78;
+    void* pName25 = GetJoinVoiceTokenRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName25, static_cast<Owned_140718EE0*>(pInstance25));
     void* pInstance26 = Message_1411EF600::default_instance_;
@@ -445,7 +445,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance26 = Message_1411EF600::default_instance_;
     }
-    void* pName26 = g_0000000141F66E10;
+    void* pName26 = GetJoinVoiceTokenResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName26, static_cast<Owned_140718EE0*>(pInstance26));
     void* pInstance27 = Message_141E0FC98::default_instance_;
@@ -454,7 +454,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance27 = Message_141E0FC98::default_instance_;
     }
-    void* pName27 = g_0000000141F66D38;
+    void* pName27 = MemberAddedNotification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName27, static_cast<Owned_140718EE0*>(pInstance27));
     void* pInstance28 = Message_141E0FCA0::default_instance_;
@@ -463,7 +463,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance28 = Message_141E0FCA0::default_instance_;
     }
-    void* pName28 = g_0000000141F66DB8;
+    void* pName28 = MemberRemovedNotification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName28, static_cast<Owned_140718EE0*>(pInstance28));
     void* pInstance29 = Message1411F1A90::default_instance_;
@@ -472,7 +472,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance29 = Message1411F1A90::default_instance_;
     }
-    void* pName29 = g_0000000141F66E00;
+    void* pName29 = MemberAttributeChangedNotification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName29, static_cast<Owned_140718EE0*>(pInstance29));
     void* pInstance30 = Message_1411F1BE0::default_instance_;
@@ -481,7 +481,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance30 = Message_1411F1BE0::default_instance_;
     }
-    void* pName30 = g_0000000141F66C70;
+    void* pName30 = MemberRoleChangedNotification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName30, static_cast<Owned_140718EE0*>(pInstance30));
     void* pInstance31 = Message1411F2EC0::default_instance_;
@@ -490,7 +490,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance31 = Message1411F2EC0::default_instance_;
     }
-    void* pName31 = g_0000000141F66BB0;
+    void* pName31 = AttributeChangedNotification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName31, static_cast<Owned_140718EE0*>(pInstance31));
     void* pInstance32 = Message_141E0FCC8::default_instance_;
@@ -499,7 +499,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance32 = Message_141E0FCC8::default_instance_;
     }
-    void* pName32 = g_0000000141F66D18;
+    void* pName32 = PrivacyLevelChangedNotification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName32, static_cast<Owned_140718EE0*>(pInstance32));
     void* pInstance33 = Message1411F45D0::default_instance_;
@@ -508,7 +508,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance33 = Message1411F45D0::default_instance_;
     }
-    void* pName33 = g_0000000141F66BB8;
+    void* pName33 = SendMessageNotification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName33, static_cast<Owned_140718EE0*>(pInstance33));
     void* pInstance34 = Message1411F51E0::default_instance_;
@@ -517,7 +517,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance34 = Message1411F51E0::default_instance_;
     }
-    void* pName34 = g_0000000141F66C18;
+    void* pName34 = TypingIndicatorNotification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName34, static_cast<Owned_140718EE0*>(pInstance34));
     void* pInstance35 = Message1411F5C80::default_instance_;
@@ -526,7 +526,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance35 = Message1411F5C80::default_instance_;
     }
-    void* pName35 = g_0000000141F66DB0;
+    void* pName35 = InvitationAddedNotification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName35, static_cast<Owned_140718EE0*>(pInstance35));
     void* pInstance36 = Message_1411F5DD0::default_instance_;
@@ -535,7 +535,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance36 = Message_1411F5DD0::default_instance_;
     }
-    void* pName36 = g_0000000141F66C98;
+    void* pName36 = InvitationRemovedNotification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName36, static_cast<Owned_140718EE0*>(pInstance36));
     void* pInstance37 = Message_1411F68F0::default_instance_;
@@ -544,7 +544,7 @@ void* sub_00000001411DE4E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
         pInstance37 = Message_1411F68F0::default_instance_;
     }
-    void* pName37 = g_0000000141F66BD8;
+    void* pName37 = SuggestionAddedNotification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pName37, static_cast<Owned_140718EE0*>(pInstance37));
 }

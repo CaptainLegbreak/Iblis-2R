@@ -13,14 +13,14 @@ struct Message_1411E99D0
     Owned_1411E99D0* pThird;
 };
 void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
-extern Message_1411E99D0* g_0000000141E0FDA0;   // 0x0000000141E0FDA0
+extern Message_1411E99D0* KickRequest_default_instance_;   // 0x0000000141E0FDA0
 extern char g_00000001417D9AD8[];   // 0x00000001417D9AD8
 extern char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 // 0x00000001411E99D0
 void sub_00000001411E99D0(Message_1411E99D0* pThis)
 {
-    if (pThis == g_0000000141E0FDA0)
+    if (pThis == KickRequest_default_instance_)
         pThis->pVtbl = g_00000001417D9AD8;
     else
     {

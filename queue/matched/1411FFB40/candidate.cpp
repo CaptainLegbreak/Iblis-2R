@@ -87,7 +87,7 @@ struct String_140713C40
 };
 
 unsigned char* sub_000000014118E480(int nField, IMessage* pMessage, unsigned char* pTarget);           // 0x000000014118E480
-unsigned char* sub_0000000141203BD0(Child_1411FFB40* pMessage, unsigned char* pTarget);                // 0x0000000141203BD0
+unsigned char* SerializeWithCachedSizesToArray(Child_1411FFB40* pMessage, unsigned char* pTarget);                // 0x0000000141203BD0
 unsigned char* sub_0000000140713C40(int nField, const String_140713C40* pValue, unsigned char* pTarget);   // 0x0000000140713C40
 // iblis: differs returns unsigned char* target pointer in protobuf serializer
 
@@ -95,7 +95,7 @@ inline unsigned char* WriteMessageNoVirtualToArray(int nField, Child_1411FFB40* 
 {
     pTarget = WriteTagToArray(static_cast<unsigned int>((nField << 3) | 2), pTarget);
     pTarget = WriteVarint32ToArray(pValue->nCachedSize, pTarget);
-    return sub_0000000141203BD0(pValue, pTarget);
+    return SerializeWithCachedSizesToArray(pValue, pTarget);
 }
 
 struct Message_1411FFB40

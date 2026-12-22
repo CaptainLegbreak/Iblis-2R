@@ -20,7 +20,7 @@ struct Message_14121E4C0
     int nItems;                             // 0x48
 };
 
-extern Message_14121E4C0* g_0000000141E0FF68;   // 0x0000000141E0FF68
+extern Message_14121E4C0* SubscribeRequest_default_instance_;   // 0x0000000141E0FF68
 
 // IsInitialized: both required fields must be set, each sub-message (or the default instance's) must be
 // initialized, and every repeated item too.
@@ -31,7 +31,7 @@ bool sub_000000014121E4C0(Message_14121E4C0* pThis)
         return false;
     if ((pThis->nHasBits & 1) != 0)
     {
-        IMessage* pChild = pThis->pFirst ? pThis->pFirst : g_0000000141E0FF68->pFirst;
+        IMessage* pChild = pThis->pFirst ? pThis->pFirst : SubscribeRequest_default_instance_->pFirst;
         if (!pChild->IsInitialized())
             return false;
     }
@@ -39,7 +39,7 @@ bool sub_000000014121E4C0(Message_14121E4C0* pThis)
     const bool bHasSecond = ((nHasBits >> 1) & 1) != 0;
     if (bHasSecond)
     {
-        IMessage* pChild = pThis->pSecond ? pThis->pSecond : g_0000000141E0FF68->pSecond;
+        IMessage* pChild = pThis->pSecond ? pThis->pSecond : SubscribeRequest_default_instance_->pSecond;
         if (!pChild->IsInitialized())
             return false;
     }

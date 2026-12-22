@@ -175,10 +175,10 @@ static const char* const s_marker_000000014117A7B0 = "Message_000000014117A7B0::
 SubMessage_14120AF60* sub_000000014120AF60(Message_14120AF60* pThis);   // 0x000000014120AF60
 struct SubMerge_141179410
 {
-    void sub_0000000141179410(const void* pFrom);   // 0x0000000141179410
+    void MergeFrom(const void* pFrom);   // 0x0000000141179410
 };
 
-extern Message* g_0000000141E0FEE8;   // 0x0000000141E0FEE8
+extern Message* GetAccountStateRequest_default_instance_;   // 0x0000000141E0FEE8
 
 struct Default_141E0FEE8
 {
@@ -219,7 +219,7 @@ void Message_0000000141211180::MergeFrom(const Message_0000000141211180& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<Message_00000001411C5AE0*>(sub_00000001410E8580(reinterpret_cast<Owner_1410E8580*>(this)))->MergeFrom(*reinterpret_cast<Message_00000001411C5AE0*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E0FEE8*>(g_0000000141E0FEE8)->f_18));
+            reinterpret_cast<Message_00000001411C5AE0*>(sub_00000001410E8580(reinterpret_cast<Owner_1410E8580*>(this)))->MergeFrom(*reinterpret_cast<Message_00000001411C5AE0*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E0FEE8*>(GetAccountStateRequest_default_instance_)->f_18));
         }
         if (from.has_20())
         {
@@ -231,11 +231,11 @@ void Message_0000000141211180::MergeFrom(const Message_0000000141211180& from)
         }
         if (from.has_28())
         {
-            reinterpret_cast<Message_000000014117A7B0*>(sub_00000001410E8610(this))->MergeFrom(*reinterpret_cast<Message_000000014117A7B0*>(from.f_28 ? from.f_28 : reinterpret_cast<Default_141E0FEE8*>(g_0000000141E0FEE8)->f_28));
+            reinterpret_cast<Message_000000014117A7B0*>(sub_00000001410E8610(this))->MergeFrom(*reinterpret_cast<Message_000000014117A7B0*>(from.f_28 ? from.f_28 : reinterpret_cast<Default_141E0FEE8*>(GetAccountStateRequest_default_instance_)->f_28));
         }
         if (from.has_30())
         {
-            reinterpret_cast<SubMerge_141179410*>(sub_000000014120AF60(reinterpret_cast<Message_14120AF60*>(this)))->sub_0000000141179410(from.f_30 ? from.f_30 : reinterpret_cast<Default_141E0FEE8*>(g_0000000141E0FEE8)->f_30);
+            reinterpret_cast<SubMerge_141179410*>(sub_000000014120AF60(reinterpret_cast<Message_14120AF60*>(this)))->MergeFrom(from.f_30 ? from.f_30 : reinterpret_cast<Default_141E0FEE8*>(GetAccountStateRequest_default_instance_)->f_30);
         }
     }
     sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);

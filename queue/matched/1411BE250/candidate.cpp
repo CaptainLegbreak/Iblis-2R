@@ -22,7 +22,7 @@ struct CodedInput_14122C5C0
 
 typedef CodedInput_14122C5C0 CodedInputStream;
 
-const uint8* sub_0000000140A6AFF0(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
+const uint8* ReadVarint32FromArray(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
 bool sub_0000000140A6B230(void* input, unsigned long long* value);                        // 0x0000000140A6B230
 int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);                        // 0x0000000140A6AE90
 
@@ -96,7 +96,7 @@ static inline bool ReadVarint32Fallback(CodedInputStream* input, uint32* value)
     if (BufferSize(input) >= 10 ||
         (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
     {
-        const uint8* end = sub_0000000140A6AFF0(input->pCur, &temp);
+        const uint8* end = ReadVarint32FromArray(input->pCur, &temp);
         if (end == nullptr)
             return false;
         *value = (uint32)temp;
@@ -223,7 +223,7 @@ struct SubMessage_1411B4D20;
 struct Message_1411B4D20;
 SubMessage_1411B4D20* sub_00000001411B4D20(Message_1411B4D20* pThis);   // 0x00000001411B4D20
 bool sub_00000001412A2A80(SubMessage_1411B4D20* pThis, CodedInput_14122C5C0* pInput);   // 0x00000001412A2A80
-const uint8* sub_0000000140A6AFF0(const uint8* buffer, uint32* value);   // 0x0000000140A6AFF0
+const uint8* ReadVarint32FromArray(const uint8* buffer, uint32* value);   // 0x0000000140A6AFF0
 // iblis: differs ReadVarint32FromArray, declared here with the uint32 result it has in protobuf's source
 static inline bool ReadVarint32SlowClean(CodedInputStream* input, uint32* value)
 {
@@ -237,7 +237,7 @@ static inline bool ReadVarint32FallbackClean(CodedInputStream* input, uint32* va
 {
     if (BufferSize(input) >= 10 || (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
     {
-        const uint8* end = sub_0000000140A6AFF0(input->pCur, value);
+        const uint8* end = ReadVarint32FromArray(input->pCur, value);
         if (end == nullptr)
             return false;
         input->pCur = end;

@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,20 +260,20 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_types_2eproto();   // 0x0000000141202B70
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F66F18;   // 0x0000000141F66F18
+extern void* Whisper_descriptor_;   // 0x0000000141F66F18
 struct Deletable_0000000141202AD0;
-extern Deletable_0000000141202AD0* g_0000000141E0FE40;   // 0x0000000141E0FE40
+extern Deletable_0000000141202AD0* Whisper_default_instance_;   // 0x0000000141E0FE40
 extern const int g_00000001417DC518[];   // 0x00000001417DC518
-extern void* g_0000000141F66F28;   // 0x0000000141F66F28
-extern void* g_0000000141F66F40;   // 0x0000000141F66F40
+extern void* Whisper_reflection_;   // 0x0000000141F66F28
+extern void* WhisperView_descriptor_;   // 0x0000000141F66F40
 struct Message_141E0FE38
 {
     static Deletable_0000000141202AD0* default_instance_;   // 0x0000000141E0FE38
 };
 extern int g_0000000141749290[];   // 0x0000000141749290
-extern void* g_0000000141F66F30;   // 0x0000000141F66F30
-extern void* g_0000000141F66F20;   // 0x0000000141F66F20
-extern void* g_0000000141F66F38;   // 0x0000000141F66F38
+extern void* WhisperView_reflection_;   // 0x0000000141F66F30
+extern void* SendOptions_descriptor_;   // 0x0000000141F66F20
+extern void* SendOptions_reflection_;   // 0x0000000141F66F38
 struct Message_141E0FE30
 {
     static Deletable_0000000141202AD0* default_instance_;   // 0x0000000141E0FE30
@@ -288,20 +288,20 @@ void sub_0000000141202580()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/whisper_types.proto"));
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\whisper_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F66F18 = (void*)file->message_type(0);
+    Whisper_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66F18, (Message_140712050* const&)g_0000000141E0FE40, (const int*)g_00000001417DC518, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)Whisper_descriptor_, (Message_140712050* const&)Whisper_default_instance_, (const int*)g_00000001417DC518, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F66F28 = pReflection1;
-    g_0000000141F66F40 = pDescriptor1;
+    Whisper_reflection_ = pReflection1;
+    WhisperView_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66F40, (Message_140712050* const&)Message_141E0FE38::default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)WhisperView_descriptor_, (Message_140712050* const&)Message_141E0FE38::default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141F66F30 = pReflection3;
-    g_0000000141F66F20 = pDescriptor3;
-    g_0000000141F66F38 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66F20, (Message_140712050* const&)Message_141E0FE30::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+    WhisperView_reflection_ = pReflection3;
+    SendOptions_descriptor_ = pDescriptor3;
+    SendOptions_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)SendOptions_descriptor_, (Message_140712050* const&)Message_141E0FE30::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
 }

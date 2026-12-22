@@ -141,10 +141,10 @@ inline void LogMessage_ProtoMerge::Finish()
     (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
 struct RepeatedPtrField_14015C740;
-void sub_0000000140A692E0(RepeatedPtrField_14015C740* pField, int nCapacity);   // 0x0000000140A692E0
+void Reserve(RepeatedPtrField_14015C740* pField, int nCapacity);   // 0x0000000140A692E0
 struct Message_141244530
 {
-    void sub_00000001411D5680(const Message_141244530& from);   // 0x00000001411D5680
+    void MergeFrom(const Message_141244530& from);   // 0x00000001411D5680
     // iblis: differs it is the message's MergeFrom, a member function
 };
 struct RepeatedPtrField_141244530;
@@ -168,9 +168,9 @@ void RepeatedPtrField_141243290::MergeFrom(const RepeatedPtrField_141243290& oth
 {
 #line 923 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\protobuf_blz\\2.6.0.31\\include\\google\\protobuf\\repeated_field.h"
     GOOGLE_CHECK_NE(&other, this);
-    sub_0000000140A692E0((RepeatedPtrField_14015C740*)this, current_size_ + other.current_size_);
+    Reserve((RepeatedPtrField_14015C740*)this, current_size_ + other.current_size_);
     for (int i = 0; i < other.current_size_; i++)
     {
-        sub_0000000141244530((RepeatedPtrField_141244530*)this)->sub_00000001411D5680(other.Get(i));
+        sub_0000000141244530((RepeatedPtrField_141244530*)this)->MergeFrom(other.Get(i));
     }
 }

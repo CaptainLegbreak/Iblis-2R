@@ -172,7 +172,7 @@ extern const char g_00000001417E29A8[];   // 0x00000001417E29A8
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 static Deletable_0000000141236740* g_0000000141E10020;   // 0x0000000141E10020
-static Deletable_00000001412B2F70* g_0000000141E104F0;   // 0x0000000141E104F0
+static Deletable_00000001412B2F70* RoleState_default_instance_;   // 0x0000000141E104F0
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000141236740();   // 0x0000000141236740
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_role_set_2eproto();   // 0x00000001412367E0
@@ -272,9 +272,9 @@ struct Links1_1412367E0
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_0000000141E104F0 == nullptr)
+        if (RoleState_default_instance_ == nullptr)
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frole_types_2eproto();
-        *(void**)((char*)this + 0x18) = (void*)g_0000000141E104F0;
+        *(void**)((char*)this + 0x18) = (void*)RoleState_default_instance_;
         if (g_0000000141E10028 == nullptr)
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_role_set_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E10028;

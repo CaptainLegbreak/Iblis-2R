@@ -161,11 +161,11 @@ struct Message;
 Child_140C35800* sub_0000000140C35800(Msg_140C35800* pThis);   // 0x0000000140C35800
 struct SubMerge_141177B00
 {
-    void sub_0000000141177B00(const void* pFrom);   // 0x0000000141177B00
+    void MergeFrom(const void* pFrom);   // 0x0000000141177B00
 };
 void sub_0000000140064D90(Message_140064D90* pThis, const ProtoString_1413B9650* pValue);   // 0x0000000140064D90
 
-extern Message* g_0000000141E0FAE8;   // 0x0000000141E0FAE8
+extern Message* DestroySessionRequest_default_instance_;   // 0x0000000141E0FAE8
 
 struct Default_141E0FAE8
 {
@@ -195,7 +195,7 @@ void Message_00000001411BA1C0::MergeFrom(const Message_00000001411BA1C0& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<SubMerge_141177B00*>(sub_0000000140C35800(reinterpret_cast<Msg_140C35800*>(this)))->sub_0000000141177B00(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E0FAE8*>(g_0000000141E0FAE8)->f_18);
+            reinterpret_cast<SubMerge_141177B00*>(sub_0000000140C35800(reinterpret_cast<Msg_140C35800*>(this)))->MergeFrom(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E0FAE8*>(DestroySessionRequest_default_instance_)->f_18);
         }
         if (from.has_20())
         {

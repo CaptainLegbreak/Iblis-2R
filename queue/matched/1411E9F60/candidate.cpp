@@ -12,11 +12,11 @@ struct Metadata_1412204D0
     Node_1412204D0* pNode;
 };
 
-int sub_000000014118E1C0(void* pMessage);   // 0x000000014118E1C0
+int MessageSize_14118E1C0(void* pMessage);   // 0x000000014118E1C0
 int sub_00000001411ADC60(void* pMessage);   // 0x00000001411ADC60
 
 struct Message_1411E99D0;
-extern Message_1411E99D0* g_0000000141E0FDA0;   // 0x0000000141E0FDA0
+extern Message_1411E99D0* KickRequest_default_instance_;   // 0x0000000141E0FDA0
 
 struct Message_1411E9F60
 {
@@ -40,18 +40,18 @@ int Message_1411E9F60::ByteSize()
     int nTotal = 0;
     if (aHasBits[0] & 0xFF)
     {
-        const Message_1411E9F60* pDefault = reinterpret_cast<const Message_1411E9F60*>(g_0000000141E0FDA0);
+        const Message_1411E9F60* pDefault = reinterpret_cast<const Message_1411E9F60*>(KickRequest_default_instance_);
         if (has_a())
-            nTotal += 1 + sub_000000014118E1C0(pA ? pA : pDefault->pA);
+            nTotal += 1 + MessageSize_14118E1C0(pA ? pA : pDefault->pA);
         unsigned int nHasBits = aHasBits[0];
         if (static_cast<unsigned char>(nHasBits >> 1) & 1)
         {
             nTotal += 1 + sub_00000001411ADC60(pB ? pB : pDefault->pB);
             nHasBits = aHasBits[0];
-            pDefault = reinterpret_cast<const Message_1411E9F60*>(g_0000000141E0FDA0);
+            pDefault = reinterpret_cast<const Message_1411E9F60*>(KickRequest_default_instance_);
         }
         if (static_cast<unsigned char>(nHasBits >> 2) & 1)
-            nTotal += 1 + sub_000000014118E1C0(pC ? pC : pDefault->pC);
+            nTotal += 1 + MessageSize_14118E1C0(pC ? pC : pDefault->pC);
     }
     if (tMetadata.pNode && tMetadata.pNode->p8)
         nTotal += Size(reinterpret_cast<Unknown_14074CA20**>(&tMetadata.pNode));

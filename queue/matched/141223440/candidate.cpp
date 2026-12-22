@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,17 +260,17 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fresource_service_2eproto();   // 0x0000000141223A30
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F67220;   // 0x0000000141F67220
+extern void* ContentHandleRequest_descriptor_;   // 0x0000000141F67220
 struct Deletable_0000000141223990;
 extern Deletable_0000000141223990* g_0000000141E0FFA0;   // 0x0000000141E0FFA0
 extern const int g_00000001417CBBE8[];   // 0x00000001417CBBE8
-extern void* g_0000000141F67230;   // 0x0000000141F67230
-extern void* g_0000000141F67210;   // 0x0000000141F67210
+extern void* ContentHandleRequest_reflection_;   // 0x0000000141F67230
+extern void* GetTitleIconsRequest_descriptor_;   // 0x0000000141F67210
 extern Deletable_0000000141223990* g_0000000141E0FF98;   // 0x0000000141E0FF98
 extern const int g_00000001417E10E0[];   // 0x00000001417E10E0
-extern void* g_0000000141F67208;   // 0x0000000141F67208
-extern void* g_0000000141F67200;   // 0x0000000141F67200
-extern void* g_0000000141F67228;   // 0x0000000141F67228
+extern void* GetTitleIconsRequest_reflection_;   // 0x0000000141F67208
+extern void* GetTitleIconsResponse_descriptor_;   // 0x0000000141F67200
+extern void* GetTitleIconsResponse_reflection_;   // 0x0000000141F67228
 extern Deletable_0000000141223990* g_0000000141E0FF90;   // 0x0000000141E0FF90
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
 
@@ -282,20 +282,20 @@ void sub_0000000141223440()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/resource_service.proto"));
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\resource_service.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F67220 = (void*)file->message_type(0);
+    ContentHandleRequest_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67220, (Message_140712050* const&)g_0000000141E0FFA0, (const int*)g_00000001417CBBE8, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)ContentHandleRequest_descriptor_, (Message_140712050* const&)g_0000000141E0FFA0, (const int*)g_00000001417CBBE8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F67230 = pReflection1;
-    g_0000000141F67210 = pDescriptor1;
+    ContentHandleRequest_reflection_ = pReflection1;
+    GetTitleIconsRequest_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67210, (Message_140712050* const&)g_0000000141E0FF98, (const int*)g_00000001417E10E0, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetTitleIconsRequest_descriptor_, (Message_140712050* const&)g_0000000141E0FF98, (const int*)g_00000001417E10E0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141F67208 = pReflection3;
-    g_0000000141F67200 = pDescriptor3;
-    g_0000000141F67228 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67200, (Message_140712050* const&)g_0000000141E0FF90, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
+    GetTitleIconsRequest_reflection_ = pReflection3;
+    GetTitleIconsResponse_descriptor_ = pDescriptor3;
+    GetTitleIconsResponse_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)GetTitleIconsResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FF90, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
 }

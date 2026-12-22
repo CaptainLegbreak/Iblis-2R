@@ -22,7 +22,7 @@ struct CodedInput_14122C5C0
 
 typedef CodedInput_14122C5C0 CodedInputStream;
 
-const uint8* sub_0000000140A6AFF0(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
+const uint8* ReadVarint32FromArray(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
 bool sub_0000000140A6B230(void* input, unsigned long long* value);                        // 0x0000000140A6B230
 int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);                        // 0x0000000140A6AE90
 
@@ -96,7 +96,7 @@ static inline bool ReadVarint32Fallback(CodedInputStream* input, uint32* value)
     if (BufferSize(input) >= 10 ||
         (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
     {
-        const uint8* end = sub_0000000140A6AFF0(input->pCur, &temp);
+        const uint8* end = ReadVarint32FromArray(input->pCur, &temp);
         if (end == nullptr)
             return false;
         *value = (uint32)temp;
@@ -221,7 +221,7 @@ static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
 struct Message_141208690;
 struct Sub_141208690_2;
 struct Message_14127ADD0;
-Sub_141208690_2* sub_0000000141134690(Message_141208690* pThis);   // 0x0000000141134690
+Sub_141208690_2* mutable_field2(Message_141208690* pThis);   // 0x0000000141134690
 bool sub_0000000141282640(CodedInput_14122C5C0* input, Message_14127ADD0* value);   // 0x0000000141282640
 
 // A generated protobuf message (2.x).
@@ -267,7 +267,7 @@ inline bool Message_141208690::MergePartialFromCodedStream(CodedInputStream* inp
             if (tag == 18)
             {
             parse_f2:
-                DO_(sub_0000000141282640(input, reinterpret_cast<Message_14127ADD0*>(sub_0000000141134690(this))));
+                DO_(sub_0000000141282640(input, reinterpret_cast<Message_14127ADD0*>(mutable_field2(this))));
             }
             else
             {

@@ -1,5 +1,5 @@
 struct Message;
-extern Message* g_0000000141E0FF60;   // 0x0000000141E0FF60
+extern Message* QueryRequest_default_instance_;   // 0x0000000141E0FF60
 extern char g_00000001417E0978[];   // 0x00000001417E0978
 extern char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
@@ -25,7 +25,7 @@ struct GeneratedMessage
 void sub_000000014121F9C0(GeneratedMessage* __restrict pThis)
 {
     pThis->pVtbl = g_00000001417E0978;
-    if ((void*)pThis != (void*)g_0000000141E0FF60)
+    if ((void*)pThis != (void*)QueryRequest_default_instance_)
     {
         delete pThis->pFirst;
         delete pThis->pSecond;

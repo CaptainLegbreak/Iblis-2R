@@ -15,9 +15,9 @@ extern Deletable_0000000140714120* g_0000000141E10018;   // 0x0000000141E10018
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140714120* g_0000000141E10020;   // 0x0000000141E10020
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern void* g_0000000141F67340;   // 0x0000000141F67340
-extern void* g_0000000141F67330;   // 0x0000000141F67330
-extern void* g_0000000141F67358;   // 0x0000000141F67358
+extern void* ChannelPrivilegeSet_descriptor_;   // 0x0000000141F67340
+extern void* ChannelRole_descriptor_;   // 0x0000000141F67330
+extern void* ChannelRoleSet_descriptor_;   // 0x0000000141F67358
 
 void sub_0000000141236600(void* p1, void* p2);   // 0x0000000141236600
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_role_set_2eproto();   // 0x00000001412367E0
@@ -34,7 +34,7 @@ void* sub_0000000141236690(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_role_set_2eproto();
         pFirst = g_0000000141E10028;
     }
-    void* pFirstName = g_0000000141F67340;
+    void* pFirstName = ChannelPrivilegeSet_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_0000000140714120* pSecond = g_0000000141E10018;
@@ -43,7 +43,7 @@ void* sub_0000000141236690(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_role_set_2eproto();
         pSecond = g_0000000141E10018;
     }
-    void* pSecondName = g_0000000141F67330;
+    void* pSecondName = ChannelRole_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
     Deletable_0000000140714120* pThird = g_0000000141E10020;
@@ -52,7 +52,7 @@ void* sub_0000000141236690(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_role_set_2eproto();
         pThird = g_0000000141E10020;
     }
-    void* pThirdName = g_0000000141F67358;
+    void* pThirdName = ChannelRoleSet_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pThirdName, reinterpret_cast<Owned_140718EE0*>(pThird));
 }

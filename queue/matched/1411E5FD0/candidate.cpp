@@ -16,13 +16,13 @@ struct Message1411E5FD0
     IMessage1411E5FD0* pSecond;
     char tFields[0x8];
 };
-extern Message1411E5FD0* g_0000000141E0FDB0;   // 0x0000000141E0FDB0
+extern Message1411E5FD0* SetAttributeRequest_default_instance_;   // 0x0000000141E0FDB0
 
 // Destructor: the default instance keeps its sub-messages; any other deletes them. Then the base members.
 // 0x00000001411E5FD0
 void sub_00000001411E5FD0(Message1411E5FD0* pMessage)
 {
-    if (pMessage == g_0000000141E0FDB0)
+    if (pMessage == SetAttributeRequest_default_instance_)
     {
         pMessage->pVTable = g_00000001417D9B70;
     }

@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,21 +260,21 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_utilities_service_2eproto();   // 0x00000001411C32A0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F66918;   // 0x0000000141F66918
+extern void* ProcessTaskRequest_descriptor_;   // 0x0000000141F66918
 struct Deletable_00000001411C31E0;
 extern Deletable_00000001411C31E0* g_0000000141E0FB68;   // 0x0000000141E0FB68
 extern const int g_00000001417CE7D8[];   // 0x00000001417CE7D8
-extern void* g_0000000141F66938;   // 0x0000000141F66938
-extern void* g_0000000141F66910;   // 0x0000000141F66910
+extern void* ProcessTaskRequest_reflection_;   // 0x0000000141F66938
+extern void* ProcessTaskResponse_descriptor_;   // 0x0000000141F66910
 extern Deletable_00000001411C31E0* g_0000000141E0FB60;   // 0x0000000141E0FB60
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern void* g_0000000141F66950;   // 0x0000000141F66950
-extern void* g_0000000141F66948;   // 0x0000000141F66948
-extern Deletable_00000001411C31E0* g_0000000141E0FB58;   // 0x0000000141E0FB58
+extern void* ProcessTaskResponse_reflection_;   // 0x0000000141F66950
+extern void* GetAllValuesForAttributeRequest_descriptor_;   // 0x0000000141F66948
+extern Deletable_00000001411C31E0* GetAllValuesForAttributeRequest_default_instance_;   // 0x0000000141E0FB58
 extern const int g_0000000141749CD4_2[];   // 0x0000000141749CD4
-extern void* g_0000000141F66928;   // 0x0000000141F66928
-extern void* g_0000000141F66940;   // 0x0000000141F66940
-extern void* g_0000000141F66920;   // 0x0000000141F66920
+extern void* GetAllValuesForAttributeRequest_reflection_;   // 0x0000000141F66928
+extern void* GetAllValuesForAttributeResponse_descriptor_;   // 0x0000000141F66940
+extern void* GetAllValuesForAttributeResponse_reflection_;   // 0x0000000141F66920
 extern Deletable_00000001411C31E0* g_0000000141E0FB70;   // 0x0000000141E0FB70
 extern const int g_0000000141749CD4_3[];   // 0x0000000141749CD4
 
@@ -286,26 +286,26 @@ void sub_00000001411C2BA0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v2/game_utilities_service.proto"));
 #line 53 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\game_utilities_service.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F66918 = (void*)file->message_type(0);
+    ProcessTaskRequest_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66918, (Message_140712050* const&)g_0000000141E0FB68, (const int*)g_00000001417CE7D8, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)ProcessTaskRequest_descriptor_, (Message_140712050* const&)g_0000000141E0FB68, (const int*)g_00000001417CE7D8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x48);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F66938 = pReflection1;
-    g_0000000141F66910 = pDescriptor1;
+    ProcessTaskRequest_reflection_ = pReflection1;
+    ProcessTaskResponse_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66910, (Message_140712050* const&)g_0000000141E0FB60, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)ProcessTaskResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FB60, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141F66950 = pReflection3;
-    g_0000000141F66948 = pDescriptor3;
+    ProcessTaskResponse_reflection_ = pReflection3;
+    GetAllValuesForAttributeRequest_descriptor_ = pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66948, (Message_140712050* const&)g_0000000141E0FB58, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GetAllValuesForAttributeRequest_descriptor_, (Message_140712050* const&)GetAllValuesForAttributeRequest_default_instance_, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor5 = (void*)file->message_type(3);
-    g_0000000141F66928 = pReflection5;
-    g_0000000141F66940 = pDescriptor5;
-    g_0000000141F66920 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66940, (Message_140712050* const&)g_0000000141E0FB70, (const int*)g_0000000141749CD4_3, 0x10, 0x8, -1,
+    GetAllValuesForAttributeRequest_reflection_ = pReflection5;
+    GetAllValuesForAttributeResponse_descriptor_ = pDescriptor5;
+    GetAllValuesForAttributeResponse_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)GetAllValuesForAttributeResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FB70, (const int*)g_0000000141749CD4_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
 }

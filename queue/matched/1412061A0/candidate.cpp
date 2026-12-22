@@ -170,7 +170,7 @@ void* sub_00000001412060B0(void* p1, void* p2);   // 0x00000001412060B0
 extern const char g_00000001417DCE28[];   // 0x00000001417DCE28
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern Deletable_0000000141206130* g_0000000141E0FE48;   // 0x0000000141E0FE48
+extern Deletable_0000000141206130* Score_default_instance_;   // 0x0000000141E0FE48
 extern const char g_00000001417DCD90[];   // 0x00000001417DCD90
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000141206130();   // 0x0000000141206130
@@ -257,7 +257,7 @@ struct Links1_1412061A0
     void InitAsDefaultInstance()
     {
         *(void**)((char*)this + 0x18) = DefaultInstance((void*&)Message_141207D60_18::default_instance_, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2faccount_types_2eproto);
-        *(void**)((char*)this + 0x48) = DefaultInstance((void*&)g_0000000141E0FE48, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_types_2eproto);
+        *(void**)((char*)this + 0x48) = DefaultInstance((void*&)Score_default_instance_, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_types_2eproto);
     }
 };
 
@@ -277,7 +277,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_
     protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417DCAB0, 498);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v1/leaderboard_types.proto", (void (*)(void*, void*))&sub_00000001412060B0);
-    g_0000000141E0FE48 = (Deletable_0000000141206130*)new Object1_1412061A0;
+    Score_default_instance_ = (Deletable_0000000141206130*)new Object1_1412061A0;
     Object_1412078C0::default_instance_ = (Object_1412078C0*)new Object2_1412061A0;
     ((Links1_1412061A0*)Object_1412078C0::default_instance_)->InitAsDefaultInstance();
     sub_0000000140A6C280(&sub_0000000141206130);

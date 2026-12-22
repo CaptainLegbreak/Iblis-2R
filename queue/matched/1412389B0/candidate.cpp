@@ -160,7 +160,7 @@ struct Deletable_0000000141236740;
 Message_141236080* sub_0000000141236080(Owner_141236080* pThis);   // 0x0000000141236080
 struct SubMerge_1412B54F0
 {
-    void sub_00000001412B54F0(const void* pFrom);   // 0x00000001412B54F0
+    void MergeFrom(const void* pFrom);   // 0x00000001412B54F0
 };
 void* sub_0000000141236150(void* pThis);   // 0x0000000141236150
 struct Message_0000000141237C00
@@ -169,7 +169,7 @@ struct Message_0000000141237C00
 };
 static const char* const s_marker_0000000141237C00 = "Message_0000000141237C00::MergeFrom(";   // 0x0000000141237C00
 
-extern Deletable_0000000141236740* g_0000000141E10018;   // 0x0000000141E10018
+extern Deletable_0000000141236740* ChannelRole_default_instance_;   // 0x0000000141E10018
 
 struct Default_141E10018
 {
@@ -207,11 +207,11 @@ void Message_00000001412389B0::MergeFrom(const Message_00000001412389B0& from)
         }
         if (from.has_18())
         {
-            reinterpret_cast<SubMerge_1412B54F0*>(sub_0000000141236080(reinterpret_cast<Owner_141236080*>(this)))->sub_00000001412B54F0(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E10018*>(g_0000000141E10018)->f_18);
+            reinterpret_cast<SubMerge_1412B54F0*>(sub_0000000141236080(reinterpret_cast<Owner_141236080*>(this)))->MergeFrom(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E10018*>(ChannelRole_default_instance_)->f_18);
         }
         if (from.has_20())
         {
-            reinterpret_cast<Message_0000000141237C00*>(sub_0000000141236150(this))->MergeFrom(*reinterpret_cast<Message_0000000141237C00*>(from.f_20 ? from.f_20 : reinterpret_cast<Default_141E10018*>(g_0000000141E10018)->f_20));
+            reinterpret_cast<Message_0000000141237C00*>(sub_0000000141236150(this))->MergeFrom(*reinterpret_cast<Message_0000000141237C00*>(from.f_20 ? from.f_20 : reinterpret_cast<Default_141E10018*>(ChannelRole_default_instance_)->f_20));
         }
     }
     sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);

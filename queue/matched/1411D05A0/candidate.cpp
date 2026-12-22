@@ -21,19 +21,19 @@ extern void* g_0000000141E0FC38;   // 0x0000000141E0FC38
 extern void* g_0000000141E0FC50;   // 0x0000000141E0FC50
 extern void* g_0000000141E0FC20;   // 0x0000000141E0FC20
 extern void* g_0000000141E0FC28;   // 0x0000000141E0FC28
-extern void* g_0000000141F66AC0;   // 0x0000000141F66AC0
-extern void* g_0000000141F66B38;   // 0x0000000141F66B38
-extern void* g_0000000141F66A68;   // 0x0000000141F66A68
-extern void* g_0000000141F66B08;   // 0x0000000141F66B08
-extern void* g_0000000141F66AD8;   // 0x0000000141F66AD8
-extern void* g_0000000141F66AB0;   // 0x0000000141F66AB0
-extern void* g_0000000141F66AA8;   // 0x0000000141F66AA8
-extern void* g_0000000141F66AA0;   // 0x0000000141F66AA0
-extern void* g_0000000141F66A98;   // 0x0000000141F66A98
-extern void* g_0000000141F66AC8;   // 0x0000000141F66AC8
-extern void* g_0000000141F66B28;   // 0x0000000141F66B28
-extern void* g_0000000141F66B30;   // 0x0000000141F66B30
-extern void* g_0000000141F66AB8;   // 0x0000000141F66AB8
+extern void* SendInvitationTarget_descriptor_;   // 0x0000000141F66AC0
+extern void* SendInvitationOptions_descriptor_;   // 0x0000000141F66B38
+extern void* AcceptInvitationOptions_descriptor_;   // 0x0000000141F66A68
+extern void* GetFriendsOptions_descriptor_;   // 0x0000000141F66B08
+extern void* UserDescription_descriptor_;   // 0x0000000141F66AD8
+extern void* ReceivedInvitation_descriptor_;   // 0x0000000141F66AB0
+extern void* SentInvitation_descriptor_;   // 0x0000000141F66AA8
+extern void* RemovedInvitationAssignment_descriptor_;   // 0x0000000141F66AA0
+extern void* RemovedFriendAssignment_descriptor_;   // 0x0000000141F66A98
+extern void* UpdateFriendStateOptions_descriptor_;   // 0x0000000141F66AC8
+extern void* Friend_descriptor_;   // 0x0000000141F66B28
+extern void* FriendStateAssignment_descriptor_;   // 0x0000000141F66B30
+extern void* FriendOfFriend_descriptor_;   // 0x0000000141F66AB8
 
 void sub_00000001411D0510(void* p1, void* p2);   // 0x00000001411D0510
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();   // 0x00000001411D0AE0
@@ -51,7 +51,7 @@ void* sub_00000001411D05A0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         pInstance0 = g_0000000141E0FBF8;
     }
-    void* pName0 = g_0000000141F66AC0;
+    void* pName0 = SendInvitationTarget_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName0, static_cast<Owned_140718EE0*>(pInstance0));
     void* pInstance1 = g_0000000141E0FC18;
@@ -60,7 +60,7 @@ void* sub_00000001411D05A0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         pInstance1 = g_0000000141E0FC18;
     }
-    void* pName1 = g_0000000141F66B38;
+    void* pName1 = SendInvitationOptions_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName1, static_cast<Owned_140718EE0*>(pInstance1));
     void* pInstance2 = g_0000000141E0FC08;
@@ -69,7 +69,7 @@ void* sub_00000001411D05A0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         pInstance2 = g_0000000141E0FC08;
     }
-    void* pName2 = g_0000000141F66A68;
+    void* pName2 = AcceptInvitationOptions_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName2, static_cast<Owned_140718EE0*>(pInstance2));
     void* pInstance3 = g_0000000141E0FC48;
@@ -78,7 +78,7 @@ void* sub_00000001411D05A0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         pInstance3 = g_0000000141E0FC48;
     }
-    void* pName3 = g_0000000141F66B08;
+    void* pName3 = GetFriendsOptions_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName3, static_cast<Owned_140718EE0*>(pInstance3));
     void* pInstance4 = g_0000000141E0FC00;
@@ -87,7 +87,7 @@ void* sub_00000001411D05A0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         pInstance4 = g_0000000141E0FC00;
     }
-    void* pName4 = g_0000000141F66AD8;
+    void* pName4 = UserDescription_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName4, static_cast<Owned_140718EE0*>(pInstance4));
     void* pInstance5 = Message_1411D3D20::default_instance_;
@@ -96,7 +96,7 @@ void* sub_00000001411D05A0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         pInstance5 = Message_1411D3D20::default_instance_;
     }
-    void* pName5 = g_0000000141F66AB0;
+    void* pName5 = ReceivedInvitation_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName5, static_cast<Owned_140718EE0*>(pInstance5));
     void* pInstance6 = g_0000000141E0FC40;
@@ -105,7 +105,7 @@ void* sub_00000001411D05A0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         pInstance6 = g_0000000141E0FC40;
     }
-    void* pName6 = g_0000000141F66AA8;
+    void* pName6 = SentInvitation_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName6, static_cast<Owned_140718EE0*>(pInstance6));
     void* pInstance7 = g_0000000141E0FC10;
@@ -114,7 +114,7 @@ void* sub_00000001411D05A0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         pInstance7 = g_0000000141E0FC10;
     }
-    void* pName7 = g_0000000141F66AA0;
+    void* pName7 = RemovedInvitationAssignment_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName7, static_cast<Owned_140718EE0*>(pInstance7));
     void* pInstance8 = g_0000000141E0FC30;
@@ -123,7 +123,7 @@ void* sub_00000001411D05A0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         pInstance8 = g_0000000141E0FC30;
     }
-    void* pName8 = g_0000000141F66A98;
+    void* pName8 = RemovedFriendAssignment_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName8, static_cast<Owned_140718EE0*>(pInstance8));
     void* pInstance9 = g_0000000141E0FC38;
@@ -132,7 +132,7 @@ void* sub_00000001411D05A0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         pInstance9 = g_0000000141E0FC38;
     }
-    void* pName9 = g_0000000141F66AC8;
+    void* pName9 = UpdateFriendStateOptions_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName9, static_cast<Owned_140718EE0*>(pInstance9));
     void* pInstance10 = g_0000000141E0FC50;
@@ -141,7 +141,7 @@ void* sub_00000001411D05A0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         pInstance10 = g_0000000141E0FC50;
     }
-    void* pName10 = g_0000000141F66B28;
+    void* pName10 = Friend_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName10, static_cast<Owned_140718EE0*>(pInstance10));
     void* pInstance11 = g_0000000141E0FC20;
@@ -150,7 +150,7 @@ void* sub_00000001411D05A0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         pInstance11 = g_0000000141E0FC20;
     }
-    void* pName11 = g_0000000141F66B30;
+    void* pName11 = FriendStateAssignment_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName11, static_cast<Owned_140718EE0*>(pInstance11));
     void* pInstance12 = g_0000000141E0FC28;
@@ -159,7 +159,7 @@ void* sub_00000001411D05A0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         pInstance12 = g_0000000141E0FC28;
     }
-    void* pName12 = g_0000000141F66AB8;
+    void* pName12 = FriendOfFriend_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pName12, static_cast<Owned_140718EE0*>(pInstance12));
 }

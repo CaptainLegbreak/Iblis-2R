@@ -28,7 +28,7 @@ struct Message_1411EDFC0 : Base_1411EDFC0
     ~Message_1411EDFC0();
 };
 
-extern Message_1411EDFC0* const g_0000000141E0FD18;   // 0x0000000141E0FD18
+extern Message_1411EDFC0* const SendSuggestionRequest_default_instance_;   // 0x0000000141E0FD18
 
 // Message destructor: frees the two owned sub-messages unless this is the default instance, then destroys the metadata.
 // 0x00000001411EDFC0
@@ -39,7 +39,7 @@ void sub_00000001411EDFC0(Message_1411EDFC0* pMessage)
 
 inline Message_1411EDFC0::~Message_1411EDFC0()
 {
-    if (this == g_0000000141E0FD18)
+    if (this == SendSuggestionRequest_default_instance_)
         pVtbl = g_00000001417D9438;
     else
     {

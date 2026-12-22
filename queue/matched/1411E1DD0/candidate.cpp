@@ -32,7 +32,7 @@ struct Message_1411E1D40
 extern Message_1411E1D40* g_0000000141E0FD68;   // 0x0000000141E0FD68
 // iblis: differs this is the message's default instance; the field reads need its type
 
-int sub_000000014118E1C0(void* pMessage);   // 0x000000014118E1C0
+int MessageSize_14118E1C0(void* pMessage);   // 0x000000014118E1C0
 int sub_00000001411ADC60(void* pMessage);   // 0x00000001411ADC60
 
 // 0x00000001411E1DD0
@@ -45,7 +45,7 @@ int sub_00000001411E1DD0(Message_1411E1D40* pThis)
         if (pThis->nHasBits & 1)
         {
             IMessage* pMessage = pThis->pFirst ? pThis->pFirst : pDefault->pFirst;
-            nTotal = sub_000000014118E1C0(pMessage) + 1;
+            nTotal = MessageSize_14118E1C0(pMessage) + 1;
         }
         if ((unsigned char)(pThis->nHasBits >> 1) & 1)
         {

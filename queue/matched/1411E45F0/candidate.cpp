@@ -22,7 +22,7 @@ struct CodedInput_14122C5C0
 
 typedef CodedInput_14122C5C0 CodedInputStream;
 
-const uint8* sub_0000000140A6AFF0(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
+const uint8* ReadVarint32FromArray(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
 bool sub_0000000140A6B230(void* input, unsigned long long* value);                        // 0x0000000140A6B230
 int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);                        // 0x0000000140A6AE90
 
@@ -96,7 +96,7 @@ static inline bool ReadVarint32Fallback(CodedInputStream* input, uint32* value)
     if (BufferSize(input) >= 10 ||
         (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
     {
-        const uint8* end = sub_0000000140A6AFF0(input->pCur, &temp);
+        const uint8* end = ReadVarint32FromArray(input->pCur, &temp);
         if (end == nullptr)
             return false;
         *value = (uint32)temp;
@@ -226,8 +226,8 @@ bool sub_000000014118DE90(CodedInput_14122C5C0* input, Helper_0000000140C60AA0* 
 struct Message_140C60D50;
 struct Owner_140C60D50;
 Message_140C60D50* sub_0000000140C60D50(Owner_140C60D50* pThis);   // 0x0000000140C60D50
-bool sub_00000001411A2780(Message_140C60D50* pThis, CodedInput_14122C5C0* pInput);   // 0x00000001411A2780
-const uint8* sub_0000000140A6AFF0(const uint8* buffer, uint32* value);   // 0x0000000140A6AFF0
+bool MergePartialFromCodedStream(Message_140C60D50* pThis, CodedInput_14122C5C0* pInput);   // 0x00000001411A2780
+const uint8* ReadVarint32FromArray(const uint8* buffer, uint32* value);   // 0x0000000140A6AFF0
 // iblis: differs ReadVarint32FromArray, declared here with the uint32 result it has in protobuf's source
 static inline bool ReadVarint32SlowClean(CodedInputStream* input, uint32* value)
 {
@@ -241,7 +241,7 @@ static inline bool ReadVarint32FallbackClean(CodedInputStream* input, uint32* va
 {
     if (BufferSize(input) >= 10 || (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
     {
-        const uint8* end = sub_0000000140A6AFF0(input->pCur, value);
+        const uint8* end = ReadVarint32FromArray(input->pCur, value);
         if (end == nullptr)
             return false;
         input->pCur = end;
@@ -273,7 +273,7 @@ static inline bool ReadMessage_1411A2780(CodedInputStream* input, Message_140C60
     if (!IncrementRecursionDepth(input))
         return false;
     int limit = sub_0000000140A6AE90(input, length);
-    if (!sub_00000001411A2780(value, input))
+    if (!MergePartialFromCodedStream(value, input))
         return false;
     if (!ConsumedEntireMessage(input))
         return false;

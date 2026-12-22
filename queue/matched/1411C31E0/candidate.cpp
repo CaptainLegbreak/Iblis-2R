@@ -10,7 +10,7 @@ extern Deletable_00000001411C31E0* g_0000000141F66938;   // 0x0000000141F66938
 extern Deletable_00000001411C31E0* g_0000000141E0FB60;   // 0x0000000141E0FB60
 extern Deletable_00000001411C31E0* g_0000000141F66950;   // 0x0000000141F66950
 // iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
-extern Deletable_00000001411C31E0* g_0000000141E0FB58;   // 0x0000000141E0FB58
+extern Deletable_00000001411C31E0* GetAllValuesForAttributeRequest_default_instance_;   // 0x0000000141E0FB58
 extern Deletable_00000001411C31E0* g_0000000141F66928;   // 0x0000000141F66928
 // iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern Deletable_00000001411C31E0* g_0000000141E0FB70;   // 0x0000000141E0FB70
@@ -24,7 +24,7 @@ void sub_00000001411C31E0()
     delete g_0000000141F66938;
     delete g_0000000141E0FB60;
     delete g_0000000141F66950;
-    delete g_0000000141E0FB58;
+    delete GetAllValuesForAttributeRequest_default_instance_;
     delete g_0000000141F66928;
     delete g_0000000141E0FB70;
     delete g_0000000141F66920;

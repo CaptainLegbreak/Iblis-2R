@@ -165,7 +165,7 @@ struct SubMerge_1411C79E0
     void sub_00000001411C79E0(const void* pFrom);   // 0x00000001411C79E0
 };
 
-extern Default_1411ACBE0* g_0000000141E0FB88;   // 0x0000000141E0FB88
+extern Default_1411ACBE0* Attribute_default_instance_;   // 0x0000000141E0FB88
 
 struct Default_141E0FB88
 {
@@ -199,7 +199,7 @@ void Message_00000001411C8380::MergeFrom(const Message_00000001411C8380& from)
         }
         if (from.has_20())
         {
-            reinterpret_cast<SubMerge_1411C79E0*>(sub_0000000140C302D0(reinterpret_cast<Owner_140C302D0*>(this)))->sub_00000001411C79E0(from.f_20 ? from.f_20 : reinterpret_cast<Default_141E0FB88*>(g_0000000141E0FB88)->f_20);
+            reinterpret_cast<SubMerge_1411C79E0*>(sub_0000000140C302D0(reinterpret_cast<Owner_140C302D0*>(this)))->sub_00000001411C79E0(from.f_20 ? from.f_20 : reinterpret_cast<Default_141E0FB88*>(Attribute_default_instance_)->f_20);
         }
     }
     sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);

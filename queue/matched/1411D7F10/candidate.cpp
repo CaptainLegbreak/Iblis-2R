@@ -42,20 +42,20 @@ struct Msg_00000001411D7F10
     ProtoString_1413B9650* pB;              // 0x28
     int n30;                                // 0x30
 };
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 
 // Allocates a two-string protobuf message from the default allocator and constructs it empty.
 // 0x00000001411D7F10
 Msg_00000001411D7F10* sub_00000001411D7F10()
 {
-    IAllocator* pAllocator = g_0000000141F2E780;
+    IAllocator* pAllocator = g_pAllocator;
     if (!pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        pAllocator = (IAllocator*)&g_0000000141F2E6B8;
-        g_0000000141F2E780 = pAllocator;
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        pAllocator = (IAllocator*)&g_DefaultAllocator;
+        g_pAllocator = pAllocator;
     }
     return new (pAllocator->Alloc(0x38, 0x10)) Msg_00000001411D7F10();
 }

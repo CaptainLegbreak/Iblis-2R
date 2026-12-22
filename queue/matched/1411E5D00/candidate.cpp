@@ -17,10 +17,10 @@ struct Message
     Sub2_1411E5D00* pSecond;                // 0x20
 };
 
-extern Message* g_0000000141E0FD78;   // 0x0000000141E0FD78
-int sub_000000014118E1C0(Sub1_1411E5D00* pMessage);   // 0x000000014118E1C0
+extern Message* UnsubscribeRequest_default_instance_;   // 0x0000000141E0FD78
+int MessageSize_14118E1C0(Sub1_1411E5D00* pMessage);   // 0x000000014118E1C0
 int sub_00000001411ADC60(Sub2_1411E5D00* pMessage);   // 0x00000001411ADC60
-int UnknownFieldsSize(Unknown_14074CA20** ppUnknown);   // 0x0000000140A6CFB0
+int Size(Unknown_14074CA20** ppUnknown);   // 0x0000000140A6CFB0
 
 // Computes the serialized size (both optional sub-messages, then unknown fields) and caches it at +0x14.
 // 0x00000001411E5D00
@@ -30,15 +30,15 @@ int sub_00000001411E5D00(Message* pThis)
     unsigned int nBits = pThis->nHasBits;
     if (static_cast<unsigned char>(nBits))
     {
-        Message* pDefault = g_0000000141E0FD78;
+        Message* pDefault = UnsubscribeRequest_default_instance_;
         if (nBits & 1)
-            nSize = sub_000000014118E1C0(pThis->pFirst ? pThis->pFirst : pDefault->pFirst) + 1;
+            nSize = MessageSize_14118E1C0(pThis->pFirst ? pThis->pFirst : pDefault->pFirst) + 1;
         bool bSecond = (pThis->nHasBits >> 1) & 1;
         if (bSecond)
             nSize += 1 + sub_00000001411ADC60(pThis->pSecond ? pThis->pSecond : pDefault->pSecond);
     }
     if (pThis->pUnknown && pThis->pUnknown->p8)
-        nSize += UnknownFieldsSize(&pThis->pUnknown);
+        nSize += Size(&pThis->pUnknown);
     pThis->nCachedSize = nSize;
     return nSize;
 }

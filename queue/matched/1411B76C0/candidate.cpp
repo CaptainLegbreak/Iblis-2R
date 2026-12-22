@@ -26,7 +26,7 @@ struct Message_1411B76C0
     ProtoString_1413B9650* pE;              // 0x58
 };
 
-void sub_00000001411B8980(Message_1411B76C0* pThis, void* pArena);   // 0x00000001411B8980
+void MergeFrom(Message_1411B76C0* pThis, void* pArena);   // 0x00000001411B8980
 
 // 0x00000001411B76C0
 Message_1411B76C0* sub_00000001411B76C0(Message_1411B76C0* pThis, void* pArena)
@@ -47,6 +47,6 @@ Message_1411B76C0* sub_00000001411B76C0(Message_1411B76C0* pThis, void* pArena)
     pThis->p48 = 0;
     pThis->b44 = false;
     memset(pThis->aHasBits, 0, sizeof(pThis->aHasBits));
-    sub_00000001411B8980(pThis, pArena);
+    MergeFrom(pThis, pArena);
     return pThis;
 }

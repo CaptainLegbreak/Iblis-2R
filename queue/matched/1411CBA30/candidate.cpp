@@ -11,17 +11,17 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct Object_1411CBA30
@@ -34,7 +34,7 @@ struct Object_1411CBA30
 
 extern const char g_00000001417D4090[];   // 0x00000001417D4090
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_00000001411CBAB0(Object_1411CBA30* pThis);   // 0x00000001411CBAB0
+void SharedDtor(Object_1411CBA30* pThis);   // 0x00000001411CBAB0
 void sub_0000000140724520(void* pString);   // 0x0000000140724520
 void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
 
@@ -43,7 +43,7 @@ void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
 void sub_00000001411CBA30(Object_1411CBA30* pThis)
 {
     pThis->pVtbl = g_00000001417D4090;
-    sub_00000001411CBAB0(pThis);
+    SharedDtor(pThis);
     void* pBuffer = pThis->pBuffer;
     IAllocator* pAllocator = GetAllocator();
     if (pBuffer)

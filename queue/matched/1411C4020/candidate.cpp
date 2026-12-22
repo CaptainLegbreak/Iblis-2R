@@ -12,7 +12,7 @@ struct Metadata_1411C4020
 
 struct Element_1411C4020;
 
-int sub_00000001411ACCC0(Element_1411C4020* pElement);   // 0x00000001411ACCC0
+int MessageSize_1411ACCC0(Element_1411C4020* pElement);   // 0x00000001411ACCC0
 
 struct Repeated_1411C4020
 {
@@ -41,7 +41,7 @@ int Message_1411C4020::ByteSize()
 {
     int nTotal = tElements.size();
     for (int i = 0; i < tElements.size(); ++i)
-        nTotal += sub_00000001411ACCC0(tElements.Get(i));
+        nTotal += MessageSize_1411ACCC0(tElements.Get(i));
     if (tMetadata.pNode && tMetadata.pNode->p8)
         nTotal += tMetadata.Size();
     nCachedSize = nTotal;

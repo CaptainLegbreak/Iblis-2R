@@ -41,7 +41,7 @@ struct Message141221330
         return (nHasBits >> nBit) & 1;
     }
 };
-extern Message141221330* g_0000000141E0FF50;   // 0x0000000141E0FF50
+extern Message141221330* BatchSubscribeRequest_default_instance_;   // 0x0000000141E0FF50
 
 // Whether the set sub-message (or the default instance's) and every element of both repeated fields are initialized.
 // 0x0000000141221330
@@ -49,7 +49,7 @@ bool sub_0000000141221330(Message141221330* pMessage)
 {
     if (pMessage->HasBit(0))
     {
-        IMessage141221330* pFirst = pMessage->pFirst ? pMessage->pFirst : g_0000000141E0FF50->pFirst;
+        IMessage141221330* pFirst = pMessage->pFirst ? pMessage->pFirst : BatchSubscribeRequest_default_instance_->pFirst;
         if (!pFirst->IsInitialized())
             return false;
     }

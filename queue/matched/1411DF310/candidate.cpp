@@ -507,7 +507,7 @@ struct Message_141E0F9D8;
 struct Message_141E0F9C8;
 struct Message_141E0F9B0;
 struct Message_141E0F9D0;
-void sub_000000014119BDC0();   // 0x000000014119BDC0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();   // 0x000000014119BDC0
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fmessage_types_2eproto();   // 0x00000001412A63B0
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2finvitation_types_2eproto();   // 0x00000001412A44F0
@@ -558,7 +558,7 @@ extern char g_00000001417DA470[];   // 0x00000001417DA470
 extern char g_00000001417D91D8[];   // 0x00000001417D91D8
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();   // 0x0000000141173F50
 static void* g_0000000141E0F8E0;   // 0x0000000141E0F8E0
-static void* g_0000000141E0FA10;   // 0x0000000141E0FA10
+static void* SendMessageOptions_default_instance_;   // 0x0000000141E0FA10
 static void* g_0000000141DDCE70;   // 0x0000000141E10498
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_00000001411DEC70();   // 0x00000001411DEC70
@@ -1450,7 +1450,7 @@ struct Links1_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0FA20::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0FA20::default_instance_;
     }
 };
@@ -1464,7 +1464,7 @@ struct Links2_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -1478,7 +1478,7 @@ struct Links3_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -1489,7 +1489,7 @@ struct Links4_1411DF310
     __forceinline void InitAsDefaultInstance()
     {
         if (Instance_141E0F9E0::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)Instance_141E0F9E0::default_instance_;
     }
 };
@@ -1503,7 +1503,7 @@ struct Links5_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0FA30::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0FA30::default_instance_;
     }
 };
@@ -1517,7 +1517,7 @@ struct Links6_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0FA08::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0FA08::default_instance_;
     }
 };
@@ -1531,7 +1531,7 @@ struct Links7_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -1542,7 +1542,7 @@ struct Links8_1411DF310
     __forceinline void InitAsDefaultInstance()
     {
         if (Instance_141E0F9E0::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)Instance_141E0F9E0::default_instance_;
     }
 };
@@ -1556,7 +1556,7 @@ struct Links9_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -1570,7 +1570,7 @@ struct Links10_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -1584,7 +1584,7 @@ struct Links11_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -1598,11 +1598,11 @@ struct Links12_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
-        if (g_0000000141E0FA10 == nullptr)
-            sub_000000014119BDC0();
-        *(void**)((char*)this + 0x28) = (void*)g_0000000141E0FA10;
+        if (SendMessageOptions_default_instance_ == nullptr)
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
+        *(void**)((char*)this + 0x28) = (void*)SendMessageOptions_default_instance_;
     }
 };
 
@@ -1615,7 +1615,7 @@ struct Links13_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -1629,10 +1629,10 @@ struct Links14_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
         if (Instance_141E0FA38::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E0FA38::default_instance_;
     }
 };
@@ -1646,7 +1646,7 @@ struct Links15_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -1660,7 +1660,7 @@ struct Links16_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
         if (g_0000000141E0F8E0 == nullptr)
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
@@ -1677,10 +1677,10 @@ struct Links17_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
         if (Instance_141E0F9D8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E0F9D8::default_instance_;
     }
 };
@@ -1694,10 +1694,10 @@ struct Links18_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
         if (Instance_141E0F9C8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E0F9C8::default_instance_;
     }
 };
@@ -1711,10 +1711,10 @@ struct Links19_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
         if (Instance_141E0F9C8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E0F9C8::default_instance_;
     }
 };
@@ -1728,7 +1728,7 @@ struct Links20_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0FA40::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0FA40::default_instance_;
     }
 };
@@ -1742,7 +1742,7 @@ struct Links21_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -1756,7 +1756,7 @@ struct Links22_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -1770,7 +1770,7 @@ struct Links23_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -1784,7 +1784,7 @@ struct Links24_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0FA18::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0FA18::default_instance_;
     }
 };
@@ -1798,7 +1798,7 @@ struct Links25_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -1826,10 +1826,10 @@ struct Links27_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E0F9B8::default_instance_;
         if (Instance_141E0F9B0::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x30) = (void*)Instance_141E0F9B0::default_instance_;
     }
 };
@@ -1846,7 +1846,7 @@ struct Links28_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E0F9B8::default_instance_;
         if (g_0000000141E0F8E0 == nullptr)
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
@@ -1866,10 +1866,10 @@ struct Links29_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E0F9B8::default_instance_;
         if (Instance_141E0F9D8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x30) = (void*)Instance_141E0F9D8::default_instance_;
     }
 };
@@ -1886,7 +1886,7 @@ struct Links30_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -1903,7 +1903,7 @@ struct Links31_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -1920,7 +1920,7 @@ struct Links32_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -1937,10 +1937,10 @@ struct Links33_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E0F9B8::default_instance_;
         if (Instance_141E0F9D0::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x30) = (void*)Instance_141E0F9D0::default_instance_;
     }
 };
@@ -1957,7 +1957,7 @@ struct Links34_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E0F9B8::default_instance_;
         if (g_0000000141E0F8E0 == nullptr)
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
@@ -1977,10 +1977,10 @@ struct Links35_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E0F9B8::default_instance_;
         if (Instance_141E0F9A8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x30) = (void*)Instance_141E0F9A8::default_instance_;
     }
 };
@@ -1997,7 +1997,7 @@ struct Links36_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -2014,7 +2014,7 @@ struct Links37_1411DF310
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9E8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E0F9E8::default_instance_;
     }
 };
@@ -2031,7 +2031,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_serv
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 982
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_000000014119BDC0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
     protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fmessage_types_2eproto();
     protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2finvitation_types_2eproto();

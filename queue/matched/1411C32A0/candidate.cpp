@@ -165,7 +165,7 @@ extern Deletable_00000001411C31E0* g_0000000141E0FB60;   // 0x0000000141E0FB60
 extern const char g_00000001417D2A98[];   // 0x00000001417D2A98
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern Deletable_00000001411C31E0* g_0000000141E0FB58;   // 0x0000000141E0FB58
+extern Deletable_00000001411C31E0* GetAllValuesForAttributeRequest_default_instance_;   // 0x0000000141E0FB58
 extern const char g_00000001417D2B30[];   // 0x00000001417D2B30
 extern Deletable_00000001411C31E0* g_0000000141E0FB70;   // 0x0000000141E0FB70
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
@@ -294,7 +294,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_utiliti
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v2/game_utilities_service.proto", (void (*)(void*, void*))&sub_00000001411C30F0);
     g_0000000141E0FB68 = (Deletable_00000001411C31E0*)new Object1_1411C32A0;
     g_0000000141E0FB60 = (Deletable_00000001411C31E0*)new Object2_1411C32A0;
-    g_0000000141E0FB58 = (Deletable_00000001411C31E0*)new Object3_1411C32A0;
+    GetAllValuesForAttributeRequest_default_instance_ = (Deletable_00000001411C31E0*)new Object3_1411C32A0;
     g_0000000141E0FB70 = (Deletable_00000001411C31E0*)new Object4_1411C32A0;
     sub_0000000140A6C280(&sub_00000001411C31E0);
 }

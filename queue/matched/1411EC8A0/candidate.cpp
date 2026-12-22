@@ -28,7 +28,7 @@ struct Message_1411EC8A0 : Base_1411EC8A0
     ~Message_1411EC8A0();
 };
 
-extern Message_1411EC8A0* const g_0000000141E0FD38;   // 0x0000000141E0FD38
+extern Message_1411EC8A0* const AcceptInvitationRequest_default_instance_;   // 0x0000000141E0FD38
 
 // Message destructor: frees the two owned sub-messages unless this is the default instance, then destroys the metadata.
 // 0x00000001411EC8A0
@@ -39,7 +39,7 @@ void sub_00000001411EC8A0(Message_1411EC8A0* pMessage)
 
 inline Message_1411EC8A0::~Message_1411EC8A0()
 {
-    if (this == g_0000000141E0FD38)
+    if (this == AcceptInvitationRequest_default_instance_)
         pVtbl = g_00000001417D9C08;
     else
     {
