@@ -141,6 +141,29 @@ try:
             if common._replay_on_remote() or sh(x, 'git', 'rev-parse', 'HEAD') != mine:
                 fails.append('2: %s: the rebase that comes next merged it' % name)
 
+    # git's rename detection can pair one function's deleted notes with another's new ones: not a conflict (five functions' notes
+    # with the same text, each side releasing or submitting its own)
+    notes = ''.join('the same notes, line %d\n' % n for n in range(30))
+
+    def both_ways(gone, new, extra):
+        return lambda c: (shutil.rmtree(os.path.join(c, 'queue/attempted', gone)), write(c, 'queue/submitted/%s/NOTES.md' % new, notes + extra),
+                          write(c, 'queue/attempted/%s/NOTES.md' % new, notes + extra + 'x\n'))
+    sh(x, 'git', 'fetch', '-q')
+    sh(x, 'git', 'reset', '-q', '--hard', 'origin/main')
+    for d in 'EFGH':
+        write(x, 'queue/attempted/%s/NOTES.md' % d, notes + d + '\n')
+    sh(x, 'git', 'add', '-A')
+    sh(x, 'git', 'commit', '-qm', 'notes')
+    sh(x, 'git', 'push', '-q', 'origin', 'main')
+    merged = common._merge_tree
+    common._merge_tree = lambda *a: None            # as when git reports one: the paths alone then decide
+    went = clash(both_ways('E', 'M', 'theirs\n'), both_ways('F', 'N', 'ours\n'))
+    common._merge_tree = merged
+    if not went:
+        fails.append('2: the similar notes of unrelated functions were taken for a conflict')
+    elif (there('queue/submitted/M/NOTES.md'), there('queue/submitted/N/NOTES.md'), there('queue/attempted/E/NOTES.md'),
+          there('queue/attempted/F/NOTES.md'), there('queue/attempted/G/NOTES.md')) != (notes + 'theirs\n', notes + 'ours\n', None, None, notes + 'G\n'):
+        fails.append('2: the similar notes of unrelated functions got mixed')
     # the same change already there (a push that landed although git reported a failure) is not a clash
     if not clash(side('twice'), side('twice')):
         fails.append('2: a change the remote already has was taken for a conflict')
