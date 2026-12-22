@@ -1,7 +1,6 @@
 #include "D2R/Allocator.h"
 
 
-static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0; i < n; ++i) r += i; return r; }
 unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
 struct Buffer_1406577E0;
 void sub_00000001406577E0(Buffer_1406577E0* pBuffer, const void* pSource, unsigned long long nSize);   // 0x00000001406577E0
@@ -102,8 +101,8 @@ struct Game_140D2FC40
 inline void SetData_140D2FC40(void** ppData, void* pData)
 {
     void* pOld = *ppData;
-            // non-original: a loop that vanishes; it only changes how the optimizer orders what is around it
-            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
+    // non-original, no code: an empty loop; that the function has one more loop changes how the optimizer goes round
+    for (int nOnce = 1; nOnce; --nOnce) {}
     *ppData = pData;
     if (pOld)
         reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(pOld);
