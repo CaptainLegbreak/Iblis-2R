@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 06:33:39Z",
+  "reason": "Looked, not tried: posts a callback to an executor via 0x14122E9A0 (executor id from [[obj+8]+0xB8]+0x148)+8). Builds a small-buffer callable (low bit of the stored pointer marks heap storage; allocator 0x140BB4BD0 slot 1, size 0x40 align 0x10, vtable 0x141717548 then 0x1417BDD68 holding a 0x1417E21"
+ }
+]
