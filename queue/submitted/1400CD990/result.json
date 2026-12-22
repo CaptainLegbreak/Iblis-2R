@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400CD990",
+ "target": "sub_00000001400CD990",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetPath_1400CD990"
+ ],
+ "functions_verified": [
+  "0x00000001400CD990"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xb7",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "45acf56a0a074f76164a221e7b8a2495bdb33f7749d55c6d8b2cefaa447a869b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:25:56",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": []
+}
