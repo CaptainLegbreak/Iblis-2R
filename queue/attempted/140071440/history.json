@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:45:33Z",
+  "released": "2026-12-22 11:54:00Z",
+  "reason": "Same size (269), all but the else branch matches: the original copies the 0x14027DC70 result to rcx right after the call (mov rcx,rax before test) and loads arg 5 into eax; ours keeps it in rax and loads arg 5 into ecx. Tried if/early-return, if-init, a void* local, inline helper, split OR, flipped branches. Request struct needs a pointer member (void* at +0x20/+0x28) or /GS adds a cookie; counter as nId=(nId==-1)?0:nId gives the exact cmove.",
+  "compiles": 17,
+  "distance": 1003,
+  "last_problem": "sub_0000000140071440+0xd2: g_00000001419D4168 is marked 0x1419d4168 but the original uses 0x18f1ca0db. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]
