@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:44:55Z",
+  "released": "2026-12-22 07:54:54Z",
+  "reason": "same code, other registers: the image keeps the output pointer in rax where ours has it in r9 (count r9/r10, stride ecx/eax); 14 source shapes tried, see NOTES",
+  "compiles": 115,
+  "distance": null,
+  "last_problem": "sub_0000000140F28570: ours ends after 343 bytes, but the original continues (next byte 48)"
+ }
+]
