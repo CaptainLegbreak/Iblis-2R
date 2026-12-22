@@ -5,14 +5,14 @@ extern "C" void _mm_mfence(void);
 extern "C" long _InterlockedExchange(long volatile* pTarget, long nValue);
 
 struct sub_0000000140F14C40_Guard;
-void sub_000000014093E9A0(sub_0000000140F14C40_Guard* pGuard, void* pMutex);   // 0x000000014093E9A0
+void SpinGuard_140F0F260(sub_0000000140F14C40_Guard* pGuard, void* pMutex);   // 0x000000014093E9A0
 
 // Holds a spin lock while it lives.
 struct SpinGuard_140944480
 {
     long volatile* pLock;
 
-    __forceinline explicit SpinGuard_140944480(long volatile* p) { sub_000000014093E9A0(reinterpret_cast<sub_0000000140F14C40_Guard*>(this), (void*)p); }
+    __forceinline explicit SpinGuard_140944480(long volatile* p) { SpinGuard_140F0F260(reinterpret_cast<sub_0000000140F14C40_Guard*>(this), (void*)p); }
     __forceinline ~SpinGuard_140944480()
     {
         _mm_mfence();
