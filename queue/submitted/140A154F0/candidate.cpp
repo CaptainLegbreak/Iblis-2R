@@ -35,8 +35,15 @@ struct Logger_140A154F0
     LogSink_140A154F0* pSink;                       // 0x18
 };
 
+// The parameter is a small class of its own: that decides which register it is kept in.
+struct Arg4_140A154F0
+{
+    void* pArg4;
+    Arg4_140A154F0(void* pArg4In) : pArg4(pArg4In) {}
+};
+
 // 0x0000000140A154F0
-void sub_0000000140A154F0(Logger_140A154F0* pThis, unsigned char nLevel, void* pArg3, void* pArg4, int nFlags,
+void sub_0000000140A154F0(Logger_140A154F0* pThis, unsigned char nLevel, void* pArg3, Arg4_140A154F0 tArg4, int nFlags,
     const char* szFormat, void* pArgs)
 {
     char szText[0x400];
@@ -70,5 +77,5 @@ void sub_0000000140A154F0(Logger_140A154F0* pThis, unsigned char nLevel, void* p
         bShown = false;
         break;
     }
-    pSink->Write(nLevel, pArg3, pArg4, bShown ? nFlags | 2 : nFlags, szText);
+    pSink->Write(nLevel, pArg3, tArg4.pArg4, bShown ? nFlags | 2 : nFlags, szText);
 }
