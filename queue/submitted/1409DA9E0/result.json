@@ -1,0 +1,57 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409DA9E0",
+ "target": "sub_00000001409DA9E0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409DA9E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x23",
+   "callee": "0x00000001409D8FD0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c511eb5bbe9a2397be5b6a7a8b8aac438374ddf2e404461b260e3e0590798ef4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:54:52",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 09:38:33",
+   "released": "2026-12-13 09:44:18",
+   "reason": "only the callee's dropped 2nd argument differs (original never sets rdx); 0x1409D8FD0 needs an ltcg_dropped_args entry [1], owner's call, see NOTES.md",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_00000001409DA9E0: ours is 101 bytes, the original is 99",
+   "best": true
+  },
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:47:18Z",
+   "released": "2026-12-22 08:50:04Z",
+   "reason": "Bytes EQUAL (99) now that 0x1409D8FD0 arg 2 is a listed dropped argument, but INCONSISTENT on a name only: the intrinsic _setjmp needs a trailing // 0x00000001415AAA30, and names.csv calls that address __intrinsic_setjmpex (MSVC runtime, libvcruntime setjmpex.obj), which iblis: differs cannot dispute. _setjmpex as the intrinsic keeps its own name too. Needs an owner-side mapping of the intrinsic _setjmp to that runtime routine. Working source: _setjmp // 0x00000001415AAA30 with #pragma intrinsic(_setjmp), nullptr for the dropped arg, and a differs line on 0x1409D9C90 (it takes Table_1409D9C90*).",
+   "compiles": 6,
+   "distance": 0,
+   "last_problem": "sub_00000001409DA9E0: ours is 101 bytes, the original is 99",
+   "best": true
+  }
+ ]
+}
