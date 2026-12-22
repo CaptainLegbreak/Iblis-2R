@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EBF8C0",
+ "target": "sub_0000000140EBF8C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReciprocalSqrt_140EBF8C0"
+ ],
+ "functions_verified": [
+  "0x0000000140EBF8C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c1ded5e8dac424c3dddb2d2434983ceefcfef2b3224b01aab936083531430b1e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:47:15",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 2,
+ "history": []
+}
