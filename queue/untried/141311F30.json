@@ -10,5 +10,11 @@
   "contributor": "claude-cloud7",
   "time": "2026-12-22 05:20:38Z",
   "reason": "large blz::function/shared-pointer builder; left for a dedicated attempt"
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 05:37:30Z",
+  "reason": "721-byte constructor-like setup: two make_shared-style allocations on a lazily set global allocator, a tagged-pointer value type (low bit = heap) copied through 0x14008F8C0 twice, then a weak-to-strong lock and 0x141313EB0/0x141313C50; the tagged value type is not identified yet."
  }
 ]
