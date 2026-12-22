@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405FC5E0",
+ "target": "Node_1405FC5E0::Apply",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Registry_1405FC5E0::Valid, Registry_1405FC5E0::Pool, Registry_1405FC5E0::Get"
+ ],
+ "functions_verified": [
+  "0x00000001405FC5E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cb1e9b45bd9af08104de412c9eb3871f27c5221ac32e14b8fde1078d9357057c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:18:19",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:56:25Z",
+   "released": "2026-12-22 12:01:16Z",
+   "reason": "register choice only (flag/entity/registry), 280 vs 279 B",
+   "compiles": 10,
+   "distance": 1001,
+   "last_problem": "Node_1405FC5E0::Apply: ours is 280 bytes, the original is 279",
+   "best": true
+  }
+ ]
+}

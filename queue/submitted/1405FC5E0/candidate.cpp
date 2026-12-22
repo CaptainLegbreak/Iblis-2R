@@ -37,7 +37,7 @@ struct Registry_1405FC5E0
     }
 };
 struct World_1406DB100 { char pad[0x68]; Registry_1405FC5E0* pRegistry; };
-World_1406DB100* sub_00000001406DB100();   // 0x00000001406DB100
+void* sub_00000001406DB100();   // 0x00000001406DB100
 
 struct Event_1405FC5E0 { int nId; float fValue; };
 
@@ -56,7 +56,9 @@ void Node_1405FC5E0::Apply(const Event_1405FC5E0* pEvent, bool bForce)
 {
     if (pEvent->nId != nCurrent && nCurrent != -1)
         Leave(false);
-    Registry_1405FC5E0* pRegistry = sub_00000001406DB100()->pRegistry;
+    struct Holder { Registry_1405FC5E0* v; } tRegistry;   // read through a reference: gives the original's register choice
+    tRegistry.v = ((World_1406DB100*)sub_00000001406DB100())->pRegistry;
+    Registry_1405FC5E0*& pRegistry = tRegistry.v;
     if (pRegistry->Valid(nEntity))
     {
         Sink_140953250* pSink = pRegistry->Get(nEntity).pSink;
