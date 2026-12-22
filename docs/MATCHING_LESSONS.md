@@ -2992,3 +2992,21 @@ Found on the way, for build/ltcg_dropped_args.json (each function named is compl
 - **push_back with a jump round the second store**: `if (nIndex < nCount) *pTo = pData[nIndex]; else *pTo = nValue;`; the EnTT loop's callback takes the entity by value and the
   visitor by reference (0x14095BA40).
 - **`and edx, ebp` / a 4x loop / a compare's registers**: three open near misses with notes in queue/attempted: 0x140431230, 0x140787A40, 0x140F9ACC0 (2 bytes).
+
+## Temporaries, views by value and slot order (2026-12-22, chat 2r-cl12)
+
+From the regex/address/certificate helpers (0x1403235E0, 0x140323950, 0x14143C4B0, 0x1413A95B0):
+
+- `return bError ? Shared<T>() : tLocal;` is not the same as an `if` with two returns: the conditional makes two
+  temporaries and moves the chosen one into the result. Two release sequences at the end of a function that returns one
+  shared pointer point at it.
+- Writing the argument's temporary out, `Compile(StringPiece(tText))`, gives it a stack slot that is shared with later
+  temporaries. The implicit conversion gives it a slot of its own.
+- `!pMemory ? nullptr : new (pMemory) T(...)` puts the null case first (`jne` over it). The plain `new` puts it last.
+- A `StringView` passed by value, with constructors written by hand (pointer and size, and a memberwise copy
+  constructor), keeps its two halves in registers after the call and gets the original's slots. An aggregate is copied
+  with `movups` instead.
+- Locals of inlined helpers get slots after those of the caller. `Digest tHash = Sha1(tKey);` with the stream inside
+  the inline helper places the stream ahead of the digest; writing both in one body swaps them.
+- A thread-safe static whose initialiser holds a temporary with a conditional free is laid out in two cold parts.
+  `tools/pgo.py` moves only a single one, so such a function (0x14135D950) cannot be reached yet.
