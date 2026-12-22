@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:13:13Z",
+  "released": "2026-12-22 12:15:46Z",
+  "reason": "callee 0x14076EC10 has argument 1 dropped by LTCG (it reads only rcx and r8; caller sets no rdx) but it is not in ltcg_dropped_args.json; an owner must list it. Candidate has the map lookup and fallback insert; also the Vec4 local currently pulls in a /GS cookie that the original lacks.",
+  "compiles": 5,
+  "distance": 1012,
+  "last_problem": "Owner_0000000140617620::sub_0000000140617620: ours is 324 bytes, the original is 312",
+  "best": true
+ }
+]
