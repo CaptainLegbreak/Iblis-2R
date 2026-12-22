@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:45:12Z",
+  "released": "2026-12-22 04:50:08Z",
+  "reason": "Near: builds a protobuf value list (local blz vector, Add=1410F4660 per source entry), fills owner (+0x20) and id (+0x18, hasbits|=3) when kind<0x100 and kind/low/owner nonzero, queues via 1410EF910, then inline vector dtor (virtual Destroy(0) per 0x28 element, free unless bit 63). Everything lines up (separate continue checks give the 32-bit loads, |=3 merge, single-pass end pointers) EXCEPT the id: the original keeps ((u64)kind<<32 | low) & 0x00FFFFFFFFFFFFFF | 2<<56 with both constants hoisted into r14/r15; MSVC here folds the mask to and ecx,0xffffff before the shift. Tried 56/8 bitfield, union of two u32, plain ops; all fold.",
+  "compiles": 7,
+  "distance": 1009,
+  "last_problem": "Owner_1410EF910::sub_00000001410EFBA0: ours is 280 bytes, the original is 303",
+  "best": true
+ }
+]
