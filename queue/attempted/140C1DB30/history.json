@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:12:45Z",
+  "released": "2026-12-22 18:35:54Z",
+  "reason": "All blocks right, 449 of 461 bytes. Left: in the retry path the original keeps rax free (time in rdx, find iterator in rdx, end in rcx, data in r9), and it does not join the find loop's exit with the following 'found == end' compare (recomputes data + count and compares again). A single result variable (int nResult = 0 ... return nResult) fixed the same rax question in the first block. Tried std::find, iterator classes, Contains/Add members, time sum orders, key by value/reference.",
+  "compiles": 79,
+  "distance": 1001,
+  "last_problem": "Requests_140C1DB30::sub_0000000140C1DB30: ours is 457 bytes, the original is 461",
+  "best": true
+ }
+]
