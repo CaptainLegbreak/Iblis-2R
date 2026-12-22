@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407EF710",
+ "target": "Node_1407EF710::~Node_1407EF710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedRef_0000000140614050::~SharedRef_0000000140614050, std::H$03::?$_Atomic_integral::operator--, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407EF710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1ab62f9a3762f4526026df42623b5ad000af36151139fa1188824cb865cfb0ff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:13:00",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
