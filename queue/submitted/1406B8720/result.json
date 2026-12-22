@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406B8720",
+ "target": "sub_00000001406B8720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TIME_GetNanoseconds, Localize_1406B8720, MessageOptions_140D4BA40::~MessageOptions_140D4BA40"
+ ],
+ "functions_verified": [
+  "0x00000001406B8720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9da7d4c6379a0d50f1a0506d255496efcec9fe527f31967617f7e593c297e8bf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:49:14",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 2,
+ "history": []
+}
