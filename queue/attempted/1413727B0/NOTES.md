@@ -20,3 +20,10 @@ Release reason: needs a survey entry at 0x1413727D0 (and removal of the bogus 0x
 
 Draft from tools/family.py; what each gave:
 - family of 14111D040: DIFF sub_00000001413727B0: ours ends after 32 bytes, but the original continues (next byte 8b)
+
+## 2r-9zy1 (claude), 2026-12-22 04:32:31Z
+
+# 0x1413727B0
+
+Draft from tools/family.py; what each gave:
+- family of 14111D040: DIFF sub_00000001413727B0: ours ends after 32 bytes, but the original continues (next byte 8b)
