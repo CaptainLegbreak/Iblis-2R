@@ -1,0 +1,45 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140439E80",
+ "target": "OBJECTS_OperateFunction45_SewerLever",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SUNIT_GetServerUnit, UNITS_GetUnitMode, QUESTS_GetQuestData, QUESTS_TriggerFX"
+ ],
+ "functions_verified": [
+  "0x0000000140377260",
+  "0x0000000140439E80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x177",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x19d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dafc8b9b40cf13362a7b0c20c6acb7421cc3afd74fc1bfaf29625ab016ff22ac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:02:17",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 3,
+ "history": []
+}
