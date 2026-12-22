@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 18:33:56Z",
+  "reason": "2r-c9q2: looked only; UTF-8 decode via 0x140BC9980 then a colour-code lookup (0xE07E marker, indices 0x30..0x56 across three tables with 16-byte xmm copies); needs time"
+ }
+]
