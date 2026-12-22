@@ -46,8 +46,7 @@ struct Backout_1405D1380
 };
 
 // Move-constructs [pFirst, pLast) into the uninitialised storage at pDest and returns the end of the new range.
-// 0x00000001405D1380
-Element_1405D1380* sub_00000001405D1380(void* pAllocator, Element_1405D1380* pFirst, Element_1405D1380* pLast, Element_1405D1380* pDest)
+inline Element_1405D1380* Impl_1405D1380(void* pAllocator, Element_1405D1380* pFirst, Element_1405D1380* pLast, Element_1405D1380* pDest)
 {
     Backout_1405D1380 tBackout = { pDest, pDest };
     for (; pFirst != pLast; ++pFirst)
@@ -56,4 +55,10 @@ Element_1405D1380* sub_00000001405D1380(void* pAllocator, Element_1405D1380* pFi
         ++tBackout.pLast;
     }
     return tBackout.Release();
+}
+
+// 0x00000001405D1380
+Element_1405D1380* sub_00000001405D1380(void* pAllocator, Element_1405D1380* pFirst, Element_1405D1380* pLast, Element_1405D1380* pDest)
+{
+    return Impl_1405D1380(pAllocator, pFirst, pLast, pDest);
 }

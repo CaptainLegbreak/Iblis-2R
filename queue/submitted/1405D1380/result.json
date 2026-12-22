@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405D1380",
+ "target": "sub_00000001405D1380",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, EntryArray_1405D1380::EntryArray_1405D1380, Element_1405D1380::Element_1405D1380, Backout_1405D1380::~Backout_1405D1380, Backout_1405D1380::Release, Impl_1405D1380"
+ ],
+ "functions_verified": [
+  "0x00000001405D1380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6fe6e3fe981bdaa40b423b2ba118f0e28a0c74064c743047258fd5341f61f39e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:01:01",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:56:43Z",
+   "released": "2026-12-22 08:04:14Z",
+   "reason": "copy loop base pointer and induction; see NOTES",
+   "compiles": 3,
+   "distance": 1031,
+   "last_problem": "sub_00000001405D1380: ours is 170 bytes, the original is 201",
+   "best": true
+  }
+ ]
+}

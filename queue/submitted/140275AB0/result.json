@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140275AB0",
+ "target": "sub_0000000140275AB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WideRatio, <lambda_d8a7661cac4520e1a1b5d6dfc5896ae0>::operator(), <lambda_d8a7661cac4520e1a1b5d6dfc5896ae0>::<lambda_d8a7661cac4520e1a1b5d6dfc5896ae0>"
+ ],
+ "functions_verified": [
+  "0x0000000140275AB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2e5e6fc14bedbd107fc211e28ed364cbcaae16c3ad926251376467d9bb7a9ba2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:01:00",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:07:19",
+   "released": "2026-12-17 00:09:38",
+   "reason": "228B arithmetic bodies recovered, shared wide-product division layout77 vs native4E,83bytes. Same bounded275BA0 mechanism; wide helper inert.",
+   "compiles": 3,
+   "distance": 83,
+   "last_problem": "sub_0000000140275AB0: 83 byte(s) differ, first at +0x41: ours 21 8b c3 83 e0 f0 3d 40 / original 49 8b c3 83 e0 f0 3d 40",
+   "best": true
+  }
+ ]
+}
