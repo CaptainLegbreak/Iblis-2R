@@ -8,16 +8,16 @@ struct sub_00000001409F4560Strc
 
 // 0x00000001409F4560
 int sub_00000001409F4560(sub_00000001409F4560Strc* p, unsigned int* pIndex)
-{
-    unsigned int nFirst = p->nFirst;
+{ sub_00000001409F4560Strc* k_p = p;
+    unsigned int& nFirst = *(unsigned int*)&p; nFirst = k_p->nFirst;
     int nValue = 0;
     unsigned int i = *pIndex + 1;
     if (i < nFirst)
         i = nFirst;
-    unsigned int nEnd = p->nCount + nFirst;
+    unsigned int nEnd = k_p->nCount + nFirst;
     for (; i < nEnd; ++i)
     {
-        nValue = p->pValues[i];
+        nValue = k_p->pValues[i];
         if (nValue)
         {
             *pIndex = i;

@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B2EF20",
+ "target": "sub_0000000140B2EF20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reallocate"
+ ],
+ "functions_verified": [
+  "0x0000000140B2EF20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "119e126a6dd03463cad1d401e81726d5fba890f3b175b6f390bbf6a9df6a32f8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:45:50",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 13:30:47",
+   "released": "2026-12-14 13:38:02",
+   "reason": "register allocation: original computes the grown capacity in r9d (cmova/cmovb with 8 in r8d) and copies it to esi, ours computes straight into esi with a different cmov pairing. Memcpy and free parts match with a 64-bit count local. Tried 16 max() forms, if-chains, ternaries, member reads.",
+   "compiles": 27,
+   "distance": 1004,
+   "last_problem": "sub_0000000140B2EF20: ours is 138 bytes, the original is 142",
+   "best": true
+  }
+ ]
+}
