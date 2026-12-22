@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014103D310",
+ "target": "sub_000000014103D310",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Stream_14103D310::Begin, Stream_14103D310::End, Op, Reduce"
+ ],
+ "functions_verified": [
+  "0x000000014103D310"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "928e228c8f3f3e1d3534c4acb6c7b32788ebf0fd4f53ba0bda6e5c658ec47e1d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:23:03",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:04:19Z",
+   "released": "2026-12-22 04:12:31Z",
+   "reason": "SSE array kernel family (hand-vectorised OR reduction with mask table); map in NOTES",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_000000014103D310: ours ends after 3 bytes, but the original continues (next byte 00)"
+  }
+ ]
+}
