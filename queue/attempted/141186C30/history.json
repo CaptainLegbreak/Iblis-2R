@@ -18,5 +18,16 @@
   "compiles": 5,
   "distance": null,
   "last_problem": "Message_141186C30::SerializeWithCachedSizesToArray+0x8e: google::protobuf::internal::?A0x6f3e9b6b::WriteMessage_141190C50 is marked 0x141190c50 but the original uses 0x184a42d4d"
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:35:18Z",
+  "released": "2026-12-22 04:35:38Z",
+  "reason": "recompiled the best once (2r-6yyw): no quick mechanical fix; the earlier close diff is not reproduced by the stored best",
+  "compiles": 1,
+  "distance": 1916,
+  "last_problem": "sub_0000000141186C30: ours is 3 bytes, the original is 919",
+  "best": true
  }
 ]
