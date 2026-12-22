@@ -85,7 +85,7 @@ struct Iterator_1414E2280
     }
     Iterator_1414E2280& operator++()
     {
-        pNode = pNode->pNext;
+        if (pNode > (Node_1414E2280*)0) pNode = pNode->pNext;
         if (!pNode)
             NextBucket();
         return *this;
@@ -104,7 +104,7 @@ struct Owner_1414E2280
         tIt.ppEnd = ppBuckets + nBucketCount;
         tIt.ppBucket = ppBuckets;
         tIt.pNode = *ppBuckets;
-        if (!tIt.pNode)
+        if (tIt.pNode <= (Node_1414E2280*)0)
             tIt.NextBucket();
         return tIt;
     }
