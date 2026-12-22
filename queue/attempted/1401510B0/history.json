@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:05:14Z",
+  "released": "2026-12-22 13:13:20Z",
+  "reason": "near miss 389/411: logic complete, PGO block order and seed register choice differ",
+  "compiles": 9,
+  "distance": 1015,
+  "last_problem": "sub_00000001401510B0: ours is 387 bytes, the original is 411",
+  "best": true
+ }
+]
