@@ -10,6 +10,7 @@ void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned
 
 extern int g_0000000141A88348;   // 0x0000000141A88348
 extern const char* g_0000000141A88350;   // 0x0000000141A88350
+// iblis: differs the text of a name with its length beside it, passed on as characters here
 extern unsigned long long g_0000000141A88358;   // 0x0000000141A88358
 
 extern int g_0000000141A881B8;   // 0x0000000141A881B8
@@ -37,7 +38,8 @@ int sub_00000001400388F0()
     g_0000000141A881E8 = g_0000000141A88348;
     sub_000000014005CDA0(&g_0000000141A881F0, g_0000000141A88350, g_0000000141A88358);
     memset(&g_0000000141A88218, 0, sizeof(g_0000000141A88218));
-    g_0000000141A88230 = 0;
+    unsigned long long* pCount = &g_0000000141A88230;
+    memset(pCount, 0, sizeof(*pCount));
     g_0000000141A88238 = false;
     g_0000000141A88248 = false;
     g_0000000141A88258 = false;

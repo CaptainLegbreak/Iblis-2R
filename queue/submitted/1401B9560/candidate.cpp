@@ -65,8 +65,20 @@ inline D2StatListStrc* FindState(D2StatListExStrc* pStatListEx, int nState)
     return nullptr;
 }
 
-inline int GetClassId(const Unit_1401B9560* p) { int n = -1; if (p) n = p->nClassId; return n; }
-inline Record_140078690* GetRecord(Unit_1401B9560* pUnit) { return sub_0000000140078690(!pUnit ? 0 : pUnit->nVersion, GetClassId(pUnit)); }
+inline int GetClassId(const Unit_1401B9560* p)
+{
+    int n = -1;
+    if (p)
+        n = p->nClassId;
+    return n;
+}
+
+inline Record_140078690* GetRecord(Unit_1401B9560* pUnit)
+{
+    if (!pUnit)
+        return sub_0000000140078690(0, GetClassId(pUnit));
+    return sub_0000000140078690(pUnit->nVersion, GetClassId(pUnit));
+}
 
 // 0x00000001401B9560
 void sub_00000001401B9560(Unit_1401B9560* pUnit, int nSteps, int nArg)
@@ -74,7 +86,8 @@ void sub_00000001401B9560(Unit_1401B9560* pUnit, int nSteps, int nArg)
     Record_140078690* pRecord = GetRecord(pUnit);
     if (pRecord && pRecord->nLength > nSteps)
         nSteps = pRecord->nLength;
-    if (!sub_0000000140291450(pUnit, g_0000000141E11688->nFrame + 40 * nSteps, nArg, sub_00000001401B94F0))
+    const auto nNow = g_0000000141E11688->nFrame;
+    if (!sub_0000000140291450(pUnit, nNow + 40 * nSteps, nArg, sub_00000001401B94F0))
         return;
     D2_ASSERT(pUnit);
     D2StatListExStrc* pStatListEx = pUnit->pStatListEx;
