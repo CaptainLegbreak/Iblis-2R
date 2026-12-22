@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EACE20",
+ "target": "sub_0000000140EACE20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): F4::F4, SsR, O3, Loop, Body"
+ ],
+ "functions_verified": [
+  "0x0000000140EACE20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "12762ea39404d1c319b78086593f05e0fc46aa94077a9d7fc6cdde861017a628",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:04:34",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": []
+}
