@@ -96581,8 +96581,8 @@
 "0x0000000140088C40": {
 "name": "sub_0000000140088C40",
 "proto": "void(Payload_140C2D9A0*,Payload_140C2D9A0*)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_0000000140088C40(Payload_140C2D9A0*,Payload_140C2D9A0*);"
+"source": "declarations in 3 unit(s)",
+"text": "void sub_0000000140088C40(Payload_140C2D9A0*, Payload_140C2D9A0*);"
 },
 "0x0000000140088E90": {
 "name": "String_140088E90::MoveFrom",
@@ -96857,7 +96857,7 @@
 "0x000000014008DCB0": {
 "name": "sub_000000014008DCB0",
 "proto": "void(Text_14008DF30*,Result_14008DF30*)",
-"source": "declarations in 4 unit(s)",
+"source": "definition in 0x000000014008DCB0",
 "text": "void sub_000000014008DCB0(Text_14008DF30* pText, Result_14008DF30* pOut);"
 },
 "0x000000014008DE20": {
@@ -195877,6 +195877,12 @@
 "proto": "Object_140B60260*(Object_140B60260*,unsigned int)",
 "source": "definition in 0x0000000140B60260",
 "text": "Object_140B60260* sub_0000000140B60260(Object_140B60260* pObject, unsigned int nFlags);"
+},
+"0x0000000140B60460": {
+"name": "Storage_140B60460::sub_0000000140B60460",
+"proto": "long long(char*,void*,Key_140B60460,int,unsigned long long,unsigned long long)",
+"source": "definition in 0x0000000140B60460",
+"text": "long long Storage_140B60460::sub_0000000140B60460(char* szPath, void* pUnused, Key_140B60460 tKey, int nArg5, unsigned long long nArg6, unsigned long long nArg7);"
 },
 "0x0000000140B60720": {
 "name": "sub_0000000140B60720",

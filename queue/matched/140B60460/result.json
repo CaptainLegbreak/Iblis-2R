@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140B60460",
  "target": "Storage_140B60460::sub_0000000140B60460",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "sub_0000000140B60460: 55 byte(s) differ, first at +0x19: ours 48 8b f9 4c 89 4c 24 30 / original 4c 8b 51 60 48 8b da 4c",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:39:28"
 }

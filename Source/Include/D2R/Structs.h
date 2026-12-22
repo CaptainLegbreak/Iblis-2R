@@ -8548,6 +8548,7 @@ struct Holder_1414B7270;
 struct Holder_1414E4720;
 struct Hook_140064A40;
 struct Hook_140A19620;
+struct Hook_140B60460;
 struct Hook_140DE9DF0;
 struct Hooks_14082DFB0;
 struct Hooks_1409E4760;
@@ -22274,6 +22275,7 @@ struct Storage_140915E40;
 struct Storage_140916160;
 struct Storage_140954810;
 struct Storage_140B469A0;
+struct Storage_140B60460;
 struct Storage_140B67CD0;
 struct Storage_140B6B3D0;
 struct Storage_140B6B480;
@@ -22549,6 +22551,7 @@ struct String_140069D50;
 struct String_140085BF0;
 struct String_140088E90;
 struct String_14008D9D0;
+struct String_14008DCB0;
 struct String_140095090;
 struct String_1400B0D20;
 struct String_14018B6C0;
@@ -83558,6 +83561,11 @@ struct Hook_140A19620
     Code_140A19620 tSaved;                           // +0xD9  0x0000000140A19620
 };
 
+struct Hook_140B60460
+{
+    char _unk0x00[0x10];                           // size only, from 0x0000000140B60460
+};
+
 struct Hook_140DE9DF0
 {
     char _unk0x00[0x38];
@@ -142877,10 +142885,20 @@ struct Owner_1414F3950
     void* pMulti;                                    // +0x08  0x00000001414F4290
 };
 
+struct String_14008DCB0
+{
+    char _unk0x00[0x28];                           // size only, from 0x000000014008DCB0
+};
+
 struct Result_14008DF30
 {
-    const char* pData;                               // +0x00  0x00000001414FB330
-    unsigned long long nSize;                        // +0x08  0x00000001414FB330
+    union
+    {
+        const char* pData;                           // +0x00  0x00000001414FB330
+        String_14008DCB0 tValue;                     // +0x00  0x000000014008DCB0
+    };
+    // overlapping member at 0x8: unsigned long long nSize; (from 0x00000001414FB330)
+    bool bOwned;                                     // +0x28  0x000000014008DCB0
 };
 
 struct Owner_1414FB330
@@ -176024,6 +176042,12 @@ struct Storage_140916160
     void* pFunctor;                                  // +0x08  0x0000000140916160
 };
 
+struct Storage_140B60460
+{
+    char _unk0x00[0x60];
+    Hook_140B60460 tHook;                            // +0x60  0x0000000140B60460
+};
+
 struct Storage_140B67CD0
 {
     char _unk0x00[0x38];
@@ -181914,10 +181938,14 @@ struct Text_00000001413D0090
 
 struct Text_14008DF30
 {
-    char* pData;                                     // +0x00  0x000000014008DF30
-    unsigned long long nSize;                        // +0x08  0x000000014008DF30
-    long long nCapacity;                             // +0x10  0x0000000140C17E80
-    char aBuffer[0x10];                              // +0x18  0x0000000140C17E80
+    union
+    {
+        char* pData;                                 // +0x00  0x000000014008DF30
+        String_14008DCB0 tValue;                     // +0x00  0x000000014008DCB0
+    };
+    // overlapping member at 0x8: unsigned long long nSize; (from 0x000000014008DF30)
+    // overlapping member at 0x10: long long nCapacity; (from 0x0000000140C17E80)
+    // overlapping member at 0x18: char aBuffer[0x10]; (from 0x0000000140C17E80)
     bool bOwned;                                     // +0x28  0x000000014008D2C0
 };
 
