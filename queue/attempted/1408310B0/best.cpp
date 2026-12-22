@@ -66,8 +66,7 @@ struct Part0_1408310B0
 };
 
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier, _InterlockedCompareExchange)
+#pragma intrinsic(_InterlockedCompareExchange)
 
 class RefCount_0000000140847080
 {
@@ -77,12 +76,11 @@ public:
     virtual void Destroy();
     virtual void DeleteThis();
 
-    long volatile nUses;                    // 0x08
-    long volatile nWeaks;                   // 0x0C
+    long nUses;                             // 0x08
+    long nWeaks;                            // 0x0C
 
     bool IncrefNz()
     {
-        _ReadWriteBarrier();                // an atomic load
         long nCount = nUses;
         while (nCount != 0)
         {
