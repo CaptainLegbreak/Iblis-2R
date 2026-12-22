@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408B7B50",
+ "target": "sub_00000001408B7B50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Destroy_1408B7B50, DestroyRange_1408B7B50, Deallocate_1408B7B50"
+ ],
+ "functions_verified": [
+  "0x00000001408B7B50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3fe3fc6b1e1e28f2c186b3dcce8b826edd8c48c5663f69b9d84339819218dc6b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:16:22",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 2,
+ "history": []
+}
