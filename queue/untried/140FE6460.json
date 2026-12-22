@@ -46,5 +46,11 @@
   "contributor": "claude",
   "time": "2026-12-22 19:00:38Z",
   "reason": "read only: 1400C7050 is called with rax, rcx, rdx, r8 and r10 live (define it in the unit as a noinline static); splits a batch into runs with the same object from 140FEC100 and calls its slot 4 with strided spans ptr,count,stride"
+ },
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "time": "2026-12-22 19:23:42Z",
+  "reason": "taking it up again later in a smaller batch"
  }
 ]
