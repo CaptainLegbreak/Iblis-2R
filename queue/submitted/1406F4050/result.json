@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406F4050",
+ "target": "entt::internal::setter",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::D::DU?$char_traits::?$basic_string_view::?$basic_string_view, entt::type_info::type_info, entt::type_info::type_info, entt::type_info::operator==, entt::any::~any, entt::any::type, entt::any::data, entt::meta_any::~meta_any, entt::meta_handle::~meta_handle, entt::meta_handle::operator->, entt::internal::Umeta_base_node::?$meta_range::?$meta_range, entt::internal::Umeta_base_node::?$meta_range::begin, entt::internal::Umeta_base_node::?$meta_range::end, entt::internal::Umeta_base_node::?$meta_range::range_iterator::range_iterator, entt::internal::Umeta_base_node::?$meta_range::range_iterator::range_iterator, entt::internal::Umeta_base_node::?$meta_range::range_iterator::operator++, entt::internal::Umeta_base_node::?$meta_range::range_iterator::operator==, entt::internal::Umeta_base_node::?$meta_range::range_iterator::operator!=, entt::internal::Umeta_base_node::?$meta_range::range_iterator::operator->, entt::internal::Umeta_base_node::?$meta_range::range_iterator::operator*, try_cast, invoke, cast, any_cast, <lambda_a424d1c0f1a3f3e070895651c923cd08>::<lambda_a424d1c0f1a3f3e070895651c923cd08>, type_id, ?RUmeta_base_node, UType_1406F4240::?$type_hash::value, UType_1406F4240::?$type_name::value, type_name"
+ ],
+ "functions_verified": [
+  "0x00000001405EDE80",
+  "0x00000001406F4050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "134763be69c0b37bd809698ddcb9a7a9bcd38d82885febc3a9cf47f53698321d",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 04:45:40",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": []
+}
