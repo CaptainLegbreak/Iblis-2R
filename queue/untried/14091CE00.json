@@ -34,5 +34,11 @@
   "contributor": "claude",
   "time": "2026-12-22 06:08:32Z",
   "reason": "543 B with two open callees (0x1407B9990 returns a manager, 0x1407B9E10 submits a task and returns a shared ref); also a tagged callback slot and a weak-lock of the result; left for after those callees"
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:30:42Z",
+  "reason": "table loader family (1407B9E10 with a lock-copied handle), same open shape as 0x1406092D0's notes"
  }
 ]
