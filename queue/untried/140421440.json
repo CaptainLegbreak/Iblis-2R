@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 10:09:49Z",
+  "reason": "A table init (ten callback pointers at +0x270..+0x308, flags, zeroed blocks); 9 callback prototypes needed, 3 of them not yet matched (0x140420E70, 0x140420760, plus attempted ones). Not reached this pass."
+ }
+]
