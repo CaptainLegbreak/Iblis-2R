@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:24:55Z",
+  "released": "2026-12-22 11:31:11Z",
+  "reason": "logic and the shape match. Left: the inlined seed roll's scheduling; the original stores both seed halves before the %100 multiply, ours interleaves them and uses r9/r10",
+  "compiles": 3,
+  "distance": 1011,
+  "last_problem": "sub_000000014036E4E0: ours is 264 bytes, the original is 253",
+  "best": true
+ }
+]
