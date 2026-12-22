@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 04:33:26Z",
   "reason": "not attempted by 2r-6yyw: the protobuf drafts' last packed loop SIB order resisted every accessor form on 0x1412B4BE0"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-22 11:09:52Z",
+  "reason": "only ran contrib/asmclimb.py on the best source; no match"
  }
 ]
