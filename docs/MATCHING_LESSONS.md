@@ -2082,3 +2082,17 @@ difference turned out to be:
   The handle's copy has `_ReadWriteBarrier()` before it reads the use count, and so has the state test after it reads the state (atomic loads).
 - **A global array's Add with a movable element** (0x14064B380): 0x1409836C0's source with nSize named directly and nCapacity, pData and the
   not-owned flag through the reference (one of the 16 combinations in docs/notes/claude.md).
+
+## Copies that keep a slot, and blz releases (2r-m2zg, 2026-12-22)
+
+- **An unnamed namespace works for member functions too** (0x1406809B0): put the solved class method there and the caller learns
+  which registers it leaves alone.
+- **A parameter stored to its home slot at entry and never read** (`mov [rsp+10h],rdx`, and the slot then reused by a local):
+  declare it as an 8-byte struct by value and copy it to a local (`T tCopy = tUnused;`). If two locals still have each other's slots, use
+  the first parameter through a reference (0x1407C33B0).
+- **A result pointer returned at the end of every path** (`p = nullptr; if (x) {...} return p;`) keeps rax reserved, so vtable loads go to r8 (0x1407FA8F0).
+- **An early `return` in each branch** keeps `mov [mem],0` per branch where one shared exit gives `xor eax,eax; mov` (0x1406809B0).
+- **blz weak release**: `const long nLeft = _InterlockedExchangeAdd(&nWeaks, -1) - 1; if (nLeft == 0)` gives `lea edx,[rbx-1]; test edx,edx` and
+  eight more bytes of frame (0x1413A7BD0).
+- **An iterator struct passed by value, then copied into locals last one first** gives the `movaps`/`movdqa` self-copies (0x140C11570).
+- **The allocation hook** is read in the constructor before the members are cleared (0x140F504C0).

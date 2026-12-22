@@ -387,3 +387,11 @@ Still open: 0x14074D230 (3 bytes), 0x140A956B0, 0x141192A20, 0x14119BDC0 (6 byte
 - An optional's storage as `char aStorage[]` gives its owner the /GS cookie; as a union it doesn't. The local can be
   `alignas(16)` when the frame is 8 bytes larger than ours (0x140C502F0; its sibling 0x140C50860 needs nothing extra).
 - **match.py keeps `work/<VA>/best.cpp` up to date from scratch runs**: copy the source you generate variants from first.
+
+## 2026-12-22 — about 34 more functions have the byte scrambling that made 0x14033F500 `protected` (2r-m2zg)
+The ror/xor/rol byte check through the tables at 0x141717CC8 and 0x141717CE8 is the owner's reason for 0x14033F500 being `protected`.
+These still count as targets and have the same check: 0x140089480 0x140089B40 0x140104170 0x1401044D0 0x140138250 0x140138340
+0x1401C06D0 0x140206D30 0x140207340 0x14023C5D0 0x140250F90 0x140251160 0x1402537A0 0x140255AD0 0x140274E90 0x140291450 0x140298160
+0x1402DFBD0 0x14030A720 0x14030CFD0 0x140335360 0x140335690 0x1403359A0 0x140335C90 0x140335F80 0x140336310 0x14033F6B0 0x14033F8E0
+0x14037E200 0x14037E3D0 0x1403DF170 0x1403DF660 0x140D06280. Owner: should they be `protected` too (build/curated_states.json)? Until that
+is settled, leave them alone (0x140089B40 was tried before this was noticed, and given back).
