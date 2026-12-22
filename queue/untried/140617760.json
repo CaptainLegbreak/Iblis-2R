@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 10:02:20Z",
+  "reason": "Calls 0x14076EC10 without setting rdx (LTCG dropped its 2nd parameter; the vec4 goes in r8). 0x14076EC10 is not in build/ltcg_dropped_args.json yet, so the call can't match until it is. Rest is a 0x14061B950 map get-or-create keyed by two u16s, value init {x*10*0.5, 10, y*10*0.5, 0}."
+ }
+]
