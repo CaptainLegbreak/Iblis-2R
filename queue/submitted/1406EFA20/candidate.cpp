@@ -1,47 +1,47 @@
-// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
-// store the value's cast into the member. Both arguments are taken by value and destroyed here.
+// EnTT meta: a data setter that goes through a function: try_cast the instance, allow_cast the value,
+// pass the value's cast to the function. Both arguments are taken by value and destroyed here.
 // iblis: std:c++17
-struct StringView_140548580
+struct StringView_1406F76D0
 {
     const char* szData;
     unsigned long long nLength;
 };
-struct TypeInfo_140548580
+struct TypeInfo_1406F76D0
 {
     unsigned int nIndex;            // 0x00
     unsigned int nId;               // 0x04
-    StringView_140548580 tName;     // 0x08
+    StringView_1406F76D0 tName;     // 0x08
 };
 
-struct MetaAny_140548580;
+struct MetaAny_1406F76D0;
 
 // The meta type node as this function reads it: its type info first, its destructor at +0x90.
-struct TypeNode_140548580
+struct TypeNode_1406F76D0
 {
-    TypeInfo_140548580 tInfo;       // 0x00
+    TypeInfo_1406F76D0 tInfo;       // 0x00
     void* apUnk18[15];
     void (*pfnDtor)(void* pInstance);   // 0x90
 };
 
-enum AnyOperation_140548580
+enum AnyOperation_1406F76D0
 {
     ANY_OP_DESTROY = 2,
     ANY_OP_REF = 4,
     ANY_OP_GET = 5,
 };
 
-typedef void* (*AnyVtable_140548580)(int nOp, const MetaAny_140548580* pAny, void* pOther);
+typedef void* (*AnyVtable_1406F76D0)(int nOp, const MetaAny_1406F76D0* pAny, void* pOther);
 
 // meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
-struct MetaAny_140548580
+struct MetaAny_1406F76D0
 {
-    AnyVtable_140548580 pfnVtable;  // 0x00
+    AnyVtable_1406F76D0 pfnVtable;  // 0x00
     void* pStorage08;               // 0x08
     void* pStorage10;               // 0x10
     void* pVtable;                  // 0x18
-    TypeNode_140548580* pNode;      // 0x20
+    TypeNode_1406F76D0* pNode;      // 0x20
 
-    __forceinline ~MetaAny_140548580()
+    __forceinline ~MetaAny_1406F76D0()
     {
         if (pNode && pNode->pfnDtor)
             pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
@@ -52,29 +52,26 @@ struct MetaAny_140548580
 // meta_handle: a meta_any that refers to the instance.
 struct MetaHandle_1406EFA20
 {
-    MetaAny_140548580 tAny;
+    MetaAny_1406F76D0 tAny;
 };
 
 struct Any_1406F77D0;
 const void* sub_00000001406F77D0(const Any_1406F77D0* pAny);   // 0x00000001406F77D0
-struct MetaAny_1406F76D0;
 bool sub_00000001406F76D0(MetaAny_1406F76D0* pAny);   // 0x00000001406F76D0
 struct Any_1406FA160;
 const void* sub_00000001406FA160(const Any_1406FA160* pAny);   // 0x00000001406FA160
 
-// The class as this setter sees it: the member at 0x0.
-struct Class_1406EFA20
-{
-    long long tMember;
-};
+// The class, opaque here, and the function that sets it from the text.
+struct Obj_1406DC520;
+void sub_00000001406DC520(Obj_1406DC520* pObj, const char* sz);   // 0x00000001406DC520
 
 // 0x00000001406EFA20
-bool sub_00000001406EFA20(MetaHandle_1406EFA20 tInstance, MetaAny_140548580 tValue)
+bool sub_00000001406EFA20(MetaHandle_1406EFA20 tInstance, MetaAny_1406F76D0 tValue)
 {
-    Class_1406EFA20* pClass = (Class_1406EFA20*)sub_00000001406F77D0(reinterpret_cast<const Any_1406F77D0*>(&tInstance.tAny));
-    if (pClass && sub_00000001406F76D0(reinterpret_cast<MetaAny_1406F76D0*>(&tValue)))
+    Obj_1406DC520* pClass = (Obj_1406DC520*)(sub_00000001406F77D0(reinterpret_cast<const Any_1406F77D0*>(&tInstance.tAny)));
+    if (pClass && sub_00000001406F76D0(&tValue))
     {
-        pClass->tMember = *static_cast<const long long*>(sub_00000001406FA160(reinterpret_cast<const Any_1406FA160*>(&tValue)));
+        sub_00000001406DC520(pClass, *static_cast<const char* const*>(sub_00000001406FA160(reinterpret_cast<const Any_1406FA160*>(&tValue))));
         return true;
     }
     return false;
