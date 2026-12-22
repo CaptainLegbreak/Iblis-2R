@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 19:17:13Z",
+  "reason": "Text to number parser (skips spaces/tabs, sign, checks I/N for inf/nan); looks like third-party code. Not tried."
+ }
+]
