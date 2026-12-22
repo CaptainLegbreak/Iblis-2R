@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:22:06Z",
+  "released": "2026-12-22 09:29:32Z",
+  "reason": "the 16-byte loop's induction variable (one pointer at +8) and which size field loads first; the 8-byte loop is exact, see NOTES",
+  "compiles": 120,
+  "distance": 1001,
+  "last_problem": "sub_00000001410DB990+0x66: sub_00000001410DB820 is marked 0x1410db820 but the original uses 0x164f6b641. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs",
+  "best": true
+ }
+]
