@@ -9,5 +9,16 @@
   "distance": 1002,
   "last_problem": "Message_141186FD0::ByteSize: ours is 1197 bytes, the original is 1195",
   "best": true
+ },
+ {
+  "chat": "2r-23xb",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 00:43:56Z",
+  "released": "2026-12-22 00:49:24Z",
+  "reason": "candidate.cpp: field 1 through the global default instance, the rest through a local read after it (as 1411888F0), and an internal copy of 141190F90 (the repeated loop keeps its counter in r11). 2 bytes left at +0x343: field 0x80's inlined ByteSize sizes its string as (len+1)+varint, the original (varint+1)+len. Local length, size_t/unsigned length and 5 operand orders give the same code",
+  "compiles": 13,
+  "distance": 2,
+  "last_problem": "Message_141186FD0::ByteSize: 2 byte(s) differ, first at +0x343: ours 51 01 03 d0 41 8b 41 20 / original 50 01 03 d1 41 8b 41 20",
+  "best": true
  }
 ]
