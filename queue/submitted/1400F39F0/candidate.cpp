@@ -19,7 +19,8 @@ int sub_00000001400F39F0(Resource_1400F39F0* pResource)
         pResource->pPending = nullptr;
         if (sub_0000000140075F80(pResource->pHandle))
         {
-            unsigned int dwFlags = pResource->dwFlags;
+            struct { unsigned int v; } dwFlagsHeld;   // non-original: a one-member struct decides the register
+    dwFlagsHeld.v = pResource->dwFlags; unsigned int& dwFlags = dwFlagsHeld.v;
             dwFlags &= ~0x20u;
             dwFlags |= 0x80u;
             pResource->dwFlags = dwFlags;

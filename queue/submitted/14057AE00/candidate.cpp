@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include <new>
 struct RefCount_140548190;
 struct SharedPtr_140548190{void*pObject;RefCount_140548190*pRep;SharedPtr_140548190(){} void MoveFrom(SharedPtr_140548190&other){pObject=other.pObject;pRep=other.pRep;other.pObject=nullptr;other.pRep=nullptr;}};

@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400F39F0",
+ "target": "sub_00000001400F39F0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400F39F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b4fa5dac32a509faa3624a30e6190bddfb0d8a08c09396e949834a57ba452c68",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:34:53",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-hhbb",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:26:06",
+   "released": "2026-12-12 23:29:49",
+   "reason": "Only the flag update differs: the original loads dwFlags, does and ~0x20 then bts 7 in a register and stores; ours does and/or on memory (67 vs 69). Tried local copy, bitfields, signed, 1<<7.",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "sub_00000001400F39F0: ours is 67 bytes, the original is 69",
+   "best": true
+  }
+ ]
+}

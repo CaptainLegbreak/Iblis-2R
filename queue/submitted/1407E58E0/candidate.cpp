@@ -19,12 +19,13 @@ struct RefCopy_1407E58E0
     {
         if (p && _InterlockedExchangeAdd(&p->refs, -1) == 1)
         {
-            Body* body = p;
-            body->Destroy(0);
+            struct { Body* v; } bodyHeld;   // non-original: a one-member struct decides the register
+    bodyHeld.v = p;
+            bodyHeld.v->Destroy(0);
             if (g_0000000141DE7278)
-                g_0000000141DE7278(body, 0);
+                g_0000000141DE7278(bodyHeld.v, 0);
             else
-                reinterpret_cast<Free_0000000140614050>(sub_00000001407E3030)(body, 0);
+                reinterpret_cast<Free_0000000140614050>(sub_00000001407E3030)(bodyHeld.v, 0);
         }
     }
 };

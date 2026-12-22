@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B3C760",
+ "target": "sub_0000000140B3C760",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B3C760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4acd424f14306fd5810d2ca43caea6d2ace9be9de1125551ecd23b0ec36fda15",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:34:53",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:13:00",
+   "released": "2026-12-20 00:14:48",
+   "reason": "same length, 25 bytes of scheduling in the first-byte mask",
+   "compiles": 11,
+   "distance": 25,
+   "last_problem": "sub_0000000140B3C760: 25 byte(s) differ, first at +0x6e: ours 48 c1 eb 03 80 e2 07 45 / original 80 e2 07 48 c1 eb 03 0f",
+   "best": true
+  }
+ ]
+}

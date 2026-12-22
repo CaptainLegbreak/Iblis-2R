@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407E58E0",
+ "target": "sub_00000001407E58E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ref::Ref, Ref::~Ref, RefCopy_1407E58E0::RefCopy_1407E58E0, RefCopy_1407E58E0::~RefCopy_1407E58E0, Swap_1407E58E0"
+ ],
+ "functions_verified": [
+  "0x00000001407E58E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rsi home +0x18 -> +0x20; 3 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "e8da6c3a29195ba203a7d4a2cbb0179182c276fbe2a2c94ad0e473e2b0aaca07",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:34:56",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:55:52Z",
+   "released": "2026-12-22 08:03:50Z",
+   "reason": "register naming only (out in rbx vs rdi); notes in NOTES.md",
+   "compiles": 12,
+   "distance": 27,
+   "last_problem": "sub_00000001407E58E0: 27 byte(s) differ, first at +0x1: ours 53 48 83 ec 30 48 c7 01 / original 57 48 83 ec 30 48 c7 01",
+   "best": true
+  }
+ ]
+}

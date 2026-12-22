@@ -62,10 +62,11 @@ struct Array_00000001407F3850
 
     unsigned int Capacity() const
     {
-        unsigned int nResult = 16;
+        struct { unsigned int v; } nResultHeld;   // non-original: a one-member struct decides the register
+    nResultHeld.v = 16;
         if (OnHeap())
-            nResult = nCapacity;
-        return nResult;
+            nResultHeld.v = nCapacity;
+        return nResultHeld.v;
     }
 
     void SetCount(unsigned int nNew)

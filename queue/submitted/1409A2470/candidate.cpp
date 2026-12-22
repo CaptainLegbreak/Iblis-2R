@@ -15,10 +15,10 @@ extern unsigned char g_0000000141D0B6B8;   // 0x0000000141D0B6B8
 
 // 0x00000001409A2470
 Unk1409A2470Value* sub_00000001409A2470(void* pThis, Unk1409A2470Value* pValue)
-{
-    pValue->uValue.n = 0;
-    pValue->w0C = 0;
-    pValue->nType = 1;
-    pValue->uValue.b = g_0000000141D0B6B8;
-    return pValue;
+{ Unk1409A2470Value*& l_pValue = pValue;
+    l_pValue->uValue.n = 0;
+    l_pValue->w0C = 0;
+    l_pValue->nType = 1;
+    l_pValue->uValue.b = g_0000000141D0B6B8;
+    return l_pValue;
 }

@@ -27,13 +27,13 @@ struct WorldPose_140E0A330
 // Builds one 3x4 composite matrix for each listed bone into a 16-byte aligned buffer.
 // 0x0000000140E0A330
 void sub_0000000140E0A330(Skeleton_140E0A330* pSkeleton, WorldPose_140E0A330* pPose, int* pIndices, int nCount, float* pOut)
-{
-    if (!pOut || !pIndices || nCount < 0 || nCount > pSkeleton->nBoneCount || nCount > pPose->nBoneCount
+{ int& l_nCount = nCount;
+    if (!pOut || !pIndices || l_nCount < 0 || l_nCount > pSkeleton->nBoneCount || l_nCount > pPose->nBoneCount
         || ((unsigned long long)pOut & 0xF) != 0)
         return;
     float (*pWorld)[16] = pPose->pWorld;
     Bone_140E0A330* pBones = pSkeleton->pBones;
-    for (int i = 0; i < nCount; ++i)
+    for (int i = 0; i < l_nCount; ++i)
     {
         int nBone = pIndices[i];
         g_0000000141999FE8(pOut, pBones[nBone].aInverseWorld, pWorld[nBone]);
