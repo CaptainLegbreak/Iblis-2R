@@ -1,4 +1,5 @@
 // noalias: the link had this function's body and knew that it changes nothing the caller reads
+// non-original: stands for what the original build knew about this function: it leaves the memory of its callers alone.
 __declspec(noalias) unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
 
 struct UI
@@ -32,7 +33,7 @@ struct StatsPanel_140CD6A10
     char pad000[0x248];
     bool bAdvanced;                         // 0x248
 };
-void sub_0000000140D041A0(Unit* pPlayer);   // 0x0000000140D041A0
+void sub_0000000140D041A0(void* pUnit);   // 0x0000000140D041A0
 void sub_000000014015BEE0(int nMode, bool bFlag);   // 0x000000014015BEE0
 void sub_00000001400A1070(int, int);   // 0x00000001400A1070
 void sub_0000000140CD94E0(StatsPanel_140CD6A10* pPanel, Message_140CD6A10* pMessage);   // 0x0000000140CD94E0
@@ -44,10 +45,10 @@ void sub_00000001406678E0(Widget* panel, void* event);   // 0x00000001406678E0
 // The character stats panel's message handler: its own messages (refresh the player's stats, toggle the advanced
 // view, close, page), mouse moves, and controller buttons 10 (refresh) and 5 (focus); then the widget handler.
 // 0x0000000140CD6A10
-void sub_0000000140CD6A10(StatsPanel_140CD6A10* pPanel, Message_140CD6A10* pMessage)
+void sub_0000000140CD6A10(StatsPanel_140CD6A10* pPanel, Message_140CD6A10* __restrict pMessage)
 {
     unsigned long long nStats = sub_00000001400649B0("haracterStatsPanelMessage", 0xaf63fe4c86022652ull);
-    unsigned long long nTarget = pMessage->nTarget;
+    unsigned long long nTarget = *(unsigned long long volatile*)&pMessage->nTarget;
     if (nTarget == nStats)
     {
         switch (pMessage->nEvent)
