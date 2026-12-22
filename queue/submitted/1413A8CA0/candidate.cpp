@@ -22,7 +22,7 @@ struct Owner_1413A8CA0
 {
     Object_1413A8CA0* p;
 
-    Owner_1413A8CA0(Owner_1413A8CA0& o) : p(o.p) { o.p = nullptr; }
+    explicit Owner_1413A8CA0(Object_1413A8CA0* pObject) : p(pObject) {}
     __forceinline Object_1413A8CA0* Release()
     {
         Object_1413A8CA0* pOld = p;
@@ -33,14 +33,23 @@ struct Owner_1413A8CA0
     ~Owner_1413A8CA0();   // 0x00000001413A7D40
 };
 
+// What a node holds: a key and the object it owns.
+struct Pair_1413A8CA0
+{
+    unsigned int nKey;                          // 0x00
+    Owner_1413A8CA0 tValue;                     // 0x08
+
+    Pair_1413A8CA0(const unsigned int& n, Owner_1413A8CA0& t) : nKey(n), tValue(t.Release()) {}
+};
+
 struct Node_1413A8CA0
 {
     Node_1413A8CA0* pNext;                      // 0x00
     unsigned int nKey;                                   // 0x08
     Owner_1413A8CA0 tValue;                     // 0x10
-    Node_1413A8CA0(const unsigned int& k, Owner_1413A8CA0& v) : pNext(nullptr), nKey(k), tValue(v) {}
 };
 
+struct UIntHashTable_14008B260;
 struct UIntHashTable_140097280
 {
     unsigned long long nBucketCount;            // 0x00
@@ -48,7 +57,7 @@ struct UIntHashTable_140097280
     unsigned long long nSize;                   // 0x10
     float fMaxLoadFactor;                       // 0x18
 };
-void sub_0000000140097280(UIntHashTable_140097280* pMap, unsigned long long nRequested);   // 0x0000000140097280
+void sub_0000000140097280(UIntHashTable_14008B260* pTable, unsigned long long nBucketCount);   // 0x0000000140097280
 
 inline unsigned long long Hash(const unsigned int& key)
 {
@@ -102,11 +111,10 @@ struct IntObjectMap_1413A8CA0 : UIntHashTable_140097280
 InsertResult_1413A8CA0 IntObjectMap_1413A8CA0::Emplace(const unsigned int& key, Owner_1413A8CA0& value)
 {
     if (!ppBuckets)
-        sub_0000000140097280(this, nBucketCount);
+        sub_0000000140097280(reinterpret_cast<UIntHashTable_14008B260*>(this), nBucketCount);
     Node_1413A8CA0* node = static_cast<Node_1413A8CA0*>(AllocateBytes(sizeof(Node_1413A8CA0), 16));
     node->pNext = nullptr;
-    node->nKey = key;
-    node->tValue.p = value.Release();
+    new (&node->nKey) Pair_1413A8CA0(key, value);
     const unsigned int& nodeKey = node->nKey;
     auto bucket = &ppBuckets[Hash(nodeKey) & (nBucketCount - 1)];
     auto link = FindLink(bucket, nodeKey);
@@ -123,7 +131,7 @@ InsertResult_1413A8CA0 IntObjectMap_1413A8CA0::Emplace(const unsigned int& key, 
     ++nSize;
     if ((float)nSize / (float)nBucketCount > fMaxLoadFactor)
     {
-        sub_0000000140097280(this, nBucketCount * 2);
+        sub_0000000140097280(reinterpret_cast<UIntHashTable_14008B260*>(this), nBucketCount * 2);
         bucket = &ppBuckets[Hash(node->nKey) & (nBucketCount - 1)];
     }
     return InsertResult_1413A8CA0(Iterator_1413A8CA0(node, bucket, ppBuckets + nBucketCount), true);

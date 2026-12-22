@@ -1,5 +1,7 @@
 // blz chained hash map from unsigned int to an owned object: emplace(key, std::move(value)). The node is built first; if the
 // key is already there, the new node and the object it took are destroyed again. Returns {iterator, inserted}.
+#include <new>
+
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -22,6 +24,7 @@ struct Owner_1410EA880
 {
     Object_1410EA5B0* p;
 
+    explicit Owner_1410EA880(Object_1410EA5B0* pObject) : p(pObject) {}
     __forceinline Object_1410EA5B0* Release()
     {
         Object_1410EA5B0* pOld = p;
@@ -33,6 +36,15 @@ struct Owner_1410EA880
     {
         sub_00000001410EA5B0(&p);
     }
+};
+
+// What a node holds: a key and the object it owns.
+struct Pair_1410EA880
+{
+    unsigned int nKey;                          // 0x00
+    Owner_1410EA880 tValue;                     // 0x08
+
+    Pair_1410EA880(const unsigned int& n, Owner_1410EA880& t) : nKey(n), tValue(t.Release()) {}
 };
 
 struct Node_1410EA880
@@ -109,8 +121,7 @@ InsertResult_1410EA880 IntObjectMap_1410EA880::Emplace(const unsigned int& key, 
     auto allocate = (*reinterpret_cast<VTable_1410EA880**>(allocator))->Allocate;
     auto node = static_cast<Node_1410EA880*>(allocate(allocator, sizeof(Node_1410EA880), 16));
     node->pNext = nullptr;
-    node->nKey = key;
-    node->tValue.p = value.Release();
+    new (&node->nKey) Pair_1410EA880(key, value);
     const unsigned int& nodeKey = node->nKey;
     auto bucket = &ppBuckets[Hash(nodeKey) & (nBucketCount - 1)];
     auto link = FindLink(bucket, nodeKey);
