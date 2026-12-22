@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F07D70",
+ "target": "sub_0000000140F07D70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, EntryArray_140F07D70::Absorb, Swap_140F07D70, Swap_140F07D70, <lambda_38d51a3bd849afcc03deac2ccc198337>::operator(), <lambda_38d51a3bd849afcc03deac2ccc198337>::<lambda_38d51a3bd849afcc03deac2ccc198337>"
+ ],
+ "functions_verified": [
+  "0x0000000140F07D70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8010bde1a6d55094d30eebe1fa496290644aca8ee3df648ef76805a7361b50b5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:36:31",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 20:45:38",
+   "released": "2026-12-16 20:53:22",
+   "reason": "248 B array/settings merge,28 byte register allocation residue;11 bounded source hypotheses and faithful full source in NOTES",
+   "compiles": 11,
+   "distance": 28,
+   "last_problem": "sub_0000000140F07D70: 28 byte(s) differ, first at +0x11: ours f9 48 8b da 8b 4a 78 39 / original f1 48 8b da 8b 4a 78 39",
+   "best": true
+  }
+ ]
+}
