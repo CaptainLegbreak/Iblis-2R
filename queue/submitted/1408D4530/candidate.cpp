@@ -11,18 +11,18 @@ __forceinline bool Less_1408D4530(const Entry_1408D4530* pA, const Entry_1408D45
 }
 
 __forceinline Entry_1408D4530* const* Median3_1408D4530(Entry_1408D4530* const* pA, Entry_1408D4530* const* pB, Entry_1408D4530* const* pC)
-{
-    if (Less_1408D4530(*pA, *pB))
+{ Entry_1408D4530* const* v_pA = pA;
+    if (Less_1408D4530(*v_pA, *pB))
     {
         if (Less_1408D4530(*pB, *pC))
             return pB;
-        else if (Less_1408D4530(*pA, *pC))
+        else if (Less_1408D4530(*v_pA, *pC))
             return pC;
         else
-            return pA;
+            return v_pA;
     }
-    else if (Less_1408D4530(*pA, *pC))
-        return pA;
+    else if (Less_1408D4530(*v_pA, *pC))
+        return v_pA;
     else if (Less_1408D4530(*pB, *pC))
         return pC;
     return pB;
