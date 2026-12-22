@@ -9,5 +9,15 @@
   "distance": 1018,
   "last_problem": "Registry_140F3C030::Registry_140F3C030: ours is 338 bytes, the original is 360",
   "best": true
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:06:39Z",
+  "released": "2026-12-22 05:13:06Z",
+  "reason": "temporary table fields kept in callee-saved registers in the original; see NOTES.md for the next try",
+  "compiles": 1,
+  "distance": 1018,
+  "last_problem": "Registry_140F3C030::Registry_140F3C030: ours is 342 bytes, the original is 360"
  }
 ]
