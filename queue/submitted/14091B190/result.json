@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014091B190",
+ "target": "Vector_14091B190::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator_14091B190, Vector_14091B190::CopyRange, Vector_14091B190::ConstructRange, Vector_14091B190::Allocate"
+ ],
+ "functions_verified": [
+  "0x000000014091B190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f2d5b3663335e79fe81f39ce849434fa551ff86fae3050c58dc8d53ab82b580c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:49:19",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 2,
+ "history": []
+}
