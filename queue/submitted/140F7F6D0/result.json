@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F7F6D0",
+ "target": "sub_0000000140F7F6D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefArray_1407E9A20::RefArray_1407E9A20, RefArray_1407E9A20::~RefArray_1407E9A20, <lambda_01599053fd62beef60a0b43281c41d9d>::operator()"
+ ],
+ "functions_verified": [
+  "0x0000000140F7F6D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x4e",
+  "moved the static guard's initialiser inline at +0x70 (73 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bbf3c5aa8663d1c7f7b33f343a8a17d4934e8eb1f05c0e4f5c464849c12b33bf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:29:58",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:34:46Z",
+   "released": "2026-12-22 12:38:41Z",
+   "reason": "Same template as 0x140F7C970 (key at +0x148/+0x150, lookup 0x140F7D770, static at 0x141F71938): best.cpp is 3 bytes off after the PGO layout, the same stack-slot difference for the key temp (original rsp+0x30, ours rsp+0x40). Fixing one fixes both.",
+   "compiles": 3,
+   "distance": 3,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x4e; moved the static guard's initialiser inline at +0x70 (73 bytes)): sub_0000000140F7F6D0: 3 byte(s) differ, first at +0x1f: ours 40 48 89 44 24 40 48 8d / original 30 48 89 44 24 30 48 8d",
+   "best": true
+  }
+ ]
+}

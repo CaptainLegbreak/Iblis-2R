@@ -1,6 +1,6 @@
 // Looks up the "ValueType" reflection id once, then hands the object's entry of that type and the argument's
 // field 0x14 to 0x1407F65C0, and finishes through 0x1407EC940.
-struct View_140F673E0{const char*p;volatile unsigned n;};
+struct View_140F673E0{const char*p;unsigned n;};
 unsigned sub_0000000140F7D770(const View_140F673E0* key);   // 0x0000000140F7D770
 
 struct TypeTable_140F7EE30
@@ -23,9 +23,11 @@ public:
     virtual void Slot4();
     virtual TypeTable_140F7EE30* GetTypeTable();
 };
-void sub_00000001407F65C0(Object_140F7EE30* pObject, void* pEntry, int* pValue);   // 0x00000001407F65C0
-void sub_00000001407EC940(Object_140F7EE30* pObject);   // 0x00000001407EC940
+__declspec(noalias) void sub_00000001407F65C0(Object_140F7EE30* pObject, void* pEntry, int* pValue);   // 0x00000001407F65C0
+void sub_00000001407EC940();   // 0x00000001407EC940
 
+// Not original: noalias on the callees says what the link knew of their bodies, that they reach none of the memory this
+// function keeps in registers across the calls.
 // 0x0000000140F7EE30
 void sub_0000000140F7EE30(Object_140F7EE30* pObject, Arg_140F7EE30* pArg)
 {
@@ -33,5 +35,5 @@ void sub_0000000140F7EE30(Object_140F7EE30* pObject, Arg_140F7EE30* pArg)
     static unsigned s_nValueType = []() { View_140F673E0 tName = { "ValueType", 9 }; return sub_0000000140F7D770(&tName); }();
     unsigned nId = s_nValueType;
     sub_00000001407F65C0(pObject, pObject->GetTypeTable()->ppEntries[nId], &nValue);
-    sub_00000001407EC940(pObject);
+    ((void (*)(void*))sub_00000001407EC940)(pObject);
 }

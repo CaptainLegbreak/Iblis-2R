@@ -14,7 +14,7 @@ struct RefArray_1407E9A20
     ~RefArray_1407E9A20() { sub_00000001407E9A20(this); }
 };
 
-struct View_140F673E0{const char*p;volatile unsigned n;};
+struct View_140F673E0{const char*p;unsigned n;};
 unsigned sub_0000000140F7D770(const View_140F673E0* key);   // 0x0000000140F7D770
 
 struct Key_140F7F6D0

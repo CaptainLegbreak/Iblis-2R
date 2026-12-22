@@ -1,9 +1,10 @@
+// iblis: std:c++17
 struct Vec3_140FE4D90
 {
     float a[3];
 };
 
-inline Vec3_140FE4D90* Add(Vec3_140FE4D90* pSum, const Vec3_140FE4D90* pA, const Vec3_140FE4D90* pB)
+inline Vec3_140FE4D90* Add(Vec3_140FE4D90* pSum, const Vec3_140FE4D90* const& pA, const Vec3_140FE4D90* pB)
 {
     Vec3_140FE4D90& tSum = *pSum;
     tSum.a[0] = pA->a[0] + pB->a[0];
@@ -28,6 +29,6 @@ void sub_0000000140FE4D90(View_140FE4D90* pOut, const View_140FE4D90* pLeft, con
     for (unsigned int i = 0; i < pOut->nCount; ++i)
     {
         Vec3_140FE4D90 tSum;
-        (*pOut)[i] = *Add(&tSum, &(*pLeft)[i], &(*pRight)[i]);
+        (*pOut)[i] = *Add(&tSum, &(*pRight)[i], &(*pLeft)[i]);
     }
 }
