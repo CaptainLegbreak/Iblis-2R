@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:45:38Z",
+  "released": "2026-12-22 08:48:36Z",
+  "reason": "Near miss in work/1409AB680/candidate.cpp (25 bytes): xchg flag clear, tagged small-buffer callback invoke+destroy, two range-for passes over 0x230-byte items match; only a register permutation is left (original this=rsi, loop end=rdi; ours swapped). A Clear() helper didn't change it.",
+  "compiles": 5,
+  "distance": 25,
+  "last_problem": "sub_00000001409AB680: 25 byte(s) differ, first at +0x20: ours f9 0f b6 0b 80 e1 01 74 / original f1 0f b6 0b 80 e1 01 74",
+  "best": true
+ }
+]
