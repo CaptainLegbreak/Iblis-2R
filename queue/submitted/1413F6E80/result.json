@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413F6E80",
+ "target": "WireFormatLite::MessageSizeNoVirtual",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0xfcca72dd::ReadVarint32FromArray, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::?A0xfcca72dd::UnknownFieldSet_field_count, google::protobuf::io::?A0xfcca72dd::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0xfcca72dd::WireFormat_ComputeUnknownFieldsSize, Message_1413F6E80::has_field_38, Message_1413F6E80::field_38, Message_1413F6E80::has_field_40, Message_1413F6E80::field_40, Message_1413F6E80::unknown_fields, Message_1413F6E80::ByteSize"
+ ],
+ "functions_verified": [
+  "0x00000001413F6E80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "88425b77671f7633ceeb425c524dc6139c1e33e92b5197edef87113548bac640",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:51:11",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 20:53:57",
+   "released": "2026-12-16 21:02:25",
+   "reason": "One distinct247 B body across five grounded varint/helper shapes; original234 B keeps field tag outside helper; class identity unresolved",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "sub_00000001413F6E80: ours ends after 247 bytes, but the original continues (next byte 83)"
+  }
+ ]
+}
