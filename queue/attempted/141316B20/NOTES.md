@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 09:19:42Z
-
 Same instructions and size as the original; only rsi and rdi are exchanged. The original keeps the constant zero in rdi and
 pSource, the old handler's count and the temporary's count in rsi; ours does it the other way round.
 
