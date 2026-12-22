@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014104E140",
+ "target": "sub_000000014104E140",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vec2_1410338F0::Vec2_1410338F0, Min, Vec2_140FC6D00::Vec2_140FC6D00, Max, Block::Block, View_14104E140::Set"
+ ],
+ "functions_verified": [
+  "0x0000000140FC6D00",
+  "0x00000001410338F0",
+  "0x000000014104E140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bc11a4d5d5129db7dac303d43a203da2c920b41a91d721db3ecf21c6a08a2391",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:20:43",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 2,
+ "history": []
+}
