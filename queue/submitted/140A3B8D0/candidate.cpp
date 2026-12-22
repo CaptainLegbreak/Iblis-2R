@@ -1,7 +1,7 @@
 struct Value_140A3B8D0
 {
-    char pad_00[0x38];
-    void* pOwner;                           // 0x38
+    char pad_00[0x28];
+    void* pOwner;                           // 0x28
 };
 
 struct Node_140A3B8D0
@@ -26,7 +26,7 @@ struct Iterator_140A3B8D0
     Iterator_140A3B8D0(Node_140A3B8D0** ppBegin, Node_140A3B8D0** ppEndIn)
         : pNode(*ppBegin), ppBucket(ppBegin), ppEnd(ppEndIn)
     {
-        if (!pNode)
+        if ((unsigned long long)pNode <= 0)
             SkipEmpty();
     }
 
@@ -42,7 +42,8 @@ struct Iterator_140A3B8D0
 
     void Next()
     {
-        pNode = pNode->pNext;
+        if (pNode)
+            pNode = pNode->pNext;
         if (!pNode)
             SkipEmpty();
     }

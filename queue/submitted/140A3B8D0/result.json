@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A3B8D0",
+ "target": "sub_0000000140A3B8D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_140A3B8D0::Iterator_140A3B8D0, Iterator_140A3B8D0::SkipEmpty, Iterator_140A3B8D0::Next"
+ ],
+ "functions_verified": [
+  "0x0000000140A3B8D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9db12a1cba58fc0debcda46f90bfb75c7e5087377cba1d7101b4b3b1f48be42b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:39:22",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7qx",
+   "contributor": "claude",
+   "claimed": "2026-12-14 15:14:48",
+   "released": "2026-12-14 20:15:59",
+   "reason": "same body as 0x140A213C0: bucket iterator jump threading differs (21 bytes)",
+   "compiles": 1,
+   "distance": 22,
+   "last_problem": "sub_0000000140A3B8D0: 22 byte(s) differ, first at +0x2a: ours 5b 0f 1f 44 00 00 4c 8b / original 16 0f 1f 44 00 00 4c 8b",
+   "best": true
+  }
+ ]
+}
