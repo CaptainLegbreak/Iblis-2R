@@ -1,13 +1,12 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140844E60",
  "target": "sub_0000000140844E60",
  "problems": [
   "bodies not compared (no marker and not used by the target): String_000000014005D060::~String_000000014005D060, String_140069D50::String_140069D50, String_140069D50::~String_140069D50, ??_GString_140069D50@@QEAAPEAXI@Z, Text_140844E60::Text_140844E60, Text_140844E60::~Text_140844E60, JsonValue::IsObject, JsonValue::IsArray, JsonValue::IsString, JsonValue::GetString, JsonValue::Begin, JsonIterator::JsonIterator, JsonIterator::JsonIterator, JsonIterator::Base, JsonIterator::operator->, JsonIterator::operator==, JsonIterator::operator!=, Members, MemberEnd, FindMember, operator new, Scratch_140844E60::Scratch_140844E60, Scratch_140844E60::~Scratch_140844E60, GetText, Assign, ReadText, ToLower, IsSame, NameHash::NameHash, ResourceRef_140844E60::~ResourceRef_140844E60, Open"
  ],
  "functions_verified": [
-  "0x0000000140844E60",
-  "0x0000000140BC5FB0"
+  "0x0000000140844E60"
  ],
  "restored": [],
  "ltcg": [
@@ -33,5 +32,7 @@
  "contributor": "claude",
  "chat": "2r-twin2",
  "attempts": 2,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:13:57"
 }
