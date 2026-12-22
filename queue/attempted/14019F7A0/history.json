@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:42:51Z",
+  "released": "2026-12-22 18:45:04Z",
+  "reason": "467 vs 466. The three health-bar reads (FindBar forceinline helper: find Health, type check against 0x1401F2700, bEmpty ? 0 : nPercent) match. Two gaps: the original saves r14 with push (ours: sub rsp first, r14 in a slot), and it loads this->vtbl[4] (Send) into rdi before the two hash calls; ours loads it at the call. Tried a temporary Event built in the call arguments (Event* and const Event&) and noalias on sub_1400649B0; neither hoists the slot load.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "MonsterHealth_14019F7A0::Refresh: ours is 467 bytes, the original is 466",
+  "best": true
+ }
+]
