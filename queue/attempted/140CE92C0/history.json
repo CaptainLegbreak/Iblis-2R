@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:48:21Z",
+  "released": "2026-12-22 11:53:19Z",
+  "reason": "same size, 35 bytes differ in 9 instructions; the six (140CE8F60 140CE92C0 140CE9460 140CE9600 140CE97A0 140CE9940) differ only in the name string. Link and node held in one-field structs put the unused saved register right. Left: this is in r15 and the link in rdi (original the reverse), the allocator's function load comes after edx, and the bucket spill goes to home 3 instead of home 0",
+  "compiles": 1,
+  "distance": 35,
+  "last_problem": "Map_140CE92C0::Insert: 35 byte(s) differ, first at +0x1f: ours 4c 8b f9 75 08 48 8b 11 / original 48 8b f9 75 08 48 8b 11",
+  "best": true
+ }
+]
