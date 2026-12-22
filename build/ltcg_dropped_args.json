@@ -3352,6 +3352,15 @@
    "sites": 2,
    "manual": true,
    "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x0000000140383FD0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The only call site, 0x14038477A in 0x1403846E0, sets rdx and leaves rcx as the call to 0x1403841A0 just before it left it. The callee never reads rcx before it writes it (0x140384007, 0x14038403F or 0x140384095, whichever comes first). Counted over the whole image: 1 call, no jumps, no address taken."
   }
  }
 }
