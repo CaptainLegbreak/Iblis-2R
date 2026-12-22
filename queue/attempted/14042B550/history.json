@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:55:14Z",
+  "released": "2026-12-22 08:05:10Z",
+  "reason": "5 bytes left (after match.py strips the assert args): in the first list loop the original keeps the count in rcx and reads the list through r10, ours keeps count in rdx and reads through rcx; blocks 0x94/0x96 equal. Needs 'int n = nCount' in Contains and 'return true;' per case. Tried Contains spellings (index types, helper, find), member function, reference params, splitting the 0x109 test in two, flag test spellings",
+  "compiles": 2,
+  "distance": 1014,
+  "last_problem": "sub_000000014042B550: ours is 330 bytes, the original is 316",
+  "best": true
+ }
+]
