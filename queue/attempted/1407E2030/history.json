@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:30:53Z",
+  "released": "2026-12-22 10:42:02Z",
+  "reason": "Reader walk: result = &def->+0x90; if !reader->+0 return it; for i: when i >= reader->+0x3C read more (E0CB0(reader, &a, &b): >0 return result, <0 return null); item = reader->+0x30[i]; layout = item->vfunc8(); if layout->+0x10 != (long long)def->+0x24 skip; if def->vfunc8(item) { limit<0 -> return item; E2740(layout, reader) > limit -> return result; result = item } else if limit>=0 && E2740(...) > limit return result. Logic and instruction count line up; registers are permuted (original: reader rsi, i rbx, byte offset rdi, item r14) and the original keeps three separate increment tails and passes the E0CB0 locals as r9-home then rcx-home. Tried if/continue forms and the local order.",
+  "compiles": 3,
+  "distance": 1010,
+  "last_problem": "sub_00000001407E2030: ours is 256 bytes, the original is 266",
+  "best": true
+ }
+]
