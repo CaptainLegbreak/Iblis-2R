@@ -7,7 +7,7 @@ int sub_00000001403F17D0(Game*,Unit*); // 0x00000001403F17D0
 // iblis: differs source-proven ordinary game/unit prefix and real collisionhandler int result, full twoformals retained.
 inline int Level(Unit*u){if(u&&u->type==3&&u->data)return u->data->level;return 0;}
 inline int SkillId(Unit*u){if(u&&u->type==3&&u->data)return u->data->skill;return 0;}
-inline int ClassId(Unit*u){int id=-1;if(u)id=u->classId;return id;}
+inline unsigned ClassId(Unit*u){if(!u)return 0xFFFFFFFF;return u->classId;}
 void CreateCollision(Game*,Unit*,int,int,int,int); // 0x00000001403F2790
 // Current source-known CreateMissileWithCollisionCheck ABI:game,parent,range,rate,subMissile,mode. Allsix source operandsretained.
 // Full primaryMissMode.cpp4570/005AE8A0, anchored srvdo8. The primary's shortcircuit null-record/submissile condition is retained literally.

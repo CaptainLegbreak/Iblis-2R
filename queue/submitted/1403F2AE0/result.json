@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403F2AE0",
+ "target": "MISSMODE_SrvDo08_MonBlizzCenter",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Level, ClassId"
+ ],
+ "functions_verified": [
+  "0x00000001403F2AE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bc316a24cdb07f973d21e40702e2a91aad19d2b997e61619119ab5cd1d72c06b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:08:14",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 18:13:10",
+   "released": "2026-12-18 18:16:33",
+   "reason": "Actualanchoredsrvdo8 fullsource;204/native206 soleClassIdnull LEAEDX,[RBX-1] vsMOV EDX,-1(2B), allotherinstructionsidentical. Pointermemcmp219worse; localdefaultassignmentinert. Fullsixformalcollisioncreate; no padding/ABI changes.",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "MISSMODE_SrvDo08_MonBlizzCenter: ours is 204 bytes, the original is 206",
+   "best": true
+  }
+ ]
+}

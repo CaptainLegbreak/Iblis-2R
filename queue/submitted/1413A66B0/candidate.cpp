@@ -1,6 +1,6 @@
 #include "D2R/Allocator.h"
 #include <intrin.h>
-#pragma intrinsic(_InterlockedDecrement)
+#pragma intrinsic(_InterlockedDecrement, _InterlockedExchangeAdd)
 
 struct IAllocator_415AEB00
 {
@@ -50,6 +50,12 @@ struct RefCount_1413A66B0
         if (_InterlockedDecrement(&nWeaks) == 0)
             DeleteThis();
     }
+    void DecwrefLast()
+    {
+        long n = _InterlockedExchangeAdd(&nWeaks, -1);
+        if (n - 1 == 0)
+            DeleteThis();
+    }
     void Decref()
     {
         if (_InterlockedDecrement(&nUses) == 0)
@@ -80,7 +86,7 @@ struct WeakPtr_1413A66B0
     ~WeakPtr_1413A66B0()
     {
         if (pRefCount)
-            pRefCount->Decwref();
+            pRefCount->DecwrefLast();
     }
 };
 

@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413A66B0",
+ "target": "Deleter_1413A66B0::Delete",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_1413A66B0::~String_1413A66B0, RefCount_1413A66B0::Decwref, RefCount_1413A66B0::DecwrefLast, RefCount_1413A66B0::Decref, SharedPtr_1413A66B0::~SharedPtr_1413A66B0, WeakPtr_1413A66B0::~WeakPtr_1413A66B0, Function_1413A66B0::GetObject, Function_1413A66B0::~Function_1413A66B0, Payload_1413A66B0::~Payload_1413A66B0, ??_GPayload_1413A66B0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x00000001413A66B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "23c887e05f2dcfd98c1c5091a67592ddfc23c9d3d0a797b161b6757ac900f97a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:08:12",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:11:12Z",
+   "released": "2026-12-22 18:16:46Z",
+   "reason": "Node deleter: deletes node->+0x18 payload (blz::function at +0xA0, three strings at +0x08/+0x30/+0x78 freed through 0x140BB4BD0 with pData read first, a shared_ptr at +0x68 and a weak_ptr at +0x58 in STL _Ref_count_base form), then frees the node through the inline GetAllocator. Everything lines up except the weak_ptr release: the image does lock xadd [rcx+0xC],esi; lea eax,[rsi-1]; test eax,eax and calls slot 0x18 through rcx without reloading, ours gives cmp esi,1 and reloads [rdi+0x60] (2 bytes short). Tried _InterlockedExchangeAdd forms, a local result, std::atomic fetch_sub/predecrement, a copied pointer.",
+   "compiles": 12,
+   "distance": 1002,
+   "last_problem": "Deleter_1413A66B0::Delete: ours is 384 bytes, the original is 386",
+   "best": true
+  }
+ ]
+}
