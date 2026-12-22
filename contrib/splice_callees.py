@@ -57,9 +57,12 @@ def body(va,src):
     stat=bool(cls and re.search(r'\bstatic\b[^;(]*\b'+re.escape(parts[1])+r'\s*\(',src[:m.start()]))
     s=src[:m.start('sig')]+'__declspec(noinline) '+s0
     s=re.sub(r'^[ \t]*#[ \t]*include[^\n]*$','',s,flags=re.M); s=re.sub(r'^//[ \t]*iblis:[ \t]*(?!differs)[^\n]*$','',s,flags=re.M)
-    s=re.sub(r'^(extern\s+(?!"C")[^\n(){};]*;[^\n]*\n(?:[ \t]*//[ \t]*iblis:[^\n]*\n)?)',lambda k:'}\n'+k.group(1)+'namespace {\n',s,flags=re.M)
-    s=re.sub(r'namespace \{\n\}\n','',s)
-    blk=f"// 0x{va}'s body, in the unit because link-time code generation knew what it does with its arguments and registers\nnamespace callee_{va} {{ namespace {{\n{s.strip()}\n}} }}\n"
+    if cls:         # a method's class needs internal linkage; its variables stay outside the unnamed namespace
+        s=re.sub(r'^(extern\s+(?!"C")[^\n(){};]*;[^\n]*\n(?:[ \t]*//[ \t]*iblis:[^\n]*\n)?)',lambda k:'}\n'+k.group(1)+'namespace {\n',s,flags=re.M)
+        s=re.sub(r'namespace \{\n\}\n','',s); op,cl='{ namespace {','} }'
+    else: s=s.replace('__declspec(noinline) '+s0,'static __declspec(noinline) '+s0); op,cl='{','}'
+    if not cls: s=re.sub(r'^[^\n;{}/]*(?<![\w:])'+nm+r'\s*\([^;{}]*\)\s*;[^\n]*$','',s,flags=re.M)     # its own earlier declaration would clash
+    blk=f"// 0x{va}'s body, in the unit because link-time code generation knew what it does with its arguments and registers\nnamespace callee_{va} {op}\n{s.strip()}\n{cl}\n"
     return inc,dirs,blk,cls,parts[-1],cp,stat
 CI={'uint8_t':'unsigned char','uint16_t':'unsigned short','uint32_t':'unsigned int','uint64_t':'unsigned long long','int8_t':'signed char','int16_t':'short','int32_t':'int','int64_t':'long long','size_t':'unsigned long long'}
 def ql(t,va):
