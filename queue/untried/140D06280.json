@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 18:36:51Z",
+  "reason": "Arxan guard before the callback call (ror/xor/rol byte scrambling through image-base tables at +0xC0..+0x17E, xor rdx,0xce, add/sub 4); should be state protected"
+ }
+]
