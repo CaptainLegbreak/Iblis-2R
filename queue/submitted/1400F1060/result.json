@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400F1060",
+ "target": "sub_00000001400F1060",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400F1060"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xc0",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xe6",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "38019b9db214e2bd1614c7f58246919e1859acf6f9f79d934e988d3baabd6f72",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:06:11",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 3,
+ "history": []
+}
