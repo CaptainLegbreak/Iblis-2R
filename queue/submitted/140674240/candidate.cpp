@@ -1,6 +1,11 @@
 // Sets the widget's position when it accepts one (virtual check): on a change it stores the new position and, when
 // it is the UI's current widget, refreshes it and restarts the timer; then makes its linked widget the UI's
 // selection with this widget as the related one.
+
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// non-original: an atomic load between the barriers of its header
+template<class T> inline T LoadB(T r) { _ReadWriteBarrier(); const T n = r; _ReadWriteBarrier(); return n; }
 struct Point_140674240
 {
     int x;
@@ -57,7 +62,7 @@ struct Holder_140674240
 struct UI
 {
     char pad[0xd0];
-    Owner_140674240* owner;                 // 0xD0
+    Owner_140674240* group;                 // 0xD0
 };
 extern UI* g_0000000141EF6910; // 0x0000000141EF6910
 
@@ -67,11 +72,11 @@ bool Control_140674240::SetPosition(Point_140674240 tNew)
     bool bAccepted = AcceptsPosition();
     if (bAccepted)
     {
-        if (tPosition.x != tNew.x || tPosition.y != tNew.y)
+        if (tPosition.x != LoadB(tNew.x) || tPosition.y != tNew.y)
         {
-            UI* pUI = g_0000000141EF6910;
+            struct W_pUI_1 { UI* v; }; W_pUI_1 w_pUI; w_pUI.v = g_0000000141EF6910; UI*& pUI = w_pUI.v;
             tPosition = tNew;
-            if (reinterpret_cast<Holder_140674240*>(pUI->owner)->pCurrent == this)
+            if (reinterpret_cast<Holder_140674240*>(pUI->group)->pCurrent == this)
             {
                 Refresh();
                 Widget* pWidget = sub_00000001401E3850();
@@ -79,8 +84,8 @@ bool Control_140674240::SetPosition(Point_140674240 tNew)
                     sub_000000014067A890(reinterpret_cast<Timer_14067A890*>(pWidget));
             }
         }
-        Owner_140674240* pOwner = g_0000000141EF6910->owner;
-        Linked_140674240* pLink = pLinked;
+        Owner_140674240* pOwner = g_0000000141EF6910->group;
+        Linked_140674240* pLink; pLink = pLinked;
         if (pLink)
             pLink->pRelated = this;
         sub_000000014065D670(reinterpret_cast<Registry*>(pOwner->tSelection), reinterpret_cast<SelectionWidget_14065D670*>(pLink),
