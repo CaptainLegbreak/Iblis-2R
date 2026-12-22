@@ -8,20 +8,21 @@ __forceinline unsigned long long TIME_GetNanoseconds()
     QueryPerformanceCounter(&tCounter);
     const unsigned long long nCounter = tCounter.QuadPart;
     const unsigned long long nFrequency = g_0000000141D1CA38();
-    const unsigned long long nWhole = nCounter / nFrequency;
+    const struct { unsigned long long v; } nWhole = { nCounter / nFrequency };
     const unsigned long long nPart = nCounter % nFrequency;
-    return nWhole * 1000000000 + nPart * 1000000000 / nFrequency;
+    return nWhole.v * 1000000000 + nPart * 1000000000 / nFrequency;
 }
 
 extern "C" unsigned long long __cdecl strlen(const char*);
 #pragma intrinsic(strlen)
 struct StringView_1401EB9D0
 {
-    const char* pText;
-    unsigned long long nLength;
+    const char* pData;
+    unsigned long long nSize;
 };
 void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+// iblis: differs it assigns a text of a given length to a string (rdx is the text, r8 its length)
 
 struct Panel_1406770C0
 {
@@ -58,15 +59,15 @@ void Popup_140D08950::Show(const char* szText)
     if (szText)
     {
         StringView_1401EB9D0 tName;
-        tName.pText = szText;
-        unsigned long long nLength = *szText ? strlen(szText) : 0;
-        tName.nLength = nLength;
-        const char* pText = static_cast<const char*>(sub_00000001404C3C50(&tName));
-        sub_0000000140069E00(pPanel->tText, pText, *pText ? strlen(pText) : 0);
+        tName.pData = szText;
+        struct { unsigned long long v; } nLength = { *szText ? strlen(szText) : 0 };
+        tName.nSize = nLength.v;
+        struct { const char* v; } pText = { static_cast<const char*>(sub_00000001404C3C50(&tName)) };
+        sub_0000000140069E00(pPanel->tText, pText.v, *pText.v ? strlen(pText.v) : 0);
         pPanel->sub_00000001406770C0();
         pLabel->SetVisible(true);
-        long long nDelay = static_cast<long long>(fDuration * 1000000000.0f);
-        nHideTime = TIME_GetNanoseconds() + nDelay;
+        struct { long long v; } nDelay = { static_cast<long long>(fDuration * 1000000000.0f) };
+        nHideTime = TIME_GetNanoseconds() + nDelay.v;
     }
     else
     {
