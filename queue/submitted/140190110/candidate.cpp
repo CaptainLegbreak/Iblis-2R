@@ -1,6 +1,6 @@
 struct Unit;
 Unit* sub_0000000140073B10(int);   // 0x0000000140073B10
-extern int g_PlayerIndex;   // 0x0000000141EBE5EC
+static int g_PlayerIndex;   // 0x0000000141EBE5EC
 
 struct Session_140190110
 {
@@ -9,6 +9,7 @@ struct Session_140190110
     void* p40;                      // 0x40
 };
 Session_140190110* sub_000000014027D6D0(Unit* pUnit);   // 0x000000014027D6D0
+// iblis: differs this unit uses the type it needs of it
 
 // A pointer kept xor-and-offset scrambled in memory.
 struct ScrambledPtr_140190110
@@ -25,12 +26,13 @@ struct ScrambledPtr_140190110
         return reinterpret_cast<void*>(Unscramble(nOld));
     }
 };
-extern ScrambledPtr_140190110 g_00000001419E95B8;   // 0x00000001419E95B8
-extern int g_00000001419E95C0;   // 0x00000001419E95C0
-extern float g_00000001419E95C8;   // 0x00000001419E95C8
-extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
+static ScrambledPtr_140190110 g_00000001419E95B8;   // 0x00000001419E95B8
+static int g_00000001419E95C0;   // 0x00000001419E95C0
+static float g_00000001419E95C8;   // 0x00000001419E95C8
+static char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 
 char* sub_00000001400D4F90(void* pContext);   // 0x00000001400D4F90
+// iblis: differs this unit uses the type it needs of it
 void sub_00000001400D7D30(void* pFirst, void* pUnused, void* pSecond);   // 0x00000001400D7D30
 void sub_000000014015EF90();   // 0x000000014015EF90
 
