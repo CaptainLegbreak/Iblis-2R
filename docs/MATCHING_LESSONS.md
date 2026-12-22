@@ -1856,3 +1856,19 @@ All but 0x14119BDC0 are submitted. The rules that decided them, most useful firs
 - **A default string** is `new String("text", length)` (0x141297DF0).
 - **Reading a diff**: match.py leaves the link-time object behind when both builds differ, so a side-by-side of candidate.obj shows other
   registers than the plain compile it reports on.
+
+## Open a gap in an array, and constants LTCG passed in (2r-m15k, 2026-12-22)
+
+- **Solved: the vector's InsertGap for one element** (0x14023D3A0, 0x140C52210; returns `{first, end of the old elements, last}`
+  through a hidden pointer; released many times as "register choice and loop shape"). The source is the one for a variable
+  count (0x1400BCE40) with the count as an ordinary, **not const**, local: `unsigned long long n = 1;`. The original
+  function takes n, and LTCG replaced it by the value every caller passes.
+- **Why it matters elsewhere.** With `const n = 1`, a literal 1 or an inline getter, our front end folds
+  `pData + (nOldSize - n)` into `pEnd - 8` at once. LTCG's constant arrived later, after the address arithmetic was split
+  up, which is what a plain local does. Signs of it: `lea rdx, [rbp-1]; lea rdx, [r9+rdx*8]` beside an `[r9+rbp*8]`
+  that is already there, and byte offsets (`[rdx*8+8]`) kept in a register across a reload of pData. Try it wherever a
+  count, a flag or an element size looks like a parameter that had one value.
+- **`__declspec(align(8))` on a callable passed to a blz::function** (0x141106FA0): a capture struct of 0x40 bytes or more sits
+  at an 8-aligned slot in the original, which also turns our `movdqa` into its `movdqu`.
+- **contrib/vary.py** compiles every combination of the choices in a template (`{{a||b}}`), about 40 a second, and ranks
+  them by differing instructions: 500 to 700 shapes in under 20 seconds. It found the lesson above.
