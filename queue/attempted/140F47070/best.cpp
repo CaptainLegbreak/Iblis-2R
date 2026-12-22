@@ -21,14 +21,15 @@ __forceinline unsigned long long Elapsed_140F47070(unsigned long long nStart)
 // Waits for the given number of time-stamp ticks, pausing between reads.
 __forceinline void DelayCycles_140F47070(unsigned int nDelay)
 {
+    const unsigned long long nLimit = nDelay;
     unsigned long long nStart = __rdtsc();
     unsigned long long nElapsed;
     do
     {
         nElapsed = Elapsed_140F47070(nStart);
-        if (nElapsed < nDelay)
+        if (nElapsed < nLimit)
             _mm_pause();
-    } while (nElapsed < nDelay);
+    } while (nElapsed < nLimit);
 }
 
 // Spins, then yields, then sleeps, the longer the wait has gone on.
@@ -58,6 +59,13 @@ struct Lock_140F47070
     ~Lock_140F47070() { DeleteCriticalSection(Get()); }
 };
 
+struct Guard_140F47070
+{
+    Lock_140F47070& tLock;
+    Guard_140F47070(Lock_140F47070& t) : tLock(t) { EnterCriticalSection((&t)->Get()); }
+    ~Guard_140F47070() { LeaveCriticalSection((&tLock)->Get()); }
+};
+
 struct Item_140F47070
 {
     void* aData[51];
@@ -76,10 +84,8 @@ struct Pool_140F47070
 
     int GetFree()
     {
-        EnterCriticalSection(tLock.Get());
-        int n = nFree;
-        LeaveCriticalSection(tLock.Get());
-        return n;
+        Guard_140F47070 tGuard(tLock);
+        return nFree;
     }
 
     ~Pool_140F47070();
