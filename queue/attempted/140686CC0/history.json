@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:16:16Z",
+  "released": "2026-12-22 07:29:17Z",
+  "reason": "selection reset: value-initialised temporary and optional-style assignment not reproduced; first half matches; notes in NOTES.md",
+  "compiles": 4,
+  "distance": 1005,
+  "last_problem": "Owner_140686CC0::sub_0000000140686CC0: ours is 323 bytes, the original is 298",
+  "best": true
+ }
+]
