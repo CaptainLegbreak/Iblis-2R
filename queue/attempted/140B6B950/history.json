@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:58:44Z",
+  "released": "2026-12-22 12:58:57Z",
+  "reason": "one register pair left (this / result)",
+  "compiles": 44,
+  "distance": 18,
+  "last_problem": "sub_0000000140B6B950: ours is 1308 bytes, the original is 1290",
+  "best": true
+ }
+]
