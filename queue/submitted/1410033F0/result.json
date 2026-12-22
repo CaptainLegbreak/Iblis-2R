@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410033F0",
+ "target": "sub_00000001410033F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): call_140805540"
+ ],
+ "functions_verified": [
+  "0x0000000140805540",
+  "0x00000001410033F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cc321a0b32a111df74c996f5252dbfd951c0ca7730116ef0d870cde8d56b2695",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:34:07",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 13:33:13",
+   "released": "2026-12-13 13:41:19",
+   "reason": "one instruction off: the single-index path has movsx edx, byte; sar edx, 0x1f where our compiler folds the shift to sar 7 (byte range known). Tried >>31, ternary, -(x<0), <<24>>31, *0x1000000>>31; all fold. Likely the value crossed an LTCG-inlined helper in the original. Rest of the function matches (unsigned index, pData loaded before size)",
+   "compiles": 7,
+   "distance": 1,
+   "last_problem": "sub_00000001410033F0: 1 byte(s) differ, first at +0x26: ours 07 48 83 c4 38 e9 00 00 / original 1f 48 83 c4 38 e9 20 21",
+   "best": true
+  }
+ ]
+}
