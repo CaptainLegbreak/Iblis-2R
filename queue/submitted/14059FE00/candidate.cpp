@@ -23,17 +23,22 @@ struct Member20_14057E040
         tOther.pObject = nullptr;
         tOther.pRefCount = nullptr;
     }
-    ~Member20_14057E040()
+    __forceinline ~Member20_14057E040()
     {
-        if (pRefCount && _InterlockedExchangeAdd(&pRefCount->nUses, -1) == 1)
+        if (pRefCount)
         {
-            pRefCount->Destroy();
-            if (_InterlockedExchangeAdd(&pRefCount->nWeaks, -1) == 1)
-                pRefCount->DeleteThis();
+            if (_InterlockedExchangeAdd(&pRefCount->nUses, -1) == 1)
+            {
+                RefCount_0000000140847080* pCount = pRefCount;
+                pCount->Destroy();
+                long nCount = _InterlockedExchangeAdd(&pCount->nWeaks, -1);
+                if (nCount - 1 == 0)
+                    pRefCount->DeleteThis();
+            }
         }
     }
 };
-Member20_14057E040* sub_0000000140097000(Member20_14057E040* pThis, Member20_14057E040* pRight);   // 0x0000000140097000
+Member20_14057E040* OwnedPair_14057DE10(Member20_14057E040* pThis, Member20_14057E040* pRight);   // 0x0000000140097000
 
 // Drops one reference through a count already read (the element's destroy path).
 __forceinline void Release_14059FE00(RefCount_0000000140847080* pCount)
@@ -59,7 +64,7 @@ struct Item_14059FE00
     }
     Item_14059FE00& operator=(Item_14059FE00&& tOther)
     {
-        sub_0000000140097000(&tShared, &tOther.tShared);
+        OwnedPair_14057DE10(&tShared, &tOther.tShared);
         n10 = tOther.n10;
         b14 = tOther.b14;
         b15 = tOther.b15;
