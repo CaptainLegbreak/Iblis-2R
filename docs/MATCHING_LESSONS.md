@@ -3049,3 +3049,20 @@ From the regex/address/certificate helpers (0x1403235E0, 0x140323950, 0x14143C4B
   0x140B325F0 needed `p->nRefs--; if (p->nRefs == 0)` with an unsigned count.
 - A header whose fields are cleared in an order that no plain list of assignments gives: try members with constructors, an array of
   one-member structs with a constructor among them (0x140B6B3D0: `struct K1 { unsigned long long n; K1() : n(0) {} }; K1 a[2];`).
+
+## Classes the compiler takes apart, tuples and byte loops (2r-m2zg, 2026-12-22)
+
+- **Stack arguments loaded where they are first used, and rbx/rsi/rdi saved to home slots, where ours loads them all at entry and pushes**:
+  a small class takes the arguments. In 0x140ED83D0 `Stream(const float* pFrom, unsigned nFromStride, Repeat& t) : p(pFrom), nStride(nFromStride) {...}`,
+  three of them on the stack, went from 57 differing lines to 17. The class must not hold the buffer whose address it takes: that keeps its fields in memory.
+- **SSE loops: name every load first, then every operation** (`a0, a1, b0, b1, c0, c1`, then `r0`, `r1`, stores last). That gives the original's interleaving
+  with the loads folded into `mulps`/`addps` (0x140ED83D0). `movaps xmm1,xmm0; andps xmm0,[b]; andnps xmm1,[a]` is a mask read twice in the source,
+  `(~*m & *a) | (*m & *b)` (0x140ED6D00).
+- **`std::bind` and `std::tuple` keep their elements by inheritance, last argument first** (`tuple<A, B, C> : tuple<B, C> : tuple<C>`). Written as a flat struct,
+  a queued job's move into its place on the heap has `mov [rcx],1` and shares registers; written as three derived classes with their own move
+  constructors, 0x1411157C0 went from 28 differing lines to equal.
+- **A hash of single bytes through the generic loop**: `for (unsigned i = 0; i < sizeof(b); ++i) nHash = (nHash ^ p[i]) * P;` on a one-byte value differs from
+  `(nHash ^ b) * P`: the bytes are loaded first and the running hash is xored into them (`movzx eax,[r9+14h]; xor rax,r8`, 0x140A61C80).
+- **An array in the frame that isn't 16-byte aligned is a member behind other members** (zlib's buffer at +0x18 of its allocator, 0x140B26D40).
+- **A band test whose second half is compiled twice** (`y < lo: test x; y > hi: test x again`): write the two arms, `if (y < lo) { if (x out) return 0; } else if (y > hi)
+  { if (x out) return 0; } return 1;` (0x140284760, a unit next to a rectangle).
