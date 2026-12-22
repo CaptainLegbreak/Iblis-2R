@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 10:14:02Z",
+  "reason": "Arxan-woven: anti-tamper junk bytes after the call to protected 0x1401074C0 at +0x5D; not reproducible from source."
+ }
+]
