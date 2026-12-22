@@ -70465,6 +70465,20 @@
 "0x0000000140BD7BA0"
 ]
 },
+"Decoder_140E32B60": {
+"aCoders": [
+0,
+1872,
+"Coder_140E32B60 aCoders[4];",
+"0x0000000140E32B60"
+],
+"tModel": [
+1872,
+232,
+"Model_140E32B60 tModel;",
+"0x0000000140E32B60"
+]
+},
 "Def_14091A030": {
 "nMask": [
 224,
@@ -180145,6 +180159,26 @@
 8,
 "ChannelList_1406C9880* pChannels;",
 "0x00000001406C9880"
+]
+},
+"Model_140E32B60": {
+"aCounts": [
+180,
+42,
+"unsigned short aCounts[21];",
+"0x0000000140E32B60"
+],
+"aCumulative": [
+136,
+44,
+"unsigned short aCumulative[22];",
+"0x0000000140E32B60"
+],
+"nTotal": [
+224,
+8,
+"unsigned long long nTotal;",
+"0x0000000140E32B60"
 ]
 },
 "Model_140E33D50": {
@@ -337077,6 +337111,14 @@
 8,
 "Record_140556B90* pRecords;",
 "0x0000000140556B90"
+]
+},
+"Table_14059C0A0": {
+"pEntries": [
+56,
+8,
+"Entry_14059C0A0* pEntries;",
+"0x000000014059C0A0"
 ]
 },
 "Table_1405BC940": {

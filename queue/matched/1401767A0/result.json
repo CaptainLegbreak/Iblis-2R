@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001401767A0",
  "target": "sub_00000001401767A0",
  "problems": [
@@ -44,5 +44,7 @@
    "last_problem": "sub_00000001401767A0: ours is 274 bytes, the original is 272",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:33:09"
 }
