@@ -1,0 +1,4 @@
+
+## 2r-cx7a (claude), 2026-12-22 09:34:32Z
+
+4 bytes, one register: in the inlined constructor of the reflection with a oneof, the pool pointer (loaded at +0x266, tested, stored at +0x40 of the reflection) is in rax in the original and rdx in ours. Everything else is equal, the static offsets table and its guard included (first element (_ReadWriteBarrier(), offset), C++14, pool read into a local before the string, factory call inside the constructor). Tried: 300 statement orders of the constructor, all 512 barrier placements in the best order, one-member structs for each value, references/values for the parameters, if/ternary forms of the null test, automut (292 rewrites and 2,550 random chains). This is the same difference that is left in 0x141287E90 and will be in all eleven oneof files of contrib/families/pbassign/README.md: solving it here gives a template for them.
