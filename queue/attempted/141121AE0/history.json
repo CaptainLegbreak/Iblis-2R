@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:21:50Z",
+  "released": "2026-12-22 19:38:14Z",
+  "reason": "12 bytes: rdi and rsi swapped between the owner and the request",
+  "compiles": 125,
+  "distance": 12,
+  "last_problem": "Owner_141121AE0::sub_0000000141121AE0: 12 byte(s) differ, first at +0x2a: ours 48 8b f1 48 89 7c 24 50 / original 49 8b f0 48 89 7c 24 50",
+  "best": true
+ }
+]
