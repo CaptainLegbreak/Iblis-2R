@@ -25,7 +25,7 @@ struct Message_1413DE480
 
 extern const char g_0000000141807290[];             // 0x0000000141807290
 extern const char g_000000014176C5F0[];             // 0x000000014176C5F0
-extern Message_1413DE480* g_0000000141E10708;       // 0x0000000141E10708  the default instance
+static Message_1413DE480* g_0000000141E10708;       // 0x0000000141E10708  the default instance
 
 // Destructor: deletes the owned sub-object (the default instance owns none), frees the owned buffer at 0x08, and
 // leaves the base vtable in place.
