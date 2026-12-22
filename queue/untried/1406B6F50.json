@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 13:25:44Z",
+  "reason": "needs the layout of the 0x108-byte global at 0x1419A1DF0 (reset by copying a zeroed packed temporary: odd-offset fields at 0x31/0x39/0x41..., a 0x11 at +0, a byte at 0x50); no matched source defines it yet"
+ }
+]
