@@ -1,0 +1,67 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400FD570",
+ "target": "sub_00000001400FD570",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400FD570"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3e",
+   "callee": "0x000000014028FEF0",
+   "name": "",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], 1",
+   "bytes": "c744242001000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e5a98b4361e44df41c2a087c7f121893b93facf03cd1b09e923b1fbd35a06aad",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:34:40",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:10:41",
+   "released": "2026-12-13 07:17:59",
+   "reason": "Packet {+1 entry count byte, +2 unit id, +6 three-byte entries}: look the unit up, then call the setter for each entry. Every instruction matches except the frame: the original reserves sub rsp,0x30 and ours 0x20 (4 bytes: the sub and the three home-slot offsets). Same as its neighbour 0x1400FD4C0, which calls the same setter; the callee reads only 4 register arguments, so the extra 16 bytes look like a temporary LTCG removed after laying out the frame. A 5-argument prototype rewrote the loop (118 bytes).",
+   "compiles": 3,
+   "distance": 4,
+   "last_problem": "sub_00000001400FD570: 4 byte(s) differ, first at +0xe: ours 20 0f b6 79 01 48 8d 59 / original 30 0f b6 79 01 48 8d 59",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:57:39Z",
+   "released": "2026-12-22 11:57:49Z",
+   "reason": "EQUAL with argument 4 (counted from 0, [rsp+0x20]) of 0x000000014028FEF0 dropped, which is not reviewed yet: none of its 25 call sites stores a fifth argument; the callee never touches that slot; the small callers keep it in their frames (0x30 with one register pushed, 0x38 with none); source in NOTES.md, submit it once the entry is in build/ltcg_dropped_args.json",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "sub_00000001400FD570: ours is 101 bytes, the original is 93",
+   "best": true
+  },
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:11:30Z",
+   "released": "2026-12-22 12:16:47Z",
+   "reason": "complete but for one unused argument the original does not set; needs 0x14028FEF0 argument 4 reviewed",
+   "compiles": 3,
+   "distance": 1008,
+   "last_problem": "sub_00000001400FD570: ours is 101 bytes, the original is 93"
+  }
+ ]
+}

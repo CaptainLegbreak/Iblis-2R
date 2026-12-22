@@ -1,0 +1,59 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F1D570",
+ "target": "sub_0000000140F1D570",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Key16_140F1D570::Key16_140F1D570, Key12_140F1D570::Key12_140F1D570"
+ ],
+ "functions_verified": [
+  "0x0000000140F1D570"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x12",
+   "callee": "0x0000000140F1CBB0",
+   "name": "",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], 1",
+   "bytes": "c744242001000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6e274f78aa96889a6fe858b70c62432d47b3351d14cd79702b33c5fe72f72eee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:34:38",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:18:44",
+   "released": "2026-12-13 00:25:31",
+   "reason": "3 bytes off: frame 0x10 larger in the original (same gap as 0x140FC2AA0); see NOTES.md",
+   "compiles": 8,
+   "distance": 1003,
+   "last_problem": "sub_0000000140F1D570: ours is 78 bytes, the original is 81",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:00:25Z",
+   "released": "2026-12-22 12:00:43Z",
+   "reason": "EQUAL with argument 4 (counted from 0, [rsp+0x20]) of 0x0000000140F1CBB0 dropped, which is not reviewed yet: its call site in 0x140F1D570 keeps the slot (frame 0x58) and stores nothing, 0x140F1D4A0 tail-calls it; the callee uses the slot only to keep a byte 0xFF it writes itself; source in NOTES.md, submit it once the entry is in build/ltcg_dropped_args.json",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "sub_0000000140F1D570: ours is 89 bytes, the original is 81",
+   "best": true
+  }
+ ]
+}
