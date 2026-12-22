@@ -1948,3 +1948,14 @@ All but 0x14119BDC0 are submitted. The rules that decided them, most useful firs
   another file, which the link inlined after the compiler had moved the constants to static data. A barrier under a test
   that folds late, on the *next property's name*, gives that order and leaves no code: `if ((unsigned long long)szNext & 3)
   _ReadWriteBarrier();`. Label it non-original. 25 bigger tables still differ by the place of an `xorps` or a name store.
+
+## Function-local statics: the language level and constant initialisers (2r-m2zg, 2026-12-22)
+
+- **A static and `call [mem]` together mean C++14.** In a `std:c++17` unit, one function-local static anywhere in the function
+  turns the calls through memory (`call [rdi]`, `call [rax+20h]`) into a load and `call reg`. All 174 solved functions with
+  an indirect call ahead of a static's guard are C++14 units. Where a C++17 library is needed (EnTT), write the classes out by hand.
+- **A static table with run-time initialisers that our compiler folds** (protobuf's oneof offsets in `protobuf_AssignDesc`):
+  when every element folds to a constant the table becomes static data and the guard goes. `(_ReadWriteBarrier(), offset expression)`
+  as the first run-time element keeps the guard and the `movdqa` of a constant with `movdqu`. Label it as not original.
+- **Leading constant elements of such a table are static data**, and the pinned image's .data is all zero, so that function
+  compares unequal in those bytes whatever the source (0x141287E90: 3, 0x14141BFE0: 1). 0x1411C6390's table is all run-time.
