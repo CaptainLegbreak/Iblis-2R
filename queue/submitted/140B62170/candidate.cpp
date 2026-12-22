@@ -41,26 +41,37 @@ struct Table_140B62170
     }
 };
 
+struct Files_140B75820
+{
+    __declspec(noalias) unsigned char sub_0000000140B75820(unsigned long long nId, unsigned int* pTransferred);   // 0x0000000140B75820
+};
+
 struct Manager_140B62170
 {
     char unk0x00[0x18];
-    void* pSource;                          // 0x18
+    Files_140B75820* pSource;               // 0x18
     char unk0x20[0x30 - 0x20];
     Table_140B62170* pTable;                // 0x30
 };
 
-__declspec(noalias) unsigned char sub_0000000140B75820(void* pSource, void* pKey, int* pValue);   // 0x0000000140B75820
 unsigned char sub_0000000140B61DB0(Manager_140B62170* pThis, Entry_140B62170* pEntry, int nValue, unsigned char nState);   // 0x0000000140B61DB0
+
+// The parameter is a small class of its own: that decides which register it is kept in.
+struct Key_140B62170
+{
+    void* pKey;
+    Key_140B62170(void* pKeyIn) : pKey(pKeyIn) {}
+};
 
 // Looks the key up in the source, finds its entry in the table under the table's lock and hands both on (state 6 is
 // passed as 0).
 // 0x0000000140B62170
-unsigned char sub_0000000140B62170(Manager_140B62170* pThis, void* pUnused, void* pKey)
+unsigned char sub_0000000140B62170(Manager_140B62170* pThis, void* pUnused, Key_140B62170 tKey)
 {
-    int nValue;
-    unsigned char nState = sub_0000000140B75820(pThis->pSource, pKey, &nValue);
+    unsigned int nValue;
+    unsigned char nState = pThis->pSource->sub_0000000140B75820((unsigned long long)tKey.pKey, &nValue);
     if (nState == 6)
         nState = 0;
-    Entry_140B62170* const pEntry = pThis->pTable->Find(pKey);
+    Entry_140B62170* const pEntry = pThis->pTable->Find(tKey.pKey);
     return sub_0000000140B61DB0(pThis, pEntry, nValue, nState);
 }
