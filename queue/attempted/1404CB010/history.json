@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:55:42Z",
+  "released": "2026-12-22 13:07:22Z",
+  "reason": "std::merge of two sorted runs of Entry_1404CA600 (0x540-byte records, operator= copies id, two 0x100 strings via 0x140069E00 with self checks, and +0x538), logic in candidate: pred(*first2,*first1) = first2.value(+0x538) > first1.value, ties by an inline strcmp of the names (that loop already matches the original byte for byte); when one run ends, 0x1404CA600(first1,last1,dest) then tail call 0x1404CA600(first2,last2,dest). Left: our compiler strength-reduces to field pointers (first+8, dest+8, dest+0x120) and spills rdx; the original keeps base pointers, keeps dest+0x540 in r15, and tail-merges the +0x538 copy with the end-of-run compare. 474/388 bytes now.",
+  "compiles": 1,
+  "distance": 1086,
+  "last_problem": "sub_00000001404CB010: ours is 474 bytes, the original is 388",
+  "best": true
+ }
+]
