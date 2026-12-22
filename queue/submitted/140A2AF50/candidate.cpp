@@ -67,7 +67,8 @@ void Owner_140A2AF50::sub_0000000140A2AF50(Context_140A2AF50* pContext, unsigned
 {
     unsigned int nSlot = pContext->pOffsets[nIndex] + nFirst;
     unsigned int nStride = pContext->pLayout->nStride;
-    unsigned long long nDst = pContext->nBase + nStride * nSlot;
+    struct { unsigned long long v; } nDstHeld;   // non-original: a one-member struct decides the register
+    nDstHeld.v = pContext->nBase + nStride * nSlot;
     for (unsigned int i = 0; i < nCount; ++i)
     {
         const Entry_140A2AF50& tEntry = pEntries[i];
@@ -76,8 +77,8 @@ void Owner_140A2AF50::sub_0000000140A2AF50(Context_140A2AF50* pContext, unsigned
         tRange.nSize = tEntry.nSize;
         tRange.nFlags = 0;
         tRange.nAddress = pResource->nBase + tEntry.nOffset;
-        pDevice->Copy(&tRange, nDst);
+        pDevice->Copy(&tRange, nDstHeld.v);
         pContext->pHandles[i + nSlot] = pResource->pHandle;
-        nDst += nStride;
+        nDstHeld.v += nStride;
     }
 }

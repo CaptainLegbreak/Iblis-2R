@@ -69,7 +69,8 @@ bool sub_00000001401592F0(SharedBuffer_1401592F0* pSource, D2UnknownStrc* pBindi
 
         unsigned int nBody = nRead - 2;
         unsigned int nCount = nBody / 10;
-        unsigned int nRest = nBody - nCount * 10;
+        unsigned int nRestLocal = nBody - nCount * 10;
+    unsigned int& nRest = nRestLocal;
         if (nRead < 2 || nRest || nCount > 138 || tConfig.nVersion != 0x25)
             return false;
 
@@ -99,16 +100,16 @@ bool sub_00000001401592F0(SharedBuffer_1401592F0* pSource, D2UnknownStrc* pBindi
 
         for (long long i = 0; i < 138; ++i)
         {
-            unsigned short nKey = tConfig.aBindings[i].n4;
-            if (nKey == 0xFFFF)
+
+            if ((tConfig.aBindings[i].n4) == 0xFFFF)
                 continue;
             for (long long j = i + 1; j < 138; ++j)
-                if (nKey == tConfig.aBindings[j].n4)
+                if ((tConfig.aBindings[i].n4) == tConfig.aBindings[j].n4)
                     return false;
         }
 
         if (pBindings)
-            memcpy(pBindings, tConfig.aBindings, sizeof(tConfig.aBindings));
+            { auto t_3556 = sizeof(tConfig.aBindings); memcpy(pBindings, tConfig.aBindings, t_3556); }
         return true;
     }
     ReleaseSRWLockShared(&pSource->tLock);

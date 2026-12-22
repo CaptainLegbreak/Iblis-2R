@@ -4,7 +4,8 @@ struct D2AllocatorStrc
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlignment);
 };
 
-void sub_00000001407D0100();   // 0x00000001407D0100
+struct HeapInit_1407D0100;
+HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 extern char g_0000000141D0B100[];   // 0x0000000141D0B100
 
 struct Table_00000001407D2ED0
@@ -32,7 +33,8 @@ struct Table_00000001407D2ED0
 Table_00000001407D2ED0* sub_00000001407D2ED0()
 {
     sub_00000001407D0100();
-    Table_00000001407D2ED0* pTable = (Table_00000001407D2ED0*)((D2AllocatorStrc*)g_0000000141D0B100)->Alloc(sizeof(Table_00000001407D2ED0), 16);
+    Table_00000001407D2ED0* pTableLocal = (Table_00000001407D2ED0*)((D2AllocatorStrc*)g_0000000141D0B100)->Alloc(sizeof(Table_00000001407D2ED0), 16);
+    Table_00000001407D2ED0*& pTable = pTableLocal;
     pTable->pEnd = nullptr;
     pTable->qwLoad = 0;
     pTable->nUnknown38 = 0;
