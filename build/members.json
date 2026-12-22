@@ -38223,6 +38223,20 @@
 "0x00000001410FFCE0"
 ]
 },
+"Capture_14034C0F0": {
+"ppGame": [
+0,
+8,
+"D2GameStrc** ppGame;",
+"0x000000014034C0F0"
+],
+"ppUnit": [
+8,
+8,
+"D2UnitStrc** ppUnit;",
+"0x000000014034C0F0"
+]
+},
 "Capture_141122AF0": {
 "pContext": [
 0,
@@ -64777,6 +64791,12 @@
 4,
 "unsigned int nMagic;",
 "0x000000014030FA20"
+],
+"nPortalId": [
+164,
+4,
+"unsigned int nPortalId;",
+"0x000000014034C0F0"
 ],
 "nValueA0": [
 160,
@@ -273329,6 +273349,20 @@
 "0x00000001414DEF00"
 ]
 },
+"Rate_1414ED2B0": {
+"fPerItem": [
+0,
+8,
+"double fPerItem;",
+"0x00000001414ED2B0"
+],
+"nItems": [
+8,
+8,
+"unsigned long long nItems;",
+"0x00000001414ED2B0"
+]
+},
 "RawRef_1406DAE40": {
 "pObject": [
 0,
@@ -289349,6 +289383,20 @@
 "0x000000014142D660"
 ]
 },
+"ReplyHeader_1413B2960": {
+"nError": [
+36,
+4,
+"int nError;",
+"0x00000001413B2960"
+],
+"nFlags": [
+28,
+4,
+"unsigned int nFlags;",
+"0x00000001413B2960"
+]
+},
 "Reply_1410EC3D0": {
 "nStatus": [
 40,
@@ -299503,6 +299551,20 @@
 8,
 "ISettings_141332CA0 settings;",
 "0x0000000141332CA0"
+]
+},
+"Service_1413B2960": {
+"pContext": [
+80,
+8,
+"void* pContext;",
+"0x00000001413B2960"
+],
+"pfnReply": [
+72,
+8,
+"RegisterReply_1413B2960 pfnReply;",
+"0x00000001413B2960"
 ]
 },
 "Service_1413FB050": {
@@ -377011,6 +377073,20 @@
 2,
 "unsigned short sin_port;",
 "0x00000001413B1140"
+]
+},
+"sockaddr_in6": {
+"sin6_family": [
+0,
+2,
+"unsigned short sin6_family;",
+"0x00000001413B2580"
+],
+"sin6_scope_id": [
+24,
+4,
+"unsigned int sin6_scope_id;",
+"0x00000001413B2580"
 ]
 },
 "state_140BD7560": {

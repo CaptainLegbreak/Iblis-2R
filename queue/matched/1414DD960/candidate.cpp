@@ -1,4 +1,4 @@
-// fast_s_mp_mul_high_digs from the published source of LibTomMath 1.0.1 (bn_fast_s_mp_mul_high_digs.c).
+// fast_s_mp_mul_high_digs from the published source of LibTomMath 1.1.0 (bn_fast_s_mp_mul_high_digs.c).
 // It is LibTomMath's own code, not a reconstruction. LibTomMath is in the public domain.
 
 extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);

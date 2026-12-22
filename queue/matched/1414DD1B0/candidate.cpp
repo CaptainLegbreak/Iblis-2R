@@ -38,40 +38,41 @@ typedef struct
 int sub_00000001414D2B40(mp_int *a, int size);   // 0x00000001414D2B40
 // mp_cmp
 int sub_00000001414D2BE0(const mp_int *a, const mp_int *b);   // 0x00000001414D2BE0
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // mp_init_size
 int sub_00000001414D2E20(mp_int *a, int size);   // 0x00000001414D2E20
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // mp_copy
 int sub_00000001414D34A0(const mp_int *a, mp_int *b);   // 0x00000001414D34A0
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // s_mp_sub
 int sub_00000001414D4CA0(const mp_int *a, const mp_int *b, mp_int *c);   // 0x00000001414D4CA0
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // s_mp_add
 int sub_00000001414D4E10(const mp_int *a, const mp_int *b, mp_int *c);   // 0x00000001414D4E10
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // s_mp_mul_digs
 int sub_00000001414D7790(const mp_int *a, const mp_int *b, mp_int *c, int digs);   // 0x00000001414D7790
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // mp_toom_mul
 int sub_00000001414D7970(const mp_int *a, const mp_int *b, mp_int *c);   // 0x00000001414D7970
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // mp_karatsuba_mul
 int sub_00000001414D9DC0(const mp_int *a, const mp_int *b, mp_int *c);   // 0x00000001414D9DC0
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // fast_s_mp_mul_digs
 int sub_00000001414DA610(const mp_int *a, const mp_int *b, mp_int *c, int digs);   // 0x00000001414DA610
 // mp_mod_2d
 int sub_00000001414DC1E0(const mp_int *a, int b, mp_int *c);   // 0x00000001414DC1E0
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // s_mp_mul_high_digs
 int sub_00000001414DD780(const mp_int *a, const mp_int *b, mp_int *c, int digs);   // 0x00000001414DD780
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // memset
 void* memset(void*, int, size_t);   // 0x0000000141571240
 // free
 void free(void*);   // 0x000000014157AA04
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 
 static __forceinline void mp_clear(mp_int *a)
 {

@@ -2055,7 +2055,7 @@
 "0x000000014170A600": {
 "name": "g_000000014170A600",
 "proto": "unsigned int[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern const uint32_t g_000000014170A600[4];"
 },
 "0x000000014170A610": {
@@ -119348,6 +119348,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "void sub_000000014034B310(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pData, bool bFlag);"
 },
+"0x000000014034C0F0": {
+"name": "sub_000000014034C0F0",
+"proto": "void(Capture_14034C0F0*)",
+"source": "definition in 0x000000014034C0F0",
+"text": "void sub_000000014034C0F0(Capture_14034C0F0* p);"
+},
 "0x000000014034CB00": {
 "name": "sub_000000014034CB00",
 "proto": "Object_14034CB00*(Object_14034CB00*,unsigned int)",
@@ -120437,7 +120443,7 @@
 "0x00000001403757F0": {
 "name": "Remove",
 "proto": "void(Game_14041B130*,D2UnitStrc*)",
-"source": "declarations in 9 unit(s)",
+"source": "declarations in 10 unit(s)",
 "text": "void Remove(Game_14041B130*,D2UnitStrc*);"
 },
 "0x0000000140375C40": {
@@ -285224,6 +285230,12 @@
 "source": "definition in 0x000000014138EC70",
 "text": "void sub_000000014138EC70(void* pArg0, void* pArg1, void* pArg2, int nArg3, int nArg4, void* pArg5, void* pArg6, unsigned short nArg7, void* pArg8, Holder14138EC70* pHolder);"
 },
+"0x000000014138F1C0": {
+"name": "sub_000000014138F1C0",
+"proto": "void()",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_000000014138F1C0();"
+},
 "0x000000014138FA90": {
 "name": "sub_000000014138FA90",
 "proto": "void(void*,void*,void*,int,void*,Event_14138FA90 const*,void*,Owner_14138FA90*)",
@@ -286910,6 +286922,12 @@
 "source": "definition in 0x00000001413B1140",
 "text": "int ConnectToServer(DNSServiceOp** ref, unsigned int flags, unsigned int op, ProcessReplyFn ProcessReply, void* AppCallback, void* AppContext);"
 },
+"0x00000001413B1610": {
+"name": "deliver_request",
+"proto": "int(ipc_msg_hdr*,_DNSServiceOp_t*)",
+"source": "declarations in 1 unit(s)",
+"text": "int deliver_request(ipc_msg_hdr* hdr, DNSServiceOp* sdr);"
+},
 "0x00000001413B19B0": {
 "name": "DNSServiceProcessResult",
 "proto": "int(_DNSServiceOp_t*)",
@@ -286927,6 +286945,30 @@
 "proto": "void(DNSServiceOp*,CallbackHeader const*,char const*,char const*)",
 "source": "definition in 0x00000001413B1FB0",
 "text": "void handle_resolve_response(DNSServiceOp* const sdr, const CallbackHeader* const cbh, const char* data, const char* const end);"
+},
+"0x00000001413B2580": {
+"name": "handle_addrinfo_response",
+"proto": "void(DNSServiceOp*,CallbackHeader const*,char const*,char const*)",
+"source": "definition in 0x00000001413B2580",
+"text": "void handle_addrinfo_response(DNSServiceOp* const sdr, const CallbackHeader* const cbh, const char* data, const char* const end);"
+},
+"0x00000001413B27A0": {
+"name": "handle_browse_response",
+"proto": "void(DNSServiceOp*,CallbackHeader const*,char const*,char const*)",
+"source": "definition in 0x00000001413B27A0",
+"text": "void handle_browse_response(DNSServiceOp* const sdr, const CallbackHeader* const cbh, const char* data, const char* const end);"
+},
+"0x00000001413B2960": {
+"name": "sub_00000001413B2960",
+"proto": "void(Service_1413B2960*,ReplyHeader_1413B2960 const*,char const*,char const*)",
+"source": "definition in 0x00000001413B2960",
+"text": "void sub_00000001413B2960(Service_1413B2960* pService, const ReplyHeader_1413B2960* pHeader, const char* pData, const char* const pEnd);"
+},
+"0x00000001413B2B10": {
+"name": "DNSServiceRegister",
+"proto": "int(_DNSServiceOp_t**,unsigned int,unsigned int,char const*,char const*,char const*,char const*,unsigned short,unsigned short,void const*,void*,void*)",
+"source": "definition in 0x00000001413B2B10",
+"text": "int DNSServiceRegister(DNSServiceOp** sdRef, unsigned int, unsigned int, const char* name, const char* regtype, const char*, const char*, unsigned short PortInNetworkByteOrder, unsigned short, const void*, void*, void* context);"
 },
 "0x00000001413B2FA0": {
 "name": "handle_port_mapping_response",
@@ -300098,11 +300140,29 @@
 "source": "definition in 0x0000000141435600",
 "text": "char* sub_0000000141435600(const char* pText);"
 },
+"0x0000000141435690": {
+"name": "sub_0000000141435690",
+"proto": "void*(Source_1414357D0*,int)",
+"source": "declarations in 2 unit(s)",
+"text": "void* sub_0000000141435690(Source_1414357D0* pSource, int nBytes);"
+},
 "0x0000000141435730": {
 "name": "sub_0000000141435730",
 "proto": "void(Block_141435730*)",
 "source": "definition in 0x0000000141435730",
 "text": "void sub_0000000141435730(Block_141435730* p);"
+},
+"0x00000001414357D0": {
+"name": "sub_00000001414357D0",
+"proto": "unsigned short*(Source_1414357D0*,int*,int*)",
+"source": "definition in 0x00000001414357D0",
+"text": "unsigned short* sub_00000001414357D0(Source_1414357D0* pSource, int* pLength, int* pError);"
+},
+"0x0000000141435890": {
+"name": "sub_0000000141435890",
+"proto": "unsigned char*(Source_1414357D0*,int*,int*)",
+"source": "definition in 0x0000000141435890",
+"text": "unsigned char* sub_0000000141435890(Source_1414357D0* pSource, int* pLength, int* pError);"
 },
 "0x0000000141435960": {
 "name": "sub_0000000141435960",
@@ -302693,7 +302753,7 @@
 "0x00000001414DDBA0": {
 "name": "sub_00000001414DDBA0",
 "proto": "int()",
-"source": "declarations in 13 unit(s)",
+"source": "declarations in 14 unit(s)",
 "text": "int sub_00000001414DDBA0();"
 },
 "0x00000001414DEDB0": {
@@ -303277,6 +303337,12 @@
 "proto": "void*(void*,unsigned int)",
 "source": "definition in 0x00000001414ED210",
 "text": "void* sub_00000001414ED210(void* pObject, unsigned int nFlags);"
+},
+"0x00000001414ED2B0": {
+"name": "Counters_1414ED2B0::Total",
+"proto": "Total_1414ED2B0(int)",
+"source": "definition in 0x00000001414ED2B0",
+"text": "Total_1414ED2B0 Counters_1414ED2B0::Total(int nWhich);"
 },
 "0x00000001414ED3B0": {
 "name": "sub_00000001414ED3B0",
@@ -307541,13 +307607,13 @@
 "0x0000000141571240": {
 "name": "memset",
 "proto": "void*(void*,int,unsigned long long)",
-"source": "declarations in 13 unit(s)",
+"source": "declarations in 15 unit(s)",
 "text": "void* memset(void*, int, size_t);"
 },
 "0x00000001415714E0": {
 "name": "memcpy",
 "proto": "void*(void*,void const*,unsigned long long)",
-"source": "declarations in 69 unit(s)",
+"source": "declarations in 71 unit(s)",
 "text": "extern \"C\" void* memmove(void* pDest, const void* pSrc, unsigned long long nSize);"
 },
 "0x0000000141571BF8": {

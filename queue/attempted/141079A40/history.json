@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 13:12:14",
+  "released": "2026-12-14 13:19:05",
+  "reason": "register allocation: xmm0/xmm1 swapped in the three-float case, otherwise equal",
+  "compiles": 9,
+  "distance": 6,
+  "last_problem": "sub_0000000141079A40: 6 byte(s) differ, first at +0x4c: ours c2 0f 28 ca 0f c6 c2 24 / original ca 0f 28 c2 0f c6 ca 24",
+  "best": true
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-22 23:23:26",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but it has a hand-written volatile write (*reinterpret_cast<volatile char*>(3) = 0 behind VanishingLoop), which the rule covers also when it never runs. The function needs a source without any hand-written volatile access; a loop with nothing volatile in it isn't covered by the rule",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]
