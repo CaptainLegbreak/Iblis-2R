@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D3DFD0",
+ "target": "sub_0000000140D3DFD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TIME_GetNanoseconds, FindTyped_140D3DFD0"
+ ],
+ "functions_verified": [
+  "0x0000000140D3DFD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9288c3c99d9731e2f8c30d8513f5f3289b0c82371993c8c829d7c151b5162922",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:00:30",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:11:52Z",
+   "released": "2026-12-22 11:19:50Z",
+   "reason": "10 bytes off: a register swap only. The original keeps the found child in rdi and the expected widget type in rbx; ours the other way round. Everything else matches: FindTyped template from 140CB3A40 with 0x14066C0A0, separate stores of the child / nullptr to +0x208, the word at +0x210 written as two bools (a word store made a zero register), TIME_GetNanoseconds from 1400394C0. Tried: compare order, while loop, extra local, forceinline, an IsKindOf(widget, type()) helper.",
+   "compiles": 14,
+   "distance": 10,
+   "last_problem": "sub_0000000140D3DFD0: 10 byte(s) differ, first at +0x20: ours d8 48 85 c0 74 28 e8 00 / original f8 48 85 c0 74 28 e8 a5",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:05:58"
+}

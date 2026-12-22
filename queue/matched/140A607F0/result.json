@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A607F0",
+ "target": "sub_0000000140A607F0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A607F0",
+  "0x0000000140A610F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fd3e4d6d61827d9f8b18c54db63d909bb4783ae6e8bdd0224ea1a43371932dbd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:02:58",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:27:04",
+   "released": "2026-12-12 07:28:51",
+   "reason": "keeps r9 and r10 live across the call to sub_0000000140A610F0 (LTCG knows that callee leaves them alone); a plain /O2 compile of the same source must save them in non-volatile registers, so the frame cannot match",
+   "compiles": 2,
+   "distance": 1040,
+   "last_problem": "sub_0000000140A607F0: ours is 3 bytes, the original is 43",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:05:58"
+}

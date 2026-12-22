@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F7ED60",
+ "target": "sub_0000000140F7ED60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0x3af7e1ac::Vec2_140F7ED60::Vec2_140F7ED60, Valid, Valid, Valid, Valid"
+ ],
+ "functions_verified": [
+  "0x0000000140F7ED60",
+  "0x0000000141047DD0",
+  "0x0000000141048030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "12d623787143d4f5b6b711ce426385262ac7863db646b0f09e4ac9edf0d8bc5a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:53:44",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 07:45:58",
+   "released": "2026-12-14 07:52:03",
+   "reason": "our build saves an unused rdi (mov [rsp+0x10],rbx; push rdi) once the ready check guards the two by-value calls; out-param, member, temp scope, struct ctor and condition forms tried",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "sub_0000000140F7ED60: ours is 138 bytes, the original is 129",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:05:58"
+}

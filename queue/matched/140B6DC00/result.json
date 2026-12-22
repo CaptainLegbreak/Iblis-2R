@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B6DC00",
+ "target": "Worker_140B6DC00::sub_0000000140B6DC00",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B6DC00",
+  "0x00000001415AB270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2fa7d9c50ef31377e15f3b2eaae91da1158097ad74632e0ec6a699e9cd6156c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:04:44",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 16:43:06",
+   "released": "2026-12-13 16:47:31",
+   "reason": "SEH retry wrapper on 140B6DDB0's form (__try call 0x140B6E360(pWorker, a, b, aDone, 0) then 0x140B73E70(nAttempts, pTask); __except filter 0x140B73EB0, Sleep(500)). 13 bytes off only in the except continuation: retail reloads rbx (pWorker) from its home slot before r8 and rdx, ours reloads r8 first. 16-byte out local (aDone[2]) fixes the 0x60 frame.",
+   "compiles": 2,
+   "distance": 13,
+   "last_problem": "sub_0000000140B6DC00: 13 byte(s) differ, first at +0x5b: ours 4c 8b 84 24 80 00 00 00 / original 48 8b 5c 24 70 4c 8b 84",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:05:58"
+}

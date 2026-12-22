@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BB9350",
+ "target": "sub_0000000140BB9350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Clamp_140BB9350"
+ ],
+ "functions_verified": [
+  "0x0000000140BB9350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4c5673985559973ad6c29280ac920ef26d4ed8c3736a533d0ca07e4f64937761",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:01:36",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:27:14Z",
+   "released": "2026-12-21 05:32:52Z",
+   "reason": "thumbstick dead zone (10349) then clamp(v/32767,-1,1) with by-reference clamp and literal temporaries; 266/278, everything matches except the original stores the unused 3rd/4th short params (r8w, r9w) to their home slots, whose slots then hold the clamp temporaries",
+   "compiles": 4,
+   "distance": 1012,
+   "last_problem": "sub_0000000140BB9350: ours is 266 bytes, the original is 278",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:05:58"
+}

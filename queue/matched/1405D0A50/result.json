@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405D0A50",
+ "target": "sub_00000001405D0A50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ?A0x53db1a50::RefCount_1405BEB00::AddRefNotZero, ?A0x53db1a50::WeakRef_1405BEB00::WeakRef_1405BEB00, ?A0x53db1a50::SharedRef_1405BEB00::SharedRef_1405BEB00"
+ ],
+ "functions_verified": [
+  "0x00000001405BEB00",
+  "0x00000001405D0A50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "37765b204c3f98b36757f47d995343583bb6e1b76ae21ebd87b66118d37da603",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:00:11",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 6,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-12 21:53:34",
+   "released": "2026-12-12 21:57:41",
+   "reason": "LTCG register knowledge: original keeps pWhere in r11 across the call to leaf 0x1405BEB00, ours saves it in rbx (push rbx). Rest identical (base vtable, payload copy, derived vtable)",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_00000001405D0A50: ours is 51 bytes, the original is 48",
+   "best": true
+  },
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:08:59Z",
+   "released": "2026-12-22 09:13:04Z",
+   "reason": "recompiled the best once (2r-6yyw): register or frame choice left as noted; no store-order fix applies",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_00000001405D0A50: ours is 51 bytes, the original is 48"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:05:58"
+}

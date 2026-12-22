@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FBC630",
+ "target": "Curve_140FBC630::GetRange",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec2_140FBC630::Vec2_140FBC630"
+ ],
+ "functions_verified": [
+  "0x0000000140FBC630"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6c074b1533a98ac6a9fbc6bb912b048757ddfca5331af71d316f2e45ba115b0d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:53:39",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 10:14:25",
+   "released": "2026-12-13 10:28:35",
+   "reason": "address-taken 8-byte local with /GS not reproduced; see NOTES.md",
+   "compiles": 13,
+   "distance": 1019,
+   "last_problem": "Curve_140FBC630::sub_0000000140FBC630: ours is 85 bytes, the original is 104",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:05:58"
+}
