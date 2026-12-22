@@ -76,7 +76,8 @@ struct Curse
 StatList* ApplyCurse(Curse*); // 0x00000001403AEF40
 // iblis: differs complete source-known48B D2Curse input; current callerconsumes actual returned RAX asStatList, unlike earlier weakunused-return voiddeclarations.
 int SetStat(unsigned char, StatList*, int, int, unsigned short); // 0x0000000140254220
-void Animation(Unit*, const char*, int);                         // 0x000000014027FE50
+void sub_000000014027FE50(Unit*, const char*, int);              // 0x000000014027FE50
+// iblis: differs its sub_ name, as the other callers declare it; only the first version of this unit called it Animation
 extern char g_00000001415F6C40[];                                // 0x00000001415F6C40
 // Actual primarySkillNec.cpp2785/005C6760 slow callback, exacttableordinal27. All48B realcurse fields, current retail animationthird0 retained (noargomission).
 // 0x00000001404619B0
@@ -117,6 +118,6 @@ int sub_00000001404619B0(Game* game, int event, Unit* attacker, Unit* target, Da
         return 0;
     SetStat(game->tableIndex, list, 68, slowHeld.v, 0);
     SetStat(game->tableIndex, list, 69, slowHeld.v, 0);
-    Animation(target, g_00000001415F6C40, 0);
+    sub_000000014027FE50(target, g_00000001415F6C40, 0);
     return 1;
 }

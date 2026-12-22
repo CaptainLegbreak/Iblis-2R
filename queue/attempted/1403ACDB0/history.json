@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-22 12:54:11",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but the source calls 0x14027FE50 `Animation`, a name from one unit that is being reworked: once that rework is in, declare it as sub_000000014027FE50 and submit again",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]
