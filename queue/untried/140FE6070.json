@@ -16,5 +16,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 05:25:57Z",
   "reason": "980-byte vertex/colour batching loop (stack cookie, float table lookups) that calls two still-open functions (0x140FEC100, 0x140805AE0); better done after those match."
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 05:54:10Z",
+  "reason": "lane 4 moved to the vector reserve family that its new dropped-args entries unblock; not started"
  }
 ]
