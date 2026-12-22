@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 03:33:32Z",
+  "reason": "pure float math (598 B, xmm6-15 saved): takes (x, v, ?, tMax) style args, flips signs when x < 0, clamps a time by x/v*k, then evaluates a quintic-style polynomial in t (t^2..t^5 terms with constants from .rdata) \u2014 a motion/smoothing profile. Needs the exact expression order; not attempted in this b"
+ }
+]
