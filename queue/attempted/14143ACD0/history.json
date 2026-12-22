@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:15:44Z",
+  "released": "2026-12-22 11:23:52Z",
+  "reason": "needs a dropped-args entry for parameter 0 of 0x14143E200; then registers: zero in ecx instead of eax, cert/result rdi and rbx swapped",
+  "compiles": 32,
+  "distance": 1001,
+  "last_problem": "sub_000000014143ACD0: ours is 244 bytes, the original is 242",
+  "best": true
+ }
+]
