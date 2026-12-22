@@ -7,7 +7,7 @@ struct D2DccDirStrc {D2DccHeaderStrc*pHeader;D2DccFrameStrc*pFrames;int nMinX,nM
 struct D2DccIterStrc {int nFrame,nWidth,nHeight,nX0,nY0;unsigned char*nCellsX;int nCellsY,nCellRow,nCell,nX,nY,nPixelRow,nPixel,nStepX,nStepY;};
 static_assert(sizeof(D2DccFrameStrc)==56&&sizeof(D2DccIterStrc)==72,"real header-natural Win64 layout");
 // 0x0000000140CA2140
-int sub_0000000140CA2140(D2DccDirStrc*pDir,D2DccIterStrc*pIt)
+int sub_0000000140CA2140(D2DccDirStrc* pDir, D2DccIterStrc* __restrict pIt)
 {
     pIt->nX += pIt->nStepX;
     if (pIt->nX < pIt->nWidth)
