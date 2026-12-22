@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414E5F90",
+ "target": "Vector_1414E5F90::PushBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Part00_1_1414E5F90::Part00_1_1414E5F90, Part10_2_1414E5F90::Part10_2_1414E5F90, Element_1414E6380::Element_1414E6380, Vector_1414E5F90::Reserve, Vector_1414E5F90::At"
+ ],
+ "functions_verified": [
+  "0x00000001414E5F90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8c9a528282fc8eeee47da34ef5df744f6e1b98d5c2516e3fe64c27cbe2ccd4ad",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 06:56:05",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": []
+}
