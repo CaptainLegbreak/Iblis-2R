@@ -69,7 +69,8 @@ struct EntryArray_140FC69A0
 // 0x0000000140FC69A0
 bool sub_0000000140FC69A0(EntryArray_140FC69A0* pArray, unsigned int nNewCount)
 {
-    unsigned int nCount = pArray->nCount;
+    unsigned int nOldCount = pArray->nCount;
+    unsigned int& nCount = nOldCount;
     if (nNewCount < nCount)
     {
         Entry_140FC69A0* pEnd = pArray->pData + nCount;
