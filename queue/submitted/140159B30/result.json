@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140159B30",
+ "target": "sub_0000000140159B30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::_Load_barrier, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_integral::fetch_add, std::J::?$_Atomic_integral_facade::_Negate, std::J::?$_Atomic_integral_facade::fetch_sub, RefCount_140159B30::AddRefIfUsed, RefCount_140159B30::Release, File_140159B30::File_140159B30, File_140159B30::~File_140159B30, Handle_140090FE0::Handle_140090FE0, String_140159B30::~String_140159B30, SaveFile_140159B30::Cancel, FormatName, _Atomic_address_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140159B30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1db",
+   "callee": "0x0000000140090F10",
+   "name": "",
+   "argument": 1,
+   "removed": "lea rcx, [rsp + 0x30]",
+   "bytes": "488d4c2430"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1b658a1e3bbe463afc83fca3355474c355d351b492b5a0431bf67258d372ffd8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:20:32",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l13k",
+   "contributor": "claude-lane13",
+   "claimed": "2026-12-22 17:51:38Z",
+   "released": "2026-12-22 17:58:02Z",
+   "reason": "rsi and rdi swapped, and one loop's padding from the dropped argument's setup (source in lane13/fix)",
+   "compiles": 155,
+   "distance": 1003,
+   "last_problem": "sub_0000000140159B30: ours is 799 bytes, the original is 786",
+   "best": true
+  }
+ ]
+}

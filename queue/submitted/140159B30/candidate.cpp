@@ -1,6 +1,5 @@
+#include <atomic>
 // iblis: std:c++17
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
 #pragma intrinsic(_InterlockedCompareExchange)
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(struct D2CriticalSectionStrc* pSection);
@@ -12,14 +11,14 @@ struct RefCount_140159B30
     virtual void Slot1();
     virtual void Destroy();
     virtual void DeleteThis();
-    long volatile nUses;                    // 0x08
-    long volatile nWeaks;                   // 0x0C
+    std::atomic<long> nUses;                    // 0x08
+    std::atomic<long> nWeaks;                   // 0x0C
     __forceinline bool AddRefIfUsed()
     {
-        long nCount = nUses;
+        long nCount = nUses.load(std::memory_order_relaxed);
         while (nCount != 0)
         {
-            long nOld = _InterlockedCompareExchange(&nUses, nCount + 1, nCount);
+            long nOld = _InterlockedCompareExchange(reinterpret_cast<long volatile*>(&nUses), nCount + 1, nCount);
             if (nOld == nCount)
                 return true;
             nCount = nOld;
@@ -28,19 +27,14 @@ struct RefCount_140159B30
     }
     __forceinline void Release()
     {
-        if (_InterlockedExchangeAdd(&nUses, -1) == 1)
+        if (nUses.fetch_sub(1) == 1)
         {
             Destroy();
-            long nLeft = _InterlockedExchangeAdd(&nWeaks, -1);
+            long nLeft = nWeaks.fetch_sub(1);
             if (nLeft - 1 == 0)
                 DeleteThis();
         }
     }
-};
-struct D2FileTimeStrc
-{
-    unsigned int dwLowDateTime;
-    unsigned int dwHighDateTime;
 };
 struct D2LockStrc
 {
@@ -71,7 +65,8 @@ struct Store_140159B30
     File_140159B30 sub_00000001407CB8B0(int nFolder, const char* szName);   // 0x00000001407CB8B0
 };
 void* sub_00000001407CA910();   // 0x00000001407CA910
-void sub_0000000140090F10(D2FileTimeStrc tTime, D2LockStrc& tLock);   // 0x0000000140090F10
+void sub_0000000140090F10(D2LockStrc* pUnused, D2LockStrc& tLock);   // 0x0000000140090F10
+// iblis: differs the first argument is unused and the linker dropped it, so the real value can't be known; this view passes the lock itself, as 0x140090FE0 does
 struct _RTL_SRWLOCK;
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
@@ -131,10 +126,13 @@ struct SaveFile_140159B30
         ReleaseSRWLockExclusive(reinterpret_cast<_RTL_SRWLOCK*>(this));
     }
 };
-SaveFile_140159B30* sub_00000001407C9B70(Target_140090FE0* pContents, const char* szName, bool bQuiet);   // 0x00000001407C9B70
+struct Entry_14015A330;
+struct Json_14015A330;
+Entry_14015A330* sub_00000001407C9B70(Json_14015A330* pContents, const char* szName, bool bQuiet);   // 0x00000001407C9B70
 struct Queue_140159190;
 struct Entries_140159190;
-Queue_140159190* sub_00000001407C9A20(Target_140090FE0* pContents, const char* szName, bool bQuiet);   // 0x00000001407C9A20
+struct Buffer_1407CD630;
+Buffer_1407CD630* sub_00000001407C9A20(Target_140090FE0* pContents, const char* szName, bool bQuiet);   // 0x00000001407C9A20
 void sub_0000000140159190(Queue_140159190* pQueue, const Entries_140159190* pEntries);   // 0x0000000140159190
 String_140159B30 sub_00000001404C61E0();   // 0x00000001404C61E0
 // iblis: differs the string comes back by value, which passes the same hidden pointer as the verified view's argument
@@ -160,21 +158,21 @@ static __forceinline void FormatName(char* szPath, unsigned long long nSize, con
 // 0x0000000140159B30
 void sub_0000000140159B30()
 {
-    const unsigned int nPlayer = g_PlayerIndex;
+    const unsigned long long nPlayer = static_cast<unsigned int>(g_PlayerIndex);
     const bool bOwnFolder = g_0000000141D68240 == 0;
     const char* const szPlayer = g_0000000141E11470[nPlayer].szName;
     File_140159B30 tFile = static_cast<File_140159B30&&>(bOwnFolder ? static_cast<Store_140159B30*>(sub_00000001407CA910())->sub_00000001407CB8B0(nPlayer, szPlayer) : static_cast<Store_140159B30*>(sub_00000001407CA910())->sub_00000001407CB8B0(nPlayer, "Settings"));
     const char* const szEnding = bOwnFolder ? ".key" : ".keyo";
     char szPath[0x30C];
     FormatName(szPath, sizeof(szPath), szPlayer, !bOwnFolder ? sub_00000001404C61E0().pData : g_00000001415F6C40, szEnding);
-    sub_0000000140090F10(D2FileTimeStrc(), tFile);
+    sub_0000000140090F10(&tFile, tFile);
     Target_140090FE0* const pContents = tFile.pContents;
-    sub_0000000140159190(sub_00000001407C9A20(pContents, szPath, false), reinterpret_cast<const Entries_140159190*>(g_00000001419E95F0));
+    sub_0000000140159190(reinterpret_cast<Queue_140159190*>(sub_00000001407C9A20(pContents, szPath, false)), reinterpret_cast<const Entries_140159190*>(g_00000001419E95F0));
     sub_00000001407C9F90(pContents, Handle_140090FE0(tFile));
     if (!bOwnFolder)
     {
         FormatName(szPath, sizeof(szPath), szPlayer, nullptr, szEnding);
-        SaveFile_140159B30* pOld = sub_00000001407C9B70(pContents, szPath, true);
+        SaveFile_140159B30* pOld = reinterpret_cast<SaveFile_140159B30*>(sub_00000001407C9B70(reinterpret_cast<Json_14015A330*>(pContents), szPath, true));
         if (pOld)
             pOld->Cancel();
     }
