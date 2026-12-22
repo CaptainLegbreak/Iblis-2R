@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140853A50",
+ "target": "Lookup_140853A50::Get",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Path::Path, Path::~Path, TextPath::~TextPath, PathIterator_140853A50::PathIterator_140853A50, End, FindText, Find, ExclusiveLock::Unlock, ExclusiveLock::Lock, ResourcePtr::ResourcePtr, ResourcePtr::ResourcePtr, Find"
+ ],
+ "functions_verified": [
+  "0x0000000140853A50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x63",
+   "callee": "0x0000000140528980",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x7b",
+   "callee": "0x0000000140539BB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x1f6",
+   "callee": "0x0000000140528980",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "aaddc1f0d750cf45908dbe094cc9a0d3b44fad3c8ef3f6254c91ccb71f7a8ac0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:31:25",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": []
+}
