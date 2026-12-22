@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 10:17:26Z",
   "reason": "SSE shuffle wrapper with a 32-byte aligned frame (rbp = aligned rsp); not attempted."
+ },
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "time": "2026-12-22 18:30:26Z",
+  "reason": "moving to a PopcornFX family first"
  }
 ]

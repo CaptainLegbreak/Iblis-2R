@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 10:50:32Z",
   "reason": "builds a small-buffer function object (vtable 0x141717548 then 0x1417BE578) on an allocator, GS frame; needs the callable type worked out"
+ },
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "time": "2026-12-22 18:30:26Z",
+  "reason": "moving to a PopcornFX family first"
  }
 ]
