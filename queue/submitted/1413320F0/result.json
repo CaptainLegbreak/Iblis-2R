@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413320F0",
+ "target": "sub_00000001413320F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_1413320F0::SkipEmpty, Iterator_1413320F0::operator++"
+ ],
+ "functions_verified": [
+  "0x0000000140519ED8",
+  "0x00000001413320F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c3c071b514137d8994e548f72345b4fe5f5df6bedb4cf7d91634526d46615e93",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:25:35",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:53:57Z",
+   "released": "2026-12-21 04:56:23Z",
+   "reason": "same jump-threading leftover as 14130BB60 and 141382A20; notes in NOTES.md",
+   "compiles": 3,
+   "distance": 1003,
+   "last_problem": "sub_00000001413320F0: ours is 197 bytes, the original is 194",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:09:48Z",
+   "released": "2026-12-22 02:10:07Z",
+   "reason": "copy of a solved function, ported: family of 14136DDB0: DIFF ??_9C_140519ED8@@$BGI@AA: 1 byte(s) differ, first at +0x5: ours 68 / original 18",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "??_9C_140519ED8@@$BGI@AA: 1 byte(s) differ, first at +0x5: ours 68 / original 18",
+   "best": true
+  }
+ ]
+}
