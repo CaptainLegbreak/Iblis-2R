@@ -1,0 +1,1 @@
+UI type registration; best 361 vs 360 after PGO layout; the original folds the TLS index and inlines both static guard initialisers, but our compiler puts the rbx home-slot store between the TLS index load and the epoch load and the second guard's home-slot restore between its cmp and jg, so the PGO layout leaves 1 extra byte.

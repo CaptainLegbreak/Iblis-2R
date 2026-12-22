@@ -1,0 +1,1 @@
+UI type registration; best 365 vs 364 after PGO layout; same 1-byte gap as 1406BA8F0: the original folds the TLS index and inlines both static guard initialisers, but our compiler's rbx home-slot store and restore break the PGO layout by one byte.
