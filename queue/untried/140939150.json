@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 18:12:21Z",
+  "reason": "same shape as 0x140938560 (other offsets); its best source in queue/attempted is 9 bytes short, see its notes"
+ }
+]
