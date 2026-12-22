@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 11:17:40Z",
+  "reason": "EnTT view over three pools with an inlined smallest-pool pick and each() through 0x1405964F0; no verified view/each source to start from"
+ }
+]
