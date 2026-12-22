@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l10m",
+  "contributor": "claude-lane10",
+  "claimed": "2026-12-22 08:22:43Z",
+  "released": "2026-12-22 08:42:43Z",
+  "reason": "5 bytes short: the string terminator is written through the other of two equal pointers after the escape loop; see NOTES.md",
+  "compiles": 8,
+  "distance": 1005,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x7b): sub_0000000140BBA110: ours is 736 bytes, the original is 741",
+  "best": true
+ }
+]
