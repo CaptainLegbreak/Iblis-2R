@@ -3177,3 +3177,27 @@ Sixteen game functions of 350 to 2,300 bytes (SKILLS_SrvDo*, SrvSt*) that nobody
   and version (0x1401D3670, 0x14032B810, 0x14027C790).
 - **A zero argument as `xor ecx, ecx` or as `mov ecx, r13d` / `xor cl, cl`**: an int parameter copies a live zero register, an unsigned char one
   clears its own byte register. Look at other callers before choosing the caller's view (0x14026E130 has the note to copy).
+
+## Texts as unused arguments, walked pointers and shared pointers (2r-l11q, 2026-12-22)
+
+Each of these finished at least one function that had only registers or a few moves left.
+
+- **An unused argument that is a text is `""`, not `nullptr`.** A zero shares a register with other zeros and changes the
+  set-up of the call; an empty text is a `lea` and leaves the rest alone (0x140844B00).
+- **A temporary bound to a const reference instead of a named local** moved the path's register in the same family. It only
+  helped without `// iblis: std:c++17`, so try the two standards with each other lever, not once at the start.
+- **Registers one step round (rbx/rdi/rsi shifted): wrap the walked value in a one-member struct**, `template <class T>
+  struct Walk { T v; };`. In 0x140844460 it took three at once (the element pointer, the old text in the string's destructor
+  and the const result of the compare); each one alone made it worse. Try them in sets.
+- **`shared_ptr::operator=`:** build the copy `t(o)`, then `pObject = t.pObject; Replace(pRefCount, t.pRefCount);` with a small
+  static helper that takes the old count by reference. That keeps "store the object, then load the old count".
+  Return a result as `R t; t.pObject = ...; t.pRefCount = ...; return t;` to keep the object pointer in its own register.
+- **A list sort** (0x140133B30 and its three brothers) is `std::list::sort`: swap the links first and the sizes second, and
+  pass the splice position as a one-member iterator struct.
+- **Character sets:** `c == 'x' || c == 'y' || ...` gives `bt` with a mask; the same set as a `switch` gives a jump table.
+  Put the search result in a variable that starts as null and leave the loop with `break` (0x14067CBF0).
+- **`char* const pEnd = g_buffer + n; *pEnd = 0;`** ends a text in a fixed buffer without the range-check call that
+  `g_buffer[n] = 0` brings in.
+- **SSE under `fp:fast`:** the order of the saved xmm registers follows where the splats are made. `Float4(fRadius * fScale)`
+  after the cell position gave the original's order, before it gave another.
+- **All-ones ids:** write `0xFFFFFFFF` as `unsigned int`; as `-1` of type int the compiler shares it with other -1 values.
