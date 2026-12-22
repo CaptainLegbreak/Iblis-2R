@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-22 07:31:20Z",
+  "released": "2026-12-22 07:32:01Z",
+  "reason": "ported from look-alike 14141DEA0; differs (draft kept)",
+  "compiles": 13,
+  "distance": null,
+  "last_problem": "Message_0000000140192B30::MergeFrom+0xe: __security_cookie is marked 0x14198b178 but the original uses 0x1bf9f6047"
+ }
+]
