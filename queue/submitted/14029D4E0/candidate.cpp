@@ -13,7 +13,7 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 
-extern D2DataTablesSlotStrc g_0000000141E14C40[];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
 
 struct Unit140255130
 {
@@ -23,16 +23,15 @@ struct Unit140255130
 
 int* sub_0000000140255130(Unit140255130* pUnit);   // 0x0000000140255130
 
-inline D2DataTablesStrc* DATATBLS_GetDataTables(uint8_t nVersion)
+__forceinline D2DataTablesStrc* DATATBLS_GetDataTables(uint8_t nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    return g_0000000141E14C40[nVersion].pDataTables;
+    return g_aDataTables[nVersion].pDataTables;
 }
 
-inline uint8_t GetVersion_14029D4E0(Unit140255130* pUnit)
+__forceinline uint8_t GetVersion_14029D4E0(Unit140255130* pUnit)
 {
-    D2_ASSERT(pUnit);
-    return pUnit->nSlot;
+    return pUnit ? pUnit->nSlot : 0;
 }
 
 // 0x000000014029D4E0
@@ -42,7 +41,7 @@ int sub_000000014029D4E0(Unit140255130* pUnit)
     if (!pBits)
         return 0;
 
-    for (int i = 0; i < (DATATBLS_GetDataTables(GetVersion_14029D4E0(pUnit))->nCount + 31) >> 5; ++i, ++pBits)
+    for (int i = 0; i < (int)((DATATBLS_GetDataTables(GetVersion_14029D4E0(pUnit))->nCount + 31) >> 5); ++i, ++pBits)
     {
         if (*pBits)
             return 1;
