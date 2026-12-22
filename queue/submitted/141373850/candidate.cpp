@@ -48,7 +48,7 @@ struct Text_141373850
     }
 };
 
-// Starts the request once with the context "disconnect".
+// Starts the request once with the context "close".
 // 0x0000000141373850
 void sub_0000000141373850(OnceRequest* pRequest)
 {
@@ -56,6 +56,6 @@ void sub_0000000141373850(OnceRequest* pRequest)
         return;
     pRequest->bStarted = true;
     RequestSource* pSource = pRequest->pSource;
-    Text_141373850 tContext("disconnect");
+    Text_141373850 tContext("close");
     sub_0000000141375830(pSource, (RequestBody*)pRequest->aBody, pRequest->pTarget, nullptr, false, (RequestContext*)&tContext);
 }

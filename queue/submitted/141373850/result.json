@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141373850",
+ "target": "sub_0000000141373850",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_141373850::~Text_141373850, ?0$05"
+ ],
+ "functions_verified": [
+  "0x0000000141373850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "218968e90c401133e46c4b2d28d42f56c73d5683e0897595659d439eecc6af06",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:41:13",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-22 07:40:05Z",
+   "released": "2026-12-22 07:40:23Z",
+   "reason": "ported from look-alike 1413737A0; differs (draft kept)",
+   "compiles": 2,
+   "distance": 11,
+   "last_problem": "data ??_C@_0L@KKPFIJOL@disconnect@: 11 byte(s) differ, first at +0x0: ours 64 69 73 63 6f 6e 6e 65 / original 63 6c 6f 73 65 00 00 00",
+   "best": true
+  }
+ ]
+}
