@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 05:00:55Z",
+  "reason": "skipped: about 100 compiles already tried by another lane on the same 2-byte difference"
+ }
+]
