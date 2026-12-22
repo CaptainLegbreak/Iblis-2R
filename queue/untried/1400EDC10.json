@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 12:16:08Z",
+  "reason": "calls 0x1400E2A20 without setting edx (its nMode) and build/ltcg_dropped_args.json has no entry for it; STATES_CheckState(unit, 63) inline as in 0x1400C5B40"
+ }
+]
