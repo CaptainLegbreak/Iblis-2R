@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A369E0",
+ "target": "sub_0000000140A369E0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A369E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "02d2fad73ad629d27a4fd1dcea85abbe9caba33e3ab074cb7f08d64861b5a72e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:57:26",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 02:26:13",
+   "released": "2026-12-14 02:30:13",
+   "reason": "member-initialiser store order: original 0x1C..0x58 first, then 0x08/0x10, 0x48 from a second zero register, 0x60; ours offset order",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_0000000140A369E0: ours is 119 bytes, the original is 121",
+   "best": true
+  }
+ ]
+}
