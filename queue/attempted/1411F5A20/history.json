@@ -9,5 +9,16 @@
   "distance": 1007,
   "last_problem": "Object_1411F52D0::ByteSize: ours is 266 bytes, the original is 273",
   "best": true
+ },
+ {
+  "chat": "2r-23xb",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 00:19:54Z",
+  "released": "2026-12-22 00:26:30Z",
+  "reason": "ByteSize, four sub-message fields (MSNV 14118E1C0 x2 via internal copy, MSNV 1411ADC60, out-of-line ByteSize 1411AAA20). candidate.cpp (local default instance, re-read after the 1411ADC60 call) is 273 B like the original; only 3 instructions after that call are in another order (original: has-bits reload, inc, global reload, add). Tried re-read placement before/after the total update and at field 4, ADC60 as internal copy, plain global accessors",
+  "compiles": 8,
+  "distance": 1004,
+  "last_problem": "Message_1411F5A20::ByteSize: ours is 277 bytes, the original is 273",
+  "best": true
  }
 ]
