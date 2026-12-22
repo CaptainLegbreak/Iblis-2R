@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405FD4E0",
+ "target": "Owner_1405FD4E0::IsAlive",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, RefCount_1405FD4E0::Lock, RefCount_1405FD4E0::Release, StrongPtr_1405FD4E0::StrongPtr_1405FD4E0, StrongPtr_1405FD4E0::~StrongPtr_1405FD4E0, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001405FD4E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "334c52eaeaf406d82f351e48ad96328fd241be285603ef19b8b0e1b4cff91c9f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:48:01",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 07:30:40",
+   "released": "2026-12-14 07:34:54",
+   "reason": "home slot and register choice in weak lock check",
+   "compiles": 9,
+   "distance": 1002,
+   "last_problem": "Owner_1405FD4E0::IsAlive: ours is 127 bytes, the original is 129",
+   "best": true
+  }
+ ]
+}
