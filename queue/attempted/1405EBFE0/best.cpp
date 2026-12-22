@@ -70,9 +70,9 @@ struct Effect_1405EBFE0
 {
     char aUnknown[0xC4];                    // 0x00
     std::atomic<int> nRefs;                 // 0xC4
-    unsigned char nState;                   // 0xC8
+    std::atomic<unsigned char> nState;      // 0xC8
     // An atomic load between the compiler barriers of its header.
-    bool IsReady() const { _ReadWriteBarrier(); const unsigned char n = nState; _ReadWriteBarrier(); return n == 4; }
+    bool IsReady() const { return nState.load() == 4; }
 };
 void Release(void* pItem);   // 0x000000014091C340
 // iblis: differs the call passes the object to release in rcx, so it takes one pointer argument
@@ -110,6 +110,7 @@ struct Texture_1409541D0
 {
     Effect_1405EBFE0* p;                    // 0x00
 
+    __forceinline Texture_1409541D0(Effect_1405EBFE0* q) : p(q) { p->nRefs.fetch_add(1); }
     __forceinline Texture_1409541D0(const RefPtr_1405EBFE0& t) : p(t.pShared)
     {
         if (p)
@@ -127,19 +128,20 @@ void sub_00000001409541D0(Texture_1409541D0* pTexture, Owner_1409541D0* pOwner);
 struct Table_14058B720
 {
     // noalias is non-original: the link saw that the lookup keeps no pointer to its result.
-    __declspec(noalias) Lookup_1405EBFE0 sub_00000001405AD0C0(void* pArg1);   // 0x00000001405AD0C0
+    Lookup_1405EBFE0 sub_00000001405AD0C0(void* pArg1);   // 0x00000001405AD0C0
     // iblis: differs no second argument is set for the call here
 
     __forceinline RefPtr_1405EBFE0 Find(const char* pPath)
     {
         const Lookup_1405EBFE0 tFound = sub_00000001405AD0C0((void*)pPath);
-        if (!tFound.tShared.pShared)
+        Effect_1405EBFE0* const p = tFound.tShared.pShared;
+        if (!p)
             return RefPtr_1405EBFE0();
-        if (!tFound.tShared.pShared->IsReady() && !tFound.bFlag)
+        if (!p->IsReady() && !tFound.bFlag)
         {
             Owner_1409541D0 tNone;
             tNone.p = nullptr;
-            Texture_1409541D0 tCopy(tFound.tShared);
+            Texture_1409541D0 tCopy(p);
             sub_00000001409541D0(&tCopy, &tNone);
         }
         return tFound.tShared;
