@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:50:09Z",
+  "released": "2026-12-22 10:00:30Z",
+  "reason": "Slot-3 view of an attachment set (packed-slot popcount like 1410CC220, entry kind/flags bitfield test, placement from 0x1410CC2F0(slots, &out, index)). candidate.cpp has the logic, the bitfield compares (cmp dl,3 / cmp al,0x1c) and the ctor store order; left: register roles (original this=rsi, result=rdi, count=ebx; ours this=rdi, result=rbx, count=esi with a late rsi save) and the zero path (original stores three dwords at the shared tail; ours merges or moves them). 292 vs 289.",
+  "compiles": 4,
+  "distance": 1003,
+  "last_problem": "Owner_141062080::GetSlot3: ours is 292 bytes, the original is 289",
+  "best": true
+ }
+]
