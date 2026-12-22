@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 05:18:08Z",
+  "reason": "Not tried: blz vector of owning pointers (cap high bit = not owned, allocator g_141D0CEA0) opening an n-slot gap at pos, returning {pos, pos+n, ...}; moved-from slots nulled, overwritten owners destroyed by 14098D5A0. Twin 1409822E0 is the same code."
+ }
+]
