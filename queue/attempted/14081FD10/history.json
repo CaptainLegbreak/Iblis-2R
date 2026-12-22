@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:19:09Z",
+  "released": "2026-12-22 08:25:43Z",
+  "reason": "Near miss in work/14081FD10/candidate.cpp: same frame and logic (one home-slot local shared by the ioctlsocket FIONBIO argument and the wake byte gets the 0x30 frame). Left: the state pick (kind==1 ? 6 : 4) compiles to cmov where the original branches (tried ternary, if/else exchange, inline helper, std::atomic store; LTCG same), and a register permutation (original this=rsi, address=rbp, flags=rbx, port=r14, &m38=rdi; ours rdi/rsi/r14/rbp/rbx). Likely PGO.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_000000014081FD10: ours is 297 bytes, the original is 298",
+  "best": true
+ }
+]
