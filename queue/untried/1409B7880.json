@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 08:57:42Z",
+  "reason": "Needs IPRA on the open callee 0x1407E5650: r10/r11 (both objects) stay live across its three calls, which only happens when that callee's body is in the unit. An equality operator: ints +0x58/+0x110, word +0x118, three 0x1407E5650 compares at +0xA0/+0xF0/+0xF8, byte +0x94, float +0x90 (precise). Mat"
+ }
+]
