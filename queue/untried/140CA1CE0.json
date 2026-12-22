@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 18:50:28Z",
+  "reason": "blocked: needs callee 0x140CA2030 verified (its register usage)"
+ }
+]
