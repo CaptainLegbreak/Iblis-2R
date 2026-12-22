@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "time": "2026-12-22 11:36:13Z",
+  "reason": "uses the PopcornFX allocation hooks, probably that library; 0x1407E61B0's body in the unit leaves only rsi/rdi swapped"
+ }
+]
