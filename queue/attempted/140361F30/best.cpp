@@ -24,6 +24,27 @@ struct Input{int x,y;unsigned short value;unsigned short pad;int kind;};
 #pragma pack(push,1)
 struct Packet{unsigned char command,zero;unsigned char kind;unsigned short value;int y,x;};
 #pragma pack(pop)
-// 0x140361F30
-void sub_0000000140361F30(void*,Unit* unit,const volatile Input* input){if(!unit)return;unsigned short value=input->value;int y=input->y;int x=input->x;int kind=input->kind;// non-original: volatile input view preserves the observed eager field snapshots.
-if(unit->type==0){Target_14035EB80* target=unit->data->target;Packet packet;packet.command=0x7a;packet.zero=0;packet.kind=kind;packet.value=value;packet.x=x;packet.y=y;if(target){sub_000000014035FA10(target);StringRange_14035EB80 range={reinterpret_cast<const char*>(&packet),reinterpret_cast<const char*>(&packet)+sizeof(packet)};reinterpret_cast<IEventSink_14035EB80*>(g_0000000141A04A30)->Send(target->nId,&range);}}}
+static __forceinline Target_14035EB80* Tgt(Unit* u) { return u->type == 0 ? u->data->target : nullptr; }
+static __forceinline void SendClick(Unit* unit, int kind, int x, int y, unsigned short value)
+{
+    Target_14035EB80* target = Tgt(unit);
+    Packet packet;
+    packet.command = 0x7a;
+    packet.zero = 0;
+    packet.kind = kind;
+    packet.value = value;
+    packet.x = x;
+    packet.y = y;
+    if (target)
+    {
+        sub_000000014035FA10(target);
+        StringRange_14035EB80 range = {reinterpret_cast<const char*>(&packet), reinterpret_cast<const char*>(&packet) + sizeof(packet)};
+        reinterpret_cast<IEventSink_14035EB80*>(g_0000000141A04A30)->Send(target->nId, &range);
+    }
+}
+// 0x0000000140361F30
+void sub_0000000140361F30(void*, Unit* unit, const Input* in)
+{
+    if (unit)
+        SendClick(unit, in->kind, in->x, in->y, in->value);
+}
