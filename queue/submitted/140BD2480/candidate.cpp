@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 void sub_0000000140BD1DB0(const char** ppText, unsigned long long* pUnused, unsigned int* pChar);   // 0x0000000140BD1DB0
 void sub_0000000140BD21F0(char* szPath, unsigned int nLength);   // 0x0000000140BD21F0
 
@@ -14,7 +16,10 @@ void sub_0000000140BD2480(const char* szPath)
     unsigned long long nUnused;
     while (*pText)
     {
-        if (nLength < 0x3FC)
+        // non-original: one more use of the parameter, no code, which settles the order the registers are given out in
+        if (szPath) { _ReadWriteBarrier(); }
+        if (nLength >= 0x3FC)
+            break;
         {
             sub_0000000140BD1DB0(&pText, &nUnused, &nChar);
             if (nChar == '/')
@@ -26,6 +31,8 @@ void sub_0000000140BD2480(const char* szPath)
                 ++pOut;
                 nChar >>= 8;
             } while (nChar);
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
         }
     }
     *pOut = 0;

@@ -1,6 +1,8 @@
 // iblis: std:c++17
 // Creates a service and keeps it: makes a shared holder, moves the new service into it and queues a record that refers to the holder.
 // Returns the service.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
 #pragma intrinsic(_InterlockedExchangeAdd, _InterlockedCompareExchange)
@@ -185,18 +187,19 @@ template <class T, class... A> __forceinline SharedRef<T> MakeShared(A&... a)
     return tResult;
 }
 
-struct Transport_1413173D0;
-struct Context_1413173D0;
-struct Service_1413173D0;
-SharedRef<Service_1413173D0> sub_000000014131AA40(Transport_1413173D0* pTransport, Context_1413173D0* pContext);   // 0x000000014131AA40
+struct Transport_1413185E0;
+struct Context_1413185E0;
+struct Service_1413185E0;
+SharedRef<Service_1413185E0> sub_000000014131AC90(Transport_1413185E0* pTransport, Context_1413185E0* pContext);   // 0x000000014131AC90
+// iblis: differs the same reference pair, in this file's own reference class, whose destructor the caller inlines
 
 extern const char g_00000001417F6E50[];   // 0x00000001417F6E50
-struct Holder_1413173D0
+struct Holder_1413185E0
 {
     const void* pVtbl;                        // 0x00
-    SharedRef<Service_1413173D0> tService;    // 0x08
+    SharedRef<Service_1413185E0> tService;    // 0x08
 
-    Holder_1413173D0() : pVtbl(g_00000001417F6E50) {}
+    Holder_1413185E0() : pVtbl(g_00000001417F6E50) {}
 };
 
 struct Text_141313CF0
@@ -211,12 +214,12 @@ struct Text_141313CF0
 };
 Text_141313CF0 sub_0000000141313CF0();   // 0x0000000141313CF0
 
-struct ObjectRef_1413173D0
+struct ObjectRef_1413185E0
 {
-    Holder_1413173D0* pObject;
+    Holder_1413185E0* pObject;
     RefCount_141313C50* pRefCount;
 
-    ObjectRef_1413173D0(const SharedRef<Holder_1413173D0>& o)
+    ObjectRef_1413185E0(const SharedRef<Holder_1413185E0>& o)
     {
         pObject = o.pObject;
         pRefCount = o.pRefCount;
@@ -228,10 +231,10 @@ struct Owner_141313C50
 {
     Text_141313CF0 tText;                     // 0x00
     Slot_141314010 tCallback;                 // 0x28
-    ObjectRef_1413173D0 tHolder;               // 0x50
+    ObjectRef_1413185E0 tHolder;               // 0x50
     int nState;                               // 0x60
 
-    __forceinline Owner_141313C50(const SharedRef<Holder_1413173D0>& o)
+    __forceinline Owner_141313C50(const SharedRef<Holder_1413185E0>& o)
         : tText(sub_0000000141313CF0()), tCallback(MakeCallback()), tHolder(o), nState(0) {}
     ~Owner_141313C50();   // 0x0000000141313C50
 };
@@ -246,19 +249,28 @@ struct Vector_141313EB0
     Entry_141313EB0& EmplaceBack(const Entry_141313EB0& tValue);   // 0x0000000141313EB0
 };
 
-struct Registry_1413173D0
+struct Registry_1413185E0
 {
     char pad00[0x48];
     Vector_141313EB0 tList;         // 0x48
 
-    Service_1413173D0* sub_00000001413173D0(Transport_1413173D0* pTransport, Context_1413173D0* pContext);
+    Service_1413185E0* sub_00000001413185E0(Transport_1413185E0* pTransport, Context_1413185E0* pContext);
 };
 
-// 0x00000001413173D0
-Service_1413173D0* Registry_1413173D0::sub_00000001413173D0(Transport_1413173D0* pTransport, Context_1413173D0* pContext)
+// 0x00000001413185E0
+Service_1413185E0* Registry_1413185E0::sub_00000001413185E0(Transport_1413185E0* pTransport, Context_1413185E0* pContext)
 {
-    SharedRef<Holder_1413173D0> tHolder = MakeShared<Holder_1413173D0>();
-    tHolder.pObject->tService = sub_000000014131AA40(pTransport, pContext);
+    SharedRef<Holder_1413185E0> tHolder = MakeShared<Holder_1413185E0>();
+    tHolder.pObject->tService = sub_000000014131AC90(pTransport, pContext);
+    {
+        // Non-original, no code: one more use of the null pointer, which settles whether it or the reference counts get rdi.
+        void* pNone;
+        if (tHolder.pRefCount)
+            pNone = nullptr;
+        else
+            pNone = tHolder.pRefCount;
+        if (pNone) { _ReadWriteBarrier(); }
+    }
     tList.EmplaceBack(reinterpret_cast<const Entry_141313EB0&>(static_cast<const Owner_141313C50&>(Owner_141313C50(tHolder))));
     return tHolder.pObject->tService.pObject;
 }
