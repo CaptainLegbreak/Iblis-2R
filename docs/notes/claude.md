@@ -605,12 +605,9 @@ the register up, and submit.py refuses the match.
   over the released functions within 16 bytes, closest first; no need to repeat that sweep, but do use it on what you hold.
 - 2026-12-22 (chat 2r-m2zg), for build/ltcg_dropped_args.json: 0x0000000141141520, argument 2 (r8): its caller 0x1410FF4E0 leaves r8 as the call before it did;
   already in ltcg_proved_args.json. Makes 0x1410FF4E0 EQUAL (source in queue/attempted/1410FF4E0/best.cpp).
-<<<<<<< Updated upstream
 - 2026-12-22 (chat 2r-5fe7), for build/ltcg_dropped_args.json: 0x00000001401BB980, argument 3 (r9, the alternate missile): the callee overwrites r9d with r8d before
   it reads it, and none of its five callers' sites (0x1401A94E0 twice, 0x1401C0400, 0x1401D2120, 0x1401FF7E0, 0x140201FC0) sets it. Makes 0x1401C0400 and 0x140201FC0
   EQUAL (sources in queue/attempted). And 0x0000000140430A30, argument 4 (the first on the stack): the callee writes that slot before any read; makes 0x140430EA0 EQUAL.
-=======
 - 2026-12-22 (chat 2r-m2zg), for build/ltcg_dropped_args.json: 0x0000000141133390, arguments 4 and 5 (stack, [rsp+0x20] and [rsp+0x28]): its only call site,
   0x141101030, stores neither but keeps the room for six, the callee touches neither slot and has the registry root and the value type as constants. Makes
   0x141101030 EQUAL (source in queue/attempted/141101030/best.cpp).
->>>>>>> Stashed changes
