@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:14:51Z",
+  "released": "2026-12-22 09:19:36Z",
+  "reason": "Protobuf attribute search (repeated ptr field, has-bits&3==3, value oneof case 4, name == g_141E57B00 string, then 140069E00(&out+8, text)). Candidate in work/: shrink-wrapped shape reproduced with 'if (pp != ppEnd) return InlineHelper(pp, ppEnd, pResult); return false;' (263 vs 262 bytes). Left: register permutation (original key size in r14, end in rdi, value in rbp; ours size in rbp, end in r14, value in rdi) and save order r12,r14,r15,rbp,rsi. Tried swapping helper params, key reference local, Equals load order, range-for helper (loses shrink-wrap).",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_0000000140C61AA0: ours is 245 bytes, the original is 262",
+  "best": true
+ }
+]
