@@ -20,20 +20,19 @@ inline void* Allocate_1408AE820(unsigned long long nSize, unsigned long long nAl
 
 struct Element_140839FC0
 {
-    char aData[0xC8];
+    char aData[0xc8];
 };
 struct Vector_140839FC0
 {
     Element_140839FC0* pFirst;                // 0x00
-    Element_140839FC0* pLast;                 // 0x08
-    Element_140839FC0* pEnd;                  // 0x10
+    Element_140839FC0* pLast;                  // 0x08
+    Element_140839FC0* pEnd;             // 0x10
 
     void sub_0000000140839FC0(Element_140839FC0* pNew, unsigned long long nSize, unsigned long long nCapacity);   // 0x0000000140839FC0
 };
 
 struct Element_14083A080;
-struct Element_000000014083A080;
-void sub_000000014083A080(void* pUnused, const Element_000000014083A080* pFirst, const Element_000000014083A080* pLast, Element_000000014083A080* pDest);   // 0x000000014083A080
+void sub_000000014083A080(void* pUnused, const Element_14083A080* pFirst, const Element_14083A080* pLast, Element_14083A080* pDest);   // 0x000000014083A080
 
 struct Vector_1405A2EB0;
 void sub_00000001405A2EB0(Vector_1405A2EB0* self, unsigned long long nCount);   // 0x00000001405A2EB0
@@ -66,7 +65,8 @@ inline void Reserve_1408AE820(Vector_140839FC0* pVector, unsigned long long nCou
     {
         unsigned long long nSize = pVector->pLast - pVector->pFirst;
         Element_140839FC0* pNew = (Element_140839FC0*)Allocate_1408AE820(nCount * sizeof(Element_140839FC0), 8);
-        sub_000000014083A080((void*)8, (const Element_000000014083A080*)((const Element_14083A080*)pVector->pFirst), (const Element_000000014083A080*)((const Element_14083A080*)pVector->pLast), (Element_000000014083A080*)((Element_14083A080*)pNew));
+        // the callee never reads its first argument; the value here is inferred from the register choice alone
+        sub_000000014083A080((void*)8, (const Element_14083A080*)pVector->pFirst, (const Element_14083A080*)pVector->pLast, (Element_14083A080*)pNew);
         pVector->sub_0000000140839FC0(pNew, nSize, nCount);
     }
 }

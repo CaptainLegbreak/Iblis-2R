@@ -13,7 +13,7 @@ struct Component_1406FA5B0
     Component_1406FA5B0(const Component_1406FA5B0& t);
 };
 
-// A vector's way to copy a component into place (its allocator argument is never read), and its growth.
+// A vector's way to copy a component into sub_00000001406FC690 (its allocator argument is never read), and its growth.
 template<> template<> void std::_Default_allocator_traits<std::allocator<Component_1406FA5B0>>::construct<Component_1406FA5B0, const Component_1406FA5B0&>(std::allocator<Component_1406FA5B0>& tAllocator, Component_1406FA5B0* const pWhere, const Component_1406FA5B0& tValue);   // 0x00000001406FC690
 // iblis: differs the standard library's own name for it
 template<> template<> Component_1406FA5B0* std::vector<Component_1406FA5B0>::_Emplace_reallocate<const Component_1406FA5B0&>(Component_1406FA5B0* const pWhere, const Component_1406FA5B0& tValue);   // 0x00000001406FD390
@@ -82,7 +82,7 @@ struct Span_1406FA5B0
     Entry_1406FA5B0* end() const { return pData + nSize; }
 };
 
-// Looks for the key from the place of the last hit to the end, then from the start up to that place.
+// Looks for the key from the sub_00000001406FC690 of the last hit to the end, then from the start up to that sub_00000001406FC690.
 static __forceinline Entry_1406FA5B0* Circular(Entry_1406FA5B0* pBegin, Entry_1406FA5B0* pEnd, Entry_1406FA5B0* pHint, int nKey, const Table_1406FA5B0* pTable)
 {
     Entry_1406FA5B0* p = pHint;
