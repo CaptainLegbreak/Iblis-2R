@@ -1,16 +1,69 @@
-inline void* operator new(unsigned __int64,void* p)noexcept{return p;}
-struct Array_1407E47E0{void* pData;unsigned int nSize,nCapacity;};
-bool sub_00000001407E47E0(Array_1407E47E0*,unsigned int); // 0x00000001407E47E0
-struct Record_140EFF590{char data[24];};
-void sub_0000000140F00350(Record_140EFF590*); // 0x0000000140F00350
-// non-original: inferred paged slot owner and ordinary append-allocation model.
-struct Owner_140EFF590 {Record_140EFF590** pages;char unknown08[0x10];unsigned int live;char gap1C[4];Array_1407E47E0 freeSlots;};
-// 0x0000000140EFF590
-void sub_0000000140EFF590(Owner_140EFF590* self,unsigned int index){
- unsigned int old=self->freeSlots.nSize,next=old+1;
- bool ready=true;
- if(old>=self->freeSlots.nCapacity){unsigned int capacity;if(!next)capacity=next+8;else{capacity=next+8+(next>>1);if(capacity<next)ready=false;}if(ready)ready=sub_00000001407E47E0(&self->freeSlots,capacity);}
- if(ready){self->freeSlots.nSize=next;new((unsigned int*)self->freeSlots.pData+old)unsigned int(index);}
- auto record=&self->pages[(unsigned __int64)index>>7][index&127];sub_0000000140F00350(record);--self->live;
-}
+#include <new>
 
+extern int g_0000000141D38140;   // 0x0000000141D38140
+
+struct Owner
+{
+    void* a[3];
+};
+Owner* sub_0000000140F00350(Owner* pEntry);   // 0x0000000140F00350
+
+struct Array_1407E47E0;
+bool sub_00000001407E47E0(Array_1407E47E0* pArray, unsigned int nCount);   // 0x00000001407E47E0
+
+// A growable array: grown by half plus 8 when full.
+struct Array_1407E47E0
+{
+    typedef unsigned int Element;
+
+    Element* pData;                         // 0x00
+    unsigned int nSize;                     // 0x08
+    unsigned int nCapacity;                 // 0x0C
+
+    __forceinline bool SetCapacity(unsigned int nCount)
+    {
+        return sub_00000001407E47E0(this, nCount);
+    }
+
+    __forceinline int Add(const Element& tValue)
+    {
+        unsigned int nIndex = nSize;
+        if (nIndex >= nCapacity)
+        {
+            unsigned int nNewSize = nIndex + 1;
+            unsigned int nGrow;
+            if (!nNewSize)
+                nGrow = nNewSize + 8;
+            else
+            {
+                nGrow = nNewSize + 8 + (nNewSize >> 1);
+                if (nGrow < nNewSize)
+                    return g_0000000141D38140;
+            }
+            if (!SetCapacity(nGrow))
+                return g_0000000141D38140;
+        }
+        nSize = nIndex + 1;
+        void* pSlot = &pData[nIndex];
+        if (pSlot)
+            new (pSlot) Element(tValue);
+        return nIndex;
+    }
+};
+
+struct Pool_140EFF590
+{
+    Owner** ppBlocks;
+    char pad0x08[0x10];
+    int nUsed;                              // 0x18
+    Array_1407E47E0 tFree;                  // 0x20
+};
+
+// Returns an entry to the pool: its index joins the free list and its value is reset.
+// 0x0000000140EFF590
+void sub_0000000140EFF590(Pool_140EFF590* pThis, unsigned int nIndex)
+{
+    pThis->tFree.Add(nIndex);
+    sub_0000000140F00350(&pThis->ppBlocks[nIndex >> 7][nIndex & 0x7F]);
+    --pThis->nUsed;
+}
