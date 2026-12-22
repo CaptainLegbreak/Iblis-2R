@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140888D50",
+ "target": "Vector_140888D50::Reserve",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Shared_140888D50::Shared_140888D50, Element_140888D50::Element_140888D50"
+ ],
+ "functions_verified": [
+  "0x0000000140888D50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "87d840784ef91c31b0c693195e1aeb116bf6639341fb14035b6561aa490b947f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:09:44",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
