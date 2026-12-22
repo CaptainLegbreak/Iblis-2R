@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B1AC30",
+ "target": "Guard_140B1AC30::~Guard_140B1AC30",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B1AC30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eb0bd4cd21c74a8b5f1525ef9d212fd323c01fbbb33c9650a720382dbc4d353d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:28:23",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:08:41",
+   "released": "2026-12-12 06:09:07",
+   "reason": "uses __CxxFrameHandler4 (try/catch or an unwound local); the project flags do not enable /EH",
+   "compiles": 1,
+   "distance": 1016,
+   "last_problem": "sub_0000000140B1AC30: ours is 3 bytes, the original is 19",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:41:54"
+}

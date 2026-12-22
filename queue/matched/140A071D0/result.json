@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A071D0",
+ "target": "sub_0000000140A071D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_mem_free, ft_mem_qrealloc, ft_mem_realloc, FT_Stream_GetByte, FT_Stream_GetUShort"
+ ],
+ "functions_verified": [
+  "0x0000000140A071D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "28bb373124bd2b9a93385705b028f990b865bf1ca46787bdc4fb90dcae326aa4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:12:44",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:48:38Z",
+   "released": "2026-12-21 22:52:06Z",
+   "reason": "Packed point-number reader for font variation data; same stream/memory types as the matched 0x140A073E0. Everything matches except two instructions swapped in the prologue: the original copies point_cnt into r14 before storing 0 through it, we store first (6 bytes). Tried 10 orderings of the declarations and the zero store; none moved it.",
+   "compiles": 14,
+   "distance": 6,
+   "last_problem": "sub_0000000140A071D0: 6 byte(s) differ, first at +0x1a: ours 45 89 38 4d 8b f0 48 8b / original 4d 8b f0 45 89 38 48 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:41:54"
+}

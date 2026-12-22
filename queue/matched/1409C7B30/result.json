@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409C7B30",
+ "target": "sub_00000001409C7B30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Entry_1409C7B30::Entry_1409C7B30, Array_1409C7B30::Grow, <lambda_f8558a2c58927cb10cebab391b0bd588>::operator(), <lambda_f8558a2c58927cb10cebab391b0bd588>::<lambda_f8558a2c58927cb10cebab391b0bd588>"
+ ],
+ "functions_verified": [
+  "0x00000001409C7B30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b5036aee607718e230fc7cd3dc921ffa312f78237cbb77c4cf0732245e104b91",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:21:46",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 13:02:34",
+   "released": "2026-12-13 13:10:42",
+   "reason": "rbx/rdi register swap only (9 bytes); shape and length match",
+   "compiles": 15,
+   "distance": 9,
+   "last_problem": "sub_00000001409C7B30: 9 byte(s) differ, first at +0x1c: ours f9 8d 5e 01 3b 71 0c 72 / original d9 8d 7e 01 3b 71 0c 72",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:00:08Z",
+   "released": "2026-12-22 03:00:17Z",
+   "reason": "Same code and length; only the callee-saved registers differ. The original ranks the grown-array's new size (index + 1) below the other values: this in rbx, size in edi, index in esi (ours rsi, ebx, edi). Tried 48 statement orders, a member function, separate Grow/SetSize/AddSlot helpers and flat code; none moves it. The growth form itself is right (the one of 0x1407ECDB0).",
+   "compiles": 92,
+   "distance": 9,
+   "last_problem": "sub_00000001409C7B30: 9 byte(s) differ, first at +0x1c: ours f9 8d 5e 01 3b 71 0c 72 / original d9 8d 7e 01 3b 71 0c 72"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:41:54"
+}

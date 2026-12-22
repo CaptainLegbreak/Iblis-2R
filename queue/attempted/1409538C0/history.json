@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 06:52:12Z",
+  "released": "2026-12-22 06:55:30Z",
+  "reason": "new size not folded in the image (tail + i kept in r14) and zero register vs immediates; logic right; see NOTES.md",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "Connection_1409538C0::Disconnect: ours is 227 bytes, the original is 226",
+  "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-22 10:41:54",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B1C000",
+ "target": "sub_0000000140B1C000",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B1C000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b62ee59a2669deb92af8d10fb430ece871939663a92bb7d6823755ecf63bede4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:28:23",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:37:57",
+   "released": "2026-12-12 06:38:06",
+   "reason": "C++ exception handling unwind handler: not a target under the fixed flags (no /EH)",
+   "compiles": 1,
+   "distance": 1025,
+   "last_problem": "sub_0000000140B1C000: ours is 3 bytes, the original is 28",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:41:54"
+}

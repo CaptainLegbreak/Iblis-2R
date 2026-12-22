@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140967F10",
+ "target": "traverse",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::apply, move, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], ??B?$basic_view@W4entity@entt@@U?$exclude_t@UX0_140967F10@@UX1_140967F10@@UX2_140967F10@@UX3_140967F10@@UX4_140967F10@@UX5_140967F10@@UX6_140967F10@@@2@$$CBUC0_140967F10@@$$CBUC1_140967F10@@$$CBUC2_140967F10@@$$CBUC3_140967F10@@@entt@@QEBA_NXZ, entt::W4entity::?$basic_storage::cbegin, entt::W4entity::?$basic_storage::begin, entt::W4entity::?$basic_storage::get, UC2_140967F10::?$vector::operator[], get, entt::W4entity::?$basic_storage::get, UC0_140967F10::?$vector::operator[], get_as_tuple, forward_as_tuple, get, entt::W4entity::?$basic_storage::get, UC1_140967F10::?$vector::operator[], get_as_tuple, forward_as_tuple, get, get_as_tuple, forward_as_tuple, get, entt::W4entity::?$basic_storage::get, UC3_140967F10::?$vector::operator[], get_as_tuple, forward_as_tuple, $$CBUC2_140967F10::?$storage_iterator::?$storage_iterator, $$CBUC2_140967F10::?$storage_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, get, get, get, get, get, get, get, make_tuple, dispatch_get, dispatch_get, dispatch_get, dispatch_get, tuple_cat, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, forward, ?0AEBUC0_140967F10, forward, ?0AEBUC1_140967F10, forward, ?0AEBUC2_140967F10, forward, ?0AEBUC3_140967F10, forward, forward, forward, forward, forward, ?0W4entity, forward, forward_as_tuple, _Tuple_cat, ?8W4entity, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0U_Exact_args_t, get, get, get, get, ?0U_Exact_args_t, ?0V?$tuple, forward, get, get, get, get, get, get, ?0W4entity, ?BW4entity, ?0U_Exact_args_t, ?0AEBUC0_140967F10, ?0AEBUC1_140967F10, ?0AEBUC2_140967F10, ?0AEBUC3_140967F10, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0AEBW4entity, ?0U_Exact_args_t, forward, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0U_Exact_args_t, ?0V?$tuple, ?0W4entity, ?0U_Exact_args_t, ?0V?$tuple, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0V?$tuple"
+ ],
+ "functions_verified": [
+  "0x0000000140967F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "77d6efc4db383bf00f406650e5b3f3728ea4b9e540afbb9c355aef8eea0a1321",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:49:35",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:41:54"
+}

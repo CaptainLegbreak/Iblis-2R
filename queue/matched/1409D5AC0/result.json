@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409D5AC0",
+ "target": "sub_00000001409D5AC0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409D5AC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "38b269fb0c7cee9f324f1d0f84a5f78f4fae1d03090fe95c0ae4f086ae0ddbe8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:57:52",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-20 00:09:58",
+   "released": "2026-12-20 00:19:46",
+   "reason": "tail scheduling of the state copy; notes list forms tried",
+   "compiles": 11,
+   "distance": 56,
+   "last_problem": "sub_00000001409D5AC0: 56 byte(s) differ, first at +0x7a: ours 89 73 18 89 73 50 0f 10 / original 48 89 73 08 89 73 10 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:41:54"
+}
