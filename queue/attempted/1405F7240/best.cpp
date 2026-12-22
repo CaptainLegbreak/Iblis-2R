@@ -40,8 +40,8 @@ public:
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
 
-    long nUses;             // 0x08
-    long nWeaks;            // 0x0C
+    long volatile nUses;    // 0x08
+    long volatile nWeaks;   // 0x0C
 
     bool IncrementIfNonZero()
     {

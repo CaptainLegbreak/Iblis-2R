@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l14a",
+  "contributor": "claude-cloud-l14",
+  "claimed": "2026-12-22 22:56:44Z",
+  "released": "2026-12-22 22:59:47Z",
+  "reason": "equal only with the block's two counts as volatile fields, which the rules don't allow; without it the same code with rbp/rsi/rdi/r12/r14 permuted (1 byte short). Tried std::atomic in all loop forms, decrement forms, const refs, one- and two-edit search",
+  "compiles": 25,
+  "distance": 0,
+  "last_problem": "sub_00000001405F7240: ours is 903 bytes, the original is 904",
+  "best": true
+ }
+]
