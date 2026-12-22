@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:03:37Z",
+  "released": "2026-12-22 19:10:53Z",
+  "reason": "400/409, sibling of 0x140FC2FC0 with the same frame/copy differences; notes in NOTES.md",
+  "compiles": 1,
+  "distance": 1009,
+  "last_problem": "sub_0000000140FC4C80: ours is 400 bytes, the original is 409",
+  "best": true
+ }
+]
