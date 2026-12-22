@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:59:26Z",
+  "released": "2026-12-22 04:07:17Z",
+  "reason": "heightfield AABB: for each grid cell (x*spacing, height, y*spacing) as __m128 built by shufps lane inserts, transform by a 4x4 matrix (rows at r8+0/0x10/0x20/0x30), min/max accumulate, then pad by g_141824C30. SSE lane-insert vector class family, not attempted",
+  "compiles": 1,
+  "distance": 1338,
+  "last_problem": "sub_0000000140788CC0: ours is 3 bytes, the original is 341",
+  "best": true
+ }
+]
