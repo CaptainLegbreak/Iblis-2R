@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B73900",
+ "target": "sub_0000000140B73900",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ErrorText_140B73900, CopyLiteral_140B73900, CopyLiteral_140B73900, CopyLiteral_140B73900, ResultFromError_140B73900, File_140B73900::File_140B73900, File_140B73900::~File_140B73900, File_140B73900::Close"
+ ],
+ "functions_verified": [
+  "0x0000000140B73900"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fff1ca5f2e06d897bea6e155e9b0b0d108cad2fdc8395773df84b1e9148990f9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:33:33",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": []
+}
