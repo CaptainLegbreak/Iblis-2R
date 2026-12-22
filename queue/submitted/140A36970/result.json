@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A36970",
+ "target": "sub_0000000140A36970",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetInfo"
+ ],
+ "functions_verified": [
+  "0x0000000140A36970"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "72c572e4cf6493383d53715c2a19969ea70460aab66a3dbee403e6d0ad30ecbe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:00:44",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 13:43:02",
+   "released": "2026-12-13 13:47:51",
+   "reason": "Reverse-copy of a node kind's operands (OpInfo table 0x141671710, nOperands at +0xC, flags 0x141671F90 bit 0x100). Best (body 'h' in candidate) differs only in which of r8/r9 holds the count vs index and where lea of the source end sits. Tried ~12 loop shapes.",
+   "compiles": 19,
+   "distance": 15,
+   "last_problem": "sub_0000000140A36970: 15 byte(s) differ, first at +0x24: ours c0 0f 10 84 c1 00 00 00 / original c9 0f 10 84 c1 10 17 67",
+   "best": true
+  }
+ ]
+}
