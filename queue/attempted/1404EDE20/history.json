@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001404EDE20: ours is 217 bytes, the original is 216",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:38:19Z",
+  "released": "2026-12-22 05:38:29Z",
+  "reason": "The callable copy of 0x1407D6AF0 with a real virtual call for the allocator. One byte longer: at +0x8a the original does mov rcx,rax; mov r8d,16; mov rdx,rsi; mov rax,[rax]; call [rax+8], reusing rax for the vtable; ours loads the vtable into r9. Tried a local for the allocator, and an unsigned int alignment parameter.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_00000001404EDE20: ours is 217 bytes, the original is 216"
  }
 ]
