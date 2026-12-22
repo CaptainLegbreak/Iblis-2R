@@ -9,5 +9,15 @@
   "distance": 1008,
   "last_problem": "Blocks_140A3A200::Upload: ours is 568 bytes, the original is 576",
   "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:25:38Z",
+  "released": "2026-12-22 11:33:14Z",
+  "reason": "39 of 150 instructions; the registers up to the last Fits() are the image's now (retry counter in a one-member struct, frame pointer through a reference copy, min as nSize < nUsed ? nSize : nUsed). Left: the destination pointer shares rcx's home slot with the arena's spill and the copied count sits in r8's home in the image (frame 0x50), ours has the count in rcx's home and the pointer in the frame (0x60); and the source pointer is computed before the second pointer's subtraction. Searched: contrib/climb.py families for 16 rounds, 576 orders of the last block",
+  "compiles": 4,
+  "distance": 1008,
+  "last_problem": "Blocks_140A3A200::Upload: ours is 560 bytes, the original is 576"
  }
 ]
