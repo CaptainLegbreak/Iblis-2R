@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B6DC70",
+ "target": "Worker_140B6DC70::sub_0000000140B6DC70",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B6DC70",
+  "0x00000001415AB2C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5e3028b9b24f9b5896289d350a6a501904fe1b8d478035b9c9e0f41302b18130",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:06:20",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fresh1",
+   "contributor": "claude",
+   "claimed": "2026-12-21 10:08:44Z",
+   "released": "2026-12-21 10:40:03Z",
+   "reason": "Main body 161 bytes matches; 22-byte difference at +0x84 is only the __except block reload order: ours r9,r8,rdx,rbx vs original rbx,r9,r8,rdx. Tried declaration orders, return-in-try, arg types.",
+   "compiles": 17,
+   "distance": 22,
+   "last_problem": "sub_0000000140B6DC70: 22 byte(s) differ, first at +0x84: ours 4c 8b 8c 24 88 00 00 00 / original 48 8b 5c 24 70 4c 8b 8c",
+   "best": true
+  },
+  {
+   "chat": "2r-cm01",
+   "contributor": "claude",
+   "claimed": "2026-12-21 12:51:24Z",
+   "released": "2026-12-21 13:10:26Z",
+   "reason": "close-miss sweep: tried 11 forms; same 22-byte __except block reload order r9,r8,rdx,rbx vs original rbx,r9,r8,rdx. See work/scan/close_miss_forms.md",
+   "compiles": 13,
+   "distance": 22,
+   "last_problem": "sub_0000000140B6DC70: 22 byte(s) differ, first at +0x84: ours 4c 8b 8c 24 88 00 00 00 / original 48 8b 5c 24 70 4c 8b 8c"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:12:34"
+}

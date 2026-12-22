@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407DC460",
+ "target": "Records_1407DC460::sub_00000001407DC460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, FreeMemory, Entry_1407DC460::Free"
+ ],
+ "functions_verified": [
+  "0x00000001407DC460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "95af97df73ea3fd2e126e607968453a33aa9f4def1c1cb212b022365d60f8483",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:11:05",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:12:34"
+}

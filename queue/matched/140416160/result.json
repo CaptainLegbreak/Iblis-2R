@@ -1,0 +1,74 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140416160",
+ "target": "sub_0000000140416160",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Party_140416160, Id_140416160, ClientOf_140416160"
+ ],
+ "functions_verified": [
+  "0x0000000140416160"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x52",
+   "callee": "0x000000014037EBD0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rbp",
+   "bytes": "488bcd"
+  },
+  {
+   "at": "+0x60",
+   "callee": "0x000000014037EBD0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rbp",
+   "bytes": "488bcd"
+  },
+  {
+   "at": "+0x6f",
+   "callee": "0x000000014037EBD0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rbp",
+   "bytes": "488bcd"
+  },
+  {
+   "at": "+0x7e",
+   "callee": "0x000000014037EBD0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rbp",
+   "bytes": "488bcd"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "810d36040a10f7120d90d032e8278a450e02434410fa807309cec77936b10288",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:09:37",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-oahk",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:54:58Z",
+   "released": "2026-12-22 12:04:47Z",
+   "reason": "EQUAL; waits only for a reviewed dropped-argument entry, argument 0 of 0x14037EBD0 (four call sites here set no rcx). Resubmit best.cpp once added.",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Party_140416160, Id_140416160, ClientOf_140416160",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:12:34"
+}

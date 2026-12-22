@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141029430",
+ "target": "sub_0000000141029430",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ?A0x916e0819::Vec3_14102A280::Vec3_14102A280, ?A0x916e0819::Target_14102A280::Clear, operator new, Nearest_141029430::Nearest_141029430, Nearest_141029430::Reset, FindId_141029430, UValue_141029430::?$Span_141029430::End, <lambda_31dbd66b8902b3e2d405ed21539223df>::operator(), <lambda_31dbd66b8902b3e2d405ed21539223df>::<lambda_31dbd66b8902b3e2d405ed21539223df>, Advance_141029430, Advance_141029430"
+ ],
+ "functions_verified": [
+  "0x0000000141029430",
+  "0x000000014102A280",
+  "0x000000014102A2D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cd95165046dcb86df4605b62b9714d3057e9ddcf89a7504cec8bec17f9400afa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:56:28",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l14a",
+   "contributor": "claude-cloud-l14",
+   "claimed": "2026-12-22 12:29:11Z",
+   "released": "2026-12-22 12:39:52Z",
+   "reason": "one register choice: stream index in ebx, original edi; 7 bytes (see notes)",
+   "compiles": 2,
+   "distance": 1007,
+   "last_problem": "sub_0000000141029430: ours is 533 bytes, the original is 526",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:12:34"
+}
