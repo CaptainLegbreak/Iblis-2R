@@ -21,7 +21,7 @@ struct Deletable_000000014125F150
     unsigned char* Serialize(unsigned char* pTarget);
 };
 
-extern Deletable_000000014125F150* g_0000000141E101C0;   // 0x0000000141E101C0
+extern Deletable_000000014125F150* SubscribeResponse_default_instance_;   // 0x0000000141E101C0
 
 unsigned char* sub_00000001412619B0(Deletable_000000014125F150* pThis, Deletable_000000014125F150* pField, unsigned char* pTarget);   // 0x00000001412619B0
 
@@ -31,7 +31,7 @@ unsigned char* Deletable_000000014125F150::Serialize(unsigned char* pTarget)
     unsigned char* pOut = pTarget;
     if (nHasBits & 1)
     {
-        Deletable_000000014125F150* pMessage = pField ? pField : g_0000000141E101C0->pField;
+        Deletable_000000014125F150* pMessage = pField ? pField : SubscribeResponse_default_instance_->pField;
         pOut = sub_00000001412619B0(this, pMessage, pOut);
     }
     if (tMetadata.pNode && tMetadata.pNode->p8)

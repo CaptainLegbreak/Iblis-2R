@@ -16,13 +16,13 @@ struct Deletable_00000001412507B0
     SubDeletable_00000001412507B0* pField;                 // 0x18
     SubDeletable_00000001412507B0* pSecond;                // 0x20
 };
-extern Deletable_00000001412507B0* g_0000000141E10130;   // 0x0000000141E10130
+extern Deletable_00000001412507B0* PublishRequest_default_instance_;   // 0x0000000141E10130
 
 // 0x0000000141251680
 void sub_0000000141251680(Deletable_00000001412507B0* pThis)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pThis != g_0000000141E10130)
+    if (pThis != PublishRequest_default_instance_)
     {
         pThis->pVtbl = g_00000001417E6480;
         if (pThis->pField)

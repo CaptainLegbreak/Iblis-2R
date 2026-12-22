@@ -159,10 +159,10 @@ struct Deletable_000000014126A160;
 Value_1412696E0* sub_00000001412696E0(Owner_1412696E0* pThis);   // 0x00000001412696E0
 struct SubMerge_14126BA30
 {
-    void sub_000000014126BA30(const void* pFrom);   // 0x000000014126BA30
+    void MergeFrom(const void* pFrom);   // 0x000000014126BA30
 };
 
-extern Deletable_000000014126A160* g_0000000141E10238;   // 0x0000000141E10238
+extern Deletable_000000014126A160* ErrorInfo_default_instance_;   // 0x0000000141E10238
 
 struct Default_141E10238
 {
@@ -199,7 +199,7 @@ void Message_000000014126C7B0::MergeFrom(const Message_000000014126C7B0& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<SubMerge_14126BA30*>(sub_00000001412696E0(reinterpret_cast<Owner_1412696E0*>(this)))->sub_000000014126BA30(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E10238*>(g_0000000141E10238)->f_18);
+            reinterpret_cast<SubMerge_14126BA30*>(sub_00000001412696E0(reinterpret_cast<Owner_1412696E0*>(this)))->MergeFrom(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E10238*>(ErrorInfo_default_instance_)->f_18);
         }
         if (from.has_20())
         {

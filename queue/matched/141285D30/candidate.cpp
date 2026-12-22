@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,24 +260,24 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_service_2eproto();   // 0x0000000141286430
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F67A60;   // 0x0000000141F67A60
+extern void* LogonRequest_descriptor_;   // 0x0000000141F67A60
 struct Deletable_0000000141286370;
 struct Message_141E10350
 {
     static Deletable_0000000141286370* default_instance_;   // 0x0000000141E10350
 };
 extern const int g_00000001417ED5E8[];   // 0x00000001417ED5E8
-extern void* g_0000000141F67A70;   // 0x0000000141F67A70
-extern void* g_0000000141F67A38;   // 0x0000000141F67A38
+extern void* LogonRequest_reflection_;   // 0x0000000141F67A70
+extern void* VerifyAuthTokenRequest_descriptor_;   // 0x0000000141F67A38
 extern Deletable_0000000141286370* g_0000000141E10358;   // 0x0000000141E10358
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern void* g_0000000141F67A40;   // 0x0000000141F67A40
-extern void* g_0000000141F67A50;   // 0x0000000141F67A50
+extern void* VerifyAuthTokenRequest_reflection_;   // 0x0000000141F67A40
+extern void* GenerateAuthTokenRequest_descriptor_;   // 0x0000000141F67A50
 extern Deletable_0000000141286370* g_0000000141E10360;   // 0x0000000141E10360
 extern const int g_0000000141749CD4_2[];   // 0x0000000141749CD4
-extern void* g_0000000141F67A58;   // 0x0000000141F67A58
-extern void* g_0000000141F67A68;   // 0x0000000141F67A68
-extern void* g_0000000141F67A30;   // 0x0000000141F67A30
+extern void* GenerateAuthTokenRequest_reflection_;   // 0x0000000141F67A58
+extern void* GenerateAuthTokenResponse_descriptor_;   // 0x0000000141F67A68
+extern void* GenerateAuthTokenResponse_reflection_;   // 0x0000000141F67A30
 extern Deletable_0000000141286370* g_0000000141E10348;   // 0x0000000141E10348
 extern const int g_0000000141749CD4_3[];   // 0x0000000141749CD4
 
@@ -289,26 +289,26 @@ void sub_0000000141285D30()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v2/authentication_service.proto"));
 #line 53 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\authentication_service.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F67A60 = (void*)file->message_type(0);
+    LogonRequest_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67A60, (Message_140712050* const&)Message_141E10350::default_instance_, (const int*)g_00000001417ED5E8, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)LogonRequest_descriptor_, (Message_140712050* const&)Message_141E10350::default_instance_, (const int*)g_00000001417ED5E8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F67A70 = pReflection1;
-    g_0000000141F67A38 = pDescriptor1;
+    LogonRequest_reflection_ = pReflection1;
+    VerifyAuthTokenRequest_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67A38, (Message_140712050* const&)g_0000000141E10358, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)VerifyAuthTokenRequest_descriptor_, (Message_140712050* const&)g_0000000141E10358, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141F67A40 = pReflection3;
-    g_0000000141F67A50 = pDescriptor3;
+    VerifyAuthTokenRequest_reflection_ = pReflection3;
+    GenerateAuthTokenRequest_descriptor_ = pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67A50, (Message_140712050* const&)g_0000000141E10360, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GenerateAuthTokenRequest_descriptor_, (Message_140712050* const&)g_0000000141E10360, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor5 = (void*)file->message_type(3);
-    g_0000000141F67A58 = pReflection5;
-    g_0000000141F67A68 = pDescriptor5;
-    g_0000000141F67A30 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67A68, (Message_140712050* const&)g_0000000141E10348, (const int*)g_0000000141749CD4_3, 0x10, 0x8, -1,
+    GenerateAuthTokenRequest_reflection_ = pReflection5;
+    GenerateAuthTokenResponse_descriptor_ = pDescriptor5;
+    GenerateAuthTokenResponse_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)GenerateAuthTokenResponse_descriptor_, (Message_140712050* const&)g_0000000141E10348, (const int*)g_0000000141749CD4_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
 }

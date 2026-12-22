@@ -171,10 +171,10 @@ static const char* const s_marker_0000000141175800 = "Message_0000000141175800::
 Message_14111FFE0* sub_000000014111FFE0(Owner_14111FFE0* pThis);   // 0x000000014111FFE0
 struct SubMerge_141205890
 {
-    void sub_0000000141205890(const void* pFrom);   // 0x0000000141205890
+    void MergeFrom(const void* pFrom);   // 0x0000000141205890
 };
 
-extern Message_141259BC0* g_0000000141E10170;   // 0x0000000141E10170
+extern Message_141259BC0* SendWhisperRequest_default_instance_;   // 0x0000000141E10170
 
 struct Default_141E10170
 {
@@ -205,11 +205,11 @@ void Message_000000014125A4E0::MergeFrom(const Message_000000014125A4E0& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<Message_0000000141175800*>(reinterpret_cast<Owner_140C356E0*>(this)->GetChild())->MergeFrom(*reinterpret_cast<Message_0000000141175800*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E10170*>(g_0000000141E10170)->f_18));
+            reinterpret_cast<Message_0000000141175800*>(reinterpret_cast<Owner_140C356E0*>(this)->GetChild())->MergeFrom(*reinterpret_cast<Message_0000000141175800*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E10170*>(SendWhisperRequest_default_instance_)->f_18));
         }
         if (from.has_20())
         {
-            reinterpret_cast<SubMerge_141205890*>(sub_000000014111FFE0(reinterpret_cast<Owner_14111FFE0*>(this)))->sub_0000000141205890(from.f_20 ? from.f_20 : reinterpret_cast<Default_141E10170*>(g_0000000141E10170)->f_20);
+            reinterpret_cast<SubMerge_141205890*>(sub_000000014111FFE0(reinterpret_cast<Owner_14111FFE0*>(this)))->MergeFrom(from.f_20 ? from.f_20 : reinterpret_cast<Default_141E10170*>(SendWhisperRequest_default_instance_)->f_20);
         }
     }
     sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);

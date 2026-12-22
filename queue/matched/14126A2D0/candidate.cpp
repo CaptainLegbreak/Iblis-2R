@@ -186,7 +186,7 @@ static Deletable_000000014126A160* g_0000000141E10240;   // 0x0000000141E10240
 extern const char g_00000001417EA170[];   // 0x00000001417EA170
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-static Deletable_000000014126A160* g_0000000141E10250;   // 0x0000000141E10250
+static Deletable_000000014126A160* Address_default_instance_;   // 0x0000000141E10250
 extern const char g_00000001417EA0D8[];   // 0x00000001417EA0D8
 static Deletable_000000014126A160* g_0000000141E10248;   // 0x0000000141E10248
 extern const char g_00000001417EA430[];   // 0x00000001417EA430
@@ -393,7 +393,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto()
     sub_0000000140A808C0(g_00000001417E9B20, 1194);
     InternalRegisterGeneratedFile("bgs/low/pb/client/rpc_types.proto", (void (*)(void*, void*))&sub_0000000141269FB0);
     g_0000000141E10240 = (Deletable_000000014126A160*)new Object1_14126A2D0;
-    g_0000000141E10250 = (Deletable_000000014126A160*)new Object2_14126A2D0;
+    Address_default_instance_ = (Deletable_000000014126A160*)new Object2_14126A2D0;
     g_0000000141E10248 = (Deletable_000000014126A160*)new Object3_14126A2D0;
     Instance_141E10268::default_instance_ = (Deletable_000000014126A160*)new Object4_14126A2D0;
     g_0000000141E10230 = (Deletable_000000014126A160*)new Object5_14126A2D0;

@@ -13,14 +13,14 @@ struct Message_1411E8820
     Owned_1411E8820* pThird;
 };
 void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
-extern Message_1411E8820* g_0000000141E0FD88;   // 0x0000000141E10180
+extern Message_1411E8820* GetWhisperMessagesRequest_default_instance_;   // 0x0000000141E10180
 extern char g_00000001417D9730[];   // 0x00000001417E7D50
 extern char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 // 0x000000014125C050
 void sub_000000014125C050(Message_1411E8820* pThis)
 {
-    if (pThis == g_0000000141E0FD88)
+    if (pThis == GetWhisperMessagesRequest_default_instance_)
         pThis->pVtbl = g_00000001417D9730;
     else
     {

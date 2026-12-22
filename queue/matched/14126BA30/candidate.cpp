@@ -164,7 +164,7 @@ struct Message_000000014126B2A0
 };
 static const char* const s_marker_000000014126B2A0 = "Message_000000014126B2A0::MergeFrom(";   // 0x000000014126B2A0
 
-extern Deletable_000000014126A160* g_0000000141E10268;   // 0x0000000141E10268
+extern Deletable_000000014126A160* ObjectAddress_default_instance_;   // 0x0000000141E10268
 
 struct Default_141E10268
 {
@@ -195,7 +195,7 @@ void Message_000000014126BA30::MergeFrom(const Message_000000014126BA30& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<Message_000000014126B2A0*>(sub_0000000141199C50(reinterpret_cast<Message_141199C50*>(this)))->MergeFrom(*reinterpret_cast<Message_000000014126B2A0*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E10268*>(g_0000000141E10268)->f_18));
+            reinterpret_cast<Message_000000014126B2A0*>(sub_0000000141199C50(reinterpret_cast<Message_141199C50*>(this)))->MergeFrom(*reinterpret_cast<Message_000000014126B2A0*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E10268*>(ObjectAddress_default_instance_)->f_18));
         }
         if (from.has_20())
         {

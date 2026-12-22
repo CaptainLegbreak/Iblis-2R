@@ -31,19 +31,19 @@ struct Object_141283B10
     void* p20;                              // 0x20
     int n28;                                // 0x28
 };
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 
 // 0x0000000141283B10
 Object_141283B10* sub_0000000141283B10()
 {
-    IAllocator* pAllocator = g_0000000141F2E780;
+    IAllocator* pAllocator = g_pAllocator;
     if (!pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        pAllocator = (IAllocator*)&g_0000000141F2E6B8;
-        g_0000000141F2E780 = pAllocator;
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        pAllocator = (IAllocator*)&g_DefaultAllocator;
+        g_pAllocator = pAllocator;
     }
     return new (pAllocator->Alloc(0x30, 0x10)) Object_141283B10();
 }

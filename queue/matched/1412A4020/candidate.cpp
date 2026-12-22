@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -261,14 +261,14 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2finvitation_types_2eproto();   // 0x00000001412A44F0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F67CD0;   // 0x0000000141F67CD0
+extern void* Invitation_descriptor_;   // 0x0000000141F67CD0
 struct Deletable_00000001412A4480;
-extern Deletable_00000001412A4480* g_0000000141E10488;   // 0x0000000141E10488
+extern Deletable_00000001412A4480* Invitation_default_instance_;   // 0x0000000141E10488
 extern const int g_00000001417F1538[];   // 0x00000001417F1538
-extern void* g_0000000141F67CC0;   // 0x0000000141F67CC0
-extern void* g_0000000141F67CD8;   // 0x0000000141F67CD8
-extern void* g_0000000141F67CE0;   // 0x0000000141F67CE0
-extern Deletable_00000001412A4480* g_0000000141E10480;   // 0x0000000141E10480
+extern void* Invitation_reflection_;   // 0x0000000141F67CC0
+extern void* InvitationParams_descriptor_;   // 0x0000000141F67CD8
+extern void* InvitationParams_reflection_;   // 0x0000000141F67CE0
+extern Deletable_00000001412A4480* InvitationParams_default_instance_;   // 0x0000000141E10480
 extern const int g_00000001417F1558[];   // 0x00000001417F1558
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
@@ -279,18 +279,18 @@ void sub_00000001412A4020()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/invitation_types.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\invitation_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F67CD0 = (void*)file->message_type(0);
+    Invitation_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67CD0, (Message_140712050* const&)g_0000000141E10488, (const int*)g_00000001417F1538, 0x38, 0x30, 8,
+        (const Descriptor_140712050* const&)Invitation_descriptor_, (Message_140712050* const&)Invitation_default_instance_, (const int*)g_00000001417F1538, 0x38, 0x30, 8,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x80);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F67CC0 = pReflection1;
-    g_0000000141F67CD8 = pDescriptor1;
+    Invitation_reflection_ = pReflection1;
+    InvitationParams_descriptor_ = pDescriptor1;
     void* pMemory = GeneratedMessageReflection_140712050::operator new(sizeof(GeneratedMessageReflection_140712050));
     if (pMemory)
-        g_0000000141F67CE0 = new (pMemory) GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67CD8, (Message_140712050* const&)g_0000000141E10480, (const int*)g_00000001417F1558, 0x38, 0x30, 8,
+        InvitationParams_reflection_ = new (pMemory) GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)InvitationParams_descriptor_, (Message_140712050* const&)InvitationParams_default_instance_, (const int*)g_00000001417F1558, 0x38, 0x30, 8,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x50);
     else
-        g_0000000141F67CE0 = nullptr;
+        InvitationParams_reflection_ = nullptr;
 }

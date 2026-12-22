@@ -186,14 +186,14 @@ struct Item_1412469F0
     unsigned int nHasBits;      // 0x10
     int nCachedSize;            // 0x14
 
-    unsigned char* Serialize(unsigned char* pTarget) const;   // 0x00000001411D4530
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget) const;   // 0x00000001411D4530
 };
 
 inline unsigned char* WriteMessageToArray(int nField, const Item_1412469F0& tMessage, unsigned char* pTarget)
 {
     *pTarget++ = static_cast<unsigned char>((nField << 3) | 2);
     pTarget = WriteVarint32ToArray(tMessage.nCachedSize, pTarget);
-    return tMessage.Serialize(pTarget);
+    return tMessage.SerializeWithCachedSizesToArray(pTarget);
 }
 
 static __declspec(noinline) unsigned char* sub_0000000140711FE0(int nField, unsigned long long nValue, unsigned char* pTarget);
@@ -229,11 +229,11 @@ struct Message_1412469F0
         return tItems.Get(nIndex);
     }
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x00000001412469F0
-unsigned char* Message_1412469F0::Serialize(unsigned char* pTarget)
+unsigned char* Message_1412469F0::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_0000000140711FE0(1, nFirst, pTarget);

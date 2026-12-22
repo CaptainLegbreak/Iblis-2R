@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,22 +260,22 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_types_2eproto();   // 0x00000001412A86C0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F67D18;   // 0x0000000141F67D18
+extern void* EmbedImage_descriptor_;   // 0x0000000141F67D18
 struct Deletable_00000001412A8600;
-extern Deletable_00000001412A8600* g_0000000141E104B0;   // 0x0000000141E104B0
+extern Deletable_00000001412A8600* EmbedImage_default_instance_;   // 0x0000000141E104B0
 extern const int g_00000001417CE558[];   // 0x00000001417CE558
-extern void* g_0000000141F67D48;   // 0x0000000141F67D48
-extern void* g_0000000141F67D30;   // 0x0000000141F67D30
-extern Deletable_00000001412A8600* g_0000000141E104A8;   // 0x0000000141E104A8
+extern void* EmbedImage_reflection_;   // 0x0000000141F67D48
+extern void* Provider_descriptor_;   // 0x0000000141F67D30
+extern Deletable_00000001412A8600* Provider_default_instance_;   // 0x0000000141E104A8
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern void* g_0000000141F67D40;   // 0x0000000141F67D40
-extern void* g_0000000141F67D58;   // 0x0000000141F67D58
-extern Deletable_00000001412A8600* g_0000000141E104B8;   // 0x0000000141E104B8
+extern void* Provider_reflection_;   // 0x0000000141F67D40
+extern void* EmbedHTML_descriptor_;   // 0x0000000141F67D58
+extern Deletable_00000001412A8600* EmbedHTML_default_instance_;   // 0x0000000141E104B8
 extern const int g_00000001417CE558_2[];   // 0x00000001417CE558
-extern void* g_0000000141F67D28;   // 0x0000000141F67D28
-extern void* g_0000000141F67D20;   // 0x0000000141F67D20
-extern void* g_0000000141F67D50;   // 0x0000000141F67D50
-extern Deletable_00000001412A8600* g_0000000141E104A0;   // 0x0000000141E104A0
+extern void* EmbedHTML_reflection_;   // 0x0000000141F67D28
+extern void* EmbedInfo_descriptor_;   // 0x0000000141F67D20
+extern void* EmbedInfo_reflection_;   // 0x0000000141F67D50
+extern Deletable_00000001412A8600* EmbedInfo_default_instance_;   // 0x0000000141E104A0
 extern const int g_00000001417CABA8[];   // 0x00000001417CABA8
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
@@ -286,26 +286,26 @@ void sub_00000001412A7FC0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/embed_types.proto"));
 #line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\embed_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F67D18 = (void*)file->message_type(0);
+    EmbedImage_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67D18, (Message_140712050* const&)g_0000000141E104B0, (const int*)g_00000001417CE558, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)EmbedImage_descriptor_, (Message_140712050* const&)EmbedImage_default_instance_, (const int*)g_00000001417CE558, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F67D48 = pReflection1;
-    g_0000000141F67D30 = pDescriptor1;
+    EmbedImage_reflection_ = pReflection1;
+    Provider_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67D30, (Message_140712050* const&)g_0000000141E104A8, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)Provider_descriptor_, (Message_140712050* const&)Provider_default_instance_, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141F67D40 = pReflection3;
-    g_0000000141F67D58 = pDescriptor3;
+    Provider_reflection_ = pReflection3;
+    EmbedHTML_descriptor_ = pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67D58, (Message_140712050* const&)g_0000000141E104B8, (const int*)g_00000001417CE558_2, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)EmbedHTML_descriptor_, (Message_140712050* const&)EmbedHTML_default_instance_, (const int*)g_00000001417CE558_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor5 = (void*)file->message_type(3);
-    g_0000000141F67D28 = pReflection5;
-    g_0000000141F67D20 = pDescriptor5;
-    g_0000000141F67D50 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67D20, (Message_140712050* const&)g_0000000141E104A0, (const int*)g_00000001417CABA8, 0x10, 0x8, -1,
+    EmbedHTML_reflection_ = pReflection5;
+    EmbedInfo_descriptor_ = pDescriptor5;
+    EmbedInfo_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)EmbedInfo_descriptor_, (Message_140712050* const&)EmbedInfo_default_instance_, (const int*)g_00000001417CABA8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x50);
 }

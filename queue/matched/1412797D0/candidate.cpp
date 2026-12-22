@@ -22,7 +22,7 @@ struct CodedInput_14122C5C0
 
 typedef CodedInput_14122C5C0 CodedInputStream;
 
-const uint8* sub_0000000140A6AFF0(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
+const uint8* ReadVarint32FromArray(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
 bool sub_0000000140A6B230(void* input, unsigned long long* value);                        // 0x0000000140A6B230
 int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);                        // 0x0000000140A6AE90
 
@@ -96,7 +96,7 @@ static inline bool ReadVarint32Fallback(CodedInputStream* input, uint32* value)
     if (BufferSize(input) >= 10 ||
         (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
     {
-        const uint8* end = sub_0000000140A6AFF0(input->pCur, &temp);
+        const uint8* end = ReadVarint32FromArray(input->pCur, &temp);
         if (end == nullptr)
             return false;
         *value = (uint32)temp;
@@ -226,13 +226,13 @@ struct ProtoString_1413B9650
 };
 bool sub_0000000140A7CB80(CodedInput_14122C5C0* pInput, ProtoString_1413B9650* pValue);   // 0x0000000140A7CB80
 bool sub_0000000140A93B50(const char* pData, int nSize);   // 0x0000000140A93B50
-ProtoString_1413B9650* sub_0000000141128FE0(Message_1412797D0* pThis);   // 0x0000000141128FE0
+ProtoString_1413B9650* mutable_field1(Message_1412797D0* pThis);   // 0x0000000141128FE0
 struct Sub_1412797D0_2;
 struct Message_141209160;
-Sub_1412797D0_2* sub_0000000141129080(Message_1412797D0* pThis);   // 0x0000000141129080
+Sub_1412797D0_2* mutable_field2(Message_1412797D0* pThis);   // 0x0000000141129080
 bool sub_00000001412795B0(CodedInput_14122C5C0* input, Message_141209160* value);   // 0x00000001412795B0
 struct Sub_1412797D0_3;
-Sub_1412797D0_3* sub_0000000141129130(Message_1412797D0* pThis);   // 0x0000000141129130
+Sub_1412797D0_3* mutable_field3(Message_1412797D0* pThis);   // 0x0000000141129130
 
 // A generated protobuf message (2.x).
 struct Message_1412797D0
@@ -263,7 +263,7 @@ inline bool Message_1412797D0::MergePartialFromCodedStream(CodedInputStream* inp
         {
             if (tag == 10)
             {
-                DO_(sub_0000000140A7CB80(input, sub_0000000141128FE0(this)));
+                DO_(sub_0000000140A7CB80(input, mutable_field1(this)));
                 DO_(sub_0000000140A93B50(pField1->pData, static_cast<int>(pField1->nSize)));
             }
             else
@@ -278,7 +278,7 @@ inline bool Message_1412797D0::MergePartialFromCodedStream(CodedInputStream* inp
             if (tag == 18)
             {
             parse_f2:
-                DO_(sub_00000001412795B0(input, reinterpret_cast<Message_141209160*>(sub_0000000141129080(this))));
+                DO_(sub_00000001412795B0(input, reinterpret_cast<Message_141209160*>(mutable_field2(this))));
             }
             else
             {
@@ -292,7 +292,7 @@ inline bool Message_1412797D0::MergePartialFromCodedStream(CodedInputStream* inp
             if (tag == 26)
             {
             parse_f3:
-                DO_(sub_00000001412795B0(input, reinterpret_cast<Message_141209160*>(sub_0000000141129130(this))));
+                DO_(sub_00000001412795B0(input, reinterpret_cast<Message_141209160*>(mutable_field3(this))));
             }
             else
             {

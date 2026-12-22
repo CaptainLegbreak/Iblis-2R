@@ -15,8 +15,8 @@ struct Metadata_1412204D0
 struct SubA_14129E730;
 struct SubB_14129E730;
 struct SubC_14129E730;
-int sub_000000014118E530(const SubA_14129E730* pSub);   // 0x000000014118E530
-int sub_000000014118E1C0(void* pSub);   // 0x000000014118E1C0
+int MessageSize_14118E530(const SubA_14129E730* pSub);   // 0x000000014118E530
+int MessageSize_14118E1C0(void* pSub);   // 0x000000014118E1C0
 int sub_00000001411AC8A0(const SubC_14129E730* pSub);   // 0x00000001411AC8A0
 
 struct IMessage14129E920;
@@ -30,7 +30,7 @@ struct Message14129E920
     IMessage14129E920* pSecond;
     IMessage14129E920* pThird;
 };
-extern Message14129E920* g_0000000141E10448;   // 0x0000000141E10448
+extern Message14129E920* SubscriberId_default_instance_;   // 0x0000000141E10448
 
 struct Message_14129E730
 {
@@ -59,11 +59,11 @@ int Message_14129E730::ByteSize()
     int nTotal = 0;
     if (aHasBits[0] & 0xFF)
     {
-        const Message14129E920* pDefault = g_0000000141E10448;
+        const Message14129E920* pDefault = SubscriberId_default_instance_;
         if (has_a())
-            nTotal += 1 + sub_000000014118E530(&a(pDefault));
+            nTotal += 1 + MessageSize_14118E530(&a(pDefault));
         if (has_b())
-            nTotal += 1 + sub_000000014118E1C0(const_cast<SubB_14129E730*>(&b(pDefault)));
+            nTotal += 1 + MessageSize_14118E1C0(const_cast<SubB_14129E730*>(&b(pDefault)));
         if (has_c())
             nTotal += 1 + sub_00000001411AC8A0(&c(pDefault));
     }

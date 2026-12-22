@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,54 +260,54 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_types_2eproto();   // 0x0000000141297DF0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_141F67BD0;   // 0x0000000141F67BD0
-extern void* g_141E10428;   // 0x0000000141E10428
+extern void* Message_descriptor_;   // 0x0000000141F67BD0
+extern void* Message_default_instance_;   // 0x0000000141E10428
 extern const int g_00000001417F0298[];   // 0x00000001417F0298
-extern void* g_0000000141F67C30;   // 0x0000000141F67C30
-extern void* g_141F67C18;   // 0x0000000141F67C18
+extern void* Message_reflection_;   // 0x0000000141F67C30
+extern void* ListChannelsOptions_descriptor_;   // 0x0000000141F67C18
 struct Owner_141299BA0;
 struct Message_141E10418
 {
     static Owner_141299BA0* default_instance_;   // 0x0000000141E10418
 };
 extern const int g_00000001417EFCF8[];   // 0x00000001417EFCF8
-extern void* g_0000000141F67BD8;   // 0x0000000141F67BD8
-extern void* g_141F67C10;   // 0x0000000141F67C10
+extern void* ListChannelsOptions_reflection_;   // 0x0000000141F67BD8
+extern void* ChannelDescription_descriptor_;   // 0x0000000141F67C10
 struct Object_14129A500;
-extern Object_14129A500* g_141E10438;   // 0x0000000141E10438
+extern Object_14129A500* ChannelDescription_default_instance_;   // 0x0000000141E10438
 extern const int g_0000000141770208[];   // 0x0000000141770208
-extern void* g_0000000141F67BE8;   // 0x0000000141F67BE8
-extern void* g_141F67BB0;   // 0x0000000141F67BB0
-extern void* g_141E10440;   // 0x0000000141E10440
+extern void* ChannelDescription_reflection_;   // 0x0000000141F67BE8
+extern void* ChannelInfo_descriptor_;   // 0x0000000141F67BB0
+extern void* ChannelInfo_default_instance_;   // 0x0000000141E10440
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* g_0000000141F67C28;   // 0x0000000141F67C28
-extern void* g_141F67BF8;   // 0x0000000141F67BF8
+extern void* ChannelInfo_reflection_;   // 0x0000000141F67C28
+extern void* ChannelState_descriptor_;   // 0x0000000141F67BF8
 extern void* g_141E10420;   // 0x0000000141E10420
 extern const int g_00000001417F0270[];   // 0x00000001417F0270
-extern void* g_0000000141F67C08;   // 0x0000000141F67C08
-extern void* g_141F67BE0;   // 0x0000000141F67BE0
-extern void* g_141E10410;   // 0x0000000141E10410
+extern void* ChannelState_reflection_;   // 0x0000000141F67C08
+extern void* MemberAccountInfo_descriptor_;   // 0x0000000141F67BE0
+extern void* MemberAccountInfo_default_instance_;   // 0x0000000141E10410
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern void* g_0000000141F67C40;   // 0x0000000141F67C40
-extern void* g_141F67BC0;   // 0x0000000141F67BC0
+extern void* MemberAccountInfo_reflection_;   // 0x0000000141F67C40
+extern void* MemberState_descriptor_;   // 0x0000000141F67BC0
 struct Message_141E10430
 {
     static void* default_instance_;   // 0x0000000141E10430
 };
 extern const int g_0000000141770158[];   // 0x0000000141770158
-extern void* g_0000000141F67C00;   // 0x0000000141F67C00
-extern void* g_141F67C20;   // 0x0000000141F67C20
+extern void* MemberState_reflection_;   // 0x0000000141F67C00
+extern void* Member_descriptor_;   // 0x0000000141F67C20
 struct Message14129E0B0;
 struct Message_141E10400
 {
     static Message14129E0B0* default_instance_;   // 0x0000000141E10400
 };
 extern const int g_000000014174A138_2[];   // 0x000000014174A138
-extern void* g_0000000141F67BB8;   // 0x0000000141F67BB8
-extern void* g_141F67C38;   // 0x0000000141F67C38
-extern void* g_0000000141F67BC8;   // 0x0000000141F67BC8
+extern void* Member_reflection_;   // 0x0000000141F67BB8
+extern void* SubscriberId_descriptor_;   // 0x0000000141F67C38
+extern void* SubscriberId_reflection_;   // 0x0000000141F67BC8
 struct Message14129E920;
-extern Message14129E920* g_141E10448;   // 0x0000000141E10448
+extern Message14129E920* SubscriberId_default_instance_;   // 0x0000000141E10448
 extern int g_0000000141749290[];   // 0x0000000141749290
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
@@ -318,56 +318,56 @@ void sub_0000000141297100()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/channel_types.proto"));
 #line 68 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\channel_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_141F67BD0 = (void*)file->message_type(0);
+    Message_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_141F67BD0, (Message_140712050* const&)g_141E10428, (const int*)g_00000001417F0298, 0x38, 0x30, 8,
+        (const Descriptor_140712050* const&)Message_descriptor_, (Message_140712050* const&)Message_default_instance_, (const int*)g_00000001417F0298, 0x38, 0x30, 8,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x58);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F67C30 = pReflection1;
-    g_141F67C18 = pDescriptor1;
+    Message_reflection_ = pReflection1;
+    ListChannelsOptions_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_141F67C18, (Message_140712050* const&)Message_141E10418::default_instance_, (const int*)g_00000001417EFCF8, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)ListChannelsOptions_descriptor_, (Message_140712050* const&)Message_141E10418::default_instance_, (const int*)g_00000001417EFCF8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x48);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141F67BD8 = pReflection3;
-    g_141F67C10 = pDescriptor3;
+    ListChannelsOptions_reflection_ = pReflection3;
+    ChannelDescription_descriptor_ = pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_141F67C10, (Message_140712050* const&)g_141E10438, (const int*)g_0000000141770208, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)ChannelDescription_descriptor_, (Message_140712050* const&)ChannelDescription_default_instance_, (const int*)g_0000000141770208, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor5 = (void*)file->message_type(3);
-    g_0000000141F67BE8 = pReflection5;
-    g_141F67BB0 = pDescriptor5;
+    ChannelDescription_reflection_ = pReflection5;
+    ChannelInfo_descriptor_ = pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_141F67BB0, (Message_140712050* const&)g_141E10440, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)ChannelInfo_descriptor_, (Message_140712050* const&)ChannelInfo_default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor7 = (void*)file->message_type(4);
-    g_0000000141F67C28 = pReflection7;
-    g_141F67BF8 = pDescriptor7;
+    ChannelInfo_reflection_ = pReflection7;
+    ChannelState_descriptor_ = pDescriptor7;
     GeneratedMessageReflection_140712050* pReflection9 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_141F67BF8, (Message_140712050* const&)g_141E10420, (const int*)g_00000001417F0270, 0x38, 0x30, 8,
+        (const Descriptor_140712050* const&)ChannelState_descriptor_, (Message_140712050* const&)g_141E10420, (const int*)g_00000001417F0270, 0x38, 0x30, 8,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x98);
     void* pDescriptor9 = (void*)file->message_type(5);
-    g_0000000141F67C08 = pReflection9;
-    g_141F67BE0 = pDescriptor9;
+    ChannelState_reflection_ = pReflection9;
+    MemberAccountInfo_descriptor_ = pDescriptor9;
     GeneratedMessageReflection_140712050* pReflection11 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_141F67BE0, (Message_140712050* const&)g_141E10410, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)MemberAccountInfo_descriptor_, (Message_140712050* const&)MemberAccountInfo_default_instance_, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor11 = (void*)file->message_type(6);
-    g_0000000141F67C40 = pReflection11;
-    g_141F67BC0 = pDescriptor11;
+    MemberAccountInfo_reflection_ = pReflection11;
+    MemberState_descriptor_ = pDescriptor11;
     GeneratedMessageReflection_140712050* pReflection13 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_141F67BC0, (Message_140712050* const&)Message_141E10430::default_instance_, (const int*)g_0000000141770158, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)MemberState_descriptor_, (Message_140712050* const&)Message_141E10430::default_instance_, (const int*)g_0000000141770158, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x58);
     void* pDescriptor13 = (void*)file->message_type(7);
-    g_0000000141F67C00 = pReflection13;
-    g_141F67C20 = pDescriptor13;
+    MemberState_reflection_ = pReflection13;
+    Member_descriptor_ = pDescriptor13;
     GeneratedMessageReflection_140712050* pReflection15 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_141F67C20, (Message_140712050* const&)Message_141E10400::default_instance_, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)Member_descriptor_, (Message_140712050* const&)Message_141E10400::default_instance_, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor15 = (void*)file->message_type(8);
-    g_0000000141F67BB8 = pReflection15;
-    g_141F67C38 = pDescriptor15;
-    g_0000000141F67BC8 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_141F67C38, (Message_140712050* const&)g_141E10448, (const int*)g_0000000141749290, 0x10, 0x8, -1,
+    Member_reflection_ = pReflection15;
+    SubscriberId_descriptor_ = pDescriptor15;
+    SubscriberId_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)SubscriberId_descriptor_, (Message_140712050* const&)SubscriberId_default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
 }

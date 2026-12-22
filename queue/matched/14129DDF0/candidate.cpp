@@ -64,14 +64,14 @@ struct Sub_14129DDF0
     unsigned int nHasBits;      // 0x10
     int nCachedSize;            // 0x14
 
-    unsigned char* Serialize(unsigned char* pTarget) const;   // 0x000000014129D300
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget) const;   // 0x000000014129D300
 };
 
 inline unsigned char* WriteMessageToArray(int nField, const Sub_14129DDF0& tMessage, unsigned char* pTarget)
 {
     *pTarget++ = static_cast<unsigned char>((nField << 3) | 2);
     pTarget = WriteVarint32ToArray(tMessage.nCachedSize, pTarget);
-    return tMessage.Serialize(pTarget);
+    return tMessage.SerializeWithCachedSizesToArray(pTarget);
 }
 
 struct IMessage
@@ -83,7 +83,7 @@ struct IMessage
     virtual bool IsInitialized();
 };
 
-unsigned char* sub_000000014129EFA0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x000000014129EFA0
+unsigned char* WriteMessage_14129EFA0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x000000014129EFA0
 
 struct Message_14129DDF0;
 extern Message_14129DDF0* g_0000000141E10400;   // 0x0000000141E10400
@@ -113,14 +113,14 @@ struct Message_14129DDF0
         return pSecond ? *pSecond : *g_0000000141E10400->pSecond;
     }
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x000000014129DDF0
-unsigned char* Message_14129DDF0::Serialize(unsigned char* pTarget)
+unsigned char* Message_14129DDF0::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (HasBit(0))
-        pTarget = sub_000000014129EFA0(1, const_cast<IMessage*>(&first()), pTarget);
+        pTarget = WriteMessage_14129EFA0(1, const_cast<IMessage*>(&first()), pTarget);
     if (HasBit(1))
         pTarget = WriteMessageToArray(2, second(), pTarget);
     if (tMetadata.HasFields())

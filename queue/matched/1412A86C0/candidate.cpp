@@ -163,11 +163,11 @@ void* sub_00000001412A8510(void* p1, void* p2);   // 0x00000001412A8510
 extern const char g_00000001417F1F30[];   // 0x00000001417F1F30
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern Deletable_00000001412A8600* g_0000000141E104B0;   // 0x0000000141E104B0
+extern Deletable_00000001412A8600* EmbedImage_default_instance_;   // 0x0000000141E104B0
 extern const char g_00000001417F1FC8[];   // 0x00000001417F1FC8
-extern Deletable_00000001412A8600* g_0000000141E104A8;   // 0x0000000141E104A8
+extern Deletable_00000001412A8600* Provider_default_instance_;   // 0x0000000141E104A8
 extern const char g_00000001417F1E98[];   // 0x00000001417F1E98
-extern Deletable_00000001412A8600* g_0000000141E104B8;   // 0x0000000141E104B8
+extern Deletable_00000001412A8600* EmbedHTML_default_instance_;   // 0x0000000141E104B8
 extern const char g_00000001417F1E00[];   // 0x00000001417F1E00
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_00000001412A8600();   // 0x00000001412A8600
@@ -292,9 +292,9 @@ struct Links1_1412A86C0
 {
     __forceinline void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x30) = DefaultInstance((void*&)g_0000000141E104B0, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_types_2eproto);
-        *(void**)((char*)this + 0x38) = DefaultInstance((void*&)g_0000000141E104A8, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_types_2eproto);
-        *(void**)((char*)this + 0x48) = DefaultInstance((void*&)g_0000000141E104B8, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_types_2eproto);
+        *(void**)((char*)this + 0x30) = DefaultInstance((void*&)EmbedImage_default_instance_, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_types_2eproto);
+        *(void**)((char*)this + 0x38) = DefaultInstance((void*&)Provider_default_instance_, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_types_2eproto);
+        *(void**)((char*)this + 0x48) = DefaultInstance((void*&)EmbedHTML_default_instance_, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_types_2eproto);
     }
 };
 
@@ -312,9 +312,9 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_types_2eproto()
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140A808C0(g_00000001417F1C60, 408);
     InternalRegisterGeneratedFile("bgs/low/pb/client/embed_types.proto", (void (*)(void*, void*))&sub_00000001412A8510);
-    g_0000000141E104B0 = (Deletable_00000001412A8600*)new Object1_1412A86C0;
-    g_0000000141E104A8 = (Deletable_00000001412A8600*)new Object2_1412A86C0;
-    g_0000000141E104B8 = (Deletable_00000001412A8600*)new Object3_1412A86C0;
+    EmbedImage_default_instance_ = (Deletable_00000001412A8600*)new Object1_1412A86C0;
+    Provider_default_instance_ = (Deletable_00000001412A8600*)new Object2_1412A86C0;
+    EmbedHTML_default_instance_ = (Deletable_00000001412A8600*)new Object3_1412A86C0;
     Object_1412AAB00::default_instance_ = (Object_1412AAB00*)new Object4_1412A86C0;
     ((Links1_1412A86C0*)Object_1412AAB00::default_instance_)->InitAsDefaultInstance();
     sub_0000000140A6C280(&sub_00000001412A8600);

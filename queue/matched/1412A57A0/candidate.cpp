@@ -23,7 +23,7 @@ struct Deletable_00000001412A4480
     bool HasBit(int nBit) const { return (nHasBits >> nBit) & 1; }
 };
 // The default instance.
-extern Deletable_00000001412A4480* g_0000000141E10488;   // 0x0000000141E10488
+extern Deletable_00000001412A4480* Invitation_default_instance_;   // 0x0000000141E10488
 
 // IsInitialized: the three required fields are set, both sub-messages are initialised, and so are the extensions.
 // 0x00000001412A57A0
@@ -33,13 +33,13 @@ bool sub_00000001412A57A0(Deletable_00000001412A4480* pThis)
         return false;
     if (pThis->HasBit(1))
     {
-        const Message_1412A57A0* pMessage = pThis->pFirst ? pThis->pFirst : g_0000000141E10488->pFirst;
+        const Message_1412A57A0* pMessage = pThis->pFirst ? pThis->pFirst : Invitation_default_instance_->pFirst;
         if (!pMessage->IsInitialized())
             return false;
     }
     if (pThis->HasBit(2))
     {
-        const Message_1412A57A0* pMessage = pThis->pSecond ? pThis->pSecond : g_0000000141E10488->pSecond;
+        const Message_1412A57A0* pMessage = pThis->pSecond ? pThis->pSecond : Invitation_default_instance_->pSecond;
         if (!pMessage->IsInitialized())
             return false;
     }

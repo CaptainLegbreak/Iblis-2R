@@ -197,7 +197,7 @@ extern const char g_00000001417EC690[];   // 0x00000001417EC690
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-static void* g_141E102E8;   // 0x0000000141E102E8
+static void* CreateOptions_default_instance_;   // 0x0000000141E102E8
 extern void* g_00000001417EC8F0[];   // 0x00000001417EC8F0
 static void* g_141E10300;   // 0x0000000141E10300
 static void* g_141E10320;   // 0x0000000141E10320
@@ -213,7 +213,7 @@ extern const char g_00000001417ECB80[];   // 0x00000001417ECB80
 extern char g_00000001417ECA30[];   // 0x00000001417ECA30
 static void* g_141E102F0;   // 0x0000000141E102F0
 extern const char g_00000001417EC728[];   // 0x00000001417EC728
-static void* g_141E10308;   // 0x0000000141E10308
+static void* SessionKey_default_instance_;   // 0x0000000141E10308
 static void* g_0000000141DDCE70;   // 0x0000000141E102D8
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_000000014127C4B0();   // 0x000000014127C4B0
@@ -537,7 +537,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_type
     protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417EBE50, 2111);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v2/session_types.proto", (void (*)(void*, void*))&sub_000000014127C270);
-    g_141E102E8 = (void*)new Object1_14127C6E0;
+    CreateOptions_default_instance_ = (void*)new Object1_14127C6E0;
     g_141E10300 = (void*)new Object2_14127C6E0;
     g_141E10320 = (void*)new Constructed_14127D3E0;
     Instance_141E10310::default_instance_ = (Object_14127E900*)new Object4_14127C6E0;
@@ -548,7 +548,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_type
     g_0000000141F67950 = (void*)new Object9_14127C6E0;
     Instance_141E10328::default_instance_ = (Object_1412817C0*)new Object10_14127C6E0;
     g_141E102F0 = (void*)new Object11_14127C6E0;
-    g_141E10308 = (void*)new Object12_14127C6E0;
+    SessionKey_default_instance_ = (void*)new Object12_14127C6E0;
     ((Links1_14127C6E0*)Instance_141E10310::default_instance_)->InitAsDefaultInstance();
     ((Links2_14127C6E0*)Instance_141E102E0::default_instance_)->InitAsDefaultInstance();
     ((Links3_14127C6E0*)Instance_141E10318::default_instance_)->InitAsDefaultInstance();

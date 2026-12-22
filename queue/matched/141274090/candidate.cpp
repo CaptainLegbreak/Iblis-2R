@@ -7,7 +7,7 @@ struct Owned_141274090
 struct Owner_141274DA0;
 extern const char g_00000001417EBA98[];   // 0x00000001417EBA98
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern Owner_141274DA0* g_0000000141E10298;   // 0x0000000141E10298
+extern Owner_141274DA0* ConnectRequest_default_instance_;   // 0x0000000141E10298
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 // A member with an out-of-line destructor.
@@ -50,7 +50,7 @@ struct Message_141274090 : Base_141274090
 void sub_0000000141274090(Message_141274090* pMessage)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if ((void*)pMessage != (void*)g_0000000141E10298)
+    if ((void*)pMessage != (void*)ConnectRequest_default_instance_)
     {
         pMessage->pVtbl = g_00000001417EBA98;
         if (pMessage->pOwned18)

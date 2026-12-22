@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,30 +260,30 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fnotification_types_2eproto();   // 0x0000000141252D50
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F675E0;   // 0x0000000141F675E0
+extern void* Target_descriptor_;   // 0x0000000141F675E0
 struct Deletable_0000000141252C90;
 struct Message_141E10158
 {
     static Deletable_0000000141252C90* default_instance_;   // 0x0000000141E10158
 };
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* g_0000000141F675E8;   // 0x0000000141F675E8
-extern void* g_0000000141F675B8;   // 0x0000000141F675B8
+extern void* Target_reflection_;   // 0x0000000141F675E8
+extern void* TargetIdentity_descriptor_;   // 0x0000000141F675B8
 struct Message_141E10150
 {
     static Deletable_0000000141252C90* default_instance_;   // 0x0000000141E10150
 };
 extern const int g_000000014174A138_2[];   // 0x000000014174A138
-extern void* g_0000000141F675C0;   // 0x0000000141F675C0
-extern void* g_0000000141F675D8;   // 0x0000000141F675D8
+extern void* TargetIdentity_reflection_;   // 0x0000000141F675C0
+extern void* Subscription_descriptor_;   // 0x0000000141F675D8
 struct Message_141E10140
 {
     static Deletable_0000000141252C90* default_instance_;   // 0x0000000141E10140
 };
 extern const int g_00000001417DEA48[];   // 0x00000001417DEA48
-extern void* g_0000000141F675C8;   // 0x0000000141F675C8
-extern void* g_0000000141F675F8;   // 0x0000000141F675F8
-extern void* g_0000000141F675F0;   // 0x0000000141F675F0
+extern void* Subscription_reflection_;   // 0x0000000141F675C8
+extern void* Notification_descriptor_;   // 0x0000000141F675F8
+extern void* Notification_reflection_;   // 0x0000000141F675F0
 struct Message_141E10148
 {
     static Deletable_0000000141252C90* default_instance_;   // 0x0000000141E10148
@@ -298,26 +298,26 @@ void sub_0000000141252650()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/notification_types.proto"));
 #line 52 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\notification_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F675E0 = (void*)file->message_type(0);
+    Target_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F675E0, (Message_140712050* const&)Message_141E10158::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)Target_descriptor_, (Message_140712050* const&)Message_141E10158::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F675E8 = pReflection1;
-    g_0000000141F675B8 = pDescriptor1;
+    Target_reflection_ = pReflection1;
+    TargetIdentity_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F675B8, (Message_140712050* const&)Message_141E10150::default_instance_, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)TargetIdentity_descriptor_, (Message_140712050* const&)Message_141E10150::default_instance_, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141F675C0 = pReflection3;
-    g_0000000141F675D8 = pDescriptor3;
+    TargetIdentity_reflection_ = pReflection3;
+    Subscription_descriptor_ = pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F675D8, (Message_140712050* const&)Message_141E10140::default_instance_, (const int*)g_00000001417DEA48, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)Subscription_descriptor_, (Message_140712050* const&)Message_141E10140::default_instance_, (const int*)g_00000001417DEA48, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
     void* pDescriptor5 = (void*)file->message_type(3);
-    g_0000000141F675C8 = pReflection5;
-    g_0000000141F675F8 = pDescriptor5;
-    g_0000000141F675F0 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F675F8, (Message_140712050* const&)Message_141E10148::default_instance_, (const int*)g_00000001417E69D0, 0x10, 0x8, -1,
+    Subscription_reflection_ = pReflection5;
+    Notification_descriptor_ = pDescriptor5;
+    Notification_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)Notification_descriptor_, (Message_140712050* const&)Message_141E10148::default_instance_, (const int*)g_00000001417E69D0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x70);
 }

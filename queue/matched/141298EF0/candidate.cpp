@@ -22,7 +22,7 @@ struct CodedInput_14122C5C0
 
 typedef CodedInput_14122C5C0 CodedInputStream;
 
-const uint8* sub_0000000140A6AFF0(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
+const uint8* ReadVarint32FromArray(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
 bool sub_0000000140A6B230(void* input, unsigned long long* value);                        // 0x0000000140A6B230
 int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);                        // 0x0000000140A6AE90
 
@@ -96,7 +96,7 @@ static inline bool ReadVarint32Fallback(CodedInputStream* input, uint32* value)
     if (BufferSize(input) >= 10 ||
         (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
     {
-        const uint8* end = sub_0000000140A6AFF0(input->pCur, &temp);
+        const uint8* end = ReadVarint32FromArray(input->pCur, &temp);
         if (end == nullptr)
             return false;
         *value = (uint32)temp;
@@ -230,17 +230,17 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct ProtoString_1413B9650
@@ -275,8 +275,8 @@ bool sub_0000000140A93B50(const char* pData, int nSize);   // 0x0000000140A93B50
 struct Msg_141296D70;
 struct Owner_141296D70;
 Msg_141296D70* sub_0000000141296D70(Owner_141296D70* pThis);   // 0x0000000141296D70
-bool sub_00000001411992D0(Msg_141296D70* pThis, CodedInput_14122C5C0* pInput);   // 0x00000001411992D0
-const uint8* sub_0000000140A6AFF0(const uint8* buffer, uint32* value);   // 0x0000000140A6AFF0
+bool MergePartialFromCodedStream(Msg_141296D70* pThis, CodedInput_14122C5C0* pInput);   // 0x00000001411992D0
+const uint8* ReadVarint32FromArray(const uint8* buffer, uint32* value);   // 0x0000000140A6AFF0
 // iblis: differs ReadVarint32FromArray, declared here with the uint32 result it has in protobuf's source
 static inline bool ReadVarint32SlowClean(CodedInputStream* input, uint32* value)
 {
@@ -290,7 +290,7 @@ static inline bool ReadVarint32FallbackClean(CodedInputStream* input, uint32* va
 {
     if (BufferSize(input) >= 10 || (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
     {
-        const uint8* end = sub_0000000140A6AFF0(input->pCur, value);
+        const uint8* end = ReadVarint32FromArray(input->pCur, value);
         if (end == nullptr)
             return false;
         input->pCur = end;
@@ -322,7 +322,7 @@ static inline bool ReadMessage_1411992D0(CodedInputStream* input, Msg_141296D70*
     if (!IncrementRecursionDepth(input))
         return false;
     int limit = sub_0000000140A6AE90(input, length);
-    if (!sub_00000001411992D0(value, input))
+    if (!MergePartialFromCodedStream(value, input))
         return false;
     if (!ConsumedEntireMessage(input))
         return false;

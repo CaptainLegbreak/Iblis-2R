@@ -16,13 +16,13 @@ struct Message_14125B3C0
     SubMessage_14125B3C0* pFirst;                 // 0x18
     SubMessage_14125B3C0* pSecond;                // 0x20
 };
-extern Message_14125B3C0* g_0000000141E101B8;   // 0x0000000141E101B8
+extern Message_14125B3C0* AdvanceViewTimeRequest_default_instance_;   // 0x0000000141E101B8
 
 // 0x000000014125B3C0
 void sub_000000014125B3C0(Message_14125B3C0* pThis)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pThis != g_0000000141E101B8)
+    if (pThis != AdvanceViewTimeRequest_default_instance_)
     {
         pThis->pVtbl = g_00000001417E7F18;
         if (pThis->pFirst)

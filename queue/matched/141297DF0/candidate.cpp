@@ -425,7 +425,7 @@ static void* g_0000000141E10440;   // 0x0000000141E10440
 // iblis: differs the unit has several default instances
 static struct ProtoString_1413B9650* g_0000000141E10408;   // 0x0000000141E10408
 static void* g_141E10420;   // 0x0000000141E10420
-static void* g_141E10410;   // 0x0000000141E10410
+static void* MemberAccountInfo_default_instance_;   // 0x0000000141E10410
 static struct IProvider* g_0000000141E10430;   // 0x0000000141E10430
 // iblis: differs the unit has several default instances
 static struct Message14129E0B0* g_0000000141E10400;   // 0x0000000141E10400
@@ -482,9 +482,9 @@ struct Links4_141297DF0
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_141E10410 == nullptr)
+        if (MemberAccountInfo_default_instance_ == nullptr)
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_types_2eproto();
-        *(void**)((char*)this + 0x50) = (void*)g_141E10410;
+        *(void**)((char*)this + 0x50) = (void*)MemberAccountInfo_default_instance_;
     }
 };
 
@@ -545,7 +545,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_types_2eproto()
     g_0000000141E10440 = (void*)new Object3_141297DF0;
     g_0000000141E10408 = (ProtoString_1413B9650*)new String_140035890("default", 7);
     g_141E10420 = (void*)new Object_14129B240;
-    g_141E10410 = (void*)new Object5_141297DF0;
+    MemberAccountInfo_default_instance_ = (void*)new Object5_141297DF0;
     g_0000000141E10430 = (IProvider*)new Object6_141297DF0;
     g_0000000141E10400 = (Message14129E0B0*)new Object7_141297DF0;
     g_0000000141E10448 = (Message14129E920*)new Object8_141297DF0;

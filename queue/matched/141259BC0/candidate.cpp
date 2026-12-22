@@ -16,13 +16,13 @@ struct Message_141259BC0
     SubMessage_141259BC0* pFirst;                 // 0x18
     SubMessage_141259BC0* pSecond;                // 0x20
 };
-extern Message_141259BC0* g_0000000141E10170;   // 0x0000000141E10170
+extern Message_141259BC0* SendWhisperRequest_default_instance_;   // 0x0000000141E10170
 
 // 0x0000000141259BC0
 void sub_0000000141259BC0(Message_141259BC0* pThis)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pThis != g_0000000141E10170)
+    if (pThis != SendWhisperRequest_default_instance_)
     {
         pThis->pVtbl = g_00000001417E7E80;
         if (pThis->pFirst)

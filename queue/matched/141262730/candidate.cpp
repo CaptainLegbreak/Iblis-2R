@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,38 +260,38 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_listener_2eproto();   // 0x0000000141262F50
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F67790;   // 0x0000000141F67790
+extern void* ChannelStateChangedNotification_descriptor_;   // 0x0000000141F67790
 struct Deletable_0000000141262E60;
 struct Message_141E10208
 {
     static Deletable_0000000141262E60* default_instance_;   // 0x0000000141E10208
 };
 extern int g_0000000141749290[];   // 0x0000000141749290
-extern void* g_0000000141F67760;   // 0x0000000141F67760
-extern void* g_0000000141F67780;   // 0x0000000141F67780
+extern void* ChannelStateChangedNotification_reflection_;   // 0x0000000141F67760
+extern void* MemberAddedNotification_descriptor_;   // 0x0000000141F67780
 struct Message_141E10218
 {
     static Deletable_0000000141262E60* default_instance_;   // 0x0000000141E10218
 };
 extern const int g_0000000141749290_2[];   // 0x0000000141749290
-extern void* g_0000000141F67778;   // 0x0000000141F67778
-extern void* g_0000000141F67788;   // 0x0000000141F67788
+extern void* MemberAddedNotification_reflection_;   // 0x0000000141F67778
+extern void* MemberRemovedNotification_descriptor_;   // 0x0000000141F67788
 struct Message_141E101F8
 {
     static Deletable_0000000141262E60* default_instance_;   // 0x0000000141E101F8
 };
 extern const int g_00000001417E93E8[];   // 0x00000001417E93E8
-extern void* g_0000000141F67770;   // 0x0000000141F67770
-extern void* g_0000000141F67798;   // 0x0000000141F67798
+extern void* MemberRemovedNotification_reflection_;   // 0x0000000141F67770
+extern void* MemberStateChangedNotification_descriptor_;   // 0x0000000141F67798
 struct Message_141E10210
 {
     static Deletable_0000000141262E60* default_instance_;   // 0x0000000141E10210
 };
 extern const int g_0000000141749290_3[];   // 0x0000000141749290
-extern void* g_0000000141F67750;   // 0x0000000141F67750
-extern void* g_0000000141F67758;   // 0x0000000141F67758
-extern void* g_0000000141F67748;   // 0x0000000141F67748
-extern Deletable_0000000141262E60* g_0000000141E10200;   // 0x0000000141E10200
+extern void* MemberStateChangedNotification_reflection_;   // 0x0000000141F67750
+extern void* MemberRoleChangedNotification_descriptor_;   // 0x0000000141F67758
+extern void* MemberRoleChangedNotification_reflection_;   // 0x0000000141F67748
+extern Deletable_0000000141262E60* MemberRoleChangedNotification_default_instance_;   // 0x0000000141E10200
 extern const int g_0000000141749290_4[];   // 0x0000000141749290
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
@@ -302,32 +302,32 @@ void sub_0000000141262730()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/server/v2/channel_listener.proto"));
 #line 56 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\server\\v2\\channel_listener.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F67790 = (void*)file->message_type(0);
+    ChannelStateChangedNotification_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67790, (Message_140712050* const&)Message_141E10208::default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)ChannelStateChangedNotification_descriptor_, (Message_140712050* const&)Message_141E10208::default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F67760 = pReflection1;
-    g_0000000141F67780 = pDescriptor1;
+    ChannelStateChangedNotification_reflection_ = pReflection1;
+    MemberAddedNotification_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67780, (Message_140712050* const&)Message_141E10218::default_instance_, (const int*)g_0000000141749290_2, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)MemberAddedNotification_descriptor_, (Message_140712050* const&)Message_141E10218::default_instance_, (const int*)g_0000000141749290_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141F67778 = pReflection3;
-    g_0000000141F67788 = pDescriptor3;
+    MemberAddedNotification_reflection_ = pReflection3;
+    MemberRemovedNotification_descriptor_ = pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67788, (Message_140712050* const&)Message_141E101F8::default_instance_, (const int*)g_00000001417E93E8, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)MemberRemovedNotification_descriptor_, (Message_140712050* const&)Message_141E101F8::default_instance_, (const int*)g_00000001417E93E8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x58);
     void* pDescriptor5 = (void*)file->message_type(3);
-    g_0000000141F67770 = pReflection5;
-    g_0000000141F67798 = pDescriptor5;
+    MemberRemovedNotification_reflection_ = pReflection5;
+    MemberStateChangedNotification_descriptor_ = pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67798, (Message_140712050* const&)Message_141E10210::default_instance_, (const int*)g_0000000141749290_3, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)MemberStateChangedNotification_descriptor_, (Message_140712050* const&)Message_141E10210::default_instance_, (const int*)g_0000000141749290_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
     void* pDescriptor7 = (void*)file->message_type(4);
-    g_0000000141F67750 = pReflection7;
-    g_0000000141F67758 = pDescriptor7;
-    g_0000000141F67748 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67758, (Message_140712050* const&)g_0000000141E10200, (const int*)g_0000000141749290_4, 0x10, 0x8, -1,
+    MemberStateChangedNotification_reflection_ = pReflection7;
+    MemberRoleChangedNotification_descriptor_ = pDescriptor7;
+    MemberRoleChangedNotification_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)MemberRoleChangedNotification_descriptor_, (Message_140712050* const&)MemberRoleChangedNotification_default_instance_, (const int*)g_0000000141749290_4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
 }

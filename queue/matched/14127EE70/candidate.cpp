@@ -52,7 +52,7 @@ struct UnknownFieldSet_14127EE70
 };
 
 struct GrandChild_14127EE70;
-void sub_0000000141280C90(GrandChild_14127EE70* pThis);   // 0x0000000141280C90
+void Reset(GrandChild_14127EE70* pThis);   // 0x0000000141280C90
 
 struct GrandChild_14127EE70
 {
@@ -63,7 +63,7 @@ struct GrandChild_14127EE70
 
     void Clear()
     {
-        sub_0000000141280C90(this);
+        Reset(this);
         memset(aHasBits, 0, sizeof(aHasBits));
         tUnknown.Clear();
     }

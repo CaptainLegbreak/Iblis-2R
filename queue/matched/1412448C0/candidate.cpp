@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,33 +260,33 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_listener_2eproto();   // 0x0000000141245310
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F674D8;   // 0x0000000141F674D8
+extern void* FriendAddedNotification_descriptor_;   // 0x0000000141F674D8
 struct Deletable_00000001412451C0;
 extern Deletable_00000001412451C0* g_0000000141E100E0;   // 0x0000000141E100E0
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* g_0000000141F674F8;   // 0x0000000141F674F8
-extern void* g_0000000141F674C8;   // 0x0000000141F674C8
+extern void* FriendAddedNotification_reflection_;   // 0x0000000141F674F8
+extern void* FriendRemovedNotification_descriptor_;   // 0x0000000141F674C8
 extern Deletable_00000001412451C0* g_0000000141E100F8;   // 0x0000000141E100F8
 extern const int g_000000014174A138_2[];   // 0x000000014174A138
-extern void* g_0000000141F674E8;   // 0x0000000141F674E8
-extern void* g_0000000141F674A0;   // 0x0000000141F674A0
+extern void* FriendRemovedNotification_reflection_;   // 0x0000000141F674E8
+extern void* ReceivedInvitationAddedNotification_descriptor_;   // 0x0000000141F674A0
 extern Deletable_00000001412451C0* g_0000000141E100D0;   // 0x0000000141E100D0
 extern const int g_000000014174A138_3[];   // 0x000000014174A138
-extern void* g_0000000141F67508;   // 0x0000000141F67508
-extern void* g_0000000141F674F0;   // 0x0000000141F674F0
+extern void* ReceivedInvitationAddedNotification_reflection_;   // 0x0000000141F67508
+extern void* ReceivedInvitationRemovedNotification_descriptor_;   // 0x0000000141F674F0
 extern Deletable_00000001412451C0* g_0000000141E100E8;   // 0x0000000141E100E8
 extern const int g_000000014174A138_4[];   // 0x000000014174A138
-extern void* g_0000000141F674E0;   // 0x0000000141F674E0
-extern void* g_0000000141F674D0;   // 0x0000000141F674D0
+extern void* ReceivedInvitationRemovedNotification_reflection_;   // 0x0000000141F674E0
+extern void* SentInvitationAddedNotification_descriptor_;   // 0x0000000141F674D0
 extern Deletable_00000001412451C0* g_0000000141E100F0;   // 0x0000000141E100F0
 extern const int g_000000014174A138_5[];   // 0x000000014174A138
-extern void* g_0000000141F67500;   // 0x0000000141F67500
-extern void* g_0000000141F67510;   // 0x0000000141F67510
+extern void* SentInvitationAddedNotification_reflection_;   // 0x0000000141F67500
+extern void* SentInvitationRemovedNotification_descriptor_;   // 0x0000000141F67510
 extern Deletable_00000001412451C0* g_0000000141E100C8;   // 0x0000000141E100C8
 extern const int g_000000014174A138_6[];   // 0x000000014174A138
-extern void* g_0000000141F674A8;   // 0x0000000141F674A8
-extern void* g_0000000141F674B8;   // 0x0000000141F674B8
-extern void* g_0000000141F674B0;   // 0x0000000141F674B0
+extern void* SentInvitationRemovedNotification_reflection_;   // 0x0000000141F674A8
+extern void* UpdateFriendStateNotification_descriptor_;   // 0x0000000141F674B8
+extern void* UpdateFriendStateNotification_reflection_;   // 0x0000000141F674B0
 extern Deletable_00000001412451C0* g_0000000141E100D8;   // 0x0000000141E100D8
 extern const int g_000000014174A138_7[];   // 0x000000014174A138
 
@@ -298,44 +298,44 @@ void sub_00000001412448C0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v2/friends_listener.proto"));
 #line 62 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\friends_listener.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F674D8 = (void*)file->message_type(0);
+    FriendAddedNotification_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F674D8, (Message_140712050* const&)g_0000000141E100E0, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)FriendAddedNotification_descriptor_, (Message_140712050* const&)g_0000000141E100E0, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F674F8 = pReflection1;
-    g_0000000141F674C8 = pDescriptor1;
+    FriendAddedNotification_reflection_ = pReflection1;
+    FriendRemovedNotification_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F674C8, (Message_140712050* const&)g_0000000141E100F8, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)FriendRemovedNotification_descriptor_, (Message_140712050* const&)g_0000000141E100F8, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141F674E8 = pReflection3;
-    g_0000000141F674A0 = pDescriptor3;
+    FriendRemovedNotification_reflection_ = pReflection3;
+    ReceivedInvitationAddedNotification_descriptor_ = pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F674A0, (Message_140712050* const&)g_0000000141E100D0, (const int*)g_000000014174A138_3, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)ReceivedInvitationAddedNotification_descriptor_, (Message_140712050* const&)g_0000000141E100D0, (const int*)g_000000014174A138_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor5 = (void*)file->message_type(3);
-    g_0000000141F67508 = pReflection5;
-    g_0000000141F674F0 = pDescriptor5;
+    ReceivedInvitationAddedNotification_reflection_ = pReflection5;
+    ReceivedInvitationRemovedNotification_descriptor_ = pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F674F0, (Message_140712050* const&)g_0000000141E100E8, (const int*)g_000000014174A138_4, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)ReceivedInvitationRemovedNotification_descriptor_, (Message_140712050* const&)g_0000000141E100E8, (const int*)g_000000014174A138_4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor7 = (void*)file->message_type(4);
-    g_0000000141F674E0 = pReflection7;
-    g_0000000141F674D0 = pDescriptor7;
+    ReceivedInvitationRemovedNotification_reflection_ = pReflection7;
+    SentInvitationAddedNotification_descriptor_ = pDescriptor7;
     GeneratedMessageReflection_140712050* pReflection9 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F674D0, (Message_140712050* const&)g_0000000141E100F0, (const int*)g_000000014174A138_5, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)SentInvitationAddedNotification_descriptor_, (Message_140712050* const&)g_0000000141E100F0, (const int*)g_000000014174A138_5, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor9 = (void*)file->message_type(5);
-    g_0000000141F67500 = pReflection9;
-    g_0000000141F67510 = pDescriptor9;
+    SentInvitationAddedNotification_reflection_ = pReflection9;
+    SentInvitationRemovedNotification_descriptor_ = pDescriptor9;
     GeneratedMessageReflection_140712050* pReflection11 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67510, (Message_140712050* const&)g_0000000141E100C8, (const int*)g_000000014174A138_6, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)SentInvitationRemovedNotification_descriptor_, (Message_140712050* const&)g_0000000141E100C8, (const int*)g_000000014174A138_6, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor11 = (void*)file->message_type(6);
-    g_0000000141F674A8 = pReflection11;
-    g_0000000141F674B8 = pDescriptor11;
-    g_0000000141F674B0 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F674B8, (Message_140712050* const&)g_0000000141E100D8, (const int*)g_000000014174A138_7, 0x10, 0x8, -1,
+    SentInvitationRemovedNotification_reflection_ = pReflection11;
+    UpdateFriendStateNotification_descriptor_ = pDescriptor11;
+    UpdateFriendStateNotification_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)UpdateFriendStateNotification_descriptor_, (Message_140712050* const&)g_0000000141E100D8, (const int*)g_000000014174A138_7, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
 }

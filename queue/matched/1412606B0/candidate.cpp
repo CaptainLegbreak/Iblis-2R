@@ -12,7 +12,7 @@ struct Metadata_00000001412606B0
 };
 
 struct Deletable_000000014125F150;
-extern Deletable_000000014125F150* g_0000000141E101C8;   // 0x0000000141E101C8
+extern Deletable_000000014125F150* GetStateResponse_default_instance_;   // 0x0000000141E101C8
 
 struct Deletable_000000014125F150
 {
@@ -22,7 +22,7 @@ struct Deletable_000000014125F150
     Deletable_000000014125F150* pField;   // 0x18
 
     unsigned char* Serialize(unsigned char* pTarget);
-    const Deletable_000000014125F150& Field() const { return pField ? *pField : *g_0000000141E101C8->pField; }
+    const Deletable_000000014125F150& Field() const { return pField ? *pField : *GetStateResponse_default_instance_->pField; }
 };
 
 

@@ -59,7 +59,7 @@ struct SubMessage_14124E410
 };
 
 struct Message_14124E410;
-extern Message_14124E410* g_0000000141E10118;   // 0x0000000141E10118
+extern Message_14124E410* Notification_default_instance_;   // 0x0000000141E10118
 
 // A generated message with a string field, two sub-messages and a repeated field.
 struct Message_14124E410 : Base_1407146B0
@@ -80,7 +80,7 @@ struct Message_14124E410 : Base_1407146B0
         }
         else
             pVtbl = g_00000001417E5868;
-        if (this != g_0000000141E10118)
+        if (this != Notification_default_instance_)
         {
             if (pMessage20)
                 pMessage20->DeletingDestructor(1);

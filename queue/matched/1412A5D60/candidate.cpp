@@ -8,7 +8,7 @@ struct UnknownFields_1412A5D60
 
 sub_000000014122C650Res* sub_0000000140713C40(int nField, void* pValue, sub_000000014122C650Res* pTarget);   // 0x0000000140713C40
 sub_000000014122C650Res* sub_0000000140711FE0(int nField, void* pValue, sub_000000014122C650Res* pTarget);   // 0x0000000140711FE0
-sub_000000014122C650Res* sub_0000000140AB2E30(void* pExtensions, int nStart, int nEnd, sub_000000014122C650Res* pTarget);   // 0x0000000140AB2E30
+sub_000000014122C650Res* Serialize(void* pExtensions, int nStart, int nEnd, sub_000000014122C650Res* pTarget);   // 0x0000000140AB2E30
 sub_000000014122C650Res* Get(UnknownFields_1412A5D60** ppMetadata, sub_000000014122C650Res* pTarget);   // 0x0000000140A6CCA0
 
 struct Message_1412A5D60
@@ -35,7 +35,7 @@ sub_000000014122C650Res* sub_00000001412A5D60(Message_1412A5D60* pThis, sub_0000
     {
         pTarget = sub_0000000140711FE0(2, pThis->pSecond, pTarget);
     }
-    pTarget = sub_0000000140AB2E30(pThis->tExtensions, 100, 10000, pTarget);
+    pTarget = Serialize(pThis->tExtensions, 100, 10000, pTarget);
     UnknownFields_1412A5D60* pFields = pThis->pMetadata;
     if (pFields && pFields->pFields)
     {

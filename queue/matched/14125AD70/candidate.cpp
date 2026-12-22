@@ -16,13 +16,13 @@ struct Message_14125AD70
     SubMessage_14125AD70* pFirst;                 // 0x18
     SubMessage_14125AD70* pSecond;                // 0x20
 };
-extern Message_14125AD70* g_0000000141E10198;   // 0x0000000141E10198
+extern Message_14125AD70* SetTypingIndicatorRequest_default_instance_;   // 0x0000000141E10198
 
 // 0x000000014125AD70
 void sub_000000014125AD70(Message_14125AD70* pThis)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pThis != g_0000000141E10198)
+    if (pThis != SetTypingIndicatorRequest_default_instance_)
     {
         pThis->pVtbl = g_00000001417E7C20;
         if (pThis->pFirst)

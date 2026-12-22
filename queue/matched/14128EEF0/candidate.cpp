@@ -476,7 +476,7 @@ void sub_000000014128EC70();   // 0x000000014128EC70
 
 // file-local: the link knew that no pointer reaches a default instance's pointer
 extern const char g_00000001417EE4C0[];   // 0x00000001417EE4C0
-static struct IProvider* g_141E103D8;   // 0x0000000141E103D8
+static struct IProvider* BGSFieldOptions_default_instance_;   // 0x0000000141E103D8
 static struct IProvider* g_141E103B8;   // 0x0000000141E103B8
 static struct IProvider* g_0000000141F67B90;   // 0x0000000141F67B90
 static struct IProvider* default_instance_;   // 0x0000000141E103A0
@@ -503,9 +503,9 @@ inline const void* DefaultInstance_141DEB038()
 // The message's default instance, registering its file first when needed.
 inline const void* DefaultInstance_141E103D8()
 {
-    if (g_141E103D8 == nullptr)
+    if (BGSFieldOptions_default_instance_ == nullptr)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2ffield_options_2eproto();
-    return g_141E103D8;
+    return BGSFieldOptions_default_instance_;
 }
 // The message's default instance, registering its file first when needed.
 inline const void* DefaultInstance_141E103B8()
@@ -517,9 +517,9 @@ inline const void* DefaultInstance_141E103B8()
 // The message's default instance, registering the file first when needed.
 inline const void* DefaultInstance12_14128EEF0()
 {
-    if (g_141E103D8 == nullptr)
+    if (BGSFieldOptions_default_instance_ == nullptr)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2ffield_options_2eproto();
-    return g_141E103D8;
+    return BGSFieldOptions_default_instance_;
 }
 static struct IProvider* g_0000000141E10398;   // 0x0000000141E10398
 // The message's default instance, registering the file first when needed.
@@ -663,7 +663,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2ffield_option
     protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2frange_2eproto();
     sub_0000000140A808C0(g_00000001417EE4C0, 2054);
     InternalRegisterGeneratedFile("bgs/low/pb/client/global_extensions/field_options.proto", (void (*)(void*, void*))&sub_000000014128EA90);
-    g_141E103D8 = (IProvider*)new Object1_14128EEF0;
+    BGSFieldOptions_default_instance_ = (IProvider*)new Object1_14128EEF0;
     g_141E103B8 = (IProvider*)new Object2_14128EEF0;
     g_0000000141F67B90 = (IProvider*)new Object3_14128EEF0();
     default_instance_ = (IProvider*)new Object4_14128EEF0;

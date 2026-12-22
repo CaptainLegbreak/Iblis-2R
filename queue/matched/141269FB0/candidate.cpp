@@ -17,16 +17,16 @@ extern Deletable_0000000140714120* g_141E10258;   // 0x0000000141E10258
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140714120* g_141E10260;   // 0x0000000141E10260
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern void* g_141F677E0;   // 0x0000000141F677E0
-extern void* g_141F67818;   // 0x0000000141F67818
-extern void* g_141F677E8;   // 0x0000000141F677E8
-extern void* g_141F67808;   // 0x0000000141F67808
-extern void* g_141F67800;   // 0x0000000141F67800
-extern void* g_141F67810;   // 0x0000000141F67810
-extern void* g_141F67840;   // 0x0000000141F67840
-extern void* g_141F677D0;   // 0x0000000141F677D0
+extern void* NO_RESPONSE_descriptor_;   // 0x0000000141F677E0
+extern void* Address_descriptor_;   // 0x0000000141F67818
+extern void* ProcessId_descriptor_;   // 0x0000000141F677E8
+extern void* ObjectAddress_descriptor_;   // 0x0000000141F67808
+extern void* NoData_descriptor_;   // 0x0000000141F67800
+extern void* ErrorInfo_descriptor_;   // 0x0000000141F67810
+extern void* FanoutTarget_descriptor_;   // 0x0000000141F67840
+extern void* Header_descriptor_;   // 0x0000000141F677D0
 void sub_141269F20(void* pArg1, void* pArg2);   // 0x0000000141269F20
-void sub_14126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 void* sub_140A69D80();   // 0x0000000140A69D80
 void* sub_140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
 
@@ -35,12 +35,12 @@ void* sub_0000000141269FB0(void* pArg1, void* pArg2)
 {
     sub_141269F20(pArg1, pArg2);
     Deletable_0000000140714120* d; void* n; void* r;
-    d = g_141E10240; if (!d) { sub_14126A2D0(); d = g_141E10240; } n = g_141F677E0; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
-    d = g_141E10250; if (!d) { sub_14126A2D0(); d = g_141E10250; } n = g_141F67818; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
-    d = g_141E10248; if (!d) { sub_14126A2D0(); d = g_141E10248; } n = g_141F677E8; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
-    d = g_141E10268; if (!d) { sub_14126A2D0(); d = g_141E10268; } n = g_141F67808; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
-    d = g_141E10230; if (!d) { sub_14126A2D0(); d = g_141E10230; } n = g_141F67800; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
-    d = g_141E10238; if (!d) { sub_14126A2D0(); d = g_141E10238; } n = g_141F67810; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
-    d = g_141E10258; if (!d) { sub_14126A2D0(); d = g_141E10258; } n = g_141F67840; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
-    d = g_141E10260; if (!d) { sub_14126A2D0(); d = g_141E10260; } n = g_141F677D0; r = sub_140A69D80(); return sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
+    d = g_141E10240; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto(); d = g_141E10240; } n = NO_RESPONSE_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
+    d = g_141E10250; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto(); d = g_141E10250; } n = Address_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
+    d = g_141E10248; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto(); d = g_141E10248; } n = ProcessId_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
+    d = g_141E10268; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto(); d = g_141E10268; } n = ObjectAddress_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
+    d = g_141E10230; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto(); d = g_141E10230; } n = NoData_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
+    d = g_141E10238; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto(); d = g_141E10238; } n = ErrorInfo_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
+    d = g_141E10258; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto(); d = g_141E10258; } n = FanoutTarget_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
+    d = g_141E10260; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto(); d = g_141E10260; } n = Header_descriptor_; r = sub_140A69D80(); return sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
 }

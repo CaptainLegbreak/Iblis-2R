@@ -122,7 +122,7 @@ inline unsigned char* WriteUInt64ToArray(unsigned long long nValue, unsigned cha
 }
 
 struct Message_141292CF0;
-extern Message_141292CF0* g_0000000141E103D0;   // 0x0000000141E103D0
+extern Message_141292CF0* UnsignedFieldRestriction_default_instance_;   // 0x0000000141E103D0
 
 struct Message_141292CF0
 {
@@ -134,7 +134,7 @@ struct Message_141292CF0
 
     const Sub_141292CF0& sub() const
     {
-        return pSub ? *pSub : *g_0000000141E103D0->pSub;
+        return pSub ? *pSub : *UnsignedFieldRestriction_default_instance_->pSub;
     }
 
     int values_size() const

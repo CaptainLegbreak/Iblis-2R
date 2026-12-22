@@ -18,7 +18,7 @@ struct sub_000000014122C650Inner
     sub_000000014122C650Res* Get(sub_000000014122C650Res* pOut);   // 0x0000000140A6CCA0
 };
 
-sub_000000014122C650Res* sub_0000000140A6C790(int nField, void* pSource, sub_000000014122C650Res* pOut);   // 0x0000000140A6C790
+sub_000000014122C650Res* WireFormatLite_WriteFixed64ToArray(int nField, void* pSource, sub_000000014122C650Res* pOut);   // 0x0000000140A6C790
 sub_000000014122C650Res* sub_0000000140713C40(int nMode, void* pSource, sub_000000014122C650Res* pOut);   // 0x0000000140713C40
 
 struct Strc_141278AA0
@@ -35,7 +35,7 @@ struct Strc_141278AA0
 sub_000000014122C650Res* Strc_141278AA0::Get(sub_000000014122C650Res* pOut)
 {
     if (static_cast<unsigned char>(nFlags) & 1)
-        pOut = sub_0000000140A6C790(1, pFirst, pOut);
+        pOut = WireFormatLite_WriteFixed64ToArray(1, pFirst, pOut);
     bool bSecond = (nFlags >> 1) & 1;
     if (bSecond)
         pOut = sub_0000000140713C40(2, pSecond, pOut);

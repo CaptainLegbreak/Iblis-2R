@@ -55,7 +55,7 @@ struct Owned_1412A4880
     virtual void Destroy(unsigned int nFlags);
 };
 struct Deletable_00000001412A4480;
-extern Deletable_00000001412A4480* g_0000000141E10488;   // 0x0000000141E10488
+extern Deletable_00000001412A4480* Invitation_default_instance_;   // 0x0000000141E10488
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 void sub_0000000140AA96B0(void* p0);   // 0x0000000140AA96B0
 
@@ -80,7 +80,7 @@ Message_1412A4880* sub_00000001412A4880(Message_1412A4880* pThis, unsigned int n
     DestroyString_1412A4880(pThis->p58);
     DestroyString_1412A4880(pThis->p60);
     DestroyString_1412A4880(pThis->p68);
-    if (pThis != reinterpret_cast<Message_1412A4880*>(g_0000000141E10488))
+    if (pThis != reinterpret_cast<Message_1412A4880*>(Invitation_default_instance_))
     {
         if (pThis->p48)
             pThis->p48->Destroy(1);

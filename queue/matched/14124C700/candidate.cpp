@@ -17,10 +17,10 @@ extern Deletable_0000000140714120* g_0000000141E10108;   // 0x0000000141E10108
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140714120* g_0000000141E10118;   // 0x0000000141E10118
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern void* g_0000000141F67538;   // 0x0000000141F67538
-extern void* g_0000000141F67550;   // 0x0000000141F67550
-extern void* g_0000000141F67530;   // 0x0000000141F67530
-extern void* g_0000000141F67560;   // 0x0000000141F67560
+extern void* UserDescription_descriptor_;   // 0x0000000141F67538
+extern void* Filter_descriptor_;   // 0x0000000141F67550
+extern void* SendNotificationOptions_descriptor_;   // 0x0000000141F67530
+extern void* Notification_descriptor_;   // 0x0000000141F67560
 
 void sub_000000014124C670(void* p1, void* p2);   // 0x000000014124C670
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();   // 0x000000014124C8F0
@@ -37,7 +37,7 @@ void* sub_000000014124C700(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();
         pFirst = g_0000000141E10100;
     }
-    void* pFirstName = g_0000000141F67538;
+    void* pFirstName = UserDescription_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_0000000140714120* pSecond = g_0000000141E10110;
@@ -46,7 +46,7 @@ void* sub_000000014124C700(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();
         pSecond = g_0000000141E10110;
     }
-    void* pSecondName = g_0000000141F67550;
+    void* pSecondName = Filter_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
     Deletable_0000000140714120* pThird = g_0000000141E10108;
@@ -55,7 +55,7 @@ void* sub_000000014124C700(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();
         pThird = g_0000000141E10108;
     }
-    void* pThirdName = g_0000000141F67530;
+    void* pThirdName = SendNotificationOptions_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pThirdName, reinterpret_cast<Owned_140718EE0*>(pThird));
     Deletable_0000000140714120* pFourth = g_0000000141E10118;
@@ -64,7 +64,7 @@ void* sub_000000014124C700(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();
         pFourth = g_0000000141E10118;
     }
-    void* pFourthName = g_0000000141F67560;
+    void* pFourthName = Notification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pFourthName, reinterpret_cast<Owned_140718EE0*>(pFourth));
 }

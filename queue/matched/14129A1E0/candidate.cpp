@@ -89,13 +89,13 @@ struct Child_14129A1E0
     unsigned int nCachedSize;               // 0x3C
 };
 
-unsigned char* sub_000000014129C0B0(Child_14129A1E0* pMessage, unsigned char* pTarget);        // 0x000000014129C0B0
+unsigned char* SerializeWithCachedSizesToArray(Child_14129A1E0* pMessage, unsigned char* pTarget);        // 0x000000014129C0B0
 
 inline unsigned char* WriteMessageNoVirtualToArray(int nField, Child_14129A1E0* pValue, unsigned char* pTarget)
 {
     pTarget = WriteTagToArray(static_cast<unsigned int>((nField << 3) | 2), pTarget);
     pTarget = WriteVarint32ToArray(pValue->nCachedSize, pTarget);
-    return sub_000000014129C0B0(pValue, pTarget);
+    return SerializeWithCachedSizesToArray(pValue, pTarget);
 }
 
 struct Object_14129A500
@@ -116,7 +116,7 @@ struct Object_14129A500
     unsigned char* Serialize(unsigned char* pTarget);
 };
 
-extern Object_14129A500* g_0000000141E10438;   // 0x0000000141E10438
+extern Object_14129A500* ChannelDescription_default_instance_;   // 0x0000000141E10438
 
 unsigned char* sub_000000014118EFD0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x000000014118EFD0
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
@@ -125,11 +125,11 @@ unsigned char* sub_000000014118EFD0(int nField, IMessage* pMessage, unsigned cha
 unsigned char* Object_14129A500::Serialize(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
-        pTarget = sub_000000014118EFD0(1, pFirst ? pFirst : g_0000000141E10438->pFirst, pTarget);
+        pTarget = sub_000000014118EFD0(1, pFirst ? pFirst : ChannelDescription_default_instance_->pFirst, pTarget);
     if (HasBit(1))
         pTarget = sub_0000000140719C70(2, nThird, pTarget);
     if (HasBit(2))
-        pTarget = WriteMessageNoVirtualToArray(3, pSecond ? pSecond : g_0000000141E10438->pSecond, pTarget);
+        pTarget = WriteMessageNoVirtualToArray(3, pSecond ? pSecond : ChannelDescription_default_instance_->pSecond, pTarget);
     if (tMetadata.HasFields())
         return tMetadata.Get(pTarget);
     return pTarget;
