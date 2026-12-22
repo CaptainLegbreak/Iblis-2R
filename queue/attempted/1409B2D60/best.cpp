@@ -58,14 +58,9 @@ struct Owner_1409B2D60
     Handler_1409B2D60* GetHandler(unsigned int nTypeId)
     {
         tLock.Enter();
-        if (nTypeId < nHandlers)
-        {
-            Handler_1409B2D60* pHandler = ppHandlers[nTypeId];
-            tLock.Leave();
-            return pHandler;
-        }
+        Handler_1409B2D60* pHandler = nTypeId < nHandlers ? ppHandlers[nTypeId] : nullptr;
         tLock.Leave();
-        return nullptr;
+        return pHandler;
     }
 };
 
