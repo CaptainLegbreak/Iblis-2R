@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:12:53Z",
+  "released": "2026-12-22 09:27:09Z",
+  "reason": "Structure right (540 of 541 bytes): the inlined CreatePlacedResource reads the result's kind separately in the failing and the succeeding arm (movzx eax,[rsp+40]; jmp / xor al,al) before one test; ours tests the memory once. Argument loads for the D3D call are scheduled earlier in ours. ErrorInfo returned, assigned, by pointer, by reference, if-init and bool operators tried.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "Device_0000000140A31210::CreatePlacedBuffer: ours is 540 bytes, the original is 541",
+  "best": true
+ }
+]
