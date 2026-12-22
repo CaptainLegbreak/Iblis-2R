@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C67130",
+ "target": "Owner_140C67130::sub_0000000140C67130",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::~Function_14008F8C0, ??_GFunction_14008F8C0@@QEAAPEAXI@Z, Message_00000001411765B0::Message_00000001411765B0, Message_000000014119D330::Message_000000014119D330, Channel_140C67130::Channel_140C67130, Channel_140C67130::~Channel_140C67130, ??BChannel_140C67130@@QEBAAEBUMessage_000000014119D330@@XZ, Channel_140C67130::CopyFrom, Str_140C67130::Str_140C67130, Str_140C67130::~Str_140C67130, Services_140C67130::HashKey, Services_140C67130::Get, KeptCallback_140C67130::KeptCallback_140C67130, KeptCallback_140C67130::~KeptCallback_140C67130, Object_141107360::Object_141107360, Left_140C67130::Left_140C67130, Left_140C67130::Left_140C67130, Left_140C67130::~Left_140C67130, LeftImpl_140C67130::LeftImpl_140C67130, OnLeft_140C67130, ?0ULeftImpl_140C67130, Service_140C67130::Post, ?0UFunctionImpl_140C67130"
+ ],
+ "functions_verified": [
+  "0x0000000140C67130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5b0e83afb98bddb5b37e1e4f8f52d3bfb9397601e851ce289a7fe4191906d612",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:52:30",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": []
+}
