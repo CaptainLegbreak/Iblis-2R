@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F04E40",
+ "target": "sub_0000000140F04E40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedLock_140F04E40::SharedLock_140F04E40, SharedLock_140F04E40::~SharedLock_140F04E40"
+ ],
+ "functions_verified": [
+  "0x0000000140F04E40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0219344ed7aabf14d77e3125de429bee772225221c744d43d8c561b984587f21",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 14:51:29",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-15 13:30:31",
+   "released": "2026-12-15 13:34:35",
+   "reason": "Same size, 15 bytes differ, all register assignment: original keeps this in rbx, the masked flags in edi, &world->pShared in rsi and the index in edx; ours rotates them (this rdi, flags esi, guard rbx, index ecx). Shape in candidate: flags (&~0xE | f&0xE) at +0xAC, then if index>=0 a conditional shared-lock guard (lock taken only when +0x10 > 1) around flags[(unsigned)idx] = (b|0xE) & ~f. Tried local orders, block vs early return, world local.",
+   "compiles": 17,
+   "distance": 15,
+   "last_problem": "sub_0000000140F04E40: 15 byte(s) differ, first at +0x2: ours 74 24 10 57 48 83 ec 20 / original 5c 24 10 57 48 83 ec 20",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:15:14"
+}

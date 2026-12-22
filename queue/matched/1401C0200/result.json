@@ -1,0 +1,119 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401C0200",
+ "target": "Self_1401C0200::sub_00000001401C0200",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_1402C1610::SkillFormulaContext::BindOwner, Known_1402C1610::SkillFormulaContext::BindOperands, Known_1402C1610::SkillFormulaContext::SkillFormulaContext, Known_14027EBF0::PATH_GetRoom, Version, PathX, PathY, X, Y, Distance, Town"
+ ],
+ "functions_verified": [
+  "0x000000014006CD90",
+  "0x0000000140076480",
+  "0x00000001400CA380",
+  "0x00000001401C0200",
+  "0x000000014027EBF0",
+  "0x00000001402C1610"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x4e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x000000014006CD90"
+  },
+  {
+   "at": "+0xdf",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001402C1610"
+  },
+  {
+   "at": "+0x4e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001400CA380"
+  },
+  {
+   "at": "+0x74",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001400CA380"
+  },
+  {
+   "at": "+0x9a",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001400CA380"
+  },
+  {
+   "at": "+0x33",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x0000000140076480"
+  },
+  {
+   "at": "+0x59",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x0000000140076480"
+  },
+  {
+   "at": "+0x7f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x0000000140076480"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "54ad618d0eb1afe7f484a5b91caa0fc72db5ca037682d0e35c97b372fa6ec648",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:13:47",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 15:17:13",
+   "released": "2026-12-19 15:21:17",
+   "reason": "Two full primary source bodies495 then literal CLIENTS/actualPATH getter+distance502/native503; broad type/range/zero/coordinate register colors remain, notonebytehit. All3formals/canonicalopaquehelpers preserved, no RAgrammar.",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "sub_00000001401C0200: ours is 502 bytes, the original is 503",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:15:14"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EDEE40",
+ "target": "View_140EDEE40::sub_0000000140EDEE40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindOffsets_140EDEE40, <lambda_4c0aad51d28f0a1b170ed77b72e579ca>::operator(), <lambda_4c0aad51d28f0a1b170ed77b72e579ca>::<lambda_4c0aad51d28f0a1b170ed77b72e579ca>, Value_140EDEE40::Value_140EDEE40, Value_140EDEE40::Value_140EDEE40, Value_140EDEE40::operator=, <lambda_14ed514b0576c4dbb06cf8141ea1b50b>::operator(), <lambda_14ed514b0576c4dbb06cf8141ea1b50b>::<lambda_14ed514b0576c4dbb06cf8141ea1b50b>"
+ ],
+ "functions_verified": [
+  "0x0000000140EDEE40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bfc4fbb18739c8eb062d3bf17d9416437661992154ab06deb9f2296914354f04",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:06:45",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 20:53:57",
+   "released": "2026-12-16 21:02:49",
+   "reason": "Captured predicate208 B vs209 B; index/layout preserved registers and initial scheduling differ; full source and grounded probes in NOTES",
+   "compiles": 6,
+   "distance": 1001,
+   "last_problem": "View_140EDEE40::sub_0000000140EDEE40: ours is 201 bytes, the original is 209",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:15:14"
+}

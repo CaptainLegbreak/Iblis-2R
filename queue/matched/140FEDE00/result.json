@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FEDE00",
+ "target": "sub_0000000140FEDE00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, BlockBase_140FEDE00::BlockBase_140FEDE00, Block_140FEDE00::Block_140FEDE00"
+ ],
+ "functions_verified": [
+  "0x0000000140FEDE00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9589315a72f40bda1b64e72e962c0104a4f624fb7d5c9184f4a96bd8d931a684",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 14:54:39",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:11:58Z",
+   "released": "2026-12-21 03:19:47Z",
+   "reason": "16 bytes off: saved-register choice only (twin of 140FD8110)",
+   "compiles": 4,
+   "distance": 16,
+   "last_problem": "sub_0000000140FEDE00: 16 byte(s) differ, first at +0x1d: ours f8 45 33 c0 48 8b f2 48 / original f0 45 33 c0 48 8b ea 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:15:14"
+}

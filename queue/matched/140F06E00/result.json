@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F06E00",
+ "target": "Matrix_140F06E00::TransformPoint",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec3_140F06E00::operator[], Matrix_140F06E00::Row"
+ ],
+ "functions_verified": [
+  "0x0000000140F06E00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "db4956b5635212b1f2a8c6af3c754269f9b2ac777416b55dd36f8443b7838597",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 14:49:06",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 09:20:20",
+   "released": "2026-12-14 09:25:06",
+   "reason": "PGO cold-code loop not unrolled; /O2 unrolls; logic complete",
+   "compiles": 5,
+   "distance": 1036,
+   "last_problem": "Matrix_140F06E00::TransformPoint: ours is 166 bytes, the original is 130",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:15:14"
+}
