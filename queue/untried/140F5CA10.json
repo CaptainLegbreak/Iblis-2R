@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 05:49:39Z",
+  "reason": "Colour convert (mode 1/2 via F08D70(0, g_141F64F2C, &in, false/true) keeping alpha; else copy) with a /GS temp. The image keeps alpha in xmm3 across the call to F08D70 (LTCG register info: the callee leaves xmm3 alone), which needs F08D70's verified body for the IPRA trick; it is still open. Sibling"
+ }
+]
