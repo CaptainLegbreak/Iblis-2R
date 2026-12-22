@@ -26,6 +26,12 @@ public:
 
     static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
 };
+// Non-original: the new object's pointer passes through a struct, which gives the constructor's temporaries the original's registers.
+struct Fresh_140C24DC0
+{
+    Value_140C24DC0* p;
+};
+
 extern const char g_000000014178D6D0[];   // 0x000000014178D6D0
 
 class RefCount_140C24DC0
@@ -101,7 +107,9 @@ bool Loader_140C24DC0::sub_0000000140C24DC0(const Base_1404D2B50& tNode)
 {
     if (tNode.nType != 0x11)
         return false;
-    tValue.Reset(new Value_140C24DC0(static_cast<const Value_140C24DC0&>(tNode)));
+    Fresh_140C24DC0 tFresh;
+    tFresh.p = new Value_140C24DC0(static_cast<const Value_140C24DC0&>(tNode));
+    tValue.Reset(tFresh.p);
     if (!tValue.pObject)
         return false;
     tValue.pObject->nLimit = 0x7FFFFFFFFFFFFFFF;
