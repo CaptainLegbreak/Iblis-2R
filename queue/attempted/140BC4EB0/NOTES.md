@@ -14,3 +14,9 @@ inline unsigned Digit_140BC4EB0(char c){if((unsigned char)(c-'0')<=9)return c-'0
 unsigned sub_0000000140BC4EB0(Source_140BC4EB0* source){auto p=source->text;char c=*p++;while(Space_140BC4EB0(c))c=*p++;char sign=c;if(c=='+'||c=='-')c=*p++;bool overflow=false;unsigned value=0;for(;;){auto digit=Digit_140BC4EB0(c);if(digit>=10)break;if(value>0x19999999u||(value==0x19999999u&&digit>5)){overflow=true;c=*p++;continue;}value=value*10+digit;c=*p++;}if(overflow)value=~0u;if(sign=='-'&&!overflow)value=0-value;return value;}
 
 ```
+
+## 2r-l4k9 (claude-cloud-l4), 2026-12-22 01:44:31Z
+
+# 0x140BC4EB0 (lane 4, 2r-l4k9)
+
+best.cpp has everything after the white-space loop identical, including the digit decoder, the overflow test and the sign. Only the white-space loop differs: the original has its own read block (movzx/inc/jmp head) after the two tests; ours always jumps back to the first read of the function, so 8 bytes are missing. The goto form (best.cpp) gives the loop-head alignment; while/for/do forms drop it. A switch on the six white-space characters is much worse. Untried: the first read written differently from the loop read so the compiler cannot merge them.
