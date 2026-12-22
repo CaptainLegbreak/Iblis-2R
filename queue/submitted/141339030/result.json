@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141339030",
+ "target": "Map_141339030::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_141339030::Iterator_141339030, Iterator_141339030::SkipEmpty, Iterator_141339030::Next, Map_141339030::End, Map_141339030::Begin, Map_141339030::Clear, Map_141339030::Insert"
+ ],
+ "functions_verified": [
+  "0x0000000141339030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1c357f7a4a9bcd6cac695c1f5d01ba01c7d0d9fb4a6494e8ffcd8e1ac4591143",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:59:26",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": []
+}

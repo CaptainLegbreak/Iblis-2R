@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141145560",
+ "target": "Table_141145560::sub_0000000141145560",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_141145560::Iterator_141145560, Iterator_141145560::SkipEmpty, Iterator_141145560::Next, Map_141145560::End, Map_141145560::Begin, Delete_141145560, Each_141145560"
+ ],
+ "functions_verified": [
+  "0x0000000141145560"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b549d778acc69d1770018eba889fa960b9b15e88e983fb3e3de95805cc465219",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:59:26",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:34:02Z",
+   "released": "2026-12-22 06:40:02Z",
+   "reason": "Hash table destroy-all: for each node (next +0, value +0x10) call value->vtbl[0](1), then tail-call 140085E30 (clear). candidate.cpp has the right logic but MSVC keeps our 3-word iterator {node, bucket, end} in registers (179 bytes); the original builds begin()'s iterator on the stack at rsp+0x20, advances it in memory, then copies it (movups + movsd) into the loop variable at rsp+0x40 from both the null-buckets and normal paths. Tried a ctor + SkipEmpty member, a ConstIterator base class, and an explicit copy; none kept it in memory, plain or LTCG.",
+   "compiles": 1,
+   "distance": 1103,
+   "last_problem": "Table_141145560::sub_0000000141145560: ours is 179 bytes, the original is 282",
+   "best": true
+  }
+ ]
+}
