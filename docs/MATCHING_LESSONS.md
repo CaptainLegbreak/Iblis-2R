@@ -1622,3 +1622,24 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
   original by declaration (0x14121E2A0, 0x141220F50).
 - **One byte, the SIB order of a repeated string's element load**: a compiler tie-break, open (0x1413F93C0 lists what has no effect).
 - **An erase's `first != last` that the compiler threads away**: compare the byte distance, `(char*)first - (char*)last` (0x140338B60).
+
+## Growing an array, near twins, protobuf merges (chat 2r-cx7a, 2026-12-21)
+
+- **Growing an array** by half plus 8 (188 functions hold this code: `test n,n; jne; lea r,[n+8]; jmp; mov eax,n; lea r,[n+8]; shr eax,1`).
+  Keep the two arms and the overflow test in the second:
+  `if (!n) g = n + 8; else { g = n + 8 + (n >> 1); if (g < n) return ...; }`. Where the original computes `index + 1`
+  again after growing, declare `n` inside the `if (index >= capacity)` block and write `size = index + 1` after it
+  (0x140941650, 0x1407E72D0, 0x140F0F2C0); where it keeps it in a register, declare it before the `if` (0x1407ECDB0).
+- **A realloc helper that shares its `return false`**: write `if (!p->SetCapacity(g)) return false; return true;`, not
+  `return p->SetCapacity(g);` (0x1407FC2B0, 0x140F544C0).
+- **A guard object's stack slot**: an early return (`if (!x) return this;`) instead of a block around the guard moved it to the
+  other home slot (0x140944480).
+- **A stack cookie with a 12-byte vector**: the vector holds `float a[3]` filled in a loop and is copied by a constructor that
+  loops as well; three named floats give no cookie (0x140938EA0, 22 bytes open).
+- **A sub-message merge** (`mutable_x()->MergeFrom(from.x())`) needs `// iblis: std:c++17`: the object is evaluated before the argument.
+  The same goes for `factory()->Register(name, fn)`.
+- **A has-bits test with another mask than 0xFF**: protoc shifts the mask by the block's first field, `0xffu << (1 % 32)` is 0x1FE (0x141408DD0).
+- **An unused save of r14** (0x14093F770, 0x140F15BE0, 0x1413B3570): the original dropped a value after allocating registers;
+  the callee-saved registers are then shifted by one against ours. No source found yet.
+- Before writing anything by hand, run `contrib/families/near/near.py` and `sim.py`: a solved function that differs by one offset is
+  the cheapest start there is.

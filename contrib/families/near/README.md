@@ -1,0 +1,27 @@
+# Functions that are nearly a solved one
+
+Everything here reads the image and the queue and writes drafts to `work/<VA>/`. Read a draft, copy it to
+`candidate.cpp`, match and submit it as usual. Run the scripts from anywhere with `python3`.
+
+**Find work**
+- `near.py`: open functions whose code equals a solved one's up to numbers (offsets, sizes, constants).
+- `sim.py`: open functions at least 90 % like a solved one, instruction by instruction (522 on 2026-12-21; takes minutes).
+- `neardiff.py <VA> <TWIN> [context]`: what differs between the two.
+- `grep_code.py <byte regex>`: every function whose code holds a pattern, with its queue state.
+
+**Draft**
+- `nport.py <VA> <TWIN>`: the solved source with every address, vtable slot and type name moved (`n0.cpp`). Unlike
+  tools/clone_port.py the two may differ in numbers.
+- `tweak.py <VA> <TWIN>`: then fits the numbers (constants, paddings) one edit at a time (`n1.cpp`). Correct the offset
+  comments afterwards.
+- `autofix.py <VA> <in> <out>`: takes the addresses and prototypes match.py names in its message, until it is content.
+- `layoutchk.py <VA>:<file>`: types defined here whose name another unit gives other members; the verifier refuses those.
+
+**Generators**
+- `mfgen.py <VA> [out]`: a protobuf 2.6 `MergeFrom(const T&)`: scalars, strings, sub-messages, repeated fields, full and lite
+  messages. About 145 functions of 330 to 1,200 bytes came out of it. Open: two or more strings and no scalar
+  (0x141519AB0, r12/r15), inlined repeated fields (a second CHECK), oneofs, extension sets.
+- `adgen.py <VA>`: lists what a `protobuf_AddDesc_<file>` does (163 open functions, 185 KB). A hand-written one,
+  0x14127AA20, is right but for three instructions of its entry block; see its notes.
+- `gen_prop.py <VA>`: a static property table and its type (0x1401F0850, 0x1401DF130; 114 functions call 0x1406655A0).
+- `growlib.py`: the growable array's code, see "Growing an array" in docs/MATCHING_LESSONS.md.
