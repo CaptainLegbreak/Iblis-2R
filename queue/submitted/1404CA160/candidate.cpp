@@ -38,14 +38,22 @@ inline Filter_1404CA160* GetFilter_1404CA160()
     return pHolder->bHasValue ? &pHolder->tValue : nullptr;
 }
 
+inline bool TryGet(Filter_1404CA160*& p)
+{
+    OptionalFilter_1404CA160* pHolder = reinterpret_cast<OptionalFilter_1404CA160*>(sub_0000000140C062C0() + 0x5162F0);
+    const bool b = pHolder->bHasValue;
+    p = b ? &pHolder->tValue : nullptr;
+    return b;
+}
+
 // 0x00000001404CA160
 unsigned int sub_00000001404CA160(Item_1404CA160* pItem)
 {
     unsigned int nFlags = 0;
     if (pItem)
     {
-        Filter_1404CA160* pFilter = GetFilter_1404CA160();
-        if (pFilter)
+        Filter_1404CA160* pFilter;
+        if (TryGet(pFilter))
         {
             int nLevel = pItem->nLevel;
             if (nLevel <= pFilter->nMaxLevel && nLevel >= pFilter->nMinLevel)
