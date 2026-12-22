@@ -1,6 +1,6 @@
-extern void** g_0000000141D0CEA0;   // 0x0000000141D0CEA0
+static void** g_0000000141D0CEA0;   // 0x0000000141D0CEA0
 
-extern long long g_0000000141E4F8C0;   // 0x0000000141E4F8C0
+static long long g_0000000141E4F8C0;   // 0x0000000141E4F8C0
 
 struct Capacity_140981D90
 {
