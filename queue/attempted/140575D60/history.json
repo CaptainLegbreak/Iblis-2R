@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-21 23:54:10Z",
+  "released": "2026-12-22 00:00:47Z",
+  "reason": "4 bytes left: the temporary's nCount and pBuckets get rdi/rbx where the original has rbx/rdi; everything else equal once the clear 0x140085E30 is the verified body in an unnamed namespace (r8-r11 technique). NOTES.md lists the forms tried",
+  "compiles": 38,
+  "distance": 4,
+  "last_problem": "Owner_140575D60::sub_0000000140575D60: 4 byte(s) differ, first at +0x43: ours 7e 10 49 8b 5e 08 f3 0f / original 5e 10 49 8b 7e 08 f3 0f",
+  "best": true
+ }
+]
