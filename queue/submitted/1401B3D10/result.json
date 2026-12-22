@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401B3D10",
+ "target": "emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, std::_Iterator_base0::_Adopt, UElement_1401B3D10::?$allocator::allocate, UElement_1401B3D10::?$allocator::deallocate, UElement_1401B3D10::?$allocator::max_size, UElement_1401B3D10::V?$allocator::?$_Normal_allocator_traits::max_size, UElement_1401B3D10::?$vector::max_size, UElement_1401B3D10::?$vector::capacity, UElement_1401B3D10::?$vector::_Umove, UElement_1401B3D10::?$vector::_Umove_if_noexcept1, UElement_1401B3D10::?$vector::_Umove_if_noexcept, UElement_1401B3D10::?$vector::_Destroy, UElement_1401B3D10::?$vector::_Calculate_growth, UElement_1401B3D10::?$vector::_Change_array, UElement_1401B3D10::?$vector::_Orphan_range, UElement_1401B3D10::?$vector::_Getal, UElement_1401B3D10::?$vector::_Getal, UElement_1401B3D10::?$vector::_Make_iterator, UElement_1401B3D10::V?$allocator::?$_Compressed_pair::_Get_first, UElement_1401B3D10::V?$allocator::?$_Compressed_pair::_Get_first, _Emplace_reallocate, move, construct, UElement_1401B3D10::U?$_Simple_types::V?$_Vector_val::?$_Vector_const_iterator::?$_Vector_const_iterator, _Destroy_range, _Uninitialized_move, min, forward, UElement_1401B3D10::U?$_Simple_types::V?$_Vector_val::?$_Vector_iterator::?$_Vector_iterator, _Emplace_back_with_unused_capacity, _Unfancy, UElement_1401B3D10::V?$allocator::?$_Alloc_temporary::~?$_Alloc_temporary, ?0UElement_1401B3D10, addressof, _Move_backward_unchecked, _Get_unwrapped, UElement_1401B3D10::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, UElement_1401B3D10::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, UElement_1401B3D10::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, destroy, addressof, _Copy_backward_memmove"
+ ],
+ "functions_verified": [
+  "0x00000001401B3D10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f7f3ebccaa99890580cb63139845f174be9b9a4fcfd3d963a35849c9e763dc9d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:27:13",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 1,
+ "history": []
+}
