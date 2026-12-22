@@ -15,7 +15,7 @@ struct PoolAllocator
 struct Queue_1407C1130;
 struct Lambda_1405BED90;
 struct JobPointer_1405BED90;
-struct Pools
+struct Pools_1405BED90
 {
     char pad000[0x1A0];
     Queue_1407C1130* pQueue;                // 0x1A0
@@ -24,7 +24,8 @@ struct Pools
     JobPointer_1405BED90 Submit(Lambda_1405BED90&& tLambda);
     void* Allocate(unsigned long long nSize, unsigned long long nAlign) { return tAllocator.Allocate(nSize, nAlign); }
 };
-Pools* sub_00000001407C14D0();   // 0x00000001407C14D0
+struct Global_1407C14D0;
+Global_1407C14D0* sub_00000001407C14D0();   // 0x00000001407C14D0
 
 struct Job_1407C1130;
 void sub_00000001407C1130(Queue_1407C1130* pQueue, Job_1407C1130* pJob, int nPriority);   // 0x00000001407C1130
@@ -136,6 +137,7 @@ struct Job_1405BED90
     void* pPrev;                            // 0x38
     char pad40[8];
 
+    void SetFlag(int nValue) { n2B = nValue; }
     Job_1405BED90(PoolAllocator* p) : tCallable(p)
     {
         nRefs = 0;
@@ -160,10 +162,10 @@ struct JobPointer_1405BED90
 };
 
 // 0x00000001405BED90
-JobPointer_1405BED90 Pools::Submit(Lambda_1405BED90&& tLambda)
+JobPointer_1405BED90 Pools_1405BED90::Submit(Lambda_1405BED90&& tLambda)
 {
-    JobPointer_1405BED90 tJob(new (sub_00000001407C14D0()->Allocate(sizeof(Job_1405BED90), 8)) Job_1405BED90(&tAllocator));
-    tJob.pShared->n2B = 1;
+    JobPointer_1405BED90 tJob(new (reinterpret_cast<Pools_1405BED90*>(sub_00000001407C14D0())->Allocate(sizeof(Job_1405BED90), 8)) Job_1405BED90(&tAllocator));
+    tJob.pShared->SetFlag(1);
     {
         Lambda_1405BED90 t(static_cast<Lambda_1405BED90&&>(tLambda));
         tJob.pShared->tCallable.Set(static_cast<Lambda_1405BED90&&>(t));
