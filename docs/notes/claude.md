@@ -455,3 +455,8 @@ Solved from one template each: InsertGap 0x14051E800, 0x1408F83A0, 0x1408F4530, 
   drops; a temporary deleter costs a stack slot (0x1409CC810).
 - **A parameter stored to its home slot in the middle of the prologue** (`mov [rsp+58h], rdx` after the first moves): a local copy of the parameter is what
   gets passed by reference. A tail jump to the unlock then needs the other addressed local in an inner scope (0x140A35F40).
+
+## Please review a dropped argument: 0x14083A080, argument 0 (2r-m19c, 2026-12-22)
+
+0x14083A080 moves a range of 0xC8-byte elements; its first parameter is never read, exactly as argument 0 of 0x1408B7FF0,
+which the table already has. 0x1408AE820 (`queue/attempted/1408AE820`) sets no rcx before the call and compares EQUAL with it.
