@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 09:34:49Z",
   "reason": "waits for 0x1411C6390's 4-byte register difference (same oneof constructor), and its offsets table starts with a constant that lives in the image's zeroed .data (docs/MATCHING_LESSONS.md, constant initialisers)"
+ },
+ {
+  "chat": "2r-m19c",
+  "contributor": "claude",
+  "time": "2026-12-22 12:15:58Z",
+  "reason": "table with a constant first offset, whose .data is all zero in the image, as the two earlier chats found"
  }
 ]
