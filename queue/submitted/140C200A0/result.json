@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C200A0",
+ "target": "Map_140C200A0::operator[]",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Optional_140C200A0::Optional_140C200A0, Optional_140C200A0::Or, Optional_140C200A0::operator==, Key_140C200A0::Key_140C200A0, Key_140C200A0::operator==, Hash_140C200A0, FindLink_140C200A0, Value_140C200A0::Value_140C200A0, Pair_140C200A0::CopyFrom"
+ ],
+ "functions_verified": [
+  "0x0000000140C200A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7c6841e5d023cc811aa7decb0105834f09220c5d3709f3d9b764a0077a6c8088",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:41:26",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": []
+}
